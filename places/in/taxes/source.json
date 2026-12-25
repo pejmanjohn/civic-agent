@@ -1,11 +1,11 @@
 {
-  "title": "Property tax levies and rates of Indiana governments",
+  "title": "Property tax levies and rates across Indiana",
   "publisher": "Indiana Department of Local Government Finance",
   "url": "https://www.in.gov/dlgf/reports-and-data/reports/",
   "records": [
     "taxes"
   ],
-  "covers": "Property tax the state certified for bills due in 2024 to 2026: the levy of every county but Marion, nearly every town and township, every school district, most libraries and some special districts. A rate is shown when all or most of a government's tax areas pay it.",
+  "covers": "Property tax the state certified for bills due in 2024 to 2026: the levy of every county but Marion, nearly every town and township, every school district, most libraries and some special districts. A rate is shown when all or most of its tax areas pay it.",
   "leaves_out": "Indianapolis and Marion County, which the file splits among several units with no combined levy. Most fire, airport, sewer and transit districts. Rates for 453 of 1,000 townships and some others in 2026: they vary by address or lack area data. What tax caps take off bills. What was collected.",
   "updates": "every February",
   "next": "2027-02-28",

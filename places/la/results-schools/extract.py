@@ -1,0 +1,115 @@
+"""Make figures.csv from the state's own files.
+
+    python3 extract.py                                 downloads the files in proof.json and writes figures.csv
+    python3 extract.py --match ../../../registry       a new year: matches the state's system codes to our addresses
+
+"replay" in proof.json says which sheet, row and column each number comes from. For a new year, add its document
+and its blocks there, then run --match. The single checks in proof.json aren't written here.
+"""
+import csv
+import hashlib
+import io
+import json
+import re
+import sys
+import urllib.request
+import zipfile
+from decimal import Decimal
+from pathlib import Path
+from xml.etree import ElementTree
+
+HERE = Path(__file__).resolve().parent
+X = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+
+
+def download(doc):
+    ask = urllib.request.Request(doc["url"], headers={"User-Agent": "civic-data-client/1.0"})
+    with urllib.request.urlopen(ask, timeout=60) as answer:
+        data = answer.read()
+    if hashlib.sha256(data).hexdigest() != doc["sha256"]:
+        raise SystemExit(f"{doc['id']} has changed since proof.json was written.")
+    return zipfile.ZipFile(io.BytesIO(data))
+
+
+def table(book, sheet, header_row):
+    """The rows of one sheet, by column name."""
+    strings = ["".join(t.text or "" for t in item.iter(X + "t"))
+               for item in ElementTree.fromstring(book.read("xl/sharedStrings.xml")).iter(X + "si")]
+    files = {r.get("Id"): r.get("Target") for r in ElementTree.fromstring(book.read("xl/_rels/workbook.xml.rels"))}
+    name, = [files[s.get(R + "id")] for s in ElementTree.fromstring(book.read("xl/workbook.xml")).iter(X + "sheet") if s.get("name") == sheet]
+    header = None
+    for row in ElementTree.fromstring(book.read("xl/" + name)).iter(X + "row"):
+        cells = {}
+        for cell in row.iter(X + "c"):
+            value = cell.findtext(X + "v")
+            if value is not None:
+                cells[re.sub(r"\d", "", cell.get("r"))] = strings[int(value)] if cell.get("t") == "s" else value
+        if int(row.get("r")) == header_row:
+            header = {letter: " ".join(text.split()) for letter, text in cells.items()}
+        elif header:
+            yield {title: cells.get(letter, "").strip() for letter, title in header.items()}
+
+
+def number(text):
+    """A cell as a plain number, or None when it is blank or hidden. Excel keeps 78.82 as 78.819999999999993."""
+    text = text.replace("$", "").replace(",", "")
+    return format(Decimal(format(float(text), ".12g")), "f") if re.fullmatch(r"-?\d+(\.\d+)?", text) else None
+
+
+def read(spec, book):
+    """Each matched row: its address, the row, and its numbers by measure."""
+    for row in table(book, spec["sheet"], spec["header_row"]):
+        place = spec["places"].get(row[spec["id_column"]])
+        if place and all(row[k] == v for k, v in spec.get("where", {}).items()):
+            found = {target: number(row[column]) for target, column in spec["columns"].items()}
+            yield place, row, {target: value for target, value in found.items() if value is not None}
+
+
+def match(proof, registry, state, code):
+    """Join the state's numbers to ours: the federal directory prints both the state's number and the federal one."""
+    with open(registry / f"{state}.csv", encoding="utf-8", newline="") as stream:
+        ours = {r["nces_id"]: r["id"] for r in csv.DictReader(stream) if r["nces_id"]}
+    book = download(next(d for d in proof["documents"] if d["id"] == "federal-directory"))
+    name, = [n for n in book.namelist() if n.endswith(".csv")]
+    with io.TextIOWrapper(book.open(name), encoding="latin-1", newline="") as stream:
+        return {code(r["ST_LEAID"]): ours[r["LEAID"]] for r in csv.DictReader(stream) if r["ST"] == state.upper() and r["LEAID"] in ours}
+
+
+LOWEST = {"A": "48.9", "B": "42.9", "C": "35.9", "D": "31.1", "F": "0"}    # the state's 2026 scale, from grade-scale-2026
+
+
+def check(row, numbers):
+    """The printed letter has to be the one the state's scale gives that score."""
+    if "score" in numbers:
+        letter = next(name for name, lowest in LOWEST.items() if Decimal(numbers["score"]) >= Decimal(lowest))
+        assert letter == row["2026 Letter Grade"], row
+
+
+def main():
+    proof = json.loads((HERE / "proof.json").read_text(encoding="utf-8"))
+    documents = {doc["id"]: doc for doc in proof["documents"]}
+    books = {name: download(documents[name]) for name in {spec["doc"] for spec in proof["replay"]}}
+    if sys.argv[1:2] == ["--match"]:
+        # The federal record of Orleans Parish says 036. The state's results files print R36.
+        address = match(proof, Path(sys.argv[2]), "la", lambda theirs: theirs[3:])
+        address.update({"R36": address["036"], "LA": "la"})
+        for spec in proof["replay"]:
+            rows = table(books[spec["doc"]], spec["sheet"], spec["header_row"])
+            spec["places"] = {r["School System Code"]: address[r["School System Code"]] for r in rows if r["School System Code"] in address}
+        (HERE / "proof.json").write_text(json.dumps(proof, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    found = []
+    for spec in proof["replay"]:
+        for place, row, numbers in read(spec, books[spec["doc"]]):
+            check(row, numbers)
+            found += [[place, measure, "", "school_year", spec["period"], value, "final", "", spec["doc"]] for measure, value in numbers.items()]
+    found.sort(key=lambda r: (r[0], r[1], r[4]))
+    with open(HERE / "figures.csv", "w", encoding="utf-8", newline="") as stream:
+        out = csv.writer(stream, lineterminator="\n")
+        out.writerow("place,measure,category,period_type,period,value,status,through,doc".split(","))
+        out.writerows(found)
+    print(f"{len(found):,} figures for {len({r[0] for r in found}):,} places")
+
+
+if __name__ == "__main__":
+    main()
