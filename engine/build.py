@@ -70,6 +70,10 @@ CREATE VIEW payments AS
 """
 
 
+# What a contributor calls a note, and what the MCP looks for in every database.
+NOTE_KIND = {"moved": "series_break", "as_filed": "likely_error", "other": "context"}
+
+
 def load_payments(conn: sqlite3.Connection) -> None:
     agencies: dict[str, tuple[int, str]] = {}
     vendors: dict[str, int] = {}
@@ -131,7 +135,6 @@ def insert_source(db, item, state):
     db.executemany("INSERT INTO figures VALUES (?,?,?,?,?,?,?,?)", figures())
     db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
         (item.id, row["id"], row["place"], *(row[k] for k in source.ENTRY_FIELDS[2:])) for row in item.entries))
-    kinds = {"moved": "series_break", "as_filed": "likely_error", "other": "context"}
     notes = item.notes
     if item.id == "wa/results-crime":
         # The published series breaks exceed the reader's 5 MB JSON limit. Only this snapshot is exempt.
@@ -141,7 +144,7 @@ def insert_source(db, item, state):
             raise ValueError("The archived Washington crime notes changed. Add new notes in notes.json.")
         notes = notes + json.loads(gzip.decompress(archive.read_bytes()))
     db.executemany("INSERT INTO notes VALUES (?,?,?,?,?,?)", (
-        (n["place"], ids[n["measure"]], n.get("category", ""), n["period"], kinds.get(n["kind"], n["kind"]), n["note"])
+        (n["place"], ids[n["measure"]], n.get("category", ""), n["period"], NOTE_KIND.get(n["kind"], n["kind"]), n["note"])
         for n in notes if n["place"].partition("/")[0] == state))
 
 
@@ -308,7 +311,7 @@ def catalog(db, item, ids, heads):
         db.executemany("INSERT INTO periods VALUES (?,?,?)", ((i, *p) for p, i in periods.items() if i > np))
         db.executemany("INSERT INTO editions VALUES (?,?,?,?)", ((i, *e) for e, i in editions.items() if i > ne))
         db.executemany("INSERT INTO notes VALUES (?,?,?,?,?,?)", (
-            (ids[n["place"]], measures[n["measure"]], n.get("category", ""), n["period"], n["kind"], n["note"])
+            (ids[n["place"]], measures[n["measure"]], n.get("category", ""), n["period"], NOTE_KIND.get(n["kind"], n["kind"]), n["note"])
             for n in item.notes))
     for row in item.entries:
         pk = ids[row["place"]]

@@ -11,9 +11,9 @@ export const site = {
   tagline: 'What your city, county, school district and state decide, spend and get done, from their own records.',
   description: 'See what your city, county, school district and state decided, what it cost and what came of it, from the official record.',
   repo,
-  /** Who signs the site, and one line on why they made it and who pays. Both come from the owner. `npm run build`
-      stops while either is still in brackets, so nothing is published in their place. */
-  signed: { name: '[name]', line: '[why I made this, and who pays for it]' },
+  /** Who signs the site, and one line on why they made it and who pays. Both come from the owner. While they are empty,
+      the page says it is an open project and names nobody. */
+  signed: { name: '', line: '' },
   mcpPath: '/mcp',
   /* `brief` is for a phone, where the links have to fit on one line. */
   nav: [
@@ -50,5 +50,5 @@ export const questionUrl = form('question');
 export const linkUrl = (place = '') => form('link', place ? { place } : {});
 /** Only the people who run the project can read what is sent here. */
 export const privateUrl = `${site.repo}/security/advisories/new`;
-export const editUrl = (slug: string) => `${site.repo}/edit/main/places/wa/answers/${slug}/page.md`;
+export const editUrl = (slug: string) => `${site.repo}/edit/main/places/${slug.startsWith('us/') ? `us/answers/${slug.slice(3)}` : `wa/answers/${slug}`}/page.md`;
 export const licenseUrl = (file: string) => `${site.repo}/blob/main/licenses/${file}`;

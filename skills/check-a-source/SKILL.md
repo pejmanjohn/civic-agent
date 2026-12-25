@@ -29,22 +29,24 @@ Write the answers in `.civic/answer.json`, then:
 ./civic read --answer
 ```
 
-If the machine can't find what you wrote, it says so, and you look again. "Not there" is a good answer when it's true.
+If the machine can't find what you wrote, it says so, and you look again. "Not there" is a good answer when it's true. Put your own model's name in `model`. A small model is fine for finding numbers, and somebody else is then asked about the words.
 
-The question about what sits beside it matters most. A second tax, a bigger total, a debt fund, the vote that came after: that is what people get wrong.
+The last two questions matter most: what sits beside the number, and what a neighbor would expect. A second tax, a bigger total, a debt fund, the vote that came after: that is what people get wrong. Write one thing in each blank. Each one comes back later, and you have to settle it.
 
 ## 3. Judge the words
 
-Now it shows the document's words beside ours. For each, ask: **if a neighbor read only this, would they believe something the document doesn't say?**
+Now it shows a dozen phrases of ours beside the document's. "We say" and "We call it" are ours. "The document says" is theirs. For each of ours, ask: **if a neighbor read only this, would they believe something the document doesn't say?**
 
 - **Fair:** they'd have it right. A plainer word isn't a mistake. Neither is a detail left out that changes nothing.
-- **Misleads:** say what they would get wrong, and give the page and the words that show it. Somebody has to answer each one, so don't add small wishes.
+- **Misleads:** say what they would get wrong, and give the proof: the page as a number, and the document's words, copied. Somebody has to answer each one, so don't add small wishes.
 - **Can't tell:** true more often than people admit.
+
+Then settle what you wrote down yourself, and what the publisher warns of. For each, find the phrase of ours that tells a neighbor this, and read it again. Put its number. If no phrase does, put `no`. If a neighbor would lose nothing by not knowing, put `small`. This is where most real problems turn up: readers saw them, wrote them down, and then called our words fair.
 
 Check these every time:
 
 - Does the title promise more than the document holds?
-- Is something in "leaves out" missing that a neighbor would expect? Is a second fund, tax or total not mentioned?
+- "What is not here" is our list of what the record lacks. It isn't wrong because the document has those things. It's wrong when something a neighbor needs isn't on it.
 - Does a name say what the money pays for? Does it hide its biggest part?
 - Does "changed" mean the job moved, or only the money?
 - For a vote: does the title say what the motion changed, from what to what? Does the page say how it ended?

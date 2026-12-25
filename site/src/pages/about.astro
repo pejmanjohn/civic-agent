@@ -45,9 +45,9 @@ const rules: [string, string][] = [
       <p class="dek">Some questions have no public record, and some records are sealed, late or wrong. A record can show that a tax went up and that crime went down. It can’t show that one caused the other. When the record runs out, we say so.</p>
     </section>
     <section class="story s12 split">
-      <h2 class="qa m"><span class="q">Who is behind it?</span> <span class="a">{site.signed.name}.</span></h2>
+      <h2 class="qa m"><span class="q">Who is behind it?</span> <span class="a">{site.signed.name || 'An open project, built by the people who add to it'}.</span></h2>
       <div>
-        <p class="dek">{site.signed.line}</p>
+        {site.signed.line && <p class="dek">{site.signed.line}</p>}
         <p class="dek">This is an independent, open project. No agency, city or school district runs it, pays for it or reviews what it says. We do not take a side on what anyone should spend.</p>
       </div>
     </section>

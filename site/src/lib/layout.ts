@@ -58,7 +58,7 @@ export function sections(a: Answer): Section[] {
     else if ('place' in block) {
       const place = a.places?.[block.place];
       if (!place) throw new Error(`${a.slug} has no place block named ${block.place}`);
-      now.items.push({ place });
+      if (!place.states) now.items.push({ place });  // the page puts the country's own block right under the lead
     } else if ('steps' in block) now.items.push({ steps: block.steps.map((step) => fill(step, a.figures)) });
     else if ('quiz' in block) {
       const say = (text: string) => fill(text, a.figures);

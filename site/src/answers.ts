@@ -2,7 +2,7 @@
    which number is blue, what the page-wide bar stands for, and how a chart is drawn.
    Everything here names a figure or a label. Nothing here is a number. */
 import type { Chart, MoneyBar, Point, Slice } from './charts/index.ts';
-import { answer, answers, paymentYear, type Answer, type Topic } from './data.ts';
+import { answer, answers, isNational, nationalAnswers, paymentYear, type Answer, type Topic } from './data.ts';
 import { exact, per, sentences, words } from './lib/format.ts';
 import { parts, plain, shortAnswer, type Part } from './lib/text.ts';
 
@@ -270,7 +270,7 @@ export function drawn(a: Answer, id: string): Chart {
 
 /** Related answers first, then others on the same topic, then the rest, so there are always three. */
 export function related(a: Answer, count = 3): Answer[] {
-  const others = answers().filter((b) => b.slug !== a.slug && !a.related.includes(b.slug));
+  const others = (isNational(a) ? nationalAnswers() : answers()).filter((b) => b.slug !== a.slug && !a.related.includes(b.slug));
   return [...a.related.map(answer), ...others.filter((b) => b.topic === a.topic), ...others.filter((b) => b.related.includes(a.slug)), ...others]
     .filter((b, i, all) => all.findIndex((c) => c.slug === b.slug) === i).slice(0, count);
 }

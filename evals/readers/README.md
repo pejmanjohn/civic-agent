@@ -11,9 +11,15 @@ Give each reader only their `BRIEF.md`. Their copy of the project leaves out thi
 
 **The bar:** 8 of 10 finish in under 5 minutes, 9 of 10 rows are found where they said, half of the problems that had to be fixed are found.
 
+**First round, December 24, 2026:** 8 of 10 in time, 25 of 25 rows, 14 of 38 serious problems. Five readers wrote a problem down and then called our words fair. So what they write now comes back as a numbered item they have to settle, and this set has done its work: the reader was changed by it. Keep it as a check that nothing gets worse.
+
+**The second set** is sealed, outside this repository, and `sealed.txt` holds its fingerprint. `run.py` refuses it if a byte has changed. Use it with `--set <folder>`. Whoever changes `engine/read.py` doesn't open it. Once it has been used to change something, make a third.
+
 How it scores
 - A problem counts as found when the reader said "misleads" about those words and gave the reason in the key. A name that hides something counts with any reason.
 - "In view" is how many of a record's problems were among the words that reader was shown. A long record shows 18 names of 40.
+- Something the reader noticed and settled with "no" counts when it gives the reason in the key.
+- The script prints each reason. Read them: a find with the wrong reason doesn't count. Put `"r01 > its name": "false"` in `rulings.json`.
 - A false alarm is "misleads" about words the second check called fine. Anything else that isn't in the key is printed for a person to judge. Put the answers in `rulings.json` beside the readers' folders.
 - `tx/taxes` asks for a second source on one of twelve suspicious rates. Four of the twelve are wrong in the state's file, so most readers can't find that problem.
 

@@ -4,7 +4,7 @@
    makes a page long. */
 import { site } from '../../site.config.ts';
 import { answerBar, answerText, quickParts, related } from '../answers.ts';
-import { source, type Answer } from '../data.ts';
+import { answerPath, source, type Answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
 import { arrange, type Panel, type Row, type Words } from '../lib/layout.ts';
 import { dateWords } from '../lib/format.ts';
@@ -13,6 +13,7 @@ import AskAI from './AskAI.astro';
 import Beside from './Beside.astro';
 import Chart from './Chart.astro';
 import Contents from './Contents.astro';
+import CountryPlace from './CountryPlace.astro';
 import Correct from './Correct.astro';
 import Prose from './Prose.astro';
 import QA from './QA.astro';
@@ -24,7 +25,7 @@ import StoryCard from './StoryCard.astro';
 import StoryLink from './StoryLink.astro';
 import YourPlace from './YourPlace.astro';
 interface Props { a: Answer; path?: string; listed?: boolean }
-const { a, path = `/wa/answers/${a.slug}`, listed = true } = Astro.props;
+const { a, path = answerPath(a.slug), listed = true } = Astro.props;
 
 const text = answerText(a), { lead, rows, deep } = arrange(a), intro = lead.section.items.some((i) => 'text' in i);
 const places = Object.values(a.places ?? {}).flatMap((p) => p.chart.source_ids ?? []);
@@ -47,6 +48,8 @@ const rowsOf = (panel: Panel, first: number) => {
 };
 /* Sources that support one section are listed with it. The rest stay at the end. */
 const elsewhere = deep ? a.outside.filter((o) => !o.section) : a.outside;
+/* A page about the country goes from its picture straight to the reader's own place. */
+const country = Object.values(a.places ?? {}).find((p) => p.states);
 /* The headline holds at most 20 words. The whole answer stands under it when it says a good deal more. */
 const count = (t: string) => t.split(/\s+/).length, fuller = count(text) - count(quickParts(a).map((p) => p.text).join('')) >= 12;
 const contents = deep?.map(({ section }) => ({ id: section.id, label: section.contents, part: section.part })) ?? [];
@@ -64,6 +67,8 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
     ) : lead.section.items.length > 0 && (
       <div class:list={['wrap', 'lead', noted(lead.section.items.filter((i) => 'text' in i)) && 'noted']}><Prose section={lead.section} dek><Chart chart={lead.section.chart!} /></Prose></div>
     )}
+
+    {country && <section class="field place-band"><div class="wrap"><CountryPlace block={country} /></div></section>}
 
     {deep ? (
       <div class="wrap deep">

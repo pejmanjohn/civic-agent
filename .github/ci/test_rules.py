@@ -222,6 +222,9 @@ class Lot(unittest.TestCase):
         self.assertEqual(standing.label(facts, [one, one]), "waiting for a reader")
         self.assertEqual(standing.label(facts, [one, {**one, "reader_id": 2}]), "waiting for a reader")
         self.assertEqual(standing.label(facts, [one, {**one, "reader_id": 2, "known": True}]), "")
+        small = {**one, "words_count": False}
+        self.assertEqual((standing.label(FACTS, [small]), standing.label(FACTS, [small, {**one, "reader_id": 2}])), ("waiting for a reader", ""))
+        self.assertEqual(standing.label(facts, [small, {**one, "reader_id": 2, "known": True}]), "waiting for a reader")
         self.assertEqual(standing.label(FACTS, [one, {**one, "verdict": "words"}]), "disputed")
         self.assertEqual(standing.label(FACTS, [one, {**one, "verdict": "two numbers"}]), "two numbers")
         kind = lambda record, entries=0, figures=0, **meta: standing.facts(meta, record, entries, figures, 1, 0, 0, 0, "", "", "")["reads"]
@@ -235,6 +238,9 @@ class Lot(unittest.TestCase):
         self.assertEqual((len(line["rows"]), line["by_hand"], line["expected"], len(line["title_seen"])), (10, 3, "", 500))
         self.assertNotIn("evil", line["rows"][0])
         self.assertNotIn("extra", line)
+        self.assertEqual((line["model"], line["words_count"]), (None, False))
+        line = read.lines_for({**verdict, "model": "claude-opus-5-6", "words_count": True}, draw, self.AT)
+        self.assertEqual((line["model"], line["words_count"]), ("claude-opus-5-6", True))
         for wrong in ({"verdict": "great"}, {"draw": "other"}, {"mark": "z"}, {"rows": []}):
             with self.assertRaises(ValueError):
                 read.lines_for({**verdict, **wrong}, draw, self.AT)

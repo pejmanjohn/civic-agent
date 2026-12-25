@@ -144,6 +144,19 @@ class Walk(World):
         self.assertIn("The record changed after you were given it".lower(), hub.last(7).lower())
         self.assertEqual(ledger.newest()["reads"], [])
 
+    def test_a_small_model_reads_the_numbers_and_somebody_else_the_words(self):
+        hub = self.hub
+        hub.push({"places/id/meridian/budget/source.json": json.dumps(self.meta)})
+        hub.pull(7, self.folder())
+        hub.pull(8, {"README.md": "mine\n"}, READER)
+        self.checked(7)
+        draw = self.drawn(8)
+        self.commented(hub.says(7, self.answer(draw, model="claude-haiku-5-5")))
+        self.assertIn("somebody else is asked about the words", hub.last(7))
+        line = ledger.newest()["reads"][0]
+        self.assertEqual((line["model"], line["words_count"], line["verdict"], len(line["rows"])), ("claude-haiku-5-5", False, "agrees", 3))
+        self.assertIn("waiting for a reader", hub.labels(7))
+
     def test_two_people_cannot_read_each_other(self):
         book = {"reads": [{"reader_id": 200, "author_id": 100, "read": "2026-12-10T00:00:00Z", "draw": "a"}, {"reader_id": 300, "author_id": 200, "read": "2026-12-11T00:00:00Z", "draw": "b"},
                           {"reader_id": 200, "author_id": 400, "read": "2026-11-01T00:00:00Z", "draw": "c"}], "draws": [], "holds": []}

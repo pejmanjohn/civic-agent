@@ -35,7 +35,8 @@
     if (el.closest(skip) || unseen(el) || !el.checkVisibility()) continue;
     const s = getComputedStyle(el);
     if (!el.closest('[data-cut]') && /hidden|clip/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1 && el.textContent.trim()) problems.push(`cut off: ${name(el)} "${el.textContent.trim().slice(0, 40)}"`);
-    if (el.tagName === 'INPUT' && el.type === 'text') {
+    /* A closed blank shows its name in a layer that wraps. The input under it is see-through. */
+    if (el.tagName === 'INPUT' && el.type === 'text' && s.opacity !== '0') {
       const pen = document.createElement('canvas').getContext('2d'); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
       /* clientWidth leaves out an input's padding in newer browsers, so start from the whole box. */
       const text = el.value || el.placeholder, edges = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((n, k) => n + parseFloat(s[k]), 0), room = el.getBoundingClientRect().width - edges;

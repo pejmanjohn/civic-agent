@@ -4,6 +4,9 @@ Each detail page stands alone. Periods are keys, amounts are numbers, and
 display[field] is ready for prose. Notes identify filed figures by the same
 keys as the database. Derived values carry flags from all their inputs.
 Vendor search routing and thresholds are in payments/search/index.json.
+
+    python3 -m engine.export        everything
+    python3 -m engine.export us     only the answers about the country, in the folder that is there
 """
 from __future__ import annotations
 
@@ -14,16 +17,19 @@ import json
 import os
 import math
 import re
+import shutil
 import sqlite3
+import sys
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from engine.answers import DB, OUT, PLACEHOLDER, Figure, display
+from engine.answers import DB, HOMES, OUT, PLACEHOLDER, Figure, display
 from engine.registry import slug
 from engine.source import PLACES
 from engine.privacy import check_answer
 from engine.older.payments import organization
+from engine.opening import standouts
 from engine.standouts import build_standouts
 
 SITE = Path(os.environ.get("SITE_DATA", DB.parent / "site"))  # the site reads the same variable
@@ -514,6 +520,30 @@ def answers(files, db):
     return summaries
 
 
+def country(files, db):
+    """Answers about the whole country with their places, the sources behind them, and the places that stand out in each state."""
+    summaries = []
+    out = HOMES["us"].out
+    for path in sorted(out.glob("*.json")):
+        page = json.loads(path.read_text(encoding="utf-8"))
+        words = PLACEHOLDER.sub(lambda match: page["figures"][match[1]]["display"], page["answer"])
+        summaries.append(dict(slug=page["slug"], topic=page["topic"], question=page["question"], answer=words))
+        files.write(f"answers/us/{path.name}", path.read_bytes())
+        for held in sorted((out / path.stem).glob("*.json")):
+            files.write(f"answers/us/{path.stem}/{held.name}", held.read_bytes())
+    files.write("answers/us.json", summaries)
+    listed = rows(db, """SELECT s.id,s.title,s.publisher,s.url,s.retrieved AS retrieved_at,s.covers,s.leaves_out,s.updates AS update_cadence,
+        (SELECT max(replace(last_period,'FY','')) FROM coverage WHERE source=s.pk) AS data_through
+        FROM sources s WHERE s.id LIKE 'us/%' ORDER BY s.id""")
+    for source in listed:
+        source["measures"] = rows(db, """SELECT m.id,m.label,m.definition,m.unit,m.basis FROM measures m
+            JOIN sources s ON s.pk=m.source WHERE s.id=? ORDER BY m.id""", (source["id"],))
+    files.write("answers/us-sources.json", listed)
+    for state, held in standouts(db).items():
+        files.write(f"standouts/{state}.json", held)
+    return summaries
+
+
 def vendor_totals(db, periods):
     """Group only the reviewed raw spellings. Compute in cents before ranking."""
     reviewed = json.loads((PLACES / "wa/payments/vendor_aliases.json").read_text())
@@ -777,7 +807,7 @@ def county_map(r, files):
     files.write("map.json", data)
 
 
-def search(r, files, summaries, vendors):
+def search(r, files, summaries, vendors, national):
     index = []
     folders = {"city": "places", "county": "places", "school": "schools", "special": "districts"}
     for kind, folder in folders.items():
@@ -804,6 +834,8 @@ def search(r, files, summaries, vendors):
                               county=g["county"], aliases=sorted(aliases)))
     index += [dict(name=a["question"], kind="answer", path="/wa/answers/" + a["slug"],
                    aliases=[a["topic"], a["slug"].replace("-", " ")]) for a in summaries]
+    index += [dict(name=a["question"], kind="answer", path="/us/answers/" + a["slug"][3:],
+                   aliases=[a["topic"], a["slug"][3:].replace("-", " ")]) for a in national]
     for v in vendors[:300]:
         index.append(dict(name=v["name"], kind="vendor", path="/wa/payments/" + v["slug"],
                           aliases=(v["review"] or {}).get("raw_names", [])))
@@ -829,15 +861,16 @@ def export(root):
         special_districts(r, files)
         vendors, privacy, shards = payments(db, r, files)
         state(db, r, files, vendors)
-        entries = search(r, files, summaries, vendors)
-        with sqlite3.connect(f"file:{DB.parent / 'us.db'}?mode=ro", uri=True) as directory:
+        with sqlite3.connect(f"file:{HOMES['us'].db}?mode=ro", uri=True) as directory:
+            national = country(files, directory)
+            entries = search(r, files, summaries, vendors, national)
             for address, card in directory.execute("""
                 SELECT c.id,c.json FROM cards c JOIN places p ON p.id=c.id
                 WHERE p.kind IN ('state','country') OR EXISTS (
                     SELECT 1 FROM coverage WHERE place=p.pk AND own!='none')
             """):
                 files.write(f"cards/{address}.json", card.encode())
-        counts = dict(answers=len(summaries), places=len(r.by_kind["city"]) + len(r.by_kind["county"]),
+        counts = dict(answers=len(summaries), national_answers=len(national), places=len(r.by_kind["city"]) + len(r.by_kind["county"]),
                       cities=len(r.by_kind["city"]), counties=len(r.by_kind["county"]),
                       schools=len(r.by_kind["school"]), districts=len(r.by_kind["special"]),
                       payments=2000, vendor_search=len(vendors), shards=shards, search=entries,
@@ -845,6 +878,16 @@ def export(root):
         files.finish(max(s["retrieved_at"] for s in source_list), counts, privacy)
     finally:
         db.close()
+
+
+def only_country():
+    if not (SITE / "manifest.json").exists():
+        raise SystemExit(f"There is nothing in {SITE} to add to. Run python3 -m engine.export first.")
+    for folder in ("answers/us", "standouts"):
+        shutil.rmtree(SITE / folder, ignore_errors=True)
+    with sqlite3.connect(f"file:{HOMES['us'].db}?mode=ro", uri=True) as db:
+        found = country(Files(SITE), db)
+    print(f"{len(found)} answers about the country in {SITE}")
 
 
 def main():
@@ -864,4 +907,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    only_country() if sys.argv[1:] == ["us"] else main()

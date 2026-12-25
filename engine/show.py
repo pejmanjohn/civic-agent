@@ -2,14 +2,18 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from engine import github, national, records, registry, site, source, wanted
+from engine import github, national, opening as words, records, registry, site, source, wanted
 
 WIDTH = 118
+MONTHS = words.MONTHS
 
 
 @dataclass
@@ -133,13 +137,15 @@ def big(value: float, unit: str = "") -> str:
     return f"{sign}{dollar}{value:,.0f}" if value >= 100 or value == int(value) else f"{sign}{dollar}{value:,.2f}"
 
 
-FIRST = ("about/population", "spending/total", "results/crime", "services/students", "spending/per_student", "about/income",
-         "about/rent", "results/graduation", "taxes/debt")
+FIRST = ("spending/total", "spending/per_student", "services/students", "taxes/debt", "results/graduation", "about/population")
+
+
+NEVER_FIRST = {"results/crime", "about/income", "about/rent"}   # They describe the residents, or depend on who reports.
 
 
 def national_words(place, most: int = 3) -> list[str]:
     """Two or three true sentences from national records."""
-    facts = [f for f in national.facts(place.id) if f.same_as != "about/population" or f.period != place.population_year]
+    facts = [f for f in national.facts(place.id) if f.same_as not in NEVER_FIRST and (f.same_as != "about/population" or f.period != place.population_year)]
     facts = sorted(facts, key=lambda f: (FIRST.index(f.same_as) if f.same_as in FIRST else 99, f.source))
     said, used = [], set()
     for fact in facts:
@@ -300,11 +306,68 @@ def about(place) -> str:
     return said
 
 
+BUILT = source.PLACES.parent / "build" / "us.db"
+
+
+def built(place_id) -> list[dict]:
+    """The same facts from a build on this computer, for when civic.sh can't be asked."""
+    if not BUILT.is_file():
+        return []
+    try:
+        with closing(sqlite3.connect(f"file:{BUILT}?mode=ro", uri=True, timeout=0.2)) as db:
+            row = db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id=?", (place_id,)).fetchone()
+    except sqlite3.Error:
+        return []
+    return site.ordered(json.loads(row[0])) if row else []
+
+
+def year_of(through) -> str:
+    """The time a national number is about: "year ending June 2022", "July 2025", "2023-24"."""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", through):
+        return through
+    year, month, day = map(int, through.split("-"))
+    return ("year ending " if day >= 28 else "") + f"{MONTHS[month - 1]} {year}"
+
+
+def plain(place) -> list[str]:
+    """The opening without comparing: how many people or students and the change, or where the place sits in its county."""
+    def column(folder, measure):
+        s = source.PLACES / "us" / folder
+        return {r["period"]: float(r["value"]) for r in national.rows_for(s, place.id) if r["measure"] == measure and not r["category"]}
+
+    if place.kind in ("city", "town"):
+        held = column("about-population", "population")
+        now, then = held.get("2025"), held.get("2020")
+        if now is not None and then and (then >= 1000 or abs(now - then) >= 50):
+            return [words.lived(place.name, now, then), "(Census Bureau, July 2025)"]
+    if place.kind == "school":
+        held = column("services-schools", "students")
+        first = words.first_count(place.state)
+        now, then = held.get("2025-26"), held.get(first, 0)
+        if now is not None and then >= 100:
+            return [words.enrolled(place.name, now, then, first), "(National Center for Education Statistics, 2025-26)"]
+    county = registry.place(place.counties[0]) if place.counties else None
+    if county and place.kind in ("city", "town", "school", "district"):
+        same = sum(p.kind == place.kind and p.active and bool(p.census_id) and county.id in p.counties for p in registry.places(place.state).values())
+        return [words.one_of(place.name, place.kind, place.state, same if place.census_id else 0, county.name)]
+    return []
+
+
 def opening(place, most: int = 2) -> tuple[list[str], bool]:
-    """The first thing a resident hears: sentences from civic.sh, or our own reading of the national files."""
-    facts = site.facts(place.id)[:most]
-    by = " and ".join(dict.fromkeys(f["by"] for f in facts if f["by"]))
-    return ([*(f["say"] for f in facts), f"({by})"] if by else [f["say"] for f in facts]) if facts else national_words(place, most), bool(facts)
+    """The first thing a resident hears. From civic.sh, from a build on this computer, or worked out here without comparing."""
+    online = site.facts(place.id)
+    facts = online or built(place.id)
+    if not facts:
+        return plain(place) or national_words(place, most), False
+    first = facts[0]
+    if first["id"] != "opening":
+        facts = facts[:most]
+        by = " and ".join(dict.fromkeys(f["by"] for f in facts if f["by"]))
+        return [*(f["say"] for f in facts), *([f"({by})"] if by else [])], bool(online)
+    said = [first["say"], *([first["beside"]] if first["beside"] else []), f"({first['by']}, {year_of(first['through'])})"]
+    if first["unknown"]:
+        said.append(f"What we can't tell you: {first['unknown'][0].lower()}{first['unknown'][1:]}")
+    return said, bool(online)
 
 
 def data(place) -> dict:

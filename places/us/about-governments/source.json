@@ -1,0 +1,42 @@
+{
+  "title": "Counties, cities, towns and districts, counted",
+  "publisher": "U.S. Census Bureau",
+  "records": [
+    "about"
+  ],
+  "url": "https://www.census.gov/data/datasets/2026/econ/gus/public-use-files.html",
+  "covers": "Every county, city, village, borough, town, township, school district and special district on the Census Bureau's list of June 2026, counted for the country, each state and each county, and special districts by the job they do.",
+  "leaves_out": "Tribes, Puerto Rico and the island territories. The states and the federal government. Agencies that are part of another body, such as schools a county runs. No map says which special districts cover one address.",
+  "beside": "The other facts about a place say how many people live there and how they live. This says who taxes and serves them.",
+  "updates": "The list every year, the full count in years ending in 2 and 7",
+  "next": "2027-09-30",
+  "retrieved": "2026-12-24",
+  "data_through": "2026-06-30",
+  "license": "public domain",
+  "measures": {
+    "listed": {
+      "record": "about",
+      "label": "Counties, cities, towns and districts",
+      "unit": "count",
+      "basis": "count",
+      "topic": "general",
+      "definition": "The Census Bureau's own totals. They include the ones it calls dormant. It counts Washington, D.C. as a city."
+    },
+    "in_county": {
+      "record": "about",
+      "label": "Public bodies that tax or serve people in the county",
+      "unit": "count",
+      "basis": "count",
+      "topic": "general",
+      "definition": "Counted from the list: the county itself and every active one that covers any part of it. A special district counts only in its main county."
+    },
+    "jobs": {
+      "record": "about",
+      "label": "Special districts by the job they do",
+      "unit": "count",
+      "basis": "count",
+      "topic": "general",
+      "definition": "Counted from the list, by the main job the Census Bureau gives each. Dormant ones are included."
+    }
+  }
+}

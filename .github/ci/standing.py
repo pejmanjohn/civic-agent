@@ -18,6 +18,11 @@ def of(reads, source, tree):
     return [r for r in reads if r["source"] == source and r["tree"] == tree]
 
 
+def on_words(reads):
+    """The reads whose judgment of the words counts. A small model finds the numbers and misses most words that mislead."""
+    return [r for r in reads if r.get("words_count", True)]
+
+
 def label(facts, reads):
     """The label that says what readers think, or "" when nothing is missing."""
     said = {r["verdict"] for r in reads}
@@ -25,6 +30,7 @@ def label(facts, reads):
         return "two numbers"
     if said & {"disputed", "words"}:
         return "disputed"
+    reads = on_words(reads)
     readers = {r["reader_id"] for r in reads}
     enough = len(readers) >= facts["reads"] and (facts["reads"] < 2 or any(r["known"] for r in reads))
     return "" if enough else "waiting for a reader"

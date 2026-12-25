@@ -1,11 +1,11 @@
 ---
 /* Three answers to read next. */
 import { quickParts } from '../answers.ts';
-import type { Answer } from '../data.ts';
+import { answerPath, type Answer } from '../data.ts';
 import QA from './QA.astro';
 interface Props { answers: Answer[] }
 ---
 <nav class="wrap next" aria-labelledby="next-h">
   <h2 id="next-h">Read next</h2>
-  {Astro.props.answers.map((a) => <QA as="h3" size="s" question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} />)}
+  {Astro.props.answers.map((a) => <QA as="h3" size="s" question={a.question} answer={quickParts(a)} href={answerPath(a.slug)} />)}
 </nav>

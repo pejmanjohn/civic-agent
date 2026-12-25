@@ -9,7 +9,12 @@ const FILE = resolve(process.env.US_DB ?? '../build/us.db');
 let open: DatabaseSync | undefined;
 function file() {
   if (!open && !existsSync(FILE)) throw new Error(`Missing ${FILE}. Run ./civic build first.`);
-  return (open ??= new DatabaseSync(FILE, { readOnly: true }));
+  if (!open) {
+    open = new DatabaseSync(FILE, { readOnly: true });
+    const has = new Set(open.prepare("SELECT name FROM sqlite_schema WHERE type IN ('table', 'view')").all().map((t) => t.name)), lost = ['places', 'cards', 'facts', 'coverage', 'sources'].filter((t) => !has.has(t));
+    if (lost.length) { open = undefined; throw new Error(`${FILE} has no table called ${lost.join(' or ')}, which the pages need. Run ./civic build, or set US_DB to a finished build.`); }
+  }
+  return open;
 }
 const ready = new Map<string, StatementSync>();
 export const rows = <T>(sql: string, ...values: (string | number)[]) => (ready.get(sql) ?? ready.set(sql, file().prepare(sql)).get(sql)!).all(...values) as T[];
