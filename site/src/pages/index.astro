@@ -3,12 +3,13 @@
 import { mcpUrl } from '../../site.config.ts';
 import { grouped, quickParts } from '../answers.ts';
 import First from '../components/home/First.astro';
+import Help from '../components/home/Help.astro';
+import Story from '../components/home/Story.astro';
 import Top from '../components/home/Top.astro';
-import Prompt from '../components/country/Prompt.astro';
 import QA from '../components/QA.astro';
 import { states } from '../country/db.ts';
 import { mark } from '../country/slots.ts';
-import { AGENT, inWords, list, num, TAKES } from '../country/words.ts';
+import { inWords, list, num } from '../country/words.ts';
 import { answer } from '../data.ts';
 import Page from '../layouts/Page.astro';
 
@@ -21,6 +22,8 @@ const TERRITORY = new Set(['dc', 'pr', 'gu', 'vi', 'as', 'mp']), real = some.fil
   <Top />
   <main id="main" tabindex="-1">
   <First />
+  <Story />
+  <Help />
 
   <section class="wrap cut lead-q" aria-labelledby="lead-q">
     <p class="from">What you can ask where the lights are on. These are about Washington State.</p>
@@ -30,21 +33,6 @@ const TERRITORY = new Set(['dc', 'pr', 'gu', 'vi', 'as', 'mp']), real = some.fil
       <p class="links"><a class="btn" href="/wa/answers">See all {written} answers</a></p>
     </div>
     <ul class="rows">{more.map((a) => <li><QA as="p" size="s" stack question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} /></li>)}</ul>
-  </section>
-
-  <section class="field" id="help" aria-labelledby="yours-q">
-    <div class="wrap yours">
-      <div>
-        <QA id="yours-q" size="l" question="Are the lights on where you live?" answer="Every place has a page. Find yours." />
-        <p class="links"><a class="btn" href="#your-place">Find your town</a></p>
-        <p class="note">Nothing there yet? You’ll see what national surveys say, what is missing, and how to be the first to add it.</p>
-      </div>
-      <div>
-        <h3 class="qa m" id="run"><span class="q">Light up your town.</span> <span class="a">Paste this line into an AI agent.</span></h3>
-        <Prompt />
-        <p class="note">{TAKES} {AGENT} You don’t need to know how to code. <a href="/build">How it works</a></p>
-      </div>
-    </div>
   </section>
 
   <section class="wrap cut" aria-labelledby="all">
@@ -76,9 +64,7 @@ const TERRITORY = new Set(['dc', 'pr', 'gu', 'vi', 'as', 'mp']), real = some.fil
   .from { grid-column: 1 / -1; font-weight: 700; } .lead-q .dek { margin-top: 22px; }
   .lead-q .rows { border-left: 1px solid var(--line); padding-left: var(--col); border-bottom: 0; }
   .lead-q .rows li { padding-block: 16px; } .lead-q .rows li:first-child { border-top: 5px solid var(--ink); }
-  .yours { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 40px var(--col); align-items: start; }
   .rest { display: none; } @media (max-width: 620px) and (scripting: enabled) { .roll.some li:not(.on) { display: none; } .rest:not([hidden]) { display: block; margin-top: 14px; } }
-  .yours .note { margin-top: 12px; } .yours :global(.handoff) { margin-top: 18px; }
   .cut .dek { margin-top: 14px; }
-  @media (max-width: 960px) { .lead-q, .yours { grid-template-columns: minmax(0, 1fr); } .lead-q .rows { border-left: 0; padding-left: 0; } }
+  @media (max-width: 960px) { .lead-q { grid-template-columns: minmax(0, 1fr); } .lead-q .rows { border-left: 0; padding-left: 0; } }
 </style>

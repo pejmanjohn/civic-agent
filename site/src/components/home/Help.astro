@@ -1,0 +1,58 @@
+---
+/* The two lines to paste: one for a place, one that keeps going. What the second one does is shown as an example,
+   and it says so. */
+import { order, record } from '../../country/records.ts';
+import { AGENT, TAKES } from '../../country/words.ts';
+import Prompt from '../country/Prompt.astro';
+import { KEEP_GOING, RUN } from './run.ts';
+
+const done = RUN.slice(0, 3), now = RUN[3], next = RUN[4];
+---
+<section class="giving" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <h2 class="qa l" id="help-h"><span class="q">Everything here was found, read and checked by people’s agents.</span> <span class="a">Lend yours.</span></h2>
+    <div class="lines2">
+      <article>
+        <h3>Light up your town.</h3>
+        <p class="takes">{TAKES}</p>
+        <Prompt id="line-town" />
+        <p>It asks which place. Then it finds the official document, copies the numbers and shows you your town’s page before anything is sent.</p>
+        <div class="town12" role="img" aria-label="An example: the twelve kinds of record of one town. The budget is lit. Eleven are waiting."><p>Your town, after one line</p><ul>{order.map((r) => <li class={r === 'budget' ? 'here' : undefined}>{record(r).name}</li>)}</ul></div>
+      </article>
+      <article id="run">
+        <h3>Have tokens to spare? Let it run.</h3>
+        <p class="takes">One pasted line. It stops when you stop it.</p>
+        <div class="handoff"><pre id="line-run" tabindex="0">{KEEP_GOING}</pre><button type="button" data-copy="#line-run"><span data-words>Copy</span></button><button type="button" class="far" data-send="#line-run"><span data-words>Send this line to my computer</span></button></div>
+        <p>It takes whatever is needed most, finishes it and takes the next one. It asks you once, at the start, before it sends anything.</p>
+        <p class="sr">An example of what it does: {RUN.map((r) => `${r.place} ${r.what} ${r.found}.`).join(' ')}</p>
+        <div class="running" id="running" aria-hidden="true" data-run={JSON.stringify(RUN)}>
+          <p class="top3"><span>While it runs</span><em>An example, sped up</em></p>
+          <ol>
+            {done.map((r) => <li class="done"><i></i><p><b>{r.place}</b> {r.what}<small>{r.found}. {r.end}.</small></p></li>)}
+            <li class="doing"><i></i><p><b>{now.place}</b> {now.what}<small>{now.found}</small></p></li>
+          </ol>
+          <p class="next3">Next: <span>{next.place.replace(/\.$/, '')}, {next.short}</span></p>
+        </div>
+      </article>
+    </div>
+    <p class="fine">{AGENT} To send what it found, you need a free GitHub account. Your GitHub name goes on the record.</p>
+    <form class="link3" id="phone" action="/send"><label for="link">Know where your town posts its budget or its minutes? <b>Paste the link, and an agent can pick it up.</b></label><div><input id="link" type="text" inputmode="url" name="link" required placeholder="https://" /><button>Send</button></div></form>
+  </div>
+</section>
+<script>import '../../scripts/home/run.ts';</script>
+<style>
+  .giving { --ink: #10231a; --ink-2: #41401f; --line: #d8b762; --lift: #fff5d8; --paper: var(--lamp); --bg: var(--lamp); --blue: #1f35d6; --on-blue: #fff; background: var(--lamp); color: var(--ink); padding-block: var(--gap); }
+  .lines2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(32px, 5vw, 88px); margin-top: clamp(32px, 4vw, 60px); } article { display: grid; align-content: start; gap: 12px; border-top: 5px solid var(--ink); padding-top: 16px; min-width: 0; } article > * { min-width: 0; }
+  h3 { font: 800 clamp(25px, 2.45vw, 38px)/1.1 var(--head); letter-spacing: -.02em; } .takes { font-weight: 600; margin-bottom: 4px; } article :global(.handoff pre) { display: grid; align-content: center; }
+  @media (min-width: 961px) { .lines2 { row-gap: 0; } article { grid-row: span 5; grid-template-rows: subgrid; row-gap: 12px; } .town12 { display: flex; flex-direction: column; } .town12 ul { flex: 1; } }
+  .town12 { margin-top: 8px; background: var(--slab); color: var(--slab-ink); padding: 16px 18px 20px; } .town12 p, .top3 { font-size: 14.5px; font-weight: 600; color: var(--slab-ink-2); } .town12 ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; } .town12 li { min-height: 60px; padding: 9px 11px; background: #153427; border: 1.5px solid #35584a; font: 600 14.5px/1.2 var(--head); color: #9db8a7; } .town12 .here { background: var(--lamp); border-color: var(--lamp); color: var(--lamp-ink); font-weight: 800; box-shadow: 0 0 38px 4px rgb(255 226 154 / .4); }
+  .running { margin-top: 8px; background: var(--slab); color: var(--slab-ink); padding: 16px 18px 18px; overflow: hidden; } .top3 { display: flex; justify-content: space-between; gap: 16px; } .top3 em { font-style: normal; font-weight: 400; } .running ol { display: grid; align-content: end; height: 252px; margin-top: 10px; overflow: hidden; }
+  .running :global(li) { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 10px; padding: 9px 0 10px; border-top: 1px solid #234738; font-size: 16px; line-height: 1.35; } .running :global(small) { display: block; font-size: 14.5px; color: var(--slab-ink-2); min-height: 1.35em; }
+  .running :global(li i) { width: 13px; height: 13px; margin: .28em 0 0 3px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 12px 2px rgb(255 226 154 / .45); } .running :global(.doing i) { background: none; box-shadow: inset 0 0 0 2.5px var(--lamp); }
+  .next3 { border-top: 1px solid #234738; padding-top: 11px; font-size: 15px; color: var(--slab-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fine { margin-top: 34px; font-size: 15.5px; line-height: 1.5; max-width: 62em; }
+  .link3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px clamp(32px, 5vw, 88px); align-items: center; margin-top: 26px; padding-top: 22px; border-top: 1.5px solid var(--line); font-size: 17px; line-height: 1.4; } .link3 div { display: flex; } .link3 input { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 2px solid var(--ink); border-right: 0; border-radius: 0; background: var(--lift); font-size: 16px; } .link3 input::placeholder { color: var(--ink-2); opacity: 1; } .link3 button { border: 0; border-radius: 0; background: var(--ink); color: var(--lamp); font-weight: 700; padding: 0 22px; } .link3 button:hover { background: var(--blue); color: var(--on-blue); }
+  @media (prefers-reduced-motion: no-preference) { .running :global(.doing i) { animation: warm 1.4s infinite; } .running :global(.new) { animation: rise .45s ease-out; } @keyframes warm { 50% { box-shadow: inset 0 0 0 7px var(--lamp); } } @keyframes rise { from { opacity: 0; transform: translateY(16px); } } }
+  @media (max-width: 960px) { .lines2, .link3 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .town12 ul { gap: 6px; } .town12 li { min-height: 54px; padding: 7px 8px; font-size: 13.5px; } .town12, .running { margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); } .running ol { height: 262px; } }
+</style>

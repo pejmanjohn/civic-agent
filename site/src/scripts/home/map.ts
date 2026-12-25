@@ -3,7 +3,7 @@
 import { cone, type Cone } from '../../country/geo.ts';
 import type { Now } from '../../country/live.ts';
 
-const box = document.querySelector<HTMLElement>('#usmap')!, ground = box.querySelector<HTMLElement>('.ground')!, tags = box.querySelector<HTMLElement>('.spots')!, tip = box.querySelector<HTMLElement>('.says')!, svg = box.querySelector('svg')!, view = svg.viewBox.baseVal;
+const box = document.querySelector<HTMLElement>('#usmap')!, ground = box.querySelector<HTMLElement>('.flatmap')!, tags = box.querySelector<HTMLElement>('.spots')!, tip = box.querySelector<HTMLElement>('.says')!, svg = box.querySelector('svg')!, view = svg.viewBox.baseVal;
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const shape = (state: string) => document.querySelector<SVGPathElement>(`#m-${CSS.escape(state)}`), link = (e: Event) => (e.target as Element).closest?.('a') as SVGAElement | null;
 const percent = (x: number, y: number) => `left:${(((x - view.x) / view.width) * 100).toFixed(2)}%;top:${(((y - view.y) / view.height) * 100).toFixed(2)}%`;
@@ -26,7 +26,7 @@ svg.addEventListener('click', (e) => { const a = link(e); if (a && last !== a &&
 
 /** Outlines the reader's own state. */
 export function outline(state: string) {
-  const p = shape(state), mine = ground.querySelector('.mine')!;
+  const p = shape(state), mine = ground.querySelector('.rim2')!;
   if (!p) return;
   mine.setAttribute('d', p.getAttribute('d')!);
   tags.querySelector('.yours')?.remove();
