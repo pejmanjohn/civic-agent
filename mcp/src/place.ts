@@ -8,7 +8,7 @@ import { untested, waterIn } from "./water";
 import { pages } from "./routes";
 import { UserError } from "./errors";
 import type { Databases } from "./data";
-import { answerFor, compares, justThis, manyOf, one, which, whichOnes } from "./compare";
+import { answerFor, compares, countyName, forEach, justThis, manyOf, one, which, whichOnes } from "./compare";
 import { schooling, subjectsFor, type Kind } from "./subjects";
 import { countryAnswer } from "./country";
 import { fileOf } from "./files";
@@ -784,7 +784,15 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   if (!("alternatives" in found)) return found;
   const beside = await compared(env, query, found, visit).catch(() => undefined);
   if (beside) return beside;
-  if (!("place" in found) || !asksChange(query)) return found;
+  if (!("place" in found)) return found;
+  if (!asksChange(query)) {
+    const others = found.alternatives as Place[];
+    if (!unclear(found) || !others.length || others.length > 3 || "answer" in found) return found;
+    const each = await forEach(env, [found.place.id, ...others.map((p) => p.id)], query).catch(
+      () => undefined,
+    );
+    return each ? { ...found, summary: each } : found;
+  }
   const place = await one(env.DB_us, found.place.id);
   const { runs } = found as { runs?: { city: string } };
   const over_time =
@@ -1178,7 +1186,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
               : Object.values(c.squares).some((s) => s.national) || c.about.national;
           const county =
             p.county && matches.some((m) => m.id !== p.id && m.id.split("/")[0] === p.id.split("/")[0])
-              ? ", " + p.county.split("/").at(-1)!.replaceAll("-", " ")
+              ? ", " + p.county.split("|").slice(0, 2).map(countyName).join(" and ")
               : "";
           return (
             p.name +
