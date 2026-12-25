@@ -118,6 +118,15 @@ class OpeningTest(unittest.TestCase):
             if f["rule"] == "police":
                 self.assertEqual(f["short"], told[place]["police"]["short"], place)
 
+    def test_a_parish_is_not_divided_by_its_city(self):
+        """Terrebonne once spent $1,798 on police for each resident: a parish's money, and Houma's people. More of them voted than live there."""
+        for place in facts.WHOLE_PARISH:
+            held, = self.made.db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id=?", (place,)).fetchone()
+            self.assertNotIn("for each resident", held, place)
+            self.assertIn(f"That is for all of {facts.WHOLE_PARISH[place]}", held)
+        merged = {i for i, in self.made.db.execute("SELECT id FROM places WHERE active=1 AND state='la' AND kind='city' AND function NOT IN ('City','Town','Village','')")}
+        self.assertEqual(merged, set(facts.WHOLE_PARISH))
+
     def test_a_small_place_is_told_who_lives_there_and_not_a_change(self):
         for place, f in self.all.items():
             if f["rule"] == "count" and " people lived in " in f["say"]:

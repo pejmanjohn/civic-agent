@@ -6,6 +6,9 @@ export const words = (id: string) => id.split('-').map((w) => (w === 'of' || w =
 
 /** What the server said about the last ZIP code: why it has no area, for one that only serves post office boxes. */
 let zip = '';
+/** Beside the towns of one ZIP code. */
+let several = false;
+export const hint = (typed: string) => (several && /^\s*\d{5}/.test(typed) ? 'A ZIP code follows mail routes, not town lines. Pick the one you live in.' : '');
 export const none = (typed: string) => (/^\s*\d{5}/.test(typed) ? zip : /^\s*\d+\s*$/.test(typed) ? 'Type all five digits of the ZIP code.' : 'No match. Try fewer letters, or add the state.');
 
 /* "Spokane police" is Spokane, and then police. Each word leads to one of the twelve records on the place's page. */
@@ -40,6 +43,7 @@ export async function places(typed: string): Promise<Item[]> {
     if (!/^\s*\d{5}(?:-\d{4})?\s*$/.test(typed)) return [];
     const got = await reply(typed);
     zip = got.zip?.say ?? '';
+    several = got.places.length > 1;
     return got.places.map((f) => ({ ...row(f), sub: got.zip?.alone ? `All of ${got.zip.zip}` : f.kind === 'county' ? `Outside a city or town` : `Part of ${got.zip?.zip}` }));
   }
   let about = topic(typed), found = await ask(about?.rest ?? typed);

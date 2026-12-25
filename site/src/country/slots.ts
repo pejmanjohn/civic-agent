@@ -176,7 +176,7 @@ const NEXT = ['water', 'crime', 'spending', 'biggest', 'police', 'property-tax',
 const rest = (v: View) => {
   const { card } = v, told = new Set([...cards(v).map((n) => n.id), leads0(v)?.id, 'opening']), facts = v.facts.filter((f) => !told.has(f.id)).toSorted((a, b) => turn(a) - turn(b)), site = card.website ? `<p class="links"><a class="more" href="${web(card.website)}">${esc(its(card.name))} own website</a></p>` : '';
   if (!facts.length) return '';
-  return `<h2 class="qa l"><span class="a">More about ${esc(card.name)}</span></h2><div class="basics">${facts.slice(0, SHOWN).map((f) => said(f, card.name)).join('')}</div>${facts.length > SHOWN ? `<details class="more-basics"><summary>${facts.length - SHOWN} more, such as ${facts.some((f) => f.id === 'income') ? 'what people earn' : facts[SHOWN].question.replace(/\?$/, '').replace(/^./, (c) => c.toLowerCase())}</summary><div class="basics">${facts.slice(SHOWN).map((f) => said(f, card.name)).join('')}</div></details>` : ''}${site}`;
+  return `<h2 class="qa l"><span class="a">More about ${esc(card.name)}</span></h2><div class="basics">${facts.slice(0, SHOWN).map((f) => said(f, card.name)).join('')}</div>${facts.length > SHOWN ? `<details class="more-basics"><summary>${facts.length - SHOWN} more, such as ${facts.slice(SHOWN).some((f) => f.id === 'income') ? 'what people earn' : facts[SHOWN].question.replace(/\?$/, '').replace(/^./, (c) => c.toLowerCase())}</summary><div class="basics">${facts.slice(SHOWN).map((f) => said(f, card.name)).join('')}</div></details>` : ''}${site}`;
 };
 
 /** A small town is shown what another small town knows. */

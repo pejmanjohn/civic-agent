@@ -27,12 +27,12 @@ import Page from '../layouts/Page.astro';
 </Page>
 <script>
   import { combo } from '../scripts/combo.ts';
-  import { none, places, words } from '../scripts/places.ts';
+  import { hint, none, places, words } from '../scripts/places.ts';
   import { sendLink, tell } from '../scripts/send-link.ts';
   const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T, asked = new URLSearchParams(location.search), ID = /^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/;
   const form = get<HTMLFormElement>('send-form'), box = get<HTMLInputElement>('send-place'), place = get<HTMLInputElement>('send-id'), record = get<HTMLSelectElement>('send-record'), link = get<HTMLInputElement>('send-link'), said = get('send-said'), next = get('send-next'), page = get<HTMLAnchorElement>('send-page');
   const choose = (id: string, name: string) => { place.value = id; box.value = name; page.href = `/${id}`; page.textContent = name ? `the page of ${name}` : 'the town’s page'; };
-  combo(box, { items: [], ask: places, pick: (hit) => { choose(hit.href!.slice(1).split('#')[0], hit.label); link.focus(); }, none });
+  combo(box, { items: [], ask: places, hint, pick: (hit) => { choose(hit.href!.slice(1).split('#')[0], hit.label); link.focus(); }, none });
   box.addEventListener('input', () => { place.value = ''; });
   if (ID.test(asked.get('place') ?? '')) {
     const id = asked.get('place')!;

@@ -36,7 +36,7 @@ Add this address to Claude, ChatGPT or your own agent. It's free, with no key an
 https://civic.sh/mcp
 ```
 
-Then ask "What did Spokane spend on police last year, after inflation?", "Which school districts like mine are losing students?" or "What is known about my county, and what's missing?" It answers from the same records as the site, with links. When it doesn't have something, it says so and tells you where the official record is.
+Then ask "Does Tulsa spend a lot on police for a city its size?", "Is Toledo losing people?" or "What is a typical property tax bill in Columbus, Ohio?" It answers from the same records as the site, with links. When it doesn't have something, it says so and tells you where the official record is.
 
 ## How it stays right
 

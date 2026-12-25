@@ -149,6 +149,13 @@ def upper(text):
     return text[0].upper() + text[1:]
 
 
+# One government for a city and its parish. Its money is the whole parish's, and the Census Bureau counts only the city's people.
+# Divided by those, Baton Rouge would spend twice as much on each resident as it does.
+WHOLE_PARISH = {"la/baton-rouge": "East Baton Rouge Parish", "la/lafayette": "Lafayette Parish", "la/terrebonne": "Terrebonne Parish"}
+# Where the city and the county are one, the sheriff is in its own number.
+MERGED = re.compile(r"Consolidated|Unified|Metro|Urban County|City and|City-Parish|^County$")
+
+
 def first_sentence(text):
     """The full stop in St. Paul, U.S. or No. 5 ends no sentence. The same rule as `sentences` in the site's words.ts."""
     for m in re.finditer(r"[.!?](?=\s+[\"“(]?[A-Z0-9$])", text):
@@ -254,6 +261,10 @@ class Facts:
             if abs(int(best[1][:4]) - year) <= 2:
                 return best[2]
         return place["population"] if place["kind"] in ("city", "town", "county", "state") else None
+
+    def served(self, place, through):
+        """The people its money is spent on, or None when nobody counts them."""
+        return None if place["id"] in WHOLE_PARISH else self.people(place, through)
 
     def guessed(self, place, measure, period, what):
         """Did the publisher fill in more than half of this total?"""
@@ -472,7 +483,7 @@ class Facts:
                 return None
             if not row or row[2] <= 0 or period != self.edition(p) and self._broken(p, period) or self.guessed(p, MONEY, period, {"revenue": "Money in", "debt": "Debt"}.get(measure.rsplit("/", 1)[1], "Spending")):
                 return None
-            people = self.people(p, row[0])
+            people = self.served(p, row[0])
             return row[2] / people if people else None
         return value
 
@@ -488,7 +499,7 @@ class Facts:
             row = self.at(p, measure, category, self.edition(p))
         if not row or row[2] <= 0 or self.guessed(p, MONEY, row[1], what):
             return None
-        people = self.people(p, row[0]) if p["kind"] in ("city", "town", "county", "state") else None
+        people = self.served(p, row[0]) if p["kind"] in ("city", "town", "county", "state") else None
         return row, (row[2] / people if people and people >= 50 else None)
 
     def spent(self, p):
@@ -502,6 +513,8 @@ class Facts:
         say = f"{when(row[0])}, {who} spent {money(row[2])}"
         say += f", or {each(per)} for each resident." if per else "."
         say += self._count_before(p, "", row, per)
+        if p["id"] in WHOLE_PARISH:
+            say += f" That is for all of {WHOLE_PARISH[p['id']]}, which it also governs."
         extras = self.extras(p, row[1], row[2]) if per and p["kind"] != "state" else []
         if extras:
             say += f" That includes {' and '.join([', '.join(extras[:-1]), extras[-1]] if extras[1:] else extras)}, which many {PLURAL[p['kind']]} don't pay for."
@@ -516,7 +529,7 @@ class Facts:
         if row[1] <= "FY2022" or not per or p["kind"] not in ("city", "town", "county"):
             return ""
         before = self.at(p, MONEY + "spending", category, "FY2022")
-        people = before and self.people(p, before[0])
+        people = before and self.served(p, before[0])
         if not before or before[2] <= 0 or not people or self.guessed(p, MONEY, "FY2022", "Spending") or not per / 4 <= before[2] / people <= per * 4:
             return ""
         return f" {when(before[0])} it was {each(before[2] / people)}."
@@ -539,17 +552,21 @@ class Facts:
     def policed(self, p):
         category = "Police"
         found = self._money(p, MONEY + "spending", category, "Spending")
-        if not found or not found[1]:
+        if not found:
             return None
         row, per = found
         value = self._per_resident(MONEY + "spending", category, row[1])
         what = "its sheriff and police" if p["kind"] == "county" else "police"
+        asked = f"What did {NOUN[p['kind']]} spend on {'the sheriff and police' if p['kind'] == 'county' else 'police'}?"
+        if not per:
+            return self.fact("police", "spending", asked, f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}.", MONEY + "spending", row[0], money(row[2]),
+                             f"spent on police, {lower(when(row[0]))}", "safety")
         say = f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}, or {each(per)} for each resident."
         say += self._count_before(p, category, row, per) + self.beside(per, self.similar(p, value))
         near = self.near(p, value)
         bars = [dict(id=q["id"], name=f"{q['name']}, {self.by_id[q['state']]['name']}", value=round(v), through=self.at(q, MONEY + "spending", category, row[1])[0])
                 for q, v in [(p, per), *near]] if near else None
-        return self.fact("police", "spending", f"What did {NOUN[p['kind']]} spend on {'the sheriff and police' if p['kind'] == 'county' else 'police'}?", say, MONEY + "spending", row[0], each(per),
+        return self.fact("police", "spending", asked, say, MONEY + "spending", row[0], each(per),
                          f"for each resident on police, {lower(when(row[0]))}", "safety", bars)
 
     def taxed(self, p):

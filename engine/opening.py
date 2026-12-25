@@ -30,7 +30,7 @@ from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from engine.facts import BY, CHANGES, PLURAL, RECOUNTED, Facts, count, first_count, lower, many, money, named, own_noun, upper, when
+from engine.facts import BY, CHANGES, MERGED, PLURAL, RECOUNTED, Facts, count, first_count, lower, many, money, named, own_noun, upper, when
 
 TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
 MONEY = "us/spending-governments/"
@@ -361,7 +361,7 @@ class Openings:
         if key == "governments":
             return f"{count(m)} public bodies tax or serve people in {name}. That is {than.replace('less', 'fewer')}. The middle one has {count(middle)}.", count(m), "public bodies tax or serve people here"
         what, year = ("for each resident on police", year) if key == "police" else ("on each student", "in 2023-24")
-        patrols = " Patrols by a sheriff or the state aren't in it." if key == "police" and s["above"] >= 0.9 else ""
+        patrols = " Patrols by a sheriff or the state aren't in it." if key == "police" and s["above"] >= 0.9 and not MERGED.search(p["function"] or "") else ""
         return f"{name} spent ${count(m)} {what} {year}. That is {than}. The middle one spent ${count(middle)}.{patrols}", f"${count(m)}", f"{what}, {year}"
 
     def _count(self, p, s, noun):
