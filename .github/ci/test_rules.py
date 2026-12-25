@@ -307,12 +307,13 @@ class Lot(unittest.TestCase):
 
     def test_what_is_written_down_for_good(self):
         draw = {**self.draw(), "pull": 7, "reader": "r", "author_id": 1, "known": True, "mark": "b" * 16}
-        verdict = {"verdict": "agrees", "draw": "d0", "mark": "b" * 16, "by_hand": 99, "title_seen": "x" * 9000, "expected": "Call Maria Gonzalez at 555-867-5309", "extra": "no", "model": "claude-opus-5-6", "words_count": True,
+        verdict = {"verdict": "agrees", "draw": "d0", "mark": "b" * 16, "by_hand": 99, "expected": "Call Maria Gonzalez at 555-867-5309", "extra": "no", "model": "claude-opus-5-6", "words_count": True,
                    "rows": [{"key": "k", "found": True, "matches": True, "near": "Library", "evil": {"a": 1}}, {"key": "l", "found": True, "matches": False}] * 9,
                    "words": [{"ours": "a", "says": "fair"}] * 40 + [{"ours": "b", "says": "misleads", "why": "c"}]}
         line, short = read.lines_for(verdict, draw, self.AT)
-        self.assertEqual((len(line["rows"]), line["expected"], len(line["title_seen"]), line["fair"], line["words"]), (10, "", 500, 40, [{"ours": "b", "says": "misleads", "why": "c"}]))
+        self.assertEqual((len(line["rows"]), line["expected"], line["fair"], line["words"]), (10, "", 40, [{"ours": "b", "says": "misleads", "why": "c"}]))
         self.assertFalse({"evil", "extra", "by_hand"} & {*line, *line["rows"][0]})
+        self.assertEqual(len(read.lines_for({**verdict, "expected": "x" * 9000}, draw, self.AT)[0]["expected"]), 500)
         self.assertEqual((line["model"], line["words_count"]), ("claude-opus-5-6", True))
         self.assertEqual((short["done"], short["looked"], short["matched"]), ("d0", 10, 5))
         self.assertFalse(read.lines_for({**verdict, "words_count": "yes"}, draw, self.AT)[0]["words_count"])
