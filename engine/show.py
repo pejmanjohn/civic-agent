@@ -410,7 +410,7 @@ def about_record(place, record) -> str:
     nearby_leads = leads(place, [record], 4)
     if nearby_leads:
         lines += ["", "Found by machine, not checked yet"] + [f"  {l['title'][:70]}  {l['url']}" for l in nearby_leads]
-    lines += ["", f"Next: ./civic preview {place.id}" if square.own == "loaded" else f"Next: find the official page and show it to the person. Then: ./civic new {place.id}/{record}"]
+    lines += ["", f"Next: ./civic preview {place.id}" if square.own == "loaded" else f"Next: find the official page. Then: ./civic new {place.id}/{record}"]
     return "\n".join(lines)
 
 

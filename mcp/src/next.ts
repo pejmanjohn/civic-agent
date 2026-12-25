@@ -3,7 +3,7 @@ import { repository } from "./config.ts";
 import type { Databases } from "./data";
 import { ask, asked, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
 import { locate, normalize } from "./lookup.ts";
-import { key, letGo, mineOf, nextInLine, room, type Hold } from "./keep.ts";
+import { bare, isReading, key, letGo, mineOf, nextInLine, room, type Hold } from "./keep.ts";
 import { aboutLists, boost, listed, nameOf, own, whose, work, type Government, type Item } from "./wanted.ts";
 
 type Spot = Government & { stateName: string | null; home: string | null; facts: string | null };
@@ -200,7 +200,7 @@ async function claim(env: Databases, token: string, keys: string[]) {
       WHERE c.value NOT IN (SELECT id FROM holds WHERE at>?4) ORDER BY c.key LIMIT 1 RETURNING id,at`,
     ).bind(token, now, JSON.stringify(keys), now - held),
     env.LIVE.prepare(
-      `INSERT INTO started SELECT ?1,1 WHERE EXISTS (SELECT 1 FROM holds WHERE token=?2 AND id NOT LIKE 'check:%')
+      `INSERT INTO started SELECT ?1,1 WHERE EXISTS (SELECT 1 FROM holds WHERE token=?2 AND instr(id,':')=0)
       ON CONFLICT(day) DO UPDATE SET times=times+1`,
     ).bind(today(now), token),
     env.LIVE.prepare("SELECT id,min(at) at FROM holds WHERE at>?1 AND token<>?2 GROUP BY id").bind(
@@ -307,8 +307,8 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   if (query.has("keep")) return keepGoing(env, ctx, address, token, drop, query.get("kind") === "check");
   if (drop !== null) {
     if (!token) return answer({ error: "Send the token that came with it, too." }, 400);
-    const { meta } = await env.LIVE.prepare("DELETE FROM holds WHERE token=? AND id IN (?,?)")
-      .bind(token, drop, "check:" + drop)
+    const { meta } = await env.LIVE.prepare("DELETE FROM holds WHERE token=? AND id IN (?,?,?)")
+      .bind(token, drop, "check:" + drop, "again:" + drop)
       .run();
     return answer({ dropped: meta.changes ? drop : null });
   }
@@ -321,12 +321,12 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
         .first<Hold>()
         .catch(() => null)
     : null;
-  const reading = before && !said ? before.id.startsWith("check:") : query.get("kind") === "check";
+  const reading = before && !said ? isReading(before.id) : query.get("kind") === "check";
   const anywhere = !said || ANYWHERE.test(said);
   const looked = anywhere
     ? {
         place: before
-          ? ((await spot(env.DB_us, before.id.replace("check:", "").replace(/\/[^/]*$/, ""))) ?? undefined)
+          ? ((await spot(env.DB_us, bare(before.id).replace(/\/[^/]*$/, ""))) ?? undefined)
           : undefined,
       }
     : await meant(env.DB_us, said, !!path);
@@ -432,14 +432,15 @@ async function keepGoing(
   if (!mine.length && !(await env.HOLDS.limit({ key: address })).success)
     return answer({ take: null, wait: 60, say: "Two loops can start each minute from one address." });
   const loop = mine.length ? token! : random();
-  if (room(mine, said) < 1)
+  const space = room(mine, said);
+  if (space.free < 1)
     return answer({
       take: null,
       wait: 300,
       say: "What you took hasn't come back yet. Send one or let one go, and ask again.",
     });
   const waiting = said.now.filter((n) => n.step === "checked" && n.record !== "payments").map(toRead);
-  const found = await nextInLine(env, loop, said, mine, waiting, reading, async (id) => {
+  const found = await nextInLine(env, loop, said, mine, space.atMost, waiting, reading, async (id) => {
     const place = await spot(env.DB_us, id.slice(0, id.lastIndexOf("/")));
     return place ? (await missing(env, place, place.home)).find((i) => i.id === id) : undefined;
   });

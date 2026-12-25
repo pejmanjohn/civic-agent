@@ -8,7 +8,7 @@ from engine import check, download, github, records, registry, source
 
 
 def judge(sent: dict) -> tuple[str, str]:
-    """('good', the folder's address) or ('look', what a person has to settle)."""
+    """('good', the folder's address) or ('look', what is still open)."""
     place = registry.place(sent["place"].strip("/ ").lower())
     record = sent["record"].strip().lower()
     record = next((r for r, name in records.NAMES.items() if record in (r, name.lower())), "")

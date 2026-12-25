@@ -1,4 +1,4 @@
-"""What a reviewer reads: what only a person can judge comes first."""
+"""What a reviewer reads: what no program can judge comes first."""
 from __future__ import annotations
 
 import textwrap
@@ -192,7 +192,7 @@ def text(d: dict) -> str:
         lines += [f"- and {len(d['changes']) - 8} more"] * (len(d["changes"]) > 8) + [""]
     else:
         lines += ["**What this changes in the published record:** nothing.", ""]
-    lines += ["**Only a person can judge**", "", f"- Publisher: {_quote(d['publisher'])}. {d['url']}"]
+    lines += ["**What no program can judge**", "", f"- Publisher: {_quote(d['publisher'])}. {d['url']}"]
     for doc in d["official"][:4]:
         why = f" The contributor says: \"{_quote(doc['why'])}\"" if doc["why"] else ""
         passed = f" Passed as: \"{_quote(doc['approved_by'])}\"" if doc["approved_by"] else ""

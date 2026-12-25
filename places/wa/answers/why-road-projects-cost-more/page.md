@@ -161,7 +161,7 @@ Only {bridge_money} is lined up, so the plan is to build the bridge itself first
 @ Tolls: Drivers would start paying before the new bridge opens.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Five quick questions. Every answer is on this page.
 

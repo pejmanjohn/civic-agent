@@ -1,0 +1,17 @@
+---
+/* Washington, as the example of a place with most of its records in. */
+import { drawn, grouped, quickParts } from '../../answers.ts';
+import { answer } from '../../data.ts';
+import Chart from '../Chart.astro';
+import QA from '../QA.astro';
+
+const three = [['is-crime-going-up', 'property'], ['why-school-bonds-fail', 'votes'], ['who-raised-my-property-tax', 'added']].map(([slug, chart]) => { const a = answer(slug); return { a, chart: drawn(a, chart) }; }), written = grouped().reduce((n, g) => n + g.answers.length, 0);
+---
+<section class="wrap finished" id="washington" aria-labelledby="wa-h">
+  <h2 class="qa l" id="wa-h"><span class="q">What can a place answer once its records are in?</span> <span class="a">Washington State answers {written} questions so far.</span></h2>
+  <div class="three-up">{three.map(({ a, chart }) => <article><QA size="s" question={a.question} answer={quickParts(a)} href={`/wa/answers/${a.slug}`} /><Chart chart={chart} small /></article>)}</div>
+  <p class="links"><a class="btn" href="/wa/answers">See all {written} answers</a></p>
+</section>
+<style>
+  .finished { padding-block: var(--gap); border-top: 1px solid var(--line); } .three-up { margin-top: clamp(30px, 3.6vw, 54px); } article { min-width: 0; border-top: 5px solid var(--ink); padding-top: 16px; }
+</style>

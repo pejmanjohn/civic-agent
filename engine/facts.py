@@ -146,6 +146,8 @@ class Facts:
             held = self.crime_notes[pk, measure.rsplit("/", 1)[1].rsplit("_", 1)[0], period][kind]
             if note not in held:
                 held.append(note)
+        # Debt totals that the cities' own audits contradict. See the notes in places/us/spending-governments.
+        self.doubted = set(db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.category='' AND n.kind='likely_error'", (MONEY + "debt",)))
         self.editions = {}
         self.purposes = sorted({c for m, c in self.rows if m == MONEY + "spending"} - NOT_A_PURPOSE)
         self._neighborhood()
@@ -358,6 +360,8 @@ class Facts:
     def _money(self, p, measure, category, what):
         if measure == MONEY + "debt":
             rows = self.rows[measure, category].get(p["pk"], [])
+            if any((p["pk"], r[1]) in self.doubted for r in rows):  # and 2017 says nothing about today
+                rows = [r for r in rows if (p["pk"], r[1]) not in self.doubted and r[1] > "FY2017"]
             row = rows[-1] if rows else None
             if len(rows) > 1 and rows[-2][2] >= 1e6 and not rows[-2][2] / 4 <= row[2] <= rows[-2][2] * 4:
                 row = rows[-2]
@@ -472,7 +476,7 @@ class Facts:
         say = f"{p['name']}'s police department reported {crimes} in {year}." if kind == "county_police" else f"Police in {p['name']} reported {crimes} in {year}."
         if rate:
             say += f" That is {rate:.1f} violent crimes for every 1,000 {who}."
-        elif who:
+        elif served is None:
             say += " " + who
         say += self._year_before(violent, earlier)
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],

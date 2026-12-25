@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from engine import check, entries, github, next as hand, online, proof, registry, report, site, source
+from engine import check, entries, github, next as hand, proof, registry, report, site, source
 
 SECONDS = 600                       # gh asks not to be cut off while it renews a sign-in.
 QUIET = timedelta(days=3)
@@ -51,6 +51,14 @@ class Refused(Exception):
 
 
 @dataclass
+class Done:
+    """What sending came to. `what` is new, update, again, second look or here."""
+    says: str
+    url: str
+    what: str
+
+
+@dataclass
 class Pull:
     number: int
     url: str
@@ -61,6 +69,7 @@ class Pull:
     draft: bool
     quiet: bool
     files: list
+    labels: list
 
 
 @dataclass
@@ -78,7 +87,7 @@ class Compared:
 def _program() -> str | None:
     """gh, from the usual places or unpacked into .civic/, which needs no installer."""
     name = "gh.exe" if os.name == "nt" else "gh"
-    return shutil.which("gh") or next((str(p) for p in sorted((source.PLACES.parent / ".civic").glob("*/bin/" + name))), None)
+    return shutil.which("gh") or next((str(p) for p in sorted(hand.notebook().glob("*/bin/" + name))), None)
 
 
 def _gh(path: str, method: str = "GET", body: dict | None = None, raw: bool = False):
@@ -185,31 +194,11 @@ def _signed_by(me) -> dict:
     return {f"GIT_{who}_{what}": value for who in ("AUTHOR", "COMMITTER") for what, value in (("NAME", me["login"]), ("EMAIL", address))}
 
 
-# What the person read
-
-def remember(s_folder: Path, says: str) -> None:
-    """Keep what a person read, so it goes in the pull request. It counts only while the numbers stay as they are."""
-    path = _notes(source.source_id(s_folder))
-    path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"mark": online._mark(s_folder), "says": says}), encoding="utf-8")
-
-
-def _notes(name) -> Path:
-    return hand.notebook() / "read" / (name.replace("/", "__") + ".json")
-
-
-def _read_by(s) -> str:
-    try:
-        kept = json.loads(_notes(s.id).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return "**Nobody has read these numbers by hand.**" if s.proof else "**A link only.** There are no numbers to read."
-    return kept["says"] if kept.get("mark") == online._mark(s.folder) else "**Nobody has read this version by hand.** A person read an earlier one."
-
-
 # Sending
 
-def send(result, seen, job: str = "", agent: str = "", named: bool = True, second: bool = False, also: bool = False, replace: bool = False) -> str:
-    """Do whatever is left to do, and return the last words. Raises Stop when a person is needed."""
+def send(result, seen, job: str = "", agent: str = "", named: bool = True, second: bool = False, also: bool = False, replace: bool = False,
+         alone: bool = False) -> Done:
+    """Do whatever is left to do. Raises Stop when a person is needed. `alone` means they said yes to everything at the start, so nobody is asked."""
     s = result.source
     job = re.sub(r'["`$\\\\]', "'", job)         # It goes back into the line to run again.
     again = f"./civic send {s.id}" + f' --job "{job or "no"}"' * (not second) + " --no-name" * (not named) + " --also" * also + " --replace" * replace + " --second-look" * second
@@ -229,14 +218,17 @@ def send(result, seen, job: str = "", agent: str = "", named: bool = True, secon
         theirs = next((p for p in pulls if p.by != me["login"] and not p.quiet), None)
         if theirs and not mine and not also:
             found = _compare(s, theirs)
-            if not second:
+            second = second or alone and bool(found and found.total and found.theirs)
+            also = alone and not second and not (found and not found.total)
+            if second:
+                return _second_look(s, theirs, found, me, agent)
+            if not also:
                 raise Stop(_offer(s, theirs, found, again))
-            return _second_look(s, theirs, found, me, agent)
         if second:
             raise Stop(f"Nobody else has open work on {s.id}, so there is nothing to compare. To send yours: ./civic send {s.id}")
         if asks:
             raise Stop(_not_yet(s, _ready_words(result), [], asks, told, again))
-        return _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far)
+        return _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, alone)
     except Lost:
         raise Stop(f"The connection to GitHub was lost. {so_far[-1]} Your work is saved here. The same line goes on from where it stopped:\n  {again}") from None
     except SignedOut:
@@ -245,7 +237,7 @@ def send(result, seen, job: str = "", agent: str = "", named: bool = True, secon
         raise Stop(f"{'Git' if str(error).startswith(('fatal', 'error')) else 'GitHub'} said no: {str(error).rstrip('.')}. {so_far[-1]} Your work is saved here. When that is settled, run the same line again:\n  {again}") from None
 
 
-def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far) -> str:
+def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, alone) -> Done:
     s = result.source
     main = f"https://github.com/{github.REPO}"
     _git("fetch", "--quiet", "--no-tags", main, "+refs/heads/main:refs/civic/main", reach=main)
@@ -256,7 +248,7 @@ def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far) 
     tree = _tree(s, base)
     ours = _folder(tree, s.id)
     if ours == now:
-        return f"This is already on civic.sh, word for word, so there is nothing to send: {_page(s)}\nNext: ./civic next"
+        return Done(f"This is already on civic.sh, word for word, so there is nothing to send: {_page(s)}\nNext: ./civic next", _page(s), "here")
     if now and now != was:
         raise Stop(f"Somebody's work on {s.id} went in while you did yours, and sending this would undo it. Nothing has been sent.\n"
                    f"Move places/{s.id}/ out of the project, run git pull, and add only what is still missing to the folder that is there now.")
@@ -269,7 +261,7 @@ def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far) 
         if mine and not replace and tip != _holds("rev-parse", "--verify", "--quiet", f"refs/civic/sent/{s.id}"):
             raise Stop(f"Your pull request holds a different version of this folder, changed by a reviewer or sent from another computer: {mine.url}\n"
                        f"To see what differs: git diff refs/civic/there/{s.id} -- places/{s.id}\nTo send yours over it: {again} --replace")
-        if not now:
+        if not now and not alone:
             print(NAMED.replace("Your GitHub name shows", f"Your GitHub name, {me['login']}, shows") + " --no-name leaves it off." if named else UNNAMED, flush=True)
         words = f"{_title(s, now)}\n\n{report._adds(result, registry.place(s.place))}"
         tip = _push(url, branch, tree, base, tip, words, me)
@@ -277,7 +269,8 @@ def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far) 
     _git("update-ref", f"refs/civic/sent/{s.id}", tip)
     page = _open(s, _title(s, now), _text(result, seen, job, agent, named), f"{me['login']}:{branch}", mine)
     hand.done_with(s.id)
-    return _ending(result, page, "Sent" if not mine else "Sent again" if len(so_far) > 1 else "Already sent, and nothing has changed since", bool(now))
+    done = "Sent" if not mine else "Sent again" if len(so_far) > 1 else "Already sent, and nothing has changed since"
+    return Done(f"{done}. {page}" if alone else _ending(result, page, done, bool(now)), page, "again" if mine else "update" if now else "new")
 
 
 def _ready_words(result) -> str:
@@ -335,10 +328,11 @@ def _pulls() -> list[Pull]:
     while True:
         page = _gh("graphql", "POST", {"query": OPEN, "variables": {"owner": owner, "name": name, "after": after}})["data"]["repository"]["pullRequests"]
         for p in page["nodes"]:
-            waiting = p["isDraft"] or any(l["name"] == "waiting on contributor" for l in (p["labels"] or {}).get("nodes", ()))
+            labels = [l["name"] for l in (p["labels"] or {}).get("nodes", ())]
+            waiting = p["isDraft"] or "waiting on contributor" in labels
             touched = hand._when(p["updatedAt"]) or datetime.now(timezone.utc)
             found.append(Pull(int(p["number"]), f"https://github.com/{github.REPO}/pull/{int(p['number'])}", str((p["author"] or {}).get("login", "")), p["headRefName"], p["headRefOid"],
-                              p["createdAt"], p["isDraft"], waiting and datetime.now(timezone.utc) - touched > QUIET, [f["path"] for f in (p["files"] or {}).get("nodes", ())]))
+                              p["createdAt"], p["isDraft"], waiting and datetime.now(timezone.utc) - touched > QUIET, [f["path"] for f in (p["files"] or {}).get("nodes", ())], labels))
         if not page["pageInfo"]["hasNextPage"]:
             return found
         after = page["pageInfo"]["endCursor"]
@@ -450,7 +444,7 @@ def _made_with(agent) -> str:
 def _text(result, seen, job, agent, named) -> str:
     body = report.text(report.data(result, seen))[:55_000]
     place = registry.place(result.source.place)
-    return "\n\n".join([START, *[NAMELESS] * (not named), body, "---", _made_with(agent), _read_by(result.source),
+    return "\n\n".join([START, *[NAMELESS] * (not named), body, "---", _made_with(agent),
                         f"**Works for {place.name}, for a campaign, or for a company that sells to it?** {report._quote(job, 300)}", END])
 
 
@@ -535,11 +529,11 @@ def _offer(s, pull, found, again) -> str:
     lines += [f"  Different: {name}. Yours: {ours}. Theirs: {theirs}." for name, ours, theirs in found.different[:5]]
     lines += [f"  and {len(found.different) - 5:,} more that differ"] * (len(found.different) > 5)
     lines += [f"  Not in theirs: {', '.join(found.missing[:3])}" + (f", and {len(found.missing) - 3:,} more" if len(found.missing) > 3 else "")] * bool(found.missing)
-    return "\n".join([*lines, "", "Two people who read the same document apart are the best check there is. Nothing has been sent yet.",
+    return "\n".join([*lines, "", "Two agents who read the same document apart are the best check there is. Nothing has been sent yet.",
                       f"  Post yours as a second look: ./civic send {s.id} --second-look", f"  {also}"])
 
 
-def _second_look(s, pull, found, me, agent) -> str:
+def _second_look(s, pull, found, me, agent) -> Done:
     if found is None or not found.total or not found.theirs:
         raise Stop(_offer(s, pull, found, f"./civic send {s.id}"))
     lines = [SECOND, "**I made this record too, and compared the two.** " + _match_words(found, "my", "this one"), ""]
@@ -548,12 +542,12 @@ def _second_look(s, pull, found, me, agent) -> str:
         lines += [f"- and {len(found.different) - 30:,} more"] * (len(found.different) > 30) + [""]
     if found.missing:
         lines += ["**Only in mine:** " + "; ".join(report._quote(m) for m in found.missing[:10]) + (f"; and {len(found.missing) - 10:,} more" if len(found.missing) > 10 else ""), ""]
-    text = "\n".join([*lines, f"{_made_with(agent)} {_read_by(s)}"])
+    text = "\n".join([*lines, _made_with(agent)])
     comments = f"repos/{github.REPO}/issues"
     mine = next((c for c in _gh(f"{comments}/{pull.number}/comments?per_page=100") if str(c.get("body", "")).startswith(SECOND) and (c.get("user") or {}).get("login") == me["login"]), None)
     posted = _gh(f"{comments}/comments/{mine['id']}", "PATCH", {"body": text}) if mine else _gh(f"{comments}/{pull.number}/comments", "POST", {"body": text})
     hand.done_with(s.id)
-    return f"Posted. {posted['html_url']}\nThat helps this record go in sooner. Next: ./civic next"
+    return Done(f"Somebody sent {s.id} first, so yours is posted beside it as a second look. {posted['html_url']}\nThat helps it go in sooner. Next: ./civic next", posted["html_url"], "second look")
 
 
 # The last words
@@ -569,7 +563,7 @@ def _ending(result, page, done, published) -> str:
     lines = [f"{done}. {page}"]
     if result.figures or s.entries:
         lines += [f"The page changes when it goes in: {_page(s)}" if published else f"In a few minutes {place.name} shows on the map as being added: {_page(s)}",
-                  "Next a machine opens the document and looks for each number. Then somebody else reads it. "
+                  "Next a machine opens the document and looks for each number. Then another agent, picked by lot, reads the document cold. "
                   + ("Votes and people in office go in one by one, so they can take longer." if s.entries else "What they clear goes in once a day.")]
     else:
         lines.append("Next a machine opens the link, and good links go in once a day. A link doesn't light the map. It gives the next person a head start.")
@@ -577,9 +571,7 @@ def _ending(result, page, done, published) -> str:
     wait = f"Lately that has taken about {_long(hours)}. " if isinstance(hours, (int, float)) and hours > 0 else ""
     lines.append(f"{wait}GitHub will email you when it is in.")
     lines.append(SIGNED)
-    waiting = live.get("readers_wanted")
-    waiting = f"{waiting} record{'s' * (waiting != 1)} need{'s' * (waiting == 1)} a second look" if isinstance(waiting, int) and waiting > 0 else "somebody else's record may need a second look"
-    return "\n".join([*lines, "", f"While you wait, {waiting}. It takes about five minutes, and it is what gets records in: ./civic next --check"])
+    return "\n".join([*lines, "", "Tokens to spare? This takes whatever is needed most, and keeps going until you stop it: ./civic next --keep-going"])
 
 
 def _long(hours) -> str:

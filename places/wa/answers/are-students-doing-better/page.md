@@ -215,7 +215,7 @@ The Washington State Institute for Public Policy pulled together 40 results from
 Some people say scores would have fallen further without that money. Others say this much money should have done more by now. These records fit both.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Five quick questions. Every answer is on this page.
 

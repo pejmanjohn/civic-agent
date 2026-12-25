@@ -2,7 +2,7 @@
    The site runs this while it is built. The Worker runs the same code when somebody opens a place that has no page of its own. */
 import { cone, type Cone } from './geo.ts';
 import { order } from './records.ts';
-import type { Card, Fact, Held, Kind, Named, News, Other, RecordId, Sql, Square, View } from './types.ts';
+import type { Card, Fact, Hands, Held, Kind, Named, News, Other, RecordId, Sql, Square, View } from './types.ts';
 import type { StateFile } from './twelve.ts';
 import { blue, called, its } from './words.ts';
 
@@ -20,6 +20,8 @@ export interface Near {
   said: Record<string, Named & { lat: number; lon: number; spends?: boolean }>;
   /** By the question on a card and the kind of place: how every place in the state answers it, so one can be held against the rest. */
   peers?: Record<string, Partial<Record<Kind, Peers>>>;
+  /** Who added each source in the state, and who read it again. */
+  hands?: Record<string, Hands>;
   /** Files from the state that hold one record for many places at once. */
   files?: Partial<Record<RecordId, StateFile>>;
   /** Three things people can already look up, as finished HTML. {place} stands for the name. */
@@ -33,16 +35,17 @@ const RIVER = new Set(['clatsop', 'columbia', 'multnomah', 'hood-river', 'wasco'
 export async function view(sql: Sql, id: string, near: Near, card: Card): Promise<View> {
   const tail = id.slice(id.indexOf('/') + 1), from = near.said[near.places[tail] ?? ''], away = from?.id.split('/')[0] ?? '', name = called(card.name);
   const inCounty = card.county.split('|').filter(Boolean).sort((a, b) => Number(b === near.homes[tail]) - Number(a === near.homes[tail]));
+  const jobs = Object.values(card.squares).flatMap((s) => s.elsewhere || []);
   const [[row], others, named] = await Promise.all([
     sql.all<{ facts: string | null; does: string; lat: number | null; lon: number | null }>('SELECT f.json AS facts, p.function AS does, p.lat, p.lon FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?', id),
     sql.all<Other>(`SELECT p.id, p.name, p.kind, p.function FROM counties c JOIN places p ON p.pk = c.place
       WHERE c.county = (SELECT pk FROM places WHERE id = ?) AND p.active = 1 AND p.id != ? ORDER BY p.population IS NULL, p.population DESC, p.name`, card.kind === 'county' ? id : inCounty[0] ?? '', id),
-    sql.all<Named>('SELECT id, name FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify([card.state, away, ...inCounty])),
+    sql.all<Named>('SELECT id, name FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify([card.state, away, ...inCounty, ...jobs])),
   ]);
   const spot = row?.lat == null || row.lon === null || !near.map.width ? undefined : { lat: row.lat, lon: row.lon };
   const nameOf = (place: string) => named.find((n) => n.id === place)?.name ?? '', held = holds(card);
   return {
-    card: { ...card, name }, held, news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
+    card: { ...card, name }, held, hands: handsOn(card, near.hands ?? {}), elsewhere: Object.fromEntries(jobs.map((j) => [j, nameOf(j)])), news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
     counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
     facts: row?.facts ? (JSON.parse(row.facts.replaceAll(card.name, name)) as Fact[]) : [], others: others.map((o) => ({ ...o, name: called(o.name) })),
     neighbor: from && { id: from.id, name: called(from.name), stateName: nameOf(away), spends: from.spends },
@@ -76,6 +79,15 @@ function opening(name: string, held: View['held']): News[] {
     const [, rate, year] = /^((?:city |county )?property tax rate), (\d{4})$/i.exec(h.question) ?? [];
     if (rate) return { ...h, question: `What is ${its(name)} property tax rate?`, answer: `${h.answer} in ${year}.` };
     return { ...h, question: h.question === PLAIN ? `What is here about ${name}?` : `${name}. ${h.question}:` };
+  });
+}
+
+/** The people behind each record that is here. Several sources can fill one. */
+function handsOn(card: Card, known: Record<string, Hands>): View['hands'] {
+  return order.flatMap((record) => {
+    const s = card.squares[record], mine = s?.own === 'loaded' ? (s.sources ?? []).flatMap((id) => known[id] ?? []) : [];
+    const added = [...new Set(mine.flatMap((h) => h.added ?? []))], read = [...new Set(mine.flatMap((h) => h.read ?? []))].filter((n) => !added.includes(n));
+    return added.length || read.length ? [{ record, added, read }] : [];
   });
 }
 

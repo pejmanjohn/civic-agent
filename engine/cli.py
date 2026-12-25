@@ -13,7 +13,7 @@ def parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="civic", formatter_class=argparse.RawDescriptionHelpFormatter,
         description="Find, add and check official records for any city, county, school district or state in the United States.",
-        epilog="Start with: ./civic next \"your town\"\n\nnext and show ask civic.sh, and show asks GitHub's public list, with no sign-in. open, links and verify <number> ask GitHub.\n"
+        epilog="Start with: ./civic next \"your town\"\n\nnext and show ask civic.sh, and show asks GitHub's public list, with no sign-in. open and links ask GitHub.\n"
                "check --online, report and send open the official documents. Only send makes anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
     sub = parser.add_subparsers(dest="command", metavar="command")
 
@@ -30,7 +30,12 @@ def parser() -> argparse.ArgumentParser:
     add("ready", ready, "is this computer set up, and how to fix it if not", send={**yes, "help": "also what you need to send your work to GitHub"})
     add("next", next_, "one record for you to add, held while you work. With no place, what is needed most anywhere",
         ("text", {"nargs": "*", "help": "a place, or anywhere"}), check={**yes, "help": "somebody else's record to read instead"},
-        drop={**yes, "help": "let go of what is held for you"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"})
+        drop={**yes, "help": "let go of what is held for you"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
+        keep_going={**yes, "help": "one thing after another, whatever is needed most, until you stop it"}, yes={**yes, "help": "they said yes to sending each one as it is ready"},
+        job={"default": "", "metavar": "ANSWER", "help": "do they work for a city, county, school district or state, for a campaign, or for a company that sells to one"},
+        no_name={**yes, "help": "keep their GitHub name off civic.sh"}, at_once={"type": int, "default": 0, "metavar": "3", "help": "how many can be open at the same time"},
+        failed={"nargs": 2, "metavar": ("RECORD", "WHY"), "help": "write down that it can't be done"}, skip={"nargs": 2, "metavar": ("RECORD", "WHY"), "help": "write down that there is nothing to do for it now"},
+        stop={**yes, "help": "stop, and say what was lit"})
     add("find", find, "which place is meant", ("text", {"nargs": "+"}), json=yes)
     add("show", show, "what a place has, what is missing, who is working on it, what would help most. Add a record to see only that one, such as: show riverton payments", ("text", {"nargs": "+"}), json=yes)
     add("new", new, "start a folder with the questions to answer", one,
@@ -39,10 +44,6 @@ def parser() -> argparse.ArgumentParser:
         online={**yes, "help": "also open the official documents and look for each number"},
         changed={**yes, "help": "only what this branch changes, and nothing outside one folder"}, json=yes)
     add("report", report, "your figures beside the document, for the pull request", one, json=yes, offline={**yes, "help": "don't open the documents"})
-    add("verify", verify, "ask a person for numbers from the document, hiding ours", ("name", {"help": "id/boise/budget, or a pull request number"}),
-        answers={"nargs": argparse.REMAINDER, "help": "what the person read, in order. This goes last"}, count={"type": int, "default": 3},
-        links={**yes, "help": "only the documents and where to look, to read them before our numbers"},
-        sample={"type": int, "metavar": "80", "help": "that many figures to look up in a big table, without our numbers"})
     add("send", send, "send one finished folder to GitHub. Run it again any time: it goes on from where it stopped", one,
         job={"default": "", "metavar": "ANSWER", "help": "do they work for the place, for a campaign, or for a company that sells to it"},
         no_name={**yes, "help": "keep their GitHub name off civic.sh"}, agent={"default": "", "metavar": "NAME", "help": "which agent helped"},
@@ -70,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     if argv[:1] == ["build"]:
         return build(argv[1:])
     args = parser().parse_args(argv)
+    _in_a_copy()
     if not args.command:
         parser().print_help()
         return 0
@@ -80,6 +82,13 @@ def main(argv: list[str] | None = None) -> int:
     except BrokenPipeError:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         return 0
+
+
+def _in_a_copy():
+    """A copy made for one record starts from the newest main, which this clone's own origin/main may not have."""
+    from engine import next as hand, source
+    if source.PLACES.parent.parent.name == hand.COPIES:
+        os.environ.setdefault("CIVIC_BASE", "refs/civic/main")
 
 
 def _stop(says: str) -> int:
@@ -142,20 +151,50 @@ def show(args):
     return 0
 
 
+def _named(text):
+    """(place, record) from "boise", "id/boise laws", "id/boise/laws" or "council votes for Boise, Idaho"."""
+    from engine import records
+    asked = {records.load(r).get("ask", "").lower(): r for r in records.NAMES if r != "about"} | {r: r for r in records.NAMES if r != "about"}
+    what, _, where = text.partition(" for ")
+    if where and what.strip().lower() in asked:
+        return where.strip(), asked[what.strip().lower()]
+    words = text.replace("/", " / ").split()
+    if len(words) > 1 and words[-1].lower() in records.NAMES:
+        return " ".join(words[:-1]).replace(" / ", "/").strip(" /"), words[-1].lower()
+    return text, ""
+
+
 def next_(args):
-    from engine import next as hand
+    from engine import next as hand, session
+    if args.stop:
+        print(session.stop())
+        return 0
+    for given, failed in ((args.failed, True), (args.skip, False)):
+        if given:
+            wrong = session.give_up(given[0], given[1], failed)
+            if wrong:
+                return _stop(wrong)
+            print("Written down. That is all for this one.")
+            return 0
     if args.drop:
         print(hand.drop())
         return 0
     words, place = " ".join(args.text), None
+    words, record = _named(words)
     if words.strip().lower() in ("anywhere", "any"):
         place = ""
     elif words:
-        found = _place(args.text, "next")
+        found = _place([words], "next")
         if found is None:
             return 2
         place = found.id
-    said, given = hand.hand_out(place, "check" if args.check else "", args.token)
+    if args.keep_going:
+        if words:
+            return _stop(f"--keep-going takes whatever is needed most, anywhere. For one place: ./civic next {words}")
+        said, code = session.go(args.yes, args.job, not args.no_name, args.at_once)
+        print(said)
+        return code
+    said, given = hand.hand_out(place, "check" if args.check else "", args.token, record)
     print(said)
     return 0 if given else 1
 
@@ -278,34 +317,8 @@ def report(args):
     return 0 if d["ok"] else 1
 
 
-def verify(args):
-    from engine import source, verify as blind
-    name = args.name.replace("places/", "").strip("/")
-    try:
-        if args.links or args.sample:
-            print(blind.documents(name) if args.links else blind.sample(name, args.sample))
-            return 0
-        code = blind.run(name, args.answers, args.count)
-        if not name.isdigit() and (args.answers is not None or sys.stdin.isatty()):
-            _remember(name, args, code == 0)
-        return code
-    except (blind.Refused, source.SourceError) as error:
-        return _stop(str(error))
-
-
-def _remember(name, args, right):
-    """Keep what the person read for ./civic send."""
-    from engine import send as out, source, verify as blind
-    name, asked = blind.questions(name, args.count)
-    says = blind.result(name, asked, args.answers or [q["printed"] for q in asked])[0] if right or args.answers else \
-        f"**A person read {len(asked)} things from the official document for {name}, and not all of them match.**"
-    out.remember(source.PLACES / name, says)
-    if right:
-        print(f"./civic send {name} puts this in the pull request for you.")
-
-
 def send(args):
-    from engine import check as rules, online, send as out
+    from engine import check as rules, online, send as out, session, source
     folders, missing = _folders([args.name])
     if missing or len(folders) != 1:
         return _stop(f"There is no source at places/{args.name}/. Start one with: ./civic new {args.name}" if missing else
@@ -318,7 +331,12 @@ def send(args):
         print("Nothing has been sent.")
         return 1
     try:
-        print(out.send(result, seen, args.job, args.agent, not args.no_name, args.second_look, args.also, args.replace))
+        run = session.mine(result.id)      # In a session they said yes, and what their work is, at the start.
+        done = out.send(result, seen, args.job or (run.job if run else ""), args.agent, not args.no_name and (run is None or run.named), args.second_look, args.also, args.replace, bool(run))
+        print(done.says)
+        if run:
+            session.sent(result.id, done, session.places_in(source.PLACES.parent, result.id))
+            print("That is all for this one.")
         return 0
     except out.Stop as why:
         return _stop(str(why))
@@ -364,8 +382,7 @@ def preview(args):
     path = page.write(place)
     print(f"Wrote {path}")
     mine = page.newest(place)
-    print(f"Next: show it to the person. Then have them read a few things from the document: ./civic verify {mine}" if mine else
-          f"Next: ./civic show {place.id}")
+    print(f"Next: ./civic send {mine}" if mine else f"Next: ./civic show {place.id}")
     if not args.quiet:
         import webbrowser
         webbrowser.open(path.as_uri())
@@ -392,7 +409,7 @@ def open_pulls(args):
     if drafts:
         print(f"\n{len(drafts)} still being worked on: " + ", ".join(p["source"] for p in drafts[:8]))
     if waiting:
-        print(f"\nTo check one, follow skills/check-a-source. To have a person read numbers from it: ./civic verify {waiting[0]['number']}")
+        print("\nTo read one, follow skills/check-a-source. The lot decides which.")
     return 0
 
 

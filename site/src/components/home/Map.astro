@@ -1,0 +1,52 @@
+---
+/* The country, calm. A state that has its own records is outlined, a county is filled and every other place is a point.
+   Only places are named here, never people. A place somebody is adding right now is put in by scripts/home/map.ts. */
+import { createHash } from 'node:crypto';
+import { dots, states } from '../../country/db.ts';
+import { FRAME, lights, statePath } from '../../country/map.ts';
+import { alone, cones, litCounties, names } from './map.ts';
+
+const all = states(), own = all.filter((s) => s.card.lit), counties = litCounties(), [, , wide, high] = FRAME;
+const stamp = createHash('sha256').update((await Promise.all([lights(dots(), false), lights(dots(), true)])).map((b) => b.toString('base64')).join('')).digest('hex').slice(0, 8);
+const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own records are here.' : `${s.lit === 1 ? 'One place' : 'Some places'} here ${s.lit === 1 ? 'is' : 'are'} bright.`) : 'Nobody has added anything here yet.');
+---
+<div class="usmap" id="usmap" data-cones={JSON.stringify(cones())}>
+  <div class="flatmap">
+    <svg viewBox={FRAME.join(' ')} role="group" aria-label="Map of the United States. Each state is a link.">
+      {all.map((s) => <a href={`/${s.id}`} data-name={s.name} data-says={says(s)} aria-label={`${s.name}. ${says(s)}`}><path id={`m-${s.id}`} d={statePath(s.id)} /></a>)}
+    </svg>
+    <img class="dim" src={`/map/lights-off.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />
+    <img class="bright" src={`/map/lights-on.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />
+    <svg class="upper" viewBox={FRAME.join(' ')} aria-hidden="true">
+      {/* Drawn above the points and not in the first picture, because WebKit leaves them out there. */}
+      {counties && <path class="counties" d={counties} />}
+      {own.map((s) => <path class="rim1" d={statePath(s.id)} />)}
+      <path class="rim2" />
+      {alone().map(([x, y]) => <g><circle class="halo" cx={x.toFixed(1)} cy={y.toFixed(1)} r="8" /><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3" /></g>)}</svg>
+  </div>
+  <div class="spots" aria-hidden="true">
+    {[...names(960, 8, 12).map((n) => ({ ...n, on: 'roomy' })), ...names(370, 7.1, 8).map((n) => ({ ...n, on: 'tight' }))].map((n) => <span class:list={['spot', n.on, n.flip && 'flip']} style={`left:${n.left}%;top:${n.top}%`}>{n.text}</span>)}
+  </div>
+  <div class="maptip" hidden></div>
+</div>
+<script>import '../../scripts/home/map.ts';</script>
+<style>
+  .usmap { position: relative; aspect-ratio: 1025 / 604; }
+  .flatmap, .spots { position: absolute; inset: 0; } .flatmap { transform-origin: 0 0; } .spots { pointer-events: none; }
+  .flatmap > * { position: absolute; inset: 0; width: 100%; height: 100%; } .flatmap img, .upper { pointer-events: none; }
+  svg { overflow: visible; } a path { fill: #14291f; stroke: #35523f; stroke-width: .8; vector-effect: non-scaling-stroke; } a:hover path, a:focus-visible path { fill: #24432f; } a:focus-visible { outline: none; } a:focus-visible path { stroke: var(--slab-ink); stroke-width: 2; }
+  .counties { fill: var(--lamp); fill-opacity: .13; stroke: var(--lamp); stroke-opacity: .16; stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .rim1 { fill: none; stroke: var(--lamp); stroke-width: 1.4; vector-effect: non-scaling-stroke; pointer-events: none; } .rim2 { fill: none; stroke: var(--slab-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .dim { opacity: .8; } .upper circle { fill: var(--lamp); } .upper .halo { opacity: .22; }
+  .spot, .usmap :global(.live) { position: absolute; font-size: 14.5px; line-height: 1.15; font-weight: 600; color: var(--slab-ink); white-space: nowrap; transform: translate(12px, -50%); text-shadow: 0 0 4px var(--slab), 0 0 4px var(--slab), 0 0 7px var(--slab); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 12px), -50%); }
+  .usmap :global(.live small) { display: block; font-size: 13px; font-weight: 400; color: var(--slab-ink-2); } .usmap :global(.beat) { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 5px rgb(255 226 154 / .35); }
+  .usmap :global(.yours) { position: absolute; font-size: 13.5px; color: var(--slab-ink-2); transform: translate(-50%, 0); white-space: nowrap; text-shadow: 0 0 4px var(--slab), 0 0 6px var(--slab); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flatmap { transition: transform .95s cubic-bezier(.5, 0, .2, 1); } .spots { transition: opacity .25s; }
+    .bright, .upper, .counties, .rim1 { animation: up 1.6s ease-out backwards; } @keyframes up { from { opacity: .15; } }
+    .usmap :global(.beat) { animation: beat 2.6s infinite; } @keyframes beat { 0% { box-shadow: 0 0 0 0 rgb(255 226 154 / .6); } 70%, 100% { box-shadow: 0 0 0 12px rgb(255 226 154 / 0); } }
+  }
+  .usmap:global(.going) .spots { opacity: 0; }
+  @media (min-width: 761px) { .tight { display: none; } }
+  @media (max-width: 760px) { .spot, .usmap :global(.live) { font-size: 12.5px; transform: translate(8px, -50%); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 8px), -50%); } .roomy { display: none; } .usmap :global(.live small) { font-size: 12px; } .upper circle:not(.halo) { r: 5; } .upper .halo { r: 13; } }
+</style>

@@ -140,7 +140,7 @@ Bellevue went under the state's rules in July 2025. In the next school year it s
 In November 2026 the state ended its rules there. It said Bellevue was no longer at risk of getting into trouble soon. Still, {bellevue_days} days is less than a month. Of the five districts the state has released, only Tukwila has more than a month saved.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

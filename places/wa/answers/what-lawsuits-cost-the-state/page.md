@@ -169,7 +169,7 @@ Lawmakers would have to pass these. In 2026 the state Senate voted 33 to 16 for 
 Both sides of the committee agreed that the state should do more to prevent harm and keep better records of what goes wrong.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Five quick questions. Every answer is on this page.
 

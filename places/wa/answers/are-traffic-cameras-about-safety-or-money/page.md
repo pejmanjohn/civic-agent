@@ -181,7 +181,7 @@ Contents: My city
 [place: cameras-near-me]
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions.
 
