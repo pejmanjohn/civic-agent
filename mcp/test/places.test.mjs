@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { connect, url } from "./client.mjs";
 
-const { call } = await connect();
+const { client, call } = await connect();
 const measure_id = "us/services/visits",
   period = "FY2024";
 const items = ["or/portland", "me/portland"].map((government_id) => ({ government_id, measure_id, period }));
@@ -48,7 +48,7 @@ test("canonical ids in questions take precedence and missing ones give an error"
   const data = await call("find_data", { query: "tx/marfa budget shortfall" });
   assert.equal(data.place.id, "tx/marfa");
   assert.ok(!data.answer);
-  await call("find_data", { query: "tx/made-up-id budget shortfall" }, /Unknown government/);
+  await call("find_data", { query: "tx/made-up-id budget shortfall" }, /Unknown place/);
   await call("query", { sql: "SELECT id FROM governments", state: "us" }, /national measures/);
 });
 test("place search and site search agree on both King Counties", async () => {
@@ -85,4 +85,70 @@ test("JSON cards have the unabridged facts, sources and local coverage for a pla
   const missing = await fetch(new URL("/tx/marffa.json", url));
   assert.equal(missing.status, 404);
   assert.ok((await missing.json()).suggestions.some((p) => p.id === "tx/marfa"));
+});
+test("a page can ask which state it is read from, and nothing about it is kept", async () => {
+  const where = async (cf) => {
+    const response = await fetch(new URL("/where", url), {
+      headers: cf && { "MF-CF-Blob": JSON.stringify(cf) },
+    });
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    return (await response.json()).state;
+  };
+  assert.equal(await where({ country: "US", regionCode: "OH", city: "Dayton" }), "oh");
+  assert.equal(await where({ country: "PR", regionCode: "SJ" }), "pr");
+  assert.equal(await where({ country: "CA", regionCode: "ON" }), "");
+  assert.equal(await where({ country: "US" }), "");
+});
+test("a change in how everybody is counted comes with every place, and 2017 is never set beside 2022", async () => {
+  const police = { measure_id: "us/spending-governments/spending", category: "Police" };
+  const one = await call("get_figures", { ...police, government_id: "or/bend", period: "FY2022" });
+  assert.deepEqual(
+    one.source_notes.map((n) => n.kind),
+    ["series_break"],
+  );
+  // A note about the country's own total isn't about Bend.
+  const total = await call("get_figures", {
+    ...police,
+    category: "",
+    government_id: "or/bend",
+    period: "FY2022",
+  });
+  assert.deepEqual(
+    total.source_notes.map((n) => n.kind),
+    ["series_break"],
+  );
+  const items = ["FY2017", "FY2022"].map((period) => ({ ...police, government_id: "or/bend", period }));
+  const text = await call("compare", { items }, /changed what it counts as spending in 2022/);
+  assert.match(text, /FY2017 \d+, .*FY2022 \d+/);
+  const found = await call("find_data", { query: "How much does Medford, Oregon spend on police?" });
+  assert.ok(found.source_notes.some((n) => n.kind === "series_break"));
+});
+test("a place's first fact is the one its page opens with", async () => {
+  const { facts } = await call("place", { place: "or/bend" });
+  assert.equal(facts[0].id, "opening");
+  assert.deepEqual([facts[0].add, facts[0].unknown], ["budget", "What the change means for its budget."]);
+  const next = await (
+    await fetch(new URL("/next/or/bend", url), { headers: { "CF-Connecting-IP": "10.4.1.1" } })
+  ).json();
+  assert.equal(next.say, facts[0].say);
+});
+test("nobody is told that a city, county or school district is a government", async () => {
+  const said = [];
+  for (const [name, input] of [
+    ["find_data", { query: "Bend, Oregon audits" }],
+    ["find_data", { query: "Who runs it?" }],
+    ["find_data", { query: "Xyzzy County, Oregon budget" }],
+    ["find_data", { query: "Portland police" }],
+    ["place", { place: "or/bend" }],
+    ["place", { place: "or/lane-county", record: "budget" }],
+    ["place", { place: "Xyzzyplugh" }],
+    ["fetch", { id: "place:or/nowhere" }],
+  ])
+    said.push((await client.callTool({ name, arguments: input })).content[0].text);
+  for (const { title, description } of (await client.listTools()).tools) said.push(title + " " + description);
+  for (const text of said)
+    assert.doesNotMatch(
+      text,
+      /\b(?:a|the|this|that|each|which|what|full|matching|unknown|no) government\b(?! spending)/i,
+    );
 });

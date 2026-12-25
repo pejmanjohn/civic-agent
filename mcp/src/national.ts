@@ -3,8 +3,12 @@ import type { Databases } from "./data";
 import { database } from "./data";
 import { comparison, lookup, compare, getFigures, UserError } from "./figures";
 import { pages } from "./routes";
-import { invalidPeriod, prohibitedBreak } from "./comparability";
+import { invalidPeriod, prohibitedBreak, recounted } from "./comparability";
 import { nationalSQL, changeWarning } from "./place";
+
+/** A change in how the whole country is counted is noted once, on the United States. Its other notes are about its own total. */
+export const everywhere =
+  "(n.place=p.pk OR n.place=(SELECT pk FROM places WHERE id='us') AND n.kind='series_break')";
 
 // Use the July 1 count nearest the middle of the reporting year, as in engine/facts.py.
 export function populationSQL(through: string) {
@@ -67,7 +71,7 @@ export async function figure(env: Databases, k: Lookup) {
   const meta = await env.DB_us.prepare(
     `SELECT p.name,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
     (SELECT x.value FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<? ORDER BY x.period DESC LIMIT 1) previous,
-    (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes WHERE place=p.pk AND measure=m.pk AND category=? AND period=?) source_notes
+    (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes n WHERE ${everywhere} AND measure=m.pk AND category=? AND period=?) source_notes
     FROM measures m JOIN sources s ON s.pk=m.source JOIN places p ON p.id=? WHERE m.id=?`,
   )
     .bind(
@@ -121,6 +125,19 @@ export async function comparePlaces(env: Databases, input: z.infer<typeof compar
       );
   }
   const figures = await Promise.all(items.map((k) => figure(env, { ...k, per: input.per })));
+  const recount = recounted(items);
+  if (recount)
+    throw new UserError(
+      recount +
+        " Give each number with its year and don't work out a change: " +
+        (figures as Record<string, unknown>[])
+          .map(
+            (f, i) =>
+              `${items[i].government_id} ${items[i].period} ${Math.round(Number(f.per_resident ?? f.value))}`,
+          )
+          .join(", ") +
+        ".",
+    );
   const rows: Record<string, unknown>[] = figures;
   for (const field of ["unit", "basis", "period_type", "category"])
     if (rows.some((f) => f[field] !== rows[0][field]))
