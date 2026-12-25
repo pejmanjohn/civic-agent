@@ -58,6 +58,12 @@ class Guides(unittest.TestCase):
         for guide in (*GUIDES[:-1], "docs/vision.md"):
             self.assertNotRegex((ROOT / guide).read_text(encoding="utf-8"), r"(?i)check (?:this|it) yourself|read three|three numbers|numbers? yourself|read by hand|civic verify|a person read", guide)
 
+    def test_one_question_holds_the_choice_and_both_skills_say_how_to_undo(self):
+        add, keep = ((ROOT / name).read_text(encoding="utf-8") for name in (ADD, KEEP))
+        self.assertIn("Shall I send it when it's ready, or show you first and wait?", add)
+        self.assertIn("nothing leaves this computer until they have seen it and said so", add)
+        self.assertTrue(all("--withdraw`" in text for text in (add, keep)))
+
     def test_the_start_page_leads_to_both(self):
         text = (ROOT / START).read_text(encoding="utf-8")
         for words in ("Help me add my town's public records", "keep going until I stop you", ADD, KEEP):
