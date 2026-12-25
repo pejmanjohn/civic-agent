@@ -115,7 +115,12 @@ export async function fetchFigure(db: Databases, id: string) {
   if (id.startsWith("congress:")) {
     const said = await congress(db.DB_us, id.slice(9));
     if (!said) throw new UserError("Unknown answer. Use the exact id from search.");
-    return { id, title: "Congress: " + id.slice(9), url: said.look_up.house_member, text: JSON.stringify(said) };
+    return {
+      id,
+      title: "Congress: " + id.slice(9),
+      url: said.look_up.house_member,
+      text: JSON.stringify(said),
+    };
   }
   if (id.startsWith("place:")) {
     const report = await readPlace(db, id.slice(6));

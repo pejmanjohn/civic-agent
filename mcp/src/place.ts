@@ -478,11 +478,11 @@ export async function place(env: Databases, input: Input, visit: Visit) {
         : inCongress && !items.entries.length
           ? inCongress.summary
           : headline(
-            report,
-            input.record,
-            !!(items.entries.length || available?.figures?.length),
-            input.text ?? "",
-          ),
+              report,
+              input.record,
+              !!(items.entries.length || available?.figures?.length),
+              input.text ?? "",
+            ),
     ...needs,
     ...(missed && { help: missed.help }),
     reported: await reported(local, available),
