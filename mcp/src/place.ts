@@ -475,7 +475,9 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       ? missed.say
       : input.text && !items.entries.length
         ? "No matching entries for this text in " + chosen.name + "."
-        : headline(
+        : inCongress && !items.entries.length
+          ? inCongress.summary
+          : headline(
             report,
             input.record,
             !!(items.entries.length || available?.figures?.length),

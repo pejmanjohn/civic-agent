@@ -666,7 +666,8 @@ def _replay(spec, path, folder, result, say):
                 if value is None:
                     continue
                 measure, _, category = target.partition("/")
-                category = category or str(row.get(spec.get("category_column", ""), "")).strip()
+                if spec.get("category_column"):
+                    category = str(row.get(spec["category_column"], "")).strip()
                 key = (place, measure, category, period)
                 if key in theirs and not spec.get("adds"):
                     raise documents.NotThere(f"The official file has two rows for {place}, {period}. Say which with \"where\", or \"adds\": true to add them up")

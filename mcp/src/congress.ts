@@ -363,7 +363,10 @@ const wanted = (query: string): ("House" | "Senate")[] => {
     house = HOUSE.test(query);
   return senate === house ? ["House", "Senate"] : senate ? ["Senate"] : ["House"];
 };
-const everyday = (name: string) => name.split(/, (?:the|a bill|which would) /)[0];
+const everyday = (name: string) => {
+  const said = name.split(/, (?:the|a bill|which would) /)[0];
+  return /\bAct\b/.test(said) ? "the " + said : said;
+};
 const became = (law: Entry) => `It became Public Law ${law.id} on ${day(law.date)}.`;
 const what = (e: Entry) => {
   const did = e.title.replace(/^\w+: /, "");
@@ -550,9 +553,10 @@ export async function congress(db: D1Database, query: string, today = new Date()
         sources: sources(true),
         look_up: LOOK_UP,
       };
-    if (!voting && !missing) return;
-    const clarify = missing ?? "Which place do you mean? Give its name and state.";
-    return { summary: clarify, clarify, alternatives: places.filter((p) => p.id !== "us"), look_up: LOOK_UP };
+    const unsure = voting && unnamed(query, found.close);
+    if (unsure) return { ...unsure, look_up: LOOK_UP };
+    if (!missing) return;
+    return { summary: missing, clarify: missing, alternatives: places.filter((p) => p.id !== "us"), look_up: LOOK_UP };
   }
   const far = others.filter((o) => o.id.split("/")[0] !== place.id.split("/")[0]);
   if (correction || (far.length && !(await dwarfs(db, place, far)))) {

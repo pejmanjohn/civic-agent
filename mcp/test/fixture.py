@@ -175,6 +175,25 @@ db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,p
 for key, day, status in [("a", "2024-06-02", "done"), ("b", "2024-06-03", "cancelled")]:
     db.execute("INSERT INTO entries VALUES(1,?,?,'meetings',?,'','Budget hearing','<b>Notice</b>',?,'https://example.org','agenda','page 1')",
                (key, ids["tx/marfa"], day, status))
+# A made-up Congress that never ends, so the tests don't depend on the day.
+for key, sid in [(20, "us/officials-congress"), (21, "us/laws-congress"), (22, "us/officials-house-districts")]:
+    db.execute("INSERT INTO sources(pk,id,place,title,url,publisher,retrieved) VALUES(?,?,?,'Fixture','https://example.org','Clerk','2026-12-24')", (key, sid, ids["us"]))
+db.execute("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(20,'us/officials-house-districts/land',22,'officials','Square meters of land','count','count')")
+db.executemany("INSERT INTO categories VALUES(?,?)", [(20, "Congressional District 13"), (21, "Congressional District 15")])
+db.execute("INSERT INTO periods VALUES(20,'biennium','2025-27')")
+db.execute("INSERT INTO editions VALUES(60,'final','2099-01-03','places-119')")
+db.executemany("INSERT INTO observations VALUES(?,20,?,20,?,60)", [(ids["il/medora"], 20, 980516), (ids["il/medora"], 21, 3953)])
+db.execute("INSERT INTO coverage VALUES(?,'officials',22,'none','2025-27','2025-27',1,'')", (ids["il/medora"],))
+members = [("house-il-13", "Nikki Budzinski", "B001315", 13, "no"), ("house-il-15", "Mary E. Miller", "M001211", 15, "yes")]
+for seat, name, number, district, vote in members:
+    db.execute("INSERT INTO entries VALUES(20,?,?,'officials','2025-01-03','2099-01-03','U.S. Representative',?,'done','https://example.org','house',?)", (seat, ids["il"], name, number))
+    db.execute("INSERT INTO votes VALUES(21,'house-2025-190',?,?,?,?,?)", (ids["il"], f"Congressional District {district}", number, name, vote))
+for key, day, title, text, url in [
+    ("119-21", "2025-07-04", "Became law: H.R. 1, One Big Beautiful Bill Act", "Signed by the President on July 4, 2025.", "https://www.congress.gov/1"),
+    ("house-2025-190", "2025-07-03", "House: Accept the Senate's changes to H.R. 1, One Big Beautiful Bill Act", "Passed, 218 yes to 214 no.", "https://clerk.house.gov/Votes/2025190")]:
+    db.execute("INSERT INTO entries VALUES(21,?,?,'laws',?,'',?,?,'done',?,'x','x')", (key, ids["us"], day, title, text, url))
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["il/medora"], json.dumps([dict(id="congress", record="officials", topic="congress", question="Who represents it in Congress?",
+    say="Medora is in the 13th (Nikki Budzinski).", short="13th", label="", source="us/officials-house-districts", by="Clerk", url="https://example.org", through="2099-01-03")])))
 db.execute("INSERT INTO facts VALUES(?,?)", (ids["or/bend"], json.dumps([
     dict(id="opening", rule="people", record="about", question="What stands out about Bend?", say="Bend has 9% more people than in 2020.", beside="Among 40 cities of similar size, the middle one grew 2%.",
          short="9% more", label="people than in 2020", source="us/about-population", by="Census Bureau", url="https://example.org", through="2025-07-01", unknown="What the change means for its budget.", add="budget"),
