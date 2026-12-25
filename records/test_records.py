@@ -75,6 +75,7 @@ class Records(unittest.TestCase):
             if key != "about":
                 self.assertRegex(r["line"], r"^[A-Z].{20,130}\.$")
                 self.assertNotRegex(r["line"], JARGON)
+                self.assertRegex(r["ask"], r"^[a-z][a-z ]{4,20}$", "goes in the line people paste: Help me add council votes for Boise")
             self.assertEqual(len(set(r["opens"])), 3)
             for q in r["opens"]:
                 self.assertIn("{place}", q)

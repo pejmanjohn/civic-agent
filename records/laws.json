@@ -4,6 +4,7 @@
   "order": 3,
   "name": "Votes, laws and rules",
   "line": "What passed, who voted how, minutes and policies.",
+  "ask": "council votes",
   "question": "What passed and how did each member vote?",
   "opens": [
     "Who voted for the budget in {place}?",

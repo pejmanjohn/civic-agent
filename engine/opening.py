@@ -212,7 +212,7 @@ class Openings:
         start = max(0, min(bisect_left(held, (self.size(p), 0)) - 15, len(held) - 30))
         found = held[start:start + 30]
         if len(found) == 30 and found[0][0] >= self.size(p) / 4:
-            return [have[pk] for _, pk in found], f"the 30 U.S. {called(p['kind'])} closest in size"
+            return [have[pk] for _, pk in found], f"of the 30 U.S. {called(p['kind'])} closest in size"
         return None, None
 
     def standing(self, p, key):
