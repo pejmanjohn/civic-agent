@@ -1,5 +1,6 @@
 import { cpSync, existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import { bucket } from "./src/buckets.ts";
 import { cloudflare } from "@cloudflare/vite-plugin";
@@ -29,6 +30,7 @@ for (const [id, name] of JSON.parse(registry)) {
 
 export default defineConfig({
   define: {
+    __BUILD__: JSON.stringify(randomUUID()),
     __INDEX_PAGES__: JSON.stringify(indexes),
     __PLACE_NAMES__: JSON.stringify(names.map((group) => gzipSync(JSON.stringify(group)).toString("base64"))),
   },

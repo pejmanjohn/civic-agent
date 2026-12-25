@@ -74,7 +74,7 @@ export function sections(a: Answer): Section[] {
 }
 
 /* These need the full width to be read. The rest sit beside their words. */
-const WIDE = new Set<Kind>(['dots', 'multiples', 'pace', 'grew']);
+const WIDE = new Set<Kind>(['dots', 'multiples', 'pace', 'grew', 'strands', 'dotmap', 'tally']);
 
 const DATED = /^((?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \d{1,2},)? \d{4}): (.+)$/;
 /** Put dated lines that follow each other into one list. */
