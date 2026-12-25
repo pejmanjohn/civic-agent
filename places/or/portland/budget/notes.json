@@ -1,0 +1,42 @@
+[
+  {
+    "place": "or/portland",
+    "measure": "programs",
+    "category": "Police, fire, 911 and emergency response (Public Safety)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "Most police and fire pension and disability costs are under City Operations, $258.7 million, not here. Up to $65.6 million of that may be in both, because it pays other city offices (page 76)."
+  },
+  {
+    "place": "or/portland",
+    "measure": "programs",
+    "category": "Police and fire pensions, staff health insurance, buildings and technology (City Operations)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "$258.7 million of this is police and fire pensions and disability. Of that, $65.6 million pays other city offices, so Public Safety may count some of it too (page 76)."
+  },
+  {
+    "place": "or/portland",
+    "measure": "programs",
+    "category": "Water, sewers, streets and parks (Public Works)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "$818 million of this is for building projects and equipment, not yearly running costs."
+  },
+  {
+    "place": "or/portland",
+    "measure": "general_fund",
+    "category": "Debt, reserves, finance, homeless shelters and city attorney (City Administrator)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "$84.2 million of this is debt payments, reserves and transfers to other funds, not the cost of running offices."
+  },
+  {
+    "place": "or/portland",
+    "measure": "general_fund",
+    "category": "Parks and public works offices (Public Works)",
+    "period": "FY2027",
+    "kind": "other",
+    "note": "Water, sewer and street budgets are not in the General Fund. Look at the other list for those."
+  }
+]
