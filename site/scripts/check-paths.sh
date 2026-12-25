@@ -14,7 +14,7 @@ town() { name=$1; b set viewport "$2" 844 >/dev/null; b open "$base/" >/dev/null
   b press Enter >/dev/null; arrive "/tx/marfa"; want "lands on Marfa" "$(js 'location.pathname')" "/tx/marfa"
   want "lit and missing are counted" "$(js 'String(/of twelve lit|own records/.test(document.querySelector(".acts").textContent))')" "true"
   js 'document.querySelector("button.leaf[data-rec=budget]").click()' >/dev/null; want "a missing one opens in place" "$(js 'String(document.querySelector("#open-budget").getClientRects().length > 0 && document.querySelectorAll(".opened:not([hidden])").length)')" "1"
-  want "its line names the record and the town" "$(js 'document.querySelector("#line-budget").textContent')" "Help me add budget for Marfa, Texas to civic.sh."
+  want "its line names the record and the town" "$(js 'document.querySelector("#line-budget").textContent')" "Help me add the budget for Marfa, Texas to civic.sh."
   js 'document.querySelector("button.leaf[data-rec=budget]").click()' >/dev/null; want "a second tap closes it" "$(js 'String(document.querySelectorAll(".opened:not([hidden])").length)')" "0"
   js '(() => { const b = document.querySelector("button.leaf[data-rec=budget]"); b.click(); const f = document.querySelector("#open-budget form"); f.querySelector("[name=link]").value = "marfa.gov/budget"; f.requestSubmit(); })()' >/dev/null; b wait 900 >/dev/null
   want "a link is sent, or goes to the page that sends it" "$(js 'location.pathname === "/send" ? `sent by hand: ${document.querySelector("#send-id").value} ${document.querySelector("#send-link").value}` : `sent: ${document.querySelector("#open-budget [role=status]").textContent}`')" "sent"
