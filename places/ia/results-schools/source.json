@@ -1,0 +1,45 @@
+{
+  "title": "High school graduation rates in Iowa",
+  "publisher": "Iowa Department of Education",
+  "url": "https://educate.iowa.gov/pk-12/data/education-statistics/graduation-dropout-rates",
+  "records": [
+    "results"
+  ],
+  "covers": "The share of students who graduated within four years, how many graduated, and how many were in the class. Iowa and 304 public school districts, 298 to 301 of them in any one year, from the class of 2019 (school year 2018-19) to the class of 2025 (2024-25).",
+  "leaves_out": "Classes the state hides because they are small. Charter schools. Districts with no graduating class. Prairie Valley, last listed in 2023. Rates for groups of students. In 2024 the state corrected the classes of 2019 to 2022. Older reports show other rates for them.",
+  "headline": {
+    "asks": "How many Iowa students don't graduate within four years?",
+    "answers": "About one in nine. In the class of 2025, 4,443 of 39,559 students didn't."
+  },
+  "updates": "yearly, in spring",
+  "next": "2027-04-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "graduation": {
+      "record": "results",
+      "label": "Graduated within four years",
+      "unit": "percent",
+      "basis": "context",
+      "same_as": "results/graduation",
+      "topic": "schools",
+      "definition": "Graduates as a share of the class, by the state’s four-year cohort rate. The Iowa rate includes charter schools and students listed as accountable to the state."
+    },
+    "graduates": {
+      "record": "results",
+      "label": "Students who graduated within four years",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Students in the class who graduated within four years. The Iowa total includes charter schools and students listed as accountable to the state."
+    },
+    "class": {
+      "record": "results",
+      "label": "Students in the class",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Students the state counts in the class, whether or not they graduated. In a small class, a few students can change the rate a lot."
+    }
+  }
+}
