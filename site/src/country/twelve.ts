@@ -38,10 +38,10 @@ function asks(r: RecordId, { card, does, facts }: Pick<View, 'card' | 'does' | '
   return [...new Set([...(first ? [first] : []), ...(own ?? record(r).opens.filter((q) => ![NOT_THEIRS[card.kind] ?? /^$/, ...known].some((k) => k.test(q))))])].slice(0, 3).map((q) => q.replaceAll('{place}', card.name));
 }
 /** What a national survey already says. The record is still missing, because nobody has opened the place's own. */
-const SAYS = ['police', 'per-student', 'property-tax', 'staff', 'graduation', 'spending', 'debt', 'voted', 'crime', 'students'];
+const SAYS = ['police', 'per-student', 'property-tax', 'staff', 'graduation', 'spending', 'debt', 'voted', 'crime', 'students', 'congress'];
 function today(r: RecordId, facts: Fact[]): string {
   const f = facts.filter((x) => x.record === r && SAYS.includes(x.id)).sort((a, b) => SAYS.indexOf(a.id) - SAYS.indexOf(b.id))[0];
-  return f ? `<h4>What we can say today</h4><p>${esc(/^.+?[.!?](?=\s+[A-Z0-9]|$)/.exec(f.say)?.[0] ?? f.say)} <a href="${web(f.url)}">${esc(f.by)}</a></p>` : '';
+  return f ? `<h4>What we can say today</h4><p>${esc(r === 'officials' ? f.say : (/^.+?[.!?](?=\s+[A-Z0-9]|$)/.exec(f.say)?.[0] ?? f.say))} <a href="${web(f.url)}">${esc(f.by)}</a></p>` : '';
 }
 /** One file from the state that holds a record for many places at once. From registry/wanted/, by way of near.ts. */
 export interface StateFile { title: string; where: string; lights: number; kinds: Kind[] }
@@ -79,6 +79,8 @@ export function twelve(v: Place, held: Partial<Record<RecordId, Held>>, files: P
   const { card } = v, next = nextOne(v);
   return rows.map((row) => {
     const mine = row.records.filter((r) => card.squares[r]);
+    /* A row with fewer than four holds the rest open, so the next question starts a row of its own. */
+    const rest = '<i class="hole" aria-hidden="true"></i>'.repeat(4 - mine.length);
     return !mine.length ? '' : `<h3 class="g">${esc(row.question)}</h3>${mine.map((r) => {
       const t = record(r), s = card.squares[r]!, h = held[r];
       if (s.own === 'loaded' && h) {
@@ -86,7 +88,7 @@ export function twelve(v: Place, held: Partial<Record<RecordId, Held>>, files: P
         return `<a class="leaf on" href="${esc(h.href)}" data-rec="${r}"><i class="paper"${h.cover ? ` style="background-image:url('${esc(h.cover)}')"` : ''}></i><span class="t"><b>${esc(t.name)}</b><em${em.length > 34 ? ' class="long"' : ''}>${esc(em)}</em><small>${esc(small)}${small.endsWith('.') ? span(s) : ''}${h.by ? ` Added by ${esc(h.by)}.` : ''}</small></span><span class="st">Here</span></a>`;
       }
       return `<button type="button" class="leaf" data-rec="${r}" aria-expanded="false" aria-controls="open-${r}"><i class="paper"></i><span class="t"><b>${esc(t.name)}</b><small>${esc(t.line)}</small></span><span class="st">${s.elsewhere && v.elsewhere?.[s.elsewhere] ? 'Someone else’s job' : r === next ? '<u>Light this next</u>' : s.own === 'link' ? 'Only a link' : 'Missing'}</span></button>${opened(r, v, files[r])}`;
-    }).join('')}`;
+    }).join('')}${rest}`;
   }).join('');
 }
 /** The record that would answer what the opening of the page can't tell, or the first good one to begin with. */

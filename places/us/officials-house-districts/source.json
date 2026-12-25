@@ -1,0 +1,29 @@
+{
+  "title": "Which U.S. House district each place is in",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html",
+  "records": [
+    "officials"
+  ],
+  "covers": "The U.S. House districts of every city, town, county and school district, and how much of its land each has. For the Congress that ends January 3, 2027, and the next one. Nine states drew new districts: AL, CA, FL, LA, NC, OH, TN, TX and UT.",
+  "leaves_out": "How many people live in each part. Land isn't people. Borders are from 2020, so cities formed or grown since then are missing or smaller here. High school districts that overlap elementary ones. Fire, water and other special districts. Tribal lands.",
+  "updates": "before each new Congress",
+  "next": "2028-10-01",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "us/officials-congress says who holds each seat. This says which seats are a town's.",
+  "headline": {
+    "asks": "Can one town be in more than one U.S. House district?",
+    "answers": "Yes. Many are split. Look at your own town to see each district and its share of the land."
+  },
+  "measures": {
+    "land": {
+      "record": "officials",
+      "label": "Square meters of land in each U.S. House district",
+      "unit": "count",
+      "basis": "count",
+      "definition": "This place's land in the district. 2025-27 is the 119th Congress, until January 3, 2027. 2027-29 is the 120th, from that day. Divide by the place's sum for the share.",
+      "topic": "general"
+    }
+  }
+}

@@ -4,7 +4,7 @@ Only 2022 is on the page. In 2022 the Census Bureau stopped counting pension fun
 count what it pays into its own pension fund as spending, and dropped debt issued for others, so 2017 can't be set beside it.
 
 A city with no debt line is never called debt free. Of 76 such cities in Texas, at least 31 owe money in the state's own list.
-Out as well: every place whose debt total has a note saying it is probably wrong. That is Wisconsin, and three cities in Kentucky.
+Out as well: every place whose debt total has a note saying it is probably wrong. That is Wisconsin and Kentucky.
 The notes and the audits behind them are in places/us/spending-governments.
 """
 
@@ -61,19 +61,19 @@ PLACES = BASE + f""",
     ), peer AS (SELECT pk, months FROM near WHERE n = (peers + 1) / 2 AND peers >= 30
     ), ranked AS (SELECT kind, cents, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY cents) AS n, COUNT(*) OVER (PARTITION BY kind) AS places FROM owes
     ), usual AS (SELECT kind, cents FROM ranked WHERE n = (places + 1) / 2)
-    SELECT o.id, o.kind, o.months, o.cents, u.cents AS usual, p.months AS peer, o.water / o.spent AS water, o.power / o.spent AS power, NULL AS interest, o.closed
+    SELECT o.id, o.kind, o.months, o.cents, u.cents AS usual, p.months AS peer, o.water / o.spent AS water, o.power / o.spent AS power, NULL AS interest, o.closed, 0 AS doubted
     FROM owes o JOIN usual u ON u.kind = o.kind LEFT JOIN peer p ON p.pk = o.pk
     UNION ALL
-    SELECT id, kind, NULL, NULL, NULL, NULL, 0, 0, NULLIF(interest, 0), closed FROM asked WHERE debt IS NULL
+    SELECT id, kind, NULL, NULL, NULL, NULL, 0, 0, NULLIF(interest, 0), closed, 0 FROM asked WHERE debt IS NULL
     UNION ALL
-    SELECT t.id, t.kind, NULL, NULL, NULL, NULL, 0, 0, NULL, t.through FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
+    SELECT t.id, t.kind, NULL, NULL, NULL, NULL, 0, 0, NULL, t.through, 1 FROM f t JOIN f r ON r.pk = t.pk AND r.measure = 'about-population/population' AND r.category = '' AND r.period = '2022'
     WHERE t.measure = 'spending-governments/revenue' AND t.category = '' AND t.period = 'FY2022' AND t.active = 1 AND (t.state = 'wi' OR t.pk IN {wrong()}) AND t.kind IN ({KINDS}) AND r.value >= {SMALLEST}"""
 
 STATES = BASE + """,
     lined AS (SELECT state, months, ROW_NUMBER() OVER (PARTITION BY state ORDER BY months) AS n, COUNT(*) OVER (PARTITION BY state) AS cities,
                      SUM(months > 12) OVER (PARTITION BY state) AS over_year FROM cities)
     SELECT state AS id, months, cities, over_year AS n, 100.0 * over_year / cities AS share FROM lined WHERE n = (cities + 1) / 2
-    UNION ALL SELECT 'wi', NULL, NULL, NULL, NULL"""
+    UNION ALL SELECT 'wi', NULL, NULL, NULL, NULL UNION ALL SELECT 'ky', NULL, NULL, NULL, NULL"""
 
 
 def months(value, name):
@@ -81,6 +81,8 @@ def months(value, name):
         return "less than a month"
     return "about a month" if value < 1.5 else f"{{{name}}} months"
 
+
+KENTUCKY = "In the three Kentucky cities we set beside their own audits, the 2022 count was 0.6 to 1.8 times what the audit says."
 
 # Cities whose audits say something else. The notes of the source hold the same numbers.
 AUDITED = {
@@ -113,6 +115,8 @@ def say_place(row):
                 "it is about one and a half times what the city's own audit says. The yearly financial report of {place} should have the real figure.")
     if row["id"] in AUDITED:
         return "We can't tell you yet how many months of income {place} owes. " + AUDITED[row["id"]]
+    if row["doubted"]:
+        return "We can't tell you yet how much {place} owes. " + KENTUCKY + " The yearly financial report of {place} should say."
     if row["months"] is None:
         if row["interest"]:
             return "{place} listed no debt in the 2022 count. But it paid **{interest}** in interest that year, so it probably owed something. We can't tell you yet how much. Its yearly financial report should say."
@@ -142,6 +146,8 @@ def say_place(row):
 
 
 def say_state(row):
+    if row["id"] == "ky":
+        return "We left {place} out. " + KENTUCKY
     if row["months"] is None:
         return "Cities in {place} aren't in the comparisons on this page. In six of eight we checked, the Census count is about one and a half times what the city's own audit says."
     if row["cities"] == 1:

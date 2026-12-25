@@ -773,6 +773,7 @@ class _Checker:
             for part, most in (("title", 200), ("text", 300), ("where", 80)):
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
         self._council()
+        self._votes()
         self.result.figures or self.source.entries or self._link_only()
 
     def _same_site(self, row):
@@ -781,6 +782,27 @@ class _Checker:
         if download.address_problem(row["url"]) or download.address_problem(doc):
             return bool(download.address_problem(row["url"]))      # Already refused.
         return _host(row["url"]) == _host(doc) and not _is_shared(_host(doc))
+
+    def _votes(self):
+        """votes.csv has one line for each member, and the lines add up to the count in the entry."""
+        said = {row["id"]: entries.vote(row["text"]) for row in self.source.entries}
+        held = defaultdict(dict)
+        for row in source.votes(self.folder):
+            at, place = (row.file, row.line), registry.place(row["place"])
+            if not said.get(row["entry"]):
+                self.fix("votes", *at, f'"{row["entry"][:40]}" isn\'t an entry here with a count of votes.', "Use the id of a vote in entries.csv.")
+            elif row["vote"] not in ("yes", "no", "present", "absent"):
+                self.fix("votes", *at, f'"{row["vote"][:20]}" isn\'t a vote.', "Use yes, no, present or absent.")
+            elif not (row["member"] and row["name"] and row["seat"] and place and place.kind == "state"):
+                self.fix("votes", *at, "This line needs the member's official number, name, state and seat.", "Copy them from the official list.")
+            elif row["member"] in held[row["entry"]]:
+                self.fix("votes", *at, f"{row['name']} is on this vote twice.", "Keep one line for each member.")
+            held[row["entry"]][row["member"]] = row["vote"]
+        for name, votes in held.items():
+            vote, counted = said.get(name), Counter(votes.values())
+            if vote and (vote.yes, vote.no) != (counted["yes"], counted["no"]):
+                self.fix("votes", source.shown(self.folder / "votes.csv"), None, f"{name} says {vote.yes} yes to {vote.no} no, and the lines add up to "
+                         f"{counted['yes']} to {counted['no']}.", "Read the official list again.")
 
     def _council(self):
         """Every roll call of one council names the same number of people, counting who was absent."""

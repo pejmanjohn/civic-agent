@@ -4,7 +4,7 @@
 import { order, record, thing } from './records.ts';
 import { credit, heading, marks, twelve, wanted } from './twelve.ts';
 import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
-import { called, esc, full, inWords, its, lead, list, marked, month, noun, num, TAKES } from './words.ts';
+import { called, esc, full, inWords, its, lead, list, marked, month, noun, num, upper } from './words.ts';
 import { within, type Near, type Peers } from './view.ts';
 
 export const REPO = 'https://github.com/pejmanjohn/civic-agent';
@@ -87,18 +87,36 @@ function against(f: Fact, then: string, name: string): [then: string, other: str
 
 /** The first sentence is the answer, with its number in blue. Whatever follows is plain text. */
 export function said(f: Fact, name = ''): string {
-  const cut = /[.!?](?=\s+[A-Z0-9])/.exec(f.say), end = cut ? cut.index + 1 : f.say.length, first = f.say.slice(0, end);
+  const cut = /(?<!\b[A-Z])[.!?](?=\s+[A-Z0-9])/.exec(f.say), end = cut ? cut.index + 1 : f.say.length, first = f.say.slice(0, end);
   const [then, other] = against(f, f.say.slice(end).trim(), name);
   return `<div><p class="qa s"><span class="q">${esc(f.question)}</span> <span class="a">${blueIn(esc(first), esc(f.short))}</span></p>${other}${then ? `<p class="then">${esc(then)}</p>` : ''}<p class="note"><a href="${web(f.url)}">${esc(f.by)}</a></p></div>`;
 }
 
-/* The sentence a page without records opens with, from engine/opening.py. When it is about a year, the year stands under it. */
-const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/;
-const opens = (v: View) => (v.news.length || v.edge ? undefined : v.facts.find((f) => f.id === 'opening'));
+/* How a page without records opens. One place in seven has something that stands out, in a sentence from
+   engine/opening.py. The others would open with a count their people know already, so they open with the question
+   the missing record would answer, and the count comes after it. */
+const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/, COUNTS = new Set(['count', 'where', 'enrolled']);
+function opens(v: View): Fact | undefined {
+  if (v.news.length || v.edge) return undefined;
+  const state = v.card.kind === 'state' ? v.facts.find((f) => f.id === 'spending') : undefined;
+  return v.facts.find((f) => f.id === 'opening') ?? (state && { ...state, rule: 'count' });
+}
+const plain = (v: View, first: Fact) => COUNTS.has(first.rule ?? '') && !(first.rule === 'where' && v.card.kind === 'county');
+/** "It runs its own power company": the name is in the question already. A long sentence stops at its first turn, and the rest goes under it. */
+function crisp(v: View, first: Fact): [heavy: string, rest: string] {
+  const [one, more] = lead(first.say), said = one.replace(YEAR, '').replace(/ tax or serve people in [^:]+:/, ':'), short = first.question.includes(v.card.name) && said.startsWith(`${v.card.name} `) ? `It ${said.slice(v.card.name.length + 1)}` : said;
+  const turn = short.split(' ').length > 16 || /^\d+ public bodies:/.test(short) ? short.search(/: |, (?=a (?:bigger|smaller)|more than|less than)/) : -1;
+  return turn < 0 ? [short, more] : [`${short.slice(0, turn)}.`, `${upper(short.slice(turn).replace(/^[:,] /, ''))} ${more}`.trim()];
+}
+const they = (r: RecordId) => (/s$|and/.test(thing(r)) && r !== 'spending' ? { are: 'are', it: 'them' } : { are: 'is', it: 'it' });
 function headline(v: View): string {
   const { card, news: [news] } = v, first = opens(v);
   if (news) return qa(news.question, lead(news.answer)[0]);
-  if (first) return `<span class="q">${esc(first.question)}</span> <span class="a">${blueIn(esc(lead(first.say)[0].replace(YEAR, '')), esc(first.short))}</span>`;
+  if (first && plain(v, first)) {
+    const r = wanted(v), school = card.kind === 'school' && r === 'results', what = r === 'budget' ? 'Its budget is' : school ? 'The results are' : 'Its records are';
+    return qa(school ? `How well are students doing in ${card.name}?` : `What is ${card.name} doing with your money this year?`, `We can’t tell you yet. ${what} public, and nobody has added ${r === 'budget' ? 'it' : 'them'}.`);
+  }
+  if (first) return `<span class="q">${esc(first.question)}</span> <span class="a">${blueIn(esc(crisp(v, first)[0]), esc(first.short))}</span>`;
   if (card.kind === 'tribe') return qa(`What can you look up about ${card.name}?`, 'Nothing here yet.');
   return qa(`Can you look up what ${card.name} does with your money?`, v.edge ? `Not yet. The lights stop at ${v.edge}.` : `Not yet. Nobody has added ${card.name.length > 16 ? 'it' : card.name}.`);
 }
@@ -117,9 +135,14 @@ function lede(v: View): string {
   const n = v.neighbor, { card, news: [news] } = v;
   if (news) return `${lead(news.answer)[1] && `${marked(lead(news.answer)[1])} `}From <a href="${esc(news.href)}">${esc(news.title)}</a>.${news.printed ? `</p><p class="known">${news.printed}` : ''}`;
   const first = opens(v);
+  if (first && plain(v, first)) {
+    /* A number held against others like it says more than a count alone. */
+    const best = ['police', 'per-student', 'spending'].flatMap((id) => v.facts.filter((f) => f.id === id && /The middle among/.test(f.say) && (id !== 'police' || Number(f.short.replace(/[$,]/g, '')) >= 25)))[0];
+    return `What we can tell you: ${(best ? esc(best.say).replace(esc(best.short), '<b>$&</b>').replace(/(similar size was )(\$[\d,.]*\d)/, '$1<b>$2</b>') : esc([first.say, first.beside].filter(Boolean).join(' '))).replace(/^In /, 'in ')} <a class="from-whom" href="${web((best ?? first).url)}">${esc((best ?? first).by)}</a>`;
+  }
   if (first) {
-    const year = YEAR.exec(lead(first.say)[0])?.[1], own = first.add && card.squares[first.add as RecordId] ? ` ${esc(its(card.name))} own ${thing(first.add as RecordId)} would say. <b>Nobody has added ${/s$|and/.test(thing(first.add as RecordId)) ? 'them' : 'it'} yet.</b>` : '';
-    return `${[year && `That was in the year ending ${year}.`, lead(first.say)[1], first.beside].filter(Boolean).map((x) => esc(x as string)).join(' ')} <a class="from-whom" href="${web(first.url)}">${esc(first.by)}</a>${first.unknown ? `</p><p class="dek">What we can’t tell you: ${esc(first.unknown.replace(/^./, (c) => c.toLowerCase()))}${own}` : ''}`;
+    const add = first.add as RecordId | undefined, year = YEAR.exec(lead(first.say)[0])?.[1], own = add && card.squares[add] ? ` ${esc(its(card.name))} own ${thing(add)} would say. <b>Nobody has added ${they(add).it} yet.</b>` : '';
+    return `${[year && `That was in the year ending ${year}.`, crisp(v, first)[1], first.beside].filter(Boolean).map((x) => esc(x as string)).join(' ')} <a class="from-whom" href="${web(first.url)}">${esc(first.by)}</a>${first.unknown ? `</p><p class="dek">What we can’t tell you: ${esc(first.unknown.replace(/^./, (c) => c.toLowerCase()))}${own}` : ''}`;
   }
   if (card.kind === 'tribe') return 'A tribe is a government of its own, and it decides what to publish. If its records are public, an AI agent can bring them here, with somebody who knows them.';
   const start = 'Its records are public. They are scattered, and hard to read.', what = esc(noun(card, v.does));
@@ -148,14 +171,27 @@ const national = (v: View) => {
 
 const PLURAL: Partial<Record<Kind, string>> = { city: 'Cities and towns', town: 'Towns', county: 'Counties', school: 'School districts', district: 'Districts' };
 /** What to do under the headline: light it up when nothing is here, and see which of the twelve are missing. */
-const acts = (v: Pick<View, 'card' | 'does' | 'facts'>) => `<div class="acts">${v.card.lit ? '' : `<a class="btn lamp" href="#twelve" data-open="${wanted(v) ?? ''}">Light up ${esc(v.card.name.length > 22 ? `this ${noun(v.card, v.does)}` : v.card.name)}</a><span class="note">${TAKES}</span>`}${marks(v.card)}</div>`;
+function acts(v: Pick<View, 'card' | 'does' | 'facts'>): string {
+  const { card } = v, r = wanted(v);
+  if (card.lit || !r) return `<div class="acts">${marks(card)}</div>`;
+  return `<div class="acts"><a class="btn lamp" href="#twelve" data-open="${r}">Light up ${esc(card.name.length > 22 ? `this ${noun(card, v.does)}` : card.name)}</a><span class="note">Paste one line into Claude Code or Codex. About ten minutes, free.</span>
+<p class="no-agent">No agent? <a href="/send?place=${esc(card.id)}&amp;record=${r}">Send a link</a> to its ${esc(thing(r))}, and one picks it up from there.</p>${marks(card)}</div>`;
+}
+
+/** New York has a Town of Naples and a village called Naples. In a sentence it is "the Town of Naples". */
+function withThe(name: string, parts: Slots): Slots {
+  if (!/^(?:Town|Village|City) of /.test(name)) return parts;
+  const n = esc(name), the = n.replace(/^./, 'the $&'), start = new RegExp(`(^|>|[.!?:] )${n}`, 'g'), inside = new RegExp(`(?<![Tt]he )${n}`, 'g');
+  const say = (html: string) => html.replace(start, (_, before: string) => `${before}${before.endsWith(': ') ? the : upper(the)}`).replace(inside, the);
+  return { ...parts, ...Object.fromEntries((['headline', 'lede', 'acts', 'asking', 'squares', 'examples', 'national', 'other'] as const).map((k) => [k, say(parts[k])])) };
+}
 
 export function slots(v: View, near: Near): Slots {
   const { card, news: [news] } = v, where = full(card, v.stateName), county = card.kind === 'county' ? card.name : v.counties[0]?.name ?? '';
   const shot = news?.picture ? `<div class="shot">${news.picture}</div>` : news?.peers ? `<div class="shot">${stand(v, news, news.peers)}</div>` : '';
   const beside = v.others.filter((o) => o.kind === card.kind), around = map(v, near), lit = card.lit > 0;
   const fact = v.facts.find((f) => ['opening', 'police', 'per-student', 'spending'].includes(f.id))?.say.split(/(?<=[.])\s/)[0];
-  return {
+  return withThe(card.name, {
     title: `${where}: what is known and what is missing`,
     description: news ? `${news.question} ${news.answer.replaceAll('**', '')} From the official record of ${where}.` : `${fact || `Nobody has opened ${its(card.name)} records yet.`} See what national records say about ${where}, what is missing, and how to add it.`,
     ground: lit ? '' : 'night', name: esc(card.name), notice: '',
@@ -164,7 +200,7 @@ export function slots(v: View, near: Near): Slots {
     compare: bars(v), asking: heading(v), squares: twelve(v, v.held, near.files), credit: credit(v),
     examples: lit ? '' : (near.examples ?? '').replaceAll('{place}', esc(card.name)),
     national: national(v), leads: leads(card), other: `${shot && around ? `<div class="spot-map">${around}</div>` : ''}${others(v.others, county, spans(v))}`,
-  };
+  });
 }
 
 /** When the database can't be reached. The name comes from the registry, and the page says what is wrong. */

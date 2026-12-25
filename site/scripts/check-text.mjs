@@ -15,6 +15,7 @@ const moved = new Set(readFileSync(join(root, '_redirects'), 'utf8').split('\n')
 const BAD = [
   [/\bundefined\b|\bNaN\b|\[object |\bInfinity\b(?! [A-Z(])/, 'a value that is not there'], [/\{[a-z0-9_]+\}/, 'an unfilled figure'], [/\u2014/, 'a long dash'],
   [/(?<![\w/.])(?:wa|us)\/[a-z-]+\/[a-z_]+/, 'a name from our own files'],
+  [/(?<![\w/@.:?=&-])[a-z]+_[a-z_]+\b(?![\w/=.])/, 'a word only a programmer uses'],
   [/\b(with|beat|behind|beyond|than|against|for) prices\b|\bprices (and (population|enrollment)|together|alone|explain|rose|grew|fell)\b/i, 'prices where the site says inflation'],
   [/\*\*|\]\(/, 'raw markup'], [/(?<![\d.,+\u2212])1 (cities|counties|years|districts|students|residents|days|months|sources)\b/, 'one of many'], [/\$-|--\d|\+\$0\b(?!\.\d)/, 'a badly signed amount'], [/[a-z] {2,}[a-z]|[a-z\d] +[.,;](?=\s)/, 'a stray space'],
 ];
