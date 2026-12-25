@@ -26,8 +26,11 @@ const groups = [
     // Not beside next.test.mjs, which empties the holds that a loop needs.
     "test/keep.test.mjs",
   ],
-  ["test/next.test.mjs", "test/first-reply.test.mjs"],
+  ["test/next.test.mjs"],
+  // Fifth, because it finds its pretend GitHub by counting from here.
   ["test/live.test.mjs"],
+  // Not beside next.test.mjs, which plays 950 people. On a small computer an answer here would run out of its four seconds.
+  ["test/first-reply.test.mjs"],
 ].map((files, i) => {
   const port = first + i;
   const state = ".local/test-state-" + i;
