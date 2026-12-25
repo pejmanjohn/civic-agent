@@ -1,0 +1,681 @@
+[
+  {
+    "place": "ri/providence",
+    "measure": "spent",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "The state reports 2024 figures here. The city's 2024 audit shows the state's 2023 totals in both the summary and the city reconciliation."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "received",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "The state reports 2024 figures here. The city's 2024 audit shows the state's 2023 totals in both the summary and the city reconciliation."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "school_spent",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "The school reconciliation in the city's 2024 audit agrees with the state's 2024 figures. The audit summary shows the state's 2023 figures."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "school_received",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "The school reconciliation in the city's 2024 audit agrees with the state's 2024 figures. The audit summary shows the state's 2023 figures."
+  },
+  {
+    "place": "ri/scituate-town",
+    "measure": "spent",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Scituate changed its year end. This report covers 15 months, April 1, 2023 to June 30, 2024. Other years cover 12 months."
+  },
+  {
+    "place": "ri/east-providence",
+    "measure": "spent",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "The city's audit ends October 31. Its supplemental tables say June 30 and use figures from the October audit."
+  },
+  {
+    "place": "ri/scituate-town",
+    "measure": "received",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Scituate changed its year end. This report covers 15 months, April 1, 2023 to June 30, 2024. Other years cover 12 months."
+  },
+  {
+    "place": "ri/east-providence",
+    "measure": "received",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "The city's audit ends October 31. Its supplemental tables say June 30 and use figures from the October audit."
+  },
+  {
+    "place": "ri/scituate-town",
+    "measure": "school_spent",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Scituate changed its year end. This report covers 15 months, April 1, 2023 to June 30, 2024. Other years cover 12 months."
+  },
+  {
+    "place": "ri/east-providence",
+    "measure": "school_spent",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "The city's audit ends October 31. Its supplemental tables say June 30 and use figures from the October audit."
+  },
+  {
+    "place": "ri/scituate-town",
+    "measure": "school_received",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Scituate changed its year end. This report covers 15 months, April 1, 2023 to June 30, 2024. Other years cover 12 months."
+  },
+  {
+    "place": "ri/east-providence",
+    "measure": "school_received",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "The city's audit ends October 31. Its supplemental tables say June 30 and use figures from the October audit."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "spent",
+    "period": "FY2020",
+    "kind": "other",
+    "note": "Includes $129,520,000 listed as capital outlays in general government. The file lists the same amount as borrowed that year."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "spent",
+    "category": "General government",
+    "period": "FY2020",
+    "kind": "other",
+    "note": "Includes $129,520,000 listed as capital outlays in general government. The file lists the same amount as borrowed that year."
+  },
+  {
+    "place": "ri/exeter-town",
+    "measure": "spent",
+    "period": "FY2020",
+    "kind": "other",
+    "note": "The town's 2020 audit prints $16,386,737 on this form."
+  },
+  {
+    "place": "ri/exeter-town",
+    "measure": "received",
+    "period": "FY2020",
+    "kind": "other",
+    "note": "The town's 2020 audit prints $16,467,993 on this form."
+  },
+  {
+    "place": "ri/coventry-town",
+    "measure": "spent",
+    "period": "FY2019",
+    "kind": "as_filed",
+    "note": "This year's money in, money out and change in savings are $64,787 apart in the state's file."
+  },
+  {
+    "place": "ri/scituate-town",
+    "measure": "spent",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "This year's money in, money out and change in savings are $14,947 apart in the state's file."
+  },
+  {
+    "place": "ri/schools/chariho",
+    "measure": "school_received",
+    "category": "State aid",
+    "period": "FY2019",
+    "kind": "moved",
+    "note": "From 2018 to 2019 state aid goes from $3.2 million to $15.7 million, and money from cities and towns from $51.8 million to $41.0 million."
+  },
+  {
+    "place": "ri/schools/chariho",
+    "measure": "school_received",
+    "category": "From cities and towns",
+    "period": "FY2019",
+    "kind": "moved",
+    "note": "From 2018 to 2019 money from cities and towns goes from $51.8 million to $41.0 million, and state aid from $3.2 million to $15.7 million."
+  },
+  {
+    "place": "ri/barrington-town",
+    "measure": "received",
+    "category": "Other",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The file shows this same amount, below zero, in both 2023 and 2024."
+  },
+  {
+    "place": "ri/barrington-town",
+    "measure": "received",
+    "category": "Other",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The file shows this same amount, below zero, in both 2023 and 2024."
+  },
+  {
+    "place": "ri/cumberland-town",
+    "measure": "spent",
+    "category": "Fire",
+    "period": "FY2019",
+    "kind": "moved",
+    "note": "The file shows no fire spending from 2019 on. Other public safety goes from $0.2 million to $2.6 million that year."
+  },
+  {
+    "place": "ri/barrington-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $2,240,889 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/barrington-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $2,240,889 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/bristol-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $2,073,072 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/bristol-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $2,073,072 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/bristol-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $3,513,999 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/bristol-town",
+    "measure": "spent",
+    "category": "Planning",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The file shows this going from $746,689 in 2022 to $3,256,646 in 2023."
+  },
+  {
+    "place": "ri/burrillville-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $2,230,945 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/central-falls",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $1,324,743 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/charlestown-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $1,424,946 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/charlestown-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "The year before included $1,424,946 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/charlestown-town",
+    "measure": "received",
+    "category": "Other",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The file shows this going from $425,782 in 2022 to $1,921,339 in 2023."
+  },
+  {
+    "place": "ri/charlestown-town",
+    "measure": "received",
+    "category": "Other",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The file shows this going from $1,921,339 in 2023 to $7,580 in 2024."
+  },
+  {
+    "place": "ri/coventry-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $2,300,617 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/coventry-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $2,300,617 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/coventry-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $1,602,199 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/coventry-town",
+    "measure": "spent",
+    "category": "Emergency dispatch",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The file shows this going from $1,295,903 in 2020 to $48,931 in 2021."
+  },
+  {
+    "place": "ri/cranston",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The file shows this going from $331,661 in 2019 to $1,673,871 in 2020."
+  },
+  {
+    "place": "ri/cranston",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $15,324,961 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/cumberland-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $2,251,172 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/cumberland-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $1,177,700 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/cumberland-town",
+    "measure": "spent",
+    "category": "Other public safety",
+    "period": "FY2019",
+    "kind": "as_filed",
+    "note": "The file shows this going from $214,564 in 2018 to $2,648,594 in 2019."
+  },
+  {
+    "place": "ri/east-greenwich-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $1,870,938 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/east-greenwich-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $1,870,938 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/east-providence",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The file shows this going from $2,534,501 in 2019 to $247,983 in 2020."
+  },
+  {
+    "place": "ri/east-providence",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $5,826,524 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/glocester-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $1,251,842 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/hopkinton-town",
+    "measure": "received",
+    "category": "Other",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The file shows this going from $93,703 in 2022 to $1,326,894 in 2023."
+  },
+  {
+    "place": "ri/hopkinton-town",
+    "measure": "received",
+    "category": "Other",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The file shows this going from $1,326,894 in 2023 to $81,908 in 2024."
+  },
+  {
+    "place": "ri/johnston-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $4,786,208 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/johnston-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $4,786,208 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/narragansett-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The file shows this going from $69,626 in 2022 to $1,207,866 in 2023."
+  },
+  {
+    "place": "ri/new-shoreham-town",
+    "measure": "spent",
+    "category": "Fire",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "The file shows this going from $160 in 2021 to $1,288,887 in 2022."
+  },
+  {
+    "place": "ri/newport",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $1,829,734 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/newport",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $3,200,136 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/north-kingstown-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $1,726,502 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/north-kingstown-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Includes $2,535,728 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/north-kingstown-town",
+    "measure": "received",
+    "category": "Other",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The file shows this going from $229,134 in 2019 to $1,391,255 in 2020."
+  },
+  {
+    "place": "ri/north-kingstown-town",
+    "measure": "spent",
+    "category": "Other public safety",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The file shows this going from $1,713,507 in 2020 to $220,651 in 2021."
+  },
+  {
+    "place": "ri/north-providence-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $5,488,100 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/north-providence-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $5,488,100 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/north-smithfield-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $1,647,452 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/pawtucket",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $10,772,557 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/pawtucket",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $10,772,557 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/pawtucket",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Includes $32,640,402 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $47,410,813 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "spent",
+    "category": "General government",
+    "period": "FY2021",
+    "kind": "as_filed",
+    "note": "The file shows this going from $165,178,438 in 2020 to $37,113,975 in 2021."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "spent",
+    "category": "Social services",
+    "period": "FY2022",
+    "kind": "as_filed",
+    "note": "The file shows this going from $5,555,010 in 2021 to $34,384,807 in 2022."
+  },
+  {
+    "place": "ri/scituate-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2024",
+    "kind": "other",
+    "note": "Includes $1,210,878 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/smithfield-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $2,907,589 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/smithfield-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $2,907,589 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/smithfield-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $2,637,482 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/south-kingstown-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $1,472,133 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/south-kingstown-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $1,472,133 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/warwick",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $8,593,593 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/west-warwick-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $3,402,043 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/west-warwick-town",
+    "measure": "spent",
+    "category": "Other public safety",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The file shows this going from $3,489 in 2023 to $1,429,844 in 2024."
+  },
+  {
+    "place": "ri/westerly-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2020",
+    "kind": "as_filed",
+    "note": "The file shows this going from $1,392,019 in 2019 to $3,526 in 2020."
+  },
+  {
+    "place": "ri/westerly-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $2,254,322 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/westerly-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2022",
+    "kind": "other",
+    "note": "The year before included $2,254,322 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/westerly-town",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2023",
+    "kind": "other",
+    "note": "Includes $1,464,523 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/woonsocket",
+    "measure": "received",
+    "category": "Federal aid",
+    "period": "FY2021",
+    "kind": "other",
+    "note": "Includes $6,318,312 the file lists as COVID aid."
+  },
+  {
+    "place": "ri/woonsocket",
+    "measure": "school_received",
+    "category": "Other",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The file shows this going from $4,177,468 in 2022 to $808,372 in 2023."
+  },
+  {
+    "place": "ri/pawtucket",
+    "measure": "spent",
+    "category": "General government",
+    "period": "FY2024",
+    "kind": "as_filed",
+    "note": "The state's file shows this going from $10,598,329 in 2023 to $39,915,927 in 2024. It doesn't say why."
+  },
+  {
+    "place": "ri/providence",
+    "measure": "spent",
+    "category": "Social services",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The state's file shows this going from $34,384,807 in 2022 to $60,430,783 in 2023. It doesn't say why."
+  }
+]

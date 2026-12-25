@@ -1,0 +1,114 @@
+[
+  {
+    "place": "la/schools/madison-parish",
+    "measure": "graduation",
+    "period": "2016-17",
+    "kind": "as_filed",
+    "note": "The state's table prints 40.4% for this class, between 66.4% the year before and 64% the year after. It doesn't say why."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "score",
+    "period": "2025-26",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2025-26",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2023-24",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2022-23",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2021-22",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2020-21",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2019-20",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2018-19",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2017-18",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "graduation",
+    "period": "2016-17",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "english",
+    "period": "2025-26",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "english",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "math",
+    "period": "2025-26",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  },
+  {
+    "place": "la/schools/orleans-parish",
+    "measure": "math",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "This is the state's Orleans Parish group. It includes charter schools with separate federal district numbers. Federal figures for the parish district alone cover fewer schools."
+  }
+]

@@ -1,5 +1,5 @@
 /* Finds layout mistakes in the page that is open: sideways scroll, words past the edge of the
-   screen, words cut off, and words printed over other words. Plain script, so it runs in a console
+   screen, words cut off, words printed over other words, and parts that run over the foot. Plain script, so it runs in a console
    or through any browser tool. Returns a list of problems. npm run check:layout runs it everywhere. */
 (() => {
   const problems = [], width = document.documentElement.clientWidth;
@@ -42,6 +42,12 @@
       const text = el.value || el.placeholder, edges = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((n, k) => n + parseFloat(s[k]), 0), room = el.getBoundingClientRect().width - edges;
       if (pen.measureText(text).width + (parseFloat(s.letterSpacing) || 0) * text.length > room + 1) problems.push(`cut off: input "${text}"`);
     }
+  }
+  /* A part that floats can fall out of a section that has nothing else in it, and land on what comes after the page. */
+  const foot = document.querySelector('body > footer, footer')?.getBoundingClientRect().top;
+  if (foot !== undefined) for (const el of document.querySelectorAll('main > *, main > * > *, main > * > * > *')) {
+    const box = el.getBoundingClientRect();
+    if (box.height && box.bottom > foot + 1 && !el.closest('dialog, .watch') && getComputedStyle(el).position !== 'fixed' && el.checkVisibility()) problems.push(`over the foot of the page: ${name(el)} ends ${Math.round(box.bottom - foot)} below its top`);
   }
   return [...new Set(problems)];
 })()

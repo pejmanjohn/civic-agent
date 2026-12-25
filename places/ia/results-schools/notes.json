@@ -1,0 +1,41 @@
+[
+  {
+    "place": "ia/schools/cam",
+    "measure": "graduation",
+    "category": "",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "Most of this class, 345 of 383 students, was at Iowa Connections Academy High School. CAM’s other high school graduated 36 of 38."
+  },
+  {
+    "place": "ia/schools/cam",
+    "measure": "graduation",
+    "category": "",
+    "period": "2023-24",
+    "kind": "other",
+    "note": "Most of this class, 262 of 300 students, was at Iowa Connections Academy High School. CAM’s other high school graduated 36 of 38."
+  },
+  {
+    "place": "ia/schools/clayton-ridge",
+    "measure": "graduation",
+    "category": "",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "Most of this class, 200 of 251 students, was at Iowa Virtual Academy. Clayton Ridge High School graduated 51 of 51."
+  },
+  {
+    "place": "ia/schools/clayton-ridge",
+    "measure": "graduation",
+    "category": "",
+    "period": "2023-24",
+    "kind": "other",
+    "note": "Most of this class, 160 of 200 students, was at Iowa Virtual Academy. Clayton Ridge High School graduated 40 of 40."
+  },
+  {
+    "place": "ia/schools/keota",
+    "measure": "graduates",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "The state's file has 26 students here in 2020-21 and 10 in 2021-22. It doesn't say why."
+  }
+]

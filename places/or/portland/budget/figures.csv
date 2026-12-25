@@ -1,0 +1,19 @@
+place,measure,category,period_type,period,value,status,through,doc
+or/portland,programs,,fiscal_year,FY2027,4484113529,final,,book-2027
+or/portland,programs,"Finance, homeless shelters, city attorney and other offices (City Administrator)",fiscal_year,FY2027,279392757,final,,book-2027
+or/portland,programs,City Council,fiscal_year,FY2027,20816116,final,,book-2027
+or/portland,programs,"Police and fire pensions, staff health insurance, buildings and technology (City Operations)",fiscal_year,FY2027,820897837,final,,book-2027
+or/portland,programs,"Housing, climate grants, permits and business support (Community & Economic Development)",fiscal_year,FY2027,690205363,final,,book-2027
+or/portland,programs,Office of the City Auditor,fiscal_year,FY2027,14599982,final,,book-2027
+or/portland,programs,Office of the Mayor,fiscal_year,FY2027,3525479,final,,book-2027
+or/portland,programs,"Police, fire, 911 and emergency response (Public Safety)",fiscal_year,FY2027,616503210,final,,book-2027
+or/portland,programs,"Water, sewers, streets and parks (Public Works)",fiscal_year,FY2027,2038172785,final,,book-2027
+or/portland,general_fund,,fiscal_year,FY2027,1186002037,final,,book-2027
+or/portland,general_fund,"Debt, reserves, finance, homeless shelters and city attorney (City Administrator)",fiscal_year,FY2027,234666519,final,,book-2027
+or/portland,general_fund,City Council,fiscal_year,FY2027,20816116,final,,book-2027
+or/portland,general_fund,"Personnel, central offices and police oversight (City Operations)",fiscal_year,FY2027,91268628,final,,book-2027
+or/portland,general_fund,"Planning, housing and business support (Community & Economic Development)",fiscal_year,FY2027,60339960,final,,book-2027
+or/portland,general_fund,Office of the City Auditor,fiscal_year,FY2027,14599982,final,,book-2027
+or/portland,general_fund,Office of the Mayor,fiscal_year,FY2027,3525479,final,,book-2027
+or/portland,general_fund,"Police, fire and emergency response (Public Safety)",fiscal_year,FY2027,560861338,final,,book-2027
+or/portland,general_fund,Parks and public works offices (Public Works),fiscal_year,FY2027,199924015,final,,book-2027

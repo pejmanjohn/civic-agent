@@ -2,11 +2,23 @@
 
 In {water} of American cities, the biggest bill is water and sewers. Police come first in {police}.
 
-No bill wins everywhere, because cities don't all do the same jobs. Some run a power company. A few run the schools.^ And the biggest bill usually isn't most of the money. In a typical city, the one in the middle of the list, it is {share} of what the city spends.
+[place: biggest-bill]
 
-^ Water and sewers are counted together here. Counted separately, police would come first most often.
+## Do my taxes pay for the water and sewers?
+Contents: Who pays for water
+> Mostly not. Customers do, through their water and sewer bills. A typical city that runs a system spent {water_each} a year for each resident, or {water_month} a month.
+Key: water_each
 
-These numbers cover {cities} cities with at least 1,000 people. They come from the 2022 count, the newest year the Census Bureau asked every city what it spent. Each city's budget year ended between July 2021 and June 2022.
+That is the city's spending divided among its residents. It isn't what a household pays for water.
+
+In the 2022 count, the cities on this page spent {water_total} on water and sewers and collected about $81 billion in charges for them.^ In 9 out of 10 cities, the charges covered at least half of the cost.
+
+^ Charges also pay back money borrowed for older projects, so a city that collects more than it spends isn't always making a profit.
+
+## Is it the same in every city?
+Contents: Every city
+> No. Water and sewers come first in {water} of cities and police in {police}, and the biggest bill is usually only {share} of the spending.
+Key: share
 
 [chart: first]
 
@@ -16,20 +28,11 @@ These numbers cover {cities} cities with at least 1,000 people. They come from t
 
 @ Something else: Parks, fire protection, schools, hospitals and more.
 
-[place: biggest-bill]
+No bill wins everywhere, because cities don't all do the same jobs. Some run a power company. A few run the schools.^
 
-Whatever your city's biggest bill is, read it as one year, not a habit. A new fire station or water plant counts in the year it is built.
+^ Water and sewers are counted together here. Counted separately, police would come first most often.
 
-## Do my taxes pay for the water and sewers?
-Contents: Who pays for water
-> Mostly not. Customers do, through their water and sewer bills. A typical city that runs a system spent {water_each} a year for each resident, or {water_month} a month.
-Key: water_each
-
-That is what the city spent for each person, not anyone's water bill.
-
-In the 2022 count, the cities on this page spent {water_total} on water and sewers and collected about $81 billion in charges for them.^ In 9 out of 10 cities, the charges covered at least half of the cost.
-
-^ Charges also pay back money borrowed for older projects, so a city that collects more than it spends isn't always making a profit.
+Whatever your city's biggest bill is, read it as one year, not a habit. A new fire station or water plant counts in the year it is built. These numbers cover {cities} cities with at least 1,000 people. They come from the 2022 count, the newest year the Census Bureau asked every city what it spent.
 
 ## Why isn't it schools?
 Contents: Schools
@@ -59,6 +62,7 @@ And {no_police} of cities reported no police bill at all. Somebody else may do t
 
 ## How we know
 
+- For a typical city its size, we take the hundred cities just larger and the hundred just smaller that pay for the same service, keep those with between half and twice as many people, and use the one in the middle. With fewer than ten such cities there is no comparison, so the very biggest cities have none. Towns are set beside towns, and counties beside counties.
 - Every five years the Census Bureau asks every city, county and district what it spent. We left out {left_out} cities where the bureau had to estimate most of the spending itself. Counting them hardly changes the answer.
 - We ranked single services only. We left out interest, payments a city passes on to others, such as a county, and a group called "other." That group holds trash, airports, inspections and costs a city didn't sort. In {loose_first} of cities it is bigger than any one service, but it is a pile of different things and not one bill.
 - Grouping matters. We count water and sewers as one bill, because they are two ends of the same pipes. Counted as one bill, police and fire pass water and sewers in some cities. Then police and fire come first in {safety} of cities, and water and sewers in {water_beside_safety}.

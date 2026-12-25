@@ -1,0 +1,170 @@
+[
+  {
+    "place": "tx",
+    "measure": "texas_graduation",
+    "period": "2020-21",
+    "kind": "other",
+    "note": "Texas changed what seniors had to do to graduate in 2020-21. The state's report says so on page 50 of the file."
+  },
+  {
+    "place": "tx/schools/san-marcos",
+    "measure": "class",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "The state's file has 166 students in this class. The classes before and after it have 567 and 580. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/san-marcos",
+    "measure": "graduation",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "This rate covers 166 students. The classes before and after it have 567 and 580. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/fort-stockton",
+    "measure": "class",
+    "period": "2023-24",
+    "kind": "as_filed",
+    "note": "The state's file has 441 students in this class, up from 212 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/fort-stockton",
+    "measure": "class",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "The state's file has 1,303 students in this class, up from 441 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/grape-creek",
+    "measure": "class",
+    "period": "2023-24",
+    "kind": "as_filed",
+    "note": "The state's file has 5 students in this class. The classes before and after it have 61 and 74. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/tuloso-midway",
+    "measure": "class",
+    "period": "2020-21",
+    "kind": "as_filed",
+    "note": "The state's file has 55 students in this class. The next class has 273. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/tuloso-midway",
+    "measure": "class",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "The state's file has 273 students in this class, up from 55 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/san-marcos",
+    "measure": "dropout",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "This rate covers 166 students. The classes before and after it have 567 and 580. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/fort-stockton",
+    "measure": "graduation",
+    "period": "2023-24",
+    "kind": "as_filed",
+    "note": "This rate covers 441 students, up from 212 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/fort-stockton",
+    "measure": "dropout",
+    "period": "2023-24",
+    "kind": "as_filed",
+    "note": "This rate covers 441 students, up from 212 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/fort-stockton",
+    "measure": "graduation",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "This rate covers 1,303 students, up from 441 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/fort-stockton",
+    "measure": "dropout",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "This rate covers 1,303 students, up from 441 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/winona",
+    "measure": "class",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "The state's file has 8 students in this class, down from 72 the year before. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/winona",
+    "measure": "graduation",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "This rate covers 8 students. The class before it has 72. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/winona",
+    "measure": "dropout",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "This rate covers 8 students. The class before it has 72. The file doesn't say why."
+  },
+  {
+    "place": "tx/schools/benjamin",
+    "measure": "class",
+    "period": "2023-24",
+    "kind": "as_filed",
+    "note": "The state's file has 15 students here in 2022-23 and 6 in 2023-24. It doesn't say why."
+  },
+  {
+    "place": "tx/schools/charlotte",
+    "measure": "class",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "The state's file has 7 students here in 2020-21 and 33 in 2021-22. It doesn't say why."
+  },
+  {
+    "place": "tx/schools/covington",
+    "measure": "class",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "The state's file has 12 students here in 2023-24 and 30 in 2024-25. It doesn't say why."
+  },
+  {
+    "place": "tx/schools/grape-creek",
+    "measure": "class",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "The state's file has 5 students here in 2023-24 and 74 in 2024-25. It doesn't say why."
+  },
+  {
+    "place": "tx/schools/leggett",
+    "measure": "class",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "The state's file has 16 students here in 2020-21 and 6 in 2021-22. It doesn't say why."
+  },
+  {
+    "place": "tx/schools/rising-star",
+    "measure": "class",
+    "period": "2021-22",
+    "kind": "as_filed",
+    "note": "The state's file has 15 students here in 2020-21 and 6 in 2021-22. It doesn't say why."
+  },
+  {
+    "place": "tx/schools/rochelle",
+    "measure": "class",
+    "period": "2022-23",
+    "kind": "as_filed",
+    "note": "The state's file has 5 students here in 2021-22 and 14 in 2022-23. It doesn't say why."
+  },
+  {
+    "place": "tx/schools/san-marcos",
+    "measure": "class",
+    "period": "2022-23",
+    "kind": "as_filed",
+    "note": "The state's file has 166 students here in 2021-22 and 580 in 2022-23. It doesn't say why."
+  }
+]

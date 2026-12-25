@@ -5,7 +5,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { createGzip } from 'node:zlib';
-import { find, page } from './place.mjs';
+import { find, page, picture } from './place.mjs';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), port = Number(process.argv[2] ?? 4321);
 const types = { '.webp': 'image/webp', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
@@ -32,6 +32,17 @@ async function answer(req, res) {
   if (url.pathname === '/where') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'private, no-store' }).end(JSON.stringify({ state: process.env.STATE ?? 'oh' })); return; }
   /* What the Worker says is being added right now. LIVE is a made-up file in its shape, for trying the pages. */
   if (url.pathname === '/live.json' && process.env.LIVE) { res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(process.env.LIVE)); return; }
+  /* The picture of a place, drawn as the Worker draws it. */
+  const card = /^\/card\/(.+)\.png$/.exec(url.pathname);
+  if (card) { const png = await picture(card[1]); if (png) res.writeHead(200, { 'content-type': 'image/png' }).end(png); else res.writeHead(404).end(); return; }
+  /* A link somebody sends. Nothing is kept here. With LIVE set it answers in the Worker's shape, so the page can be tried. */
+  if (url.pathname === '/send' && req.method === 'POST') {
+    const given = process.env.LIVE && JSON.parse(await new Response(req).text()), host = given && new URL(given.link).hostname;
+    if (!given) { res.writeHead(404).end(); return; }
+    const ok = /\.(gov|us|org)$/.test(host), said = ok ? { ok, waiting: 1, say: 'Thank you. The next agent that takes this record opens your link.' } : { ok, why: 'official', say: `We can’t tell if ${host} belongs to this place. Send a page from its own website. Or send it with GitHub, where a person looks at it.`, github: 'https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml' };
+    res.writeHead(ok ? 200 : 422, { 'content-type': 'application/json' }).end(JSON.stringify(said));
+    return;
+  }
   /* Profile photos, from a folder with a file for each name. Without PEOPLE nobody has one, and names stand alone. */
   if (url.pathname.startsWith('/people/')) {
     const photo = join(resolve(process.env.PEOPLE ?? 'none'), normalize(url.pathname).slice(8));

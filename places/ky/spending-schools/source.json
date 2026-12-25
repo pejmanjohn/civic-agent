@@ -1,0 +1,77 @@
+{
+  "title": "What Kentucky's school districts took in and spent",
+  "publisher": "Kentucky Department of Education",
+  "url": "https://www.education.ky.gov/districts/FinRept/Pages/Fund%20Balances,%20Revenues%20and%20Expenditures,%20Chart%20of%20Accounts,%20Indirect%20Cost%20Rates%20and%20Key%20Financial%20Indicators.aspx",
+  "records": [
+    "spending"
+  ],
+  "covers": "Audited revenue for 171 Kentucky school districts for years ending in June 2020 to 2025. Spending covers the same years except 2023. Attendance and spending per student cover 2023, 2024 and 2025. Construction covers 145 to 164 districts a year. The state's file is blank for the rest.",
+  "leaves_out": "Spending totals for 2023, which disagree with the state's own per-student figures. Attendance and spending per student before 2023, when most counts repeat 2019. Day care funds and transfers. Separate figures for West Point. This is what school districts spend, not the state government.",
+  "updates": "Yearly. The state posts the latest year on its district finance page before moving it to the archive.",
+  "next": "2027-08-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "06-30",
+  "headline": {
+    "asks": "How much do Kentucky's school districts spend per student?",
+    "answers": "$20,350 for each student in attendance, in the year ending June 2025. Two years earlier, it was $19,097. Construction funds are not counted."
+  },
+  "measures": {
+    "spent": {
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "record": "spending",
+      "label": "Spent, not counting the construction fund",
+      "definition": "Teaching, support, meals, buses and debt payments. Counts staff benefits and other costs the state pays for the district. Leaves out the construction fund, the day care fund and transfers."
+    },
+    "construction": {
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "record": "spending",
+      "label": "Spent from the construction fund",
+      "definition": "The state counts land, building work, some debt payments and costs of issuing bonds in the construction fund. District audits may list bond costs separately. A large project can make a year stand out."
+    },
+    "revenue": {
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "record": "spending",
+      "label": "Money taken in, not counting the construction fund",
+      "definition": "Local, state and federal money, plus new loans and sales. State money counts what the state pays for the district, such as staff benefits. Leaves out the construction and day care funds and transfers."
+    },
+    "per_student": {
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "record": "spending",
+      "label": "Spent per student in attendance",
+      "definition": "Spending outside the construction fund, debt payments included, divided by average daily attendance. That count is lower than enrollment, so this is higher than spending per enrolled student."
+    },
+    "attendance": {
+      "record": "spending",
+      "label": "Students in attendance on an average day",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Average daily attendance before the state's adjustments. It isn't the number enrolled. The state divides spending by this count."
+    },
+    "all_districts": {
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "record": "spending",
+      "label": "Spent by all Kentucky school districts together",
+      "definition": "The state's total for school districts, not for state government. It excludes construction funds, day care funds and transfers. The 2020 total includes West Point, which has no separate entry here."
+    },
+    "all_per_student": {
+      "unit": "usd",
+      "basis": "filed_actual",
+      "topic": "schools",
+      "record": "spending",
+      "label": "Spent per student in attendance, all Kentucky districts",
+      "definition": "All districts' spending outside construction funds, debt payments included, divided by average daily attendance. The state calls it State Per Pupil."
+    }
+  }
+}

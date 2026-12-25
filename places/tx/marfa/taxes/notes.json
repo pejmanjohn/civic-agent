@@ -1,0 +1,10 @@
+[
+  {
+    "place": "tx/marfa",
+    "measure": "rate",
+    "category": "Debt payments",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file has 0.14803% for this part in 2024 and 0.37928% in 2025. It doesn't say why."
+  }
+]

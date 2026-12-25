@@ -18,7 +18,7 @@ export const site = {
   /* `brief` is for a phone, where the links have to fit on one line. */
   nav: [
     { label: 'The twelve records', brief: 'Records', href: '/records' },
-    { label: 'Light up your town', brief: 'Light it up', href: '/build' },
+    { label: 'Light up your town', brief: 'Help', href: '/build' },
     { label: 'Ask your AI', brief: 'Ask', href: '/ask' },
     { label: 'About', href: '/about' },
   ] as { label: string; brief?: string; href: string }[],

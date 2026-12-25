@@ -1,0 +1,35 @@
+{
+  "title": "Portland's adopted budget",
+  "headline": {
+    "asks": "What does Portland plan to spend the most on?",
+    "answers": "Water, sewers, streets and parks. They get $2.0 billion of the $4.5 billion for programs and projects."
+  },
+  "publisher": "City of Portland, City Budget Office",
+  "url": "https://www.portland.gov/budget/2026-2027-budget/development/adopted",
+  "records": [
+    "budget"
+  ],
+  "covers": "What Portland budgeted for July 2026 through June 2027, as adopted on June 17, 2026. One list is the cost of programs and building projects from every fund. The other is the General Fund. Most General Fund money is in both lists, so don't add them together.",
+  "leaves_out": "Actual spending. The council changed this budget in July 2026, and later changes aren't here. The city's $8.5 billion total, which counts money moved inside the city twice. Prosper Portland's own budget. Portland regrouped its offices, so earlier years aren't comparable.",
+  "updates": "Every year",
+  "retrieved": "2026-12-24",
+  "year_ends": "06-30",
+  "measures": {
+    "programs": {
+      "record": "budget",
+      "label": "Programs and building projects, all funds",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Leaves out debt payments, reserves and transfers between funds. Still counts about $521 million twice, because one city office pays another for services such as vehicles and technology.",
+      "topic": "general"
+    },
+    "general_fund": {
+      "record": "budget",
+      "label": "General Fund budget",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "The city's main fund for services such as police, fire and parks. Some of it is set aside for specific uses. It includes $85.4 million in debt payments, reserves and transfers to other funds.",
+      "topic": "general"
+    }
+  }
+}

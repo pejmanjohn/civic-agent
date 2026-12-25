@@ -1,0 +1,19 @@
+{
+  "documents": [
+    {
+      "id": "minutes-97",
+      "url": "https://www.amherstma.gov/AgendaCenter/ViewFile/Minutes/_09142026-97",
+      "sha256": "5ce1637972af9eeffcedb4b1016c4b2f9fedf5a57e965c430b92d342505a901c"
+    },
+    {
+      "id": "minutes-130",
+      "url": "https://www.amherstma.gov/AgendaCenter/ViewFile/Minutes/_09282026-130",
+      "sha256": "5a2e8378fb2c3446ae462a4ceb7312d7689479dcd0b965bfeb12375156b2508e"
+    },
+    {
+      "id": "minutes-238",
+      "url": "https://www.amherstma.gov/AgendaCenter/ViewFile/Minutes/_11162026-238",
+      "sha256": "78bc3525abc8a2140b62d44431eef20a60c46d9d6f70f5cf022f50c66e3bee42"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ import { next } from "./next";
 import { send } from "./links";
 import { file, liveJson, tidy } from "./live";
 import { person } from "./people";
+import { shareCard } from "./share";
 import { published } from "./wanted";
 import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations";
 
@@ -305,6 +306,7 @@ async function handle(
   const data = env as unknown as Databases;
   if (url.pathname === "/where") return where(request);
   if (url.pathname === "/live.json") return liveJson(data, ctx);
+  if (url.pathname.startsWith("/card/")) return shareCard(request, env.ASSETS, data.DB_us, ctx);
   if (url.pathname.startsWith("/people/"))
     return person(url.pathname.slice(8), request.method, () => named(data, ctx), ctx);
   const find = ["/find", "/find/"].includes(url.pathname);

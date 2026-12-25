@@ -1,0 +1,44 @@
+{
+  "title": "Property taxes levied by New York counties, cities, towns and villages",
+  "headline": {
+    "asks": "Are county property taxes going up in New York?",
+    "answers": "In Erie County, the levy rose 17% from 2020 to 2026, to $397 million. The tax on each dollar of property value fell 33%."
+  },
+  "publisher": "New York State Office of the State Comptroller",
+  "url": "https://www.osc.ny.gov/local-government/data/real-property-tax-levies-taxable-full-value-and-full-value-tax-rates",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Property tax levied by 57 counties, 62 cities, 930 towns and about 525 villages, the full value of the property they tax, and the tax for each $1,000 of it. A year is the one a budget year ended in, 2020 to 2026: December for towns and counties, May for most villages.",
+  "leaves_out": "School, library and separate fire district taxes, so this is only part of a tax bill. New York City's levy does pay for its schools. Late filers, three towns with no levy and four villages. Values and rates for Granby in 2025 and Nichols in 2024 to 2026.",
+  "updates": "annually",
+  "next": "2027-11-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "levy": {
+      "record": "taxes",
+      "label": "Property tax levied",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "The state's total for this government. A county's or town's includes districts it runs, such as sewer or water, that only some owners pay for. It can differ from a budget or the sum of tax bills.",
+      "topic": "general"
+    },
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax levied for each $1,000 of taxable full value",
+      "unit": "usd_per_1000_av",
+      "basis": "levy",
+      "definition": "The levy divided by taxable full value, multiplied by 1,000. Compare similar governments in New York. The rate on an individual bill can differ.",
+      "topic": "general"
+    },
+    "full_value": {
+      "record": "taxes",
+      "label": "Full value of taxable property",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "Taxable assessed value, divided by the state's equalization rate so that places can be compared.",
+      "topic": "general"
+    }
+  }
+}

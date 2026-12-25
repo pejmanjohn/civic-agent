@@ -6,12 +6,15 @@ import Footer from '../components/Footer.astro';
 import Head from '../components/Head.astro';
 import Masthead from '../components/Masthead.astro';
 import MoneyBar from '../components/MoneyBar.astro';
+import { dots } from '../country/db.ts';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/charts.css';
 import '../styles/country.css';
 import '../styles/print.css';
 
+/** Washington's places have pages of their own, and the same kind of picture as every other place. */
+const placeImage = (path: string) => (/^\/wa\/(?:(?:schools|districts)\/)?[a-z0-9-]+$/.test(path) && dots().some((d) => d.id === path.slice(1)) ? `/card${path}.png` : undefined);
 interface Props {
   /** Without the site name. Leave it out on the home page only. */
   title?: string;
@@ -34,7 +37,7 @@ interface Props {
   /** The page draws the header itself, inside its first section. */
   bare?: boolean;
 }
-const { title, description, path, image, imageAlt, bar, listed = true, fix = listed, night = false, trail, bare = false } = Astro.props;
+const { title, description, path, image = placeImage(Astro.props.path), imageAlt, bar, listed = true, fix = listed, night = false, trail, bare = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">

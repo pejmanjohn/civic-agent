@@ -1,0 +1,70 @@
+{
+  "title": "Texas high school graduation and dropout rates",
+  "headline": {
+    "asks": "How many Texas students finish high school in four years?",
+    "answers": "91% of the class of 2025 did. About 6% had dropped out, and the rest were still enrolled or had an equivalency certificate."
+  },
+  "publisher": "Texas Education Agency",
+  "url": "https://tea.texas.gov/data-reports/school-performance/accountability-research/completion-graduation-and-dropout/completion-graduation-and-dropout-data",
+  "records": [
+    "results"
+  ],
+  "covers": "The share of each class that graduated within four years, the share counted as dropouts, and the size of the class. Texas and 973 school districts, 963 to 966 of them in any one year. The year 2024-25 means the class due to graduate in 2025. It goes back to 2021.",
+  "leaves_out": "Charter schools, two university schools and Shepherd ISD have no district figures here. Some years are missing or hidden to protect small groups, and a blank isn't zero. Results for groups of students. A second set of district rates under state rules.",
+  "updates": "yearly, in late summer or fall",
+  "next": "2027-09-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "graduation": {
+      "record": "results",
+      "label": "Graduated within four years",
+      "unit": "percent",
+      "basis": "context",
+      "same_as": "results/graduation",
+      "topic": "schools",
+      "definition": "Diplomas by August 31 of the fourth year, as a share of the class. District figures use federal rules that leave out some students in juvenile justice or residential treatment. Texas totals don't."
+    },
+    "dropout": {
+      "record": "results",
+      "label": "Dropped out within four years",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools",
+      "definition": "The share the state counted as dropouts. Students still enrolled count in the class but not here. Moving to a private school or home schooling isn't counted as dropping out."
+    },
+    "class": {
+      "record": "results",
+      "label": "Students in the class",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Students whose outcome the state knows: graduated, still enrolled, earned an equivalency certificate or dropped out. In a small class, a few students can change the rates a lot."
+    },
+    "texas_graduation": {
+      "record": "results",
+      "label": "Graduated within four years, all of Texas",
+      "unit": "percent",
+      "basis": "context",
+      "same_as": "results/graduation",
+      "topic": "schools",
+      "definition": "Diplomas by August 31 of the fourth year, as a share of the class. Covers every public school, charter schools included, and counts some students the district figures leave out."
+    },
+    "texas_dropout": {
+      "record": "results",
+      "label": "Dropped out within four years, all of Texas",
+      "unit": "percent",
+      "basis": "context",
+      "topic": "schools",
+      "definition": "The share the state counted as dropouts, charter schools included. Students still enrolled count in the class but not here."
+    },
+    "texas_class": {
+      "record": "results",
+      "label": "Students in the class, all of Texas",
+      "unit": "students",
+      "basis": "count",
+      "topic": "schools",
+      "definition": "Everyone in the class whose outcome the state knows: graduated, still in school, earned an equivalency certificate or dropped out. Charter schools are included."
+    }
+  }
+}

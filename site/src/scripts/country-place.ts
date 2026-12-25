@@ -25,6 +25,20 @@ function setUp(box: HTMLElement) {
     return files.get(file) ?? files.set(file, json<{ rows: PlaceRow[] }>(`/data/your-place/${slug}/${file}.json`).then((f) => f.rows, (error) => { files.delete(file); throw error; })).get(file)!;
   };
 
+  /* Until the reader picks a place, the box shows one from their own state and says it is an example. */
+  const examples = JSON.parse(box.dataset.examples ?? '{}') as Record<string, string>;
+  let picked = false, place: { set(value: string): void } | undefined;
+  const example = async (state: string) => {
+    const id = examples[state], turn = ++asked;
+    if (picked || !id) return;
+    const row = (await held(state, id).catch(() => [])).find((r) => r.id === id);
+    if (!row || turn !== asked || picked) return;
+    draw(id, row.name, row);
+    place?.set(`${row.name}, ${state.toUpperCase()}`);
+    const note = box.querySelector('[data-example]');
+    if (note) note.textContent = `An example in ${select?.selectedOptions[0]?.textContent ?? 'your state'}. Tap its name to pick your own.`;
+  };
+
   /* The reader's own state. */
   const line = box.querySelector<HTMLElement>('[data-state-line]'), select = line?.querySelector('select');
   if (line && select) {
@@ -35,6 +49,7 @@ function setUp(box: HTMLElement) {
       select.value = state;
       line.querySelector('.ghost')!.textContent = select.selectedOptions[0].textContent;
       say(part('state-say'), marked(said[state]));
+      example(state);
     };
     /* The chart above speaks of the same state. */
     select.addEventListener('change', () => { show(select.value); tell(STATE, select.value); });
@@ -49,8 +64,8 @@ function setUp(box: HTMLElement) {
     part('more').textContent = more;
     part('more').hidden = !more;
     const figure = box.querySelector<HTMLElement>('.fig'), go = part<HTMLAnchorElement>('go');
-    /* A page can hold a place's bars back, when its number changed too much to call growth or loss. Then there is no picture to draw. */
-    const drawn = !!row && !(chart && chart.kind === 'bars' && !row.bars?.length);
+    /* A page can leave a place without bars, when its number changed too much to call growth or loss, or nothing is near enough to compare. Then there is no picture to draw. */
+    const drawn = !!row && !(chart && (chart.kind === 'bars' || chart.kind === 'versus') && !row.bars?.length);
     if (figure) figure.hidden = !drawn;
     if (chart && row && drawn) drawPlace(box, placeChart({ chart, rows: [row] } as PlaceBlock, row.id), row.name);
     go.href = `/${id}`;
@@ -76,12 +91,14 @@ function setUp(box: HTMLElement) {
     const all = (only ? [...found.filter((f) => f.kind === 'school'), ...found.filter((f) => f.kind !== 'school')] : found).flatMap(fits);
     return all.filter((a, i) => all.findIndex((b) => b.href === a.href) === i);
   };
-  combo(box.querySelector<HTMLInputElement>('#cp-place')!, {
+  place = combo(box.querySelector<HTMLInputElement>('#cp-place')!, {
     /* The place that was here first stays in the list, whatever state the reader is in. */
     items: async () => [item({ id: box.dataset.id!, name: box.dataset.name!, kind: box.dataset.kind! }), ...(await held(here)).filter((r) => r.id !== box.dataset.id).map((r) => ({ ...item({ id: r.id, name: r.name, kind: r.kind }), sub: r.sub || KIND[r.kind] || '' }))], keep: true, ask,
     none: 'No place by that name. Try fewer letters, or add the state.', failed: 'The list did not load. Check your connection and try again.',
     pick: async (hit) => {
       const id = hit.href!.slice(1), name = hit.label.replace(/, [A-Z]{2}$/, ''), turn = ++asked;
+      picked = true;
+      box.querySelector('[data-example]')?.remove();
       try { const row = (await held(st(id), id)).find((r) => r.id === id); if (turn === asked) draw(id, row?.name ?? name, row); }
       catch { if (turn === asked) { say(part('say'), [{ text: 'That did not load. Check your connection and pick it again.' }]); part('more').hidden = true; } }
     },
