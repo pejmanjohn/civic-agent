@@ -97,18 +97,7 @@ def build(db):
     def fall(test, a, b):
         return db.figure(f"SELECT ({ONE}) - ({ONE})", "us", f"results-schools/{test}", a, "us", f"results-schools/{test}", b, unit="count", period=f"{a} to {b}", **scores)
 
-    def share(period):
-        parts = " + ".join(f"({SPENT.format(period, part)})" for part in ("federal", "state", "local"))
-        return db.figure(f"SELECT 100.0 * ({SPENT.format(period, 'federal')}) / ({parts})", unit="percent", period=period, **money)
-
-    extra = " + ".join(f"({SPENT.format(NOW, part)}) - ({SPENT.format(THEN, part)}) * {RISE}" for part in ("federal", "state", "local"))
-    federal = f"({SPENT.format(NOW, 'federal')}) - ({SPENT.format(THEN, 'federal')}) * {RISE}"
     teaching = f"({SPENT.format(NOW, 'instruction')}) - ({SPENT.format(THEN, 'instruction')})"
-    # States that reported both counts in both years.
-    ratio = """SELECT sum(CASE WHEN measure = 'services-schools/students' THEN value END) / sum(CASE WHEN measure = 'services-schools/teachers' THEN value END)
-               FROM f WHERE kind = 'state' AND category = '' AND period = ? AND measure IN ('services-schools/students', 'services-schools/teachers') AND id IN (
-                   SELECT id FROM f WHERE kind = 'state' AND category = '' AND measure IN ('services-schools/students', 'services-schools/teachers')
-                   AND period IN ('2015-16', '2025-26') AND id IN (SELECT id FROM f WHERE measure = 'results-schools/reading4') GROUP BY id HAVING count(*) = 4)"""
     half = f"{STATES} SELECT avg(-reading4) FROM (SELECT reading4, ntile(2) OVER (ORDER BY grew) AS part FROM s) WHERE part = ?"
 
     figures = {
@@ -129,11 +118,7 @@ def build(db):
                            LAST, EVERY, unit="count", period=f"{EVERY} to {LAST}", **scores),
         "tests": db.figure("SELECT count(DISTINCT measure) FROM f WHERE id = 'us' AND category = '' AND period = ? AND measure IN ('results-schools/reading4', 'results-schools/reading8', 'results-schools/math4', 'results-schools/math8')",
                            LAST, unit="count", period=LAST, **scores),
-        "federal_part": db.figure(f"SELECT 100.0 * ({federal}) / ({extra})", unit="percent", period=span, **money),
-        "federal_now": share(NOW),
         "teaching": db.figure(f"SELECT 100.0 * ({teaching}) / ({SPENT_NOW} - {SPENT_THEN})", unit="count", period=span, **money),
-        "ratio_then": db.figure(ratio, "2015-16", unit="index", period="2015-16", source_id=PEOPLE),
-        "ratio_now": db.figure(ratio, "2025-26", unit="index", period="2025-26", source_id=PEOPLE),
         "reading_down": fall("reading4", FIRST, LAST),
         "math_before": fall("math8", PEAK, BEFORE),
         "math_after": fall("math8", BEFORE, LAST),
@@ -164,7 +149,6 @@ def build(db):
         "it did from 2019 too, and reading fell nearly everywhere": all(r["math8_after"] < 0 for r in rows) and sum(r["reading4_after"] < 0 for r in rows) >= 45,
         "Mississippi is the only clear rise in fourth-grade reading": [r["id"] for r in rows if r["reading4"] > 0 and r["reading4_clear"]] == ["ms"],
         "Alaska, Montana and Wyoming did not spend more after inflation": {r["id"] for r in least} == {"ak", "mt", "wy"} and [r["grew"] < 0 for r in rows].count(True) == 3,
-        "federal money is about a quarter of the rise": 23 < v["federal_part"] < 27,
         "states and local taxes each beat inflation": all(
             db.value(ONE, "us", f"spending-schools/{part}", NOW) / db.value(ONE, "us", f"spending-schools/{part}", THEN) > 1.4 for part in ("state", "local")),
         "most tests were slipping before 2019": all(-5 < moved[test, PEAK, BEFORE] < -1 for test in ("reading4", "reading8", "math8")),
@@ -174,7 +158,6 @@ def build(db):
         "no clear pattern between money and scores": abs(v["more_half"] - v["less_half"]) < 1,
         "Mississippi rose in both fourth-grade tests and in neither eighth-grade one": ms["reading4_clear"] and ms["math4_clear"] and ms["math4"] > 0 and not ms["reading8_clear"] and not ms["math8_clear"],
         "Mississippi's fourth graders now read better than the country's": (score["ms", "reading4"] - score["us", "reading4"]) ** 2 > margin["ms", "reading4"] ** 2 + margin["us", "reading4"] ** 2,
-        "fewer students for each teacher": v["ratio_now"] < v["ratio_then"] - 0.5,
     }
     if not all(checks.values()):
         raise AnswerError(f"the results changed; reread the page before publishing it: {[name for name, ok in checks.items() if not ok]}")
@@ -198,10 +181,6 @@ def build(db):
                        [Series("Spending per student", [Point("What they spent in 2013-14", was), Point("What inflation alone would add", kept - was),
                                                         Point("What schools added beyond that", v["spent"] - kept, highlight=True)])], [MONEY, PRICES],
                        note="Running schools, not new buildings. State, local and federal money together. Rounded, so adding them can be off by a dollar."),
-        "sources": Chart("grew", "School money by where it came from, 2013-14 and 2023-24", "usd",
-                         [Series(period, [Point(name, sums(part, period)) for name, part in (("Federal", "federal"), ("State", "state"), ("Local", "local"))]) for period in (THEN, NOW)],
-                         [MONEY, PRICES], ref={"value": v["inflation"], "label": "Inflation"}, noun="Source",
-                         note="All school money, with new buildings. These amounts are for all students together."),
         "long": Chart("lines", "Change in the country's average score since 2003, in points", "index",
                       [Series(name, since("us", test, EVERY)) for name, test in TESTS.items()], [SCORES], lead="Eighth-grade math", plus=True, noun="Test year",
                       note="Public schools. 2003 was the first year every state took all four tests."),
