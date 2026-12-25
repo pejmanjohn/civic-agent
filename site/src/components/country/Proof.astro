@@ -4,7 +4,7 @@ import { correctionUrl, site } from '../../../site.config.ts';
 import { docName, web, yearly, type Shown, type Source } from '../../country/sources.ts';
 import { rows } from '../../country/db.ts';
 import { sides, grid } from '../../country/votes.ts';
-import { day, HOW, num } from '../../country/words.ts';
+import { corrected, day, HOW, num } from '../../country/words.ts';
 import Legislature from './Legislature.astro';
 interface Props { s: Source }
 const { s } = Astro.props, { documents = [], totals = [], checks = [] } = s.proof;
@@ -32,7 +32,7 @@ const whose = new Map(listed.length < told.length ? rows<{ id: string; name: str
   {listed.length < told.length && <p class="dek">Here are the {NEWEST} newest. Search for any place to see what its record says.</p>}
   <ol class="entries">{listed.map((e) => <li id={`e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`}>
     <p class="when">{e.date && day(e.date)}{STATUS[e.status] && <b> {STATUS[e.status]}</b>}</p>
-    <div><h3>{whose.has(e.place) && <><a href={`/${e.place}`}>{whose.get(e.place)}</a>: </>}{e.title}</h3><p>{e.text}</p><p class="note"><a href={web(e.url) ?? web(doc(e.doc)?.url)}>Open the record</a>{e.where && `. ${e.where}`}</p></div>
+    <div><h3>{whose.has(e.place) && <><a href={`/${e.place}`}>{whose.get(e.place)}</a>: </>}{e.title}</h3><p>{e.text}</p><p class="note"><a href={web(e.url) ?? web(doc(e.doc)?.url)}>Open the record</a>{e.where && `. ${e.where.replaceAll('_', ' ')}`}</p></div>
   </li>)}</ol>
 </section>}
 
@@ -43,7 +43,7 @@ const whose = new Map(listed.length < told.length ? rows<{ id: string; name: str
 
 {s.corrections.length > 0 && <section class="wrap cut" aria-labelledby="fixed-h">
   <h2 class="qa m" id="fixed-h"><span class="q">What have we corrected?</span> <span class="a">{s.corrections.length} {s.corrections.length === 1 ? 'number' : 'numbers'}.</span></h2>
-  <ul class="rows gap">{s.corrections.map((c) => <li><b>{day(c.date)}.</b> {label(c.measure)}{c.category && `, ${c.category}`}, {yearly(c.period)}: we had {c.was}. It is {c.now}. {c.reason}</li>)}</ul>
+  <ul class="rows gap">{s.corrections.map((c) => <li><b>{day(c.date)}.</b> {label(c.measure)}{c.category && `, ${c.category}`}, {yearly(c.period)}: {corrected(c)}</li>)}</ul>
 </section>}
 
 <section class="field" aria-labelledby="proof-h"><div class="wrap split">

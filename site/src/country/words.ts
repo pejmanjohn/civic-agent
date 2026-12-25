@@ -10,6 +10,13 @@ export const month = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} 
 /** "September 28, 2026" from 2026-09-28. */
 export const day = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}, ${date.slice(0, 4)}`;
 
+/** A correction in words. A number that was taken out has nothing in its place. */
+export const corrected = (c: { was: string; now: string; reason: string }) => {
+  const said = (n: string) => (/^-?\d{4,}(\.\d+)?$/.test(n) ? n.replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, ',') : n);
+  const why = c.reason + (/[.?!]$/.test(c.reason) ? '' : '.');
+  return c.now ? `we had ${said(c.was)}. It is ${said(c.now)}. ${why}` : `we had ${said(c.was)}, and took it out. ${why}`;
+};
+
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Text with a number between ** marks, as HTML. */
 export const marked = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="n">$1</span>');

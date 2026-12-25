@@ -8,7 +8,7 @@ import QA from '../components/QA.astro';
 import { rows } from '../country/db.ts';
 import { find, folders, yearly } from '../country/sources.ts';
 import { tally } from '../country/reads.ts';
-import { called, day, HOW, num } from '../country/words.ts';
+import { called, corrected, day, HOW, num } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 const ENOUGH = 200, t = tally(), wrong = t ? t.numbers - t.matched : 0, enough = t && t.numbers >= ENOUGH;
@@ -46,7 +46,7 @@ const answer = enough ? [{ text: wrong ? `${num(wrong)} of ${num(t.numbers)} num
     <section class="story s12 split">
       <h2 class="qa m"><span class="q">What have we corrected?</span> <span class="a">{fixed.length ? `${num(fixed.length)} ${fixed.length === 1 ? 'number' : 'numbers'}.` : 'Nothing yet.'}</span></h2>
       <div>
-        {fixed.length ? <ul class="rows">{fixed.slice(0, 20).map((c) => <li><b>{day(c.date)}.</b> <a href={`/${c.id}`}>{placeOf(c.place) || c.title}</a>{c.label && `, ${c.label.toLowerCase()}`}{c.category && `, ${c.category}`}, {yearly(c.period)}: we had {c.was}. It is {c.now}. {c.reason}</li>)}</ul>
+        {fixed.length ? <ul class="rows">{fixed.slice(0, 20).map((c) => <li><b>{day(c.date)}.</b> <a href={`/${c.id}`}>{placeOf(c.place) || c.title}</a>{c.label && `, ${c.label.toLowerCase()}`}{c.category && `, ${c.category}`}, {yearly(c.period)}: {corrected(c)}</li>)}</ul>
           : <p class="dek">We began to keep this list in December 2026. A published number can’t change without a line here that says what it was, what it is now, and why.</p>}
         <p class="links"><a class="btn" href={correctionUrl('/accuracy')}>Something looks wrong</a></p>
       </div>
