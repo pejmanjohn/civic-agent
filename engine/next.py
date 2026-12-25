@@ -12,7 +12,7 @@ from urllib.parse import quote, urlencode
 
 from engine import download, records, registry, show, site, source, wanted
 
-EASE = {"csv": 1, "xlsx": 1, "xls": 1, "api": 1, "pdf": .5, "html": .5}      # Anything else has to be clicked through.
+EASE = {"csv": 1, "xlsx": 1, "xls": .3, "api": 1, "pdf": .5, "html": .5}      # Anything else has to be clicked through.
 BEST = 5
 ENOUGH_ASKED = 5
 COPIES = "work"          # .civic/work/ has a copy of the project for each record that is open.

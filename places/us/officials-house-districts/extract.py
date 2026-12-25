@@ -2,7 +2,7 @@
 
     python3 -I extract.py [folder with the downloads]
 
-The 118th and 119th Congress come from the Census Bureau's own tables of districts and places. There is no such table for the
+The 119th Congress comes from the Census Bureau's own table of districts and places. There is no such table for the
 120th yet. In the nine states that drew new districts, this adds up the land of every census block, using the Bureau's
 list of which block is in which new district. Everywhere else the old table still holds. It first does the same for the old districts and stops unless every
 number equals the Bureau's own table.
@@ -32,15 +32,7 @@ TABLES = {"places-119": ("place20", "PLACE_20", {"city"}), "towns-119": ("cousub
 # The Bureau says these nine drew new districts, and that nobody else's changed.
 # https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html
 CHANGED = {"01": "AL", "06": "CA", "12": "FL", "22": "LA", "37": "NC", "39": "OH", "47": "TN", "48": "TX", "49": "UT"}
-
-
-def earlier(doc):
-    """The same table for the Congress before."""
-    return doc.replace("-119", "-118")
-
-
 DOCS = {name: f"{REL}cd-sld/tab20_cd11920_{table}_natl.txt" for name, (table, _, _) in TABLES.items()}
-DOCS |= {earlier(name): url.replace("cd11920", "cd11820") for name, url in DOCS.items()}
 DOCS["blocks-119"] = RDO + "2025/119-congressional-district-befs/cd119.zip"
 DOCS["blocks-120"] = RDO + "2027/120-congressional-district-befs/cd120.zip"
 HELP = {f"in-{code}": f"{CENSUS}geo/docs/maps-data/data/baf2020/BlockAssign_ST{code}_{state}.zip" for code, state in CHANGED.items()}
@@ -52,7 +44,7 @@ RENUMBERED = {"0812900": "0812910", "0947500": "0947515", "1731991": "1731992", 
               "2501185": "2501260", "2540675": "2540710", "2573405": "2573440", "3908859": "3929288", "4834018": "4833980", "4859065": "4859066"}
 # One government for the city and the county. The table splits off the towns inside, so take the county's row.
 WHOLE_COUNTY = {"1303436": "13059", "1304200": "13245", "2028410": "20071", "2148003": "21111", "3011390": "30093", "4752004": "47037"}
-PAST, NOW, NEXT = ("2023-25", "2025-01-03"), ("2025-27", "2027-01-03"), ("2027-29", "2029-01-03")
+NOW, NEXT = ("2025-27", "2027-01-03"), ("2027-29", "2029-01-03")
 
 
 def fetch(url):
@@ -97,17 +89,16 @@ def registry():
 
 def official(doc):
     """What the Bureau's table says: census code -> district as printed -> square meters of land."""
-    _, end, _ = TABLES[doc.replace("-118", "-119")]
-    district = f"_CD{doc[-3:]}_20"
+    _, end, _ = TABLES[doc]
     land, names, printed = defaultdict(dict), {}, {}
     for row in csv.DictReader(lines(DOCS[doc]), delimiter="|"):
-        names[row["GEOID" + district]] = row["NAMELSAD" + district]
+        names[row["GEOID_CD119_20"]] = row["NAMELSAD_CD119_20"]
         part = int(row["AREALAND_PART"])
         number = row["GEOID_" + end]
         if number and part:
             short = number[-5:] if end == "COUSUB_20" and number[:2] == "09" else number
             printed[short] = number
-            land[short][row["GEOID" + district]] = part
+            land[short][row["GEOID_CD119_20"]] = part
     return land, names, printed
 
 
@@ -161,7 +152,7 @@ def main():
     everyone, other = registry()
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(fetch, [*DOCS.values(), *HELP.values()]))
-    tables = {name: official(name) for doc in TABLES for name in (doc, earlier(doc))}
+    tables = {doc: official(doc) for doc in TABLES}
     names = {number: name for _, held, _ in tables.values() for number, name in held.items()}
     with ProcessPoolExecutor(4) as pool:
         old, new = pool.map(districts, (DOCS["blocks-119"], DOCS["blocks-120"]), (r"NationalCD119\.txt", r"NationalCD120\.txt"))
@@ -182,7 +173,7 @@ def main():
         if not land:
             missing[doc].append(place)
             continue
-        for (period, through), held, said in ((PAST, tables[earlier(doc)][0].get(number, {}), earlier(doc)), (NOW, land, doc), (NEXT, after.get((doc, number), land), "blocks-120" if (doc, number) in after else doc)):
+        for (period, through), held, said in ((NOW, land, doc), (NEXT, after.get((doc, number), land), "blocks-120" if (doc, number) in after else doc)):
             rows[place[:2]] += [(place, "land", names.get(d) or f"Congressional District {int(d[2:])}", "biennium", period, v, "final", through, said)
                                 for d, v in sorted(held.items(), key=lambda x: -x[1])]
     folder = HERE / "figures"
@@ -195,8 +186,7 @@ def main():
     proof = json.loads((HERE / "proof.json").read_text()) if (HERE / "proof.json").exists() else {}
     proof["documents"] = [{"id": d, "url": u, "sha256": hashlib.sha256(fetch(u).read_bytes()).hexdigest()} for d, u in DOCS.items()]
     for table in proof.get("replay", ()):
-        printed = tables[table["doc"]][2]
-        table["places"] = {printed[n]: p for n, p in sorted(other[table["doc"].replace("-118", "-119")].items()) if n in printed}
+        table["places"] = {tables[table["doc"]][2][n]: p for n, p in sorted(other[table["doc"]].items()) if n in tables[table["doc"]][2]}
         if not table["places"]:
             del table["places"]
     (HERE / "proof.json").write_text(json.dumps(proof, indent=1) + "\n", encoding="utf-8")

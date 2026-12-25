@@ -1,0 +1,38 @@
+{
+  "title": "High school graduation in California's school districts",
+  "publisher": "California Department of Education",
+  "url": "https://www.cde.ca.gov/ds/ad/filesacgr.asp",
+  "records": [
+    "results"
+  ],
+  "covers": "The share of students who graduated in four years, statewide and by district, for the classes of 2022 to 2026, with charter schools and without them. School year 2025-26 is the class of 2026. Districts are matched by their federal numbers in the state's school directory.",
+  "leaves_out": "Classes of 10 or fewer, which the state hides. County education offices, state special schools and charters listed under the state board. Classes before 2022: in the class of 2020 file, some districts show almost no graduates.",
+  "updates": "every November",
+  "next": "2027-11-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "graduation": {
+      "record": "results",
+      "label": "Graduated in four years",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Share of the class, adjusted for transfers, who earned a regular diploma within four years. Includes charter schools listed under the district, the only high schools in some elementary districts.",
+      "same_as": "results/graduation",
+      "topic": "schools"
+    },
+    "graduation_no_charters": {
+      "record": "results",
+      "label": "Graduated in four years, without charter schools",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "The same share, counting only schools that are not charters. Missing where all its high schools are charters, or the class had 10 or fewer students.",
+      "topic": "schools"
+    }
+  },
+  "headline": {
+    "asks": "How many California students finish high school in four years?",
+    "answers": "87.9% of the class of 2026 did, up from 87% of the class of 2022."
+  },
+  "beside": "The state's page explaining this rate refuses programs and wasn't read. The definition rests on federal (NCES) Digest 2023 table 219.46, a document us/results-schools also uses."
+}

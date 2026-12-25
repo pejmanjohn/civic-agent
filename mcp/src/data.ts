@@ -1,4 +1,4 @@
-import { UserError } from "./errors";
+import { UserError } from "./errors.ts";
 
 export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Database> & {
   ASSETS: Fetcher;
@@ -7,6 +7,10 @@ export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Databas
   HOLDS: RateLimit;
   ASKS: RateLimit;
   LINKS: RateLimit;
+  ADDRESSES: RateLimit;
+  CONNECTOR_ADDRESSES: RateLimit;
+  EVERYBODY: RateLimit;
+  BUREAU: string;
 };
 
 export function database(env: Databases, id: string, analysis = false) {

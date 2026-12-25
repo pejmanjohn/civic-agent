@@ -1,8 +1,8 @@
-import { figurePages, pages, vendorPaths } from "./routes";
-import { starting } from "./like";
-import { weak } from "./lookup";
+import { figurePages, pages, vendorPaths } from "./routes.ts";
+import { starting } from "./like.ts";
+import { weak } from "./lookup.ts";
 import { z } from "zod";
-import { answerTopic, levyResults, topic } from "./topics";
+import { answerTopic, levyResults, topic } from "./topics.ts";
 
 export const search = z.strictObject({ query: z.string().trim().min(1).max(400) });
 const privacy =

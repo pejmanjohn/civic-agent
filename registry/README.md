@@ -25,6 +25,14 @@ The [2026 Census listing](https://www.census.gov/data/datasets/2026/econ/gus/pub
 
 The [federal tribal list](https://www.federalregister.gov/documents/2026/01/30/2026-01899/) and BIA directory contain two joint headings as well as their members. We count Arctic Village, the Village of Venetie, St. George Island and the Aleut Community of St. Paul Island separately. We omit the two joint headings. Confirm this grouping with BIA and the governments before treating it as a legal distinction. State recognition alone and local governments in island territories outside Puerto Rico remain outside this list.
 
+## Which districts serve a town
+
+[town_schools.py](town_schools.py) writes [town-schools.tsv](evidence/town-schools.tsv) from the locked school geography file. It lists a district when it covers nearly all of a town, or when about 1,000 people or more live in both. Smaller overlaps are left out on purpose: a link that named one could point at a few homes. Run it after each rebuild.
+
+```sh
+python3 -I registry/town_schools.py "$HOME/.cache/government-roster"
+```
+
 ## What a row means
 
 * `census_id` is the six-digit government number. `geoid` identifies an area. Match at the right geographic level because a city and a school district can share digits. A missing area stays blank. For example, the county code for Pomfret in the government list differs from its Connecticut planning region in the geographic file.

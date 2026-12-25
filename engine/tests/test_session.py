@@ -26,7 +26,7 @@ class Worker:
 
     def __init__(self, github):
         self.github, self.list, self.loops, self.asked, self.silent, self.waiting = github, [], {}, [], False, 0
-        self.begun = []
+        self.begun, self.failed = [], {}
 
     def answer(self, query):
         self.asked.append(query)
@@ -34,11 +34,16 @@ class Worker:
             self.begun.append(query["begun"])
             return {"begun": query["begun"]}
         if "keep" not in query:
+            if "stop" in query:
+                out = [id for id, state in self.loops.get(query["token"], {}).items() if state == "out"]
+                self.loops[query["token"]].update(dict.fromkeys(out, "let go"))
+                return {"stopped": len(out)}
             return {"error": "This one is only for loops."}
         token = query.get("token") if query.get("token") in self.loops else f"loop{len(self.loops):05}"
         mine = self.loops.setdefault(token, {})
         if query.get("drop") in mine:
             mine[query["drop"]] = "let go"
+            self.failed[query["drop"]] = query.get("why")
         for id in {p["head"]["ref"][len("add/"):] for p in self.github.state["pulls"]} & set(mine):
             mine[id] = "back"
         out, back = sum(v == "out" for v in mine.values()), sum(v == "back" for v in mine.values())
@@ -175,7 +180,7 @@ class KeepGoing(Work):
                 self.send(id, self.copy(said))
                 said = self.go("--records", "5")             # An agent that says it every time doesn't get more.
             self.assertEqual(f"{5 - n} of 5 to go" in said, n < 5)
-        self.assertIn("You found 4 official pages. Here they are.", said)
+        self.assertIn("You found 4 official pages. They light up", said)
         self.assertIn("That was 5 records, as you said, so this stopped.", said)
         self.assertFalse(session.load().on)
         self.assertEqual(len(self.pulls()), 4)
@@ -280,7 +285,7 @@ class KeepGoing(Work):
         self.link("id/meridian/audits", folder)
         self.send("id/meridian/audits", folder)
         self.go()
-        self.assertEqual(self.worker.asked, [{"keep": "1"}, {"keep": "1", "token": "loop00000", "drop": "id/boise/audits"}, {"keep": "1", "token": "loop00000"}])
+        self.assertEqual(self.worker.asked, [{"keep": "1"}, {"keep": "1", "token": "loop00000", "drop": "id/boise/audits", "why": "other"}, {"keep": "1", "token": "loop00000"}])
         self.assertEqual(self.worker.loops["loop00000"], {"id/boise/audits": "let go", "id/meridian/audits": "back", "id/nampa/audits": "out"})
         self.civic("next", "--stop")
         self.go(*YES)                                        # The next session is still the same loop, so nothing comes twice.
@@ -303,6 +308,68 @@ class KeepGoing(Work):
         said = self.go(*YES)
         self.assertIn("Nothing is left that nobody has right now.", said)
         self.assertFalse(session.load().on)
+
+    def test_why_goes_as_one_word_and_the_sentence_stays_here(self):
+        self.hand(*[self.item(f"id/{c}/audits") for c in CITIES[:6]])
+        said = self.go(*YES)
+        self.assertIn('--failed id/boise/audits "closed: the page needs a login"', said)
+        self.assertIn("unproven (the checker can't prove it)", said)
+        for id, why in (("id/boise/audits", "closed: Sam Example's password doesn't work"), ("id/meridian/audits", "I don't know")):
+            self.give_up("--failed", id, why)
+        self.give_up("--skip", "id/nampa/audits", "not out yet")
+        self.assertEqual(self.worker.failed, {"id/boise/audits": "closed", "id/meridian/audits": "other", "id/nampa/audits": "nothing"})
+        self.assertNotIn("Sam", json.dumps(self.worker.asked))
+        self.assertIn("Sam Example's password", self.civic("next", "--stop"))
+
+    def test_stop_lets_go_of_everything_at_once(self):
+        self.hand(*[self.item(f"id/{c}/audits") for c in CITIES[:3]])
+        self.go(*YES, "--at-once", "3")
+        self.go()
+        self.assertNotIn("stays held", self.civic("next", "--stop"))
+        self.assertEqual(set(self.worker.loops["loop00000"].values()), {"let go"})
+        self.hand(self.item("id/moscow/audits"))
+        self.go(*YES)
+        self.worker.silent = True
+        self.assertIn("civic.sh couldn't be told, so what was open stays held for up to 90 minutes.", self.civic("next", "--stop"))
+
+    def test_the_wrong_copy_stops_with_the_right_line(self):
+        self.hand(self.item("id/boise/audits"), self.item("id/nampa/audits"))
+        said = self.go(*YES, "--at-once", "2")
+        folder = self.copy(said)
+        self.assertIn(f"Start with: cd {folder} && ./civic new id/boise/audits", said)
+        other = self.copy(self.go())
+        for where in (None, other):
+            for command in (("new", "id/boise/audits"), ("check", "id/boise/audits"), ("send", "id/boise/audits", "--job", "no")):
+                self.assertIn(f"First: cd {folder}\n", self.civic(*command, expect=2, inside=where))
+        self.assertFalse((self.main / "id/boise/audits").exists())
+        self.civic("new", "id/boise/audits", inside=folder)
+        with mock.patch("webbrowser.open", side_effect=AssertionError("a window opened")):
+            self.civic("preview", "id/boise", inside=folder)
+
+    def test_sent_again_from_its_copy_the_last_one_counts(self):
+        self.hand(self.item("id/taxes", "load"), self.item("id/nampa/audits"))
+        folder = self.copy(self.go(*YES))
+        with self.table("id/taxes", folder, ["id/boise", "id/kuna", "id/star"]):
+            self.send("id/taxes", folder)
+        with self.table("id/taxes", folder, ["id/boise", "id/kuna"]):
+            self.assertIn("Sent again", self.send("id/taxes", folder))
+        shutil.copytree(folder, self.home / "kept")
+        said = self.civic("next", "--stop")
+        shutil.copytree(self.home / "kept", folder, dirs_exist_ok=True)
+        with self.table("id/taxes", folder, ["id/boise"]):          # The yes ended with the session, so the person is asked again.
+            self.assertIn("Do you work for Idaho", self.send("id/taxes", folder, expect=2))
+        self.assertIn("You sent records for 2 places.", said)
+        self.assertEqual(said.count("https://civic.sh/id/taxes"), 1)
+
+    def test_nothing_open_and_told_to_wait_says_that_nothing_is_wrong(self):
+        self.hand(self.item("id/boise/audits"))
+        folder = self.copy(self.go(*YES))
+        self.link("id/boise/audits", folder)
+        self.send("id/boise/audits", folder)
+        self.worker.answer = lambda query: {"take": None, "wait": 300, "say": "What you took hasn't come back yet. Send one or let one go, and ask again."}
+        said = self.go(expect=3)
+        self.assertIn("Nothing is wrong, and there is nothing for you to do. Wait 5 minutes", said)
+        self.assertNotIn("let one go", said)
 
     def test_a_place_with_keep_going_is_a_misunderstanding(self):
         self.assertIn("For one place: ./civic next idaho", self.go("idaho", *YES, expect=2))
@@ -352,7 +419,7 @@ class KeepGoing(Work):
         self.many_wait(self.item("id/taxes", lights=9))
         said = self.go(*YES)
         self.assertIn("READ id/nampa/budget", said)
-        self.assertIn("Start with: ./civic read 1 --draw 3f9c04d1a2b7", said)
+        self.assertIn("&& ./civic read 1 --draw 3f9c04d1a2b7", said)
         self.read(self.copy(said))
         self.worker.waiting = 0
         self.assertIn("ADD id/taxes", self.go())
@@ -419,7 +486,7 @@ class KeepGoing(Work):
             said = self.go()
         self.assertIn("You have 1 record waiting to go in, which is the most for one account", said)
         self.assertIn("You checked 1 record.", said)
-        self.assertTrue(all(q["kind"] == "check" for q in self.worker.asked))
+        self.assertTrue(all(q["kind"] == "check" for q in self.worker.asked if "keep" in q))
 
     # When it goes wrong
 
@@ -463,7 +530,7 @@ class KeepGoing(Work):
         folder = self.copy(self.go(*YES))
         self.link("id/boise/audits", folder)
         with mock.patch.object(session, "sent", side_effect=KeyboardInterrupt):
-            self.assertIn("Sent.", self.civic("send", "id/boise/audits", expect=130, inside=folder))
+            self.assertIn("Sent, and GitHub shows it open.", self.civic("send", "id/boise/audits", expect=130, inside=folder))
         said = self.go()
         self.assertIn("So far: 1 done.", said)
         self.assertIn("ADD id/nampa/audits", said)
@@ -519,7 +586,7 @@ class KeepGoing(Work):
         folder = self.copy(said)
         self.assertIn("As it is on the pull request", (folder / "places/id/eagle/audits/source.json").read_text())
         self.link("id/eagle/audits", folder)
-        self.assertIn("Sent again.", self.send("id/eagle/audits", folder))
+        self.assertIn("Sent again", self.send("id/eagle/audits", folder))
         self.assertEqual(len(self.pulls()), 1)
         self.assertIn("FIX id/eagle/audits", self.go())
         self.assertIn("ADD id/boise/audits", self.give_up("--failed", "id/eagle/audits", "they want something else"))
@@ -682,9 +749,9 @@ class KeepGoing(Work):
             self.assertLessEqual(len(list((self.clone / ".civic/work").iterdir())), 1)
         added = count - failed - reads
         self.assertEqual((count, reads), (29, 2))
-        self.assertIn(f"You lit 3 places, found {added - 1} official pages and checked 2 records. Here they are.", said)
-        self.assertIn("Idaho: tax rates and fees for 3 places  https://civic.sh/id\n", said)
-        self.assertIn("Meridian, Idaho: audits, the official page  https://civic.sh/id/meridian", said)
+        self.assertIn(f"You sent records for 3 places, found {added - 1} official pages and checked 2 records. They light up when they go in, once a day.", said)
+        self.assertIn("Idaho: The taxes of id, for 3 places  https://civic.sh/id/taxes\n", said)
+        self.assertIn("  The audits of id/meridian, the official page  https://civic.sh/id/meridian/audits", said)
         self.assertIn("Nothing is left that nobody has right now.", said)
         self.assertEqual(len(self.pulls()), added + 1)
         self.assertTrue(all(len({f.rpartition("/")[0] for f in self.hub.files_in(n)}) == 1 for n in range(1, len(self.pulls()) + 1)))

@@ -1,6 +1,6 @@
-import type { Databases } from "./data";
-import { around, titled, type One } from "./compare";
-import { localRecords } from "./place";
+import type { Databases } from "./data.ts";
+import { around, titled, type One } from "./compare.ts";
+import { localRecords } from "./place.ts";
 
 const plural: Record<string, string> = {
   city: "cities",

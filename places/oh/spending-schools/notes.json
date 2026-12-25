@@ -1,0 +1,26 @@
+[
+  {
+    "place": "oh/schools/southeast-local-school-district-holmes-county",
+    "measure": "students",
+    "category": "",
+    "period": "FY2026",
+    "kind": "other",
+    "note": "The state report calls this district Waynedale Local, in Wayne County."
+  },
+  {
+    "place": "oh/schools/southeast-local-school-district-holmes-county",
+    "measure": "teacher_pay",
+    "category": "",
+    "period": "FY2026",
+    "kind": "other",
+    "note": "The state report calls this district Waynedale Local, in Wayne County."
+  },
+  {
+    "place": "oh/schools/southeast-local-school-district-holmes-county",
+    "measure": "per_student",
+    "category": "",
+    "period": "FY2026",
+    "kind": "other",
+    "note": "The state report calls this district Waynedale Local, in Wayne County."
+  }
+]

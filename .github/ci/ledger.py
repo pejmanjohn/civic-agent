@@ -25,6 +25,11 @@ def now():
     return datetime.now(timezone.utc).replace(microsecond=0)
 
 
+def by_the_owner():
+    """Did a person press "Run workflow"? clock.py presses it too, in the name of GitHub's robot."""
+    return os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and os.environ.get("GITHUB_ACTOR") != "github-actions[bot]"
+
+
 def calmly(work):
     """Run something that comes back by the clock. GitHub mails the owner about each run by the clock that fails, and one that comes every ten minutes would send
     144 a day about one problem. So a problem is written into the run each time, and fails it, with its mail, once a day."""
@@ -33,8 +38,7 @@ def calmly(work):
     except Exception as error:
         traceback.print_exc()
         print(f"::warning::{type(error).__name__}. This run did nothing. The next one tries again.")
-        by_the_clock = os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
-        if not by_the_clock or now().hour == LOUD and (now().minute < 13 or Path(sys.argv[0]).name != "keep.py"):
+        if by_the_owner() or now().hour == LOUD and (now().minute < 13 or Path(sys.argv[0]).name != "keep.py"):
             raise
 
 

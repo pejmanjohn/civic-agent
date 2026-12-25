@@ -1,4 +1,4 @@
-import { UserError } from "./figures";
+import { UserError } from "./figures.ts";
 export const dictionary = {
   governments: "id name kind county detail",
   measures: "id label basis unit definition source_id",

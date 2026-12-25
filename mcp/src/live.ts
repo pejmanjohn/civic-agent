@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Databases } from "./data";
+import type { Databases } from "./data.ts";
 import { oldLinks, waitingFor } from "./links.ts";
 
 /** Something is held for 90 minutes from when work begins. Until then it is only held for 15, because anybody can open
@@ -172,6 +172,13 @@ export const sent = <T extends { id: string; place: string; record: string }>(
     (n) => n.id === id || (n.place.includes("/") && n.place === parent(id) && n.record === recordOf(id)),
   );
 
+/** What somebody began went in after they began it. The hold runs its 90 minutes, and nobody is adding it any more. */
+export const wentIn = (added: Written["new"], hold: { id: string; at: number }) =>
+  added.some((n) => {
+    const merged = (n.steps as { merged?: string | null } | undefined)?.merged;
+    return n.id === hold.id && !!merged && Date.parse(merged) >= hold.at;
+  });
+
 async function join(env: Databases, ctx: ExecutionContext) {
   const [said, wanted, rows] = await Promise.all([
     file(env, ctx),
@@ -186,7 +193,9 @@ async function join(env: Databases, ctx: ExecutionContext) {
     ]).catch(() => undefined),
   ]);
   // Somebody reading a record isn't adding it.
-  const taken = (rows?.[0].results ?? []).filter((h) => !h.id.includes(":") && !sent(said.now, h));
+  const taken = (rows?.[0].results ?? []).filter(
+    (h) => !h.id.includes(":") && !sent(said.now, h) && !wentIn(said.new, h),
+  );
   const where = await spots(
     env.DB_us,
     taken.map((h) => parent(h.id)),
@@ -253,6 +262,7 @@ export async function tidy(db: D1Database) {
     db.prepare("DELETE FROM begun WHERE token NOT IN (SELECT token FROM holds)"),
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
+    db.prepare("DELETE FROM looked_up WHERE day<?").bind(ago(31)),
     oldLinks(db),
     db.prepare("DELETE FROM trouble WHERE day<?").bind(ago(31)),
   ]);

@@ -6,8 +6,10 @@ An entry named 119-21 is a law. One named house-2025-190 or senate-2025-372 is a
 which bill comes from the bills' official histories. How each member voted comes from the chamber's own file for that vote,
 and people are matched by the number that file gives them, never by name.
 
-The Clerk's site refuses everybody at your address for some minutes after about 200 quick requests. So this asks for one
-file at a time, and keeps each one. The first run takes about 25 minutes, and the next only fetches what is new.
+The Clerk's site refuses everybody at your address for some minutes after about 200 quick requests. One a second works.
+The Senate's refuses for longer: after 306, 92 and 69 files at one every 1.3, 2.5 and 5 seconds. One every 12 seconds was
+fine for as long as we tried. So this asks for one file at a time, keeps each one, and stops when a site says no. Run it
+again later and it goes on from there. A first run takes about two hours, most of it for the Senate.
 """
 import csv
 import gzip
@@ -30,7 +32,7 @@ from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
 CACHE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / ".cache" / "civic" / "downloads" / HERE.name
-PAUSE = {"clerk.house.gov": 1.0, "www.senate.gov": 0.6}
+PAUSE = {"clerk.house.gov": 1.0, "www.senate.gov": 12.0}
 HOUSE = "https://clerk.house.gov/evs/{}/roll{:03d}.xml"
 SENATE = "https://www.senate.gov/legislative/LIS/roll_call_votes/vote{0}{1}/vote_{0}_{1}_{2:05d}"
 SENATE_LIST = "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_{}_{}.xml"

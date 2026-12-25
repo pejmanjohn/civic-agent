@@ -1,4 +1,4 @@
-"""The owner's one issue, "Today", written again each hour. It lists what went in by itself, what can go in together, what is the owner's to judge, and what can wait."""
+"""The owner's one issue, "Today", written again when something happens. It lists what went in by itself, what can go in together, what is the owner's to judge, and what can wait."""
 import csv
 import io
 import json
@@ -55,7 +55,7 @@ def sort(pulls, book, day):
         elif p.source in down:
             found["judge"].append((p, f"You are holding it. To let it go on: \x60release {p.source}\x60"))
         elif not p.facts:
-            found["judge"].append((p, "Its report is too long to show here."))
+            found["judge"].append((p, "Its check ran out of time, or its report is too long to show here."))
         elif want & {"two numbers", "disputed"}:
             found["judge"].append((p, "The document has two different numbers." if "two numbers" in want else "The second agent found something else in the document, or a label that misleads."))
         elif "waiting for a reader" in want:
@@ -186,7 +186,7 @@ def write(found, book, live_file, history, weekly, before, at, wrong=None, old="
     """The whole issue. The lists carry the commit of each pull request, and the time it first stood there."""
     since = {str(n): held for letter in before.values() for n, held in letter.items()}
     lists, lines = {}, []
-    if old and when(old) < at - timedelta(hours=1):
+    if old and when(old) < at - timedelta(hours=3):              # The switch may have waited an hour for a record, with nothing else going on.
         lines += [f"**This list may be old.** Our own notes stopped on {when(old):%B} {when(old).day}, {when(old):%H:%M} UTC. Under **Actions > Keep everything up to date**, the newest run says why.", ""]
     lines += doubted(book, at) + auto.says(book, wrong or [], at)
     calm = len(lines)
@@ -213,7 +213,7 @@ def write(found, book, live_file, history, weekly, before, at, wrong=None, old="
         if long:
             lines += [f"Waiting for a second agent more than three days: {', '.join(f'#{p.number}' for p in sorted(long, key=lambda p: p.sent)[:20])}", ""]
     lines += yesterday(live_file, history, at.date()) + published(book, weekly, at)
-    lines += [f"<sub>Written {at:%B} {at.day}, {at:%H:%M} UTC, and again each hour. What you can write here: `merge A`, `hold id/boise/budget`, `release id/boise/budget`, `auto on`, `auto off`. Only your comments do anything.</sub>"]
+    lines += [f"<sub>Written {at:%B} {at.day}, {at:%H:%M} UTC, and again when something happens. What you can write here: `merge A`, `hold id/boise/budget`, `release id/boise/budget`, `auto on`, `auto off`. Only your comments do anything.</sub>"]
     head = f"{MARK}\n<!-- civic-lists {json.dumps(lists, separators=(',', ':'))} -->\n"
     body = "\n".join(lines)
     return head + (body if len(head) + len(body) < 65_000 else body[:64_000 - len(head)] + "\n\nThis is too long for one issue. Merge what is listed, and the rest follows.")
@@ -238,18 +238,24 @@ def lists_in(body):
     return json.loads(found[1]) if found else {}
 
 
+def our_runs(path):
+    """The last runs of one workflow, the newest first. Somebody's copy can have a branch called main and a workflow of the same name, so only a run that this
+    repository started by the clock or by hand counts. Neither can happen from a pull request."""
+    runs = [r for event in ("schedule", "workflow_dispatch") for r in api(f"actions/workflows/{path.rpartition('/')[2]}/runs?event={event}&branch=main&per_page=5")["workflow_runs"]
+            if (r["event"], str(r["head_repository"]["id"]), r["path"].partition("@")[0]) == (event, os.environ["GITHUB_REPOSITORY_ID"], path)]
+    return sorted(runs, key=lambda r: r["created_at"], reverse=True)
+
+
 def last_week():
-    """What the newest weekly run left behind, or None. Somebody's copy can have a branch called main and its own weekly.yml, so only a run that
-    this repository started by the clock or by hand counts. Neither can happen from a pull request."""
-    for event in ("schedule", "workflow_dispatch"):
-        for run in api(f"actions/workflows/weekly.yml/runs?event={event}&branch=main&status=success&per_page=2")["workflow_runs"]:
-            if (run["event"], str(run["head_repository"]["id"]), run["path"].partition("@")[0]) != (event, os.environ["GITHUB_REPOSITORY_ID"], WEEKLY):
-                continue
-            for item in api(f"actions/runs/{run['id']}/artifacts?name=weekly")["artifacts"]:
-                if not item["expired"] and item["size_in_bytes"] < 5_000_000:
-                    with zipfile.ZipFile(io.BytesIO(api(f"actions/artifacts/{item['id']}/zip", binary=True))) as archive:
-                        if archive.getinfo("weekly.json").file_size < 20_000_000:
-                            return shaped(json.loads(archive.read("weekly.json")))
+    """What the newest weekly run left behind, or None."""
+    for run in our_runs(WEEKLY):
+        if run["conclusion"] != "success":
+            continue
+        for item in api(f"actions/runs/{run['id']}/artifacts?name=weekly")["artifacts"]:
+            if not item["expired"] and item["size_in_bytes"] < 5_000_000:
+                with zipfile.ZipFile(io.BytesIO(api(f"actions/artifacts/{item['id']}/zip", binary=True))) as archive:
+                    if archive.getinfo("weekly.json").file_size < 20_000_000:
+                        return shaped(json.loads(archive.read("weekly.json")))
     return None
 
 
@@ -277,8 +283,7 @@ def main(at=None, gone=()):
     pulls = [p for p in notes["pulls"].values() if p.number not in gone]
     book = ledger.newest(at, days=91)
     # GitHub mails the owner about a new issue, so the first one is made when it has something on it, or when the owner asks for it under Actions.
-    asked = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-    issue = own_issue(MARK, "Today", make=asked or any(p.source for p in pulls) or bool(doubted(book, at)))
+    issue = own_issue(MARK, "Today", make=ledger.by_the_owner() or any(p.source for p in pulls) or bool(doubted(book, at)))
     if issue is None:
         return
     try:

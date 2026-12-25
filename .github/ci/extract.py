@@ -1,11 +1,18 @@
 """Run a contributed extract.py by itself in a closed container, and say what became of it: the same tables, other numbers, or why it stopped.
 
+python3 -I .github/ci/extract.py <repository>                        the scripts its newest commit brings, on GitHub
+python3 -I .github/ci/extract.py here places/id/boise/budget         your own script, on your own computer, before you send it
+
+The second one uses NO container: the script can do whatever you can. So only `./civic send` calls it. The checks must not, because they also open strangers' folders.
+It ends with 0 when there is nothing to fix, also when the publisher's website is slow or away, or when there is no script. It ends with 1 when there is.
+
 Its workflow has no secret and can't write anything. A stranger can change that workflow in their own copy, so what it says is believed only for a pull request
 that changes one source folder and nothing else, and every word from the script is only ever quoted."""
 import csv
 import gzip
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,9 +29,13 @@ SAID = Path("script.json")          # For the job that answers. Only there when 
 # What Python says when a website is slow, closed to GitHub's computers or away. A wrong address (404) is the script's own mistake.
 NO_ANSWER = re.compile(r"timed? ?out|URLError|HTTP Error (?:403|408|429|5\d\d)|Connection(?:Reset|Refused|Aborted)|RemoteDisconnected|IncompleteRead|SSLError|name resolution|Name or service|unreachable", re.I)
 
+# On its author's computer the table is there already, so nobody notices until it runs without it.
+READS_ITS_TABLE = re.compile(r"No such file or directory: .*\b(?:figures|entries|votes)\.csv")
+PASSED_ON = ("SYSTEMROOT", "TEMP", "TMP", "TMPDIR", "SSL_CERT_FILE", "SSL_CERT_DIR", "HTTPS_PROXY", "https_proxy")
+
 
 class Stopped(Exception):
-    """`why` is "site", "slow" or "error", and `lines` the last line it wrote."""
+    """`why` is "site", "slow", "own" or "error", and `lines` the last line it wrote."""
 
     def __init__(self, why, lines):
         super().__init__(why)
@@ -49,13 +60,30 @@ def run(folder):
     last = subprocess.Popen(["tail", "-c", "1500"], stdin=script.stderr, stdout=subprocess.PIPE)          # However much it says, this keeps only the end.
     script.stderr.close()
     code = script.wait(timeout=SECONDS + 90)
-    said = [line for line in map(clean, last.communicate()[0].decode("utf-8", "replace").splitlines()) if line][-1:]
+    ended(code, last.communicate()[0])
+
+
+def run_here(folder):
+    """The same on its author's computer, without the container. It finds no other program there either, so a script that needs one stops here too."""
+    if os.environ.get("GITHUB_ACTIONS"):              # Not CI, which computers that agents rent often have too.
+        raise SystemExit("This runs a script without the closed container. Do it only with your own script, on your own computer.")
+    try:
+        done = subprocess.run([sys.executable, "-I", "-B", "extract.py"], cwd=folder, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                              timeout=SECONDS, env={"PATH": "", **{k: os.environ[k] for k in PASSED_ON if k in os.environ}})
+    except subprocess.TimeoutExpired:
+        return ended(124, b"")
+    ended(done.returncode, done.stderr)
+
+
+def ended(code, wrote):
+    """Raise Stopped when it didn't end well."""
+    said = [line for line in map(clean, wrote.decode("utf-8", "replace").splitlines()) if line][-1:] or [f"It ended with code {code} and said nothing."]
     if code == 124:
         raise Stopped("slow", [f"It took longer than {SECONDS} seconds."])
     if code == 137:
         raise Stopped("error", ["It used more than 1 GB of memory."])
     if code:
-        raise Stopped("site" if said and NO_ANSWER.search(said[0]) else "error", said or [f"It ended with code {code} and said nothing."])
+        raise Stopped("site" if NO_ANSWER.search(said[0]) else "own" if READS_ITS_TABLE.search(said[0]) else "error", said)
 
 
 def scripts(root):
@@ -71,6 +99,7 @@ def alone(folder, copy):
             raise SystemExit("A source folder holds files, not links.")
         if (folder / name).is_file():
             shutil.copyfile(folder / name, copy / name)
+            (copy / name).chmod(0o666)       # A script may write its notes again. The copy is thrown away.
 
 
 def rows(folder, kind):
@@ -115,9 +144,9 @@ def other(made, sent):
     return [clean(line) for line in said[:3]]
 
 
-def tried(script):
-    """("same", []) or why not, after a second try when it stopped."""
-    for again in (True, False):
+def tried(script, run):
+    """("same", []) or why not. On GitHub after a second try when it stopped, because most often a website didn't answer in time."""
+    for again in (True, False) if run is not run_here else (False,):
         with tempfile.TemporaryDirectory() as temp:
             copy = Path(temp) / "source"
             alone(script.parent, copy)
@@ -130,26 +159,34 @@ def tried(script):
                     return stopped.why, stopped.lines
             except (ValueError, OSError, EOFError, csv.Error) as error:
                 return "error", [clean(str(error))]
-        time.sleep(PAUSE)              # Most often a website didn't answer in time, and the second try works.
+        time.sleep(PAUSE)
     return None
 
 
-WORDS = {"same": "The same tables came out.", "site": "The publisher's website didn't answer GitHub's computers. That isn't the author's fault.",
-         "numbers": "It made other numbers than the ones in the folder.", "slow": "It didn't finish in time here. That doesn't hold the record back.", "error": "It stopped before it was done."}
+WORDS = {"same": "The same tables came out.", "site": "The publisher's website didn't answer. That isn't the author's fault, and it doesn't hold the record back.",
+         "numbers": "It made other numbers than the ones in the folder.", "slow": "It didn't finish in time here. That doesn't hold the record back.", "error": "It stopped before it was done.",
+         "own": "It reads the table that it has to make, so it can't run by itself. Leave the script out, or keep what it needs in proof.json."}
 
 
-def main(root):
+def main(found, run):
     why, lines = "same", []
-    for script in scripts(root):
-        why, lines = tried(script)
+    for script in found:
+        why, lines = tried(script, run)
         if why != "same":
             break
     print("\n".join([WORDS[why], *("  | " + line for line in lines)]))
-    if why != "same":
+    if why != "same" and run is not run_here:
         SAID.write_text(json.dumps({"why": why, "lines": lines}))
-    if why in ("numbers", "error"):
+    if why in ("numbers", "own", "error"):
         raise SystemExit(1)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if sys.argv[1] == "here":
+        mine = Path(sys.argv[2]) / "extract.py"
+        if mine.is_file():
+            main([mine], run_here)
+        else:
+            print("There is no extract.py here, so there is nothing to run.")
+    else:
+        main(scripts(Path(sys.argv[1])), run)

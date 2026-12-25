@@ -7,14 +7,14 @@ import { connect } from "./client.mjs";
 
 const raw = new DatabaseSync(":memory:");
 raw.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,state TEXT,county TEXT,population INTEGER,active INTEGER);
-CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT);
+CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT,leaves_out TEXT);
 CREATE TABLE measures(pk INTEGER PRIMARY KEY,id TEXT);
 CREATE TABLE figures(place INTEGER,measure INTEGER,category TEXT,period TEXT,value REAL,through TEXT,doc TEXT);
 CREATE TABLE entries(source INTEGER,id TEXT,place INTEGER,date TEXT,until TEXT,title TEXT,text TEXT,url TEXT,location TEXT);
 CREATE TABLE votes(source INTEGER,entry TEXT,vote TEXT,members TEXT);
 CREATE TABLE members(source INTEGER,member TEXT,period TEXT,name TEXT,place INTEGER,seat TEXT);
 CREATE TABLE words(source INTEGER,bill TEXT,period TEXT,parts TEXT,words TEXT);
-INSERT INTO sources VALUES(1,'us/officials-congress','2026-12-24'),(2,'us/laws-congress','2026-12-24'),(3,'us/laws-congress-before','2026-12-24');
+INSERT INTO sources VALUES(1,'us/officials-congress','2026-12-24',''),(2,'us/laws-congress','2026-12-24','Votes in committee.'),(3,'us/laws-congress-before','2026-12-24','');
 INSERT INTO measures VALUES(1,'us/officials-house-districts/land')`);
 const insert = (table, rows) => {
   for (const r of rows) raw.prepare(`INSERT INTO ${table} VALUES(${r.map(() => "?").join(",")})`).run(...r);
@@ -361,7 +361,7 @@ test("an empty seat, a delegate and a new city get plain answers", async () => {
   );
   assert.match(
     (await ask("did Ponce, Puerto Rico's representative vote for H.R. 1")).summary,
-    /Pablo Hernández speaks for Puerto Rico in the U\.S\. House and can't vote when it passes a bill/,
+    /^Puerto Rico has no vote when the House passes a bill, only on amendments, and it has no senators\. Pablo Hernández speaks for it/,
   );
   const city = await ask("who represents Newtown, Utah in Congress");
   assert.equal(city.house[0].name, "Blake D. Moore");
@@ -387,6 +387,8 @@ test("the SAVE Act isn't the Save Our Seas Act, whichever of them we hold", asyn
   raw.exec("UPDATE entries SET title=replace(title,'Other Act','SAVE Act') WHERE id='house-2025-102'");
   assert.equal(without.not_held, true);
   assert.doesNotMatch(JSON.stringify(without), /Seas/);
+  // A question that names no office asks about the people who represent the place.
+  assert.equal((await ask("how did Tulsa vote on the SAVE Act")).votes[0].members[0].name, "Kevin Hern");
 });
 test("a yes to set aside an impeachment never reads as a yes to impeach", async () => {
   const said = await ask("how did Medora, Illinois's representatives vote on impeaching Trump");
@@ -430,12 +432,12 @@ test("lately gives the newest votes that decided something, and how many each pe
     { name: "Nikki Budzinski", missed: 1, of: 6 },
     { name: "Mary E. Miller", missed: 0, of: 6 },
   ]);
-  assert.match(said.summary, /Nikki Budzinski missed 1 of 6 votes/);
+  assert.match(said.summary, /Nikki Budzinski missed 1 of the 6 votes here/);
   assert.doesNotMatch(said.summary, /Issa/);
 });
 test("a delegate's votes on amendments are shown, and only those", async () => {
   const said = await ask("how has Ponce, Puerto Rico's representative voted lately");
-  assert.match(said.summary, /can't vote when it passes a bill, only on amendments/);
+  assert.match(said.summary, /has no vote when the House passes a bill, only on amendments/);
   assert.deepEqual(
     said.votes.map((v) => [v.date, v.members[0].vote]),
     [["2026-07-22", "no"]],
@@ -447,7 +449,52 @@ test("an older vote goes to the person, and says when we don't know the district
     said.votes[0].members.map((m) => [m.name, m.vote]),
     [["Blake D. Moore", "yes"]],
   );
-  assert.match(said.summary, /don't say which district this place was in/);
+  assert.match(said.summary, /don't say which district this place was in before 2025, so this/);
+});
+test("a year before the first vote here gets no newer vote", async () => {
+  raw.exec("UPDATE entries SET source=9 WHERE source=3; UPDATE sources SET id='gone' WHERE pk=3");
+  for (const query of [
+    "how did Salt Lake City's representative vote on the big beautiful bill in 2023",
+    "how did Senator Lankford vote on the big beautiful bill in 2023",
+    "how did Tulsa, Oklahoma's representative vote in 2023",
+  ]) {
+    const said = await ask(query);
+    assert.match(said.summary, /start in January 2025, so they don't have a vote from 2023/, query);
+    assert.equal(said.not_held, true, query);
+    assert.deepEqual(said.votes, [], query);
+  }
+  // A bill's number isn't a year.
+  assert.doesNotMatch((await ask("how did Tulsa, Oklahoma's rep vote on H.R. 1944")).summary, /from 1944/);
+  raw.exec(
+    "UPDATE entries SET source=3 WHERE source=9; UPDATE sources SET id='us/laws-congress-before' WHERE pk=3",
+  );
+});
+test("a Senate vote that may only be missing is never called a vote that didn't happen", async () => {
+  const query = "how did Oklahoma's senators vote on the SAVE Act";
+  assert.match((await ask(query)).summary, /The Senate took no recorded vote that decided the SAVE Act/);
+  raw.exec(
+    "UPDATE sources SET leaves_out='Senate votes after number 248 of 2026, on September 28, except on laws. Votes in committee.' WHERE pk=2",
+  );
+  const gap = /Not here yet: Senate votes after number 248 of 2026, on September 28, except on laws\./;
+  for (const [q, says] of [
+    [query, /have no Senate vote that decided the SAVE Act/],
+    ["did the Senate vote on the SAVE Act", /have no Senate vote that decided the SAVE Act/],
+    ["how have Oklahoma's senators voted lately", /The newest votes here/],
+    ["how has Senator Lankford voted lately", /missed 0 of the/],
+    ["how did Oklahoma's senators vote on the Clean Rivers Act", /No vote here is on/],
+  ]) {
+    const said = (await ask(q)).summary;
+    assert.match(said, says, q);
+    assert.match(said, gap, q);
+    assert.doesNotMatch(said, /Senate took no recorded vote/, q);
+  }
+  // The House's votes are all here, and a law's own text says how the Senate passed it.
+  assert.doesNotMatch((await ask("how has Tulsa, Oklahoma's representative voted lately")).summary, gap);
+  assert.match(
+    (await ask("did Oklahoma's senators vote for the License to Drill Act")).summary,
+    /The Senate took no recorded vote that decided the License to Drill Act/,
+  );
+  raw.exec("UPDATE sources SET leaves_out='Votes in committee.' WHERE pk=2");
 });
 test("who voted against names a short side, and a local question isn't about Congress", async () => {
   const said = await ask("who voted against the debt ceiling");

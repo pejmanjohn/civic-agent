@@ -1,0 +1,322 @@
+[
+ {
+  "place": "mi/almira-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages are larger than all spending in the same report. This looks wrong, and it is what was filed."
+ },
+ {
+  "place": "mi/bellevue",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/benzonia-township",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/birch-run",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/branch-township",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/branch-township",
+  "measure": "spending",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Spending: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/cadillac",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/clare-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/crystal-falls-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/detroit",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Less than half or more than twice the year before, as filed. Costs may have been entered on a different line."
+ },
+ {
+  "place": "mi/detroit",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Less than half or more than twice the year before, as filed. Costs may have been entered on a different line."
+ },
+ {
+  "place": "mi/fountain",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/fountain",
+  "measure": "spending",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Spending: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/grim-township",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/grim-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/hastings",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/hebron-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/hersey",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/kingston-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/kingston-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/livingston-county",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Less than half or more than twice the year before, as filed. Costs may have been entered on a different line."
+ },
+ {
+  "place": "mi/macon-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/macon-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/maple-forest-township",
+  "measure": "spending",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Spending: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/milford",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/newton-township-calhoun-county",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/north-plains-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/north-plains-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/norwich-township-missaukee-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/portage-township-houghton-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/presque-isle-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/schoolcraft",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages are larger than all spending in the same report. This looks wrong, and it is what was filed."
+ },
+ {
+  "place": "mi/schoolcraft",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/shepherd",
+  "measure": "revenue",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Money taken in: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/summerfield-township-monroe-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/torch-lake-township-houghton-county",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: more than four times higher or lower than the year before, as filed."
+ },
+ {
+  "place": "mi/turner",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/turner",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ },
+ {
+  "place": "mi/wyoming",
+  "measure": "police",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Less than half or more than twice the year before, as filed. Costs may have been entered on a different line."
+ },
+ {
+  "place": "mi/zilwaukee-township",
+  "measure": "wages",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Wages: the report shows zero. This may be a blank in the filing."
+ }
+]

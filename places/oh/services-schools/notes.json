@@ -1,0 +1,90 @@
+[
+ {
+  "place": "oh/schools/mount-healthy-city",
+  "measure": "riders",
+  "category": "",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The state's final payment report prints 382. The year before it printed 1,534. It doesn't say why."
+ },
+ {
+  "place": "oh/schools/milford-exempted-village",
+  "measure": "riders",
+  "category": "",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The state's final payment report prints 1,909. The year before it printed 3,843. It doesn't say why."
+ },
+ {
+  "place": "oh/schools/springfield-local-school-district-mahoning-county",
+  "measure": "riders",
+  "category": "",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The state's final payment report prints 509. The year before it printed 250. It doesn't say why."
+ },
+ {
+  "place": "oh/schools/brookfield",
+  "measure": "riders",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "We leave out the number of buses for this year. The state's payment report says 0 and its target workbook says 3. The year before, both said 8."
+ },
+ {
+  "place": "oh/schools/licking-heights",
+  "measure": "buses",
+  "category": "",
+  "period": "2024-25",
+  "kind": "as_filed",
+  "note": "This is about 124 riders for each bus. Both state files print 36 buses and 4,458 riders. One bus can make several trips."
+ },
+ {
+  "place": "oh/schools/southeast-local-school-district-holmes-county",
+  "measure": "riders",
+  "category": "",
+  "period": "2025-26",
+  "kind": "other",
+  "note": "The state files call this district Waynedale Local. The state ID number, 050583, is the same in the federal school directory."
+ },
+ {
+  "place": "oh/schools/columbus-city",
+  "measure": "riders",
+  "category": "Private school students",
+  "period": "2024-25",
+  "kind": "as_filed",
+  "note": "The payment report prints 47 here, and 2,617 a year later. It doesn't say why. Compare the district's total between years, not this split."
+ },
+ {
+  "place": "oh/schools/columbus-city",
+  "measure": "riders",
+  "category": "Private school students",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The payment report prints 2,617. The year before it printed 47, and doesn't say why. Compare the district's total between years, not this split."
+ },
+ {
+  "place": "oh/schools/mansfield-city",
+  "measure": "riders",
+  "category": "Private school students",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The payment report prints 55 private and 311 charter and STEM school students. A year before it printed 364 and 0. It doesn't say why."
+ },
+ {
+  "place": "oh/schools/middletown-city",
+  "measure": "riders",
+  "category": "Private school students",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The payment report prints 65 private and 216 charter and STEM school students. A year before it printed 361 and 0. It doesn't say why."
+ },
+ {
+  "place": "oh/schools/mount-healthy-city",
+  "measure": "riders",
+  "category": "Public school students",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "The payment report prints 312. The year before it printed 1,363. It doesn't say why."
+ }
+]

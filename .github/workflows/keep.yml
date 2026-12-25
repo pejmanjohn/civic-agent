@@ -2,9 +2,8 @@ name: Keep everything up to date
 on:
   schedule:
     - cron: "3-59/10 * * * *"
-  # What nobody waits for, such as extract.py let go on by the owner, is seen by the clock.
   workflow_run:
-    workflows: [Check a contribution, Read a record by lot, Publish]
+    workflows: [Check a contribution, Run what a change brings, Read a record by lot, Publish]
     types: [completed]
   workflow_dispatch:
 
@@ -47,12 +46,34 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
+    outputs:
+      did: ${{ steps.stay.outputs.did }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
           persist-credentials: false
-      - run: python3 -I .github/ci/stay.py
+      - id: stay
+        run: python3 -I .github/ci/stay.py
         env:
           CIVIC_OFFLINE: "1"
+          GH_TOKEN: ${{ github.token }}
+
+  # GitHub's clock is late or doesn't come. This starts "Today" when there is something new for it, and what else is due.
+  clock:
+    name: Start what is due
+    needs: keep
+    if: needs.keep.outputs.did == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/ci/clock.py
+        env:
           GH_TOKEN: ${{ github.token }}

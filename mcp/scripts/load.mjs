@@ -33,7 +33,7 @@ const path = fixture ? (national ? ".local/us.db" : ".local/fixture.db") : join(
 const db = new DatabaseSync(path, { readOnly: true });
 const names = new DatabaseSync(":memory:");
 if (national) {
-  indexNames(names, db.prepare("SELECT id,name,kind FROM places ORDER BY id").iterate().map(Object.values));
+  indexNames(names, db.prepare("SELECT id,name,kind,population FROM places ORDER BY id").iterate().map(Object.values));
 }
 const snapshot =
   code !== "wa"

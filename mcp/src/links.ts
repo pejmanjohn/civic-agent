@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { cardFor } from "./cards.ts";
 import { publicBase, repository } from "./config.ts";
-import type { Databases } from "./data";
+import type { Databases } from "./data.ts";
 import { ago, today } from "./live.ts";
 import { nameOf, published, starting, whose, type Item } from "./wanted.ts";
 

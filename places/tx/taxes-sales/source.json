@@ -1,0 +1,37 @@
+{
+  "title": "Sales tax the state sends to each Texas city",
+  "publisher": "Texas Comptroller of Public Accounts",
+  "url": "https://data.texas.gov/dataset/Sales-Tax-Allocation-City/vfba-b57j",
+  "records": [
+    "taxes"
+  ],
+  "covers": "City sales tax the state collected and sent back to each city, by calendar year, 2013 to 2026. Cities are matched by name and county. Draper is shown as Corral City and Grulla as La Grulla, because the state's file carries their payments on under those names.",
+  "leaves_out": "Each month's payment. The state's own sales tax. Money sent to counties, transit systems and special districts. Brock, Brock West, Buffalo Springs, Lincoln Park, Plantersville and Poetry, which we couldn't match for certain. The 2026 total for all cities.",
+  "updates": "every month; the full year each December",
+  "next": "2027-12-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "12-31",
+  "measures": {
+    "sent": {
+      "record": "taxes",
+      "label": "City sales tax sent by the state",
+      "unit": "usd",
+      "basis": "payment",
+      "definition": "Payments the city got from January to December. Most are for sales about two months earlier. The state keeps 2% as a fee first. Not adjusted for inflation.",
+      "topic": "general"
+    },
+    "all_cities": {
+      "record": "taxes",
+      "label": "City sales tax sent to all Texas cities",
+      "unit": "usd",
+      "basis": "payment",
+      "definition": "The state's own total of what it sent to every city that year, including the few we couldn't match. This is the cities' money, not the state's.",
+      "topic": "general"
+    }
+  },
+  "headline": {
+    "asks": "How much sales tax do Texas cities get?",
+    "answers": "The state sent them $9.07 billion in 2025, up from $8.68 billion in 2024."
+  }
+}

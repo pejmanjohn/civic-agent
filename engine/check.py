@@ -23,7 +23,7 @@ OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
          "notes.json", "extract.py", ".DS_Store"}
 NEEDED = ("title", "publisher", "url", "records", "covers", "leaves_out", "retrieved")
-LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 300}
+LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 600}
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\u00ad\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f]")
 MARKUP = re.compile(r"</?[a-zA-Z!]|\]\(|https?:|javascript:", re.I)
 TO_A_MACHINE = re.compile(
@@ -295,7 +295,7 @@ class _Checker:
                 self.fix("measure", *at, f'"whose" says {m["whose"]}, which isn\'t the address of a government.', "Name the government these numbers belong to, such as wa.")
             if m.get("topic") and topics and m["topic"] not in topics:
                 self.fix("measure", *at, f'"{m["topic"]}" isn\'t a topic.', "Use one of: " + ", ".join(sorted(topics)) + ".")
-            for part, most in (("label", 80), ("definition", 200)):
+            for part, most in (("label", 80), ("definition", 300)):
                 if m.get(part):
                     self._words(self.json, part, m[part], most)
             if not self.trusted:
@@ -900,6 +900,14 @@ class _Checker:
 
     # proof.json
 
+    def _all_replayed(self) -> bool:
+        """Does "replay" say how to read every figure here? Then each one is compared with the official file, which proves more than two totals do."""
+        given = self.source.proof.get("replay") or []
+        tables = [t for t in (given if isinstance(given, list) else [given]) if isinstance(t, dict) and isinstance(t.get("columns"), dict)]
+        reads = {(target.partition("/")[0], None if t.get("category_column") else target.partition("/")[2], None if t.get("period_column") else str(t.get("period")))
+                 for t in tables for target in map(str, t["columns"])}
+        return bool(reads) and all(any((m, c, p) in reads for c in (None, category) for p in (None, period)) for _, m, category, _, period in self.result.values)
+
     def _wants(self):
         path, found = self.folder / "proof.json", []
         shown = source.shown(path)
@@ -983,8 +991,10 @@ class _Checker:
         checks = [w for w in self.wants if w.kind == "check"]
         self._samples(totals, checks, shown)
         adds = any(m.get("unit") not in records.CANNOT_ADD for m in self.source.measures.values())
-        need = (min(2, self.result.figures) if adds else 0, min(5 if adds else 10, self.result.figures))
-        if len({(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in totals}) < need[0]:
+        alone = not adds or self._all_replayed()
+        printed = len({(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in totals})
+        need = (0 if alone else min(2, self.result.figures), min(10 if alone and not (adds and printed >= 2) else 5, self.result.figures))
+        if printed < need[0]:
             self.fix("proof", shown, None, f"There {'is 1 total' if len(totals) == 1 else f'are {len(totals)} totals'} here, and {need[0]} are needed.",
                      "Add a total the government printed, from another year or part of the document.")
         if len({(w.place, w.measure, w.category, w.period) for w in checks}) < need[1]:

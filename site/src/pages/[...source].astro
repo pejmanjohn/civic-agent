@@ -10,6 +10,7 @@ import { person } from '../country/twelve.ts';
 import type { RecordId } from '../country/types.ts';
 import { called, day, inWords, num } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
+import { clip } from '../lib/text.ts';
 
 export const getStaticPaths = () => elsewhere().map((id) => ({ params: { source: id } }));
 const s = source(Astro.params.source!), { meta } = s, [home] = rows<{ name: string; kind: string }>('SELECT name, kind FROM places WHERE id = ?', s.place), covers = reach(s.id);
@@ -41,7 +42,7 @@ const scaled = (all: number[], unit: string) => {
 const wordy = (label: string, period: string) => (label.includes(yearOf(period, meta.year_ends)) ? '' : ` in ${yearOf(period, meta.year_ends)}`), best = headlineOf(s);
 const notes = s.notes.filter((n) => n.note).slice(0, 12);
 ---
-<Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={`${meta.covers} From ${meta.publisher}.`} fix={false} image={s.place.includes('/') ? `/share/${s.place}.png` : `/share/places/${s.place}.png`}>
+<Page title={`${meta.title} | ${home.name}`} path={`/${s.id}`} description={clip(`From ${meta.publisher}. ${meta.covers}`, 200)} fix={false} image={s.place.includes('/') ? `/share/${s.place}.png` : `/share/places/${s.place}.png`}>
   <div class="wrap top">
     <p class="note kinds">{kinds.join(', ')}</p>
     <h1 class="qa big">{meta.title}</h1>
@@ -85,7 +86,7 @@ const notes = s.notes.filter((n) => n.note).slice(0, 12);
     {names.length > SHOWN && <p class="note">The {SHOWN} largest of {num(names.length)}. {alone ? 'The rest are in the files behind this page.' : 'Search for any place to see its own.'}</p>}
   </section>; })}
 
-  {s.big && measures.length > 0 && <section class="wrap cut"><h2 class="qa l"><span class="q">What is in it?</span> <span class="a">Numbers for <span class="n">{num(covers)}</span> places.</span></h2>
+  {s.big && measures.length > 0 && <section class="wrap cut"><h2 class="qa l"><span class="q">What is in it?</span> <span class="a">Numbers for <span class="n">{num(covers)}</span> {covers === 1 ? "place" : "places"}.</span></h2>
     <dl class="rows facts means">{measures.filter(([, m]) => !/margin/i.test(m.label)).map(([, m]) => <div><dt>{m.label}</dt><dd>{m.definition}</dd></div>)}</dl></section>}
 
   {notes.length > 0 && <section class="wrap cut"><h2 class="qa m"><span class="q">Anything to watch for?</span> <span class="a">Yes.</span></h2><ul class="rows notes">{notes.map((n) => <li><b>{[n.category, n.period && yearly(n.period)].filter(Boolean).join(', ')}.</b> {n.note}</li>)}</ul></section>}

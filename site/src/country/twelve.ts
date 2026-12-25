@@ -3,7 +3,7 @@
    No Node, no Astro and no database here, because the Worker runs this too. */
 import { firstFor, order, record, rows, thing } from './records.ts';
 import type { Card, Fact, Held, Kind, RecordId, Square, View } from './types.ts';
-import { esc, full, inWords, its, noun, promptFor, TAKES, upper } from './words.ts';
+import { esc, full, inWords, its, noun, promptFor, sentences, TAKES, upper } from './words.ts';
 
 const web = (url: string) => (/^https?:\/\//.test(url) ? esc(url) : '#'), host = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const NUMBERS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
@@ -32,17 +32,21 @@ const OWN: Partial<Record<Kind, Partial<Record<RecordId, string[]>>>> = {
 const NOT_THEIRS: Partial<Record<Kind, RegExp>> = { state: /emergency|police|buses/, county: /student/, city: /student/, town: /student/, school: /police|roads|buses|emergency|drinking|permit/, district: /police|student|emergency/, tribe: /student/ };
 /** What a national survey already answers, so a record doesn't promise it. */
 const ANSWERED: Record<string, RegExp> = { police: /spend on police\?/, 'per-student': /per student/, 'property-tax': /much property tax/, debt: /owe at year end/, students: /students attend/, graduation: /graduated/, water: /drinking water/ };
+const EMPTY = new Set('a an the of to in on for and or is are was did does do what how much many who which where when by from its it their with there here place each'.split(' '));
+const says = (q: string) => new Set((q.toLowerCase().replaceAll('{place}', '').match(/[a-z]+/g) ?? []).filter((w) => !EMPTY.has(w)));
+/** "What did the auditors tell Yakima to fix?" and "What did auditors ask Yakima to fix?" are one question. */
+export const alike = (a: string, b: string) => { const [x, y] = [says(a), says(b)], both = [...x].filter((w) => y.has(w)).length; return both > 0 && both * 2 >= x.size + y.size - both; };
 /** Three things anybody could ask once it is here. The first is the one a neighbor would. */
 function asks(r: RecordId, { card, does, facts }: Pick<View, 'card' | 'does' | 'facts'>): string[] {
   const known = facts.flatMap((f) => ANSWERED[f.id] ?? []);
   const first = firstFor(card.kind, does).find((f) => f.record === r)?.asks, own = OWN[card.kind]?.[r];
-  return [...new Set([...(first ? [first] : []), ...(own ?? record(r).opens.filter((q) => ![NOT_THEIRS[card.kind] ?? /^$/, ...known].some((k) => k.test(q))))])].slice(0, 3).map((q) => q.replaceAll('{place}', card.name));
+  return [...new Set([...(first ? [first] : []), ...(own ?? record(r).opens.filter((q) => !(first && alike(first, q)) && ![NOT_THEIRS[card.kind] ?? /^$/, ...known].some((k) => k.test(q))))])].slice(0, 3).map((q) => q.replaceAll('{place}', card.name));
 }
 /** What a national survey already says. The record is still missing, because nobody has opened the place's own. */
 const SAYS = ['police', 'per-student', 'property-tax', 'staff', 'graduation', 'spending', 'debt', 'voted', 'crime', 'students', 'congress'];
 function today(r: RecordId, facts: Fact[]): string {
   const f = facts.filter((x) => x.record === r && SAYS.includes(x.id)).sort((a, b) => SAYS.indexOf(a.id) - SAYS.indexOf(b.id))[0];
-  return f ? `<h4>What we can say today</h4><p>${esc(r === 'officials' ? f.say : (/^.+?[.!?](?=\s+[A-Z0-9]|$)/.exec(f.say)?.[0] ?? f.say))} <a href="${web(f.url)}">${esc(f.by)}</a></p>` : '';
+  return f ? `<h4>What we can say today</h4><p>${esc(r === 'officials' ? f.say : sentences(f.say)[0])} <a href="${web(f.url)}">${esc(f.by)}</a></p>` : '';
 }
 /** One file from the state that holds a record for many places at once. From registry/wanted/, by way of near.ts. */
 export interface StateFile { title: string; where: string; lights: number; kinds: Kind[] }
@@ -56,7 +60,9 @@ function opened(r: RecordId, v: Place, file?: StateFile): string {
   const top = page
     ? `<h3 class="qa m"><span class="q">Here is <a href="${web(page)}" rel="nofollow">${esc(its(card.name))} official page</a> for its ${esc(name)}.</span> <span class="a">No agent has read it yet.</span></h3><p class="lead">Paste this line and yours will. Then anybody could ask:</p>`
     : `<h3 class="qa m"><span class="q">${esc(its(card.name))} ${esc(name)} ${MANY.test(name) && r !== 'spending' ? 'aren’t' : 'isn’t'} here yet.</span> <span class="a">You could add ${MANY.test(name) && r !== 'spending' ? 'them' : 'it'}.</span></h3><p class="lead">Then anybody could ask:</p>`;
-  const where = `${first?.look ?? t.usually}${site ? ` Start at <a href="${web(card.website)}" rel="nofollow" class="whole-line">${esc(site)}</a>.` : ''}`;
+  /* Most states publish everybody's audits in one place, so nobody has to look on city hall's pages. */
+  const together = r === 'audits' && file?.kinds.includes(card.kind) ? ` Start at <a href="${web(file.where)}" rel="nofollow">${esc(host(file.where))}</a>, where the state keeps them together.` : '';
+  const where = `${first?.look ?? t.usually}${together || (site ? ` Start at <a href="${web(card.website)}" rel="nofollow" class="whole-line">${esc(site)}</a>.` : '')}`;
   return `<section class="opened" id="open-${r}" hidden aria-label="${esc(t.name)}"><div class="o1">${top}<ul class="could">${asks(r, v).map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div>
 <div class="o2"><h4>Where it usually is</h4><p>${where}</p>${lead ? `<p class="look">A machine found this page, and nobody has checked it: <a href="${web(lead.url)}" rel="nofollow">${esc(lead.title)}</a></p>` : ''}${file && file.kinds.includes(card.kind) ? `<p class="look">Or light ${file.lights.toLocaleString('en-US')} places at once with one file from ${esc(v.stateName || card.name)}: <a href="${web(file.where)}" rel="nofollow">${esc(file.title)}</a></p>` : ''}<p class="look">Look for: ${esc(t.look_for.map((l) => l.name.toLowerCase()).join(', '))}.</p>${today(r, v.facts)}</div>
 ${r === 'payments' ? '<div class="o3"><h4>Who adds this one</h4><p>Lists of payments can hold the names of private people, so the people who run civic.sh add these themselves.</p></div>' : `<div class="o3"><h4>With Claude Code or Codex</h4><div class="handoff"><pre id="line-${r}" tabindex="0">${esc(promptFor(full(card, v.stateName), t.ask ?? (r === 'budget' ? 'the budget' : name)))}</pre><button type="button" data-copy="#line-${r}"><span data-words>Copy</span></button></div><p class="cost">${TAKES} Your GitHub name goes on it.</p>
@@ -70,7 +76,7 @@ function shown(r: RecordId, h: Held): [em: string, small: string] {
   const answer = h.answer.replaceAll('**', ''), [, label, year] = /^(.+), (?:fiscal year )?(\d{4}(?:-\d{2})?)$/.exec(h.question) ?? [];
   if (h.question === 'What is here:') return [answer, ''];
   if (label && answer.length < 48) return [`${answer} ${r === 'budget' ? 'for' : 'in'} ${year}`, `${label}.`];
-  const [head, ...rest] = answer.match(/.+?[.!?](?=\s|$)|.+$/g) ?? [answer], clause = /^(?:Yes|No)\.$/.test(head) && rest[0] ? `${head} ${rest[0].trim()}` : head, comma = clause.indexOf(',', 12);
+  const [head, ...rest] = sentences(answer), clause = /^(?:Yes|No)\.$/.test(head) && rest[0] ? `${head} ${rest[0].trim()}` : head, comma = clause.indexOf(',', 12);
   return [clause.split(' ').length > 10 && comma > 0 ? `${clause.slice(0, comma)}.` : clause, h.question];
 }
 const span = (s: Square) => { const y = (p = '') => /\d{4}/.exec(p)?.[0] ?? '', a = y(s.first_period), b = y(s.last_period); return !a || a === b ? '' : ` ${a} to ${b}.`; };
@@ -103,7 +109,7 @@ export const nextOne = (v: Pick<View, 'card' | 'does'>): RecordId | undefined =>
 export function heading(v: Pick<View, 'card' | 'does' | 'facts' | 'stateName'>, name = v.card.name): string {
   const n = kinds(v.card).length, some = lit(v.card).length, what = noun(v.card, v.does), r = nextOne(v);
   if (some) return `<h2 class="qa l"><span class="q">What is here about ${esc(name)}?</span> <span class="a">${count(v.card)}</span></h2>${some === n ? '' : `<p class="dek">${v.card.kind === 'tribe' ? 'A tribe can publish' : `Every ${esc(what)} has`} these ${inWords(n)} kinds of record. Pick a dark one to see what it would answer, and how to light it.</p>`}`;
-  const start = `<h2 class="qa l"><span class="q">What isn’t here yet?</span> <span class="a">${esc(its(name))} own records.</span></h2><p class="dek">They would say what was decided, what it cost and what came of it, this year and not in an old survey. ${v.card.kind === 'tribe' ? 'A tribe decides what to publish.' : 'They are public.'}</p>`;
+  const start = `<h2 class="qa l"><span class="q">What isn’t here yet?</span> <span class="a">${esc(its(name))} own records.</span></h2><p class="dek">They would say what was decided, what it cost and what came of it, this year and not in an old survey. ${v.card.kind === 'tribe' ? 'A tribe decides what to publish.' : 'Every state has a law that opens records like these.'}</p>`;
   if (!r) return start;
   const t = thing(r), its1 = r === 'budget' ? 'its budget' : `its ${t}`;
   return `${start}<div class="start" data-order="${begin(v).join(' ')}"><div><h3>Start with <span data-its>${esc(its1)}</span></h3><p>Paste this line into an AI agent, such as Claude Code or Codex. About ten minutes, free.</p><div class="handoff"><pre id="line-first" tabindex="0">${esc(promptFor(full(v.card, v.stateName), record(r).ask ?? t))}</pre><button type="button" data-copy="#line-first"><span data-words>Copy</span></button></div></div>

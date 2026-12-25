@@ -1,0 +1,12 @@
+[
+  {"place": "tx/schools/seminole", "measure": "owed", "category": "", "period": "FY2021", "kind": "as_filed",
+   "note": "The file lists the 2021 bond at $820,000 here and at $7,690,000 a year later. The two don't fit together. Kept as printed."},
+  {"place": "tx/schools/kaufman", "measure": "owed", "category": "", "period": "FY2016", "kind": "as_filed",
+   "note": "The file lists the 2016 refunding bond at $29,045,000 here and at $53,645,000 a year later. The two don't fit together. Kept as printed."},
+  {"place": "tx/schools/wichita-falls", "measure": "owed", "category": "", "period": "FY2025", "kind": "as_filed",
+   "note": "Includes a $9,180,000 note that the file says closed on November 20, 2025, after the year ended. Kept as printed."},
+  {"place": "tx/burleson", "measure": "owed", "category": "", "period": "FY2025", "kind": "as_filed",
+   "note": "Includes an $8,055,000 bond that the file says closed on September 11, 2025, after the year ended. Kept as printed."},
+  {"place": "tx/austin", "measure": "owed", "category": "", "period": "FY2025", "kind": "as_filed",
+   "note": "Includes a $5,000,000 bond that the file says closed on September 10, 2025, after the year ended. Kept as printed."}
+]

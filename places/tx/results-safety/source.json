@@ -1,0 +1,37 @@
+{
+  "title": "Crimes reported to Texas city police and sheriffs, by agency",
+  "publisher": "Texas Department of Public Safety",
+  "url": "https://www.dps.texas.gov/section/crime-records/crime-texas",
+  "records": [
+    "results"
+  ],
+  "covers": "Nine kinds of crime reported in 2025 to 605 city police departments and 218 sheriffs that sent all 12 months. Agencies were matched by number to the FBI's agency list, and two by name and county.",
+  "leaves_out": "Crimes nobody reported to the agency. 165 city and sheriff agencies that sent under 12 months, and any not in the file. Missing is not zero. School, constable, transit, fire and shared agencies. Krugerville, Lakeview and Lipan, not surely matched. Other crimes, such as drugs.",
+  "beside": "us/results-crime has FBI counts in two groups, violent and property. This is the state's own file. It lists each kind of crime, with arson and human trafficking. The two can differ.",
+  "updates": "yearly",
+  "next": "2027-07-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Which crime was reported most often to Houston police in 2025?",
+    "answers": "Theft. It was 68,970 of the 115,400 crimes counted here. Stolen vehicles are counted separately."
+  },
+  "measures": {
+    "police_index_crimes": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Crimes reported to the city's police",
+      "definition": "Murder, rape, robbery, serious assault, burglary, theft, vehicle theft, arson and human trafficking. Only what this city's own police reported, not every crime in the city."
+    },
+    "sheriff_index_crimes": {
+      "record": "results",
+      "topic": "safety",
+      "unit": "offenses",
+      "basis": "context",
+      "label": "Crimes reported to the sheriff, not the whole county",
+      "definition": "Murder, rape, robbery, serious assault, burglary, theft, vehicle theft, arson and human trafficking. Only what the sheriff's office reported. Crimes reported to city police are not in it."
+    }
+  }
+}

@@ -54,7 +54,7 @@ const country = Object.values(a.places ?? {}).find((p) => p.states);
 const count = (t: string) => t.split(/\s+/).length, fuller = count(text) - count(quickParts(a).map((p) => p.text).join('')) >= 12;
 const contents = deep?.map(({ section }) => ({ id: section.id, label: section.contents, part: section.part })) ?? [];
 ---
-<Page title={a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
+<Page title={path.startsWith('/wa/') && !/washington/i.test(a.question) ? `${a.question} Washington State` : a.question} description={clip(text)} path={path} image={listed ? `/share/${a.slug}.png` : undefined} imageAlt={`${a.question} ${text}`} bar={answerBar(a)} listed={listed} fix={false}>
   <article>
     <div class="wrap ask"><QA as="h1" size="big" question={a.question} answer={quickParts(a)} />{fuller && <p class="dek in-full">{text}</p>}{a.story && <StoryLink a={a} story={a.story} />}</div>
 

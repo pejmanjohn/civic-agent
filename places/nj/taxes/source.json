@@ -1,0 +1,47 @@
+{
+  "title": "New Jersey property tax rates and levies",
+  "publisher": "New Jersey Division of Taxation",
+  "url": "https://www.nj.gov/treasury/taxation/lpt/statdata.shtml",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Each municipality's tax rate and its county, school and town parts, and taxes billed, 2025 and 2026, with county totals. Matched by district code: the 2025 Sussex file misnames 1922 to 1924 (Vernon, Walpack, Wantage).",
+  "leaves_out": "Fire and other special district taxes. Effective rates, used to compare towns. Essex and Monmouth 2026, not posted when read. A rate for each school district or county: the file gives rates by town.",
+  "updates": "every year, county by county",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate for county, schools and town together",
+      "unit": "percent",
+      "basis": "levy",
+      "definition": "The general tax rate and its parts. Special district taxes are not in it. Towns assess property at different shares of market value, so rates don't compare directly."
+    },
+    "levy": {
+      "record": "taxes",
+      "label": "Property taxes billed for county, schools and town",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "Total levy on which the tax rate is computed. Special district taxes are not in it."
+    },
+    "county_billed": {
+      "record": "taxes",
+      "label": "Property taxes billed in all of a county's towns",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "Total levy for county, schools and towns, all towns in the county added together. Special district taxes are not in it."
+    },
+    "county_levy": {
+      "record": "taxes",
+      "label": "County government's property taxes",
+      "unit": "usd",
+      "basis": "levy",
+      "definition": "Net taxes apportioned to the towns for the county, and separately for county library, health service and open space where listed."
+    }
+  },
+  "headline": {
+    "asks": "How high are property tax rates in New Jersey towns?",
+    "answers": "For 2025, county, school and town taxes together ran from 0.38% to 23.41% of assessed value. Towns assess differently, so don't compare them directly."
+  }
+}
