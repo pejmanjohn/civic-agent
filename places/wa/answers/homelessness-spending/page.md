@@ -189,7 +189,7 @@ Who was added in recent years? State researchers studied homeless single adults 
 What to do about it is in dispute. The state backs giving people a home first and offering treatment along with it, and points to research that this keeps more people housed. The president says that approach does too little to help people recover. In 2025 he told federal agencies to end support for it where the law allows, and to require treatment for more people with addiction or serious mental illness.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Four quick questions. Every answer is on this page.
 

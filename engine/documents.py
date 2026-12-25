@@ -22,7 +22,7 @@ MOST_ROWS = 5_000_000
 
 
 class CannotRead(Exception):
-    """This kind of file can't be read here. A person has to look."""
+    """This kind of file can't be read here."""
 
 
 class NotThere(Exception):

@@ -288,7 +288,7 @@ April 25, 2027: the regular session is scheduled to end. Lawmakers can meet long
 July 1, 2027: the new two-year budget starts.
 
 ## Could you explain it to a friend?
-Contents: Check yourself
+Contents: Quiz
 
 Six quick questions. Every answer is on this page.
 
