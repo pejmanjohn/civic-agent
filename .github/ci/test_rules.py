@@ -232,10 +232,10 @@ class Lot(unittest.TestCase):
 
     def test_what_is_written_down_for_good(self):
         draw = {**self.draw(), "pull": 7, "reader": "r", "author_id": 1, "known": True, "mark": "b" * 16}
-        verdict = {"verdict": "agrees", "draw": "d0", "mark": "b" * 16, "title_seen": "x" * 9000, "expected": "Call Maria Gonzalez at 555-867-5309", "extra": "no",
+        verdict = {"verdict": "agrees", "draw": "d0", "mark": "b" * 16, "model": "x" * 9000, "expected": "Call Maria Gonzalez at 555-867-5309", "extra": "no",
                    "rows": [{"key": "k", "found": True, "matches": True, "near": "Library", "evil": {"a": 1}}] * 50, "words": []}
         line = read.lines_for(verdict, draw, self.AT)
-        self.assertEqual((len(line["rows"]), line["expected"], len(line["title_seen"])), (10, "", 500))
+        self.assertEqual((len(line["rows"]), line["expected"], len(line["model"])), (10, "", 500))
         self.assertNotIn("evil", line["rows"][0])
         self.assertNotIn("extra", line)
         self.assertEqual((line["model"], line["words_count"]), (None, False))

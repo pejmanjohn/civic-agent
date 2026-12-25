@@ -22,7 +22,7 @@ from urllib.parse import quote
 ROOM = reading.ROOM
 VERDICT = Path("../verdict.json")
 HOURS, APART, WAIT = 48, 30, 7
-TEXT = ("title_seen", "expected", "model")
+TEXT = ("expected", "model")
 ROW = ("key", "kind", "doc", "page", "near", "as_printed", "found", "matches", "ours_there", "slipped", "url", "what", "why")
 WORD = ("what", "ours", "theirs", "says", "why", "page", "quote", "found")
 

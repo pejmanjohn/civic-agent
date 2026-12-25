@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import io
 from pathlib import Path
 
@@ -54,7 +56,7 @@ def prepare(home: Path, readers: int = 10) -> None:
     """Each reader gets the newest commit without this folder, so the answers aren't lying next to the questions."""
     if home.exists() and any(home.iterdir()):
         sys.exit(f"{home} isn't empty.")
-    packed = subprocess.run(["git", "-C", str(ROOT), "archive", "HEAD", "--", ".", ":!evals", ":!places/wa"], check=True, capture_output=True).stdout
+    packed = subprocess.run(["git", "-C", str(ROOT), "archive", _as_it_is(), "--", ".", ":!evals", ":!places/wa", ":!places/us", ":!site", ":!mcp"], check=True, capture_output=True).stdout
     brief = (HERE / "BRIEF.md").read_text(encoding="utf-8")
     for n in range(1, readers + 1):
         name = ORDER[(n - 1) % len(ORDER)]
@@ -71,13 +73,26 @@ def prepare(home: Path, readers: int = 10) -> None:
         print(f"r{n:02}  {name}  {folder / 'BRIEF.md'}")
 
 
+def _as_it_is() -> str:
+    """The files as they are now, committed or not, without touching Git's own list of them."""
+    with tempfile.TemporaryDirectory() as folder:
+        env = {**os.environ, "GIT_INDEX_FILE": str(Path(folder) / "index")}
+        run = lambda *args: subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True, env=env).stdout.strip()
+        run("read-tree", "HEAD")
+        run("add", "-A")
+        return run("write-tree")
+
+
 def _lend(name: str, cache: Path) -> None:
     """Documents this computer already has, so the test times reading and not a slow website."""
     cache.mkdir(parents=True)
     for doc in json.loads((SET / "places" / name / "proof.json").read_text(encoding="utf-8"))["documents"]:
-        kept = source.CACHE / "documents" / doc["sha256"].lower()
+        kept = source.CACHE / "documents" / str(doc.get("sha256") or "none").lower()
         if kept.is_file():
-            shutil.copyfile(kept, cache / kept.name)
+            try:
+                os.link(kept, cache / kept.name)
+            except OSError:
+                shutil.copyfile(kept, cache / kept.name)
 
 
 def _reach(problem, seen):
@@ -98,9 +113,9 @@ def _found(problem, seen):
         if hit or not problem.get("ours"):
             return hit
     for w in flagged:
-        said = f"{w['theirs']} {w['why']}" if w["what"] == "noticed" else w["why"]
+        said = f"{w['theirs']} {w['why']}" if w["what"] in ("noticed", "counted") else w["why"]
         # Something they noticed isn't about one phrase of ours, so it has to give the reason in the key.
-        if (problem.get("why") if w["what"] == "noticed" else re.search(problem["ours"], w["ours"])) and re.search(problem.get("why", ""), said, re.I):
+        if (problem.get("why") if w["what"] in ("noticed", "counted") else re.search(problem["ours"], w["ours"])) and re.search(problem.get("why", ""), said, re.I):
             return said or "flagged"
     return ""
 
