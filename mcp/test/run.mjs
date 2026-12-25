@@ -23,8 +23,10 @@ const groups = [
     "test/country.test.mjs",
     "test/compare.test.mjs",
     "test/congress.test.mjs",
+    // Not beside next.test.mjs, which empties the holds that a loop needs.
+    "test/keep.test.mjs",
   ],
-  ["test/next.test.mjs", "test/keep.test.mjs", "test/first-reply.test.mjs"],
+  ["test/next.test.mjs", "test/first-reply.test.mjs"],
   ["test/live.test.mjs"],
 ].map((files, i) => {
   const port = first + i;
