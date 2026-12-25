@@ -25,7 +25,8 @@ export type Item = {
   where: string;
   file: string;
   format: string;
-  known: "opened" | "found" | "none";
+  /** "sent" is a page that a neighbor sent and nobody has opened. */
+  known: "opened" | "found" | "sent" | "none";
   notes: string;
   asked: number;
   score: number;
@@ -55,6 +56,8 @@ const names: Record<string, string> = {
   ...Object.fromEntries([...files, lawsuits].map((r) => [r.id, r.name])),
   about: about.name,
 };
+/** The records that somebody can be asked for. Payments isn't one. */
+export const starting = new Set([...files, lawsuits].map((r) => r.id));
 export const nameOf = (record: string) => (names[record] ?? record).toLowerCase();
 /** What a person would call it: council votes, tax rates. Empty until records/<record>.json has its `ask`. */
 export const askFor = (record: string) =>

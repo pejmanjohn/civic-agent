@@ -3,6 +3,7 @@ import { publicBase, repository } from "./config.ts";
 import type { Databases } from "./data";
 import { ask, asked, early, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
 import { locate, normalize } from "./lookup.ts";
+import { withNeighbors, wrongPage } from "./links.ts";
 import { bare, isReading, key, letGo, mineOf, nextInLine, room, type Hold } from "./keep.ts";
 import { aboutLists, boost, listed, nameOf, own, whose, work, type Government, type Item } from "./wanted.ts";
 
@@ -178,12 +179,16 @@ export async function rings(
     serving(env, place).catch(() => []),
   ]);
   const files = await statewide(env, place, list, mine);
+  // A page an agent found comes first, then one a neighbor sent, then what nobody has a page for.
+  const sent = await withNeighbors(env, mine);
+  const order = (i: Item) => ["opened", "found", "sent", "none"].indexOf(i.known);
+  const own = sent.some((i) => i.known === "sent") ? [...sent].sort((a, b) => order(a) - order(b)) : mine;
   const times = new Map(wanted.map((i) => [i.id, i.asked]));
   const count = (items: Item[]) =>
     items.map((i) => (times.has(i.id) ? { ...i, asked: times.get(i.id)! } : i));
   return [
     count(files),
-    count(mine).sort((a, b) => b.asked - a.asked),
+    count(own).sort((a, b) => b.asked - a.asked),
     count(across(around)),
     near,
     adds(withAsked(list, wanted.filter(inState))),
@@ -353,6 +358,11 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     return token
       ? begin(env, token, begun.slice(0, 200))
       : answer({ error: "Send the token that came with it, too." }, 400);
+  const wrong = query.get("wrong");
+  if (wrong !== null)
+    return token
+      ? wrongPage(env, token, wrong.slice(0, 200), Date.now() - held)
+      : answer({ error: "Send the token that came with it, too." }, 400);
   if (query.has("keep")) return keepGoing(env, ctx, address, token, drop, query.get("kind") === "check");
   if (drop !== null) {
     if (!token) return answer({ error: "Send the token that came with it, too." }, 400);
@@ -446,11 +456,15 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   const offers = left.filter((i) => i !== take).map((item) => ({ item, ring: all.get(key(item))!.ring }));
   const close = place && !anywhere ? offers.filter((o) => o.ring < around.length - 1) : offers;
   const nearby = around.slice(0, place && !anywhere ? 3 : 1).flat();
+  const [mine, other] = await withNeighbors(env, [
+    take,
+    (close.find((o) => o.ring !== ring) ?? close[0] ?? offers[0])?.item,
+  ]);
   return answer({
     place: place && { id: place.id, name: place.name, state: place.stateName ?? "" },
     say: place && sentence(place),
-    take: { ...take, ...hold },
-    or: (close.find((o) => o.ring !== ring) ?? close[0] ?? offers[0])?.item,
+    take: { ...mine, ...hold },
+    or: other,
     busy: nearby
       .flatMap((i) => {
         const pull = i.kind === "check" ? undefined : sent(pulls, i);
@@ -494,13 +508,14 @@ async function keepGoing(
     return place ? (await missing(env, place, place.home)).find((i) => i.id === id) : undefined;
   });
   if (!found) return answer({ take: null, wait: 3600, say: "Nothing is left that nobody has right now." });
-  const place = await spot(env.DB_us, found.item.place);
+  const [take] = await withNeighbors(env, [found.item]);
+  const place = await spot(env.DB_us, take.place);
   return answer({
     place: place && { id: place.id, name: place.name, state: place.stateName ?? "" },
     say: place && sentence(place),
-    take: { ...found.item, held_until: stamp(found.got.at + held), token: loop },
+    take: { ...take, held_until: stamp(found.got.at + held), token: loop },
     busy: [],
-    then: then(found.item, loop),
+    then: then(take, loop),
   });
 }
 

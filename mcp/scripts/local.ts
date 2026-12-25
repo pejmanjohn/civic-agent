@@ -28,7 +28,7 @@ for (const [code, pair] of Object.entries(databases))
   if (!/^[a-z]{2}$/.test(code) || ![pair.lookups, pair.queries].every((id) => /^[0-9a-f-]{36}$/.test(id)))
     throw new Error("Invalid database pair for " + code);
 
-/** The one database people change: what is held and what was asked for. No address, no name, no words. */
+/** The one database people change: what is held, what was asked for and links to official pages. Never who. */
 export const liveName = "civic-live";
 export const liveId =
   process.env.CIVIC_LIVE === "1" ? (process.env.CIVIC_LIVE_DB ?? "") : "00000000-0000-4000-8000-000000000001";
@@ -40,6 +40,8 @@ export const liveTables = [
   "CREATE TABLE IF NOT EXISTS begun(token TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS started(day TEXT PRIMARY KEY, times INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS asked(place TEXT NOT NULL, record TEXT NOT NULL, day TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(place, record, day)) WITHOUT ROWID",
+  "CREATE TABLE IF NOT EXISTS links(place TEXT NOT NULL, record TEXT NOT NULL, url TEXT NOT NULL, day TEXT NOT NULL, gone INTEGER NOT NULL, UNIQUE(place, record, url))",
+  "CREATE INDEX IF NOT EXISTS links_by_day ON links(day)",
   "CREATE TABLE IF NOT EXISTS trouble(day TEXT NOT NULL, tool TEXT NOT NULL, error TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(day, tool, error)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS kept(name TEXT PRIMARY KEY, json TEXT NOT NULL, at TEXT NOT NULL) WITHOUT ROWID",
 ];

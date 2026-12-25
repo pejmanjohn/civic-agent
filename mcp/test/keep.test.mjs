@@ -232,6 +232,26 @@ test("what nobody begins is free for others after 15 minutes, and still counts f
   assert.ok((await w.ask(token)).take);
 });
 
+test("a page that a neighbor sent comes after the files and before the long list", async (t) => {
+  t.after(back);
+  const w = world();
+  const add = w.live.prepare("INSERT INTO links VALUES(?,?,?,'2026-12-25',0)");
+  add.run("id/riggins", "budget", "https://www.idaho.gov/riggins");
+  // This one came in since, so nobody has to open the page.
+  add.run("id/boise", "budget", "https://www.idaho.gov/boise");
+  let got = (await w.ask("")).take;
+  let before = 0;
+  while (got.known !== "sent") {
+    assert.ok(got.id.split("/").length === 2 || got.kind === "update", got.id);
+    before++;
+    got = (await w.ask("")).take;
+  }
+  assert.ok(before > 0);
+  assert.deepEqual([got.id, got.where], ["id/riggins/budget", "https://www.idaho.gov/riggins"]);
+  await w.ask("");
+  assert.equal(w.live.prepare("SELECT count(*) n FROM links WHERE place='id/boise'").get().n, 0);
+});
+
 test("reading comes first when more than ten wait, and a due record on its day", async (t) => {
   t.after(back);
   const w = world();
