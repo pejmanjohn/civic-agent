@@ -320,7 +320,8 @@ def table(path: Path, spec: dict) -> Iterator[dict[str, str]]:
                 yield {**{k: line[int(a) - 1:int(b)].strip() for k, (a, b) in fixed.items()}, "": line.rstrip()}
             return
         for _ in range(header - 1):
-            stream.readline()
+            if not stream.readline():              # Somebody can write any number there.
+                break
         start = stream.tell()
         first = stream.readline()
         stream.seek(start)

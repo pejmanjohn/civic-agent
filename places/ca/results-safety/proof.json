@@ -6,6 +6,12 @@
    "sha256": "e6f70072cc7fd6bea009b7474227c7684dc2f19a516b522c652f614fd69f6f3f"
   },
   {
+   "id": "readme-2026",
+   "url": "https://data-openjustice.doj.ca.gov/sites/default/files/dataset/2026-07/Crimes-Clear-Arson%20Context_06222026.pdf",
+   "sha256": "c08645288b92a24e5679d2cfe36fc79562e46385b7b253b63ee0e1dfb62e987d",
+   "official": "The state's read-me for this file. From page 13 on it names each agency that sent only part of a year, and the months"
+  },
+  {
    "id": "report-2025",
    "url": "https://data-openjustice.doj.ca.gov/sites/default/files/2026-07/Crime%20In%20CA%202025f.pdf",
    "sha256": "5ba9b406b95d0f2e3bb37dfd1607731c3239e9b0ddba02730159db1b06f72d9c",

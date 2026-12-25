@@ -1,0 +1,19 @@
+{
+  "title": "Deltona's next meetings, and the last ones",
+  "publisher": "City of Deltona",
+  "url": "https://deltona.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the city's calendar for the next 60 days, and past meetings of the City Commission.",
+  "leaves_out": "Meetings the city keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When did Deltona's board last meet?",
+    "answers": "Monday, December 14. Its next meeting isn't on the city's calendar yet."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "City Commission"
+}

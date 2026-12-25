@@ -1,0 +1,19 @@
+{
+  "title": "What Denver's council decided, and who voted no",
+  "publisher": "City of Denver",
+  "url": "https://denver.legistar.com/Calendar.aspx",
+  "records": [
+    "laws"
+  ],
+  "covers": "What the City Council voted on since October 26, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
+  "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself.",
+  "headline": {
+    "asks": "What did Denver's council split on last?",
+    "answers": "Change the rules on competitive selection process for certain contracts. Passed on its final reading, 12 to 1."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "City Council"
+}

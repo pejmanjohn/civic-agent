@@ -1,6 +1,6 @@
 /* Finding a name when the spelling is close but not right. No DOM. */
 
-export interface Item { label: string; sub: string; href?: string; also?: string[]; rank?: number }
+export interface Item { label: string; sub: string; href?: string; also?: string[]; rank?: number; /** A small heading above it in the list. */ head?: string; /** A question that still needs its place, and what it is about. */ subject?: string; about?: string; /** Picking it does what Enter does with the words. */ enter?: true; /** The place itself. A question that waits for its place gets this one. */ place?: string }
 
 export const plainName = (text: string) => text.normalize('NFKD').replace(/[\u0300-\u036f'\u2019.]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 

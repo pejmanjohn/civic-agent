@@ -1,0 +1,29 @@
+{
+  "title": "Sales tax rates of California's cities and counties",
+  "publisher": "California Department of Tax and Fee Administration",
+  "url": "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The total sales tax in 483 cities and all 57 counties, for the last three months of 2026 and from January 2027. A county's rate is for places outside its cities.",
+  "leaves_out": "The parts of each rate. Neighborhoods and towns that aren't cities. The state says a few addresses near a border can differ, and has a map to look one up.",
+  "headline": {
+    "asks": "What is the sales tax in Los Angeles?",
+    "answers": "10.25%, state and local together, in the last three months of 2026."
+  },
+  "updates": "Every three months",
+  "next": "2027-03-01",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "ca/taxes-rules says what the state's law allows. This folder has the rate of each city and county.",
+  "measures": {
+    "total": {
+      "record": "taxes",
+      "label": "Sales tax in total",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State, county, city and special districts added up, on most things you buy in a shop. Groceries, meals, cars and hotel rooms can have other rates. For a county, it is the rate outside its cities."
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+ "documents": [
+  {
+   "id": "11-3-1",
+   "url": "https://code.wvlegislature.gov/11-3-1/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-3-2a",
+   "url": "https://code.wvlegislature.gov/11-3-2a/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-8-5",
+   "url": "https://code.wvlegislature.gov/11-8-5/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-8-6",
+   "url": "https://code.wvlegislature.gov/11-8-6/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-6b-3",
+   "url": "https://code.wvlegislature.gov/11-6B-3/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-6b-4",
+   "url": "https://code.wvlegislature.gov/11-6B-4/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "tsd411",
+   "url": "https://tax.wv.gov/Documents/TSD/tsd411.pdf",
+   "sha256": "35715eca1ab16928db4d39b7e2f27e1c20312aa4969071b887c4850ebaf5eeab"
+  },
+  {
+   "id": "seniorcitizenstaxcredit",
+   "url": "https://tax.wv.gov/Individuals/SeniorCitizens/Pages/SeniorCitizensTaxCredit.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-13mm-2",
+   "url": "https://code.wvlegislature.gov/11-13MM-2/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-13mm-4",
+   "url": "https://code.wvlegislature.gov/11-13MM-4/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-3-23a",
+   "url": "https://code.wvlegislature.gov/11-3-23a/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "11-8-6a",
+   "url": "https://code.wvlegislature.gov/11-8-6a/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "municipalsalesandusetax",
+   "url": "https://tax.wv.gov/business/salesandusetax/municipalsalesandusetax/pages/municipalsalesandusetax.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "municipalitiesimposingsalesandusetax",
+   "url": "https://tax.wv.gov/Documents/SUT/MunicipalitiesImposingSalesAndUseTaxes.pdf",
+   "sha256": "106f7d4cfe4e6d6b29708948c5bc7dd1f877062bdd557849754aff327d5cd324"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "11-3-1",
+   "as_printed": "assessed annually as of July 1 at sixty percent of its true and actual value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "11-3-2a",
+   "as_printed": "more than ten percent greater than the valuation assessed for that item in the last tax year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "11-3-2a",
+   "as_printed": "the increase is $1,000 or more"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "11-3-2a",
+   "as_printed": "on or before January 15 of the tax year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "11-8-5",
+   "as_printed": "All property owned, used and occupied by the owner exclusively for residential purposes"
+  },
+  {
+   "entry": "own-home-rate",
+   "doc": "11-8-6",
+   "as_printed": "$1 on Class II property; $1.50 on Class III property; and $2 on Class IV property"
+  },
+  {
+   "entry": "over-65",
+   "doc": "11-6b-3",
+   "as_printed": "exemption from ad valorem property taxes shall be allowed for the first $20,000 of assessed value of a homestead"
+  },
+  {
+   "entry": "over-65",
+   "doc": "11-6b-3",
+   "as_printed": "sixty-five years of age or older"
+  },
+  {
+   "entry": "over-65",
+   "doc": "11-6b-3",
+   "as_printed": "two consecutive calendar years preceding the tax year"
+  },
+  {
+   "entry": "over-65-when",
+   "doc": "11-6b-4",
+   "as_printed": "on or before December 1, following the July first assessment day"
+  },
+  {
+   "entry": "over-65-when",
+   "doc": "11-6b-4",
+   "as_printed": "there shall be no need for that claimant to refile unless the claimant moves to a new homestead"
+  },
+  {
+   "entry": "over-65-credit",
+   "doc": "tsd411",
+   "page": 1,
+   "as_printed": "Senior Citizens who receive the Homestead Exemption will receive information about how to claim the refund"
+  },
+  {
+   "entry": "over-65-credit",
+   "doc": "tsd411",
+   "page": 1,
+   "as_printed": "1 $23,940"
+  },
+  {
+   "entry": "over-65-credit",
+   "doc": "tsd411",
+   "page": 1,
+   "as_printed": "2 $32,460"
+  },
+  {
+   "entry": "own-home-tax-above-4-percent",
+   "doc": "seniorcitizenstaxcredit",
+   "as_printed": "your property taxes paid in 2025 must have exceeded 4% of your income"
+  },
+  {
+   "entry": "own-home-tax-above-4-percent",
+   "doc": "seniorcitizenstaxcredit",
+   "as_printed": "The maximum credit cannot exceed $1,000"
+  },
+  {
+   "entry": "own-home-tax-above-4-percent",
+   "doc": "seniorcitizenstaxcredit",
+   "as_printed": "your income must be $46,950 or less"
+  },
+  {
+   "entry": "disability",
+   "doc": "11-6b-3",
+   "as_printed": "first $20,000 of assessed value of a homestead"
+  },
+  {
+   "entry": "disability",
+   "doc": "11-6b-3",
+   "as_printed": "certified as being permanently and totally disabled"
+  },
+  {
+   "entry": "veterans",
+   "doc": "11-13mm-2",
+   "as_printed": "given an honorable discharge from any branch of the armed services"
+  },
+  {
+   "entry": "veterans",
+   "doc": "11-13mm-2",
+   "as_printed": "90 percent or greater service-connected disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "11-13mm-2",
+   "as_printed": "individual unemployability"
+  },
+  {
+   "entry": "veterans-how",
+   "doc": "11-13mm-4",
+   "as_printed": "equal to the amount of West Virginia ad valorem real property taxes timely paid a county sheriff on a homestead"
+  },
+  {
+   "entry": "veterans-how",
+   "doc": "11-13mm-4",
+   "as_printed": "The sale of the property for which the tax credit was approved"
+  },
+  {
+   "entry": "veterans-how",
+   "doc": "11-13mm-4",
+   "as_printed": "may continue to receive the tax credit until his or her death or remarriage"
+  },
+  {
+   "entry": "appeal",
+   "doc": "11-3-23a",
+   "as_printed": "not later than February 20 of the tax year by filing a written protest with the clerk of the county commission or the Office of Tax Appeals"
+  },
+  {
+   "entry": "state-part",
+   "doc": "11-8-6a",
+   "as_printed": "on Class II property, five- tenths of 1¢; and on Classes III and IV property, 1¢"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "municipalsalesandusetax",
+   "as_printed": "Municipal Rate: 1% Combined Rate: 7%"
+  },
+  {
+   "entry": "coming-sales-tax",
+   "doc": "municipalsalesandusetax",
+   "as_printed": "Danville Effective: January 1, 2027 Municipal Rate: 1% Combined Rate: 7%"
+  },
+  {
+   "entry": "coming-sales-tax",
+   "doc": "municipalsalesandusetax",
+   "as_printed": "Gilbert Effective: January 1, 2027 Municipal Rate: 1% Combined Rate: 7%"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "municipalitiesimposingsalesandusetax",
+   "as_printed": "MUNICIPALITIES IMPOSING SALES AND USE TAXES"
+  }
+ ]
+}

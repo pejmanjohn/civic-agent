@@ -1,3 +1,5 @@
+import type { Facts } from './council-words.ts';
+import type { Receipt } from './receipt.ts';
 import type { Peers } from './view.ts';
 
 /* What the site knows about a place. The tables are described in docs/build.md. */
@@ -14,6 +16,8 @@ export interface Card {
   /** The sources behind its lit squares. National ones are left out. */
   sources?: { id: string; title: string; url?: string }[];
   leads: Lead[];
+  /** Records that aren't here and that a program can bring in from the council's own meeting system, the easiest first. */
+  easy?: RecordId[];
   /** What a file from the state says about many places at once, such as who sits in its legislature. The national facts are in the database. */
   facts?: Fact[];
   /** How many squares hold loaded records of its own. */
@@ -34,10 +38,9 @@ export interface Fact {
   unknown?: string; add?: string; beside?: string; rule?: string;
   /** The place itself first, then two others. */
   bars?: { id: string; name: string; value: number; through: string }[];
+  /** Only the facts called receipt and who-spends have it: the slips that open the page. */
+  receipt?: Receipt;
 }
-
-/** The place with records just across the state line, where the lights stop at that line. */
-export interface Neighbor extends Named { stateName: string; /** People there can look up what it spends. */ spends?: boolean }
 
 /** What is in a record that is here, and where it leads. */
 export interface Held extends Said { href: string; /** The source it comes from. */ title: string; /** The GitHub name of who added it. */ by?: string; /** A picture of the first page of its document. */ cover?: string }
@@ -58,13 +61,16 @@ export interface View {
   does: string;
   counties: Named[];
   facts: Fact[];
+  /** Its county's facts called receipt and who-spends, for a city or a town. */
+  countySlips: Fact[];
+  /** Its state's fact called receipt, for a place that has none of its own. */
+  stateSlip?: Fact;
   others: Other[];
-  neighbor?: Neighbor;
-  /** Where the lights end near here, such as "the river" or "the Washington line". Only when it is true. */
-  edge?: string;
-  /** The part of the state's map to show: left, top, width and height in the map's own units. */
-  crop?: [number, number, number, number];
-  spot?: { lat: number; lon: number };
+  /** What a program knows of its council. Only pages that are built ahead have one. */
+  council?: Facts;
+  /** The school districts that serve a town, when there are a few. Otherwise `taught` says how many. */
+  schools: Named[];
+  taught: number;
 }
 
 /** Anything that can answer SQL: the file at build time, D1 in the Worker. */

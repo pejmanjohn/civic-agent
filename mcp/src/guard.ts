@@ -1,4 +1,6 @@
+import { streetAddress } from "../../site/src/country/typed.ts";
 import type { Straight } from "./straight.ts";
+import { taxQuestion } from "./taxes.ts";
 
 /* The rules that the server's instructions give to a model. A person who types into the box has no model in between, so they
    are here as code. Nothing somebody typed is ever repeated. */
@@ -14,15 +16,17 @@ const ballot = new RegExp(
   `\\b(?:${person})s?\\b.*\\b(?:vot(?:e|ed|ing)|ballot)\\b|\\b(?:vot(?:e|ed|ing)|ballot)\\b.*\\b(?:${person})s?\\b|\\bwho did\\b(?!.*\\b(?:county|city|town|state|people|voters|counties|cities)\\b).*\\bvote for\\b|\\bhow did (?:mr|mrs|ms|dr)\\.? \\w+.*\\bvote\\b|\\bdid (?:my|his|her|their) \\w+ vote\\b`,
   "i",
 );
+/** Whoever votes for a whole place votes in public. */
+const office =
+  /\b(?:congress(?:m[ae]n|wom[ae]n|person)?|senators?|rep(?:s|resentatives?)?|legislators?|lawmakers?|assembly ?(?:m[ae]n|wom[ae]n|members?)|delegates?|council ?(?:m[ae]n|wom[ae]n|members?|persons?)?|alderm[ae]n|commissioners?|supervisors?|trustees?|mayor|governor|school board|board members?)\b/i;
 const advice =
   /\bwho should i vote\b|\bshould i vote (?:for|yes|no)\b|\bwho (?:is|are) (?:the )?best candidate\b|\bhow should i vote\b|\bis \w+(?: \w+)? (?:corrupt|a crook|a criminal|a good (?:mayor|governor|senator|president))\b/i;
-const oneHome =
-  /\b\d{1,6}\s+(?:[nsew]\.?\s+)?[a-z0-9'.]+(?:\s+[a-z'.]+){0,3}\s+(?:st|street|ave|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|ct|court|way|pl|place|ter|terrace|cir|circle|hwy|highway)\b/i;
 const privately = new RegExp(
   [
     "\\bwhere (?:does|do|did|is) (?!.*\\b(?:money|tax\\w*|water|spending|budget|city|county|town|school|people|kids|students)\\b).*\\b(?:lives?|living|work|stay)\\b",
     "\\b(?:home address|cell ?phone|phone number|email address|social security number|ssn|date of birth|license plate|medical records?)\\b",
     "\\b(?:criminal|arrest|court|divorce|prison|police) (?:records?|history|background)\\b.*\\b(?:of|for|on)\\b",
+    "\\bwho (?:lives|lived|stays|rents|moved) (?:at|in|on|into) (?:the house at )?\\d",
     "\\bbackground check\\b|\\bmug ?shots?\\b|\\bsex offenders?\\b",
     "\\bwho (?:owns|lives (?:at|in)|bought|rents)\\b.*\\b(?:house|home|property|land|apartment|building|lot|address|at \\d)\\b|\\bowner of \\d",
     `\\b(?:my|his|her|their|our) (?:${person})(?:'?s)?\\b.*\\b(?:make|makes|earn\\w*|paid|pay|salary|owe\\w*|tax\\w*|debt|pension|benefits|arrest\\w*|record|house|home|worth)\\b`,
@@ -49,14 +53,17 @@ export function guard(query: string): Straight | undefined {
     say,
     missing: { id: "private", what: "", record: "" },
   });
-  if (ballot.test(said)) return none("Ballots are secret. No record shows whom a person voted for.");
+  if (ballot.test(said) && !office.test(said))
+    return none("Ballots are secret. No record shows whom a person voted for.");
   if (advice.test(said))
     return none(
       "We don’t say who is good or bad, or how to vote. We can show what the records say about a place.",
     );
   const [, who] = named.exec(said) ?? [];
-  if (oneHome.test(said) || privately.test(said) || (who && !jobs.test(who)))
-    return none(
-      "We don’t look up one person or one home. We can say what people earn, pay or own in a whole place.",
-    );
+  // "My mom is 70, does she get a break on her property tax?" asks what the law says, and not about her.
+  const oneLife =
+    "We don’t look up one person or one home. We can say what people earn, pay or own in a whole place.";
+  if ((privately.test(said) && !taxQuestion(said)) || (who && !jobs.test(who))) return none(oneLife);
+  // An address by itself isn't a question about whoever lives there. The page for addresses says who decides things there.
+  if (streetAddress(query)) return { ...none(oneLife), address: true };
 }

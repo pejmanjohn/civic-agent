@@ -2,7 +2,7 @@
    optional fields, so a chart from an answer file can be drawn as it is. */
 import type { Unit } from '../lib/format.ts';
 
-export type Kind = 'bars' | 'columns' | 'lines' | 'dots' | 'steps' | 'shares' | 'multiples' | 'scatter' | 'map' | 'versus' | 'pace' | 'grew' | 'strands' | 'dotmap' | 'tally';
+export type Kind = 'bars' | 'columns' | 'lines' | 'dots' | 'steps' | 'shares' | 'multiples' | 'scatter' | 'map' | 'versus' | 'pace' | 'grew' | 'strands' | 'dotmap' | 'tally' | 'slip';
 
 export interface Point {
   label: string;

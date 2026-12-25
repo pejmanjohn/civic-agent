@@ -1,0 +1,19 @@
+{
+  "title": "What St. Paul's council decided, and who voted no",
+  "publisher": "City of St. Paul",
+  "url": "https://stpaul.legistar.com/Calendar.aspx",
+  "records": [
+    "laws"
+  ],
+  "covers": "What the City Council voted on since October 28, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
+  "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself.",
+  "headline": {
+    "asks": "What did St. Paul's council split on last?",
+    "answers": "Electing the officers of the City Council. Passed, 4 to 3."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "City Council"
+}

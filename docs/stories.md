@@ -25,7 +25,7 @@ A chart that only the slides need goes in `story_charts` in `data.py`.
 
 ## The file
 
-Three lines come first. `Source:` is printed on every slide. `Teaser:` is the invitation on the answer page. `Picture:` is the number of the slide shown there.
+Three lines come first. `Source:` is printed on every slide. `Teaser:` is a short invitation to the story, which no page shows at the moment. `Picture:` is the number of the slide shown at the end of the answer page.
 
 ```text
 Source: state budget records and forecasts, December 2026

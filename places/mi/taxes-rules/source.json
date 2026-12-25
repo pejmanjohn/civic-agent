@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in Michigan",
+  "publisher": "Michigan Department of Treasury",
+  "url": "https://www.michigan.gov/taxes/property",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your city’s or township’s assessor sets the value and takes the forms for the home you live in and for disabled veterans.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in Michigan?",
+    "answers": "Half of the market value, or less."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-02-15",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

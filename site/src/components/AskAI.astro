@@ -1,14 +1,12 @@
 ---
 /* The dark band. Questions to ask your own AI agent, and how to connect it. */
-import { mcpUrl, questionUrl } from '../../site.config.ts';
+import { mcpUrl } from '../../site.config.ts';
 import QA from './QA.astro';
 interface Props {
   questions: string[];
-  /** Asks "Is your question missing?" and offers the form to suggest one. For pages that list the answers. */
-  missing?: boolean;
   question?: string;
 }
-const { questions, missing = false, question = missing ? 'Is your question missing?' : 'Want to dig further?' } = Astro.props;
+const { questions, question = 'Want to dig further?' } = Astro.props;
 ---
 <section class="slab" aria-labelledby="ai-q">
   <div class="wrap slab-in">
@@ -18,7 +16,6 @@ const { questions, missing = false, question = missing ? 'Is your question missi
         <p class="quiet">Questions to try</p>
         <ul>{questions.map((q) => <li><span>{q}</span><button type="button" data-copy={q} aria-label={`Copy the question: ${q}`}><span data-words>Copy</span></button></li>)}</ul>
       </div>
-      {missing && <p class="suggest">Or tell us what you want to know. <a href={questionUrl}>Suggest a question</a></p>}
     </div>
     <div>
       <ol class="how">
@@ -30,7 +27,3 @@ const { questions, missing = false, question = missing ? 'Is your question missi
     </div>
   </div>
 </section>
-<style>
-  .suggest { margin-top: 22px; }
-  .suggest a { font-weight: 700; }
-</style>

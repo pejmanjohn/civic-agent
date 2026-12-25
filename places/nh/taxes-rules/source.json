@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in New Hampshire",
+  "publisher": "New Hampshire Department of Revenue Administration; New Hampshire General Court",
+  "url": "https://gc.nh.gov/rsa/html/V/72/72-mrg.htm",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your town’s or city’s assessors or select board set the value and take every form except the low-income relief, which goes to the Department of Revenue Administration.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in New Hampshire?",
+    "answers": "The full market value, checked every five years."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-03-01",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

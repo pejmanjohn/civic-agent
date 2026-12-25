@@ -18,7 +18,8 @@ import ledger
 import live
 import proposed
 import standing
-from engine import read as reading, registry, source
+from engine import read as reading, registry, renew, rowread, rows, source
+from engine.github import ROBOT
 from ledger import stamp, when
 from report import literal, table
 
@@ -53,7 +54,7 @@ def apart(book, reader, at):
     """The accounts whose records this one can't have now. Two accounts read each other once in 30 days, and more only when one of them sends so much
     that it stays under one in ten. So two friends never vouch for each other, and somebody who sends 300 records still finds readers.
     This is about records that wait to go in. One that is in already can be read by everybody but its author, or an agent would run out after the first."""
-    lately = ledger.recent([d for d in book["done"] if d["pull"] and when(d["read"]) <= at], "read", APART, at)
+    lately = ledger.recent([d for d in book["done"] if d["pull"] and d["author_id"] != ROBOT and when(d["read"]) <= at], "read", APART, at)
     pairs = Counter(d["author_id"] if d["reader_id"] == reader else d["reader_id"] for d in lately if reader in (d["reader_id"], d["author_id"]))
     sent = Counter(d["author_id"] for d in lately)
     return {other for other, n in pairs.items() if n >= max(1, max(sent[other], sent[reader]) // SHARE)} | {reader}
@@ -108,11 +109,21 @@ def waiting(pulls, book, reader, known, no, at):
         yield NEEDED if busy < facts["reads"] - len(reads) or "disputed" in want else 1, pull.source, pull.number, pull.sha, facts["mark"], facts["tree"], pull.author_id
 
 
+def by_a_program(folder):
+    """A council's folder is filled from its meeting system every day, so main's copy is an old one, and no agent has read it by judgment."""
+    try:
+        return bool(json.loads((folder / "source.json").read_text(encoding="utf-8")).get("adapter"))
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def published(folder, down):
     """Records that are in already. One that lights many places comes up four times as often, and one that nobody has read twice."""
     read = set(branch.listed(folder))
     for path in source.folders():
         name = source.source_id(path)
+        if by_a_program(path):
+            continue
         if name not in down and not name.startswith("us/") and (path / "proof.json").is_file() and path.name.split("-")[0] != "payments":
             many = len(live.lights(path)) > 1
             yield (1 if ledger.file_of(name) in read else 2) * (4 if many else 1), name, None, "", "", "", 0
@@ -137,6 +148,8 @@ def lot(folder, book, pulls, reader, login, known, another, at):
         choice = secrets.SystemRandom().choices(some, weights)[0]
         found.remove(choice)
         _, name, pull, sha, mark, tree, author = choice
+        if author == ROBOT and graph.authors(name) & no:              # Whoever sent the record or its script doesn't answer the program's questions about it.
+            continue
         if pull is None:
             mark, tree = reading.mark(source.PLACES / name), proposed.tree(".", name)
             if any(r["reader_id"] == reader for r in standing.of(ledger.reads_of(folder, name), tree)):
@@ -181,10 +194,31 @@ def judged(comment):
             proposed.fetch(draw["pull"], draw["sha"], branch.git(".", "rev-parse", "HEAD").stdout.decode().strip(), PROPOSED)
         except (proposed.Moved, proposed.Conflict):
             return {"moved": True}
-        stage(proposed.names(PROPOSED), [Path("places") / draw["source"]])
+        changed = proposed.names(PROPOSED)
+        if len(changed) == 1 and proposed.LINE.fullmatch(changed[0]):
+            return line_judged(answer, draw, (PROPOSED / changed[0]).read_text(encoding="utf-8"))
+        folder = Path("places") / draw["source"]
+        before = [dict(r) for r in source.read(folder).figures] if draw["author_id"] == ROBOT and (folder / "source.json").is_file() else None
+        stage(changed, [folder])
+        if before is not None and (reading.mark(folder), proposed.tree(where, draw["source"])) == (draw["mark"], draw["tree"]):
+            now = source.read(folder)
+            after = [dict(r) for r in now.figures]
+            told = renew.told(before, after, now.measures, now.proof)
+            if told.trips:              # It is asked only about what the program couldn't settle.
+                fresh = {r["period"] for r in after} - {r["period"] for r in before}
+                return rowread.judge_renewal(answer, draw["source"], draw["mark"], told, now.proof, max(fresh, key=lambda p: renew.parts(p)[1:] if renew.parts(p) else (0, 0), default=""), draw["draw"])
     if (reading.mark(source.PLACES / draw["source"]), proposed.tree(where, draw["source"])) != (draw["mark"], draw["tree"]):
         return {"moved": True}
     return reading.judge(comment["body"], reading.load(draw["source"]), draw["draw"])
+
+
+def line_judged(answer, draw, text):
+    """The same for one line of the list."""
+    fields, lines = rows._lines(text)
+    row = rows._row(fields, lines[draw["source"]]) if draw["source"] in lines else None
+    if row is None or rowread.tree(row) != draw["tree"]:
+        return {"moved": True}
+    return rowread.judge(answer, draw["source"], row, draw["draw"])
 
 
 def print_of(body):

@@ -131,7 +131,7 @@ def build(db):
         "large_share": money(f"SELECT 100.0 * sum(CASE WHEN value >= 100000000 THEN value END) / sum(value) {MONEY}", "percent"),
         "taxing_share": money(f"SELECT 100.0 * (SELECT count(*) {TAXED}) / count(*) FROM f WHERE measure = 'spending-governments/revenue' AND category = '' "
                               "AND period = 'FY2022' AND kind = 'district'", "percent"),
-        "filled": money(f"SELECT 100.0 * sum(CASE WHEN status = 'estimated' THEN value END) / sum(value) {MONEY}", "percent"),
+        "filled": money(f"SELECT sum(value * (SELECT s.value FROM f s WHERE s.pk = f.pk AND s.measure = 'spending-governments/estimated_share' AND s.category = 'Spending' AND s.period = f.period)) / sum(value) {MONEY}", "percent"),
     }
 
     both = {r["id"]: r for r in db.rows(f"SELECT * FROM ({COUNTIES}) WHERE id IN (?, ?)", HARRIS, FAIRFAX)}

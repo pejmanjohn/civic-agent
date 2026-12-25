@@ -3,6 +3,7 @@
    database. What people pass on is /who/<town>, which names places and never an address. */
 import { deflateSync } from "node:zlib";
 import { LOOK_UP, day, members, nth, seatId, vacant } from "./congress.ts";
+import { councilsOf } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
 import finders from "./finders.json";
 import { holding, located, roster, whereIs, type Half, type Roster, type Seat } from "./legislature.ts";
@@ -694,6 +695,7 @@ async function at(
             : "",
     );
   for (const b of bodies) b.lines = b.lines.filter(Boolean);
+  await withCouncils(env, bodies, now);
 
   const here = districtsAt(m);
   if (state.id === "dc" && here.upper) {
@@ -735,6 +737,14 @@ async function at(
   };
 }
 const plain = ({ each: _, ...b }: Local): Body => b;
+/** Says when the councils close to home meet, and who is on them. Only the ids of the places are looked up, never the address. */
+async function withCouncils(env: Databases, bodies: Local[], now: string) {
+  const near = bodies.flatMap((b) =>
+    b.id && !b.one_of && ["city", "town", "county"].includes(b.kind) ? [{ id: b.id, name: b.name, kind: b.kind }] : [],
+  );
+  const councils = await councilsOf(env, near, now);
+  for (const b of bodies) if (b.id && councils.has(b.id)) b.council = councils.get(b.id);
+}
 const sources = (seats: Seats) => [
   "What each one spends is from the Census Bureau, which asks every one of them the same questions. Open a name to see the number’s source.",
   `Members of Congress are from the lists of the House and the Senate, as of ${day(seats.asOf)}.`,
@@ -832,6 +842,7 @@ export async function around(
       ...(all!.length > 1 && { share: p.share }),
     }));
   const most = exact.length || system ? largest(bodies) : undefined;
+  await withCouncils(env, bodies, now);
   return {
     ok: true,
     place: { id, name: called(town.name), state: state.name, what: local(town).what },

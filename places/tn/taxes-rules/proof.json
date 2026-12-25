@@ -1,0 +1,179 @@
+{
+ "documents": [
+  {
+   "id": "how-to-figure-your-tax-bill",
+   "url": "https://comptroller.tn.gov/office-functions/pa/property-taxes/how-to-figure-your-tax-bill.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "tennessee-property-assessment-glossa",
+   "url": "https://comptroller.tn.gov/office-functions/pa/property-taxes/tennessee-property-assessment-glossary.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "taxreliefbrochure",
+   "url": "https://comptroller.tn.gov/content/dam/cot/pa/documents/tax-relief/TaxReliefBrochure.pdf",
+   "sha256": "09f091f73ff1a9662f04333922181723448dad018d6ac083eb31ec3c53e79994"
+  },
+  {
+   "id": "property-tax-freeze",
+   "url": "https://comptroller.tn.gov/office-functions/pa/property-taxes/property-tax-programs/property-tax-freeze.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "value-appeals",
+   "url": "https://comptroller.tn.gov/boards/state-board-of-equalization/value-appeals.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "assessment-vs-taxation",
+   "url": "https://comptroller.tn.gov/office-functions/pa/property-taxes/assessment-vs-taxation.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-360058139672sut13salesanduseta",
+   "url": "https://revenue.support.tn.gov/hc/en-us/articles/360058139672-SUT-13-Sales-and-Use-Tax-Rates-Overview",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "how-to-figure-your-tax-bill",
+   "as_printed": "residential and farm @ 25% of appraised value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "how-to-figure-your-tax-bill",
+   "as_printed": "The ASSESSED VALUE is $100,000 (25% of $400,000)"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "tennessee-property-assessment-glossa",
+   "as_printed": "requires local governments to conduct public hearings before adopting a property tax rate that generates more taxes overall in a reappraisal year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "tax relief for low-income elderly and disabled"
+  },
+  {
+   "entry": "own-home",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "homeowners or their surviving spouses"
+  },
+  {
+   "entry": "over-65",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "You must be 65 on or before 12/31/2026"
+  },
+  {
+   "entry": "over-65",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "$38,470 applicant, spouse, co-owner"
+  },
+  {
+   "entry": "over-65",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "$33,600 tax relief is calculated"
+  },
+  {
+   "entry": "over-65",
+   "doc": "taxreliefbrochure",
+   "page": 1,
+   "as_printed": "deadline to apply is 35 days after the delinquency date"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "property-tax-freeze",
+   "as_printed": "Be 65 years of age or older by the end of the year in which the application is filed"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "property-tax-freeze",
+   "as_printed": "frozen at a base tax amount"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "property-tax-freeze",
+   "as_printed": "Williamson 2008 $69,150"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "property-tax-freeze",
+   "as_printed": "Bledsoe 2011 $38,470"
+  },
+  {
+   "entry": "disability",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "You must be disabled on or before 12/31/2026"
+  },
+  {
+   "entry": "disability",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "$38,470 applicant, spouse, co-owner"
+  },
+  {
+   "entry": "disability",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "$33,600 tax relief is calculated"
+  },
+  {
+   "entry": "disability",
+   "doc": "taxreliefbrochure",
+   "page": 1,
+   "as_printed": "deadline to apply is 35 days after the delinquency date"
+  },
+  {
+   "entry": "veterans",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "Acquired service-connected permanent and total"
+  },
+  {
+   "entry": "veterans",
+   "doc": "taxreliefbrochure",
+   "page": 2,
+   "as_printed": "$175,000 Maximum market value on"
+  },
+  {
+   "entry": "veterans",
+   "doc": "taxreliefbrochure",
+   "page": 1,
+   "as_printed": "deadline to apply is 35 days after the delinquency date"
+  },
+  {
+   "entry": "appeal",
+   "doc": "value-appeals",
+   "as_printed": "must be filed on or before August 1 of the tax year, or within forty-five (45) days of the date notice of the local board action was sent"
+  },
+  {
+   "entry": "state-part",
+   "doc": "assessment-vs-taxation",
+   "as_printed": "Property tax rate is established by the County Commission and city governing bodies"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-360058139672sut13salesanduseta",
+   "as_printed": "The state sales tax rate for most taxable items and services is 7%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-360058139672sut13salesanduseta",
+   "as_printed": "food and food ingredients are taxed at a state rate of 4%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-360058139672sut13salesanduseta",
+   "as_printed": "cannot exceed 2.75%"
+  }
+ ]
+}

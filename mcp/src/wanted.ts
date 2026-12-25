@@ -18,7 +18,8 @@ export type Item = {
   id: string;
   place: string;
   record: string;
-  kind: "load" | "link" | "check" | "update";
+  /** "confirm" is a council on a system we already read. */
+  kind: "load" | "link" | "check" | "update" | "confirm";
   title: string;
   why: string;
   lights: number;
@@ -31,7 +32,37 @@ export type Item = {
   notes: string;
   asked: number;
   score: number;
+  /** A program does it, in minutes. */
+  easy?: true;
   pull?: number | null;
+  topic?: string;
+  /** Minutes it takes in the middle, from begun to sent. */
+  minutes?: number;
+  /** What a line of registry/wanted says about reading its file. */
+  key?: string;
+  table?: string;
+  number?: string;
+  totals?: string;
+  like?: string;
+  /** Changes when somebody makes that line better. */
+  rev?: string;
+  /** The result of this one is a better line in this file, and no folder. */
+  row?: string;
+  set?: Set;
+  tried?: { word: string; times: number; last: string }[];
+};
+/** A question of registry/sets, and how far it is. */
+export type Set = {
+  id: string;
+  title: string;
+  /** In, and read by a second agent. */
+  have: number;
+  /** In, and not read yet. */
+  unread: number;
+  /** Sent, and not in yet. Only the Worker knows, from GitHub. */
+  coming?: number;
+  of: number;
+  each: string;
 };
 export type Government = {
   id: string;
@@ -48,6 +79,8 @@ type Squares = Record<string, { own?: string; elsewhere?: string; sources?: stri
 export type Dark = {
   squares: Squares;
   leads: { record: string; url: string }[];
+  /** Records that a program can bring in from the council's own meeting system. */
+  easy?: string[];
   sources: { id: string; url: string }[];
 };
 
@@ -97,6 +130,15 @@ export function work(place: { kind: string; function: string }) {
   return Object.entries(does).find(([key]) => said.includes(key))?.[1] ?? "";
 }
 
+/** The same for one kind of place, to stand after its name: Marfa’s council votes, Lane County’s board votes. */
+export function calls(record: string, kind: string) {
+  if (record === "laws" && !hasCouncil({ kind })) return kind === "state" ? "legislators’ votes" : "board votes";
+  if (record === "results" && kind === "school") return "graduation rates";
+  if (record === "results" && (kind === "city" || kind === "town")) return "police results";
+  if (record === "taxes") return "tax rates";
+  return askFor(record).replace(/^the /, "");
+}
+
 export const whose = (name: string) => name + (name.endsWith("s") ? "’" : "’s");
 
 /** Every square this place can have, in the order to look for them. */
@@ -115,6 +157,8 @@ function starts(place: Government, squares: Squares) {
   return found;
 }
 
+/** The order in which a program's records are offered. A calendar asks nothing of its reader. */
+const easiest = ["meetings", "officials", "laws"];
 const known = { opened: 1, found: 0.5, none: 0.25 };
 const found = " A machine or a neighbor found this page. Open it first to see that it is the right one.";
 export const boost = (asked: number) => 1 + Math.min(asked, 90) / 10;
@@ -141,7 +185,12 @@ export function own(place: Government, card: Dark, lit: boolean, home = ""): Ite
       card.leads.find((l) => l.record === record)?.url ||
       "";
     const sure = page ? "found" : "none";
-    const score = ((place.population ?? 0) * known[sure] * 0.5 * (dark ? (lit ? 2 : 3) : 1)) / (1 + rank / 2);
+    // Minutes of work, and right every day after that. So it comes before anything that takes an hour. engine/wanted.py makes the same.
+    const easy = card.easy?.includes(record) ?? false;
+    const step = easiest.indexOf(record);
+    const score =
+      ((place.population ?? 0) * (easy ? 1 : known[sure]) * 0.5 * (dark ? (lit ? 2 : 3) : 1)) /
+      (1 + (easy ? step / 10 : rank / 2));
     return {
       id: place.id + "/" + record,
       place: place.id,
@@ -154,13 +203,42 @@ export function own(place: Government, card: Dark, lit: boolean, home = ""): Ite
       where: page || ownSite(place, home),
       file: "",
       format: "",
-      known: sure,
-      notes: start.notes + (page ? found : ""),
+      known: easy ? "opened" : sure,
+      notes: easy
+        ? `A program fills this from the place’s own meeting system, now and every day after that. There is no document to look for: ./civic new ${place.id}/${record}`
+        : start.notes + (page ? found : ""),
+      ...(easy && { easy: true as const }),
       asked: 0,
       score: Math.round(score * 10) / 10,
+      minutes: easy ? (record === "laws" ? 15 : 5) : 10,
     };
   });
 }
+
+/** A county has commissioners, a township trustees and a school district a board. */
+const hasCouncil = ({ kind }: Pick<Government, "kind">) => kind === "city" || kind === "tribe";
+/** A council whose papers are on a system we already read. The same as `confirm` in engine/wanted.py. */
+export const confirm = (place: Government, page: string): Item => ({
+  id: place.id + "/laws",
+  place: place.id,
+  record: "laws",
+  kind: "confirm",
+  title: hasCouncil(place)
+    ? whose(place.name) + " council: who sits on it, and how each one voted"
+    : `Who decides for ${place.name}, and how each one voted`,
+  why: `What will ${hasCouncil(place) ? whose(place.name) + " council" : place.name} decide next, and how did each member vote?`,
+  lights: 1,
+  people: place.population ?? 0,
+  where: page,
+  file: "",
+  format: "",
+  known: "opened",
+  notes:
+    "Its papers are on a system we already read. Check that it is the right council, and the program does the rest.",
+  asked: 0,
+  score: place.population ?? 0,
+  minutes: 3,
+});
 
 // One release has one set of files, and an isolate serves one release.
 const loaded = keeping<unknown>();
@@ -172,6 +250,11 @@ export const published = <T>(assets: Fetcher, path: string, empty: T) =>
   }) as Promise<T>;
 export const listed = (assets: Fetcher, state: string) =>
   published<Item[]>(assets, "/wanted/" + state + ".json", []);
-/** The kinds of place each statewide file is for, and the states with a light. */
+/** The kinds of place each statewide file is for and its format, the states with a light, and the councils that a program can read, with their page. */
 export const aboutLists = (assets: Fetcher) =>
-  published(assets, "/wanted/about.json", { covers: {} as Record<string, string[]>, lit: [] as string[] });
+  published(assets, "/wanted/about.json", {
+    covers: {} as Record<string, string[]>,
+    formats: {} as Record<string, string>,
+    lit: [] as string[],
+    confirm: {} as Record<string, string>,
+  });

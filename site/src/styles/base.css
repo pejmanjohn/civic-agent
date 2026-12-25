@@ -61,6 +61,13 @@ a.qa:hover .q, .qa a:hover .q { text-decoration: underline; text-decoration-thic
 /* Long headlines on a phone run past the line limit for balancing. A section is clearly smaller than the page's own question. */
 @media (max-width: 760px) { .xl, .big, .l { text-wrap: pretty; } .m { font-size: 23px; line-height: 1.13; } .s { font-size: 21px; } }
 
+/* Pages that are read for one thing: a document, a list, how to connect an AI, About. On a phone they have four sizes of type:
+   14 for the small print, 18 for words, 23 for a heading and 27 for the question. */
+@media (max-width: 760px) {
+  .four h1.qa { font-size: 27px; line-height: 1.1; } .four h2.qa { font-size: 23px; } .four .rows .qa.s { font-size: 18px; line-height: 1.25; }
+  .four .dek, .four .btn, .four .more, .four figcaption, .four .find input, .four .rows > li { font-size: 18px; } .four .note, .four .small1, .four .held, .four .src { font-size: 14px; }
+}
+
 /* ---------- masthead ---------- */
 .mast { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(210px, 250px); gap: 8px 28px; align-items: center; padding-block: 18px; }
 .name { font: 900 35px/1 var(--head); letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
@@ -111,6 +118,8 @@ input:not(:placeholder-shown) ~ .hint { display: none; }
 .list li span:last-child { color: var(--ink-2); font-size: 14px; font-weight: 400; text-align: right; flex: none; max-width: 48%; }
 .list li[aria-selected="true"] { background: var(--ink); color: var(--paper); }
 .list li[aria-selected="true"] span:last-child { color: inherit; }
+/* A small heading in the list under a box */
+.list li[data-head] { flex-wrap: wrap; } .list li span:empty { display: none; } .list li[data-head]::before { content: attr(data-head); flex: 1 0 100%; margin: 2px 0 -6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); } .list li[data-head][aria-selected="true"]::before { color: inherit; }
 .list li.none { cursor: default; color: var(--ink-2); display: block; font-weight: 400; }
 .mast .list { left: auto; right: 0; width: max(100%, 400px); }
 @media (max-width: 760px) { .mast .list { width: calc(100vw - 2 * var(--gut)); } }
@@ -219,3 +228,9 @@ button.mark:hover i { background: var(--ink); border-color: var(--ink); color: v
   .aside + .aside { margin-top: 10px; }
   .pair .beside { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
 }
+
+/* One rule for the whole site: an answer stands on yellow, and everything else on dark. A place, its receipt and its answers
+   open alike. What we don't have stays dark. */
+.lamplit:not(body), body.lamplit > .mast, body.lamplit .front2, body.lamplit .place-top, body.lamplit .ask { --bg: var(--lamp); --paper: var(--lamp); --ink: #10231a; --ink-2: #41401f; --line: #d8b762; --lift: #fff5d8; --field: #f6d483; --blue: #1f35d6; --mid: #5c7c67; --on-blue: #fff; background: var(--lamp); color: var(--ink); }
+/* On a laptop the first three questions stand beside a receipt, so they are in the same light. */
+@media (min-width: 961px) { body.lamplit main:has(> .place-top .slip) #ask { --bg: var(--lamp); --paper: var(--lamp); --ink: #10231a; --ink-2: #41401f; --line: #d8b762; --lift: #fff5d8; --field: #f6d483; --blue: #1f35d6; --mid: #5c7c67; --on-blue: #fff; background: var(--lamp); color: var(--ink); } }

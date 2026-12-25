@@ -1,0 +1,26 @@
+---
+/* A closed line that is part of the page: a rule, a name, a few words on what is in it, and an arrow. It opens in place, for a
+   tap and for a link that points into it, and paper shows what is in it. Its line stays in view while somebody reads inside.
+   Not for cutting: what nobody would miss goes, and a page has three of these at most. */
+interface Props { id?: string; title: string; /** What is in it, in a few words. */ held?: string }
+const { id, title, held } = Astro.props;
+---
+<details class="fold1" data-fold id={id}>
+  <summary><h2 class="qa m"><span class="a">{title}</span></h2>{held && <span class="held">{held}</span>}</summary>
+  <div class="in"><slot /></div>
+</details>
+<script>import '../scripts/folds.ts';</script>
+<style>
+  .fold1 { border-block: 1px solid var(--ink); }
+  .fold1 + :global(.fold1) { border-top: 0; }
+  summary { position: sticky; z-index: 6; top: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2px var(--col); align-items: baseline; padding-block: 16px; background: var(--bg); list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: 6px; top: 24px; width: 11px; height: 11px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .fold1[open] > summary::after { top: 30px; transform: rotate(225deg); }
+  .fold1[open] > summary { border-bottom: 1px solid var(--line); }
+  summary:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+  .held { padding-right: 34px; font-size: 15px; color: var(--ink-2); }
+  .in { padding-block: 26px 30px; }
+  @media (max-width: 760px) { summary { grid-template-columns: minmax(0, 1fr); padding-block: 14px; } h2 { padding-right: 34px; text-wrap: pretty; } }
+  @media print { summary { position: static; } summary::after { display: none; } }
+</style>

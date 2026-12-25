@@ -2,162 +2,10 @@
   {
     "place": "ak",
     "measure": "current",
-    "category": "Alaska Gateway Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Alaska Gateway Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Aleutian Region School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Aleutian Region School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Annette Island Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Annette Island Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Bering Strait Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Bering Strait Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Chatham Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Chatham Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Chugach Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Chugach Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Copper River Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Copper River Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Delta-Greely Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Delta-Greely Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Iditarod Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Iditarod Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Kashunamiut School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Kashunamiut School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Kuspuk Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Kuspuk Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Lower Kuskokwim Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Lower Kuskokwim Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Lower Yukon Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Lower Yukon Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
     "category": "Mount Edgecumbe High School Agency",
     "period": "2023-24",
     "kind": "other",
     "note": "The Census Bureau lists Mount Edgecumbe High School Agency under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Pribilof Islands Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Pribilof Islands Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Southeast Islands Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Southeast Islands Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Southwest Region Schools",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Southwest Region Schools under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Yukon Flats Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Yukon Flats Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Yukon-Koyukuk Regional Educational Attendance Area",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Yukon-Koyukuk Regional Educational Attendance Area under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ak",
-    "measure": "current",
-    "category": "Yupiit Schools",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Yupiit Schools under this government. These figures cover that school system alone."
   },
   {
     "place": "ak/aleutians-east-borough",
@@ -430,70 +278,6 @@
     "period": "2023-24",
     "kind": "other",
     "note": "The Census Bureau lists Yakutat School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "al",
-    "measure": "current",
-    "category": "Bessemer City School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Bessemer City School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "al",
-    "measure": "current",
-    "category": "Dallas County School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Dallas County School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "al",
-    "measure": "current",
-    "category": "Sumter County School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Sumter County School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ar",
-    "measure": "current",
-    "category": "Blytheville School District 5",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Blytheville School District 5 under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ar",
-    "measure": "current",
-    "category": "Helena-West Helena School District 2",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Helena-West Helena School District 2 under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ar",
-    "measure": "current",
-    "category": "Lee County School District 1",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Lee County School District 1 under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ar",
-    "measure": "current",
-    "category": "Marvell-Elaine School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Marvell-Elaine School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "az",
-    "measure": "current",
-    "category": "Antelope Union High School District 50",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Antelope Union High School District 50 under this government. These figures cover that school system alone."
   },
   {
     "place": "az/cochise-county",
@@ -2206,22 +1990,6 @@
     "period": "2023-24",
     "kind": "other",
     "note": "The Census Bureau lists Department of Education - Recovery School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ma",
-    "measure": "current",
-    "category": "Lawrence City Schools",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Lawrence City Schools under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ma",
-    "measure": "current",
-    "category": "Southbridge Public Schools",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Southbridge Public Schools under this government. These figures cover that school system alone."
   },
   {
     "place": "ma/abington-town",
@@ -5536,30 +5304,6 @@
     "note": "The Census Bureau lists York Town Schools under this government. These figures cover that school system alone."
   },
   {
-    "place": "ms",
-    "measure": "current",
-    "category": "Humphreys County School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Humphreys County School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ms",
-    "measure": "current",
-    "category": "Noxubee County School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Noxubee County School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ms",
-    "measure": "current",
-    "category": "Yazoo City Municipal School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Yazoo City Municipal School District under this government. These figures cover that school system alone."
-  },
-  {
     "place": "ms/forrest-county",
     "measure": "current",
     "category": "",
@@ -6576,14 +6320,6 @@
     "note": "The Census Bureau lists Somersworth City School District under this government. These figures cover that school system alone."
   },
   {
-    "place": "nj",
-    "measure": "current",
-    "category": "Camden City School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Camden City School District under this government. These figures cover that school system alone."
-  },
-  {
     "place": "nj/atlantic-county",
     "measure": "federal",
     "category": "Atlantic County Special Services District",
@@ -7038,22 +6774,6 @@
     "period": "2023-24",
     "kind": "other",
     "note": "The Census Bureau lists Yonkers City School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ri",
-    "measure": "current",
-    "category": "Central Falls School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Central Falls School District under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "ri",
-    "measure": "current",
-    "category": "Providence Public School District",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Providence Public School District under this government. These figures cover that school system alone."
   },
   {
     "place": "ri/barrington-town",
@@ -8318,14 +8038,6 @@
     "period": "2023-24",
     "kind": "other",
     "note": "The Census Bureau lists Sam Houston State Univ. Charter School under this government. These figures cover that school system alone."
-  },
-  {
-    "place": "tx",
-    "measure": "current",
-    "category": "Shepherd Ind School District 904",
-    "period": "2023-24",
-    "kind": "other",
-    "note": "The Census Bureau lists Shepherd Ind School District 904 under this government. These figures cover that school system alone."
   },
   {
     "place": "tx",

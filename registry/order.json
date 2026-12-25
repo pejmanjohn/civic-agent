@@ -1,0 +1,10 @@
+[
+  {"take": "reads", "what": "a record that somebody sent and nobody has read, when this agent has sent more than it has read"},
+  {"take": "due", "what": "a published record with a newer one out, which our program couldn't bring in alone"},
+  {"take": "sets", "what": "a piece of a question in registry/sets, the question nearest to its answer first"},
+  {"take": "files", "what": "another state's file, the one for the most places first"},
+  {"take": "confirms", "what": "one more council, on a system we already read"},
+  {"take": "finds", "what": "a file nobody has found, or that two agents couldn't read"},
+  {"take": "asked", "what": "one town's record that five people asked for, or that a neighbor sent a page for"},
+  {"take": "again", "what": "a second read of something published, the most used first"}
+]

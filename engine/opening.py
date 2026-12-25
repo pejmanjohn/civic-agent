@@ -31,6 +31,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from engine.facts import BY, CHANGES, MERGED, PLURAL, RECOUNTED, Facts, count, first_count, lower, many, money, named, own_noun, upper, when
+from engine.registry import RUN_BY
 
 TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
 MONEY = "us/spending-governments/"
@@ -407,12 +408,14 @@ class Openings:
         source = SOURCE.get(key, "").rstrip("/")
         publisher, url = self.sources.get(source, ("Census Bureau", "https://www.census.gov/data/tables/2026/econ/gus/2026-governments.html"))
         unknown, add = UNKNOWN[s["what"] if key == "runs" else key]
+        if p["id"] in RUN_BY:       # The city that runs it is asked for its budget, not this county.
+            unknown, add = f"How much of {self.by_id[RUN_BY[p['id']]]['name']}'s money is spent here.", ""
         beside = self.beside(p, key)
         return dict(
             id="opening", rule=key, record=RECORD[key], question=self._question(p, key), say=upper(say), short=short, label=label,
             source=source or "registry", by=BY.get(publisher, publisher), url=url,
             through=self.closed[p["pk"], s["year"]] if source == MONEY.rstrip("/") else f"{s['year']}-07-01" if key == "count" else THROUGH[key],
-            unknown=unknown.format(kind="the district" if p["kind"] in ("school", "district") else "the " + own_noun(p["kind"], p["function"], p["id"])), add=add, **({"beside": beside} if beside else {}))
+            unknown=unknown.format(kind="the district" if p["kind"] in ("school", "district") else "the " + own_noun(p["kind"], p["function"], p["id"])), **({"add": add} if add else {}), **({"beside": beside} if beside else {}))
 
     def beside(self, p, key):
         """How the middle of the places like it did, for an opening that doesn't say so itself."""

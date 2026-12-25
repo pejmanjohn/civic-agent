@@ -1,0 +1,132 @@
+{
+ "documents": [
+  {
+   "id": "law-00088042000",
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/53/00.088.042.000..HTM",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-00088023000",
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/53/00.088.023.000..HTM",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-relief",
+   "url": "https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "ptrr",
+   "url": "https://www.pa.gov/agencies/revenue/ptrr",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "retx",
+   "url": "https://www.pa.gov/agencies/dmva/pennsylvania-veterans/pa-vetconnect/state-veterans-programs/financial-assistance/retx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-00088044000",
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/53/00.088.044.000..HTM",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2025-tax-compendium",
+   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/news-and-statistics/reportsstats/taxcompendium/documents/2025_tax_compendium.pdf",
+   "sha256": "01984b6815b97f1b1ac1583e60f934e7868c09f483243f37b3049d8845652b33"
+  },
+  {
+   "id": "sales-use-and-hotel-occupancy-tax",
+   "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-00088042000",
+   "as_printed": "an established predetermined ratio which may not exceed 100% of actual value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "law-00088042000",
+   "as_printed": "it may adopt a base-year market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-00088023000",
+   "as_printed": "to not more than 10% greater than the total amount it levied on the properties the preceding year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax-relief",
+   "as_printed": "Homestead exclusion applications are due by March 1"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax-relief",
+   "as_printed": "Homeowners cannot be required to resubmit their application more than once every three years"
+  },
+  {
+   "entry": "over-65",
+   "doc": "ptrr",
+   "as_printed": "This program provides a rebate ranging from $380 to $1,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "ptrr",
+   "as_printed": "your household income must be $48,110 or less"
+  },
+  {
+   "entry": "disability",
+   "doc": "ptrr",
+   "as_printed": "People with disabilities 18 and older"
+  },
+  {
+   "entry": "disability",
+   "doc": "ptrr",
+   "as_printed": "your household income must be $48,110 or less"
+  },
+  {
+   "entry": "veterans",
+   "doc": "retx",
+   "as_printed": "100 percent permanent service-connected disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "retx",
+   "as_printed": "Applicants with an annual income of $114,637 or less are given a presumption of need"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-00088044000",
+   "as_printed": "shall, on or before September 1 or the date designated by the county commissioners"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-00088044000",
+   "as_printed": "may designate a date no earlier than August 1"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-00088044000",
+   "as_printed": "within 40 days of the date of the notice"
+  },
+  {
+   "entry": "state-part",
+   "doc": "2025-tax-compendium",
+   "page": 12,
+   "as_printed": "imposes this tax on public utility realty in lieu of local real estate taxes and distributes the local realty tax equivalent to local taxing authorities"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-and-hotel-occupancy-tax",
+   "as_printed": "The Pennsylvania sales tax rate is 6 percent"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-and-hotel-occupancy-tax",
+   "as_printed": "1 percent local tax is added to purchases made in Allegheny County, and 2 percent local tax is added to purchases made in Philadelphia"
+  }
+ ]
+}

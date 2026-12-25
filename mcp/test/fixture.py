@@ -5,8 +5,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from engine import councils, sets
 from engine.build import SCHEMA
 from engine.privacy import LABEL
+
+# The real list of council systems grows all the time, and each new council would change what the tests are handed. This one has two that no program may read.
+# A test that needs a council to confirm puts it in itself. Both modules read the list, so both get it.
+councils.SYSTEMS = sets.SYSTEMS = Path(__file__).with_name("systems.tsv")
 
 path = Path(".local/fixture.db")
 path.parent.mkdir(exist_ok=True)
@@ -50,6 +55,26 @@ def add(gov, measure, amount, period="2024", kind="calendar_year", category="", 
     db.execute("INSERT INTO figures VALUES (?,?,?,?,?,?,?,?)", row)
 
 
+# A state's tax rules, and the sales tax of its cities. The dates are far away, so the tests hold in any year.
+db.execute("""INSERT INTO sources VALUES ('wa/taxes-rules','Tax rules','Test department','https://example.org/rules','2026-07-01','','Rules',
+    'Your own bill. This isn''t tax advice. Your county assessor takes the forms.','')""")
+db.execute("INSERT INTO sources VALUES ('wa/taxes-sales-rates','Sales tax','Test department','https://example.org/sales','2026-07-01','','Rates','Parts','')")
+for key, date, until, title, text, status in (
+    ("value-taxed", "2020-01-01", "", "All of the value", "Your home is taxed on its full value.", "done"),
+    ("yearly-rise", "2020-01-01", "", "No limit on one home", "No limit protects one home.", "done"),
+    ("own-home", "2020-01-01", "", "No break for everybody", "There is no break just for living there.", "done"),
+    ("over-65", "2020-01-01", "2020-12-31", "A break at 61", "At 61 with a low income, part of the tax comes off.", "done"),
+    ("over-65-delay", "2020-01-01", "", "Putting it off", "At 60 you can put the tax off.", "done"),
+    ("coming-over-65", "2099-01-01", "", "A higher limit", "From 2099 the income limit is higher.", "planned"),
+    ("sales-tax", "2020-01-01", "", "6.5%, and more locally", "The state charges 6.5%, and cities add more.", "done")):
+    db.execute("INSERT INTO entries VALUES('wa/taxes-rules',?,'wa','taxes',?,?,?,?,?,'https://example.org/law','law','Section 1')", (key, date, until, title, text, status))
+for key in ("total", "total_all_county"):
+    db.execute("INSERT INTO measures VALUES (?,?,'levy','percent','Test rate.','wa/taxes-sales-rates')", ("wa/taxes-sales-rates/" + key, "Sales tax in total"))
+for gov, measure, category, period, rate in (("wa/spokane", "total", "", "2020-Q1", 9.1), ("wa/spokane", "total", "", "2099-Q1", 9.3), ("wa/king-county", "total_all_county", "", "2020-Q1", 10.2),
+                                             ("wa/tacoma", "total", "In Pierce County", "2020-Q1", 10.3), ("wa/tacoma", "total", "In King County", "2020-Q1", 10.1)):
+    db.execute("INSERT INTO figures VALUES (?,?,?,'quarter',?,?,'final','')", (gov, "wa/taxes-sales-rates/" + measure, category, period, rate))
+
+
 for i, (gov, _, kind, *_) in enumerate(govs):
     if kind not in ("county", "city"):
         continue
@@ -90,6 +115,20 @@ db.execute("INSERT INTO vendors VALUES (4,?,0)", (LABEL,))
 db.execute("INSERT INTO payment_rows VALUES (2025,1,1,4,0,2)")
 add("wa","state_payments_vendor",9,"FY2025","fiscal_year",LABEL)
 db.execute("INSERT INTO notes VALUES ('wa','state_payments_vendor',?,'FY2025','context',?)", (LABEL,LABEL))
+# A made-up council. It met last week and meets again in twelve days, whatever day the tests run.
+from datetime import date, timedelta
+day = lambda n: (date.today() + timedelta(days=n)).isoformat()
+here, page = "wa/walla-walla", "https://example.org/council"
+for record in ("officials", "meetings", "laws"):
+    db.execute("INSERT INTO sources VALUES (?,?,?,?,?,'','','','')", (f"{here}/{record}", record, "City of Walla Walla", page, day(0)))
+db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,'','')", [
+    (f"{here}/officials", "member-1", here, "officials", "2024-01-01", day(400), "Mayor", "Ona Reyes", "done", page),
+    (f"{here}/officials", "member-2", here, "officials", "2024-01-01", day(400), "Council member", "Mara Quill", "done", page),
+    (f"{here}/meetings", "meeting-1", here, "meetings", day(-7), "", "City Council", "6:30 pm, City Hall. The council voted 5 times. One vote was split.", "done", page + "/1"),
+    (f"{here}/meetings", "meeting-2", here, "meetings", day(12), "", "City Council", "6:30 pm, City Hall. The agenda isn't out yet.", "planned", page + "/2"),
+    (f"{here}/laws", "item-1", here, "laws", day(-7), "", "Repair the public pool", "Passed, 6 to 1. No: Mara Quill.", "done", page + "/pool")])
+db.executemany("INSERT INTO votes VALUES (?,'item-1',?,'Council member',?,?,?)", [
+    (f"{here}/laws", here, "1", "Ona Reyes", "yes"), (f"{here}/laws", here, "2", "Mara Quill", "no")])
 # A made-up legislature that never changes: two House positions in each district, an empty seat, and one term that is over.
 db.execute("INSERT INTO sources VALUES ('wa/officials-legislature','Who sits here','Legislature','https://example.org/roster','2026-12-24','','Members','','')")
 for key, until, title, name in [
@@ -178,7 +217,8 @@ for p in places:
         each = 100 + pk % 400
         made += [(pk, 2, 1, 3, round(n * (0.9 + pk % 21 / 100)), 50), (pk, 2, 1, 4, n, 50), (pk, 2, 1, 11, n, 50), (pk, 2, 1, 5, n, 50)]
         # A tenth of the cities leave policing to somebody else, and one in fifty is mostly filled in by the Census Bureau.
-        police = 0 if pk % 10 == 0 else each * n
+        # These two by name, because a new place in registry/ moves every number after it.
+        police = 0 if pk % 10 == 0 or p.id in ("ak/sitka", "ny/kings-county") else each * n
         power = 900 * n if p.id == "or/eugene" else 0
         if p.kind == "state":
             continue
@@ -201,6 +241,16 @@ made += [(ids["id/ada-county"], key, 1, 12, n, 50) for key, n in [(14, 37), (15,
 for p in places:
     if p.active and p.kind == "county" and p.state == "mi":
         made += [(ids[p.id], 18, 9, 11, 10000, 50) if p.id == "mi/oakland-county" else (ids[p.id], 17, 1, 11, 1500 + ids[p.id] % 3000, 50)]
+# Stacy, Minnesota took in land in 2023, and its residents of 2022 are counted inside its borders of today.
+db.execute("INSERT INTO notes VALUES(?,2,'','2022','restated','The list of 2022 had 1,703 people here.')", (ids["mn/stacy"],))
+# The police of these two serve other people than the city's, and the FBI counts them only for Anna.
+for place, note in [("tx/anna", "The FBI puts 23,541 people in this department's area. Anna has 31,986."),
+                    ("la/terrebonne", "This is the Houma police department. The parish sheriff reports separately.")]:
+    db.executemany("INSERT INTO notes VALUES(?,7,'',?,'context',?)", [(ids[place], year, note) for year in ("2024", "2025")])
+    made += [(ids[place], 7, 1, 5, 200, 50)]
+# Murders have a count of their own, and Brooklyn has people of its own and a city that runs it.
+db.execute("INSERT INTO categories VALUES(30,'Murder')")
+made += [(ids["id/grangeville"], 7, 30, 11, 2, 50)]
 made += [(ids["ca/orange-county"], 10, 1, 11, 2190802, 50), (ids["ca/orange-county"], 11, 1, 11, 1902064, 50)]
 db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
 for category in ("", "Police"):
@@ -253,6 +303,9 @@ db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
     id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
     through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
 )])))
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["ny/kings-county"], json.dumps([dict(
+    id="run-by", record="about", question="Who runs things here?", say="New York City does, for all five of its counties.", through="2024-06-30", short="New York City",
+    label="runs the government here", source="us/spending-governments", by="Census Bureau", url="https://example.org")])))
 water = lambda n: dict(id="water", record="results", question="Did the drinking water meet health rules?", say=f"The EPA lists {n} health violations.", through="2026-09-30",
                        short=n, label="health violations", source="us/results-drinking-water", by="EPA", url="https://example.org")
 crime = dict(id="crime", record="results", question="How much crime is reported?", say="Police reported 3 violent crimes.", through="2024-12-31", short="3", label="violent crimes",

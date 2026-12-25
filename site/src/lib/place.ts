@@ -91,6 +91,7 @@ export function placeChart(block: PlaceBlock, id: string): Chart {
   const { periods = [], partial, others = [], named = [], series_name, beside_name, ...chart } = block.chart, row = block.rows.find((r) => r.id === id)!;
   const title = fillPlace(chart.title, row.name);
   if (chart.kind === 'versus') return { ...chart, title, series: [{ name: row.name, points: row.bars ?? [] }, { name: beside_name ?? 'The other', points: row.beside ?? [] }] };
+  if (chart.kind === 'slip') return { ...chart, title, series: [{ name: 'Property tax', points: row.bars ?? [] }] };
   if (chart.kind === 'bars') return { ...chart, title, series: [{ name: series_name ?? 'Amount', points: row.bars ?? [] }] };
   if (periods.length) {
     const own = series(row.name, periods, row.values ?? [], partial);

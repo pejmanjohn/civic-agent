@@ -305,6 +305,14 @@ class Phrases(Reading):
         self.assertIn("Trash", names)
         self.assertNotIn("Legal", names)
 
+    def test_a_rate_that_is_compared_may_be_several_together(self):
+        """Newark's rate with its county and schools in it stood beside Dallas's own."""
+        self.meta["measures"]["rate"] = {"record": "taxes", "label": "Property tax rate", "unit": "percent", "same_as": "taxes/rate", "definition": "All rates of a town."}
+        self.meta["measures"]["approved"]["same_as"] = "budget/approved"
+        said = {i["ours"].split(" beside")[0]: " ".join(read._show(1, i, mock.Mock(beside=lambda item: None))) for i in read.statements(source.read(self.write())) if i["what"] == "same as"}
+        self.assertIn("or several together", said["We put Property tax rate"])
+        self.assertNotIn("several together", said.get("We put Approved spending", ""))
+
     def test_the_documents_own_words_stand_beside_a_note_that_names_its_page(self):
         self.publish(pdf([*BOOK[:2], "Golf moves to its own fund in 2027. This change does not affect who runs the golf courses. Parks still does."]))
         note = {"category": "Parks", "period": "FY2027", "kind": "moved", "note": "Golf left Parks in 2027 (2027 book, page 3)."}

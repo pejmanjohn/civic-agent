@@ -1,0 +1,3466 @@
+[
+  {
+    "place": "al/chelsea",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 23.1 square miles of land in 2019 and 32.6 in 2024."
+  },
+  {
+    "place": "al/fairview",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.7 square miles of land in 2019 and 2.0 in 2024."
+  },
+  {
+    "place": "al/gilbertown",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.78 square miles of land in 2019 and 10.5 in 2024."
+  },
+  {
+    "place": "al/mooresville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.12 square miles of land in 2019 and 0.25 in 2024."
+  },
+  {
+    "place": "al/mulga",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.64 square miles of land in 2019 and 0.89 in 2024."
+  },
+  {
+    "place": "al/thomasville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 8.7 square miles of land in 2019 and 11.3 in 2024."
+  },
+  {
+    "place": "al/triana",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 2.8 in 2024."
+  },
+  {
+    "place": "ar/holiday-island",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 10.8 square miles of land in 2019 and 7.3 in 2024."
+  },
+  {
+    "place": "ar/imboden",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.96 square miles of land in 2019 and 1.3 in 2024."
+  },
+  {
+    "place": "ar/rockport",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.2 square miles of land in 2019 and 4.1 in 2024."
+  },
+  {
+    "place": "ar/salem",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.7 square miles of land in 2019 and 2.4 in 2024."
+  },
+  {
+    "place": "ar/schools/pine-bluff",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 176.2 square miles of land in 2019 and 566.4 in 2024."
+  },
+  {
+    "place": "ar/sedgwick",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.26 square miles of land in 2019 and 0.52 in 2024."
+  },
+  {
+    "place": "az/apache-junction",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 35.1 square miles of land in 2019 and 45.5 in 2024."
+  },
+  {
+    "place": "az/cottonwood",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 16.7 square miles of land in 2019 and 28.2 in 2024."
+  },
+  {
+    "place": "az/queen-creek",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 32.4 square miles of land in 2019 and 42.1 in 2024."
+  },
+  {
+    "place": "az/san-tan-valley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 36.7 square miles of land in 2019 and 75.8 in 2024."
+  },
+  {
+    "place": "az/schools/sedona-oak-creek",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 98.8 square miles of land in 2019 and 132.4 in 2024."
+  },
+  {
+    "place": "az/superior",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 11.4 in 2024."
+  },
+  {
+    "place": "ca/colusa",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.4 square miles of land in 2019 and 4.4 in 2024."
+  },
+  {
+    "place": "ca/del-rey-oaks",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.48 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "ca/greenfield",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.1 square miles of land in 2019 and 3.0 in 2024."
+  },
+  {
+    "place": "ca/mcfarland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.7 square miles of land in 2019 and 6.3 in 2024."
+  },
+  {
+    "place": "ca/schools/bonny-doon-union",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 28.9 square miles of land in 2019 and 18.7 in 2024."
+  },
+  {
+    "place": "ca/schools/junction-elementary-school-district-siskiyou-county",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 385.9 square miles of land in 2019 and 1,009.9 in 2024."
+  },
+  {
+    "place": "ca/schools/lompoc",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 501.8 square miles of land in 2019 and 299.6 in 2024."
+  },
+  {
+    "place": "ca/schools/mountain-union",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 200.7 square miles of land in 2019 and 372.6 in 2024."
+  },
+  {
+    "place": "ca/schools/oroville-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 83.4 square miles of land in 2019 and 170.4 in 2024."
+  },
+  {
+    "place": "co/de-beque",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 2.8 in 2024."
+  },
+  {
+    "place": "co/elizabeth",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 2.1 in 2024."
+  },
+  {
+    "place": "co/keenesburg",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.3 square miles of land in 2019 and 9.4 in 2024."
+  },
+  {
+    "place": "co/kersey",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.7 square miles of land in 2019 and 2.4 in 2024."
+  },
+  {
+    "place": "co/mead",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 12.2 square miles of land in 2019 and 15.5 in 2024."
+  },
+  {
+    "place": "co/moffat",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.4 square miles of land in 2019 and 2.1 in 2024."
+  },
+  {
+    "place": "co/morrison",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.2 square miles of land in 2019 and 1.6 in 2024."
+  },
+  {
+    "place": "co/pierce",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.84 square miles of land in 2019 and 1.9 in 2024."
+  },
+  {
+    "place": "co/severance",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 8.6 square miles of land in 2019 and 12.9 in 2024."
+  },
+  {
+    "place": "de/frankford",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.73 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "fl/archer",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.4 square miles of land in 2019 and 9.1 in 2024."
+  },
+  {
+    "place": "fl/callahan",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.4 square miles of land in 2019 and 1.8 in 2024."
+  },
+  {
+    "place": "fl/dade-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.9 square miles of land in 2019 and 7.6 in 2024."
+  },
+  {
+    "place": "fl/dunnellon",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.3 square miles of land in 2019 and 8.8 in 2024."
+  },
+  {
+    "place": "fl/eagle-lake",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 2.6 in 2024."
+  },
+  {
+    "place": "fl/groveland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 16.1 square miles of land in 2019 and 21.2 in 2024."
+  },
+  {
+    "place": "fl/haines-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 18.9 square miles of land in 2019 and 23.8 in 2024."
+  },
+  {
+    "place": "fl/jasper",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.4 square miles of land in 2019 and 4.3 in 2024."
+  },
+  {
+    "place": "fl/lake-alfred",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 9.2 square miles of land in 2019 and 21.0 in 2024."
+  },
+  {
+    "place": "fl/st-cloud",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 20.3 square miles of land in 2019 and 29.2 in 2024."
+  },
+  {
+    "place": "fl/sweetwater",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.2 square miles of land in 2019 and 3.9 in 2024."
+  },
+  {
+    "place": "fl/webster",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 2.5 in 2024."
+  },
+  {
+    "place": "fl/wildwood",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 41.6 square miles of land in 2019 and 58.3 in 2024."
+  },
+  {
+    "place": "ga/bowersville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.3 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "ga/forsyth",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.9 square miles of land in 2019 and 9.0 in 2024."
+  },
+  {
+    "place": "ga/gillsville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 3.1 in 2024."
+  },
+  {
+    "place": "ga/hampton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.5 square miles of land in 2019 and 11.0 in 2024."
+  },
+  {
+    "place": "ga/mableton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 20.6 square miles of land in 2019 and 36.3 in 2024."
+  },
+  {
+    "place": "ga/newton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.9 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "ga/pendergrass",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 3.8 in 2024."
+  },
+  {
+    "place": "ga/shady-dale",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.88 square miles of land in 2019 and 1.3 in 2024."
+  },
+  {
+    "place": "ga/springfield",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.1 square miles of land in 2019 and 3.9 in 2024."
+  },
+  {
+    "place": "ga/stockbridge",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 13.7 square miles of land in 2019 and 19.1 in 2024."
+  },
+  {
+    "place": "ia/beacon",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.0 square miles of land in 2019 and 0.78 in 2024."
+  },
+  {
+    "place": "ia/bondurant",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 8.7 square miles of land in 2019 and 11.1 in 2024."
+  },
+  {
+    "place": "ia/brayton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.62 square miles of land in 2019 and 0.43 in 2024."
+  },
+  {
+    "place": "ia/cumming",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.5 square miles of land in 2019 and 3.5 in 2024."
+  },
+  {
+    "place": "ia/granger",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.7 square miles of land in 2019 and 2.5 in 2024."
+  },
+  {
+    "place": "ia/hamburg",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "ia/harris",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.79 square miles of land in 2019 and 1.0 in 2024."
+  },
+  {
+    "place": "ia/henderson",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.21 square miles of land in 2019 and 0.13 in 2024."
+  },
+  {
+    "place": "ia/imogene",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.20 square miles of land in 2019 and 0.49 in 2024."
+  },
+  {
+    "place": "ia/jolley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.11 square miles of land in 2019 and 0.09 in 2024."
+  },
+  {
+    "place": "ia/kensett",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 1.0 in 2024."
+  },
+  {
+    "place": "ia/ledyard",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.33 square miles of land in 2019 and 0.52 in 2024."
+  },
+  {
+    "place": "ia/little-rock",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.80 square miles of land in 2019 and 1.0 in 2024."
+  },
+  {
+    "place": "ia/malcom",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.61 square miles of land in 2019 and 0.83 in 2024."
+  },
+  {
+    "place": "ia/minden",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.45 square miles of land in 2019 and 0.57 in 2024."
+  },
+  {
+    "place": "ia/moorhead",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.32 square miles of land in 2019 and 0.24 in 2024."
+  },
+  {
+    "place": "ia/neola",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.64 square miles of land in 2019 and 0.80 in 2024."
+  },
+  {
+    "place": "ia/pierson",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.62 square miles of land in 2019 and 0.47 in 2024."
+  },
+  {
+    "place": "ia/pisgah",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.0 square miles of land in 2019 and 0.50 in 2024."
+  },
+  {
+    "place": "ia/princeton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.6 square miles of land in 2019 and 3.3 in 2024."
+  },
+  {
+    "place": "ia/richland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.77 square miles of land in 2019 and 1.0 in 2024."
+  },
+  {
+    "place": "ia/rudd",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.87 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "ia/runnells",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.43 square miles of land in 2019 and 0.57 in 2024."
+  },
+  {
+    "place": "ia/schools/algona",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 382.0 square miles of land in 2019 and 549.3 in 2024."
+  },
+  {
+    "place": "ia/schools/decorah",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 172.8 square miles of land in 2019 and 310.4 in 2024."
+  },
+  {
+    "place": "ia/schools/southeast-valley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 220.3 square miles of land in 2019 and 497.1 in 2024."
+  },
+  {
+    "place": "ia/schools/van-buren-county",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 358.1 square miles of land in 2019 and 525.4 in 2024."
+  },
+  {
+    "place": "ia/schools/webster-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 197.6 square miles of land in 2019 and 343.4 in 2024."
+  },
+  {
+    "place": "ia/springville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.71 square miles of land in 2019 and 2.4 in 2024."
+  },
+  {
+    "place": "ia/van-meter",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 4.4 in 2024."
+  },
+  {
+    "place": "ia/westwood",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.15 square miles of land in 2019 and 0.11 in 2024."
+  },
+  {
+    "place": "ia/woodbine",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "id/athol",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.89 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "id/crouch",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.36 square miles of land in 2019 and 0.50 in 2024."
+  },
+  {
+    "place": "id/eagle",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 30.6 square miles of land in 2019 and 45.2 in 2024."
+  },
+  {
+    "place": "id/filer",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.0 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "id/fruitland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.2 square miles of land in 2019 and 2.7 in 2024."
+  },
+  {
+    "place": "id/hope",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.46 square miles of land in 2019 and 0.98 in 2024."
+  },
+  {
+    "place": "id/kuna",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 19.8 square miles of land in 2019 and 26.0 in 2024."
+  },
+  {
+    "place": "id/murtaugh",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.12 square miles of land in 2019 and 0.22 in 2024."
+  },
+  {
+    "place": "id/nezperce",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.43 square miles of land in 2019 and 0.66 in 2024."
+  },
+  {
+    "place": "id/post-falls",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 15.1 square miles of land in 2019 and 19.1 in 2024."
+  },
+  {
+    "place": "id/priest-river",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.6 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "id/rathdrum",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.2 square miles of land in 2019 and 7.0 in 2024."
+  },
+  {
+    "place": "id/shelley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.8 square miles of land in 2019 and 2.3 in 2024."
+  },
+  {
+    "place": "id/star",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 7.0 square miles of land in 2019 and 11.5 in 2024."
+  },
+  {
+    "place": "id/sugar-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 2.5 in 2024."
+  },
+  {
+    "place": "il/bartelso",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.43 square miles of land in 2019 and 0.66 in 2024."
+  },
+  {
+    "place": "il/chebanse",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 0.79 in 2024."
+  },
+  {
+    "place": "il/granville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.98 square miles of land in 2019 and 1.3 in 2024."
+  },
+  {
+    "place": "il/greenwood",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.8 square miles of land in 2019 and 2.7 in 2024."
+  },
+  {
+    "place": "il/harmon",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.15 square miles of land in 2019 and 0.22 in 2024."
+  },
+  {
+    "place": "il/hillsboro",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.5 square miles of land in 2019 and 8.7 in 2024."
+  },
+  {
+    "place": "il/illiopolis",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.44 square miles of land in 2019 and 0.68 in 2024."
+  },
+  {
+    "place": "il/lovington",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.79 square miles of land in 2019 and 0.54 in 2024."
+  },
+  {
+    "place": "il/mineral",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.55 square miles of land in 2019 and 0.34 in 2024."
+  },
+  {
+    "place": "il/morris",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 9.9 square miles of land in 2019 and 12.4 in 2024."
+  },
+  {
+    "place": "il/naplate",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.11 square miles of land in 2019 and 0.16 in 2024."
+  },
+  {
+    "place": "il/ohio",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.80 square miles of land in 2019 and 0.64 in 2024."
+  },
+  {
+    "place": "il/riverton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.3 square miles of land in 2019 and 3.2 in 2024."
+  },
+  {
+    "place": "il/rockdale",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.80 square miles of land in 2019 and 1.4 in 2024."
+  },
+  {
+    "place": "il/schram-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.72 square miles of land in 2019 and 0.57 in 2024."
+  },
+  {
+    "place": "il/sheffield",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.71 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "il/southern-view",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.53 square miles of land in 2019 and 0.67 in 2024."
+  },
+  {
+    "place": "il/steward",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.27 square miles of land in 2019 and 0.13 in 2024."
+  },
+  {
+    "place": "il/tremont",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.92 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "il/union-hill",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.05 square miles of land in 2019 and 0.07 in 2024."
+  },
+  {
+    "place": "il/williamson",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "il/williamsville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "in/bristol",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.0 square miles of land in 2019 and 5.3 in 2024."
+  },
+  {
+    "place": "in/brooklyn",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.67 square miles of land in 2019 and 0.99 in 2024."
+  },
+  {
+    "place": "in/covington",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 1.4 in 2024."
+  },
+  {
+    "place": "in/danville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 7.0 square miles of land in 2019 and 10.1 in 2024."
+  },
+  {
+    "place": "in/huntertown",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.7 square miles of land in 2019 and 7.0 in 2024."
+  },
+  {
+    "place": "in/lanesville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.44 square miles of land in 2019 and 0.94 in 2024."
+  },
+  {
+    "place": "in/marengo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.77 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "in/martinsville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.5 square miles of land in 2019 and 9.2 in 2024."
+  },
+  {
+    "place": "in/morristown",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.5 square miles of land in 2019 and 3.8 in 2024."
+  },
+  {
+    "place": "in/remington",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 3.8 in 2024."
+  },
+  {
+    "place": "ks/big-creek-township-ellis-county",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 96.4 square miles of land in 2019 and 218.3 in 2024."
+  },
+  {
+    "place": "ks/de-soto",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 11.2 square miles of land in 2019 and 15.5 in 2024."
+  },
+  {
+    "place": "ks/freedom-township-ellis-county",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 45.1 square miles of land in 2019 and 99.3 in 2024."
+  },
+  {
+    "place": "ks/gardner",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 10.3 square miles of land in 2019 and 14.6 in 2024."
+  },
+  {
+    "place": "ks/herzog-township",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 125.6 square miles of land in 2019 and 179.5 in 2024."
+  },
+  {
+    "place": "ks/hill-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.0 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "ks/lecompton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.8 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "ks/olsburg",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.19 square miles of land in 2019 and 0.24 in 2024."
+  },
+  {
+    "place": "ks/williamsburg",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.74 square miles of land in 2019 and 0.98 in 2024."
+  },
+  {
+    "place": "ky/gamaliel",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.57 square miles of land in 2019 and 0.79 in 2024."
+  },
+  {
+    "place": "ky/greenup",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.81 square miles of land in 2019 and 2.1 in 2024."
+  },
+  {
+    "place": "ky/lebanon",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.4 square miles of land in 2019 and 6.8 in 2024."
+  },
+  {
+    "place": "ky/schools/ludlow",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 0.90 in 2024."
+  },
+  {
+    "place": "ky/simpsonville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.4 square miles of land in 2019 and 3.0 in 2024."
+  },
+  {
+    "place": "ky/somerset",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 11.7 square miles of land in 2019 and 14.8 in 2024."
+  },
+  {
+    "place": "ky/wickliffe",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 1.6 in 2024."
+  },
+  {
+    "place": "la/mandeville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 7.1 square miles of land in 2019 and 9.3 in 2024."
+  },
+  {
+    "place": "ma/schools/pioneer-valley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 112.9 square miles of land in 2019 and 75.6 in 2024."
+  },
+  {
+    "place": "md/forest-heights",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.47 square miles of land in 2019 and 1.6 in 2024."
+  },
+  {
+    "place": "md/funkstown",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.37 square miles of land in 2019 and 0.56 in 2024."
+  },
+  {
+    "place": "md/snow-hill",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "md/upper-marlboro",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.41 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "me/schools/regional-school-unit-02",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 112.0 square miles of land in 2019 and 81.6 in 2024."
+  },
+  {
+    "place": "me/schools/regional-school-unit-39",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 154.0 square miles of land in 2019 and 113.5 in 2024."
+  },
+  {
+    "place": "me/schools/regional-school-unit-78",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 203.5 square miles of land in 2019 and 155.3 in 2024."
+  },
+  {
+    "place": "me/schools/school-administrative-district-41",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 165.1 square miles of land in 2019 and 126.3 in 2024."
+  },
+  {
+    "place": "mi/hart",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.4 square miles of land in 2019 and 1.8 in 2024."
+  },
+  {
+    "place": "mi/maybee",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.99 square miles of land in 2019 and 1.8 in 2024."
+  },
+  {
+    "place": "mi/quincy",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 1.6 in 2024."
+  },
+  {
+    "place": "mi/schools/au-gres-sims",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 68.3 square miles of land in 2019 and 106.0 in 2024."
+  },
+  {
+    "place": "mi/schools/buchanan",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 49.8 square miles of land in 2019 and 73.2 in 2024."
+  },
+  {
+    "place": "mi/schools/river-valley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 80.5 square miles of land in 2019 and 106.6 in 2024."
+  },
+  {
+    "place": "mn/alpha",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.15 square miles of land in 2019 and 0.21 in 2024."
+  },
+  {
+    "place": "mn/arco",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.65 square miles of land in 2019 and 0.29 in 2024."
+  },
+  {
+    "place": "mn/audubon",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.55 square miles of land in 2019 and 0.73 in 2024."
+  },
+  {
+    "place": "mn/blackduck",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.6 square miles of land in 2019 and 2.3 in 2024."
+  },
+  {
+    "place": "mn/chisago-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 12.5 square miles of land in 2019 and 17.8 in 2024."
+  },
+  {
+    "place": "mn/echo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.0 square miles of land in 2019 and 0.37 in 2024."
+  },
+  {
+    "place": "mn/gary",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.32 square miles of land in 2019 and 0.58 in 2024."
+  },
+  {
+    "place": "mn/hendrum",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.32 square miles of land in 2019 and 0.25 in 2024."
+  },
+  {
+    "place": "mn/iona",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.78 square miles of land in 2019 and 0.55 in 2024."
+  },
+  {
+    "place": "mn/ivanhoe",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.89 square miles of land in 2019 and 0.65 in 2024."
+  },
+  {
+    "place": "mn/madison-lake",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 1.4 in 2024."
+  },
+  {
+    "place": "mn/okabena",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.22 square miles of land in 2019 and 0.34 in 2024."
+  },
+  {
+    "place": "mn/st-joseph",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.1 square miles of land in 2019 and 9.3 in 2024."
+  },
+  {
+    "place": "mn/st-joseph-township-stearns-county",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 26.1 square miles of land in 2019 and 20.6 in 2024."
+  },
+  {
+    "place": "mn/stacy",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.2 square miles of land in 2019 and 28.5 in 2024."
+  },
+  {
+    "place": "mn/winger",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.45 square miles of land in 2019 and 0.32 in 2024."
+  },
+  {
+    "place": "mo/archie",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "mo/clever",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 1.6 in 2024."
+  },
+  {
+    "place": "mo/foley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.14 square miles of land in 2019 and 0.20 in 2024."
+  },
+  {
+    "place": "mo/jonesburg",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.4 square miles of land in 2019 and 2.0 in 2024."
+  },
+  {
+    "place": "mo/lathrop",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.8 square miles of land in 2019 and 4.2 in 2024."
+  },
+  {
+    "place": "mo/lone-jack",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.7 square miles of land in 2019 and 5.9 in 2024."
+  },
+  {
+    "place": "mo/old-monroe",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.25 square miles of land in 2019 and 0.36 in 2024."
+  },
+  {
+    "place": "mo/parkway",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.37 square miles of land in 2019 and 0.46 in 2024."
+  },
+  {
+    "place": "mo/saddlebrooke",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 7.0 square miles of land in 2019 and 5.3 in 2024."
+  },
+  {
+    "place": "mo/seymour",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.8 square miles of land in 2019 and 3.5 in 2024."
+  },
+  {
+    "place": "mo/westphalia",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.53 square miles of land in 2019 and 0.37 in 2024."
+  },
+  {
+    "place": "mo/winfield",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.64 square miles of land in 2019 and 0.85 in 2024."
+  },
+  {
+    "place": "ms/artesia",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.73 square miles of land in 2019 and 0.94 in 2024."
+  },
+  {
+    "place": "ms/clarksdale",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 13.9 square miles of land in 2019 and 18.8 in 2024."
+  },
+  {
+    "place": "ms/columbia",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.8 square miles of land in 2019 and 11.2 in 2024."
+  },
+  {
+    "place": "ms/ecru",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.7 square miles of land in 2019 and 6.7 in 2024."
+  },
+  {
+    "place": "ms/guntown",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.7 square miles of land in 2019 and 6.4 in 2024."
+  },
+  {
+    "place": "ms/leakesville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.6 square miles of land in 2019 and 6.3 in 2024."
+  },
+  {
+    "place": "ms/olive-branch",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 37.2 square miles of land in 2019 and 55.8 in 2024."
+  },
+  {
+    "place": "ms/schools/clarksdale-municipal",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 13.9 square miles of land in 2019 and 18.8 in 2024."
+  },
+  {
+    "place": "ms/schools/meridian",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 53.7 square miles of land in 2019 and 75.1 in 2024."
+  },
+  {
+    "place": "mt/belgrade",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.8 square miles of land in 2019 and 4.9 in 2024."
+  },
+  {
+    "place": "nc/angier",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.1 square miles of land in 2019 and 4.6 in 2024."
+  },
+  {
+    "place": "nc/apex",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 20.8 square miles of land in 2019 and 26.9 in 2024."
+  },
+  {
+    "place": "nc/calabash",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.3 square miles of land in 2019 and 7.3 in 2024."
+  },
+  {
+    "place": "nc/china-grove",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.5 square miles of land in 2019 and 4.5 in 2024."
+  },
+  {
+    "place": "nc/east-spencer",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.6 square miles of land in 2019 and 2.4 in 2024."
+  },
+  {
+    "place": "nc/elm-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.77 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "nc/fuquay-varina",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 15.2 square miles of land in 2019 and 19.4 in 2024."
+  },
+  {
+    "place": "nc/goldston",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.79 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "nc/grifton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.1 square miles of land in 2019 and 2.7 in 2024."
+  },
+  {
+    "place": "nc/knightdale",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 7.5 square miles of land in 2019 and 9.6 in 2024."
+  },
+  {
+    "place": "nc/leland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 19.8 square miles of land in 2019 and 28.4 in 2024."
+  },
+  {
+    "place": "nc/lillington",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.6 square miles of land in 2019 and 7.7 in 2024."
+  },
+  {
+    "place": "nc/lowell",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.7 square miles of land in 2019 and 3.7 in 2024."
+  },
+  {
+    "place": "nc/mebane",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 9.7 square miles of land in 2019 and 12.2 in 2024."
+  },
+  {
+    "place": "nc/midland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 10.6 square miles of land in 2019 and 13.3 in 2024."
+  },
+  {
+    "place": "nc/oak-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.46 square miles of land in 2019 and 1.0 in 2024."
+  },
+  {
+    "place": "nc/pittsboro",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.8 square miles of land in 2019 and 8.9 in 2024."
+  },
+  {
+    "place": "nc/rolesville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.9 square miles of land in 2019 and 7.0 in 2024."
+  },
+  {
+    "place": "nc/sims",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.17 square miles of land in 2019 and 0.22 in 2024."
+  },
+  {
+    "place": "nc/troutman",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.7 square miles of land in 2019 and 8.5 in 2024."
+  },
+  {
+    "place": "nc/wendell",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.5 square miles of land in 2019 and 9.4 in 2024."
+  },
+  {
+    "place": "nc/wingate",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.9 square miles of land in 2019 and 2.6 in 2024."
+  },
+  {
+    "place": "nc/youngsville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.7 square miles of land in 2019 and 2.5 in 2024."
+  },
+  {
+    "place": "nc/zebulon",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.7 square miles of land in 2019 and 6.6 in 2024."
+  },
+  {
+    "place": "nd/belfield",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "nd/elgin",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 0.82 in 2024."
+  },
+  {
+    "place": "nd/killdeer",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.91 square miles of land in 2019 and 1.8 in 2024."
+  },
+  {
+    "place": "nd/new-town",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 2.9 in 2024."
+  },
+  {
+    "place": "nd/parshall",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.56 square miles of land in 2019 and 3.5 in 2024."
+  },
+  {
+    "place": "nd/reiles-acres",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.50 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "nd/richardton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.4 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "nd/schools/bowman-county",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1,012.3 square miles of land in 2019 and 1,380.1 in 2024."
+  },
+  {
+    "place": "nd/schools/killdeer",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 864.0 square miles of land in 2019 and 1,112.0 in 2024."
+  },
+  {
+    "place": "nd/south-heart",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.96 square miles of land in 2019 and 1.3 in 2024."
+  },
+  {
+    "place": "nd/stanley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.8 square miles of land in 2019 and 4.5 in 2024."
+  },
+  {
+    "place": "ne/alvo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.10 square miles of land in 2019 and 0.14 in 2024."
+  },
+  {
+    "place": "ne/bellevue",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 16.6 square miles of land in 2019 and 22.9 in 2024."
+  },
+  {
+    "place": "ne/benkelman",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.80 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "ne/david-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.7 square miles of land in 2019 and 4.2 in 2024."
+  },
+  {
+    "place": "ne/edison",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.27 square miles of land in 2019 and 0.38 in 2024."
+  },
+  {
+    "place": "ne/fairmont",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.82 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "ne/gering",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.3 square miles of land in 2019 and 5.6 in 2024."
+  },
+  {
+    "place": "ne/gretna",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.4 square miles of land in 2019 and 7.0 in 2024."
+  },
+  {
+    "place": "ne/hickman",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.84 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "ne/lindsay",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.36 square miles of land in 2019 and 0.49 in 2024."
+  },
+  {
+    "place": "ne/manley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.07 square miles of land in 2019 and 0.12 in 2024."
+  },
+  {
+    "place": "ne/maxwell",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.34 square miles of land in 2019 and 0.46 in 2024."
+  },
+  {
+    "place": "ne/norfolk",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 11.3 square miles of land in 2019 and 18.1 in 2024."
+  },
+  {
+    "place": "ne/north-platte",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 13.2 square miles of land in 2019 and 17.1 in 2024."
+  },
+  {
+    "place": "ne/papillion",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 9.9 square miles of land in 2019 and 12.5 in 2024."
+  },
+  {
+    "place": "ne/schools/bellevue",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 27.2 square miles of land in 2019 and 34.7 in 2024."
+  },
+  {
+    "place": "ne/shelton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.73 square miles of land in 2019 and 0.96 in 2024."
+  },
+  {
+    "place": "ne/south-bend",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.13 square miles of land in 2019 and 0.09 in 2024."
+  },
+  {
+    "place": "ne/springfield",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.74 square miles of land in 2019 and 1.6 in 2024."
+  },
+  {
+    "place": "ne/waterloo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.64 square miles of land in 2019 and 0.93 in 2024."
+  },
+  {
+    "place": "ne/wood-river",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.79 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "nm/aztec",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 12.6 square miles of land in 2019 and 17.1 in 2024."
+  },
+  {
+    "place": "nm/questa",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.1 square miles of land in 2019 and 7.1 in 2024."
+  },
+  {
+    "place": "ny/schools/kiryas-joel-village-union-free",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "oh/bolivar",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.69 square miles of land in 2019 and 0.94 in 2024."
+  },
+  {
+    "place": "oh/commercial-point",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.1 square miles of land in 2019 and 4.2 in 2024."
+  },
+  {
+    "place": "oh/delta",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 4.0 in 2024."
+  },
+  {
+    "place": "oh/genoa",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 2.0 in 2024."
+  },
+  {
+    "place": "oh/mcarthur",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "oh/newton-falls",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.3 square miles of land in 2019 and 3.0 in 2024."
+  },
+  {
+    "place": "oh/plain-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.4 square miles of land in 2019 and 3.1 in 2024."
+  },
+  {
+    "place": "oh/schools/new-knoxville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 27.1 square miles of land in 2019 and 34.1 in 2024."
+  },
+  {
+    "place": "oh/schools/west-geauga",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 45.9 square miles of land in 2019 and 74.6 in 2024."
+  },
+  {
+    "place": "oh/thornville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 0.53 in 2024."
+  },
+  {
+    "place": "ok/avant",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.34 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "ok/barnsdall",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.58 square miles of land in 2019 and 0.98 in 2024."
+  },
+  {
+    "place": "ok/bennington",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.56 square miles of land in 2019 and 0.73 in 2024."
+  },
+  {
+    "place": "ok/bokchito",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.39 square miles of land in 2019 and 0.68 in 2024."
+  },
+  {
+    "place": "ok/butler",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.0 square miles of land in 2019 and 0.43 in 2024."
+  },
+  {
+    "place": "ok/caddo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.5 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "ok/calvin",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.49 square miles of land in 2019 and 0.90 in 2024."
+  },
+  {
+    "place": "ok/cashion",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.7 square miles of land in 2019 and 1.3 in 2024."
+  },
+  {
+    "place": "ok/cherokee",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 2.0 in 2024."
+  },
+  {
+    "place": "ok/cromwell",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 0.59 in 2024."
+  },
+  {
+    "place": "ok/depew",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.69 square miles of land in 2019 and 1.0 in 2024."
+  },
+  {
+    "place": "ok/fletcher",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.82 square miles of land in 2019 and 1.9 in 2024."
+  },
+  {
+    "place": "ok/foster",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 16.0 square miles of land in 2019 and 34.5 in 2024."
+  },
+  {
+    "place": "ok/foyil",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.44 square miles of land in 2019 and 0.83 in 2024."
+  },
+  {
+    "place": "ok/goodwell",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "ok/hinton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.1 square miles of land in 2019 and 4.7 in 2024."
+  },
+  {
+    "place": "ok/kellyville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "ok/ketchum",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 2.1 in 2024."
+  },
+  {
+    "place": "ok/kingston",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.5 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "ok/lahoma",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.34 square miles of land in 2019 and 0.21 in 2024."
+  },
+  {
+    "place": "ok/marshall",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.50 square miles of land in 2019 and 0.64 in 2024."
+  },
+  {
+    "place": "ok/mead",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.11 square miles of land in 2019 and 0.32 in 2024."
+  },
+  {
+    "place": "ok/medford",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 1.6 in 2024."
+  },
+  {
+    "place": "ok/oologah",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "ok/pawnee",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.2 square miles of land in 2019 and 3.1 in 2024."
+  },
+  {
+    "place": "ok/porter",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.75 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "ok/red-oak",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.92 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "ok/schools/boise-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1,067.7 square miles of land in 2019 and 1,439.0 in 2024."
+  },
+  {
+    "place": "ok/schools/dahlonegah",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 11.8 square miles of land in 2019 and 50.0 in 2024."
+  },
+  {
+    "place": "ok/schools/fort-towson",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 140.8 square miles of land in 2019 and 181.9 in 2024."
+  },
+  {
+    "place": "ok/schools/hugo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 122.0 square miles of land in 2019 and 235.1 in 2024."
+  },
+  {
+    "place": "ok/tipton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.68 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "ok/tonkawa",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.4 square miles of land in 2019 and 4.1 in 2024."
+  },
+  {
+    "place": "ok/valliant",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.77 square miles of land in 2019 and 1.9 in 2024."
+  },
+  {
+    "place": "ok/vinita",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.0 square miles of land in 2019 and 12.3 in 2024."
+  },
+  {
+    "place": "ok/watts",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.39 square miles of land in 2019 and 0.53 in 2024."
+  },
+  {
+    "place": "ok/wellston",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 1.7 in 2024."
+  },
+  {
+    "place": "ok/westville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 1.9 in 2024."
+  },
+  {
+    "place": "ok/wyandotte",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.49 square miles of land in 2019 and 1.4 in 2024."
+  },
+  {
+    "place": "or/donald",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.28 square miles of land in 2019 and 0.38 in 2024."
+  },
+  {
+    "place": "or/echo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.58 square miles of land in 2019 and 0.83 in 2024."
+  },
+  {
+    "place": "or/idanha",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 0.74 in 2024."
+  },
+  {
+    "place": "or/madras",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.2 square miles of land in 2019 and 8.2 in 2024."
+  },
+  {
+    "place": "or/scappoose",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.7 square miles of land in 2019 and 3.4 in 2024."
+  },
+  {
+    "place": "pa/marion-heights",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.20 square miles of land in 2019 and 0.15 in 2024."
+  },
+  {
+    "place": "pa/oswayo",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.4 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "pa/schools/dover",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 70.1 square miles of land in 2019 and 42.1 in 2024."
+  },
+  {
+    "place": "pa/schools/northern-york-county",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 83.5 square miles of land in 2019 and 111.5 in 2024."
+  },
+  {
+    "place": "pa/shippenville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.31 square miles of land in 2019 and 0.39 in 2024."
+  },
+  {
+    "place": "pa/worthville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.34 square miles of land in 2019 and 0.18 in 2024."
+  },
+  {
+    "place": "sc/awendaw",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 9.5 square miles of land in 2019 and 17.3 in 2024."
+  },
+  {
+    "place": "sc/campobello",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.5 square miles of land in 2019 and 2.8 in 2024."
+  },
+  {
+    "place": "sc/moncks-corner",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 8.6 square miles of land in 2019 and 11.5 in 2024."
+  },
+  {
+    "place": "sc/schools/florence-school-district-1",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 294.0 square miles of land in 2019 and 375.8 in 2024."
+  },
+  {
+    "place": "sc/travelers-rest",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.7 square miles of land in 2019 and 6.2 in 2024."
+  },
+  {
+    "place": "sc/woodruff",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.9 square miles of land in 2019 and 5.1 in 2024."
+  },
+  {
+    "place": "sd/alcester",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.33 square miles of land in 2019 and 0.73 in 2024."
+  },
+  {
+    "place": "sd/aurora",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.58 square miles of land in 2019 and 0.84 in 2024."
+  },
+  {
+    "place": "sd/chamberlain",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.5 square miles of land in 2019 and 4.5 in 2024."
+  },
+  {
+    "place": "sd/crooks",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.77 square miles of land in 2019 and 1.3 in 2024."
+  },
+  {
+    "place": "sd/frederick",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.39 square miles of land in 2019 and 1.4 in 2024."
+  },
+  {
+    "place": "sd/freeman",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.2 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "sd/harrisburg",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.7 square miles of land in 2019 and 4.8 in 2024."
+  },
+  {
+    "place": "sd/hayti",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.31 square miles of land in 2019 and 0.46 in 2024."
+  },
+  {
+    "place": "sd/new-underwood",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.1 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "sd/tea",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.9 square miles of land in 2019 and 3.8 in 2024."
+  },
+  {
+    "place": "sd/timber-lake",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.41 square miles of land in 2019 and 0.61 in 2024."
+  },
+  {
+    "place": "sd/viborg",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.40 square miles of land in 2019 and 0.52 in 2024."
+  },
+  {
+    "place": "tn/adamsville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 7.0 square miles of land in 2019 and 4.7 in 2024."
+  },
+  {
+    "place": "tn/alexandria",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "tn/crump",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 12.7 square miles of land in 2019 and 5.1 in 2024."
+  },
+  {
+    "place": "tn/huntsville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.0 square miles of land in 2019 and 8.3 in 2024."
+  },
+  {
+    "place": "tn/kenton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 2.5 in 2024."
+  },
+  {
+    "place": "tn/tiptonville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 3.3 in 2024."
+  },
+  {
+    "place": "tn/vanleer",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.70 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "tn/viola",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.17 square miles of land in 2019 and 0.49 in 2024."
+  },
+  {
+    "place": "tx/alvarado",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.2 square miles of land in 2019 and 6.8 in 2024."
+  },
+  {
+    "place": "tx/balmorhea",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.39 square miles of land in 2019 and 0.51 in 2024."
+  },
+  {
+    "place": "tx/buda",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.2 square miles of land in 2019 and 9.6 in 2024."
+  },
+  {
+    "place": "tx/bullard",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.3 square miles of land in 2019 and 4.2 in 2024."
+  },
+  {
+    "place": "tx/celina",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 27.9 square miles of land in 2019 and 48.3 in 2024."
+  },
+  {
+    "place": "tx/cottonwood-shores",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.0 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "tx/coyote-flats",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.3 square miles of land in 2019 and 1.8 in 2024."
+  },
+  {
+    "place": "tx/crandall",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.1 square miles of land in 2019 and 7.0 in 2024."
+  },
+  {
+    "place": "tx/creedmoor",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.3 square miles of land in 2019 and 7.6 in 2024."
+  },
+  {
+    "place": "tx/darrouzett",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.37 square miles of land in 2019 and 0.51 in 2024."
+  },
+  {
+    "place": "tx/dayton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 24.4 square miles of land in 2019 and 30.7 in 2024."
+  },
+  {
+    "place": "tx/early",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 3.7 in 2024."
+  },
+  {
+    "place": "tx/godley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.7 square miles of land in 2019 and 3.9 in 2024."
+  },
+  {
+    "place": "tx/granbury",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 13.4 square miles of land in 2019 and 17.2 in 2024."
+  },
+  {
+    "place": "tx/hebron",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.62 square miles of land in 2019 and 0.27 in 2024."
+  },
+  {
+    "place": "tx/hutto",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 8.4 square miles of land in 2019 and 14.8 in 2024."
+  },
+  {
+    "place": "tx/iowa-colony",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 7.2 square miles of land in 2019 and 11.1 in 2024."
+  },
+  {
+    "place": "tx/jarrell",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.5 square miles of land in 2019 and 3.7 in 2024."
+  },
+  {
+    "place": "tx/justin",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.4 square miles of land in 2019 and 4.5 in 2024."
+  },
+  {
+    "place": "tx/lavon",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.5 square miles of land in 2019 and 4.3 in 2024."
+  },
+  {
+    "place": "tx/liberty-hill",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.2 square miles of land in 2019 and 4.6 in 2024."
+  },
+  {
+    "place": "tx/magnolia",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.8 square miles of land in 2019 and 4.8 in 2024."
+  },
+  {
+    "place": "tx/mclendon-chisholm",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 9.5 square miles of land in 2019 and 12.6 in 2024."
+  },
+  {
+    "place": "tx/moody",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.96 square miles of land in 2019 and 1.4 in 2024."
+  },
+  {
+    "place": "tx/mount-pleasant",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 15.6 square miles of land in 2019 and 20.3 in 2024."
+  },
+  {
+    "place": "tx/palmview",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.8 square miles of land in 2019 and 7.6 in 2024."
+  },
+  {
+    "place": "tx/penitas",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.0 square miles of land in 2019 and 9.4 in 2024."
+  },
+  {
+    "place": "tx/pilot-point",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.0 square miles of land in 2019 and 7.9 in 2024."
+  },
+  {
+    "place": "tx/princeton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 10.1 square miles of land in 2019 and 14.1 in 2024."
+  },
+  {
+    "place": "tx/providence-village",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 2.8 in 2024."
+  },
+  {
+    "place": "tx/richland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 2.4 in 2024."
+  },
+  {
+    "place": "tx/schools/canadian",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 720.4 square miles of land in 2019 and 965.9 in 2024."
+  },
+  {
+    "place": "tx/schools/chisum",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 201.1 square miles of land in 2019 and 289.8 in 2024."
+  },
+  {
+    "place": "tx/schools/woden",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 129.2 square miles of land in 2019 and 184.0 in 2024."
+  },
+  {
+    "place": "tx/sinton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 5.1 in 2024."
+  },
+  {
+    "place": "tx/terrell",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 22.7 square miles of land in 2019 and 33.2 in 2024."
+  },
+  {
+    "place": "tx/tioga",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 2.0 in 2024."
+  },
+  {
+    "place": "tx/uhland",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.6 square miles of land in 2019 and 3.8 in 2024."
+  },
+  {
+    "place": "tx/union-valley",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.8 square miles of land in 2019 and 2.7 in 2024."
+  },
+  {
+    "place": "tx/valley-mills",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.76 square miles of land in 2019 and 1.2 in 2024."
+  },
+  {
+    "place": "tx/valley-view",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.5 square miles of land in 2019 and 2.4 in 2024."
+  },
+  {
+    "place": "tx/venus",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 4.9 in 2024."
+  },
+  {
+    "place": "tx/wake-village",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.3 square miles of land in 2019 and 3.0 in 2024."
+  },
+  {
+    "place": "tx/waller",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.2 square miles of land in 2019 and 6.1 in 2024."
+  },
+  {
+    "place": "tx/wilmer",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.4 square miles of land in 2019 and 12.1 in 2024."
+  },
+  {
+    "place": "tx/wolfforth",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 4.9 in 2024."
+  },
+  {
+    "place": "ut/cannonville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.6 square miles of land in 2019 and 3.6 in 2024."
+  },
+  {
+    "place": "ut/elsinore",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 2.6 in 2024."
+  },
+  {
+    "place": "ut/erda",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 18.9 square miles of land in 2019 and 40.1 in 2024."
+  },
+  {
+    "place": "ut/francis",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.7 square miles of land in 2019 and 3.9 in 2024."
+  },
+  {
+    "place": "ut/heber",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 8.9 square miles of land in 2019 and 24.1 in 2024."
+  },
+  {
+    "place": "ut/hildale",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.6 square miles of land in 2019 and 9.1 in 2024."
+  },
+  {
+    "place": "ut/hooper",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 26.1 square miles of land in 2019 and 47.3 in 2024."
+  },
+  {
+    "place": "ut/magna",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 15.1 square miles of land in 2019 and 19.9 in 2024."
+  },
+  {
+    "place": "ut/virgin",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 17.2 square miles of land in 2019 and 11.8 in 2024."
+  },
+  {
+    "place": "va/appalachia",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.3 square miles of land in 2019 and 3.4 in 2024."
+  },
+  {
+    "place": "va/bedford",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 8.7 square miles of land in 2019 and 11.1 in 2024."
+  },
+  {
+    "place": "va/fincastle",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.24 square miles of land in 2019 and 2.0 in 2024."
+  },
+  {
+    "place": "wa/harrah",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.22 square miles of land in 2019 and 0.27 in 2024."
+  },
+  {
+    "place": "wa/nooksack",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.70 square miles of land in 2019 and 0.92 in 2024."
+  },
+  {
+    "place": "wa/ritzville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.8 square miles of land in 2019 and 2.2 in 2024."
+  },
+  {
+    "place": "wa/rock-island-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.82 square miles of land in 2019 and 1.1 in 2024."
+  },
+  {
+    "place": "wa/winlock",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.3 square miles of land in 2019 and 3.4 in 2024."
+  },
+  {
+    "place": "wi/blooming-grove-town",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.3 square miles of land in 2019 and 2.3 in 2024."
+  },
+  {
+    "place": "wi/dickeyville",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.00 square miles of land in 2019 and 1.5 in 2024."
+  },
+  {
+    "place": "wi/glenwood-city",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 2.5 square miles of land in 2019 and 3.5 in 2024."
+  },
+  {
+    "place": "wi/rib-mountain",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 12.0 square miles of land in 2019 and 24.5 in 2024."
+  },
+  {
+    "place": "wi/schools/fox-point-joint-no-2",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.2 square miles of land in 2019 and 3.8 in 2024."
+  },
+  {
+    "place": "wi/whitehall",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 5.8 square miles of land in 2019 and 3.8 in 2024."
+  },
+  {
+    "place": "wv/hambleton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.14 square miles of land in 2019 and 0.22 in 2024."
+  },
+  {
+    "place": "wv/milton",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 2.1 in 2024."
+  },
+  {
+    "place": "wv/pax",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.30 square miles of land in 2019 and 0.19 in 2024."
+  },
+  {
+    "place": "wv/sylvester",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 0.25 square miles of land in 2019 and 0.05 in 2024."
+  },
+  {
+    "place": "wv/thomas",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 4.5 square miles of land in 2019 and 3.5 in 2024."
+  },
+  {
+    "place": "wv/welch",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 6.0 square miles of land in 2019 and 7.6 in 2024."
+  },
+  {
+    "place": "wv/westover",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 1.5 square miles of land in 2019 and 3.0 in 2024."
+  },
+  {
+    "place": "wy/lander",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 9.4 square miles of land in 2019 and 4.7 in 2024."
+  },
+  {
+    "place": "wy/mills",
+    "measure": "property_tax",
+    "category": "",
+    "period": "2024",
+    "kind": "moved",
+    "note": "Its borders changed between the two surveys. It had 3.0 square miles of land in 2019 and 5.1 in 2024."
+  }
+]

@@ -8,6 +8,7 @@ from collections import Counter
 
 from engine import answers, facts
 from engine.opening import UNUSUAL, Openings, standouts
+from engine.registry import RUN_BY
 
 OPENS = {
     "or/eugene": "Eugene spent 36 cents of every dollar on electricity or gas in the year ending June 2024. Fewer than 1 in 5 U.S. cities of similar size spend even 10 cents on that.",
@@ -74,7 +75,8 @@ class OpeningTest(unittest.TestCase):
     def test_one_place_in_eleven_has_something_unusual(self):
         fired = Counter(f["rule"] in UNUSUAL for f in self.all.values())
         # 9,631 before large debts, lists of lead pipes and changes too small to notice stopped opening pages.
-        self.assertAlmostEqual(fired[True], 8542, delta=0.03 * 8542)
+        # 8,542 before a school district's spending could be used when Census filled in a small part of it.
+        self.assertAlmostEqual(fired[True], 8929, delta=0.03 * 8929)
         self.assertEqual(len(self.all), sum(p["kind"] in ("city", "town", "county", "school", "district") for p in self.made.places.values()))
 
     def test_no_opening_uses_a_total_that_was_mostly_filled_in(self):
@@ -124,8 +126,10 @@ class OpeningTest(unittest.TestCase):
             held, = self.made.db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id=?", (place,)).fetchone()
             self.assertNotIn("for each resident", held, place)
             self.assertIn(f"That is for all of {facts.WHOLE_PARISH[place]}", held)
-        merged = {i for i, in self.made.db.execute("SELECT id FROM places WHERE active=1 AND state='la' AND kind='city' AND function NOT IN ('City','Town','Village','')")}
-        self.assertEqual(merged, set(facts.WHOLE_PARISH))
+        merged = dict(self.made.db.execute("SELECT id, geoid FROM places WHERE active=1 AND state='la' AND kind='city' AND function NOT IN ('City','Town','Village','')"))
+        # Terrebonne has its parish's number, so its residents are the parish's.
+        self.assertEqual({i for i, number in merged.items() if len(number) != 5}, set(facts.WHOLE_PARISH))
+        self.assertEqual(set(merged) - set(facts.WHOLE_PARISH), {"la/terrebonne"})
 
     def test_a_small_place_is_told_who_lives_there_and_not_a_change(self):
         for place, f in self.all.items():
@@ -177,7 +181,7 @@ class OpeningTest(unittest.TestCase):
             self.assertIn(f["short"].lower(), f["say"].lower())
             self.assertRegex(f["say"], r"^[A-Z0-9(].*\.$", place)
             self.assertNotRegex(said, r"(?:more|less|fewer) than 9 in 10|(?<![\d.,])0%? (?:more|fewer)|(?:grew|shrank|gained|lost) 0%|\bthe the\b|\b1 (?:people|students)\b", place)
-            self.assertIn(f["add"], ("budget", "audits", "results"))
+            self.assertIn(f.get("add"), (None,) if place in RUN_BY else ("budget", "audits", "results"))
 
     def test_money_is_from_the_year_the_books_closed(self):
         """The Census Bureau's 2022 holds years that closed from July 2021 to September 2022, and its 2024 a year or more before that."""

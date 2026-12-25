@@ -1,13 +1,15 @@
 /* The pictures people see when an address is pasted into a message: the country at night, a state, or a place. */
 import sharp from 'sharp';
 import { deflateSync } from 'node:zlib';
-import { dots, rows, states } from '../country/db.ts';
+import { card, db, dots, rows, states } from '../country/db.ts';
 import { sharePicture } from '../country/sharepic.ts';
+import { pictured } from '../country/slots.ts';
 import { statePictured } from '../country/state-lines.ts';
+import { NOWHERE, view } from '../country/view.ts';
 import type { Fact } from '../country/types.ts';
 import { cone } from '../country/geo.ts';
 import { LIGHT, litHeadline } from '../country/lit.ts';
-import { draw, FRAME, lights, nightFile, spot, statePath } from '../country/map.ts';
+import { FRAME, lights, nightFile, spot, statePath } from '../country/map.ts';
 import { mapOf } from '../country/near.ts';
 import { short } from '../lib/format.ts';
 import type { Chart } from '../charts/types.ts';
@@ -46,18 +48,6 @@ export async function countryPicture(question = LIGHT, answer = litHeadline()): 
   return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/><image x="450" y="104" width="746" height="440" href="data:image/png;base64,${await country()}"/>${name}${lines(question, answer, 158, 420, 400, 58)}`);
 }
 
-/** The map on paper, for the README. scripts/readme-map.mjs puts it in docs/. */
-export async function paperPicture(): Promise<Buffer> {
-  const w = 1600, wide = 1480, high = Math.round((wide * FRAME[3]) / FRAME[2]), top = 176, h = top + high + 40, dark = '#10231a';
-  const [off, on] = await Promise.all([draw(dots(), false, [92, 124, 103]), draw(dots(), true, [16, 35, 26])]), order = states().toSorted((a, b) => a.lit / a.all - b.lit / b.all);
-  const shapes = order.map((s) => `<path d="${statePath(s.id)}" fill="${LAMP}" fill-opacity="${(s.lit / s.all).toFixed(2)}" stroke="${s.lit / s.all >= 0.1 ? dark : '#a3b8a4'}" stroke-width="${s.lit / s.all >= 0.1 ? 1.6 : 0.8}"/>`).join('');
-  const at = `x="${(w - wide) / 2}" y="${top}" width="${wide}" height="${high}"`, say = (text: string, x: number, weight: 400 | 800) => shape(text, x, 116, { font: besley[weight], size: 60, color: dark, tracking: -0.026 });
-  const first = LIGHT, style = { font: besley[400], size: 60, color: dark, tracking: -0.026 };
-  const picture = (p: Buffer) => `<image ${at} href="data:image/png;base64,${p.toString('base64')}"/>`, layers = await Promise.all([off, on].map((p) => sharp(p).png().toBuffer()));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#dfe9da"/>${say(first, 60, 400)}${say(litHeadline(), 60 + wideOf(first, style) + 18, 800)}<svg ${at} viewBox="${FRAME.join(' ')}"><rect x="${FRAME[0]}" y="${FRAME[1]}" width="${FRAME[2]}" height="${FRAME[3]}" fill="none"/>${shapes}</svg>${layers.map(picture).join('')}</svg>`;
-  return sharp(Buffer.from(svg)).png({ palette: true, colours: 96, compressionLevel: 9 }).toBuffer();
-}
-
 /** A state: its name, and the number most people would repeat. */
 export function statePicture(id: string): Uint8Array {
   const s = states().find((x) => x.id === id)!, [row] = rows<{ json: string }>('SELECT f.json FROM facts f JOIN places p ON p.pk = f.place WHERE p.id = ?', id);
@@ -66,7 +56,7 @@ export function statePicture(id: string): Uint8Array {
 
 /* ---------- a place, by day: the one thing worth knowing ---------- */
 
-const PAPER = '#dfe9da', DARK = '#10231a', SOFT = '#3d5347', BLUE = '#1f35d6', BAR = '#5c7c67';
+const PAPER = '#ffe29a', DARK = '#10231a', SOFT = '#3d5347', BLUE = '#1f35d6', BAR = '#5c7c67';
 /** Text from `top` down, as large as fits, with the number of the answer in another color. */
 function news(question: string, answer: string, { top, width, height, most = 62, ink = DARK, hot = BLUE }: { top: number; width: number; height: number; most?: number; ink?: string; hot?: string }): string {
   const runs = answer.split('**').map((text, i) => ({ text, n: i % 2 === 1 })).filter((r) => r.text);
@@ -98,14 +88,24 @@ function votes(all: Map<string, string>, x: number, top: number, w: number): str
 
 /** What the link to a place, or a state with a record of its own, looks like in a message. */
 export async function newsPicture(id: string): Promise<Buffer | undefined> {
+  const mine = id.includes('/') ? card(id) : undefined, shown = mine && pictured(await view(db, id, NOWHERE, mine));
+  /* The picture shows what the page opens with: the receipt, then the place's own news, then its number. A council's vote is
+     further down on the page, and its answer has a picture of its own. */
+  const page = shown && (() => Buffer.from(sharePicture(shown, (d) => deflateSync(d, { level: 9 }))));
+  if (shown?.slip) return page!();
   const [n] = newsOf(id), s = n && find(n.href.slice(1)), h = s && headlineOf(s);
-  if (!n || !s || !h) return undefined;
-  const entry = h.entry ? s.entries.find((e) => e.id === h.entry) : undefined, c = chartOf(s), who = entry && sides(entry.text), left = 520, x = 640, w = W - EDGE - x;
-  const picture = who ? votes(who, x, 96, w) : c ? drawing(c, x, 74, w, 420) : '';
-  if (!picture) return undefined;
-  const d = dots().find((p) => p.id === id)!, st = states().find((p) => p.id === d.state)!, by = github(s.meta.added_by), where = id.includes('/') ? `${d.name}, ${st.name}` : d.name;
-  const note = who ? `${docName(s, entry!.doc)}.` : [c!.title.endsWith('.') ? c!.title : `${c!.title}.`, c!.note?.replace('The 8 largest', 'The 4 largest')].filter(Boolean).join(' '), mark = { font: besley[900], size: 32, color: DARK, tracking: -0.035 };
-  return png(`<rect width="${W}" height="${H}" fill="${PAPER}"/>${news(n.question, lead(n.answer)[0], { top: 62, width: left, height: 400 })}${picture}${shape('civic.sh', EDGE, by ? 548 : 574, mark)}${small(where, EDGE + wideOf('civic.sh', mark) + 18, by ? 546 : 572, left - 130)}${by ? shape(`Lit up by @${by}`, EDGE, 584, { font: franklin[700], size: 23, color: DARK }) : ''}${small(note, x, 546, w)}`);
+  if (!n || !s || !h) return page?.();
+  const entry = h.entry ? s.entries.find((e) => e.id === h.entry) : undefined, c = chartOf(s), who = entry && sides(entry.text);
+  const picture = who ? votes(who, SIDE, 96, W - EDGE - SIDE) : c ? drawing(c, SIDE, 74, W - EDGE - SIDE, 420) : '';
+  if (!picture) return page?.();
+  const note = who ? `${docName(s, entry!.doc)}.` : [c!.title.endsWith('.') ? c!.title : `${c!.title}.`, c!.note?.replace('The 8 largest', 'The 4 largest')].filter(Boolean).join(' ');
+  return framed(id, n.question, lead(n.answer)[0], picture, note, github(s.meta.added_by));
+}
+const SIDE = 640;
+/** The words on the left, what they are about on the right, and whose it is at the foot. */
+function framed(id: string, question: string, answer: string, picture: string, note: string, by?: string) {
+  const left = 520, d = dots().find((p) => p.id === id)!, st = states().find((p) => p.id === d.state)!, where = id.includes('/') ? `${d.name}, ${st.name}` : d.name, mark = { font: besley[900], size: 32, color: DARK, tracking: -0.035 };
+  return png(`<rect width="${W}" height="${H}" fill="${PAPER}"/>${news(question, answer, { top: 62, width: left, height: 400 })}${picture}${shape('civic.sh', EDGE, by ? 548 : 574, mark)}${small(where, EDGE + wideOf('civic.sh', mark) + 18, by ? 546 : 572, left - 130)}${by ? shape(`Lit up by @${by}`, EDGE, 584, { font: franklin[700], size: 23, color: DARK }) : ''}${small(note, SIDE, 546, W - EDGE - SIDE)}`);
 }
 
 /* ---------- a place, by night: for the person who lit it ---------- */

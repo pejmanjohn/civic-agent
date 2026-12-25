@@ -28,7 +28,7 @@
 .strands .d.on { outline: 2.5px solid var(--ink); outline-offset: 2px; z-index: 2; }
 .strands .ends { display: none; position: absolute; left: 100%; top: 0; width: calc(26px + var(--room)); color: var(--ink); pointer-events: none; }
 .strands .ends path { stroke: var(--ink-2); stroke-width: 1; }
-.strands .ends p { position: absolute; left: 26px; white-space: nowrap; font-size: 13px; line-height: 17px; }
+.strands .ends p { position: absolute; left: 26px; margin: 0; white-space: nowrap; font-size: 13px; line-height: 17px; }
 .strands .ends b { font-size: 14px; font-weight: 700; }
 .strands .ends .mine b { font-weight: 800; } .strands .ends small { font-size: 13px; color: var(--ink-2); }
 .strands .t-s { display: block; }

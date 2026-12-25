@@ -3,13 +3,18 @@ from __future__ import annotations
 
 import textwrap
 
-from engine import check, entries, national, online, proof, records, registry, show, source
+from engine import check, councils, entries, national, online, proof, records, registry, show, source
 
 
 # Worth knowing, and no reason to doubt the work. Every other remark earns "look closely", and the contributor can answer it.
 MILD = {"headline-none", "words", "zeros", "gap", "year-ends", "proof-doc", "proof-years", "settled", "online-replay-unknown", "online-replay-left", "online-replay-spelled"}
 # What somebody hides or fakes comes before what somebody got wrong.
 FIRST = ("online-orders", "online-unseen", "lookalike", "host", "online-document", "online-link", "none", "proposal", "online-cover", "online-replay-names", "unproven")
+
+
+# What the check says about the same record every year. Whoever read the record saw it, and a program that brings it up to date changes neither its places nor how they are
+# matched. How far a number may move is compared in engine/renew.py. By rule and never by its words, because some words in it are the publisher's or a stranger's.
+YEARLY = {"jump", "shared", "online-replay-names", "online-replay-twice"}
 
 
 def _doubts(result):
@@ -47,7 +52,8 @@ def data(result, evidence: dict | None) -> dict:
                 "doc": want.doc, "matches": want.matches, "rounded": want.rounded, "line": lines.get(n, "")}
         (totals if want.kind == "total" else samples).append(what)
     held = (evidence or {}).get("entries", {}).get("lines", {})
-    items = [{"id": e["id"], "title": e["title"], "date": e["date"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
+    named = councils.named(s, s.meta.get("not_private") or ())
+    items = [{"id": e["id"], "title": named.get(e["id"], e["title"]), "date": e["date"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
              for e in s.entries]
     return {
         "source": result.id, "ok": not result.fixes, "adds": _adds(result, place),
@@ -57,6 +63,7 @@ def data(result, evidence: dict | None) -> dict:
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
         "totals": totals, "samples": samples[:10], "entries": items, "words": _words(s, result), "cleared_names": len(s.meta.get("not_private") or {}),
         "warnings": _few(_doubts(result), 3), "noted": _few([f for f in result.looks if f.rule in MILD], 1),
+        "yearly": _few([f for f in _doubts(result) if f.rule in YEARLY], 3),
         "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
         "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
     }
@@ -68,7 +75,8 @@ def answers(s, place=None) -> list[str]:
     if place is None:
         return []
     mine = [e for e in s.entries if only is None or e["place"] == place.id]
-    asked = [f"How did the vote go on \"{e['title']}\"?" for e in mine if entries.vote(e["text"])]
+    named = councils.named(s, s.meta.get("not_private") or ())
+    asked = [f"How did the vote go on \"{e['title']}\"?" for e in mine if entries.vote(e["text"]) and e["id"] not in named]
     if not asked and mine:
         asked = [str(records.load(r).get("question", "")) for r in dict.fromkeys(e["record"] for e in mine)]
     period = lambda a, b: f"in {a}" if a == b else f"from {a} to {b}"
@@ -126,7 +134,7 @@ def _change(change, unit):
 
 def _words(s, result):
     said = [(f"headline, {part}", text) for part, text in (s.meta.get("headline") or {}).items() if text]
-    said += [(f, s.meta[f]) for f in ("leaves_out", "title", "covers", "updates", "beside", "none", "license") if s.meta.get(f)]
+    said += [(f, s.meta[f]) for f in ("leaves_out", "title", "body", "covers", "updates", "beside", "none", "license") if s.meta.get(f)]
     for name, m in s.measures.items():
         said += [(f"{name}, {part}", m[part]) for part in ("label", "definition") if m.get(part)]
     said += [("note", n["note"]) for n in s.notes if isinstance(n, dict) and n.get("note")]

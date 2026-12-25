@@ -1,0 +1,167 @@
+{
+ "documents": [
+  {
+   "id": "pb060",
+   "url": "https://www.revenue.wi.gov/DOR%20Publications/pb060.pdf",
+   "sha256": "4d0e79e3c506f662a756fe6931fccdab3bbe08bd441087b68465a2f7bc07209e"
+  },
+  {
+   "id": "munillinst",
+   "url": "https://www.revenue.wi.gov/DORForms/munillinst.pdf",
+   "sha256": "4c3c9a1f0291c93bd8e1d1202cd0bb9f34cf43b10627700c68c45799f0f9e7a8"
+  },
+  {
+   "id": "law-20261120",
+   "url": "https://www.revenue.wi.gov/Pages/SLF/COTVC-News/2026-11-20.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "slf-lottcr",
+   "url": "https://www.revenue.wi.gov/Pages/FAQS/slf-lottcr.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2026-form1-inst",
+   "url": "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf",
+   "sha256": "ddb2e5b03180967c308e1d46d2f477ae28762ee41355567784746a788f85c3c5"
+  },
+  {
+   "id": "2026-scheduleh-inst",
+   "url": "https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf",
+   "sha256": "5dd4e24694d57ba318ee0f74e37ed6f7a83062d53cd17304f29035a0fce21f8c"
+  },
+  {
+   "id": "tvc25",
+   "url": "https://www.revenue.wi.gov/SLFReportscotvc/tvc25.PDF",
+   "sha256": "3f51c05c6a392f16f6be38b77668c1f57b92e20978bf9ea2b4bf91d224ce2ab2"
+  },
+  {
+   "id": "pcs-taxrates",
+   "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "pb060",
+   "page": 6,
+   "as_printed": "must be based on the property’s market value as of January 1"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "pb060",
+   "page": 6,
+   "as_printed": "within 10% of market value once every five years"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "munillinst",
+   "page": 1,
+   "as_printed": "allowable levy including increase for net new construction applied to 2025 adjusted actual levy"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-20261120",
+   "as_printed": "the lottery and gaming maximum credit value is $29,900"
+  },
+  {
+   "entry": "own-home-when",
+   "doc": "slf-lottcr",
+   "as_printed": "by January 31 after you receive your property tax bill"
+  },
+  {
+   "entry": "own-home-when",
+   "doc": "slf-lottcr",
+   "as_printed": "Wisconsin Department of Revenue by October 1"
+  },
+  {
+   "entry": "own-home-school-credit",
+   "doc": "2026-form1-inst",
+   "page": 18,
+   "as_printed": "may not be more than $300 ($150 if married filing a separate return"
+  },
+  {
+   "entry": "over-65",
+   "doc": "2026-scheduleh-inst",
+   "as_printed": "Are age 62 or older as of December 31, 2026"
+  },
+  {
+   "entry": "over-65",
+   "doc": "2026-scheduleh-inst",
+   "as_printed": "for 2026 less than $24,680"
+  },
+  {
+   "entry": "over-65-loan",
+   "doc": "pb060",
+   "page": 32,
+   "as_printed": "Provides loans to qualifying elderly homeowners to help pay for property taxes"
+  },
+  {
+   "entry": "over-65-loan",
+   "doc": "pb060",
+   "page": 32,
+   "as_printed": "Principal and interest are repaid when you transfer ownership of your home or move from your home"
+  },
+  {
+   "entry": "disability",
+   "doc": "2026-scheduleh-inst",
+   "as_printed": "Are disabled and you"
+  },
+  {
+   "entry": "disability",
+   "doc": "2026-scheduleh-inst",
+   "as_printed": "for 2026 less than $24,680"
+  },
+  {
+   "entry": "veterans",
+   "doc": "2026-form1-inst",
+   "page": 28,
+   "as_printed": "Has a service-connected disability rating of 100%"
+  },
+  {
+   "entry": "veterans",
+   "doc": "2026-form1-inst",
+   "page": 28,
+   "as_printed": "The credit is equal to the property taxes paid"
+  },
+  {
+   "entry": "appeal",
+   "doc": "pb060",
+   "page": 23,
+   "as_printed": "at least 48 hours before the first scheduled BOR meeting"
+  },
+  {
+   "entry": "appeal",
+   "doc": "pb060",
+   "page": 23,
+   "as_printed": "prior to or during the first two hours of the BOR"
+  },
+  {
+   "entry": "state-part",
+   "doc": "tvc25",
+   "page": 3,
+   "as_printed": "general county and county special purpose taxes, municipal taxes, county special charges, special purpose district taxes, and school taxes"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "pcs-taxrates",
+   "as_printed": "Milwaukee County sales and use tax increases from 0.5% to 0.9%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "pcs-taxrates",
+   "as_printed": "The city of Milwaukee is the only municipality that imposes a city sales and use tax"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "pcs-taxrates",
+   "as_printed": "Milwaukee 40 5% 0.90%"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "pcs-taxrates",
+   "as_printed": "COUNTY (CITY) COUNTY CODE STATE TAX RATE COUNTY TAX RATE"
+  }
+ ]
+}

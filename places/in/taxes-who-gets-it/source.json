@@ -1,0 +1,29 @@
+{
+  "title": "Who gets the property tax on a home in Indiana",
+  "publisher": "Indiana Department of Local Government Finance",
+  "url": "https://www.in.gov/dlgf/reports-and-data/reports/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The property tax rates the state certified for bills due in 2024, in 1,432 cities, towns and townships: who charges what in the tax district with the most homes. A township's own is for homes outside its cities. Each adds up to the total in its county's budget order.",
+  "leaves_out": "137 places. In some, such as Indianapolis and Mishawaka, the tax districts differ too much. In South Bend, Gary, Hammond and Beech Grove, the state's 1% cap on a home's bill moves the shares. Homeowners' deductions and local credits aren't taken off.",
+  "updates": "every February",
+  "next": "2027-02-28",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "in/taxes has the levy and rate of each government alone. This one says how all of them divide the tax on one home.",
+  "headline": {
+    "asks": "Who gets the most from a homeowner's property tax in Fort Wayne?",
+    "answers": "The city. Its rate is 1.28% of taxable value. The schools' is 0.93%."
+  },
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate on a home, by who gets it",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Dollars for each $100 of taxable value, before the state's caps. Schools include taxes that voters approved. Libraries and fire areas that reach past one town are special districts."
+    }
+  }
+}

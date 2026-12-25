@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in Nevada",
+  "publisher": "Nevada Department of Taxation",
+  "url": "https://tax.nv.gov/tax-types/property-tax/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your county assessor sets the value and takes the claim for the 3 percent limit and the veterans’ forms.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in Nevada?",
+    "answers": "35 percent of a value that isn’t the market price."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-03-31",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

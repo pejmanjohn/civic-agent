@@ -7,7 +7,7 @@ places/id/riverton/budget/        civic.sh/id/riverton/budget
   source.json       always
   figures.csv       numbers
   entries.csv       dated items that are not numbers
-  votes.csv         who voted which way, when the list is too long for an entry. Only in places/us/ so far
+  votes.csv         who voted which way, when the list is too long for an entry. In places/us/, and where a program reads a council
   members.csv       the people votes.csv names by number
   words.csv.gz      what each bill's official summary is about, so that a question can find it
   proof.json        always, when there are figures or entries
@@ -70,6 +70,8 @@ A folder writes about its own place and the places inside it. A state's folder c
 | `not_private` | To clear a false alarm about a private name: `{"the exact words": "how you know it is an organization"}` |
 | `added_by` | Your GitHub name, only if you want it shown. It gives credit, not ownership. Anyone can bring the folder up to date |
 | `none`, `see` | Instead of figures: "Riverton does not run a jail. River County does." and the county's address. `url` must show it |
+| `adapter` | Only in a folder that a program makes from a council's meeting system: which one. [councils.md](councils.md) says how. Never add it by hand. `body` is the council's own name there, such as Select Board |
+| `wanted` | The line of [registry/wanted](../registry/wanted) this came from, such as `mn/spending-jobs`. `./civic new` writes it, and then nobody is given that line again |
 | `files` | Only for very large national files: where to download them, with their fingerprint |
 
 **headline** is one question and its answer:
@@ -122,7 +124,7 @@ id/riverton,approved,Police,fiscal_year,FY2027,12000000,final,,book-2027
 | `category` | Blank for the total. Otherwise the publisher's own words, made plain |
 | `period_type`, `period` | `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25 (the class of 2025), `biennium` 2025-27 or 2025-26, as the publisher writes it, `tax_year` 2025, `quarter` 2026-Q2, `month` 2026-11 |
 | `value` | A plain number, as printed, cents included. No commas. "In thousands" is multiplied out. Leave the row out if there is no value |
-| `status` | `final`, `partial`, `provisional`, `proposed`, or `estimated` if the publisher filled it in. "Working", "preliminary", "unaudited" and "subject to change" all mean `provisional` |
+| `status` | `final`, `partial`, `provisional`, `proposed`, or `estimated` if the publisher filled in more than half of it. "Working", "preliminary", "unaudited" and "subject to change" all mean `provisional` |
 | `through` | The last day the number covers. Only when it is partial, or when rows close their year on different days. Otherwise `year_ends` says it once |
 | `doc` | Which document in `proof.json` it came from. Needed when there is more than one |
 
@@ -153,7 +155,7 @@ bill,period,parts,words                                    words.csv.gz
 H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm continuing shutdown
 ```
 
-`votes.csv` has one line for each side of a vote in `entries.csv`: `yes`, `no`, `present` or `absent`, and the official numbers of the members on it. A number can't be mixed up when somebody changes their name, shares it or moves to the other chamber. The sides have to add up to the count in the entry's `text`, and `check --online` reads each member again in the official list. `members.csv` says who has that number and which seat they held in that term. `words.csv.gz` holds the names of the acts inside a bill, and the telling words of its official summary, the most telling first. A question about "the shutdown" finds bills that way, because no title says it. Nobody types these words. A script takes them from the summary.
+`votes.csv` has one line for each side of a vote in `entries.csv`: `yes`, `no`, `present` or `absent`, and the official numbers of the members on it. A number can't be mixed up when somebody changes their name, shares it or moves to the other chamber. The sides have to add up to the count in the entry's `text`, and `check --online` reads each member again in the official list. `members.csv` says who has that number and which seat they held in that term. `words.csv.gz` holds the names of the acts inside a bill, and the telling words of its official summary, the most telling first. A question about "the shutdown" finds bills that way, because no title says it. Nobody types these words. A script takes them from the summary. For a council, `place` is the city, `period` stays empty, and a side can also be `abstained` or `recused`. A program writes both files.
 
 ## proof.json
 
@@ -176,10 +178,18 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
 
 - **For figures: at least two totals the government printed,** and five single figures, or all of them if there are fewer. Take them from different pages, years and categories.
 - **For entries: only `documents`.** What proves an entry is its own `doc` and `where`. `check --online` opens that page and looks for the count, each name and the side it is on, and any bill number.
+- **For a rule or a law: `words`.** Copy the law's own words, 2 to 40 of them, with the number, the age or the limit in them. `check --online` looks for them each time. When the law changes they are gone, and that is how the next agent finds out:
+
+  ```json
+  "words": [{"entry": "over-65", "doc": "11-6b-3", "as_printed": "the first $20,000 of assessed value of a homestead"}]
+  ```
+
+  Add `page` for a PDF. Every number in the entry's `text` has to stand on the page or in these words. A sum such as "A $200,000 home is taxed on $120,000" is an example, and isn't looked for. A state's tax rules have a page of their own: [tax-rules.md](tax-rules.md).
 - `page` counts from the first page of the file, whatever is printed on it.
 - `./civic fingerprint <file>` gives the `sha256`.
 - `place` can be left out when it is the folder's own place. `"place": "*"` adds up every place, and `"kind": "city"` narrows it.
 - `"category": "*"` adds up every category. Leave `category` out to check the total row itself.
+- A rate printed as a share, such as 0.0825, takes `"times": 100`.
 - If the checker reads the wrong column of a PDF table, add `column`: the heading as printed.
 - A source with only rates or percents has no totals. Give ten single figures instead.
 - A spreadsheet uses `sheet` and `cell`. Add `near`, the name of the row, so a person can find it too. A CSV or an API answer uses `row` (text found in that row) and `column`.
@@ -189,44 +199,31 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
 - `file` names one file inside a ZIP.
 - An address that gives a new answer each time, such as an API, uses `changes` instead of `sha256`: say how often.
 
-**A big table** (over 200 figures) says in `replay` how to read the whole official file. The checker then reads it too, without your script, and compares every number. When `replay` covers every figure, two printed totals aren't needed. Without them, `checks` needs ten single figures instead of five.
+**A big table** (over 200 figures) says in `replay` how to read the whole official file, and the checker compares every number. Then two printed totals aren't needed, and `checks` needs ten single figures instead of five. [table.md](table.md) has every key of `replay`.
 
-```json
-"replay": {"doc": "rates-2025", "sheet": "Statewide", "header_row": 4, "id_column": "Unit",
-           "period": "2025", "columns": {"rate": "Total rate"},
-           "places": {"101-01": "id/riverton", "101-02": "id/river-county"}}
-```
+## taxes-who-gets-it
 
-`./civic match` makes `places` for you: first by a number that the state, NCES or the Census Bureau gives a place, then by name and county. It never takes a name alone when a second place has it. What it isn't sure of, it lists. This table is everything the checker does with `replay`. You don't have to open our code.
+A folder with this name prints receipts. Every town and county in it opens with a slip that says who gets its property tax, with no change to any code. It also lights the taxes square of each of them, so leave out `whose`.
 
-| Key | What it does |
-|---|---|
-| `doc` | The id of a document in this file. Needed |
-| `id_column` | The column that says which place a row is about. Needed. A row where it is blank is skipped. Two columns together are written `"County + Code"`, and in `places` a bar stands between them: `"Ada|07"` |
-| `columns` | Which column holds each number: `{"spending": "TOT_EXP"}`, or `{"spending/Police": "POL_EXP"}` for one category. Needed |
-| `places` | The publisher's name or number for each place, and ours: `{"101-01": "id/riverton"}`. It has to be written as in the file, with its zeros and spaces inside. It wins over `matches` |
-| `matches` | Instead of `places`, when the column holds a number we have for every place: `census_id`, `geoid`, `nces_id`, `geo_id` (such as 1600000US1608830), `aka` or `name` |
-| `kind` | With `matches`: only places of this kind, such as `city`, when a city and a county share a name |
-| `period` | The period of every row, as in `figures.csv`: `"FY2025"` |
-| `period_column`, `period_as` | Instead of `period`: the column that says it, and how ours is written. `"period_as": "FY{}"` turns 2025 into FY2025 |
-| `category_column`, `categories` | The column that says what each number is for. Without `categories`, its words are our category. With `{"E52": "Libraries"}`, each code gets our name, and other codes are skipped |
-| `where` | Keep only the rows where a column says exactly this: `{"Year": "2025"}` |
-| `adds` | `true` adds up the rows of one place, period and category. Without it, a second row for the same place stops the check |
-| `times` | What a printed number is multiplied by: `1000` for a table in thousands. 1 when it isn't there |
-| `sheet`, `header_row` | For a spreadsheet: its name, and the row with the columns' names, counted from 1. A text file can have `header_row`, too |
-| `file` | The name of the file inside a ZIP |
-| `fixed` | For a text file with no commas: the first and last character of each column, `{"GovID": [1, 8]}` |
+- **Measures:** `levied` (dollars charged in that place), `rate` (dollars for each $100 of value, for homes when they have their own), `part` (percent), and `average_bill` (the state's own average for a home there).
+- **Categories**, in these words: `Schools`, `Community college`, `County`, `City or town`, `Townships`, `Special districts`, `State`. Where one body charges the whole tax and runs the schools: `City or town, which runs the schools` or `County, which runs the schools`. Where nobody else charges it and the state pays for the schools with other money: the same with `which charges the whole tax`. [engine/receipts.py](../engine/receipts.py) has the few others. When the table says what a special district does, add it in a plain word: `Special districts: parks`. The slip adds them up and names the two largest, because "who are they?" is what people ask first.
+- **A village inside a town** pays both. The village is `City or town`, and the town is `Town around the village`.
+- **A district that every home pays isn't a detail.** A state may list a town's own road, police or fire tax on a row of its own. Divide its dollars by its rate: if that is nearly the whole town, it belongs on the slip. Leave out one that only some homes pay, and say so in `leaves_out`.
+- **When a rate stands in two columns,** `replay` adds them up with `adds` and `categories`: what follows the slash in `columns` can then be any word. [vt/taxes-who-gets-it](../places/vt/taxes-who-gets-it/proof.json) does it.
+- **A town that charges nothing gets a row with `0`,** when the table prints that zero. Without a row for the town itself there is no slip. Never write a zero for an empty cell.
+- **It has to be right for a home.** `places/<state>/taxes-rules` says what a home there doesn't pay. Exemptions, discounts and rates that differ between homes and businesses go in `leaves_out`, or the place stays out.
+- **Make sure that each town has its own numbers.** A state's file can hold a neighbor's, and a city that reaches into several townships has a row for each: take the one where most of it is. Hold the bill against what homeowners there told the Census Bureau, and the town's own line against its budget or last year's.
+- Set it beside a few pages that counties and cities wrote themselves. If a kind of place is off by more than 5 cents of a dollar, and you can't prove why, leave it out.
 
-- **It reads** `.xlsx`, CSV, text with tabs, semicolons or bars, JSON, and those inside a ZIP. It can't read `.xls`, `.pdf` or a web page. Look for the same table in another form first.
-- **A column's name** is matched exactly, after several spaces in a row become one. A column with no name has its letter, such as `C`.
-- **A blank** is a cell with no number in it: empty, `-`, `N/A`, `*`. It is skipped, and your row for it has to be gone, too. `0` is a number. `(1,234)` and `1,234-` are below zero. `$` and `%` are ignored.
-- **Rounding:** an amount may be off by less than half a cent, or by half when yours has no cents, and by half of `times` when that is 1000 or more. A rate has to be right to its last digit, and never more than 1% off.
-- **Several documents or sheets:** make `replay` a list, one block for each. A number is compared with every table that holds it, whatever `doc` its row names.
-- **What it says at the end:** how many figures it compared, which of yours no table has, which of theirs you don't have, how many names match no place, and the largest of them. Put that one in `leaves_out`, with its number.
+**To bring a state up to date,** put its newest year in the state's own folder, such as `il/taxes-who-gets-it`. It takes over from the national folder, [us/taxes-who-gets-it](../places/us/taxes-who-gets-it), which has the newest year of 20 states and the code that reads each one. If the state has a folder already, add the new year there and keep the old ones. Each place shows its newest. A place that you leave out keeps its old slip. `./civic next il/taxes-who-gets-it` prints what is known about the file, and `./civic check` prints one slip and says how many places will change and which lines moved far from the year before. A total can start to include something new, and every sum still adds up: only the year before shows it.
+
+[ct/taxes-who-gets-it](../places/ct/taxes-who-gets-it) is the smallest example.
 
 ## extract.py
 
 `python3 -I extract.py`, run inside its folder, has to make the same tables again. It gets no arguments, no registry and no engine: only the files beside it, Python's standard library and the official addresses. If it needs to know which id is which place, it can read `places` from `proof.json`.
+
+**Write it so that next year comes in by itself.** Each week a program looks for the publisher's next file, moves `replay` one period on, and runs your script as it is. That works when the script takes the addresses, sheets, columns, periods and places from `proof.json`, goes through every document and every block there, and has no year written in it. The program adds `renewed` to `proof.json`, with the day and what it couldn't settle. Leave that key to it.
 
 The national sources in `places/us/` are the exception. Their scripts read the registry, and [national.md](national.md) says how to run them.
 

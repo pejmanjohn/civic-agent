@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { topics } from "../src/asks.ts";
+import { jumpIn, wayOfCounts } from "../../site/src/country/sure.ts";
+import { alsoCalled, joinedCounties } from "../src/also.ts";
 import { guard } from "../src/guard.ts";
 import { keeping } from "../src/kept.ts";
 import { normalize } from "../src/lookup.ts";
@@ -88,10 +92,112 @@ test("a read that never ends holds up nobody else", async () => {
   assert.equal(await keep("or", async () => undefined), undefined);
   assert.equal(await keep("or", async () => "here"), "here");
 });
+test("a place named after a park isn't asked about its parks", () => {
+  const asks = (query, ...names) => subjectOf(plainly(query, new Set(names.flatMap((n) => n.split(" ")))), names, "city");
+  const crime = asks("How much crime is there in Overland Park, Kansas?", "overland park", "kansas");
+  assert.deepEqual([crime.topic.id, crime.leftover], ["crime", []]);
+  assert.equal(asks("parks spending in Overland Park, Kansas", "overland park", "kansas").topic.id, "parks");
+  assert.equal(asks("parks spending in Park City, Utah", "park city", "park", "utah").topic.id, "parks");
+});
+test("a city answers to the name of the county it runs", () => {
+  const rows = readFileSync("../registry/evidence/joined-counties.tsv", "utf8").trim().split("\n").slice(1);
+  assert.deepEqual(Object.fromEntries(rows.map((r) => r.split("\t").slice(1).reverse())), joinedCounties);
+  const ended = readFileSync("../registry/changes.csv", "utf8").trim().split("\n").slice(1);
+  for (const [, action, id, successor] of ended.map((r) => r.split(",")))
+    if (action === "merge") assert.ok(alsoCalled(successor).some((n) => id.endsWith(normalize(n).replaceAll(" ", "-"))), id);
+});
 test("the pages and the answers know the same cities that govern a whole parish", () => {
   const [, list] = /WHOLE_PARISH = \{(.*?)\}/s.exec(readFileSync("../engine/facts.py", "utf8"));
   assert.deepEqual(
     Object.fromEntries([...list.matchAll(/"([^"]+)": "([^"]+)"/g)].map((m) => m.slice(1))),
     wholeParish,
   );
+});
+test("a list is headed by the question it answers", () => {
+  // Incomes once stood under "have the most poverty".
+  const about = {
+    "tax-bill": /tax bill/,
+    "property-tax": /property tax/,
+    taxes: /taxes/,
+    debt: /owe/,
+    people: /growing|losing/,
+    staff: /people working/,
+    voted: /turnout/,
+    unemployment: /unemployment/,
+    "per-student": /each student/,
+    students: /students/,
+    "class-size": /each teacher/,
+    "school-money": /from the state/,
+    graduation: /graduation/,
+    spending: /spends? the (?:most|least) for|spends more for/,
+    poverty: /poverty/,
+    income: /incomes?/,
+    "own-home": /own their home/,
+    college: /college/,
+    internet: /internet/,
+    "health-insurance": /health insurance/,
+    commute: /trips? to work/,
+    crime: /violent crime/,
+    "property-crime": /property crime/,
+    police: /police/,
+    fire: /fire/,
+    roads: /roads/,
+    parks: /parks/,
+    libraries: /libraries/,
+    jails: /jails/,
+    health: /health/,
+    "water-spending": /water/,
+    building: /buildings/,
+    transit: /buses/,
+  };
+  const seen = new Set();
+  for (const t of topics.filter((x) => x.which)) {
+    assert.ok(about[t.id], "say here what a list of " + t.id + " is about");
+    for (const [i, said] of t.which.entries()) {
+      if (i || t.id !== "debt")
+        assert.match(
+          said,
+          i ? about[t.id] : new RegExp(about[t.id].source.replace("spends? the", "spends (?:more|the)")),
+          t.id,
+        );
+      assert.ok(!seen.has(said), said);
+      seen.add(said);
+    }
+  }
+});
+test("the pages and the answers call the same counts up, down, the same or neither", () => {
+  // The cities that made this rule, and then thousands of lists around its edges.
+  const lists = [
+    [232, 220, 182, 256],
+    [582, 993, 1295, 1383],
+    [654, 292, 1105, 924],
+    [567, 472, 347, 290],
+    [3810, 3700, 3600, 3417],
+    [5478, 7846, 7132, 5570],
+    [2, 0, 0, 1],
+    [0, 0, 0],
+    [100, 100],
+    [99, 99, 99],
+  ];
+  let seed = 7;
+  const next = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  for (let i = 0; i < 6000; i++) {
+    const from = Math.floor(10 ** (0.5 + 4 * next()));
+    lists.push(
+      Array.from({ length: 2 + Math.floor(4 * next()) }, () => Math.floor(from * (0.6 + 0.8 * next()))),
+    );
+  }
+  const python =
+    "import json,sys; sys.path.insert(0,'..'); from engine.sure import way_of_counts,jump_in; print(json.dumps([[way_of_counts(l),jump_in(l)] for l in json.load(sys.stdin)]))";
+  const pages = JSON.parse(
+    execFileSync("python3", ["-B", "-c", python], { input: JSON.stringify(lists), maxBuffer: 1 << 26 }),
+  );
+  const seen = new Set();
+  for (const [i, list] of lists.entries()) {
+    const ours = [wayOfCounts(list), jumpIn(list)];
+    assert.deepEqual(pages[i], ours, list.join());
+    seen.add(ours[0]);
+  }
+  assert.deepEqual([...seen].sort(), ["", "down", "mixed", "same", "up"]);
+  assert.deepEqual(lists.slice(0, 6).map(wayOfCounts), ["mixed", "", "", "down", "down", "mixed"]);
 });

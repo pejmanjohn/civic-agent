@@ -10,10 +10,10 @@ import { rolldown } from 'rolldown';
 
 const here = import.meta.dirname, db = new DatabaseSync(resolve(process.env.US_DB ?? join(here, '../../build/us.db')), { readOnly: true });
 const out = join(mkdtempSync(join(tmpdir(), 'civic-place-')), 'place.mjs');
-const entry = `export { view, NOWHERE } from ${JSON.stringify(join(here, '../src/country/view.ts'))}; export { slots, pictured } from ${JSON.stringify(join(here, '../src/country/slots.ts'))}; export { sharePicture } from ${JSON.stringify(join(here, '../src/country/sharepic.ts'))};`;
+const entry = `export { view, NOWHERE } from ${JSON.stringify(join(here, '../src/country/view.ts'))}; export { slots, pictured } from ${JSON.stringify(join(here, '../src/country/slots.ts'))}; export { sharePicture } from ${JSON.stringify(join(here, '../src/country/sharepic.ts'))}; export { answerSlots } from ${JSON.stringify(join(here, '../src/country/answer.ts'))}; export { answerPicture as drawAnswer } from ${JSON.stringify(join(here, '../src/country/answerpic.ts'))};`;
 const bundle = await rolldown({ input: 'entry', plugins: [{ name: 'entry', resolveId: (id) => (id === 'entry' ? id : null), load: (id) => (id === 'entry' ? entry : null) }] });
 await bundle.write({ file: out, format: 'esm' });
-const { view, slots, pictured, sharePicture, NOWHERE } = await import(pathToFileURL(out));
+const { view, slots, pictured, sharePicture, answerSlots, drawAnswer, NOWHERE } = await import(pathToFileURL(out));
 
 const sql = { all: async (text, ...values) => db.prepare(text).all(...values) };
 
@@ -21,20 +21,25 @@ const cardOf = (id) => { const row = db.prepare('SELECT c.json FROM cards c JOIN
 /** What its link looks like in a message, or undefined when there is no such place. */
 export async function picture(id) { const card = cardOf(id); return card && sharePicture(pictured(await view(sql, id, NOWHERE, card)), (d) => deflateSync(d, { level: 6 })); }
 
+const say = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+/** A template with its parts put in, and what its link looks like in a message. */
+function fill(template, parts, path, image, hidden) {
+  const html = (text) => () => text, address = `https://civic.sh${path}`, robots = '<meta name="robots" content="noindex">';
+  let done = template.replace(/(<(\w+)[^>]*\sdata-place="([a-z]+)"[^>]*>)[\s\S]*?<\/\2>/g, (_, open, tag, name) => (parts[name] ? `${open}${parts[name]}</${tag}>` : ''));
+  done = done.replace('<body class="night">', parts.ground ? `<body class="${parts.ground}">` : '<body>');
+  return done.replace(/<title>[^<]*/, html(`<title>${say(parts.title)} | civic.sh`))
+    .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, (_, a) => a + say(parts.description))
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + say(parts.title)).replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + address).replace(/(<meta property="og:image" content=")[^"]*/, (_, a) => `${a}https://civic.sh${image}`).replace(/(<meta property="og:image:alt" content=")[^"]*/, (_, a) => a + say(parts.description))
+    .replace(robots, html(`${hidden ? robots : ''}<link rel="canonical" href="${address}">`));
+}
 /** The finished page, or undefined when there is no such place. */
 export async function page(id, template, near = NOWHERE) {
   const row = db.prepare('SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE c.id = ? AND p.active = 1').get(id);
-  if (!row) return undefined;
-  const v = await view(sql, id, near, JSON.parse(row.json)), parts = slots(v, near), html = (text) => () => text;
-  let done = template.replace(/(<(\w+)[^>]*\sdata-place="([a-z]+)"[^>]*>)[\s\S]*?<\/\2>/g, (_, open, tag, name) => (parts[name] ? `${open}${parts[name]}</${tag}>` : ''));
-  if (!parts.squares) done = done.replace(/<section[^>]*data-place="squares-section"[\s\S]*?<\/section>/, '');
-  if (!parts.ground) done = done.replace('<body class="night">', '<body>');
-  const say = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), address = `https://civic.sh/${id}`;
-  return done.replace(/<title>[^<]*/, html(`<title>${say(parts.title)} | civic.sh`))
-    .replace(/(<meta (?:name|property)="(?:og:)?description" content=")[^"]*/g, (_, a) => a + say(parts.description))
-    .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + say(parts.title)).replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + address).replace(/(<meta property="og:image" content=")[^"]*/, (_, a) => `${a}https://civic.sh/card/${id}.png`).replace(/(<meta property="og:image:alt" content=")[^"]*/, (_, a) => a + say(parts.description))
-    .replace('<meta name="robots" content="noindex">', html(`<link rel="canonical" href="${address}">`));
+  return row && fill(template, slots(await view(sql, id, near, JSON.parse(row.json)), near), `/${id}`, `/card/${id}.png`);
 }
+/** The page of an answer, and its picture. What we don't have stays out of search engines. */
+export const answerPage = (a, template) => fill(template, answerSlots(a), a.link, a.picture, a.kind === 'missing');
+export const answerPicture = (a) => drawAnswer(a, (d) => deflateSync(d, { level: 6 }));
 
 const kinds = "CASE p.kind WHEN 'state' THEN 0 WHEN 'city' THEN 1 WHEN 'county' THEN 1 WHEN 'town' THEN 2 ELSE 3 END";
 const STATES = new Map(db.prepare("SELECT id, lower(name) AS name FROM places WHERE kind = 'state'").all().flatMap((s) => [[s.name, s.id], [s.id, s.id]]));

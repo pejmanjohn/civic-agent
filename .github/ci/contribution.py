@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, github, online, privacy, read, registry, send, source
+from engine import check, github, online, privacy, read, registry, renew, rowread, rows, send, source, wanted
 from extract import clean
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
@@ -130,6 +130,9 @@ def about_script(folder, addresses):
     return doubts, ["extract.py runs without any secrets. As far as a machine can tell, it only reads the documents' own websites."] if not odd else []
 
 
+SHORTENED = "This report is shortened. Check the full changes in the folder."
+
+
 def shorten(items, most):
     return items if len(items) <= most else [*items[:most - 1], f"And {len(items) - most + 1} more. Run ./civic check --online on the folder to read them all."]
 
@@ -159,7 +162,7 @@ def doubts(folder, data, host, official):
     if unsaid_payees(folder):
         found.insert(0, "This looks like a list of who got paid, and it doesn't say so. Such lists can hold private people's names.")
     if any(len(data[part]) > most for part, most in SHOWN.items()) or len(data["entries"]) + len([w for w in data["samples"] if w["doc"]]) > SHOWN["samples"]:
-        found.insert(0, "This report is shortened. Check the full changes in the folder.")
+        found.insert(0, SHORTENED)
     return found, notes
 
 
@@ -176,6 +179,7 @@ def card(folder):
     if not data["ok"] or data["source"] != name:
         raise Refusal("invalid", ["./civic report says that something has to be fixed first."])
     found, notes = doubts(folder, data, host, official)
+    script = about_script(folder, [data["url"], *(d["url"] for d in data["official"])])[0] if (folder / "extract.py").exists() else []
     samples = [[row["measure"][:300], row["value"], (row["line"] or f"Not opened. It is in {row['doc']}, {row['where']}.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
@@ -186,6 +190,8 @@ def card(folder):
         "words": [[key[:80], text[:600]] for key, text in data["words"][:SHOWN["words"]]], "totals": totals[:SHOWN["totals"]],
         "samples": samples[:SHOWN["samples"]], "warnings": [w[:500] for w in shorten(found, SHOWN["warnings"])], "noted": [w[:300] for w in shorten(notes, SHOWN["noted"])],
         "questions": data["questions"], "checked": data["checked"][:500],
+        # Not in the report: what would still be a warning if a program had only added a year. See renewed(), which looks that extract.py is the one in main.
+        "odd": [w[:500] for w in shorten([w for w in found if w != SHORTENED and w not in {*data["yearly"], *script}], SHOWN["warnings"])],
     }
 
 
@@ -201,15 +207,58 @@ def facts(card, names):
                           script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "", held.meta.get("added_by") or "")
 
 
+def line(name):
+    """One line of the list that says where a state's file is. Its page and its file are opened, and nothing in it goes by itself before another agent has read it."""
+    before, incoming = Path(name).read_text(encoding="utf-8"), PROPOSED / name
+    if incoming.is_symlink() or not incoming.is_file() or incoming.stat().st_size > 1_000_000:
+        raise Refusal("row")
+    after = incoming.read_text(encoding="utf-8")
+    try:
+        id = rows.only(before, after)
+    except rows.Refused as error:
+        raise Refusal("row", [str(error)]) from None
+    Path(name).write_text(after, encoding="utf-8")
+    wanted.rows.cache_clear()
+    data, row = rows.as_data(id, before), rows.load(id)
+    if not data["ok"]:
+        raise Refusal("row", data["fix"][:4])
+    if not source.SOURCE_NAME.fullmatch(id.partition("/")[2]):
+        raise Refusal("row", ["The id has to be a state and a record, such as mn/spending-jobs."])
+    official, warnings = check._hosts_of(registry.place(id[:2])), []
+    for what, url in (("page", row["url"]), ("file", row["file"])):
+        host = check._host(url) if url else ""
+        if host and check._lookalike(host, official):
+            raise Refusal("host")
+        if host and not check._is_official(host, official):
+            warnings.append(f"Its {what} is on {host}. No machine can say that this belongs to the state. Every agent that takes the line will open it.")
+    host = check._host(row["url"]) or ""
+    return {"source": id, "adds": data["title"][:500], "publisher": row["publisher"][:500], "url": row["url"][:500], "official": [["file", row["file"][:500], ""]] if row["file"] else [],
+            "changes": [], "warnings": [w[:500] for w in warnings], "noted": [s[:300] for s in data["seen"][:SHOWN["noted"]]], "questions": [], "totals": [], "samples": [], "checked": "The page and the file were opened.",
+            "words": [[k, v[:600]] for k, v in data["columns"].items() if v and k not in ("source", "url", "file", "publisher")][:SHOWN["words"]],
+            "facts": standing.line(len(warnings), rowread.tree(row)[:16], rowread.tree(row), host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")}
+
+
 def review(event, names, result):
     pr = event["pull_request"]
+    if len(names) == 1 and proposed.LINE.fullmatch(names[0]) and Path(names[0]).is_file():
+        try:
+            result["sources"].append(line(names[0]))
+            return
+        except Refusal:
+            if not trusted(pr):              # The owner can change more than one line at once.
+                raise
     folders, shared = scope(pr, names)
     # Only a maintainer gets this far with shared files. Their records may need the new code, and this job runs the old one.
     # "Data, answers and website" in code.yml builds every record with the code the pull request brings, and main requires it too.
     if shared:
         return
     held = {f: json.loads((f / "source.json").read_text(encoding="utf-8")).get("added_by") for f in folders if (f / "source.json").is_file()}
+    robot, mark = pr["user"].get("id") == github.ROBOT, lambda f: (json.loads((f / "proof.json").read_text(encoding="utf-8")) if (f / "proof.json").is_file() else {}).get("renewed")
+    marks = {f: mark(f) for f in folders}
+    before = {f: source.read(f) for f in held} if robot else {}
     stage(names, folders)
+    if not robot and any(mark(f) != marks[f] for f in folders):
+        raise Refusal("renewed")
     if not trusted(pr):
         for folder in folders:
             credit(pr["user"]["login"], folder, held.get(folder))
@@ -225,11 +274,29 @@ def review(event, names, result):
             said = "The title of this pull request may hold a private person's name. Change it before merging, because it stays in the history."
             item["warnings"] = shorten([said, *item["warnings"]], SHOWN["warnings"])
     for item in result["sources"]:
+        odd = item.pop("odd")
         item["facts"] = facts(item, names)
+        folder = Path("places") / item["source"]
+        if folder in before:
+            renewed(item, odd, before[folder], folder, names)
+
+
+def renewed(item, odd, before, folder, names):
+    """What our weekly job brought up to date. When it settled everything, nobody has to read it. When it didn't, one agent is asked about just that.
+    A remark that doesn't come back every year stays a warning, so the owner looks."""
+    now, key = source.read(folder), lambda r: (r["place"], r["measure"], r["category"], r["period"])
+    there = {key(r): (r["value"], r["status"], r["through"]) for r in now.figures}
+    if any(Path(n).name not in ("source.json", "proof.json", "figures.csv", "figures.csv.gz") for n in names) or any(there.get(key(r)) != (r["value"], r["status"], r["through"]) for r in before.figures) \
+            or any(now.meta.get(k) != before.meta.get(k) for k in {*now.meta, *before.meta} - set(renew.MOVES)):
+        return              # Then it goes the way of everybody's.
+    told = renew.told([dict(r) for r in before.figures], [dict(r) for r in now.figures], now.measures, now.proof)
+    said = [*(f"A program couldn't settle: {t}" for t in told.trips), *told.lines, *item["changes"], *item["warnings"], *item["noted"]]
+    item["noted"], item["warnings"], item["changes"] = [s[:300] for s in said[:SHOWN["noted"]]], odd, []
+    item["facts"].update(warnings=len(item["warnings"]), changes=0, reads=1 if told.trips else 0, renewal=2 if told.trips else 1)
 
 
 def main():
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    event = proposed.event()
     result = {"number": event["number"], "sha": event["pull_request"]["head"]["sha"], "problem": "", "sources": []}
     refusal = None
     try:

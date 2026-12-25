@@ -1,0 +1,10 @@
+{
+  "id": "audits",
+  "title": "What did the auditors tell my town to fix?",
+  "asks": "What did the auditors tell each city, county and school district in the country to fix?",
+  "opens": "Did they fix it, and was my town told the same thing before?",
+  "each": "list",
+  "pieces": [
+    "us/audits-findings"
+  ]
+}

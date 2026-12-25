@@ -1,0 +1,37 @@
+{
+  "title": "School property taxes planned by New York's districts",
+  "publisher": "New York State Education Department",
+  "url": "https://www.p12.nysed.gov/mgtserv/propertytax/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "How much property tax 660 school districts planned to raise for 2026-27 and 2025-26, and the change in percent. Each number is from the budget the district put to its voters in May.",
+  "leaves_out": "New York City, Buffalo, Rochester, Syracuse and Yonkers, which aren't in the state's file. Eight districts we couldn't match by name. Second votes in June. Your own bill, which also depends on your home's value.",
+  "headline": {
+    "asks": "How much more school tax did Wantagh plan for 2026-27?",
+    "answers": "3.48% more. The total goes from $69 million to $71.4 million."
+  },
+  "updates": "every May",
+  "next": "2027-05-15",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "ny/taxes-schools has the levies and rates of past school years. This folder has what each district planned to raise next.",
+  "measures": {
+    "levy": {
+      "record": "taxes",
+      "label": "School property tax planned",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "schools",
+      "definition": "All the property tax the district planned to raise in the school year, in the budget it put to voters. The state calls it the total proposed tax levy."
+    },
+    "levy_change": {
+      "record": "taxes",
+      "label": "Change in the school property tax",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "schools",
+      "definition": "How much more or less property tax the district planned to raise than the year before. Your own bill can change by another amount."
+    }
+  }
+}

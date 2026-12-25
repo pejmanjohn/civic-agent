@@ -1,0 +1,160 @@
+{
+ "documents": [
+  {
+   "id": "44-5-12",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-12.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "44-5-2",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-2.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "44-5-11-8",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-11.8.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "adv-2026-24-inflation-adjustments",
+   "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/ADV_2026_24_Inflation_Adjustments.pdf",
+   "sha256": "e74477653d07d289029c1c290b91670880b27757ea51bb0cfe7d43c6d4ad7cc7"
+  },
+  {
+   "id": "44-3-16",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-3/44-3-16.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "44-3-12",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-3/44-3-12.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "44-3-4",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-3/44-3-4.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "44-5-26",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-26.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "non-owner-occupied-property-tax",
+   "url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/non-owner-occupied-property-tax",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales-use-tax",
+   "url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/sales-use-tax",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "44-5-12",
+   "as_printed": "All real property subject to taxation shall be assessed at its full and fair cash value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "44-5-12",
+   "as_printed": "at a uniform percentage thereof, not to exceed one hundred percent (100%)"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "44-5-2",
+   "as_printed": "a city or town may levy a tax in an amount not more than four percent (4%) in excess of the total amount levied"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "44-5-2",
+   "as_printed": "approved by the affirmative vote of at least four-fifths"
+  },
+  {
+   "entry": "own-home",
+   "doc": "44-5-11-8",
+   "as_printed": "any city or town may divide this class into non-owner and owner-occupied property and adopt separate tax rates"
+  },
+  {
+   "entry": "over-65",
+   "doc": "adv-2026-24-inflation-adjustments",
+   "page": 5,
+   "as_printed": "$17,756 - $41,425 6% 6%"
+  },
+  {
+   "entry": "over-65",
+   "doc": "adv-2026-24-inflation-adjustments",
+   "page": 5,
+   "as_printed": "2025 2026 $700 $715"
+  },
+  {
+   "entry": "over-65-local",
+   "doc": "44-3-16",
+   "as_printed": "may provide, by ordinance, for the freezing of the rate and valuation of taxes on real property"
+  },
+  {
+   "entry": "over-65-local",
+   "doc": "44-3-16",
+   "as_printed": "who is sixty-five (65) years or older or to any person who is totally and permanently disabled"
+  },
+  {
+   "entry": "disability",
+   "doc": "adv-2026-24-inflation-adjustments",
+   "page": 5,
+   "as_printed": "$17,756 - $41,425 6% 6%"
+  },
+  {
+   "entry": "disability",
+   "doc": "adv-2026-24-inflation-adjustments",
+   "page": 5,
+   "as_printed": "2025 2026 $700 $715"
+  },
+  {
+   "entry": "disability-blind",
+   "doc": "44-3-12",
+   "as_printed": "shall be exempted from taxation to the amount of six thousand dollars ($6,000)"
+  },
+  {
+   "entry": "veterans",
+   "doc": "44-3-4",
+   "as_printed": "is exempted from taxation to the amount of one thousand dollars ($1,000)"
+  },
+  {
+   "entry": "veterans",
+   "doc": "44-3-4",
+   "as_printed": "is exempt from all taxation on the homestead"
+  },
+  {
+   "entry": "appeal",
+   "doc": "44-5-26",
+   "as_printed": "on or before November 15 of each year, but not less than ninety (90) days after the first tax payment is due"
+  },
+  {
+   "entry": "state-part",
+   "doc": "non-owner-occupied-property-tax",
+   "as_printed": "$2.50 for each $500 (or fractional part thereof) of the assessed value in excess of $1,000,000"
+  },
+  {
+   "entry": "state-part",
+   "doc": "non-owner-occupied-property-tax",
+   "as_printed": "where the property is rented for 183 days or more"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-tax",
+   "as_printed": "at the rate of 7% of the gross receipts from taxable sales"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-tax",
+   "as_printed": "the 1% local meals and beverage tax"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "non-owner-occupied-property-tax",
+   "as_printed": "For tax years beginning on or after July 1, 2027, the $1,000,000 threshold will be indexed for inflation"
+  }
+ ]
+}

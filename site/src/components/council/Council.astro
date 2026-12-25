@@ -1,0 +1,14 @@
+---
+/* A council on the page of one of its three records: when it meets, how it voted, or who is on it. */
+import { facts, type Council } from '../../country/council.ts';
+import type { RecordId } from '../../country/types.ts';
+import Calendar from './Calendar.astro';
+import People from './People.astro';
+import Votes from './Votes.astro';
+import '../../styles/council.css';
+interface Props { c: Council; only: RecordId }
+const { c, only } = Astro.props;
+---
+<Fragment set:html={facts(c)} />
+<section class="wrap cut council">{only === 'meetings' ? <Calendar c={c} /> : only === 'laws' ? <Votes c={c} /> : <People c={c} />}</section>
+<script>import '../../scripts/council.ts';</script>

@@ -10,3 +10,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /start*
   Content-Type: text/plain; charset=utf-8
+/keep-going*
+  Content-Type: text/plain; charset=utf-8

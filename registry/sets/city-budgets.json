@@ -1,0 +1,9 @@
+{
+  "id": "city-budgets",
+  "title": "What will my city spend next year?",
+  "asks": "What does {place} plan to spend, and on what?",
+  "opens": "What do other big cities set aside for police, parks and roads?",
+  "measure": "budget/total",
+  "each": "city",
+  "pieces": {"cities_over": 500000, "record": "budget"}
+}

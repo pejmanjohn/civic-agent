@@ -1,0 +1,49 @@
+{
+  "title": "Who gets the property tax, in each state's own numbers",
+  "publisher": "Revenue departments and other offices of 20 states",
+  "url": "https://www.nj.gov/dca/dlgs/resources/Property_Tax_info.shtml",
+  "records": [
+    "taxes"
+  ],
+  "covers": "How property tax divides between schools, county, city or town, special districts and the state, for bills charged for 2023 to 2026: the newest year each state has printed. Illinois and Texas say what each district is for. Ten states show it for each town, thirteen for each county.",
+  "leaves_out": "States with no such table online, or one we can't read by machine. Towns a state's own files contradict, such as Loves Park, Illinois. Six Wisconsin towns whose own tax is below zero. Towns whose larger side, across a county line, isn't in the file. The average bill of 36 Illinois cities, where townships differ by over a quarter. Fees that aren't property tax. Fire districts in New Jersey, flood districts in New Mexico, village tax in New York, and New York City. Discounts for homeowners, such as New York's STAR. Minnesota's state tax, which homes don't pay.",
+  "updates": "Yearly in most states",
+  "next": "2027-06-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "Each state's own record, such as il/taxes, has what one government charges. This one says how all of them divide one place's tax.",
+  "measures": {
+    "levied": {
+      "record": "taxes",
+      "label": "Property tax charged in this place, by who gets it",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "All property, not only homes: stores, farms and factories pay too. Add the parts to get the total."
+    },
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate in this place, by who gets it",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Dollars for each $100 of taxable value. Add the parts to get the whole rate. States value homes differently, so compare only shares."
+    },
+    "part": {
+      "record": "taxes",
+      "label": "Share of property tax, by who gets it",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Percent of all property tax charged in the county, as the state prints it."
+    },
+    "average_bill": {
+      "record": "taxes",
+      "label": "Average property tax bill on a home",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "The state's own average for homes in this place, before credits. In Illinois it is the average home of the township a city is in, at the city's rates. It is the whole bill, for everybody who gets a part."
+    }
+  }
+}

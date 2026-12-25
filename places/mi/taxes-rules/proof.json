@@ -1,0 +1,213 @@
+{
+ "documents": [
+  {
+   "id": "mcl-me-mcl-211-27a",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-27a",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "mcl-l-article-ix-3",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-IX-3",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "bulletin-15-of-2025-procedural-chang",
+   "url": "https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/STC/Bulletins/2025/Bulletin-15-of-2025---Procedural-Changes-for-2026.pdf",
+   "sha256": "b955ae07a066154904fcb31d8aacea80c34c3bc20135f9b46524f126cbf1ac0c"
+  },
+  {
+   "id": "principal",
+   "url": "https://www.michigan.gov/taxes/property/principal",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "mcl-me-mcl-211-7cc",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-7cc",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2025",
+   "url": "https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/hptc/tax-year-credit-information/2025",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "mcl-me-mcl-206-522",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-522",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "mcl-ame-mcl-211-7b",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-7b",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "mcl-ame-mcl-211-30",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-30",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "mcl-e-mcl-205-735a",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-735a",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "mcl-me-mcl-211-903",
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-903",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales-use-tax",
+   "url": "https://www.michigan.gov/taxes/business-taxes/sales-use-tax",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "bulletin-19-of-2026-procedural-chang",
+   "url": "https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/STC/Bulletins/2026/Bulletin-19-of-2026---Procedural-Changes-for-2027.pdf",
+   "sha256": "27024e45956f7ddc2446f599b9c4a40b1f21e56f8dcf5fbdaa25376b61966161"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "mcl-me-mcl-211-27a",
+   "as_printed": "property shall be assessed at 50% of its true cash value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "mcl-me-mcl-211-27a",
+   "as_printed": "The property's current state equalized valuation"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "mcl-l-article-ix-3",
+   "as_printed": "or 5 percent, whichever is less until ownership of the parcel of property is transferred"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "mcl-l-article-ix-3",
+   "as_printed": "the parcel shall be assessed at the applicable proportion of current true cash value"
+  },
+  {
+   "entry": "yearly-rise-2026",
+   "doc": "bulletin-15-of-2025-procedural-chang",
+   "page": 1,
+   "as_printed": "to be used in the 2026 Capped Value Formula is 1.027"
+  },
+  {
+   "entry": "own-home",
+   "doc": "principal",
+   "as_printed": "from the local school operating millage, up to 18 mills"
+  },
+  {
+   "entry": "own-home",
+   "doc": "principal",
+   "as_printed": "the one place where an owner of the property has his or her true, fixed, and permanent home"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "mcl-me-mcl-211-7cc",
+   "as_printed": "on or before June 1 for the immediately succeeding summer tax levy and all subsequent tax levies"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "mcl-me-mcl-211-7cc",
+   "as_printed": "on or before November 1 for the immediately succeeding winter tax levy"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "2025",
+   "as_printed": "Total Household Resources (THR) Limit $71,500"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "2025",
+   "as_printed": "Phase-out begins when Total Household Resources exceeds $62,500"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "2025",
+   "as_printed": "Credit Limit $1,900"
+  },
+  {
+   "entry": "over-65",
+   "doc": "mcl-me-mcl-206-522",
+   "as_printed": "more than $29,000.00 and less than or equal to $30,000.00, an amount equal to 64%"
+  },
+  {
+   "entry": "over-65",
+   "doc": "mcl-me-mcl-206-522",
+   "as_printed": "A claimant who is not a senior citizen is entitled to a credit"
+  },
+  {
+   "entry": "disability",
+   "doc": "mcl-me-mcl-206-522",
+   "as_printed": "a claimant who is totally and permanently disabled, deaf, or, for tax years that begin after December 31, 2012, blind"
+  },
+  {
+   "entry": "veterans",
+   "doc": "mcl-ame-mcl-211-7b",
+   "as_printed": "permanently and totally disabled as a result of military service and entitled to veterans' benefits at the 100% rate"
+  },
+  {
+   "entry": "veterans",
+   "doc": "mcl-ame-mcl-211-7b",
+   "as_printed": "rated by the United States Department of Veterans Affairs as individually unemployable"
+  },
+  {
+   "entry": "veterans",
+   "doc": "mcl-ame-mcl-211-7b",
+   "as_printed": "after January 1 and before December 31 of the calendar year for which the exemption is claimed"
+  },
+  {
+   "entry": "appeal",
+   "doc": "mcl-ame-mcl-211-30",
+   "as_printed": "the board of review shall meet on the second Monday in March"
+  },
+  {
+   "entry": "appeal",
+   "doc": "mcl-ame-mcl-211-30",
+   "as_printed": "during the week beginning the second Monday in March to hear protests"
+  },
+  {
+   "entry": "appeal-tribunal",
+   "doc": "mcl-e-mcl-205-735a",
+   "as_printed": "filing a written petition on or before July 31 of the tax year involved"
+  },
+  {
+   "entry": "appeal-tribunal",
+   "doc": "mcl-e-mcl-205-735a",
+   "as_printed": "the assessment must be protested before the board of review before the tribunal acquires jurisdiction"
+  },
+  {
+   "entry": "state-part",
+   "doc": "mcl-me-mcl-211-903",
+   "as_printed": "there is levied a state education tax on all property not exempt by law"
+  },
+  {
+   "entry": "state-part",
+   "doc": "mcl-me-mcl-211-903",
+   "as_printed": "at a rate of 6 mills"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-tax",
+   "as_printed": "Michigan does not allow city or local units to impose sales tax"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-tax",
+   "as_printed": "required to remit a 6% sales tax"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-tax",
+   "as_printed": "home heating fuels for residential use are taxed at a 4% rate"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "bulletin-19-of-2026-procedural-chang",
+   "page": 1,
+   "as_printed": "to be used in the 2027 Capped Value Formula is 1.034"
+  }
+ ]
+}

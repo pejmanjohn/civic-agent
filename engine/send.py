@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from engine import check, entries, github, next as hand, proof, registry, report, site, source
+from engine import check, entries, fence, github, next as hand, proof, registry, report, site, source
 
 SECONDS = 600                       # gh asks not to be cut off while it renews a sign-in.
 QUIET = timedelta(days=3)
@@ -53,7 +53,7 @@ class Refused(Exception):
 
 @dataclass
 class Done:
-    """What sending came to. `what` is new, update, again, second look or here."""
+    """What sending came to. `what` is new, update, again, second look, line or here."""
     says: str
     url: str
     what: str
@@ -88,7 +88,7 @@ class Compared:
 def _program() -> str | None:
     """gh, from the usual places or unpacked into .civic/, which needs no installer."""
     name = "gh.exe" if os.name == "nt" else "gh"
-    return shutil.which("gh") or next((str(p) for p in sorted(hand.notebook().glob("*/bin/" + name))), None)
+    return shutil.which("gh") or next((str(p) for p in sorted(hand.notebook().glob("tools/*/bin/" + name))), None)
 
 
 def _gh(path: str, method: str = "GET", body: dict | None = None, raw: bool = False):
@@ -157,13 +157,13 @@ def needs() -> tuple[dict | None, list[tuple[str, list[str]]]]:
         missing.append(("A copy of the project made by Git.", [f"git clone --depth 1 https://github.com/{github.REPO}", "Then copy your folder into its places/, at the same address."]))
     if not gh:
         missing.append(("GitHub's command, gh.", [_install("gh", "GitHub.cli"),
-                                                  "Or, with no installer: unpack the file for this computer from https://github.com/cli/cli/releases/latest into .civic/"]))
-    else:
+                                                  "Or, with no installer: unpack the file for this computer from https://github.com/cli/cli/releases/latest into .civic/tools/"]))
+    elif not os.environ.get("CIVIC_HELD"):
         try:
             me = _gh("user")
         except (SignedOut, Refused):
             pass
-    if me is None:
+    if me is None and not os.environ.get("CIVIC_HELD"):            # Inside the fence nobody can see the sign-in, so nothing is said about it.
         tokens = [t for t in ("GH_TOKEN", "GITHUB_TOKEN") if os.environ.get(t)]
         command = "gh" if shutil.which("gh") or not gh else f'"{gh}"'
         missing.append(("A sign-in to GitHub.", [f"First unset {' and '.join(tokens)}, which can't send this."] * bool(tokens) + [
@@ -197,12 +197,54 @@ def _signed_by(me) -> dict:
 
 # Sending
 
+def by_itself(folder: Path) -> list[str]:
+    """The command that runs a record's extract.py alone in an empty folder. [] when there is none, when it is the one on main, which
+    GitHub won't run either, and when it isn't this person's own: it came with a commit, or back from GitHub with somebody's change."""
+    script, name = source.PLACES.parent / ".github" / "ci" / "extract.py", f"places/{source.source_id(folder)}"
+    if not (folder / "extract.py").is_file() or not script.is_file() or '"here"' not in script.read_text(encoding="utf-8"):
+        return []
+    ours, main = check._git("hash-object", f"--path={name}/extract.py", str(folder / "extract.py")), check.base()
+    theirs = check._git("ls-tree", main, "--", f"{name}/extract.py") if main else None
+    if not ours or theirs is None or ours.strip() in theirs or not check.unsent(folder):          # When Git can't say what main has, nothing runs.
+        return []
+    there = f"refs/civic/there/{source.source_id(folder)}"
+    if check._git("rev-parse", "--verify", "--quiet", there):            # Something came back from GitHub. If its script was never this person's, nothing made from it runs here.
+        back = check._git("ls-tree", "--object-only", there, "--", f"{name}/extract.py")
+        if back is None or back.strip() and not check._git("rev-parse", "--verify", "--quiet", f"{_theirs(folder)}/{back.strip()}"):
+            return []
+    return ["-I", ".github/ci/extract.py", "here", name]
+
+
+def _theirs(folder: Path) -> str:
+    """Where Git remembers every script of this record that this person wrote and tried, one name for each. Nothing else writes here."""
+    return f"refs/civic/script/{source.source_id(folder)}"
+
+
+def try_script(folder: Path) -> None:
+    """Run it before anything goes out. Only `send` does this, because what somebody sends is their own. `check` also runs on
+    folders of strangers, and there is no closed container here."""
+    command, held = by_itself(folder), os.environ.get("CIVIC_HELD")
+    if not command:
+        return
+    if not held:            # Inside the fence nothing can be written into Git. It is tried there, too, before anybody is asked.
+        mark = check._git("hash-object", "-w", str(folder / "extract.py")).strip()
+        check._git("update-ref", f"{_theirs(folder)}/{mark}", mark)
+    command = [sys.executable, *command]
+    try:
+        done = subprocess.run(not held and fence.wrap(command) or command, env=os.environ if held else fence.inside(), cwd=source.PLACES.parent, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=SECONDS)
+    except (OSError, subprocess.TimeoutExpired):
+        return
+    if done.returncode == 1 and done.stdout.strip():
+        raise Stop(f"GitHub runs your extract.py by itself, in an empty folder, so that was tried here first. {done.stdout.strip()}\n"
+                   "Nothing has been sent. Make it work alone, or take it out of the folder and say in \"covers\" how the numbers were read.")
+
+
 def send(result, seen, job: str = "", agent: str = "", named: bool = True, second: bool = False, also: bool = False, replace: bool = False,
-         alone: bool = False) -> Done:
-    """Do whatever is left to do. Raises Stop when a person is needed. `alone` means they said yes to everything at the start, so nobody is asked."""
+         alone: bool = False, yes: bool = False) -> Done:
+    """Do whatever is left to do. Raises Stop when a person is needed. `alone` means nobody is asked while it runs. Without `yes` nothing is ever posted: it says what would be."""
     s = result.source
     job = re.sub(r'["`$\\\\]', "'", job)         # It goes back into the line to run again.
-    again = f"./civic send {s.id}" + f' --job "{job or "no"}"' * (not second) + " --no-name" * (not named) + " --also" * also + " --replace" * replace + " --second-look" * second
+    again = f"./civic send {s.id} --yes" + f' --job "{job or "no"}"' * (not second) + " --no-name" * (not named) + " --also" * also + " --replace" * replace + " --second-look" * second
     name = registry.place(s.place).name if registry.place(s.place) else "this place"
     asks = [f"Do you work for {name}, for a campaign, or for a company that sells to {name}? Any answer is fine. The reviewer will see it."] * (not job and not second)
     told = (NAMED + " To leave it off, add --no-name." if named else UNNAMED) if not second else ""
@@ -211,8 +253,9 @@ def send(result, seen, job: str = "", agent: str = "", named: bool = True, secon
     so_far = ["Nothing has been sent yet."]
     try:
         me, missing = needs()
-        if missing:
-            raise Stop(_not_yet(s, _ready_words(result), missing, asks, told, again))
+        shown = _would(s, me, named) if not yes else []
+        if missing or os.environ.get("CIVIC_HELD"):
+            raise Stop(_not_yet(s, _ready_words(result), missing, asks, told, again, shown))
         _allowed(s)
         pulls = [p for p in _pulls() if any(str(f).startswith(f"places/{s.id}/") for f in p.files)]
         mine = next((p for p in pulls if p.by == me["login"]), None)
@@ -221,14 +264,14 @@ def send(result, seen, job: str = "", agent: str = "", named: bool = True, secon
             found = _compare(s, theirs)
             second = second or alone and bool(found and found.total and found.theirs)
             also = alone and not second and not (found and not found.total)
-            if second:
+            if second and yes:
                 return _second_look(s, theirs, found, me, agent)
             if not also:
                 raise Stop(_offer(s, theirs, found, again))
         if second:
             raise Stop(f"Nobody else has open work on {s.id}, so there is nothing to compare. To send yours: ./civic send {s.id}")
-        if asks:
-            raise Stop(_not_yet(s, _ready_words(result), [], asks, told, again))
+        if asks or not yes:
+            raise Stop(_not_yet(s, _ready_words(result), [], asks, told, again, shown))
         return _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, alone)
     except Lost:
         raise Stop(f"The connection to GitHub was lost. {so_far[-1]} Your work is saved here. The same line goes on from where it stopped:\n  {again}") from None
@@ -279,7 +322,7 @@ def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, 
         return Done(f"This is already on civic.sh, word for word, so there is nothing to send: {_page(s)}\nNext: ./civic next", _page(s), "here")
     if now and now != was:
         raise Stop(f"Somebody's work on {s.id} went in while you did yours, and sending this would undo it. Nothing has been sent.\n"
-                   f"Move places/{s.id}/ out of the project, run git pull, and add only what is still missing to the folder that is there now.")
+                   f"Move places/{s.id}/ out of the project. Then take the folder that is there now, and add only what is still missing: git checkout {base} -- places/{s.id}")
     fork = _fork(me)
     url, branch = f"https://github.com/{fork}", mine.branch if mine else f"add/{s.id}"
     tip = _git("ls-remote", url, f"refs/heads/{branch}", reach=url).split("\t")[0]
@@ -299,8 +342,78 @@ def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, 
     there = _gh(f"repos/{github.REPO}/pulls/{page.rpartition('/')[2]}").get("state") == "open"
     hand.done_with(s.id)
     done = "Sent" if not mine else "Sent again" if len(so_far) > 1 else "Already sent, and nothing has changed since"
-    done += ", and GitHub shows it open" * there
-    return Done(f"{done}. {page}" if alone else _ending(result, page, done, bool(now)), page, "again" if mine else "update" if now else "new")
+    done += ", and it is there" * there
+    return Done(f"{done}: {page}" if alone else _ending(result, page, done, bool(now)), page, "again" if mine else "update" if now else "new")
+
+
+# One line of the list of what is missing
+
+def lists(id: str) -> Path | None:
+    """registry/wanted/mn.csv for mn/spending-jobs, when that is a line of the list."""
+    state = id.partition("/")[0]
+    file = source.PLACES.parent / "registry" / "wanted" / f"{state}.csv"
+    return file if re.fullmatch(r"[a-z]{2}/[a-z0-9-]{3,60}", id) and file.is_file() and _line_of(id, file.read_text(encoding="utf-8")) else None
+
+
+def _line_of(id, text) -> str:
+    """The one line about this file, or "" when there isn't exactly one."""
+    found = [line for line in text.splitlines() if line.startswith(id + ",")]
+    return found[0] if len(found) == 1 else ""
+
+
+def send_line(id: str, agent: str = "", named: bool = True, yes: bool = False) -> Done:
+    """Send what somebody found out about a file on the list. Nothing but its one line goes in, on top of the newest list."""
+    file, again, root = lists(id), f"./civic send {id} --yes" + " --no-name" * (not named), source.PLACES.parent
+    path = file.relative_to(root).as_posix()
+    if os.environ.get("CIVIC_OFFLINE"):
+        raise Stop("CIVIC_OFFLINE is set, so nothing can be sent. Unset it, then run the same line again.")
+    try:
+        me, missing = needs()
+        if missing:
+            raise Stop("\n".join([f"What you found out about {id} is saved here. To send it, this computer needs:", *(f"  {n}. {what}\n" + "\n".join(f"     {fix}" for fix in fixes) for n, (what, fixes) in enumerate(missing, 1)), f"Then: {again}"]))
+        main = f"https://github.com/{github.REPO}"
+        _git("fetch", "--quiet", "--no-tags", main, "+refs/heads/main:refs/civic/main", reach=main)
+        base = _git("rev-parse", "refs/civic/main")
+        was, ours = _git("show", f"{base}:{path}") + "\n", _line_of(id, file.read_text(encoding="utf-8"))
+        theirs = _line_of(id, was)
+        if not theirs:
+            raise Stop(f"{id} isn't on the list any more, so there is nothing to send. Next: ./civic next")
+        if ours == theirs:
+            raise Stop(f"Nothing in the line about {id} is new yet. Write what you found with ./civic row {id}, then run this again.")
+        done = subprocess.run([sys.executable, str(root / "civic"), "row", id, "--online"], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=SECONDS)
+        if done.returncode:
+            raise Stop(f"{(done.stdout.strip() or done.stderr.strip())[-1500:]}\nNothing has been sent.")
+        if not yes:
+            raise Stop(f"{done.stdout.strip()[:3000]}\n\nNothing has been sent. A page on GitHub would show this, under their GitHub name, {me['login']}. Shall I send it? When they say yes: {again}")
+        tree = _tree_with(base, path, was.replace(theirs + "\n", ours + "\n"))
+        fork, branch = _fork(me), f"row/{id}"
+        url, title = f"https://github.com/{fork}", f"List: {id}"
+        tip = _git("ls-remote", url, f"refs/heads/{branch}", reach=url).split("\t")[0]
+        mine = next((p for p in _pulls() if p.by == me["login"] and p.branch == branch), None)
+        if tip:
+            _git("fetch", "--quiet", "--no-tags", url, f"+refs/heads/{branch}:refs/civic/there/{id}", reach=url)
+        if not tip or _git("rev-parse", f"{tip}:{path}") != _git("rev-parse", f"{tree}:{path}"):
+            tip = _push(url, branch, tree, base, tip, title, me)
+        text = "\n\n".join([START, *[NAMELESS] * (not named), done.stdout.strip()[:20_000], "---", _made_with(agent), END])
+        page = _open(None, title, text, f"{me['login']}:{branch}", mine)
+        hand.done_with(id)
+        return Done(f"Sent: {page}", page, "again" if mine else "line")
+    except Lost:
+        raise Stop(f"The connection to GitHub was lost. What you found is saved here. The same line goes on from where it stopped:\n  {again}") from None
+    except SignedOut:
+        raise Stop(f"GitHub's sign-in has run out. Next: gh auth login --hostname github.com --web\nThen: {again}") from None
+    except Refused as error:
+        raise Stop(f"GitHub said no: {str(error).rstrip('.')}. What you found is saved here. When that is settled, run the same line again:\n  {again}") from None
+
+
+def _tree_with(base, path, text) -> str:
+    """What is on main, with this one file changed."""
+    with tempfile.TemporaryDirectory() as spare:
+        index, kept = {"GIT_INDEX_FILE": str(Path(spare) / "index")}, Path(spare) / "file"
+        kept.write_text(text, encoding="utf-8")
+        _git("read-tree", base, env=index)
+        _git("update-index", "--cacheinfo", f"100644,{_git('hash-object', '-w', str(kept))},{path}", env=index)
+        return _git("write-tree", env=index)
 
 
 def _ready_words(result) -> str:
@@ -316,9 +429,22 @@ def _already(s) -> list[str]:
     return [f"Somebody else sent this record {hand.ago(sent.get('since'))}: https://github.com/{github.REPO}/pull/{sent['pull']}. Yours can go beside it as a second look, and that needs an account too."] if sent else []
 
 
-def _not_yet(s, ready, missing, asks, told, again) -> str:
+def _would(s, me, named) -> list[str]:
+    """What would be posted, for the person to read before they say yes."""
+    title, files = _title(s, check.is_published(s.folder)), [name.rpartition("/")[2] for name in _files(s)]
+    return ["What would be posted, for anyone to read:",
+            f'  A page on GitHub: "{title}"',
+            f"  It shows {'their GitHub name, ' + me['login'] if me else 'their GitHub user name'}, what the checks found, and their answer about who they work for",
+            f"  The folder places/{s.id}/, with {', '.join(files[:-1]) + ' and ' * (len(files) > 1) + files[-1]}",
+            f"To see how it will look on civic.sh: ./civic preview {s.place}"]
+
+
+def _not_yet(s, ready, missing, asks, told, again, shown=()) -> str:
     lines = [f"{ready} Nothing has left this computer."]
-    lines += _already(s) if missing else []
+    asks = [*asks, *["Shall I send it?"] * bool(shown)]
+    lines += ["", *shown] if shown else []
+    held = os.environ.get("CIVIC_HELD")
+    lines += _already(s) if missing or held else []
     if missing:
         lines += ["", "Before it can be sent, this computer needs:"]
         for n, (what, fixes) in enumerate(missing, 1):
@@ -327,6 +453,7 @@ def _not_yet(s, ready, missing, asks, told, again) -> str:
         lines += ["", "Ask the person:"] + [f"  - {a}" for a in asks]
     lines += ["", "Tell them:", f"  - {told}"] if told else []
     return "\n".join([*lines, "", "Then, with their answer:" if asks else "Then:", f"  {again}",
+                      *(["It runs outside the fence, because it needs their sign-in to GitHub. If this computer has none, it says how."] if held else []),
                       f"It can wait. places/{s.id}/ stays as it is, and that line sends it any day."])
 
 
@@ -560,7 +687,7 @@ def _offer(s, pull, found, again) -> str:
     lines += [f"  and {len(found.different) - 5:,} more that differ"] * (len(found.different) > 5)
     lines += [f"  Not in theirs: {', '.join(found.missing[:3])}" + (f", and {len(found.missing) - 3:,} more" if len(found.missing) > 3 else "")] * bool(found.missing)
     return "\n".join([*lines, "", "Two agents who read the same document apart are the best check there is. Nothing has been sent yet.",
-                      f"  Post yours as a second look: ./civic send {s.id} --second-look", f"  {also}"])
+                      f"  Post yours as a second look: ./civic send {s.id} --yes --second-look", f"  {also}"])
 
 
 def _second_look(s, pull, found, me, agent) -> Done:

@@ -1,0 +1,179 @@
+{
+ "documents": [
+  {
+   "id": "gs-105-284",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-284.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "gs-105-286",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-286.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-gs1052771",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-277.1.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "open",
+   "url": "https://www.ncdor.gov/2026-av-9-securedpdf/open",
+   "sha256": "d4b8d771d00f915e37e0154218243019f187b555ea6d52bd9bee1da609ef77e0"
+  },
+  {
+   "id": "law-gs1052771c",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-277.1C.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "gs-105-322",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-322.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-division",
+   "url": "https://www.ncdor.gov/taxes-forms/property-tax/property-tax-division",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "current-sales-and-use-tax-rates",
+   "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "open-2",
+   "url": "https://www.ncdor.gov/2027-av-9-securedpdf/open",
+   "sha256": "5a774aa506c4630a96c201ff20e976ab0a2fd386f5c16cf8e5d0638e9a707fc1"
+  },
+  {
+   "id": "article5",
+   "url": "https://www.ncleg.gov/Laws/Constitution/Article5",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "votes-20261103",
+   "url": "https://er.ncsbe.gov/enr/20261103/data/results_0.txt",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "gs-105-284",
+   "as_printed": "shall be assessed for taxation at its true value or use value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "gs-105-286",
+   "as_printed": "Each county must reappraise all real property"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "gs-105-286",
+   "as_printed": "every eighth year thereafter"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-gs1052771",
+   "as_printed": "The property tax homestead exclusion provided in this section, the property tax homestead circuit breaker provided in G.S. 105-277.1B, or the disabled veteran property tax homestead exclusion"
+  },
+  {
+   "entry": "over-65",
+   "doc": "open",
+   "page": 2,
+   "as_printed": "excludes the greater of the first $25,000 or 50% of the appraised value"
+  },
+  {
+   "entry": "over-65",
+   "doc": "open",
+   "page": 2,
+   "as_printed": "which for the 2026 tax year is $38,800"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "open",
+   "page": 3,
+   "as_printed": "the owner’s taxes will be limited to four percent (4%) of the owner’s income"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "open",
+   "page": 3,
+   "as_printed": "which for the 2026 tax year is $58,200"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "open",
+   "page": 3,
+   "as_printed": "The last three years of deferred taxes prior to a disqualifying event will become due"
+  },
+  {
+   "entry": "disability",
+   "doc": "open",
+   "page": 2,
+   "as_printed": "at least 65 years of age or be totally and permanently disabled"
+  },
+  {
+   "entry": "disability",
+   "doc": "open",
+   "page": 2,
+   "as_printed": "which for the 2026 tax year is $38,800"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-gs1052771c",
+   "as_printed": "The first forty-five thousand dollars ($45,000) of appraised value of the residence is excluded from taxation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-gs1052771c",
+   "as_printed": "service-connected, permanent, and total disability"
+  },
+  {
+   "entry": "appeal",
+   "doc": "gs-105-322",
+   "as_printed": "shall hold its first meeting not earlier than the first Monday in April and not later than the first Monday in May"
+  },
+  {
+   "entry": "appeal",
+   "doc": "gs-105-322",
+   "as_printed": "shall be made in writing to or by personal appearance before the board prior to its adjournment"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-tax-division",
+   "as_printed": "is a locally assessed tax, collected by the counties"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-tax-division",
+   "as_printed": "does not send property tax bills or collect property taxes"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "current-sales-and-use-tax-rates",
+   "as_printed": "4.75% state rate plus applicable local and transit rates"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "current-sales-and-use-tax-rates",
+   "as_printed": "Mecklenburg County levied an additional 1% local rate of tax"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "open-2",
+   "page": 2,
+   "as_printed": "which for the 2027 tax year is $39,900"
+  },
+  {
+   "entry": "yearly-rise-to-come",
+   "doc": "article5",
+   "as_printed": "The General Assembly shall enact general laws limiting the amount by which the levy of taxes on property may increase"
+  },
+  {
+   "entry": "yearly-rise-to-come",
+   "doc": "votes-20261103",
+   "as_printed": "\"cnm\":\"CONSTITUTIONAL AMENDMENT - PROPERTY TAX LEVY LIMIT\",\"vfr\":\"1\",\"gid\":\"1393\",\"lid\":\"1393\",\"bnm\":\"For\",\"dtx\":\"\",\"pty\":\" \",\"vct\":\"2503666\""
+  }
+ ]
+}

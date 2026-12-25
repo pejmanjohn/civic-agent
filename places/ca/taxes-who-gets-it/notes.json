@@ -1,0 +1,26 @@
+[
+  {
+    "place": "ca/marin-county",
+    "measure": "levied",
+    "category": "Schools",
+    "period": "2024",
+    "kind": "other",
+    "note": "A little too high. The school fund hands its unused money back to the county and the cities, and the state's file doesn't say how much."
+  },
+  {
+    "place": "ca/santa-clara-county",
+    "measure": "levied",
+    "category": "Schools",
+    "period": "2024",
+    "kind": "other",
+    "note": "A little too high. The school fund hands its unused money back to the county and the cities, and the state's file doesn't say how much."
+  },
+  {
+    "place": "ca/san-francisco",
+    "measure": "levied",
+    "category": "City or town",
+    "period": "2024",
+    "kind": "other",
+    "note": "San Francisco is a city and a county. This has $362.3 million that the school fund handed back, from its Controller's report."
+  }
+]

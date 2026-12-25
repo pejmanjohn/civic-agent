@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in Vermont",
+  "publisher": "Vermont Department of Taxes",
+  "url": "https://tax.vermont.gov/property/homestead-declaration",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Ask your town clerk or the listers about the value, and the state’s Department of Taxes about the declaration and the credit.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in Vermont?",
+    "answers": "Tax is worked out on the full value of your home."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-07-05",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

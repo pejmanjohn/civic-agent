@@ -1,6 +1,7 @@
 ---
 /* A question with a blank for the reader's own city, county or school district. The sentence and the
    chart rewrite themselves from /data/your-place/<id>.json. Any page can use it. */
+import '../styles/receipt.css';
 import { describe, chartHtml, chartTable, tableHtml, type Shapes } from '../charts/index.ts';
 import { load, source } from '../data.ts';
 import { fillPlace, placeChart, sayParts, type PlaceBlock, type PlaceKind } from '../lib/place.ts';

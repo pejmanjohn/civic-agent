@@ -1,0 +1,323 @@
+{
+ "documents": [
+  {
+   "id": "st-louis-2024",
+   "url": "https://www.stlouis-mo.gov/government/departments/assessor/documents/upload/Tax-Rates-2024-City-1-1-2.pdf",
+   "sha256": "36a07310a4741d4a833c407810757e888688a03d0ca8e9f5b09e97d580e9d9f2",
+   "official": "Linked from the city assessor's page",
+   "official_url": "https://www.stlouis-mo.gov/government/departments/assessor/documents/2024-city-of-st-louis-property-tax-rates.cfm"
+  },
+  {
+   "id": "greene",
+   "url": "https://greenecountymo.gov/files/PDF/file.pdf?id=46234",
+   "sha256": "d702460659a6d531b16d35668f1013f73e330f4db2c089a8b61faf1b83e5a33a",
+   "official": "Greene County's own website. The county adds a column every year, so a new file will have another fingerprint."
+  },
+  {
+   "id": "clay-levies",
+   "url": "https://www.claycountymo.gov/DocumentCenter/View/2768/2024-Levy",
+   "sha256": "aed13afa90cba79819e436365fdbc4c522dc66e1a2839e67c780921fce1c540a",
+   "official": "Linked from the county's tax levies page",
+   "official_url": "https://www.claycountymo.gov/511/Clay-County-Tax-Levies"
+  },
+  {
+   "id": "clay-areas",
+   "url": "https://www.claycountymo.gov/DocumentCenter/View/2155/2024-Mill-Levy-table",
+   "sha256": "474f7c30fd2d27d56b5a21bf81e6b449a72e63e26dd5f9934c06b31eba166513",
+   "official": "The county's own website"
+  },
+  {
+   "id": "auditor-2024",
+   "url": "https://auditor.mo.gov/AuditReport/ViewReport?report=2024107",
+   "sha256": "4898aa79a7f237ab991253fb21e4fcbe991bc06636044c0fa9586b07f9b07729",
+   "official": "The Missouri State Auditor's report on every 2024 property tax rate"
+  }
+ ],
+ "totals": [
+  {
+   "says": "Total tax rate, City of St. Louis",
+   "doc": "st-louis-2024",
+   "page": 1,
+   "near": "Total Tax Rate",
+   "as_printed": "8.3708",
+   "adds_up": {
+    "place": "mo/st-louis",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Residential rate in tax area 4, Liberty",
+   "doc": "clay-areas",
+   "page": 1,
+   "near": "4",
+   "as_printed": "7.6910",
+   "adds_up": {
+    "place": "mo/liberty",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Residential rate in tax area 5, Smithville",
+   "doc": "clay-areas",
+   "page": 1,
+   "near": "5",
+   "as_printed": "7.2197",
+   "adds_up": {
+    "place": "mo/smithville",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Residential rate in tax area 34, N.Kansas City",
+   "doc": "clay-areas",
+   "page": 1,
+   "near": "34",
+   "as_printed": "7.0923",
+   "adds_up": {
+    "place": "mo/north-kansas-city",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Residential rate in tax area 8, Gladstone",
+   "doc": "clay-areas",
+   "page": 1,
+   "near": "8",
+   "as_printed": "7.2264",
+   "adds_up": {
+    "place": "mo/gladstone",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Residential rate in tax area 15, Pleasant Valley",
+   "doc": "clay-areas",
+   "page": 1,
+   "near": "15",
+   "as_printed": "7.0892",
+   "adds_up": {
+    "place": "mo/pleasant-valley",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "mo/st-louis",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "st-louis-2024",
+   "page": 1,
+   "near": "Debt Service",
+   "as_printed": "4.9961"
+  },
+  {
+   "place": "mo/st-louis",
+   "measure": "rate",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "st-louis-2024",
+   "page": 1,
+   "near": "Total",
+   "as_printed": "0.2628"
+  },
+  {
+   "place": "mo/springfield",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "greene",
+   "page": 1,
+   "near": "Springfield",
+   "as_printed": "3.9888%",
+   "column": "2024"
+  },
+  {
+   "place": "mo/springfield",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "greene",
+   "page": 1,
+   "near": "Springfield",
+   "as_printed": "0.6101%",
+   "column": "2024"
+  },
+  {
+   "place": "mo/springfield",
+   "measure": "rate",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "auditor-2024",
+   "page": 38,
+   "near": "Springfield-Greene County PLD",
+   "as_printed": "0.2331"
+  },
+  {
+   "place": "mo/republic",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "greene",
+   "page": 1,
+   "near": "Republic",
+   "as_printed": "4.2123%",
+   "column": "2024"
+  },
+  {
+   "place": "mo/strafford",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "auditor-2024",
+   "page": 38,
+   "near": "City of Strafford",
+   "as_printed": "0.3370"
+  },
+  {
+   "place": "mo/ash-grove",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "auditor-2024",
+   "page": 38,
+   "near": "City of Ash Grove",
+   "as_printed": "0.5286"
+  },
+  {
+   "place": "mo/battlefield",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "auditor-2024",
+   "page": 38,
+   "near": "City of Battlefield",
+   "as_printed": "0.2786"
+  },
+  {
+   "place": "mo/walnut-grove",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "auditor-2024",
+   "page": 38,
+   "near": "City of Walnut Grove",
+   "as_printed": "0.6690"
+  },
+  {
+   "place": "mo/liberty",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "clay-levies",
+   "page": 1,
+   "near": "#53 Liberty",
+   "as_printed": "5.9277"
+  },
+  {
+   "place": "mo/liberty",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "clay-levies",
+   "page": 1,
+   "near": "1. Liberty",
+   "as_printed": "0.8526"
+  },
+  {
+   "place": "mo/liberty",
+   "measure": "rate",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "auditor-2024",
+   "page": 46,
+   "near": "Metropolitan Community College",
+   "as_printed": "0.1806"
+  },
+  {
+   "place": "mo/gladstone",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "auditor-2024",
+   "page": 86,
+   "near": "City of Gladstone",
+   "as_printed": "0.7000"
+  },
+  {
+   "place": "mo/smithville",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "clay-levies",
+   "page": 1,
+   "near": "#27 Smithville",
+   "as_printed": "4.7504"
+  }
+ ],
+ "replay": [
+  {
+   "doc": "st-louis-2024",
+   "id_column": "Title of the sheet",
+   "period": "2024",
+   "columns": {
+    "rate": "2024 rate"
+   },
+   "places": {
+    "2024 Tax Rates": "mo/st-louis"
+   }
+  },
+  {
+   "doc": "greene",
+   "id_column": "Tax District Name",
+   "period": "2024",
+   "columns": {
+    "rate": "2024 rate"
+   },
+   "places": {
+    "Springfield R12": "mo/springfield",
+    "Republic R3": "mo/republic",
+    "Battlefield R12-BF": "mo/battlefield",
+    "Willard R2-WL": "mo/willard",
+    "Strafford R6-ST": "mo/strafford",
+    "Ash Grove R4-AG": "mo/ash-grove",
+    "Fair Grove R10-FG": "mo/fair-grove",
+    "Walnut Grove R5-WG": "mo/walnut-grove"
+   }
+  },
+  {
+   "doc": "clay-levies",
+   "id_column": "Tax area, and the bodies whose rates add up to its total",
+   "period": "2024",
+   "columns": {
+    "rate": "2024 rate"
+   },
+   "places": {
+    "Tax area 4 | Liberty | #53 Liberty | Metropolitan Community College | Library": "mo/liberty",
+    "Tax area 5 | Smithville | #27 Smithville | Smithville Fire District #1 | Northland Regional Ambulance | Library": "mo/smithville",
+    "Tax area 34 | N.Kansas City | #74 North Kansas City | Metropolitan Community College": "mo/north-kansas-city",
+    "Tax area 24 | Avondale | #74 North Kansas City | Metropolitan Community College | Library": "mo/avondale",
+    "Tax area 26 | Birmingham | #74 North Kansas City | Metropolitan Community College | Library": "mo/birmingham",
+    "Tax area 18 | Claycomo | #74 North Kansas City | Metropolitan Community College | Library": "mo/claycomo",
+    "Tax area 35 | Oakwood Park | #74 North Kansas City | Metropolitan Community College | Library": "mo/oakwood-park",
+    "Tax area 58 | Village of Oaks | #74 North Kansas City | Metropolitan Community College | Library": "mo/oaks",
+    "Tax area 48 | Village of Oakwood | #74 North Kansas City | Metropolitan Community College | Library": "mo/oakwood",
+    "Tax area 8 | Gladstone Res | #74 North Kansas City | Metropolitan Community College | Library": "mo/gladstone",
+    "Tax area 15 | Pleasant Valley | #74 North Kansas City | Metropolitan Community College | Library": "mo/pleasant-valley"
+   }
+  }
+ ]
+}

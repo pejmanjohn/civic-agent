@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in D.C.",
+  "publisher": "D.C. Office of Tax and Revenue",
+  "url": "https://otr.cfo.dc.gov/page/real-property-tax-reliefs-credits-and-deductions",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2027: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. The D.C. Office of Tax and Revenue takes the applications online at MyTax.DC.gov.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in D.C.?",
+    "answers": "Tax is worked out on the full value of your home."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-09-15",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

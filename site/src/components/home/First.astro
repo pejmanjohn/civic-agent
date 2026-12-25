@@ -1,33 +1,49 @@
 ---
-/* The first screen. The words were tested on readers: strategy/home-story.md, section 1. */
+/* The first screen: a box for a town, three questions that we can answer for it, and the map. Asked for "anything", 8 of 20
+   people began with something we have. Asked for their town, 18 did. An answer takes the place of the questions. The map has
+   a place of its own, .land, and nothing here reaches into it. */
+import { FIRST } from '../../country/holds.ts';
+import '../../styles/answer.css';
+import '../../styles/council.css';
+import '../../styles/receipt.css';
 import Map from './Map.astro';
 ---
 <section class="night opening" aria-labelledby="first">
-    <div class="lede">
-      <h1 id="first">Ask anything about your city, county, schools or state.</h1>
-      <p class="sub1">The answer comes from their own official records, with the page it is on.</p>
-      <div class="combo find"><label class="sr" for="your-place">Your city, county, school district or state</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true"><span class="all">Your city, county, school district or state</span><span class="brief1">City, county, schools or state</span></span><button id="go" type="button">Find</button></div>
-    </div>
-    <div class="land"><Map /></div>
-    <div class="foot1">
-      <ul class="lights">
-        <li><i class="lamp1"></i><span><b>Bright.</b> Its own records are in. Ask about it.</span></li>
-        <li><i></i><span><b>Dim<span id="dim-in"></span>.</b> Ask here too. Its national numbers and stories are in. Somebody’s AI agent can add its own records.</span></li>
-        <li id="key-now" hidden><i class="now"></i><span><b>Blinking.</b> Someone is adding it right now.</span></li>
-      </ul>
-      <p class="do"><a class="btn" href="#help">Light up your town</a><span>Paste one line into Claude Code or Codex. About ten minutes, free.<br /><a href="#run">Have an AI agent to spare? Let it run.</a></span></p>
-    </div>
+  <div class="lede">
+    <h1 id="first">How is your town doing?</h1>
+    <div class="combo find"><label class="sr" for="your-place">Your town, county, school district, state or ZIP code, or a question</label><input id="your-place" type="text" placeholder=" " enterkeyhint="go" autocapitalize="off" readonly /><span class="hint" aria-hidden="true"><span>Type your town or ZIP code</span></span><button id="go" type="button">Look</button></div>
+  </div>
+  <div class="sheet lamplit" id="sheet" aria-live="polite"><p class="or">Or start with a question</p><ul class="starts">{FIRST.map((h) => <li><a href="/us/answers" data-blank={h.id}>{h.here}</a></li>)}</ul></div>
+  <div class="next1" id="nexts"></div>
+  <div class="land"><Map /></div>
 </section>
 <style>
-  .opening { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); grid-template-areas: "say map" "foot foot"; padding-left: var(--gut); overflow-x: clip; }
-  .lede { grid-area: say; position: relative; z-index: 2; display: grid; gap: 20px; align-content: center; padding-bottom: 5vw; }
-  h1 { font: 480 clamp(33px, 3.55vw, 58px)/1.08 var(--head); letter-spacing: -.024em; text-wrap: balance; } .sub1 { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.45; max-width: 25em; text-wrap: pretty; }
-  .find { margin-top: 8px; margin-right: -3vw; } .find input { height: 62px; font-size: 18px; padding-inline: 18px; border-color: var(--lamp); } .find { display: flex; container-type: inline-size; } .brief1 { display: none; } @container (max-width: 335px) { .all { display: none; } .brief1 { display: inline; } } .find .hint { font-size: clamp(13px, 3.3cqw, 17px); left: 20px; } .find button { flex: none; border: 0; border-radius: 0; background: var(--lamp); color: var(--lamp-ink); font-weight: 700; font-size: 17px; padding: 0 24px; } .find button:hover { background: var(--ink); }
-  .land { grid-area: map; justify-self: end; width: min(100% + 5vw, (100svh - 220px) * 1.7); margin: 4px 0 0 -5vw; }
-  .foot1 { grid-area: foot; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 48px; align-items: center; padding: 18px var(--gut) 34px 0; }
-  .lights { display: grid; gap: 8px; font-size: 15.5px; line-height: 1.4; } .lights li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; } .lights li[hidden] { display: none; } .lights i { width: 7px; height: 7px; border-radius: 50%; background: var(--off); margin: .5em 0 0 3.5px; } .lights .lamp1, .lights .now { width: 12px; height: 12px; background: var(--lamp); margin: .32em 0 0 1px; } .lights .now { box-shadow: 0 0 0 4px rgb(255 226 154 / .35); }
-  .do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 15.5px; line-height: 1.5; } .do .btn { background: var(--lamp); color: var(--lamp-ink); font-size: 17px; padding: 13px 22px; } .do .btn:hover { background: var(--ink); }
-  @media (max-width: 960px) { .opening { display: block; padding: 0; } .lede { padding: 26px var(--gut) 0; gap: 14px; } .find { margin-right: 0; max-width: 560px; } h1 { font-size: clamp(31px, 8.2vw, 50px); } .land { justify-self: auto; width: auto; margin: 24px 0 0; } .foot1 { display: grid; padding: 20px var(--gut) 38px; gap: 24px; } }
-  /* Room for the name of the reader's state, which comes a moment later. */
-  @media (max-width: 760px) { .lights li:nth-child(2) { min-height: 4.2em; } .lede { padding-top: 20px; } .sub1 { font-size: 17px; } .find input { height: 56px; font-size: 16px; padding-inline: 14px; } .find .hint { font-size: clamp(13px, 4cqw, 16px); left: 15px; } .find button { padding: 0 16px; font-size: 16px; } }
+  .opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); grid-template-areas: "say map map" "sheet sheet next"; overflow-x: clip; }
+  .lede { grid-area: say; position: relative; z-index: 3; display: grid; gap: 14px; align-content: center; padding: 14px 0 34px var(--gut); }
+  h1 { font: 480 clamp(31px, 2.95vw, 50px)/1.08 var(--head); letter-spacing: -.024em; text-wrap: balance; }
+  .find { display: flex; margin-top: 8px; scroll-margin-top: -14px; } .find input { height: 62px; font-size: 19px; padding-inline: 18px; border-color: var(--lamp); } .find .hint { font-size: 18px; left: 20px; } .find button { flex: none; border: 0; border-radius: 0; background: var(--lamp); color: var(--lamp-ink); font-weight: 700; font-size: 18px; padding: 0 26px; } .find button:hover { background: var(--ink); }
+  .land { grid-area: map; justify-self: end; width: min(100%, (100svh - 540px) * 1.7, 860px); min-width: 520px; margin: 6px var(--gut) 14px 0; }
+  .sheet { grid-area: sheet; position: relative; padding: clamp(22px, 2.4vw, 40px) clamp(28px, 4vw, 72px) clamp(24px, 2.4vw, 38px) var(--gut); min-height: clamp(380px, 47svh, 560px); }
+  .next1 { grid-area: next; padding: clamp(22px, 2.4vw, 40px) var(--gut) 24px clamp(24px, 2.6vw, 44px); border-top: 1px solid var(--line); }
+  .sheet :global(.ans) { transition: opacity .25s; } .sheet.slow :global(.ans) { opacity: .45; }
+  .next1:empty { display: none; } @media (min-width: 961px) { .opening:has(> .next1:empty) { grid-template-areas: "say map map" "sheet sheet sheet"; } .opening:has(> .next1:empty) .sheet { min-height: 0; padding-right: var(--gut); } }
+  .sheet :global(.or) { font-size: 17px; font-weight: 600; } .sheet :global(.starts a) { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 15px 0; font: 760 clamp(24px, 1.9vw, 31px)/1.12 var(--head); letter-spacing: -.02em; text-decoration: none; text-wrap: balance; } .sheet :global(.starts a::after) { content: "\2192"; font-weight: 440; } .sheet :global(.starts a:hover) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+  @media (min-width: 961px) { .sheet :global(.starts) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 72px); margin-top: 12px; } .sheet :global(.starts a) { height: 100%; border-top: 3px solid var(--ink); } } @media (max-width: 960px) { .sheet :global(.starts li + li) { border-top: 1.5px solid var(--line); } }
+  /* Somebody chose a question. Now there is one thing on the screen: which town? */
+  .which:not(.several) .sheet, .which .next1 { display: none; } .opening.which { grid-template-areas: "say map map"; } .opening.which.several { grid-template-areas: "say map map" "sheet sheet sheet"; }
+  @media (min-width: 961px) { .several .sheet :global(.ans-which) { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 72px); } }
+  .sheet :global(.ans + .or) { margin-top: 26px; } h1 :global(b) { display: block; font-weight: 820; }
+  .sheet.night { border-top: 1px solid var(--line); min-height: 0; }
+  /* What we don't have gets the whole width, and what else we know comes under it. */
+  @media (min-width: 961px) { .opening.unlit { grid-template-areas: "say map map" "sheet sheet sheet" "next next next"; } .unlit .sheet { padding-right: var(--gut); } .unlit .next1 { padding-left: var(--gut); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet.came :global(.ans) { animation: settle .4s cubic-bezier(.2, .7, .1, 1); } @keyframes settle { from { opacity: 0; transform: translateY(10px); } }
+    .sheet.lights-on { animation: light .55s cubic-bezier(.3, .6, .2, 1); } @keyframes light { from { clip-path: circle(0 at 12% 0); } to { clip-path: circle(150% at 12% 0); } }
+  }
+  @media (max-width: 960px) {
+    .opening { display: block; } .lede { padding: 22px var(--gut) 18px; gap: 11px; } h1 { font-size: clamp(26px, 6.95vw, 46px); } .sheet { min-height: 0; padding: 20px var(--gut) 14px; } .next1 { padding: 16px var(--gut) 10px; border: 0; } .land { justify-self: auto; width: auto; min-width: 0; margin: 14px 0 0; }
+  }
+  /* A short word is a poster on a phone. */
+  @media (max-width: 760px) { .sheet :global(.ans-big:not(.off)) { font-size: min(136px, calc(138vw / var(--c))); } .find { margin-top: 5px; } .find input { height: 56px; font-size: 17px; padding-inline: 14px; } .find .hint { font-size: 17px; left: 16px; color: inherit; } .sheet :global(:is(.ans-instead, .ans-side)) { font-size: 17px; } .find button { padding: 0 20px; font-size: 17px; } }
+  @media (max-width: 345px) { .find .hint { font-size: 15px; left: 12px; } .find button { padding: 0 13px; } }
 </style>

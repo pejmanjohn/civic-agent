@@ -1,0 +1,19 @@
+{
+  "title": "Sitka's next meetings, and the last ones",
+  "publisher": "City of Sitka",
+  "url": "https://sitka.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the city's calendar for the next 60 days, and past meetings of the City and Borough Assembly.",
+  "leaves_out": "Meetings the city keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When does Sitka's council meet next?",
+    "answers": "Tuesday, December 29 at 6 pm. The agenda is out."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "City and Borough Assembly"
+}

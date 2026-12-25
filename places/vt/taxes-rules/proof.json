@@ -1,0 +1,184 @@
+{
+ "documents": [
+  {
+   "id": "04041",
+   "url": "https://legislature.vermont.gov/statutes/section/32/129/04041",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-act16920act20summary",
+   "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT169/ACT169%20Act%20Summary.pdf",
+   "sha256": "4d2d9eec8078ba7ba25cbfad9dab5ffe7882b7ec255fc4c3a0c1d5782ca3b31b"
+  },
+  {
+   "id": "homestead-declaration",
+   "url": "https://tax.vermont.gov/property/homestead-declaration",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-credit",
+   "url": "https://tax.vermont.gov/property/property-tax-credit",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "03802",
+   "url": "https://legislature.vermont.gov/statutes/section/32/125/03802",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "tax-exemptions-veterans",
+   "url": "https://veterans.vermont.gov/benefits-and-services/veteran-benefits/tax-exemptions-veterans",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "04404",
+   "url": "https://legislature.vermont.gov/statutes/section/32/131/04404",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "local-option-tax",
+   "url": "https://tax.vermont.gov/business/local-option-tax",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "06067",
+   "url": "https://legislature.vermont.gov/statutes/section/32/154/06067",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "04041",
+   "as_printed": "On April 1, the listers shall proceed to take up such inventories"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "04041",
+   "as_printed": "enable them to appraise it at its fair market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-act16920act20summary",
+   "page": 1,
+   "as_printed": "for the purpose of setting homestead property tax rates in fiscal year 2027"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-declaration",
+   "as_printed": "You must file a Homestead Declaration annually by the April filing deadline"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-declaration",
+   "as_printed": "You then must pay the higher of the two rates, a penalty"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "property-tax-credit",
+   "as_printed": "The maximum credit is $5,600 for the State education property tax portion and $2,400 for the municipal property tax portion"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "property-tax-credit",
+   "as_printed": "You were domiciled in Vermont for the entire taxable year"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "property-tax-credit",
+   "as_printed": "2025 $115,400"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-credit",
+   "as_printed": "you must meet ALL of the following eligibility requirements"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-credit",
+   "as_printed": "2025 $115,400"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-credit",
+   "as_printed": "you must meet ALL of the following eligibility requirements"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-credit",
+   "as_printed": "2025 $115,400"
+  },
+  {
+   "entry": "veterans",
+   "doc": "03802",
+   "as_printed": "to the extent of $10,000.00 of appraisal value"
+  },
+  {
+   "entry": "veterans",
+   "doc": "03802",
+   "as_printed": "disability compensation for at least 50 percent disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "03802",
+   "as_printed": "before May 1 of each year"
+  },
+  {
+   "entry": "veterans-town",
+   "doc": "tax-exemptions-veterans",
+   "as_printed": "State law mandates a minimum $10,000 exemption, although towns are given the option of increasing the exemption to $40,000"
+  },
+  {
+   "entry": "veterans-town",
+   "doc": "tax-exemptions-veterans",
+   "as_printed": "will be taxed at $180,000"
+  },
+  {
+   "entry": "appeal",
+   "doc": "04404",
+   "as_printed": "Within 14 days after the date of notice thereof, a person aggrieved by the final decision of the listers"
+  },
+  {
+   "entry": "appeal",
+   "doc": "04404",
+   "as_printed": "by lodging his or her appeal with the town clerk"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-act16920act20summary",
+   "page": 1,
+   "as_printed": "nonhomestead property tax rate in fiscal year 2027 at $1.643 per $100.00 of equalized education property value"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "local-option-tax",
+   "as_printed": "Local Option Sales Tax: 6% sales tax + 1% = 7% total tax"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "local-option-tax",
+   "as_printed": "A municipality may vote to levy the following 1% Local Option Taxes"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "law-act16920act20summary",
+   "page": 1,
+   "as_printed": "increasing the maximum income threshold from $47,000.00 to $50,000.00 for both the statewide and municipal circuit breakers"
+  },
+  {
+   "entry": "coming-own-home-2",
+   "doc": "06067",
+   "as_printed": "under subdivision 6066(a)(3) of this title greater than $2,600.00"
+  },
+  {
+   "entry": "coming-own-home-2",
+   "doc": "06067",
+   "as_printed": "subdivisions 6066(a)(1), (2), and (4) of this title greater than $6,000.00"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "local-option-tax",
+   "as_printed": "Local Option Sales Tax: 6% sales tax + 1% = 7% total tax"
+  }
+ ]
+}

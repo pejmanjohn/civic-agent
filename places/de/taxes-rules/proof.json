@@ -1,0 +1,146 @@
+{
+ "documents": [
+  {
+   "id": "index",
+   "url": "https://delcode.delaware.gov/title9/c083/sc01/index.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "senior-relief",
+   "url": "https://finance.delaware.gov/senior-relief/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "tax-assistance-programs",
+   "url": "https://sussexcountyde.gov/tax-assistance-programs",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "index-2",
+   "url": "https://delcode.delaware.gov/title14/c019/sc01/index.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "why-delaware",
+   "url": "https://firststeps.delaware.gov/why-delaware/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "step-4-gross-receipts-taxes",
+   "url": "https://revenue.delaware.gov/business-tax-forms/doing-business-in-delaware/step-4-gross-receipts-taxes/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "index",
+   "as_printed": "shall be assessed at its fair market value as of the date of the most recent reassessment base year in the county"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "index",
+   "as_printed": "must be reassessed by the county in which the real property is located at least once every 5 years"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "index",
+   "as_printed": "at least once every 5 years"
+  },
+  {
+   "entry": "own-home",
+   "doc": "senior-relief",
+   "as_printed": "Homeowners age 65 or over are eligible for a tax credit"
+  },
+  {
+   "entry": "own-home",
+   "doc": "senior-relief",
+   "as_printed": "may only be used against property taxes on a primary residence"
+  },
+  {
+   "entry": "over-65",
+   "doc": "senior-relief",
+   "as_printed": "a tax credit against regular school property taxes of 50 percent (up to $500)"
+  },
+  {
+   "entry": "over-65",
+   "doc": "senior-relief",
+   "as_printed": "Application Deadline: April 30th"
+  },
+  {
+   "entry": "over-65",
+   "doc": "senior-relief",
+   "as_printed": "must pay their property tax bill in full by the end of each tax year"
+  },
+  {
+   "entry": "over-65-how-long",
+   "doc": "senior-relief",
+   "as_printed": "on or after January 1, 2018 will be required to have been legally domiciled within the State for a period of at least 10 consecutive years"
+  },
+  {
+   "entry": "over-65-how-long",
+   "doc": "senior-relief",
+   "as_printed": "at least 3 consecutive years"
+  },
+  {
+   "entry": "over-65-county",
+   "doc": "tax-assistance-programs",
+   "as_printed": "Income other than Social Security cannot exceed $6,000 for single, or $7,500 if married"
+  },
+  {
+   "entry": "over-65-county",
+   "doc": "tax-assistance-programs",
+   "as_printed": "Exemption is applied to taxable assessment up to $229,000 of Assessed value"
+  },
+  {
+   "entry": "disability",
+   "doc": "tax-assistance-programs",
+   "as_printed": "Totally disabled; Full-time resident of Sussex County for the preceding five (5) years"
+  },
+  {
+   "entry": "disability",
+   "doc": "tax-assistance-programs",
+   "as_printed": "Income other than Social Security cannot exceed $6,000 for single, or $7,500 if married"
+  },
+  {
+   "entry": "veterans",
+   "doc": "index-2",
+   "as_printed": "100% disability compensation due to a service-connected, permanent and total disability based on individual unemployability or a 100% disability rating"
+  },
+  {
+   "entry": "veterans",
+   "doc": "index-2",
+   "as_printed": "a credit against taxation in the full amount of tax liability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "index-2",
+   "as_printed": "If authorized by majority vote of the whole school board"
+  },
+  {
+   "entry": "appeal",
+   "doc": "index",
+   "as_printed": "shall prior to March 15 file written notice thereof with the Board"
+  },
+  {
+   "entry": "appeal",
+   "doc": "index",
+   "as_printed": "for Kent County or its representatives shall hear appeals"
+  },
+  {
+   "entry": "appeal",
+   "doc": "index",
+   "as_printed": "from March 1 to May 31 of each year"
+  },
+  {
+   "entry": "state-part",
+   "doc": "why-delaware",
+   "as_printed": "Delaware has no sales tax, no VAT, and no state real property taxes"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "step-4-gross-receipts-taxes",
+   "as_printed": "Delaware does not impose a state or local sales tax"
+  }
+ ]
+}

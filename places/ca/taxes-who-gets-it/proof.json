@@ -1,0 +1,296 @@
+{
+ "documents": [
+  {
+   "id": "workbook",
+   "url": "https://bythenumbers.sco.ca.gov/api/views/cigd-fqva/files/6f188443-ca24-4ea6-8f0f-71d7fd9fd1d4?download=true&filename=PropertyTax_DataSet_2019-20_to_2025-26_20260406_V2.xlsx",
+   "sha256": "e983b1a317a69186b3e6927f5dae011095c209d237d8fc50b6e56da0681c462d"
+  },
+  {
+   "id": "car-fee-cities",
+   "url": "https://bythenumbers.sco.ca.gov/resource/rrtv-rsj9.csv?$select=entity_name,county,line_description,value,row_number&$where=fiscal_year='2025'%20AND%20line_description%20like%20'Property%20Tax%20In-Lieu%20of%20Vehicle%20License%20Fees%25'&$order=row_number&$limit=9000",
+   "changes": "when a city files late or corrects its report"
+  },
+  {
+   "id": "car-fee-counties",
+   "url": "https://bythenumbers.sco.ca.gov/resource/emxv-k8xv.csv?$select=entity_name,line_description,values,index&$where=fiscal_year='2025'%20AND%20line_description%20like%20'Property%20Tax%20In-Lieu%20of%20Vehicle%20License%20Fees%25'&$order=index&$limit=9000",
+   "changes": "when a county files late or corrects its report"
+  },
+  {
+   "id": "sf-six-month",
+   "url": "https://media.api.sf.gov/documents/Six-Month_Report_FY25-26_FINAL.pdf",
+   "sha256": "4288b113fe5e27fae85cd3124fa58863d78a262d85d821e0eeafaf268c4efe22",
+   "official": "San Francisco's city government keeps its reports on this address. This is the Controller's Six-Month Budget Status Report."
+  },
+  {
+   "id": "los-angeles",
+   "url": "https://auditor.lacounty.gov/revenue-allocation-summary/",
+   "changes": "every fall, when the county adds a year. The figures are its two tables for FY 2026-2027",
+   "official": "Los Angeles County's own Auditor-Controller. The slip of that county is printed as it has it."
+  },
+  {
+   "id": "sacramento",
+   "url": "https://assessor.saccounty.gov/content/dam/assessor/documents/2025_Assessor_Annual_Report.pdf",
+   "sha256": "d8403704fe08d4a6d0a9da6603875655f27b1d5dc6cad75ae35440f6f267a038",
+   "official": "Sacramento County's own Assessor. The slip of that county is printed as it has it."
+  }
+ ],
+ "totals": [
+  {
+   "says": "All tax charged for Yuba Community College, the only college district in Colusa County: the 1% and the voter-approved debt",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K1349",
+   "near": "Yuba Community College",
+   "as_printed": "9,992,031",
+   "adds_up": {
+    "place": "ca/colusa-county",
+    "measure": "levied",
+    "category": "Community college",
+    "period": "2024"
+   }
+  },
+  {
+   "says": "All tax charged for Kern Community College, the only college district in Inyo County: the 1% and the voter-approved debt",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K1511",
+   "near": "Kern Community College",
+   "as_printed": "205,085",
+   "adds_up": {
+    "place": "ca/inyo-county",
+    "measure": "levied",
+    "category": "Community college",
+    "period": "2024"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "ca/nevada-county",
+   "measure": "levied",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K1871",
+   "near": "Sierra Joint Community College",
+   "as_printed": "27,573,675"
+  },
+  {
+   "place": "ca/san-francisco",
+   "measure": "levied",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K2103",
+   "near": "City College of San Francisco",
+   "as_printed": "104,432,552"
+  },
+  {
+   "place": "ca/siskiyou-county",
+   "measure": "levied",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K2306",
+   "near": "Siskiyou Joint Community College",
+   "as_printed": "7,124,076"
+  },
+  {
+   "place": "ca/stanislaus-county",
+   "measure": "levied",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K2404",
+   "near": "Yosemite Community College",
+   "as_printed": "69,261,268"
+  },
+  {
+   "place": "ca/sutter-county",
+   "measure": "levied",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K2419",
+   "near": "Yuba Community College",
+   "as_printed": "14,759,798"
+  },
+  {
+   "place": "ca/tehama-county",
+   "measure": "levied",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K2437",
+   "near": "Shasta-Tehama-Trinity Community College",
+   "as_printed": "7,164,365"
+  },
+  {
+   "place": "ca/tuolumne-county",
+   "measure": "levied",
+   "category": "Community college",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_SCHOOL_DIST_PROP_TAX",
+   "cell": "K2526",
+   "near": "Yosemite Community College",
+   "as_printed": "9,721,311"
+  },
+  {
+   "place": "ca/alpine-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV61",
+   "near": "Alpine",
+   "as_printed": "1,010,783"
+  },
+  {
+   "place": "ca/amador-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV62",
+   "near": "Amador",
+   "as_printed": "1,454,010"
+  },
+  {
+   "place": "ca/calaveras-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV64",
+   "near": "Calaveras",
+   "as_printed": "14,051,828"
+  },
+  {
+   "place": "ca/colusa-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV65",
+   "near": "Colusa",
+   "as_printed": "4,303,496"
+  },
+  {
+   "place": "ca/glenn-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV70",
+   "near": "Glenn",
+   "as_printed": "1,949,793"
+  },
+  {
+   "place": "ca/mariposa-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV81",
+   "near": "Mariposa",
+   "as_printed": "1,895,647"
+  },
+  {
+   "place": "ca/modoc-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV84",
+   "near": "Modoc",
+   "as_printed": "643,750"
+  },
+  {
+   "place": "ca/siskiyou-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV106",
+   "near": "Siskiyou",
+   "as_printed": "2,818,500"
+  },
+  {
+   "place": "ca/tehama-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV111",
+   "near": "Tehama",
+   "as_printed": "2,892,670"
+  },
+  {
+   "place": "ca/tuolumne-county",
+   "measure": "levied",
+   "category": "Special districts",
+   "period": "2024",
+   "doc": "workbook",
+   "sheet": "LG_PROP_TAX_ALLOC_TOT",
+   "cell": "AV114",
+   "near": "Tuolumne",
+   "as_printed": "5,370,541"
+  },
+  {
+   "place": "ca/los-angeles-county",
+   "measure": "levied",
+   "category": "County",
+   "period": "2026",
+   "doc": "los-angeles",
+   "near": "Unincorporated Areas - County",
+   "as_printed": "5,550,844,128",
+   "page": 1
+  },
+  {
+   "place": "ca/sacramento-county",
+   "measure": "part",
+   "category": "Schools",
+   "period": "2025",
+   "doc": "sacramento",
+   "page": 6,
+   "near": "Schools",
+   "as_printed": "49.1"
+  },
+  {
+   "place": "ca/sacramento-county",
+   "measure": "part",
+   "category": "City or town",
+   "period": "2025",
+   "doc": "sacramento",
+   "page": 6,
+   "near": "Incorporated Cities",
+   "as_printed": "11"
+  },
+  {
+   "place": "ca/sacramento-county",
+   "measure": "part",
+   "category": "County",
+   "period": "2025",
+   "doc": "sacramento",
+   "page": 6,
+   "near": "County General Fund",
+   "as_printed": "15.8"
+  }
+ ]
+}

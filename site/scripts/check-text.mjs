@@ -9,8 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { gzipSync } from 'node:zlib';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), LIMIT = 150 * 1024;
-/* The shorter home page brings this back to 150. */
-const ROOM = { '/': 2 * 1024 };
+/* The old home page draws every bright county into itself, and there are more with each state. The new one weighs 54 KB. Take this out with it. */
 const files = (existsSync(root) ? readdirSync(root, { recursive: true }) : []).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
 if (!files.length) { console.error(`There are no pages in ${root}. Build the site first: npm run build`); process.exit(1); }
 const moved = new Set(readFileSync(join(root, '_redirects'), 'utf8').split('\n').filter((l) => l.startsWith('/') && !/ 200$/.test(l)).map((l) => l.split(' ')[0]));
@@ -43,8 +42,8 @@ for (const file of files) {
   /* Data for the scripts on a page. One bad character stops every chart on it from working. */
   for (const [, json] of html.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/g)) { try { JSON.parse(json); } catch (error) { say(`data a script cannot read: ${error.message}`); } }
   const h1 = (body.match(/<h1\b/g) ?? []).length;
-  /* The Worker writes the heading of /_who. */
-  if (h1 !== 1 && page !== '/_who') say(`${h1} h1 headings`);
+  /* The Worker writes the headings of /_who and /_answer. */
+  if (h1 !== 1 && !['/_who', '/_answer'].includes(page)) say(`${h1} h1 headings`);
   /* Only the template may be blank. A page that lost its words still has its headings, so look inside them. */
   if (page !== '/_place') for (const [, level, words] of body.matchAll(/<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/g)) if (!plain(words).trim()) say(`an ${level} with nothing in it`);
   const here = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]), twice = here.find((id, i) => here.indexOf(id) !== i);
@@ -56,12 +55,17 @@ for (const file of files) {
   for (const a of [...assets]) if (a.endsWith('.js')) for (const [, more] of readFileSync(join(root, a), 'utf8').matchAll(/from"\.\/([^"]+\.js)"/g)) assets.add(`/_a/${more}`);
   const size = gzipSync(html).length + [...assets].reduce((n, a) => n + weigh(join(root, a)), 0);
   if (size > heaviest[0]) heaviest = [size, page];
-  if (size > LIMIT + (ROOM[page] ?? 0)) say(`${Math.round(size / 1024)} KB compressed`);
+  if (size > LIMIT) say(`${Math.round(size / 1024)} KB compressed`);
 }
 for (const [page, href] of links) {
   const [path, hash] = href.replaceAll('&amp;', '&').split('?')[0].split('#'), at = path === '/' ? '/' : path.replace(/\/$/, '');
   if (moved.has(at)) problems.push(`${page}: links to ${at}, which has moved`);
-  else if (!ids.has(at) && drawn.has(at)) continue;
+  /* A place without a page of its own, or an answer about any place: the Worker makes both. */
+  else if (!ids.has(at) && drawn.has(at.replace(/\/ask\/[a-z-]+$/, ''))) continue;
+  /* One vote of a council has an answer of its own when it stands on the page of its votes. */
+  else if (/\/ask\/decisions\/[\w-]+$/.test(at)) { const [place, item] = at.split('/ask/decisions/'); if (!ids.get(`${place}/laws`)?.has(item)) problems.push(`${page}: no vote ${item} on ${place}/laws`); }
+  /* The Worker draws who decides things in a town. */
+  else if (at.startsWith('/who/')) { if (!drawn.has(at.slice(4))) problems.push(`${page}: no place at ${at}`); }
   else if (!ids.has(at)) { if (!existsSync(join(root, at)) || !statSync(join(root, at)).isFile()) problems.push(`${page}: no page at ${at}`); }
   else if (hash && !ids.get(at).has(hash)) problems.push(`${page}: nothing called #${hash} on ${at}`);
 }

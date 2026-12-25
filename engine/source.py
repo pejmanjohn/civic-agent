@@ -114,7 +114,7 @@ _REPLAY = {**dict.fromkeys(("doc", "id_column", "matches", "period", "period_as"
 SHAPES = {
     "source.json": {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",
-                         "beside", "added_by", "none", "see"), TEXT),
+                         "beside", "added_by", "none", "see", "adapter", "body", "wanted"), TEXT),
         "headline": {"asks": TEXT, "answers": TEXT},
         "records": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": MARK, "name": TEXT},
         "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose"), TEXT)},
@@ -122,6 +122,8 @@ SHAPES = {
     "proof.json": {
         "documents": [{**dict.fromkeys(("id", "url", "official", "official_url", "archived", "approved_by", "approved_url", "changes"), TEXT), "sha256": MARK}],
         "totals": [{**_PLACE_IN_FILE, "adds_up": _PLACE_IN_FILE}], "checks": [_PLACE_IN_FILE], "replay": _REPLAY,
+        "words": [{**dict.fromkeys(("entry", "doc", "as_printed"), TEXT), "page": NUMBER}],
+        "renewed": {"on": TEXT, "period": TEXT, "open": WORDS},
     },
     "notes.json": [dict.fromkeys(("place", "measure", "category", "period", "kind", "note"), TEXT)],
 }

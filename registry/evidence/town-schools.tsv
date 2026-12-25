@@ -1,4 +1,86 @@
 town	schools
+ak/adak	aleutian-region
+ak/akiak	yupiit
+ak/alakanuk	lower-yukon
+ak/aleknagik	southwest-region
+ak/allakaket	yukon-koyukuk
+ak/angoon	chatham
+ak/aniak	kuspuk
+ak/anvik	iditarod
+ak/atka	aleutian-region
+ak/bethel	lower-kuskokwim
+ak/bettles	yukon-koyukuk
+ak/brevig-mission	bering-strait
+ak/chefornak	lower-kuskokwim
+ak/chevak	kashunamiut
+ak/chuathbaluk	kuspuk
+ak/clarks-point	southwest-region
+ak/coffman-cove	southeast-island
+ak/delta-junction	delta-greely
+ak/diomede	bering-strait
+ak/eagle	alaska-gateway
+ak/edna-bay	southeast-island
+ak/eek	lower-kuskokwim
+ak/ekwok	southwest-region
+ak/elim	bering-strait
+ak/emmonak	lower-yukon
+ak/fort-yukon	yukon-flats
+ak/gambell	bering-strait
+ak/golovin	bering-strait
+ak/goodnews-bay	lower-kuskokwim
+ak/grayling	iditarod
+ak/gustavus	chatham
+ak/holy-cross	iditarod
+ak/hooper-bay	lower-yukon
+ak/hughes	yukon-koyukuk
+ak/huslia	yukon-koyukuk
+ak/kaltag	yukon-koyukuk
+ak/kasaan	southeast-island
+ak/kotlik	lower-yukon
+ak/koyuk	bering-strait
+ak/koyukuk	yukon-koyukuk
+ak/kwethluk	lower-kuskokwim
+ak/lower-kalskag	kuspuk
+ak/manokotak	southwest-region
+ak/marshall	lower-yukon
+ak/mcgrath	iditarod
+ak/mekoryuk	lower-kuskokwim
+ak/mountain-village	lower-yukon
+ak/napakiak	lower-kuskokwim
+ak/napaskiak	lower-kuskokwim
+ak/new-stuyahok	southwest-region
+ak/nightmute	lower-kuskokwim
+ak/nikolai	iditarod
+ak/nulato	yukon-koyukuk
+ak/nunam-iqua	lower-yukon
+ak/nunapitchuk	lower-kuskokwim
+ak/pilot-station	lower-yukon
+ak/platinum	lower-kuskokwim
+ak/port-alexander	southeast-island
+ak/quinhagak	lower-kuskokwim
+ak/ruby	yukon-koyukuk
+ak/russian-mission	lower-yukon
+ak/saint-george	pribilof
+ak/saint-michael	bering-strait
+ak/saint-paul	pribilof
+ak/savoonga	bering-strait
+ak/scammon-bay	lower-yukon
+ak/shageluk	iditarod
+ak/shaktoolik	bering-strait
+ak/shishmaref	bering-strait
+ak/stebbins	bering-strait
+ak/tanana	yukon-koyukuk
+ak/teller	bering-strait
+ak/tenakee-springs	chatham
+ak/thorne-bay	southeast-island
+ak/togiak	southwest-region
+ak/toksook-bay	lower-kuskokwim
+ak/unalakleet	bering-strait
+ak/upper-kalskag	kuspuk
+ak/wales	bering-strait
+ak/whale-pass	southeast-island
+ak/white-mountain	bering-strait
+ak/whittier	chugach
 al/abbeville	henry-county
 al/adamsville	jefferson-county
 al/addison	winston-county
@@ -38,6 +120,7 @@ al/belk	fayette-county
 al/benton	lowndes-county
 al/berlin	cullman-county
 al/berry	fayette-county
+al/bessemer	bessemer-city
 al/billingsley	autauga-county
 al/birmingham	birmingham-city
 al/black	geneva-county
@@ -96,6 +179,7 @@ al/courtland	lawrence-county
 al/cowarts	houston-county
 al/creola	mobile-county
 al/crossville	dekalb-county
+al/cuba	sumter-county
 al/cullman	cullman-city
 al/cusseta	chambers-county
 al/dadeville	tallapoosa-county
@@ -122,7 +206,9 @@ al/elberta	baldwin-county
 al/eldridge	walker-county
 al/elkmont	limestone-county
 al/elmore	elmore-county
+al/emelle	sumter-county
 al/enterprise	enterprise-city
+al/epes	sumter-county
 al/ethelsville	pickens-county
 al/eufaula	eufaula-city
 al/eutaw	greene-county
@@ -150,10 +236,12 @@ al/fulton	clarke-county
 al/fultondale	jefferson-county
 al/fyffe	dekalb-county
 al/gadsden	gadsden-city
+al/gainesville	sumter-county
 al/gantt	covington-county
 al/garden-city	cullman-county
 al/gardendale	jefferson-county
 al/gaylesville	cherokee-county
+al/geiger	sumter-county
 al/geneva	geneva-city
 al/georgiana	butler-county
 al/geraldine	dekalb-county
@@ -240,6 +328,7 @@ al/lineville	clay-county
 al/lipscomb	jefferson-county
 al/lisman	choctaw-county
 al/littleville	colbert-county
+al/livingston	sumter-county
 al/loachapoka	lee-county
 al/lockhart	covington-county
 al/locust-fork	blount-county
@@ -261,6 +350,7 @@ al/mckenzie	butler-county
 al/mcmullen	pickens-county
 al/memphis	pickens-county
 al/mentone	dekalb-county
+al/midfield	midfield-city
 al/midland-city	dale-county
 al/midway	bullock-county
 al/millbrook	elmore-county
@@ -304,6 +394,8 @@ al/oneonta	oneonta-city
 al/onycha	covington-county
 al/opelika	opelika-city
 al/opp	opp-city
+al/orange-beach	orange-beach-city
+al/orrville	dallas-county
 al/owens-cross-roads	madison-county
 al/oxford	oxford-city
 al/ozark	ozark-city
@@ -414,6 +506,7 @@ al/union-grove	marshall-county
 al/union-springs	bullock-county
 al/uniontown	perry-county
 al/valley	chambers-county
+al/valley-grande	dallas-county
 al/valley-head	dekalb-county
 al/vernon	lamar-county
 al/vestavia-hills	vestavia-hills-city
@@ -440,6 +533,7 @@ al/winfield	winfield-city
 al/woodland	randolph-county
 al/woodville	jackson-county
 al/yellow-bluff	wilcox-county
+al/york	sumter-county
 ar/adona	perryville
 ar/alexander	bryant
 ar/alicia	lawrence-county
@@ -456,6 +550,7 @@ ar/arkansas-city	mcgehee
 ar/ash-flat	highland
 ar/ashdown	ashdown
 ar/atkins	atkins
+ar/aubrey	lee-county
 ar/augusta	augusta
 ar/austin	cabot
 ar/avoca	rogers
@@ -488,6 +583,7 @@ ar/blevins	blevins
 ar/blue-eye	green-forest
 ar/blue-mountain	magazine
 ar/bluff-city	prescott
+ar/blytheville	blytheville
 ar/bodcaw	nevada
 ar/bonanza	hackett
 ar/bono	westside-consolidated-school-district
@@ -501,6 +597,7 @@ ar/brookland	brookland
 ar/bryant	bryant
 ar/buckner	lafayette-county
 ar/bull-shoals	flippin
+ar/burdette	blytheville
 ar/cabot	cabot
 ar/caddo-valley	arkadelphia
 ar/caldwell	forrest-city
@@ -570,6 +667,7 @@ ar/east-camden	harmony-grove-school-district-clark-county
 ar/edmondson	west-memphis
 ar/egypt	westside-consolidated-school-district
 ar/el-dorado	el-dorado
+ar/elaine	marvell
 ar/elkins	fayetteville
 ar/elm-springs	springdale
 ar/emerson	emerson-taylor-bradley
@@ -640,9 +738,11 @@ ar/hartman	westside-school-district
 ar/haskell	harmony-grove-school-district-saline-county
 ar/hatfield	mena
 ar/havana	western-yell-county
+ar/haynes	lee-county
 ar/hazen	hazen
 ar/heber-springs	heber-springs
 ar/hector	hector
+ar/helena-west-helena	helena-west-helena
 ar/hermitage	hermitage
 ar/hickory-ridge	cross-county
 ar/higden	west-side
@@ -685,6 +785,7 @@ ar/kingsland	cleveland-county
 ar/knobel	corning
 ar/knoxville	lamar
 ar/lafe	marmaduke
+ar/lagrange	lee-county
 ar/lake-view	barton-lexa
 ar/lake-village	lakeside-school-district-ashley-county
 ar/lakeview	mountain-home
@@ -717,11 +818,13 @@ ar/malvern	malvern-special
 ar/mammoth-spring	mammoth-spring
 ar/manila	manila
 ar/mansfield	mansfield
+ar/marianna	lee-county
 ar/marie	rivercrest
 ar/marion	marion
 ar/marked-tree	marked-tree
 ar/marmaduke	marmaduke
 ar/marshall	searcy-county
+ar/marvell	marvell
 ar/maumelle	pulaski-county-special
 ar/mayflower	mayflower
 ar/maynard	maynard
@@ -742,6 +845,7 @@ ar/monette	buffalo-island-central
 ar/monticello	monticello
 ar/montrose	lakeside-school-district-ashley-county
 ar/moorefield	batesville
+ar/moro	lee-county
 ar/morrilton	south-conway-county
 ar/morrison-bluff	scranton
 ar/mount-ida	mount-ida
@@ -819,6 +923,7 @@ ar/rison	cleveland-county
 ar/rockport	malvern-special
 ar/roe	clarendon
 ar/rogers	rogers bentonville
+ar/rondo	lee-county
 ar/rose-bud	rose-bud
 ar/rosston	nevada
 ar/rudy	alma
@@ -991,6 +1096,7 @@ az/tolleson	tolleson-union tolleson fowler littleton
 az/tombstone	tombstone
 az/tucson	tucson vail sunnyside amphitheater flowing-wells
 az/tusayan	grand-canyon
+az/wellton	antelope-union wellton
 az/wickenburg	wickenburg
 az/willcox	willcox
 az/williams	williams
@@ -1739,6 +1845,7 @@ co/yampa	south-routt-school-district-re
 co/yuma	yuma
 ct/andover-town	regional-school-district-08
 ct/ashford-town	regional-school-district-19
+ct/bantam	regional-school-district-20
 ct/barkhamsted-town	regional-school-district-07
 ct/beacon-falls-town	regional-school-district-16
 ct/bethany-town	regional-school-district-05
@@ -1751,16 +1858,20 @@ ct/deep-river-town	regional-school-district-04
 ct/durham-town	regional-school-district-13
 ct/easton-town	regional-school-district-09
 ct/essex-town	regional-school-district-04
+ct/goshen-town	regional-school-district-20
 ct/haddam-town	regional-school-district-17
 ct/harwinton-town	regional-school-district-10
 ct/hebron-town	regional-school-district-08
 ct/kent-town	regional-school-district-01
 ct/killingworth-town	regional-school-district-17
+ct/litchfield	regional-school-district-20
+ct/litchfield-town	regional-school-district-20
 ct/lyme-town	regional-school-district-18
 ct/mansfield-town	regional-school-district-19
 ct/marlborough-town	regional-school-district-08
 ct/middlebury-town	regional-school-district-15
 ct/middlefield-town	regional-school-district-13
+ct/morris-town	regional-school-district-20
 ct/new-hartford-town	regional-school-district-07
 ct/north-canaan-town	regional-school-district-01
 ct/old-lyme-town	regional-school-district-18
@@ -1771,6 +1882,7 @@ ct/roxbury-town	regional-school-district-12
 ct/salisbury-town	regional-school-district-01
 ct/sharon-town	regional-school-district-01
 ct/southbury-town	regional-school-district-15
+ct/warren-town	regional-school-district-20
 ct/washington-town	regional-school-district-12
 ct/willington-town	regional-school-district-19
 ct/woodbridge-town	regional-school-district-05
@@ -4668,6 +4780,7 @@ il/greene-township-mercer-county	sherrard
 il/greenfield	greenfield
 il/greenup	cumberland
 il/greenup-township	cumberland
+il/greenview	greenview
 il/greenville	bond-county
 il/greenville-township	bureau-valley
 il/greenwood	woodstock
@@ -5371,6 +5484,8 @@ il/pana	pana
 il/pana-township	pana
 il/panama	hillsboro
 il/panola	el-paso-gridley
+il/papineau	st-anne
+il/papineau-township	st-anne
 il/paris	paris-union
 il/paris-township	paris-union
 il/park-city	warren-township woodland-community-consolidated-school-district-50 waukegan
@@ -5720,6 +5835,8 @@ il/springfield	springfield ball-chatham
 il/springfield-township	springfield
 il/squaw-grove-township	hinckley-big-rock
 il/st-albans-township	southeastern
+il/st-anne	st-anne
+il/st-anne-township	st-anne
 il/st-augustine	abingdon-avon
 il/st-charles	st-charles
 il/st-charles-township	st-charles school-district-u
@@ -9690,6 +9807,7 @@ ma/kingston-town	silver-lake
 ma/lakeville-town	freetown-lakeville
 ma/lancaster-town	nashoba
 ma/lanesborough-town	mount-greylock
+ma/lawrence	lawrence
 ma/leyden-town	pioneer-valley
 ma/lincoln-town	lincoln-sudbury
 ma/manchester-by-the-sea-town	manchester-essex
@@ -9739,6 +9857,7 @@ ma/shirley-town	ayer-shirley
 ma/somerset-town	somerset-berkley
 ma/southampton-town	hampshire
 ma/southborough-town	northborough-southborough
+ma/southbridge-town	southbridge
 ma/southwick-town	southwick-tolland-granville
 ma/spencer-town	spencer-east-brookfield
 ma/sterling-town	wachusett
@@ -9802,6 +9921,7 @@ me/bowdoin-town	school-administrative-district-75
 me/bowdoinham-town	school-administrative-district-75
 me/bradford-town	school-administrative-district-64
 me/bradley-town	regional-school-unit-34
+me/bremen-town	regional-school-unit-48
 me/bridgton-town	school-administrative-district-61
 me/brooks-town	school-administrative-district-03
 me/brownfield-town	school-administrative-district-72
@@ -9838,6 +9958,7 @@ me/cumberland-town	school-administrative-district-51
 me/cushing-town	regional-school-unit-13
 me/cyr-town	school-administrative-district-24
 me/dallas-town	regional-school-unit-78
+me/damariscotta-town	regional-school-unit-48
 me/danforth-town	school-administrative-district-14
 me/deer-isle-town	deer-isle-stonington
 me/denmark-town	school-administrative-district-72
@@ -9963,6 +10084,7 @@ me/new-portland-town	school-administrative-district-74
 me/new-sharon-town	regional-school-unit-09
 me/new-vineyard-town	regional-school-unit-09
 me/newburgh-town	regional-school-unit-22
+me/newcastle-town	regional-school-unit-48
 me/newfield-town	school-administrative-district-57
 me/newport-town	regional-school-unit-19
 me/newry-town	school-administrative-district-44
@@ -13411,6 +13533,7 @@ mn/victoria	eastern-carver-county waconia
 mn/vienna-township	luverne
 mn/viking	marshall-county-central
 mn/viking-township	marshall-county-central
+mn/village-of-minnetonka-beach	orono
 mn/villard	minnewaska
 mn/villard-township	staples-motley
 mn/vineland-township	climax-shelly
@@ -14610,6 +14733,7 @@ ms/bay-st-louis	bay-st-louis-waveland
 ms/beaumont	perry-county
 ms/beauregard	copiah-county
 ms/belmont	tishomingo-county
+ms/belzoni	humphreys-county
 ms/benoit	west-bolivar
 ms/bentonia	yazoo-county
 ms/beulah	west-bolivar
@@ -14623,6 +14747,7 @@ ms/boyle	cleveland
 ms/brandon	rankin-county
 ms/braxton	simpson-county
 ms/brookhaven	brookhaven
+ms/brooksville	noxubee-county
 ms/bruce	calhoun-county
 ms/bude	franklin-county
 ms/burnsville	tishomingo-county
@@ -14709,6 +14834,7 @@ ms/horn-lake	desoto-county
 ms/houston	chickasaw-county
 ms/indianola	sunflower-county
 ms/inverness	sunflower-county
+ms/isola	humphreys-county
 ms/itta-bena	greenwood-leflore
 ms/iuka	tishomingo-county
 ms/jackson	jackson
@@ -14727,11 +14853,13 @@ ms/lexington	holmes-county
 ms/liberty	amite-county
 ms/long-beach	long-beach
 ms/louin	west-jasper
+ms/louise	humphreys-county
 ms/louisville	louisville-municipal
 ms/lucedale	george-county
 ms/lula	coahoma-county
 ms/lumberton	lamar-county
 ms/lyon	coahoma-county
+ms/macon	noxubee-county
 ms/madison	madison-county
 ms/magee	simpson-county
 ms/magnolia	south-pike
@@ -14823,7 +14951,9 @@ ms/shannon	lee-county
 ms/shaw	west-bolivar
 ms/shelby	north-bolivar
 ms/shubuta	quitman
+ms/shuqualak	noxubee-county
 ms/sidon	greenwood-leflore
+ms/silver-city	humphreys-county
 ms/silver-creek	lawrence-county
 ms/slate-springs	calhoun-county
 ms/sledge	quitman-county
@@ -14874,6 +15004,7 @@ ms/winona	winona-montgomery-county
 ms/winstonville	north-bolivar
 ms/woodland	chickasaw-county
 ms/woodville	wilkinson-county
+ms/yazoo-city	yazoo-city-municipal
 mt/alberton	alberton-k-12
 mt/bainville	bainville-k-12
 mt/baker	baker-k-12
@@ -16360,6 +16491,7 @@ ne/ericson	wheeler-central
 ne/eustis	eustis-farnam
 ne/ewing	summerland
 ne/ewing-township	summerland
+ne/exeter	exeter-milligan-friend
 ne/fairbury	fairbury
 ne/fairmont	fillmore-central
 ne/falls-city	falls-city
@@ -16374,6 +16506,7 @@ ne/francis-township	west-holt
 ne/frankfort-township	crofton
 ne/franklin	franklin
 ne/fremont	fremont
+ne/friend	exeter-milligan-friend
 ne/fullerton	fullerton
 ne/fullerton-township	fullerton
 ne/gandy	stapleton
@@ -16472,6 +16605,7 @@ ne/lewellen	garden-county
 ne/lewiston	lewiston
 ne/lexington	lexington
 ne/liberty	lewiston
+ne/liberty-township-fillmore-county	exeter-milligan-friend
 ne/lincoln	lincoln
 ne/lincoln-township-franklin-county	wilcox-hildreth
 ne/lincoln-township-gage-county	beatrice
@@ -16519,6 +16653,7 @@ ne/midland-township-merrick-county	central-city
 ne/milford	milford
 ne/miller	sumner-eddyville-miller
 ne/miller-township	creighton
+ne/milligan	exeter-milligan-friend
 ne/minatare	minatare
 ne/minden	minden
 ne/mitchell	mitchell
@@ -16771,6 +16906,7 @@ ne/york	york
 ne/yutan	yutan
 nh/acworth-town	fall-mountain
 nh/albany-town	albany
+nh/alexandria-town	newfound
 nh/allenstown-town	allenstown
 nh/alstead-town	fall-mountain
 nh/alton-town	alton
@@ -16793,6 +16929,8 @@ nh/boscawen-town	merrimack-valley
 nh/bow-town	bow
 nh/bradford-town	kearsarge
 nh/brentwood-town	brentwood exeter-region-cooperative
+nh/bridgewater-town	pasquaney-school-district-sau
+nh/bristol-town	newfound
 nh/brookfield-town	governor-wentworth
 nh/brookline-town	brookline hollis-brookline-cooperative
 nh/campton-town	campton pemi-baker
@@ -16815,6 +16953,7 @@ nh/conway-town	conway
 nh/cornish-town	cornish
 nh/croydon-town	croydon
 nh/dalton-town	white-mountains
+nh/danbury-town	newfound
 nh/danville-town	timberlane
 nh/deerfield-town	deerfield
 nh/deering-town	hillsboro-deering-cooperative
@@ -16851,6 +16990,7 @@ nh/grantham-town	grantham
 nh/greenfield-town	contoocook-valley
 nh/greenland-town	greenland
 nh/greenville-town	mascenic
+nh/groton-town	pasquaney-school-district-sau
 nh/hampstead-town	hampstead
 nh/hampton-falls-town	hampton-falls winnacunnet-cooperative
 nh/hampton-town	hampton winnacunnet-cooperative
@@ -16859,6 +16999,7 @@ nh/hanover-town	dresden hanover
 nh/harrisville-town	harrisville
 nh/harts-location-town	harts-location
 nh/haverhill-town	haverhill-cooperative
+nh/hebron-town	pasquaney-school-district-sau
 nh/henniker-town	henniker john-stark
 nh/hill-town	hill
 nh/hillsborough-town	hillsboro-deering-cooperative
@@ -16907,6 +17048,7 @@ nh/nelson-town	nelson
 nh/new-boston-town	new-boston
 nh/new-castle-town	new-castle
 nh/new-durham-town	governor-wentworth
+nh/new-hampton-town	newfound
 nh/new-ipswich-town	mascenic
 nh/new-london-town	kearsarge
 nh/newbury-town	kearsarge
@@ -16998,6 +17140,7 @@ nj/andover	andover
 nj/andover-township	andover
 nj/asbury-park	asbury-park-city
 nj/atlantic-city	atlantic-city
+nj/atlantic-highlands	henry-hudson
 nj/audubon	audubon-borough
 nj/audubon-park	audubon-borough
 nj/avalon	avalon-borough
@@ -17047,6 +17190,7 @@ nj/butler	butler-borough
 nj/byram-township	byram-township lenape-valley
 nj/caldwell	caldwell-west-caldwell
 nj/califon	califon-borough north-hunterdon-voorhees
+nj/camden	camden-city
 nj/cape-may	cape-may-city lower-cape-may
 nj/carlstadt	carlstadt-borough carlstadt-east-rutherford
 nj/carneys-point-township	penns-grove-carneys-point
@@ -17181,6 +17325,7 @@ nj/hazlet-township	hazlet-township
 nj/helmetta	spotswood-borough
 nj/high-bridge	high-bridge-borough north-hunterdon-voorhees
 nj/highland-park	highland-park-borough
+nj/highlands	henry-hudson
 nj/hightstown	east-windsor
 nj/hillsborough-township	hillsborough-township
 nj/hillsdale	hillsdale-borough pascack-valley
@@ -18668,6 +18813,7 @@ ny/ripley-town	ripley-central
 ny/riverhead-town	riverhead-central shoreham-wading-river-central
 ny/riverside	corning-city
 ny/rochester-town	rondout-valley-central
+ny/rockland-town	rockland-central
 ny/rockville-centre	rockville-centre-union-free oceanside-union-free
 ny/rodman-town	south-jefferson-central
 ny/rome	rome-city sherrill-city oriskany-central
@@ -22776,12 +22922,14 @@ pa/highland-township-adams-county	gettysburg
 pa/highland-township-chester-county	octorara
 pa/highland-township-clarion-county	clarion
 pa/highland-township-elk-county	kane
+pa/highspire	steelton-highspire
 pa/hillsgrove-township	sullivan-county
 pa/hilltown-township	pennridge
 pa/hollenback-township	berwick
 pa/hollidaysburg	hollidaysburg
 pa/homer-city	homer-center
 pa/homer-township	coudersport
+pa/homestead	steel-valley
 pa/homewood	big-beaver-falls
 pa/honesdale	wayne-highlands
 pa/honey-brook	twin-valley
@@ -23280,6 +23428,7 @@ pa/muhlenberg-township	muhlenberg
 pa/muncy	muncy
 pa/muncy-creek-township	muncy
 pa/muncy-township	muncy
+pa/munhall	steel-valley
 pa/munster-township	penn-cambria
 pa/murrysville	franklin-regional-school-district
 pa/myerstown	eastern-lebanon-county
@@ -23906,6 +24055,7 @@ pa/st-thomas-township	tuscarora
 pa/standing-stone-township	towanda
 pa/starrucca	susquehanna
 pa/state-college	state-college
+pa/steelton	steelton-highspire
 pa/sterling-township	western-wayne
 pa/steuben-township	penncrest
 pa/stevens-township	wyalusing
@@ -24228,6 +24378,7 @@ pa/west-hanover-township	central-dauphin
 pa/west-hazleton	hazleton
 pa/west-hemlock-township	danville
 pa/west-hempfield-township	hempfield-school-district
+pa/west-homestead	steel-valley
 pa/west-keating-township	west-branch
 pa/west-kittanning	armstrong
 pa/west-lampeter-township	lampeter-strasburg
@@ -24363,11 +24514,13 @@ pa/youngwood	hempfield-area-school-district
 pa/zelienople	seneca-valley
 pa/zerbe-township	line-mountain
 ri/bristol-town	bristol-warren
+ri/central-falls	central-falls
 ri/charlestown-town	chariho
 ri/exeter-town	exeter-west-greenwich
 ri/foster-town	foster-glocester
 ri/glocester-town	foster-glocester
 ri/hopkinton-town	chariho
+ri/providence	providence
 ri/richmond-town	chariho
 ri/warren-town	bristol-warren
 ri/west-greenwich-town	exeter-west-greenwich
@@ -24463,6 +24616,7 @@ sc/greenwood	greenwood-school-district-50
 sc/greer	greenville-county spartanburg-school-district-5
 sc/hampton	hampton-county
 sc/hanahan	berkeley-county
+sc/hardeeville	jasper-county
 sc/harleyville	dorchester-school-district-4
 sc/hartsville	darlington-county
 sc/heath-springs	lancaster-county
@@ -24510,6 +24664,7 @@ sc/lowrys	chester-county
 sc/luray	hampton-county
 sc/lyman	spartanburg-school-district-5
 sc/lynchburg	lee-county
+sc/manning	clarendon-county
 sc/marion	marion
 sc/mauldin	greenville-county
 sc/mayesville	sumter-county
@@ -24545,6 +24700,7 @@ sc/pamplico	florence-school-district-2
 sc/parksville	mccormick-county
 sc/patrick	chesterfield-county
 sc/pawleys-island	georgetown-county
+sc/paxville	clarendon-county
 sc/peak	newberry-county
 sc/pelion	lexington-school-district-1
 sc/pelzer	anderson-school-district-1
@@ -24563,6 +24719,7 @@ sc/reevesville	dorchester-school-district-4
 sc/reidville	spartanburg-school-district-5
 sc/richburg	chester-county
 sc/ridge-spring	aiken-county
+sc/ridgeland	jasper-county
 sc/ridgeville	dorchester-school-district-4
 sc/ridgeway	fairfield-county
 sc/rock-hill	york-school-district-3
@@ -24596,6 +24753,7 @@ sc/st-stephen	berkeley-county
 sc/starr	anderson-school-district-3
 sc/stuckey	williamsburg-county
 sc/sullivans-island	charleston-county
+sc/summerton	clarendon-county
 sc/summerville	dorchester-school-district-2 berkeley-county
 sc/summit	lexington-school-district-1
 sc/sumter	sumter-county
@@ -24608,6 +24766,7 @@ sc/timmonsville	florence-school-district-1
 sc/travelers-rest	greenville-county
 sc/trenton	edgefield-county
 sc/troy	greenwood-school-district-50
+sc/turbeville	clarendon-county
 sc/ulmer	allendale-county
 sc/union	union-county
 sc/van-wyck	lancaster-county
@@ -25163,6 +25322,7 @@ sd/mission	todd-county
 sd/mission-hill	yankton
 sd/mission-hill-township	yankton
 sd/mitchell	mitchell
+sd/mitchell-township	mitchell
 sd/mobridge	mobridge-pollock
 sd/molan-township	menno
 sd/mondamin-township	miller
@@ -26537,6 +26697,7 @@ tx/shallowater	shallowater
 tx/shamrock	shamrock
 tx/shavano-park	northside-independent-school-district-bandera-county
 tx/shenandoah	conroe
+tx/shepherd	shepherd
 tx/sherman	sherman denison
 tx/shiner	shiner
 tx/shoreacres	la-porte

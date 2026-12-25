@@ -5,7 +5,7 @@ wa/adams-county,Adams County,county,,21039,2024,47.02022,-118.487965,http://www.
 wa/airway-heights,Airway Heights,city,wa/spokane-county,11950,2024,47.645943,-117.579197,http://www.cawh.org,176877,5300905,,City,Y,city:airway-heights
 wa/albion,Albion,city,wa/whitman-county,547,2024,46.7916,-117.251227,,211256,5301010,,Town,Y,city:albion
 wa/algona,Algona,city,wa/king-county,3269,2024,47.281987,-122.250467,http://www.cityofalgona.com,176832,5301290,,City,Y,city:algona
-wa/almira,Almira,city,wa/lincoln-county,328,2024,47.710609,-118.93699,http://www.town.almira.wa.us/,184244,5301500,,Town,Y,city:almira
+wa/almira,Almira,city,wa/lincoln-county,328,2024,47.710609,-118.93699,,184244,5301500,,Town,Y,city:almira
 wa/anacortes,Anacortes,city,wa/skagit-county,18148,2024,48.488725,-122.62398,http://www.cityofanacortes.org/,136128,5301990,,City,Y,city:anacortes
 wa/arlington,Arlington,city,wa/snohomish-county,21959,2024,48.170372,-122.144553,http://www.arlingtonwa.gov,176872,5302585,,City,Y,city:arlington
 wa/asotin,Asotin,city,wa/asotin-county,1192,2024,46.333727,-117.039802,http://www.cityofasotin.org,202755,5303075,,City,Y,city:asotin
@@ -13,18 +13,18 @@ wa/asotin-county,Asotin County,county,,22523,2024,46.181861,-117.227781,http://w
 wa/auburn,Auburn,city,wa/king-county|wa/pierce-county,85513,2024,47.304622,-122.210455,http://www.auburnwa.gov,176833,5303180,,City,Y,city:auburn
 wa/bainbridge-island,Bainbridge Island,city,wa/kitsap-county,24618,2024,47.642487,-122.507764,http://www.bainbridgewa.gov,176847,5303736,,City,Y,city:bainbridge-island
 wa/battle-ground,Battle Ground,city,wa/clark-county,22959,2024,45.776879,-122.541065,http://www.cityofbg.org/,176815,5304475,,City,Y,city:battle-ground
-wa/beaux-arts,Beaux Arts Village,city,wa/king-county,313,2024,47.585352,-122.203646,http://www.beauxartswa.gov,194186,5304895,,Town,Y,city:beaux-arts-village
+wa/beaux-arts,Beaux Arts Village,city,wa/king-county,313,2024,47.585352,-122.203646,,194186,5304895,,Town,Y,city:beaux-arts-village
 wa/bellevue,Bellevue,city,wa/king-county,154377,2024,47.597425,-122.157467,http://www.bellevuewa.gov/,114624,5305210,,City,Y,city:bellevue
 wa/bellingham,Bellingham,city,wa/whatcom-county,95860,2024,48.753442,-122.470179,http://www.cob.org/,205600,5305280,,City,Y,city:bellingham
-wa/benton-city,Benton City,city,wa/benton-county,3876,2024,46.261275,-119.477712,http://www.ci.bentoncity.wa.us,176811,5305560,,City,Y,city:benton-city
+wa/benton-city,Benton City,city,wa/benton-county,3876,2024,46.261275,-119.477712,,176811,5305560,,City,Y,city:benton-city
 wa/benton-county,Benton County,county,,218190,2024,46.228125,-119.516659,http://www.co.benton.wa.us,183782,53005,,County,Y,county:benton
 wa/bingen,Bingen,city,wa/klickitat-county,942,2024,45.713108,-121.471778,http://WWW.BINGENWASHINGTON.ORG,136115,5306085,,City,Y,city:bingen
 wa/black-diamond,Black Diamond,city,wa/king-county,6787,2024,47.312054,-122.017437,,136111,5306330,,Town,Y,city:black-diamond
 wa/blaine,Blaine,city,wa/whatcom-county,6371,2024,48.98719,-122.74877,http://www.cityofblaine.com,176890,5306505,,City,Y,city:blaine
-wa/bonney-lake,Bonney Lake,city,wa/pierce-county,22145,2024,47.199921,-122.163222,http://www.ci.bonneylake.wa.us,202758,5307170,,City,Y,city:bonney-lake
+wa/bonney-lake,Bonney Lake,city,wa/pierce-county,22145,2024,47.199921,-122.163222,https://www.bonneylake.gov/,202758,5307170,,City,Y,city:bonney-lake
 wa/bothell,Bothell,city,wa/king-county|wa/snohomish-county,51770,2024,47.773531,-122.204376,http://www.ci.bothell.wa.us/,136109,5307380,,City,Y,city:bothell
 wa/bremerton,Bremerton,city,wa/kitsap-county,45291,2024,47.539967,-122.717063,http://www.ci.bremerton.wa.us/,209730,5307695,,City,Y,city:bremerton
-wa/brewster,Brewster,city,wa/okanogan-county,2090,2024,48.106954,-119.769827,http://www.ci.brewster.wa.us,176853,5307835,,City,Y,city:brewster
+wa/brewster,Brewster,city,wa/okanogan-county,2090,2024,48.106954,-119.769827,,176853,5307835,,City,Y,city:brewster
 wa/bridgeport,Bridgeport,city,wa/douglas-county,2261,2024,48.007006,-119.672533,http://www.bridgeportwashington.net,209721,5307870,,Town,Y,city:bridgeport
 wa/brier,Brier,city,wa/snohomish-county,6603,2024,47.792388,-122.273432,http://www.ci.brier.wa.us/,209745,5307940,,City,Y,city:brier
 wa/buckley,Buckley,city,wa/pierce-county,5641,2024,47.162239,-122.020272,http://www.cityofbuckley.com,136125,5308570,,City,Y,city:buckley
@@ -35,21 +35,21 @@ wa/camas,Camas,city,wa/clark-county,27313,2024,45.601809,-122.430381,http://www.
 wa/carbonado,Carbonado,city,wa/pierce-county,737,2024,47.08232,-122.051841,http://www.carbonado.org,194191,5309970,,Town,Y,city:carbonado
 wa/carnation,Carnation,city,wa/king-county,2279,2024,47.644188,-121.90067,http://www.carnationwa.gov,176834,5310215,,City,Y,city:carnation
 wa/cashmere,Cashmere,city,wa/chelan-county,3333,2024,47.518491,-120.468577,http://www.cityofcashmere.org/,176813,5310495,,City,Y,city:cashmere
-wa/castle-rock,Castle Rock,city,wa/cowlitz-county,2445,2024,46.271918,-122.903718,http://www.ci.castlerock.wa.us,136105,5310565,,City,Y,city:castle-rock
+wa/castle-rock,Castle Rock,city,wa/cowlitz-county,2445,2024,46.271918,-122.903718,,136105,5310565,,City,Y,city:castle-rock
 wa/cathlamet,Cathlamet,city,wa/wahkiakum-county,608,2024,46.205847,-123.384016,http://www.townofcathlamet.com,176887,5310635,,Town,Y,city:cathlamet
 wa/centralia,Centralia,city,wa/lewis-county,19061,2024,46.725358,-122.974815,http://www.centralia.com/cityhall.htm,114634,5311160,,City,Y,city:centralia
 wa/chehalis,Chehalis,city,wa/lewis-county,7717,2024,46.664176,-122.965425,http://www.ci.chehalis.wa.us/,136116,5311475,,City,Y,city:chehalis
 wa/chelan,Chelan,city,wa/chelan-county,4462,2024,47.844282,-120.013572,http://www.cityofchelan.us,136103,5311615,,City,Y,city:chelan
 wa/chelan-county,Chelan County,county,,81228,2024,47.860974,-120.619041,http://www.co.chelan.wa.us/,209714,53007,,County,Y,county:chelan
-wa/cheney,Cheney,city,wa/spokane-county,12700,2024,47.49113,-117.581546,http://www.ci.cheney.wa.us/citygov.htm,184246,5311825,,City,Y,city:cheney
+wa/cheney,Cheney,city,wa/spokane-county,12700,2024,47.49113,-117.581546,https://www.cityofcheney.org/,184246,5311825,,City,Y,city:cheney
 wa/chewelah,Chewelah,city,wa/stevens-county,2687,2024,48.28264,-117.716945,http://www.cityofchewelah.org,176881,5312140,,City,Y,city:chewelah
 wa/clallam-county,Clallam County,county,,77958,2024,48.109133,-123.888119,http://www.clallam.net/,176793,53009,,County,Y,county:clallam
 wa/clark-county,Clark County,county,,527269,2024,45.771684,-122.486107,http://www.clark.wa.gov,136093,53011,,County,Y,county:clark
-wa/clarkston,Clarkston,city,wa/asotin-county,7138,2024,46.415405,-117.050135,http://www.clarkstonwa.com,176810,5312630,,City,Y,city:clarkston
+wa/clarkston,Clarkston,city,wa/asotin-county,7138,2024,46.415405,-117.050135,,176810,5312630,,City,Y,city:clarkston
 wa/cle-elum,Cle Elum,city,wa/kittitas-county,2276,2024,47.194825,-120.95225,http://www.cityofcleelum.com,176848,5312945,,City,Y,city:cle-elum
 wa/clyde-hill,Clyde Hill,city,wa/king-county,3158,2024,47.630354,-122.217983,http://www.clydehill.org/,176835,5313365,,Town,Y,city:clyde-hill
 wa/colfax,Colfax,city,wa/whitman-county,2692,2024,46.910839,-117.328963,http://www.colfaxwa.org,176893,5313785,,City,Y,city:colfax
-wa/college-place,College Place,city,wa/walla-walla-county,9846,2024,46.041752,-118.392438,http://www.ci.collegeplace.wa.us,176888,5313855,,Town,Y,city:college-place
+wa/college-place,College Place,city,wa/walla-walla-county,9846,2024,46.041752,-118.392438,https://www.cpwa.us/,176888,5313855,,Town,Y,city:college-place
 wa/colton,Colton,city,wa/whitman-county,401,2024,46.567467,-117.128445,http://www.coltonwashington.us/index.html,176894,5313890,,Town,Y,city:colton
 wa/columbia-county,Columbia County,county,,4025,2024,46.29419,-117.89621,http://www.columbiaco.com/,114606,53013,,County,Y,county:columbia
 wa/colville,Colville,city,wa/stevens-county,5009,2024,48.545448,-117.898479,http://www.colville.wa.us,114646,5314170,,City,Y,city:colville
@@ -64,7 +64,7 @@ wa/covington,Covington,city,wa/king-county,21567,2024,47.364793,-122.104561,http
 wa/cowlitz-county,Cowlitz County,county,,113982,2024,46.196785,-122.67846,http://www.co.cowlitz.wa.us,176794,53015,,County,Y,county:cowlitz
 wa/creston,Creston,city,wa/lincoln-county,247,2024,47.759415,-118.519913,,209735,5315710,,Town,Y,city:creston
 wa/cusick,Cusick,city,wa/pend-oreille-county,184,2024,48.328546,-117.292568,,176861,5316340,,Town,Y,city:cusick
-wa/darrington,Darrington,city,wa/snohomish-county,1500,2024,48.260832,-121.60715,http://www.town.darrington.wa.us,205596,5316690,,Town,Y,city:darrington
+wa/darrington,Darrington,city,wa/snohomish-county,1500,2024,48.260832,-121.60715,,205596,5316690,,Town,Y,city:darrington
 wa/davenport,Davenport,city,wa/lincoln-county,1805,2024,47.655042,-118.15188,http://www.davenportwa.us,209736,5316795,,City,Y,city:davenport
 wa/dayton,Dayton,city,wa/columbia-county,2471,2024,46.316788,-117.976762,http://www.daytonwa.com/,176817,5316970,,City,Y,city:dayton
 wa/deer-park,Deer Park,city,wa/spokane-county,5191,2024,47.964205,-117.439788,http://www.cityofdeerparkwa.com,184247,5317320,,City,Y,city:deer-park
@@ -2232,22 +2232,22 @@ wa/districts/yelm-cemetery,Yelm Cemetery,district,wa/thurston-county,,,,,,,,,Cem
 wa/districts/zillah-irrigation-district,Zillah Irrigation District,district,wa/yakima-county,,,,,,159378,,,Irrigation,Y,special:1632
 wa/districts/zillah-transportation-benefit-district,Zillah Transportation Benefit District,district,wa/yakima-county,,,,,,,,,Transportation Benefit District,,special:3012
 wa/douglas-county,Douglas County,county,,45795,2024,47.741763,-119.694622,http://www.douglascountywa.net/,209715,53017,,County,Y,county:douglas
-wa/dupont,DuPont,city,wa/pierce-county,9823,2024,47.107351,-122.647576,http://www.cidupont.wa.us,176864,5318965,,City,Y,city:dupont
+wa/dupont,DuPont,city,wa/pierce-county,9823,2024,47.107351,-122.647576,https://www.dupontwa.gov/,176864,5318965,,City,Y,city:dupont
 wa/duvall,Duvall,city,wa/king-county,9176,2024,47.735512,-121.972224,http://www.duvallwa.gov/,176836,5319035,,City,Y,city:duvall
 wa/east-wenatchee,East Wenatchee,city,wa/douglas-county,14330,2024,47.41745,-120.283798,http://www.east-wenatchee.com/,209722,5320155,,City,Y,city:east-wenatchee
-wa/eatonville,Eatonville,city,wa/pierce-county,2864,2024,46.868224,-122.269568,http://www.eatonvillewa.gov,191764,5320260,,Town,Y,city:eatonville
+wa/eatonville,Eatonville,city,wa/pierce-county,2864,2024,46.868224,-122.269568,,191764,5320260,,Town,Y,city:eatonville
 wa/edgewood,Edgewood,city,wa/pierce-county,13496,2024,47.232074,-122.285729,http://www.cityofedgewood.org,176869,5320645,,City,Y,city:edgewood
 wa/edmonds,Edmonds,city,wa/snohomish-county,42871,2024,47.813604,-122.35333,http://www.edmondswa.gov,209741,5320750,,City,Y,city:edmonds
 wa/electric-city,Electric City,city,wa/grant-county,957,2024,47.912806,-119.043635,http://www.electriccity.us,209724,5321030,,City,Y,city:electric-city
-wa/ellensburg,Ellensburg,city,wa/kittitas-county,20996,2024,47.000124,-120.54954,,184261,5321240,,City,Y,city:ellensburg
+wa/ellensburg,Ellensburg,city,wa/kittitas-county,20996,2024,47.000124,-120.54954,https://ci.ellensburg.wa.us/,184261,5321240,,City,Y,city:ellensburg
 wa/elma,Elma,city,wa/grays-harbor-county,3515,2024,47.004951,-123.410746,,176827,5321450,,City,Y,city:elma
 wa/elmer-city,Elmer City,city,wa/okanogan-county,255,2024,48.001824,-118.953407,,114638,5321485,,Town,Y,city:elmer-city
 wa/endicott,Endicott,city,wa/whitman-county,299,2024,46.928231,-117.686685,,202763,5321730,,Town,Y,city:endicott
 wa/entiat,Entiat,city,wa/chelan-county,1561,2024,47.676977,-120.222329,,209718,5322010,,City,Y,city:entiat
 wa/enumclaw,Enumclaw,city,wa/king-county|wa/pierce-county,13173,2024,47.202179,-121.988976,http://www.cityofenumclaw.net,211886,5322045,,City,Y,city:enumclaw
 wa/ephrata,Ephrata,city,wa/grant-county,8718,2024,47.312087,-119.534412,http://www.ephrata.org/,184248,5322080,,City,Y,city:ephrata
-wa/everett,Everett,city,wa/snohomish-county,113011,2024,47.961199,-122.188933,http://www.ci.everett.wa.us/,176873,5322640,,City,Y,city:everett
-wa/everson,Everson,city,wa/whatcom-county,3169,2024,48.912517,-122.353718,http://www.cityofeverson.com,176891,5322745,,Town,Y,city:everson
+wa/everett,Everett,city,wa/snohomish-county,113011,2024,47.961199,-122.188933,,176873,5322640,,City,Y,city:everett
+wa/everson,Everson,city,wa/whatcom-county,3169,2024,48.912517,-122.353718,,176891,5322745,,Town,Y,city:everson
 wa/fairfield,Fairfield,city,wa/spokane-county,598,2024,47.384765,-117.174847,,176878,5322990,,Town,Y,city:fairfield
 wa/farmington,Farmington,city,wa/whitman-county,134,2024,47.088727,-117.046358,,136137,5323340,,Town,Y,city:farmington
 wa/federal-way,Federal Way,city,wa/king-county,100252,2024,47.311596,-122.337757,http://www.cityoffederalway.com,209728,5323515,,City,Y,city:federal-way
@@ -2260,7 +2260,7 @@ wa/franklin-county,Franklin County,county,,101238,2024,46.537502,-118.903891,htt
 wa/friday-harbor,Friday Harbor,city,wa/san-juan-county,2744,2024,48.533947,-123.018995,http://www.fridayharbor.org/,136127,5325615,,Town,Y,city:friday-harbor
 wa/garfield,Garfield,city,wa/whitman-county,543,2024,47.010248,-117.139526,http://www.garfieldwa.com,176895,5326140,,Town,Y,city:garfield
 wa/garfield-county,Garfield County,county,,2404,2024,46.429318,-117.536705,,176795,53023,,County,Y,county:garfield
-wa/george,George,city,wa/grant-county,1006,2024,47.083149,-119.861683,http://www.georgewashington.gov,136107,5326455,,City,Y,city:george
+wa/george,George,city,wa/grant-county,1006,2024,47.083149,-119.861683,,136107,5326455,,City,Y,city:george
 wa/gig-harbor,Gig Harbor,city,wa/pierce-county,12643,2024,47.336709,-122.598362,http://www.cityofgigharbor.net/,209738,5326735,,City,Y,city:gig-harbor
 wa/gold-bar,Gold Bar,city,wa/snohomish-county,2478,2024,47.856335,-121.692006,http://www.cityofgoldbar.us,114644,5327365,,City,Y,city:gold-bar
 wa/goldendale,Goldendale,city,wa/klickitat-county,3525,2024,45.819145,-120.823366,http://www.cityofgoldendale.com,176849,5327435,,City,Y,city:goldendale
@@ -2276,7 +2276,7 @@ wa/harrington,Harrington,city,wa/lincoln-county,461,2024,47.480159,-118.255265,,
 wa/hartline,Hartline,city,wa/grant-county,177,2024,47.689449,-119.10813,,176823,5329920,,Town,Y,city:hartline
 wa/hatton,Hatton,city,wa/adams-county,141,2024,46.773528,-118.827688,,136099,5330060,,Town,Y,city:hatton
 wa/hoquiam,Hoquiam,city,wa/grays-harbor-county,8771,2024,46.977202,-123.909716,http://www.cityofhoquiam.com,184249,5332300,,City,Y,city:hoquiam
-wa/hunts-point,Hunts Point,city,wa/king-county,460,2024,47.642953,-122.229202,http://www.huntspointwa.gov,176837,5332755,,Town,Y,city:hunts-point
+wa/hunts-point,Hunts Point,city,wa/king-county,460,2024,47.642953,-122.229202,,176837,5332755,,Town,Y,city:hunts-point
 wa/ilwaco,Ilwaco,city,wa/pacific-county,1112,2024,46.307371,-124.034785,http://www.ilwaco-wa.gov,213117,5333000,,City,Y,city:ilwaco
 wa/index,Index,city,wa/snohomish-county,160,2024,47.821262,-121.555929,,209742,5333175,,Town,Y,city:index
 wa/ione,Ione,city,wa/pend-oreille-county,444,2024,48.739814,-117.42203,,202757,5333560,,Town,Y,city:ione
@@ -2285,7 +2285,7 @@ wa/issaquah,Issaquah,city,wa/king-county,39664,2024,47.546249,-122.058147,http:/
 wa/jefferson-county,Jefferson County,county,,33944,2024,47.805708,-123.527057,http://www.co.jefferson.wa.us/,114607,53031,,County,Y,county:jefferson
 wa/kahlotus,Kahlotus,city,wa/franklin-county,141,2024,46.643221,-118.556139,,176821,5334575,,City,Y,city:kahlotus
 wa/kalama,Kalama,city,wa/cowlitz-county,3131,2024,46.017142,-122.841937,http://www.cityofkalama.com/,176819,5334645,,City,Y,city:kalama
-wa/kelso,Kelso,city,wa/cowlitz-county,12737,2024,46.116751,-122.886466,,194183,5335065,,City,Y,city:kelso
+wa/kelso,Kelso,city,wa/cowlitz-county,12737,2024,46.116751,-122.886466,https://www.kelso.gov/,194183,5335065,,City,Y,city:kelso
 wa/kenmore,Kenmore,city,wa/king-county,24166,2024,47.749857,-122.247246,http://www.cityofkenmore.com/,209729,5335170,,City,Y,city:kenmore
 wa/kennewick,Kennewick,city,wa/benton-county,86728,2024,46.197622,-119.175923,http://www.go2kennewick.com,136101,5335275,,City,Y,city:kennewick
 wa/kent,Kent,city,wa/king-county,136588,2024,47.390008,-122.213528,http://www.kentwa.gov,205590,5335415,,City,Y,city:kent
@@ -2315,8 +2315,8 @@ wa/lind,Lind,city,wa/adams-county,524,2024,46.97034,-118.616374,,114611,5339510,
 wa/long-beach,Long Beach,city,wa/pacific-county,1761,2024,46.361934,-124.057812,http://www.longbeachwa.gov,176859,5340070,,City,Y,city:long-beach
 wa/longview,Longview,city,wa/cowlitz-county,38294,2024,46.145707,-122.964299,http://www.mylongview.com,114615,5340245,,City,Y,city:longview
 wa/lyman,Lyman,city,wa/skagit-county,422,2024,48.524067,-122.064233,http://www.townoflyman.com,176871,5340770,,Town,Y,city:lyman
-wa/lynden,Lynden,city,wa/whatcom-county,16783,2024,48.947974,-122.458904,http://www.lyndewa.org,136136,5340805,,City,Y,city:lynden
-wa/lynnwood,Lynnwood,city,wa/snohomish-county,41597,2024,47.828979,-122.300672,http://www.ci.lynnwood.wa.us/,202760,5340840,,City,Y,city:lynnwood
+wa/lynden,Lynden,city,wa/whatcom-county,16783,2024,48.947974,-122.458904,https://www.lyndenwa.org/,136136,5340805,,City,Y,city:lynden
+wa/lynnwood,Lynnwood,city,wa/snohomish-county,41597,2024,47.828979,-122.300672,https://www.lynnwoodwa.gov/,202760,5340840,,City,Y,city:lynnwood
 wa/mabton,Mabton,city,wa/yakima-county,1960,2024,46.211546,-119.993912,,114653,5340980,,City,Y,city:mabton
 wa/malden,Malden,city,wa/whitman-county,252,2024,47.229588,-117.472929,,205601,5342275,,Town,Y,city:malden
 wa/mansfield,Mansfield,city,wa/douglas-county,340,2024,47.812385,-119.638584,,114616,5342800,,Town,Y,city:mansfield
@@ -2338,9 +2338,9 @@ wa/milton,Milton,city,wa/pierce-county|wa/king-county,8833,2024,47.251994,-122.3
 wa/monroe,Monroe,city,wa/snohomish-county,19927,2024,47.859793,-121.984006,http://www.ci.monroe.wa.us/,205597,5346685,,City,Y,city:monroe
 wa/montesano,Montesano,city,wa/grays-harbor-county,4194,2024,47.014726,-123.585711,http://www.montesano.us,114621,5346895,,City,Y,city:montesano
 wa/morton,Morton,city,wa/lewis-county,1089,2024,46.557382,-122.281449,http://www.visitmorton.com,194188,5347175,,City,Y,city:morton
-wa/moses-lake,Moses Lake,city,wa/grant-county,26969,2024,47.12785,-119.276384,http://www.ci.moseslake.wa.us,209725,5347245,,City,Y,city:moses-lake
+wa/moses-lake,Moses Lake,city,wa/grant-county,26969,2024,47.12785,-119.276384,https://www.cityofml.com/,209725,5347245,,City,Y,city:moses-lake
 wa/mossyrock,Mossyrock,city,wa/lewis-county,803,2024,46.530224,-122.489057,http://www.cityofmossyrock.com,176850,5347315,,City,Y,city:mossyrock
-wa/mount-vernon,Mount Vernon,city,wa/skagit-county,35344,2024,48.417071,-122.311832,http://www.ci.mountvernon.wa.us,136129,5347560,,City,Y,city:mount-vernon
+wa/mount-vernon,Mount Vernon,city,wa/skagit-county,35344,2024,48.417071,-122.311832,https://mountvernonwa.gov/,136129,5347560,,City,Y,city:mount-vernon
 wa/mountlake-terrace,Mountlake Terrace,city,wa/snohomish-county,25198,2024,47.794369,-122.302498,http://www.cityofmlt.com,176874,5347490,,City,Y,city:mountlake-terrace
 wa/moxee,Moxee,city,wa/yakima-county,4791,2024,46.564189,-120.396694,,176899,5347665,,City,Y,city:moxee
 wa/mukilteo,Mukilteo,city,wa/snohomish-county,21299,2024,47.910341,-122.309862,http://www.ci.mukilteo.wa.us/,212137,5347735,,City,Y,city:mukilteo
@@ -2362,11 +2362,11 @@ wa/odessa,Odessa,city,wa/lincoln-county,924,2024,47.332599,-118.689445,http://ww
 wa/okanogan,Okanogan,city,wa/okanogan-county,2489,2024,48.367273,-119.578768,,176855,5350920,,City,Y,city:okanogan
 wa/okanogan-county,Okanogan County,county,,44942,2024,48.548453,-119.742235,http://www.okanogancounty.org/,176800,53047,,County,Y,county:okanogan
 wa/olympia,Olympia,city,wa/thurston-county,56271,2024,47.040604,-122.895,http://www.olympiawa.gov,176884,5351300,,City,Y,city:olympia
-wa/omak,Omak,city,wa/okanogan-county,5167,2024,48.42235,-119.530661,,191763,5351340,,City,Y,city:omak
-wa/oroville,Oroville,city,wa/okanogan-county,1911,2024,48.946951,-119.429969,http://www.orovillewa.com,176856,5351970,,City,Y,city:oroville
+wa/omak,Omak,city,wa/okanogan-county,5167,2024,48.42235,-119.530661,https://www.omakcity.com/,191763,5351340,,City,Y,city:omak
+wa/oroville,Oroville,city,wa/okanogan-county,1911,2024,48.946951,-119.429969,,176856,5351970,,City,Y,city:oroville
 wa/orting,Orting,city,wa/pierce-county,8911,2024,47.096936,-122.211687,http://www.cityoforting.org,205593,5352005,,City,Y,city:orting
-wa/othello,Othello,city,wa/adams-county,9001,2024,46.823328,-119.161927,http://www.othellowashington.us,136100,5352215,,City,Y,city:othello
-wa/pacific,Pacific,city,wa/king-county|wa/pierce-county,7085,2024,47.261974,-122.252429,http://ci.pacific.wa.us/,114626,5352495,,City,Y,city:pacific
+wa/othello,Othello,city,wa/adams-county,9001,2024,46.823328,-119.161927,https://www.othellowa.gov/,136100,5352215,,City,Y,city:othello
+wa/pacific,Pacific,city,wa/king-county|wa/pierce-county,7085,2024,47.261974,-122.252429,https://pacificwa.gov/,114626,5352495,,City,Y,city:pacific
 wa/pacific-county,Pacific County,county,,24245,2024,46.556587,-123.782419,http://www.co.pacific.wa.us/,176801,53049,,County,Y,county:pacific
 wa/palouse,Palouse,city,wa/whitman-county,1029,2024,46.910326,-117.075207,http://www.visitpalouse.com,176897,5352950,,City,Y,city:palouse
 wa/pasco,Pasco,city,wa/franklin-county,81724,2024,46.266113,-119.121426,http://www.pasco-wa.gov,114617,5353545,,City,Y,city:pasco
@@ -2381,10 +2381,10 @@ wa/port-townsend,Port Townsend,city,wa/jefferson-county,10649,2024,48.121762,-12
 wa/poulsbo,Poulsbo,city,wa/kitsap-county,12562,2024,47.741078,-122.642151,http://cityofpoulsbo.com/,136113,5355995,,City,Y,city:poulsbo
 wa/prescott,Prescott,city,wa/walla-walla-county,364,2024,46.298834,-118.312553,,136135,5356240,,City,Y,city:prescott
 wa/prosser,Prosser,city,wa/benton-county,6540,2024,46.209022,-119.767753,http://www.cityofprosser.com,114612,5356450,,City,Y,city:prosser
-wa/pullman,Pullman,city,wa/whitman-county,33543,2024,46.733126,-117.168277,http://www.pullmanwa.gov/,211889,5356625,,City,Y,city:pullman
+wa/pullman,Pullman,city,wa/whitman-county,33543,2024,46.733126,-117.168277,https://www.pullman-wa.gov/,211889,5356625,,City,Y,city:pullman
 wa/puyallup,Puyallup,city,wa/pierce-county,42552,2024,47.179046,-122.291523,http://www.cityofpuyallup.org,176866,5356695,,City,Y,city:puyallup
 wa/quincy,Quincy,city,wa/grant-county,8294,2024,47.235877,-119.849079,http://www.quincywashington.us,187882,5357115,,City,Y,city:quincy
-wa/rainier,Rainier,city,wa/thurston-county,2506,2024,46.89167,-122.686536,http://www.rainier.wa.us/,176885,5357220,,City,Y,city:rainier
+wa/rainier,Rainier,city,wa/thurston-county,2506,2024,46.89167,-122.686536,,176885,5357220,,City,Y,city:rainier
 wa/raymond,Raymond,city,wa/pacific-county,3228,2024,46.687367,-123.737331,http://www.cityofraymond.com,205592,5357430,,City,Y,city:raymond
 wa/reardan,Reardan,city,wa/lincoln-county,688,2024,47.670094,-117.878575,,194189,5357465,,Town,Y,city:reardan
 wa/redmond,Redmond,city,wa/king-county,82195,2024,47.677924,-122.115336,http://www.redmond.gov,176840,5357535,,City,Y,city:redmond
@@ -2392,7 +2392,7 @@ wa/renton,Renton,city,wa/king-county,105543,2024,47.479488,-122.194892,http://ww
 wa/republic,Republic,city,wa/ferry-county,1020,2024,48.648909,-118.731535,,209723,5357850,,Town,Y,city:republic
 wa/richland,Richland,city,wa/benton-county,64372,2024,46.28698,-119.294045,http://www.ci.richland.wa.us/,136102,5358235,,City,Y,city:richland
 wa/ridgefield,Ridgefield,city,wa/clark-county,15359,2024,45.817571,-122.671959,http://www.ci.ridgefield.wa.us,209720,5358410,,City,Y,city:ridgefield
-wa/ritzville,Ritzville,city,wa/adams-county,1709,2024,47.123041,-118.375332,http://www.ritzville-wa.gov,194181,5358725,,City,Y,city:ritzville
+wa/ritzville,Ritzville,city,wa/adams-county,1709,2024,47.123041,-118.375332,,194181,5358725,,City,Y,city:ritzville
 wa/riverside,Riverside,city,wa/okanogan-county,340,2024,48.513011,-119.515654,,136122,5358795,,Town,Y,city:riverside
 wa/rock-island-city,Rock Island,city,wa/douglas-county,1722,2024,47.373167,-120.142076,,205586,5359180,,City,Y,city:rock-island
 wa/rockford,Rockford,city,wa/spokane-county,627,2024,47.451474,-117.130627,http://www.rockfordwa.com,114645,5359145,,Town,Y,city:rockford
@@ -2412,13 +2412,13 @@ wa/schools/ashe-prep-charter,Ashe Prep Charter School,school,wa/king-county,,,,,
 wa/schools/asotin-anatone,Asotin-Anatone School District,school,wa/asotin-county,3246,2025,46.152664,-117.196034,https://WWW.AASD.WEDNET.EDU/,114843,5300280,5300280,Elementary and Secondary,Y,school:02420
 wa/schools/auburn,Auburn School District,school,wa/king-county|wa/pierce-county,105357,2025,47.296291,-122.157367,http://WWW.AUBURN.WEDNET.EDU,183393,5300300,5300300,Elementary and Secondary,Y,school:17408
 wa/schools/bainbridge-island,Bainbridge Island School District,school,wa/kitsap-county,25524,2025,47.642487,-122.507764,http://WWW.BAINBRIDGE.WEDNET.EDU,183399,5300330,5300330,Elementary and Secondary,Y,school:18303
-wa/schools/battle-ground,Battle Ground School District,school,wa/clark-county,87251,2025,45.847845,-122.414722,http://WWW.BGSD.K12.WA.US,119008,5300380,5300380,Elementary and Secondary,Y,school:06119
+wa/schools/battle-ground,Battle Ground School District,school,wa/clark-county,87251,2025,45.847845,-122.414722,,119008,5300380,5300380,Elementary and Secondary,Y,school:06119
 wa/schools/bellevue,Bellevue School District,school,wa/king-county,153801,2025,47.607909,-122.172111,http://www.bsd405.org/,188611,5300390,5300390,Elementary and Secondary,Y,school:17405
 wa/schools/bellingham,Bellingham School District,school,wa/whatcom-county,116976,2025,48.723264,-122.45849,http://WWW.BHAM.WEDNET.EDU,194417,5300420,5300420,Elementary and Secondary,Y,school:37501
 wa/schools/benge,Benge School District,school,wa/adams-county,62,2025,46.944568,-118.021853,https://www.benge.wednet.edu/,114841,5300450,5300450,Elementary Only,Y,school:01122
 wa/schools/bethel,Bethel School District,school,wa/pierce-county,128498,2025,47.027584,-122.38106,http://WWW.BETHEL.WEDNET.EDU,211616,5300480,5300480,Elementary and Secondary,Y,school:27403
 wa/schools/bickleton,Bickleton School District,school,wa/klickitat-county|wa/yakima-county,440,2025,45.920274,-120.222302,https://WWW.BICKLETONSCHOOLS.ORG/,119029,5300510,5300510,Elementary and Secondary,Y,school:20203
-wa/schools/blaine,Blaine School District,school,wa/whatcom-county,19532,2025,48.980788,-123.029704,http://www.blaine.wednet.edu/,114872,5300570,5300570,Elementary and Secondary,Y,school:37503
+wa/schools/blaine,Blaine School District,school,wa/whatcom-county,19532,2025,48.980788,-123.029704,,114872,5300570,5300570,Elementary and Secondary,Y,school:37503
 wa/schools/boistfort,Boistfort School District,school,wa/lewis-county,1171,2025,46.515562,-123.150751,http://boistfortschool.org,119032,5300630,5300630,Elementary Only,Y,school:21234
 wa/schools/bremerton,Bremerton School District,school,wa/kitsap-county,51366,2025,47.57652,-122.651141,http://WWW.BREMERTONSCHOOLS.ORG,211107,5300660,5300660,Elementary and Secondary,Y,school:18100
 wa/schools/brewster,Brewster School District,school,wa/okanogan-county|wa/douglas-county,4787,2025,48.144746,-119.777659,http://www.brewster.wednet.edu/,183416,5300690,5300690,Elementary and Secondary,Y,school:24111
@@ -2490,7 +2490,7 @@ wa/schools/finley,Finley School District,school,wa/benton-county,5336,2025,45.98
 wa/schools/first-place-charter,First Place Charter School,school,wa/king-county,,,,,,,,,Charter school,,school:17901
 wa/schools/franklin-pierce,Franklin Pierce School District,school,wa/pierce-county,58208,2025,47.152393,-122.399428,http://www.fp.k12.wa.us/,119042,5302940,5302940,Elementary and Secondary,Y,school:27402
 wa/schools/freeman,Freeman School District,school,wa/spokane-county,5033,2025,47.51009,-117.180388,http://www.freemansd.org/,183433,5302970,5302970,Elementary and Secondary,Y,school:32358
-wa/schools/garfield,Garfield School District,school,wa/whitman-county,799,2025,47.010202,-117.146839,http://www.garpal.wednet.edu/,211130,5303000,5303000,Elementary and Secondary,Y,school:38302
+wa/schools/garfield,Garfield School District,school,wa/whitman-county,799,2025,47.010202,-117.146839,,211130,5303000,5303000,Elementary and Secondary,Y,school:38302
 wa/schools/glenwood,Glenwood School District,school,wa/klickitat-county,498,2025,45.975881,-121.274747,https://WWW.GLENWOODSD.ORG/,183404,5303030,5303030,Elementary and Secondary,Y,school:20401
 wa/schools/goldendale,Goldendale School District,school,wa/klickitat-county,8188,2025,45.884045,-120.765644,http://WWW.GOLDEN.WEDNET.EDU,188613,5303090,5303090,Elementary and Secondary,Y,school:20404
 wa/schools/grand-coulee-dam,Grand Coulee Dam School District,school,wa/douglas-county|wa/grant-county|wa/lincoln-county|wa/okanogan-county,4602,2025,48.01013,-119.136483,http://www.gcdsd.wednet.edu/,203835,5303130,5303130,Elementary and Secondary,Y,school:13301
@@ -2544,7 +2544,7 @@ wa/schools/lumen,Lumen High School,school,wa/spokane-county,,,,,http://www.lumen
 wa/schools/lummi-nation,Lummi Nation School,school,wa/whatcom-county,,,,,,,,,Tribal compact school,,school:37903
 wa/schools/lyle,Lyle School District,school,wa/klickitat-county,3288,2025,45.744206,-121.232878,http://www.lyleschools.org/,183405,5304590,5304590,Elementary and Secondary,Y,school:20406
 wa/schools/lynden,Lynden School District,school,wa/whatcom-county,23309,2025,48.952227,-122.474382,http://www.lynden.wednet.edu/,211618,5304620,5304620,Elementary and Secondary,Y,school:37504
-wa/schools/mabton,Mabton School District,school,wa/yakima-county,3139,2025,46.143195,-120.000169,http://WWW.MABTON.WEDNET.EDU,211132,5304650,5304650,Elementary and Secondary,Y,school:39120
+wa/schools/mabton,Mabton School District,school,wa/yakima-county,3139,2025,46.143195,-120.000169,,211132,5304650,5304650,Elementary and Secondary,Y,school:39120
 wa/schools/mansfield,Mansfield School District,school,wa/douglas-county,593,2025,47.82378,-119.653412,,183381,5304710,5304710,Elementary and Secondary,Y,school:09207
 wa/schools/manson,Manson School District,school,wa/chelan-county,3904,2025,48.075804,-120.289897,http://WWW.MANSON.ORG,202793,5304740,5304740,Elementary and Secondary,Y,school:04019
 wa/schools/mary-m-knight,Mary M. Knight School District,school,wa/mason-county|wa/grays-harbor-county,1675,2025,47.212027,-123.444496,http://mary.wa.schoolwebpages.com/,119037,5304800,5304800,Elementary and Secondary,Y,school:23311
@@ -2575,7 +2575,7 @@ wa/schools/nespelem,Nespelem School District,school,wa/okanogan-county,1370,2025
 wa/schools/newport,Newport School District,school,wa/pend-oreille-county|wa/spokane-county,9214,2025,48.217591,-117.154816,,202802,5305610,5305610,Elementary and Secondary,Y,school:26056
 wa/schools/nine-mile-falls,Nine Mile Falls School District,school,wa/stevens-county|wa/spokane-county,9715,2025,47.840583,-117.626799,http://www.9mile.org/,211121,5305640,5305640,Elementary and Secondary,Y,school:32325
 wa/schools/nooksack-valley,Nooksack Valley School District,school,wa/whatcom-county,11682,2025,48.92052,-121.55629,http://WWW.NOOKSACKSCHOOLS.ORG,203856,5305670,5305670,Elementary and Secondary,Y,school:37506
-wa/schools/north-beach,North Beach School District,school,wa/grays-harbor-county,8805,2025,47.105431,-124.164498,http://users.techline.com/nbeachhs/,114852,5305700,5305700,Elementary and Secondary,Y,school:14064
+wa/schools/north-beach,North Beach School District,school,wa/grays-harbor-county,8805,2025,47.105431,-124.164498,,114852,5305700,5305700,Elementary and Secondary,Y,school:14064
 wa/schools/north-franklin,North Franklin School District,school,wa/franklin-county|wa/adams-county,11405,2025,46.615386,-118.965812,http://WWW.NFSD.K12.WA.US,183386,5305730,5305730,Elementary and Secondary,Y,school:11051
 wa/schools/north-kitsap,North Kitsap School District,school,wa/kitsap-county,52171,2025,47.807082,-122.570439,http://WWW.NKSD.WEDNET.EDU,119025,5305760,5305760,Elementary and Secondary,Y,school:18400
 wa/schools/north-mason,North Mason School District,school,wa/mason-county|wa/kitsap-county,17572,2025,47.432683,-122.942091,http://WWW.NMSD.WEDNET.EDU,211109,5305790,5305790,Elementary and Secondary,Y,school:23403
@@ -2656,7 +2656,7 @@ wa/schools/skamania,Skamania School District,school,wa/skamania-county,939,2025,
 wa/schools/skykomish,Skykomish School District,school,wa/king-county,663,2025,47.621403,-121.326488,,119022,5307980,5307980,Elementary and Secondary,Y,school:17404
 wa/schools/snohomish,Snohomish School District,school,wa/snohomish-county,61274,2025,47.948427,-122.029013,http://WWW.SNO.WEDNET.EDU,183430,5308020,5308020,Elementary and Secondary,Y,school:31201
 wa/schools/snoqualmie-valley,Snoqualmie Valley School District,school,wa/king-county,42399,2025,47.498232,-121.652287,http://WWW.SNOQUALMIE.K12.WA.US,183397,5308040,5308040,Elementary and Secondary,Y,school:17410
-wa/schools/soap-lake,Soap Lake School District,school,wa/grant-county,3937,2025,47.441304,-119.458636,http://www.slsd.wednet.edu/,187930,5308070,5308070,Elementary and Secondary,Y,school:13156
+wa/schools/soap-lake,Soap Lake School District,school,wa/grant-county,3937,2025,47.441304,-119.458636,,187930,5308070,5308070,Elementary and Secondary,Y,school:13156
 wa/schools/soar-academy-charter,SOAR Academy Charter School,school,wa/pierce-county,,,,,,,,,Charter school,,school:27909
 wa/schools/south-bend,South Bend School District,school,wa/pacific-county,2736,2025,46.631071,-123.868469,http://WWW.SOUTHBEND.WEDNET.EDU,211113,5308100,5308100,Elementary and Secondary,Y,school:25118
 wa/schools/south-kitsap,South Kitsap School District,school,wa/kitsap-county,78023,2025,47.48729,-122.647459,http://WWW.SKITSAP.WEDNET.EDU,114854,5308160,5308160,Elementary and Secondary,Y,school:18402
@@ -2668,7 +2668,7 @@ wa/schools/sprague,Sprague School District,school,wa/lincoln-county|wa/adams-cou
 wa/schools/st-john,St. John School District,school,wa/whitman-county|wa/spokane-county,1139,2025,47.121244,-117.609115,http://WWW.SJE.WEDNET.EDU,211131,5308310,5308310,Elementary and Secondary,Y,school:38322
 wa/schools/stanwood-camano,Stanwood-Camano School District,school,wa/island-county|wa/snohomish-county,38311,2025,48.200165,-122.37492,http://WWW.STANWOOD.WEDNET.EDU,119046,5308340,5308340,Elementary and Secondary,Y,school:31401
 wa/schools/star,Star School District,school,wa/franklin-county,109,2025,46.411116,-118.737595,http://www.starsd.wednet.edu/,114850,5308370,5308370,Elementary Only,Y,school:11054
-wa/schools/starbuck,Starbuck School District,school,wa/columbia-county,188,2025,46.483914,-118.098589,http://STARBUCK.K12.WA.US/WORDPRESS,203831,5308400,5308400,Elementary Only,Y,school:07035
+wa/schools/starbuck,Starbuck School District,school,wa/columbia-county,188,2025,46.483914,-118.098589,,203831,5308400,5308400,Elementary Only,Y,school:07035
 wa/schools/stehekin,Stehekin School District,school,wa/chelan-county,95,2025,48.359887,-120.783125,http://WWW.STEHEKINSCHOOL.ORG,183369,5308430,5308430,Elementary Only,Y,school:04069
 wa/schools/steilacoom-historical,Steilacoom Historical School District,school,wa/pierce-county,23869,2025,47.139878,-122.69726,https://WWW.STEILACOOM.K12.WA.US/,119043,5308460,5308460,Elementary and Secondary,Y,school:27001
 wa/schools/steptoe,Steptoe School District,school,wa/whitman-county,284,2025,47.0115,-117.350698,http://WWW.STEPTOE.K12.WA.US,212182,5308490,5308490,Elementary and Secondary,Y,school:38304
@@ -2733,21 +2733,21 @@ wa/schools/yelm,Yelm Community Schools,school,wa/thurston-county|wa/pierce-count
 wa/schools/zillah,Zillah School District,school,wa/yakima-county,5279,2025,46.449763,-120.234275,http://www.esd105.wednet.edu/Zillah/,211481,5310170,5310170,Elementary and Secondary,Y,school:39205
 wa/seatac,SeaTac,city,wa/king-county,34024,2024,47.443688,-122.298516,http://www.cityofseatac.com,176842,5362288,,City,Y,city:seatac
 wa/seattle,Seattle,city,wa/king-county,780995,2024,47.619335,-122.351538,http://www.ci.seattle.wa.us/,184255,5363000,,City,Y,city:seattle
-wa/sedro-woolley,Sedro-Woolley,city,wa/skagit-county,13215,2024,48.511436,-122.232241,http://www.ci.sedrowoolley.wa.us/home/main.htm,202759,5363210,,City,Y,city:sedro-woolley
+wa/sedro-woolley,Sedro-Woolley,city,wa/skagit-county,13215,2024,48.511436,-122.232241,https://www.sedro-woolley.gov/,202759,5363210,,City,Y,city:sedro-woolley
 wa/selah,Selah,city,wa/yakima-county,8653,2024,46.645856,-120.543623,http://www.ci.selah.wa.us,209751,5363280,,City,Y,city:selah
 wa/sequim,Sequim,city,wa/clallam-county,8199,2024,48.073965,-123.085779,http://www.sequimwa.gov,191761,5363385,,City,Y,city:sequim
 wa/shelton,Shelton,city,wa/mason-county,10737,2024,47.225574,-123.112243,http://www.ci.shelton.wa.us/,209737,5363735,,City,Y,city:shelton
 wa/shoreline,Shoreline,city,wa/king-county,66251,2024,47.757532,-122.345303,http://www.shorelinewa.gov,176844,5363960,,City,Y,city:shoreline
 wa/skagit-county,Skagit County,county,,132736,2024,48.461313,-121.816113,http://www.skagitcounty.net/,187880,53057,,County,Y,county:skagit
-wa/skamania-county,Skamania County,county,,12660,2024,46.024785,-121.953232,,136097,53059,,County,Y,county:skamania
-wa/skykomish,Skykomish,city,wa/king-county,158,2024,47.709932,-121.357286,http://www.town.skykomish.wa.us,176841,5364855,,Town,Y,city:skykomish
+wa/skamania-county,Skamania County,county,,12660,2024,46.024785,-121.953232,https://www.skamaniacounty.gov/,136097,53059,,County,Y,county:skamania
+wa/skykomish,Skykomish,city,wa/king-county,158,2024,47.709932,-121.357286,,176841,5364855,,Town,Y,city:skykomish
 wa/snohomish,Snohomish,city,wa/snohomish-county,10534,2024,47.928866,-122.092684,http://www.ci.snohomish.wa.us/,184256,5365170,,City,Y,city:snohomish
 wa/snohomish-county,Snohomish County,county,,864113,2024,48.054913,-121.765038,http://www.snoco.org,176803,53061,,County,Y,county:snohomish
 wa/snoqualmie,Snoqualmie,city,wa/king-county,13748,2024,47.543245,-121.868645,http://www.ci.snoqualmie.wa.us/,114630,5365205,,City,Y,city:snoqualmie
-wa/soap-lake,Soap Lake,city,wa/grant-county,1780,2024,47.391092,-119.484608,http://www.soaplakecity.org,205587,5365345,,City,Y,city:soap-lake
-wa/south-bend,South Bend,city,wa/pacific-county,1801,2024,46.669978,-123.801719,http://www.southbendwa.gov,176860,5365625,,City,Y,city:south-bend
+wa/soap-lake,Soap Lake,city,wa/grant-county,1780,2024,47.391092,-119.484608,,205587,5365345,,City,Y,city:soap-lake
+wa/south-bend,South Bend,city,wa/pacific-county,1801,2024,46.669978,-123.801719,,176860,5365625,,City,Y,city:south-bend
 wa/south-cle-elum,South Cle Elum,city,wa/kittitas-county,572,2024,47.186186,-120.952554,,209732,5365765,,Town,Y,city:south-cle-elum
-wa/south-prairie,South Prairie,city,wa/pierce-county,367,2024,47.135386,-122.096623,http://www.townofsouthprairie.com,136126,5366045,,Town,Y,city:south-prairie
+wa/south-prairie,South Prairie,city,wa/pierce-county,367,2024,47.135386,-122.096623,,136126,5366045,,Town,Y,city:south-prairie
 wa/spangle,Spangle,city,wa/spokane-county,278,2024,47.429894,-117.381224,,194193,5366290,,City,Y,city:spangle
 wa/spokane,Spokane,city,wa/spokane-county,230609,2024,47.666935,-117.433322,http://www.spokanecity.org/,205599,5367000,,City,Y,city:spokane
 wa/spokane-county,Spokane County,county,,555947,2024,47.620375,-117.403371,http://www.spokanecounty.org/,176804,53063,,County,Y,county:spokane
@@ -2758,34 +2758,34 @@ wa/st-john,St. John,city,wa/whitman-county,590,2024,47.091474,-117.588687,,17689
 wa/stanwood,Stanwood,city,wa/snohomish-county,8943,2024,48.245144,-122.342232,http://www.ci.stanwood.wa.us,136131,5367455,,City,Y,city:stanwood
 wa/starbuck,Starbuck,city,wa/columbia-county,138,2024,46.52156,-118.127452,http://www.starbuckwa.com,176818,5367490,,City,Y,city:starbuck
 wa/steilacoom,Steilacoom,city,wa/pierce-county,6649,2024,47.169267,-122.592336,http://www.townofsteilacoom.org,209739,5367770,,Town,Y,city:steilacoom
-wa/stevens-county,Stevens County,county,,49015,2024,48.388728,-117.854455,http://www.co.stevens.wa.us/,136098,53065,,County,Y,county:stevens
+wa/stevens-county,Stevens County,county,,49015,2024,48.388728,-117.854455,,136098,53065,,County,Y,county:stevens
 wa/stevenson,Stevenson,city,wa/skamania-county,1598,2024,45.69644,-121.897914,,194192,5367875,,City,Y,city:stevenson
 wa/sultan,Sultan,city,wa/snohomish-county,7002,2024,47.871132,-121.804106,http://www.ci.sultan.wa.us/,176875,5368260,,City,Y,city:sultan
 wa/sumas,Sumas,city,wa/whatcom-county,1683,2024,48.995755,-122.268995,http://www.cityofsumas.com,176892,5368330,,City,Y,city:sumas
-wa/sumner,Sumner,city,wa/pierce-county,10885,2024,47.232355,-122.237776,http://www.ci.sumner.wa.us/,187887,5368435,,City,Y,city:sumner
+wa/sumner,Sumner,city,wa/pierce-county,10885,2024,47.232355,-122.237776,,187887,5368435,,City,Y,city:sumner
 wa/sunnyside,Sunnyside,city,wa/yakima-county,16317,2024,46.315655,-120.005628,http://www.ci.sunnyside.wa.us,176900,5368750,,City,Y,city:sunnyside
 wa/tacoma,Tacoma,city,wa/pierce-county,228202,2024,47.252199,-122.459832,http://www.cityoftacoma.org/,176868,5370000,,City,Y,city:tacoma
 wa/tekoa,Tekoa,city,wa/whitman-county,809,2024,47.224731,-117.073057,http://www.tekoawa.com,114651,5370560,,City,Y,city:tekoa
-wa/tenino,Tenino,city,wa/thurston-county,1956,2024,46.853817,-122.86045,http://www.tenino.org/City%20Hall%20&%20Miscellaneous/city.htm,136134,5370630,,City,Y,city:tenino
+wa/tenino,Tenino,city,wa/thurston-county,1956,2024,46.853817,-122.86045,,136134,5370630,,City,Y,city:tenino
 wa/thurston-county,Thurston County,county,,302912,2024,46.935822,-122.830152,http://www.co.thurston.wa.us/,176805,53067,,County,Y,county:thurston
 wa/tieton,Tieton,city,wa/yakima-county,1610,2024,46.702603,-120.755784,http://www.cityoftieton.com,184257,5371400,,City,Y,city:tieton
 wa/toledo,Toledo,city,wa/lewis-county,767,2024,46.444721,-122.85223,,209734,5371785,,City,Y,city:toledo
-wa/tonasket,Tonasket,city,wa/okanogan-county,1133,2024,48.707563,-119.442297,http://www.tonasketcity.org/,194190,5371890,,City,Y,city:tonasket
+wa/tonasket,Tonasket,city,wa/okanogan-county,1133,2024,48.707563,-119.442297,,194190,5371890,,City,Y,city:tonasket
 wa/toppenish,Toppenish,city,wa/yakima-county,8658,2024,46.380242,-120.312583,http://www.cityoftoppenish.us,176901,5371960,,City,Y,city:toppenish
 wa/tukwila,Tukwila,city,wa/king-county,21636,2024,47.476289,-122.27574,http://www.tukwilawa.gov,184258,5372625,,City,Y,city:tukwila
 wa/tumwater,Tumwater,city,wa/thurston-county,27826,2024,46.989463,-122.917277,http://www.ci.tumwater.wa.us/,176886,5372905,,City,Y,city:tumwater
 wa/twisp,Twisp,city,wa/okanogan-county,1112,2024,48.361004,-120.117135,http://www.townoftwisp.com,176857,5373080,,Town,Y,city:twisp
-wa/union-gap,Union Gap,city,wa/yakima-county,6582,2024,46.554689,-120.491277,http://www.ci.uniongap.wa.us,114656,5373290,,City,Y,city:union-gap
+wa/union-gap,Union Gap,city,wa/yakima-county,6582,2024,46.554689,-120.491277,https://uniongapwa.gov/,114656,5373290,,City,Y,city:union-gap
 wa/uniontown,Uniontown,city,wa/whitman-county,396,2024,46.539091,-117.086137,http://www.uniontown.us,209749,5373360,,Town,Y,city:uniontown
 wa/university-place,University Place,city,wa/pierce-county,35160,2024,47.215371,-122.547259,http://www.cityofup.com,205594,5373465,,City,Y,city:university-place
-wa/vader,Vader,city,wa/lewis-county,690,2024,46.404596,-122.957028,http://www.cityofvaderwa.web.officelive.com,176851,5373780,,City,Y,city:vader
+wa/vader,Vader,city,wa/lewis-county,690,2024,46.404596,-122.957028,,176851,5373780,,City,Y,city:vader
 wa/vancouver,Vancouver,city,wa/clark-county,198992,2024,45.637156,-122.596567,http://www.cityofvancouver.us,176816,5374060,,City,Y,city:vancouver
 wa/wahkiakum-county,Wahkiakum County,county,,4800,2024,46.314477,-123.402186,http://www.co.wahkiakum.wa.us/,140688,53069,,County,Y,county:wahkiakum
 wa/waitsburg,Waitsburg,city,wa/walla-walla-county,1173,2024,46.269798,-118.150869,http://www.cityofwaitsburg.com,176889,5375565,,City,Y,city:waitsburg
-wa/walla-walla,Walla Walla,city,wa/walla-walla-county,33901,2024,46.067006,-118.337033,http://www.ci.walla-walla.wa.us/,187889,5375775,,City,Y,city:walla-walla
+wa/walla-walla,Walla Walla,city,wa/walla-walla-county,33901,2024,46.067006,-118.337033,https://www.wallawallawa.gov/,187889,5375775,,City,Y,city:walla-walla
 wa/walla-walla-county,Walla Walla County,county,,62068,2024,46.254606,-118.48037,http://www.co.walla-walla.wa.us/,114610,53071,,County,Y,county:walla-walla
-wa/wapato,Wapato,city,wa/yakima-county,4492,2024,46.443632,-120.421507,http://www.wapatocity.org,209752,5376125,,City,Y,city:wapato
-wa/warden,Warden,city,wa/grant-county,2806,2024,46.967256,-119.052783,http://www.cityofwarden.org,184259,5376160,,City,Y,city:warden
+wa/wapato,Wapato,city,wa/yakima-county,4492,2024,46.443632,-120.421507,,209752,5376125,,City,Y,city:wapato
+wa/warden,Warden,city,wa/grant-county,2806,2024,46.967256,-119.052783,,184259,5376160,,City,Y,city:warden
 wa/washougal,Washougal,city,wa/clark-county,17944,2024,45.582801,-122.346384,http://www.cityofwashougal.us,187881,5376405,,City,Y,city:washougal
 wa/washtucna,Washtucna,city,wa/adams-county,199,2024,46.75391,-118.310539,,176809,5376440,,Town,Y,city:washtucna
 wa/waterville,Waterville,city,wa/douglas-county,1148,2024,47.648019,-120.070682,http://WWW.CI.WATERVILLE.WA.US,176820,5376510,,Town,Y,city:waterville
@@ -2794,8 +2794,8 @@ wa/wenatchee,Wenatchee,city,wa/chelan-county,35401,2024,47.435985,-120.329266,ht
 wa/west-richland,West Richland,city,wa/benton-county,18820,2024,46.313797,-119.387728,http://www.westrichland.org,176812,5377665,,City,Y,city:west-richland
 wa/westport,Westport,city,wa/grays-harbor-county,2341,2024,46.891815,-124.119847,http://ci.westport.wa.us/,176829,5377630,,City,Y,city:westport
 wa/whatcom-county,Whatcom County,county,,234954,2024,48.842653,-121.836432,http://www.whatcomcounty.us,176806,53073,,County,Y,county:whatcom
-wa/white-salmon,White Salmon,city,wa/klickitat-county,2605,2024,45.728517,-121.485392,http://www.whitesalmon.net,209733,5378330,,City,Y,city:white-salmon
-wa/whitman-county,Whitman County,county,,48399,2024,46.905944,-117.53539,http://www.whitemancounty.org,176807,53075,,County,Y,county:whitman
+wa/white-salmon,White Salmon,city,wa/klickitat-county,2605,2024,45.728517,-121.485392,,209733,5378330,,City,Y,city:white-salmon
+wa/whitman-county,Whitman County,county,,48399,2024,46.905944,-117.53539,https://www.whitmancounty.gov/,176807,53075,,County,Y,county:whitman
 wa/wilbur,Wilbur,city,wa/lincoln-county,926,2024,47.758132,-118.71194,http://www.wilburwa.com/,176852,5378680,,Town,Y,city:wilbur
 wa/wilkeson,Wilkeson,city,wa/pierce-county,488,2024,47.10191,-122.052066,http://www.townofwilkeson.com,184260,5378925,,Town,Y,city:wilkeson
 wa/wilson-creek,Wilson Creek,city,wa/grant-county,204,2024,47.423013,-119.117651,,176825,5379135,,Town,Y,city:wilson-creek
@@ -2805,8 +2805,8 @@ wa/woodinville,Woodinville,city,wa/king-county,13942,2024,47.757695,-122.146791,
 wa/woodland,Woodland,city,wa/cowlitz-county|wa/clark-county,6496,2024,45.918183,-122.753502,http://WWW.CI.WOODLAND.WA.US,205585,5379625,,City,Y,city:woodland
 wa/woodway,Woodway,city,wa/snohomish-county,1323,2024,47.783518,-122.388337,http://www.townofwoodway.com,209744,5379835,,City,Y,city:woodway
 wa/yacolt,Yacolt,city,wa/clark-county,1644,2024,45.865248,-122.406322,http://www.townofyacolt.com,136104,5379975,,Town,Y,city:yacolt
-wa/yakima,Yakima,city,wa/yakima-county,97390,2024,46.590938,-120.5494,http://www.ci.yakima.wa.us/,176902,5380010,,City,Y,city:yakima
+wa/yakima,Yakima,city,wa/yakima-county,97390,2024,46.590938,-120.5494,,176902,5380010,,City,Y,city:yakima
 wa/yakima-county,Yakima County,county,,258523,2024,46.456558,-120.740145,http://www.yakimacounty.us,176808,53077,,County,Y,county:yakima
-wa/yarrow-point,Yarrow Point,city,wa/king-county,1134,2024,47.644586,-122.219991,http://www.ci.yarrowpoint.wa.us,211257,5380150,,Town,Y,city:yarrow-point
+wa/yarrow-point,Yarrow Point,city,wa/king-county,1134,2024,47.644586,-122.219991,,211257,5380150,,Town,Y,city:yarrow-point
 wa/yelm,Yelm,city,wa/thurston-county,11715,2024,46.942608,-122.643159,http://www.ci.yelm.wa.us,194194,5380220,,City,Y,city:yelm
 wa/zillah,Zillah,city,wa/yakima-county,3123,2024,46.408424,-120.272663,,187891,5380500,,City,Y,city:zillah

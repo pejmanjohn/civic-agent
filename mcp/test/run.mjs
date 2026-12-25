@@ -22,8 +22,17 @@ const groups = [
     "test/answer.test.mjs",
     "test/sql.test.mjs",
     "test/publish.test.mjs",
+    "test/years.test.mjs",
+    "test/sync.test.mjs",
   ],
-  ["test/figures.test.mjs", "test/search.test.mjs", "test/rank.test.mjs", "test/neighbors.test.mjs"],
+  [
+    "test/figures.test.mjs",
+    "test/search.test.mjs",
+    "test/rank.test.mjs",
+    "test/neighbors.test.mjs",
+    // Not in the next group, which already asks close to what one visitor may ask in a minute.
+    "test/taxes.test.mjs",
+  ],
   [
     "test/grammar.test.mjs",
     "test/places.test.mjs",
@@ -32,10 +41,13 @@ const groups = [
     "test/country.test.mjs",
     "test/compare.test.mjs",
     "test/congress.test.mjs",
+    "test/council.test.mjs",
     "test/legislature.test.mjs",
     "test/share.test.mjs",
     // Not beside next.test.mjs, which empties the holds that a loop needs.
     "test/keep.test.mjs",
+    "test/fit.test.mjs",
+    "test/look.test.mjs",
   ],
   ["test/next.test.mjs"],
   // Fifth, because it finds its pretend GitHub by counting from here.
@@ -67,7 +79,7 @@ async function start(group) {
     env: group.env,
   });
   group.server.stderr.on("data", (chunk) => {
-    group.log = (group.log + chunk).slice(-4000);
+    group.log = (group.log + chunk).slice(-40_000);
   });
   for (let i = 0; i < 300; i++) {
     if (group.server.exitCode !== null) throw new Error("cf dev stopped. " + group.log);
@@ -81,14 +93,17 @@ async function start(group) {
   throw new Error("cf dev did not start. " + group.log);
 }
 
-async function check({ files, env }) {
+async function check(group) {
+  const { files, env } = group;
   const run = promisify(execFile)(process.execPath, ["--test", "--test-concurrency=4", ...files], {
     env,
     maxBuffer: 64 * 1024 * 1024,
   });
   const { stdout, stderr } = await run.catch((error) => error);
   process.stdout.write(stdout + stderr);
-  if (run.child.exitCode) throw new Error("Failed: " + files.join(" "));
+  // What the Worker itself said when something broke, so that a test that fails once can be explained afterward.
+  const said = group.log.split("\n").filter((line) => /error/i.test(line));
+  if (run.child.exitCode) throw new Error("Failed: " + files.join(" ") + "\nThe Worker said:\n" + said.slice(-30).join("\n"));
   // Side by side, because on a busy computer 125 in a row can take longer than the minute they are counted in.
   let statuses = [];
   for (let i = 0; i < 13 && !statuses.includes(429); i++)

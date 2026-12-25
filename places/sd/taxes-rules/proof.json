@@ -1,0 +1,202 @@
+{
+ "documents": [
+  {
+   "id": "property-tax",
+   "url": "https://dor.sd.gov/individuals/taxes/property-tax/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2026-pt-tax-reduction-programs",
+   "url": "https://dor.sd.gov/media/pzopolsk/2026-pt-tax-reduction-programs.pdf",
+   "sha256": "35a80fbacce87080bdc2560f5278f22ebfe78b17af2cfecc221afc52fd16d0e8"
+  },
+  {
+   "id": "assessment-freeze-for-the-elderly-di",
+   "url": "https://dor.sd.gov/newsroom/assessment-freeze-for-the-elderly-disabled/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-exemption-brochure",
+   "url": "https://dor.sd.gov/media/5lrpvndw/homestead-exemption-brochure.pdf",
+   "sha256": "ee471f1d5b2b08d261f29ef72d25060d2d41566ab36b889383aeee92022e766b"
+  },
+  {
+   "id": "10-4-40",
+   "url": "https://sdlegislature.gov/api/Statutes/10-4-40.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-1042410",
+   "url": "https://sdlegislature.gov/api/Statutes/10-4-24.10.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "10-11-16",
+   "url": "https://sdlegislature.gov/api/Statutes/10-11-16.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-101",
+   "url": "https://dor.sd.gov/media/oeqheqmi/property-tax-101.pdf",
+   "sha256": "a31573e99b258c154dc70e78f8f32a6a977c512130f9bdb93c560720dd780fc0"
+  },
+  {
+   "id": "2026-07-municipal-tax-guide",
+   "url": "https://dor.sd.gov/media/54mb5a2w/2026-07_municipal-tax-guide.pdf",
+   "sha256": "d0cc4c6fcc43767e8b879a5f152b7d68080a5efdb2523ae500a0310e0649f6e2"
+  },
+  {
+   "id": "relief-programs",
+   "url": "https://dor.sd.gov/individuals/taxes/property-tax/relief-programs/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "property-tax",
+   "as_printed": "Then the property is equalized to 85% for property tax purposes"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "property-tax",
+   "as_printed": "A home with a full and true value of $230,000 has a taxable value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "2026-pt-tax-reduction-programs",
+   "page": 1,
+   "as_printed": "caps annual increases on overall owner-occupied valuation at 3% in each county"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "2026-pt-tax-reduction-programs",
+   "page": 1,
+   "as_printed": "limits local government property tax budgets to 3% annual growth"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax",
+   "as_printed": "they may be eligible to qualify for a reduced property tax rate"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax",
+   "as_printed": "Any individual can only claim one owner-occupied property throughout the state"
+  },
+  {
+   "entry": "over-65",
+   "doc": "assessment-freeze-for-the-elderly-di",
+   "as_printed": "Have an income of less than $56,595 for a single-member household"
+  },
+  {
+   "entry": "over-65",
+   "doc": "assessment-freeze-for-the-elderly-di",
+   "as_printed": "less than $66,885 for a multiple-member household"
+  },
+  {
+   "entry": "over-65",
+   "doc": "assessment-freeze-for-the-elderly-di",
+   "as_printed": "The valuation limit for the program is $514,500 of full and true value"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "homestead-exemption-brochure",
+   "page": 2,
+   "as_printed": "assessed at or below $170,000"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "homestead-exemption-brochure",
+   "page": 2,
+   "as_printed": "less than $18,470"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "homestead-exemption-brochure",
+   "page": 2,
+   "as_printed": "Income must be less than $23,087"
+  },
+  {
+   "entry": "disability",
+   "doc": "assessment-freeze-for-the-elderly-di",
+   "as_printed": "Be 65 years of age or older or disabled (as defined by the Social Security Act)"
+  },
+  {
+   "entry": "disability",
+   "doc": "assessment-freeze-for-the-elderly-di",
+   "as_printed": "Applications must be submitted to your local county treasurer"
+  },
+  {
+   "entry": "veterans",
+   "doc": "10-4-40",
+   "as_printed": "Two hundred thousand dollars of the full and true value"
+  },
+  {
+   "entry": "veterans",
+   "doc": "10-4-40",
+   "as_printed": "rated as permanently and totally disabled from a service-connected disability"
+  },
+  {
+   "entry": "veterans-paraplegic",
+   "doc": "law-1042410",
+   "as_printed": "a veteran with the loss or loss of use of both lower extremities, or the unremarried widow or widower of the veteran is exempt from taxation"
+  },
+  {
+   "entry": "appeal",
+   "doc": "10-11-16",
+   "as_printed": "no later than the Thursday preceding the third Monday in March"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-tax-101",
+   "page": 1,
+   "as_printed": "the State does not collect or spend any property tax revenue"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "2026-07-municipal-tax-guide",
+   "page": 3,
+   "as_printed": "Applies to all sales or purchases of 4.2%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "2026-07-municipal-tax-guide",
+   "page": 3,
+   "as_printed": "beverages, eating establishments, lodging accommodations, admissions"
+  },
+  {
+   "entry": "coming-sales-tax",
+   "doc": "2026-pt-tax-reduction-programs",
+   "page": 1,
+   "as_printed": "lets counties choose to add a local sales tax of up to 0.5%"
+  },
+  {
+   "entry": "coming-sales-tax",
+   "doc": "2026-pt-tax-reduction-programs",
+   "page": 1,
+   "as_printed": "the earliest it could begin is January 1, 2027"
+  },
+  {
+   "entry": "coming-sales-tax-2",
+   "doc": "2026-pt-tax-reduction-programs",
+   "page": 1,
+   "as_printed": "The sales tax will go back up to 4.5% on July 1, 2027"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "2026-07-municipal-tax-guide",
+   "as_printed": "Introduction to Municipal Sales Tax, Use Tax, and Gross Receipts Tax"
+  },
+  {
+   "entry": "over-65-refund",
+   "doc": "relief-programs",
+   "as_printed": "Live alone and have a yearly income of $17,215 or less"
+  },
+  {
+   "entry": "over-65-refund",
+   "doc": "relief-programs",
+   "as_printed": "Applications are accepted from May 1 to July 1"
+  }
+ ]
+}

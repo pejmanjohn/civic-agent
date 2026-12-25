@@ -9,13 +9,17 @@ npm run build          # gets the story videos, type check, then dist/
 npm run serve          # dist/ as Cloudflare will serve it, on 4321
 npm run check:data     # our number words match the engine's
 npm run check:pace     # the keep-up arithmetic, the rules every chart shares, and that every mark is drawn to scale
+npm run check:answer   # the end of an answer on a phone: how we know, a number and its source, sending. Needs agent-browser and npm run serve.
 npm run check:stories  # every slide of every story: words that fit, marks drawn to scale, blocks that carry over
+npm run check:council  # a council's first lines on every kind of day, and that every sentence its program wrote is understood
 npm run check:text     # every built page: broken links, unfilled figures, long dashes, bad data, one h1, under 150 KB
 npm run check:openings # what the page of every place says first, its title and its description: each kind of mistake somebody once read there
 npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
 npm run check:clash    # whether a style of the country's pages lands on one of Washington's older pages. Needs agent-browser and npm run serve.
 npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
+npm run check:map      # presses the map with a thumb, a mouse and the keyboard: into a state, one step closer, a town, and Back. Needs a build and Chrome.
+npm run check:aim      # presses beside the 60 best known towns of every state, a finger's width off, and counts who finds theirs. Needs a build, no browser.
 npm run check:paths    # what people come to do: find a town, copy the words, change states, report a number. Needs agent-browser and npm run serve.
 DESIGN=1 npm run build:fast   # also makes /design (every component) and /design-deep (a long answer)
 ```
@@ -30,6 +34,12 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 
 **Every light is a place to look up.** A place is on when it has at least one loaded record of its own. National figures never turn a light on. In words people see, a city, county or school district is never "a government".
 
+**A council that a program keeps up to date** has `adapter` in its `source.json`. Its place opens with the next meeting, then the newest split vote, the calendar, what else the council decided, and who is on it.
+
+- The build writes full dates, which are right on any day. `src/scripts/council.ts` works out "tomorrow", what is next and what is over from today's date in the city. A meeting whose day has passed is never shown as next.
+- A split vote has one mark for each member, from `votes.csv`: filled is yes, a ring is no, dotted is abstained or stepped aside, a dash is away. Each side is counted and named in words. Being away is never a no.
+- "Turned down, 4 to 1" says what a yes was for. A new outcome in `engine/council.py` needs its words in `FOR`, in `council.ts`, and `npm run check:council` stops until it has them.
+
 **A page leads with the place's news, not with a count of ourselves.** First the news and one picture, then the twelve records, then who added them, then the rest. No page asks a person to check anything.
 
 | | |
@@ -37,7 +47,7 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 | Night page | A place with nothing of its own. The body has the class `night` |
 | Day page | A place with records |
 | Lamp yellow (`--lamp`) | A light that is on, a record that is here, or the one button that adds a record. Nothing else is this color |
-| The twelve records | `twelve.ts`. One that is here is lit and holds its number. A missing one opens in place: what it would answer, where it usually is, the line that asks for exactly that one, and a box for a link |
+| The page of a place | One for all of them, in `PlacePage.astro`. The first screen has whose page it is, a question, its answer, one thing to hold it against, where it is from, and a button to send it. Then this week, three questions, who decides, and what isn't here yet with one line to paste |
 
 **Which pages are built and which are drawn on request**
 
@@ -45,14 +55,35 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 |---|---|
 | `/` `/us` `/tribes` `/build` `/send` `/records/…` `/about` `/accuracy` `/ask` | Built |
 | `/<state>`, all 56 | `src/pages/[state].astro`, built |
-| `/wa/…` | Built. Cities, counties, schools and districts have pages of their own, with the twelve in `Squares.astro` |
+| `/wa/…` | Built. Its cities, counties, schools and districts open like every other place, and everything else the state's records say is behind one line, in `DeepPlace.astro` |
 | A place with its own folder in `places/` | `src/pages/[state]/[...place].astro`, built |
-| A source, at the address of its folder | `src/pages/[...source].astro`, and `src/pages/wa/[...source].astro` for Washington |
+| An official document, at the address of its folder | `src/pages/[...source].astro`, and `src/pages/wa/[...source].astro` for Washington. Both turn what they read into one shape, `Doc` in `src/lib/document.ts`, and `components/country/Document.astro` draws it |
 | `/address` | Built, with a form that works without a script. The Worker takes what it posts and fills `/_who`, with `overSlots()` from `src/country/`. So `npm run serve` shows the form and can't answer it |
 | `/who/<town>` | The Worker fills `/_who` |
 | Every other place, about 90,000 | The Worker fills `/_place` when somebody opens it, with `view()` and `slots()` from `src/country/` |
 
 `npm run serve` does what the Worker does, through `scripts/place.mjs`.
+
+**The map lets you in**
+
+| Where | What a press does |
+|---|---|
+| The country, on the home page | A state fills the map, on the spot, in half a second. The address becomes `/#ca`, and Back leads out |
+| A state, with a mouse | A name or a point opens that town, and pointing at one says its name. Any other press goes to the county under it (`/#tx/presidio-county`), and in a county with more than twelve towns a second press shows the nine nearest |
+| A state, with a finger | A press right on a named point opens it, and so does one on a place that stands alone. Any other press shows what lies around it, across county lines (`/#in/gary`), because a finger means "around here" and people landed one county too far. A press on a name opens the town. A press between names goes closer again |
+| The Northeast and the islands, under a thumb | They come closer first, with a name beside each state |
+
+The same drawing stands on a state's page (`<StateMap id name />`) and on a county's page, which begins one step in.
+
+- `src/country/closeup.ts` draws a state and names its places. `camera.ts` is the arithmetic of the flight. Both run in the build and in the browser, so neither may import Node or a database.
+- `src/country/closer.ts` makes `/map/<state>.json`: counties, towns and nothing else, at most 45 KB on the wire. It is loaded when somebody points at a state or presses it. The flight begins without it.
+- `src/country/aim.ts` decides what a press means, without a browser. `src/scripts/closeup.ts` does it. `src/scripts/home/map.ts` adds the country, `src/scripts/state-map.ts` the pages of states and counties, and `src/scripts/town-box.ts` the box that knows its state.
+- The best known places come first: cities by size, and outside New England a township counts a tenth, or Indiana would show townships and leave out Gary.
+- Townships of fewer than 25,000 people show one step closer. All at once they lay over Ohio like a carpet.
+- Up to four large cities across the state line are landmarks: Washington, D.C. for Maryland, Chicago for Indiana. They are there to be read and are no links.
+- All dots inside a state are alike. How much there is to read about a place shows on the country's map only.
+- The line about each state comes from `worth()` in `src/components/home/opening.ts`. It has to be fair to the place it names.
+- Without a script every state, county and name is a plain link.
 
 **In `src/country/`**
 
@@ -60,15 +91,19 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 |---|---|
 | `db.ts` | Reads `us.db` while building. Not for the Worker |
 | `map.ts` `geo.ts` | Draw the points of the country and one upright map per state. While fewer than ten are on in a state, each is drawn large and named. A district without an address is put near a town of its county |
-| `near.ts` | What the pages of a state's places need beside the database: the map, where the lights stop at a state line, how places compare, the state's best files, who added what, and three examples. Written to `/near/<state>.json` |
+| `near.ts` | What the pages of a state's places need beside the database: the county each one is in, the schools that serve a town, how places compare, and who added what. Written to `/near/<state>.json` |
 | `news.ts` | For a place with a folder of its own: the `headline` of its record, the figure or vote it is about, one picture, and the page it is printed on |
 | `votes.ts` | Who voted how, read out of an entry's words, and the grid every vote record has |
-| `twelve.ts` | The twelve records, and the people behind them. Runs in both |
+| `council.ts` | A council from its three folders: meetings, votes and members, and the pictures and lines made of them. Not for the Worker |
+| `council-words.ts` | The sentences about a council that depend on the day. Runs in the build and in the browser |
+| `rows.ts` | The questions people ask about a place, each answered in a line, and the way to the page of its answer. Runs in both |
+| `twelve.ts` | What isn't here yet, the one line that asks for it, and the people behind what is. Runs in both |
 | `credits.ts` `reads.ts` | Who added and who read each record, from `added_by` and from the `ledger` branch. Set `CIVIC_LEDGER` to its folder |
 | `wanted.ts` | What is needed most, from `build/site/wanted/` |
 | `view.ts` | Everything one page needs. Runs in the build and in the Worker |
 | `slots.ts` | The parts of a place's page as HTML. Runs in both |
-| `numbers.ts` | A place's own numbers, from its facts: which come first, what each is held against, and what a resident would tell a neighbor. Runs in both |
+| `receipt.ts` | The slip that opens the page of every city, town and county that has one printed from real figures: who gets the property tax. The numbers and words are finished by `engine/receipts.py`. Styles in `styles/receipt.css`. Runs in both |
+| `numbers.ts` | A place's own numbers, from its facts: which one opens the page, and what it is held against. Runs in both |
 | `coming.ts` | What a page says while a record is on its way, for each step in `/live.json`. `npm run check:coming` opens a page at every step |
 | `state-lines.ts` | The questions a state's page opens with, from the national answers |
 | `sharepic.ts` `draw.ts` | The share picture of any place, painted without a browser. `/card/<id>.png` in the Worker, `npm run serve` and the build. `letters.json` holds the shapes of the letters, and `scripts/letters.mjs` makes it |
@@ -77,18 +112,20 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 | `where.ts` | The trail in the header, worked out from the address |
 | `sources.ts` | Reads the folders in `places/` for source pages |
 
-`slots.ts`, `view.ts`, `numbers.ts`, `sharepic.ts` and `draw.ts` must never import Node, Astro or a database.
+`slots.ts`, `view.ts`, `rows.ts`, `numbers.ts`, `sharepic.ts` and `draw.ts` must never import Node, Astro or a database.
 
 **Things that must stay true**
 
-- "The lights stop at the river" is only said when they do: a lit place within 25 miles across the line, and none on this side within 60.
-- A record that is here never shows the question of a missing one.
+- A page stays calm. `npm run check:calm` opens every kind of page on a phone in a real Chrome, about 50 in 20 seconds, and stops when one goes over its limits in `scripts/calm.json`. What is over today stands there under `still`, and may only go down: `npm run check:calm -- --lower`. A story carries `data-telling` on its telling, and only what stands before and after it is measured.
+- A part of a place's page is there when a neighbor would want to know it. How we work, where numbers come from and what is missing is one line, or closed.
+- Readers never see "record", "source", "lit" or "dim". They see what they can find out.
+- **The slip comes first,** above the news, and its picture is the place's share picture. Blue on it is only what city hall got. A county's or a state's slip has its own name, divides $100, says whose number it is in the sentence people quote, and never says "your bill". **Never lead with a blank one:** none of five simulated readers would send it, and most would send one with their own town's or county's numbers. Who spends the money is folded away, because next to the first slip most took it for another bill.
 - A place that isn't on the registry's map gets no pin. A special district's point sits somewhere in its county, and the home page says so.
 - Style names in `country.css` are global, and Washington's older pages use short names too. `npm run check:clash` asks a browser whether any of them lands on an older page.
 - A street address is never in a link, a page's address, `localStorage` or a request to anything but `/address`. The list shows it only behind a tap, because people send pictures of their screen.
 - Astro ignores `set:html` inside a spread. Write it out.
 
-`src/lib/pictures.ts` draws the pictures people see when an address is pasted into a message, and the map at the top of the repository's README. `npm run readme-map` puts that one in `docs/map.png` after a build.
+`src/lib/pictures.ts` draws the pictures people see when an address is pasted into a message. The two pictures of the repository, `docs/map.png` and `docs/social.png`, come from `npm run readme-map`. It draws the home page's map out of a finished build. [docs/build.md](../docs/build.md#the-pictures-of-the-repository) says when to run it.
 
 ## Add a page
 
@@ -115,20 +152,24 @@ Use one `h1`. Links have no `.html` and no slash at the end. Search and the site
 
 | Component | What it does | Props |
 |---|---|---|
-| `Page` (layouts) | Head, masthead, thin bar, footer | `title` `description` `path` `image` `imageAlt` `bar` `listed` `fix` |
+| `Page` (layouts) | Head, masthead, thin bar, footer. On an answer the bar stands under the answer instead | `title` `description` `path` `image` `imageAlt` `bar` `listed` `fix` |
 | `QA` | Question in regular, answer in heavy, number in blue | `question` `answer` (text or `{text, n}[]`) `size` (`xl` `big` `l` `m` `s`) `as` `href` `stack` |
 | `MoneyBar` | The bar as wide as the page. `Page` draws the thin one | `bar` `tall` `animate` |
 | `Chart` | Any chart with its title, note, source line and table | `chart` `title` `leavesOut` `id` |
 | `Story` | One answer in brief with a chart, linked to its page | `slug` `chart` `span` (5, 6, 7, 12) `size` `parts` (sections to name) |
 | `Sections` | A few of the small questions inside a long answer, with links to them | `a` `names` (their `contents`) |
-| `Correct` | "See something wrong?" with a form that knows the page. `Page` adds it above the footer. Pass `fix={false}` to `Page` and place it beside the sources when the page has a spot for it | `path` `slug` (adds "Edit this page") |
+| `Correct` | "See something wrong?" with a form that knows the page. `Page` adds it above the footer. Pass `fix={false}` to `Page` and place it beside the sources when the page has a spot for it | `path` |
 | `Blank` | A blank in a question that the reader can change | `id` `value` `label` |
-| `StoryLink`, `StoryCard` | The two ways from an answer page into its story | `a` `story` |
-| `Quote` | Words to paste, and a copy button. A page with a story has `StoryCard` instead | `text` `id` |
-| `AskAI` | The dark band with questions and the connector address | `questions` `question` `missing` (asks "Is your question missing?" and links the form) |
+| `council/Council` | The calendar, the votes and the members of a council. `only` shows one of them in full | `c` from `councilOf()` `only` `whole` |
+| `Quote` | Words to paste, and a copy button | `text` `id` |
+| `AskAI` | The dark band with questions and the connector address | `questions` `question` |
 | `Related` | Three answers to read next | `answers` |
 | `Prose` | A section of an answer: heading and paragraphs | `section` `size` `dek` |
 | `AnswerPage` | A whole answer page, short or long | `a` `path` `listed` |
+| `Fold` | A closed line that is part of the page, such as "How we know". Three on a page at most | `title` `held` (a few words on what is in it) `id` |
+| `List` | A box that finds one, the first twelve rows, and one closed line with the rest. The box forgives spelling, and finds the small questions inside a long answer | `rows` `find` `things` `held` `show` `as` |
+| `Document` (country) | The page of an official document | `doc` `image` |
+| `AnswerEnd` | What stands after an answer's last sentence: send it, "How we know", three to read next | `a` `path` `parts` (the sections that list what is behind them) |
 | `YourPlace` | A question about the reader's own place. The sentence and chart rewrite themselves | `block` `size` `as` |
 | `StandsOut` | "What stands out" at the top of a place page | `items` (`headline` with the number in `**bold**`, `text`, `chart`, `link`) `heading` |
 | `Contents` | Contents list for a long page. `AnswerPage` adds it | `sections` `where` |
@@ -166,6 +207,7 @@ Three things work the same on every chart over time:
 | `versus` | Two places side by side | Two series with the same labels. `unit` on a point |
 | `strands` | Every state over time, a few picked out, and the reader's own | `picked` (one to three names, blue), `place` on each series (`oh`), `note` on a last point that should be doubted. The reader changes their state above the chart |
 | `dotmap` | One dot for each place in the country, in two colors | `dots` by state (`[latitude, longitude, 0 or 1]`), `sides` (0 is the first, and blue), one point for each state with its share. `at` on the rows of the place block puts a ring on the town a reader picks |
+| `slip` | A property tax receipt, in the `your place` block of a page. `sub` on a point says who gets the line, `size` is its cents, and the highlighted one is city hall |  |
 | `tally` | One mark for each thing counted, two counts side by side | Two series with the same labels, whole numbers. The first part is blue |
 
 ### Words on a chart
@@ -195,7 +237,17 @@ The arithmetic is in `src/charts/pace-math.ts`. Made-up numbers for the gallery 
 
 `combo()` in `src/scripts/combo.ts` runs every box that finds names. `find()` handles misspellings. `src/scripts/home.ts` is a working example of a blank that redraws a chart. Write words into a page with `say()` from `src/scripts/dom.ts`.
 
+## Documents and lists
+
+**A document's page shows that a number is in an official document, and what that document leaves out.** The document, who published it and "Open the original" come first. Then what it says: its `headline` with one picture, or its newest votes, or the answers that use it. Then what it leaves out, in three sentences, and a box to find a place in it. Everything else is in two closed lines: its figures, and "How it got here". To a reader a source and a record are both a **document**.
+
+**A list opens with a box and twelve rows, the largest first or in the order to read them.** The rest is one closed line. Every row is in the page, so a search engine and a reader without a script get them all.
+
 ## Long answers
+
+**An answer page tells its story, and little else.** The question, the answer with one number in blue, "Send this", then the first chart. The words come after the chart, and a paragraph that says "this chart" stays right under it (`pictureFirst` in `lib/layout.ts`). The telling is as long as it has to be, and is marked `data-telling`. After its last sentence there is at most one phone screen, `AnswerEnd`: send it, one closed line "How we know", and three questions to read next, each on one line. A question too long for a line gets a shorter one in `BRIEF` in `answers.ts`, and the build stops until it has one.
+
+**Every number leads to where it came from in one tap.** Under each part, "Where this comes from" lists its documents, and the official numbers its text uses when no chart there names them. A link into a closed part opens it, and paper shows them all (`scripts/folds.ts`).
 
 `AnswerPage` turns a page into a stack of small answers when a heading in `body` has its own `answer`. Optional fields in the answer file:
 
@@ -209,7 +261,7 @@ The arithmetic is in `src/charts/pace-math.ts`. Made-up numbers for the gallery 
 "not_found": ["..."]
 ```
 
-A text can have `notes: [{ at, text }]`, from the `^` lines in `page.md`. On a wide screen a note sits beside its paragraph, or under the chart when the paragraph has one next to it. On a phone a small mark opens it at the foot of the screen. That is the browser's own popover, so it needs no script. An item in `outside` with a `section` is listed in that section, behind "Documents behind this part". Two or more paragraphs in a row that open with a date and a colon become a list of dates.
+A text can have `notes: [{ at, text }]`, from the `^` lines in `page.md`. On a wide screen a note sits beside its paragraph, or under the chart when the paragraph has one next to it. On a phone a small mark opens it at the foot of the screen. That is the browser's own popover, so it needs no script. An item in `outside` with a `section` is listed in that section, behind "Where this comes from". Two or more paragraphs in a row that open with a date and a colon become a list of dates.
 
 Text can link to another page of the site with `[the words](/wa/answers/slug)`. Only addresses on this site work. Pages elsewhere go in `outside`.
 
@@ -265,7 +317,7 @@ Every link to a source uses the address in `sources()` from `src/data.ts`. When 
 1. Blue is only ever the answer. It is never a link, a button or decoration. One blue mark per chart, or the few that add up to the answer.
 2. A second place in a comparison is drawn in ink, not in a new color. Everything else is the quiet green.
 3. Questions are in regular weight and answers in heavy weight. This goes for section headings too.
-4. The width of the page is the money. The bar's caption says what the width is and what is blue.
+4. The bar is as wide as the page, and it is the money. Its caption says what the whole bar is and what is blue: "The whole bar is $40.7 billion". Never "the width of this page", which readers took for a riddle.
 5. Bars, columns and lines include zero. Dots can start higher. Never two scales on one chart.
 6. Partial means striped or dashed. A forecast is pale or dotted on a lighter band. Missing means a gap that nothing crosses. The chart says so in words.
 7. Every chart has its source, its table, and what it leaves out, on the chart or on the page.

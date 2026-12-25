@@ -1,0 +1,168 @@
+{
+ "documents": [
+  {
+   "id": "pub29",
+   "url": "https://www.boe.ca.gov/proptaxes/pdf/pub29.pdf",
+   "sha256": "90d44309d9951d0a21140d84a8a0d862508c2e6e4d3824055e0fe72581a9d713"
+  },
+  {
+   "id": "homeexem",
+   "url": "https://www.boe.ca.gov/proptaxes/homeexem.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "prop19",
+   "url": "https://www.boe.ca.gov/prop19/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "ardtax-prop-tax-postponement",
+   "url": "https://www.sco.ca.gov/ardtax_prop_tax_postponement.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "lta25014",
+   "url": "https://boe.ca.gov/proptaxes/pdf/lta25014.pdf",
+   "sha256": "c9a2e830823182793c8ff772c5b2fd089b6e1027b651c7c10ff7237ba683439d"
+  },
+  {
+   "id": "law-202611ptformsboe261g",
+   "url": "https://www.boe.ca.gov/meetings/pdf/2026/202611-pt-forms-boe-261-g.pdf",
+   "sha256": "f8bfb51d6e082140cc51c58e77e42dc1175338572e03b4249bce34f73daf61a1"
+  },
+  {
+   "id": "sales-use-tax-rates",
+   "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "taxratesbycountyandcity",
+   "url": "https://cdtfa.ca.gov/taxes-and-fees/TaxRatesbyCountyandCity.pdf",
+   "sha256": "3f1ba7375582d6d366d785795fa05778893397eefa86f5d49ba2c101a4c68325"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "pub29",
+   "page": 15,
+   "as_printed": "the prior year’s assessed value adjusted for inflation up to 2 percent"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "pub29",
+   "page": 15,
+   "as_printed": "the new assessed value will be the market value of the property as of the date that it changed ownership"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "pub29",
+   "page": 5,
+   "as_printed": "limits annual increases in the base year value of real property to no more than 2 percent"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "pub29",
+   "page": 5,
+   "as_printed": "except when property changes ownership or undergoes new construction"
+  },
+  {
+   "entry": "yearly-rise-rate",
+   "doc": "pub29",
+   "page": 15,
+   "as_printed": "a tax calculated at 1 percent of the “taxable” value of the property"
+  },
+  {
+   "entry": "yearly-rise-rate",
+   "doc": "pub29",
+   "page": 15,
+   "as_printed": "needed to pay interest and redemption charges for voter-approved indebtedness"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homeexem",
+   "as_printed": "The maximum exemption is $7,000 of the full value of the property"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homeexem",
+   "as_printed": "occupied as the owner's principal place of residence"
+  },
+  {
+   "entry": "over-65",
+   "doc": "prop19",
+   "as_printed": "three transfers will be allowed for homeowners who are over age 55 or physically and permanently disabled"
+  },
+  {
+   "entry": "over-65",
+   "doc": "prop19",
+   "as_printed": "requires that a replacement home be purchased or newly constructed within two years of the sale of the"
+  },
+  {
+   "entry": "over-65-postpone",
+   "doc": "ardtax-prop-tax-postponement",
+   "as_printed": "at least 40 percent equity in the home and an annual household income of $57,002 or less"
+  },
+  {
+   "entry": "over-65-postpone",
+   "doc": "ardtax-prop-tax-postponement",
+   "as_printed": "Filing period closes: February 10, 2027"
+  },
+  {
+   "entry": "disability",
+   "doc": "prop19",
+   "as_printed": "three transfers will be allowed for homeowners who are over age 55 or physically and permanently disabled"
+  },
+  {
+   "entry": "veterans",
+   "doc": "lta25014",
+   "page": 1,
+   "as_printed": "results in 2026 exemption amounts of $180,671 for the basic exemption and $271,009 for the low-income exemption"
+  },
+  {
+   "entry": "veterans",
+   "doc": "lta25014",
+   "page": 1,
+   "as_printed": "results in a 2026 household income limit of $81,131"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "law-202611ptformsboe261g",
+   "as_printed": "allows an alternative calculation of the exemption based on a percentage of the property's assessed value for the 2027-2031 tax years"
+  },
+  {
+   "entry": "appeal",
+   "doc": "pub29",
+   "page": 16,
+   "as_printed": "The regular assessment filing period is July 2 through either September 15 or November 30"
+  },
+  {
+   "entry": "state-part",
+   "doc": "pub29",
+   "page": 5,
+   "as_printed": "it is California’s counties, cities, schools, and special districts that depend on the property tax as a primary source of revenue"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-tax-rates",
+   "as_printed": "The statewide tax rate is 7.25%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use-tax-rates",
+   "as_printed": "Those district tax rates range from 0.10% to 2.00%"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "taxratesbycountyandcity",
+   "page": 1,
+   "as_printed": "City of Lancaster 11.75%"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "taxratesbycountyandcity",
+   "page": 1,
+   "as_printed": "City of Palmdale 11.75%"
+  }
+ ]
+}

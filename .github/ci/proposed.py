@@ -9,9 +9,11 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import branch
+from engine.github import ROBOT
 from report import FIX
 
 MOST = 2000
+LINE = re.compile(r"registry/wanted/[a-z]{2}\.csv")              # The list of files that nobody has added yet. One line of it can be sent, too.
 
 
 class Conflict(Exception):
@@ -22,9 +24,18 @@ class Moved(Exception):
     """Somebody pushed since. The check of the newer commit is on its way."""
 
 
+def event():
+    """The pull request this run is about. Our weekly job starts the check for its own by name, because GitHub starts none for what a workflow opens."""
+    said = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    asked = said.get("inputs") or {}
+    if "pull_request" in said or not re.fullmatch(r"\d{1,9}", str(asked.get("number", ""))) or not re.fullmatch("[0-9a-f]{40}", str(asked.get("sha", ""))):
+        return said
+    return {"number": int(asked["number"]), "pull_request": {"head": {"sha": asked["sha"]}, "user": {"login": "github-actions[bot]", "id": ROBOT}, "author_association": "NONE", "title": ""}}
+
+
 def _plain(name):
     parts = name.split("/")
-    return parts[0] == "places" and not any(p in ("", ".", "..") or p.lower() == ".git" or re.search(r"[\x00-\x1f\\]", p) for p in parts)
+    return bool(LINE.fullmatch(name)) or parts[0] == "places" and not any(p in ("", ".", "..") or p.lower() == ".git" or re.search(r"[\x00-\x1f\\]", p) for p in parts)
 
 
 def fetch(number, sha, main, into):
@@ -75,8 +86,8 @@ def tree(repository, source):
 
 
 def main():
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-    number, sha = event["number"], event["pull_request"]["head"]["sha"]
+    said = event()
+    number, sha = said["number"], said["pull_request"]["head"]["sha"]
     try:
         fetch(number, sha, branch.git(".", "rev-parse", "HEAD").stdout.decode().strip(), Path("../proposed"))
     except Conflict:

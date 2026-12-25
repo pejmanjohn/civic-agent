@@ -138,7 +138,9 @@ def place_of_code():
     for p in pipe_table(PLACES):
         if p["CLASSFP"] == "C7":
             found[p["STATEFP"] + p["COUNTYFP"]] = by_geoid[p["STATEFP"] + p["PLACEFP"]]
-    return found, people
+    # Brooklyn's money is New York City's, and Kings County's too.
+    own = {code: by_geoid[code] for code, i in found.items() if len(code) == 5 and by_geoid.get(code, i) != i}
+    return found, own, people
 
 
 def write_figures(rows):
@@ -164,7 +166,7 @@ def main():
     counties = pipe_table(COUNTIES)
     state_code = {c["STATE"]: c["STATEFP"] for c in counties}
     county_name = {c["STATEFP"] + c["COUNTYFP"]: f"{c['COUNTYNAME']}, {c['STATE']}" for c in counties}
-    place, people = place_of_code()
+    place, own, people = place_of_code()
     jobs = [(layer, kind, period) for period in YEARS for kind in KINDS for layer in ("county", "state")]
     with ThreadPoolExecutor(2) as pool:
         answers = dict(zip(jobs, pool.map(lambda j: by_area(*j, codes), jobs)))
@@ -175,6 +177,8 @@ def main():
     def count(code, measure, category, period, amount, doc):
         if code in place:
             money[place[code], measure, category, period, doc] += amount
+            if code in own:
+                money[own[code], measure, category, period, doc] += amount
         else:
             homeless[code, measure, category, period] += amount
 

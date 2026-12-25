@@ -1,0 +1,61 @@
+state	question	has_to_say
+ca	I own a house in Firebaugh. how much can they raise my assessed value this year?	2 percent
+sc	what part of my homes value actually gets taxed in Society Hill SC	4%
+wv	im 66 and own my home in Ravenswood WV. do I get a break on property tax	\$20,000 && assessed value
+tx	what is the sales tax in Pasadena TX	8\.25%
+pa	when did Philadelphia get rid of the soda tax?	Still in force && 1\.5 cents
+ny	how much is the Wantagh school tax levy going up this year	3\.48% && \$71,388,942
+al	are homes in Huntsville Alabama taxed on their full value	10%
+ak	im 67 in Wasilla Alaska, do i pay property tax on my house	\$150,000
+az	how much can the taxable value of my house go up each year in Mesa AZ	5%
+ar	my dad is 70 and lives in Jonesboro Arkansas. does his property tax get frozen	frozen
+co	disabled veteran, 100 percent, own a home in Pueblo Colorado. property tax exemption?	half of the first \$200,000
+ct	what percent of my home's value is taxed in Waterbury Connecticut	70%
+de	do seniors get a break on school property tax in Dover Delaware	half && \$500
+dc	how much is the homestead deduction in Washington DC	\$95,100
+fl	how much can my assessed value go up this year in Ocala Florida, I live in the house	3% && 2\.7%
+ga	when is the deadline to appeal my property tax assessment in Macon Georgia	45 days
+hi	do I pay less property tax in Honolulu if I live in my house	\$120,000
+id	what's the homeowner's exemption in Twin Falls Idaho	half && \$125,000
+il	how is my house taxed in Peoria Illinois, on the whole value?	third && 10 percent
+in	is there a cap on property tax for homeowners in Muncie Indiana	1% && 2%
+ia	I turn 65 in January, is there a homestead exemption for that in Dubuque Iowa	\$6,500
+ks	what share of my home's value is taxed in Salina Kansas	11\.5%
+ky	what is the homestead exemption for seniors in Bowling Green Kentucky	\$49,100
+la	how much of my house is exempt from property tax in Lafayette Louisiana	\$7,500 && \$75,000
+me	do I get a property tax break for living in my own home in Bangor Maine	\$25,000|\$10,000.*\$15,000
+md	can my property assessment go up more than 10 percent a year in Frederick Maryland	10%
+ma	does Worcester Massachusetts limit how much my property tax can increase	2\.5% && not a limit for your home
+mi	if I buy a house in Lansing Michigan will the taxable value be uncapped, how much can it increase each year	5 percent && 2\.7%
+mn	when can I appeal the assessed value of my home in Duluth Minnesota	April 1 and May 31 && April 30
+ms	how much is the homestead exemption in Biloxi Mississippi if im over 65	\$7,500 && \$75,000
+mo	what percentage of my home value is taxed in Joplin Missouri	19%
+mt	I'm a disabled veteran in Billings Montana, do I pay property tax on my home	100% && \$64,551
+ne	how do I protest my property valuation in Kearney Nebraska	June 30
+nv	how much can property taxes increase per year on my home in Reno Nevada	3%
+nh	does New Hampshire have a sales tax? I'm in Nashua	no sales tax
+nj	senior property tax relief in Toms River New Jersey, what do I get off my property tax	\$250
+nm	is there a limit on how much my home's taxable value can go up in Las Cruces New Mexico	3%
+ny	what is the STAR exemption, do I get a school tax break for living in my home in Rochester NY	STAR && \$30,000
+nc	what's the property tax homestead exemption for the elderly in Asheville North Carolina	\$38,800
+nd	how much is the primary residence property tax credit in Fargo ND, I live in my home	\$1,600
+oh	does Ohio give a property tax break to homeowners over 65? I'm in Toledo	\$29,700 && \$41,000
+ok	how fast can the taxable value of my homestead go up in Tulsa Oklahoma	3%
+or	how much can my assessed value increase each year in Bend Oregon	3%
+pa	is there a property tax rebate for seniors in Scranton Pennsylvania	\$1,000 && \$48,110
+ri	what is the sales tax in Providence Rhode Island	7%
+sd	what is the state sales tax and can Rapid City South Dakota add sales tax	4\.2%
+tn	what is the maximum sales tax in Chattanooga Tennessee	9\.75% && 2\.75%
+ut	how much of my home's value is taxed in Provo Utah if I live there	45%
+vt	who decides what my house is worth for property tax in Rutland Vermont and how do I appeal	14 days
+va	does the state of Virginia take part of my property tax in Roanoke	local
+wa	I'm 62 with a low income in Yakima Washington, property tax exemption for seniors?	61
+wi	is my home's full value taxed in Eau Claire Wisconsin	assessed value && within 10%
+wy	what percent of a home's value is taxed in Casper Wyoming	9\.5%
+pr	cuánto... is my home exempt from property tax in Guaynabo Puerto Rico if I live in it	\$15,000
+wa	how much is sales tax in Seattle	10\.55% && 10\.66% on January 1, 2027
+il	whats the sales tax in Chicago	10\.5% in Cook County
+mo	sales tax Kansas City Missouri	8\.975% in Jackson County
+fl	sales tax in Miami Florida	7%
+ga	sales tax in Atlanta	8\.9%
+oh	sales tax in Columbus Ohio	8%

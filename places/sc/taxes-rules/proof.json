@@ -1,0 +1,121 @@
+{
+ "documents": [
+  {
+   "id": "t12c043",
+   "url": "https://www.scstatehouse.gov/code/t12c043.php",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "t12c037",
+   "url": "https://www.scstatehouse.gov/code/t12c037.php",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "tap1b",
+   "url": "https://www.scstatehouse.gov/sess126_2025-2026/appropriations2026/tap1b.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-exemptions",
+   "url": "https://dor.sc.gov/property/property-tax-exemptions",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "t12c060",
+   "url": "https://www.scstatehouse.gov/code/t12c060.php",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property",
+   "url": "https://dor.sc.gov/property",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "st575",
+   "url": "https://dor.sc.gov/sites/dor/files/forms/ST575.pdf",
+   "sha256": "e2c049c2d47058c9646d91f42a25053696c204cef54b35e2a47b7f776878cd78"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "t12c043",
+   "as_printed": "are taxed on an assessment equal to four percent of the fair market value of the property"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "t12c043",
+   "as_printed": "All other real property not herein provided for shall be taxed on an assessment equal to six percent of the fair market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "t12c037",
+   "as_printed": "is limited to fifteen percent within a five-year period to the otherwise applicable fair market value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "t12c037",
+   "as_printed": "one hundred percent of the fair market value of owner-occupied residential property"
+  },
+  {
+   "entry": "own-home",
+   "doc": "t12c037",
+   "as_printed": "is exempt from all property taxes imposed for school operating purposes"
+  },
+  {
+   "entry": "over-65",
+   "doc": "t12c037",
+   "as_printed": "The first fifty thousand dollars of the fair market value of the dwelling place of a person is exempt"
+  },
+  {
+   "entry": "over-65",
+   "doc": "t12c037",
+   "as_printed": "has reached the age of sixty-five years on or before December thirty-first"
+  },
+  {
+   "entry": "over-65",
+   "doc": "t12c037",
+   "as_printed": "makes written application for the exemption before July sixteenth"
+  },
+  {
+   "entry": "over-65-extra",
+   "doc": "tap1b",
+   "as_printed": "qualifies for an additional twenty-five thousand dollar exemption"
+  },
+  {
+   "entry": "over-65-extra",
+   "doc": "tap1b",
+   "as_printed": "was eligible to claim the exemption pursuant to Section 12-37-250 in Property Tax Year 2025"
+  },
+  {
+   "entry": "disability",
+   "doc": "t12c037",
+   "as_printed": "has been classified as totally and permanently disabled by a state or federal agency"
+  },
+  {
+   "entry": "disability",
+   "doc": "t12c037",
+   "as_printed": "The first fifty thousand dollars of the fair market value of the dwelling place of a person is exempt"
+  },
+  {
+   "entry": "veterans",
+   "doc": "property-tax-exemptions",
+   "as_printed": "A veteran who is totally and permanently disabled from a service-connected disability may apply for a Property Tax exemption for a dwelling home"
+  },
+  {
+   "entry": "appeal",
+   "doc": "t12c060",
+   "as_printed": "within ninety days after the assessor mails the property tax assessment notice, must give the assessor written notice of objection"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property",
+   "as_printed": "administered and collected by local governments with assistance from the SCDOR"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "st575",
+   "as_printed": "An individual 85 years old or older is entitled to claim a 1% exemption from State Sales & Use Tax"
+  }
+ ]
+}

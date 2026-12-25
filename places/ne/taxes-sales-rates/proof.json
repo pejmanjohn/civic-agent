@@ -1,0 +1,4849 @@
+{
+ "documents": [
+  {
+   "id": "rates-2026-07",
+   "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf",
+   "sha256": "46be1aa35bdce3fc1d6fddf91ed80e3072d0200f64b778651058c9774aa92160"
+  },
+  {
+   "id": "rates-2027-01",
+   "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_01-01-2027.pdf",
+   "sha256": "620e839a445a78161f09955caf5b0df5ed262bc43d950ca121cd72971bf4d400"
+  }
+ ],
+ "checks": [
+  {
+   "place": "ne/adams",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Adams",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/dorchester",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Dorchester",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ainsworth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Ainsworth",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/douglas",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Douglas",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/albion",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Albion",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/duncan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Duncan",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/alliance",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Alliance",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/eagle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Eagle",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/alma",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Alma",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/edgar",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Edgar",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ansley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Ansley",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/edison",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Edison",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/arapahoe",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Arapahoe",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/elgin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Elgin",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/arcadia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Arcadia",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/elm-creek",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Elm Creek",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/arlington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Arlington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/elmwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Elmwood",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/arnold",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Arnold",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/elwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Elwood",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ashland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Ashland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/emerson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Emerson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/atkinson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Atkinson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/eustis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Eustis",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/auburn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Auburn",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ewing",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Ewing",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bancroft",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bancroft",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/exeter",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Exeter",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bassett",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bassett",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fairbury",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Fairbury",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/battle-creek",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Battle Creek",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fairfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Fairfield",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bayard",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bayard",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/falls-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Falls City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/beatrice",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Beatrice",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/farnam",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Farnam",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/beaver-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Beaver City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/filley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Filley",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/beaver-crossing",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Beaver Crossing",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/fordyce",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Fordyce",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/beemer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Beemer",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fort-calhoun",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Fort Calhoun",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bellevue",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bellevue",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/franklin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Franklin",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/bellwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bellwood",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fremont",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Fremont",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/benedict",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Benedict",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/friend",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Friend",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/benkelman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Benkelman",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fullerton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Fullerton",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bennet",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bennet",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/geneva",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Geneva",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bennington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bennington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/genoa",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Genoa",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bertrand",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bertrand",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gering",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Gering",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/big-springs",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Big Springs",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/gibbon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Gibbon",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/blair",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Blair",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gordon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Gordon",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bloomfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bloomfield",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/gothenburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Gothenburg",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/blue-hill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Blue Hill",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/grafton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Grafton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/brainard",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Brainard",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/grand-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Grand Island",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bridgeport",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bridgeport",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/grant",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Grant",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/broken-bow",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Broken Bow",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/brownville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Brownville",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/greenwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Greenwood",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/bruning",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Bruning",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gresham",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Gresham",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/burwell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Burwell",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gretna",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Gretna",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/byron",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Byron",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/guide-rock",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Guide Rock",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/cairo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Cairo",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hallam",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hallam",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/callaway",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Callaway",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/halsey",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Halsey",
+   "as_printed": "6.0%"
+  },
+  {
+   "place": "ne/cambridge",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Cambridge",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/harrison",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Harrison",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/cedar-rapids",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Cedar Rapids",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hartington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hartington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/central-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Central City",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/harvard",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Harvard",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ceresco",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Ceresco",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hastings",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hastings",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/chadron",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Chadron",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/hay-springs",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hay Springs",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/chambers",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Chambers",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hebron",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hebron",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/chappell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Chappell",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/hemingford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hemingford",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/chester",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Chester",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/henderson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Henderson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/clarks",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Clarks",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hickman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hickman",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/clarkson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Clarkson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hildreth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hildreth",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/clatonia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Clatonia",
+   "as_printed": "6.0%"
+  },
+  {
+   "place": "ne/holdrege",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Holdrege",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/clay-center",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Clay Center",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hooper",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hooper",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/clearwater",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Clearwater",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/howells",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Howells",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/coleridge",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Coleridge",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hubbard",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hubbard",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/columbus",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Columbus",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hubbell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hubbell",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/cordova",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Cordova",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/humboldt",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Humboldt",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/cortland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Cortland",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/cozad",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Cozad",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hyannis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Hyannis",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/crawford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Crawford",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/imperial",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Imperial",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/creighton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Creighton",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/jackson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Jackson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/crete",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Crete",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/jansen",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Jansen",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/crofton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Crofton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/juniata",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Juniata",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/curtis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Curtis",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/kearney",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Kearney",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dakota-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Dakota City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/kenesaw",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Kenesaw",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dannebrog",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Dannebrog",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/kimball",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Kimball",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/davey",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Davey",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/laurel",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Laurel",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/david-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "David City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/lavista",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "LaVista",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/daykin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Daykin",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lawrence",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Lawrence",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/decatur",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Decatur",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/leigh",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Leigh",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/deshler",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Deshler",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lewellen",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Lewellen",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/deweese",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "DeWeese",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lexington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Lexington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dewitt",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "DeWitt",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lincoln",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Lincoln",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "ne/diller",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Diller",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lindsay",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Lindsay",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dodge",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Dodge",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/linwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Linwood",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/doniphan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Doniphan",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/loomis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 1,
+   "near": "Loomis",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/louisville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Louisville",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/seward",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Seward",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/loup-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Loup City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/shelby",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Shelby",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/lyons",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Lyons",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/shickley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Shickley",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/madison",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Madison",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sidney",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Sidney",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/malcolm",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Malcolm",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/silver-creek",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Silver Creek",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/manley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Manley",
+   "as_printed": "6.0%"
+  },
+  {
+   "place": "ne/south-sioux-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "South Sioux City",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/marquette",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Marquette",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/spalding",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Spalding",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/maywood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Maywood",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/spencer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Spencer",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/mccook",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "McCook",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/springfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Springfield",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/mccool-junction",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "McCool Junction",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/springview",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Springview",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/meadow-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Meadow Grove",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/stanton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Stanton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/milford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Milford",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/sterling",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Sterling",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/milligan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Milligan",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/stromsburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Stromsburg",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/minatare",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Minatare",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/stuart",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Stuart",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/minden",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Minden",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/superior",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Superior",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/mitchell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Mitchell",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sutherland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Sutherland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/monroe",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Monroe",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sutton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Sutton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/morrill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Morrill",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/syracuse",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Syracuse",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/mullen",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Mullen",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/tecumseh",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Tecumseh",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/murray",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Murray",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/tekamah",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Tekamah",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/nebraska-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Nebraska City",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/terrytown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Terrytown",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/nehawka",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Nehawka",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/thedford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Thedford",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/neligh",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Neligh",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/tilden",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Tilden",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/nelson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Nelson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/trenton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Trenton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/newman-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Newman Grove",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/uehling",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Uehling",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/niobrara",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Niobrara",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/unadilla",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Unadilla",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/norfolk",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Norfolk",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/upland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Upland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/north-bend",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "North Bend",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/utica",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Utica",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/north-platte",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "North Platte",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/valentine",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Valentine",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/oakland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Oakland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/valley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Valley",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/oconto",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Oconto",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/verdigre",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Verdigre",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/odell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Odell",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/wahoo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wahoo",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/ogallala",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Ogallala",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wakefield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wakefield",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/omaha",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Omaha",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/waterloo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Waterloo",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/oneill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "O’Neill",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wauneta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wauneta",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/orchard",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Orchard",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wausa",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wausa",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ord",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Ord",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/waverly",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Waverly",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/osceola",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Osceola",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wayne",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wayne",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/oshkosh",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Oshkosh",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/weeping-water",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Weeping Water",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/osmond",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Osmond",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/west-point",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "West Point",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/oxford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Oxford",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wilber",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wilber",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/palmer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Palmer",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wisner",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wisner",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/palmyra",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Palmyra",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/wood-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wood River",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/papillion",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Papillion",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/wymore",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wymore",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/pawnee-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Pawnee City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/wynot",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Wynot",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/paxton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Paxton",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/york",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "York",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/pender",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Pender",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/peru",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Peru",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/petersburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Petersburg",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/pierce",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Pierce",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/pilger",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Pilger",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/plainview",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Plainview",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/platte-center",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Platte Center",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/plattsmouth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Plattsmouth",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/pleasanton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Pleasanton",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/plymouth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Plymouth",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ponca",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Ponca",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ralston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Ralston",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/randolph",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Randolph",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ravenna",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Ravenna",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/red-cloud",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Red Cloud",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/republican-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Republican City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/rising-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Rising City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/roca",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Roca",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/rulo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Rulo",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/rushville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Rushville",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/st-edward",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "St. Edward",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/st-paul",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "St. Paul",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sargent",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Sargent",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/schuyler",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Schuyler",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/scottsbluff",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Scottsbluff",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/scribner",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "rates-2026-07",
+   "page": 2,
+   "near": "Scribner",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/adams",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Adams",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/dorchester",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Dorchester",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ainsworth",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Ainsworth",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/douglas",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Douglas",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/albion",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Albion",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/duncan",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Duncan",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/alliance",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Alliance",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/eagle",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Eagle",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/alma",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Alma",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/edgar",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Edgar",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ansley",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Ansley",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/edison",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Edison",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/arapahoe",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Arapahoe",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/elgin",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Elgin",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/arcadia",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Arcadia",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/elm-creek",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Elm Creek",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/arlington",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Arlington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/elmwood",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Elmwood",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/arnold",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Arnold",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/elwood",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Elwood",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ashland",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Ashland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/emerson",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Emerson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/atkinson",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Atkinson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/eustis",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Eustis",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/auburn",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Auburn",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ewing",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Ewing",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bancroft",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bancroft",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/exeter",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Exeter",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bassett",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bassett",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fairbury",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Fairbury",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/battle-creek",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Battle Creek",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fairfield",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Fairfield",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bayard",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bayard",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/falls-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Falls City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/beatrice",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Beatrice",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/farnam",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Farnam",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/beaver-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Beaver City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/filley",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Filley",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/beaver-crossing",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Beaver Crossing",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/fordyce",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Fordyce",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/beemer",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Beemer",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fort-calhoun",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Fort Calhoun",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bellevue",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bellevue",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/franklin",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Franklin",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/bellwood",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bellwood",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fremont",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Fremont",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/benedict",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Benedict",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/friend",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Friend",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/benkelman",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Benkelman",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/fullerton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Fullerton",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bennet",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bennet",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/geneva",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Geneva",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bennington",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bennington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/genoa",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Genoa",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bertrand",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bertrand",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gering",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Gering",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/big-springs",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Big Springs",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/gibbon",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Gibbon",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/blair",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Blair",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gordon",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Gordon",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/bloomfield",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bloomfield",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/gothenburg",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Gothenburg",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/blue-hill",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Blue Hill",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/grafton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Grafton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/brainard",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Brainard",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/grand-island",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Grand Island",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/bridgeport",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bridgeport",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/grant",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Grant",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/broken-bow",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Broken Bow",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/brownville",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Brownville",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/greenwood",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Greenwood",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/bruning",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Bruning",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gresham",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Gresham",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/burwell",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Burwell",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/gretna",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Gretna",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/byron",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Byron",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/guide-rock",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Guide Rock",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/cairo",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Cairo",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hallam",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hallam",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/callaway",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Callaway",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/halsey",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Halsey",
+   "as_printed": "6.0%"
+  },
+  {
+   "place": "ne/cambridge",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Cambridge",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/harrison",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Harrison",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/cedar-rapids",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Cedar Rapids",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hartington",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hartington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/central-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Central City",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/harvard",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Harvard",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ceresco",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Ceresco",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hastings",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hastings",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/chadron",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Chadron",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/hay-springs",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hay Springs",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/chambers",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Chambers",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hebron",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hebron",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/chappell",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Chappell",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/hemingford",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hemingford",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/chester",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Chester",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/henderson",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Henderson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/clarks",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Clarks",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hickman",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hickman",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/clarkson",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Clarkson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hildreth",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hildreth",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/clatonia",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Clatonia",
+   "as_printed": "6.0%"
+  },
+  {
+   "place": "ne/holdrege",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Holdrege",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/clay-center",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Clay Center",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hooper",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hooper",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/clearwater",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Clearwater",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/howells",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Howells",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/coleridge",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Coleridge",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/hubbard",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hubbard",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/columbus",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Columbus",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hubbell",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hubbell",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/cordova",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Cordova",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/humboldt",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Humboldt",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/cortland",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Cortland",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/cozad",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Cozad",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/hyannis",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Hyannis",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/crawford",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Crawford",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/imperial",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Imperial",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/creighton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Creighton",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/jackson",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Jackson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/crete",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Crete",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/jansen",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Jansen",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/crofton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Crofton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/juniata",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Juniata",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/curtis",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Curtis",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/kearney",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Kearney",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dakota-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Dakota City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/kenesaw",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Kenesaw",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dannebrog",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Dannebrog",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/kimball",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Kimball",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/davey",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Davey",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/laurel",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Laurel",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/david-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "David City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/lavista",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "LaVista",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/daykin",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Daykin",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lawrence",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Lawrence",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/decatur",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Decatur",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/leigh",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Leigh",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/deshler",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Deshler",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lewellen",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Lewellen",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/deweese",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "DeWeese",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lexington",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Lexington",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dewitt",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "DeWitt",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lincoln",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Lincoln",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "ne/diller",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Diller",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/lindsay",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Lindsay",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/dodge",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Dodge",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/linwood",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Linwood",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/doniphan",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Doniphan",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/loomis",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 1,
+   "near": "Loomis",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/louisville",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Louisville",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/seward",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Seward",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/loup-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Loup City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/shelby",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Shelby",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/lyons",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Lyons",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/shickley",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Shickley",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/madison",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Madison",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sidney",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Sidney",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/malcolm",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Malcolm",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/silver-creek",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Silver Creek",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/manley",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Manley",
+   "as_printed": "6.0%"
+  },
+  {
+   "place": "ne/south-sioux-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "South Sioux City",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/marquette",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Marquette",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/spalding",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Spalding",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/maywood",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Maywood",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/spencer",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Spencer",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/mccook",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "McCook",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/springfield",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Springfield",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/mccool-junction",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "McCool Junction",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/springview",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Springview",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/meadow-grove",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Meadow Grove",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/stanton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Stanton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/milford",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Milford",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/sterling",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Sterling",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/milligan",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Milligan",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/stromsburg",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Stromsburg",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/minatare",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Minatare",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/stuart",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Stuart",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/minden",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Minden",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/superior",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Superior",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/mitchell",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Mitchell",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sutherland",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Sutherland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/monroe",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Monroe",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sutton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Sutton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/morrill",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Morrill",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/syracuse",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Syracuse",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/mullen",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Mullen",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/tecumseh",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Tecumseh",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/murray",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Murray",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/tekamah",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Tekamah",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/nebraska-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Nebraska City",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/terrytown",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Terrytown",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/nehawka",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Nehawka",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/thedford",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Thedford",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/neligh",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Neligh",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/tilden",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Tilden",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/nelson",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Nelson",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/trenton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Trenton",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/newman-grove",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Newman Grove",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/uehling",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Uehling",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/niobrara",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Niobrara",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/unadilla",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Unadilla",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/norfolk",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Norfolk",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/upland",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Upland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/north-bend",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "North Bend",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/utica",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Utica",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/north-platte",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "North Platte",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/valentine",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Valentine",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/oakland",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Oakland",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/valley",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Valley",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/oconto",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Oconto",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/verdigre",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Verdigre",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/odell",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Odell",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/wahoo",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wahoo",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/ogallala",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Ogallala",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wakefield",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wakefield",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/omaha",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Omaha",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/waterloo",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Waterloo",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/oneill",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "O’Neill",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wauneta",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wauneta",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/orchard",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Orchard",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wausa",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wausa",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/ord",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Ord",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/waverly",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Waverly",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/osceola",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Osceola",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wayne",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wayne",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/oshkosh",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Oshkosh",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/weeping-water",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Weeping Water",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/osmond",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Osmond",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/west-point",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "West Point",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/oxford",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Oxford",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/wilber",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wilber",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/palmer",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Palmer",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/winside",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Winside",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/palmyra",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Palmyra",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/wisner",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wisner",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/papillion",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Papillion",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/wood-river",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wood River",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/pawnee-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Pawnee City",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/wymore",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wymore",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/paxton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Paxton",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/wynot",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Wynot",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/pender",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Pender",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/york",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "York",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/peru",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Peru",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/petersburg",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Petersburg",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/pierce",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Pierce",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/pilger",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Pilger",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/plainview",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Plainview",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/platte-center",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Platte Center",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/plattsmouth",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Plattsmouth",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/pleasanton",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Pleasanton",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/plymouth",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Plymouth",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ponca",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Ponca",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ralston",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Ralston",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/randolph",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Randolph",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/ravenna",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Ravenna",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/red-cloud",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Red Cloud",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/republican-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Republican City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/rising-city",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Rising City",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/roca",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Roca",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/rulo",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Rulo",
+   "as_printed": "6.5%"
+  },
+  {
+   "place": "ne/rushville",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Rushville",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/st-edward",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "St. Edward",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/st-paul",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "St. Paul",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/sargent",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Sargent",
+   "as_printed": "7.5%"
+  },
+  {
+   "place": "ne/schuyler",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Schuyler",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/scottsbluff",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Scottsbluff",
+   "as_printed": "7.0%"
+  },
+  {
+   "place": "ne/scribner",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "rates-2027-01",
+   "page": 2,
+   "near": "Scribner",
+   "as_printed": "7.0%"
+  }
+ ]
+}

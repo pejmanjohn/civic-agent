@@ -2,7 +2,8 @@
    how far back it goes, its known problems and which answers use it. Build time only. */
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { answers, load, sources, type Answer, type Source } from '../data.ts';
+import { find } from '../country/sources.ts';
+import { answers, load, nationalAnswers, sources, type Answer, type Source } from '../data.ts';
 
 interface About {
   /** One or two sentences for someone who has never heard of it. No numbers. */
@@ -14,7 +15,7 @@ interface About {
 export const GROUPS: { name: string; ids: string[] }[] = [
   { name: 'The state budget and state spending', ids: ['wa/spending-state-history', 'wa/spending-state', 'wa/spending-agencies', 'wa/budget-operating', 'wa/budget-funding', 'wa/budget-transportation', 'wa/budget-capital', 'wa/budget-revenue', 'wa/budget-outlook', 'wa/taxes-debt', 'wa/taxes-bonds', 'wa/taxes-local-debt', 'wa/taxes-pensions', 'wa/taxes-city-pensions'] },
   { name: 'Who the state pays', ids: ['wa/payments', 'wa/lawsuits-payouts', 'wa/spending-health-plans', 'wa/spending-home-care', 'wa/spending-care', 'wa/budget-health', 'wa/spending-medicaid', 'wa/payments-contracts', 'wa/lawsuits-claims', 'wa/lawsuits-forecast'] },
-  { name: 'Taxes', ids: ['wa/taxes-property', 'wa/taxes-state-rankings', 'wa/taxes-property-votes', 'wa/taxes-homeowners', 'wa/taxes-comparison', 'wa/taxes-households', 'wa/taxes-paychecks', 'wa/taxes-law-estimates', 'wa/taxes-exemptions'] },
+  { name: 'Taxes', ids: ['wa/taxes-property', 'wa/taxes-state-rankings', 'wa/taxes-property-votes', 'wa/taxes-homeowners', 'wa/taxes-comparison', 'wa/taxes-households', 'wa/taxes-paychecks', 'wa/taxes-law-estimates', 'wa/taxes-exemptions', 'wa/taxes-rules', 'wa/taxes-sales-rates'] },
   { name: 'Cities, counties and special districts', ids: ['wa/spending-cities-and-counties', 'wa/spending-local-services', 'wa/spending-local-accounts', 'wa/spending-local-homelessness', 'wa/spending-police', 'wa/spending-seattle-and-king-county', 'wa/services-fire', 'wa/about-city-workers', 'wa/taxes-city-services'] },
   { name: 'Schools', ids: ['wa/spending-schools', 'wa/audits-schools', 'wa/spending-teachers', 'wa/elections-schools', 'wa/budget-school-construction', 'wa/spending-school-construction', 'wa/results-schools', 'wa/results-student-groups', 'wa/results-college-enrollment', 'wa/results-national-tests', 'wa/results-tests-by-state', 'wa/spending-school-comparisons', 'wa/spending-schools-by-state', 'wa/spending-school-programs', 'wa/spending-school-pay', 'wa/results-disability'] },
   { name: 'People, inflation and pay', ids: ['wa/about-population', 'wa/about-income-and-inflation', 'wa/about-seattle-inflation', 'wa/about-pay', 'wa/about-wages', 'wa/about-city-locations'] },
@@ -47,6 +48,8 @@ const ABOUT: Record<string, About> = {
   'wa/budget-health': { what: "What health and long-term care cost in all money each year, and what the bigger raises and new programs since 2019 were budgeted for a year. It comes from the Legislature's spending records, its budget notes and the budget law." },
   'wa/spending-medicaid': { what: 'What Medicaid spends on drugs, Medicare bills and offices in Washington and in other states, what auditors found, how long people wait in jail for a hospital bed, and what is expected next. It comes from federal and state agencies.' },
   'wa/payments-contracts': { what: "The contract the state uses to have a company hand out money from its Medicaid projects. It comes from the state's yearly list of agency contracts." },
+  'wa/taxes-rules': { what: 'What state law says about the tax on your home: how much of its value is taxed, how fast the tax can grow, who gets a break and how to appeal. It also has the rules for the sales tax.' },
+  'wa/taxes-sales-rates': { what: 'The total sales tax you pay in each city and county, from the Department of Revenue. A county’s rate is for places outside its cities.' },
   'wa/taxes-property': { what: 'Every property tax that every local government and the state billed, district by district.', see: { href: '/wa/places', label: 'Property tax where you live' } },
   'wa/taxes-property-votes': { what: 'Which property taxes voters had to approve, how fast the rest were allowed to grow, what houses and other property are worth, and what relief for seniors and people with disabilities saved them.' },
   'wa/taxes-homeowners': { what: 'What homeowners across the state and the country told the Census Bureau they pay in property tax each year.' },
@@ -111,6 +114,10 @@ const ABOUT: Record<string, About> = {
   'wa/services-city-cameras': { what: 'What cities themselves say about their traffic cameras: what they cost, what the camera companies are paid, where the ticketed cars come from and how many drivers get a second ticket.' },
   'wa/services-state-patrol': { what: 'How many State Patrol trooper jobs are filled, how many drivers troopers stop, and who gets a ticket. It also counts speeding tickets across the state.' },
 };
+/* A council that a program keeps up to date says what it covers itself. */
+const councils = sources().flatMap((s) => { const f = find(s.id); return f?.meta.adapter ? [f] : []; });
+for (const f of councils) ABOUT[f.id] = { what: f.meta.covers, see: { href: `/${f.place}`, label: 'The council on the page of its place' } };
+if (councils.length) GROUPS.push({ name: 'City and county councils', ids: councils.map((f) => f.id) });
 /* A new source needs words before the site can be built. This names every one that is missing them. */
 {
   const listed = GROUPS.flatMap((g) => g.ids), lost = sources().filter((s) => !ABOUT[s.id] || !listed.includes(s.id));
@@ -215,8 +222,8 @@ export function problems(id: string): Problem[] {
 
 /* ---------- who uses it ---------- */
 
-const usedBy = (a: Answer) => new Set([...Object.values(a.figures).map((f) => f.source_id), ...Object.values(a.charts).flatMap((c) => [...(c.source_ids ?? []), ...(c.result?.source_ids ?? [])])]);
-export const usedIn = (id: string) => answers().filter((a) => usedBy(a).has(id));
+const usedBy = (a: Answer) => new Set([...Object.values(a.figures).map((f) => f.source_id), ...Object.values(a.places ?? {}).flatMap((p) => p.chart.source_ids ?? []), ...Object.values(a.charts).flatMap((c) => [...(c.source_ids ?? []), ...(c.result?.source_ids ?? [])])]);
+export const usedIn = (id: string) => (id.startsWith('us/') ? nationalAnswers() : answers()).filter((a) => usedBy(a).has(id));
 
 const BASIS: Record<string, string> = {
   enacted_budget: 'An approved budget', proposed_budget: 'A proposed budget', filed_actual: 'Reported after the year ended', forecast: 'A forecast or estimate', payment: 'Payments made', levy: 'Amounts billed', count: 'A count', context: 'For comparison',

@@ -1,0 +1,141 @@
+{
+ "documents": [
+  {
+   "id": "law-107202020cocc81digo20municipal",
+   "url": "https://docs.pr.gov/files/CASP/LEYES/OTRAS%20LEYES/107-2020%20Co%CC%81digo%20Municipal%20de%20Puerto%20Rico%20(Ley%20Nu%CC%81m.%20107-2020,%20s.e.).pdf",
+   "sha256": "1dc4f245ad121c37046ebbf748b623daf7e2fba04c26acb7252d6a3c599b9ea4"
+  },
+  {
+   "id": "166",
+   "url": "https://portal.crim360.com/crimpr/CMS/DOCUMENTOS/download/166.pdf",
+   "sha256": "4ae823d4eecc0cbcee60edd6f4d453360c59363b0e7735a5129d15edbfc1a8cc",
+   "official": "The portal of CRIM, Puerto Rico's property tax office. CRIM's site sends people there.",
+   "official_url": "https://crimpr.net/"
+  },
+  {
+   "id": "determinacion-administrativa-num-17",
+   "url": "https://hacienda.pr.gov/publicaciones/determinacion-administrativa-num-17-06",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-107202020cocc81digo20municipal",
+   "page": 333,
+   "as_printed": "valoración de la propiedad a términos de costos de reemplazo para el año 1957, última tasación científica realizada"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-107202020cocc81digo20municipal",
+   "page": 330,
+   "as_printed": "de hasta un seis por ciento (6%) anual sobre el valor tasado de toda propiedad inmueble"
+  },
+  {
+   "entry": "own-home",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "utilizan dicha propiedad como su residencia principal"
+  },
+  {
+   "entry": "own-home",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "hasta quince mil dólares ($15,000) de la valoración de la propiedad"
+  },
+  {
+   "entry": "own-home-when",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "En o antes del 31 de enero del año que antecede al año fiscal objeto de la solicitud"
+  },
+  {
+   "entry": "own-home-when",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "sin recibir pago por renta directa por su ocupación"
+  },
+  {
+   "entry": "own-home-when",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "no puede adeudar contribuciones sobre la propiedad inmueble objeto de la solicitud"
+  },
+  {
+   "entry": "over-65",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "hasta quince mil dólares ($15,000) de la valoración de la propiedad"
+  },
+  {
+   "entry": "disability",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "Los veteranos que acrediten estar incapacitados o impedidos"
+  },
+  {
+   "entry": "disability",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "hasta quince mil dólares ($15,000) de la valoración de la propiedad"
+  },
+  {
+   "entry": "veterans",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "Hasta cinco mil dólares ($5,000) del valor de tasación para fines contributivos de la vivienda de un veterano"
+  },
+  {
+   "entry": "veterans",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "No más tarde del día 1ro de enero del año siguiente a la fecha en que se adquirió"
+  },
+  {
+   "entry": "veterans-disabled",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "por incapacidad de un cincuenta por ciento (50%) o más"
+  },
+  {
+   "entry": "veterans-disabled",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "Los primeros cincuenta mil dólares ($50,000)"
+  },
+  {
+   "entry": "veterans-disabled",
+   "doc": "166",
+   "page": 2,
+   "as_printed": "Cien por ciento (100%) de las contribuciones de la casa que fue construida, adquirida o remodelada por un veterano incapacitado"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-107202020cocc81digo20municipal",
+   "page": 356,
+   "as_printed": "dentro del término de treinta (30) días calendario, a partir de la fecha de depósito en el correo"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-107202020cocc81digo20municipal",
+   "page": 356,
+   "as_printed": "un cuarenta por ciento (40%) de la parte de la contribución anual con la cual no estuviere conforme"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-107202020cocc81digo20municipal",
+   "page": 331,
+   "as_printed": "una contribución especial de uno punto cero tres por ciento (1.03%) anual sobre el valor tasado de toda propiedad mueble e inmueble"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "determinacion-administrativa-num-17",
+   "as_printed": "IVU total de once punto cinco por ciento (11.5%)"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "determinacion-administrativa-num-17",
+   "as_printed": "el IVU Estatal de diez punto cinco por ciento (10.5%) y el IVU Municipal de uno por ciento (1%)"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+place,measure,category,period_type,period,value,status,through,doc
+mo/ash-grove,rate,City or town,tax_year,2024,0.5286,final,,greene
+mo/ash-grove,rate,Community college,tax_year,2024,0.1871,final,,greene
+mo/ash-grove,rate,County,tax_year,2024,0.3161,final,,greene
+mo/ash-grove,rate,Schools,tax_year,2024,3.6488,final,,greene
+mo/ash-grove,rate,Special districts,tax_year,2024,1.083,final,,greene
+mo/ash-grove,rate,State,tax_year,2024,0.03,final,,greene
+mo/avondale,rate,City or town,tax_year,2024,0.7948,final,,clay-levies
+mo/avondale,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/avondale,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/avondale,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/avondale,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/avondale,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/battlefield,rate,City or town,tax_year,2024,0.2786,final,,greene
+mo/battlefield,rate,Community college,tax_year,2024,0.1871,final,,greene
+mo/battlefield,rate,County,tax_year,2024,0.3161,final,,greene
+mo/battlefield,rate,Schools,tax_year,2024,3.9888,final,,greene
+mo/battlefield,rate,Special districts,tax_year,2024,1.0164,final,,greene
+mo/battlefield,rate,State,tax_year,2024,0.03,final,,greene
+mo/birmingham,rate,City or town,tax_year,2024,0.4802,final,,clay-levies
+mo/birmingham,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/birmingham,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/birmingham,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/birmingham,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/birmingham,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/claycomo,rate,City or town,tax_year,2024,0.3258,final,,clay-levies
+mo/claycomo,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/claycomo,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/claycomo,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/claycomo,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/claycomo,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/fair-grove,rate,City or town,tax_year,2024,0.6005,final,,greene
+mo/fair-grove,rate,County,tax_year,2024,0.3161,final,,greene
+mo/fair-grove,rate,Schools,tax_year,2024,3.6864,final,,greene
+mo/fair-grove,rate,Special districts,tax_year,2024,1.0987,final,,greene
+mo/fair-grove,rate,State,tax_year,2024,0.03,final,,greene
+mo/gladstone,rate,City or town,tax_year,2024,0.7,final,,clay-levies
+mo/gladstone,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/gladstone,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/gladstone,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/gladstone,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/gladstone,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/liberty,rate,City or town,tax_year,2024,0.8526,final,,clay-levies
+mo/liberty,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/liberty,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/liberty,rate,Schools,tax_year,2024,5.9277,final,,clay-levies
+mo/liberty,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/liberty,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/north-kansas-city,rate,City or town,tax_year,2024,0.8811,final,,clay-levies
+mo/north-kansas-city,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/north-kansas-city,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/north-kansas-city,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/north-kansas-city,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/oaks,rate,City or town,tax_year,2024,0.8159,final,,clay-levies
+mo/oaks,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/oaks,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/oaks,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/oaks,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/oaks,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/oakwood,rate,City or town,tax_year,2024,0.8,final,,clay-levies
+mo/oakwood,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/oakwood,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/oakwood,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/oakwood,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/oakwood,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/oakwood-park,rate,City or town,tax_year,2024,0.4006,final,,clay-levies
+mo/oakwood-park,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/oakwood-park,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/oakwood-park,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/oakwood-park,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/oakwood-park,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/pleasant-valley,rate,City or town,tax_year,2024,0.5628,final,,clay-levies
+mo/pleasant-valley,rate,Community college,tax_year,2024,0.1806,final,,clay-levies
+mo/pleasant-valley,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/pleasant-valley,rate,Schools,tax_year,2024,5.6157,final,,clay-levies
+mo/pleasant-valley,rate,Special districts,tax_year,2024,0.3152,final,,clay-levies
+mo/pleasant-valley,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/republic,rate,City or town,tax_year,2024,0.6075,final,,greene
+mo/republic,rate,Community college,tax_year,2024,0.1871,final,,greene
+mo/republic,rate,County,tax_year,2024,0.3161,final,,greene
+mo/republic,rate,Schools,tax_year,2024,4.2123,final,,greene
+mo/republic,rate,Special districts,tax_year,2024,0.2331,final,,greene
+mo/republic,rate,State,tax_year,2024,0.03,final,,greene
+mo/smithville,rate,City or town,tax_year,2024,0.388,final,,clay-levies
+mo/smithville,rate,County,tax_year,2024,0.3849,final,,clay-levies
+mo/smithville,rate,Schools,tax_year,2024,4.7504,final,,clay-levies
+mo/smithville,rate,Special districts,tax_year,2024,1.6664,final,,clay-levies
+mo/smithville,rate,State,tax_year,2024,0.03,final,,clay-levies
+mo/springfield,rate,City or town,tax_year,2024,0.6101,final,,greene
+mo/springfield,rate,Community college,tax_year,2024,0.1871,final,,greene
+mo/springfield,rate,County,tax_year,2024,0.3161,final,,greene
+mo/springfield,rate,Schools,tax_year,2024,3.9888,final,,greene
+mo/springfield,rate,Special districts,tax_year,2024,0.2331,final,,greene
+mo/springfield,rate,State,tax_year,2024,0.03,final,,greene
+mo/st-louis,rate,City or town,tax_year,2024,2.1893,final,,st-louis-2024
+mo/st-louis,rate,Community college,tax_year,2024,0.2628,final,,st-louis-2024
+mo/st-louis,rate,Schools,tax_year,2024,4.9961,final,,st-louis-2024
+mo/st-louis,rate,Special districts,tax_year,2024,0.8926,final,,st-louis-2024
+mo/st-louis,rate,State,tax_year,2024,0.03,final,,st-louis-2024
+mo/strafford,rate,City or town,tax_year,2024,0.337,final,,greene
+mo/strafford,rate,Community college,tax_year,2024,0.1871,final,,greene
+mo/strafford,rate,County,tax_year,2024,0.3161,final,,greene
+mo/strafford,rate,Schools,tax_year,2024,3.8,final,,greene
+mo/strafford,rate,Special districts,tax_year,2024,1.1258,final,,greene
+mo/strafford,rate,State,tax_year,2024,0.03,final,,greene
+mo/walnut-grove,rate,City or town,tax_year,2024,0.669,final,,greene
+mo/walnut-grove,rate,Community college,tax_year,2024,0.1871,final,,greene
+mo/walnut-grove,rate,County,tax_year,2024,0.3161,final,,greene
+mo/walnut-grove,rate,Schools,tax_year,2024,4.6459,final,,greene
+mo/walnut-grove,rate,Special districts,tax_year,2024,0.5138,final,,greene
+mo/walnut-grove,rate,State,tax_year,2024,0.03,final,,greene
+mo/willard,rate,City or town,tax_year,2024,0.4414,final,,greene
+mo/willard,rate,Community college,tax_year,2024,0.1871,final,,greene
+mo/willard,rate,County,tax_year,2024,0.3161,final,,greene
+mo/willard,rate,Schools,tax_year,2024,4.1284,final,,greene
+mo/willard,rate,Special districts,tax_year,2024,1.0906,final,,greene
+mo/willard,rate,State,tax_year,2024,0.03,final,,greene

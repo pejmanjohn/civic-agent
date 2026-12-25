@@ -1,58 +1,49 @@
 ---
-/* How often we are wrong: what second agents found in the last 90 days, what the check of nine records found before
-   any of it was live, the mistakes we plant to see what the machine misses, and what was corrected. No rate is given
-   before 200 numbers were looked up. */
+/* How often we are wrong: the newest hard test first, what we do about it, the simple mistakes a program plants, and every
+   correction. The tests before it are closed, and so is what second agents found. */
 import { correctionUrl } from '../../site.config.ts';
-import planted from '../country/planted.json';
+import Fold from '../components/Fold.astro';
 import QA from '../components/QA.astro';
 import { rows } from '../country/db.ts';
 import { find, folders, yearly } from '../country/sources.ts';
-import { tally } from '../country/reads.ts';
-import { called, corrected, day, HOW, num } from '../country/words.ts';
+import { how, tally } from '../country/reads.ts';
+import { hard, latest, simple, worst } from '../country/tested.ts';
+import { called, corrected, day, inWords, num, upper } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
-const ENOUGH = 200, t = tally(), wrong = t ? t.numbers - t.matched : 0, enough = t && t.numbers >= ENOUGH;
+const t = tally();
 const fixed = folders('').flatMap((id) => { const s = find(id)!; return s.corrections.map((c) => ({ id, title: s.meta.title, label: s.meta.measures?.[c.measure]?.label ?? '', date: c.date, place: c.place, category: c.category, period: c.period, was: c.was, now: c.now, reason: c.reason })); }).toSorted((a, b) => b.date.localeCompare(a.date));
 const placeOf = (id: string) => called(rows<{ name: string }>('SELECT name FROM places WHERE id = ?', id)[0]?.name ?? '');
-const answer = enough ? [{ text: wrong ? `${num(wrong)} of ${num(t.numbers)} numbers` : `None of ${num(t.numbers)} numbers`, n: true }, { text: ' didn’t match, in the last 90 days.' }]
-  : t?.numbers ? [{ text: wrong ? `${num(wrong)} of ${num(t.numbers)}` : `None of ${num(t.numbers)}`, n: true }, { text: ' numbers so far. That is too few to call a rate.' }]
-  : [{ text: 'In the words, more than in the numbers.', n: false }];
 ---
-<Page title="How often are we wrong?" path="/accuracy" description="Agents picked by lot look up published numbers in the official document. What they found, what our own tests miss, and every correction." fix={false}>
-  <div class="wrap top"><QA as="h1" size="big" question="How often are we wrong?" answer={answer} />
-    <p class="dek">{HOW} The lot goes on after a record is here, for as long as it is.</p></div>
-  <div class="wrap stories">
-    {t && t.numbers > 0 && <section class="story s12 split">
-      <h2 class="qa m"><span class="q">What did the second agents find?</span> <span class="a">{num(t.matched)} of {num(t.numbers)} matched.</span></h2>
-      <div><p class="dek">In the last 90 days they looked up {num(t.numbers)} numbers from {num(t.records)} {t.records === 1 ? 'record' : 'records'} in the official document. {wrong ? `${num(wrong)} didn’t match ours.` : 'All of them matched ours.'}{t.labels > 0 && ` They also judged ${num(t.labels)} of our labels, and said ${num(t.misleading)} could mislead somebody.`}</p>
-        {!enough && <p class="dek">We give a rate once they have looked up {ENOUGH}.</p>}</div>
-    </section>}
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">What did we find before we began?</span> <span class="a">Eight of nine records had words that could mislead.</span></h2>
-      <div>
-        <p class="dek">In December 2026 ten agents added records in a test, and a second AI model read nine of them again. It held 18,776 numbers and 4 votes against the official documents, and found none that was copied wrong.</p>
-        <p class="dek">The words were another matter. A table of what a county had paid so far read as if it was all paid in one year. A college district’s tax was called its total, and there may be a second one. All eight were rewritten. In Texas, the state’s own file had rates that belonged to somebody else. Our copy leaves out the ones it contradicts.</p>
-      </div>
+<Page title="How often are we wrong?" path="/accuracy" description="What our own tests miss, what second agents find in the official documents, and every correction." fix={false}>
+  <div class="wrap page four">
+    <QA as="h1" size="l" question="How often are we wrong?" answer={worst} />
+    <p class="dek">The test was {num(latest.records!)} copies of real documents. {latest.planted && `Another AI had planted ${num(latest.planted)} of the ${num(latest.serious)} mistakes, the way a careless agent makes them. The rest were there already. `}Our checks were a machine and a second AI reader.</p>
+    <section aria-labelledby="next">
+      <h2 class="qa m" id="next"><span class="q">What do we do about it?</span> <span class="a">We are building a program that compares every number.</span></h2>
+      <p class="dek">Today a machine looks up only the numbers an AI agent points to, so a mistake in another row can pass. The program will compare them all, wherever it can read the document.</p>
     </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">What does the machine miss?</span> <span class="a">{num(planted.missed)} of {num(planted.planted)} mistakes we planted.</span></h2>
-      <div>
-        <p class="dek">We put mistakes into copies of real records to see what gets through: swapped digits, the wrong year, a plan called a payment. On {day(planted.on)} the checks refused {num(planted.refused)} and warned about {num(planted.warned)}.</p>
-        <p class="dek">These got through:</p>
-        <ul class="rows">{planted.through.map((x) => <li>{x}</li>)}</ul>
-        <p class="dek">That is why a second agent reads the document too.</p>
-      </div>
+    <section aria-labelledby="simple">
+      <h2 class="qa m" id="simple"><span class="q">What about simple mistakes?</span> <span class="a">{num(simple.missed)} of {num(simple.planted)} get through.</span></h2>
+      <p class="dek">A program plants these by itself, such as swapped digits or a wrong year. On {day(simple.on)} the checks refused {num(simple.refused)} and warned about {num(simple.warned)}.</p>
     </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">What have we corrected?</span> <span class="a">{fixed.length ? `${num(fixed.length)} ${fixed.length === 1 ? 'number' : 'numbers'}.` : 'Nothing yet.'}</span></h2>
-      <div>
-        {fixed.length ? <ul class="rows">{fixed.slice(0, 20).map((c) => <li><b>{day(c.date)}.</b> <a href={`/${c.id}`}>{placeOf(c.place) || c.title}</a>{c.label && `, ${c.label.toLowerCase()}`}{c.category && `, ${c.category}`}, {yearly(c.period)}: {corrected(c)}</li>)}</ul>
-          : <p class="dek">We began to keep this list in December 2026. A published number can’t change without a line here that says what it was, what it is now, and why.</p>}
-        <p class="links"><a class="btn" href={correctionUrl('/accuracy')}>Something looks wrong</a></p>
-      </div>
-    </section>
+    {fixed.length === 0 && <p class="dek gap">We have corrected nothing yet. A published number can’t change without a line here that says what it was, what it is now, and why.</p>}
+    <div class="folds">
+      <Fold title="The tests before this one" held="They went worse">
+        <ul class="rows">
+          {hard.slice(1).map((h) => <li><b>{day(h.on)}.</b> {upper(h.by)} found {num(h.found)} of {num(h.serious)} serious mistakes.</li>)}
+          <li><b>December 2026.</b> A second AI model checked nine new documents we had copied. It found no number that was copied wrong, among 18,776. But eight of the nine had words that could mislead. All eight were rewritten.</li>
+        </ul>
+        <h3>The {inWords(simple.missed)} simple mistakes that got through</h3>
+        <ul class="rows">{simple.through.map((x) => <li>{x}</li>)}</ul>
+        {t && t.numbers > 0 && <><h3>What second agents found in the last 90 days</h3><p>{num(t.matched)} of {num(t.numbers)} numbers matched ours, in {num(t.records)} {t.records === 1 ? 'document' : 'documents'}.{t.labels > 0 && ` They also judged ${num(t.labels)} of our labels, and said ${num(t.misleading)} could mislead somebody.`}</p></>}
+        <p class="gap">{how()}</p>
+      </Fold>
+      {fixed.length > 0 && <Fold title="What we have corrected" held={`${num(fixed.length)} ${fixed.length === 1 ? 'number' : 'numbers'}, the newest first`}><ul class="rows">{fixed.map((c) => <li><b>{day(c.date)}.</b> <a href={`/${c.id}`}>{placeOf(c.place) || c.title}</a>{c.label && `, ${c.label.toLowerCase()}`}{c.category && `, ${c.category}`}, {yearly(c.period)}: {corrected(c)}</li>)}</ul></Fold>}
+    </div>
+    <p class="dek"><a href={correctionUrl('/accuracy')}>Tell us what looks wrong</a></p>
   </div>
 </Page>
 <style>
-  .top { padding-block: clamp(26px, 3.2vw, 46px) 0; } .top :global(.qa) { max-width: 18em; } .top .dek { margin-top: 18px; }
+  .page { padding-block: clamp(22px, 3.2vw, 46px) var(--gap); } .page > :global(.qa) { max-width: 18em; } .dek { margin-top: 12px; } section { margin-top: clamp(30px, 3.6vw, 54px); } section .rows { margin-top: 14px; max-width: 44em; } .folds { margin-top: 34px; } .folds h3 { margin: 24px 0 8px; font-size: 18px; } .folds p { max-width: 44em; } .gap { margin-top: 20px; }
 </style>

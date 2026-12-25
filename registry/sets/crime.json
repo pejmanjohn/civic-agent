@@ -1,0 +1,11 @@
+{
+  "id": "crime",
+  "title": "Is crime going up where I live?",
+  "asks": "How many crimes were reported to each police agency in {place}?",
+  "opens": "Is it going up in places like mine, too?",
+  "each": "state",
+  "pieces": [
+    "ca/results-safety", "nj/results-safety", "tx/results-safety", "wa/results-crime", "co/results-safety", "dc/results-safety",
+    "de/results-safety", "mi/results-safety", "ny/results-safety", "or/results-safety"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+ "documents": [
+  {
+   "id": "t57c02",
+   "url": "https://ndlegis.gov/cencode/t57c02.pdf",
+   "sha256": "dd73e6c9ccea7e634b4fb2351d248f6d09abbb35b736d0605f89221bddc69b8c"
+  },
+  {
+   "id": "t57c15",
+   "url": "https://ndlegis.gov/cencode/t57c15.pdf",
+   "sha256": "ec2e1bd6b6dcd07bf82faf85232c14727c4c43fc4107f29b1f2e7661def0c79a"
+  },
+  {
+   "id": "prc",
+   "url": "https://www.tax.nd.gov/prc",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-property-tax-credit",
+   "url": "https://www.tax.nd.gov/homestead-property-tax-credit",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "disabled-veterans-property-tax-credi",
+   "url": "https://www.tax.nd.gov/property-tax-exemptions-credits/property-tax-credits/disabled-veterans-property-tax-credit",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2025-property-tax-assessment-process",
+   "url": "https://www.tax.nd.gov/sites/default/files/documents/property-tax/2025-property-tax-assessment-process.pdf",
+   "sha256": "5b289fff040b1d085834169324d0b101c21ff4095e09907f3a59711bac6ec26a"
+  },
+  {
+   "id": "t57c39-2",
+   "url": "https://ndlegis.gov/cencode/t57c39-2.pdf",
+   "sha256": "c49f7df98fa4889eebaf51936e974d72cbac89d161d251b3e3436a5312563e52"
+  },
+  {
+   "id": "local-taxes-by-location",
+   "url": "https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/local-taxes-by-location.pdf",
+   "sha256": "9d06f94a7598f1c18d4f8a8909b70dbf4bc1ff8c073c51c0c84ae30d7dc3614d"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "t57c02",
+   "as_printed": "means fifty percent of the true and full value of property"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "t57c02",
+   "as_printed": "All primary residential property and nonprimary residential property to be valued at nine percent of assessed value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "t57c15",
+   "as_printed": "\"Allowable percentage limit\" means three percent"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "t57c15",
+   "as_printed": "approve a ballot measure to authorize the taxing district to impose a property tax levy exceeding the limitation"
+  },
+  {
+   "entry": "own-home",
+   "doc": "prc",
+   "as_printed": "may receive up to $1,600 against their property tax obligation"
+  },
+  {
+   "entry": "own-home",
+   "doc": "prc",
+   "as_printed": "There are no age restrictions or income limitations for this credit"
+  },
+  {
+   "entry": "own-home",
+   "doc": "prc",
+   "as_printed": "Only one Primary Residence Credit is available per household"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-property-tax-credit",
+   "as_printed": "Not have income that exceeds $70,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-property-tax-credit",
+   "as_printed": "$0 - $40,000 100% $9,000 $200,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-property-tax-credit",
+   "as_printed": "$40,001-$70,000 50% $4,500 $100,000"
+  },
+  {
+   "entry": "disability",
+   "doc": "homestead-property-tax-credit",
+   "as_printed": "An individual with a permanent and total disability"
+  },
+  {
+   "entry": "disability",
+   "doc": "homestead-property-tax-credit",
+   "as_printed": "$40,001-$70,000 50% $4,500 $100,000"
+  },
+  {
+   "entry": "veterans",
+   "doc": "disabled-veterans-property-tax-credi",
+   "as_printed": "service-connected disability of 50% or greater in the year for which the application is made"
+  },
+  {
+   "entry": "veterans",
+   "doc": "disabled-veterans-property-tax-credi",
+   "as_printed": "100% $9,000 90% $8,100 80% $7,200 70% $6,300 60% $5,400 50% $4,500"
+  },
+  {
+   "entry": "appeal",
+   "doc": "2025-property-tax-assessment-process",
+   "page": 1,
+   "as_printed": "the first 15 days of April"
+  },
+  {
+   "entry": "appeal",
+   "doc": "2025-property-tax-assessment-process",
+   "page": 1,
+   "as_printed": "board of equalization, which meets during the first 10 days"
+  },
+  {
+   "entry": "state-part",
+   "doc": "t57c15",
+   "as_printed": "The one-mill levy for the state medical center authorized by section 10 of article X of the Constitution of North Dakota"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "t57c39-2",
+   "as_printed": "there is imposed a tax of five percent upon the gross receipts of retailers from all sales at retail"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "local-taxes-by-location",
+   "as_printed": "Local Sales, Use, and Gross Receipts Taxes as of October 1, 2026"
+  }
+ ]
+}

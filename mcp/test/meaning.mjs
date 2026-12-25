@@ -3,10 +3,12 @@
 // four can run beside each other in a quarter of a minute.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { topicOf } from "../src/asks.ts";
 import { changeAnything, findData } from "../src/find.ts";
 import { figure } from "../src/national.ts";
 import { rank } from "../src/rank.ts";
 import { answerAt, answerTo } from "../src/answer.ts";
+import { forPlace } from "../src/straight.ts";
 import { databases, limiter, visit } from "./d1.mjs";
 import { otherPlaces, others, wordings } from "./wordings.mjs";
 
@@ -35,7 +37,17 @@ const bones = (is) => [
 ];
 const near = (a, b) => a === b || Math.abs(a - b) <= 0.006 * Math.max(1, Math.abs(b));
 const allow = async () => true;
-const count = { questions: 0, ways: 0, boxed: 0, addresses: 0, compared: 0, figures: 0, ranked: 0, pages: 0 };
+const count = {
+  held: 0,
+  questions: 0,
+  ways: 0,
+  boxed: 0,
+  addresses: 0,
+  compared: 0,
+  figures: 0,
+  ranked: 0,
+  pages: 0,
+};
 
 /** The number that the place's own page prints for a subject. Washington's pages are built from its own files. */
 const factOf = { teachers: "class-size" };
@@ -57,7 +69,7 @@ async function onPage(is) {
 }
 const kindOf = async (id) => env.DB_us.prepare("SELECT kind FROM places WHERE id=?").bind(id).first("kind");
 /** Counted for the county or the school district that a place is in. */
-const up = new Set(["unemployment", "voted", "weekly-pay"]);
+const up = new Set(["unemployment", "voted", "weekly-pay", "sales-tax"]);
 
 for (const { topic, asks, says, places } of wordings)
   for (const { name, id } of places) {
@@ -76,6 +88,20 @@ for (const { topic, asks, says, places } of wordings)
       if (is.place !== id && !up.has(topic)) off("another place", way, name, is.place, id);
       if (is.subject !== topic) off("another subject", way, name, is.subject, topic);
       if (asks && is.asks !== asks) off("asked something else", way, name, is.asks, asks);
+      // The number of one place under the name of another is the worst thing we could say.
+      const { name: its, kind } = await env.DB_us.prepare("SELECT name,kind FROM places WHERE id=?")
+        .bind(is.place)
+        .first();
+      const short_ = its
+        .replace(/ (?:Town|County|Borough|Parish)$/, "")
+        .replace(/^(?:Town|City|Village) of /, "");
+      const schools =
+        /schools?/i.test(way) || ["per-student", "students", "class-size", "graduation"].includes(topic);
+      const ours = found.question ?? "";
+      // "We don't have it" has no question. Every number has one.
+      if (!ours && is.value !== undefined) off("no question of ours", way, name, found.summary.slice(0, 200));
+      else if (ours && (!ours.includes(short_) || (!schools && kind !== "school" && /school/i.test(ours))))
+        off("the name of another place", way, name, ours, its);
       if (!first) first = { is, found, way };
       else if (JSON.stringify(bones(is)) !== JSON.stringify(bones(first.is)))
         off("another meaning", way, name, bones(is), "not", bones(first.is));
@@ -87,6 +113,20 @@ for (const { topic, asks, says, places } of wordings)
         (box.question !== found.question || !found.summary.includes(box.say.replaceAll("**", "")))
       )
         off("the box differs", way, name, box.question ?? "", box.say, found.summary.slice(0, 160));
+      // The word goes across the screen. It is the same in all five ways, find_data has it too, and `say` doesn't repeat it.
+      if (box.word && (!found.summary.includes(box.word) || box.say.startsWith(box.word)))
+        off(
+          "the word isn't in find_data, or it is said twice",
+          way,
+          name,
+          box.word,
+          box.say,
+          found.summary.slice(0, 120),
+        );
+      const spoken = JSON.stringify([box.word, box.instead, box.say]);
+      if (first.way !== way && first.is.asks === is.asks && first.spoken !== spoken)
+        off("another word", way, name, spoken, first.spoken);
+      first.spoken ??= spoken;
       // A part has to be called a part.
       if (is.category && !/^(?:only|everybody|all jobs)/.test(is.covers))
         off("a part without its name", way, name, is.covers);
@@ -150,6 +190,43 @@ for (const { topic, asks, says, places } of wordings)
         off("the page differs", way, name, own.short, found.summary.slice(0, 200));
     }
   }
+// Where we say that we don't have it, the file must not have it either. New York City's schools were once such a no.
+const slots = {
+  "per-student": ["spending-schools/current", "2018-19"],
+  students: ["services-schools/students", ""],
+  "class-size": ["services-schools/students_per_teacher", ""],
+  people: ["about-population/population", ""],
+  rent: ["about-people-and-homes/median_rent", ""],
+  income: ["about-people-and-homes/median_income", ""],
+  staff: ["services-government-jobs/full_time", ""],
+  unemployment: ["about-jobs/unemployment_rate", ""],
+  voted: ["elections-run/voted", ""],
+  police: ["spending-governments/spending", "", "Police"],
+  debt: ["spending-governments/debt", "", ""],
+};
+for (const [topic, [measure, since, category]] of Object.entries(slots)) {
+  const { results } = await env.DB_us.prepare(
+    `SELECT DISTINCT p.id FROM figures f JOIN places p ON p.pk=f.place WHERE f.measure=(SELECT pk FROM measures WHERE id=?)
+    AND f.period>=? AND (?3 IS NULL OR f.category=?3) AND p.active=1 AND p.kind IN ('city','town','county','school','state') AND (p.pk%400=7 OR p.population>2000000)`,
+  )
+    .bind("us/" + measure, since, category ?? null)
+    .all();
+  for (const { id } of results) {
+    if (!mine()) continue;
+    count.held++;
+    const s = await forPlace(env, id, topicOf.get(topic), "level");
+    if (!s?.told) off("says we don’t have what we have", topic, id);
+    else if (/nothing newer/.test(s.told.say)) {
+      const last = await env.DB_us.prepare(
+        "SELECT max(period) p FROM figures WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id=?) AND category=?",
+      )
+        .bind(id, "us/" + measure, category ?? "")
+        .first("p");
+      if (!s.told.say.includes(last.replace("FY", "")))
+        off("says nothing is newer, and something is", topic, id, last, s.told.say);
+    }
+  }
+}
 for (const [way, id] of others)
   for (const place of otherPlaces) {
     if (!mine()) continue;

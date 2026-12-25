@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in Maryland",
+  "publisher": "Maryland State Department of Assessments and Taxation",
+  "url": "https://dat.maryland.gov/property-assessments/real-property-assessment-information",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. The state’s local assessment office answers questions about your home’s value.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in Maryland?",
+    "answers": "Your home is assessed at its full market value."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-05-20",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

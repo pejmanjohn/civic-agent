@@ -1,7 +1,6 @@
 /* On every page: chart values, search, copy buttons and the theme switch. */
-import { combo } from './combo.ts';
+import { askbox } from './ask.ts';
 import type { Item } from './find.ts';
-import { hint, none, places } from './places.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
@@ -9,44 +8,74 @@ wireCharts();
 /* ---------- search ---------- */
 const KINDS = ['City or town', 'County', 'School district', 'Answer', 'State', 'Paid by the state', 'Special district'];
 const search = document.querySelector<HTMLInputElement>('#find');
-if (search) {
-  combo(search, {
-    items: async () => {
-      const reply = await fetch('/data/search.json');
-      if (!reply.ok) throw new Error(String(reply.status));
-      const rows = (await reply.json()) as [string, number, string, string, string[]][];
-      return rows.map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
-    },
-    ask: places, hint,
-    pick: (hit) => { location.href = hit.href!; },
-    none,
-  });
-}
-
-/* ---------- copy ---------- */
-document.querySelectorAll<HTMLElement>('button[data-copy]').forEach((button) => {
-  const words = button.querySelector('[data-words]') ?? button, was = words.textContent;
-  button.addEventListener('click', async () => {
-    const from = button.dataset.copy!.startsWith('#') ? document.querySelector(button.dataset.copy!) : null;
-    const text = from ? from.textContent!.trim() : button.dataset.copy!;
-    try { await navigator.clipboard.writeText(text); words.textContent = 'Copied'; }
-    catch { if (from) getSelection()?.selectAllChildren(from); words.textContent = from ? 'Selected' : 'Not copied'; }
-    setTimeout(() => { words.textContent = was; }, 1800);
-  });
+const PAPER = /\/(?:officials|meetings|laws|elections|budget|spending|taxes|payments|services|results|audits|lawsuits)(?:-[a-z0-9-]+)?$/;
+/** The place this page is about, so that "police" is enough. The page of a document, /ma/rutland-town/meetings, is about its place. */
+const here = /^\/((?:[a-z]{2}|tribes)(?:\/(?!(?:ask|answers|stories)(?:\/|$))[a-z0-9-]+){0,2})(?:\/ask\/.+)?$/.exec(location.pathname.replace(PAPER, ''))?.[1];
+if (search) askbox(search, {
+  place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
+  more: async () => {
+    const reply = await fetch('/data/search.json');
+    if (!reply.ok) throw new Error(String(reply.status));
+    const rows = (await reply.json()) as [string, number, string, string, string[]][];
+    /* Washington has answers of its own. On another place's page "How much are we spending on police?" would lead away from it. */
+    return rows.filter(([, kind, href]) => !(here && kind === 3 && href.startsWith('/wa/') && !/^wa\b/.test(here))).map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
+  },
+  open: (link) => { location.href = link; },
+  /* An answer has a page. What has none, such as a question back, is said on the home page. It is in our words, not theirs. */
+  show: (reply) => { if (reply.link?.includes('/ask/')) { location.href = reply.link; return; } try { sessionStorage.setItem('reply', JSON.stringify(reply)); location.href = '/#reply'; } catch { location.href = reply.link ?? '/'; } },
+  go: (hit) => { location.href = hit.href!; },
 });
 
-/* ---------- send a line to a computer ---------- */
-document.querySelectorAll<HTMLButtonElement>('[data-send]').forEach((button) => {
-  const words = button.querySelector('[data-words]')!, was = words.textContent;
-  button.addEventListener('click', async () => {
-    const text = document.querySelector(button.dataset.send!)!.textContent!.trim();
-    try {
-      if (navigator.share) { await navigator.share({ text }); return; }
-      await navigator.clipboard.writeText(text);
-      words.textContent = 'Copied. Paste it in a message to yourself';
-    } catch (error) { if ((error as Error).name === 'AbortError') return; words.textContent = 'Not copied'; }
-    setTimeout(() => { words.textContent = was; }, 2400);
-  });
+/* ---------- copy, send a line to a computer, and pass on an answer ----------
+   One listener for all of them, because an answer brings its own buttons after the page is there. */
+const waits = new WeakMap<HTMLElement, { was: string; timer: ReturnType<typeof setTimeout> }>();
+/** Says how it went on the button for a moment. */
+function tellOn(button: HTMLElement, text: string, long = 1800) {
+  const words = button.querySelector<HTMLElement>('[data-words]') ?? button, before = waits.get(words), was = before?.was ?? words.textContent!;
+  clearTimeout(before?.timer);
+  words.textContent = text;
+  waits.set(words, { was, timer: setTimeout(() => { words.textContent = was; waits.delete(words); }, long) });
+}
+/** The clipboard, or the older way where a browser keeps it closed or never answers. */
+async function copyText(text: string) {
+  try { await Promise.race([navigator.clipboard.writeText(text), new Promise((_, no) => setTimeout(no, 500))]); return; } catch { /* the older way */ }
+  const box = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+  box.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(box);
+  box.select();
+  const done = document.execCommand('copy');
+  box.remove();
+  if (!done) throw new Error('Not copied');
+}
+/** True when the words were copied, and not handed to the phone. */
+async function pass(button: HTMLElement, data: ShareData, copied: string): Promise<boolean> {
+  try {
+    /* A phone has its own sheet for this. On a computer a copy is what people expect. */
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share(data); return false; }
+    await copyText([data.text, data.url].filter(Boolean).join('\n'));
+    tellOn(button, copied, 6000);
+    return true;
+  } catch (error) { if ((error as Error).name !== 'AbortError') tellOn(button, 'Not copied'); return false; }
+}
+/** The line itself, or the one of a box that its tab shows. */
+const lineAt = (at: string) => { const x = document.querySelector<HTMLElement>(at); return x?.matches('.onebox') ? [...x.querySelectorAll('pre')].find((p) => p.offsetParent) ?? null : x; };
+document.addEventListener('click', async (e) => {
+  const button = (e.target as Element).closest<HTMLElement>('button[data-copy], [data-send], [data-share]');
+  if (!button) return;
+  const { copy, send, share, text = '', title } = button.dataset;
+  if (share) {
+    const url = new URL(share, location.origin).href;
+    if (!(await pass(button, { title, text, url }, 'Copied. Paste it in a message'))) return;
+    /* People want to see what they are about to send. */
+    const row = button.closest('p')!, said = row.parentElement!.querySelector('.copied-words') ?? row.insertAdjacentElement('afterend', Object.assign(document.createElement('p'), { className: 'copied-words' }))!;
+    said.setAttribute('role', 'status');
+    said.textContent = `“${text} ${url.replace(/^https?:\/\//, '')}”`;
+    return;
+  }
+  if (send) { await pass(button, { text: lineAt(send)!.textContent!.trim() }, 'Copied. Paste it in a message to yourself'); return; }
+  const from = copy!.startsWith('#') ? lineAt(copy!) : null;
+  try { await copyText(from ? from.textContent!.trim() : copy!); tellOn(button, 'Copied'); }
+  catch { if (from) getSelection()?.selectAllChildren(from); tellOn(button, from ? 'Selected' : 'Not copied'); }
 });
 
 /* ---------- light and dark ---------- */

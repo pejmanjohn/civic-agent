@@ -1,0 +1,695 @@
+{
+ "documents": [
+  {
+   "id": "pub-718",
+   "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+   "sha256": "697364430b70f44db8d6a5b89b743afa97d0ebb2daa0d53a728b8c253aa7d127"
+  }
+ ],
+ "checks": [
+  {
+   "place": "ny/herkimer-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Herkimer",
+   "as_printed": "8¼"
+  },
+  {
+   "place": "ny/st-lawrence-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "St. Lawrence – except",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/albany-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Albany                      8      01",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/jefferson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Jefferson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/ogdensburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Ogdensburg (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/allegany-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Allegany",
+   "as_printed": "8½"
+  },
+  {
+   "place": "ny/saratoga-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Saratoga – except",
+   "as_printed": "7"
+  },
+  {
+   "place": "ny/lewis-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Lewis",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/saratoga-springs",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Saratoga Springs (city)",
+   "as_printed": "7"
+  },
+  {
+   "place": "ny/livingston-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Livingston",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/schenectady-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Schenectady",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/broome-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Broome",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/madison-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Madison – except",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/schoharie-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Schoharie",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/cattaraugus-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Cattaraugus – except        8      04",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/oneida",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Oneida (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/schuyler-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Schuyler",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/olean",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Olean (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/seneca-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Seneca",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/salamanca",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Salamanca (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/monroe-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Monroe",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/cayuga-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Cayuga – except",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/montgomery-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Montgomery                  8       27",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/steuben-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Steuben",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/auburn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Auburn (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/nassau-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Nassau",
+   "as_printed": "8⅝"
+  },
+  {
+   "place": "ny/suffolk-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Suffolk",
+   "as_printed": "8¾"
+  },
+  {
+   "place": "ny/chautauqua-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Chautauqua",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/sullivan-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Sullivan                        8      4",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/chemung-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Chemung",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/new-york",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "New York City",
+   "as_printed": "8⅞"
+  },
+  {
+   "place": "ny/tioga-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Tioga",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/chenango-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Chenango – except           8      0",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/niagara-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Niagara",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/tompkins-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Tompkins – except          8      50",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/norwich",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Norwich (city)             8      0",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/oneida-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Oneida – except",
+   "as_printed": "8¾"
+  },
+  {
+   "place": "ny/ithaca",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Ithaca (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/clinton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Clinton",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/rome",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Rome (city)",
+   "as_printed": "8¾"
+  },
+  {
+   "place": "ny/ulster-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Ulster",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/columbia-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Columbia",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/utica",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Utica (city)",
+   "as_printed": "8¾"
+  },
+  {
+   "place": "ny/warren-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Warren – except",
+   "as_printed": "7"
+  },
+  {
+   "place": "ny/cortland-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Cortland",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/onondaga-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Onondaga",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/glens-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Glens Falls (city)",
+   "as_printed": "7"
+  },
+  {
+   "place": "ny/delaware-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Delaware",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/ontario-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Ontario",
+   "as_printed": "7½"
+  },
+  {
+   "place": "ny/washington-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Washington",
+   "as_printed": "7"
+  },
+  {
+   "place": "ny/dutchess-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Dutchess",
+   "as_printed": "8⅛"
+  },
+  {
+   "place": "ny/orange-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Orange",
+   "as_printed": "8⅛"
+  },
+  {
+   "place": "ny/wayne-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Wayne",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/erie-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Erie",
+   "as_printed": "8¾"
+  },
+  {
+   "place": "ny/orleans-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Orleans                     8       34",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/westchester-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Westchester – except",
+   "as_printed": "8⅜"
+  },
+  {
+   "place": "ny/essex-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Essex",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/oswego-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Oswego – except",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/mount-vernon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Mount Vernon (city)",
+   "as_printed": "8⅜"
+  },
+  {
+   "place": "ny/franklin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Franklin",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/oswego",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Oswego (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/new-rochelle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "New Rochelle (city)",
+   "as_printed": "8⅜"
+  },
+  {
+   "place": "ny/fulton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Fulton – except",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/otsego-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Otsego",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/white-plains",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "White Plains (city)",
+   "as_printed": "8⅜"
+  },
+  {
+   "place": "ny/gloversville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Gloversville (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/putnam-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Putnam",
+   "as_printed": "8⅜"
+  },
+  {
+   "place": "ny/yonkers",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Yonkers (city)",
+   "as_printed": "8⅞"
+  },
+  {
+   "place": "ny/johnstown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Johnstown (city)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/wyoming-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Wyoming",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/genesee-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Genesee                     8      1",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/rensselaer-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Rensselaer                  8       38",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/yates-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Yates",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/greene-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Greene",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/hamilton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Hamilton",
+   "as_printed": "8"
+  },
+  {
+   "place": "ny/rockland-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "pub-718",
+   "page": 1,
+   "near": "Rockland",
+   "as_printed": "8⅜"
+  }
+ ]
+}

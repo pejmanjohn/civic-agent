@@ -24,9 +24,11 @@ Block Island	ri/new-shoreham-town
 Boise City	id/boise
 Boise ID	id/boise
 Boston MA	ma/boston
-Bronx	ny/new-york
-Bronx County	ny/new-york
-Brooklyn	ny/new-york
+Bronx	ny/bronx-county
+Bronx County	ny/bronx-county
+Bronx NY	ny/bronx-county
+Brooklyn	ny/kings-county
+Brooklyn NY	ny/kings-county
 Butte	mt/butte-silver-bow
 Butte MT	mt/butte-silver-bow
 Cbus	oh/columbus
@@ -106,7 +108,7 @@ KC	ks/kansas-city
 KC	mo/kansas-city
 KCK	ks/kansas-city
 KCMO	mo/kansas-city
-Kings County NY	ny/new-york
+Kings County NY	ny/kings-county
 L A	ca/los-angeles
 L A County	ca/los-angeles-county
 LA	ca/los-angeles
@@ -128,7 +130,9 @@ Louisville Metro	ky/louisville
 LWSD	wa/schools/lake-washington
 Macon	ga/macon-bibb
 Madison WI	wi/madison
-Manhattan	ny/new-york
+Manhattan	ny/new-york-county
+Manhattan New York	ny/new-york-county
+Manhattan NY	ny/new-york-county
 Mat Su	ak/matanuska-susitna-borough
 MatSu	ak/matanuska-susitna-borough
 Memphis TN	tn/memphis
@@ -151,7 +155,7 @@ nationwide	us
 Navajo Nation	tribes/navajo-nation
 New Orleans LA	la/new-orleans
 New York City	ny/new-york
-New York County NY	ny/new-york
+New York County NY	ny/new-york-county
 New York NY	ny/new-york
 NOLA	la/new-orleans
 NY City	ny/new-york
@@ -177,6 +181,7 @@ Philly PA	pa/philadelphia
 Philly schools	pa/schools/philadelphia-city
 Phoenix AZ	az/phoenix
 PHX	az/phoenix
+Pittsburg	pa/pittsburgh
 Pittsburgh PA	pa/pittsburgh
 Port of Seattle	wa/districts/port-of-seattle
 Portland ME	me/portland
@@ -187,14 +192,15 @@ Prince George's County Public Schools	md/prince-georges-county
 Prince Georges County	md/prince-georges-county
 Puerto Rico	pr
 Queen City Ohio	oh/cincinnati
-Queens	ny/new-york
-Queens County NY	ny/new-york
+Queens	ny/queens-county
+Queens County NY	ny/queens-county
+Queens NY	ny/queens-county
 Raleigh NC	nc/raleigh
 RDU	nc/durham
 RDU	nc/raleigh
 Renton schools	wa/schools/renton
 Renton SD	wa/schools/renton
-Richmond County NY	ny/new-york
+Richmond County NY	ny/richmond-county
 Richmond VA	va/richmond
 Rose City	or/portland
 RVA	va/richmond
@@ -252,7 +258,8 @@ St Louis City	mo/st-louis
 St Louis County MO	mo/st-louis-county
 St Paul	mn/st-paul
 St Pete	fl/st-petersburg
-Staten Island	ny/new-york
+Staten Island	ny/richmond-county
+Staten Island NY	ny/richmond-county
 Steel City	pa/pittsburgh
 STL	mo/st-louis
 T or C	nm/truth-or-consequences
@@ -262,7 +269,7 @@ Tacoma WA	wa/tacoma
 Tampa FL	fl/tampa
 the Big Apple	ny/new-york
 the Big Easy	la/new-orleans
-the Bronx	ny/new-york
+the Bronx	ny/bronx-county
 the Couve	wa/vancouver
 the District of Columbia	dc
 the Evergreen State	wa
@@ -282,6 +289,7 @@ TriCities	wa/kennewick
 TriCities	wa/pasco
 TriCities	wa/richland
 Tucson AZ	az/tucson
+Tuscon	az/tucson
 Twin Cities	mn/minneapolis
 Twin Cities	mn/st-paul
 U S A	us

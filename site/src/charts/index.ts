@@ -9,6 +9,7 @@ import { multiples } from './multiples.ts';
 import { grew, paceChart, paceTable, parts } from './pace.ts';
 import { modes, pace, paceWords } from './pace-math.ts';
 import { scatter } from './scatter.ts';
+import { slipChart } from './slip.ts';
 import { strandChart, strands } from './strands.ts';
 import { columns, lines, periods } from './time.ts';
 import { tally } from './tally.ts';
@@ -17,7 +18,7 @@ import type { Chart, Kind, Point } from './types.ts';
 import { versus } from './versus.ts';
 import { shares } from './whole.ts';
 
-const draw: Record<Exclude<Kind, 'map' | 'dotmap'>, (chart: Chart) => string> = { bars, columns, lines, dots, steps, shares, multiples, scatter, versus, grew, pace: (chart) => paceChart(chart), strands: strandChart, tally };
+const draw: Record<Exclude<Kind, 'map' | 'dotmap'>, (chart: Chart) => string> = { bars, columns, lines, dots, steps, shares, multiples, scatter, versus, grew, slip: slipChart, pace: (chart) => paceChart(chart), strands: strandChart, tally };
 
 /** A map also needs its shapes: the counties from build/site/map.json, or the states from dotmap-ink.ts. Chart.astro passes them. */
 export function chartHtml(chart: Chart, shapes?: Shapes | Ground): string {
@@ -33,7 +34,7 @@ export function chartHtml(chart: Chart, shapes?: Shapes | Ground): string {
 const NAMES: Record<Kind, string> = {
   bars: 'Bar chart', columns: 'Column chart', lines: 'Line chart', dots: 'Dot chart', steps: 'Step chart', shares: 'Shares of a whole',
   multiples: 'Small charts', scatter: 'Scatter chart', map: 'Map of counties', versus: 'Comparison',
-  pace: 'Money over time', grew: 'What grew', strands: 'Lines over time, one for each state', dotmap: 'Map of dots', tally: 'Two counts in dots',
+  pace: 'Money over time', grew: 'What grew', strands: 'Lines over time, one for each state', dotmap: 'Map of dots', tally: 'Two counts in dots', slip: 'Receipt',
 };
 
 /** One sentence for a screen reader, before the reader steps through the values. */
@@ -61,7 +62,7 @@ export function describe(chart: Chart): string {
 
 export interface Table { head: string[]; rows: string[][] }
 
-const NOUNS: Record<Kind, string> = { bars: 'Name', columns: 'Period', lines: 'Period', dots: 'Name', steps: 'Part', shares: 'Part', multiples: 'Period', scatter: 'Name', map: 'County', versus: 'Measure', pace: 'Year', grew: 'Part', strands: 'State', dotmap: 'State', tally: 'Part' };
+const NOUNS: Record<Kind, string> = { bars: 'Name', columns: 'Period', lines: 'Period', dots: 'Name', steps: 'Part', shares: 'Part', multiples: 'Period', scatter: 'Name', map: 'County', versus: 'Measure', pace: 'Year', grew: 'Part', strands: 'State', dotmap: 'State', tally: 'Part', slip: 'Line' };
 
 export function chartTable(chart: Chart): Table {
   const say = (v: number) => exact(v, chart.unit, chart.plus) + (chart.suffix ?? ''), noun = chart.noun ?? NOUNS[chart.kind];

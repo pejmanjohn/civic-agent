@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in New Jersey",
+  "publisher": "New Jersey Division of Taxation",
+  "url": "https://www.nj.gov/treasury/taxation/relief.shtml",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your town’s assessor sets the value and takes the forms for the $250 deductions and the veterans’ exemption.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in New Jersey?",
+    "answers": "The full market value, in principle."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-07-05",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

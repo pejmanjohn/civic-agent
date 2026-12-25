@@ -8,12 +8,11 @@ import PlaceClose from '../../components/PlaceClose.astro';
 import PlaceNotes from '../../components/PlaceNotes.astro';
 import PlaceTax from '../../components/PlaceTax.astro';
 import QA from '../../components/QA.astro';
-import Squares from '../../components/country/Squares.astro';
+import DeepPlace from '../../components/country/DeepPlace.astro';
 import StandsOut from '../../components/StandsOut.astro';
 import { rows as query } from '../../country/db.ts';
 import type { Fact } from '../../country/types.ts';
 import { answer, load } from '../../data.ts';
-import Page from '../../layouts/Page.astro';
 import { exact, list, words } from '../../lib/format.ts';
 import { onlyHere } from '../../lib/place.ts';
 import { LOCAL, moreThanBefore, nextTo, paceChart, spendingBar, topParts, usable, whatChanged, yearNotes } from '../../lib/placeCharts.ts';
@@ -34,7 +33,7 @@ const when = row.provisional ? `in ${year}, in an early report` : year === compl
 const said = (utilities: boolean): Part[] => {
   const v = (r: { all: number; core: number }) => (utilities ? r.all : r.core), lower = field.filter((o) => o.slug !== slug && v(o.row) < v(row)).length;
   return [{ text: money(v(row)), n: true }, { text: ` ${when}${hasUtilities ? (utilities ? ', counting utilities' : ', not counting utilities') : ''}.` },
-    ...(year === complete ? [{ text: ` That is more than ${lower} of ${field.length} ${plural}.` }] : [])];
+    ...(year === complete ? [{ text: ` That is more than ${lower} of ${field.length} Washington ${plural}.` }] : [])];
 };
 const variants = (hasUtilities ? [false, true] : [false]).map((utilities) => ({ utilities, name: hasUtilities ? (utilities ? 'u-in' : 'u-out') : '', answer: said(utilities) }));
 const utilityLines = row.services.filter((s) => s.utility && s.each >= 1).sort((a, b) => b.each - a.each), low = (t: string) => t.charAt(0).toLowerCase() + t.slice(1), up = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -147,12 +146,12 @@ const jump = [
 const similar = near[0]?.name, question = `What does ${name} spend per resident?`, path = `/wa/${slug}`, plainAnswer = said(false).map((p) => p.text).join('');
 const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'homelessness-spending'] : ['is-crime-going-up', 'police-spending', 'who-raised-my-property-tax']);
 ---
-<Page title={`${name}, Washington: what it spends and taxes`} description={`${name}, Washington spent ${plainAnswer.replace(' in ', ' for each resident in ')} See its police, savings and property tax.`} path={path} fix={false} bar={spendingBar(row, name, LOCAL)}>
+<DeepPlace id={`wa/${slug}`} name={name} title={`${name}, Washington: what it spends and taxes`} description={`${name}, Washington spent ${plainAnswer.replace(' in ', ' for each resident in ')} See its police, savings and property tax.`} question={question} answer={said(false)} from={LOCAL.sources[0]} when={year} bar={spendingBar(row, name, LOCAL)}>
   <div class="wrap ask">
-    <h1 class:list={['qa big stack', question.length + plainAnswer.length > 145 && 'longer']}>
+    <h2 class:list={['qa big stack', question.length + plainAnswer.length > 145 && 'longer']}>
       <span class="q">{question}</span>
       {variants.map((v) => <span class:list={['a', v.name]}>{short(v.answer).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</span>)}
-    </h1>
+    </h2>
     <div class="under split">
       <div>
         {variants.map((v) => <p class:list={['dek counted', v.name]}>{after(v.answer)}</p>)}
@@ -172,6 +171,7 @@ const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'ho
     <nav class="jump" aria-label="On this page"><ul>{jump.map((j) => <li><a href={j.href}>{j.label}</a></li>)}</ul></nav>
   </div>
 
+
   {found.items.length > 0 && (
     <div class="wrap out">
       <StandsOut items={found.items} heading={`What stands out in ${name}`} />
@@ -180,8 +180,6 @@ const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'ho
       )}
     </div>
   )}
-
-  <Squares id={`wa/${slug}`} />
 
   <div class="wrap stories">
     {overTime.map((v) => (
@@ -315,7 +313,7 @@ const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'ho
       similar ? `Compare ${name} and ${similar} service by service for ${year}.` : `What did ${name} spend on each service in ${year}?`,
       `How much did Washington State pay ${name} last fiscal year, and for what?`,
     ]} />
-</Page>
+</DeepPlace>
 
 <style is:global>
   .counted { font-weight: 600; margin-bottom: 8px; }
@@ -323,8 +321,8 @@ const next = (county ? ['who-raised-my-property-tax', 'taxes-and-paychecks', 'ho
 </style>
 <style>
   .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
-  .ask h1 { max-width: 24em; }
-  .ask h1.longer { max-width: 27em; }
+  .ask h2 { max-width: 24em; }
+  .ask h2.longer { max-width: 27em; }
   .under { margin-top: 20px; }
   .under :global(.cautions) { margin-top: 4px; }
   .toggle { margin-top: 18px; }

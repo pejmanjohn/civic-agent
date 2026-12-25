@@ -31,15 +31,37 @@ flags = {
     "current": "V33 E13 J13 J12 J14 E17 E07 E08 E09 V40 V45 V90 V85 J17 J07 J08 J09 J40 J45 J90 J11 J96 E11 V60 V65 J10 J97",
     "instruction": "V33 E13 J13 J12 J14", "debt": "41F 66V", "construction": "F12",
 }
+SHARE = "Percent of the named amount that the Census Bureau filled in itself, from its own mark on each part. Above 50% means most was estimated. 100% where it filled in the number of students."
 figures, checks, totals = [], [], []
+# The Bureau can keep an old district's number for the new one it merged into, and what the old one did isn't the new one's.
+with (Path(__file__).resolve().parents[3] / "registry/evidence/district-starts.tsv").open(encoding="utf-8", newline="") as f:
+    started = {r["place"]: r["started"] for r in csv.DictReader(f, delimiter="\t")}
 latest = list(districts())
 census_systems = {t for _, _, t in latest}
 
 
-def add(place, category, key, amount, doc, status="final"):
+def filled_in(key, items, marks):
+    """The percent of an amount that the Census Bureau filled in. The parts add up to the amount it prints, in every district."""
+    if key in ("current", "instruction") and marks.get("FL_V33") == "I":
+        return 100.0
+    parts = {k: max(int(items.get(k) or items.get("_" + k) or 0), 0) for k in flags[key].split() if k != "V33"}
+    return 100 * sum(v for k, v in parts.items() if marks.get("FL_" + k) == "I") / (sum(parts.values()) or 1)
+
+
+def add(place, category, key, amount, doc, status="final", share=0):
+    """`share` is the percent the publisher filled in. A number is only called estimated when that is more than half."""
+    if place in started and through(place) < started[place]:
+        return
+    if share > 50:
+        status = "estimated"
+    if share and not category:
+        figures.append((place, "estimated_share", measures[key][0], "school_year", period, round(share, 2), "estimated", through(place), doc))
+    figures.append((place, key, category, "school_year", period, amount, status, through(place), doc))
+
+
+def through(place):
     end = {"al": "09-30", "dc": "09-30", "ne": "08-31", "tx": "08-31", "wa": "08-31"}.get(place[:2], "06-30")
-    through = "" if place == "us" else f"20{year}-{end}"
-    figures.append((place, key, category, "school_year", period, amount, status, through, doc))
+    return "" if place == "us" else f"20{year}-{end}"
 
 
 def state_totals():
@@ -84,16 +106,19 @@ def inputs():
         names = next(rows)[1]
         codes = {row["B"]: {names[k]: v for k, v in row.items()} for _, row in rows}
         raw = sheet(file("schools24.xlsx", CENSUS + "elsec24.xlsx"))
-        build = next(k for k, v in next(raw)[1].items() if v == "F12")
-        costs = {r["B"]: (i, r[build]) for i, r in raw}
+        head = next(raw)[1]
+        build = next(k for k, v in head.items() if v == "F12")
+        wanted = {k: v for k, v in head.items() if v.lstrip("_") in {part for parts in flags.values() for part in parts.split()}}
+        costs = {r["B"]: (i, {name: r.get(k) for k, name in wanted.items()}) for i, r in raw}
         for i, r, target in latest:
             pid = r["B"]
             values = dict(zip(columns, (r["N"], r["S"], r["X"], r["BI"], r["BL"], r["AW"])))
-            line, cost = costs[pid]
+            line, items = costs[pid]
+            cost = items["F12"]
             if target[0] == "wa/schools/seattle":
                 checks.append(dict(place=target[0], measure="construction", category="", period=period,
                                    doc="schools24.xlsx", sheet="elsec24", cell=f"{build}{line}", as_printed=cost, times=1000))
-            yield i, target, values, codes[pid], int(cost) * 1000, float(r["L"])
+            yield i, target, values, codes[pid], items, int(cost) * 1000, float(r["L"])
     else:
         old = "Data/zip/sdf19_2a.zip" if year == 19 else "data/zip/sdf14_1a_flat.zip"
         with zipfile.ZipFile(file(f"sdf{year}", NCES + old)) as z:
@@ -113,7 +138,7 @@ def inputs():
                 checks.append(dict(place=PLACES[lea][0], measure="construction", category="", period=period,
                                    doc=f"sdf{year}", row=lea, column="F12", as_printed=flag["F12"]))
             values = {key: r.get(names[col]) for key, col in columns.items()}
-            yield i, PLACES[lea], values, flag, int(flag["F12"]), r[names["ENROLL"]]
+            yield i, PLACES[lea], values, flag, flag, int(flag["F12"]), r[names["ENROLL"]]
 
 
 def puerto_rico():
@@ -164,8 +189,7 @@ def other_schools():
                         values[key] = round(int(r[col]) / int(r["V33"]), 2)
             for key, value in values.items():
                 if value >= 0:
-                    estimated = any(r.get("FL_" + k) == "I" for k in flags[key].split())
-                    add(*target, key, value, f"sdf{year}", "estimated" if estimated else "provisional")
+                    add(*target, key, value, f"sdf{year}", "provisional", filled_in(key, r, r))
 
 
 for year in (14, 19, 24):
@@ -173,7 +197,7 @@ for year in (14, 19, 24):
     base = CENSUS.replace("2024", f"20{year}")
     state_totals()
     puerto_rico()
-    for i, (place, category), values, codes, construction, enrollment in inputs():
+    for i, (place, category), values, codes, items, construction, enrollment in inputs():
         values["construction"] = construction
         for key, value in values.items():
             evidence = {codes.get("FL_" + k) for k in flags[key].split()}
@@ -187,12 +211,11 @@ for year in (14, 19, 24):
                 continue
             scale = 1000 if key in ("federal", "state", "local", "debt") else 1
             doc = f"tab{year}"
-            status = "estimated" if "I" in evidence else "final"
+            status = "final"
             if key == "construction":
                 doc = "schools24.xlsx" if year == 24 else f"sdf{year}"
-                if year != 24 and status != "estimated":
-                    status = "provisional"
-            add(place, category, key, int(float(value) * scale), doc, status)
+                status = "final" if year == 24 else "provisional"
+            add(place, category, key, int(float(value) * scale), doc, status, filled_in(key, items, codes))
             if key == "federal" and place in ("ct/andover-town", "wa/schools/seattle", "ma/boston", "md/baltimore-county"):
                 col = "N" if year == 24 else "I"
                 checks.append(dict(place=place, measure=key, category=category, period=period, doc=doc,
@@ -205,8 +228,10 @@ save(dict(title="Public school revenue, spending and debt",
           records=["spending", "taxes"], updates="Yearly in spring", next="2027-05-31",
           beside="School accounts only. See us/spending-governments for all government services.",
           covers="School finances in 2013-14, 2018-19 and 2023-24. Census state tables and the federal district survey cover the states and DC. Puerto Rico comes from the National Public Education Financial Survey. Dollars do not account for inflation.",
-          leaves_out="No Puerto Rico debt balance or systems without matching IDs. Estimated means the publisher filled in at least one part. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high.",
+          leaves_out="No Puerto Rico debt balance or systems without matching IDs. Estimated means Census filled in more than half. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high.",
           measures={key: dict(record="taxes" if key == "debt" else "spending", label=label,
                               unit="usd", basis="filed_actual", definition=text,
                               **({"same_as": "spending/per_student"} if key == "current" else {}))
-                    for key, (label, text) in measures.items()}), figures, totals, checks)
+                    for key, (label, text) in measures.items()} | {
+                        "estimated_share": dict(record="spending", label="Share Census estimated", unit="percent", basis="context", definition=SHARE)}),
+     figures, totals, checks)

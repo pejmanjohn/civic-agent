@@ -18,7 +18,7 @@ PULLS = """query($owner: String!, $name: String!, $after: String, $talk: Boolean
     pullRequests(states: $states, baseRefName: "main", first: 50, after: $after, orderBy: $order) {
       pageInfo { hasNextPage endCursor }
       nodes { id number state isDraft createdAt updatedAt mergedAt headRefOid body mergeCommit { oid }
-        author { __typename login ... on User { databaseId } }
+        author { __typename login ... on User { databaseId } ... on Bot { databaseId } }
         labels(first: 20) { nodes { name } }
         files(first: 20) { totalCount nodes { path changeType } }
         comments(first: 20) @include(if: $talk) { nodes { id author { __typename login } body createdAt } } } } } }"""
@@ -29,6 +29,9 @@ AUTHORS = """query($owner: String!, $name: String!, $path: String!) {
   repository(owner: $owner, name: $name) { ref(qualifiedName: "refs/heads/main") { target { ... on Commit {
     history(first: 20, path: $path) { nodes { associatedPullRequests(first: 1) { nodes { author { ... on User { databaseId } } } } } } } } } } }"""
 left = {"points": 1000}
+
+
+LINE = re.compile(r"registry/wanted/[a-z]{2}\.csv")
 
 
 @dataclass(frozen=True)
@@ -61,6 +64,11 @@ class Pull:
     report: str = ""         # our comment on it
     told: str = ""           # what that comment is about
     reads: tuple = ()        # the reads that still hold, in short
+
+    @property
+    def line(self):
+        """One line of the list, and no folder. `source` is the line's id once the check has said which."""
+        return len(self.files) == 1 and bool(LINE.fullmatch(self.files[0]))
 
     @property
     def place(self):
@@ -113,7 +121,7 @@ def _pull(node):
                 any(f["path"].endswith("/source.json") and f.get("changeType") == "ADDED" for f in node["files"]["nodes"]), tuple(f["path"] for f in node["files"]["nodes"]),
                 node["headRefOid"], node["isDraft"], frozenset(l["name"] for l in node["labels"]["nodes"]), node["createdAt"], node["updatedAt"], node["id"], node["state"] == "OPEN",
                 node["mergedAt"] or "", (node["mergeCommit"] or {}).get("oid") or "", NAMELESS not in (node["body"] or ""), "",
-                found if found.get("sha") == node["headRefOid"] and found.get("source") == name else {}, said["createdAt"] if said else "", report=said["id"] if said else "")
+                found if found.get("sha") == node["headRefOid"] and found.get("source") == name and not found.get("kind") == "row" else {}, said["createdAt"] if said else "", report=said["id"] if said else "")
 
 
 def _pages(states, order, talk):
@@ -184,6 +192,19 @@ def authors(name):
     """The account numbers of everybody whose pull request changed a published source."""
     history = ask(AUTHORS, path=f"places/{name}")["repository"]["ref"]["target"]["history"]["nodes"]
     return {(p["author"] or {}).get("databaseId") for commit in history for p in commit["associatedPullRequests"]["nodes"]} - {None}
+
+
+def sent(names):
+    """For each source, the last pull request with which a person changed it: {"tx/taxes": {"id", "number", "login", "author_id"}}. A program's are left out."""
+    found, names = {}, [n for n in names if SOURCE.fullmatch(f"places/{n}")]
+    for some in [names[n:n + 25] for n in range(0, len(names), 25)]:
+        each = " ".join(f's{n}: history(first: 20, path: "places/{name}") {{ nodes {{ associatedPullRequests(first: 1) {{ nodes {{ id number author {{ login ... on User {{ databaseId }} }} }} }} }} }}' for n, name in enumerate(some))
+        said = ask('query($owner: String!, $name: String!) { rateLimit { remaining } repository(owner: $owner, name: $name) { ref(qualifiedName: "refs/heads/main") { target { ... on Commit { %s } } } } }' % each)
+        for key, history in said["repository"]["ref"]["target"].items():
+            theirs = [p for commit in history["nodes"] for p in commit["associatedPullRequests"]["nodes"] if (p["author"] or {}).get("databaseId")]
+            if theirs:
+                found[some[int(key[1:])]] = {"id": theirs[0]["id"], "number": theirs[0]["number"], "login": theirs[0]["author"]["login"], "author_id": theirs[0]["author"]["databaseId"]}
+    return found
 
 
 SAY = {"comment": ("addComment", "AddCommentInput!", "commentEdge { node { id } }"), "edit": ("updateIssueComment", "UpdateIssueCommentInput!", "issueComment { id }"),

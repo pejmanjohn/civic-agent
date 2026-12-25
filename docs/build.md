@@ -25,9 +25,9 @@ Integer keys are local to a single build. JSON columns contain UTF-8 text. Searc
 | editions | pk INTEGER PRIMARY KEY, status, through, doc |
 | notes | place INTEGER, measure INTEGER, category, period, kind, note |
 | leads | place INTEGER, record, topic, title, url, updated |
-| facts | place INTEGER PRIMARY KEY, json. Sentences from national records for places with facts to show. |
+| facts | place INTEGER PRIMARY KEY, json. Sentences from national records for places with facts to show. The facts called receipt and who-spends also hold a finished slip, from engine/receipts.py. |
 | entries | source INTEGER, id, place INTEGER, record, date, until, title, text, status, url, doc, location |
-| votes | source INTEGER, entry (an id in entries), vote (yes, no, present, absent), members (their official numbers, with a space between). National publications only. |
+| votes | source INTEGER, entry (an id in entries), vote (yes, no, present, absent), members (their official numbers, with a space between). National publications only. A state's database has a table `votes` for its councils, with one row for each member: source_id, entry, government_id, seat, member, name, vote. |
 | members | source INTEGER, member (the official number), period, name, place INTEGER (the state), seat |
 | words | source INTEGER, bill, period, parts (acts inside it with a name of their own), words (from the official summary, the most telling first) |
 | cards | id TEXT PRIMARY KEY, json |
@@ -70,3 +70,20 @@ The site loads JSON from `build/site`. Each row below describes one file or fami
 | state.json | Washington series by section, measure ID, then periods. Payments are grouped by fiscal year. Notes identify a figure by its key. |
 
 Missing amounts are null. The display field holds formatted values. Dollar amounts are in dollars. The build reads only the public payment file.
+
+## The pictures of the repository
+
+Run this after a publish that adds a state or a file for many places, and whenever the map on the home page changes its look:
+
+```sh
+cd site && npm run build:fast && npm run readme-map
+```
+
+It draws two files from the build in `site/dist`. `DIST` names another build.
+
+| File | Where people see it |
+| --- | --- |
+| docs/map.png | At the top of the README. Commit it. |
+| docs/social.png | When somebody pastes a link to the repository into a message. Commit it, then upload it by hand on GitHub: Settings, General, Social preview. No command can do that. |
+
+Neither has a number in it, so an older one is behind and not wrong.

@@ -18,6 +18,10 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
+from engine import sure
+from engine.national import closest_count
+from engine.registry import RUN_BY
+
 MONTHS = "January February March April May June July August September October November December".split()
 BY = {
     "U.S. Census Bureau": "Census Bureau", "Federal Bureau of Investigation": "FBI",
@@ -37,14 +41,14 @@ WANTED = {
     HOMES + "property_tax": [""], HOMES + "property_tax_limit": None,
     MONEY + "spending": None, MONEY + "revenue": ["", "Property tax", "From the state"], MONEY + "debt": [""],
     MONEY + "estimated_share": None, JOBS + "full_time": [""], JOBS + "estimated_share": None,
-    SCHOOL + "current": [""], STUDENTS + "students": [""], STUDENTS + "students_per_teacher": [""],
+    SCHOOL + "current": [""], STUDENTS + "students": [""], STUDENTS + "schools": [""], STUDENTS + "students_per_teacher": [""],
     SCORES + "reading4": [""], SCORES + "math8": [""], SCORES + "graduation": [""],
-    CRIME + "police_violent": [""], CRIME + "police_property": [""], CRIME + "estimated_violent": [""],
+    CRIME + "police_violent": ["", "Murder"], CRIME + "police_property": ["", "Vehicle theft"], CRIME + "estimated_violent": [""],
     CRIME + "estimated_property": [""], CRIME + "crime_population": [""],
-    CRIME + "county_police_violent": [""], CRIME + "county_police_property": [""],
+    CRIME + "county_police_violent": ["", "Murder"], CRIME + "county_police_property": ["", "Vehicle theft"],
     WORK + "unemployment_rate": [""], WORK + "weekly_pay": [""],
     VOTES + "voted": [""], VOTES + "turnout": [""],
-    WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None, WATER + "missed_tests": None,
+    WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None, WATER + "missed_tests": None, WATER + "other_violations": None,
 }
 STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "revenue", "Property tax")]
 # Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared.
@@ -150,8 +154,8 @@ def upper(text):
 
 
 # One government for a city and its parish. Its money is the whole parish's, and the Census Bureau counts only the city's people.
-# Divided by those, Baton Rouge would spend twice as much on each resident as it does.
-WHOLE_PARISH = {"la/baton-rouge": "East Baton Rouge Parish", "la/lafayette": "Lafayette Parish", "la/terrebonne": "Terrebonne Parish"}
+# Divided by those, Baton Rouge would spend twice as much on each resident as it does. Terrebonne has its parish's number and residents.
+WHOLE_PARISH = {"la/baton-rouge": "East Baton Rouge Parish", "la/lafayette": "Lafayette Parish"}
 # Where the city and the county are one, the sheriff is in its own number.
 MERGED = re.compile(r"Consolidated|Unified|Metro|Urban County|City and|City-Parish|^County$")
 
@@ -215,6 +219,10 @@ class Facts:
             held = self.crime_notes[pk, measure.rsplit("/", 1)[1].rsplit("_", 1)[0], period][kind]
             if note not in held:
                 held.append(note)
+        # The years whose residents the Census Bureau counts inside borders that came later. See extract.py in places/us/about-population.
+        self.redrawn_borders = defaultdict(set)
+        for pk, period in db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.kind='restated'", (PEOPLE,)):
+            self.redrawn_borders[pk].add(int(period[:4]))
         # Debt totals that the cities' own audits contradict. See the notes in places/us/spending-governments.
         self.doubted = set(db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.category='' AND n.kind='likely_error'", (MONEY + "debt",)))
         self.debt_notes = {(pk, period): note for pk, period, note in db.execute(
@@ -227,6 +235,7 @@ class Facts:
             self.broken[pk].append((lower(title), began, ended))
         self.editions = {}
         self.purposes = sorted({c for m, c in self.rows if m == MONEY + "spending"} - NOT_A_PURPOSE)
+        self.notices = sorted(c for m, c in self.rows if m == WATER + "other_violations" and c and not c.startswith("Water system "))
         self._neighborhood()
 
     def _seats(self):
@@ -253,13 +262,11 @@ class Facts:
         return next((r for r in self.rows[measure, category].get(place["pk"], ()) if r[1] == period), None)
 
     def people(self, place, through):
-        """Residents on the July 1 closest to the middle of the year that ended then. Without a count within two years of it,
-        nobody divides: the money of 2017 for each person of 2025 is no number."""
-        year = int(through[:4]) - (int(through[5:7]) < 6)
+        """Residents on the July 1 closest to the middle of the year that ended then. See national.closest_count for when nobody divides."""
         rows = self.rows[PEOPLE, ""].get(place["pk"])
         if rows:
-            best = min(rows, key=lambda r: abs(int(r[1][:4]) - year))
-            return best[2] if abs(int(best[1][:4]) - year) <= 2 else None
+            held = {int(r[1][:4]): r[2] for r in rows}
+            return held.get(closest_count(held, through, self.redrawn_borders[place["pk"]]))
         return place["population"] if place["kind"] in ("city", "town", "county", "state") else None
 
     def served(self, place, through):
@@ -406,7 +413,22 @@ class Facts:
         else:
             order = (self.policed, self.spent, self.biggest, self.residents, self.tax_bill, self.taxed, self.debt, self.staffed,
                      self.voted, self.crime, self.income, self.rent, self.unemployment, self.water, self.congress)
+        if place["id"] in RUN_BY:
+            order = (self.run_by, *order)
         return [f for f in (make(place) for make in order) if f]
+
+    def run_by(self, p):
+        """A county with no government of its own: who runs things there, and what the city that does it spends money on."""
+        city = self.by_id[RUN_BY[p["id"]]]
+        spent = [r[-1] for r in [self.rows[MONEY + "spending", ""].get(city["pk"])] if r]
+        if not spent:
+            return None
+        does = sorted(((r[2], c) for c in self.purposes for r in [self.at(city, MONEY + "spending", c, spent[0][1])] if r and r[2] > 0 and c != "Running the government"), reverse=True)
+        named = [BIG.get(c, c.lower()) for _, c in does]
+        say = (f"{city['name']} does, for all five of its counties. {p['name']} has no government or budget of its own. "
+               f"{when(spent[0][0])}, the city paid for {', '.join(named[:-1])} and {named[-1]}. Look under {city['name']} for what they cost.")
+        made = self.fact("run-by", "about", "Who runs things here?", say, MONEY + "spending", spent[0][0], city["name"], "runs the government here")
+        return dict(made, url="https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf")
 
     def residents(self, p):
         now, then = self.lived(p)
@@ -456,18 +478,19 @@ class Facts:
                          "a month for rent and utilities, 2020 to 2024", "housing")
 
     def tax_bill(self, p):
-        """What homeowners told the survey they pay. It prints no closer number at $10,000 or more, or below $200."""
-        row, state = self.newest(p, HOMES + "property_tax"), self.by_id.get(p["state"])
+        """What homeowners told the survey they pay. It prints no closer number at $10,000 or more, or below $200.
+        The survey of five years earlier is there too. A place that has only that one has no bill of today."""
+        row, state = self.at(p, HOMES + "property_tax", "", "2024"), self.by_id.get(p["state"])
         survey, whole_bill = "a year in property tax, owners told a survey from 2020 to 2024.", " That is the whole bill, for schools, city, county and others."
         if row:
             short = each(row[2])
             say = f"The middle homeowner in {p['name']} paid {short} {survey}{whole_bill}"
-            there = state and state is not p and self.newest(state, HOMES + "property_tax")
+            there = state and state is not p and self.at(state, HOMES + "property_tax", "", "2024")
             if there:
                 say += f" For all of {whole(state)} it was {each(there[2])}."
         else:
             row, short = next(((r, words) for side, words in (("At least", "$10,000 or more"), ("Less than", "less than $200"))
-                               for r in [self.newest(p, HOMES + "property_tax_limit", side)] if r), (None, ""))
+                               for r in [self.at(p, HOMES + "property_tax_limit", side, "2024")] if r), (None, ""))
             if not row:
                 return None
             say = f"At least half of the homeowners in {p['name']} paid {short} {survey}{whole_bill} The survey gives no closer number."
@@ -561,6 +584,8 @@ class Facts:
         value = self._per_resident(MONEY + "spending", category, row[1])
         what = "its sheriff and police" if p["kind"] == "county" else "police"
         asked = f"What did {NOUN[p['kind']]} spend on {'the sheriff and police' if p['kind'] == 'county' else 'police'}?"
+        if not per and p["id"] not in WHOLE_PARISH:
+            return None  # money of 2017, and nobody knows for how many people
         if not per:
             return self.fact("police", "spending", asked, f"{when(row[0])}, {p['name']} spent {money(row[2])} on {what}.", MONEY + "spending", row[0], money(row[2]),
                              f"spent on police, {lower(when(row[0]))}", "safety")
@@ -626,10 +651,9 @@ class Facts:
         violent, theft = self.newest(p, CRIME + kind + "_violent"), self.newest(p, CRIME + kind + "_property")
         if not violent or not theft or violent[1] != theft[1]:
             return None
-        year, before = violent[1], str(int(violent[1]) - 1)
+        year = violent[1]
         if self.noted(p, kind, year)["likely_error"]:
             return None
-        earlier = None if self.noted(p, kind, before)["likely_error"] else self.at(p, CRIME + kind + "_violent", "", before)
         served, who = self._served(p, kind, year)
         if kind == "police" and served is not None and served < 1000:
             return None
@@ -640,7 +664,16 @@ class Facts:
             say += f" That is {rate:.1f} violent crimes for every 1,000 {who}."
         elif served is None:
             say += " " + who
-        say += self._year_before(violent, earlier) + self._first_year(p, kind, violent, earlier)
+        say += self._since([r for r in self.rows[CRIME + kind + "_violent", ""].get(p["pk"], ())
+                            if r[1] <= year and r[3] != "partial" and not self.noted(p, kind, r[1])["likely_error"]])
+        before = str(int(year) - 1)
+        earlier = None if self.noted(p, kind, before)["likely_error"] else self.at(p, CRIME + kind + "_violent", "", before)
+        counted = [(self.at(p, CRIME + kind + part, name, year), self.at(p, CRIME + kind + part, name, before) if earlier else None, *words)
+                   for part, name, *words in (("_violent", "Murder", "murder", "murders"), ("_property", "Vehicle theft", "vehicle theft", "vehicle thefts"))]
+        if all(now for now, *_ in counted):
+            say += " Police counted " + ", and ".join(many(now[2], one, more) + (f" ({count(then[2])} in {before})" if then else "") for now, then, one, more in counted) + "."
+        if violent[3] == "provisional":
+            say += " The FBI's yearly tables leave this department out, so this comes from its file of monthly reports."
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],
                          *((f"{rate:.1f}", f"violent crimes reported for every 1,000 {who}, {year}") if rate else
                            (count(violent[2] + theft[2]), f"crimes reported by {'the county' if kind == 'county_police' else 'local'} police, {year}")), "safety")
@@ -659,17 +692,26 @@ class Facts:
         people = self.people(p, f"{year}-12-31")
         return (people, "residents") if people else (0, "")
 
-    def _first_year(self, p, kind, now, before):
-        """The earliest year here, because people ask if it is going up."""
-        for row in self.rows[CRIME + kind + "_violent", ""].get(p["pk"], ()):
-            if row[1] < now[1] and (not before or row[1] < before[1]) and not self.noted(p, kind, row[1])["likely_error"] and not self.noted(p, kind, row[1])["partial"]:
-                return f" In {row[1]} there were {count(row[2])}."
-        return ""
-
     @staticmethod
-    def _year_before(now, before):
-        change = 100 * (now[2] / before[2] - 1) if before and before[2] >= 20 else 0
-        return f" The number of violent crimes went {'up' if change > 0 else 'down'} {percent(abs(change))} from {before[1]}." if abs(change) >= 1 else ""
+    def _since(rows):
+        """Up or down since 2022, when it is more than chance and no year between says otherwise. If not, only the counts."""
+        rows = [r for r in rows if r[1] >= "2022"]
+        if len(rows) < 2:
+            return ""
+        first, last, counts = rows[0], rows[-1], [r[2] for r in rows]
+        way = sure.way_of_counts(counts)
+        if way in ("up", "down"):
+            return f" The number of violent crimes went {way} {percent(100 * abs(last[2] / first[2] - 1))} from {first[1]}, when there were {count(first[2])}."
+        if way == "same":
+            return f" There were about as many in {first[1]}: {count(first[2])}."
+        if way == "mixed":
+            return f" The number of violent crimes goes up and down: {listed([f'{count(r[2])} in {r[1]}' for r in rows])}."
+        at = sure.jump_in(counts) if len(rows) > 2 and max(counts) >= sure.ENOUGH else -1
+        if at > 0:
+            return (f" The count went from {count(counts[at - 1])} in {rows[at - 1][1]} to {count(counts[at])} in {rows[at][1]}. "
+                    "Police departments change how they count, and the FBI's file doesn't say if this one did.")
+        chance = " A difference this size can be chance." if len(rows) > 2 and max(counts) >= sure.ENOUGH else ""
+        return f" In {first[1]} there {'was' if first[2] == 1 else 'were'} {count(first[2])}.{chance}"
 
     def _crime_estimated(self, p):
         """The FBI's own estimates, which go back to 1979. The rates use its count of people, and years it warns about stay out."""
@@ -687,7 +729,7 @@ class Facts:
         high = max(fair, key=fair.get)
         if len(fair) >= 20 and int(year) - int(high) >= 5:
             say += f" At its highest since {min(fair)}, in {high}, it was {fair[high]:.1f}."
-        say += self._year_before(violent[year], violent.get(str(int(year) - 1)) if str(int(year) - 1) in fair else None)
+        say += self._since([violent[y] for y in sorted(violent) if y in fair and y <= year])
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + "estimated_violent", violent[year][0],
                          f"{fair[year]:.1f}", f"violent crimes for every 1,000 people, {year}", "safety")
 
@@ -791,7 +833,13 @@ class Facts:
                 say += f" The EPA also lists {tests}."
         elif late:
             say += " Where a test was missed, the record can't say if the water met the limit."
-        short, label = (count(n), "health violations in five years") if n else (count(late), "violations for missed or late tests in five years, and no health violations") if late else ("no", "health violations or missed tests in five years")
+        other = self.newest(p, WATER + "other_violations", systems[0])
+        if other and other[2]:
+            kinds = sorted(((r[2], c) for c in self.notices for r in [self.newest(p, WATER + "other_violations", c)] if r and r[2]), reverse=True)
+            say += (f" It {'also ' * bool(n or late)}lists {count(other[2])} violation{'s' * (other[2] != 1)} of {'another kind' if len(kinds) == 1 else 'other kinds'}: "
+                    + "; ".join(lower(c) + f" ({count(v)})" * (len(kinds) > 1) for v, c in kinds) + ".")
+        short, label = (count(n), "health violations in five years") if n else (count(late), "violations for missed or late tests in five years, and no health violations") if late else (
+            "no", "health violations or missed tests in five years" + (f", and {count(other[2])} of other kinds" if other and other[2] else ""))
         return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0], short, label, "water")
 
     def _rules(self, p):
@@ -810,7 +858,8 @@ class Facts:
         if not rows or rows[-1][2] < 1:
             return None
         now, then = rows[-1], next((r for r in rows if p["kind"] == "state" or r[1] >= first_count(p["state"])), rows[-1])
-        say = f"{count(now[2])} students were enrolled in {p['name']} in the fall of {now[1][:4]}."
+        schools = self.at(p, STUDENTS + "schools", "", now[1])
+        say = f"{count(now[2])} students were enrolled in {p['name']} in the fall of {now[1][:4]}" + (f", in {many(schools[2], 'school', 'schools')}." if schools and schools[2] else ".")
         if then[1] != now[1] and then[2] >= 20:
             change = 100 * (now[2] / then[2] - 1)
             say += (f" In {then[1][:4]} there were {count(then[2])}. A change this big can also come from a merger, an online school or a new way of counting." if abs(change) > CHANGES["students"] else

@@ -1,0 +1,158 @@
+{
+ "documents": [
+  {
+   "id": "faq-nodeid-1401",
+   "url": "https://realproperty.honolulu.gov/help-resources/faq/?nodeId=1401",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-20261124uherofinalreport20261",
+   "url": "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-11-24-UHERO-Final-Report-2026-11-21.pdf",
+   "sha256": "94696a38d2ae32c0e1cdf5c91b6518ebfcb230a0fff2ea55078659b697f740b5"
+  },
+  {
+   "id": "home-exemption",
+   "url": "https://realproperty.honolulu.gov/tax-relief-and-forms/exemptions/home-exemption/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "persons-with-impaired-sight-or-heari",
+   "url": "https://realproperty.honolulu.gov/tax-relief-and-forms/exemptions/persons-with-impaired-sight-or-hearing-and-persons-totally-disabled/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "countysurcharge",
+   "url": "https://tax.hawaii.gov/geninfo/countysurcharge/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "faq-nodeid-1401",
+   "as_printed": "All real property shall be subject to a tax upon 100 percent of its fair market value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "faq-nodeid-1401",
+   "as_printed": "Properties are valued at 100% of market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-20261124uherofinalreport20261",
+   "page": 121,
+   "as_printed": "limit the annual increase in the assessed value of a home with a home exemption to 3 percent"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-20261124uherofinalreport20261",
+   "page": 121,
+   "as_printed": "the cap resets on sale"
+  },
+  {
+   "entry": "own-home",
+   "doc": "home-exemption",
+   "as_printed": "Under 65 $120,000 $140,000"
+  },
+  {
+   "entry": "own-home",
+   "doc": "home-exemption",
+   "as_printed": "File by September 30 for the tax year beginning the following July 1"
+  },
+  {
+   "entry": "own-home-maui",
+   "doc": "law-20261124uherofinalreport20261",
+   "page": 112,
+   "as_printed": "gives the $300,000 reduction and the reclassification into the owner-occupied class"
+  },
+  {
+   "entry": "own-home-income",
+   "doc": "law-20261124uherofinalreport20261",
+   "page": 121,
+   "as_printed": "credit for tax above 3 percent of the titleholders’ income, which may not exceed $80,000"
+  },
+  {
+   "entry": "own-home-income",
+   "doc": "law-20261124uherofinalreport20261",
+   "page": 121,
+   "as_printed": "credit for tax above 2 percent of household income, which may not exceed $126,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "home-exemption",
+   "as_printed": "65 or older $160,000 $180,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "home-exemption",
+   "as_printed": "you must be 65 years of age on or before June 30 preceding the tax year"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "home-exemption",
+   "as_printed": "take effect for tax year July 1, 2027–June 30, 2028"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "home-exemption",
+   "as_printed": "Existing recipients do not need to reapply solely for the increased exemption amounts"
+  },
+  {
+   "entry": "disability",
+   "doc": "persons-with-impaired-sight-or-heari",
+   "as_printed": "to qualify for a $25,000 real property tax exemption on property you own"
+  },
+  {
+   "entry": "disability",
+   "doc": "persons-with-impaired-sight-or-heari",
+   "as_printed": "This claim is in addition to the regular or multiple home exemption"
+  },
+  {
+   "entry": "veterans",
+   "doc": "faq-nodeid-1401",
+   "as_printed": "a minimum real property tax of $300 per year is levied on each parcel"
+  },
+  {
+   "entry": "veterans",
+   "doc": "faq-nodeid-1401",
+   "as_printed": "It means you have a 100% disability rating from the U.S Department of Veterans Affairs"
+  },
+  {
+   "entry": "appeal",
+   "doc": "faq-nodeid-1401",
+   "as_printed": "During the appeal filing period ONLY (December 15 to January 15"
+  },
+  {
+   "entry": "appeal",
+   "doc": "faq-nodeid-1401",
+   "as_printed": "assessment of the property exceeds by more than 10 percent the market value of the property"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-20261124uherofinalreport20261",
+   "page": 7,
+   "as_printed": "the power to tax real property belongs to the counties"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-20261124uherofinalreport20261",
+   "page": 7,
+   "as_printed": "shall be exercised exclusively by the counties, with the exception of the county of Kalawao"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "countysurcharge",
+   "as_printed": "The county surcharge is only added to activities taxed at the 4.0% rate"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "countysurcharge",
+   "as_printed": "at a rate of no greater than 0.5%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "countysurcharge",
+   "as_printed": "City and County of Honolulu: 4.7120%"
+  }
+ ]
+}

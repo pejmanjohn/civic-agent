@@ -15,6 +15,9 @@ export const fill = (text: string, figures: Figures) =>
     return figures[key].display;
   });
 
+/** The names of the figures in a text, before they are filled in. */
+export const figuresIn = (text: string) => [...text.matchAll(new RegExp(PLACEHOLDER, 'g'))].map(([, key]) => key);
+
 /** Split text into runs, marking the figures in `keys`. A word in `take` that follows a marked
     figure joins it, so "7 days" is blue and not just "7". */
 export function parts(text: string, figures: Figures, keys: string[] = [], take = ''): Part[] {

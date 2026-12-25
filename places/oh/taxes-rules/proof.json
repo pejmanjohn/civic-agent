@@ -1,0 +1,158 @@
+{
+ "documents": [
+  {
+   "id": "law-rule57032505",
+   "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-05",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section-319",
+   "url": "https://codes.ohio.gov/ohio-revised-code/section-319.301",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section-323",
+   "url": "https://codes.ohio.gov/ohio-revised-code/section-323.152",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section-319-2",
+   "url": "https://codes.ohio.gov/ohio-revised-code/section-319.302",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "index",
+   "url": "https://auditor.bcohio.gov/real_estate/homestead_new/index.php",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "download-key-28797",
+   "url": "https://www.legislature.ohio.gov/download?key=28797",
+   "sha256": "278823af589fe36c1645d07bb3e5b213aab08d5adb98090b9ab8ef105c112e52"
+  },
+  {
+   "id": "section-5715",
+   "url": "https://codes.ohio.gov/ohio-revised-code/section-5715.19",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "current-ohio-facts-local-government",
+   "url": "https://lsc.ohio.gov/assets/organizations/legislative-service-commission/files/current-ohio-facts-local-government-tax-revenues-october-2026.pdf",
+   "sha256": "c2f721e6a5579e0d2ef6eddd6e2399c056176e4a91b3adca087d2876fbc28152"
+  },
+  {
+   "id": "salestaxmap",
+   "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/tax_analysis/tax_data_series/sales_and_use/Salestaxmap.pdf",
+   "sha256": "0f83a7e567285425f81cb10b47c61212a24b8235554be882fe795a25e356efba"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-rule57032505",
+   "as_printed": "shall be thirty-five per cent of the \"true value in money\" of said parcel"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "section-319",
+   "as_printed": "to levy the same number of dollars against such property in that class in the current year as were charged against such property by such tax in the preceding year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "section-323",
+   "as_printed": "For the first tax year to which this amendment applies, 5.70%"
+  },
+  {
+   "entry": "own-home-all-houses",
+   "doc": "section-319-2",
+   "as_printed": "seven and one-half per cent for the first tax year to which this amendment applies"
+  },
+  {
+   "entry": "own-home-all-houses",
+   "doc": "section-319-2",
+   "as_printed": "zero per cent for and after the third following tax year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "index",
+   "as_printed": "can exempt the first $29,700 of their home’s value for the 2026 tax year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "index",
+   "as_printed": "your Ohio Adjusted Gross Income must be $41,000 or less"
+  },
+  {
+   "entry": "over-65-extra",
+   "doc": "download-key-28797",
+   "page": 13,
+   "as_printed": "one-time property tax reduction for owner-occupied homes that are subject to continuing law"
+  },
+  {
+   "entry": "over-65-extra",
+   "doc": "download-key-28797",
+   "page": 13,
+   "as_printed": "The reduction will apply to the first-half property tax bills issued in December 2026 or January 2027"
+  },
+  {
+   "entry": "disability",
+   "doc": "index",
+   "as_printed": "Certified as permanently and totally disabled"
+  },
+  {
+   "entry": "disability",
+   "doc": "index",
+   "as_printed": "can exempt the first $29,700 of their home’s value for the 2026 tax year"
+  },
+  {
+   "entry": "veterans",
+   "doc": "index",
+   "as_printed": "can exempt the first $59,400 of their home’s value for the 2026 tax year"
+  },
+  {
+   "entry": "veterans",
+   "doc": "index",
+   "as_printed": "Disabled Veterans with a 100% service-related disability"
+  },
+  {
+   "entry": "appeal",
+   "doc": "section-5715",
+   "as_printed": "shall be filed with the county auditor on or before the thirty-first day of March of the ensuing tax year"
+  },
+  {
+   "entry": "state-part",
+   "doc": "current-ohio-facts-local-government",
+   "as_printed": "Property taxes in Ohio primarily fund local governments, with a small portion retained by"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "salestaxmap",
+   "as_printed": "ranged from 6.50 percent to 8.0 percent"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "salestaxmap",
+   "as_printed": "Cuyahoga 1.25% 1.00% 8.00%"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "section-323",
+   "as_printed": "For the following tax year, 8.92%"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "section-323",
+   "as_printed": "For the second following tax year, 12.15%"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "section-323",
+   "as_printed": "For the third following tax year and every year thereafter, 15.38%"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "index",
+   "as_printed": "the limit increases to $42,100"
+  }
+ ]
+}

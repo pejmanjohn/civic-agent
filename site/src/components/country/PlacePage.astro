@@ -1,37 +1,37 @@
 ---
-/* The page of a place. With `parts` it is a finished page. Without them it is the template at /_place: when
-   somebody opens /tx/marfa, the Worker puts Marfa in. Every element marked data-place gets the part with that
-   name from slots.ts, and an element whose part is empty goes away. `ground` is the class of the body: night,
-   or nothing once the place has records. */
+/* The page of any place: a city, a county, a school district, a special district or a tribe. With `parts` it is a finished
+   page. Without them it is the template at /_place: when somebody opens /tx/marfa, the Worker puts Marfa in. Every element
+   marked data-place gets the part with that name from slots.ts, and an element whose part is empty goes away. `ground` is
+   the class of the body: night, or nothing once the place has documents of its own. */
 import type { Slots } from '../../country/slots.ts';
+import type { MoneyBar as Bar } from '../../charts/index.ts';
 import Page from '../../layouts/Page.astro';
-interface Props { parts?: Slots; id?: string; /** What its link looks like in a message. */ image?: string }
-const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.png` : '/share/place.png' } = Astro.props, has = (k: keyof Slots) => !p || p[k] !== '', mark = (k: keyof Slots) => (p ? undefined : k);
+import '../../styles/receipt.css';
+import '../../styles/place.css';
+interface Props { parts?: Slots; id?: string; /** What its link looks like in a message. */ image?: string; title?: string; description?: string; bar?: Bar }
+const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.png` : '/share/place.png', title = p?.title ?? 'A place', description = p?.description ?? 'The numbers of this place, beside places like it.' } = Astro.props, has = (k: keyof Slots) => !p || p[k] !== '', mark = (k: keyof Slots) => (p ? undefined : k);
 ---
-<Page night={!p || p.ground === 'night'} title={p?.title ?? 'A place'} description={p?.description ?? 'The numbers of this place, beside places like it.'} path={`/${id}`} listed={!!p} fix={false} trail={p?.trail ?? '<ol></ol>'} image={image} imageAlt={p?.ground === '' ? p.description : 'civic.sh. Every light is a place to look up.'}>
-  <div class="dark-top"><div class="wrap dark-in">
+<Page ground={p ? p.ground : 'night'} title={title} description={description} path={`/${id}`} listed={!!p} fix={false} trail={p?.trail ?? '<ol></ol>'} image={image} imageAlt={p && !/night/.test(p.ground) ? description : 'civic.sh. Every light is a place to look up.'}>
+  <div class="wrap place-top">
     <div>
-      <h1 class="qa" data-place={mark('headline')} set:html={p?.headline ?? ''} />
+      <p class="whose" data-place={mark('name')} set:html={p?.name ?? ''} />
       {has('notice') && <p class="notice" data-place={mark('notice')} set:html={p?.notice ?? ''} />}
-      {has('lede') && <p class="dek" data-place={mark('lede')} set:html={p?.lede ?? ''} />}
-      {has('acts') && <div data-place={mark('acts')} set:html={p?.acts ?? ''} />}
+      <h1 class="qa" data-place={mark('headline')} set:html={p?.headline ?? ''} />
+      {has('receipt') && <div class="slip1" data-place={mark('receipt')} set:html={p?.receipt ?? ''} />}
+      {has('against') && <p class="against1" data-place={mark('against')} set:html={p?.against ?? ''} />}
+      {has('from') && <p class="from1" data-place={mark('from')} set:html={p?.from ?? ''} />}
+      {has('send') && <div class="send1" data-place={mark('send')} set:html={p?.send ?? ''} />}
+      <slot name="find" />
     </div>
-    <div class="around">{has('around') && <div data-place={mark('around')} set:html={p?.around ?? ''} />}</div>
-  </div></div>
-
-  {has('numbers') && <section class="wrap cut" data-place={mark('numbers')} set:html={p?.numbers ?? ''} />}
-  {has('rest') && <section class="field"><div class="wrap" data-place={mark('rest')} set:html={p?.rest ?? ''} /></section>}
-
-  {has('compare') && <section class="wrap cut barsec" data-place={mark('compare')} set:html={p?.compare ?? ''} />}
-  {has('squares') && <section class="night twelve-band" id="twelve" data-place={p ? undefined : 'squares-section'}><div class="wrap">
-    <div class="asking" data-place={mark('asking')} set:html={p?.asking ?? ''} />
-    <div class="twelve" data-place={mark('squares')} set:html={p?.squares ?? ''} />
-    <div class="credit" data-place={mark('credit')} set:html={p?.credit ?? ''} />
-    {has('examples') && <div class="one-more" data-place={mark('examples')} set:html={p?.examples ?? ''} />}
-  </div></section>}
-
-  {has('national') && <section class="field"><div class="wrap" data-place={mark('national')} set:html={p?.national ?? ''} /></section>}
-  {has('leads') && <section class="wrap cut seek" data-place={mark('leads')} set:html={p?.leads ?? ''} />}
-  {has('other') && <section class="wrap cut" data-place={mark('other')} set:html={p?.other ?? ''} />}
+    {has('chart') && <div class="chart1" data-place={mark('chart')} set:html={p?.chart ?? ''} />}
+  </div>
+  <div class="wrap place-parts">
+    {has('week') && <section data-part="week" data-place={mark('week')} set:html={p?.week ?? ''} />}
+    <slot name="where" />
+    {has('asks') && <section id="ask" data-part="asks" data-place={mark('asks')} set:html={p?.asks ?? ''} />}
+    <slot name="deep" />
+    {has('here') && <section data-part="here" data-place={mark('here')} set:html={p?.here ?? ''} />}
+    {has('missing') && <section id="add" data-place={mark('missing')} set:html={p?.missing ?? ''} />}
+  </div>
 </Page>
-<script>import '../../scripts/pick.ts';</script>
+<script>import '../../scripts/place.ts'; import '../../scripts/state-map.ts'; import '../../scripts/slip.ts';</script>

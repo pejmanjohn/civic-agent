@@ -1,0 +1,66 @@
+---
+/* A list somebody can use: a box that finds one, the first rows, and one closed line with the rest. For answers, tribes,
+   payees, documents and what a document holds. The rows come in the order to read them, the largest first when they have a size.
+   Without a script the box is gone and every row is still here. */
+import { rich, type Part } from '../lib/text.ts';
+import Fold from './Fold.astro';
+import QA from './QA.astro';
+
+export interface Row {
+  href: string;
+  /** A question and its answer. Or a name, and what to say about it. */
+  question?: string; answer?: string | Part[];
+  name?: string; says?: string;
+  /** Beside the name, at the right: "$90.1 billion". */
+  number?: string;
+  /** Before the name, small: a date. */
+  when?: string;
+  id?: string;
+  /** Other words that should find it. */
+  also?: string;
+  /** Questions inside it, each with an address of its own. The box finds them too. */
+  inside?: { text: string; href: string }[];
+}
+interface Props {
+  rows: Row[];
+  /** What the box says: "Find an answer". Left out when the page has a box of its own over the list. */
+  find?: string;
+  /** What the rest are, after their number: "answers". */
+  things: string;
+  /** What order the rest is in, or what else to say of it. */
+  held?: string;
+  show?: number;
+}
+const { rows, find, things, held, show = 12 } = Astro.props, first = rows.slice(0, show), rest = rows.slice(show), box = `find-${things.replace(/[^a-z]+/gi, '-').toLowerCase()}`;
+const deep = rows.flatMap((r) => (r.inside ?? []).map((i) => [i.text, i.href, r.question ?? r.name]));
+---
+<div class="list1" data-list>
+  {find && rest.length > 0 && <div class="finder">
+    <div class="find"><label class="sr" for={box}>{find}</label><input id={box} type="text" placeholder={find} autocomplete="off" data-find aria-controls={`${box}-hits`} /></div>
+    <p class="ltell" data-tell role="status" hidden />
+    <ol class="lrows lhits" id={`${box}-hits`} data-hits hidden />
+    {deep.length > 0 && <script type="application/json" data-deep set:html={JSON.stringify(deep).replaceAll('<', '\\u003c')} />}
+  </div>}
+  <div data-all>
+    {[first, rest].map((part, i) => {
+      const them = <ol class="lrows">{part.map((r) => <li id={r.id} data-also={r.also}>
+        {r.question ? <QA as="p" size="s" question={r.question} answer={r.answer} href={r.href} />
+          : <div class="line">{r.when && <span class="when">{r.when}</span>}<a href={r.href}>{r.name}</a>{r.number && <b set:html={rich(r.number)} />}{r.says && <span class="says">{r.says}</span>}</div>}
+      </li>)}</ol>;
+      return i === 0 ? them : rest.length > 0 && <Fold title={`The other ${rest.length.toLocaleString('en-US')} ${things}`} held={held}>{them}</Fold>;
+    })}
+  </div>
+</div>
+{find && rest.length > 0 && <noscript><style is:inline>.list1 .finder { display: none; }</style></noscript>}
+<script>import '../scripts/list.ts';</script>
+<style>
+  .find { max-width: 34em; } .find input { height: 52px; font-size: 18px; }
+  .ltell { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+  .lrows { margin-top: 18px; } .lrows > :global(li) { border-top: 1px solid var(--line); padding-block: 13px; overflow-wrap: break-word; } .list1 :global([data-all] > .lrows > li:first-child) { border-top: 5px solid var(--ink); }
+  .list1 :global(.in > .lrows) { margin-top: 0; } .list1 :global(.in > .lrows > li:first-child) { border-top: 0; padding-top: 0; }
+  .lrows :global(.line) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; font-size: 17px; line-height: 1.35; } .lrows :global(.line a) { justify-self: start; font-weight: 600; } .lrows :global(.line b) { font-variant-numeric: tabular-nums; }
+  .lrows :global(.when), .lrows :global(.says) { grid-column: 1 / -1; font-size: 15px; line-height: 1.4; color: var(--ink-2); } .lrows :global(.when) { font-weight: 600; } .lrows :global(.says) { max-width: 46em; }
+  .lhits :global(.part) { display: block; font-size: 15px; color: var(--ink-2); } .lhits :global(a) { font-weight: 600; font-size: 17px; line-height: 1.35; } .lhits :global(.qa a) { font: inherit; }
+  @media (max-width: 760px) { .lrows :global(.line), .lhits :global(a) { font-size: 18px; } .lrows :global(.when), .lrows :global(.says), .lhits :global(.part) { font-size: 14px; } }
+  @media (min-width: 961px) { .lrows:has(:global(.qa)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--col); } .list1 :global([data-all] > .lrows:has(.qa) > li:nth-child(2)) { border-top: 5px solid var(--ink); } .lrows:has(:global(.line)) { max-width: 60em; } }
+</style>

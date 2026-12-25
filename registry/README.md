@@ -23,7 +23,28 @@ The [2026 Census listing](https://www.census.gov/data/datasets/2026/econ/gus/pub
 
 [Dependent school systems](evidence/dependent-schools.tsv) point to the government responsible for each. Hawaii's public schools belong to the state. [Older Census numbers](evidence/prior-only.tsv) have no current match. A missing number alone cannot tell us whether a government closed. [School status](evidence/school-status.tsv) lists historical school finance IDs missing from the current directory or with a status other than open. Check those before attaching new data.
 
+[Open districts](evidence/open-districts.tsv) is every open school district in the newest federal list, and why one isn't here when it isn't. The Census Bureau files a district that a state has taken over under the state, so build.py adds each that has land on the Bureau's school map and runs a school. A district that a city, town or county runs is on that government's page.
+
 The [federal tribal list](https://www.federalregister.gov/documents/2026/01/30/2026-01899/) and BIA directory contain two joint headings as well as their members. We count Arctic Village, the Village of Venetie, St. George Island and the Aleut Community of St. Paul Island separately. We omit the two joint headings. Confirm this grouping with BIA and the governments before treating it as a legal distinction. State recognition alone and local governments in island territories outside Puerto Rico remain outside this list.
+
+## Which meeting system each council uses
+
+`systems.tsv` has a row for each place and system we found, with the client's name there, how we know it is that place's, and `may_read`. A `yes` means its rules let a program in. `found_on` is the page of the place's own site that links there. A `no` means they don't, or its service refused us, and nobody should try again. `ask` means it lets programs in and shuts out AI crawlers by name, so the owner decides first. `unknown` means nobody has read its rules yet. `seats` is how many members the city says it has, when it says so. `bodies` lists the council's own number in Legistar, and its special meetings. Many places are missing, because their website's address was old or the link was three pages deep. Add a row when you find one. [docs/councils.md](../docs/councils.md) says what uses it.
+
+## Places with no government of their own
+
+Millions of people name a place that no government is called after, such as Bethesda, Silver Spring or Paradise, where most of the Las Vegas Strip is. The Census Bureau calls each a census designated place. [named-places.tsv](evidence/named-places.tsv) has all of them in the 50 states and Puerto Rico, and says who runs the ground there. D.C. has none. They aren't places in our sense: no row in a state file, no folder and no page.
+
+* `county` and `town` are addresses here, the one with the most of its residents first. A county that a city runs is that city, such as `hi/honolulu`. Connecticut, Rhode Island and most of Massachusetts have no county governments, so there the town is all there is. In Alaska's unorganized borough both are blank, and the state does what a borough would.
+* `residents` comes from the five-year survey, 2020 to 2024. It is blank for places that are newer than the survey, and their county is the one at their middle point. A 0 is what the survey found.
+* `same_name` lists the cities and towns of that name in the same state, cities first. Somebody who names one means that city or town first, so ask or show it before this row.
+* Two places in one state can share a name. California has two called Bayview. Their counties tell them apart.
+
+[named_places.py](named_places.py) makes it from the locked place list that `build.py` uses and table B01003, which us/about-people-and-homes opens. Run it after `build.py`:
+
+```sh
+python3 -I registry/named_places.py --cache "$HOME/.cache/government-roster"
+```
 
 ## Which districts serve a town
 
@@ -33,12 +54,43 @@ The [federal tribal list](https://www.federalregister.gov/documents/2026/01/30/2
 python3 -I registry/town_schools.py "$HOME/.cache/government-roster"
 ```
 
+## When a district started
+
+When school districts merge, the Census Bureau can keep the number of one old district for the new one. Henry Hudson, New Jersey is three districts that became one in July 2024, and its spending of 2017 was one old district's. [district-starts.tsv](evidence/district-starts.tsv) has the day each of our districts started, for those since July 2014, from the federal directory of each school year. The national records leave out what is older. [district_starts.py](district_starts.py) makes it. Add each new directory to its list and run it after a rebuild.
+
+```sh
+python3 -I registry/district_starts.py --cache "$HOME/.cache/government-roster"
+```
+
 ## What a row means
 
-* `census_id` is the six-digit government number. `geoid` identifies an area. Match at the right geographic level because a city and a school district can share digits. A missing area stays blank. For example, the county code for Pomfret in the government list differs from its Connecticut planning region in the geographic file.
+* `census_id` is the six-digit government number. `geoid` identifies an area. Match at the right geographic level because a city and a school district can share digits.
+* A few governments have a number that isn't on the Census Bureau's map as a working government. [Positions](evidence/positions.tsv) lists each one and where it stands instead. A city that joined with its county has the number and the residents of the whole, and the position of its "balance", which is the city without the towns inside it that kept a government. Terrebonne governs its whole parish, so it has the parish's number, residents and position. The build holds every city, town and county against the outline of its own state. The tests hold them against the [box around it](evidence/state-boxes.tsv).
 * `county` lists existing county government addresses separated by `|`. Cities use Census place parts and schools use NCES county intersections when available. Otherwise the list can contain only the primary county. A link can reflect a mailing address or a small overlap. It does not establish who provides a service. Independent cities and places without county governments can have no county link.
 * Population counts residents. School enrollment is separate. Read the year on each row. Never add overlapping areas. Coordinates are official internal points or tribal directory locations.
 * `active` uses Y or N where reported. A blank for a Washington agency means its status is unknown. A [function lookup](functions.tsv) groups school and district functions by topic. General includes mixed or unknown services.
+
+## Official websites
+
+The Census and NCES lists hold many addresses that are years old. [websites/checked.csv](websites/checked.csv) has each one that was found dead: what it was, what happened, the address that took its place, how that was proven, and the day. Without a proven one the website is blank, and the page offers a search for that office. `build.py` applies the file, and a newer address in the official lists wins over it.
+
+An address counts as proven when the federal list of .gov names gives it to that place. Otherwise the page has to have the place's name in its title or a heading, name the state, and stand on an official domain or a website service that only governments use, or show the place's own ZIP code with its offices and mail on its own domain, or be linked from the county or the state. A chamber of commerce, a visitors' guide and a neighbor with the same name don't count.
+
+[websites.py](websites.py) does the visiting. `.github/workflows/monthly.yml` runs it on the third of each month, and "Today" lists what stopped opening. `python3 -I registry/websites.py take websites.json` takes those out. To add a new address, write its row in `checked.csv` with the proof and run `python3 -I registry/websites.py apply`.
+
+**Addresses that people send.** Two lists say whose a name is, and nobody outside can write in them. Make them again every few months.
+
+| File | From | What it settles |
+| --- | --- | --- |
+| [websites/gov.csv](websites/gov.csv) | The federal [list of .gov names](https://github.com/cisagov/dotgov-data) with `websites.py gov current-full.csv` | A .gov name with exactly one place that fits. The Worker takes its word at once, when we know no website of the place. |
+| [websites/water.csv](websites/water.csv) | `SDWA_PUB_WATER_SYSTEMS.csv` in the EPA’s [file of public water systems](https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip) with `websites.py water` | At which name a town’s own water system gets its mail, when that name is the town’s and nothing else. `websites.py sent` still opens the page, the page has to fit, and the registry of .com, .net, .org or .us has to say that nobody bought the name in the last two years. |
+
+Neither file has the name or the address of a person.
+
+## Which schools and counties a place belongs to
+
+* `main-schools.tsv` names the one school district that a home in a city or town pays, for its receipt: one with nine tenths of its land, or the one that Illinois's own rate table names. `python3 registry/main_schools.py` makes it from the same map as the list above, which has every district that reaches in.
+* `county-shares.tsv` says how a city or a school district that crosses a county line divides between its counties: a city by its residents, a school district by the value of homes. `python3 registry/county_shares.py` makes it.
 
 ## Names and addresses
 
@@ -46,7 +98,7 @@ Use Gazetteer spelling for matched cities, counties, towns and schools. Keep cha
 
 School addresses drop endings such as “Unified School District” and trailing numbers only when the short form is unique in that state. For collisions keep the fuller name, then add the county and, if needed, the Census number. Keep Index at `wa/index`. No final address segment can start with a record name followed by a hyphen or the end of the segment.
 
-The builder reads the previous CSVs before it writes. Keep them in place for updates. A returning government keeps its address. A newcomer that would take it gets a longer address. Record a rename, merger or end in [changes.csv](changes.csv) with a date, action (`rename`, `merge`, `end`), old address, successor if applicable and official source. Review changes in identity separately. A merger does not transfer the old government's historical figures to the successor.
+The builder reads the previous CSVs before it writes. Keep them in place for updates. A returning government keeps its address. A newcomer that would take it gets a longer address. Record a rename, merger or end in [changes.csv](changes.csv) with a date, action (`rename`, `merge`, `end`), old address, successor if applicable and official source. The builder marks a place that merged or ended as not active, because the Census list can keep it for a while. When no office announces it, the Bureau's map can show it: Callimont and South New Castle are gone from the 2026 map, and the land of the townships around them grew by exactly theirs. Review changes in identity separately. A merger does not transfer the old government's historical figures to the successor.
 
 ## Washington review
 

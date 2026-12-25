@@ -1,0 +1,29 @@
+{
+  "title": "Who gets the property tax in every Connecticut town",
+  "publisher": "Connecticut Office of Policy and Management",
+  "url": "https://data.ct.gov/d/he33-brru",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The property tax that each of the 169 towns and cities charged for the budget year 2025, and what the fire, sewer, beach and other districts inside it charged on top. A town pays for its schools out of its own tax.",
+  "leaves_out": "The Latimer Point Fire District in Stonington: the state lists $46.3 million for it, and about $114,000 the year before. Discounts for homeowners. In Stamford, Norwalk and Meriden the districts are zones of the city's own tax, so they are added to the city.",
+  "updates": "every autumn",
+  "next": "2027-12-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Who gets the property tax in Hartford?",
+    "answers": "City hall, nearly all of it. It pays for the schools out of the same tax."
+  },
+  "measures": {
+    "levied": {
+      "record": "taxes",
+      "label": "Property tax charged in this town, by who gets it",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "All property: homes, stores, business equipment and cars. Only some homes are in a special district. Add the parts to get the total."
+    }
+  },
+  "year_ends": "06-30"
+}

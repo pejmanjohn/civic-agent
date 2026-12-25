@@ -1,0 +1,162 @@
+{
+ "documents": [
+  {
+   "id": "property-tax-valuation",
+   "url": "https://dor.georgia.gov/property-tax-valuation",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "download",
+   "url": "https://dor.georgia.gov/document/document/2026-annual-inflationary-index-bulletinpdf/download",
+   "sha256": "3c33331313c9c23e6e76a64b1d40bbc55e8d8fc6ba45d47132066b9597525913"
+  },
+  {
+   "id": "download-2",
+   "url": "https://dor.georgia.gov/document/document-document/caveat-2026-opening-session/download",
+   "sha256": "995bfb0f2799b4a927d036bf2dcfe95bd506e8caef901160a0ca431c8ecb041e"
+  },
+  {
+   "id": "property-tax-homestead-exemptions",
+   "url": "https://dor.georgia.gov/property-tax-homestead-exemptions",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2026-property-tax-relief-grant",
+   "url": "https://dor.georgia.gov/2026-property-tax-relief-grant",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "county-property-tax-facts-marion",
+   "url": "https://dor.georgia.gov/county-property-tax-facts-marion",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-millage-rates",
+   "url": "https://dor.georgia.gov/property-tax-millage-rates",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "download-3",
+   "url": "https://dor.georgia.gov/document/document/general-rate-chart-effective-october-1-2026-through-december-31-2026/download",
+   "sha256": "c3f2d09531c3e458735bf5dfded8125c3700c9e8035ada594ceb096dba7f5a35"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "property-tax-valuation",
+   "as_printed": "property is required to be assessed at 40% of the fair market value unless otherwise specified by law"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "download",
+   "as_printed": "The Inflation Index Rate established for the 2026 Digest Year is 2.7%"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "download",
+   "as_printed": "floating homestead exemption provided in House Bill 581 (2024)"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "download-2",
+   "page": 6,
+   "as_printed": "Statewide FLOAT applicable January 1, 2027"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "download-2",
+   "page": 6,
+   "as_printed": "Baseline of 2026 values"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "download-2",
+   "page": 6,
+   "as_printed": "HB581 opt-out removed"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "may be granted a $2,000 exemption from county and school taxes"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "deducted from the 40% assessed value of the homestead"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "up to the end of their 45-day window to appeal their notice of assessment"
+  },
+  {
+   "entry": "own-home-grant",
+   "doc": "2026-property-tax-relief-grant",
+   "as_printed": "reduce the assessed value of Georgia homesteads by $18,000"
+  },
+  {
+   "entry": "own-home-grant",
+   "doc": "2026-property-tax-relief-grant",
+   "as_printed": "only applies to properties claimed as a homestead"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "may claim a $4,000 exemption from all county ad valorem taxes if the income of that person and his spouse does not exceed $10,000 for the prior year"
+  },
+  {
+   "entry": "over-65-school",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "Individuals 62 years of age or over that are residents of each independent school district"
+  },
+  {
+   "entry": "over-65-school",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "This exemption may not exceed $10,000 of the homestead's assessed value"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "in some counties, age and income restrictions may apply"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "any qualifying disabled veteran who is a citizen and resident of Georgia"
+  },
+  {
+   "entry": "veterans",
+   "doc": "property-tax-homestead-exemptions",
+   "as_printed": "such exemption being from all ad valorem taxation for state, county, municipal, and school purposes. The amount for 2025 is $126,526"
+  },
+  {
+   "entry": "appeal",
+   "doc": "county-property-tax-facts-marion",
+   "as_printed": "the appeal must be sent to the board of tax assessors and postmarked no later than 45 days from the mailing date of the notice of assessment"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-tax-millage-rates",
+   "as_printed": "On January 1, 2016, there was no State levy for ad valorem taxation"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "download-3",
+   "page": 1,
+   "as_printed": "The state sales and use tax rate of 4% is included in all jurisdictions"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "download-3",
+   "page": 1,
+   "as_printed": "033 Cobb 6 E S"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "download-3",
+   "page": 1,
+   "as_printed": "006 Banks 9 LE S"
+  }
+ ]
+}

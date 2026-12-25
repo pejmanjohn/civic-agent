@@ -1,1 +1,3 @@
 date,action,id,successor,source
+2026-01-01,merge,pa/callimont,pa/larimer-township,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip
+2026-01-01,merge,pa/south-new-castle,pa/shenango-township-lawrence-county,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip

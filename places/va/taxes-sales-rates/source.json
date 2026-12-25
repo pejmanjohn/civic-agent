@@ -1,0 +1,37 @@
+{
+  "title": "Sales tax rates in Virginia",
+  "publisher": "Virginia Tax",
+  "url": "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The total sales tax in all 95 counties and all 38 independent cities, in force since January 2026. A county's rate holds in its towns.",
+  "leaves_out": "The lower rate on groceries and personal hygiene, 1% everywhere. Taxes on restaurant meals and hotel rooms, which cities and counties set themselves.",
+  "headline": {
+    "asks": "What is the sales tax in Virginia Beach?",
+    "answers": "6%, state and local together, in the last three months of 2026."
+  },
+  "updates": "When a rate changes",
+  "next": "2027-01-02",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "va/taxes-rules says what the state's law allows. This folder has the rate of each city and county.",
+  "measures": {
+    "total": {
+      "record": "taxes",
+      "label": "Sales tax in total",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State, county, city and special districts added up, on most things you buy in a shop. Groceries, meals, cars and hotel rooms can have other rates. For a county, it is the rate outside its cities."
+    },
+    "total_all_county": {
+      "record": "taxes",
+      "label": "Sales tax in total, whole county",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State and local tax added up, on most things you buy in a shop. It is the same in every town of the county, unless a town has a rate of its own here."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Sales tax rates in South Carolina",
+  "publisher": "South Carolina Department of Revenue",
+  "url": "https://dor.sc.gov/sales-use-tax-index/local-sales-taxes",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The total sales tax in every city and town, and in the rest of each county, from the state's list of February 5, 2026.",
+  "leaves_out": "Changes since February 2026. Groceries, where only the local part is charged. Hotel rooms and restaurant meals.",
+  "headline": {
+    "asks": "What is the sales tax in Charleston?",
+    "answers": "9%, state and local together, in the last three months of 2026."
+  },
+  "updates": "When a rate changes, often each May",
+  "next": "2027-05-10",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "sc/taxes-rules says what the state's law allows. This folder has the rate of each city and county.",
+  "measures": {
+    "total": {
+      "record": "taxes",
+      "label": "Sales tax in total",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State, county, city and special districts added up, on most things you buy in a shop. Groceries, meals, cars and hotel rooms can have other rates. For a county, it is the rate outside its cities."
+    }
+  }
+}

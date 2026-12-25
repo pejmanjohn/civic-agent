@@ -16,6 +16,14 @@ BILL = re.compile(r"\b(?:[HS]\. ?(?:J\. ?|Con\. ?)?(?:R\.|Res\.)? ?|[HS][BR] ?|(
                   r"Resolution (?:No\. ?)?|Measure |Proposition |Prop\. ?|Article )[A-Z]{0,3}-?\d[\w.-]*\b")
 NUMBER = re.compile(r"(?<![\w.,-])\$?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{3,}(?:\.\d+)?)(?![\w,-]|\.\d| (?:thousand|million|billion)\b)")
 NOBODY = re.compile(r"none|nobody|no one", re.I)
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z$])")
+MONEY = r"\$(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
+A_HOME = re.compile(MONEY + r" home\b|\btaxable value of " + MONEY)
+RESULT = re.compile(r"\b(?:taxed on|counts as|that is|saves|pays)(?: about| up to| at most)? " + MONEY)
+RATE = re.compile(MONEY + r" (?:for|of|on) (?:each|every) \$(100|1,000)\b")
+UNIT = re.compile(r"\b(?:each|every) \$(100|1,000)\b")
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 SMALL = {"jr", "sr", "ii", "iii", "iv", "v"}
 
 
@@ -33,7 +41,7 @@ def vote(text: str) -> Vote | None:
         return None
     names = {}
     for side, said in sections(text):
-        listed = re.split(r"\.(?:\s|$)", said, maxsplit=1)[0]
+        listed = re.split(r"(?<!\bSt)(?<!\b[JS]r)(?<!\bDr)(?<!\b[A-Z])\.(?:\s|$)", said, maxsplit=1)[0]
         names[side] = [n.strip() for n in re.split(r",| and ", listed) if n.strip() and not NOBODY.fullmatch(n.strip())]
     return Vote(int(found[1]), int(found[2]), names)
 
@@ -51,6 +59,44 @@ def bills(title: str) -> list[str]:
 def numbers(text: str) -> list[str]:
     """Printed numbers, without years, tallies or rounded ones such as 2.5 million."""
     return [n for n in NUMBER.findall(TALLY.sub(" ", text)) if not re.fullmatch(r"(?:19|20)\d\d", n)]
+
+
+def worked_out(text: str) -> tuple[set[str], list[str]]:
+    """The sums in a sentence about an example home, such as "A $200,000 home is taxed on $120,000." No law holds those numbers, so
+    they can't be looked for. They have to follow from a percent or an amount in the same rule. The second list holds those that don't."""
+    skip, odd = {m[1] for m in UNIT.finditer(text)}, []
+    value = lambda digits: float(digits.replace(",", ""))
+    shares = [float(m[1]) / 100 for m in re.finditer(r"(\d+(?:\.\d+)?)(?:%| percent)", text)] + [1 / 2 if "half" in text else 1]
+    rates = [value(m[1]) / value(m[2]) for m in RATE.finditer(text)]
+    for sentence in SENTENCE.split(text):
+        home = A_HOME.search(sentence)
+        if not home:
+            continue
+        said, results = home[1] or home[2], list(RESULT.finditer(sentence, home.end()))
+        worth, mine = value(said), {said, *(r[1] for r in results)}
+        amounts = [value(m[1]) for m in re.finditer(MONEY, text) if m[1] not in mine]
+        taxed = {worth * s for s in shares} | {worth * (1 - s) for s in shares} | {worth - a for a in amounts} | {worth - sum(amounts)}
+        skip.add(said)
+        for found in results:
+            skip.add(found[1])
+            if any(abs(value(found[1]) - f) <= 1 for f in taxed | {t * r for t in taxed for r in rates}):
+                taxed |= {value(found[1])}      # The tax on it can come next.
+            else:
+                odd.append(found[0])
+    return skip, odd
+
+
+def spelled(number: str) -> str:
+    """140,000 the way a law writes it: one hundred forty thousand."""
+    whole = number.replace(",", "")
+    return _words(int(whole)) if whole.isdigit() and len(whole) < 10 else number
+
+
+def _words(n: int) -> str:
+    for size, name in ((1_000_000, "million"), (1_000, "thousand"), (100, "hundred")):
+        if n >= size:
+            return f"{_words(n // size)} {name}" + (f" {_words(n % size)}" if n % size else "")
+    return ONES[n] if n < 20 else TENS[n // 10 - 2] + (f" {ONES[n % 10]}" if n % 10 else "")
 
 
 def page(where: str) -> int | None:

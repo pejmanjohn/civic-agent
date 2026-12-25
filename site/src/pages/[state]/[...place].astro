@@ -1,6 +1,7 @@
 ---
 /* Places outside Washington that have a folder of their own, built ahead. The Worker draws all the others the same way. */
 import PlacePage from '../../components/country/PlacePage.astro';
+import { councilOf, squares } from '../../country/council.ts';
 import { card, db } from '../../country/db.ts';
 import { near } from '../../country/near.ts';
 import { dressed, newsOf } from '../../country/news.ts';
@@ -9,6 +10,7 @@ import { elsewhere } from '../../country/sources.ts';
 import { view } from '../../country/view.ts';
 
 export const getStaticPaths = () => [...new Set(elsewhere().map((id) => id.slice(0, id.lastIndexOf('/'))))].filter((id) => id.includes('/')).map((id) => ({ params: { state: id.split('/')[0], place: id.slice(id.indexOf('/') + 1) } }));
-const id = `${Astro.params.state}/${Astro.params.place}`, about = near(Astro.params.state!), v = await view(db, id, about, card(id)!), best = newsOf(id);
+const id = `${Astro.params.state}/${Astro.params.place}`, about = near(Astro.params.state!), v = await view(db, id, about, card(id)!), best = newsOf(id), council = councilOf(id);
+const parts = slots({ ...v, held: { ...dressed(v.held), ...(council && squares(council)) }, news: best.length ? best : v.news, council: council?.facts }, about);
 ---
-<PlacePage id={id} image={`/share/${id}.png`} parts={slots({ ...v, held: dressed(v.held), news: best.length ? best : v.news }, about)} />
+<PlacePage id={id} image={`/share/${id}.png`} parts={parts} />

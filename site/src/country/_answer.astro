@@ -1,0 +1,19 @@
+---
+/* /_answer, the page of one answer, at an address such as /oh/toledo/ask/crime. The Worker fills it with the parts from
+   answer.ts, as it fills /_place: every element marked data-place gets the part with that name, and an element whose
+   part is empty goes away. `ground` is the class of the body. The answer, one drawing and three next questions: at most
+   two screens on a phone, and about one on a laptop. The place itself is in the header. */
+import '../styles/answer.css';
+import '../styles/receipt.css';
+import '../styles/council.css';
+import Page from '../layouts/Page.astro';
+---
+<Page night title="An answer" description="The answer from an official record, with the page it is on." path="/_answer" listed={false} fix={false} trail="<ol></ol>" image="/share/place.png" imageAlt="civic.sh. The answer from an official record.">
+  <div class="front2"><div class="wrap"><div data-place="answer"></div><div class="draw2" data-place="draw"></div></div></div>
+  <div class="ends2" data-place="nexts"></div>
+</Page>
+<style is:global>
+  .front2 { background: var(--bg); color: var(--ink); } .front2 > .wrap { padding-block: clamp(12px, 3vw, 52px) clamp(28px, 4.4vw, 72px); } .draw2 { margin-top: 30px; }
+  @media (min-width: 961px) { .front2 > .wrap:has(> .draw2) { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(32px, 5vw, 88px); align-items: end; } .draw2 { margin: 0; } .front2 .draw2 .ans-years { height: clamp(260px, 24vw, 360px); } }
+  .ends2 .ans-next { padding: clamp(18px, 2.4vw, 36px) var(--gut) clamp(14px, 2vw, 30px); }
+</style>

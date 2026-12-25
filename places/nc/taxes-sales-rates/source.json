@@ -1,0 +1,29 @@
+{
+  "title": "Sales tax rates in North Carolina",
+  "publisher": "North Carolina Department of Revenue",
+  "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The total sales tax in all 100 counties, in force since July 2026. It is the same in every town of a county.",
+  "leaves_out": "The lower rate on groceries, 2% everywhere. Taxes on restaurant meals and hotel rooms, which some counties add.",
+  "headline": {
+    "asks": "What is the sales tax in Mecklenburg County?",
+    "answers": "8.25%, state and local together, in the last three months of 2026."
+  },
+  "updates": "When a rate changes",
+  "next": "2027-01-02",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "nc/taxes-rules says what the state's law allows. This folder has the rate of each city and county.",
+  "measures": {
+    "total_all_county": {
+      "record": "taxes",
+      "label": "Sales tax in total, whole county",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State and local tax added up, on most things you buy in a shop. It is the same in every town of the county, unless a town has a rate of its own here."
+    }
+  }
+}

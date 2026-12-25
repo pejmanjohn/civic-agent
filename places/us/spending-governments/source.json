@@ -7,7 +7,7 @@
     "taxes"
   ],
   "covers": "Finances for 2017, 2022 and the 2024 survey, before adjusting for inflation. FY2022 covers Seattle through December 2021 and its schools through August 2022. Census checks statewide figures. It has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
-  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. Estimates include amounts Census filled in. No local error range. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
+  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. Missing figures or closing dates stay out. Estimated means Census filled in more than half. No local error range. In 2022 Census removed insurance funds from income and spending and excluded some debt issued for others.",
   "beside": "This covers the whole government. See spending-schools for school accounts and services-government-jobs for March payroll.",
   "retrieved": "2026-12-24",
   "updates": "Yearly, about two years after the year shown.",
@@ -59,8 +59,8 @@
   },
   "files": {
     "name": "figures.zip",
-    "size": 16125533,
-    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/spending-governments-2.zip",
-    "sha256": "da2542138d2c8e387f7ef13b6e3e6d1e985a6506f32ed37fba6ac541a08966bd"
+    "size": 16147526,
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/spending-governments-4.zip",
+    "sha256": "e572fd8f72c29b45cc67654149b769d1614689f5960593f36b5b2ed1bc6bbd04"
   }
 }

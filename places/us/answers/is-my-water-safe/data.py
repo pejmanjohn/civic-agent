@@ -28,13 +28,15 @@ SERVED = """
                MAX(CASE WHEN measure = 'results-drinking-water/people_served' THEN value END) AS served,
                MAX(CASE WHEN measure = 'results-drinking-water/health_violations' THEN value END) AS broken,
                MAX(CASE WHEN measure = 'results-drinking-water/still_open' THEN value END) AS still,
-               MAX(CASE WHEN measure = 'results-drinking-water/missed_tests' THEN value END) AS missed
+               MAX(CASE WHEN measure = 'results-drinking-water/missed_tests' THEN value END) AS missed,
+               MAX(CASE WHEN measure = 'results-drinking-water/other_violations' THEN value END) AS other
         FROM f WHERE active = 1 AND kind IN ('city', 'town')
-        AND measure IN ('results-drinking-water/people_served', 'results-drinking-water/health_violations', 'results-drinking-water/still_open', 'results-drinking-water/missed_tests')
-        GROUP BY id, category
+        AND measure IN ('results-drinking-water/people_served', 'results-drinking-water/health_violations', 'results-drinking-water/still_open', 'results-drinking-water/missed_tests',
+                        'results-drinking-water/other_violations')
+        GROUP BY id, category HAVING served IS NOT NULL
     )
     SELECT id, name, reg_pop, COUNT(*) AS systems, MAX(served) AS served, SUM(broken) AS broken, SUM(broken > 0) AS broke,
-           SUM(COALESCE(still, 0)) AS still, SUM(still IS NULL) AS unsaid, SUM(missed) AS missed
+           SUM(COALESCE(still, 0)) AS still, SUM(still IS NULL) AS unsaid, SUM(missed) AS missed, SUM(other) AS other
     FROM w GROUP BY id ORDER BY id"""
 
 
@@ -70,7 +72,12 @@ def rules(titles):
     return named[0] if len(named) == 1 else "; ".join(named[:-1]) + "; and " + named[-1]
 
 
-def say_place(r, broken):
+def say_place(r, broken, kinds):
+    return say_rules(r, broken) + (" The EPA also lists " + ("a violation of another kind" if r["other"] == 1 else "{other} violations of " + ("another kind" if len(kinds) == 1 else "other kinds"))
+                                   + ": " + "; ".join(lower(k) for k in kinds) + "." if r["other"] else "")
+
+
+def say_rules(r, broken):
     """One line for a city or town. An entry is not always a separate problem, so a count of entries never stands alone.
     A clean record never stands alone either when a test was missed."""
     one = r["broken"] == 1
@@ -123,7 +130,11 @@ def mine(db: Database) -> Places:
     broken = {}
     for r in db.rows("SELECT p.id, e.title FROM entries e JOIN sources s ON s.pk = e.source JOIN places p ON p.pk = e.place WHERE s.id = ? ORDER BY e.until = '' DESC, e.until DESC, e.id", SOURCE):
         broken.setdefault(r["id"], []).append(r["title"])
-    towns = db.place_rows(SERVED, say=lambda r: say_place(r, broken.get(r["id"], [])), served=dict(period=NOW, **count), systems=dict(period=NOW, **count), missed=dict(period=FIVE, **count),
+    kinds = {}      # A count of one kind of violation is for the whole place. A system's own count has its name.
+    for r in db.rows("""SELECT id, category FROM f WHERE active = 1 AND kind IN ('city', 'town') AND measure = 'results-drinking-water/other_violations' AND value > 0
+                        AND category NOT IN (SELECT category FROM f WHERE measure = 'results-drinking-water/people_served') ORDER BY id, value DESC, category"""):
+        kinds.setdefault(r["id"], []).append(r["category"])
+    towns = db.place_rows(SERVED, say=lambda r: say_place(r, broken.get(r["id"], []), kinds.get(r["id"], [])), other=dict(period=FIVE, **count), served=dict(period=NOW, **count), systems=dict(period=NOW, **count), missed=dict(period=FIVE, **count),
                           broken=dict(period=FIVE, **count), broke=dict(period=FIVE, **count), still=dict(period=NOW, **count))
     areas = db.place_rows(COUNTS + " SELECT c.* FROM c JOIN places p ON p.id = c.id WHERE p.active = 1 AND c.kind IN ('county', 'state') AND systems > 0 ORDER BY c.id",
                           say=say_area, systems=dict(period=NOW, **count), unsure=dict(period=FIVE, **count), broke=dict(period=FIVE, **count), still=dict(period=NOW, **count))

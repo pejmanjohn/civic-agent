@@ -119,6 +119,26 @@
    "row": "2119035951825372 | 4807 | Congressional District 7 | 338342319 | 5624553 | G5200 | N | 27590325947046 | 48201",
    "column": "AREALAND_PART",
    "as_printed": "185779954"
+  },
+  {
+   "place": "ga/augusta",
+   "measure": "land",
+   "category": "Congressional District 12",
+   "period": "2025-27",
+   "doc": "counties-119",
+   "row": "2119035952732976 | 1312 | Congressional District 12 | 24948893347 | 496812675 | G5200 | N | 27590389324539 | 13245",
+   "column": "AREALAND_PART",
+   "as_printed": "840036613"
+  },
+  {
+   "place": "ga/schools/polk-county",
+   "measure": "land",
+   "category": "Congressional District 14",
+   "period": "2025-27",
+   "doc": "schools-119",
+   "row": "2119035952732980 | 1314 | Congressional District 14 | 7620558585 | 48356253 | G5200 | N | 28490266416339 | 1304200",
+   "column": "AREALAND_PART",
+   "as_printed": "803767094"
   }
  ],
  "replay": [
@@ -136,13 +156,17 @@
     "0812910": "co/central-city",
     "0947515": "ct/milford",
     "1731992": "il/gulfport",
+    "1817722": "in/demotte",
     "1836003": "in/indianapolis",
     "1919360": "ia/decatur-city",
     "2501260": "ma/amesbury",
+    "2519370": "ma/easthampton-town",
     "2540710": "ma/methuen",
     "2573440": "ma/watertown",
+    "2743270": "mn/village-of-minnetonka-beach",
     "3929288": "oh/brinkhaven",
     "4833980": "tx/hillcrest-village",
+    "4856516": "tx/pecos",
     "4859066": "tx/post-oak-bend"
    }
   },
@@ -253,6 +277,7 @@
     "0901559980": "ct/plainfield-town",
     "0900360120": "ct/plainville-town",
     "0900560750": "ct/plymouth-town",
+    "0901561030": "ct/pomfret-town",
     "0900761800": "ct/portland-town",
     "0901162150": "ct/preston-town",
     "0900962290": "ct/prospect-town",
@@ -318,7 +343,7 @@
    },
    "places": {
     "13059": "ga/athens",
-    "13245": "ga/schools/polk-county",
+    "13245": "ga/augusta",
     "20071": "ks/greeley-county",
     "21111": "ky/louisville",
     "30093": "mt/butte-silver-bow",

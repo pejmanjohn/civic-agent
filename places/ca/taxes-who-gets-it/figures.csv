@@ -1,0 +1,192 @@
+place,measure,category,period_type,period,value,status,through,doc
+ca/alameda-county,levied,City or town,tax_year,2024,1141866032,final,,workbook
+ca/alameda-county,levied,Community college,tax_year,2024,269059342,final,,workbook
+ca/alameda-county,levied,County,tax_year,2024,1046798938,final,,workbook
+ca/alameda-county,levied,Schools,tax_year,2024,1444589072,final,,workbook
+ca/alameda-county,levied,Special districts and city development areas,tax_year,2024,1286015030,final,,workbook
+ca/alpine-county,levied,County,tax_year,2024,6285425,final,,workbook
+ca/alpine-county,levied,Schools,tax_year,2024,2660565,final,,workbook
+ca/alpine-county,levied,Special districts,tax_year,2024,1010783,final,,workbook
+ca/amador-county,levied,City or town,tax_year,2024,6345079,final,,workbook
+ca/amador-county,levied,County,tax_year,2024,29254442,final,,workbook
+ca/amador-county,levied,Schools,tax_year,2024,36134389,final,,workbook
+ca/amador-county,levied,Special districts,tax_year,2024,1454010,final,,workbook
+ca/calaveras-county,levied,City or town,tax_year,2024,769137,final,,workbook
+ca/calaveras-county,levied,Community college,tax_year,2024,7428255,final,,workbook
+ca/calaveras-county,levied,County,tax_year,2024,28436288,final,,workbook
+ca/calaveras-county,levied,Schools,tax_year,2024,60912726,final,,workbook
+ca/calaveras-county,levied,Special districts,tax_year,2024,14051828,final,,workbook
+ca/colusa-county,levied,City or town,tax_year,2024,4408724,final,,workbook
+ca/colusa-county,levied,Community college,tax_year,2024,9992031,final,,workbook
+ca/colusa-county,levied,County,tax_year,2024,19491743,final,,workbook
+ca/colusa-county,levied,Schools,tax_year,2024,21178476,final,,workbook
+ca/colusa-county,levied,Special districts,tax_year,2024,4303496,final,,workbook
+ca/el-dorado-county,levied,City or town,tax_year,2024,16270627,final,,workbook
+ca/el-dorado-county,levied,Community college,tax_year,2024,33288064,final,,workbook
+ca/el-dorado-county,levied,County,tax_year,2024,135316366,final,,workbook
+ca/el-dorado-county,levied,Schools,tax_year,2024,179598087,final,,workbook
+ca/el-dorado-county,levied,Special districts and city development areas,tax_year,2024,122370856,final,,workbook
+ca/fresno-county,levied,City or town,tax_year,2024,250174693,final,,workbook
+ca/fresno-county,levied,Community college,tax_year,2024,87361697,final,,workbook
+ca/fresno-county,levied,County,tax_year,2024,336921897,final,,workbook
+ca/fresno-county,levied,Schools,tax_year,2024,566572948,final,,workbook
+ca/fresno-county,levied,Special districts and city development areas,tax_year,2024,169983637,final,,workbook
+ca/glenn-county,levied,City or town,tax_year,2024,4310942,final,,workbook
+ca/glenn-county,levied,Community college,tax_year,2024,5914281,final,,workbook
+ca/glenn-county,levied,County,tax_year,2024,15004885,final,,workbook
+ca/glenn-county,levied,Schools,tax_year,2024,21909314,final,,workbook
+ca/glenn-county,levied,Special districts,tax_year,2024,1949793,final,,workbook
+ca/humboldt-county,levied,City or town,tax_year,2024,12427101,final,,workbook
+ca/humboldt-county,levied,Community college,tax_year,2024,13438121,final,,workbook
+ca/humboldt-county,levied,County,tax_year,2024,61299478,final,,workbook
+ca/humboldt-county,levied,Schools,tax_year,2024,83965779,final,,workbook
+ca/humboldt-county,levied,Special districts and city development areas,tax_year,2024,29074370,final,,workbook
+ca/inyo-county,levied,City or town,tax_year,2024,1268017,final,,workbook
+ca/inyo-county,levied,Community college,tax_year,2024,205085,final,,workbook
+ca/inyo-county,levied,County,tax_year,2024,22476790,final,,workbook
+ca/inyo-county,levied,Schools,tax_year,2024,35593387,final,,workbook
+ca/inyo-county,levied,Special districts,tax_year,2024,6399507,final,,workbook
+ca/lake-county,levied,City or town,tax_year,2024,3428787,final,,workbook
+ca/lake-county,levied,Community college,tax_year,2024,8993631,final,,workbook
+ca/lake-county,levied,County,tax_year,2024,32143491,final,,workbook
+ca/lake-county,levied,Schools,tax_year,2024,43232313,final,,workbook
+ca/lake-county,levied,Special districts and city development areas,tax_year,2024,24903499,final,,workbook
+ca/lassen-county,levied,City or town,tax_year,2024,3252005,final,,workbook
+ca/lassen-county,levied,Community college,tax_year,2024,2527887,final,,workbook
+ca/lassen-county,levied,County,tax_year,2024,10615845,final,,workbook
+ca/lassen-county,levied,Schools,tax_year,2024,11782558,final,,workbook
+ca/lassen-county,levied,Special districts,tax_year,2024,1555275,final,,workbook
+ca/los-angeles-county,levied,City or town,tax_year,2026,3788968660,final,,los-angeles
+ca/los-angeles-county,levied,County,tax_year,2026,5550844128,final,,los-angeles
+ca/los-angeles-county,levied,Schools,tax_year,2026,12794576810,final,,los-angeles
+ca/los-angeles-county,levied,Special districts and city development areas,tax_year,2026,5199802298,final,,los-angeles
+ca/madera-county,levied,City or town,tax_year,2024,17798797,final,,workbook
+ca/madera-county,levied,Community college,tax_year,2024,22495359,final,,workbook
+ca/madera-county,levied,County,tax_year,2024,60715033,final,,workbook
+ca/madera-county,levied,Schools,tax_year,2024,116790051,final,,workbook
+ca/madera-county,levied,Special districts and city development areas,tax_year,2024,27391449,final,,workbook
+ca/marin-county,levied,City or town,tax_year,2024,138946075,final,,workbook
+ca/marin-county,levied,Community college,tax_year,2024,103236900,final,,workbook
+ca/marin-county,levied,County,tax_year,2024,250502800,final,,workbook
+ca/marin-county,levied,Schools,tax_year,2024,558830846,final,,workbook
+ca/marin-county,levied,Special districts and city development areas,tax_year,2024,159258946,final,,workbook
+ca/mariposa-county,levied,County,tax_year,2024,11146818,final,,workbook
+ca/mariposa-county,levied,Schools,tax_year,2024,20918197,final,,workbook
+ca/mariposa-county,levied,Special districts,tax_year,2024,1895647,final,,workbook
+ca/mendocino-county,levied,City or town,tax_year,2024,5141082,final,,workbook
+ca/mendocino-county,levied,Community college,tax_year,2024,12754528,final,,workbook
+ca/mendocino-county,levied,County,tax_year,2024,56328177,final,,workbook
+ca/mendocino-county,levied,Schools,tax_year,2024,81060219,final,,workbook
+ca/mendocino-county,levied,Special districts and city development areas,tax_year,2024,21489714,final,,workbook
+ca/merced-county,levied,City or town,tax_year,2024,44013477,final,,workbook
+ca/merced-county,levied,Community college,tax_year,2024,24119385,final,,workbook
+ca/merced-county,levied,County,tax_year,2024,134253179,final,,workbook
+ca/merced-county,levied,Schools,tax_year,2024,148209633,final,,workbook
+ca/merced-county,levied,Special districts and city development areas,tax_year,2024,38015812,final,,workbook
+ca/modoc-county,levied,City or town,tax_year,2024,923425,final,,workbook
+ca/modoc-county,levied,Community college,tax_year,2024,125835,final,,workbook
+ca/modoc-county,levied,County,tax_year,2024,4912756,final,,workbook
+ca/modoc-county,levied,Schools,tax_year,2024,5869926,final,,workbook
+ca/modoc-county,levied,Special districts,tax_year,2024,643750,final,,workbook
+ca/monterey-county,levied,City or town,tax_year,2024,105164520,final,,workbook
+ca/monterey-county,levied,Community college,tax_year,2024,87176887,final,,workbook
+ca/monterey-county,levied,County,tax_year,2024,223716051,final,,workbook
+ca/monterey-county,levied,Schools,tax_year,2024,452349139,final,,workbook
+ca/monterey-county,levied,Special districts and city development areas,tax_year,2024,163282055,final,,workbook
+ca/nevada-county,levied,City or town,tax_year,2024,26585685,final,,workbook
+ca/nevada-county,levied,Community college,tax_year,2024,27573675,final,,workbook
+ca/nevada-county,levied,County,tax_year,2024,54437079,final,,workbook
+ca/nevada-county,levied,Schools,tax_year,2024,115446848,final,,workbook
+ca/nevada-county,levied,Special districts and city development areas,tax_year,2024,66530022,final,,workbook
+ca/sacramento-county,part,City or town,tax_year,2025,11.0,final,,sacramento
+ca/sacramento-county,part,County,tax_year,2025,15.8,final,,sacramento
+ca/sacramento-county,part,Schools,tax_year,2025,49.1,final,,sacramento
+ca/sacramento-county,part,Special districts and city development areas,tax_year,2025,24.1,final,,sacramento
+ca/san-benito-county,levied,City or town,tax_year,2024,8362610,final,,workbook
+ca/san-benito-county,levied,Community college,tax_year,2024,15096625,final,,workbook
+ca/san-benito-county,levied,County,tax_year,2024,26973022,final,,workbook
+ca/san-benito-county,levied,Schools,tax_year,2024,77217586,final,,workbook
+ca/san-benito-county,levied,Special districts and city development areas,tax_year,2024,35433657,final,,workbook
+ca/san-diego-county,levied,City or town,tax_year,2024,1353354184,final,,workbook
+ca/san-diego-county,levied,Community college,tax_year,2024,703450307,final,,workbook
+ca/san-diego-county,levied,County,tax_year,2024,1603094623,final,,workbook
+ca/san-diego-county,levied,Schools,tax_year,2024,3729953807,final,,workbook
+ca/san-diego-county,levied,Special districts and city development areas,tax_year,2024,1289048423,final,,workbook
+ca/san-francisco,levied,City or town,tax_year,2024,3098393592,final,,workbook
+ca/san-francisco,levied,Community college,tax_year,2024,104432552,final,,workbook
+ca/san-francisco,levied,Schools,tax_year,2024,390704030,final,,workbook
+ca/san-francisco,levied,Special districts and city development areas,tax_year,2024,536875498,final,,workbook
+ca/san-joaquin-county,levied,City or town,tax_year,2024,180696774,final,,workbook
+ca/san-joaquin-county,levied,Community college,tax_year,2024,60784618,final,,workbook
+ca/san-joaquin-county,levied,County,tax_year,2024,386267422,final,,workbook
+ca/san-joaquin-county,levied,Schools,tax_year,2024,506984941,final,,workbook
+ca/san-joaquin-county,levied,Special districts and city development areas,tax_year,2024,201331300,final,,workbook
+ca/san-luis-obispo-county,levied,City or town,tax_year,2024,82198714,final,,workbook
+ca/san-luis-obispo-county,levied,Community college,tax_year,2024,65470728,final,,workbook
+ca/san-luis-obispo-county,levied,County,tax_year,2024,240300999,final,,workbook
+ca/san-luis-obispo-county,levied,Schools,tax_year,2024,386461894,final,,workbook
+ca/san-luis-obispo-county,levied,Special districts and city development areas,tax_year,2024,52596473,final,,workbook
+ca/santa-barbara-county,levied,City or town,tax_year,2024,108625787,final,,workbook
+ca/santa-barbara-county,levied,Community college,tax_year,2024,78253278,final,,workbook
+ca/santa-barbara-county,levied,County,tax_year,2024,291529043,final,,workbook
+ca/santa-barbara-county,levied,Schools,tax_year,2024,570491785,final,,workbook
+ca/santa-barbara-county,levied,Special districts and city development areas,tax_year,2024,194534106,final,,workbook
+ca/santa-clara-county,levied,City or town,tax_year,2024,1025374666,final,,workbook
+ca/santa-clara-county,levied,Community college,tax_year,2024,688162393,final,,workbook
+ca/santa-clara-county,levied,County,tax_year,2024,1647769729,final,,workbook
+ca/santa-clara-county,levied,Schools,tax_year,2024,3809760650,final,,workbook
+ca/santa-clara-county,levied,Special districts and city development areas,tax_year,2024,1186114726,final,,workbook
+ca/shasta-county,levied,City or town,tax_year,2024,31128279,final,,workbook
+ca/shasta-county,levied,Community college,tax_year,2024,22829232,final,,workbook
+ca/shasta-county,levied,County,tax_year,2024,59770706,final,,workbook
+ca/shasta-county,levied,Schools,tax_year,2024,117019533,final,,workbook
+ca/shasta-county,levied,Special districts and city development areas,tax_year,2024,55907642,final,,workbook
+ca/siskiyou-county,levied,City or town,tax_year,2024,6406063,final,,workbook
+ca/siskiyou-county,levied,Community college,tax_year,2024,7124076,final,,workbook
+ca/siskiyou-county,levied,County,tax_year,2024,21848727,final,,workbook
+ca/siskiyou-county,levied,Schools,tax_year,2024,31322513,final,,workbook
+ca/siskiyou-county,levied,Special districts,tax_year,2024,2818500,final,,workbook
+ca/sonoma-county,levied,City or town,tax_year,2024,114021141,final,,workbook
+ca/sonoma-county,levied,Community college,tax_year,2024,112887033,final,,workbook
+ca/sonoma-county,levied,County,tax_year,2024,357965148,final,,workbook
+ca/sonoma-county,levied,Schools,tax_year,2024,625822139,final,,workbook
+ca/sonoma-county,levied,Special districts and city development areas,tax_year,2024,188492689,final,,workbook
+ca/stanislaus-county,levied,City or town,tax_year,2024,97190680,final,,workbook
+ca/stanislaus-county,levied,Community college,tax_year,2024,69261268,final,,workbook
+ca/stanislaus-county,levied,County,tax_year,2024,181688100,final,,workbook
+ca/stanislaus-county,levied,Schools,tax_year,2024,356272322,final,,workbook
+ca/stanislaus-county,levied,Special districts and city development areas,tax_year,2024,82054437,final,,workbook
+ca/sutter-county,levied,City or town,tax_year,2024,20538753,final,,workbook
+ca/sutter-county,levied,Community college,tax_year,2024,14759798,final,,workbook
+ca/sutter-county,levied,County,tax_year,2024,37849701,final,,workbook
+ca/sutter-county,levied,Schools,tax_year,2024,62548233,final,,workbook
+ca/sutter-county,levied,Special districts and city development areas,tax_year,2024,14778477,final,,workbook
+ca/tehama-county,levied,City or town,tax_year,2024,6105125,final,,workbook
+ca/tehama-county,levied,Community college,tax_year,2024,7164365,final,,workbook
+ca/tehama-county,levied,County,tax_year,2024,31556595,final,,workbook
+ca/tehama-county,levied,Schools,tax_year,2024,39006688,final,,workbook
+ca/tehama-county,levied,Special districts,tax_year,2024,2892670,final,,workbook
+ca/trinity-county,levied,Community college,tax_year,2024,3774994,final,,workbook
+ca/trinity-county,levied,County,tax_year,2024,10544238,final,,workbook
+ca/trinity-county,levied,Schools,tax_year,2024,8974063,final,,workbook
+ca/trinity-county,levied,Special districts,tax_year,2024,974862,final,,workbook
+ca/tulare-county,levied,City or town,tax_year,2024,70453523,final,,workbook
+ca/tulare-county,levied,Community college,tax_year,2024,41496812,final,,workbook
+ca/tulare-county,levied,County,tax_year,2024,182977104,final,,workbook
+ca/tulare-county,levied,Schools,tax_year,2024,185856523,final,,workbook
+ca/tulare-county,levied,Special districts and city development areas,tax_year,2024,93585377,final,,workbook
+ca/tuolumne-county,levied,City or town,tax_year,2024,1599429,final,,workbook
+ca/tuolumne-county,levied,Community college,tax_year,2024,9721311,final,,workbook
+ca/tuolumne-county,levied,County,tax_year,2024,38755417,final,,workbook
+ca/tuolumne-county,levied,Schools,tax_year,2024,51987550,final,,workbook
+ca/tuolumne-county,levied,Special districts,tax_year,2024,5370541,final,,workbook
+ca/ventura-county,levied,City or town,tax_year,2024,267319943,final,,workbook
+ca/ventura-county,levied,Community college,tax_year,2024,115810292,final,,workbook
+ca/ventura-county,levied,County,tax_year,2024,458437408,final,,workbook
+ca/ventura-county,levied,Schools,tax_year,2024,712766039,final,,workbook
+ca/ventura-county,levied,Special districts and city development areas,tax_year,2024,486527348,final,,workbook
+ca/yuba-county,levied,City or town,tax_year,2024,3467648,final,,workbook
+ca/yuba-county,levied,Community college,tax_year,2024,10098710,final,,workbook
+ca/yuba-county,levied,County,tax_year,2024,35421200,final,,workbook
+ca/yuba-county,levied,Schools,tax_year,2024,49435887,final,,workbook
+ca/yuba-county,levied,Special districts and city development areas,tax_year,2024,10337008,final,,workbook

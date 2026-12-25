@@ -1,0 +1,19 @@
+{
+  "title": "Tax rules for homeowners in Texas",
+  "publisher": "Texas Comptroller of Public Accounts",
+  "url": "https://comptroller.texas.gov/taxes/property-tax/exemptions/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your county’s appraisal district takes the applications and protests.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in Texas?",
+    "answers": "Tax is worked out on the full value, minus what is taken off."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-06-20",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "This folder has the rules, not the numbers of each place. tx/taxes has what was billed or the rates. tx/taxes-sales-rates has the sales tax of each city and county."
+}

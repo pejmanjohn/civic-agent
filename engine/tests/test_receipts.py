@@ -1,0 +1,285 @@
+"""What a receipt promises: it adds up, it names the right body, and a county never says it is somebody's own bill."""
+import json
+import sqlite3
+import unittest
+import unittest.mock
+
+from engine import receipts, source
+
+TABLES = [f for f in source.folders() if source.source_id(f).endswith("/" + receipts.RECORD) or source.source_id(f) == "wa/taxes-property"]
+
+
+def made(splits, bills=None, **places):
+    r = receipts.Receipts.__new__(receipts.Receipts)
+    r.places = {id: dict(id=id, name=p[0], kind=p[1], county=p[2], function=p[3], state=id[:2], active=1, population=5000) for id, p in places.items()}
+    r.splits, r.bills, r.schools, r.near = {id: {"year": "2021", "bill": None, "source": "us/taxes-who-gets-it", **s} for id, s in splits.items()}, bills or {}, {}, {}
+    r.at_least = {}
+    return r
+
+
+def town(parts, name="Riverton", kind="city", function="City", state="il", bills=None, **split):
+    id = f"{state}/riverton"
+    r = made({id: dict(parts=parts, **split)}, {id: bills} if bills else None, **{id: (name, kind, f"{state}/river-county", function), f"{state}/river-county": ("River County", "county", "", "County")})
+    return r.fact(r.places[id])
+
+
+class EveryReceipt(unittest.TestCase):
+    """The rules hold for each place in the tables, without a database."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.splits = receipts.splits(TABLES)
+        r = receipts.Receipts.of_registry(cls.splits)
+        cls.facts = {id: f for id in cls.splits if id in r.places for f in [r.fact(r.places[id])] if f}
+
+    def test_there_are_receipts_for_thousands_of_places(self):
+        self.assertGreater(len(self.facts), 9000)
+
+    def test_the_lines_add_up_to_the_total_and_the_cents_to_a_dollar(self):
+        for id, f in self.facts.items():
+            slip = f["receipt"]
+            self.assertAlmostEqual(sum(l["amount"] for l in slip["lines"]), slip["total"], places=2, msg=id)
+            self.assertEqual(sum(l["cents"] for l in slip["lines"]), 100, id)
+            self.assertTrue(all(l["cents"] >= 0 for l in slip["lines"]), id)
+
+    def test_the_cents_people_quote_are_the_bars_of_city_hall(self):
+        for id, f in self.facts.items():
+            hall = next((l for l in f["receipt"]["lines"] if l.get("hall")), None)
+            if hall and hall["cents"] > 1 and len(f["receipt"]["lines"]) > 1:
+                self.assertRegex(f["receipt"]["foot"], rf"^{hall['name']} (got|gets? about) {hall['cents']} cents of every dollar\.$", id)
+
+    def test_a_city_stands_on_the_row_where_most_of_it_is(self):
+        """A corner of Waukegan lies in Libertyville Township. Its slip once had that corner's schools and its bill of $13,623."""
+        s = self.splits["il/waukegan"]
+        self.assertLess(s["bill"], 6000)
+        self.assertAlmostEqual(100 * s["parts"]["Schools"] / sum(s["parts"].values()), 49.3, delta=1)
+
+    def test_a_town_in_two_counties_stands_where_most_of_its_people_live(self):
+        """Two thirds of Spring Hill, Tennessee live in Williamson County. Its slip once had the taxes of Maury County."""
+        for id, county in (("tn/spring-hill", "Williamson County"), ("il/hanover-park", "Cook County"), ("mi/northville", "Oakland County"), ("in/otterbein", "Benton County")):
+            self.assertIn(county, [l["name"] for l in self.facts[id]["receipt"]["lines"]], id)
+
+    def test_no_town_has_another_towns_row(self):
+        """New Jersey's budget file gave Ventnor City the numbers of Port Republic, to the cent. No table behind a slip does that."""
+        rows, at = {}, {}
+        for folder in TABLES:
+            if source.source_id(folder).endswith("/" + receipts.RECORD):
+                for r in source.read(folder).figures:
+                    if r["measure"] in ("levied", "average_bill") and len(r["value"].replace(".", "").strip("0")) >= 5:
+                        at.setdefault((r["place"][:2], r["period"], r["measure"], r["category"], r["value"]), set()).add(r["place"])
+        for places in at.values():
+            for a in places:
+                for b in places:
+                    if a < b:
+                        rows[a, b] = rows.get((a, b), 0) + 1
+        self.assertEqual({pair for pair, same in rows.items() if same > 1}, set())
+
+    def test_the_average_home_of_a_township_isnt_called_the_citys(self):
+        f = self.facts["il/elmhurst"]["receipt"]
+        self.assertNotIn("home here", f["small"] + f["each"])
+        self.assertIn("not only of Elmhurst", f["how"])
+        self.assertEqual(self.facts["nj/ventnor-city"]["receipt"]["small"], "The average home here. Yours can differ.")
+
+    def test_nothing_is_only_said_where_the_table_prints_a_zero_and_no_other_table_of_the_state_disagrees(self):
+        printed, billed = set(), {}
+        for folder in TABLES:
+            if source.source_id(folder).endswith("/" + receipts.RECORD):
+                printed |= {r["place"] for r in source.read(folder).figures if r["category"] == "City or town" and float(r["value"]) == 0}
+        for r in source.read(source.PLACES / "il" / "taxes").figures:
+            if r["measure"] == "billed" and not r["category"]:
+                billed[r["place"], r["period"]] = float(r["value"])
+        nothing = {id for id, f in self.facts.items() for l in f["receipt"]["lines"] if l["who"] == "It charges no property tax"}
+        self.assertGreater(len(nothing), 60)
+        self.assertEqual(nothing - printed, set())
+        self.assertEqual({id for id in nothing if billed.get((id, self.facts[id]["receipt"]["year"]), 0) > 0}, set())
+
+    def test_a_county_never_says_your_bill(self):
+        for id, f in self.facts.items():
+            if f["receipt"]["of"] == "county":
+                self.assertEqual(f["receipt"]["total"], 100, id)
+                self.assertNotRegex(json.dumps(f), r"\b[Yy]ours?\b", id)
+
+    def test_one_line_of_small_print_and_the_rest_behind_a_tap(self):
+        """Six of ten readers stopped at the small print."""
+        for id, f in self.facts.items():
+            self.assertLessEqual(len(f["receipt"]["small"]), 62, id)
+            self.assertGreater(len(f["receipt"]["how"]), 40, id)
+
+    def test_every_receipt_names_who_publishes_it(self):
+        for id, f in self.facts.items():
+            self.assertTrue(f["by"] and f["url"].startswith("https://"), id)
+
+
+class Years(unittest.TestCase):
+    def test_a_newer_year_in_the_same_folder_replaces_the_old_one(self):
+        row = lambda year, part, value: dict(place="il/riverton", measure="levied", category=part, period=year, value=value)
+        table = type("Table", (), dict(meta=dict(publisher="A state", url="https://a.gov"), figures=[row("2025", "Schools", 6), row("2021", "Schools", 9), row("2021", "Townships", 1), row("2025", "City or town", 4)]))
+        with unittest.mock.patch.object(receipts.source, "read", lambda folder: table), unittest.mock.patch.object(receipts.source, "source_id", lambda folder: "il/taxes-who-gets-it"):
+            split = receipts.splits(["il"])["il/riverton"]
+        self.assertEqual((split["year"], split["parts"]), ("2025", {"Schools": 6, "City or town": 4}))
+
+
+    def test_the_line_that_moved_the_most(self):
+        far, line, old, new = receipts.moved({"parts": {"Schools": 8, "City or town": 2}}, {"parts": {"Schools": 50, "City or town": 30, "Special districts": 20}})
+        self.assertEqual((round(far), line, round(old), round(new)), (30, "Schools", 80, 50))
+
+    def test_a_states_own_folder_wins_over_the_national_one_in_any_order(self):
+        row = lambda year, value: dict(place="vt/riverton", measure="rate", category="Schools", period=year, value=value)
+        table = lambda *rows: type("Table", (), dict(meta=dict(publisher="A state", url="https://a.gov"), figures=[*rows]))
+        held = {"us/taxes-who-gets-it": table(row("2022", 1)), "vt/taxes-who-gets-it": table(row("2025", 2))}
+        with unittest.mock.patch.object(receipts.source, "read", held.get), unittest.mock.patch.object(receipts.source, "source_id", lambda folder: folder):
+            for folders in (list(held), list(held)[::-1]):
+                self.assertEqual(receipts.splits(folders)["vt/riverton"]["year"], "2025")
+
+
+class WholeState(unittest.TestCase):
+    """A town without a slip of its own opens with its state's."""
+
+    def slips(self, *counted, splits=None, **places):
+        db = sqlite3.connect(":memory:")
+        db.executescript("CREATE TABLE places(pk INTEGER PRIMARY KEY,state,kind); CREATE TABLE measures(pk,id); CREATE TABLE figures(place,measure,category,period,value); CREATE TABLE sources(id,url);"
+                         "INSERT INTO measures VALUES (1,'us/spending-governments/revenue'); INSERT INTO sources VALUES ('us/spending-who-spends-it','https://www.census.gov/2022');")
+        for n, (state, kind, value) in enumerate(counted):
+            db.execute("INSERT INTO places VALUES (?,?,?)", (n, state, kind))
+            db.execute("INSERT INTO figures VALUES (?,1,'Property tax','FY2022',?)", (n, value))
+        names = {"id": "Idaho", "ar": "Arkansas", "ny": "New York", "ma": "Massachusetts", "la": "Louisiana", "sc": "South Carolina"}
+        r = made(splits or {}, **{st: (n, "state", "", "") for st, n in names.items()}, **places)
+        return receipts.whole_states(db, r)
+
+    def test_it_divides_what_everybody_in_the_state_took_in(self):
+        slip = self.slips(("id", "school", 30), ("id", "city", 28), ("id", "county", 29), ("id", "district", 13))["id"]["receipt"]
+        self.assertEqual((slip["of"], slip["foot"], sum(l["cents"] for l in slip["lines"]), slip["year"], slip["by"]), ("state", "City halls got 28 cents of every dollar.", 100, "2022", "U.S. Census Bureau"))
+
+    def test_there_is_none_where_the_state_takes_a_real_part_or_a_sum_is_true_of_nobody(self):
+        self.assertEqual(self.slips(("ar", "school", 22), ("ar", "city", 9), ("ar", "county", 16), ("ar", "state", 51), ("ny", "city", 56), ("ny", "school", 33)), {})
+
+    def test_what_is_different_for_a_home_is_said(self):
+        self.assertIn("free of most taxes", self.slips(("la", "school", 41), ("la", "city", 22), ("la", "county", 37))["la"]["receipt"]["how"])
+        self.assertEqual(self.slips(("sc", "school", 54), ("sc", "city", 12), ("sc", "county", 34)), {})
+
+    def test_where_the_town_pays_for_the_schools_the_line_says_so(self):
+        slip = self.slips(("ma", "town", 60), ("ma", "city", 39), ("ma", "district", 1))["ma"]["receipt"]
+        self.assertIn("They pay for the schools too", slip["lines"][0]["who"])
+
+    def test_a_states_own_tables_come_first(self):
+        parts = dict(year="2025", parts={"Schools": 6, "City or town": 4}, dollars=True)
+        slip = self.slips(("id", "school", 1), ("id", "city", 99), splits={"id/a-county": parts, "id/b-county": parts}, **{f"id/{c}-county": (c, "county", "", "") for c in "ab"}).get("id")
+        self.assertIsNone(slip)          # Nobody says who published Idaho's.
+        with unittest.mock.patch.dict(receipts.STATES, {"id": ("Idaho State Tax Commission", "https://tax.idaho.gov/", "")}):
+            slip = self.slips(("id", "school", 1), ("id", "city", 99), splits={"id/a-county": parts, "id/b-county": parts}, **{f"id/{c}-county": (c, "county", "", "") for c in "ab"})["id"]["receipt"]
+        self.assertEqual((slip["foot"], slip["year"], slip["by"]), ("City halls got 40 cents of every dollar.", "2025", "Idaho State Tax Commission"))
+
+
+class OneReceipt(unittest.TestCase):
+    def test_an_average_bill_the_state_prints_comes_before_the_survey(self):
+        slip = town({"Schools": 3, "City or town": 1}, state="nj", bill=4000.4, bills=9000)["receipt"]
+        self.assertEqual((slip["total"], slip["each"]), (4000, "a year, for the average home"))
+
+    def test_illinoiss_average_home_counts_only_when_the_citys_own_homeowners_say_about_the_same(self):
+        near, far = (town({"Schools": 3, "City or town": 1}, bill=b, bills=4600)["receipt"] for b in (5000.0, 14004.0))
+        self.assertEqual((near["total"], near["foot"]), (5000, "City hall got 25 cents of every dollar."))
+        self.assertEqual((far["total"], far["foot"], far["estimate"]), (4600, "City hall gets about 25 cents of every dollar.", True))
+        r = made({"il/riverton": dict(parts={"Schools": 3, "City or town": 1}, bill=5371.0)}, **{"il/riverton": ("Riverton", "city", "il/river-county", "City"), "il/river-county": ("River County", "county", "", "County")})
+        r.at_least = {"il/riverton": 10000}          # The bureau only says "$10,000 or more" there.
+        self.assertEqual(r.fact(r.places["il/riverton"])["receipt"]["total"], 100)
+
+    def test_the_survey_is_called_an_estimate(self):
+        slip = town({"Schools": 3, "City or town": 1}, bills=2000)["receipt"]
+        self.assertEqual(slip["total"], 2000)
+        self.assertIn("An estimate", slip["small"])
+        self.assertIn("from different years", slip["how"])
+        # Nobody was sent this bill, so nobody "got" a part of it.
+        self.assertEqual(slip["foot"], "City hall gets about 25 cents of every dollar.")
+
+    def test_a_printed_bill_was_paid(self):
+        slip = town({"Schools": 3, "City or town": 1}, bill=4000.0)["receipt"]
+        self.assertEqual(slip["foot"], "City hall got 25 cents of every dollar.")
+        # Illinois's average bill has the homeowner's break in it already. New Jersey's says "not including credits and deductions".
+        self.assertIn("after the break for living in your own home", slip["how"])
+        self.assertIn("before credits and deductions", town({"Schools": 3, "City or town": 1}, state="nj", bill=4000.0)["receipt"]["how"])
+
+    def test_the_two_largest_special_districts_are_named(self):
+        self.assertEqual(receipts.boards({"parks": 5, "library": 3}), "Parks and library")
+        self.assertEqual(receipts.boards({"parks": 5, "library": 3, "airport": 1}), "Parks, library and others")
+        self.assertEqual(receipts.boards({"parks": 5, "": 3}), "Parks and others")
+        self.assertEqual(receipts.boards({}), receipts.BOARDS_DO)
+        # Another count names them only when the two make up half of what they charge here.
+        self.assertEqual(receipts.boards({"hospitals": 40, "fire": 20, "": 5}, 100), "Mostly hospitals and fire")
+        self.assertEqual(receipts.boards({"hospitals": 30, "fire": 10}, 100), receipts.BOARDS_DO)
+
+    def test_without_any_bill_a_town_divides_a_hundred_dollars(self):
+        self.assertEqual(town({"Schools": 3, "City or town": 1})["receipt"]["total"], 100)
+
+    def test_the_line_has_the_name_of_the_body(self):
+        for kind, function, name, hall in (("city", "Village", "Riverton", "Village hall"), ("town", "Town", "Riverton", "Town hall"),
+                                           ("town", "Township", "Riverton Township", "The township"), ("city", "Borough", "Riverton", "Borough hall")):
+            foot = town({"Schools": 3, "City or town": 1}, name=name, kind=kind, function=function)["receipt"]["foot"]
+            self.assertEqual(foot, f"{hall} got 25 cents of every dollar.")
+
+    def test_a_town_that_runs_its_schools_gets_every_cent(self):
+        f = town({"City or town, which runs the schools": 100}, bill=6000.0)
+        self.assertEqual(f["receipt"]["foot"], "City hall got every cent.")
+        self.assertIn("runs the schools too", f["say"])
+
+    def test_where_the_state_pays_for_the_schools_the_one_that_charges_gets_every_cent(self):
+        f = town({"City or town, which charges the whole tax": 100}, bill=2000.0)
+        self.assertEqual(f["receipt"]["foot"], "City hall got every cent.")
+        self.assertNotIn("schools", json.dumps(f["receipt"]["lines"]) + f["say"])
+
+    def test_a_town_is_not_held_against_townships(self):
+        """Carmel stood beside "497 Indiana towns", and most of them were townships."""
+        places = {f"in/t{i}": (f"T{i} Township", "town", "", "Township") for i in range(30)} | {f"in/c{i}": (f"C{i}", "city", "", "City" if i % 2 else "Town") for i in range(30)} | {"in": ("Indiana", "state", "", "")}
+        r = made({}, **places)
+        facts = {id: {"receipt": {"of": "town", "lines": [{"hall": True, "cents": 3 if id.startswith("in/t") else 40}]}} for id in places if id != "in"}
+        receipts.beside(r, facts)
+        self.assertEqual(facts["in/c1"]["receipt"]["beside"], {"n": 30, "who": "Indiana cities and towns with 2,500 people or more", "middle": 40})
+        self.assertEqual(facts["in/t1"]["receipt"]["beside"]["who"], "Indiana townships with 2,500 people or more")
+
+    def test_no_row_for_the_town_itself_is_no_zero_and_a_minus_is_no_slip(self):
+        """Six Wisconsin towns with a tax below zero were printed as "$0. It charges no property tax"."""
+        self.assertIsNone(town({"Schools": 3, "County": 1}))
+        self.assertIsNone(town({"Schools": 3, "County": 1, "City or town": -1}))
+
+    def test_a_city_hall_that_charges_no_property_tax_is_on_the_slip_with_nothing(self):
+        f = town({"Schools": 3, "County": 1, "City or town": 0}, name="Gurnee", function="Village", bill=9073.0)
+        hall = next(l for l in f["receipt"]["lines"] if l.get("hall"))
+        self.assertEqual((f["receipt"]["foot"], hall["amount"], hall["cents"], hall["who"]), ("Village hall got nothing.", 0, 0, "It charges no property tax"))
+        self.assertIn("Village hall got nothing of the property tax in Gurnee in 2021.", f["say"])
+
+    def test_less_than_half_a_cent_is_not_rounded_to_nothing(self):
+        self.assertIn("less than a cent", town({"Schools": 999, "City or town": 1})["receipt"]["foot"])
+
+    def test_one_line_that_is_not_the_whole_tax_is_no_receipt(self):
+        self.assertIsNone(town({"County": 5}))
+
+    def test_a_county_whose_own_page_contradicts_the_state_is_held_back(self):
+        r = made({"md/bowie": dict(parts={"County": 1, "City or town": 1})}, **{"md/bowie": ("Bowie", "city", "md/prince-georges-county", "City")})
+        self.assertIsNone(r.fact(r.places["md/bowie"]))
+
+
+class TheCheckShowsThePagesSlip(unittest.TestCase):
+    """`./civic check` once showed Chicago's slip with $6,403. The page said $4,943, because only the build asked the survey."""
+
+    def shown(self, rows):
+        with unittest.mock.patch.object(receipts.national, "rows_for", return_value=rows):
+            return receipts.preview(receipts.source.PLACES / "vt" / "taxes-who-gets-it")
+
+    def test_it_asks_the_survey_for_the_bill(self):
+        said = self.shown([dict(measure="property_tax", category="", period=y, value=v) for y, v in (("2024", "7001"), ("2019", "5000"))])
+        self.assertIn("$7,001   a year, for the typical home", said)
+        self.assertNotIn("The page may show another total", said)
+
+    def test_without_the_surveys_file_it_says_that_the_page_may_differ(self):
+        said = self.shown([])
+        self.assertIn("$100.00   of property tax", said)
+        self.assertIn("The page may show another total", said)
+
+    def test_a_limit_is_no_bill(self):
+        r = made({"il/riverton": dict(parts={"Schools": 1, "City or town": 1}, bill=5371)}, **{"il/riverton": ("Riverton", "city", "il/river-county", "City"), "il/river-county": ("River County", "county", "", "County")})
+        with unittest.mock.patch.object(receipts.national, "rows_for", return_value=[dict(measure="property_tax_limit", category="At least", period="2024", value="10000")]):
+            self.assertTrue(r.ask("il/riverton"))
+        self.assertEqual(r.fact(r.places["il/riverton"])["receipt"]["total"], 100)
+
+
+if __name__ == "__main__":
+    unittest.main()

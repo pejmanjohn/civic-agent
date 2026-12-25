@@ -27,7 +27,7 @@ const buys = parts(spending, last), two = buys.slice(0, 2), bothShare = ((two[0]
 if (two.map((p) => p.name).join() !== 'Human services,Education') throw new Error('The two largest parts of state spending changed. Rewrite the lead on /wa/spending.');
 const lead = [{ text: total, n: true }, { text: `, or about ${each1000(at(spending, last) / pop)} for each person who lives here.` }];
 const bar = {
-  total: at(spending, last), caption: `The width of this page is **${total}**, everything the state spent from July ${Number(last.slice(2)) - 1} to ${ending(last)}. Human services and education are blue.`,
+  total: at(spending, last), caption: `The whole bar is **${total}**, everything the state spent from July ${Number(last.slice(2)) - 1} to ${ending(last)}. Human services and education are blue.`,
   slices: two.map((p) => ({ value: p.value, label: named(BUYS, p.name), answer: true, tip: [exact(p.value), named(BUYS, p.name), `${percent((p.value / at(spending, last)) * 100)} of the width`] })),
 };
 const leftOf = (i: number) => (buys.slice(0, i).reduce((n, p) => n + p.value, 0) / at(spending, last)) * 100;

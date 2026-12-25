@@ -6,7 +6,7 @@
     "results"
   ],
   "covers": "Violent and property crimes that police reported and solved. The state as a whole, 2020 to 2025. City police, county sheriffs, and some park, transit, college and school police, 2023 to 2025. We matched each agency to its government by name.",
-  "leaves_out": "Crimes nobody reported. Arson. Single agencies before 2023, because the state didn't say which of them sent only part of a year. State, railroad and university police, and a few airport, port, transit and college police, count only in the state total. Gridley's police changed in 2025. FBI counts for some places differ.",
+  "leaves_out": "Crimes nobody reported. Arson. Single agencies before 2023. The state's read-me names the ones that sent only part of a year. State, railroad and university police, and a few airport, port, transit and college police, count only in the state total. Gridley's police changed in 2025. FBI counts for some places differ.",
   "updates": "every summer",
   "next": "2027-07-31",
   "retrieved": "2026-12-24",

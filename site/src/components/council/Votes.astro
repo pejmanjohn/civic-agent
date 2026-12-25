@@ -1,0 +1,24 @@
+---
+/* What a council decided. The two newest votes that somebody was against are drawn. The rest is one closed line for each kind:
+   more split votes, what is on the next agenda, and what nobody opposed. */
+import { agendaLine } from '../../country/council-words.ts';
+import { asked, plainly, result, tally, voters, type Council, type Decision } from '../../country/council.ts';
+import { day } from '../../country/words.ts';
+import { correctionUrl } from '../../../site.config.ts';
+interface Props { c: Council }
+const { c } = Astro.props, FIRST = 2, FEW = 8, { split, others, planned } = c, n = others.length, since = day(c.since || c.changed).replace(' ', '\u00a0');
+const agendas = [...Map.groupBy(planned, (d) => d.date)].map(([date, list]) => ({ date, list, line: agendaLine(date, c.changed), page: c.coming.find((m) => m.id === list[0].at && m.url) }));
+/* A split vote has an answer of its own, which can be sent. In the lists a title leads to the city's page, because some titles say that it has more. */
+const to = (d: Decision) => `/${c.id}/ask/decisions/${d.id}`;
+const agreed = others.every((d) => d.count?.[1] === 0), days = (some: Decision[]) => [...Map.groupBy(some, (d) => d.date)];
+---
+<h2 class="qa l"><span class="a">{split.length > 0 ? <><span class="n">{split.length}</span> split {split.length === 1 ? 'vote' : 'votes'} since {since}.</> : n > 0 ? <><span class="n">{n}</span> {n === 1 ? 'decision' : 'decisions'} since {since}{agreed && ', with nobody against'}.</> : <>Nothing is decided yet.</>}</span></h2>
+{[split.slice(0, FIRST), split.slice(FIRST)].map((some, i) => { const list = <ol class="splits">{some.map((d) => <li id={d.id}><p class="when">{day(d.date)}</p><h3 class={asked(d)}><a class="q" href={to(d)}>{d.title}.</a> <span class="a" set:html={result(d)} /></h3><Fragment set:html={tally(d) + voters(d, c.whose, correctionUrl(`/${c.id}/laws`, d.id))} /></li>)}</ol>; return some.length > 0 && (i === 0 ? list : <details class="fold"><summary>{some.length} more split {some.length === 1 ? 'vote' : 'votes'}</summary>{list}</details>); })}
+{(split.length > 0 ? [[], others] : [others.slice(0, FEW), others.slice(FEW)]).map((some, i) => { const list = days(some).map(([date, on]) => <><p class="on">{day(date)}</p><ul>{on.map((d) => <li id={d.id}>{d.url ? <a href={d.url}>{d.title}</a> : d.title} <span class="came">{plainly(d)}</span></li>)}</ul></>); return some.length > 0 && (i === 0 ? <div class="quiet">{list}</div> : <details class="fold quiet"><summary>{some.length} {split.length > 0 ? 'other' : 'more'} {some.length === 1 ? 'decision' : 'decisions'}{split.length > 0 && agreed && ', with nobody against'}</summary>{list}</details>); })}
+{planned.length > 0 && <details class="fold ahead" id="agenda"><summary>{planned.length} {planned.length === 1 ? 'thing' : 'things'} on the next {agendas.length > 1 ? 'agendas' : 'agenda'}, not decided yet</summary>
+  {agendas.map(({ date, list, line, page }) => <>
+    <p class="undecided" data-agenda={date} data-looked={c.changed}><b>{line[0]}</b> <span>{line[1]}</span></p>
+    <ul>{list.map((d) => <li id={d.id}>{d.url ? <a href={d.url}>{d.title}</a> : d.title}</li>)}</ul>
+    {page && <p class="links"><a class="more" href={page.url}>The whole agenda{page.items && `, with ${page.items} items`}</a></p>}
+  </>)}</details>}
+<p class="note apart">Does a line here name a private person? <a href="/about#private">Tell us in private</a>, and it can be gone within minutes.</p>

@@ -31,6 +31,13 @@ const same = {
   students: "students",
   graduation: "graduation",
 };
+/** Which way the page says it goes, and the word that the same question gets here. */
+const ways = [
+  [/went up /, "Up."],
+  [/went down /, "Down."],
+  [/about as many/, "About the same."],
+  [/goes up and down/, "It goes up and down."],
+];
 const every = Number(process.env.EVERY ?? 7);
 const [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
 const ids = db
@@ -46,6 +53,13 @@ const off = {};
 for (const id of ids) {
   const b = await open(env, id);
   for (const fact of b.rows.facts) {
+    if (fact.id === "crime") {
+      const over = topicOf.get("crime").over(b);
+      const page = ways.find(([said]) => said.test(fact.say))?.[1];
+      checked++;
+      if (over && over.word !== page)
+        (off["crime, the word"] ??= []).push([id, page ?? "none", fact.say, over.word, over.say]);
+    }
     const topic = topicOf.get(same[fact.id]);
     if (!topic) continue;
     const said = topic.tell(b);

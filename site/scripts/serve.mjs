@@ -1,11 +1,13 @@
 /* Serve dist/ the way Cloudflare will: redirects first, then /wa/answers/x is answers/x.html, compressed. A place
    with no page of its own is drawn from build/us.db, and 404.html is for the rest. DIST serves another folder.
-   FROM=http://127.0.0.1:4321 takes the pages from a running `astro dev`. node scripts/serve.mjs [port] */
+   FROM=http://127.0.0.1:4321 takes the pages from a running `astro dev`. SILENT=1 is a site where
+   nothing answers questions. node scripts/serve.mjs [port] */
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { createGzip } from 'node:zlib';
-import { find, page, picture, zipCode } from './place.mjs';
+import * as answers from './answers.mjs';
+import { answerPage, answerPicture, find, page, picture, zipCode } from './place.mjs';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), port = Number(process.argv[2] ?? 4321);
 const types = { '.webp': 'image/webp', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
@@ -28,6 +30,14 @@ createServer((req, res) => answer(req, res).catch((error) => { console.error(req
 async function answer(req, res) {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/find') { const q = url.searchParams.get('q') ?? '', said = JSON.stringify({ places: find(q), ...(await zipCode(q)) }); res.writeHead(200, { 'content-type': 'application/json' }).end(said); return; }
+  /* A question, an answer's own page, the same as JSON, and its picture, from the Worker's own code. */
+  const asked = /^(?:\/card)?(\/[a-z]{2}(?:\/[a-z0-9-]+){0,2}\/ask\/[a-z0-9/-]+?)(\.json|\.png)?$/.exec(url.pathname);
+  if (answers.ready && !process.env.SILENT && (url.pathname === '/answer' || asked)) {
+    const a = await (asked ? answers.at(asked[1]) : answers.to(req.method === 'POST' ? await new Response(req).text() : JSON.stringify(Object.fromEntries(url.searchParams))));
+    if (a && asked && asked[2] === '.png') { res.writeHead(200, { 'content-type': 'image/png' }).end(await answerPicture(a)); return; }
+    if (a && asked && !asked[2]) { res.writeHead(200, { 'content-type': types['.html'] }).end(answerPage({ link: asked[1], ...a }, await text('/_answer'))); return; }
+    if (a || !asked || asked[2]) { res.writeHead(a ? 200 : asked ? 404 : 400, { 'content-type': 'application/json' }).end(JSON.stringify(a ?? { error: 'No such answer.' })); return; }
+  }
   /* The Worker answers with the state Cloudflare attached to the request. STATE= tries another one, or none. */
   if (url.pathname === '/where') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'private, no-store' }).end(JSON.stringify({ state: process.env.STATE ?? 'oh' })); return; }
   /* What the Worker says is being added right now. LIVE is a made-up file in its shape, for trying the pages. */

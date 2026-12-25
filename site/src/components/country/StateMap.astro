@@ -1,49 +1,23 @@
 ---
-/* One state, turned upright. Its counties are links, and every point is a government. On is always yellow, here
-   as on the map of the country. While fewer than ten are on, each is drawn large, with its name and what is here. */
-import { dots, rows } from '../../country/db.ts';
-import { cone } from '../../country/geo.ts';
-import { mapOf } from '../../country/near.ts';
-import { order, thing } from '../../country/records.ts';
-import type { Card } from '../../country/types.ts';
-import { list } from '../../country/words.ts';
+/* One state, turned upright, as it stands after a press on the map of the country. Its largest places have their names. A
+   press on a name or a point opens that place, and a press anywhere else goes closer, to the towns there. Without a script
+   every county and every name is a link. */
+import { closer } from '../../country/closer.ts';
+import { besideOf, drawing, frameOf, named, ranked, townsOf } from '../../country/closeup.ts';
+import { fit } from '../../country/camera.ts';
+import '../../styles/map.css';
 interface Props { id: string; name: string }
-const { id, name } = Astro.props;
-const m = mapOf(id), at = cone(m.cone);
-const county = Object.fromEntries(rows<{ id: string; name: string; geoid: string }>(`SELECT id, name, geoid FROM places WHERE state = ? AND kind = 'county' AND active = 1`, id).map((c) => [c.geoid, c]));
-const holds = Object.fromEntries(rows<{ json: string }>('SELECT json FROM cards WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(m.few.map((f) => f.id))).map(({ json }) => { const c = JSON.parse(json) as Card; return [c.id, list(order.filter((r) => c.squares[r]?.own === 'loaded').slice(0, 2).map(thing))]; }));
-
-/* The few lights come first, then the largest cities, as long as no two names touch. A name stays inside its own state when either side has room. */
-interface Label { name: string; says?: string; x: number; y: number; flip: boolean; minor: boolean }
-const labels: Label[] = [], all = (l: { name: string; says?: string }) => (l.name.length + (l.says ? l.says.length + 2 : 0)) * (labels.length < 5 ? 25 : 14) + (l.says ? 52 : 34);
-/* No label is wider than half the map, so one side always has room. A longer one goes on in the next line. */
-const half = m.width / 2, wide = (l: { name: string; says?: string }) => Math.min(half, all(l)), lines = (l: { name: string; says?: string }) => Math.ceil(all(l) / half);
-/* The first four names also show on a phone, where the map is small and the letters are not. */
-const span = (l: Label) => (l.flip ? [l.x - wide(l), l.x] : [l.x, l.x + wide(l)]);
-function put(name: string, x: number, y: number, says?: string) {
-  const over = (flip: boolean) => { const far = wide({ name, says }) * (flip ? -1 : 1); return [0.4, 0.7, 1].filter((k) => !m.holds([x + far * k, y])).length + (x + far < 0 || x + far > m.width * 0.97 ? 9 : 0); };
-  const label: Label = { name, says, x, y, flip: over(true) < over(false), minor: labels.length >= 4 && !says }, [left, right] = span(label);
-  if (!labels.some((l) => { const [a, b] = span(l); return Math.abs(l.y - y) < (labels.length < 5 ? 26 : 17) * (lines(l) + lines(label)) && left < b && a < right; })) labels.push(label);
-}
-for (const f of m.few) put(f.name, f.x, f.y, holds[f.id]);
-const few = new Set(m.few.map((f) => f.id));
-for (const c of dots().filter((d) => d.state === id && !few.has(d.id) && (d.kind === 'city' || (d.kind === 'town' && d.population)) && d.lat !== null).sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).slice(0, 60)) if (labels.length < 14) put(c.name, ...at(c.lon!, c.lat!));
-const SIZE = [4.4, 7, 10], any = dots().some((d) => d.state === id && d.lit);
+const { id, name } = Astro.props, c = closer(id), towns = townsOf(c, id), [l, t, r, b] = frameOf(c);
+/* The names are placed for a phone. Where there is more room the script places them again. */
+const WIDE = 390, high = (WIDE * (b - t)) / (r - l), { html } = named(ranked(towns.filter((t) => !t.small), besideOf(c), false), fit([l, t, r, b], WIDE, high, [0, 0, 0, 0]), WIDE, high, { most: 10, width: (n) => n.length * 7.9, quiet: false });
 ---
-<div class="state-map">
-  <div class="night">
-    <svg viewBox={`0 0 ${m.width} ${m.height}`} role="group" aria-label={`Map of ${name}. Each county is a link. Each point is a county, city, town or district.`}>
-      <path class="near" d={m.near} />
-      {m.counties.map((c) => county[c.geoid] ? <a href={`/${county[c.geoid].id}`} aria-label={county[c.geoid].name}><title>{county[c.geoid].name}</title><path d={c.d} /></a> : <a><path d={c.d} /></a>)}
-      <path class="edge" d={m.edge} />
-      {m.off && <path class="dot d0" stroke-width="3" d={m.off} />}
-      {m.on.map((d, i) => d && <path class="dot lamp" stroke-width={SIZE[i]} d={d} />)}
-      {m.few.map((f) => <><circle class="glow" cx={f.x.toFixed(1)} cy={f.y.toFixed(1)} r="24" /><circle class="few" cx={f.x.toFixed(1)} cy={f.y.toFixed(1)} r="10" /></>)}
-    </svg>
-    {labels.map((l) => <span class:list={['town', l.flip && 'flip', l.minor && 'minor', l.says && 'lit']} aria-hidden="true" style={`left:${((l.x / m.width) * 100).toFixed(1)}%;top:${((l.y / m.height) * 100).toFixed(1)}%`}>{l.name}{l.says && <span>, {l.says}</span>}</span>)}
+<div class="state-map" data-state={id} data-name={name}>
+  <div class="stage" style={`aspect-ratio:${r - l}/${b - t};--shape:${((r - l) / (b - t)).toFixed(3)}`}>
+    <svg class="close1" viewBox={`${l} ${t} ${r - l} ${b - t}`} role="group" aria-label={`Map of ${name}. Each dot is a city or town.`}><g set:html={drawing(c, id, towns)} /></svg>
+    <div class="tags" set:html={html} />
+    <a class="back1" hidden></a>
+    <div class="maptip" hidden></div>
   </div>
-  <div class="mapkey">
-    {any && <p><i class="k-on"></i><b>On.</b> At least one of its records is here.{m.few.length === 0 && ' A larger light has more of them.'}</p>}
-    <p><i class="k-off"></i><b>Off.</b> We know it exists. Its own records aren’t here yet.</p>
-  </div>
+  <p class="how1"><span>{towns.length ? 'Each dot is a town. Press near yours to look closer.' : ''}</span> <a hidden></a></p>
 </div>
+<script>import '../../scripts/state-map.ts';</script>

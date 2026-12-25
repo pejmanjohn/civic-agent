@@ -12,16 +12,19 @@ import csv
 import hashlib
 import json
 import re
+import shlex
+import sys
 import tempfile
 import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 from functools import lru_cache
 from itertools import islice
 from math import cos, hypot, radians
 from pathlib import Path
 
-from engine import documents, online, registry, source
+from engine import documents, next as hand, online, registry, source
 from engine.online import joined, shown_name
 
 KINDS = ("county", "city", "town", "school", "district")
@@ -38,14 +41,14 @@ SHORT = {
     "dist": "district", "distr": "district", "dst": "district", "co": "county", "cty": "county", "cnty": "county", "twp": "township", "twsp": "township", "tp": "township", "boro": "borough", "vlg": "village", "vil": "village", "vill": "village",
     "st": "saint", "ste": "sainte", "mt": "mount", "mtn": "mountain", "ft": "fort", "pt": "point", "spgs": "springs", "spg": "spring", "hts": "heights", "hgts": "heights", "jct": "junction", "lk": "lake", "vly": "valley", "gr": "grove", "bch": "beach",
     "n": "north", "s": "south", "e": "east", "w": "west", "no": "north", "so": "south", "nw": "northwest", "ne": "northeast", "sw": "southwest", "se": "southeast",
-    "fpd": "fire protection district", "fd": "fire district", "prot": "protection", "protec": "protection", "pro": "protection", "pkd": "park district", "pk": "park", "lib": "library", "lbry": "library", "libr": "library", "cem": "cemetery", "san": "sanitary",
+    "fpd": "fire protection district", "rfpd": "rural fire protection district", "swcd": "soil water conservation district", "rfd": "rural fire district", "est": "estate", "maint": "maintenance", "fd": "fire district", "prot": "protection", "protec": "protection", "pro": "protection", "pkd": "park district", "pk": "park", "lib": "library", "lbry": "library", "libr": "library", "cem": "cemetery", "san": "sanitary",
     "hosp": "hospital", "mosq": "mosquito", "abate": "abatement", "wtr": "water", "swr": "sewer", "drng": "drainage", "drn": "drainage", "ud": "utility district", "mud": "municipal utility district", "pud": "public utility district", "rud": "road utility district",
     "wcid": "water control and improvement district", "fwsd": "fresh water supply district", "mmd": "municipal management district", "lid": "levee improvement district", "util": "utility", "imp": "improvement", "impr": "improvement", "impt": "improvement", "improv": "improvement",
     "auth": "authority", "svc": "service", "svcs": "service", "serv": "service", "services": "service", "mun": "municipal", "muni": "municipal", "pub": "public", "rec": "recreation", "metro": "metropolitan", "conserv": "conservation", "irrig": "irrigation", "recl": "reclamation",
     "mgmt": "management", "ctr": "center", "gen": "general", "transp": "transportation", "emer": "emergency", "emerg": "emergency", "assn": "association", "servs": "service", "vets": "veterans", "amb": "ambulance", "arpt": "airport", "ltg": "lighting", "cnsv": "conservation", "abt": "abatement", "prev": "prevention", "mtd": "mass transit district", "jcd": "junior college district", "dd": "drainage district", "hd": "hospital district", "wid": "water improvement district", "wd": "water district", "wa": "water authority", "ra": "river authority", "sud": "special utility district", "fcd": "flood control district", "crd": "conservation and reclamation district", "wcd": "water conservation district", "gwcd": "groundwater conservation district", "dis": "district", "fst": "forest", "prsv": "preserve", "id": "improvement district", "msd": "municipal school district", "utilities": "utility", "val": "valley", "counties": "county", "healthcare": "health care", "jpa": "joint powers authority", "dept": "department", "sheriffs": "sheriff",
 }
 # The same letters are something else in another state.
-ESD = {"tx": "emergency service district", "il": "elementary school district", "az": "elementary school district", "ca": "elementary school district"}
+ESD = {"tx": "emergency service district", "il": "elementary school district", "az": "elementary school district", "ca": "elementary school district", "or": "education service school district", "wa": "educational service school district"}
 OF_COUNTY = r"^(\S+ .+?) ?of ([A-Z][\w .]+ County)$"
 NUMBERS = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9", "x": "10"}
 LITTLE = {"the", "of", "and", "total", "totals"}
@@ -54,11 +57,13 @@ SAYS_KIND = {"county": {"county", "parish"}, "city": {"city", "village", "boroug
              "school": {"school", "schools", "district", "public", "independent", "unified", "community", "consolidated", "central", "union", "joint", "area", "regional", "local", "city", "county", "elementary", "high", "exempted", "village", "corporation", "corp",
                         "department", "education", "system", "number", "cooperative", "enlarged", "free", "common", "township", "borough", "town", "reorganized", "r", "junior"}}
 # Words of a special district's name that its own papers leave out half the time.
-SOFT = {"protection", "public", "service", "community", "county", "special", "municipal", "township", "rural", "area"}
+SOFT = {"protection", "public", "service", "community", "county", "special", "municipal", "township", "rural", "area", "maintenance", "joint"}
 DOES = {"fire", "library", "park", "water", "sewer", "sanitary", "cemetery", "road", "highway", "hospital", "mosquito", "utility", "drainage", "levee", "improvement", "conservation", "irrigation", "airport", "transit", "port", "health", "housing", "authority", "ambulance", "emergency",
         "sanitation", "recreation", "metropolitan", "protection", "reclamation", "management"}
 # Those that no town has in its name. Deer Park and Port Republic are cities.
-ONLY_DISTRICTS = {"district", "authority", "cemetery", "mosquito", "sanitary", "irrigation", "drainage", "levee", "utility", "reclamation", "ambulance", "library", "agency", "commission", "protection"}
+ONLY_DISTRICTS = {"district", "authority", "cemetery", "mosquito", "sanitary", "irrigation", "drainage", "levee", "utility", "reclamation", "ambulance", "library", "agency", "commission", "protection", "vector", "extension"}
+RUN_BY = "the name of the schools that a city or county runs"
+LEFT_ALONE = ("another kind of place", "a total", "you said no")
 NEXT_DOOR = 130      # Kilometers between the middles of two counties that one district can reach across.
 TYPES = {"c": "city", "v": "city", "b": "city", "t": "town", "city": "city", "cities": "city", "village": "city", "villages": "city", "borough": "city", "municipality": "city", "town": "town", "towns": "town", "township": "town", "county": "county", "counties": "county", "parish": "county", "special": "district"}
 POLICE = {"police", "department", "sheriff", "office", "bureau"}
@@ -75,6 +80,7 @@ class Row:
     place: str = ""
     how: str = ""
     near: list = field(default_factory=list)
+    was: str = ""            # The place it had before somebody said no.
     size: float = 0          # Its first number, when proof.json says which column that is. The largest open row is asked about first.
 
 
@@ -88,13 +94,24 @@ class _Read:
 
 def _tokens(text) -> list[str]:
     plain = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().lower().replace("'", "")
+    plain = re.sub(r"\b(\d+)-?j\b", r"\1", plain)            # 27J is district 27, in more than one county.
     plain = re.sub(r"(\d)-([a-z])\b", r"\1\2", re.sub(r"\bc ?& ?rd\b", "crd", plain)).replace("&", " and ")
     found = []
     for word in re.findall(r"[a-z]+|\d+[a-z]?(?![a-z0-9])|\d+", re.sub(r"\bnos?\b\.? ?(?=\d)|#", " ", plain)):
         found += SHORT[word].split() if word in SHORT else [word.lstrip("0") or "0"] if word[0].isdigit() else [word]
     if len(found) > 1 and found[-1] in NUMBERS:
         found[-1] = NUMBERS[found[-1]]
-    return [w for w in found if w not in LITTLE] or found
+    return [_single(w) for w in found if w not in LITTLE] or found
+
+
+def _single(word) -> str:
+    """Park & Rec and Parks and Recreation are the same. Dallas loses its s on both sides, so nothing is lost."""
+    return word[:-1] if len(word) > 4 and word[-1] == "s" and word[-2] not in "su" else word
+
+
+def _key_of(words) -> str:
+    """Written together, because Dubois is Du Bois and Lagrange is La Grange."""
+    return _single("".join(words))
 
 
 def _core(words, kind) -> tuple[str, ...]:
@@ -126,16 +143,30 @@ class _Places:
             for words in [self.words[p.id], *map(_tokens, others)]:
                 core = _core(words, p.kind)
                 named = [w for w in core if not w[0].isdigit()]
-                for key in {"".join(core)} | ({"".join(named)} if p.kind == "school" else set()) - {""}:
+                for key in {_key_of(core)} | ({_key_of(named)} if p.kind == "school" else set()) - {""}:
                     self.by_name[p.kind, key].add(p.id)
                 for word in core:
                     self.by_word[p.kind, word].add(p.id)
             for number in _numbers(self.words[p.id]):
                 self.by_number[p.kind, number].add(p.id)
             if p.kind == "district":
-                self.by_loose[_loose(self.words[p.id])].add(p.id)
+                for some in (self.words[p.id], [w for w in self.words[p.id] if not w[0].isdigit()]):
+                    self.by_loose[_loose(some)].add(p.id)
         self.counties = {"".join(_core(self.words[id], "county")): id for id, p in self.of.items() if p.kind == "county"}
+        self.within = defaultdict(set)
         self.is_in = {id: set(p.counties) or ({id} if p.kind == "county" else set()) for id, p in self.of.items()}
+
+        for id, counties in self.is_in.items():
+            for county in ("", *counties):
+                self.within[self.of[id].kind, county].add(id)
+
+        # Where a city or a county runs the schools, they have no address of their own, and their numbers belong to it.
+        self.runs = defaultdict(set)
+        with (registry.FOLDER / "evidence" / "dependent-schools.tsv").open(encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                # A county's community college or its charter for young people in custody isn't what a neighbor calls its schools.
+                if row["parent"] in self.of and not re.search(r"\b(?:academy|charter|colleges?|coll|institute|technical)\b", row["name"], re.I):
+                    self.runs[_key_of(_core(_tokens(row["name"]), "school"))].add(row["parent"])
 
     def county(self, text) -> str:
         return self.counties.get("".join(_core(_tokens(text), "county")), "") if re.search("[A-Za-z]", text) else ""
@@ -148,18 +179,20 @@ def _places(state):
 
 def _read_name(row, world) -> _Read:
     """Take the row's own number and its county out of its name."""
-    text = re.sub(r"\bESD\b", ESD.get(world.state, "ESD"), re.sub(r"\b([A-Z]*ISD)[a-z]\b", r"\1", row.name))              # Texas writes "Big Sandy ISDa" and "ISDb".
+    text = re.sub(r"(?i)\bESD\b", ESD.get(world.state, "ESD"), re.sub(r"\b([A-Z]*ISD)[a-z]\b", r"\1", row.name))              # Texas writes "Big Sandy ISDa" and "ISDb".
+    text = re.sub(r"(\d)-1/2\b", r"\1-5", text)            # 143-1/2 is what others write as 143-5.
     text = re.sub(r"(?i)\bst(?=\.? (?:ltg|light))", "street", text)
     if len(row.code) > 2 and row.code in text and text != row.code:
         text = text.replace(row.code, " ")
     of = re.search(OF_COUNTY, text)
     if of and world.county(of[2]):
         return _Read(_tokens(of[1]), world.county(of[2]))
+    text = re.sub(r"^\s*(?:[A-Z]{2,4} )?\d{2,}[A-Z]?\s*[-:]\s+(?=[A-Za-z.]{2})", "", text)            # "LEA 010 - Alamance-Burlington Schools"
     county, tail = "", re.search(r"(?:\s-\s|[\[(])\s*([A-Za-z .']{3,30}?)\s*[\])]?\s*$", re.sub(r"\(\s*\)", " ", text))
     if tail:
         county = world.county(tail[1])
         text = re.sub(r"\(\s*\)", " ", text)[:tail.start()] if county else text
-    short = re.fullmatch(r"\s*([UEH]) (\d+[A-Z]?)\s*", text)                       # Illinois writes "U 10" for a unit district.
+    short = re.fullmatch(r"\s*([UEH]) (\d+[A-Z]?(?:-5)?)\s*", text)                       # Illinois writes "U 10" for a unit district.
     words = [{"U": "unified", "E": "elementary", "H": "high"}[short[1]], "school", *_tokens(short[2])] if short else _tokens(re.sub(r"[\[(][^\])]*[\])]", " ", text) or text) or _tokens(text)
     police = bool({"police", "sheriff"} & set(words))
     if police:
@@ -169,7 +202,7 @@ def _read_name(row, world) -> _Read:
 
 def _typed_kind(row) -> str:
     """The kind of place that the row's type column says in so many words."""
-    typed = set(_tokens(row.kind))
+    typed = set(_tokens(row.kind)) | set(row.kind.lower().split())
     return "school" if typed & {"school", "schools", "college"} else next((TYPES[w] for w in [row.kind.strip().lower(), *sorted(typed)] if w in TYPES), "")
 
 
@@ -178,7 +211,7 @@ def _worded_kind(words) -> str:
     has = set(words)
     if has & {"school", "schools", "unified", "college"}:
         return "school"
-    if has & ONLY_DISTRICTS or len(has & DOES) > 1:
+    if has & ONLY_DISTRICTS or len(has & DOES) > 1 or len(words) > 1 and words[-1] in ("road", "fire", "sewer", "hospital", "recreation"):
         return "district"
     return {"county": "county", "parish": "county", "township": "town", "village": "city", "borough": "city"}.get(words[-1] if words else "", "")
 
@@ -196,17 +229,56 @@ def _named(words, kind, world) -> set[str]:
     """Places of this kind whose own words are exactly these."""
     core = _core(words, kind)
     named = [w for w in core if not w[0].isdigit()]
-    found = set(world.by_name.get((kind, "".join(core)), ()))
+    found = set(world.by_name.get((kind, _key_of(core)), ()))
     if kind == "school":
-        found |= world.by_name.get((kind, "".join(named)), set()) if named else world.by_number.get((kind, core[0]), set()) or world.by_number.get((kind, core[0].rstrip("abcdefghijklmnopqrstuvwxyz")), set())
+        found |= world.by_name.get((kind, _key_of(named)), set()) if named else world.by_number.get((kind, core[0]), set()) or world.by_number.get((kind, core[0].rstrip("abcdefghijklmnopqrstuvwxyz")), set())
     if not named:           # "U 10" has nothing but a number, so 143 isn't 143-5.
         found = {id for id in found if _numbers(world.words[id]) == set(core)} or found
     return {id for id in found if not named or _fits(words, world.words[id])}
 
 
+def _by_its_number(words, county, world) -> set[str]:
+    """School districts of this county with this row's number and one of its words: "Salem 24j School" is Salem-Keizer School District 24J."""
+    own = {w for w in _core(words, "school") if not w[0].isdigit()}
+    found = set().union(*(world.by_number.get(("school", n), set()) for n in _numbers(words)))
+    return {id for id in found if county in world.is_in[id] and own & set(_core(world.words[id], "school")) and _fits(words, world.words[id])} if own else set()
+
+
+def _runs_them(words, county, world) -> str:
+    """The city or county that runs these schools, when there is only one of that name. Fairfax has both, and then the row has to say which."""
+    found = {id for id in world.runs.get(_key_of(_core(words, "school")), ()) if not county or county in world.is_in[id]}
+    for word, kind in (("county", "county"), ("city", "city"), ("town", "town")):
+        if len(found) > 1 and word in words:
+            found = {id for id in found if world.of[id].kind == kind}
+    return next(iter(found)) if len(found) == 1 else ""
+
+
 def _nearly(words, county, world) -> set[str]:
-    """Special districts of this county whose name differs only in the words that come and go."""
-    return {id for id in world.by_loose.get(_loose(words), ()) if county in world.is_in[id] and _fits(words, world.words[id])}
+    """Special districts of this county whose name differs only in the words that come and go, or in a number that one side leaves out."""
+    for some in (words, [w for w in words if not w[0].isdigit()]):
+        found = {id for id in world.by_loose.get(_loose(some), ()) if county in world.is_in[id] and _fits(words, world.words[id])} if _loose(some) else set()
+        if found:
+            return {id for id in found if _numbers(world.words[id]) == _numbers(words)} or found
+    return set()
+
+
+def _cut_at(rows) -> int:
+    """How many letters this file has room for, or 0. "LAUDERDALE LAK" and "SATELLITE BEAC" are both 14 long, and hardly any is longer."""
+    names = {r.name for r in rows if not online.ADDED_UP.search(r.name)}
+    lengths = Counter(map(len, names))
+    return next((most for most in sorted(lengths, reverse=True) if most >= 10 and lengths[most] >= 4 and lengths[most] > 1.5 * lengths[most - 1]
+                 and sum(n for long, n in lengths.items() if long > most) <= .03 * len(names)), 0)
+
+
+def _starting(words, kind, county, world) -> set[str]:
+    """Places of this county that begin with these words, the last of which may be only the start of one, or of a word such as City."""
+    n, longer, whole = len(words) - 1, set(), set()
+    for id in world.within.get((kind, county), ()):
+        theirs = world.words[id]
+        if theirs[:n] == words[:n]:
+            longer |= {id} if len(theirs) > n and theirs[n].startswith(words[n]) else set()
+            whole |= {id} if len(theirs) == n and any(w.startswith(words[n]) for w in SAYS_KIND[kind]) else set()
+    return longer or whole
 
 
 def _one(found, words, row, county, world) -> str:
@@ -241,7 +313,7 @@ def match(rows: list[Row], state: str, kinds=(), known: dict | None = None) -> l
         # When every other kind in the table says what it is, a bare name is a city's.
         others = Counter(kind_is)
         bare = "city" if "city" in only and all(others[k] >= 3 for k in only if k != "city") else ""
-        could, alone = [], []
+        could, alone, cut = [], [], _cut_at(rows)
         for n, (row, said) in enumerate(zip(rows, read)):
             row.place, row.how, row.near = "", "", []
             kind, here = kind_is[n] or bare, county_is[n]
@@ -258,6 +330,17 @@ def match(rows: list[Row], state: str, kinds=(), known: dict | None = None) -> l
             id, how = _one(found, said.words, row, here, world), "name and county"
             if not id and here and kind == "district":
                 id, how = _one(_nearly(said.words, here, world), said.words, row, here, world), "nearly the name, and county"
+            if not id and here and kind == "school":
+                id, how = _one(_by_its_number(said.words, here, world), said.words, row, here, world), "nearly the name, the district's number, and county"
+            if not id and not every and (kind == "school" or not kind and "school" in said.words):
+                row.place = _runs_them(said.words, here, world)
+                if row.place:
+                    row.how = RUN_BY
+                    continue
+            if not id and len(row.name) == cut:
+                words = [*said.words[:-1], re.findall("[a-z0-9]+|$", row.name.lower())[-2:][0]]         # The S that is left of Shores isn't South.
+                id, how = _one(_starting(words, kind, here, world), words, row, here, world), "the start of its name, which the file cut off, and county"
+                id = id if here else ""
             if id and not here:
                 how, exact = "name, and no other place has it", said.words == world.words[id]
                 shared = len(sharing[kind_is[n], "".join(_core(said.words, kind_is[n] or "city"))]) > 1 and not exact
@@ -275,9 +358,13 @@ def match(rows: list[Row], state: str, kinds=(), known: dict | None = None) -> l
     both = [l == c for l, c in zip(learned_county, county) if l and c]
     if both.count(False) <= .02 * len(both):            # Otherwise the number itself says which county is home.
         _next_door(rows, read, kind_is, county_is, world)
-    for n, (row, said) in enumerate(zip(rows, read)):
-        if not row.place and row.how != "another kind of place":
-            row.near = (row.near or _closest(said.words, (kind_is[n],) if kind_is[n] else only or KINDS, county_is[n], world))[:3]
+    for row in rows:
+        if not row.place and online.ADDED_UP.search(row.name):
+            row.how, row.near = "a total", []
+    still = [n for n, row in enumerate(rows) if not row.place and row.how not in LEFT_ALONE]
+    for n in still:
+        kinds = (kind_is[n],) if kind_is[n] else only or KINDS
+        rows[n].near = (rows[n].near or _alike(read[n].words, kinds, county_is[n], world, len(still)) or _closest(read[n].words, kinds, county_is[n], world))[:3]
     return rows
 
 
@@ -414,8 +501,15 @@ def _agree(mine, theirs) -> bool:
 # What stays open
 
 def _apart(rows, read, world):
-    """Two different names can't both be one place. When one of them is written exactly like ours, the other is somebody else."""
-    names = defaultdict(set)
+    """Two different names can't both be one place. When one of them is written exactly like ours, the other is somebody else.
+    And Road District 6 and 8 aren't both the Road District."""
+    names, numbers = defaultdict(set), defaultdict(set)
+    for row, said in zip(rows, read):
+        if row.place:
+            numbers[row.place].add(frozenset(_numbers(said.words)))
+    for row, said in zip(rows, read):
+        if row.how.startswith("nearly") and len(numbers[row.place]) > 1 and _numbers(said.words) != _numbers(world.words[row.place]):
+            row.near, row.place, row.how = [row.place], "", "another row has that name with another number"
     for row, said in zip(rows, read):
         if row.place:
             names[row.place].add("".join(said.words))
@@ -452,6 +546,16 @@ def _far(a, b) -> float:
     return hypot(x, y) * 111
 
 
+def _alike(words, kinds, county, world, many) -> list[str]:
+    """Places of this county that are spelled nearly the same, for a typing mistake. Not for thousands of rows, because it is slow."""
+    text, near = "".join(words), world.within
+    listed = [id for kind in kinds for id in near.get((kind, county), ())] if county else []
+    if not listed or many * len(listed) > 200_000:
+        return []
+    scores = [(SequenceMatcher(None, text, "".join(world.words[id])).ratio() * (1 if _fits(words, world.words[id]) else .5), id) for id in listed]
+    return [id for score, id in sorted(scores, key=lambda s: (-s[0], s[1])) if score > .7]
+
+
 def _closest(words, kinds, county, world) -> list[str]:
     """The likeliest places for a row that isn't sure, best first."""
     scores = Counter()
@@ -468,7 +572,7 @@ def _closest(words, kinds, county, world) -> list[str]:
 
 MANY = {"county": "counties", "city": "cities and villages", "town": "townships and towns", "school": "school districts", "district": "special districts"}
 SHOWN = 12           # Lines of each kind on the screen. The file has them all.
-LIST = ("answer", "place", "kind", "how", "code", "name", "county", "maybe")
+LIST = ("answer", "place", "kind", "how", "code", "name", "county", "maybe", "row")
 
 
 class Refused(Exception):
@@ -517,7 +621,7 @@ def columns(path: Path, spec: dict) -> str:
         says = f"Sheets: {', '.join(shown_name(s, 40) for s in others[:20])}. This is {'the first' if not spec.get('sheet') else shown_name(spec['sheet'], 40)}. Choose one with --sheet.\n" if len(others) > 1 else ""
         at, first = _headed(path, spec)
     except (documents.CannotRead, documents.NotThere, ValueError) as error:
-        return f"{says}{error}."
+        return says + shown_name(error, 300) + "."
     lines = [f"  {shown_name(k, 60)}: {shown_name(next((r[k] for r in first if str(r.get(k, '')).strip()), ''), 40) or '(blank)'}" for k in first[0] if k] if first else []
     return says + (f"Columns, in row {at}" + f", so add --header-row {at}" * (at != int(spec.get("header_row") or 1)) + ", with an example of each:\n" + "\n".join(lines[:60]) if lines else "There is no table in it.")
 
@@ -548,32 +652,85 @@ def run(folder: Path, file="", doc="", id="", name="", county="", type="", kinds
         raise Refused(f"proof.json isn't JSON: {error}.") from None
     specs = [r for r in online._replays(given) if (not doc or r.get("doc") == doc) and (not id or r.get("id_column") == id) and r.get("id_column")]
     asked = {k: v for k, v in {"sheet": sheet, "header_row": header_row, "file": inside, "where": dict(_pair(w) for w in where)}.items() if v}
-    spec = {**(specs[0] if specs else {}), **asked}
-    id = id or spec.get("id_column", "")
+    id = id or (specs[0]["id_column"] if specs else "")
+    specs = [s for s in specs if s["id_column"] == id]
+    home = registry.place("/".join(folder.relative_to(source.PLACES).parts[:-1]))
+    every, codes, opened = {}, [], {}
     with tempfile.TemporaryDirectory() as into:
-        path, doc = _file(file, doc or spec.get("doc", ""), given, Path(into))
-        try:
-            path, _ = online._inside(path, spec, Path(into))
-            if not id or not name:
-                return f"Say with --id which column has the publisher's number for a place, and with --name which has its name. When only the name is there, it is both.\n{columns(path, spec)}", 2
-            home = registry.place("/".join(folder.relative_to(source.PLACES).parts[:-1]))
-            rows = read(path, spec, id, name, county, type, home.name if home and home.kind == "county" else "")
-        except (documents.CannotRead, documents.NotThere, ValueError) as error:
-            raise Refused(f"{error}.") from None
+        for spec in [{**s, **asked} for s in specs] or [asked]:            # One for each year, or for each county's sheet.
+            wanted = doc or spec.get("doc", "")
+            if wanted not in opened:
+                opened[wanted] = _file(file, wanted, given, Path(into))
+            path, spec["doc"] = opened[wanted]
+            try:
+                path, _ = online._inside(path, spec, Path(into))
+                if not id or not name:
+                    return f"Say with --id which column has the publisher's number for a place, and with --name which has its name. When only the name is there, it is both.\n{columns(path, spec)}", 2
+                lies = spec.get("sheet") if _places(state).county(spec.get("sheet") or "") else home.name if home and home.kind == "county" else ""
+                rows = read(path, spec, id, name, county, type, lies)
+            except (documents.CannotRead, documents.NotThere, ValueError) as error:
+                raise Refused(shown_name(error, 300) + ".") from None            # It may repeat a name out of the file.
+            codes.append((spec, {r.code for r in rows}))
+            for row in rows:
+                same = every.setdefault(_key(row), row)
+                same.size = max(same.size, row.size)
+    rows = list(every.values())
     if not rows:
-        raise Refused("No row has both. " + ("Is --where right?" if spec.get("where") else "Is --header-row right?"))
+        raise Refused("No row has both. " + ("Is --where right?" if codes[0][0].get("where") else "Is --header-row right?"))
     match(rows, state, kinds, earlier(folder))
     for row in rows:
         if online.gives_orders(f"{row.code} {row.name}"):
             row.place, row.how, row.near = "", "it reads like an order", []
-    desk = source.ROOT / ".civic" / "match" / f"{registry.slug(source.source_id(folder))}--{registry.slug(id) or 'id'}.csv"
+    desk = _desk() / f"{registry.slug(source.source_id(folder))}--{registry.slug(id) or 'id'}.csv"
     answers = _answers(desk, rows, state)
+    before = {code: place for s in specs for code, place in (s.get("places") or {}).items()}
+    for row in rows:            # What the agent had put in proof.json for a row that is open is its decision. Where match is sure, match is right.
+        if not row.place and row.how not in ("you said no", "it reads like an order") and before.get(row.code) in registry.places(state):
+            row.place, row.how, answers[_key(row)] = before[row.code], "you said so", before[row.code]
     places = _places_of(rows)
-    old = {code: place for s in specs for code, place in (s.get("places") or {}).items()}
-    kept = {code: place for code, place in old.items() if code not in places and code in {r.code for r in rows if not r.place and r.how != "you said no"}}
-    _write(proof, given, specs, {"doc": doc, **spec, "id_column": id}, {**places, **kept})
+    _write(proof, given, specs, {**codes[0][0], "id_column": id}, [{code: place for code, place in places.items() if code in held} for _, held in codes])
     _keep(desk, rows, answers)
-    return _report(rows, kept, specs, id, desk), 0
+    given = [("--id", id), ("--name", name), ("--county", county), ("--type", type), *(("--kind", k) for k in kinds), ("--sheet", sheet), ("--header-row", header_row or ""), *(("--where", w) for w in where), ("--inside", inside), ("--doc", doc)]
+    line = " ".join(["./civic match", source.source_id(folder), *([shlex.quote(str(file))] if file else []), *(f"{flag} {shlex.quote(str(v))}" for flag, v in given if v)])
+    _remember(folder, id, {"line": line, "places": places})
+    return _report(rows, specs, id, desk), 0
+
+
+def _desk() -> Path:
+    return hand.notebook() / "match"
+
+
+def _written(folder) -> Path:
+    return _desk() / f"{registry.slug(source.source_id(folder))}.json"
+
+
+def _wrote(folder) -> dict:
+    """What this command put into the record's proof.json, for each column: the line, and the places."""
+    try:
+        return json.loads(_written(folder).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _remember(folder, id, what):
+    _written(folder).write_text(json.dumps({**_wrote(folder), id: what}, ensure_ascii=False), encoding="utf-8")
+
+
+def by_hand(folder: Path, proof: dict, published: dict) -> str:
+    """Every wrong number that ever went in came from places matched by hand. Says what to run when this record has one that neither
+    this command nor main knows, or ""."""
+    known = {(r["id_column"], code, place) for r in online._replays(published) if r.get("id_column") for code, place in (r.get("places") or {}).items()}
+    wrote = _wrote(folder)
+    for spec in online._replays(proof):
+        id = spec.get("id_column") or ""
+        ours = (wrote.get(id) or {}).get("places") or {}
+        off = {code: place for code, place in (spec.get("places") or {}).items() if ours.get(code) != place and (id, code, place) not in known}
+        if off:
+            code, place = next(iter(off.items()))
+            line = (wrote.get(id) or {}).get("line") or f"./civic match {source.source_id(folder)} <the file> --id {shlex.quote(id)} --name <the column with the names>"
+            return (f"{len(off):,} place{'s' * (len(off) != 1)} in proof.json {'were' if len(off) != 1 else 'was'}n't matched by ./civic match, such as \"{shown_name(code, 60)}\" to {shown_name(place, 80)}. Matching by hand is where every wrong number came from. "
+                    f"Run this. It keeps your decisions where it isn't sure itself, and shows them to you:\n  {line}")
+    return ""
 
 
 def _pair(text):
@@ -597,14 +754,22 @@ def _file(file, doc, given, into) -> tuple[Path, str]:
         raise Refused("Say which file, such as: ./civic match <place>/<record> ~/Downloads/rates.xlsx")
     if online.download.address_problem(docs[doc].get("url")):
         raise Refused(f"{doc} has no official https address in proof.json. Give the file instead.")
-    path, _, says, _ = online._open(docs[doc], into)
-    if not path:
-        raise Refused(says)
+    path, level, says, do = online._open(docs[doc], into)
+    if not path or level == "fix":            # The wrong file isn't matched, even when it can be read.
+        raise Refused(f"{shown_name(doc, 40)}: {shown_name(says, 300)} {shown_name(do, 300)}")
+    if says:
+        print(f"{shown_name(doc, 40)}: {shown_name(says, 300)}", file=sys.stderr)            # It may quote what the author wrote.
     return path, doc
 
 
-def _key(row) -> tuple[str, str, str]:
-    return row.code, shown_name(row.name, 120), shown_name(row.county, 60)
+def _key(row) -> str:
+    """The same row the next time. Its own words may be anything, so the list has them cleaned, and finds the row by this."""
+    return hashlib.sha256("\0".join((row.code, row.name, row.county)).encode()).hexdigest()[:12]
+
+
+def _cell(text, most) -> str:
+    """For somebody who opens the list as a spreadsheet: a cell that starts with one of these is a formula."""
+    return shown_name(text, most).lstrip("=+-@")
 
 
 def _answers(desk, rows, state) -> dict:
@@ -612,7 +777,7 @@ def _answers(desk, rows, state) -> dict:
     if not desk.is_file():
         return {}
     with desk.open(encoding="utf-8", newline="") as stream:
-        said = {(r["code"], r["name"], r["county"]): r["answer"].strip() for r in csv.DictReader(stream) if (r.get("answer") or "").strip()}
+        said = {r["row"]: r["answer"].strip() for r in csv.DictReader(stream) if (r.get("answer") or "").strip()}
     ours = registry.places(state)
     for row in rows:
         answer = said.get(_key(row), "")
@@ -621,7 +786,7 @@ def _answers(desk, rows, state) -> dict:
         place = answer if answer in ours else row.near[0] if answer.lower() == "yes" and row.near else row.place if answer.lower() == "yes" else ""
         if not place and answer.lower() != "no":
             raise Refused(f'"{shown_name(answer)}", the answer for {shown_name(row.name)}, isn\'t a place here. Write yes, no or an address such as {state}/riverton.')
-        row.place, row.how = place, "you said so" if place else "you said no"
+        row.was, row.place, row.how = "" if place else row.place, place, "you said so" if place else "you said no"
     return said
 
 
@@ -638,14 +803,14 @@ def _places_of(rows) -> dict[str, str]:
 
 
 def _write(proof, given, specs, fresh, places):
-    """The list goes into every table of proof.json that uses this column, at its end, where nobody has to read past it."""
-    for spec in specs or [fresh]:
-        spec.pop("places", None)
-        spec.pop("matches", None)
-        spec["places"] = places
+    """Each table of proof.json that uses this column gets the places it has, at its end, where nobody has to read past them."""
+    for spec, held in zip(specs, places):
+        for old in ("places", "matches"):
+            spec.pop(old, None)
+        spec["places"] = held
     if not specs:
         others = online._replays(given)
-        fresh = {**{k: v for k, v in fresh.items() if k != "places"}, "period": "", "columns": {}, "places": places}
+        fresh = {"doc": "", **fresh, "period": "", "columns": {}, "places": places[0]}
         given["replay"] = [*others, fresh] if others else fresh
     given["replay"] = given.pop("replay")
     proof.write_text(json.dumps(given, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -658,16 +823,20 @@ def _keep(desk, rows, answers):
         out = csv.writer(stream, lineterminator="\n")
         out.writerow(LIST)
         for row in sorted(rows, key=lambda r: (bool(r.place), -r.size)):
-            out.writerow([answers.get(_key(row), ""), row.place, ours(row).kind if row.place else "", row.how or "open", *_key(row), " ".join(row.near if not row.place else ())])
+            out.writerow([answers.get(_key(row), ""), row.place, ours(row).kind if row.place else "", row.how or "open", _cell(row.code, 60), _cell(row.name, 120), _cell(row.county, 60),
+                          " ".join(row.near if not row.place else ()), _key(row)])
 
 
-def _report(rows, kept, specs, id, desk) -> str:
-    sure, still = [r for r in rows if r.place], [r for r in rows if not r.place and r.how not in ("another kind of place", "you said no")]
+def _report(rows, specs, id, desk) -> str:
+    sure, still = [r for r in rows if r.place], [r for r in rows if not r.place and r.how not in LEFT_ALONE]
     other = [r for r in rows if r.how == "another kind of place"]
     kinds, ways = Counter(registry.place(r.place).kind for r in sure), Counter(r.how for r in sure)
-    lines = [f"{len(rows):,} rows. {len(sure):,} are sure, and stand in proof.json as \"places\" of the column {shown_name(id, 60)}.",
-             "  What they are: " + ", ".join(f"{n:,} {MANY[k]}" for k, n in kinds.most_common()) + "." if sure else "",
+    lines = [f"{len(rows):,} rows. {len(sure):,} {'are' if len(sure) != 1 else 'is'} sure, and in proof.json now" + (": " + ", ".join(f"{n:,} {MANY[k]}" for k, n in kinds.most_common()) if sure else "") + ".",
+             f"  Every row, with what is open first: {desk}",            # At the top, because agents cut long answers short.
              "  How: " + ", ".join(f"{n:,} by {how}" if not how.startswith("you") else f"{n:,} you decided" for how, n in ways.most_common()) + "." if sure else ""]
+
+    if ways[RUN_BY]:
+        lines += ["", f"{ways[RUN_BY]:,} of these have no address of their own, because a city or a county runs the schools. Their numbers stand on its page, so say \"schools\" in the label. Where one runs two school systems, amounts can be added up. Rates can't: leave those out, and say so."]
 
     def some(title, held, line):
         said = list(dict.fromkeys(map(line, held)))
@@ -676,23 +845,54 @@ def _report(rows, kept, specs, id, desk) -> str:
     for row in sure:
         by_place[row.place].append(row)
     twice = [held for held in by_place.values() if len({r.code for r in held}) > 1]
-    some(f"{len(twice):,} places have more than one row. Look at their numbers. Parts of one place are added up with \"adds\": true. If one row is the whole, leave the others out with \"where\", or answer no:", twice,
-         lambda held: f"{held[0].place}: " + "; ".join(_said(r) + f" {shown_name(r.code, 30)}" * (r.code != r.name) for r in held[:3]) + f"; and {len(held) - 3} more" * (len(held) > 3))
-    some("Matched by nearly the same name. Read them:", [r for r in sure if r.how.startswith("nearly")], lambda r: f"{_said(r)} is {registry.place(r.place).name}")
+    some(f"{len(twice):,} place{'s have' if len(twice) != 1 else ' has'} more than one row. Look at their numbers. Parts of one place are added up with \"adds\": true. If one row is already the whole, answer no for the others, and never for all of them:", twice,
+         lambda held: f"{held[0].place}: " + "; ".join(_said(r) + f" {shown_name(r.code, 30)}" * (r.name not in r.code) for r in held[:3]) + f"; and {len(held) - 3} more" * (len(held) > 3))
+    lost = defaultdict(list)
+    for row in rows:
+        if row.was and row.was not in by_place:
+            lost[row.was].append(row)
+    some(f"GONE: you said no to every row of {len(lost):,} place{'s' * (len(lost) != 1)}, so {'they are' if len(lost) != 1 else 'it is'} not in your record at all. Is one of the rows the whole, or do they add up?", sorted(lost, key=_people, reverse=True),
+         lambda id: f"{id}: " + "; ".join(_said(r) for r in lost[id][:4]))
+    # "Lane Community College (Bond)" is open, and Lane Community College is matched: its number is too small, and nothing else would say so.
+    parts = sorted((r for r in still if r.near and r.near[0] in by_place and _part_of(r, r.near[0])), key=lambda r: (not A_PART & set(_tokens(r.name)), -r.size))
+    some(f"CAREFUL: {len(parts):,} open row{'s' * (len(parts) != 1)} may be a part of a place that is matched already, such as its bonds. Then that place's number is too small. Decide {'these' if len(parts) != 1 else 'this one'} first:", parts,
+         lambda r: f"{_said(r)}: a part of {r.near[0]}, which has {_said(by_place[r.near[0]][0])}?")
+    numbered = lambda r: _numbers(_tokens(r.name)) == _numbers(_tokens(registry.place(r.place).name))            # A number that only one side has is the likeliest mistake.
+    some("Matched by nearly the same name. Read them:", sorted((r for r in sure if r.how.startswith("nearly")), key=numbered), lambda r: f"{_said(r)} is {registry.place(r.place).name}")
     some("The same name, and its own county is the one beside it. Read them:", [r for r in sure if r.how.endswith("next county")], lambda r: f"{_said(r)} is {registry.place(r.place).name}, {', '.join(registry.place(c).name for c in registry.place(r.place).counties)}")
-    still.sort(key=lambda r: (-r.size, not r.near))
-    some(f"{len(still):,} are open" + ", the largest first" * any(r.size for r in still) + ". The likeliest place, where there is one:", still,
+    others = sorted((r for r in still if r not in parts), key=lambda r: (-r.size, -_people(r.near[0]) if r.near else 1))
+    some(f"{len(others):,} {'more are' if parts and len(others) != 1 else 'more is' if parts else 'are' if len(others) != 1 else 'is'} open" + ", the largest first" * any(r.size for r in others) + ". The likeliest place, where there is one:", others,
          lambda r: _said(r) + (f": {r.near[0]}?" if r.near else ": nothing here is like it.") + f" {r.how[:1].upper()}{r.how[1:]}." * bool(r.how))
+    kinds = Counter(k for r in still for k, n in Counter(registry.place(p).kind for p in r.near).items() if n == 1)
+    if len(still) > 20 and kinds and kinds.most_common(1)[0][1] >= len(still) / 2:
+        kind, n = kinds.most_common(1)[0]
+        lines += ["", f"For {n:,} of the open rows only one {kind} is likely. If the file lists only those, run the same command again with --kind {kind}."]
     if other:
         lines += ["", f"{len(other):,} say they are another kind of place than you asked for, and were left alone."]
-    if kept:
-        lines += ["", f"{len(kept):,} that you had put in \"places\" yourself stay as they were."]
-    lines += ["", f"The list: {desk.relative_to(source.ROOT)}"]
+    some("You decided these, and the names aren't alike. Read them again:", [r for r in sure if r.how.startswith("you") and r.place not in r.near], lambda r: f"{_said(r)} is {registry.place(r.place).name}")
     if still:
-        lines += ["To settle an open row, write in its \"answer\": yes for the first place in \"maybe\", another place's address, or no. Then run the same command again. If you can't tell, leave it open, and name it in \"leaves_out\" when it is large."]
+        lines += ["", "To settle an open row, write in its \"answer\" in that list: yes for the first place in \"maybe\", another place's address, or no. Then run the same command again. If you can't tell, leave it open, and name it in \"leaves_out\" when it is large."]
     if not specs:
-        lines += [f"Next: say in proof.json, under \"replay\", which \"columns\" and \"period\" to compare. extract.py can read \"places\" from there."]
+        lines += [""] * (not still) + [f"Next: say in proof.json, under \"replay\", which \"columns\" and \"period\" to compare."]
     return "\n".join(line for n, line in enumerate(lines) if line or n > 2)
+
+
+def _people(id) -> int:
+    """How many live there, to put first what most people would miss. A school district has no count, so its largest town stands for it, or its county."""
+    place = registry.place(id)
+    if place.population or place.kind not in ("school", "district"):
+        return place.population or 0
+    return max((p.population or 0 for p in registry.places(place.state).values() if p.kind == "city" and set(p.counties) & set(place.counties) and p.name.lower() in place.name.lower()), default=0)
+
+
+A_PART = {"bond", "bonds", "levy", "option", "phase", "after", "before", "part", "zone", "annexed", "local", "debt", "excluded", "included"}
+
+
+def _part_of(row, id) -> bool:
+    """Does the row have the place's whole name and more, without saying that it is another kind of place?"""
+    place, world = registry.place(id), _places(id.split("/")[0])
+    words = _read_name(row, world).words
+    return set(_core(world.words[id], place.kind)) - _numbers(world.words[id]) <= set(words) and _worded_kind(words) in ("", place.kind)
 
 
 def _said(row) -> str:

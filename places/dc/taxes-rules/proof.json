@@ -1,0 +1,191 @@
+{
+ "documents": [
+  {
+   "id": "real-property-tax-rates",
+   "url": "https://otr.cfo.dc.gov/page/real-property-tax-rates",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "real-property-tax-reliefs-credits-an",
+   "url": "https://otr.cfo.dc.gov/page/real-property-tax-reliefs-credits-and-deductions",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "47-864",
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-864",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "47-850",
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-850",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "47-825",
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-825.01a",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "notice-oct-1-2026-tax-changes",
+   "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "real-property-tax-rates",
+   "as_printed": "$0.85 per $100 of assessed value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "real-property-tax-rates",
+   "as_printed": "The first $2.558 million of assessed value is taxed at $0.85 per $100"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "real-property-tax-rates",
+   "as_printed": "Any amount above $2.558 million is taxed at $1.00 per $100"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "may not be taxed on more than a 10 percent increase in the property’s assessed value each year"
+  },
+  {
+   "entry": "yearly-rise-ends",
+   "doc": "47-864",
+   "as_printed": "the multiplier shall be 102% relative to that whole or part"
+  },
+  {
+   "entry": "yearly-rise-ends",
+   "doc": "47-864",
+   "as_printed": "The real property was transferred for consideration to a new owner"
+  },
+  {
+   "entry": "yearly-rise-ends",
+   "doc": "47-864",
+   "as_printed": "is less than 40% of the current tax year's assessed value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "reduces your real property's assessed value by $95,100.00 for tax year 2027"
+  },
+  {
+   "entry": "own-home",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "This saves you $808.35 on your annual real property tax bill"
+  },
+  {
+   "entry": "own-home-when",
+   "doc": "47-850",
+   "as_printed": "filed during the period October 1 through March 31 of the tax year, the real property shall receive the deduction for the entire tax year"
+  },
+  {
+   "entry": "own-home-when",
+   "doc": "47-850",
+   "as_printed": "An individual may only claim one lot as a homestead"
+  },
+  {
+   "entry": "over-65",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "reduces a qualified property owner's property tax by 50 percent"
+  },
+  {
+   "entry": "over-65",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "must own 50 percent or more of the property"
+  },
+  {
+   "entry": "over-65",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "must be less than $169,050.00 for tax year 2027"
+  },
+  {
+   "entry": "over-65-later",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "household Adjusted Gross Income (AGI) is less than $50,000"
+  },
+  {
+   "entry": "over-65-later",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "You must have owned your home for at least 1 year"
+  },
+  {
+   "entry": "disability",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "when an individual is disabled, the individual may file an application immediately"
+  },
+  {
+   "entry": "disability",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "property tax by 50 percent"
+  },
+  {
+   "entry": "disability",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "must be less than $169,050.00 for tax year 2027"
+  },
+  {
+   "entry": "veterans",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "total and permanent disability as a result of a service-incurred or service-aggravated condition"
+  },
+  {
+   "entry": "veterans",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "a reduction in assessed value of $445,000"
+  },
+  {
+   "entry": "veterans",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "must be less than $169,050.00 for tax year 2027"
+  },
+  {
+   "entry": "own-home-low-income-credit",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "eligible homeowners and renters by up to $1,425"
+  },
+  {
+   "entry": "own-home-low-income-credit",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "must be $66,000 or less if you are under age 70"
+  },
+  {
+   "entry": "own-home-low-income-credit",
+   "doc": "real-property-tax-reliefs-credits-an",
+   "as_printed": "must be $90,000 or less if you are age 70 or older"
+  },
+  {
+   "entry": "appeal",
+   "doc": "47-825",
+   "as_printed": "On or before April 1 of the immediately preceding tax year, an owner may petition OTR for an administrative review"
+  },
+  {
+   "entry": "appeal",
+   "doc": "47-825",
+   "as_printed": "within 45 days after the date of transfer to the new owner"
+  },
+  {
+   "entry": "state-part",
+   "doc": "real-property-tax-rates",
+   "as_printed": "The rates are established by the Council of the District of Columbia"
+  },
+  {
+   "entry": "state-part",
+   "doc": "real-property-tax-rates",
+   "as_printed": "$0.85 per $100 of assessed value"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "notice-oct-1-2026-tax-changes",
+   "as_printed": "general sales and use tax rate will remain 6.0% through Sept. 30, 2027"
+  },
+  {
+   "entry": "coming-sales-tax",
+   "doc": "notice-oct-1-2026-tax-changes",
+   "as_printed": "The rate will increase to 7.0% beginning Oct. 1, 2027"
+  }
+ ]
+}

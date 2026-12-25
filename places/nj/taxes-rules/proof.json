@@ -1,0 +1,217 @@
+{
+ "documents": [
+  {
+   "id": "ptappeal",
+   "url": "https://www.nj.gov/treasury/taxation/pdf/lpt/ptappeal.pdf",
+   "sha256": "4aaaf198b28e21f2ff5ac3c2c7017943e4671d387bc2497688579fc6765f55ba"
+  },
+  {
+   "id": "2018-22",
+   "url": "https://nj.gov/dca/dlgs/lfns/2018/2018-22.pdf",
+   "sha256": "6f62c6d6d357837479e243dcd44ef184e04788a2ec1cdc8c726f19e412bbf00f"
+  },
+  {
+   "id": "calculated",
+   "url": "https://www.nj.gov/treasury/taxation/anchor/calculated.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "index",
+   "url": "https://www.nj.gov/treasury/taxation/anchor/index.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "nj-assessors-handbook-chap4",
+   "url": "https://www.nj.gov/treasury/taxation/pdf/lpt/nj_assessors_handbook_chap4.pdf",
+   "sha256": "c4d76866ed737d3d1f09ffe3c3da1968b26c075180a33e03ab32d1c7acf56e96"
+  },
+  {
+   "id": "eligibility",
+   "url": "https://www.nj.gov/treasury/taxation/ptr/eligibility.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "index-2",
+   "url": "https://www.nj.gov/treasury/taxation/staynj/index.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "lpt-seniordeduction",
+   "url": "https://www.nj.gov/treasury/taxation/lpt/lpt-seniordeduction.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "lpt-disabledvet",
+   "url": "https://www.nj.gov/treasury/taxation/lpt/lpt-disabledvet.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "lpt-veterans",
+   "url": "https://www.nj.gov/treasury/taxation/lpt/lpt-veterans.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "lpt-appeal",
+   "url": "https://www.nj.gov/treasury/taxation/lpt/lpt-appeal.shtml",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2016",
+   "url": "https://www.nj.gov/treasury/taxation/pdf/annual/2016.pdf",
+   "sha256": "d76ff308534911dd24ff20139022da569d44a1df0e462fb361ab732f58f0b8f4"
+  },
+  {
+   "id": "anj17",
+   "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/sales/anj17.pdf",
+   "sha256": "c35c71e7212486e78cdc59522d5d37508bbb3a2624b12c14612c2d50a77b9365"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "ptappeal",
+   "page": 1,
+   "as_printed": "in the municipality must be at 100% of true"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "ptappeal",
+   "page": 1,
+   "as_printed": "deviation from 100% of true market value occurs"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "2018-22",
+   "page": 7,
+   "as_printed": "(municipal, county and fire districts) to no more than two percent (2%), subject to certain exclusions"
+  },
+  {
+   "entry": "own-home",
+   "doc": "calculated",
+   "as_printed": "$150,000 or less $1,500"
+  },
+  {
+   "entry": "own-home",
+   "doc": "calculated",
+   "as_printed": "$150,001 - $250,000 $1,000"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "index",
+   "as_printed": "The deadline to apply for the 2025 application was November 2, 2026"
+  },
+  {
+   "entry": "over-65",
+   "doc": "nj-assessors-handbook-chap4",
+   "page": 1,
+   "as_printed": "annual income is $10,000 or less after permitted exclusions"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "eligibility",
+   "as_printed": "65 or older on December 31, 2025"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "eligibility",
+   "as_printed": "You owned and lived in your home since December 31, 2022, or earlier"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "eligibility",
+   "as_printed": "2024 — $168,268 or less; and 2025 — $172,475 or less"
+  },
+  {
+   "entry": "over-65-stay",
+   "doc": "index-2",
+   "as_printed": "$0 - $100,000 $6,500"
+  },
+  {
+   "entry": "over-65-stay",
+   "doc": "index-2",
+   "as_printed": "$150,000.01 - $200,000 $4,000"
+  },
+  {
+   "entry": "over-65-stay",
+   "doc": "index-2",
+   "as_printed": "Over $200,000 $0"
+  },
+  {
+   "entry": "over-65-stay",
+   "doc": "index-2",
+   "as_printed": "Renters, mobile home owners, and Social Security disability benefit recipients under 65 are not eligible"
+  },
+  {
+   "entry": "disability",
+   "doc": "lpt-seniordeduction",
+   "as_printed": "If you are age 65 or older, or disabled, and have been a New Jersey resident for at least one year"
+  },
+  {
+   "entry": "disability",
+   "doc": "lpt-seniordeduction",
+   "as_printed": "annual $250 property tax deduction"
+  },
+  {
+   "entry": "veterans",
+   "doc": "lpt-disabledvet",
+   "as_printed": "an honorably discharged veteran who was 100% permanently and totally disabled during active duty service"
+  },
+  {
+   "entry": "veterans-deduction",
+   "doc": "lpt-veterans",
+   "as_printed": "you may qualify for an annual $250 Property Tax Deduction"
+  },
+  {
+   "entry": "veterans-deduction",
+   "doc": "lpt-veterans",
+   "as_printed": "as of October 1 of the pretax year"
+  },
+  {
+   "entry": "appeal",
+   "doc": "lpt-appeal",
+   "as_printed": "must be filed and received on or before April 1st"
+  },
+  {
+   "entry": "appeal",
+   "doc": "lpt-appeal",
+   "as_printed": "petitions must be filed and received by May 1st"
+  },
+  {
+   "entry": "appeal",
+   "doc": "lpt-appeal",
+   "as_printed": "the tax appeal filing deadline is January 15"
+  },
+  {
+   "entry": "state-part",
+   "doc": "2016",
+   "page": 39,
+   "as_printed": "assessed and collected locally by the taxing districts for support of county and municipal governments"
+  },
+  {
+   "entry": "state-part",
+   "doc": "2016",
+   "page": 39,
+   "as_printed": "As a residual local tax, the total"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "anj17",
+   "as_printed": "6.625% n/a 9.625%"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "index-2",
+   "as_printed": "The 2025 benefit will be paid in February and May of 2027"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "index-2",
+   "as_printed": "Over $200,000 $0"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "index-2",
+   "as_printed": "A total annual income that does not exceed $500,000"
+  }
+ ]
+}

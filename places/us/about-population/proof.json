@@ -206,6 +206,11 @@
     "id_column": "STATE",
     "matches": "geoid",
     "times": 1,
+    "category_column": "SUMLEV",
+    "categories": {
+      "010": "",
+      "040": ""
+    },
     "period": "2026",
     "columns": {
       "population": "POPESTIMATE2026"

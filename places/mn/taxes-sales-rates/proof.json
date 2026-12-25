@@ -1,0 +1,5924 @@
+{
+ "documents": [
+  {
+   "id": "guide-2026-q4",
+   "url": "https://www.revenue.state.mn.us/sites/default/files/2026-08/local-sales-and-use-tax-rate-guide-2026-q4.pdf",
+   "sha256": "539b76c2803a32246fb265f23729ea9151e9ae988ec52697aa5d8e3bf42cabc8"
+  }
+ ],
+ "checks": [
+  {
+   "place": "mn/andover",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Andover",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/anoka",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Anoka",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/bethel",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Bethel",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/centerville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Centerville",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/circle-pines",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Circle Pines",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/columbia-heights",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Columbia Heights",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/columbus",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Columbus",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/coon-rapids",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Coon Rapids",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/east-bethel",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "East Bethel",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/fridley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Fridley",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/ham-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Ham Lake",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/hilltop",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Hilltop",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/lexington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Lexington",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/lino-lakes",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Lino Lakes",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/nowthen",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Nowthen",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/oak-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Oak Grove",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/ramsey",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Ramsey",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/st-francis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "St Francis",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/austin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Austin",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/avon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Avon",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/baxter",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Baxter",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/audubon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Audubon",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/callaway",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Callaway",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/detroit-lakes",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Detroit Lakes",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/frazee",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Frazee",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lake-park",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Lake Park",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ogema",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Ogema",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wolf-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 2,
+   "near": "Wolf Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/bemidji",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Bemidji",
+   "as_printed": "8.500%"
+  },
+  {
+   "place": "mn/blackduck",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Blackduck",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/funkley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Funkley",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/kelliher",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Kelliher",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/solway",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Solway",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/tenstrike",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Tenstrike",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/turtle-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Turtle River",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/wilton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Wilton",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/foley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Foley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/gilman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Gilman",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rice",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Rice",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/royalton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Royalton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sauk-rapids",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Sauk Rapids",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/bloomington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Bloomington",
+   "as_printed": "9.025%"
+  },
+  {
+   "place": "mn/blue-earth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Blue Earth",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/amboy",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Amboy",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/eagle-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Eagle Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/good-thunder",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Good Thunder",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lake-crystal",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Lake Crystal",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/madison-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 3,
+   "near": "Madison Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mankato",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Mankato",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/mapleton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Mapleton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/minnesota-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Minnesota Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/north-mankato",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "North Mankato",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/pemberton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Pemberton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/st-clair",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "St. Clair",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/skyline",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Skyline",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/vernon-center",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Vernon Center",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/brainerd",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Brainerd",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/cobden",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Cobden",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/comfrey",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Comfrey",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/evan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Evan",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hanska",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Hanska",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/new-ulm",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "New Ulm",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/sleepy-eye",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Sleepy Eye",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/springfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Springfield",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/cambridge",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Cambridge",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/barnum",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Barnum",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/carlton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Carlton",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/cloquet",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Cloquet",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/cromwell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Cromwell",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/kettle-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Kettle River",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/moose-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Moose Lake",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/scanlon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Scanlon",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/wright",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 4,
+   "near": "Wright",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/carver",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Carver",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/chaska",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Chaska",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/cologne",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Cologne",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/hamburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Hamburg",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/mayer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Mayer",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/new-germany",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "New Germany",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/norwood-young-america",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Norwood Young America",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/victoria",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Victoria",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/backus",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Backus",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/boy-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Boy River",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/cass-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Cass Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/chickamaw-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Chickamaw Beach",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/east-gull-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "East Gull Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/federal-dam",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Federal Dam",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hackensack",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Hackensack",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lake-shore",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Lake Shore",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/longville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Longville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/motley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Motley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pillager",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Pillager",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pine-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Pine River",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/remer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Remer",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/walker",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 5,
+   "near": "Walker",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/clara-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Clara City",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/granite-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Granite Falls",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/maynard",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Maynard",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/milan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Milan",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/montevideo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Montevideo",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/watson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Watson",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/center-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Center City",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/chisago-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Chisago City",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/harris",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Harris",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lindstrom",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Lindstrom",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/north-branch",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "North Branch",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rush-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Rush City",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/shafer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Shafer",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/stacy",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Stacy",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wyoming",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Wyoming",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/barnesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Barnesville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/comstock",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Comstock",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dilworth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Dilworth",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/felton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Felton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/georgetown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Georgetown",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/glyndon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Glyndon",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hawley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Hawley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hitterdal",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Hitterdal",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/moorhead",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Moorhead",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/sabin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Sabin",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ulen",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 6,
+   "near": "Ulen",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/grand-marais",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Grand Marais",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/breezy-point",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Breezy Point",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/crosby",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Crosby",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/crosslake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Crosslake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/cuyuna",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Cuyuna",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/deerwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Deerwood",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/emily",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Emily",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fifty-lakes",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Fifty Lakes",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fort-ripley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Fort Ripley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/garrison",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Garrison",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ironton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Ironton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/jenkins",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Jenkins",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/nisswa",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Nisswa",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pequot-lakes",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Pequot Lakes",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/riverton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Riverton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/trommald",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Trommald",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/apple-valley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Apple Valley",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/burnsville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Burnsville",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/coates",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Coates",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/eagan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Eagan",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/empire",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 7,
+   "near": "Empire",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/farmington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Farmington",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/hampton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Hampton",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/inver-grove-heights",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Inver Grove Heights",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/lakeville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Lakeville",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/lilydale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Lilydale",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/mendota",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Mendota",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/mendota-heights",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Mendota Heights",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/miesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Miesville",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/new-trier",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "New Trier",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/randolph",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Randolph",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/rosemount",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Rosemount",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/south-st-paul",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "South St Paul",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/sunfish-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Sunfish Lake",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/vermillion",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Vermillion",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/west-st-paul",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "West St Paul",
+   "as_printed": "8.625%"
+  },
+  {
+   "place": "mn/claremont",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Claremont",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dodge-center",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Dodge Center",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hayfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Hayfield",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kasson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Kasson",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mantorville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Mantorville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/west-concord",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "West Concord",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/alexandria",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Alexandria",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/brandon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Brandon",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/carlos",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Carlos",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/evansville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Evansville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/forada",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Forada",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/garfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Garfield",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kensington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Kensington",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/millerville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Millerville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/miltona",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Miltona",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/nelson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Nelson",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/osakis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 8,
+   "near": "Osakis",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/duluth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Duluth",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/east-grand-forks",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "East Grand Forks",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/edina",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Edina",
+   "as_printed": "9.025%"
+  },
+  {
+   "place": "mn/elk-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Elk River",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/excelsior",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Excelsior",
+   "as_printed": "9.025%"
+  },
+  {
+   "place": "mn/fairmont",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Fairmont",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/bricelyn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Bricelyn",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/delavan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Delavan",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/easton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Easton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/elmore",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Elmore",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/frost",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Frost",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kiester",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Kiester",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/walters",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Walters",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wells",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Wells",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/winnebago",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Winnebago",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fergus-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Fergus Falls",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/canton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Canton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/chatfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Chatfield",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fountain",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Fountain",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/harmony",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Harmony",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lanesboro",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Lanesboro",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mabel",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Mabel",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ostrander",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Ostrander",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/peterson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Peterson",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/preston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Preston",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rushford-village",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Rushford Village",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rushford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Rushford",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/spring-valley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 9,
+   "near": "Spring Valley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wykoff",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Wykoff",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/albert-lea",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Albert Lea",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/alden",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Alden",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/clarks-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Clarks Grove",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/conger",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Conger",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/emmons",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Emmons",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/freeborn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Freeborn",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/geneva",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Geneva",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/glenville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Glenville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hartland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Hartland",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hayward",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Hayward",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hollandale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Hollandale",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/manchester",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Manchester",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/myrtle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Myrtle",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/twin-lakes",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Twin Lakes",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/glenwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Glenwood",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/golden-valley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Golden Valley",
+   "as_printed": "9.775%"
+  },
+  {
+   "place": "mn/bellechester",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Bellechester",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/cannon-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Cannon Falls",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dennison",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Dennison",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/goodhue",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Goodhue",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kenyon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Kenyon",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lake-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Lake City",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pine-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Pine Island",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/red-wing",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 10,
+   "near": "Red Wing",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wanamingo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Wanamingo",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/zumbrota",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Zumbrota",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/grand-rapids",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Grand Rapids",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/henderson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Henderson",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/brooklyn-center",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Brooklyn Center",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/brooklyn-park",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Brooklyn Park",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/champlin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Champlin",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/corcoran",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Corcoran",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/crystal",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Crystal",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/deephaven",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Deephaven",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/eden-prairie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Eden Prairie",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/greenfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Greenfield",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/hopkins",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Hopkins",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/independence",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Independence",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/long-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Long Lake",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/loretto",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Loretto",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/maple-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Maple Grove",
+   "as_printed": "9.025%"
+  },
+  {
+   "place": "mn/maple-plain",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Maple Plain",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/medicine-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Medicine Lake",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/medina",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Medina",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/minneapolis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Minneapolis",
+   "as_printed": "9.025%"
+  },
+  {
+   "place": "mn/minnetonka",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Minnetonka",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/village-of-minnetonka-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Minnetonka Beach",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/minnetrista",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Minnetrista",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/mound",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Mound",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/new-hope",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "New Hope",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/orono",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Orono",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/osseo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Osseo",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/plymouth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 11,
+   "near": "Plymouth",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/richfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Richfield",
+   "as_printed": "9.025%"
+  },
+  {
+   "place": "mn/robbinsdale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Robbinsdale",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/rogers",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Rogers",
+   "as_printed": "8.775%"
+  },
+  {
+   "place": "mn/st-louis-park",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "St. Louis Park",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/shorewood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Shorewood",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/spring-park",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Spring Park",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/tonka-bay",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Tonka Bay",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/wayzata",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Wayzata",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/woodland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Woodland",
+   "as_printed": "8.525%"
+  },
+  {
+   "place": "mn/hermantown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Hermantown",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/hibbing",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Hibbing",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/akeley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Akeley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/laporte",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Laporte",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/nevis",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Nevis",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/park-rapids",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Park Rapids",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hutchinson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Hutchinson",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/international-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "International Falls",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/braham",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Braham",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/isanti",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Isanti",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/bigfork",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Bigfork",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/bovey",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Bovey",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/calumet",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Calumet",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/cohasset",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 12,
+   "near": "Cohasset",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/coleraine",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Coleraine",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/deer-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Deer River",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/effie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Effie",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/keewatin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Keewatin",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/la-prairie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "La Prairie",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/marble",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Marble",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/squaw-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Squaw Lake",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/taconite",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Taconite",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/warba",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Warba",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/zemple",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Zemple",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/alpha",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Alpha",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/heron-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Heron Lake",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/lakefield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Lakefield",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/jackson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Jackson",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/okabena",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Okabena",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/wilder",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Wilder",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/grasston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Grasston",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mora",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Mora",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ogilvie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Ogilvie",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/quamba",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 13,
+   "near": "Quamba",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/atwater",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Atwater",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/blomkest",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Blomkest",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kandiyohi",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Kandiyohi",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lake-lillian",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Lake Lillian",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/new-london",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "New London",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pennock",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Pennock",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/prinsburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Prinsburg",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/raymond",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Raymond",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/regal",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Regal",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/spicer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Spicer",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/sunburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Sunburg",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/willmar",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Willmar",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/big-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Big Falls",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/littlefork",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Little Fork",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mizpah",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Mizpah",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/northome",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Northome",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ranier",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Ranier",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/beaver-bay",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Beaver Bay",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/silver-bay",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Silver Bay",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/two-harbors",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Two Harbors",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/cleveland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Cleveland",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/elysian",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Elysian",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/heidelberg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Heidelberg",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kasota",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Kasota",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kilkenny",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Kilkenny",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/le-center",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 14,
+   "near": "Le Center",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/montgomery",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Montgomery",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/waterville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Waterville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/litchfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Litchfield",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/marshall",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Marshall",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ceylon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Ceylon",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dunnell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Dunnell",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/granada",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Granada",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/northrop",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Northrop",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ormsby",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Ormsby",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sherburn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Sherburn",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/trimont",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Trimont",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/truman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Truman",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/welcome",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Welcome",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/biscay",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Biscay",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/brownton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Brownton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/glencoe",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Glencoe",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lester-prairie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Lester Prairie",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/plato",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Plato",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/silver-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Silver Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/stewart",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Stewart",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/winsted",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 15,
+   "near": "Winsted",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/medford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Medford",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/cosmos",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Cosmos",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dassel",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Dassel",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/darwin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Darwin",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/grove-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Grove City",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kingston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Kingston",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/watkins",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Watkins",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/bock",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Bock",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/foreston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Foreston",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/isle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Isle",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/milaca",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Milaca",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/onamia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Onamia",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pease",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Pease",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/princeton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Princeton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wahkon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Wahkon",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/monticello",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Monticello",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/bowlus",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Bowlus",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/buckman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Buckman",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/elmdale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Elmdale",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/flensburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Flensburg",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/genola",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Genola",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/harding",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Harding",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hillman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Hillman",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lastrup",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Lastrup",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/little-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 16,
+   "near": "Little Falls",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pierz",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Pierz",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/randall",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Randall",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/swanville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Swanville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/upsala",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Upsala",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/adams",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Adams",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/brownsdale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Brownsdale",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dexter",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Dexter",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/elkton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Elkton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/grand-meadow",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Grand Meadow",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/leroy",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "LeRoy",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lyle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Lyle",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mapleview",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Mapleview",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/racine",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Racine",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rose-creek",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Rose Creek",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sargeant",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Sargeant",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/taopi",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Taopi",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/waltham",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Waltham",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/courtland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Courtland",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lafayette",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Lafayette",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/nicollet",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "Nicollet",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/st-peter",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 17,
+   "near": "St. Peter",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/adrian",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Adrian",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/bigelow",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Bigelow",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/brewster",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Brewster",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dundee",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Dundee",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ellsworth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Ellsworth",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kinbrae",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Kinbrae",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lismore",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Lismore",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/round-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Round Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rushmore",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Rushmore",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wilmont",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Wilmont",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/worthington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Worthington",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/ada",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Ada",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/borup",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Borup",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/gary",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Gary",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/halstad",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Halstad",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hendrum",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Hendrum",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/perley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Perley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/shelly",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Shelly",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/twin-valley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Twin Valley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/oakdale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Oakdale",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/byron",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Byron",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dover",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Dover",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/eyota",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 18,
+   "near": "Eyota",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rochester",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Rochester",
+   "as_printed": "8.125%"
+  },
+  {
+   "place": "mn/battle-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Battle Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/clitherall",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Clitherall",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dalton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Dalton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/deer-creek",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Deer Creek",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dent",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Dent",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/elizabeth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Elizabeth",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/erhard",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Erhard",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/henning",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Henning",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/new-york-mills",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "New York Mills",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ottertail",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Ottertail",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/parkers-prairie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Parkers Prairie",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pelican-rapids",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Pelican Rapids",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/perham",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Perham",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/richville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Richville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rothsay",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Rothsay",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/underwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Underwood",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/urbank",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Urbank",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/vergas",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Vergas",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/vining",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Vining",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wadena",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 19,
+   "near": "Wadena",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/askov",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Askov",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/brook-park",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Brook Park",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/bruno",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Bruno",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/denham",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Denham",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/finlayson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Finlayson",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/henriette",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Henriette",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kerrick",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Kerrick",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/pine-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Pine City",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rock-creek",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Rock Creek",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/rutledge",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Rutledge",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sandstone",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Sandstone",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sturgeon-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Sturgeon Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/willow-river",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Willow River",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/beltrami",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Beltrami",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/climax",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Climax",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/crookston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Crookston",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/erskine",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Erskine",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fertile",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Fertile",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fisher",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Fisher",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fosston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Fosston",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/gully",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Gully",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lengby",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Lengby",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mcintosh",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "McIntosh",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mentor",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Mentor",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/nielsville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Nielsville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/trail",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 20,
+   "near": "Trail",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/winger",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Winger",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/proctor",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Proctor",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/arden-hills",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Arden Hills",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/falcon-heights",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Falcon Heights",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/gem-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Gem Lake",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/lauderdale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Lauderdale",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/little-canada",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Little Canada",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/maplewood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Maplewood",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/mounds-view",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Mounds View",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/new-brighton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "New Brighton",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/north-oaks",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "North Oaks",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/north-st-paul",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "North St. Paul",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/roseville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Roseville",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/st-paul",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "St. Paul",
+   "as_printed": "9.875%"
+  },
+  {
+   "place": "mn/shoreview",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Shoreview",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/vadnais-heights",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Vadnais Heights",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/white-bear-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "White Bear Lake",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/belview",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Belview",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/clements",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Clements",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/delhi",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Delhi",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lamberton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Lamberton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lucan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Lucan",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/milroy",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Milroy",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/morgan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Morgan",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/redwood-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 21,
+   "near": "Redwood Falls",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/revere",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Revere",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sanborn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Sanborn",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/seaforth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Seaforth",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/vesta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Vesta",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wabasso",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Wabasso",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/walnut-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Walnut Grove",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wanda",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Wanda",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/bird-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Bird Island",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/buffalo-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Buffalo Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/danube",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Danube",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/fairfax",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Fairfax",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/franklin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Franklin",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hector",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Hector",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/morton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Morton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/olivia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Olivia",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/renville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Renville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/dundas",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Dundas",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lonsdale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Lonsdale",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/morristown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 22,
+   "near": "Morristown",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/badger",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Badger",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/greenbush",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Greenbush",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/roosevelt",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Roosevelt",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/roseau",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Roseau",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/strathcona",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Strathcona",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/warroad",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Warroad",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/aurora",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Aurora",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/babbitt",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Babbitt",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/biwabik",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Biwabik",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/brookston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Brookston",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/buhl",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Buhl",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/chisholm",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Chisholm",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/cook",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Cook",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ely",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Ely",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/eveleth",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Eveleth",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/floodwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Floodwood",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/gilbert",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Gilbert",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hoyt-lakes",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Hoyt Lakes",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/iron-junction",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Iron Junction",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kinney",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Kinney",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/leonidas",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "Leonidas",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mckinley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 23,
+   "near": "McKinley",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/meadowlands",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Meadowlands",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mountain-iron",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Mountain Iron",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/orr",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Orr",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/tower",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Tower",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/virginia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Virginia",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/winton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Winton",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sauk-centre",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Sauk Centre",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/belle-plaine",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Belle Plaine",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/jordan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Jordan",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/prior-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Prior Lake",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/savage",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Savage",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/shakopee",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 24,
+   "near": "Shakopee",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/becker",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Becker",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/big-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Big Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/clear-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Clear Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/zimmerman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Zimmerman",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/arlington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Arlington",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/gaylord",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Gaylord",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/gibbon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Gibbon",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/green-isle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Green Isle",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/le-sueur",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Le Sueur",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/new-auburn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "New Auburn",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/winthrop",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Winthrop",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/staples",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Staples",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/albany",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Albany",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/belgrade",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Belgrade",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/brooten",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Brooten",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/cold-spring",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Cold Spring",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/elrosa",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Elrosa",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/freeport",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Freeport",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/greenwald",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Greenwald",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/holdingford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Holdingford",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/kimball",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Kimball",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/lake-henry",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Lake Henry",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/meire-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Meire Grove",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/melrose",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Melrose",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/new-munich",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "New Munich",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/paynesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 25,
+   "near": "Paynesville",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/richmond",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Richmond",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/rockville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Rockville",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/roscoe",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Roscoe",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/st-augusta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "St. Augusta",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/st-joseph",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "St. Joseph",
+   "as_printed": "8.000%"
+  },
+  {
+   "place": "mn/st-martin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "St. Martin",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/st-rosa",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "St. Rosa",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/st-stephen",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "St. Stephen",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/spring-hill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Spring Hill",
+   "as_printed": "7.500%"
+  },
+  {
+   "place": "mn/waite-park",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Waite Park",
+   "as_printed": "8.500%"
+  },
+  {
+   "place": "mn/blooming-prairie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Blooming Prairie",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/ellendale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Ellendale",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/owatonna",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Owatonna",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/stillwater",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Stillwater",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/browerville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Browerville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/clarissa",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Clarissa",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/eagle-bend",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Eagle Bend",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hewitt",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Hewitt",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/long-prairie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "Long Prairie",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/west-union",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 26,
+   "near": "West Union",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/elgin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Elgin",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/hammond",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Hammond",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/kellogg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Kellogg",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/mazeppa",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Mazeppa",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/plainview",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Plainview",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/wabasha",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Wabasha",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/zumbro-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Zumbro Falls",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/aldrich",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Aldrich",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/menahga",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Menahga",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/nimrod",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Nimrod",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/sebeka",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Sebeka",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/verndale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 27,
+   "near": "Verndale",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/warren",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Warren",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/janesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Janesville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/new-richland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "New Richland",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/waldorf",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Waldorf",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/waseca",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Waseca",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/afton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Afton",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/bayport",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Bayport",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/birchwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Birchwood Village",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/cottage-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Cottage Grove",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/dellwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Dellwood",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/forest-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Forest Lake",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/grant",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Grant",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/hugo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Hugo",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/lake-elmo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Lake Elmo",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/lake-st-croix-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Lake St. Croix Beach",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/lakeland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Lakeland",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/landfall",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Landfall",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/lakeland-shores",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Lakeland Shores",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/mahtomedi",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Mahtomedi",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/marine-on-st-croix",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Marine on St. Croix",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/newport",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Newport",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/oak-park-heights",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Oak Park Heights",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/pine-springs",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Pine Springs",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/st-paul-park",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "St. Paul Park",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/scandia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Scandia",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/willernie",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Willernie",
+   "as_printed": "8.375%"
+  },
+  {
+   "place": "mn/woodbury",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Woodbury",
+   "as_printed": "8.875%"
+  },
+  {
+   "place": "mn/butterfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 28,
+   "near": "Butterfield",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/darfur",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Darfur",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/la-salle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "La Salle",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/lewisville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Lewisville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/madelia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Madelia",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/odin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Odin",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/st-james",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "St. James",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/altura",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Altura",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/dakota",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Dakota",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/elba",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Elba",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/goodview",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Goodview",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/la-crescent",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "La Crescent",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/lewiston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Lewiston",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/minnesota-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Minnesota City",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/rollingstone",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Rollingstone",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/st-charles",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "St. Charles",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/stockton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Stockton",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/utica",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Utica",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/winona",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Winona",
+   "as_printed": "7.625%"
+  },
+  {
+   "place": "mn/albertville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Albertville",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/annandale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Annandale",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/buffalo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Buffalo",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/clearwater",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Clearwater",
+   "as_printed": "7.875%"
+  },
+  {
+   "place": "mn/cokato",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Cokato",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/delano",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Delano",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/howard-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 29,
+   "near": "Howard Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/maple-lake",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 30,
+   "near": "Maple Lake",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/montrose",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 30,
+   "near": "Montrose",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/otsego",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 30,
+   "near": "Otsego",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/south-haven",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 30,
+   "near": "South Haven",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/st-michael",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 30,
+   "near": "St. Michael",
+   "as_printed": "7.375%"
+  },
+  {
+   "place": "mn/waverly",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "guide-2026-q4",
+   "page": 30,
+   "near": "Waverly",
+   "as_printed": "7.375%"
+  }
+ ]
+}

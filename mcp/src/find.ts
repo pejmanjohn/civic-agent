@@ -2,13 +2,18 @@ import { changeAnything } from "./compare-call.ts";
 import { sideOf } from "./compare.ts";
 import { publicBase } from "./config.ts";
 import { aboutCongress } from "./congress.ts";
+import { askCouncil, bySeat, councilPlace, councilRecord } from "./council.ts";
 import type { Book } from "./book.ts";
+import { UserError } from "./errors.ts";
 import type { Databases } from "./data";
 import { normalize } from "./lookup.ts";
-import { askLine, type Visit } from "./help.ts";
+import { askLine, notHere, type Visit } from "./help.ts";
 import { ask } from "./live.ts";
+import { ownFigure } from "./own-file.ts";
 import { searched } from "./place.ts";
+import { immediate } from "./questions.ts";
 import { reads } from "./reads.ts";
+import { rulesOn, taxQuestion } from "./taxes.ts";
 import { filler } from "./wording.ts";
 import { closest, holding, narrower, straight, tell, type Is, type Straight, type Told } from "./straight.ts";
 
@@ -17,8 +22,10 @@ import { closest, holding, narrower, straight, tell, type Is, type Straight, typ
 
 export { changeAnything };
 export const plainText = (text: string | undefined) => (text ?? "").replaceAll("**", "");
+/** The word and the sentence it stands in front of. */
+const spoken = (t: Told) => [t.word, plainText(t.say)].filter(Boolean).join(" ");
 const said = (t: Told, runs?: string) =>
-  [runs, plainText(t.say), plainText(t.line), t.cannot].filter(Boolean).join(" ");
+  [t.instead, runs, spoken(t), plainText(t.line), t.cannot].filter(Boolean).join(" ");
 
 /** The same number again, for get_figures. */
 export function lookUp(is: Is) {
@@ -37,7 +44,7 @@ export function lookUp(is: Is) {
   };
 }
 
-type Loose = Record<string, unknown>;
+export type Loose = Record<string, unknown>;
 /** What the older search found, without any number that isn't the one asked for. */
 function around(old: Loose, s: Straight, is: Is | undefined) {
   const same = (list: unknown) =>
@@ -69,19 +76,28 @@ type Key = {
   period_type: string;
   period: string;
 };
+/** The words of a question that the figure has no use for. Burglaries are its "Burglary". */
+function stray(before: Loose, key: Key, small?: Set<string>) {
+  const own = normalize(key.category).split(" ");
+  return ((before.unmatched ?? []) as string[]).filter(
+    (w) =>
+      !filler.has(w) &&
+      !small?.has(w) &&
+      !(w.length > 4 && own.some((x) => x.length > 4 && x.slice(0, 5) === w.slice(0, 5))),
+  );
+}
 /** The figure that the older search settled on, when it has a use for every word of the question that means something. */
-function settled(before: Loose, topic?: { with?: string }) {
+export function settled(before: Loose, topic?: { with?: string }) {
   const next = before.next as { name: string; arguments: Key } | undefined;
-  const small = new Set(topic?.with?.split(" "));
-  const left = ((before.unmatched ?? []) as string[]).filter((w) => !filler.has(w) && !small.has(w));
-  return next?.name === "get_figures" && !left.length ? next.arguments : undefined;
+  if (next?.name !== "get_figures") return;
+  return stray(before, next.arguments, new Set(topic?.with?.split(" "))).length ? undefined : next.arguments;
 }
 /** What that figure answers, in the same fields as everywhere. */
-function withMeaning(before: Loose) {
+export function withMeaning(before: Loose): Loose {
   const next = before.next as { name: string; arguments: Key } | undefined;
   if (next?.name !== "get_figures") return before;
   const k = next.arguments;
-  const left = ((before.unmatched ?? []) as string[]).filter((w) => !filler.has(w));
+  const left = stray(before, k);
   const rows = [before.reported, before.national].flat().filter(Boolean) as (Key & {
     value: number;
     unit: string;
@@ -102,7 +118,10 @@ function withMeaning(before: Loose) {
       (k.category ? `only ${k.category}` : "in all") +
       (left.length ? `, and nothing on “${left.join(" ")}”` : ""),
   };
-  return { ...before, meaning };
+  // It found the thing itself, only by another form of the word.
+  const [no, closest] = String(before.summary ?? "").split(" The closest: ");
+  const exact = closest && !left.length && no.startsWith("We don’t have");
+  return { ...before, ...(exact && { summary: closest }), meaning };
 }
 
 /** The closest thing is worth saying when it shares a word with the question. The city's whole budget says nothing about
@@ -122,18 +141,28 @@ function useful(before: Loose, query: string) {
   return { ...rest, summary: no, national: [] };
 }
 
+/** How somebody voted on a law is a question for the roll calls. */
+export const asksHowTheyVoted = (query: string) =>
+  /\bvot(?:e|ed|es|ing)\b/i.test(query) &&
+  (aboutCongress(query) || /\b(?:act|bill|h\.? ?r\.?|law)\b/i.test(query));
 export async function findData(env: Databases, query: string, visit: Visit) {
-  // How somebody voted on a law is a question for the roll calls.
-  const roll =
-    /\bvot(?:e|ed|es|ing)\b/i.test(query) &&
-    (aboutCongress(query) || /\b(?:act|bill|h\.? ?r\.?|law)\b/i.test(query));
+  // A council's own record answers with names and dates, where the rest of this looks for one number.
+  if (!immediate(query) && (!aboutCongress(query) || councilRecord(query) || bySeat(query))) {
+    const council = await askCouncil(env, query).catch((error) => (visit.failed?.(error), undefined));
+    if (council) return council;
+  }
+  const roll = asksHowTheyVoted(query);
   const meant = roll
     ? undefined
     : straight(env, query, { analysis: visit.analysis }).catch((error) => (visit.failed?.(error), undefined));
+  // What the law says has its own files, and nothing that the older search finds belongs beside it.
+  const rules = taxQuestion(query) && (await meant);
+  if (rules && rules.law && rules.told) return byLaw(env, rules);
   const [s, had] = await Promise.all([
     meant,
     searched(env, query, visit).catch((error) => {
-      // The older search can fail to find a place that the question didn't need.
+      // The older search can fail to find a place that the question didn't need. Anything else is ours to know about.
+      if (!(error instanceof UserError)) visit.failed?.(error);
       return { failed: error as unknown };
     }),
   ]);
@@ -150,7 +179,10 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   if (seats?.state_legislators !== undefined) return before;
   if (before.state_legislature) {
     const t = s.kind === "answer" ? s.told : undefined;
-    return { ...before, ...(t && { question: t.question, meaning: t.is, ...(t.link && { answer_page: publicBase + t.link }) }) };
+    return {
+      ...before,
+      ...(t && { question: t.question, meaning: t.is, ...(t.link && { answer_page: publicBase + t.link }) }),
+    };
   }
   // Washington's written answers were checked by people. They come first, and so does a question about two that fit.
   const page = before.answer as { id: string } | undefined;
@@ -160,14 +192,31 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   const own = settled(before, s.topic);
   const its = own && !own.measure_id.startsWith("us/");
   if (s.kind === "missing" && s.maybe && its) return withMeaning(before);
-  if (own && s.kind === "missing" && (s.leftover?.length ? s.missing!.id === "narrower" : its && s.topic)) {
-    const wide =
-      s.leftover?.length && s.missing!.near ? await closest(env, s.book!.id, s.missing!.near) : undefined;
+  // "How did Amherst vote on data centers" is about its council, when its votes are here and one of them fits.
+  const entries = before.entries as { record: string; source_id: string }[] | undefined;
+  if (
+    s.missing?.id === "results" &&
+    entries?.some((e) => e.record === "laws" && !e.source_id.startsWith("us/"))
+  )
+    return withMeaning(before);
+  if (s.kind === "missing" && s.book && !s.told) {
+    const theirs = await ownFigure(env, s.book, s.missing!);
+    if (theirs) return { ...withMeaning(theirs.found), question: theirs.question };
+  }
+  if (own && s.kind === "missing" && s.leftover?.length && s.missing!.id === "narrower") {
+    const wide = s.missing!.near ? await closest(env, s.book!.id, s.missing!.near) : undefined;
     if (!wide || wide.is.measure_id !== own.measure_id || (wide.is.category ?? "") !== own.category)
       return withMeaning(before);
   }
   if (its && s.kind === "answer" && s.told && (s.told.gone || s.book?.id === "wa"))
     return withMeaning(before);
+  // A council that isn't here. Which record that is counts, and not whose name was in the question.
+  const sits = councilRecord(query);
+  if (s.kind === "missing" && s.book && sits && (!s.missing?.record || s.missing.id === "results")) {
+    const id = (await councilPlace(env, query).catch(() => undefined)) ?? s.book.id;
+    const no = await notHere(env, visit, { place: id, record: sits }).catch(() => undefined);
+    if (no) return { ...around(before, s, undefined), summary: no.say, not_here: sits, help: no.help };
+  }
   if (s.kind === "missing") return missing(env, s, before, visit);
   if (s.kind !== "answer" || !s.told) return withMeaning(before);
   const { told } = s;
@@ -208,6 +257,35 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   };
 }
 
+/** What the state's law says: the answer that the question box gives, then the text of each rule and where it stands. */
+async function byLaw(env: Databases, s: Straight) {
+  const told = s.told!;
+  const b = s.book!;
+  if (s.others?.length) return each(env, s, {});
+  const law = told.aspect === "pair" ? undefined : rulesOn(b.laws!, s.law!);
+  const next = told.aspect === "pair" ? undefined : lookUp(told.is);
+  return {
+    summary: [s.runs, law?.say ?? plainText(told.say)].filter(Boolean).join(" "),
+    question: told.question,
+    meaning: told.is,
+    ...(told.link && { answer_page: publicBase + told.link }),
+    ...(next && { next }),
+    source: told.source,
+    ...(law && {
+      tax_rules: { id: law.id, rates: law.rates, rules: law.rules, page: law.page, read_on: law.read_on },
+    }),
+    place: {
+      id: b.id,
+      name: b.name,
+      kind: b.kind,
+      state_name: b.place.stateName,
+      page: publicBase + "/" + b.id,
+    },
+    record: "taxes",
+    unmatched: [],
+  };
+}
+
 const titleOf = (b: Book) =>
   b.kind === "state" && b.id !== "dc" ? `${b.name} (the state)` : `${b.name}, ${b.place.stateName}`;
 /** Two districts called Big Sandy are both in Texas, so each gets its county. */
@@ -223,7 +301,7 @@ const countiesOf = (b: Book) =>
     .join(" and ");
 type Named = { t: Told; b: Book };
 const forOne = ({ t, b }: Named, all: Book[]) =>
-  `${titleOf(b)}${all.some((o) => o.id !== b.id && titleOf(o) === titleOf(b)) ? `, in ${countiesOf(b)}` : ""}: ${[plainText(t.say), plainText(t.line)].filter(Boolean).join(" ")}`;
+  `${titleOf(b)}${all.some((o) => o.id !== b.id && titleOf(o) === titleOf(b)) ? `, in ${countiesOf(b)}` : ""}: ${[spoken(t), plainText(t.line)].filter(Boolean).join(" ")}`;
 /** The same question for the other places with the name somebody gave. */
 async function theOthers(env: Databases, s: Straight): Promise<{ t?: Told; b: Book }[]> {
   if (!s.topic || !s.others?.length) return [];
@@ -270,7 +348,7 @@ async function missing(env: Databases, s: Straight, before: Loose, visit: Visit)
   if (b && m.record && m.record !== "payments")
     visit.ctx.waitUntil(ask(env, visit.address, { place: b.id, record: m.record }));
   const [near, others] = await Promise.all([
-    b && m.near ? closest(env, b.id, m.near) : undefined,
+    b && m.near ? closest(env, b.id, m.near, b.system.split(" ")[0]) : undefined,
     m.id === s.topic?.id ? theOthers(env, s) : ([] as { t?: Told; b: Book }[]),
   ]);
   const more = others.filter((r): r is Named => !!r.t);
@@ -280,7 +358,7 @@ async function missing(env: Databases, s: Straight, before: Loose, visit: Visit)
     summary: [
       s.told ? said(s.told, s.runs) : `We don’t have ${what} ${title}.`,
       m.say,
-      m.keeper?.say ?? (b && "We don’t know its official site either."),
+      m.keeper?.say ?? (b && "We don’t have a working address for its site."),
       m.record === "payments"
         ? "Lists of payments can hold private names, so only maintainers add them."
         : b && m.record && "Anyone can add it. The line to paste is in help.",
@@ -304,12 +382,15 @@ async function missing(env: Databases, s: Straight, before: Loose, visit: Visit)
             covers: "nothing, because we don’t have it",
           },
         }),
-    ...(m.keeper && { official: { name: m.keeper.name, url: m.keeper.url } }),
-    search: "We don’t hold this. Search the web for it, starting with the official address.",
+    ...(m.keeper?.url && { official: { name: m.keeper.name, url: m.keeper.url } }),
+    search:
+      m.keeper && !m.keeper.url
+        ? `We don’t hold this. Search the web for it, starting with the official website of ${m.keeper.name}.`
+        : "We don’t hold this. Search the web for it, starting with the official address.",
     ...(near && {
       closest: {
         question: near.question,
-        say: plainText(near.say),
+        say: spoken(near),
         page: publicBase + near.link,
         meaning: near.is,
         ...(lookUp(near.is) && { next: lookUp(near.is) }),

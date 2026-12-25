@@ -1,0 +1,204 @@
+{
+ "documents": [
+  {
+   "id": "units",
+   "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2022/2022_Individual_Unit_File.zip",
+   "sha256": "c8de889f6b3320d3be347e3880607346d6440eda82705b26db2fa410fe6e83a5"
+  },
+  {
+   "id": "totals",
+   "url": "https://www2.census.gov/programs-surveys/gov-finances/data/api_dataset/GOVSLOCALFINTIMESERIES.zip",
+   "sha256": "8ebcf25fc36df5b660df4092b7f351e1672851cc1b05942f31711800330e20a1"
+  }
+ ],
+ "totals": [
+  {
+   "says": "All direct spending in the country in 2022: Local, thousands of dollars",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|01|00|0100000US|United States||LF0093|Expenditure - Total Direct Expenditure|003|Local|",
+   "column": "AMOUNT",
+   "as_printed": "2312030227",
+   "times": 1000,
+   "adds_up": {
+    "place": "*",
+    "measure": "spent",
+    "period": "FY2022",
+    "category": "*"
+   }
+  },
+  {
+   "says": "All direct spending in the country in 2022: County Government, thousands of dollars",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|01|00|0100000US|United States||LF0093|Expenditure - Total Direct Expenditure|005|County Government|",
+   "column": "AMOUNT",
+   "as_printed": "506295105",
+   "times": 1000,
+   "adds_up": {
+    "place": "*",
+    "measure": "spent",
+    "period": "FY2022",
+    "category": "Counties"
+   }
+  },
+  {
+   "says": "All direct spending in the country in 2022: Municipal Government, thousands of dollars",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|01|00|0100000US|United States||LF0093|Expenditure - Total Direct Expenditure|006|Municipal Government|",
+   "column": "AMOUNT",
+   "as_printed": "719912977",
+   "times": 1000,
+   "adds_up": {
+    "place": "*",
+    "measure": "spent",
+    "period": "FY2022",
+    "category": "Cities"
+   }
+  },
+  {
+   "says": "All direct spending in the country in 2022: Township Government, thousands of dollars",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|01|00|0100000US|United States||LF0093|Expenditure - Total Direct Expenditure|007|Township Government|",
+   "column": "AMOUNT",
+   "as_printed": "64560621",
+   "times": 1000,
+   "adds_up": {
+    "place": "*",
+    "measure": "spent",
+    "period": "FY2022",
+    "category": "Towns and townships"
+   }
+  },
+  {
+   "says": "All direct spending in the country in 2022: Special District Government, thousands of dollars",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|01|00|0100000US|United States||LF0093|Expenditure - Total Direct Expenditure|008|Special District Government|",
+   "column": "AMOUNT",
+   "as_printed": "292059008",
+   "times": 1000,
+   "adds_up": {
+    "place": "*",
+    "measure": "spent",
+    "period": "FY2022",
+    "category": "Special districts"
+   }
+  },
+  {
+   "says": "All direct spending in the country in 2022: School District Government, thousands of dollars",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|01|00|0100000US|United States||LF0093|Expenditure - Total Direct Expenditure|009|School District Government|",
+   "column": "AMOUNT",
+   "as_printed": "729202516",
+   "times": 1000,
+   "adds_up": {
+    "place": "*",
+    "measure": "spent",
+    "period": "FY2022",
+    "category": "School and college districts"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "ct",
+   "measure": "spent",
+   "category": "Cities",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|09|0400000US09|Connecticut||LF0093|Expenditure - Total Direct Expenditure|006|Municipal Government|",
+   "column": "AMOUNT",
+   "as_printed": "8373038",
+   "times": 1000
+  },
+  {
+   "place": "ct",
+   "measure": "spent",
+   "category": "Towns and townships",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|09|0400000US09|Connecticut||LF0093|Expenditure - Total Direct Expenditure|007|Township Government|",
+   "column": "AMOUNT",
+   "as_printed": "12740365",
+   "times": 1000
+  },
+  {
+   "place": "ct",
+   "measure": "spent",
+   "category": "Special districts",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|09|0400000US09|Connecticut||LF0093|Expenditure - Total Direct Expenditure|008|Special District Government|",
+   "column": "AMOUNT",
+   "as_printed": "1374917",
+   "times": 1000
+  },
+  {
+   "place": "ct",
+   "measure": "spent",
+   "category": "School and college districts",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|09|0400000US09|Connecticut||LF0093|Expenditure - Total Direct Expenditure|009|School District Government|",
+   "column": "AMOUNT",
+   "as_printed": "1105917",
+   "times": 1000
+  },
+  {
+   "place": "ri",
+   "measure": "spent",
+   "category": "Cities",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|44|0400000US44|Rhode Island||LF0093|Expenditure - Total Direct Expenditure|006|Municipal Government|",
+   "column": "AMOUNT",
+   "as_printed": "2761485",
+   "times": 1000
+  },
+  {
+   "place": "ri",
+   "measure": "spent",
+   "category": "Towns and townships",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|44|0400000US44|Rhode Island||LF0093|Expenditure - Total Direct Expenditure|007|Township Government|",
+   "column": "AMOUNT",
+   "as_printed": "2262101",
+   "times": 1000
+  },
+  {
+   "place": "dc",
+   "measure": "spent",
+   "category": "Cities",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|11|0400000US11|District of Columbia||LF0093|Expenditure - Total Direct Expenditure|006|Municipal Government|",
+   "column": "AMOUNT",
+   "as_printed": "19709343",
+   "times": 1000
+  },
+  {
+   "place": "hi",
+   "measure": "spent",
+   "category": "Cities",
+   "period": "FY2022",
+   "doc": "totals",
+   "file": "GOVSLOCALFINTIMESERIES.dat",
+   "row": "2022|02|15|0400000US15|Hawaii||LF0093|Expenditure - Total Direct Expenditure|006|Municipal Government|",
+   "column": "AMOUNT",
+   "as_printed": "3482444",
+   "times": 1000
+  }
+ ]
+}

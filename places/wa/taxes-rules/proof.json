@@ -1,0 +1,238 @@
+{
+ "documents": [
+  {
+   "id": "property-tax",
+   "url": "https://dor.wa.gov/taxes-rates/property-tax",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homeown",
+   "url": "https://dor.wa.gov/sites/default/files/2022-02/HomeOwn.pdf",
+   "sha256": "13440c4a463ec036d386419950c8a64d1d522b0231cde24564822bd1f1452050"
+  },
+  {
+   "id": "property-tax-exemptions-and-deferral",
+   "url": "https://dor.wa.gov/taxes-rates/property-tax/property-tax-exemptions-and-deferrals",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-exemption-senior-citize",
+   "url": "https://dor.wa.gov/taxes-rates/property-tax/property-tax-exemptions-and-deferrals/property-tax-exemption-senior-citizens-and-people-disabilities",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "income-threshty24-26",
+   "url": "https://dor.wa.gov/sites/default/files/2023-08/Income_ThreshTY24-26.pdf",
+   "sha256": "25c4b527d07a86b6065f37e65069df55a146eeb58fe713a92ec6bb8558e5c2ee"
+  },
+  {
+   "id": "changes-property-tax-relief-programs",
+   "url": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/changes-property-tax-relief-programs-and-state-school-levy",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "appealing-your-property-assessment-c",
+   "url": "https://dor.wa.gov/taxes-rates/property-tax/appealing-your-property-assessment-county-board-equalization",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "q426-lsu-flyer-by-county",
+   "url": "https://dor.wa.gov/sites/default/files/2026-08/Q426_LSU-flyer-by-county.pdf",
+   "sha256": "1dea9026d25a53a54448dda29f99b316bc6f9286454468b9df4ce50e7840994a"
+  },
+  {
+   "id": "income-thresholds-senior-citizen-and",
+   "url": "https://dor.wa.gov/taxes-rates/property-tax/senior-citizens-and-people-disabilities-exemption-and-deferred-income-thresholds/income-thresholds-senior-citizen-and-disabled-persons-property-tax-exemption-and-deferral-tax-years",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "q127-lsu-flyer-by-county",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_LSU-flyer-by-county.pdf",
+   "sha256": "9cca869a2c1014e477ebd182b4500d3432545e3d87a4ebe65798fc71b12d5430"
+  },
+  {
+   "id": "levy-limit",
+   "url": "https://dor.wa.gov/forms-publications/publications-subject/tax-topics/property-tax-how-1-property-tax-levy-limit-works",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "property-tax",
+   "as_printed": "appraise all property at 100% of its true and fair market value in money"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "homeown",
+   "page": 2,
+   "as_printed": "more than a 1% increase in its regular, non-voted levy"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "homeown",
+   "page": 2,
+   "as_printed": "to 1% of market value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax-exemptions-and-deferral",
+   "as_printed": "combined disposable income of $57,000 or less"
+  },
+  {
+   "entry": "own-home",
+   "doc": "property-tax-exemptions-and-deferral",
+   "as_printed": "Own home in Washington for five years"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "You are at least 61 years old"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "taxable value is frozen the first year you qualify"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "for more than six months of the assessment year"
+  },
+  {
+   "entry": "over-65-when",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "to your county assessor by December 31 of the assessment year"
+  },
+  {
+   "entry": "over-65-when",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "Property tax refunds are limited to taxes paid within the last three years"
+  },
+  {
+   "entry": "over-65-income",
+   "doc": "income-threshty24-26",
+   "as_printed": "Ferry $ 30,300 $ 35,350 $ 40,400"
+  },
+  {
+   "entry": "over-65-income",
+   "doc": "income-threshty24-26",
+   "as_printed": "King $ 60,000 $ 72,000 $ 84,000"
+  },
+  {
+   "entry": "over-65-amounts",
+   "doc": "changes-property-tax-relief-programs",
+   "as_printed": "Exempt from paying Part 2 of the state school levy and all local excess property taxes"
+  },
+  {
+   "entry": "over-65-amounts",
+   "doc": "changes-property-tax-relief-programs",
+   "as_printed": "the greater of $60,000 or 60% of the valuation of their residence"
+  },
+  {
+   "entry": "over-65-from-60-deferral",
+   "doc": "property-tax-exemptions-and-deferral",
+   "as_printed": "at least 60 years of age or older by December 31 of the year the application for deferral is filed"
+  },
+  {
+   "entry": "over-65-from-60-deferral",
+   "doc": "property-tax-exemptions-and-deferral",
+   "as_printed": "The deferred amount accrues 5% simple interest until repayment is complete"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "You are unable to work due to a disability"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "taxable value is frozen the first year you qualify"
+  },
+  {
+   "entry": "veterans",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "You have a 40% or greater service-connected disability rating"
+  },
+  {
+   "entry": "veterans",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "Tax years 2026 and earlier require an 80% or greater service-connected disability rating"
+  },
+  {
+   "entry": "veterans",
+   "doc": "property-tax-exemption-senior-citize",
+   "as_printed": "receive 100% disability compensation from the VA"
+  },
+  {
+   "entry": "appeal",
+   "doc": "appealing-your-property-assessment-c",
+   "as_printed": "July 1 of the assessment year; or"
+  },
+  {
+   "entry": "appeal",
+   "doc": "appealing-your-property-assessment-c",
+   "as_printed": "Within 30 days* of when the Change of Value Notice was issued"
+  },
+  {
+   "entry": "appeal",
+   "doc": "appealing-your-property-assessment-c",
+   "as_printed": "Certain counties extend the filing deadline to 60 days"
+  },
+  {
+   "entry": "state-part",
+   "doc": "changes-property-tax-relief-programs",
+   "as_printed": "The levy rate for the 2027 tax year is $2.075355 per $1,000 market value"
+  },
+  {
+   "entry": "state-part",
+   "doc": "changes-property-tax-relief-programs",
+   "as_printed": "are fully exempt from the state school levy"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "q426-lsu-flyer-by-county",
+   "as_printed": "Lynnwood 3110 .0420 .0650 .1070"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "q426-lsu-flyer-by-county",
+   "as_printed": "Klickitat County Unincorp. Areas 2000 .0110 .0650 .0760"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "changes-property-tax-relief-programs",
+   "as_printed": "the greater of $80,000 or 80% of the valuation of their residence"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "changes-property-tax-relief-programs",
+   "as_printed": "the greater of $70,000 or 45% of the valuation of their residence, but not to exceed $200,000"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "income-thresholds-senior-citizen-and",
+   "as_printed": "Adams $ 42,000 $ 49,000 $ 56,000"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "income-thresholds-senior-citizen-and",
+   "as_printed": "King $ 76,000 $ 89,000 $ 101,000"
+  },
+  {
+   "entry": "coming-sales-tax",
+   "doc": "q127-lsu-flyer-by-county",
+   "as_printed": "Effective January 1 - March 31, 2027"
+  },
+  {
+   "entry": "coming-sales-tax",
+   "doc": "q127-lsu-flyer-by-county",
+   "as_printed": "Lynnwood 3110 .0430 .0650 .1080"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "levy-limit",
+   "as_printed": "It does not apply to individual homes"
+  }
+ ]
+}

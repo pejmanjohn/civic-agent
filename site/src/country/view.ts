@@ -1,9 +1,7 @@
 /* Everything the page of one place needs, from the national tables and one small file for its state.
    The site runs this while it is built. The Worker runs the same code when somebody opens a place that has no page of its own. */
-import { cone, type Cone } from './geo.ts';
 import { order } from './records.ts';
-import type { Card, Fact, Hands, Held, Kind, Named, News, Other, RecordId, Sql, Square, View } from './types.ts';
-import type { StateFile } from './twelve.ts';
+import type { Card, Fact, Hands, Held, Kind, Named, News, Other, Sql, Square, View } from './types.ts';
 import { blue, called, its, noun } from './words.ts';
 
 /** How many places there are, the middle one, and how many fall in each of the steps from `low` to `high`. */
@@ -11,54 +9,43 @@ export interface Peers { n: number; middle: string; low: number; high: number; s
 
 /** /near/<state>.json, made by near.ts. */
 export interface Near {
-  map: { width: number; height: number; cone: Cone };
-  /** By the end of the address: the place with records just across the state line, where the lights stop at that line. */
-  places: Record<string, string>;
-  /** For a place in several counties, the one its center is in. */
+  /** By the end of the address: for a place in several counties, the one its center is in. */
   homes: Record<string, string>;
-  /** Those places across the line. */
-  said: Record<string, Named & { lat: number; lon: number; spends?: boolean }>;
+  /** The school districts that serve a town, by the end of its address, or how many when a sentence can't name them. */
+  schools?: Record<string, string[] | number>;
   /** By the question on a card and the kind of place: how every place in the state answers it, so one can be held against the rest. */
   peers?: Record<string, Partial<Record<Kind, Peers>>>;
   /** Who added each source in the state, and who read it again. */
   hands?: Record<string, Hands>;
-  /** Files from the state that hold one record for many places at once. */
-  files?: Partial<Record<RecordId, StateFile>>;
-  /** One thing people of a small town, and of a larger place, can already look up, as finished HTML. */
-  examples?: { small: string; large: string };
 }
-
-/** Counties where the state line runs down a river, so "the lights stop at the river" is true. */
-const RIVER = new Set(['clatsop', 'columbia', 'multnomah', 'hood-river', 'wasco', 'sherman', 'gilliam', 'morrow'].map((c) => `or/${c}-county`));
 
 /** `card` comes from /cards/<state>/<nn>.json, which a merge changes. The rest is national and changes rarely. */
 export async function view(sql: Sql, id: string, near: Near, card: Card): Promise<View> {
-  const tail = id.slice(id.indexOf('/') + 1), from = near.said[near.places[tail] ?? ''], away = from?.id.split('/')[0] ?? '', name = called(card.name);
+  const tail = id.slice(id.indexOf('/') + 1), serve = near.schools?.[tail] ?? [], taught = typeof serve === 'number' ? [] : serve, name = called(card.name);
   const inCounty = card.county.split('|').filter(Boolean).sort((a, b) => Number(b === near.homes[tail]) - Number(a === near.homes[tail]));
   const jobs = Object.values(card.squares).flatMap((s) => s.elsewhere || []);
-  const [[row], others, named] = await Promise.all([
-    sql.all<{ facts: string | null; does: string; lat: number | null; lon: number | null }>('SELECT f.json AS facts, p.function AS does, p.lat, p.lon FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?', id),
+  const [[row], others, named, theirs] = await Promise.all([
+    sql.all<{ facts: string | null; does: string }>('SELECT f.json AS facts, p.function AS does FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?', id),
     sql.all<Other>(`SELECT p.id, p.name, p.kind, p.function FROM counties c JOIN places p ON p.pk = c.place
       WHERE c.county = (SELECT pk FROM places WHERE id = ?) AND p.active = 1 AND p.id != ? ORDER BY p.population IS NULL, p.population DESC, p.name`, card.kind === 'county' ? id : inCounty[0] ?? '', id),
-    sql.all<Named>('SELECT id, name FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify([card.state, away, ...inCounty, ...jobs])),
+    sql.all<Named>('SELECT id, name FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify([card.state, ...taught, ...inCounty, ...jobs])),
+    ['city', 'town', 'county'].includes(card.kind) ? sql.all<{ kind: Kind; fact: string }>("SELECT p.kind, j.value AS fact FROM places p JOIN facts f ON f.place = p.pk, json_each(f.json) j WHERE p.id IN (?, ?) AND json_extract(j.value, '$.id') IN ('receipt', 'who-spends')", card.kind === 'county' ? '' : inCounty[0] ?? '', card.state) : [],
   ]);
-  const spot = row?.lat == null || row.lon === null || !near.map.width ? undefined : { lat: row.lat, lon: row.lon };
   const nameOf = (place: string) => named.find((n) => n.id === place)?.name ?? '', held = holds(card);
   return {
+    countySlips: theirs.filter((t) => t.kind === 'county').map((t) => JSON.parse(t.fact) as Fact), stateSlip: theirs.filter((t) => t.kind === 'state').map((t) => JSON.parse(t.fact) as Fact)[0],
     card: { ...card, name }, held, hands: handsOn(card, near.hands ?? {}), elsewhere: Object.fromEntries(jobs.map((j) => [j, nameOf(j)])), news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
     counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
     facts: [...(row?.facts ? (JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[]) : []), ...(card.facts ?? [])], others: others.map((o) => ({ ...o, name: called(o.name) })),
-    neighbor: from && { id: from.id, name: called(from.name), stateName: nameOf(away), spends: from.spends },
-    edge: from && (inCounty.some((c) => RIVER.has(c)) ? 'the river' : `the ${nameOf(away)} line`),
-    crop: spot && crop(near.map, spot, from), spot,
+    schools: taught.flatMap((t) => { const n = nameOf(t); return n ? [{ id: t, name: n }] : []; }), taught: typeof serve === 'number' ? serve : 0,
   };
 }
 
 /** The national sentences call every place with a mayor a city. A village is a village. */
 const local = (json: string, what: string, kind: Kind) => (kind === 'city' || kind === 'town' ? json.replace(/\b(the|The) (?:city|town)\b(?! of)/g, `$1 ${what}`) : json);
 
-/** For a tribe. Tribes are not in any state's file, so there is no map to show. */
-export const NOWHERE: Near = { map: { width: 0, height: 0, cone: [0, 0, 0, 0, 1, 0, 0] }, places: {}, homes: {}, said: {} };
+/** For a tribe. Tribes are not in any state's file. */
+export const NOWHERE: Near = { homes: {} };
 
 /** The source to open for a record. Several can fill one. The one nearest to the place and named after the record comes first. */
 function leading(card: Card, record: string, { sources = [] }: Square): string {
@@ -94,17 +81,4 @@ function handsOn(card: Card, known: Record<string, Hands>): View['hands'] {
     const added = [...new Set(mine.flatMap((h) => h.added ?? []))], read = [...new Set(mine.flatMap((h) => h.read ?? []))].filter((n) => !added.includes(n));
     return added.length || read.length ? [{ record, added, read }] : [];
   });
-}
-
-/** The part of the state's map around a place. It holds the neighbor too, when that one is just across the line. */
-function crop(map: Near['map'], here: { lat: number; lon: number }, there?: { lat: number; lon: number }): View['crop'] {
-  const at = cone(map.cone), [x, y] = at(here.lon, here.lat), [u, v] = there ? at(there.lon, there.lat) : [x, y];
-  const w = Math.max(260, Math.abs(x - u) * 4, Math.abs(y - v) * 4), h = w * 0.86, clamp = (n: number, most: number) => Math.round(Math.max(0, Math.min(n, most)) * 10) / 10;
-  return [clamp((x + u) / 2 - w * 0.42, map.width - w), clamp((y + v) / 2 - h / 2, Math.max(0, map.height - h)), Math.round(w), Math.round(h)];
-}
-
-/** Where a spot on the state's map lands inside the crop, in percent. */
-export function within([left, top, w, h]: NonNullable<View['crop']>, map: Near['map'], lon: number, lat: number): [number, number] {
-  const [x, y] = cone(map.cone)(lon, lat);
-  return [Math.round(((x - left) / w) * 1000) / 10, Math.round(((y - top) / h) * 1000) / 10];
 }

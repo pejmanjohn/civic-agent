@@ -1,0 +1,157 @@
+{
+ "documents": [
+  {
+   "id": "chap-203",
+   "url": "https://www.cga.ct.gov/current/pub/chap_203.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-2026r0001",
+   "url": "https://www.cga.ct.gov/2026/rpt/pdf/2026-R-0001.pdf",
+   "sha256": "f1003a399a0801955973be5d2e441580e00e4ba0565ad520ea337b05d37955a1"
+  },
+  {
+   "id": "law-2026aa0076202620acts20affecting",
+   "url": "https://prdext3.cga.ct.gov/olr/Documents/year/AA/2026AA-0076_2026%20Acts%20Affecting%20Taxes.pdf",
+   "sha256": "cc6085b0913d2f39f2b9071f1f4865838eeb5d10dd23c3f5d0b06af843e8e6b0"
+  },
+  {
+   "id": "law-2026r0027",
+   "url": "https://www.cga.ct.gov/2026/rpt/pdf/2026-R-0027.pdf",
+   "sha256": "46dc9a4a1772ee21473a07185795ec59b826699327991518634dbf6f3ab46ef1"
+  },
+  {
+   "id": "homeowners-qa-booklet",
+   "url": "https://portal.ct.gov/opm/-/media/opm/igpp-data-grants-mgmt/q-and-a-tax-relief-booklets/homeowners-qa-booklet.pdf",
+   "sha256": "ca81f2b9e7a90ebb67bfdfa254879f5246b85550549c6a68daaac63e94744a5e"
+  },
+  {
+   "id": "tax-information",
+   "url": "https://portal.ct.gov/drs/sales-tax/tax-information",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "chap-229",
+   "url": "https://www.cga.ct.gov/current/pub/chap_229.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "chap-203",
+   "as_printed": "assess all property for purposes of the local property tax at a uniform rate of seventy per cent of present true and actual value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "chap-203",
+   "as_printed": "each town shall implement a revaluation not later than the first day of October that follows, by five years"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "chap-203",
+   "as_printed": "may phase in a real property assessment increase, or a portion of such increase resulting from such revaluation"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-2026r0001",
+   "page": 10,
+   "as_printed": "Municipalities may exempt between 5% and 35% of the assessed value of owner-occupied single- family homes and duplexes"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "law-2026aa0076202620acts20affecting",
+   "page": 19,
+   "as_printed": "established a new $50,000 property tax exemption that municipalities may give for certain types of primary residences"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "law-2026aa0076202620acts20affecting",
+   "page": 19,
+   "as_printed": "applicable to assessment years starting on or after October 1, 2027"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-2026r0027",
+   "page": 4,
+   "as_printed": "up to $1,250 for married couples and $1,000 for individuals"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-2026r0027",
+   "page": 4,
+   "as_printed": "is $56,500 for married couples and $46,300 for singles, based on 2025 income"
+  },
+  {
+   "entry": "over-65-by-when",
+   "doc": "homeowners-qa-booklet",
+   "as_printed": "between February 1st and May 15th of the calendar year following the October 1st Grand List date"
+  },
+  {
+   "entry": "over-65-by-when",
+   "doc": "homeowners-qa-booklet",
+   "as_printed": "If the $46,300 or $56,500 income limit is exceeded"
+  },
+  {
+   "entry": "disability",
+   "doc": "law-2026aa0076202620acts20affecting",
+   "page": 18,
+   "as_printed": "homeowners with limited incomes who are aged 65 and older or totally disabled"
+  },
+  {
+   "entry": "disability-small",
+   "doc": "law-2026r0027",
+   "page": 5,
+   "as_printed": "are entitled by law to a $1,000 property tax exemption"
+  },
+  {
+   "entry": "disability-small",
+   "doc": "law-2026r0027",
+   "page": 5,
+   "as_printed": "Municipalities must exempt $3,000 of property belonging to individuals who provide satisfactory proof"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-2026r0027",
+   "page": 7,
+   "as_printed": "municipalities must fully exempt from property tax a primary dwelling or motor vehicle for each veteran who has a permanent and total (P&T) disability rating of 100%"
+  },
+  {
+   "entry": "veterans-other",
+   "doc": "law-2026r0027",
+   "page": 6,
+   "as_printed": "range from $2,000 (for veterans with at least a 10% rating) to $3,500"
+  },
+  {
+   "entry": "veterans-other",
+   "doc": "law-2026r0027",
+   "page": 5,
+   "as_printed": "The basic exemption is $1,000 (CGS § 12-81(19))"
+  },
+  {
+   "entry": "appeal",
+   "doc": "chap-203",
+   "as_printed": "in a manner prescribed by such board on or before February twentieth"
+  },
+  {
+   "entry": "state-part",
+   "doc": "chap-203",
+   "as_printed": "for purposes of the local property tax at a uniform rate"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "tax-information",
+   "as_printed": "The sales tax rate of 6.35% applies to the retail sale, lease, or rental of most goods"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "tax-information",
+   "as_printed": "There are no additional sales taxes imposed by local jurisdictions in Connecticut"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "chap-229",
+   "as_printed": "for taxable years commencing on or after January 1, 2022, three hundred dollars"
+  }
+ ]
+}

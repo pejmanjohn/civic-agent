@@ -1,0 +1,3517 @@
+{
+ "documents": [
+  {
+   "id": "rates-2024",
+   "url": "https://www.in.gov/dA/c4487b05bf/2024_Certifed_Tax_Rates_by_District_Unit.xlsx?language_id=1",
+   "sha256": "f0a3edcef6d5e11f77481d661d3363857bf5e1c9d684e94dded40178a62a0dde",
+   "official": "Linked from the department's reports page",
+   "official_url": "https://www.in.gov/dlgf/reports-and-data/reports/"
+  },
+  {
+   "id": "order-tippecanoe",
+   "url": "https://www.in.gov/dA/8662f42726/Tippecanoe-240116-2024-Budget-Order.pdf?language_id=1",
+   "sha256": "ab19bd438989f4fab4fde5ca22b0c5780652bf16cc8088f1ed72e6f9011b48f0",
+   "official": "Linked from the department's page for this county",
+   "official_url": "https://www.in.gov/dlgf/county-specific-information/tippecanoe"
+  },
+  {
+   "id": "order-bartholomew",
+   "url": "https://www.in.gov/dA/812eb1c16c/Bartholomew-240116-2024-Budget-Order.pdf?language_id=1",
+   "sha256": "3d4c0c573369f4c03faadb53c145aa8302a110ffdb6cc80ada91ff53b408eb90",
+   "official": "Linked from the department's page for this county",
+   "official_url": "https://www.in.gov/dlgf/county-specific-information/bartholomew"
+  },
+  {
+   "id": "order-monroe",
+   "url": "https://www.in.gov/dA/04cf3b73b4/Monroe-240112-2024-Budget-Order.pdf?language_id=1",
+   "sha256": "b5b0eb08393c244d82b71fdc85aa6af8c50d211fa8ca9ede97e27e06325ca655",
+   "official": "Linked from the department's page for this county",
+   "official_url": "https://www.in.gov/dlgf/county-specific-information/monroe"
+  },
+  {
+   "id": "order-hendricks",
+   "url": "https://www.in.gov/dA/f4e1337816/Hendricks-240116-2024-Budget-Order.pdf?language_id=1",
+   "sha256": "c5cc517281855b7d6c58e2971d035c0a7a3f369b4817c64f01fc46c4953f6801",
+   "official": "Linked from the department's page for this county",
+   "official_url": "https://www.in.gov/dlgf/county-specific-information/hendricks"
+  },
+  {
+   "id": "order-allen",
+   "url": "https://www.in.gov/dA/c3a53c34a7/Allen-240116-2024-Budget-Order.pdf?language_id=1",
+   "sha256": "ec30bf28ac64b572b03dcbf45591461673fc5b8bd681b471b20954154e36a8e4",
+   "official": "Linked from the department's page for this county",
+   "official_url": "https://www.in.gov/dlgf/county-specific-information/allen"
+  }
+ ],
+ "totals": [
+  {
+   "says": "Certified rate of district 004, LAFAYETTE-FAIRFIELD TWP-LSC-B",
+   "doc": "order-tippecanoe",
+   "page": 3,
+   "near": "LAFAYETTE-FAIRFIELD TWP-LSC-B",
+   "as_printed": "2.3750",
+   "adds_up": {
+    "place": "in/lafayette",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Certified rate of district 005, City of Columbus",
+   "doc": "order-bartholomew",
+   "page": 3,
+   "near": "City of Columbus",
+   "as_printed": "2.6183",
+   "adds_up": {
+    "place": "in/columbus",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Certified rate of district 009, Bloomington City Perry Township",
+   "doc": "order-monroe",
+   "page": 3,
+   "near": "Bloomington City Perry Township",
+   "as_printed": "2.1161",
+   "adds_up": {
+    "place": "in/bloomington",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Certified rate of district 031, Town Of Avon",
+   "doc": "order-hendricks",
+   "page": 3,
+   "near": "Town Of Avon",
+   "as_printed": "2.7882",
+   "adds_up": {
+    "place": "in/avon",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "says": "Certified rate of district 074, FW  Wayne",
+   "doc": "order-allen",
+   "page": 4,
+   "near": "FW  Wayne",
+   "as_printed": "2.9067",
+   "adds_up": {
+    "place": "in/fort-wayne",
+    "measure": "rate",
+    "period": "2024",
+    "category": "*"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "in/lafayette",
+   "measure": "rate",
+   "category": "County",
+   "period": "2024",
+   "doc": "order-tippecanoe",
+   "page": 6,
+   "near": "Unit Total",
+   "as_printed": "0.3912"
+  },
+  {
+   "place": "in/lafayette",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "order-tippecanoe",
+   "page": 21,
+   "near": "Unit Total",
+   "as_printed": "1.0566"
+  },
+  {
+   "place": "in/lafayette",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "order-tippecanoe",
+   "page": 30,
+   "near": "Unit Total",
+   "as_printed": "0.8117"
+  },
+  {
+   "place": "in/columbus",
+   "measure": "rate",
+   "category": "County",
+   "period": "2024",
+   "doc": "order-bartholomew",
+   "page": 4,
+   "near": "Unit Total",
+   "as_printed": "0.3982"
+  },
+  {
+   "place": "in/columbus",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "order-bartholomew",
+   "page": 19,
+   "near": "Unit Total",
+   "as_printed": "1.0995"
+  },
+  {
+   "place": "in/columbus",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "order-bartholomew",
+   "page": 26,
+   "near": "Unit Total",
+   "as_printed": "0.9985"
+  },
+  {
+   "place": "in/bloomington",
+   "measure": "rate",
+   "category": "County",
+   "period": "2024",
+   "doc": "order-monroe",
+   "page": 5,
+   "near": "Unit Total",
+   "as_printed": "0.3577"
+  },
+  {
+   "place": "in/bloomington",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "order-monroe",
+   "page": 18,
+   "near": "Unit Total",
+   "as_printed": "0.8635"
+  },
+  {
+   "place": "in/bloomington",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "order-monroe",
+   "page": 23,
+   "near": "Unit Total",
+   "as_printed": "0.7344"
+  },
+  {
+   "place": "in/bloomington",
+   "measure": "rate",
+   "category": "Townships",
+   "period": "2024",
+   "doc": "order-monroe",
+   "page": 11,
+   "near": "Unit Total",
+   "as_printed": "0.0182"
+  },
+  {
+   "place": "in/avon",
+   "measure": "rate",
+   "category": "County",
+   "period": "2024",
+   "doc": "order-hendricks",
+   "page": 6,
+   "near": "Unit Total",
+   "as_printed": "0.2859"
+  },
+  {
+   "place": "in/avon",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "order-hendricks",
+   "page": 33,
+   "near": "Unit Total",
+   "as_printed": "0.3274"
+  },
+  {
+   "place": "in/avon",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "order-hendricks",
+   "page": 37,
+   "near": "Unit Total",
+   "as_printed": "1.6777"
+  },
+  {
+   "place": "in/fort-wayne",
+   "measure": "rate",
+   "category": "County",
+   "period": "2024",
+   "doc": "order-allen",
+   "page": 6,
+   "near": "Unit Total",
+   "as_printed": "0.4119"
+  },
+  {
+   "place": "in/fort-wayne",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "order-allen",
+   "page": 28,
+   "near": "Unit Total",
+   "as_printed": "1.2755"
+  },
+  {
+   "place": "in/fort-wayne",
+   "measure": "rate",
+   "category": "Schools",
+   "period": "2024",
+   "doc": "order-allen",
+   "page": 39,
+   "near": "Unit Total",
+   "as_printed": "0.9311"
+  }
+ ],
+ "replay": [
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_NAME",
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "Townships",
+    "3": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "ALAMO": "in/alamo",
+    "ALBANY": "in/albany",
+    "ALFORDSVILLE TOWN": "in/alfordsville",
+    "AMBOY TOWN": "in/amboy",
+    "ANDREWS CORP R E": "in/andrews",
+    "ANGOLA CORP": "in/angola",
+    "ARGOS-WALNUT": "in/argos",
+    "AUSTIN CORP.": "in/austin",
+    "Advance Corporation": "in/advance",
+    "Akron Town": "in/akron",
+    "Albion Town": "in/albion",
+    "Alexandria City": "in/alexandria",
+    "Altona 014": "in/altona",
+    "Ambia (hickory Grove)": "in/ambia",
+    "Anderson City - Anderson Towns": "in/anderson",
+    "Arcadia": "in/arcadia",
+    "Atlanta": "in/atlanta",
+    "Attica City": "in/attica",
+    "Auburn 025": "in/auburn",
+    "Aurora City": "in/aurora",
+    "Avilla": "in/avilla",
+    "BARGERSVILLE TOWN WHITE RIVER": "in/bargersville",
+    "BATTLE GROUND TOWN-TSC": "in/battle-ground",
+    "BEDFORD": "in/bedford",
+    "BERNE CITY-WABASH TOWNSHIP": "in/berne",
+    "BETHANY CORPORATION": "in/bethany",
+    "BICKNELL CITY-VIGO TOWNSHIP": "in/bicknell",
+    "BIRDSEYE": "in/birdseye",
+    "BLOOMFIELD": "in/bloomfield",
+    "BLOOMINGDALE TOWN": "in/bloomingdale",
+    "BLOUNTSVILLE": "in/blountsville",
+    "BOSTON CORP": "in/boston",
+    "BOURBON (BOURBON)": "in/bourbon",
+    "BREMEN (GERMAN)": "in/bremen",
+    "BRISTOL": "in/bristol",
+    "BROOKSBURG TOWN": "in/brooksburg",
+    "BRUCEVILLE CIVIL TOWN": "in/bruceville",
+    "BRYANT TOWN": "in/bryant",
+    "BUNKER HILL TOWN": "in/bunker-hill",
+    "BURLINGTON CORP": "in/burlington",
+    "Bainbridge": "in/bainbridge",
+    "Beverly Shores -011": "in/beverly-shores",
+    "Bloomington City Perry Township": "in/bloomington",
+    "Bluffton-Harrison": "in/bluffton",
+    "Boonville City": "in/boonville",
+    "Borden Town": "in/borden",
+    "Boswell (grant)": "in/boswell",
+    "Brazil City": "in/brazil",
+    "Brook": "in/brook",
+    "Brookston Town": "in/brookston",
+    "Brookville Town": "in/brookville",
+    "Brownstown Town": "in/brownstown",
+    "Burket": "in/burket",
+    "Burnettsville Town": "in/burnettsville",
+    "Burns Harbor -024": "in/burns-harbor",
+    "Butler City 027": "in/butler",
+    "CADIZ": "in/cadiz",
+    "CAMBRIDGE CITY": "in/cambridge-city",
+    "CAMDEN CORP": "in/camden",
+    "CANNELBURG TOWN": "in/cannelburg",
+    "CENTERVILLE": "in/centerville",
+    "CLARKS HILL TOWN": "in/clarks-hill",
+    "CLEAR LAKE CORP": "in/clear-lake",
+    "COLFAX TOWN": "in/colfax",
+    "CONVERSE TOWN": "in/converse",
+    "CRANE TOWN": "in/crane",
+    "CULVER (UNION)": "in/culver",
+    "CYNTHIANA TOWN": "in/cynthiana",
+    "Campbellsburg Town": "in/campbellsburg",
+    "Cannelton City": "in/cannelton",
+    "Carbon Corp.": "in/carbon",
+    "Carlisle Town": "in/carlisle",
+    "Carmel": "in/carmel",
+    "Carthage": "in/carthage",
+    "Cayuga": "in/cayuga",
+    "Cedar Grove Town": "in/cedar-grove",
+    "Cedar Lake-Han": "in/cedar-lake",
+    "Centerpoint": "in/center-point",
+    "Chalmers Town": "in/chalmers",
+    "Chandler Town Ohio Township": "in/chandler",
+    "Chesterfield Town": "in/chesterfield",
+    "Chrisney Town": "in/chrisney",
+    "Churubusco Town": "in/churubusco",
+    "City Of Batesville": "in/batesville",
+    "City Of Charlestown": "in/charlestown",
+    "City of Columbus": "in/columbus",
+    "City of Jeffersonville OFW": "in/jeffersonville",
+    "Clay City": "in/clay-city",
+    "Claypool": "in/claypool",
+    "Clifford": "in/clifford",
+    "Clinton City": "in/clinton",
+    "Cloverdale Town": "in/cloverdale",
+    "Columbia City": "in/columbia-city",
+    "Connersville Cty": "in/connersville",
+    "Corunna 017": "in/corunna",
+    "Corydon Town": "in/corydon",
+    "Country Club Heights": "in/country-club-heights",
+    "Covington City": "in/covington",
+    "Crandall Town": "in/crandall",
+    "Cromwell": "in/cromwell",
+    "Crothersville Town": "in/crothersville",
+    "DALEVILLE": "in/daleville",
+    "DARLINGTON": "in/darlington",
+    "DAYTON TOWN-TSC": "in/dayton",
+    "DECATUR CITY-WASHINGTON TOWNSH": "in/decatur",
+    "DECKER TOWN": "in/decker",
+    "DELPHI CORP": "in/delphi",
+    "DENVER TOWN": "in/denver",
+    "DUBLIN": "in/dublin",
+    "DUNKIRK CITY": "in/dunkirk",
+    "DUNREITH": "in/dunreith",
+    "DUPONT TOWN": "in/dupont",
+    "Dale Town": "in/dale",
+    "Dana": "in/dana",
+    "Dillsboro": "in/dillsboro",
+    "Dugger Town": "in/dugger",
+    "Dune Acres -025": "in/dune-acres",
+    "Dyer": "in/dyer",
+    "EAST GERMANTOWN": "in/east-germantown",
+    "EATON": "in/eaton",
+    "ECONOMY": "in/economy",
+    "EDWARDSPORT TOWN": "in/edwardsport",
+    "ELNORA TOWN": "in/elnora",
+    "EVANSVILLE CITY-KNIGHT TOWNSHI": "in/evansville",
+    "Earl Park (richland)": "in/earl-park",
+    "East Chicago": "in/east-chicago",
+    "Edgewood Town": "in/edgewood",
+    "Elberfeld Town": "in/elberfeld",
+    "Elizabeth Town": "in/elizabeth",
+    "Elizabethtown": "in/elizabethtown",
+    "Elletsville Town": "in/ellettsville",
+    "Elwood City Pipe Cr.twp.": "in/elwood",
+    "English": "in/english",
+    "Etna Green": "in/etna-green",
+    "FAIRLAND": "in/fairland",
+    "FERDINAND TOWN": "in/ferdinand",
+    "FLORA CORP": "in/flora",
+    "FOUNTAIN CITY": "in/fountain-city",
+    "FRANCESVILLE CORP": "in/francesville",
+    "FRANKFORT CITY": "in/frankfort",
+    "FREMONT CORP": "in/fremont",
+    "FW  Wayne": "in/fort-wayne",
+    "Fairmount Town": "in/fairmount",
+    "Fairview Park": "in/fairview-park",
+    "Farmersburg Town": "in/farmersburg",
+    "Farmland": "in/farmland",
+    "Fillmore Town": "in/fillmore",
+    "Fishers FC": "in/fishers",
+    "Fort Branch Town": "in/fort-branch",
+    "Fortville Town": "in/fortville",
+    "Fowler (center)": "in/fowler",
+    "Fowlerton Town": "in/fowlerton",
+    "Francisco Town": "in/francisco",
+    "Frankton Town Pipe Cr.twp.": "in/frankton",
+    "Fulton Town": "in/fulton",
+    "GASTON": "in/gaston",
+    "GENEVA TOWN": "in/geneva",
+    "GEORGETOWN TOWN": "in/georgetown",
+    "GOSHEN": "in/goshen",
+    "GREENSBORO CORP": "in/greensboro",
+    "GREENSFORK": "in/greens-fork",
+    "GREENVILLE TOWN": "in/greenville",
+    "GRIFFIN TOWN": "in/griffin",
+    "Galveston": "in/galveston",
+    "Garrett 013": "in/garrett",
+    "Gas City - Mill": "in/gas-city",
+    "Gentryville Town": "in/gentryville",
+    "Goodland": "in/goodland",
+    "Gosport Town": "in/gosport",
+    "Grabill Cedar Creek": "in/grabill",
+    "Grandview Town": "in/grandview",
+    "Greencastle City": "in/greencastle",
+    "Greendale A": "in/greendale",
+    "Greenfield City": "in/greenfield",
+    "Greensburg": "in/greensburg",
+    "Greentown Town": "in/greentown",
+    "HAGERSTOWN": "in/hagerstown",
+    "HANOVER TOWN": "in/hanover",
+    "HARTFORD CITY": "in/hartford-city",
+    "HOLLAND": "in/holland",
+    "HTGN. CORP. R E": "in/huntington",
+    "HUDSONSTEUB-CORP": "in/hudson",
+    "HUNTINGBURG": "in/huntingburg",
+    "Hamlet Davis": "in/hamlet",
+    "Harmony": "in/harmony",
+    "Hartsville": "in/hartsville",
+    "Haubstadt Town": "in/haubstadt",
+    "Hazleton Town": "in/hazleton",
+    "Hebron -002": "in/hebron",
+    "Highland": "in/highland",
+    "Hillsboro Town": "in/hillsboro",
+    "Hope": "in/hope",
+    "Huntertown": "in/huntertown",
+    "Hymera Town": "in/hymera",
+    "Ingalls Town": "in/ingalls",
+    "JASONVILLE": "in/jasonville",
+    "JASPER": "in/jasper",
+    "Jamestown Corporation": "in/jamestown",
+    "Jonesboro Town": "in/jonesboro",
+    "Jonesville": "in/jonesville",
+    "KENNARD": "in/kennard",
+    "KIRKLIN TOWN": "in/kirklin",
+    "KNIGHTSTOWN": "in/knightstown",
+    "Kempton": "in/kempton",
+    "Kendallville-Way": "in/kendallville",
+    "Kentland": "in/kentland",
+    "Kewanna Town": "in/kewanna",
+    "Kingman Town": "in/kingman",
+    "Kingsbury (washington)": "in/kingsbury",
+    "Kingsford Heights (union)": "in/kingsford-heights",
+    "Knightsville": "in/knightsville",
+    "Knox Corp.": "in/knox",
+    "Kokomo City - Center Township": "in/kokomo",
+    "LADOGA": "in/ladoga",
+    "LAFAYETTE-FAIRFIELD TWP-LSC-B": "in/lafayette",
+    "LAFONTAINE CORP": "in/la-fontaine",
+    "LAGRO CORP": "in/lagro",
+    "LAPAZ (NORTH)": "in/la-paz",
+    "LEWISVILLE": "in/lewisville",
+    "LINDEN": "in/linden",
+    "LINTON": "in/linton",
+    "LOOGOOTEE CITY": "in/loogootee",
+    "LYONS": "in/lyons",
+    "La Crosse (dewey)": "in/la-crosse",
+    "Laconia Town": "in/laconia",
+    "Lagrange Town": "in/lagrange",
+    "Lakeville": "in/lakeville",
+    "Lanesville Town": "in/lanesville",
+    "Lapel Town": "in/lapel",
+    "Laporte Center": "in/laporte",
+    "Larwill Town": "in/larwill",
+    "Laurel Town": "in/laurel",
+    "Lawrenceburg A": "in/lawrenceburg",
+    "Leavenworth": "in/leavenworth",
+    "Lebanon Corporation": "in/lebanon",
+    "Leesburg": "in/leesburg",
+    "Leo-Cedarville": "in/leo-cedarville",
+    "Liberty Corporation": "in/liberty",
+    "Ligonier": "in/ligonier",
+    "Little York Town": "in/little-york",
+    "Livonia Town": "in/livonia",
+    "Logansport": "in/logansport",
+    "Losantville": "in/losantville",
+    "Lowell-Cedar Creek": "in/lowell",
+    "Lynn": "in/lynn",
+    "Lynnville Town": "in/lynnville",
+    "MACY TOWN": "in/macy",
+    "MADISON CITY": "in/madison",
+    "MARSHALL TOWN": "in/marshall",
+    "MARTINSVILLE CORPORATION": "in/martinsville",
+    "MECCA TOWN": "in/mecca",
+    "MEDARYVILLE CORP": "in/medaryville",
+    "MICHIGANTOWN TOWN": "in/michigantown",
+    "MIDDLEBURY CORP": "in/middlebury",
+    "MIDDLETOWN": "in/middletown",
+    "MILTON": "in/milton",
+    "MITCHELL": "in/mitchell",
+    "MONROE CITY TOWN": "in/monroe-city",
+    "MONROE TOWN-MONROE TOWNSHIP": "in/monroe",
+    "MONROVIA CORPORATION": "in/monrovia",
+    "MONTEREY CORP": "in/monterey",
+    "MONTEZUMA TOWN-RESERVE TOWNSHI": "in/montezuma",
+    "MONTGOMERY TOWN": "in/montgomery",
+    "MONTPELIER": "in/montpelier",
+    "MOORELAND": "in/mooreland",
+    "MOORESVILLE CORPORATION": "in/mooresville",
+    "MORGANTOWN CORPORATION": "in/morgantown",
+    "MORRISTOWN": "in/morristown",
+    "MOUNT VERNON CITY": "in/mount-vernon",
+    "MT AUBURN": "in/mount-auburn",
+    "MT ETNA LANC R E": "in/mount-etna",
+    "MT SUMMIT": "in/mount-summit",
+    "MULBERRY TOWN": "in/mulberry",
+    "MUNCIE": "in/muncie",
+    "Marengo": "in/marengo",
+    "Marion - Center": "in/marion",
+    "Markleville Town": "in/markleville",
+    "Matthews Town": "in/matthews",
+    "Mauckport Town": "in/mauckport",
+    "Medora Town": "in/medora",
+    "Mellott Town": "in/mellott",
+    "Mentone Harrison": "in/mentone",
+    "Merom Town": "in/merom",
+    "Merrillville": "in/merrillville",
+    "Michiana Shores Michigan": "in/michiana-shores",
+    "Michigan City Michigan": "in/michigan-city",
+    "Milford": "in/milford",
+    "Millhousen": "in/millhousen",
+    "Modoc": "in/modoc",
+    "Monon Town": "in/monon",
+    "Monroeville": "in/monroeville",
+    "Monticello City": "in/monticello",
+    "Moores Hill": "in/moores-hill",
+    "Morocco": "in/morocco",
+    "Mt. Ayr": "in/mount-ayr",
+    "Mt. Carmel Town": "in/mount-carmel",
+    "Munster": "in/munster",
+    "N MANCHESTER": "in/north-manchester",
+    "NAPP-UNION": "in/nappanee",
+    "NASHVILLE": "in/nashville",
+    "NEW ALBANY CITY": "in/new-albany",
+    "NEW CASTLE": "in/new-castle",
+    "NEW HARMONY TOWN": "in/new-harmony",
+    "NEW MARKET UNION": "in/new-market",
+    "NEW RICHMOND": "in/new-richmond",
+    "NEW ROSS": "in/new-ross",
+    "NEW WHITELAND TOWN": "in/new-whiteland",
+    "NEWBERRY": "in/newberry",
+    "New Amsterdam Town": "in/new-amsterdam",
+    "New Carlisle": "in/new-carlisle",
+    "New Chicago": "in/new-chicago",
+    "New Haven Adams Ptc": "in/new-haven",
+    "New Palestine Town": "in/new-palestine",
+    "New Point": "in/new-point",
+    "Newburgh Town": "in/newburgh",
+    "Newport": "in/newport",
+    "Newtown Town": "in/newtown",
+    "Noblesville City": "in/noblesville",
+    "North Judson": "in/north-judson",
+    "North Liberty": "in/north-liberty",
+    "North Vernon City": "in/north-vernon",
+    "North Webster": "in/north-webster",
+    "OAKTOWN TOWN": "in/oaktown",
+    "ODON TOWN": "in/odon",
+    "OOLITIC": "in/oolitic",
+    "ORLAND CORP": "in/orland",
+    "ORLEANS TOWN": "in/orleans",
+    "Oakland City": "in/oakland-city",
+    "Ogden Dunes -017": "in/ogden-dunes",
+    "Oldenburg Town": "in/oldenburg",
+    "Onward": "in/onward",
+    "Orestes Town": "in/orestes",
+    "Osceola": "in/osceola",
+    "Ossian": "in/ossian",
+    "Otterbein (bolivar)": "in/otterbein",
+    "Owensville Town": "in/owensville",
+    "Oxford (oak Grove)": "in/oxford",
+    "PAOLI TOWN": "in/paoli",
+    "PARAGON CORPORATION": "in/paragon",
+    "PATRIOT TOWN": "in/patriot",
+    "PENNVILLE TOWN": "in/pennville",
+    "PETERSBURG CITY": "in/petersburg",
+    "PINE VILLAGE": "in/pine-village",
+    "PLAINVILLE TOWN": "in/plainville",
+    "PLYMOUTH (CENTER)": "in/plymouth",
+    "PORTLAND CITY": "in/portland",
+    "POSEYVILLE TOWN": "in/poseyville",
+    "PRINCES LAKES TOWN NINEVEH FPD": "in/princes-lakes",
+    "Palmyra Town": "in/palmyra",
+    "Parker": "in/parker-city",
+    "Patoka Town": "in/patoka",
+    "Pekin - Pierce Township": "in/new-pekin",
+    "Perrysville": "in/perrysville",
+    "Pierceton": "in/pierceton",
+    "Portage Corporation -016": "in/portage",
+    "Princeton City": "in/princeton",
+    "REDKEY": "in/redkey",
+    "REMINGTON": "in/remington",
+    "RENSSELAER CORP.": "in/rensselaer",
+    "RICHMOND": "in/richmond",
+    "RISING SUN CORP.": "in/rising-sun",
+    "ROANN CORP": "in/roann",
+    "ROANOKE CORP R E": "in/roanoke",
+    "ROCKVILLE TOWN": "in/rockville",
+    "ROSEDALE TOWN": "in/rosedale",
+    "ROSSVILLE TOWN": "in/rossville",
+    "Reynolds Town": "in/reynolds",
+    "Richland Town": "in/richland",
+    "Ridgeville": "in/ridgeville",
+    "Riley Town": "in/riley",
+    "River Forest Town": "in/river-forest",
+    "Roachdale Town": "in/roachdale",
+    "Rochester City": "in/rochester",
+    "Rockport City": "in/rockport",
+    "Rome City": "in/rome-city",
+    "Roseland": "in/roseland",
+    "Royal Center": "in/royal-center",
+    "Rushville City": "in/rushville",
+    "Russellville": "in/russellville",
+    "Russiaville Town": "in/russiaville",
+    "S-VILLE ADDISON": "in/shelbyville",
+    "S.C.GRANT": "in/switz-city",
+    "SALAMONIA TOWN": "in/salamonia",
+    "SANDBORN TOWN": "in/sandborn",
+    "SCOTTSBURG CORP.": "in/scottsburg",
+    "SELMA": "in/selma",
+    "SHADELAND TOWN-TSC": "in/shadeland",
+    "SHAMROCK LAKES": "in/shamrock-lakes",
+    "SPICELAND CORP": "in/spiceland",
+    "SPRING GROVE": "in/spring-grove",
+    "SPRINGPORT": "in/springport",
+    "SPURGEON TOWN": "in/spurgeon",
+    "STATE LINE": "in/state-line-city",
+    "STRAUGHN": "in/straughn",
+    "SULPHUR SPRINGS": "in/sulphur-springs",
+    "Salem City": "in/salem",
+    "Saltillo Town": "in/saltillo",
+    "Santa Claus Town Clay Township": "in/santa-claus",
+    "Saratoga": "in/saratoga",
+    "Schererville": "in/schererville",
+    "Schneider": "in/schneider",
+    "Sellersburg Town": "in/sellersburg",
+    "Seymour City Jackson Township": "in/seymour",
+    "Shelburn Town": "in/shelburn",
+    "Sheridan": "in/sheridan",
+    "Shipshewana Town": "in/shipshewana",
+    "Sidney": "in/sidney",
+    "Silver Lake": "in/silver-lake",
+    "Somerville Town": "in/somerville",
+    "South Whitley Town": "in/south-whitley",
+    "Spencer Town": "in/spencer",
+    "Spring Lake Town": "in/spring-lake",
+    "St Joe 003": "in/st-joe",
+    "St Leon": "in/st-leon",
+    "St. Paul": "in/st-paul",
+    "Staunton": "in/staunton",
+    "Stinesville Town": "in/stinesville",
+    "Sullivan City": "in/sullivan",
+    "Summitville Town": "in/summitville",
+    "Swayzee Town": "in/swayzee",
+    "Sweetser - Pleasant": "in/sweetser",
+    "Syracuse": "in/syracuse",
+    "TRAFALGAR TOWN HENSLEY TWP": "in/trafalgar",
+    "Tell City": "in/tell-city",
+    "Tennyson Town": "in/tennyson",
+    "Terre Haute City Harrison Town": "in/terre-haute",
+    "Thorntown Corporation": "in/thorntown",
+    "Topeka Town Clearspring Township": "in/topeka",
+    "Town Of Amo": "in/amo",
+    "Town Of Avon": "in/avon",
+    "Town Of Brownsburg": "in/brownsburg",
+    "Town Of Clayton": "in/clayton",
+    "Town Of Danville": "in/danville",
+    "Town Of Holton": "in/holton",
+    "Town Of Lizton": "in/lizton",
+    "Town Of Mc Cordsville": "in/mccordsville",
+    "Town Of Milan": "in/milan",
+    "Town Of Napoleon": "in/napoleon",
+    "Town Of North Salem": "in/north-salem",
+    "Town Of Osgood": "in/osgood",
+    "Town Of Pittsboro": "in/pittsboro",
+    "Town Of Stilesville": "in/stilesville",
+    "Town Of Sunman": "in/sunman",
+    "Town Of Versailles": "in/versailles",
+    "Town of Kouts -014": "in/kouts",
+    "Town of Pines -012": "in/pines",
+    "Town of Porter -026": "in/porter",
+    "Troy Town": "in/troy",
+    "Ulen Corporation": "in/ulen",
+    "Union City": "in/union-city",
+    "Uniondale - Rockcreek": "in/uniondale",
+    "Universal": "in/universal",
+    "Upland Town": "in/upland",
+    "Utica Town": "in/utica",
+    "VEVAY TWP": "in/vevay",
+    "Van Buren Town": "in/van-buren",
+    "Veedersburg Town": "in/veedersburg",
+    "Vera Cruz": "in/vera-cruz",
+    "Vernon Town": "in/vernon",
+    "W. College Corner Corporation": "in/west-college-corner",
+    "WAKA-OLIVE": "in/wakarusa",
+    "WARREN CORP R E": "in/warren",
+    "WASHINGTON CITY": "in/washington",
+    "WAVELAND": "in/waveland",
+    "WAYNETOWN": "in/waynetown",
+    "WEST LEBANON": "in/west-lebanon",
+    "WEST SHOALS": "in/shoals",
+    "WHEATFIELD CORP": "in/wheatfield",
+    "WHEATLAND TOWN": "in/wheatland",
+    "WILLIAMSPORT": "in/williamsport",
+    "WINAMAC CORP": "in/winamac",
+    "WINGATE": "in/wingate",
+    "WINSLOW TOWN": "in/winslow",
+    "WORTHINGTON": "in/worthington",
+    "Walkerton": "in/walkerton",
+    "Wallace Town": "in/wallace",
+    "Walton": "in/walton",
+    "Warsaw": "in/warsaw",
+    "Waterloo 008": "in/waterloo",
+    "West Harrison": "in/west-harrison",
+    "West Terre Haute Town": "in/west-terre-haute",
+    "Westfield": "in/westfield",
+    "Westport": "in/westport",
+    "Westville (new Durham)": "in/westville",
+    "Whiting": "in/whiting",
+    "Wilkinson Town": "in/wilkinson",
+    "Winchester": "in/winchester",
+    "Winfield Corp": "in/winfield",
+    "Winona Lake": "in/winona-lake",
+    "Wolcott Town": "in/wolcott",
+    "Woodlawn Heights Town": "in/woodlawn-heights",
+    "YEOMAN CORP": "in/yeoman"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "29"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "Townships",
+    "3": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "011": "in/cicero"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "80"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "Townships",
+    "3": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "002": "in/tipton"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_NAME",
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "ABINGTON TWP": "in/abington-township",
+    "ADAMS TWP.": "in/adams-township-carroll-county",
+    "ADDISON": "in/addison-township",
+    "ALLEN TOWNSHIP": "in/allen-township-miami-county",
+    "ASHLAND TOWNSHIP": "in/ashland-township",
+    "Aboite": "in/aboite-township",
+    "Albion Township": "in/albion-township",
+    "Allen Twp": "in/allen-township-noble-county",
+    "Aubbee Twp": "in/aubbeenaubbee-township",
+    "BAINBRIDGE": "in/bainbridge-township",
+    "BAKER TOWNSHIP": "in/baker-township",
+    "BARKLEY": "in/barkley-township",
+    "BARR TOWNSHIP": "in/barr-township",
+    "BAUGO": "in/baugo-township",
+    "BEARCREEK TOWNSH": "in/bear-creek-township",
+    "BEAVER TOWNSHIP I": "in/beaver-township-pulaski-county",
+    "BENTON": "in/benton-township-elkhart-county",
+    "BETHEL TOWNSHIP": "in/bethel-township",
+    "BLUE RIVER": "in/blue-river-township-henry-county",
+    "BOGARD TOWNSHIP": "in/bogard-township",
+    "BONO": "in/bono-township",
+    "BOONE": "in/boone-township-dubois-county",
+    "BOSTON TWP": "in/boston-township",
+    "BOURBON TOWNSHIP": "in/bourbon-township",
+    "BRANDYWINE": "in/brandywine-civil-township",
+    "BROWN": "in/brown-township-montgomery-county",
+    "BURLINGTON": "in/burlington-township",
+    "BUSSERON TOWNSHIP": "in/busseron-township",
+    "BUTLER TOWNSHIP": "in/butler-township-miami-county",
+    "Bath Township": "in/bath-township",
+    "Bean Blossom Township": "in/bean-blossom-township",
+    "Beaver": "in/beaver-township-newton-county",
+    "Benton Township": "in/benton-township-monroe-county",
+    "Bethlehem": "in/bethlehem-township-cass-county",
+    "Bethlehem Township": "in/bethlehem-township-clark-county",
+    "Big Creek Township": "in/big-creek-township",
+    "Bigger Township": "in/bigger-township",
+    "Bloomfield Township": "in/bloomfield-township",
+    "Blooming Grove Township": "in/blooming-grove-township",
+    "Bloomington Township": "in/bloomington-township",
+    "Bolivar Township": "in/bolivar-township",
+    "Boone Township -001": "in/boone-township-porter-county",
+    "Brandywine Township": "in/brandywine-township",
+    "Brazil Township": "in/brazil-township",
+    "Brookville Township": "in/brookville-township",
+    "Brownstown Township": "in/brownstown-township",
+    "Brownsville Township": "in/brownsville-township",
+    "Buck Creek Township": "in/buck-creek-township",
+    "Butler 001": "in/butler-township-dekalb-county",
+    "CARPENTER": "in/carpenter-township",
+    "CARROLLTON TWP": "in/carrollton-township",
+    "CASS TWP": "in/cass-township-ohio-county",
+    "CHESTER TWP": "in/chester-township-wabash-county",
+    "CLARK TWP": "in/clark-township-montgomery-county",
+    "CLAY TWP": "in/clay-township-wayne-county",
+    "CLEAR CREEK TWP.": "in/clear-creek-township-huntington-county",
+    "CLEAR LAKE TWP": "in/clear-lake-township",
+    "CLEVELAND": "in/cleveland-township-elkhart-county",
+    "CLINTON": "in/clinton-township-elkhart-county",
+    "COAL CREEK": "in/coal-creek-township",
+    "COLUMBIA": "in/columbia-township-dubois-county",
+    "CONCORD": "in/concord-township-elkhart-county",
+    "COTTON TWP": "in/cotton-township",
+    "CRAIG TWP": "in/craig-township",
+    "Caesar Creek": "in/caesar-creek-township",
+    "Cain Township": "in/cain-township",
+    "California Twp.": "in/california-township",
+    "Calumet": "in/calumet-township",
+    "Carter Township": "in/carter-township",
+    "Center": "in/center-township-dearborn-county",
+    "Center Twp": "in/center-township-lake-county",
+    "Centre Township": "in/centre-township",
+    "Charlestown Township": "in/charlestown-township",
+    "Chester": "in/chester-township-wells-county",
+    "Clark Township": "in/clark-township-perry-county",
+    "Clay Twp": "in/clay-township-bartholomew-county",
+    "Clear Creek Township": "in/clear-creek-township-monroe-county",
+    "Clearspring Township": "in/clearspring-township",
+    "Cleveland Township": "in/cleveland-township-whitley-county",
+    "Clifty Twp": "in/clifty-township",
+    "Cloverdale Twp": "in/cloverdale-township",
+    "Colfax": "in/colfax-township",
+    "Columbia Twp.": "in/columbia-township-fayette-county",
+    "Columbus Twp": "in/columbus-township",
+    "Concord 002": "in/concord-township-dekalb-county",
+    "Connersville Twp": "in/connersville-township",
+    "Curry Township": "in/curry-township",
+    "DALLAS TWP": "in/dallas-township",
+    "DALTON TWP": "in/dalton-township",
+    "DECKER TOWNSHIP": "in/decker-township",
+    "DEER CREEK TOWNSHIP": "in/deer-creek-township-miami-county",
+    "DELAWARE": "in/delaware-township-delaware-county",
+    "DEMOCRAT TWP": "in/democrat-township",
+    "DUDLEY": "in/dudley-township",
+    "Deer Creek": "in/deer-creek-township-cass-county",
+    "Delaware": "in/delaware-township-hamilton-county",
+    "Dewey Township": "in/dewey-township",
+    "Dick Johnson Twp": "in/dick-johnson-township",
+    "Driftwood Township": "in/driftwood-township",
+    "ELKHART": "in/elkhart-township-elkhart-county",
+    "ELMORE TOWNSHIP": "in/elmore-township",
+    "ERIE TOWNSHIP": "in/erie-township",
+    "Eagle Creek": "in/eagle-creek-township",
+    "Eden Township": "in/eden-township",
+    "Eel": "in/eel-township",
+    "Eel River": "in/eel-river-township-allen-county",
+    "Eel River Township": "in/eel-river-township-hendricks-county",
+    "Elkhart": "in/elkhart-township-noble-county",
+    "Ervin Township": "in/ervin-township",
+    "Etna": "in/etna-township",
+    "Etna Troy Township": "in/etna-troy-township",
+    "Eugene Twp": "in/eugene-township",
+    "FAIRFIELD TWP-TSC": "in/fairfield-township-tippecanoe-county",
+    "FERDINAND TWP": "in/ferdinand-township",
+    "FINLEY TWP": "in/finley-township",
+    "FLORIDA TOWNSHIP": "in/florida-township",
+    "FRANKLIN TWP": "in/franklin-township-wayne-county",
+    "FRANKLIN TWP.": "in/franklin-township-floyd-county",
+    "FREMONT TWP": "in/fremont-township",
+    "FRENCH LICK TOWNSHIP": "in/french-lick-township",
+    "Fairbanks Township": "in/fairbanks-township",
+    "Fairfield 004": "in/fairfield-township-dekalb-county",
+    "Fairfield Township": "in/fairfield-township-franklin-county",
+    "Fairmount Township": "in/fairmount-township",
+    "Fairview Twp.": "in/fairview-township",
+    "Fall Creek": "in/fall-creek-township-hamilton-county",
+    "Flatrock Twp": "in/flat-rock-township",
+    "Floyd Twp": "in/floyd-township",
+    "Franklin 005": "in/franklin-township-dekalb-county",
+    "Franklin Twp": "in/franklin-township-putnam-county",
+    "Fugit": "in/fugit-township",
+    "Fulton Township": "in/fulton-township",
+    "GEORGETOWN TWP": "in/georgetown-township",
+    "GILLAM TOWNSHIP": "in/gillam-township",
+    "GRAHAM TOWNSHIP": "in/graham-township",
+    "GREEN TWP": "in/green-township-wayne-county",
+    "GREENE": "in/greene-township-jay-county",
+    "GREENE TOWNSHIP": "in/greene-township-parke-county",
+    "GREENFIELD TOWNSHIP": "in/greenfield-township-orange-county",
+    "GREENSBORO TWP": "in/greensboro-township",
+    "GREENVILLE TWP.": "in/greenville-township",
+    "GREGG TOWNSHIP": "in/gregg-township",
+    "Galena Township": "in/galena-township",
+    "Geneva Township": "in/geneva-township",
+    "Gibson Township": "in/gibson-township",
+    "Gilboa Township": "in/gilboa-township",
+    "Gill Township": "in/gill-township",
+    "Grant": "in/grant-township-newton-county",
+    "Grant 007": "in/grant-township-dekalb-county",
+    "Grant Township": "in/grant-township-benton-county",
+    "Grass Township": "in/grass-township",
+    "Grassy Fork Township": "in/grassy-fork-township",
+    "Green": "in/green-township-randolph-county",
+    "Greencastle Twp": "in/greencastle-township",
+    "Greenfield Township": "in/greenfield-township-lagrange-county",
+    "Greensfork": "in/greensfork-township",
+    "HALBERT TOWNSHIP": "in/halbert-township",
+    "HALL": "in/hall-township",
+    "HANGING GROVE": "in/hanging-grove-township",
+    "HANOVER": "in/hanover-township-shelby-county",
+    "HANOVER TOWNSHIP": "in/hanover-township-jefferson-county",
+    "HARBISON": "in/harbison-township",
+    "HARMONY TOWNSHIP": "in/harmony-township-posey-county",
+    "HARRISON TWP": "in/harrison-township-wayne-county",
+    "HARTFORD TOWNSHIP": "in/hartford-township",
+    "HENDRICKS": "in/hendricks-township",
+    "HENRY": "in/henry-township-henry-county",
+    "HENSLEY TOWNSHIP": "in/hensley-township",
+    "HIGHLAND": "in/highland-township-greene-county",
+    "HOWARD TOWNSHIP": "in/howard-township-parke-county",
+    "HUNT TWP R E": "in/huntington-township",
+    "Haddon Township": "in/haddon-township",
+    "Hanna Township": "in/hanna-township",
+    "Hanover Twp": "in/hanover-township-lake-county",
+    "Harmony Township": "in/harmony-township-union-county",
+    "Harrison Twp.": "in/harrison-township-fayette-county",
+    "Hawcreek Twp": "in/haw-creek-township",
+    "Helt Twp": "in/helt-township",
+    "Henry": "in/henry-township-fulton-county",
+    "Heth Township": "in/heth-township",
+    "Hickory Grove Township": "in/hickory-grove-township",
+    "Highland Township": "in/highland-township-franklin-county",
+    "Highland Twp": "in/highland-township-vermillion-county",
+    "Hobart Twp": "in/hobart-township",
+    "Hogan": "in/hogan-township",
+    "Honey Creek Township North Whi": "in/honey-creek-township-white-county",
+    "Hudson Township": "in/hudson-township",
+    "Huff Township": "in/huff-township",
+    "INDIAN CREEK": "in/indian-creek-township-lawrence-county",
+    "INDIAN CREEK TOWNSHIP": "in/indian-creek-township-pulaski-county",
+    "Indian Creek Township": "in/indian-creek-township-monroe-county",
+    "Iroquois": "in/iroquois-township",
+    "JACKSON TWP R E": "in/jackson-township-huntington-county",
+    "JACKSON TWP-TSC": "in/jackson-township-tippecanoe-county",
+    "JACKSON TWP.": "in/jackson-township-steuben-county",
+    "JAMESTOWN TWP": "in/jamestown-township",
+    "JEFF TWP R E": "in/jefferson-township-huntington-county",
+    "JENNINGS TWP": "in/jennings-township-scott-county",
+    "JOHNSON TWP.": "in/johnson-township-scott-county",
+    "JORDAN": "in/jordan-township-jasper-county",
+    "Jackson 009": "in/jackson-township-dekalb-county",
+    "Jackson Township -005": "in/jackson-township-porter-county",
+    "Jackson Twp.": "in/jackson-township-fayette-county",
+    "Jefferson Twp": "in/jefferson-township-noble-county",
+    "Jennings": "in/jennings-township-crawford-county",
+    "Jennings Township": "in/jennings-township-owen-county",
+    "Jennings Twp.": "in/jennings-township-fayette-county",
+    "KANKAKEE": "in/kankakee-township-jasper-county",
+    "KEENER": "in/keener-township",
+    "KIRKLAND TOWNSHIP": "in/kirkland-township",
+    "KIRKLIN TOWNSHIP": "in/kirklin-township",
+    "KNOX TWP": "in/knox-township",
+    "Kankakee Township": "in/kankakee-township-laporte-county",
+    "Kelso": "in/kelso-township",
+    "LAFAYETTE TWP.": "in/lafayette-township-floyd-county",
+    "LAGRO TWP": "in/lagro-township",
+    "LANC TWP R E": "in/lancaster-township-huntington-county",
+    "LANCASTER TOWNSHIP": "in/lancaster-township-jefferson-county",
+    "LAURAMIE TWP": "in/lauramie-township",
+    "LEXINGTON TWP.": "in/lexington-township",
+    "LIBERTY TOWNSHIP": "in/liberty-township-parke-county",
+    "LICKING": "in/licking-township",
+    "LOCKE": "in/locke-township",
+    "LOCKHART TOWNSHIP": "in/lockhart-township",
+    "LOGAN TOWNSHIP": "in/logan-township-pike-county",
+    "LOST RIVER TOWNSHIP": "in/lost-river-township",
+    "LYNN TOWNSHIP": "in/lynn-township",
+    "Lafayette": "in/lafayette-township-allen-county",
+    "Lafayette Township": "in/lafayette-township-owen-county",
+    "Lafayette Twp W Central Sch": "in/lafayette-township-madison-county",
+    "Lane Township": "in/lane-township",
+    "Laughery Township": "in/laughery-township",
+    "Laurel Township": "in/laurel-township",
+    "Lawrenceburg": "in/lawrenceburg-township",
+    "Leopold Township": "in/leopold-township",
+    "Lewis": "in/lewis-township",
+    "Liberty Township -006": "in/liberty-township-porter-county",
+    "Lima Township": "in/lima-township",
+    "Lincoln": "in/lincoln-township-newton-county",
+    "Logan": "in/logan-township-dearborn-county",
+    "Lovett Township": "in/lovett-township",
+    "Luce Township": "in/luce-township",
+    "MARION TOWNSHIP": "in/marion-township-pike-county",
+    "MARRS TOWNSHIP": "in/marrs-township",
+    "MARSHALL": "in/marshall-township",
+    "MEDINA": "in/medina-township",
+    "MICHIGAN TOWNSHIP": "in/michigan-township-clinton-county",
+    "MIDDLEBURY": "in/middlebury-township",
+    "MILLGROVE TWP": "in/millgrove-township",
+    "MILROY": "in/milroy-township",
+    "MILTON TOWNSHIP": "in/milton-township",
+    "MITCHELTREE TOWNSHIP": "in/mitcheltree-township",
+    "MORAL": "in/moral-township",
+    "MOUND": "in/mound-township",
+    "Madison Twp": "in/madison-township-putnam-county",
+    "Manchester": "in/manchester-township",
+    "Marion": "in/marion-township-allen-county",
+    "Marion North Twp": "in/marion-township-decatur-county",
+    "Marion Twp": "in/marion-township-putnam-county",
+    "Mcclellan": "in/mcclellan-township",
+    "Metamora Township": "in/metamora-township",
+    "Michigan Township": "in/michigan-township-laporte-county",
+    "Milford Township": "in/milford-township",
+    "Mill Township": "in/mill-township",
+    "Millcreek Township": "in/millcreek-township",
+    "Miller": "in/miller-township",
+    "Monon Township": "in/monon-township",
+    "Monroe Twp": "in/monroe-township-putnam-county",
+    "Morgan Township -008": "in/morgan-township-porter-county",
+    "NEW ALBANY TWP.": "in/new-albany-township",
+    "NEWTON": "in/newton-township",
+    "NILES": "in/niles-township",
+    "NINEVEH TOWNSHIP NINEVEH FPD": "in/nineveh-township",
+    "NOBLE": "in/noble-township-shelby-county",
+    "NOBLE TOWNSHIP": "in/noble-township-wabash-county",
+    "NOBLE TWP": "in/noble-township-jay-county",
+    "NORTH": "in/north-township-marshall-county",
+    "NORTH BLUE CREEK TOWNSHIP": "in/blue-creek-township",
+    "NORTH FRENCH TOWNSHIP": "in/french-township",
+    "NORTH MONROE TOWNSHIP": "in/monroe-township-adams-county",
+    "NORTHEAST TOWNSHIP": "in/northeast-township",
+    "NORTHWEST TOWNSHIP": "in/northwest-township",
+    "Nevins Township": "in/nevins-township",
+    "New Durham Township": "in/new-durham-township",
+    "Newbury Township": "in/newbury-township",
+    "Newcastle": "in/newcastle-township",
+    "Newville 015": "in/newville-township",
+    "Noble Twp": "in/noble-township-noble-county",
+    "Noblesville Twp": "in/noblesville-township",
+    "North Bend": "in/north-bend-township",
+    "Nottingham": "in/nottingham-township",
+    "OLIVE": "in/olive-township-elkhart-county",
+    "ORANGEVILLE TOWNSHIP": "in/orangeville-township",
+    "ORLEANS TOWNSHIP": "in/orleans-township",
+    "OSOLO": "in/osolo-township",
+    "OTSEGO TWP": "in/otsego-township",
+    "OWEN TOWNSHIP": "in/owen-township-clinton-county",
+    "Oak Grove Township": "in/oak-grove-township",
+    "Ohio": "in/ohio-township-crawford-county",
+    "Ohio Twp": "in/ohio-township-bartholomew-county",
+    "Oil Township": "in/oil-township",
+    "Olive Township": "in/olive-township-st-joseph-county",
+    "Orange Twp.": "in/orange-township-fayette-county",
+    "Oregon": "in/oregon-township-starke-county",
+    "Oregon Township": "in/oregon-township-clark-county",
+    "PALMYRA TOWNSHIP": "in/palmyra-township",
+    "PAOLI TOWNSHIP": "in/paoli-township",
+    "PATOKA": "in/patoka-township-dubois-county",
+    "PATOKA TOWNSHIP": "in/patoka-township-pike-county",
+    "PAW-PAW": "in/paw-paw-township",
+    "PENN": "in/penn-township-jay-county",
+    "PENN TOWNSHIP": "in/penn-township-parke-county",
+    "PERRY TOWNSHIP-TSC": "in/perry-township-tippecanoe-county",
+    "PERRY TWP": "in/perry-township-wayne-county",
+    "PIKE TWP": "in/pike-township-jay-county",
+    "PIKE TWP.": "in/pike-township-ohio-county",
+    "PINE": "in/pine-township-warren-county",
+    "PIPE CREEK TOWNSHIP": "in/pipe-creek-township-miami-county",
+    "PLEASANT RUN": "in/pleasant-run-township",
+    "POINT TOWNSHIP": "in/point-township",
+    "POLK TOWNSHIP": "in/polk-township-marshall-county",
+    "POLK TWP R E": "in/polk-township-huntington-county",
+    "POSEY TWP": "in/posey-township-switzerland-county",
+    "PREBLE TOWNSHIP": "in/preble-township",
+    "Parish Grove Township": "in/parish-grove-township",
+    "Patoka": "in/patoka-township-crawford-county",
+    "Patoka Township": "in/patoka-township-gibson-county",
+    "Penn Township": "in/penn-township-st-joseph-county",
+    "Pershing Township": "in/pershing-township",
+    "Pierce Township": "in/pierce-township",
+    "Pierson Township": "in/pierson-township",
+    "Pigeon Township": "in/pigeon-township-warrick-county",
+    "Pine Township": "in/pine-township-benton-county",
+    "Pipe Cr.twp. Elwood Sch.": "in/pipe-creek-township-madison-county",
+    "Plain": "in/plain-township",
+    "Pleasant": "in/pleasant-township-allen-county",
+    "Pleasant Township": "in/pleasant-township-laporte-county",
+    "Pleasant Township -013": "in/pleasant-township-porter-county",
+    "Portage Township -015": "in/portage-township-porter-county",
+    "Posey": "in/posey-township-clay-county",
+    "Posey Twp.": "in/posey-township-fayette-county",
+    "Prairie Creek Township": "in/prairie-creek-township",
+    "Prairieton Township": "in/prairieton-township",
+    "Princeton Township": "in/princeton-township",
+    "RACCOON TOWNSHIP": "in/raccoon-township",
+    "RANDOLPH TOWNSHIP-TSC": "in/randolph-township-tippecanoe-county",
+    "RANDOLPH TWP": "in/randolph-township-ohio-county",
+    "RAY TOWNSHIP": "in/ray-township-morgan-county",
+    "REEVE TOWNSHIP": "in/reeve-township",
+    "REPUBLICAN TOWNSHIP": "in/republican-township",
+    "RESERVE TOWNSHIP": "in/reserve-township",
+    "RICH GROVE TOWNSHIP": "in/rich-grove-township",
+    "RICHLAND TOWNSHIP": "in/richland-township-miami-county",
+    "RICHLAND TWP": "in/richland-township-steuben-county",
+    "RIPLEY": "in/ripley-township-montgomery-county",
+    "ROBB TOWNSHIP": "in/robb-township",
+    "ROBINSON TOWNSHIP": "in/robinson-township",
+    "ROCK CREEK R E": "in/rock-creek-township-huntington-county",
+    "ROCK CREEK TWP": "in/rock-creek-township-carroll-county",
+    "ROOT TOWNSHIP": "in/root-township",
+    "ROSS TOWNSHIP": "in/ross-township-clinton-county",
+    "RUTHERFORD TOWNSHIP": "in/rutherford-township",
+    "Railroad": "in/railroad-township",
+    "Ray Township": "in/ray-township-franklin-county",
+    "Redding Township": "in/redding-township",
+    "Richland 016": "in/richland-township-dekalb-county",
+    "Richland Twp": "in/richland-township-fulton-county",
+    "Ripley Township": "in/ripley-township-rush-county",
+    "Rochester Twp": "in/rochester-township",
+    "Rockcreek": "in/rockcreek-township",
+    "Rockcreek Twp": "in/rock-creek-township-bartholomew-county",
+    "Round Grove Township": "in/round-grove-township",
+    "Rushville Township": "in/rushville-township",
+    "Russell Twp": "in/russell-township",
+    "SALA TWP R E": "in/salamonie-township",
+    "SALEM": "in/salem-township-delaware-county",
+    "SALEM TOWNSHIP": "in/salem-township-pulaski-county",
+    "SALEM TWP": "in/salem-township-steuben-county",
+    "SALUDA TOWNSHIP": "in/saluda-township",
+    "SCOTT TWP": "in/scott-township-steuben-county",
+    "SHAWSWICK": "in/shawswick-township",
+    "SHEFFIELD TOWNSHIP-TSC": "in/sheffield-township",
+    "SHELBY TOWNSHIP": "in/shelby-township-jefferson-county",
+    "SHELBY TOWNSHIP-BSC": "in/shelby-township-tippecanoe-county",
+    "SHELBY WEST": "in/shelby-township-shelby-county",
+    "SMITH TOWNSHIP": "in/smith-township-posey-county",
+    "SMYRNA TOWNSHIP": "in/smyrna-township",
+    "SOUTH WASHINGTON TOWNSHIP": "in/washington-township-adams-county",
+    "SOUTHEAST TOWNSHIP": "in/southeast-township",
+    "SPICELAND TWP": "in/spiceland-township",
+    "ST. MARYS TOWNSHIP": "in/st-marys-township",
+    "STAFFORD": "in/stafford-township-greene-county",
+    "STAMPERSCREEK TOWNSHIP": "in/stampers-creek-township",
+    "STEELE TOWNSHIP": "in/steele-township",
+    "STEEN TOWNSHIP": "in/steen-township",
+    "STEUBEN TWP": "in/steuben-township-steuben-county",
+    "STOCKTON": "in/stockton-township",
+    "STONEY CREEK": "in/stoney-creek-township-henry-county",
+    "Saltcreek Twp.": "in/salt-creek-township-decatur-county",
+    "Sand Creek Township": "in/sand-creek-township-jennings-county",
+    "Sandcreek Twp": "in/sand-creek-township-bartholomew-county",
+    "Sandcreek Twp.": "in/sand-creek-township-decatur-county",
+    "Scipio": "in/scipio-township-allen-county",
+    "Scipio Township": "in/scipio-township-laporte-county",
+    "Scott": "in/scott-township-kosciusko-county",
+    "Seward": "in/seward-township",
+    "Shelby Township": "in/shelby-township-ripley-county",
+    "Silver Creek Township": "in/silver-creek-township",
+    "Sims Township": "in/sims-township",
+    "Skelton Township": "in/skelton-township",
+    "Smith Township": "in/smith-township-whitley-county",
+    "Smithfield 018": "in/smithfield-township",
+    "Sparta": "in/sparta-township-dearborn-county",
+    "Sparta Twp": "in/sparta-township-noble-county",
+    "Spencer 021": "in/spencer-township-dekalb-county",
+    "Springfield": "in/springfield-township-allen-county",
+    "St. John Township": "in/st-john-township",
+    "St. Joseph": "in/st-joseph-township",
+    "Stafford 022": "in/stafford-township-dekalb-county",
+    "Sterling": "in/sterling-township",
+    "Stoney Creek": "in/stoney-creek-township-randolph-county",
+    "Stony Creek Township": "in/stony-creek-township",
+    "Sugar Ridge": "in/sugar-ridge-township",
+    "Swan Twp": "in/swan-township",
+    "TAYLOR": "in/taylor-township-greene-county",
+    "TIPPECANOE TOWNSHIP-TSC": "in/tippecanoe-township-tippecanoe-county",
+    "Thorncreek Township": "in/thorncreek-township",
+    "Tippecanoe": "in/tippecanoe-township-kosciusko-county",
+    "Tobin Township": "in/tobin-township",
+    "Troy 023": "in/troy-township-dekalb-county",
+    "Turkey Creek": "in/turkey-creek-township",
+    "Turman Township": "in/turman-township",
+    "UNION TWP": "in/union-township-ohio-county",
+    "UNION TWP R E": "in/union-township-huntington-county",
+    "Union Township -019": "in/union-township-porter-county",
+    "Union-Pulaski": "in/union-township-fulton-county",
+    "Utica Township": "in/utica-township",
+    "VEALE TOWNSHIP": "in/veale-township",
+    "VIENNA TWP.": "in/vienna-township",
+    "VINCENNES TOWNSHIP-VINCENNES S": "in/vincennes-township",
+    "Van Buren": "in/van-buren-township-kosciusko-county",
+    "Van Buren Twp": "in/van-buren-township-clay-county",
+    "Vermillion Twp": "in/vermillion-township",
+    "WABASH": "in/wabash-township-jay-county",
+    "WABASH TOWNSHIP-TSC": "in/wabash-township-tippecanoe-county",
+    "WALKER": "in/walker-township-jasper-county",
+    "WALNUT": "in/walnut-township-montgomery-county",
+    "WALTZ TWP": "in/waltz-township",
+    "WARREN TWP R E": "in/warren-township-huntington-county",
+    "WASHINGTON TOWNSHIP-TSC": "in/washington-township-tippecanoe-county",
+    "WAYNE TOWNSHIP": "in/wayne-township-tippecanoe-county",
+    "WAYNE TWP R E": "in/wayne-township-huntington-county",
+    "WEA TOWNSHIP-TSC": "in/wea-township",
+    "WEBSTER TWP": "in/webster-township-wayne-county",
+    "WEST TOWNSHIP": "in/west-township",
+    "WHEATFIELD TWP.": "in/wheatfield-township",
+    "WHITE POST TOWNSHIP": "in/white-post-township",
+    "WHITE RIVER TWP BFPD": "in/white-river-township-johnson-county",
+    "WIDNER TOWNSHIP": "in/widner-township",
+    "WRIGHT": "in/wright-township",
+    "Walker Township": "in/walker-township-rush-county",
+    "Warren Township": "in/warren-township-st-joseph-county",
+    "Warren Twp": "in/warren-township-putnam-county",
+    "Washington - Marion": "in/washington-township-grant-county",
+    "Washington Township -020": "in/washington-township-porter-county",
+    "Washington Twp": "in/washington-township-noble-county",
+    "Waterloo Twp.": "in/waterloo-township",
+    "Wayne Township": "in/wayne-township-owen-county",
+    "Webster Township": "in/webster-township-harrison-county",
+    "West Creek Twp": "in/west-creek-township",
+    "West Point Township Tri County": "in/west-point-township",
+    "Westchester Township -021": "in/westchester-township",
+    "Whiskey Run": "in/whiskey-run-township",
+    "White River Township": "in/white-river-township-gibson-county",
+    "Whitewater Township": "in/whitewater-township",
+    "Wills Township": "in/wills-township",
+    "Winfield Township": "in/winfield-township",
+    "Wood Township": "in/wood-township",
+    "Worth Township": "in/worth-township",
+    "YORK": "in/york-township-elkhart-county",
+    "York": "in/york-township-dearborn-county",
+    "York Township": "in/york-township-benton-county",
+    "York Twp": "in/york-township-noble-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "001"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "05": "in/harrison-township-blackford-county",
+    "06": "in/center-township-boone-county",
+    "09": "in/adams-township-cass-county",
+    "12": "in/center-township-clinton-county",
+    "13": "in/boone-township-crawford-county",
+    "16": "in/adams-township-decatur-county",
+    "27": "in/center-township-grant-county",
+    "30": "in/blue-river-township-hancock-county",
+    "31": "in/blue-river-township-harrison-county",
+    "43": "in/clay-township-kosciusko-county",
+    "46": "in/cass-township-laporte-county",
+    "48": "in/adams-township-madison-county",
+    "51": "in/center-township-martin-county",
+    "55": "in/adams-township-morgan-county",
+    "61": "in/adams-township-parke-county",
+    "62": "in/anderson-township-perry-county",
+    "63": "in/clay-township-pike-county",
+    "67": "in/clinton-township-putnam-county",
+    "68": "in/franklin-township-randolph-county",
+    "70": "in/anderson-township-rush-county",
+    "77": "in/cass-township-sullivan-county",
+    "80": "in/cicero-township",
+    "83": "in/clinton-township-vermillion-county",
+    "87": "in/anderson-township-warrick-county",
+    "88": "in/brown-township-washington-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "007"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "06": "in/harrison-township-boone-county",
+    "09": "in/clinton-township-cass-county",
+    "11": "in/jackson-township-clay-county",
+    "14": "in/harrison-township-daviess-county",
+    "16": "in/jackson-township-decatur-county",
+    "31": "in/harrison-township-harrison-county",
+    "33": "in/franklin-township-henry-county",
+    "36": "in/hamilton-township-jackson-county",
+    "45": "in/cedar-creek-township-lake-county",
+    "47": "in/perry-township-lawrence-county",
+    "51": "in/perry-township-martin-county",
+    "52": "in/harrison-township-miami-county",
+    "57": "in/green-township-noble-county",
+    "61": "in/jackson-township-parke-county",
+    "63": "in/monroe-township-pike-county",
+    "68": "in/monroe-township-randolph-county",
+    "70": "in/richland-township-rush-county",
+    "75": "in/jackson-township-starke-county",
+    "80": "in/madison-township-tipton-county",
+    "81": "in/union-township-union-county",
+    "88": "in/howard-township-washington-county",
+    "90": "in/jackson-township-wells-county",
+    "92": "in/richland-township-whitley-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "005"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "08": "in/clay-township-carroll-county",
+    "09": "in/clay-township-cass-county",
+    "11": "in/harrison-township-clay-county",
+    "16": "in/clinton-township-decatur-county",
+    "23": "in/jackson-township-fountain-county",
+    "31": "in/franklin-township-harrison-county",
+    "40": "in/columbia-township-jennings-county",
+    "43": "in/franklin-township-kosciusko-county",
+    "50": "in/german-township-marshall-county",
+    "59": "in/jackson-township-orange-county",
+    "63": "in/madison-township-pike-county",
+    "65": "in/center-township-posey-county",
+    "66": "in/franklin-township-pulaski-county",
+    "69": "in/brown-township-ripley-county",
+    "70": "in/orange-township-rush-county",
+    "78": "in/pleasant-township-switzerland-county",
+    "81": "in/harrison-township-union-county",
+    "85": "in/liberty-township-wabash-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "012"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "06": "in/marion-township-boone-county",
+    "09": "in/jackson-township-cass-county",
+    "13": "in/union-township-crawford-county",
+    "25": "in/wayne-township-fulton-county",
+    "30": "in/sugar-creek-township-hancock-county",
+    "40": "in/vernon-township-jennings-county",
+    "50": "in/tippecanoe-township-marshall-county",
+    "52": "in/jefferson-township-miami-county",
+    "55": "in/jackson-township-morgan-county",
+    "56": "in/lake-township-newton-county",
+    "70": "in/union-township-rush-county",
+    "73": "in/marion-township-shelby-county",
+    "75": "in/washington-township-starke-county",
+    "85": "in/pleasant-township-wabash-county",
+    "86": "in/prairie-township-warren-county",
+    "88": "in/monroe-township-washington-county",
+    "91": "in/lincoln-township-white-county",
+    "92": "in/union-township-whitley-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "020"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "03": "in/wayne-township-bartholomew-county",
+    "09": "in/tipton-township",
+    "11": "in/washington-township-clay-county",
+    "12": "in/washington-township-clinton-county",
+    "18": "in/perry-township-delaware-county",
+    "27": "in/monroe-township-grant-county",
+    "28": "in/washington-township-greene-county",
+    "31": "in/washington-township-harrison-county",
+    "32": "in/union-township-hendricks-county",
+    "34": "in/honey-creek-township-howard-county",
+    "52": "in/union-township-miami-county",
+    "54": "in/scott-township-montgomery-county",
+    "60": "in/jefferson-township-owen-county",
+    "68": "in/white-river-township-randolph-county",
+    "73": "in/van-buren-township-shelby-county",
+    "88": "in/vernon-township-washington-county",
+    "89": "in/jefferson-township-wayne-county",
+    "91": "in/union-township-white-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "003"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "04": "in/center-township-benton-county",
+    "05": "in/jackson-township-blackford-county",
+    "07": "in/van-buren-township-brown-county",
+    "09": "in/boone-township-cass-county",
+    "11": "in/cass-township-clay-county",
+    "16": "in/clay-township-decatur-county",
+    "30": "in/brown-township-hancock-county",
+    "31": "in/boone-township-harrison-county",
+    "36": "in/carr-township-jackson-county",
+    "40": "in/center-township-jennings-county",
+    "70": "in/jackson-township-rush-county",
+    "71": "in/clay-township-st-joseph-county",
+    "75": "in/center-township-starke-county",
+    "78": "in/jefferson-township-switzerland-county",
+    "80": "in/jefferson-township-tipton-county",
+    "92": "in/columbia-township-whitley-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "010"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "11": "in/perry-township-clay-county",
+    "18": "in/liberty-township-delaware-county",
+    "27": "in/green-township-grant-county",
+    "30": "in/green-township-hancock-county",
+    "34": "in/jackson-township-howard-county",
+    "36": "in/owen-township-jackson-county",
+    "39": "in/monroe-township-jefferson-county",
+    "44": "in/johnson-township-lagrange-county",
+    "53": "in/polk-township-monroe-county",
+    "56": "in/jefferson-township-newton-county",
+    "57": "in/orange-township-noble-county",
+    "62": "in/union-township-perry-county",
+    "66": "in/monroe-township-pulaski-county",
+    "67": "in/jefferson-township-putnam-county",
+    "73": "in/jackson-township-shelby-county",
+    "88": "in/madison-township-washington-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "011"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "03": "in/harrison-township-bartholomew-county",
+    "06": "in/jefferson-township-boone-county",
+    "08": "in/jefferson-township-carroll-county",
+    "09": "in/harrison-township-cass-county",
+    "23": "in/richland-township-fountain-county",
+    "27": "in/jefferson-township-grant-county",
+    "30": "in/jackson-township-hancock-county",
+    "34": "in/liberty-township-howard-county",
+    "40": "in/spencer-township-jennings-county",
+    "53": "in/richland-township-monroe-county",
+    "55": "in/harrison-township-morgan-county",
+    "68": "in/union-township-randolph-county",
+    "73": "in/liberty-township-shelby-county",
+    "74": "in/harrison-township-spencer-county",
+    "76": "in/pleasant-township-steuben-county",
+    "77": "in/hamilton-township-sullivan-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "016"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "01": "in/union-township-adams-county",
+    "04": "in/union-township-benton-county",
+    "14": "in/washington-township-daviess-county",
+    "19": "in/madison-township-dubois-county",
+    "20": "in/harrison-township-elkhart-county",
+    "29": "in/wayne-township-hamilton-county",
+    "30": "in/vernon-township-hancock-county",
+    "34": "in/union-township-howard-county",
+    "44": "in/springfield-township-lagrange-county",
+    "48": "in/jackson-township-madison-county",
+    "54": "in/madison-township-montgomery-county",
+    "55": "in/monroe-township-morgan-county",
+    "60": "in/clay-township-owen-county",
+    "61": "in/wabash-township-parke-county",
+    "68": "in/washington-township-randolph-county",
+    "71": "in/madison-township-st-joseph-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "017"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "01": "in/wabash-township-adams-county",
+    "06": "in/washington-township-boone-county",
+    "19": "in/marion-township-dubois-county",
+    "23": "in/van-buren-township-fountain-county",
+    "26": "in/washington-township-gibson-county",
+    "29": "in/white-river-township-hamilton-county",
+    "32": "in/marion-township-hendricks-county",
+    "33": "in/jefferson-township-henry-county",
+    "34": "in/clay-township-howard-county",
+    "36": "in/washington-township-jackson-county",
+    "44": "in/van-buren-township-lagrange-county",
+    "53": "in/washington-township-monroe-county",
+    "60": "in/franklin-township-owen-county",
+    "66": "in/van-buren-township-pulaski-county",
+    "74": "in/ohio-township-spencer-county",
+    "88": "in/posey-township-washington-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "013"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "08": "in/liberty-township-carroll-county",
+    "12": "in/perry-township-clinton-county",
+    "19": "in/jackson-township-dubois-county",
+    "24": "in/posey-township-franklin-county",
+    "31": "in/morgan-township-harrison-county",
+    "32": "in/liberty-township-hendricks-county",
+    "33": "in/harrison-township-henry-county",
+    "43": "in/lake-township-kosciusko-county",
+    "50": "in/union-township-marshall-county",
+    "57": "in/perry-township-noble-county",
+    "69": "in/johnson-township-ripley-county",
+    "75": "in/wayne-township-starke-county",
+    "77": "in/jackson-township-sullivan-county",
+    "90": "in/liberty-township-wells-county",
+    "92": "in/washington-township-whitley-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "015"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "08": "in/monroe-township-carroll-county",
+    "16": "in/washington-township-decatur-county",
+    "23": "in/troy-township-fountain-county",
+    "27": "in/liberty-township-grant-county",
+    "31": "in/posey-township-harrison-county",
+    "43": "in/monroe-township-kosciusko-county",
+    "53": "in/van-buren-township-monroe-county",
+    "55": "in/madison-township-morgan-county",
+    "56": "in/washington-township-newton-county",
+    "61": "in/union-township-parke-county",
+    "66": "in/tippecanoe-township-pulaski-county",
+    "70": "in/washington-township-rush-county",
+    "88": "in/polk-township-washington-county",
+    "89": "in/jackson-township-wayne-county",
+    "91": "in/prairie-township-white-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "004"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "06": "in/clinton-township-boone-county",
+    "07": "in/washington-township-brown-county",
+    "12": "in/jackson-township-clinton-county",
+    "15": "in/clay-township-dearborn-county",
+    "19": "in/cass-township-dubois-county",
+    "25": "in/liberty-township-fulton-county",
+    "26": "in/center-township-gibson-county",
+    "28": "in/center-township-greene-county",
+    "42": "in/harrison-township-knox-county",
+    "47": "in/marion-township-lawrence-county",
+    "52": "in/clay-township-miami-county",
+    "70": "in/noble-township-rush-county",
+    "74": "in/clay-township-spencer-county",
+    "88": "in/franklin-township-washington-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "006"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "01": "in/jefferson-township-adams-county",
+    "13": "in/liberty-township-crawford-county",
+    "15": "in/harrison-township-dearborn-county",
+    "39": "in/madison-township-jefferson-county",
+    "42": "in/johnson-township-knox-county",
+    "55": "in/clay-township-morgan-county",
+    "62": "in/troy-township-perry-county",
+    "66": "in/harrison-township-pulaski-county",
+    "68": "in/jackson-township-randolph-county",
+    "69": "in/center-township-ripley-county",
+    "70": "in/posey-township-rush-county",
+    "81": "in/liberty-township-union-county",
+    "87": "in/campbell-township-warrick-county",
+    "92": "in/jefferson-township-whitley-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "019"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "08": "in/washington-township-carroll-county",
+    "20": "in/jefferson-township-elkhart-county",
+    "23": "in/wabash-township-fountain-county",
+    "24": "in/springfield-township-franklin-county",
+    "31": "in/taylor-township-harrison-county",
+    "34": "in/harrison-township-howard-county",
+    "43": "in/prairie-township-kosciusko-county",
+    "57": "in/wayne-township-noble-county",
+    "60": "in/jackson-township-owen-county",
+    "61": "in/washington-township-parke-county",
+    "67": "in/washington-township-putnam-county",
+    "73": "in/union-township-shelby-county",
+    "87": "in/ohio-township-warrick-county",
+    "90": "in/union-township-wells-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "008"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "05": "in/washington-township-blackford-county",
+    "06": "in/jackson-township-boone-county",
+    "12": "in/madison-township-clinton-county",
+    "14": "in/madison-township-daviess-county",
+    "29": "in/jackson-township-hamilton-county",
+    "36": "in/jackson-township-jackson-county",
+    "40": "in/marion-township-jennings-county",
+    "48": "in/boone-township-madison-county",
+    "53": "in/perry-township-monroe-county",
+    "56": "in/jackson-township-newton-county",
+    "78": "in/york-township-switzerland-county",
+    "88": "in/jackson-township-washington-county",
+    "91": "in/jackson-township-white-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "014"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "04": "in/richland-township-benton-county",
+    "06": "in/sugar-creek-township-boone-county",
+    "09": "in/jefferson-township-cass-county",
+    "14": "in/van-buren-township-daviess-county",
+    "19": "in/jefferson-township-dubois-county",
+    "36": "in/salt-creek-township-jackson-county",
+    "52": "in/perry-township-miami-county",
+    "53": "in/salt-creek-township-monroe-county",
+    "54": "in/franklin-township-montgomery-county",
+    "55": "in/jefferson-township-morgan-county",
+    "61": "in/sugar-creek-township-parke-county",
+    "74": "in/jackson-township-spencer-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "009"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "08": "in/jackson-township-carroll-county",
+    "15": "in/jackson-township-dearborn-county",
+    "32": "in/franklin-township-hendricks-county",
+    "40": "in/montgomery-township-jennings-county",
+    "43": "in/jackson-township-kosciusko-county",
+    "52": "in/jackson-township-miami-county",
+    "55": "in/green-township-morgan-county",
+    "66": "in/jefferson-township-pulaski-county",
+    "67": "in/jackson-township-putnam-county",
+    "69": "in/franklin-township-ripley-county",
+    "88": "in/jefferson-township-washington-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "46"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "042": "in/center-township-laporte-county",
+    "044": "in/clinton-township-laporte-county",
+    "051": "in/johnson-township-laporte-county",
+    "055": "in/lincoln-township-laporte-county",
+    "056": "in/noble-township-laporte-county",
+    "059": "in/prairie-township-laporte-county",
+    "062": "in/springfield-township-laporte-county",
+    "064": "in/union-township-laporte-county",
+    "066": "in/washington-township-laporte-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "02"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "042": "in/cedar-creek-township-allen-county",
+    "045": "in/jackson-township-allen-county",
+    "049": "in/lake-township-allen-county",
+    "050": "in/madison-township-allen-county",
+    "055": "in/monroe-township-allen-county",
+    "057": "in/perry-township-allen-county",
+    "065": "in/washington-township-allen-county",
+    "067": "in/wayne-township-allen-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "018"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "12": "in/union-township-clinton-county",
+    "20": "in/jackson-township-elkhart-county",
+    "42": "in/washington-township-knox-county",
+    "50": "in/center-township-marshall-county",
+    "60": "in/harrison-township-owen-county",
+    "68": "in/wayne-township-randolph-county",
+    "69": "in/otter-creek-township-ripley-county",
+    "73": "in/sugar-creek-township-shelby-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "021"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "33": "in/prairie-township-henry-county",
+    "48": "in/monroe-township-madison-county",
+    "52": "in/washington-township-miami-county",
+    "69": "in/washington-township-ripley-county",
+    "73": "in/washington-township-shelby-county",
+    "76": "in/york-township-steuben-county",
+    "84": "in/sugar-creek-township-vigo-county",
+    "88": "in/washington-township-washington-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "002"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "07": "in/jackson-township-brown-county",
+    "28": "in/cass-township-greene-county",
+    "32": "in/center-township-hendricks-county",
+    "40": "in/campbell-township-jennings-county",
+    "63": "in/jefferson-township-pike-county",
+    "70": "in/center-township-rush-county",
+    "81": "in/center-township-union-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "023"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "15": "in/washington-township-dearborn-county",
+    "26": "in/wabash-township-gibson-county",
+    "32": "in/clay-township-hendricks-county",
+    "34": "in/monroe-township-howard-county",
+    "38": "in/jackson-township-jay-county",
+    "60": "in/marion-township-owen-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "10"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "026": "in/carr-township-clark-county",
+    "027": "in/monroe-township-clark-county",
+    "029": "in/owen-township-clark-county",
+    "032": "in/union-township-clark-county",
+    "034": "in/washington-township-clark-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "38"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "024": "in/jefferson-township-jay-county",
+    "026": "in/madison-township-jay-county",
+    "030": "in/richland-township-jay-county",
+    "033": "in/wayne-township-jay-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "60"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "024": "in/montgomery-township-owen-county",
+    "025": "in/morgan-township-owen-county",
+    "026": "in/taylor-township-owen-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "022"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "18": "in/union-township-delaware-county",
+    "32": "in/washington-township-hendricks-county",
+    "34": "in/howard-township-howard-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "20"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "028": "in/union-township-elkhart-county",
+    "030": "in/washington-township-elkhart-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "27"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "025": "in/richland-township-grant-county",
+    "029": "in/van-buren-township-grant-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "43"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "029": "in/washington-township-kosciusko-county",
+    "034": "in/harrison-township-kosciusko-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "71"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "027": "in/union-township-st-joseph-county",
+    "034": "in/liberty-township-st-joseph-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "024"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "18": "in/washington-township-delaware-county",
+    "28": "in/richland-township-greene-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "026"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "37": "in/marion-township-jasper-county",
+    "89": "in/washington-township-wayne-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "CNTY_CD",
+   "where": {
+    "TAX_DIST_CD": "036"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "48": "in/van-buren-township-madison-county",
+    "54": "in/wayne-township-montgomery-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "26"
+   },
+   "category_column": "UNIT_TYPE_CD",
+   "categories": {
+    "1": "County",
+    "2": "City or town",
+    "4": "Schools",
+    "5": "Special districts",
+    "6": "Special districts",
+    "7": "Special districts"
+   },
+   "places": {
+    "025": "in/union-township-gibson-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "02"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "ADAMS TOWNSHIP": "City or town",
+    "ALLEN COUNTY": "County",
+    "ALLEN COUNTY PUBLIC LIBRARY": "Special districts",
+    "EAST ALLEN COUNTY SCHOOL CORPORATION": "Schools",
+    "FORT WAYNE-ALLEN COUNTY AIRPORT AUTH": "Special districts",
+    "JEFFERSON TOWNSHIP": "City or town",
+    "MAUMEE TOWNSHIP": "City or town",
+    "MILAN TOWNSHIP": "City or town",
+    "NEW HAVEN CIVIL CITY": "Special districts"
+   },
+   "places": {
+    "039": "in/adams-township-allen-county",
+    "046": "in/jefferson-township-allen-county",
+    "052": "in/maumee-township",
+    "054": "in/milan-township"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_NAME",
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "ADAMS TOWNSHIP": "City or town",
+    "ALEXANDRIAN FREE PUBLIC LIBRARY": "Special districts",
+    "ALLEN COUNTY": "County",
+    "ALLEN COUNTY PUBLIC LIBRARY": "Special districts",
+    "ARGOS CIVIL TOWN": "Special districts",
+    "ARGOS COMMUNITY SCHOOL CORPORATION": "Schools",
+    "ARGOS PUBLIC LIBRARY": "Special districts",
+    "ARMSTRONG TOWNSHIP": "City or town",
+    "ATTICA CIVIL CITY": "Special districts",
+    "ATTICA CONSOLIDATED SCHOOL CORPORATION": "Schools",
+    "ATTICA PUBLIC LIBRARY": "Special districts",
+    "AUBURN CIVIL CITY": "Special districts",
+    "AUBURN-ECKHART PUBLIC LIBRARY": "Special districts",
+    "BARTON TOWNSHIP": "City or town",
+    "BEDFORD PUBLIC LIBRARY": "Special districts",
+    "BLACK TOWNSHIP": "City or town",
+    "BLOOMFIELD-EASTERN GREENE COUNTY PUB LIB": "Special districts",
+    "BOON TOWNSHIP": "City or town",
+    "BOONVILLE CIVIL CITY": "Special districts",
+    "BOONVILLE-WARRICK COUNTY PUBLIC LIBRARY": "Special districts",
+    "BROWN TOWNSHIP": "City or town",
+    "BUTLER CIVIL CITY": "Special districts",
+    "CARROLL COUNTY": "County",
+    "CENTER TOWNSHIP": "Special districts",
+    "CLAY TOWNSHIP": "Special districts",
+    "CLINTON CENTRAL SCHOOL CORPORATION": "Schools",
+    "CLINTON COUNTY": "County",
+    "CLINTON COUNTY CONTRACTUAL PUBLIC LIB": "Special districts",
+    "DAVIS TOWNSHIP": "City or town",
+    "DEER CREEK TOWNSHIP": "City or town",
+    "DEKALB COUNTY": "County",
+    "DEKALB COUNTY AIRPORT AUTHORITY": "Special districts",
+    "DEKALB COUNTY CENTRAL UNITED SCHOOL CORP": "Schools",
+    "DEKALB COUNTY EASTERN COMM SCHOOL CORP": "Schools",
+    "DELAWARE TOWNSHIP": "City or town",
+    "DELPHI CIVIL CITY": "Special districts",
+    "DELPHI COMMUNITY SCHOOL CORPORATION": "Schools",
+    "DELPHI PUBLIC LIBRARY": "Special districts",
+    "EAST ALLEN COUNTY SCHOOL CORPORATION": "Schools",
+    "EAST CENTRAL INDIANA SOLID WASTE": "Special districts",
+    "EAST GIBSON SCHOOL CORPORATION": "Schools",
+    "EASTERN CONSOLIDATED SCHOOL CORPORATION": "Schools",
+    "ELBERFELD CIVIL TOWN": "Special districts",
+    "EVANSVILLE CIVIL CITY": "Special districts",
+    "EVANSVILLE LEVEE AUTHORITY": "Special districts",
+    "EVANSVILLE-VANDERBURGH AIRPORT AUTHORITY": "Special districts",
+    "EVANSVILLE-VANDERBURGH COUNTY PUBLIC LIB": "Special districts",
+    "EVANSVILLE-VANDERBURGH SCHOOL CORP": "Schools",
+    "FAIRPLAY TOWNSHIP": "City or town",
+    "FALL CREEK TOWNSHIP": "City or town",
+    "FOREST TOWNSHIP": "City or town",
+    "FORT WAYNE-ALLEN COUNTY AIRPORT AUTH": "Special districts",
+    "FOUNTAIN CITY CIVIL TOWN": "Special districts",
+    "FOUNTAIN COUNTY": "County",
+    "FOUNTAIN COUNTY SOLID WASTE MGMT DIST": "Special districts",
+    "FRANKFORT CLINTON COUNTY AIRPORT AUTHORI": "Special districts",
+    "GARRETT CIVIL CITY": "Special districts",
+    "GARRETT PUBLIC LIBRARY": "Special districts",
+    "GARRETT-KEYSER-BUTLER COMM SCHOOL CORP": "Schools",
+    "GERMAN TOWNSHIP": "City or town",
+    "GIBSON CO SOLID WASTE MANAGEMENT": "Special districts",
+    "GIBSON COUNTY": "County",
+    "GRANT TOWNSHIP": "City or town",
+    "GREENE COUNTY": "County",
+    "GREER TOWNSHIP": "City or town",
+    "GUILFORD TOWNSHIP": "City or town",
+    "GUTHRIE TOWNSHIP": "City or town",
+    "HAMLET CIVIL TOWN": "Special districts",
+    "HARRIS TOWNSHIP": "City or town",
+    "HART TOWNSHIP": "City or town",
+    "HENDRICKS COUNTY": "County",
+    "HENRY COUNTY": "County",
+    "HOMECROFT CIVIL TOWN": "City or town",
+    "INDIANAPOLIS CONSOLIDATED CITY": "County",
+    "INDIANAPOLIS CONSOLIDATED COUNTY": "County",
+    "INDIANAPOLIS FIRE SPECIAL SERVICE": "County",
+    "INDIANAPOLIS POLICE SPECIAL SERVICE": "County",
+    "INDIANAPOLIS PUBLIC TRANSPORTATION": "Special districts",
+    "INDIANAPOLIS SANITATION (SOLID)": "County",
+    "INDIANAPOLIS-MARION COUNTY PUB LIBRARY": "Special districts",
+    "JAC-CEN-DEL COMMUNITY SCHOOL CORPORATION": "Schools",
+    "JORDAN TOWNSHIP": "City or town",
+    "KENT TOWNSHIP": "City or town",
+    "KEYSER TOWNSHIP": "City or town",
+    "KNIGHT TOWNSHIP": "City or town",
+    "LAKE COUNTY": "County",
+    "LAKE COUNTY PUBLIC LIBRARY": "Special districts",
+    "LAKE COUNTY SOLID WASTE MANAGEMENT DIST": "Special districts",
+    "LAWRENCE CIVIL CITY": "City or town",
+    "LAWRENCE COUNTY": "County",
+    "LAWRENCE COUNTY SOLID WASTE MGMT DIST": "Special districts",
+    "LAWRENCE TOWNSHIP": "Townships",
+    "LOGAN TOWNSHIP": "City or town",
+    "LYNNVILLE CIVIL TOWN": "Special districts",
+    "M.S.D. LAWRENCE TOWNSHIP SCHOOL CORP": "Schools",
+    "M.S.D. MOUNT VERNON SCHOOL CORPORATION": "Schools",
+    "M.S.D. PERRY TOWNSHIP SCHOOL CORPORATION": "Schools",
+    "M.S.D. WARREN COUNTY SCHOOL CORP": "Schools",
+    "M.S.D. WASHINGTON TOWNSHIP SCHOOL CORP": "Schools",
+    "MADISON COUNTY": "County",
+    "MADISON TOWNSHIP": "City or town",
+    "MARION COUNTY": "County",
+    "MARION COUNTY HEALTH AND HOSPITAL": "Special districts",
+    "MARSHALL COUNTY": "County",
+    "MARSHALL COUNTY SOLID WASTE MANAGEMENT": "Special districts",
+    "MAUMEE TOWNSHIP": "Townships",
+    "MERIDIAN HILLS CIVIL TOWN": "City or town",
+    "MERRILLVILLE CIVIL TOWN": "Special districts",
+    "MERRILLVILLE SCHOOL CORPORATION": "Schools",
+    "MICHIGAN TOWNSHIP": "Special districts",
+    "MIDDLE TOWNSHIP": "City or town",
+    "MIDDLETOWN CIVIL TOWN": "Special districts",
+    "MIDDLETOWN-FALL CREEK TWP PUBLIC LIBRARY": "Special districts",
+    "MISHAWAKA PUBLIC LIBRARY": "Special districts",
+    "MOORESVILLE CIVIL TOWN": "Special districts",
+    "MOORESVILLE CONSOLIDATED SCHOOL CORP": "Schools",
+    "MOORESVILLE PUBLIC LIBRARY": "Special districts",
+    "MORGAN COUNTY": "County",
+    "MOUNT VERNON CIVIL CITY": "Special districts",
+    "NEW GARDEN TOWNSHIP": "City or town",
+    "NEW HAVEN CIVIL CITY": "Special districts",
+    "NORTH LAWRENCE COMMUNITY SCHOOL CORP": "Schools",
+    "NORTHEAST INDIANA SOLID WASTE MANAGEMENT": "Special districts",
+    "NORTHEASTERN WAYNE SCHOOL CORPORATION": "Schools",
+    "NORTHWEST HENDRICKS SCHOOL CORPORATION": "Schools",
+    "OREGON-DAVIS SCHOOL CORPORATION": "Schools",
+    "OSGOOD PUBLIC LIBRARY": "Special districts",
+    "PENDLETON CIVIL TOWN": "Special districts",
+    "PENDLETON COMMUNITY PUBLIC LIBRARY": "Special districts",
+    "PENN-HARRIS-MADISON-SCHOOL CORPORATION": "Schools",
+    "PERRY TOWNSHIP": "Townships",
+    "PINE TOWNSHIP": "Special districts",
+    "PITTSBORO CIVIL TOWN": "Special districts",
+    "PLAINFIELD - GUILFORD TWP PUBLIC LIBRARY": "Special districts",
+    "PLAINFIELD CIVIL TOWN": "Special districts",
+    "PLAINFIELD COMMUNITY SCHOOL CORPORATION": "Schools",
+    "POSEY COUNTY": "County",
+    "POSEY COUNTY SOLID WASTE MANAGEMENT DIST": "Special districts",
+    "RANDOLPH CENTRAL SCHOOL CORPORATION": "Schools",
+    "RANDOLPH COUNTY": "County",
+    "RIPLEY COUNTY": "County",
+    "ROCKY RIPPLE CIVIL TOWN": "City or town",
+    "ROSS TOWNSHIP": "City or town",
+    "SARATOGA CIVIL TOWN": "Special districts",
+    "SCOTT TOWNSHIP": "Special districts",
+    "SHAWSWICK TOWNSHIP": "Special districts",
+    "SHENANDOAH SCHOOL CORPORATION": "Schools",
+    "SMITH TOWNSHIP": "City or town",
+    "SOMERVILLE CIVIL TOWN": "Special districts",
+    "SOUTH BEND COMMUNITY SCHOOL CORPORATION": "Schools",
+    "SOUTH MADISON COMMUNITY SCHOOL CORP": "Schools",
+    "SOUTHEASTERN INDIANA SOLID WASTE MGMT": "Special districts",
+    "SOUTHPORT CIVIL CITY": "City or town",
+    "SPEEDWAY CITY CIVIL TOWN": "City or town",
+    "SPEEDWAY CITY PUBLIC LIBRARY": "Special districts",
+    "SPEEDWAY CITY SCHOOL CORPORATION": "Schools",
+    "SPEEDWAY PUBLIC TRANSPORTATION": "Special districts",
+    "ST. JOSEPH AIRPORT": "Special districts",
+    "ST. JOSEPH COUNTY": "County",
+    "ST. JOSEPH COUNTY PUBLIC LIBRARY": "Special districts",
+    "STARKE COUNTY": "County",
+    "STARKE COUNTY AIRPORT AUTHORITY": "Special districts",
+    "STARKE COUNTY PUBLIC LIBRARY": "Special districts",
+    "SWITZ CITY CIVIL TOWN": "Special districts",
+    "TIPPECANOE TOWNSHIP": "City or town",
+    "UNION TOWNSHIP": "City or town",
+    "VANDERBURGH COUNTY": "County",
+    "WALNUT TOWNSHIP": "City or town",
+    "WARD TOWNSHIP": "City or town",
+    "WARREN COUNTY": "County",
+    "WARREN COUNTY SOLID WASTE": "Special districts",
+    "WARREN TOWNSHIP": "City or town",
+    "WARRICK COUNTY": "County",
+    "WARRICK COUNTY SCHOOL CORPORATION": "Schools",
+    "WARRICK COUNTY SOLID WASTE": "Special districts",
+    "WASHINGTON TOWNSHIP": "Townships",
+    "WAYNE COUNTY": "County",
+    "WAYNE COUNTY CONTRACTUAL LIBRARY": "Special districts",
+    "WAYNE TOWNSHIP": "Townships",
+    "WHITE RIVER VALLEY CONS SCHOOL CORP": "Schools",
+    "WILD CAT SOLID WASTE MANAGEMENT DISTRICT": "Special districts",
+    "WILLIAMS CREEK CIVIL TOWN": "City or town",
+    "WILMINGTON TOWNSHIP": "City or town",
+    "WINCHESTER PUBLIC LIBRARY": "Special districts",
+    "WOODBURN CIVIL CITY": "City or town",
+    "WORTHINGTON CIVIL TOWN": "Special districts",
+    "WYNNEDALE CIVIL TOWN": "City or town",
+    "BEECH CREEK TOWNSHIP": "City or town",
+    "SHAWNEE TOWNSHIP": "City or town"
+   },
+   "places": {
+    "ADAMS": "in/adams-township-warren-county",
+    "ARMSTRONG TOWNSHIP": "in/armstrong-township",
+    "Barton Township": "in/barton-township",
+    "Beech Creek": "in/beech-creek-township",
+    "BLACK TOWNSHIP": "in/black-township",
+    "Boon Township": "in/boon-township",
+    "BROWN TOWNSHIP": "in/brown-township-morgan-county",
+    "Davis Township": "in/davis-township-fountain-county",
+    "Davis": "in/davis-township-starke-county",
+    "DEER CREEK TWP": "in/deer-creek-township-carroll-county",
+    "Delaware Township": "in/delaware-township-ripley-county",
+    "FAIRPLAY": "in/fairplay-township",
+    "FALL CREEK": "in/fall-creek-township-henry-county",
+    "Fall Creek Township": "in/fall-creek-township-madison-county",
+    "FOREST TOWNSHIP": "in/forest-township",
+    "German Township": "in/german-township-st-joseph-county",
+    "GRANT": "in/grant-township-greene-county",
+    "Greer Township": "in/greer-township",
+    "Guilford Township": "in/guilford-township",
+    "GUTHRIE": "in/guthrie-township",
+    "Harris Township": "in/harris-township",
+    "Hart Township": "in/hart-township",
+    "TOWN OF HOMECROFT": "in/homecroft",
+    "JORDAN TOWNSHIP": "in/jordan-township-warren-county",
+    "KENT": "in/kent-township",
+    "Keyser 011": "in/keyser-township",
+    "KNIGHT TOWNSHIP": "in/knight-township",
+    "CITY OF LAWRENCE": "in/lawrence",
+    "Logan Township": "in/logan-township-fountain-county",
+    "MADISON TWP": "in/madison-township-carroll-county",
+    "MERIDIAN HILLS - WASH": "in/meridian-hills",
+    "Middle Township": "in/middle-township",
+    "NEW GARDEN TWP": "in/new-garden-township",
+    "ROCKY RIPPLE - WASHINGTON": "in/rocky-ripple",
+    "Ross Twp": "in/ross-township-lake-county",
+    "Shawnee Township": "in/shawnee-township",
+    "SMITH": "in/smith-township-greene-county",
+    "CITY OF SOUTHPORT": "in/southport",
+    "TOWN OF SPEEDWAY": "in/speedway",
+    "TIPPECANOE TWP": "in/tippecanoe-township-carroll-county",
+    "Union 024": "in/union-township-dekalb-county",
+    "UNION TOWNSHIP - REAL": "in/union-township-vanderburgh-county",
+    "WALNUT TOWNSHIP": "in/walnut-township-marshall-county",
+    "Ward": "in/ward-township",
+    "WARREN TOWNSHIP": "in/warren-township-clinton-county",
+    "WARREN": "in/warren-township-warren-county",
+    "WILLIAMS CREEK": "in/williams-creek",
+    "Wilmington 026": "in/wilmington-township",
+    "Woodburn": "in/woodburn",
+    "WYNNEDALE WASHINGTON": "in/wynnedale"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "32"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "BROWNSBURG CIVIL TOWN": "Special districts",
+    "BROWNSBURG COMMUNITY SCHOOL CORPORATION": "Schools",
+    "BROWNSBURG PUBLIC LIBRARY": "Special districts",
+    "HENDRICKS COUNTY": "County",
+    "LINCOLN TOWNSHIP": "City or town",
+    "BROWN TOWNSHIP": "City or town"
+   },
+   "places": {
+    "001": "in/brown-township-hendricks-county",
+    "015": "in/lincoln-township-hendricks-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_NAME",
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "BARTON TOWNSHIP": "Townships",
+    "CENTER TOWNSHIP": "City or town",
+    "DARMSTADT CIVIL TOWN": "City or town",
+    "EAST GIBSON SCHOOL CORPORATION": "Schools",
+    "EVANSVILLE CIVIL CITY": "Special districts",
+    "EVANSVILLE LEVEE AUTHORITY": "Special districts",
+    "EVANSVILLE-VANDERBURGH AIRPORT AUTHORITY": "Special districts",
+    "EVANSVILLE-VANDERBURGH COUNTY PUBLIC LIB": "Special districts",
+    "EVANSVILLE-VANDERBURGH SCHOOL CORP": "Schools",
+    "GIBSON CO SOLID WASTE MANAGEMENT": "Special districts",
+    "GIBSON COUNTY": "County",
+    "MACKEY CIVIL TOWN": "City or town",
+    "PORTER CO AIRPORT AUTHORITY": "Special districts",
+    "PORTER COUNTY": "County",
+    "PORTER COUNTY PUBLIC LIBRARY": "Special districts",
+    "SCOTT TOWNSHIP": "Townships",
+    "SOMERVILLE CIVIL TOWN": "Special districts",
+    "VALPARAISO CIVIL CITY": "Special districts",
+    "VALPARAISO COMMUNITY SCHOOL CORPORATION": "Schools",
+    "VANDERBURGH COUNTY": "County"
+   },
+   "places": {
+    "Center Township -003": "in/center-township-porter-county",
+    "DARMSTADT TOWN-SCOTT TOWNSHIP": "in/darmstadt",
+    "Mackey Town": "in/mackey"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "82"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "CENTER TOWNSHIP": "City or town",
+    "EVANSVILLE CIVIL CITY": "Special districts",
+    "EVANSVILLE LEVEE AUTHORITY": "Special districts",
+    "EVANSVILLE-VANDERBURGH AIRPORT AUTHORITY": "Special districts",
+    "EVANSVILLE-VANDERBURGH COUNTY PUBLIC LIB": "Special districts",
+    "EVANSVILLE-VANDERBURGH SCHOOL CORP": "Schools",
+    "GERMAN TOWNSHIP": "City or town",
+    "PERRY TOWNSHIP": "City or town",
+    "SCOTT TOWNSHIP": "City or town",
+    "VANDERBURGH COUNTY": "County"
+   },
+   "places": {
+    "019": "in/center-township-vanderburgh-county",
+    "022": "in/german-township-vanderburgh-county",
+    "024": "in/perry-township-vanderburgh-county",
+    "030": "in/scott-township-vanderburgh-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "26"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "COLUMBIA TOWNSHIP": "City or town",
+    "EAST GIBSON SCHOOL CORPORATION": "Schools",
+    "FORT BRANCH-JOHNSON TOWNSHIP LIBRARY": "Special districts",
+    "GIBSON CO SOLID WASTE MANAGEMENT": "Special districts",
+    "GIBSON COUNTY": "County",
+    "HAUBSTADT CIVIL TOWN": "Special districts",
+    "JOHNSON TOWNSHIP": "City or town",
+    "MONTGOMERY TOWNSHIP": "City or town",
+    "OAKLAND CITY CIVIL CITY": "Special districts",
+    "OAKLAND CITY-COLUMBIA TOWNSHIP PUB LIB": "Special districts",
+    "OWENSVILLE CARNEGIE LIBRARY": "Special districts",
+    "OWENSVILLE CIVIL TOWN": "Special districts",
+    "OWENSVILLE-MONTGOMERY TOWNSHIP FIRE": "Special districts",
+    "SOUTH GIBSON SCHOOL CORPORATION": "Schools"
+   },
+   "places": {
+    "006": "in/columbia-township-gibson-county",
+    "024": "in/johnson-township-gibson-county",
+    "021": "in/montgomery-township-gibson-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "48"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "ANDERSON COMMUNITY SCHOOL CORPORATION": "Schools",
+    "EAST CENTRAL INDIANA SOLID WASTE": "Special districts",
+    "GREEN TOWNSHIP": "City or town",
+    "MADISON COUNTY": "County",
+    "PENDLETON CIVIL TOWN": "Special districts",
+    "PENDLETON COMMUNITY PUBLIC LIBRARY": "Special districts",
+    "RICHLAND TOWNSHIP": "City or town",
+    "SOUTH MADISON COMMUNITY SCHOOL CORP": "Schools",
+    "UNION TOWNSHIP": "Special districts"
+   },
+   "places": {
+    "014": "in/green-township-madison-county",
+    "029": "in/richland-township-madison-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "50"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "ARGOS CIVIL TOWN": "Special districts",
+    "ARGOS COMMUNITY SCHOOL CORPORATION": "Schools",
+    "ARGOS PUBLIC LIBRARY": "Special districts",
+    "GREEN TOWNSHIP": "City or town",
+    "MARSHALL COUNTY": "County",
+    "MARSHALL COUNTY SOLID WASTE MANAGEMENT": "Special districts"
+   },
+   "places": {
+    "007": "in/green-township-marshall-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "03"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "BARTHOLOMEW CONSOLIDATED SCHOOL CORP": "Schools",
+    "BARTHOLOMEW COUNTY": "County",
+    "BARTHOLOMEW COUNTY PUBLIC LIBRARY": "Special districts",
+    "BARTHOLOMEW COUNTY SOLID WASTE MGMT": "Special districts",
+    "JACKSON TOWNSHIP": "City or town",
+    "OHIO TOWNSHIP": "Special districts"
+   },
+   "places": {
+    "015": "in/jackson-township-bartholomew-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "28"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "BLOOMFIELD-EASTERN GREENE COUNTY PUB LIB": "Special districts",
+    "CENTER TOWNSHIP": "Special districts",
+    "EASTERN CONSOLIDATED SCHOOL CORPORATION": "Schools",
+    "GREENE COUNTY": "County",
+    "JACKSON TOWNSHIP": "City or town",
+    "JEFFERSON TOWNSHIP": "City or town",
+    "WHITE RIVER VALLEY CONS SCHOOL CORP": "Schools",
+    "WORTHINGTON CIVIL TOWN": "Special districts",
+    "WORTHINGTON PUBLIC LIBRARY": "Special districts"
+   },
+   "places": {
+    "010": "in/jackson-township-greene-county",
+    "011": "in/jefferson-township-greene-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "31"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "BLUE RIVER TOWNSHIP": "Special districts",
+    "HARRISON COUNTY": "County",
+    "HARRISON COUNTY PUBLIC LIBRARY": "Special districts",
+    "HARRISON COUNTY SOLID WASTE": "Special districts",
+    "JACKSON TOWNSHIP": "City or town",
+    "NORTH HARRISON COMMUNITY SCHOOL CORP": "Schools",
+    "SPENCER TOWNSHIP": "City or town"
+   },
+   "places": {
+    "011": "in/jackson-township-harrison-county",
+    "017": "in/spencer-township-harrison-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "69"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "CENTER TOWNSHIP": "Special districts",
+    "JAC-CEN-DEL COMMUNITY SCHOOL CORPORATION": "Schools",
+    "JACKSON TOWNSHIP": "City or town",
+    "RIPLEY COUNTY": "County",
+    "SOUTHEASTERN INDIANA SOLID WASTE MGMT": "Special districts"
+   },
+   "places": {
+    "011": "in/jackson-township-ripley-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "77"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "CASS TOWNSHIP": "Special districts",
+    "JEFFERSON TOWNSHIP": "City or town",
+    "NORTHEAST SCHOOL CORPORATION": "Schools",
+    "SULLIVAN COUNTY": "County",
+    "SULLIVAN COUNTY PUBLIC LIBRARY": "Special districts"
+   },
+   "places": {
+    "015": "in/jefferson-township-sullivan-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "90"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "JEFFERSON TOWNSHIP": "City or town",
+    "NORTHERN WELLS COMMUNITY SCHOOL CORP": "Schools",
+    "OSSIAN CIVIL TOWN": "Special districts",
+    "WELLS COUNTY": "County",
+    "WELLS COUNTY PUBLIC LIBRARY": "Special districts",
+    "WELLS COUNTY SOLID WASTE DISTRICT": "Special districts"
+   },
+   "places": {
+    "008": "in/jefferson-township-wells-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "12"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "CLINTON CENTRAL SCHOOL CORPORATION": "Schools",
+    "CLINTON COUNTY": "County",
+    "CLINTON COUNTY CONTRACTUAL PUBLIC LIB": "Special districts",
+    "FRANKFORT CLINTON COUNTY AIRPORT AUTHORI": "Special districts",
+    "JOHNSON TOWNSHIP": "City or town",
+    "KIRKLIN TOWNSHIP": "Special districts",
+    "MICHIGAN TOWNSHIP": "Special districts",
+    "SUGAR CREEK TOWNSHIP": "City or town",
+    "WILD CAT SOLID WASTE MANAGEMENT DISTRICT": "Special districts"
+   },
+   "places": {
+    "005": "in/johnson-township-clinton-county",
+    "017": "in/sugar-creek-township-clinton-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "86"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "LIBERTY TOWNSHIP": "City or town",
+    "M.S.D. WARREN COUNTY SCHOOL CORP": "Schools",
+    "PINE TOWNSHIP": "Special districts",
+    "WARREN COUNTY": "County",
+    "WARREN COUNTY SOLID WASTE": "Special districts",
+    "WASHINGTON TOWNSHIP": "City or town",
+    "WILLIAMSPORT CIVIL TOWN": "Special districts",
+    "WILLIAMSPORT PUBLIC LIBRARY": "Special districts"
+   },
+   "places": {
+    "006": "in/liberty-township-warren-county",
+    "015": "in/washington-township-warren-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "71"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "JOHN GLENN SCHOOL CORPORATION": "Schools",
+    "LINCOLN TOWNSHIP": "City or town",
+    "ST. JOSEPH AIRPORT": "Special districts",
+    "ST. JOSEPH COUNTY": "County",
+    "WALKERTON CIVIL TOWN": "Special districts",
+    "WALKERTON PUBLIC LIBRARY": "Special districts"
+   },
+   "places": {
+    "014": "in/lincoln-township-st-joseph-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "87"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "BOONVILLE-WARRICK COUNTY PUBLIC LIBRARY": "Special districts",
+    "OWEN TOWNSHIP": "City or town",
+    "SKELTON TOWNSHIP": "Special districts",
+    "WARRICK COUNTY": "County",
+    "WARRICK COUNTY SCHOOL CORPORATION": "Schools",
+    "WARRICK COUNTY SOLID WASTE": "Special districts"
+   },
+   "places": {
+    "015": "in/owen-township-warrick-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "54"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "FRANKLIN TOWNSHIP": "Special districts",
+    "MONTGOMERY COUNTY": "County",
+    "NORTH MONTGOMERY COMMUNITY SCHOOL CORP": "Schools",
+    "SUGAR CREEK TOWNSHIP": "City or town"
+   },
+   "places": {
+    "023": "in/sugar-creek-township-montgomery-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "48"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "ANDERSON COMMUNITY SCHOOL CORPORATION": "Schools",
+    "ANDERSON-ANDERSON, STONEY CREEK UNION TO": "Special districts",
+    "CHESTERFIELD CIVIL TOWN": "Special districts",
+    "EAST CENTRAL INDIANA SOLID WASTE": "Special districts",
+    "MADISON COUNTY": "County",
+    "UNION TOWNSHIP": "City or town"
+   },
+   "places": {
+    "033": "in/union-township-madison-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "60"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "OWEN COUNTY": "County",
+    "SPENCER CIVIL TOWN": "Special districts",
+    "SPENCER-OWEN COMMUNITY SCHOOL CORP": "Schools",
+    "SPENCER-OWEN COUNTY PUBLIC LIBRARY": "Special districts",
+    "WASHINGTON TOWNSHIP": "City or town"
+   },
+   "places": {
+    "027": "in/washington-township-owen-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "63"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "PETERSBURG CIVIL CITY": "Special districts",
+    "PIKE COUNTY": "County",
+    "PIKE COUNTY PUBLIC LIBRARY": "Special districts",
+    "PIKE COUNTY SCHOOL CORPORATION": "Schools",
+    "WASHINGTON TOWNSHIP": "City or town"
+   },
+   "places": {
+    "011": "in/washington-township-pike-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "33"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "CHARLES A. BEARD MEMORIAL SCHOOL CORP": "Schools",
+    "HENRY COUNTY": "County",
+    "KNIGHTSTOWN CIVIL TOWN": "Special districts",
+    "NEW CASTLE-HENRY COUNTY PUBLIC LIBRARY": "Special districts",
+    "WAYNE TOWNSHIP": "City or town"
+   },
+   "places": {
+    "029": "in/wayne-township-henry-county"
+   }
+  },
+  {
+   "doc": "rates-2024",
+   "sheet": "Sheet1",
+   "header_row": 1,
+   "period": "2024",
+   "adds": true,
+   "columns": {
+    "rate": "CERTD_TAX_RATE_PCNT"
+   },
+   "id_column": "TAX_DIST_CD",
+   "where": {
+    "CNTY_CD": "43"
+   },
+   "category_column": "UNIT_NAME",
+   "categories": {
+    "KOSCIUSKO COUNTY": "County",
+    "KOSCIUSKO COUNTY SOLID WASTE MANAGEMENT": "Special districts",
+    "WARSAW CIVIL CITY": "Special districts",
+    "WARSAW COMMUNITY PUBLIC LIBRARY": "Special districts",
+    "WARSAW COMMUNITY SCHOOL CORPORATION": "Schools",
+    "WAYNE TOWNSHIP": "City or town"
+   },
+   "places": {
+    "031": "in/wayne-township-kosciusko-county"
+   }
+  }
+ ]
+}

@@ -8,19 +8,46 @@ import sys
 import tempfile
 import time
 import zipfile
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import ledger
-from engine import documents, download, source
+from engine import check, documents, download, registry, renew, rows, source, wanted
 from ledger import stamp
+from read import by_a_program
 
+LIST = 25 * 60             # Seconds for the lines of the list.
+LARGEST = 150_000_000      # Bytes of one file.
 ENOUGH = 70 * 60           # Seconds. What isn't reached this week comes first the next.
 GONE = {"online-" + r for r in ("place", "number", "column", "words", "page", "replay", "entry", "side", "kind")}
 FILES = re.compile(r"\.(?:pdf|xlsx?|csv|zip|docx?|ods|json)(?:$|[?#])", re.I)
 LINKS = re.compile(rb"""href\s*=\s*["']?([^"'\s>]{1,2000})""", re.I)
+
+
+def lines_left():
+    """For the writer: the lines as the newest run saw them, or None when there is no run yet."""
+    from today import last_week
+    return (last_week() or {}).get("lines")
+
+
+def renewals_left():
+    """The records whose next file is out, and that the program couldn't bring in: [{"id", "file"}]. None when the weekly job hasn't run yet."""
+    from today import WEEKLY, left
+    return left(WEEKLY, "newer", stuck)
+
+
+def stuck(found):
+    """Only a record we have, and an address on a website that its proof uses already. The job that wrote them had visited strangers, and agents will open what is here."""
+    def good(one):
+        id, file = (one.get("id"), one.get("file")) if type(one) is dict else (None, None)
+        if type(id) is not str or type(file) is not str or not re.fullmatch(r"[a-z]{2}(?:/[a-z0-9-]+){1,3}", id) or len(file) > 500 or download.address_problem(file) or rows._orders(file):
+            return False
+        proof = source.PLACES / id / "proof.json"
+        return proof.is_file() and check._host(file) in renew.hosts(json.loads(proof.read_text(encoding="utf-8")))
+    return [{"id": one["id"], "file": one["file"]} for one in found if good(one)] if type(found) is list else []
 
 
 def proven(name):
@@ -79,7 +106,8 @@ def look(name, before):
 def review(before, seconds=ENOUGH):
     """Every source, the one that has waited longest first. What the time doesn't reach keeps what was said before."""
     ends, old = time.monotonic() + seconds, before.get("sources", {})
-    names = sorted((source.source_id(f) for f in source.folders()), key=lambda n: (old.get(n, {}).get("at", ""), n))
+    # A council's own daily run asks its system again. Four of us at once would get everybody refused there.
+    names = sorted((source.source_id(f) for f in source.folders() if not by_a_program(f)), key=lambda n: (old.get(n, {}).get("at", ""), n))
 
     def one(name):
         if time.monotonic() > ends:
@@ -92,6 +120,36 @@ def review(before, seconds=ENOUGH):
     with ThreadPoolExecutor(4) as pool:
         found = dict(zip(names, pool.map(one, names)))
     return {"at": stamp(ledger.now()), "sources": {name: said for name, said in found.items() if said}}
+
+
+def lines(before, seconds=LIST):
+    """Every open line of the list: do its page and its file open, and is the file still the same? {"mn/spending": {"seen": its fingerprint or "", "misses": weeks in a row}}"""
+    ends, old, sites = time.monotonic() + seconds, before.get("lines") or {}, defaultdict(list)
+    for state in registry.states():
+        for row in wanted.rows(state) if (wanted.FOLDER / f"{state}.csv").is_file() else ():
+            if row["access"] == "open":
+                sites[urlsplit(row["url"]).hostname].append(row)
+
+    def one(row):
+        was = old.get(row["source"], {"seen": "", "misses": 0})
+        seen, misses = was["seen"], 0
+        with tempfile.TemporaryDirectory() as folder:
+            for url in filter(None, (row["url"], row["file"])):
+                try:
+                    got = download.read(url, Path(folder), limit=LARGEST, seconds=60)
+                    seen = got.sha256 if url == row["file"] else seen
+                except download.DownloadError as error:              # A site that is slow, or that keeps programs out, isn't gone. One too large is there.
+                    if re.search(r"answered with error (?:404|410)$|^there is no website", str(error)):
+                        misses = was["misses"] + 1
+        return {"seen": seen, "misses": misses}
+
+    def site(rows):              # One after the other, so nobody's website is asked four things at once.
+        return {row["source"]: one(row) if time.monotonic() < ends else old.get(row["source"]) for row in rows}
+
+    # Those that were left over last week come first.
+    todo = sorted(sites.values(), key=lambda rows: all(r["source"] in old for r in rows))
+    with ThreadPoolExecutor(6) as pool:
+        return {id: said for found in pool.map(site, todo) for id, said in found.items() if said}
 
 
 def last():
@@ -107,4 +165,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "before":
         Path(sys.argv[2]).write_text(json.dumps(last()), encoding="utf-8")
     else:
-        Path(sys.argv[2]).write_text(json.dumps(review(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))), encoding="utf-8")
+        old = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        found = review(old)
+        Path(sys.argv[2]).write_text(json.dumps({**found, "lines": old.get("lines") or {}}), encoding="utf-8")              # What is done is kept, whatever the list does.
+        Path(sys.argv[2]).write_text(json.dumps({**found, "lines": lines(old)}), encoding="utf-8")

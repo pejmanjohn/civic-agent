@@ -20,8 +20,7 @@
       /* The letters, not the line box around them. */
       const middle = (r.top + r.bottom) / 2, half = Math.min(r.height, size) * 0.36;
       if (!scroller && (r.left < -0.5 || r.right > width + 0.5)) problems.push(`off the screen: "${node.textContent.trim().slice(0, 40)}" ${name(node)} ${Math.round(r.left)} to ${Math.round(r.right)}`);
-      /* The bar that offers a story stays at the foot of the screen, over whatever is being read. */
-      if (!scroller && !el.closest('.watch')) boxes.push({ node, l: r.left, r: r.right, t: middle - half, b: middle + half });
+      if (!scroller) boxes.push({ node, l: r.left, r: r.right, t: middle - half, b: middle + half });
     }
   }
   boxes.sort((a, b) => a.t - b.t);
@@ -47,7 +46,7 @@
   const foot = document.querySelector('body > footer, footer')?.getBoundingClientRect().top;
   if (foot !== undefined) for (const el of document.querySelectorAll('main > *, main > * > *, main > * > * > *')) {
     const box = el.getBoundingClientRect();
-    if (box.height && box.bottom > foot + 1 && !el.closest('dialog, .watch') && getComputedStyle(el).position !== 'fixed' && el.checkVisibility()) problems.push(`over the foot of the page: ${name(el)} ends ${Math.round(box.bottom - foot)} below its top`);
+    if (box.height && box.bottom > foot + 1 && !el.closest('dialog') && getComputedStyle(el).position !== 'fixed' && el.checkVisibility()) problems.push(`over the foot of the page: ${name(el)} ends ${Math.round(box.bottom - foot)} below its top`);
   }
   return [...new Set(problems)];
 })()

@@ -1,0 +1,17 @@
+{
+  "id": "state-budgets",
+  "title": "Where does my state plan to spend its money?",
+  "asks": "Where does {place} plan to spend its money?",
+  "opens": "Which states set aside more for schools, health or roads?",
+  "each": "state",
+  "pieces": [
+    "wa/budget-operating", "ak/budget", "al/budget", "ar/budget", "az/budget", "ca/budget",
+    "co/budget", "ct/budget-state-budget", "dc/budget", "de/budget", "fl/budget", "ga/budget",
+    "hi/budget", "ia/budget", "id/budget", "il/budget", "in/budget", "ky/budget",
+    "la/budget", "ma/budget", "md/budget", "mi/budget", "mn/budget-what-minnesota", "mo/budget",
+    "ms/budget", "mt/budget", "nd/budget", "ne/budget-nebraska-state", "nh/budget",
+    "nj/budget-jersey-enacted", "nm/budget", "nv/budget", "ny/budget", "oh/budget", "or/budget",
+    "pa/budget", "pr/budget-government-budget", "sc/budget", "sd/budget", "tx/budget", "ut/budget",
+    "va/budget", "vt/budget", "wi/budget", "wv/budget"
+  ]
+}

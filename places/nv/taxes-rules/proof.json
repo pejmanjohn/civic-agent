@@ -1,0 +1,152 @@
+{
+ "documents": [
+  {
+   "id": "nrs-361",
+   "url": "https://www.leg.state.nv.us/nrs/nrs-361.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2026-27-tax-cap-final-corr",
+   "url": "https://tax.nv.gov/wp-content/uploads/2026/03/2026-27-Tax-Cap-Final_corr.pdf",
+   "sha256": "7763969d980e6c917e211a3c0445cc2383026090248ad204bf02cc94fa3efe19"
+  },
+  {
+   "id": "exemption",
+   "url": "https://www.clarkcountynv.gov/government/assessor/exemption",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-fy20262027taxleviedrevisedpage",
+   "url": "https://tax.nv.gov/wp-content/uploads/2026/06/FY-2026-2027-Tax-Levied-Revised-page-iii.pdf",
+   "sha256": "96421b50b9a4209f731c792cffc58fc43d862fa29d6541dc2fa64ea88cfebd70"
+  },
+  {
+   "id": "basic-training-workshop",
+   "url": "https://tax.nv.gov/wp-content/uploads/2024/03/Basic-Training-Workshop.pdf",
+   "sha256": "e1d0598ea61d8fcba1bc22722c5fdf5530a91ecec052e0bf06599d1cd34b4e5b"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "nrs-361",
+   "as_printed": "All property subject to taxation must be assessed at 35 percent of its taxable value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "nrs-361",
+   "as_printed": "1.5 percent of the cost of replacement for each year of adjusted actual age of the improvement"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "nrs-361",
+   "as_printed": "Three percent of the amount determined pursuant to paragraph (a)"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "nrs-361",
+   "as_printed": "Is not rented, leased or otherwise made available for exclusive occupancy by any person other than the owner"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "nrs-361",
+   "as_printed": "Eight percent, whichever is less"
+  },
+  {
+   "entry": "yearly-rise-other",
+   "doc": "2026-27-tax-cap-final-corr",
+   "page": 1,
+   "as_printed": "CLARK 8.1% 5.4% 3.0% 8.0%"
+  },
+  {
+   "entry": "yearly-rise-other",
+   "doc": "2026-27-tax-cap-final-corr",
+   "page": 1,
+   "as_printed": "ELKO 3.8% 5.4% 3.0% 5.4%"
+  },
+  {
+   "entry": "own-home",
+   "doc": "nrs-361",
+   "as_printed": "A claim for a partial abatement of property taxes pursuant to this section must be submitted"
+  },
+  {
+   "entry": "own-home",
+   "doc": "nrs-361",
+   "as_printed": "On a form provided by the county assessor of the county in which the property is located"
+  },
+  {
+   "entry": "over-65",
+   "doc": "nrs-361",
+   "as_printed": "The property of surviving spouses, not to exceed the amount of $1,000 assessed valuation, is exempt from taxation"
+  },
+  {
+   "entry": "over-65",
+   "doc": "nrs-361",
+   "as_printed": "an increase in the tax bill of the owner of a home by more than 3 percent"
+  },
+  {
+   "entry": "disability",
+   "doc": "nrs-361",
+   "as_printed": "The property of each person who is blind, not to exceed the amount of $3,000 of assessed valuation, is exempt from taxation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "exemption",
+   "as_printed": "60%-79% Disabled Veteran 18,200"
+  },
+  {
+   "entry": "veterans",
+   "doc": "exemption",
+   "as_printed": "80%-99% Disabled Veteran 27,300"
+  },
+  {
+   "entry": "veterans",
+   "doc": "exemption",
+   "as_printed": "100% Disabled Veteran 36,400"
+  },
+  {
+   "entry": "veterans-other",
+   "doc": "exemption",
+   "as_printed": "Veteran 3,640"
+  },
+  {
+   "entry": "veterans-other",
+   "doc": "exemption",
+   "as_printed": "A veteran must have served a minimum of 90 continuous days of active duty"
+  },
+  {
+   "entry": "appeal",
+   "doc": "nrs-361",
+   "as_printed": "may appeal the assessment, on or before January 15 of the fiscal year in which the assessment was made, to the county board of equalization"
+  },
+  {
+   "entry": "appeal",
+   "doc": "nrs-361",
+   "as_printed": "The county assessor shall reappraise all real property at least once every 5 years"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-fy20262027taxleviedrevisedpage",
+   "page": 44,
+   "as_printed": "State of Nevada # 0.1700"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "basic-training-workshop",
+   "page": 12,
+   "as_printed": "Clark – 8.375%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "basic-training-workshop",
+   "page": 12,
+   "as_printed": "Esmeralda – 6.850%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "basic-training-workshop",
+   "page": 12,
+   "as_printed": "Washoe Co. * 8.265%"
+  }
+ ]
+}

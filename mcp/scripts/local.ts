@@ -40,11 +40,25 @@ export const liveTables = [
   "CREATE TABLE IF NOT EXISTS begun(token TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS started(day TEXT PRIMARY KEY, times INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS asked(place TEXT NOT NULL, record TEXT NOT NULL, day TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(place, record, day)) WITHOUT ROWID",
+  // What an agent ran into, in one word. `loop` is a random name that it was given here, and `row` says which version of the line it had.
+  "CREATE TABLE IF NOT EXISTS tried(id TEXT NOT NULL, loop TEXT NOT NULL, day TEXT NOT NULL, word TEXT NOT NULL, row TEXT NOT NULL, PRIMARY KEY(id, loop)) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS tried_by_day ON tried(day)",
+  // How many answers a record was cited in. Never the question, and never who asked.
+  "CREATE TABLE IF NOT EXISTS served(source TEXT NOT NULL, day TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(source, day)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS links(place TEXT NOT NULL, record TEXT NOT NULL, url TEXT NOT NULL, day TEXT NOT NULL, gone INTEGER NOT NULL, UNIQUE(place, record, url))",
   "CREATE INDEX IF NOT EXISTS links_by_day ON links(day)",
+  // One row for each thing that people gave, so that a page can say so and a loop can take the oldest without reading all links. `at` is a minute, and nothing says who.
+  // `said` is empty while it waits. For a town's own website it can be the address, when the federal list of .gov names says that it is theirs.
+  "CREATE TABLE IF NOT EXISTS given(place TEXT NOT NULL, record TEXT NOT NULL, at INTEGER NOT NULL, said TEXT NOT NULL, PRIMARY KEY(place, record)) WITHOUT ROWID",
+  "CREATE INDEX IF NOT EXISTS given_records ON given(at,place,record) WHERE record<>'website'",
+  "CREATE INDEX IF NOT EXISTS given_websites ON given(at,place) WHERE record='website' AND said=''",
+  // One row for each count of a day, so that nobody has to count.
+  "CREATE TABLE IF NOT EXISTS tally(name TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS trouble(day TEXT NOT NULL, tool TEXT NOT NULL, error TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(day, tool, error)) WITHOUT ROWID",
   // How many addresses were looked up on a day. Never which.
   "CREATE TABLE IF NOT EXISTS looked_up(day TEXT PRIMARY KEY, times INTEGER NOT NULL) WITHOUT ROWID",
+  // Lines that are off the site at once: a source, such as wi/milwaukee/laws, and the line in it. Never its words. See hide.ts.
+  "CREATE TABLE IF NOT EXISTS hidden(source TEXT NOT NULL, line TEXT NOT NULL, PRIMARY KEY(source, line)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS kept(name TEXT PRIMARY KEY, json TEXT NOT NULL, at TEXT NOT NULL) WITHOUT ROWID",
 ];
 

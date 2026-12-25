@@ -1,0 +1,29 @@
+---
+/* When a council meets. Coming meetings of every body, the council's own in heavy type, then its last few and what came of them.
+   The full dates here are right on any day. scripts/council.ts takes out what is over and says "tomorrow". */
+import { agendaSays, nextUp, short } from '../../country/council-words.ts';
+import { byDay, wentBy, type Council, type Meeting } from '../../country/council.ts';
+import { day, upper } from '../../country/words.ts';
+interface Props { c: Council }
+const { c } = Astro.props, FIRST = 5, LAST = 3, n = c.coming.length, past = byDay(c), shown = new Set(past.map((m) => m.id)), older = [...past.slice(LAST), ...c.past.filter((m) => !shown.has(m.id))].toSorted((a, b) => b.date.localeCompare(a.date));
+const mixed = c.coming.some((m) => m.own) && c.coming.some((m) => !m.own), agendas = c.from === 'agendas';
+const place = (m: Meeting) => m.sort || [m.at, m.room].filter(Boolean).join(', '), says = (m: Meeting) => [place(m) && `${upper(place(m))}.`, agendaSays(m)].filter(Boolean).join(' ');
+/* The council has one name on every page. A committee or a joint session keeps the city's. */
+const called = (m: Meeting) => (m.body === c.main ? `The ${c.who.replace(/^.*?[’']s? /, '')}` : m.body);
+const went = (m: Meeting) => (m.state === 'cancelled' ? 'Cancelled or moved' : wentBy(m) || `The ${c.whose}’s page`);
+---
+<div class="calendar">
+  <div>
+    <h2 class="qa l"><span class="a" data-c="next">{nextUp(c.facts) ?? (agendas ? 'No agenda for its next meeting yet.' : `No coming meeting of the ${c.group} on the calendar.`)}</span></h2>
+    {mixed && <p class="dek">The {c.group}’s own meetings are in heavy type.</p>}
+    {n > 0 && <div data-calendar={FIRST}>
+      {[c.coming.slice(0, FIRST), c.coming.slice(FIRST)].map((some, i) => { const list = <ol class="cal">{some.map((m) => <li id={m.id} class:list={[m.own && 'own', m.state === 'cancelled' && 'off']} data-date={m.date}><p class="when">{short(m.date).map((x) => <span>{x} </span>)}</p><div><h3>{m.url ? <a href={m.url}>{called(m)}</a> : called(m)}{m.own && mixed && <span class="sr"> The {c.group}’s own.</span>}</h3><p>{m.state === 'cancelled' ? <><b>Cancelled or moved,</b> the {c.whose} says.</> : says(m)}</p></div></li>)}</ol>; return i === 0 ? list : some.length > 0 && <details class="fold"><summary><span data-c="left">{some.length}</span> more by {day(some.at(-1)!.date)}</summary>{list}</details>; })}
+    </div>}
+    <p class="dek" data-over hidden>Every meeting we copied is over. The {c.whose}’s own website has the newest ones.</p>
+    {c.facts.next.length > 0 && <p class="links"><a class="more" href={`/${c.id}/council.ics`}>Put the {c.group}’s meetings in my calendar</a></p>}
+  </div>
+  {past.length > 0 && <div>
+    <h3 class="part">The {c.group}’s last meetings</h3>
+    {[past.slice(0, LAST), older].map((some, i) => { const list = <ol class="cal gone">{some.map((m) => <li id={m.id} class:list={[m.state === 'cancelled' && 'off']}><p class="when">{short(m.date).map((x) => <span>{x} </span>)}</p><div><h4>{m.url ? <a href={m.url}><span class="sr">{day(m.date)}. </span>{went(m)}</a> : went(m)}</h4>{m.body !== c.main && <p>{m.body}</p>}</div></li>)}</ol>; return i === 0 ? list : some.length > 0 && <details class="fold"><summary>{some.length} more {some.length === 1 ? 'meeting' : 'meetings'} since {day(c.past.at(-1)!.date)}</summary>{list}</details>; })}
+  </div>}
+</div>

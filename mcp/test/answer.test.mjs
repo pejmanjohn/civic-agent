@@ -53,6 +53,85 @@ test("an address opens as the same answer, and one that is made up isn't there",
     assert.equal(none.headers.get("cache-control"), "no-store", path);
   }
 });
+test("an answer has a page and a picture at its own address", async () => {
+  const a = await ask("how much do the cops cost in Bend, Oregon");
+  const page = await at(a.link);
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get("cache-control"), /s-maxage=86400/);
+  const html = await page.text();
+  assert.ok(html.includes(`<title>${a.question} | civic.sh</title>`));
+  assert.ok(html.includes(`<link rel="canonical" href="https://civic.sh${a.link}">`));
+  assert.match(html, new RegExp(`property="og:image" content="https://civic.sh${a.picture}"`));
+  assert.match(
+    html,
+    new RegExp(`name="description" content="${a.say.replaceAll("**", "").replace(/[$.]/g, "\\$&")}`),
+  );
+  assert.match(html, /<body class="lamplit">/);
+  assert.ok(!html.includes("noindex"));
+  assert.equal(html.match(/<h1/g).length, 1);
+  for (const m of a.more.slice(0, 3)) assert.ok(html.includes(`href="${m.link}"`), m.link);
+  const picture = await at(a.picture);
+  assert.deepEqual([picture.status, picture.headers.get("content-type")], [200, "image/png"]);
+  const png = Buffer.from(await picture.arrayBuffer());
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  // With a slash at the end, or something after a question mark, it is the same page.
+  for (const same of [a.link + "/", a.link + "?q=zebracorn"])
+    assert.equal(await (await at(same)).text(), html);
+  const head = await fetch(new URL(a.link, url), { method: "HEAD", headers: from() });
+  assert.deepEqual([head.status, await head.text()], [200, ""]);
+});
+test("the page for what isn't here says so and stays out of search engines", async () => {
+  const a = await ask("what is the approved budget of Marfa, Texas");
+  const html = await (await at(a.link)).text();
+  assert.match(html, /<body class="night">/);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(html.includes(`<link rel="canonical" href="https://civic.sh${a.link}">`));
+  assert.ok(html.includes("Show me what Marfa, Texas is missing on civic.sh, starting with the budget."));
+  assert.equal((await at(a.picture)).status, 200);
+});
+test("an address that is made up has no page and no picture", async () => {
+  for (const path of [
+    "/or/bendd/ask/police",
+    "/or/bend/ask/horses",
+    "/or/bend/ask/police/most-horses",
+    "/or/bend/ask/police/or/made-up",
+    "/or/bend/ask/<b>police",
+    "/or/bend/ask/police/%22%3E%3Cscript%3E",
+  ]) {
+    const page = await at(path);
+    assert.equal(page.status, 404, path);
+    assert.ok(!/horses|made-up|<b>|<script/.test(await page.text()), path);
+    assert.equal((await at("/card" + path + ".png")).status, 404, path);
+  }
+  for (const path of ["/or/bend/ask/police.png", "/card/or/bend/ask/police", "/card/or/bend/ask/police.json"])
+    assert.equal((await at(path)).status, 404, path);
+});
+test("who sits in the state's legislature, or who knows when we don't", async () => {
+  const split = await ask("who is the state senator for Spokane, Washington");
+  assert.equal(split.question, "Who represents Spokane in the Washington legislature?");
+  assert.match(split.say, /^It depends on the address\. Spokane is split between \*\*two\*\* districts\.$/);
+  assert.equal(split.link, "/wa/spokane/ask/legislature");
+  assert.deepEqual(await (await at(split.link + ".json")).json(), split);
+  const one = await ask("who represents District 6 in the Washington State Senate");
+  assert.match(one.say, /^District 6 of the Washington State Senate: Di Upper\.$/);
+  const all = await (await at("/wa/bellevue/ask/legislature.json")).json();
+  assert.match(all.say, /^In the Senate: \*\*Ana Upper\*\*\. In the House: \*\*Bo Lower and Cy Lower\*\*\.$/);
+  const none = await ask("who is the state senator for Bend, Oregon");
+  assert.equal(none.kind, "missing");
+  assert.equal(none.missing.who, "The Oregon legislature");
+  assert.match(none.missing.url, /^https:/);
+  assert.match(none.missing.ask, /^Show me what Oregon is missing on civic\.sh/);
+  // On a place's own page, "my" is about that place.
+  assert.equal((await ask("who is my state senator", { place: "or/bend" })).link, "/or/bend/ask/legislature");
+  assert.equal((await ask("who is my state senator")).kind, "choose");
+  const votes = await ask("how did Spokane's state senators vote on the budget");
+  assert.deepEqual([votes.kind, votes.missing.who], ["missing", "The Washington legislature"]);
+});
+test("how a town voted isn't how many people voted", async () => {
+  const a = await ask("how did Bend, Oregon vote");
+  assert.deepEqual([a.kind, a.missing.record], ["missing", "elections"]);
+  assert.match((await ask("how did my neighbor vote")).say, /^Ballots are secret/);
+});
 test("nothing somebody typed comes back or is kept", async () => {
   const words = ["zebracorn", "quixotical"];
   for (const q of [
@@ -75,15 +154,18 @@ test("nothing somebody typed comes back or is kept", async () => {
 test("what isn't here is a plain no, with who has it and the line that adds it", async () => {
   const a = await ask("what is the approved budget of Marfa, Texas");
   assert.equal(a.kind, "missing");
-  assert.match(a.say, /^\*\*Not yet\.\*\*/);
+  assert.equal(a.question, "The approved budget of Marfa");
+  assert.equal(a.say, "We don’t have the approved budget of Marfa.");
+  assert.equal(a.missing.who, "The City of Marfa");
   assert.equal(a.missing.record, "budget");
-  assert.match(a.missing.ask, /^Help me add the budget for Marfa, Texas to civic\.sh\./);
+  assert.match(a.missing.ask, /^Show me what Marfa, Texas is missing on civic\.sh, starting with the budget\. Just look/);
   // Lists of payments can hold private names, so nobody is asked to add them.
   const paid = await ask("list of vendor payments in Marfa, Texas");
   assert.deepEqual([paid.kind, paid.missing.record, paid.missing.ask], ["missing", "", ""]);
   // Narrower than anything here: the whole is offered by its own name, and not as the answer.
   const part = await ask("Bend, Oregon police overtime spending");
   assert.equal(part.kind, "missing");
+  assert.equal(part.question, "Your question about Bend");
   assert.equal(part.near.question, "How much does Bend spend on police?");
 });
 test("danger and private people are answered before any record is read", async () => {
@@ -97,6 +179,22 @@ test("danger and private people are answered before any record is read", async (
     const a = await ask(q);
     assert.deepEqual([a.kind, a.more.length, a.link], ["missing", 0, undefined], q);
   }
+});
+test("a street address goes to its own page, and nothing of it comes back", async () => {
+  for (const more of [{}, { typing: true }, { place: "or/bend" }]) {
+    const response = await post({ q: "is there a bike rack at 2417 Zebracorn St, Bend OR", ...more });
+    const text = await response.text();
+    assert.ok(!/zebracorn|2417/i.test(text), text);
+    assert.deepEqual([JSON.parse(text).kind, JSON.parse(text).link], ["place", "/address"]);
+  }
+  // Who lives there is still nobody's business.
+  for (const q of [
+    "who owns the house at 2417 Zebracorn St, Bend OR",
+    "who lives at 2417 Zebracorn St Bend OR",
+  ])
+    assert.equal((await ask(q)).kind, "missing", q);
+  // A year and a road aren't an address.
+  assert.equal((await ask("2024 spending on roads in Bend, Oregon")).link, "/or/bend/ask/roads");
 });
 test("a place alone, a subject alone, and a word that isn't finished", async () => {
   const place = await ask("Bend, Oregon");

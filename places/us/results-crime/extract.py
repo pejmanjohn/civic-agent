@@ -2,7 +2,11 @@
 
 A row in an FBI city or county table becomes an FBI agency number (ORI) first, through the FBI's own employee file,
 which prints the same name and population beside the number. The number then becomes the government that runs the agency:
-same state, a county in common by Census code, the same name and kind, and a similar population."""
+same state, a county in common by Census code, the same name and kind, and a similar population.
+
+The yearly tables only hold what passed the FBI's review and its deadline. A department they leave out is read from the
+FBI's file of monthly reports instead, when all twelve months are there. For 100,000 people or more, the FBI's public page
+has to say the same."""
 import csv
 import gzip
 import hashlib
@@ -11,6 +15,7 @@ import json
 import re
 import shutil
 import sys
+import time
 import unicodedata
 import zipfile
 import xml.etree.ElementTree as ET
@@ -33,6 +38,10 @@ TYPE = r" (Charter Township|Township|Village|Borough|Town|City)$"
 VIOLENT = {"Murder": "F", "Rape, older definition": "G", "Rape": "H", "Robbery": "I", "Aggravated assault": "J"}
 PROPERTY = {"Burglary": "L", "Theft": "M", "Vehicle theft": "N"}
 OLD_RAPE, NEW_RAPE = "Rape, older definition", "Rape"
+# Where each kind of crime stands in a department's row: violent, murder, rape, robbery, assault, property, burglary, theft, vehicle theft.
+KINDS = {"violent": {"Murder": 1, "Robbery": 3, "Aggravated assault": 4}, "property": {"Burglary": 6, "Vehicle theft": 8}}
+LARGE = 100000
+LEFT_OUT = "The FBI's yearly tables leave this department out, because it reported late or didn't pass their review. This is the count in the FBI's file of monthly reports."
 
 # Departments whose printed name isn't the name of the government that runs them. Each was looked up by its number.
 RUNS = {
@@ -183,7 +192,7 @@ class Agencies:
     """The FBI's agency number for a name in its yearly tables."""
 
     def __init__(self, employees, directories):
-        self.printed, self.info, self.listed, self.called = defaultdict(set), {}, defaultdict(set), {}
+        self.printed, self.info, self.listed, self.called, self.who = defaultdict(set), {}, defaultdict(set), {}, defaultdict(dict)
         with employees.open(encoding="utf-8-sig", newline="") as stream:
             for r in csv.DictReader(stream):
                 if int(r["data_year"]) not in YEARS or r["agency_type_name"] not in ("City", "County"):
@@ -193,6 +202,7 @@ class Agencies:
                 size = r["population"] if r["agency_type_name"] == "City" else ""
                 self.printed[int(r["data_year"]), r["state_abbr"], r["agency_type_name"], label, size].add(r["ori"])
                 self.info[r["ori"]] = r["county_name"]
+                self.who[r["ori"]][int(r["data_year"])] = r["state_abbr"], r["agency_type_name"], r["pub_agency_name"].strip() + (" " + unit if unit else ""), int(r["population"] or 0)
         for st, path in directories.items():
             for rows in json.loads(path.read_bytes()).values():
                 for r in rows:
@@ -294,6 +304,32 @@ def explorer(cache, docs, numbers, year):
     path.write_text(json.dumps(held))
     docs.append(dict(id="explorer", url=API + f"summarized/agency/NY0303000/V?from=01-{year}&to=12-{year}",
                      changes="The FBI adds late reports to this page every month. Each department has its own page, by its number."))
+    return held
+
+
+def public_counts(cache, numbers):
+    """Violent and property crimes in each year on the FBI's public page, or None for a year it doesn't hold in full."""
+    path = cache / "explorer-left-out.json"
+    held = json.loads(path.read_text()) if path.exists() else {}
+    for ori in sorted(numbers - held.keys()):
+        found = {}
+        for kind in "VP":
+            url = API + f"summarized/agency/{ori}/{kind}?from=01-{min(YEARS)}&to=12-{max(YEARS)}"
+            for wait in (30, 120, 300, 0):    # The FBI turns away a computer that asks too fast.
+                time.sleep(0.4)
+                try:
+                    with urlopen(Request(url, headers={"User-Agent": "civic-data-client/1.0"}), timeout=60) as response:
+                        series = json.load(response)["offenses"]["actuals"]
+                    break
+                except OSError:
+                    if not wait:
+                        raise
+                    time.sleep(wait)
+            months = next((v for k, v in series.items() if k.endswith("Offenses")), {})
+            years = {str(y): [n for month, n in months.items() if month.endswith(str(y))] for y in YEARS}
+            found[kind] = {y: sum(v) if len(v) == 12 and None not in v else None for y, v in years.items()}
+        held[ori] = found
+        path.write_text(json.dumps(held))
     return held
 
 
@@ -459,15 +495,74 @@ def series(cache, docs, states, add, prove, note, totals):
                  + (" Don't compare 2021 with other years." if few else ""))
 
 
+def others(cache, agencies, government, take, omitted, left_out):
+    """Departments with a full year in the FBI's monthly file that its yearly tables leave out."""
+    found = []
+    for year, ori, (months, _) in left_out:
+        years = agencies.who.get(ori)
+        if not years:    # Colleges, state police and others that serve no one government.
+            continue
+        st, typ, label, people = years[min(years, key=lambda y: abs(y - year))]
+        murder, rape, robbery, assault, burglary, theft, auto = months
+        v = (murder + rape + robbery + assault, murder, rape, robbery, assault, burglary + theft + auto, burglary, theft, auto)
+        place, why = government(ori, st, typ, label, people)
+        if place == "ca/los-angeles" and year < 2024:
+            place, why = None, "Table 8 for 2024 says not to compare it with earlier years"
+        if place:
+            found.append((year, ori, typ, label, people, st, place, v))
+        else:
+            omitted.writerow([year, st, typ, label, people, v[0], v[5], ori, "not in the yearly tables: " + why])
+    public = public_counts(cache, {f[1] for f in found if f[4] >= LARGE})
+    for year, ori, typ, label, people, st, place, v in sorted(found, key=lambda f: (-f[0], f[1])):
+        now = [public[ori][k][str(year)] for k in "VP"] if ori in public else [v[0], v[5]]
+        if None in now or off(v[0], now[0]) or off(v[5], now[1]):
+            why = f"the FBI's public page says {now[0]} and {now[1]}"
+        else:
+            why = take(place, typ, label, year, v, people, ori, f"monthly-{year}", "provisional")
+        if why:
+            omitted.writerow([year, st, typ, label, people, v[0], v[5], ori, "not in the yearly tables: " + why])
+
+
 def local(cache, docs, states, governments, agencies, add, prove, note, withdraw, omitted, matched):
     """One police department or sheriff at a time, newest year first, so a name is settled once."""
     show = {"ny/new-york", "tx/houston", "pa/philadelphia", "oh/columbus", "wa/seattle", "ca/los-angeles", "il/chicago", "az/phoenix", "ga/atlanta", "ma/boston",
             "fl/jacksonville", "nc/charlotte", "tn/nashville", "al/abbeville", "va/fairfax-county", "wa/king-county", "ct/hartford", "id/boise"}
-    held, agree = defaultdict(dict), Counter()
+    held, agree, left_out = defaultdict(dict), Counter(), []
+
+    def government(ori, st, typ, label, people):
+        """Who runs this department, or None and why."""
+        place, why = matched.get(ori) or RUNS.get(ori), ""
+        if place is None and typ == "City":
+            place, why = governments.match(st, label, agencies.counties(ori), people)
+        elif place is None:
+            near = agencies.counties(ori)
+            place = governments.counties.get((st, min(near))) if len(near) == 1 else None
+            if place and "Police" in label and county(bare(label)) not in near:
+                place, why = None, "run by several governments"
+            why = "" if place else why or "no county government has this name"
+        return place, why
+
+    def take(place, typ, label, year, v, people, ori, doc, status):
+        """Its counts for one year, in all and by kind. Or why not."""
+        kind, lived = governments.all[place]["kind"], int(governments.all[place]["population"] or 0)
+        size = min(lived, people or lived)
+        if kind != "county" and size >= 50000 and v[5] < size * 0.0015:
+            return "far too few for a full year in a city of this size"
+        scope = "police" if kind != "county" else "county_police" if typ == "City" or re.search("Police|Public Safety", label + agencies.called.get(ori, "")) else "sheriff"
+        if (scope, year) in held[place]:
+            return "a second department in the same place"
+        matched[ori] = place
+        held[place][scope, year] = v[0], v[5], people, ori, status
+        for which, at in (("violent", 0), ("property", 5)):
+            add(place, f"{scope}_{which}", "", year, v[at], status, doc)
+            for name, i in KINDS[which].items():
+                add(place, f"{scope}_{which}", name, year, v[i], status, doc)
+
     for year in reversed(YEARS):
         doc = f"tables-{year}"
         path = fetch(cache, docs, f"cius/{year}/offenses-known-to-le-{year}.zip", doc)
         counts, names = monthly(fetch(cache, docs, f"master_files/reta/reta-{year}.zip", f"monthly-{year}"), year)
+        printed = set()
         for typ in ("City", "County"):
             for st, label, v, loc, people in annual(path, year, typ, states):
                 def skip(why, ori=""):
@@ -476,20 +571,11 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
                 if not ori:
                     skip("no single agency number")
                     continue
-                place = matched.get(ori)
+                printed.add(ori)
+                place, why = government(ori, st, typ, label, int(people or 0))
                 if not place:
-                    place, why = RUNS.get(ori), ""
-                    if place is None and typ == "City":
-                        place, why = governments.match(st, label, agencies.counties(ori), int(people or 0))
-                    elif place is None:
-                        near = agencies.counties(ori)
-                        place = governments.counties.get((st, min(near))) if len(near) == 1 else None
-                        if place and "Police" in label and county(bare(label)) not in near:
-                            place, why = None, "run by several governments"
-                        why = "" if place else why or "no county government has this name"
-                    if not place:
-                        skip(why, ori)
-                        continue
+                    skip(why, ori)
+                    continue
                 if not v or v[0] != sum(v[1:5]) or v[5] != sum(v[6:]):
                     skip("a kind of crime is missing", ori)
                     continue
@@ -506,30 +592,28 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
                 if place == "ca/los-angeles" and year < 2024:
                     skip("Table 8 for 2024 says not to compare it with earlier years", ori)
                     continue
-                kind, lived = governments.all[place]["kind"], int(governments.all[place]["population"] or 0)
-                size = min(lived, int(people or 0) or lived)
-                if kind != "county" and size >= 50000 and v[5] < size * 0.0015:
-                    skip("far too few for a full year in a city of this size", ori)
+                why = take(place, typ, label, year, v, int(people or 0), ori, doc, "final")
+                if why:
+                    skip(why, ori)
                     continue
-                scope = "police" if kind != "county" else "county_police" if typ == "City" or re.search("Police|Public Safety", label + agencies.called.get(ori, "")) else "sheriff"
-                if (scope, year) in held[place]:
-                    skip("a second department in the same place", ori)
-                    continue
-                matched[ori] = place
-                held[place][scope, year] = v[0], v[5], int(people or 0), ori
-                for measure, value, col in ((scope + "_violent", v[0], loc[2]), (scope + "_property", v[5], loc[3])):
-                    add(place, measure, "", year, value, "final", doc)
+                scope = next(k for k, y in held[place] if y == year and held[place][k, y][3] == ori)
+                for which, at, col in (("violent", 0, 2), ("property", 5, 3)):
                     if place in show and year in (2022, 2025) or place == "ca/los-angeles" and year == 2024:
-                        prove(place, measure, "", year, doc, loc[0], f"{col}{loc[1]}", str(value), loc[4], ori)
+                        prove(place, f"{scope}_{which}", "", year, doc, loc[0], f"{loc[col]}{loc[1]}", str(v[at]), loc[4], ori)
+                for which, name, i in (("violent", "Murder", 1), ("property", "Vehicle theft", 8)):
+                    if place in ("ar/north-little-rock", "wa/seattle") and year in (2024, 2025):
+                        prove(place, f"{scope}_{which}", name, year, doc, loc[0], f"{chr(ord(loc[2]) + i)}{loc[1]}", str(v[i]), loc[4], ori)
+        left_out += [(year, ori, months) for ori, months in counts.items() if ori not in printed and months and not months[1] and any(months[0])]
+    others(cache, agencies, government, take, omitted, left_out)
     # The newest table closes early. For large places, compare it with the FBI's web page, which takes late reports.
     newest = max(YEARS)
-    large = {v[3]: (place, scope) for place, years in held.items() if int(governments.all[place]["population"] or 0) >= 100000
+    large = {v[3]: (place, scope) for place, years in held.items() if int(governments.all[place]["population"] or 0) >= LARGE
              for (scope, year), v in years.items() if year == newest and scope != "sheriff"}
     for ori, now in explorer(cache, docs, sorted(large), newest).items():
         if ori not in large or None in now.values():
             continue
         place, scope = large[ori]
-        violent, stolen, people, _ = held[place][scope, newest]
+        violent, stolen, people, *_ = held[place][scope, newest]
         if off(violent, now["V"]) or off(stolen, now["P"]):
             omitted.writerow([newest, place[:2].upper(), "City", governments.all[place]["name"], people, violent, stolen, ori, f"the FBI's web page now says {now['V']} and {now['P']}"])
             withdraw(place, scope, newest)
@@ -539,7 +623,7 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
     print({f"{y} {'same' if same else 'revised'}": n for (y, same), n in sorted(agree.items())})
     for place, years in held.items():
         g = governments.all[place]
-        for (scope, year), (violent, stolen, people, ori) in years.items():
+        for (scope, year), (violent, stolen, people, ori, _) in years.items():
             for measure, value, which in ((scope + "_violent", violent, 0), (scope + "_property", stolen, 1)):
                 lived = int(g["population"] or 0)
                 if governments.all[place]["kind"] != "county" and ori in SHERIFFS:
@@ -549,6 +633,8 @@ def local(cache, docs, states, governments, agencies, add, prove, note, withdraw
                 elif scope == "police" and people and lived and not 0.8 <= people / lived <= 1.25:
                     note(place, measure, "", year, "other", f"The FBI puts {people:,} people in this department's area. {g['name']} has {lived:,}.")
                 beside = [years[k][which] for k in (next(((scope, y) for y in range(year + step, 2022 - 1 if step < 0 else 2026, step) if (scope, y) in years), None) for step in (-1, 1)) if k]
+                if years[scope, year][4] == "provisional":
+                    note(place, measure, "", year, "partial", LEFT_OUT)
                 far = len(beside) == 2 and (value < 0.6 * min(beside) or value > 1.67 * max(beside)) or beside and (value < min(beside) / 3 or value > max(beside) * 3)
                 if far and max(beside + [value]) >= 200:
                     note(place, measure, "", year, "as_filed", "This is far from the years beside it. It is what the FBI printed.")

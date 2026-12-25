@@ -1,10 +1,10 @@
-/* How an answer's text and charts fall on the page. The order of the data file is kept, always.
-   Only the columns change. */
+/* How an answer's text and charts fall on the page. The order of the data file is kept, and only the columns change.
+   The top of the page is the one exception: there the picture comes before the words. */
 import type { Chart, Kind } from '../charts/index.ts';
 import { drawn } from '../answers.ts';
-import type { Answer, Outside, QuizItem } from '../data.ts';
+import type { Answer, Outside } from '../data.ts';
 import type { PlaceBlock } from './place.ts';
-import { fill, parts, type Part } from './text.ts';
+import { figuresIn, fill, parts, type Part } from './text.ts';
 
 /** A paragraph. With notes it comes in pieces, and each note belongs right after its piece. */
 export interface Paragraph { text: string; pieces?: string[]; notes?: { id: string; text: string }[] }
@@ -20,9 +20,10 @@ export interface Section {
   part?: string;
   items: Item[];
   chart?: Chart;
-  quiz?: QuizItem[];
   /** Pages elsewhere that support this section. */
   outside: Outside[];
+  /** The official numbers its words use and none of its charts names, by the id of their source. */
+  sources: string[];
 }
 
 /** Some words, then what proves them. Trailing words go under the first ones. */
@@ -41,16 +42,20 @@ export interface AnswerLayout {
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
 
+/** Every source a chart names under itself. */
+export const chartSources = (chart: Chart) => [...(chart.source_ids ?? []), ...(chart.result?.source_ids ?? [])];
+
 /** A long answer's sections, in order. The first is the top of the page. */
 export function sections(a: Answer): Section[] {
-  const out: Section[] = [{ id: 'top', contents: '', items: [], outside: [] }], words = (text: string) => fill(text, a.figures);
+  const out: Section[] = [{ id: 'top', contents: '', items: [], outside: [], sources: [] }], words = (text: string) => fill(text, a.figures);
+  const behind = (...texts: string[]) => texts.flatMap((text) => figuresIn(text).map((key) => a.figures[key].source_id));
   let note = 0;
   for (const block of a.body) {
     if ('heading' in block) {
       const heading = fill(block.heading, a.figures), key = block.key ?? block.answer?.match(/\{([a-z0-9_]+)\}/)?.[1];
       let id = slug(heading);
       while (out.some((s) => s.id === id)) id += '-2';
-      out.push({ id, heading, contents: block.contents ?? heading, part: block.part, items: [], outside: a.outside.filter((o) => o.section === (block.contents ?? block.heading)), answer: block.answer ? parts(block.answer, a.figures, key ? [key] : []) : undefined });
+      out.push({ id, heading, contents: block.contents ?? heading, part: block.part, items: [], outside: a.outside.filter((o) => o.section === (block.contents ?? block.heading)), sources: behind(block.heading, block.answer ?? ''), answer: block.answer ? parts(block.answer, a.figures, key ? [key] : []) : undefined });
       continue;
     }
     const now = out.at(-1)!;
@@ -59,18 +64,21 @@ export function sections(a: Answer): Section[] {
       const place = a.places?.[block.place];
       if (!place) throw new Error(`${a.slug} has no place block named ${block.place}`);
       if (!place.states) now.items.push({ place });  // the page puts the country's own block right under the lead
-    } else if ('steps' in block) now.items.push({ steps: block.steps.map((step) => fill(step, a.figures)) });
-    else if ('quiz' in block) {
-      const say = (text: string) => fill(text, a.figures);
-      now.quiz = block.quiz.map((q) => ({ question: say(q.question), choices: q.choices.map(say), right: q.right, why: say(q.why) }));
-    } else {
+    } else if ('steps' in block) { now.items.push({ steps: block.steps.map(words) }); now.sources.push(...behind(...block.steps)); }
+    /* Readers skipped the quiz, and it stood between the last sentence and the end. A section that is only a quiz goes with it. */
+    else if ('quiz' in block) { if (!now.answer) out.pop(); }
+    else {
       const { text, notes } = block, cuts = notes?.map((n) => n.at) ?? [];
+      now.sources.push(...behind(text, ...(notes ?? []).map((n) => n.text)));
       now.items.push(!notes?.length ? { text: words(text) } : {
         text: words(text), pieces: [...cuts, text.length].map((end, i) => words(text.slice(cuts[i - 1] ?? 0, end))), notes: notes.map((n) => ({ id: `note-${++note}`, text: words(n.text) })),
       });
     }
   }
-  return out;
+  return out.map((s) => {
+    const shown = s.items.flatMap((i) => ('chart' in i ? chartSources(i.chart) : 'place' in i ? i.place.chart.source_ids ?? [] : []));
+    return { ...s, sources: [...new Set(s.sources)].filter((id) => !shown.includes(id)) };
+  });
 }
 
 /* These need the full width to be read. The rest sit beside their words. */
@@ -110,6 +118,15 @@ function chartHeight(chart: Chart): number {
   const n = chart.series[0].points.length;
   if (chart.kind === 'bars' || chart.kind === 'steps') return n * 40 + 130;
   return chart.kind === 'shares' ? 200 + Math.ceil(n / 2) * 42 : 460;
+}
+
+/** The top of a page: its picture, then the words. A paragraph that speaks of "this chart" stays right under it. `whole` is the
+    whole answer, when the headline has only its first words. With no picture there is nothing to move. */
+export function pictureFirst(section: Section, whole?: string): Section {
+  const { chart } = section, words = section.items.filter((i) => !('chart' in i)), told: Item[] = whole ? [{ text: whole }] : [];
+  if (!chart) return { ...section, items: [...told, ...words] };
+  const about = words.filter((i) => 'text' in i && /\bthis chart\b/i.test(i.text));
+  return { ...section, items: [{ chart }, ...about, ...told, ...words.filter((i) => !about.includes(i))] };
 }
 
 export function arrange(a: Answer): AnswerLayout {

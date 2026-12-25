@@ -1,0 +1,166 @@
+{
+ "documents": [
+  {
+   "id": "sect63-205",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch2/sect63-205/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect63-802",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch8/sect63-802/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect63-602g",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch6/sect63-602g/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "do-you-qualify-for-property-tax-reli",
+   "url": "https://adacounty.id.gov/blog/news/do-you-qualify-for-property-tax-relief/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect63-705",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch7/sect63-705/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect63-701",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch7/sect63-701/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect63-705a",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch7/sect63-705a/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect63-501a",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch5/sect63-501a/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "taxes",
+   "url": "https://business.idaho.gov/taxes/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect63-3619",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch36/sect63-3619/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sect50-1044",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title50/t50ch10/sect50-1044/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "reduction",
+   "url": "https://tax.idaho.gov/taxes/property/homeowners/reduction/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "sect63-205",
+   "as_printed": "must be assessed annually at market value for assessment purposes"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "sect63-205",
+   "as_printed": "first day of January in the year in which such property taxes are levied"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "sect63-802",
+   "as_printed": "increased by a growth factor of not to exceed three percent (3%)"
+  },
+  {
+   "entry": "own-home",
+   "doc": "sect63-602g",
+   "as_printed": "the first one hundred twenty-five thousand dollars ($125,000) of the market value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "sect63-602g",
+   "as_printed": "fifty percent (50%) of the market value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "sect63-602g",
+   "as_printed": "on or before the end of the county’s normal business hours on the last business day of the year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "do-you-qualify-for-property-tax-reli",
+   "as_printed": "up to $1,500 in reductions for eligible homeowners with a 2025 income of $39,130 or less"
+  },
+  {
+   "entry": "over-65",
+   "doc": "do-you-qualify-for-property-tax-reli",
+   "as_printed": "between January 1 and April 15, 2026"
+  },
+  {
+   "entry": "over-65-home-value",
+   "doc": "sect63-705",
+   "as_printed": "exceeds the greater of four hundred thousand dollars ($400,000) or two hundred percent (200%) of the median assessed valuation"
+  },
+  {
+   "entry": "disability",
+   "doc": "sect63-701",
+   "as_printed": "A disabled person who is recognized as disabled by the social security administration"
+  },
+  {
+   "entry": "disability",
+   "doc": "sect63-701",
+   "as_printed": "on January 1 or before April 15 of the year"
+  },
+  {
+   "entry": "veterans",
+   "doc": "sect63-705a",
+   "as_printed": "a veteran with a service-connected disability of one hundred percent (100%)"
+  },
+  {
+   "entry": "veterans",
+   "doc": "sect63-705a",
+   "as_printed": "one thousand five hundred dollars ($1,500) or for the amount of the veteran’s actual property taxes"
+  },
+  {
+   "entry": "appeal",
+   "doc": "sect63-501a",
+   "as_printed": "on or before the end of the county’s normal business hours on the fourth Monday of June"
+  },
+  {
+   "entry": "state-part",
+   "doc": "taxes",
+   "as_printed": "established and collected by individual counties and taxing districts, not by the state"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sect63-3619",
+   "as_printed": "at the rate of six percent (6%) of the sales price of all retail sales"
+  },
+  {
+   "entry": "sales-tax-local",
+   "doc": "sect50-1044",
+   "as_printed": "with a population not in excess of ten thousand (10,000)"
+  },
+  {
+   "entry": "sales-tax-local",
+   "doc": "sect50-1044",
+   "as_printed": "if approved by the required majority of city voters"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "reduction",
+   "as_printed": "Your total 2026 income, after deducting medical expenses, was $40,030 or less"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "reduction",
+   "as_printed": "You must apply between January 1 and April 15, 2027"
+  }
+ ]
+}

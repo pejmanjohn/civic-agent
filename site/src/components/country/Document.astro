@@ -1,0 +1,143 @@
+---
+/* The page of one official document: civic.sh/id/boise/budget, civic.sh/us/results-crime, civic.sh/wa/taxes-property. It shows
+   that a number is in an official document, and says what that document leaves out. First the document and its original, then
+   what it says and leaves out, then two closed lines. */
+import { correctionUrl, site } from '../../../site.config.ts';
+import { lineParts, asked } from '../../answers.ts';
+import { councilOf } from '../../country/council.ts';
+import { rows as query } from '../../country/db.ts';
+import { headlineOf, picture, printed, split, yearOf } from '../../country/news.ts';
+import { again as readAgain, how } from '../../country/reads.ts';
+import { readers } from '../../country/credits.ts';
+import { docName, github, said, web, yearly, type Shown } from '../../country/sources.ts';
+import { person } from '../../country/twelve.ts';
+import type { RecordId } from '../../country/types.ts';
+import { grid, sides } from '../../country/votes.ts';
+import { blue, corrected, day, marked, num, sentences } from '../../country/words.ts';
+import { answerPath } from '../../data.ts';
+import Page from '../../layouts/Page.astro';
+import { fit, type Doc } from '../../lib/document.ts';
+import { clip, rich } from '../../lib/text.ts';
+import Fold from '../Fold.astro';
+import List, { type Row } from '../List.astro';
+import QA from '../QA.astro';
+import Council from '../council/Council.astro';
+import Figures from './Figures.astro';
+import Legislature from './Legislature.astro';
+interface Props { doc: Doc; image?: string }
+const { doc, image } = Astro.props, s = doc.folder, washington = doc.id.startsWith('wa/');
+
+/* ---------- what it says ---------- */
+const news = s && !washington ? headlineOf(s) : undefined, house = s?.id === `${s?.place}/officials-legislature`;
+/* A council that a program keeps up to date has parts of its own, in components/council. */
+const council = s?.meta.adapter ? councilOf(s.place) : undefined, entries = washington || !s || council ? [] : s.entries, votes = entries.filter((e) => sides(e.text)), told = house ? [] : entries.filter((e) => !votes.includes(e));
+const homes = new Map(query<{ id: string; name: string; population: number }>("SELECT p.id, p.name || CASE WHEN p.state != p.id THEN ', ' || upper(p.state) ELSE '' END AS name, coalesce(p.population, 0) AS population FROM places p WHERE p.active = 1 AND p.id IN (SELECT value FROM json_each(?))", JSON.stringify([...new Set(told.map((e) => e.place))])).map((p) => [p.id, p]));
+/* A list of many places' people opens with the largest places. Everything else opens with the newest. */
+const many = new Set(told.map((e) => e.place)).size > 1, people = s?.meta.records[0] === 'officials', THINGS: Record<string, string> = { laws: 'votes', officials: 'people', meetings: 'meetings', elections: 'results' }, law = Map.groupBy(s?.proof.words ?? [], (w) => w.entry), ruled = law.size > 0, things = ruled ? 'rules' : THINGS[s?.meta.records[0] ?? ''] ?? 'entries';
+/** The law's own words for a rule, when they read as a sentence. Some are a line of a table. */
+const quote = (id: string) => law.get(id)?.map((w) => w.as_printed).find((q) => q.split(' ').length > 5 && (q.match(/[a-z ]/gi)?.length ?? 0) > q.length * 0.85);
+const force = (e: Record<string, string>) => (e.status === 'planned' ? `From ${day(e.date)}` : e.until ? `Until ${day(e.until)}` : 'In force');
+/* A page can hold a few thousand lines. Past that it shows the newest, and the box finds a place. */
+const WHOLE = 2500;
+const original = (e: Record<string, string>) => web(e.url) ?? web(s?.proof.documents?.find((d) => d.id === e.doc)?.url) ?? doc.url ?? '#';
+/* Rules keep the order of the file, which is the order people ask in. */
+const lines: Row[] = (ruled ? told : told.toSorted((a, b) => (many && people ? (homes.get(b.place)?.population ?? 0) - (homes.get(a.place)?.population ?? 0) : b.date.localeCompare(a.date)) || a.id.localeCompare(b.id))).slice(0, told.length > WHOLE ? 10 : undefined).map((e) => {
+  const home = many ? homes.get(e.place)?.name : undefined, at = many && home ? `/${e.place}` : original(e), when = e.date && !people ? day(e.date) : undefined;
+  return people ? { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.text, says: [home, e.title.replace(/\.$/, '')].filter(Boolean).join('. ') }
+    : ruled ? { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.title, when: [home, force(e)].filter(Boolean).join('. '), says: `${e.text}${quote(e.id) ? ` In the law’s own words: “${quote(e.id)}”` : ''}` }
+    : { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.title, when: [when, home, e.status === 'planned' ? 'Planned' : e.status === 'cancelled' ? 'Cancelled' : ''].filter(Boolean).join('. '), says: told.length > 1500 ? undefined : told.length > 100 ? sentences(e.text)[0] : e.text };
+});
+/* From the votes to the meetings and to the people, and back. */
+const COUNCILS: [RecordId, string][] = [['laws', 'How it voted'], ['meetings', 'When it meets'], ['officials', 'Who is on it']], others = council ? COUNCILS.filter(([r]) => council.has[r] && r !== s!.meta.records[0]).map(([r, says]) => [`/${council.id}/${r}`, says]) : [];
+const wordy = lines.slice(0, 10).reduce((n, l) => n + `${l.name} ${l.says ?? ''}`.split(' ').length, 0) > 200;
+const drawn = s && news && !votes.length ? picture(s) : '', page = s && news ? printed(s) : '';
+
+/* The largest figures of one place, a line for each kind of number: what it is, how much, and its three biggest parts. */
+const largest = s && !washington && doc.places <= 1 ? Object.entries(s.meta.measures ?? {}).flatMap(([key, m]) => {
+  const mine = s.figures.filter((f) => f.measure === key), last = mine.map((f) => f.period).sort().at(-1)!, now = mine.filter((f) => f.period === last), all = now.find((f) => !f.category), parts = now.filter((f) => f.category).sort((a, b) => Number(b.value) - Number(a.value));
+  return parts.length > 2 && all ? [{ name: `${m.label}, ${yearOf(last, s.meta.year_ends)}`, number: said(Number(all.value), m.unit), says: `${parts.slice(0, 3).map((f) => `${split(f.category)[0]}, ${said(Number(f.value), m.unit)}`).join('. ')}.` }] : [];
+}).slice(0, 3) : [];
+
+/* ---------- who stands behind it ---------- */
+const by = github(s?.meta.added_by), read = s ? [...new Set(readers(s.id))].filter((n) => n !== by) : [], { documents = [], totals = [], checks = [] } = s?.proof ?? {}, found = totals.length + checks.length > 0;
+const held = told.length || votes.length ? `${num(told.length + votes.length)} ${told.length + votes.length === 1 ? things.replace(/s$/, '') : things}.` : doc.places > 1 ? `Numbers for ${num(doc.places)} places.` : '';
+const where = (x: Shown) => [x.page && `page ${x.page}`, x.sheet && `sheet ${x.sheet.trim()}`, x.cell && `cell ${x.cell}`].filter(Boolean).join(', ');
+/* A PDF opens on the right page. */
+const open = (x: Shown) => { const url = web(documents.find((d) => d.id === x.doc)?.url); return url && x.page ? `${url}#page=${x.page}` : url; };
+const label = (k = '') => s?.meta.measures?.[k]?.label ?? k, host = (url?: string) => { try { return new URL(url!).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+/* "Published by the City of Boise", and "by Seattle Public Schools". */
+const THE = /^(?!the |federal and )(?:(?:City|Town|Village|County|State|Clerk|University|U\.?S\.?) |[^.,]*\b(?:Association|Comptroller|Police|Office|Department|Bureau|Division|Commission|Board|Agency|Center|Council|Administration|Authority|Auditor|Treasury|Legislature)\b)/i;
+/* What it leaves out, in three sentences and about 30 words. Readers skipped the rest, and it is one tap away. */
+const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(doc.leaves.slice(0, 3), 30), more = [...rest, ...doc.leaves.slice(3)];
+---
+<Page title={doc.title} path={doc.path} description={clip(`From ${doc.publisher}. ${[doc.what, ...doc.more].join(' ')}`, 200)} image={image}>
+  <div class="four"><div class="wrap doc">
+    <p class="kind small1">{[council ? `Copied from the ${council.whose}’s own website` : 'Copied from an official document', ...doc.kinds].map((k) => `${k}.`).join(' ')}</p>
+    <h1 class="qa l"><span class="a">{doc.title.replace(/(\w)'/g, '$1’')}</span></h1>
+    {!council && <><p class="by small1">Published by {THE.test(doc.publisher) && 'the '}{doc.publisher}.</p>
+    <p class="dek">{doc.what}</p>
+    <p class="links">{doc.url && <a class="btn" href={doc.url}>Open the original{doc.file && ` (${doc.file})`}</a>}{doc.see && <a class="more" href={doc.see.href}>{doc.see.label}</a>}</p></>}
+    {(held || by || (!page && (found || read.length > 0))) && <p class="note"><Fragment set:html={[held, by && `Added by ${person(by)}.`, found && !page && 'Found on the page by a machine.', read.length && !page && 'Read again by a second agent.'].filter(Boolean).join(' ')} /></p>}
+  </div>
+
+  {council ? <><Council c={council} only={s!.meta.records[0] as RecordId} />{others.length > 0 && <p class="wrap links also3">{others.map(([href, says]) => <a class="more" href={href}>{says}</a>)}</p>}</> : (news || votes.length > 0 || lines.length > 0) ? <section class="wrap part" aria-label="What it says">
+    <div class:list={[drawn && 'pictured']}>
+      <div>{news && <QA as="h2" size="m"><span class="q">{news.question}</span> <span class="a" set:html={marked(blue(news.answer))} /></QA>}{page && <p class="note" set:html={page} />}</div>
+      {drawn && <Fragment set:html={drawn} />}
+    </div>
+    {largest.length > 0 && <dl class="rows largest">{largest.map((l) => <div><dt>{l.name}</dt><dd><b>{l.number}</b><span class="has">{l.says}</span></dd></div>)}</dl>}
+    {votes.length > 0 && <Fragment set:html={grid(votes.map((e) => ({ id: e.id, date: e.date, title: e.title, text: e.text, where: e.where, url: original(e) })))} />}
+    {lines.length > 0 && <div class="lines1"><List rows={lines} show={wordy ? 6 : people ? 8 : 10} find={`Find ${{ votes: 'a vote', people: many ? 'a place or a person' : 'a person' }[things] ?? 'one'}`} things={things} held={ruled ? undefined : many && people ? 'The largest places first' : 'The newest first'} />{told.length > WHOLE && <p class="note">The newest of {num(told.length)}. Find a place below to see its own.</p>}</div>}
+  </section> : doc.uses.length > 0 && <section class="wrap part" aria-labelledby="says-h">
+    <h2 class="qa m" id="says-h"><span class="a">What it answers</span></h2>
+    <ul class="rows uses">{doc.uses.slice(0, 3).map((a) => <li><QA as="p" size="s" question={asked(a)} answer={lineParts(a)} href={answerPath(a.slug)} /></li>)}</ul>
+  </section>}
+
+  <section class="wrap part" aria-labelledby="leaves-h">
+    <h2 class="qa m" id="leaves-h"><span class="a">{council ? 'What this is, and what it leaves out' : 'What it leaves out'}</span></h2>
+    {council && <p class="dek">{doc.what}</p>}
+    <p class="dek" set:html={rich(leaves)} />
+    {doc.places > 1 && !(many && lines.length > 10) && <div class="combo find place1"><label for="your-place">Find a place in it</label><input id="your-place" type="text" placeholder="Your town or county" readonly /></div>}
+    {(news || lines.length > 0) && doc.uses.length > 0 && <p class="also">It answers {doc.uses.slice(0, 3).map((a, i) => <>{i > 0 && ' '}<a href={answerPath(a.slug)}>{asked(a)}</a></>)}</p>}
+    {council && doc.url && <p class="links"><a class="btn" href={doc.url}>Open the original</a></p>}
+  </section>
+
+  <div class="wrap folds">
+    {house && s ? <Fold title="Everybody in it" held={`${num(entries.length)} seats`}><Legislature s={s} /></Fold>
+      : figures > 0 && s ? <Fold title={doc.places > 1 ? 'The largest places' : 'Every figure'} held={doc.places > 1 ? `${num(figures)} numbers for ${num(doc.places)} places` : `${num(figures)} in all, and what each one means`}><Figures s={s} /></Fold>
+      : doc.measures.length > 0 && <Fold title="What each number means" held={`${num(doc.measures.length)} kinds of number`}>
+        <dl class="rows facts means">{doc.measures.map((m) => <div id={m.id}><dt>{m.label}{m.note && <span class="note">{m.note}</span>}</dt><dd><Fragment set:html={rich(m.says)} />{m.terms && <span class="note">In the document’s own terms: <Fragment set:html={rich(m.terms)} /></span>}</dd></div>)}</dl>
+      </Fold>}
+    <Fold id="how-it-got-here" title="How it got here" held={[host(doc.url) && `From ${host(doc.url)}`, doc.dates.find(([n]) => n.startsWith('We copied'))?.[1].replace(/^/, 'copied ')].filter(Boolean).join(', ')}>
+      <div class="got">
+        {doc.more.length > 0 && <section><h3>What else it covers</h3><ul class="rows">{doc.more.map((t) => <li set:html={rich(t)} />)}</ul></section>}
+        {more.length > 0 && <section><h3>What else it leaves out</h3><ul class="rows">{more.map((t) => <li set:html={rich(t)} />)}</ul></section>}
+        {doc.watch.map((w) => <section><h3>{w.title}</h3><ul class="rows">{w.items.map((p) => <li>{p.about && <b>{p.about}. </b>}<Fragment set:html={rich(p.text)} />{p.when && <span class="note">{p.when}</span>}</li>)}{w.others > 0 && <li class="note">And {num(w.others)} more like these. Each one is on the page of the place it is about.</li>}</ul></section>)}
+        <section><h3>When</h3><dl class="rows facts">{doc.dates.map(([name, says]) => <div><dt>{name}</dt><dd>{says}</dd></div>)}</dl></section>
+        <section><h3>How it was checked</h3><div><p>{council ? `A program copies this from the ${council.whose}’s own website.${s!.name === 'laws' ? ' A vote counts once the minutes are final. Titles are shortened by fixed rules, and each one opens the original.' : ''}` : found ? how(doc.id) : washington ? 'We copied it, added it up again and compared our totals with the ones it prints. A number that is missing stays missing.' : `Every line links to the document it came from. ${readAgain(doc.id)}`}</p>
+          {read.length > 0 && <p set:html={`Read again by ${read.slice(0, 12).map(person).join(', ')}.`} />}
+          {totals.length > 0 && <ul class="rows">{totals.slice(0, 8).map((t) => <li><b>{t.as_printed}</b>{t.times && t.times > 1 ? ` (in ${t.times === 1000 ? 'thousands' : `units of ${num(t.times)}`})` : ''} as “{t.says}”{where(t) && `, ${where(t)}`} of <a href={open(t)}>{docName(s!, t.doc)}</a></li>)}</ul>}
+          {checks.length > 0 && <ul class="rows">{checks.slice(0, 8).map((c) => <li><b>{c.as_printed}</b> for {label(c.measure).toLowerCase()}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={open(c)}>{docName(s!, c.doc)}</a></li>)}</ul>}</div></section>
+        {documents.length > 0 && <section><h3>{documents.length === 1 ? 'The original' : 'The originals'}</h3><ul class="rows outside">{documents.slice(0, 12).map((d) => <li><a href={web(d.url)}>{docName(s!, d.id)}</a> <span class="note">{host(d.url)}{d.official && `. ${d.official}`}{web(d.archived) && <>. <a href={web(d.archived)}>Saved copy</a></>}</span></li>)}</ul></section>}
+        {s && s.corrections.length > 0 && <section><h3>What we corrected</h3><ul class="rows">{s.corrections.map((c) => <li><b>{day(c.date)}.</b> {label(c.measure)}{c.category && `, ${c.category}`}, {yearly(c.period)}: {corrected({ was: c.was, now: c.now, reason: c.reason })}</li>)}</ul></section>}
+        {s && <section data-story={s.id} hidden><h3>The day it came in</h3><div><p data-took /><ol class="rows" /></div></section>}
+        <p class="note"><a href={correctionUrl(doc.path)}>This looks wrong</a>. <a href={`${site.repo}/tree/main/places/${doc.id}`}>The files behind this page</a>. <a href="/about">How we check</a>.</p>
+      </div>
+    </Fold>
+  </div></div>
+</Page>
+<script>import '../../scripts/document.ts';</script>
+<style>
+  .doc { padding-block: clamp(18px, 3vw, 44px) 0; } .kind { font-weight: 700; font-size: 15px; } .doc h1 { margin-top: 10px; max-width: 20em; } .by { margin-top: 14px; font-size: 15px; color: var(--ink-2); } .doc .dek { margin-top: 10px; } .doc .links { margin-top: 18px; } .doc .note { margin-top: 14px; }
+  .part { padding-top: clamp(34px, 4vw, 60px); } .part > :global(.votes) { margin-top: 24px; } .lines1 { margin-top: 18px; } .part .note { margin-top: 10px; } .part > .dek { margin-top: 12px; } .uses { margin-top: 14px; } .also { margin-top: 18px; max-width: 40em; }
+  .largest { margin-top: 24px; max-width: 60em; } .largest > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2px var(--col); } .largest dt { font-weight: 600; } .largest b { font: 800 23px/1.2 var(--head); } .largest .has { display: block; margin-top: 3px; }
+  .pictured { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px var(--col); align-items: start; } .pictured :global(.fig) { margin: 0; }
+  .place1 { margin-top: 24px; max-width: 34em; } .place1 label { display: block; font-weight: 700; margin-bottom: 8px; } .place1 input { height: 52px; font-size: 18px; }
+  .folds { padding-block: clamp(34px, 4vw, 60px) clamp(20px, 3vw, 44px); } .folds :global(.wrap) { padding-inline: 0; } .folds :global(.cut:first-child) { padding-top: 0; }
+  .means > div { grid-template-columns: minmax(0, 15em) minmax(0, 1fr); } .means .note { display: block; font-weight: 400; }
+  .got { display: grid; gap: 34px; } .got > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 10px var(--col); align-items: start; } .got > section[hidden] { display: none; }
+  .got h3 { font-size: 17px; line-height: 1.35; } .got .rows { border-bottom: 0; overflow-wrap: anywhere; } .got .rows > :first-child { border-top: 0; padding-top: 0; } .got p + p, .got p + .rows, .got .rows + .rows { margin-top: 14px; } .got li, .got p { max-width: 44em; } .got li .note { display: block; }
+  @media (max-width: 760px) { .kind, .by { font-size: 14px; } .place1 label, .largest dt, .largest .has { font-size: 18px; line-height: 1.4; } }
+  @media (max-width: 960px) { .pictured, .largest > div, .got > section, .means > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

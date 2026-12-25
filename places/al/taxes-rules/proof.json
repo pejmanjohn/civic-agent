@@ -1,0 +1,175 @@
+{
+ "documents": [
+  {
+   "id": "property-ad-valorem-tax",
+   "url": "https://www.revenue.alabama.gov/tax-types/property-ad-valorem-tax/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-7capinformationhb73act2024344",
+   "url": "https://www.revenue.alabama.gov/property-tax/7-cap-information-hb73-act-2024-344/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "2025-tax-guide",
+   "url": "https://alison.legislature.state.al.us/files/pdf/lsa/Fiscal/TaxGuide/2025_Tax_Guide.pdf",
+   "sha256": "3aa701d27c716b3a8ae2a2ca26aeec88624dd833f84d53f809d31a7244b361d1"
+  },
+  {
+   "id": "homestead-exemptions",
+   "url": "https://www.revenue.alabama.gov/property-tax/homestead-exemptions/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "al-laws-affecting-veterans-2026",
+   "url": "https://va.alabama.gov/wp-content/uploads/2026/09/AL-Laws-Affecting-Veterans-2026.pdf",
+   "sha256": "5b39a2b3661de624e92577b207ce09bb4c1cee3dacf5579faf1cca030886e4a4"
+  },
+  {
+   "id": "what-can-i-do-if-i-do-not-agree-with",
+   "url": "https://www.revenue.alabama.gov/faqs/what-can-i-do-if-i-do-not-agree-with-the-value-on-my-property/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales-tax",
+   "url": "https://www.revenue.alabama.gov/tax-types/sales-tax/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "local-cities-and-counties-tax-rates",
+   "url": "https://www.revenue.alabama.gov/sales-use/local-cities-and-counties-tax-rates-text-file/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "property-ad-valorem-tax",
+   "as_printed": "Class III: 10%"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "property-ad-valorem-tax",
+   "as_printed": "Class II: 20%"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "property-ad-valorem-tax",
+   "as_printed": "agricultural, forest, and single-family"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-7capinformationhb73act2024344",
+   "as_printed": "real properties at 7 percent"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-7capinformationhb73act2024344",
+   "as_printed": "not to exceed seven percent"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-7capinformationhb73act2024344",
+   "as_printed": "through the fiscal year beginning October 1, 2027"
+  },
+  {
+   "entry": "own-home-bill-ceiling",
+   "doc": "2025-tax-guide",
+   "page": 15,
+   "as_printed": "Annual Max. Payable"
+  },
+  {
+   "entry": "own-home-bill-ceiling",
+   "doc": "2025-tax-guide",
+   "page": 15,
+   "as_printed": "payable per taxpayer per property. The cities of Mountain Brook, Vestavia Hills and Huntsville are exempted"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-exemptions",
+   "as_printed": "$4,000 assessed value state and $2,000 assessed value county"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-exemptions",
+   "as_printed": "Visit your local county office to apply for a homestead exemption"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-exemptions",
+   "as_printed": "exempt from all of the state portion of the ad valorem taxes"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-exemptions",
+   "as_printed": "Taxpayer age 65 and older with income greater than $12,000"
+  },
+  {
+   "entry": "over-65-low-income",
+   "doc": "homestead-exemptions",
+   "as_printed": "net taxable income of $12,000 or less on the combined (taxpayer and spouse) Federal Income Tax Return"
+  },
+  {
+   "entry": "over-65-low-income",
+   "doc": "homestead-exemptions",
+   "as_printed": "Not more than 160 acres"
+  },
+  {
+   "entry": "disability",
+   "doc": "homestead-exemptions",
+   "as_printed": "Taxpayer is permanently and totally disabled"
+  },
+  {
+   "entry": "disability",
+   "doc": "homestead-exemptions",
+   "as_printed": "exempt from all ad valorem taxes. There is no income limitation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "al-laws-affecting-veterans-2026",
+   "page": 18,
+   "as_printed": "totally and permanently disabled or is 65 years of age or older"
+  },
+  {
+   "entry": "veterans",
+   "doc": "al-laws-affecting-veterans-2026",
+   "page": 18,
+   "as_printed": "specially adapted housing grant"
+  },
+  {
+   "entry": "appeal",
+   "doc": "what-can-i-do-if-i-do-not-agree-with",
+   "as_printed": "Property owners are given 30 days to file an appeal after receiving written notice of valuation"
+  },
+  {
+   "entry": "appeal",
+   "doc": "what-can-i-do-if-i-do-not-agree-with",
+   "as_printed": "file a written protest to the County Board of Equalization"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-ad-valorem-tax",
+   "as_printed": "The state tax rate is 6.5 mills"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-tax",
+   "as_printed": "4% of gross proceeds of sale of tangible personal property"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-tax",
+   "as_printed": "2% of gross proceeds of sale of food"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-tax",
+   "as_printed": "levy local sales taxes ranging in rate between .10% to 5%"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "local-cities-and-counties-tax-rates",
+   "as_printed": "Local Cities and Counties Tax Rates Text File"
+  }
+ ]
+}

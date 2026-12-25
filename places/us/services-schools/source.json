@@ -20,6 +20,14 @@
       "definition": "Students enrolled in the fall, including part-time students and preschool. Excludes adult education. This is a head count.",
       "topic": "schools"
     },
+    "schools": {
+      "record": "services",
+      "label": "Public schools",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Schools the district runs that were open that year. A state's number adds up all of its districts, with charter schools.",
+      "topic": "schools"
+    },
     "teachers": {
       "record": "services",
       "label": "Full-time teaching jobs",

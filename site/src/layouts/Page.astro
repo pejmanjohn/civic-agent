@@ -33,19 +33,21 @@ interface Props {
   fix?: boolean;
   /** The whole page on the night ground, for a place with nothing of its own. */
   night?: boolean;
+  /** The class of the body, when it says more than that. `lamplit`: the page opens with an answer. */
+  ground?: string;
   /** Where the page is, as list items from country/slots.ts. Worked out from the path when left out. */
   trail?: string;
   /** The page draws the header itself, inside its first section. */
   bare?: boolean;
 }
-const { title, description, path, image = placeImage(Astro.props.path), imageAlt, bar, listed = true, fix = listed, night = false, trail, bare = false } = Astro.props;
+const { title, description, path, image = placeImage(Astro.props.path), imageAlt, bar, listed = true, fix = listed, night = false, ground = night ? 'night' : '', trail, bare = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
-  <head><Head title={title} description={clip(description, 200)} path={path} image={image} imageAlt={imageAlt} listed={listed} night={night} /></head>
-  <body class={night ? 'night' : undefined}>
+  <head><Head title={title} description={clip(description, 200)} path={path} image={image} imageAlt={imageAlt} listed={listed} night={/night/.test(ground)} /></head>
+  <body class={ground || undefined}>
     <a class="sr skip" href="#main">Skip to the page</a>
-    {!bare && <Masthead path={path} trail={trail} title={title} />}
+    {!bare && <Masthead path={path} trail={trail} />}
     {bar && <MoneyBar bar={bar} />}
     {bare ? <slot /> : <main id="main" tabindex="-1"><slot /></main>}
     <Footer path={fix ? path : undefined} />

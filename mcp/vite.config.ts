@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { gzipSync } from "node:zlib";
@@ -19,6 +19,20 @@ const built = process.env.FIXTURE_TEST ? ".local" : (process.env.MCP_BUILD ?? ".
 for (const folder of ["wanted", "national"])
   if (existsSync(built + "/site/" + folder))
     cpSync(built + "/site/" + folder, publicDir + "/" + folder, { recursive: true });
+// Which .gov name the federal list gives to which place, for POST /send. registry/websites.py writes it.
+mkdirSync(publicDir + "/wanted", { recursive: true });
+writeFileSync(
+  publicDir + "/wanted/gov.json",
+  JSON.stringify(
+    Object.fromEntries(
+      readFileSync("../registry/websites/gov.csv", "utf8")
+        .trim()
+        .split("\n")
+        .slice(1)
+        .map((line) => line.split(",")),
+    ),
+  ),
+);
 // Static assets redirect /index to its parent. Index is also a town and a school district.
 const indexes: Record<string, string> = {};
 for (const [id, name] of JSON.parse(registry)) {

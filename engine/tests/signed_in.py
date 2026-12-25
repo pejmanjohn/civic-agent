@@ -11,7 +11,7 @@ from engine.tests import hub
 from engine.tests.sample import PAGE, Case, pdf
 
 NAME = "id/boise/budget"
-ANSWERS = ("--job", "no")
+ANSWERS = ("--yes", "--job", "no")
 
 
 @unittest.skipIf(os.name == "nt", "the stand-ins for gh and git are scripts")

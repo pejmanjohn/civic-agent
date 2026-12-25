@@ -14,7 +14,7 @@ export type Half = (typeof HALVES)[number];
 type Chamber = { name: string; seats: number };
 const chamber = (state: string, half: Half) =>
   (chambers as Record<string, Partial<Record<Half, Chamber>>>)[state]?.[half];
-const finder = (state: string) => (finders as Record<string, string>)[state] ?? "";
+export const finder = (state: string) => (finders as Record<string, string>)[state] ?? "";
 /** The Council does a legislature's work. */
 const body = (state: string, name: string) =>
   state === "dc" ? "the D.C. Council" : `the ${name} legislature`;
@@ -319,6 +319,7 @@ export const aboutLegislature = (query: string) =>
   VOTED.test(query)
     ? (OURS.test(query) || COUNCIL.test(query)) && MEMBER.test(query)
     : !OTHER.test(query) && (COUNCIL.test(query) || (OURS.test(query) && PEOPLE.test(query)));
+export const asksVotes = (query: string) => VOTED.test(query);
 /** The words for a legislature itself. What is left names the place. */
 const ITSELF =
   /\b(?:(?:in|to|of|for|by|on) )?(?:the |my |our )?(?:state['’]?s? )?(?:house of (?:representatives|delegates)|general (?:assembly|court)|state ?house|legislat(?:ure|ors?|ive)|unicameral|senat(?:e|ors?)|house|reps?|representatives?|assembly ?(?:m[ae]n|wom[ae]n|members?|person)?|delegates?|lawmakers?|council ?(?:members?)?|districts? \d+[a-z]?|wards? \d|districts?|seats?|members?|majority|republicans?|democrats?|part(?:y|ies))\b/gi;

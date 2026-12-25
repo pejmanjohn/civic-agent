@@ -1,0 +1,162 @@
+{
+ "documents": [
+  {
+   "id": "oc10",
+   "url": "https://oksenate.gov/sites/default/files/2019-12/oc10.pdf",
+   "sha256": "709402a85565c49e8064cfa1bdb559c98ca5f773454a3263e35516bbb3a7ba35"
+  },
+  {
+   "id": "chapter-10-ad-valorem-2026",
+   "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2026/Chapter_10_Ad_Valorem_2026.pdf",
+   "sha256": "69da754d6db0faaba9bae8746b68b2653720671c6b650f83410ed3ccb32f55aa"
+  },
+  {
+   "id": "994",
+   "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/ad-valorem/current/994.pdf",
+   "sha256": "7071d5240063629a1e4b1cc9634614b21220eadd65d6b6b8e7e030fd40269b47"
+  },
+  {
+   "id": "538-h",
+   "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-H.pdf",
+   "sha256": "c6b4a05ef7d47f890f7171ebab15f19ae5327913280976e11350950ef73692ad"
+  },
+  {
+   "id": "998",
+   "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/ad-valorem/current/998.pdf",
+   "sha256": "a585a1f914403f6940a9a8043697786c576624104cfad753545c453bcc492c36"
+  },
+  {
+   "id": "974",
+   "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/ad-valorem/current/974.pdf",
+   "sha256": "a7845e7e9924dbe489b7e57eb7a39db49f653aac5d3f312a5a238b04013c8d3f"
+  },
+  {
+   "id": "copo4q26",
+   "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/sales-and-use-tax/rate-charts-copos/2026/copo4Q26.pdf",
+   "sha256": "8a445875d38570f0efe912ed22f4385b026741ff6dcf7d2508d4e2d5e6aaac24"
+  },
+  {
+   "id": "proposed-questions",
+   "url": "https://oklahoma.gov/sos/executive-legislative-records/legislative-branch/statewide-petitions-state-questions/proposed-questions.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "oc10",
+   "page": 6,
+   "as_printed": "at a value less than eleven percent (11%) nor greater than thirteen and one-half percent (13.5%) of its fair cash value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "oc10",
+   "page": 8,
+   "as_printed": "shall not increase by more than five percent (5%) in any taxable year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "oc10",
+   "page": 8,
+   "as_printed": "shall be limited to three percent (3%)"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "oc10",
+   "page": 8,
+   "as_printed": "shall not apply in any year when title to the property is transferred"
+  },
+  {
+   "entry": "own-home",
+   "doc": "chapter-10-ad-valorem-2026",
+   "page": 59,
+   "as_printed": "The one-thousand dollar ($1,000) homestead exemption is deducted from the assessment"
+  },
+  {
+   "entry": "own-home-low-income",
+   "doc": "994",
+   "page": 2,
+   "as_printed": "Maximum household income qualification for the Additional Homestead Exemption is $30,000.00 for all counties"
+  },
+  {
+   "entry": "over-65",
+   "doc": "994",
+   "page": 2,
+   "as_printed": "persons 65 years of age or over as of January 1 with gross household income not exceeding the H.U.D. qualifying income"
+  },
+  {
+   "entry": "over-65-refund",
+   "doc": "538-h",
+   "page": 3,
+   "as_printed": "whose gross household income for such year does not exceed $12,000"
+  },
+  {
+   "entry": "over-65-refund",
+   "doc": "538-h",
+   "page": 3,
+   "as_printed": "no claim for property tax relief shall exceed $200"
+  },
+  {
+   "entry": "disability",
+   "doc": "538-h",
+   "page": 3,
+   "as_printed": "Any person 65 years of age or older or any totally disabled person who is the head of household"
+  },
+  {
+   "entry": "disability",
+   "doc": "538-h",
+   "page": 3,
+   "as_printed": "no claim for property tax relief shall exceed $200"
+  },
+  {
+   "entry": "veterans",
+   "doc": "998",
+   "page": 2,
+   "as_printed": "shall be entitled to claim an exemption for the full amount"
+  },
+  {
+   "entry": "veterans",
+   "doc": "998",
+   "page": 2,
+   "as_printed": "one hundred percent (100%) permanent disability sustained through military action or accident"
+  },
+  {
+   "entry": "appeal",
+   "doc": "974",
+   "page": 2,
+   "as_printed": "a taxpayer has 30 calendar days from the date the notice was mailed to file a written protest"
+  },
+  {
+   "entry": "appeal",
+   "doc": "974",
+   "page": 2,
+   "as_printed": "by filing a protest on or before the first Monday in April"
+  },
+  {
+   "entry": "state-part",
+   "doc": "oc10",
+   "as_printed": "No ad valorem tax shall be levied for State purposes, nor shall any part of the proceeds"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "copo4q26",
+   "page": 1,
+   "as_printed": "the State of Oklahoma Tax Rate is 4.5%"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "copo4q26",
+   "as_printed": "that must be added to the city tax and the State Tax"
+  },
+  {
+   "entry": "yearly-rise-vote",
+   "doc": "proposed-questions",
+   "as_printed": "for tax year 2027 and after to 4% for most real property or 1.75% for homesteads and agricultural land"
+  },
+  {
+   "entry": "yearly-rise-vote",
+   "doc": "proposed-questions",
+   "as_printed": "The measure eliminates the income cap on gross household income to qualify for the senior freeze"
+  }
+ ]
+}

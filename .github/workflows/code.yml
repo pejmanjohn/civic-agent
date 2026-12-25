@@ -121,12 +121,16 @@ jobs:
       - working-directory: site
         run: |
           npm ci --no-audit --no-fund
+          (cd ../mcp && npm ci --no-audit --no-fund)
           npm run build
           npm run check:data
           npm run check:pace
           npm run check:stories
           npm run check:text
+          npm run check:council
           npm run check:openings
+          npm run check:asks
+          npm run check:calm
 
   mcp:
     name: MCP with sample data

@@ -13,6 +13,6 @@ combo(document.querySelector<HTMLInputElement>('#place-find')!, {
     }));
   },
   pick: (hit) => { location.href = hit.href!; },
-  none: 'No place by that name. Try fewer letters, or look under your county below.',
-  failed: 'The list did not load. Check your connection, or look under your county below.',
+  none: 'No place by that name. Try fewer letters, or your county.',
+  failed: 'The list did not load. Check your connection, or look in the lists below.',
 });

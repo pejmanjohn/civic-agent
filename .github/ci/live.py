@@ -2,6 +2,7 @@
 The one thing taken from there is the GitHub name of who sent it, unless they left it off."""
 import csv
 import io
+import re
 import json
 import statistics
 import sys
@@ -11,6 +12,7 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import ledger
+import sites
 import standing
 from engine import proof, records, registry, show, source
 from ledger import stamp, when
@@ -50,7 +52,7 @@ def being_added(pulls, at):
         if not pull.source or quiet and (pull.draft or pull.result == "waiting on contributor"):
             continue
         said, point = where(pull.source)
-        new = {**said, "step": step(pull), "since": pull.sent, "by": (pull.facts.get("by") or pull.author or None) if pull.named else None, **point, "pull": pull.number}
+        new = {**said, **({"wanted": pull.facts["wanted"]} if pull.facts.get("wanted") else {}), "step": step(pull), "since": pull.sent, "by": (pull.facts.get("by") or pull.author or None) if pull.named else None, **point, "pull": pull.number}
         held = found.get(pull.source)
         if held is None or STEPS.index(new["step"]) > STEPS.index(held["step"]):
             found[pull.source] = new
@@ -96,7 +98,7 @@ def came_on(pulls, before, on, at):
             continue
         said, point = where(pull.source)
         read = min((r["read"] for r in pull.reads), default=None)
-        found[pull.source] = {**said, "lights": len(lit), "says": says(s, lit), "by": s.meta.get("added_by") or None, "test": TEST in pull.labels,
+        found[pull.source] = {**said, **({"wanted": s.meta["wanted"]} if re.fullmatch(standing.WANTED, str(s.meta.get("wanted", ""))) else {}), "lights": len(lit), "says": says(s, lit), "by": s.meta.get("added_by") or None, "test": TEST in pull.labels,
                               "steps": {"started": None, "sent": pull.sent, "checked": pull.checked or None, "read": read, "merged": pull.merged, "on": None}, **point}
     for name, time in on.items():
         if name in found:
@@ -152,9 +154,15 @@ def build(at, before, history, state, merged, book, on):
         "counts": {**total, "started_7d": 0, "sent_7d": sum(n["sent"] for n in lately), "merged_7d": sum(n["merged"] for n in lately),
                    "hours_to_merge": round(statistics.median(hours), 1) if hours else None},
         "now": being_added(pulls, at), "new": new, "fixed": fixed(folders, at),
+        # What became of the official websites that people sent. The page shows a proven one from this minute on.
+        **sites.shown(state, book),
         "readers_wanted": sum(bool(standing.labels(p) & {"waiting for a reader", "disputed"}) for p in pulls if not p.draft),
         # Past this many, GitHub gets slow for everybody. Then agents are better given something to read.
         "full": len(state["pulls"]) >= FULL, "room": state["room"].get("number"),
+        # Single lines that the site and the MCP leave out from this minute on. The next publish has them out for good.
+        "hidden": ledger.hidden(book),
+        # For the list that hands out work: the lines that got better, and what the weekly job saw. Without that job the last three are absent.
+        "rows": state["rows"], **{k: state["weekly"][k] for k in ("gone", "seen", "newer") if k in state["weekly"]},
     }
     history = days(history)
     history |= {day: {**history.get(day, total | {"date": day}), **n} for day, n in state["days"].items() if day in history or day == today}

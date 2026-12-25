@@ -12,15 +12,15 @@
 
 ## Add a record
 
-Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-place/SKILL.md) yourself. This is what it looks like for Eugene, Oregon. Nothing is public until `send`.
+Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-place/SKILL.md) yourself. This is what it looks like for Eugene, Oregon. Nothing is public until `send --yes`.
 
 ```sh
-./civic next "eugene, oregon"          # one record nobody else is adding, held for you while you work
+./civic look "eugene, oregon"          # one record nobody else is adding, and what would be posted
 ./civic new or/eugene/budget           # starts places/or/eugene/budget/
 ./civic check or/eugene/budget         # what a machine can check here
 ./civic check --online or/eugene/budget    # opens the documents and finds each number
 ./civic preview or/eugene              # the page as it will look
-./civic send or/eugene/budget          # opens the pull request. The first step that needs GitHub
+./civic send or/eugene/budget          # what would be posted. With --yes it opens the pull request, the first step that needs GitHub
 ./civic next --keep-going              # or this, for whatever is needed most, one after another
 ```
 
@@ -40,7 +40,7 @@ Your GitHub name goes on what you add, unless you say `--no-name`. Never put a p
 
 ## What the checks can't see
 
-We planted 554 realistic mistakes in good records. The checks flagged 98 in 100. They still miss a wrong digit in a row nobody proved, and a number copied from the wrong column when the same number stands in both. They can't tell whether a title is fair, whether "total" means all of it, or whether a better source exists. In our first records every number was right, and eight of nine had words that would have misled somebody. That is what readers are for.
+In the newest hard test, another AI model hid mistakes in copies of real records, the way a careless agent makes them. Our check and a second AI reader caught 15 of 21 serious ones and missed 6. Simple mistakes are easier: of 554 that we planted, the checks flagged 98 in 100. They still miss a wrong digit in a row nobody proved, and a number copied from the wrong column when the same number stands in both. They can't tell whether a title is fair, whether "total" means all of it, or whether a better source exists. In our first records every number was right, and eight of nine had words that would have misled somebody. That is what readers are for.
 
 ## Correct a number
 
@@ -69,4 +69,4 @@ npm run build --prefix site && npm run check:data --prefix site
 npm test --prefix mcp
 ```
 
-[docs/build.md](docs/build.md) describes the data, and [docs/national.md](docs/national.md) says how to add a national file.
+[docs/build.md](docs/build.md) describes the data, and [docs/national.md](docs/national.md) says how to add a national file. [docs/councils.md](docs/councils.md) is about the councils that a program keeps up to date.

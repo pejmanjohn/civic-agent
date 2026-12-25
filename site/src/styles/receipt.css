@@ -1,0 +1,40 @@
+/* The receipt. It is a thing, so it looks the same on a day page, a night page and in a screenshot: its own paper, its own
+   ink, and blue only for what city hall got. A slip of six lines is at most 640px tall at 390, so that one screenshot holds it. */
+.slip-in { --slip-w: 358px; display: grid; grid-template-columns: var(--slip-w) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 110px); align-items: center; }
+.slip { --s-paper: #f5f9f1; --s-ink: #10231a; --s-soft: #42574b; --s-line: #7d9a87; --s-blue: #1f35d6; --s-pale: #c3d3c0;
+  width: 100%; max-width: var(--slip-w); margin-inline: auto; color: var(--s-ink); font-variant-numeric: tabular-nums lining-nums; filter: drop-shadow(0 1px 1px rgb(16 35 26 / .28)); }
+/* The torn edge at the foot. */
+.slip-paper { --tooth: 9px; background: var(--s-paper); padding: 18px 20px 26px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--tooth)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--tooth)) 100%; }
+.slip header { text-align: center; padding-bottom: 10px; border-bottom: 1.5px dashed var(--s-line); }
+.slip h2 { font: 800 clamp(25px, 8vw, 32px)/1.04 var(--head); letter-spacing: -.02em; text-wrap: balance; }
+.slip header p { font-size: 14px; line-height: 1.35; color: var(--s-soft); } .slip header .slip-q { font: 400 17px/1.25 var(--head); color: var(--s-ink); padding-top: 4px; }
+.slip ul { padding: 6px 0 4px; } .slip li, .slip-total { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+.slip li { padding: 4px 0; } .slip li b, .slip li .amount { font: 700 17px/1.25 var(--text); } .slip small { grid-column: 1 / -1; font-size: 13px; line-height: 1.3; color: var(--s-soft); }
+.slip .hall b, .slip .hall .amount, .slip-foot b { color: var(--s-blue); } .slip-foot b { white-space: nowrap; }
+.slip-total { border-top: 4px double var(--s-ink); padding-top: 7px; } .slip-total b, .slip-total .amount { font: 800 25px/1.1 var(--head); letter-spacing: -.01em; }
+.slip-foot { margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed var(--s-line); text-align: center; font: 800 21px/1.16 var(--head); letter-spacing: -.012em; text-wrap: balance; }
+.slip-end { padding-top: 10px; } .slip-code { display: block; width: 100%; height: 38px; fill: var(--s-ink); } .slip-code .hot { fill: var(--s-blue); }
+.slip-key { display: flex; justify-content: space-between; font-size: 13px; line-height: 1.3; padding-top: 4px; } .slip-key span:last-child { font-weight: 800; }
+.slip-small { font-size: 13px; line-height: 1.32; color: var(--s-soft); padding-top: 5px; }
+.slip.many li { padding: 2px 0; }
+
+/* It prints once, line by line, in about a second. The paper comes out with the lines. Only on a screen: on real paper it would start again and leave the slip blank. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .slip-paper { animation: slip-feed 1s steps(12) both; }
+  .slip-paper [style^="--i"] { animation: slip-print .01s linear calc(60ms + var(--i) * 95ms) both; } }
+@keyframes slip-feed { from { clip-path: inset(0 0 88% 0); } to { clip-path: inset(0); } }
+@keyframes slip-print { from { opacity: 0; } to { opacity: 1; } }
+
+.slip-beside { max-width: 34em; font-size: 18px; line-height: 1.5; } .slip-beside > * + * { margin-top: 14px; } .slip-beside .btn { min-width: 11em; } .slip-beside a { text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 860px) {
+  .slip-in { grid-template-columns: minmax(0, 1fr); gap: 16px; } .slip-beside { max-width: none; width: 100%; font-size: 17px; } .slip-beside > .btn { width: 100%; max-width: var(--slip-w); margin-inline: auto; display: block; min-height: 50px; } }
+@media print { .slip { filter: none; break-inside: avoid; } .slip-paper { border: 1px solid #999; -webkit-mask: none; mask: none; } .slip-beside .btn { display: none; } }
+.slip-beside details summary { cursor: pointer; text-decoration: underline; text-underline-offset: .15em; min-height: 32px; width: fit-content; } .slip-beside details > * + * { margin-top: 10px; }
+.slip-mine { border: 2px solid var(--ink-2); padding: 12px 14px; max-width: var(--slip-w); } .slip-mine label { display: block; font: 400 21px/1.2 var(--head); } .slip-mine span { display: flex; align-items: baseline; gap: 6px; border-bottom: 2px solid var(--ink); margin-top: 6px; } .slip-mine i { font: 800 24px/1 var(--head); }
+.slip-mine input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: 800 24px/1.3 var(--head); padding: 4px 0; } .slip-mine input::placeholder { color: var(--ink-2); font-weight: 400; opacity: 1; } .slip-mine span:focus-within { border-color: var(--glow, var(--blue)); } .slip-mine input:focus { outline: none; } .slip-mine p { font-size: 14px; color: var(--ink-2); padding-top: 5px; } .slip.mine .slip-total .amount { color: var(--s-blue); }
+.slip-spent { margin-top: 26px; border-top: 2px solid var(--ink-2); padding-top: 14px; } .slip-spent > summary { cursor: pointer; } .slip-spent > summary, .slip-spent > h2 { font: 400 clamp(21px, 2.4vw, 28px)/1.2 var(--head); } .slip-spent .a { font-weight: 800; } .slip-spent > p { max-width: 34em; margin: 12px 0 18px; } .slip-spent > .slip { margin-inline: 0; }
+@media (max-width: 860px) { .slip-mine { max-width: none; } .slip-spent > .slip { margin-inline: auto; } }
+@media print { .slip-mine { display: none; } }
+.slip-how summary { font-size: 16px; } .slip-how p { font-size: 16px; color: var(--ink-2); }
+/* City hall's part beside the middle one. */
+.against { display: grid; gap: 9px; margin-top: 12px; font-size: 16px; } .against li { display: grid; grid-template-columns: minmax(0, 1fr) 5em; gap: 2px 10px; align-items: center; } .against .who { grid-column: 1 / -1; line-height: 1.3; } .against i { display: block; height: 12px; background: var(--mid); } .against .here i { background: var(--blue); } .against .here .who, .against b { font-weight: 700; } .against b { line-height: 1; }
