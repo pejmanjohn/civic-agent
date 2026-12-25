@@ -1,0 +1,60 @@
+[
+  {
+    "place": "pa/schools/philadelphia-city",
+    "measure": "graduation",
+    "period": "2024-25",
+    "kind": "other",
+    "note": "The school district's own report counts alternative schools apart: 84.4% at its schools, 33.9% at alternative schools. Charter schools, which the state lists separately, had 88.5%."
+  },
+  {
+    "place": "pa/schools/philadelphia-city",
+    "measure": "graduation",
+    "period": "2023-24",
+    "kind": "other",
+    "note": "The school district's own announcement said 77.5% for this class. Don't compare that with the 84.4% it reports for its schools a year later, which leaves out alternative schools."
+  },
+  {
+    "place": "pa/schools/chester-upland",
+    "measure": "graduation",
+    "category": "",
+    "period": "2018-19",
+    "kind": "other",
+    "note": "The class of 2018 is missing here. The state listed 709 students in it, then 446 in the same class a year later."
+  },
+  {
+    "place": "pa/schools/sharon-city",
+    "measure": "graduation",
+    "category": "",
+    "period": "2017-18",
+    "kind": "other",
+    "note": "The class of 2017 is missing here. The state listed 73 students in it, then 121 in the same class a year later."
+  },
+  {
+    "place": "pa/schools/galeton",
+    "measure": "class",
+    "period": "2018-19",
+    "kind": "as_filed",
+    "note": "The state's file has 13 in 2017-18 and 33 in 2018-19. It doesn't say why."
+  },
+  {
+    "place": "pa/schools/galeton",
+    "measure": "graduates",
+    "period": "2018-19",
+    "kind": "as_filed",
+    "note": "The state's file has 12 in 2017-18 and 30 in 2018-19. It doesn't say why."
+  },
+  {
+    "place": "pa/schools/turkeyfoot-valley",
+    "measure": "class",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "The state's file has 10 in 2023-24 and 27 in 2024-25. It doesn't say why."
+  },
+  {
+    "place": "pa/schools/turkeyfoot-valley",
+    "measure": "graduates",
+    "period": "2024-25",
+    "kind": "as_filed",
+    "note": "The state's file has 9 in 2023-24 and 25 in 2024-25. It doesn't say why."
+  }
+]

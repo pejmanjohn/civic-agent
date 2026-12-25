@@ -9,8 +9,8 @@
   "records": [
     "taxes"
   ],
-  "covers": "The 2025 property tax rates of 1,082 cities, 247 of the 254 counties, 1,007 school districts and 1,465 special districts. Each rate belongs to one government, and most homes pay several.",
-  "leaves_out": "Your full bill, exemptions and what was collected. 1,060 of the state's 4,861 rows: 347 with no rate reported, 69 for community colleges, 619 we couldn't match for sure, and 25 that the state's own files contradict or repeat.",
+  "covers": "The 2025 property tax rates of 1,080 cities, 247 of the 254 counties, 1,007 school districts and 1,465 special districts. Each rate belongs to one city, county or district, and most homes pay several.",
+  "leaves_out": "Your full bill, exemptions and what was collected. 1,062 of the state's 4,861 rows: 347 with no rate, 69 for community colleges, 619 we couldn't match, and 27 that other official pages contradict. The state's file gives Burleson and the city of Evant a neighbor's rate.",
   "updates": "Yearly, with later revisions",
   "retrieved": "2026-12-24",
   "measures": {

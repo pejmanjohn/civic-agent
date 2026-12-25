@@ -15,8 +15,10 @@ HERE = Path(__file__).resolve().parent
 URL = "https://comptroller.texas.gov/taxes/property-tax/docs/2025-total-rates-levies.xlsx"
 SHA = "2a7746e44e20f29f3ceca21b9a2568e613719a2a02940a6add52290c3d0eb78c"
 DOC = "rates-2025"
-# Rates the state's own detailed files contradict, one district listed twice, and Marfa, which has its own folder.
-LEFT_OUT = set("""tx/hamilton tx/hico tx/districts/hico-emergency-service-district tx/districts/bacliff-municipal-utility-district
+# Rates the state's own detailed files contradict, one district listed twice, and Marfa, which has its own folder. The state's file
+# gives Burleson the rate of Cleburne (0.612548, and its council adopted 0.7218), and the city of Evant the rate of its schools
+# (0.6608, and the Coryell appraisal district says 0.508652).
+LEFT_OUT = set("""tx/burleson tx/evant tx/hamilton tx/hico tx/districts/hico-emergency-service-district tx/districts/bacliff-municipal-utility-district
 tx/districts/galveston-county-navigation-district-1 tx/districts/bayview-municipal-utility-district tx/districts/san-leon-mud
 tx/fort-bend-county tx/van-zandt-county tx/jeff-davis-county tx/mclean tx/districts/atascosa-county-mud-1 tx/mcallen tx/reagan-county
 tx/camp-wood tx/pine-forest tx/districts/bastrop-county-emergency-services-district-1 tx/districts/hidalgo-county-emergency-services-district-2

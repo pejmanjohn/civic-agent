@@ -1,0 +1,53 @@
+{
+  "title": "New Mexico high school graduation rates",
+  "publisher": "New Mexico Public Education Department",
+  "url": "https://web.ped.nm.gov/bureaus/accountability/graduation-data/",
+  "records": [
+    "results"
+  ],
+  "covers": "Four-year graduation rates and class sizes for New Mexico. The state gives exact rates for 69 districts for the class of 2024 and 59 for 2025. Across both years, 71 districts have a rate and 12 more have only class sizes. The school year 2024-25 means the class of 2025.",
+  "leaves_out": "Rates the state hides or gives only as limits. Six districts have no figures in either year. No separate results for state-approved charter schools or the New Mexico School for the Deaf. No student groups, five- or six-year rates or classes before the counting rule changed in 2024.",
+  "updates": "yearly, in late winter",
+  "next": "2027-02-28",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Are more New Mexico students graduating within four years?",
+    "answers": "Yes. 80.63% of the class of 2025 did, up from 78.2% of the class of 2024."
+  },
+  "measures": {
+    "graduation": {
+      "record": "results",
+      "topic": "schools",
+      "label": "Graduated within four years",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Standard diplomas by August 1. Students count in every district they attended, by their share of time there, even if they finished elsewhere. Charter schools the district approved are included."
+    },
+    "class": {
+      "record": "results",
+      "topic": "schools",
+      "label": "Size of the class, by time in the district",
+      "unit": "students",
+      "basis": "count",
+      "definition": "Adds up each student's share of high school time in the district, so it isn't a whole number of people. In a small class, a few students can change the rate a lot."
+    },
+    "state_graduation": {
+      "record": "results",
+      "topic": "schools",
+      "label": "Graduated within four years, all of New Mexico",
+      "unit": "percent",
+      "basis": "context",
+      "same_as": "results/graduation",
+      "definition": "The share earning a standard diploma by August 1 of the fourth year. The state counts each student once, including charter students. It excludes documented transfers out of the state system."
+    },
+    "state_class": {
+      "record": "results",
+      "topic": "schools",
+      "label": "Students in the class, all of New Mexico",
+      "unit": "students",
+      "basis": "count",
+      "definition": "Everyone in the class, charter schools included. Students who left for another state, a private school or home school are not counted."
+    }
+  }
+}

@@ -1,0 +1,410 @@
+{
+ "documents": [
+  {
+   "id": "class-2025",
+   "url": "https://web.ped.nm.gov/wp-content/uploads/2026/02/WEBFILE_Four_Yearcohort2025_SY25-26_version5.2.27.26_masked_0227.xlsx",
+   "sha256": "877e4f0eabc5bf1030ccfd1d75f840ba7b0ffd798f7971d8ecde4b26f7eec4b0"
+  },
+  {
+   "id": "class-2024",
+   "url": "https://web.ped.nm.gov/wp-content/uploads/2026/08/WEBFILE_Four_Yearcohort2024_SY24-25_resolvedsorting_8.24.26.xlsx",
+   "sha256": "390fc715ade9b1e271c004cb2c905ed4199e2dae0ec46815f6bd12ad377ca7d5"
+  },
+  {
+   "id": "technical-manual",
+   "url": "https://web.ped.nm.gov/wp-content/uploads/2025/10/Grad-Technical-Manual-V4.0-2024.pdf",
+   "sha256": "03d34f7cda0d07092324a2ee1538b3d79daf2fae0a6f8e319432e61210a08e6c"
+  },
+  {
+   "id": "federal-directory",
+   "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2526_w_1a_072926.zip",
+   "sha256": "5afa6aa09d0dd6c2d5086e1913354fa7768af6a820ad56b2ac207dbc8a190383"
+  }
+ ],
+ "totals": [
+  {
+   "says": "New Mexico, all students, the class of 2025",
+   "doc": "class-2025",
+   "sheet": "Statewide Data ",
+   "cell": "L2",
+   "near": "New Mexico",
+   "as_printed": "26,349",
+   "adds_up": {
+    "place": "nm",
+    "measure": "state_class",
+    "period": "2024-25"
+   }
+  },
+  {
+   "says": "New Mexico, all students, the class of 2024",
+   "doc": "class-2024",
+   "sheet": "Statewide Data",
+   "cell": "G2",
+   "near": "New Mexico",
+   "as_printed": "26,112",
+   "adds_up": {
+    "place": "nm",
+    "measure": "state_class",
+    "period": "2023-24"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "nm",
+   "measure": "state_graduation",
+   "period": "2024-25",
+   "doc": "class-2025",
+   "sheet": "Statewide Data ",
+   "cell": "M2",
+   "near": "New Mexico",
+   "as_printed": "80.63"
+  },
+  {
+   "place": "nm/schools/albuquerque",
+   "measure": "graduation",
+   "period": "2024-25",
+   "doc": "class-2025",
+   "sheet": "District Data ",
+   "cell": "M2",
+   "near": "ALBUQUERQUE",
+   "as_printed": "75.69"
+  },
+  {
+   "place": "nm/schools/las-cruces",
+   "measure": "graduation",
+   "period": "2024-25",
+   "doc": "class-2025",
+   "sheet": "District Data ",
+   "cell": "M258",
+   "near": "LAS CRUCES",
+   "as_printed": "80.25"
+  },
+  {
+   "place": "nm/schools/rio-rancho",
+   "measure": "class",
+   "period": "2024-25",
+   "doc": "class-2025",
+   "sheet": "District Data ",
+   "cell": "L1314",
+   "near": "RIO RANCHO",
+   "as_printed": "1,336.87"
+  },
+  {
+   "place": "nm/schools/carrizozo-municipal",
+   "measure": "graduation",
+   "period": "2024-25",
+   "doc": "class-2025",
+   "sheet": "District Data ",
+   "cell": "M579",
+   "near": "CARRIZOZO",
+   "as_printed": "80.12"
+  },
+  {
+   "place": "nm/schools/santa-fe",
+   "measure": "graduation",
+   "period": "2024-25",
+   "doc": "class-2025",
+   "sheet": "District Data ",
+   "cell": "M1122",
+   "near": "SANTA FE",
+   "as_printed": "80.26"
+  },
+  {
+   "place": "nm",
+   "measure": "state_graduation",
+   "period": "2023-24",
+   "doc": "class-2024",
+   "sheet": "Statewide Data",
+   "cell": "I2",
+   "near": "New Mexico",
+   "as_printed": "78.2"
+  },
+  {
+   "place": "nm/schools/albuquerque",
+   "measure": "graduation",
+   "period": "2023-24",
+   "doc": "class-2024",
+   "sheet": "District Data",
+   "cell": "K2",
+   "near": "ALBUQUERQUE",
+   "as_printed": "73.5"
+  },
+  {
+   "place": "nm/schools/farmington-municipal",
+   "measure": "graduation",
+   "period": "2023-24",
+   "doc": "class-2024",
+   "sheet": "District Data",
+   "cell": "K1090",
+   "near": "FARMINGTON",
+   "as_printed": "85.6"
+  },
+  {
+   "place": "nm/schools/gallup-mckinley-county",
+   "measure": "class",
+   "period": "2023-24",
+   "doc": "class-2024",
+   "sheet": "District Data",
+   "cell": "J716",
+   "near": "GALLUP",
+   "as_printed": "1,089.54"
+  },
+  {
+   "place": "nm/schools/portales-municipal",
+   "measure": "graduation",
+   "period": "2023-24",
+   "doc": "class-2024",
+   "sheet": "District Data",
+   "cell": "K964",
+   "near": "PORTALES",
+   "as_printed": "72.4"
+  }
+ ],
+ "replay": [
+  {
+   "doc": "class-2025",
+   "sheet": "District Data ",
+   "header_row": 1,
+   "where": {
+    "Demographic": "All"
+   },
+   "id_column": "DistrictCode",
+   "period": "2024-25",
+   "columns": {
+    "graduation": "Gradrate",
+    "class": "GradDenominator"
+   },
+   "places": {
+    "1": "nm/schools/albuquerque",
+    "2": "nm/schools/reserve",
+    "3": "nm/schools/quemado",
+    "4": "nm/schools/roswell",
+    "5": "nm/schools/hagerman-municipal",
+    "6": "nm/schools/dexter",
+    "7": "nm/schools/lake-arthur-municipal",
+    "8": "nm/schools/cimarron",
+    "9": "nm/schools/raton",
+    "10": "nm/schools/springer-municipal",
+    "11": "nm/schools/maxwell-municipal",
+    "12": "nm/schools/clovis-municipal",
+    "13": "nm/schools/texico-municipal",
+    "14": "nm/schools/melrose",
+    "15": "nm/schools/grady-municipal",
+    "16": "nm/schools/fort-sumner-municipal",
+    "17": "nm/schools/las-cruces",
+    "18": "nm/schools/hatch-valley-municipal",
+    "19": "nm/schools/gadsden",
+    "20": "nm/schools/carlsbad-municipal",
+    "21": "nm/schools/loving-municipal",
+    "22": "nm/schools/artesia",
+    "23": "nm/schools/silver-city",
+    "24": "nm/schools/cobre",
+    "25": "nm/schools/santa-rosa",
+    "26": "nm/schools/vaughn-municipal",
+    "27": "nm/schools/roy-municipal",
+    "28": "nm/schools/mosquero-municipal",
+    "29": "nm/schools/lordsburg-municipal",
+    "30": "nm/schools/animas",
+    "31": "nm/schools/lovington",
+    "32": "nm/schools/eunice-municipal",
+    "33": "nm/schools/hobbs-municipal",
+    "34": "nm/schools/jal",
+    "35": "nm/schools/tatum-municipal",
+    "36": "nm/schools/ruidoso-municipal",
+    "37": "nm/schools/carrizozo-municipal",
+    "38": "nm/schools/corona-municipal",
+    "39": "nm/schools/hondo-valley",
+    "40": "nm/schools/capitan-municipal",
+    "41": "nm/schools/los-alamos",
+    "42": "nm/schools/deming",
+    "43": "nm/schools/gallup-mckinley-county",
+    "44": "nm/schools/mora",
+    "45": "nm/schools/wagon-mound",
+    "46": "nm/schools/alamogordo",
+    "47": "nm/schools/tularosa-municipal",
+    "48": "nm/schools/cloudcroft-municipal",
+    "49": "nm/schools/tucumcari",
+    "50": "nm/schools/house-municipal",
+    "51": "nm/schools/logan-municipal",
+    "52": "nm/schools/san-jon-municipal",
+    "53": "nm/schools/chama-valley",
+    "54": "nm/schools/dulce",
+    "55": "nm/schools/espanola-municipal",
+    "56": "nm/schools/jemez-mountain",
+    "57": "nm/schools/portales-municipal",
+    "58": "nm/schools/elida-municipal",
+    "59": "nm/schools/floyd-municipal",
+    "60": "nm/schools/dora",
+    "61": "nm/schools/bernalillo",
+    "62": "nm/schools/cuba",
+    "63": "nm/schools/jemez-valley",
+    "64": "nm/schools/aztec-municipal",
+    "65": "nm/schools/farmington-municipal",
+    "66": "nm/schools/bloomfield-municipal",
+    "67": "nm/schools/central",
+    "68": "nm/schools/west-las-vegas",
+    "69": "nm/schools/las-vegas-city",
+    "70": "nm/schools/pecos",
+    "71": "nm/schools/santa-fe",
+    "72": "nm/schools/pojoaque-valley",
+    "73": "nm/schools/truth-or-consequences",
+    "74": "nm/schools/socorro",
+    "75": "nm/schools/magdalena-municipal",
+    "76": "nm/schools/taos-municipal",
+    "77": "nm/schools/penasco",
+    "78": "nm/schools/mesa-vista",
+    "79": "nm/schools/questa",
+    "80": "nm/schools/estancia-municipal",
+    "81": "nm/schools/moriarty-municipal",
+    "82": "nm/schools/mountainair",
+    "83": "nm/schools/rio-rancho",
+    "84": "nm/schools/clayton",
+    "85": "nm/schools/des-moines-municipal",
+    "86": "nm/schools/los-lunas",
+    "87": "nm/schools/belen",
+    "88": "nm/schools/grants-cibola-county",
+    "89": "nm/schools/zuni"
+   }
+  },
+  {
+   "doc": "class-2025",
+   "sheet": "Statewide Data ",
+   "header_row": 1,
+   "where": {
+    "Demographic": "All"
+   },
+   "id_column": "DistrictCode",
+   "period": "2024-25",
+   "columns": {
+    "state_graduation": "Gradrate",
+    "state_class": "GradDenominator"
+   },
+   "places": {
+    "999": "nm"
+   }
+  },
+  {
+   "doc": "class-2024",
+   "sheet": "District Data",
+   "header_row": 1,
+   "where": {
+    "Demographic": "All Students"
+   },
+   "id_column": "DistrictCode",
+   "period": "2023-24",
+   "columns": {
+    "graduation": "Gradrate",
+    "class": "GradDenominator"
+   },
+   "places": {
+    "001": "nm/schools/albuquerque",
+    "002": "nm/schools/reserve",
+    "003": "nm/schools/quemado",
+    "004": "nm/schools/roswell",
+    "005": "nm/schools/hagerman-municipal",
+    "006": "nm/schools/dexter",
+    "007": "nm/schools/lake-arthur-municipal",
+    "008": "nm/schools/cimarron",
+    "009": "nm/schools/raton",
+    "010": "nm/schools/springer-municipal",
+    "011": "nm/schools/maxwell-municipal",
+    "012": "nm/schools/clovis-municipal",
+    "013": "nm/schools/texico-municipal",
+    "014": "nm/schools/melrose",
+    "015": "nm/schools/grady-municipal",
+    "016": "nm/schools/fort-sumner-municipal",
+    "017": "nm/schools/las-cruces",
+    "018": "nm/schools/hatch-valley-municipal",
+    "019": "nm/schools/gadsden",
+    "020": "nm/schools/carlsbad-municipal",
+    "021": "nm/schools/loving-municipal",
+    "022": "nm/schools/artesia",
+    "023": "nm/schools/silver-city",
+    "024": "nm/schools/cobre",
+    "025": "nm/schools/santa-rosa",
+    "026": "nm/schools/vaughn-municipal",
+    "027": "nm/schools/roy-municipal",
+    "028": "nm/schools/mosquero-municipal",
+    "029": "nm/schools/lordsburg-municipal",
+    "030": "nm/schools/animas",
+    "031": "nm/schools/lovington",
+    "032": "nm/schools/eunice-municipal",
+    "033": "nm/schools/hobbs-municipal",
+    "034": "nm/schools/jal",
+    "035": "nm/schools/tatum-municipal",
+    "036": "nm/schools/ruidoso-municipal",
+    "037": "nm/schools/carrizozo-municipal",
+    "038": "nm/schools/corona-municipal",
+    "039": "nm/schools/hondo-valley",
+    "040": "nm/schools/capitan-municipal",
+    "041": "nm/schools/los-alamos",
+    "042": "nm/schools/deming",
+    "043": "nm/schools/gallup-mckinley-county",
+    "044": "nm/schools/mora",
+    "045": "nm/schools/wagon-mound",
+    "046": "nm/schools/alamogordo",
+    "047": "nm/schools/tularosa-municipal",
+    "048": "nm/schools/cloudcroft-municipal",
+    "049": "nm/schools/tucumcari",
+    "050": "nm/schools/house-municipal",
+    "051": "nm/schools/logan-municipal",
+    "052": "nm/schools/san-jon-municipal",
+    "053": "nm/schools/chama-valley",
+    "054": "nm/schools/dulce",
+    "055": "nm/schools/espanola-municipal",
+    "056": "nm/schools/jemez-mountain",
+    "057": "nm/schools/portales-municipal",
+    "058": "nm/schools/elida-municipal",
+    "059": "nm/schools/floyd-municipal",
+    "060": "nm/schools/dora",
+    "061": "nm/schools/bernalillo",
+    "062": "nm/schools/cuba",
+    "063": "nm/schools/jemez-valley",
+    "064": "nm/schools/aztec-municipal",
+    "065": "nm/schools/farmington-municipal",
+    "066": "nm/schools/bloomfield-municipal",
+    "067": "nm/schools/central",
+    "068": "nm/schools/west-las-vegas",
+    "069": "nm/schools/las-vegas-city",
+    "070": "nm/schools/pecos",
+    "071": "nm/schools/santa-fe",
+    "072": "nm/schools/pojoaque-valley",
+    "073": "nm/schools/truth-or-consequences",
+    "074": "nm/schools/socorro",
+    "075": "nm/schools/magdalena-municipal",
+    "076": "nm/schools/taos-municipal",
+    "077": "nm/schools/penasco",
+    "078": "nm/schools/mesa-vista",
+    "079": "nm/schools/questa",
+    "080": "nm/schools/estancia-municipal",
+    "081": "nm/schools/moriarty-municipal",
+    "082": "nm/schools/mountainair",
+    "083": "nm/schools/rio-rancho",
+    "084": "nm/schools/clayton",
+    "085": "nm/schools/des-moines-municipal",
+    "086": "nm/schools/los-lunas",
+    "087": "nm/schools/belen",
+    "088": "nm/schools/grants-cibola-county",
+    "089": "nm/schools/zuni"
+   }
+  },
+  {
+   "doc": "class-2024",
+   "sheet": "Statewide Data",
+   "header_row": 1,
+   "where": {
+    "Group": "All"
+   },
+   "id_column": "DistrictCode",
+   "period": "2023-24",
+   "columns": {
+    "state_graduation": "Rate",
+    "state_class": "Denominator"
+   },
+   "places": {
+    "999": "nm"
+   }
+  }
+ ]
+}
