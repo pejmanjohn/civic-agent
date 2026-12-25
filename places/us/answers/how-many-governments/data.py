@@ -143,7 +143,7 @@ def build(db):
         raise ValueError("the five special districts that spent the most have changed")
 
     charts = {
-        "two": Chart("versus", "What makes up the count", "count",
+        "two": Chart("tally", "Every local government in two counties, one mark for each", "count",
                      [side("Harris County, Texas", both[HARRIS]), side("Fairfax County, Virginia", both[FAIRFAX])], [SOURCE],
                      note="Every local government that covers any part of the county. You live under a few of them."),
         "kinds": Chart("bars", "Local governments in the United States", "count",

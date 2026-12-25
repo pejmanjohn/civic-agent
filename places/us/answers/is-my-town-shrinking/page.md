@@ -21,6 +21,8 @@ The Bureau starts with each county, and works out its people from births, deaths
 
 ^ College dorms, prisons and nursing homes are added separately. One of them opening, closing or filling up can move a small town's number a lot.
 
+[chart: amounts]
+
 What we can't tell you is who left your town, who came, or why.
 
 ## Is it only small towns?
@@ -97,7 +99,7 @@ Numbers for the whole country come out first, so they run a year past the ones f
 ## How we know
 
 - Every number of people is a Census Bureau estimate for July 1. Towns and counties run through July 2025, and states and the country through July 2026.
-- A place with one person fewer counts as smaller. The first chart shows how big the changes were.
+- A place with one person fewer counts as smaller. The chart under **Who counts the people in my town?** shows how big the changes were.
 - The answer holds from other starting years. Since 2021, {since_2021} of places got smaller, and since 2023, {since_2023}.
 - The country's total leaves out Puerto Rico, so our count of places does too. In Puerto Rico, {puerto_rico} of {puerto_rico_all} cities and towns got smaller.
 - The reasons for counties come from the Census Bureau's own count of births, deaths and moves for all counties, July 2020 to July 2025.

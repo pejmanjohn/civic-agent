@@ -187,13 +187,20 @@ def build(db):
         return db.series("", "SELECT b.period, b.value - a.value FROM f a JOIN f b ON b.id = a.id AND b.measure = a.measure AND b.category = '' "
                          "WHERE a.id = ? AND a.measure = ? AND a.category = '' AND a.period = ? AND b.period >= a.period ORDER BY b.period", place, f"results-schools/{test}", start).points
 
+    def tested_in(state):
+        """Every score since the first year. The last one says so when the whole change could be chance."""
+        points = db.series("", "SELECT period, value FROM f WHERE id = ? AND measure = 'results-schools/reading4' AND category = '' AND period >= ? ORDER BY period", state["id"], FIRST).points
+        points[-1].note = "" if state["reading4_clear"] else "could be chance"
+        return points
+
     was, kept = sums("current", THEN), db.value(f"SELECT {SPENT_THEN} * {RISE}")
     named = {"Mississippi", "Vermont", "Oregon", "California", "New York", "Alaska"}
     charts = {
-        "main": Chart("dots", "Change in each state's fourth-grade reading score from 2015 to 2024, in points", "index",
-                      [Series("Change in score", [Point(r["name"], r["reading4"], highlight=r["id"] == "ms", named=r["name"] in ("Vermont", "Texas", "Hawaii")) for r in rows])], [SCORES],
-                      ref={"value": 0, "label": "No change"}, plus=True, noun="State", measure="Change in fourth-grade reading score, in points",
-                      note="Each dot is a state, and one is Washington, D.C. {reading_fell} of the {states} are left of the line. The test is scored from 0 to 500."),
+        "main": Chart("strands", "Fourth-grade reading scores in every state, 2015 to 2024", "index",
+                      [Series("Washington, D.C." if r["id"] == "dc" else r["name"], tested_in(r), r["id"]) for r in rows], [SCORES],
+                      picked=["Mississippi", "Hawaii"], noun="Test year",
+                      note="Each line is a state, and one is Washington, D.C. {reading_fell} of the {states} ended lower than they started. "
+                           "The test is scored from 0 to 500, and this shows only the part where the states are."),
         "money": Chart("shares", "What schools spent on each student in 2023-24", "usd",
                        [Series("Spending per student", [Point("What they spent in 2013-14", was), Point("What inflation alone would add", kept - was),
                                                         Point("What schools added beyond that", v["spent"] - kept, highlight=True)])], [MONEY, PRICES],
