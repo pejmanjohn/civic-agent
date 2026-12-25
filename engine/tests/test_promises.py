@@ -3,9 +3,13 @@ that needs the owner's token, or somebody else's agent, says so."""
 
 import csv
 import re
+import sqlite3
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+
+from engine import answers, source
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = ("README.md", "AGENTS.md", "CONTRIBUTING.md", "docs/vision.md", "docs/owner.md", "skills/add-a-place/SKILL.md", "site/public/start.md",
@@ -39,6 +43,15 @@ class PromiseTest(unittest.TestCase):
         self.assertIn(f"[{answers} answered questions]", text)
         sources = len([p for p in (ROOT / "places/wa").rglob("source.json")])
         self.assertIn(f"{sources} local sources", text)
+
+    def test_live_json_and_the_map_count_the_same_lights(self):
+        """live.json once counted 20 places that have closed, and the map didn't."""
+        sys.path.insert(0, str(ROOT / ".github" / "ci"))
+        self.addCleanup(sys.path.remove, str(ROOT / ".github" / "ci"))
+        import live
+        with sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True) as db:
+            shown, = db.execute("SELECT count(*) FROM places p JOIN cards c ON c.id=p.id WHERE p.active=1 AND json_extract(c.json,'$.lit')>0").fetchone()
+        self.assertEqual(sum(live.tally(source.folders()).values()), shown)
 
 
 if __name__ == "__main__":

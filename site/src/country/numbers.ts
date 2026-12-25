@@ -85,7 +85,7 @@ export function numbers(card: Card, facts: Fact[], does = ''): Num[] {
   /* What most of the money went to says why a place spends more, and a power company says why so much goes to power. */
   const most = share && MAKE.biggest(share, card.name, card, does);
   for (const n of all) {
-    if (n.id === 'spending' && most?.label) n.note = `${most.label} took the most: ${most.big}${/^That is/.test(n.note) ? n.note.replace(/^That is (.+?) in all\./, (_, all: string) => ` of ${all}.`) : `. ${n.note}`}`.trim();
+    if (n.id === 'spending' && most?.label) n.note = `${most.label} took the most: ${most.big}${/^That is .+? in all\./.test(n.note) ? n.note.replace(/^That is (.+?) in all\./, (_, all: string) => ` of ${all}.`) : `. ${n.note}`}`.trim();
     if (n.id === 'biggest' && includes && /electric|power/i.test(n.label + includes)) n.note = `It has its own service for ${includes}.`;
   }
   return [...all.filter((n) => n.through >= FRESH), ...all.filter((n) => n.through < FRESH)];
