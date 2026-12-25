@@ -17,9 +17,9 @@ Give each reader only their `BRIEF.md`. Their copy of the project leaves out thi
 | --- | --- | --- | --- | --- |
 | First reader, this set | 14 of 38 | | 8 of 10 | 46,000 |
 | First reader, the sealed set | 2 of 36 | | | |
-| This reader, this set | 25 of 48 | 0.2 | 16 of 16 | 60,000 |
-| This reader, planted mistakes in two practice sets | 24 of 30 | 0.1 | 18 of 20 | 60,000 |
-| This reader, corrected records | none left to find | 0.5 | 4 of 4 | 65,000 |
+| This reader, this set | 25 of 48 | 0.2 | 12 of 12 | 48,000 |
+| This reader, planted mistakes in two practice sets | 24 of 30 | 0.1 | 18 of 20 | 59,000 |
+| This reader, corrected records | none left to find | 0.5 | 4 of 4 | 58,000 |
 
 About 35,000 of the tokens are the agent's own instructions, before it reads a word of ours. This set shaped the reader, so its number is the kindest one. Planted mistakes are plainer than real ones.
 
