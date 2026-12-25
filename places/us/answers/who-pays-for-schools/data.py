@@ -12,7 +12,7 @@ SMALLEST = 100_000   # dollars. Below this it is an office and not a school syst
 SHARES = """
     WITH paid AS MATERIALIZED (
         SELECT l.pk, l.id, l.kind, l.state, l.period, SUM(l.value) AS l, SUM(s.value) AS s, SUM(d.value) AS d, SUM(l.value + s.value + d.value) AS total,
-               SUM(l.status = 'estimated' OR s.status = 'estimated' OR d.status = 'estimated') AS estimated
+               SUM(l.status = 'estimated' OR d.status = 'estimated') AS estimated, MAX(s.status = 'estimated') AS state_estimated
         FROM f l JOIN f s ON s.pk = l.pk AND s.measure = 'spending-schools/state' AND s.category = l.category AND s.period = l.period
         JOIN f d ON d.pk = l.pk AND d.measure = 'spending-schools/federal' AND d.category = l.category AND d.period = l.period
         WHERE l.measure = 'spending-schools/local' AND l.active = 1 AND (l.kind <> 'state' OR l.category = '' OR l.id = 'dc')
@@ -47,7 +47,9 @@ def say(r) -> str:
     if r["state"] == "tx" and r["local"] > 50:
         line += " Some Texas districts have to send part of their local taxes to the state. That part still counts as local here."
     if (r["districts"] or 0) >= FEWEST:
-        line += f" In the middle district in {r['state_name']}, the state pays {{middle}}."
+        line += f" In a typical {r['state_name']} district, the state pays {{middle}}."
+    if r["state_estimated"]:
+        line += " A small part of the state's money is the Census Bureau's estimate."
     return line
 
 
@@ -63,10 +65,9 @@ def build(db: Database) -> PageData:
     figures = {
         "vt_state": share("from_state", "vt"), "nh_local": share("local", "nh"),
         "us_state": share("from_state", "us"), "us_local": share("local", "us"),
-        "us_federal": share("federal", "us"), "federal_before": share("federal", "us", BEFORE),
+        "us_federal": share("federal", "us"), "federal_before": share("federal", "us", BEFORE), "nh_state": share("from_state", "nh"),
         "hartford": share("from_state", HARTFORD), "lebanon": share("local", LEBANON),
-        "id_state": share("from_state", "id"), "id_spent": spent("id"),
-        "vt_spent": spent("vt"), "nh_spent": spent("nh"), "us_spent": spent("us"),
+        "id_state": share("from_state", "id"), "id_spent": spent("id"), "ny_state": share("from_state", "ny"), "ny_spent": spent("ny"),
     }
     states = db.rows(STATES + f""" SELECT st.*, p.name, c.value AS spent FROM st JOIN places p ON p.pk = st.pk
         JOIN f c ON c.pk = st.pk AND c.measure = 'spending-schools/current' AND c.category = '' AND c.period = st.period ORDER BY st.period, st.from_state""")
@@ -81,7 +82,8 @@ def build(db: Database) -> PageData:
         "Vermont's state pays the most in every year": all(ids[-1] == "vt" for ids in order.values()),
         "New Hampshire's pays the least, five years earlier too": order[NOW][0] == order[BEFORE][0] == "nh",
         "Idaho spends the least on each student": min(now, key=lambda r: r["spent"])["id"] == "id",
-        "Vermont and New Hampshire spend more than the country": min(figures[k].value for k in ("vt_spent", "nh_spent")) > figures["us_spent"].value * 1.2,
+        "New York spends the most": max(now, key=lambda r: r["spent"])["id"] == "ny",
+        "Idaho's state share is one of the biggest, and New York's is below the middle": order[NOW].index("id") >= 44 and order[NOW].index("ny") < 25,
         "no pattern between who pays and how much is spent": abs(spread("from_state", "spent") / (spread("from_state", "from_state") * spread("spent", "spent")) ** 0.5) < 0.2,
         "the two towns spend about the same": 0.9 < per[HARTFORD] / per[LEBANON] < 1.1,
         "federal money is the smallest part": figures["us_federal"].value < 15,
@@ -115,7 +117,7 @@ def build(db: Database) -> PageData:
         return SPECIAL.get(r["id"]) or f"In {r['name']}, {two_biggest(r)} Across the country, states pay {{nation}}."
 
     rows = [
-        *db.place_rows(DISTRICTS + " SELECT ds.id, ds.state, ds.local, ds.from_state, ds.federal, m.middle, m.districts, p.name AS state_name FROM ds "
+        *db.place_rows(DISTRICTS + " SELECT ds.id, ds.state, ds.local, ds.from_state, ds.federal, ds.state_estimated, m.middle, m.districts, p.name AS state_name FROM ds "
                        "JOIN m ON m.state = ds.state JOIN places p ON p.id = ds.state ORDER BY ds.id", say=say, **spec_for(spec, "nation")),
         *db.place_rows(SHARES + " SELECT share.id, p.name, share.local, share.from_state, share.federal, ? AS nation FROM share JOIN places p ON p.pk = share.pk "
                        f"WHERE share.kind = 'state' AND share.period = '{NOW}' ORDER BY share.id", nation, say=say_state, **spec_for(spec, "middle")),
