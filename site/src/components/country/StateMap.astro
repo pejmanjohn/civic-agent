@@ -15,13 +15,15 @@ const holds = Object.fromEntries(rows<{ json: string }>('SELECT json FROM cards 
 
 /* The few lights come first, then the largest cities, as long as no two names touch. A name stays inside its own state when either side has room. */
 interface Label { name: string; says?: string; x: number; y: number; flip: boolean; minor: boolean }
-const labels: Label[] = [], wide = (l: { name: string; says?: string }) => (l.name.length + (l.says ? l.says.length + 2 : 0)) * (labels.length < 5 ? 25 : 14) + (l.says ? 52 : 34);
+const labels: Label[] = [], all = (l: { name: string; says?: string }) => (l.name.length + (l.says ? l.says.length + 2 : 0)) * (labels.length < 5 ? 25 : 14) + (l.says ? 52 : 34);
+/* No label is wider than half the map, so one side always has room. A longer one goes on in the next line. */
+const half = m.width / 2, wide = (l: { name: string; says?: string }) => Math.min(half, all(l)), lines = (l: { name: string; says?: string }) => Math.ceil(all(l) / half);
 /* The first four names also show on a phone, where the map is small and the letters are not. */
 const span = (l: Label) => (l.flip ? [l.x - wide(l), l.x] : [l.x, l.x + wide(l)]);
 function put(name: string, x: number, y: number, says?: string) {
   const over = (flip: boolean) => { const far = wide({ name, says }) * (flip ? -1 : 1); return [0.4, 0.7, 1].filter((k) => !m.holds([x + far * k, y])).length + (x + far < 0 || x + far > m.width * 0.97 ? 9 : 0); };
   const label: Label = { name, says, x, y, flip: over(true) < over(false), minor: labels.length >= 4 && !says }, [left, right] = span(label);
-  if (!labels.some((l) => { const [a, b] = span(l); return Math.abs(l.y - y) < (labels.length < 5 ? 52 : 34) && left < b && a < right; })) labels.push(label);
+  if (!labels.some((l) => { const [a, b] = span(l); return Math.abs(l.y - y) < (labels.length < 5 ? 26 : 17) * (lines(l) + lines(label)) && left < b && a < right; })) labels.push(label);
 }
 for (const f of m.few) put(f.name, f.x, f.y, holds[f.id]);
 const few = new Set(m.few.map((f) => f.id));

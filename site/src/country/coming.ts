@@ -39,8 +39,10 @@ function words(name: string, record: string, stage: Stage, since: string, by: st
 export function onTheWay(live: Partial<Pick<Live, 'now' | 'new'>>, place: string, name: string, lit: string[], now = Date.now()): Coming[] {
   const merged = (live.new ?? []).filter((n) => n.place === place && !lit.includes(n.record) && n.steps?.merged && (!n.steps.on || now - Date.parse(n.steps.on) < HOUR));
   const being = (live.now ?? []).filter((n) => n.place === place && !merged.some((m) => m.id === n.id)), order: Step[] = ['ready', 'checked', 'sent', 'held'];
-  return [
+  const all = [
     ...merged.map((n) => words(name, n.record, n.steps.on ? 'here' : 'in', n.steps.merged!, n.by, false, now)),
     ...order.flatMap((step) => being.filter((n) => n.step === step).map((n) => words(name, n.record, step, n.since, n.by, lit.includes(n.record), now))),
   ];
+  /* A state can have two files for one record. The one that is furthest along speaks for both. */
+  return all.filter((c, i) => all.findIndex((x) => x.record === c.record) === i);
 }
