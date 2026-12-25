@@ -340,7 +340,8 @@ def violations(archive, active):
             if row[pi] not in active or row[gi] == "Other" or not (row[hi] or row[vi] or row[bi]):
                 continue
             began, ended = day(row[bi]), None if row[ei] == "--->" else day(row[ei])
-            if began > END or ended and ended < START:
+            # EPA sometimes says a violation ended before it began. It still lists it.
+            if began > END or ended and max(began, ended) < START:
                 continue
             key, code, status = row[vi], row[ci], row[si]
             health = row[hi] == "Y"
@@ -370,6 +371,7 @@ def spells(held):
     """The dates of violations of one rule. Ones that follow each other without a gap are said together."""
     runs = []
     for _, _, _, _, began, ended, _ in sorted(held, key=lambda v: (v[4], v[5] or "9999")):
+        ended = ended and max(began, ended)
         last = runs[-1] if runs else None
         if last and (last[1] is None or date.fromisoformat(began) <= date.fromisoformat(last[1]) + timedelta(1)):
             last[1] = None if ended is None or last[1] is None else max(last[1], ended)
@@ -406,9 +408,9 @@ def items(place, pid, events, shared, several):
     for words, held in kinds.items():
         runs = spells(held)
         _, code, rule, substance = held[0][:4]
-        text = f"{'One violation' if len(held) == 1 else f'{len(held)} violations'}, {dated(runs)}. {fixed(held)}" + (f" Water system {pid}." if several else "")
+        text = f"{'One violation' if len(held) == 1 else f'{len(held)} violations'}, {dated(runs)}. {fixed(held)}" + " EPA gives an end date before the start." * any(v[5] and v[5] < v[4] for v in held) + (f" Water system {pid}." if several else "")
         yield [f"{pid}-{code}-{substance}" + (f"-{place.split('/')[-1]}" if shared else ""), place, "results", min(v[4] for v in held),
-               "" if any(v[5] is None for v in held) else max(v[5] for v in held), words[0].upper() + words[1:], text, "done", PAGE.format(pid), "sdwis",
+               "" if any(v[5] is None for v in held) else max(max(v[4:6]) for v in held), words[0].upper() + words[1:], text, "done", PAGE.format(pid), "sdwis",
                f"SDWA_VIOLATIONS_ENFORCEMENT.csv, system {pid}, code {code}"]
 
 

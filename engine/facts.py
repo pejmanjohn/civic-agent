@@ -593,27 +593,27 @@ class Facts:
         found = f"{count(n)} health violation{'s' * (n != 1)}" if n else f"no health violations but {tests}" if late else "no health violations and no missed tests"
         say = f"The EPA lists {found} at the water system {p['name']} is served by, from October 2021 to September 2026."
         if n:
-            say += self._rules(p, n)
-            if still:
-                say += (" None is still open." if n > 1 else " It isn't open any more.") if not still[2] else " It is still open." if n == 1 else f" {count(still[2])} {'is' if still[2] == 1 else 'are'} still open."
+            say += self._rules(p)
+            it = "it" if n == 1 else "all of them"
+            say += (f" The EPA has archived {'it' if n == 1 else 'some of them'} and doesn't say if {'it was' if n == 1 else 'they were'} fixed." if not still else f" The EPA marks {it} resolved." if not still[2] else
+                    " It is still open." if n == 1 else f" {count(still[2])} {'is' if still[2] == 1 else 'are'} still open.")
             if late:
                 say += f" The EPA also lists {tests}."
         elif late:
-            say += " So nobody can be sure that the water met every limit in that time."
+            say += f" So nobody can be sure that the water met every limit when {'that test was' if late == 1 else 'those tests were'} due."
         short, label = (count(n), "health violations in five years") if n else (count(late), "violations for missed or late tests in five years, and no health violations") if late else ("no", "health violations or missed tests in five years")
         return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0], short, label, "water")
 
-    def _rules(self, p, n):
+    def _rules(self, p):
         """What was wrong, and when. The newest first."""
         kinds = self.broken[p["pk"]]
         if not kinds:
             return ""
-        began, ended = min(k[1] for k in kinds), "" if any(not k[2] for k in kinds) else max(k[2] for k in kinds)
-        dates = f"from {spoken(began)} to {spoken(ended)}" if ended else f"since {spoken(began)}"
+        began, ended = spoken(min(k[1] for k in kinds)), "" if any(not k[2] for k in kinds) else spoken(max(k[2] for k in kinds))
         if len(kinds) == 1:
-            return f" {'It was' if n == 1 else 'All were'} for {kinds[0][0]}, {dates}."
+            return f" What was wrong: {kinds[0][0]}, " + (f"from {began} to {ended}." if ended else f"since {began}.")
         names = [k[0] for k in kinds[:3]] + [f"{len(kinds) - 3} other kind{'s' * (len(kinds) != 4)}"] * (len(kinds) > 3)
-        return f" They were for {'; '.join(names[:-1])}; and {names[-1]}, {dates}."
+        return f" What was wrong: {'; '.join(names[:-1])}; and {names[-1]}. The first began {began}" + (f", and the last ended {ended}." if ended else ".")
 
     def enrolled(self, p):
         rows = self.rows[STUDENTS + "students", ""].get(p["pk"])

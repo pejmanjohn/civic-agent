@@ -17,7 +17,7 @@
     "spending": {
       "record": "spending",
       "label": "Spending",
-      "definition": "Includes buildings and interest. A separate district may run schools, fire, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
+      "definition": "Includes buildings and interest. A separate district may run schools, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
       "unit": "usd",
       "basis": "filed_actual"
     },
@@ -60,7 +60,7 @@
   "files": {
     "name": "figures.zip",
     "size": 16125533,
-    "url": "",
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/spending-governments-2.zip",
     "sha256": "da2542138d2c8e387f7ef13b6e3e6d1e985a6506f32ed37fba6ac541a08966bd"
   }
 }

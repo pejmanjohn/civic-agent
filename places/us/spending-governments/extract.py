@@ -201,7 +201,7 @@ SOURCE = dict(
         "spending": measure(
             "spending",
             "Spending",
-            "Includes buildings and interest. A separate district may run schools, fire, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
+            "Includes buildings and interest. A separate district may run schools, water or libraries. From 2022 it counts payments into a government's own pension fund, so don't compare 2017 with later years.",
         ),
         "revenue": measure(
             "taxes",
