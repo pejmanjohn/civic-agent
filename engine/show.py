@@ -11,10 +11,9 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 
 from engine import github, national, opening as words, records, registry, site, source, wanted
-from engine.facts import lower, when
+from engine.facts import CHANGES, MONTHS, lower, when
 
 WIDTH = 118
-MONTHS = words.MONTHS
 
 
 @dataclass
@@ -340,15 +339,17 @@ def plain(place) -> list[str]:
 
     if place.kind in ("city", "town"):
         held = column("about-population", "population")
-        now, then = held.get("2025"), held.get("2020")
-        if now is not None and then and (then >= 1000 or abs(now - then) >= 50):
-            return [words.lived(place.name, now, then), "(Census Bureau, July 2025)"]
+        now, then, next_year = held.get("2025"), held.get("2020"), held.get("2021")
+        if now is not None and now >= 1000:
+            # As in facts.py: some towns look half empty in July 2020, and a very big change is seldom only people who moved.
+            sure = then and not (next_year and abs(next_year / then - 1) > 0.05) and abs(now / then - 1) <= CHANGES["people"] / 100
+            return [words.lived(place.name, now, then if sure else None), "(Census Bureau, July 2025)"]
     if place.kind == "school":
         held = column("services-schools", "students")
         first = words.first_count(place.state)
         now, then = held.get("2025-26"), held.get(first, 0)
-        if now is not None and then >= 100:
-            return [words.enrolled(place.name, now, then, first), "(National Center for Education Statistics, 2025-26)"]
+        if now:
+            return [words.enrolled(place.name, now, then if then >= 100 else 0, first), "(National Center for Education Statistics, 2025-26)"]
     county = registry.place(place.counties[0]) if place.counties else None
     if county and place.kind in ("city", "town", "school", "district"):
         same = sum(p.kind == place.kind and p.active and bool(p.census_id) and county.id in p.counties for p in registry.places(place.state).values())
