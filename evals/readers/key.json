@@ -213,7 +213,7 @@
     "id": "status",
     "what": "The state still calls these working figures, subject to change",
     "big": true,
-    "ours": "numbers final"
+    "ours": "won't change these numbers"
    },
    {
     "id": "wrong in the state's file",
@@ -562,7 +562,7 @@
   ],
   "fair": [
    "^Marfa's city property",
-   "numbers provisional",
+   "may still change",
    "^Maintenance and operations$",
    "^County, school"
   ]
