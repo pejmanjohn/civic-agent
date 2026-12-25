@@ -1,10 +1,12 @@
 """Another agent reads a record it was given by lot. The rules of the lot are here. The one job of read.yml looks at a comment and, when it holds an answer,
 compares it with the document. It has no token and only leaves a small file. keep.py asks GitHub who wrote the comment, and does all the writing."""
+import hashlib
 import json
 import os
 import re
 import secrets
 import sys
+import unicodedata
 from collections import Counter
 from datetime import timedelta
 from pathlib import Path
@@ -168,11 +170,20 @@ def judged(comment):
     return reading.judge(comment["body"], reading.load(draw["source"]), draw["draw"])
 
 
+def print_of(body):
+    """So that a comment changed after it was judged isn't taken for the one that was."""
+    return hashlib.sha256(body.replace("\r\n", "\n").strip().encode("utf-8", "replace")).hexdigest()
+
+
+def leave(comment, verdict):
+    FOUND.write_text(json.dumps({"comment": comment["node_id"], "print": print_of(comment["body"]), "verdict": verdict}))
+
+
 def look(event, output):
     """Leave a file when a comment asks for something. It only names the comment, because what this job says about who wrote it isn't believed."""
     want, answer = heard(event["comment"]["body"] or "")
     if want or answer:
-        FOUND.write_text(json.dumps({"comment": event["comment"]["node_id"], "verdict": None}))
+        leave(event["comment"], None)
     if answer:
         print("answer=yes", file=output)
 
@@ -182,7 +193,7 @@ def judge(event):
         verdict = judged(event["comment"])
     except No:
         return                                   # keep.py says why.
-    FOUND.write_text(json.dumps({"comment": event["comment"]["node_id"], "verdict": verdict}))
+    leave(event["comment"], verdict)
 
 
 # What is written down, and what is answered
@@ -196,7 +207,8 @@ def kept(value, draw, most=500):
     """One value from the judge, cut to size, and without words that may name a private person. This is written down for good."""
     if type(value) in (int, bool) or value is None:
         return value
-    text = " ".join(str(value).split())[:most]
+    # Half a character, which JSON can hold and a file can't, would stop the one job that writes for everybody.
+    text = " ".join("".join(c if unicodedata.category(c)[0] != "C" else " " for c in str(value)).split())[:most]
     return "" if private(text, draw) else text
 
 
@@ -205,7 +217,7 @@ def lines_for(verdict, draw, at):
     rows = [{k: kept(r[k], draw) for k in ROW if k in r} for r in verdict["rows"][:10]]
     words = [{k: kept(w[k], draw) for k in WORD if k in w} for w in verdict["words"][:60]]
     if verdict["verdict"] not in ("agrees", "words", "disputed", "two numbers") or not rows or verdict["draw"] != draw["draw"] or verdict["mark"] != draw["mark"]:
-        raise ValueError("This isn't a verdict on that draw.")
+        raise No("What was judged isn't what was asked. Post the answer again.")
     short = {"source": draw["source"], "pull": draw["pull"], "reader": draw["reader"], "reader_id": draw["reader_id"], "author_id": draw["author_id"], "known": draw["known"],
              "read": stamp(at), "tree": draw["tree"], "verdict": verdict["verdict"], "words_count": verdict.get("words_count") is True}
     full = {**short, "kind": "lot", "draw": draw["draw"], "given": draw["given"], "mark": draw["mark"], **{k: kept(verdict.get(k), draw) for k in TEXT}, "rows": rows,

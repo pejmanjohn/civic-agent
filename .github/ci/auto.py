@@ -1,6 +1,6 @@
 """Records go in by themselves, when the owner has written `auto on`. Off until then. Only what stands on lists A and B of "Today" goes in: the checks passed, the
 website is official, nothing was flagged, and what has numbers was read again by a second agent picked by lot. Votes, people in office, tribal nations, files for
-1,000 places and everything with a doubt wait for the owner."""
+1,000 places, anything with a script and everything with a doubt wait for the owner."""
 import sys
 import time
 from datetime import timedelta
@@ -58,7 +58,8 @@ def candidates(pulls, book, at):
     import today
     letters = ledger.switch(book)["auto"]
     found = today.sort(pulls, book, at.date())
-    fine = lambda p: when(p.pushed) <= at - QUIET and (p.facts["kind"] == "link" or any(r["known"] and r["words_count"] for r in p.reads))
+    # A script is somebody's code. It runs without any secret here, but next year somebody runs it on their own computer.
+    fine = lambda p: when(p.pushed) <= at - QUIET and not p.facts["script"] and (p.facts["kind"] == "link" or any(r["known"] and r["words_count"] for r in p.reads))
     return [(p, letter) for letter in letters for p, _ in today.order(found[letter], book, at) if fine(p)]
 
 

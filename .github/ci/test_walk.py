@@ -345,7 +345,7 @@ class Alone(World):
         stranger = change(p, reads=({**p.reads[0], "known": False},))
         small = change(p, reads=({**p.reads[0], "words_count": False},))
         facts = lambda **more: change(p, facts={**p.facts, **more})
-        for q in (soon, stranger, small, change(p, reads=()), facts(places=1000), facts(kind="entries", reads=2), facts(warnings=1), facts(kind="link", reads=0), change(p, result="look closely"),
+        for q in (soon, stranger, small, change(p, reads=()), facts(places=1000), facts(kind="entries", reads=2), facts(warnings=1), facts(kind="link", reads=0), facts(script=1), change(p, result="look closely"),
                   change(p, source="id/boise/payments"), change(p, source="id/boise/officials"), change(p, source="or/eugene/budget"), change(p, reads=({**p.reads[0], "verdict": "words"},))):
             self.assertEqual(may(q), [], q)
         self.assertEqual(may(p, orders=[*self.book()["orders"], {"source": BOISE, "held": True, "at": "x", "by": "owner"}]), [])
@@ -456,6 +456,49 @@ class Trouble(World):
         self.assertEqual(len(self.reads()), 1)
         self.keep()
         self.assertEqual((len(self.reads()), hub.labels(7)), (1, {"ready"}))
+
+    def test_one_bad_answer_does_not_stop_the_others(self):
+        hub = self.hub
+        hub.pull(7, self.folder())
+        hub.pull(8, {"README.md": "mine\n"}, READER)
+        self.checked(7)
+        draw = self.drawn(8)
+        half = self.answer(draw).replace('"expected": "What was spent"', '"expected": "\\ud800 half a character"')
+        real, edited, gone = read.lines_for, hub.says(8, "/read", person("late", 9)), hub.says(8, "/read", person("deleted", 10))
+        with mock.patch.object(read, "lines_for", lambda verdict, d, at: real(verdict, d, at) if d["reader"] == "reader" else 1 / 0), mock.patch("builtins.print"):
+            self.commented(gone, hub.says(7, half), edited)
+        self.assertEqual(self.reads()[0]["expected"], "half a character")
+        self.assertIn("nothing here for you to read right now", hub.last(8))
+        # Judged as one thing and changed into another before anybody looked.
+        hub.pull(9, self.folder("id/nampa/budget"), person("other", 11))
+        self.checked(9)
+        draw = self.drawn(8)
+        event = hub.says(9, self.answer(draw).replace("Boise", "Boise"))
+        with mock.patch.object(hub, "ask", hub.ask):
+            self.sync()
+            out = __import__("io").StringIO()
+            read.look(event, out)
+            read.judge(event)
+            hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": read.FOUND.read_text()}))
+            hub.comment(event["comment"]["node_id"])["body"] = event["comment"]["body"].replace("What was spent", "Something else")
+            self.keep()
+        self.assertIn("you changed this comment after it was looked at", hub.last(9))
+        with mock.patch.object(keep.read, "lot", side_effect=ZeroDivisionError), mock.patch("builtins.print"):
+            self.commented(hub.says(8, "/read", person("late", 9)))
+        self.assertIn("broke our reader", hub.last(8))
+
+    def test_a_deleted_comment_and_a_tired_github(self):
+        hub = self.hub
+        hub.pull(7, self.folder())
+        hub.pull(8, {"README.md": "mine\n"}, READER)
+        self.checked(7)
+        gone = hub.says(8, "/read", person("deleted", 10))
+        hub.comments[8].remove(hub.comment(gone["comment"]["node_id"]))
+        with mock.patch.object(graph, "since", lambda logins: refuse(403, "slow down")), mock.patch("builtins.print"):
+            self.commented(gone, hub.says(8, "/read", READER))
+        self.assertEqual(self.book()["draws"], [])
+        self.keep()
+        self.assertEqual([d["reader"] for d in self.book()["draws"]], ["reader"])
 
     def test_when_the_notes_are_gone(self):
         hub = self.hub

@@ -141,7 +141,7 @@ def auto(on, which, at):
     what = {"A": "- Links: the page opened, and it is on the publisher's own official website. **No second agent reads these.** For records with numbers only, write \x60auto on B\x60.",
             "B": "- Records with numbers: a machine found them on the page, a second agent picked by lot read them again, and nothing was flagged."}
     return "\n".join(["**On.** Each hour these go in by themselves, at most 100, and none sooner than an hour after its last push:", "", *(what[l] for l in letters), "",
-                      "Votes, people in office, tribal nations, files for 1,000 places and more, corrections, and everything with a doubt still wait for you. "
+                      "Votes, people in office, tribal nations, files for 1,000 places and more, corrections, anything with a script, and everything with a doubt still wait for you. "
                       "If more than 1 in 50 turns out wrong, it turns itself off and tells you here. To stop it at once: \x60auto off\x60"])
 
 

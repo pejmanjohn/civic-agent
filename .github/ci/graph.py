@@ -81,7 +81,9 @@ def ask(query, **values):
     done = subprocess.run(["gh", "api", "graphql", "--input", "-"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60,
                           input=json.dumps({"query": query, "variables": values}).encode())
     said = json.loads(done.stdout or b"{}")
-    if not isinstance(said.get("data"), dict) or said.get("errors") and not query.startswith("mutation"):
+    # One comment that was deleted, or one label that is gone, is no reason to throw the other answers away.
+    partly = query.startswith("mutation") or query is COMMENTS and all(e.get("type") == "NOT_FOUND" for e in said.get("errors") or [])
+    if not isinstance(said.get("data"), dict) or said.get("errors") and not partly:
         raise subprocess.CalledProcessError(done.returncode or 1, "gh api graphql", done.stdout, done.stderr)
     if said["data"].get("rateLimit"):
         left["points"] = said["data"]["rateLimit"]["remaining"]

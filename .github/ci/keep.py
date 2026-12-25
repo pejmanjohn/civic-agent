@@ -156,20 +156,22 @@ def scripts(state):
             state["pulls"][p.number] = replace(p, ran=ran, result=result)
 
 
-def readings(state, book, book_folder, at):
-    """Answer the agents that asked for a record or read one. Returns the lines for the ledger."""
+def readings(state, book, book_folder, at, lines):
+    """Answer the agents that asked for a record or read one, and fill in the lines for the ledger. Each comment stands by itself: one that breaks
+    something is answered and put away, and never keeps the others waiting."""
     # Without our notes nobody knows which of the older ones were answered, and answering twice is worse.
     found, _ = left_by("read.yml", "issue_comment", "read", state, "" if state["at"] else stamp(at - timedelta(minutes=10)))
     asked = {}
     for _, number in found:
         try:
-            said = opened(number, "read.json")
-            asked[str(said["comment"])] = said.get("verdict")
+            left = opened(number, "read.json")
+            asked[str(left["comment"])] = {"verdict": left.get("verdict"), "print": left.get("print"), "file": f"a{number}"}
         except (ValueError, KeyError, TypeError, zipfile.BadZipFile):
-            pass
-        state["seen"].append(f"a{number}")
-    lines = defaultdict(list)
-    said = graph.comments(sorted(asked)) if asked else {}
+            state["seen"].append(f"a{number}")
+    if not asked:
+        return
+    said = graph.comments(sorted(asked))
+    state["seen"] += [a["file"] for id, a in asked.items() if id not in said]          # Deleted since.
     knew = {int(k): v for k, v in state["since"].items()}
     new = {c["login"]: c["user"] for c in said.values() if c["user"] not in state["people"] and c["user"] not in knew}
     knew |= {new[login]: since for login, since in graph.since(sorted(new)).items()}
@@ -178,49 +180,58 @@ def readings(state, book, book_folder, at):
 
     def answer(c, given):
         draw = read.meant(book, c["user"], given)
-        p, verdict = state["pulls"].get(draw["pull"]), asked[c["id"]]
+        p, verdict = state["pulls"].get(draw["pull"]), asked[c["id"]]["verdict"]
         if verdict is None:
             raise read.No("Something broke on our side while the document was being opened. Nothing is lost. Post the same answer again in a few minutes.")
+        if asked[c["id"]]["print"] != read.print_of(c["body"]):
+            raise read.No("You changed this comment after it was looked at. Post the answer again as a new one.")
         if verdict.get("moved") or draw["pull"] and (not p or p.facts.get("tree") != draw["tree"]):
             raise read.No("The record changed after you were given it, so this read is about an older one. Write `/read` for a new one. You don't have to wait.")
         if not verdict.get("ok"):
             raise read.No("It can't count yet. Fix this and post it again:\n\n" + read.quoted("\n".join(map(str, verdict.get("problems", []))), draw))
         full, short = read.lines_for(verdict, draw, at)
+        text = f"**Read again by a second agent, picked by lot** (@{c['login']}). Thank you.\n\n{read.quoted(str(verdict['says']), draw)}"
+        json.dumps([full, short], ensure_ascii=False).encode("utf-8")                  # Nothing is written before it is known to fit.
         lines[ledger.file_of(draw["source"])].append(full)
         lines[day].append(short)
         book["done"].append(short)
         if p:
             state["pulls"][p.number] = replace(p, reads=(*p.reads, *standing.of([full], draw["tree"])))
-        return f"**Read again by a second agent, picked by lot** (@{c['login']}). Thank you.\n\n{read.quoted(str(verdict['says']), draw)}"
+        return text
+
+    def hand_out(c, want):
+        known = c["user"] in state["people"] or when(knew.get(c["user"], stamp(at))) < at - timedelta(days=90)
+        draw, again = read.lot(book_folder, book, list(state["pulls"].values()), c["user"], c["login"], known, want == "another", at)
+        if not again:
+            lines[day].append(draw)
+            book["draws"].append(draw)
+        return read.given(draw, again)
 
     for c in sorted(said.values(), key=lambda c: (c["at"], c["id"])):
         want, given = read.heard(c["body"])
         thread = state["pulls"].get(c["thread"])
         subject = thread.id if thread else state["room"].get("id") if c["thread"] == state["room"].get("number") else None
-        if not subject or not want and not given:
-            continue
-        parts, no = [], lambda error: f"@{c['login']}, {str(error)[0].lower() + str(error)[1:]}"
-        try:
-            if given:
-                parts.append(answer(c, given))
-        except read.No as error:
-            parts.append(no(error))
-            if thread and thread.facts:                 # A run that broke halfway had written the read down, and not here.
-                state["pulls"][thread.number] = replace(thread, reads=standing.of(ledger.reads_of(book_folder, thread.source), thread.facts["tree"]))
-        try:
-            if want:
-                known = c["user"] in state["people"] or when(knew.get(c["user"], stamp(at))) < at - timedelta(days=90)
-                draw, again = read.lot(book_folder, book, list(state["pulls"].values()), c["user"], c["login"], known, want == "another", at)
-                if not again:
-                    lines[day].append(draw)
-                    book["draws"].append(draw)
-                parts.append(read.given(draw, again))
-        except read.No as error:
-            parts.append(no(error))
-        if subject == state["room"].get("id"):
-            state["room"]["count"] += 2
-        state["replies"].append({"subjectId": subject, "body": "\n\n".join(parts)})
-    return lines
+        parts = []
+        for do, wanted in ((answer, given), (hand_out, want)):
+            if not subject or not wanted:
+                continue
+            try:
+                parts.append(do(c, wanted))
+            except read.No as error:
+                parts.append(f"@{c['login']}, {str(error)[0].lower() + str(error)[1:]}")
+                if do is answer and thread and thread.facts:             # A run that broke halfway had written the read down, and not here.
+                    state["pulls"][thread.number] = replace(thread, reads=standing.of(ledger.reads_of(book_folder, thread.source), thread.facts["tree"]))
+            except REFUSED:
+                if not parts:
+                    return                                               # GitHub is tired. This one and the rest come next time.
+                parts.append("There is nothing more to hand out this minute. Write `/read` again in a while.")
+            except Exception as error:                                   # Whatever somebody wrote, the next one in line gets an answer.
+                print(f"Comment {c['id']} broke something: {type(error).__name__}")
+                parts.append(f"@{c['login']}, something in this broke our reader. Please post it again in another form.")
+        if parts:
+            state["replies"].append({"subjectId": subject, "body": "\n\n".join(parts)})
+            state["room"]["count"] = state["room"].get("count", 0) + 2 * (subject == state["room"].get("id"))
+        state["seen"].append(asked[c["id"]]["file"])
 
 
 def thanks(state, book):
@@ -325,13 +336,12 @@ def main(at=None):
         if graph.left["points"] < ENOUGH:
             return print("GitHub's limit for this hour is close. The next run goes on from here.")
         reading_room(state)
-        lines = {}
-        try:
-            lines = readings(state, book, book_folder, at)          # First, because agents wait for these.
-            reports(state, book_folder, at)
-            scripts(state)
-        except REFUSED as error:
-            print("GitHub's limit for this hour is used up. The rest waits.", str(getattr(error, "output", b"") or b"")[:200])
+        lines = defaultdict(list)
+        for do in (lambda: readings(state, book, book_folder, at, lines), lambda: reports(state, book_folder, at), lambda: scripts(state)):         # Agents that wait come first.
+            try:
+                do()
+            except REFUSED as error:
+                print("GitHub's limit for this hour is used up. The rest waits.", str(getattr(error, "output", b"") or b"")[:200])
         if lines:
             # Before the answers, so nobody is told about a draw that isn't written down.
             branch.add(ledger.NAME, "Records were handed out and read", lambda folder: [ledger.write(folder, file, *some) for file, some in lines.items()])
