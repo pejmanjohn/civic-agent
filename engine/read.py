@@ -845,7 +845,7 @@ def begin(name: str = "", draw: str = "") -> str:
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
         used = list(dict.fromkeys(q.doc for q in asked if q.doc))
-        if any(not (source.CACHE / "documents" / str(papers.docs[d].get("sha256") or "none").lower()).is_file() for d in used if d in papers.docs):
+        if any(not ((kept := source.kept_document(papers.docs[d])) and kept.is_file()) for d in used if d in papers.docs):
             print("Opening the official documents. Some websites take a minute or two.", file=sys.stderr, flush=True)
         papers.open(used)
         for doc in used:
