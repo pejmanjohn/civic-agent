@@ -763,8 +763,8 @@ class Script(unittest.TestCase):
     def test_what_a_script_says_is_only_ever_a_quote(self):
         """The container is replaced by a shell here. What counts is what is made of its words."""
         real = subprocess.Popen
-        for command, why, words in (("printf '::error::x\n\033[31mred ##[error]y\n' >&2; exit 3", "error", [": :error: :x", "[31mred # #[error]y"]), ("exit 3", "error", ["It ended with code 3 and said nothing."]),
-                                    ("yes noise | head -c 3000000 >&2; exit 1", "error", ["noise"] * 3), ("exit 137", "error", ["It used more than 1 GB of memory."]), ("exit 124", "slow", ["It took longer than 160 seconds."]),
+        for command, why, words in (("printf '::error::x\n\033[31mred ##[error]y::z\n' >&2; exit 3", "error", ["[31mred # #[error]y: :z"]), ("exit 3", "error", ["It ended with code 3 and said nothing."]),
+                                    ("yes noise | head -c 3000000 >&2; exit 1", "error", ["noise"]), ("exit 137", "error", ["It used more than 1 GB of memory."]), ("exit 124", "slow", ["It took longer than 160 seconds."]),
                                     ("echo 'urllib.error.HTTPError: HTTP Error 403: Forbidden' >&2; exit 1", "site", ["urllib.error.HTTPError: HTTP Error 403: Forbidden"]),
                                     ("echo 'urllib.error.HTTPError: HTTP Error 404: Not Found' >&2; exit 1", "error", ["urllib.error.HTTPError: HTTP Error 404: Not Found"])):
             with tempfile.TemporaryDirectory() as folder, self.assertRaises(extract.Stopped) as stopped, \

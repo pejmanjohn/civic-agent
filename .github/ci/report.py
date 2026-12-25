@@ -128,7 +128,7 @@ RAN = {"none": "It hasn't run. Read it first. If it looks harmless, press **Appr
        "site": "The publisher's site didn't answer GitHub's computers. That isn't your fault, and it doesn't hold your record back.",
        "slow": "It didn't finish in time on GitHub's computers. That doesn't hold your record back.",
        "numbers": "It made other numbers than the ones in your folder. Here are the first of them.",
-       "error": "It stopped before it was done. This is the last it said.",
+       "error": "It stopped before it was done. This is its last line.",
        "failure": "It didn't make the same tables, or it stopped. The failed job says why."}
 TO_FIX = ("numbers", "error", "failure")
 
