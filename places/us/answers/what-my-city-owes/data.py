@@ -91,11 +91,26 @@ AUDITED = {
 }
 
 
+# Wisconsin cities we set beside their own audits for 2021: what the audit says, then the Census count. The page's sources hold the same numbers.
+AUDITED_WI = {
+    "wi/appleton": ("$185.8 million", "$282 million"), "wi/wausau": ("$191.9 million", "$305.9 million"),
+    "wi/marshfield": ("$89.3 million", "$132.5 million"), "wi/madison": ("$807.4 million", "$1,148.1 million"),
+    "wi/oshkosh": ("$336.4 million", "$565.5 million"), "wi/green-bay": ("$219.4 million", "$302.1 million"),
+    "wi/racine": ("$178.9 million", "$178.9 million"), "wi/kaukauna": ("$135.5 million", "$135.5 million"),
+}
+
+
 def say_place(row):
     kind = MANY[row["kind"]]
+    if row["id"] in AUDITED_WI:
+        audit, count = AUDITED_WI[row["id"]]
+        if audit == count:
+            return (f"{{place}} owed **{audit}**, by its own audit for 2021, and the Census count agrees. We still left Wisconsin out of the comparisons. "
+                    "In six of eight cities we checked there, the count is about one and a half times what the audit says.")
+        return f"{{place}} owed **{audit}**, by its own audit for 2021. The Census count says {count}, which is too high, so we go by the audit."
     if row["id"].startswith("wi/"):
-        return ("We can't tell you yet how much {place} owes. The 2022 count looks wrong for Wisconsin. For six of eight cities there, "
-                "it is about one and a half times what the city's own audit says. The yearly financial report of {place} should say.")
+        return ("We don't show a number for {place}, because the 2022 count looks wrong for Wisconsin. In six of eight cities we checked there, "
+                "it is about one and a half times what the city's own audit says. The yearly financial report of {place} should have the real figure.")
     if row["id"] in AUDITED:
         return "We can't tell you yet how many months of income {place} owes. " + AUDITED[row["id"]]
     if row["months"] is None:
@@ -128,7 +143,7 @@ def say_place(row):
 
 def say_state(row):
     if row["months"] is None:
-        return "We left {place} out, because its numbers in the 2022 count look wrong. For six of eight cities there, the debt is about one and a half times what the city's own audit says."
+        return "Cities in {place} aren't in the comparisons on this page. In six of eight we checked, the Census count is about one and a half times what the city's own audit says."
     if row["cities"] == 1:
         return f"Only one {{place}} city is in this count. It owed **{months(row['months'], 'months')}** of its income."
     if row["cities"] < 20:
