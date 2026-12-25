@@ -959,7 +959,7 @@ class Script(unittest.TestCase):
     def test_its_author_can_try_it_first(self):
         """Really run, without a container. The tables it is compared with aren't there, and neither are other programs."""
         here = lambda text: ((self.folder / "extract.py").write_text(text), subprocess.run([sys.executable, "-I", extract.__file__, "here", str(self.folder)], capture_output=True, text=True,
-                                                                                            env={k: v for k, v in os.environ.items() if k not in ("CI", "GITHUB_ACTIONS")} | {"SECRET": "x"}))[1]
+                                                                                            env={k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"} | {"SECRET": "x", "CI": "true"}))[1]
         write = f"open('figures.csv', 'w').write({self.ROWS!r})\n"
         for text, code, words in ((write, 0, "The same tables came out."), (write.replace(",9,", ",8,"), 1, "9, actual in the folder, 8, actual from the script"), ("import os\nassert 'SECRET' not in os.environ\n" + write, 0, "same"),
                                   ("raise TimeoutError('timed out')", 0, "didn't answer"), ("open('figures.csv')", 1, "Leave the script out"), ("import subprocess\nsubprocess.run(['git'])", 1, "No such file or directory: 'git'")):
@@ -969,6 +969,8 @@ class Script(unittest.TestCase):
             self.assertFalse(extract.SAID.is_file())
         with patch.dict(os.environ, GITHUB_ACTIONS="true"), self.assertRaisesRegex(SystemExit, "closed container"):
             extract.run_here(self.folder)
+        done = subprocess.run([sys.executable, "-I", extract.__file__, "here", str(self.folder.parent)], capture_output=True, text=True)
+        self.assertEqual((done.returncode, done.stdout), (0, "There is no extract.py here, so there is nothing to run.\n"))
 
     def test_the_same_rows_in_another_order_and_another_packing_are_the_same(self):
         head, *rows = self.ROWS.splitlines()

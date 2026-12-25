@@ -3,6 +3,9 @@
 python3 -I .github/ci/extract.py <repository>                        the scripts its newest commit brings, on GitHub
 python3 -I .github/ci/extract.py here places/id/boise/budget         your own script, on your own computer, before you send it
 
+The second one uses NO container: the script can do whatever you can. So only `./civic send` calls it. The checks must not, because they also open strangers' folders.
+It ends with 0 when there is nothing to fix, also when the publisher's website is slow or away, or when there is no script. It ends with 1 when there is.
+
 Its workflow has no secret and can't write anything. A stranger can change that workflow in their own copy, so what it says is believed only for a pull request
 that changes one source folder and nothing else, and every word from the script is only ever quoted."""
 import csv
@@ -62,7 +65,7 @@ def run(folder):
 
 def run_here(folder):
     """The same on its author's computer, without the container. It finds no other program there either, so a script that needs one stops here too."""
-    if os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS"):
+    if os.environ.get("GITHUB_ACTIONS"):              # Not CI, which computers that agents rent often have too.
         raise SystemExit("This runs a script without the closed container. Do it only with your own script, on your own computer.")
     try:
         done = subprocess.run([sys.executable, "-I", "-B", "extract.py"], cwd=folder, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
@@ -181,8 +184,9 @@ def main(found, run):
 if __name__ == "__main__":
     if sys.argv[1] == "here":
         mine = Path(sys.argv[2]) / "extract.py"
-        if not mine.is_file():
-            raise SystemExit(f"There is no {mine}.")
-        main([mine], run_here)
+        if mine.is_file():
+            main([mine], run_here)
+        else:
+            print("There is no extract.py here, so there is nothing to run.")
     else:
         main(scripts(Path(sys.argv[1])), run)
