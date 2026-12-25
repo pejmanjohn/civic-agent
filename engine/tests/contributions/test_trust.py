@@ -23,6 +23,20 @@ class Report(PullRequest):
     def test_a_pull_request_that_changes_the_checks(self):
         self.stopped(self.send(self.files() | {".github/workflows/code.yml": "name: Run what a change brings\n"}), "Remove the changes to shared files, checks and answers")
 
+    def test_a_maintainer_who_changes_the_code_and_a_record(self):
+        """The record may only pass with the new code, so the jobs that run it decide. A record by itself is still checked here."""
+        spoiled = self.files() | {"places/id/boise/budget/source.json": {"title": "Needs the new code"}}
+        self.who = {"author_association": "OWNER", "user": {"login": "owner"}}
+        got = self.send(spoiled | {"engine/check.py": "new = True\n"})
+        self.assertFalse(got.stopped, got.says)
+        self.assertEqual(got.doc["sources"], [])
+        self.assertIn("Shared files changed. Check the test results and read the diff.", got.body)
+        self.assertEqual(got.label, "look closely")
+
+    def test_a_maintainer_who_changes_only_a_record(self):
+        self.who = {"author_association": "OWNER", "user": {"login": "owner"}}
+        self.stopped(self.send(self.files() | {"places/id/boise/budget/source.json": {"title": "Not whole"}}))
+
     def test_an_honest_report_says_ready_and_which_commit_it_checked(self):
         import report
         got = self.send()
