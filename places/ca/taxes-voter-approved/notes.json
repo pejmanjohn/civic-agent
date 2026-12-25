@@ -1,0 +1,354 @@
+[
+ {
+  "place": "ca/riverside",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "Less than zero, as filed with the state."
+ },
+ {
+  "place": "ca/districts/joshua-basin-co-water-dist",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2020",
+  "kind": "as_filed",
+  "note": "Less than zero, as filed with the state."
+ },
+ {
+  "place": "ca/districts/bear-valley-community-services-district",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/districts/east-bay-regional-park-district",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/districts/otay-municipal-water-district",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/districts/pioneers-memorial-healthcare-district",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/districts/santa-margarita-water-district",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/industry",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/novato",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/riverside",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/san-carlos",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/santa-monica",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/adelanto",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/alpine-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/anderson-valley",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/anderson-valley",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/bear-valley",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/corning-union-high-school-district",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/dos-palos-oro-loma",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/eureka-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/fillmore",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/gonzales",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/grass-valley",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/gridley",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/horicon",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/lakeside",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/lamont",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/lamont",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/loomis-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/mount-san-jacinto-community-college",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/mountain-view-elementary-school-district-san-bernardino-county",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/needles",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/nicasio",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/piner-olivet-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/red-bluff-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/red-bluff-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/salida-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/san-pasqual-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/somis-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/summerville-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/summerville-union",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/tehachapi",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/ventura",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Much higher than the year before. This is how it appears in the state's file."
+ },
+ {
+  "place": "ca/schools/washington-colony",
+  "measure": "voter_approved",
+  "category": "",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "Much lower than the year before. This is how it appears in the state's file."
+ }
+]

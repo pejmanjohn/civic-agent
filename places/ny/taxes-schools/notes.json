@@ -1,0 +1,26 @@
+[
+ {
+  "place": "ny/schools/ellicottville-central",
+  "measure": "rate",
+  "category": "Town of East Otto, Cattaraugus County",
+  "period": "2024-25",
+  "kind": "as_filed",
+  "note": "This rate is very different from the year before. It is as the comptroller's table prints it."
+ },
+ {
+  "place": "ny/schools/penn-yan-central",
+  "measure": "rate",
+  "category": "Town of Geneva, Ontario County",
+  "period": "2024-25",
+  "kind": "as_filed",
+  "note": "This rate is very different from the year before. It is as the comptroller's table prints it."
+ },
+ {
+  "place": "ny/schools/wappingers-central",
+  "measure": "rate",
+  "category": "Town of Philipstown, Putnam County",
+  "period": "2025-26",
+  "kind": "as_filed",
+  "note": "This rate is very different from the year before. It is as the comptroller's table prints it."
+ }
+]

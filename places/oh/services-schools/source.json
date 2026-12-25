@@ -1,0 +1,44 @@
+{
+  "title": "School bus riders, buses and riders-per-bus targets in Ohio school districts",
+  "publisher": "Ohio Department of Education and Workforce",
+  "url": "https://education.ohio.gov/Topics/Finance-and-Funding/School-Payment-Reports/State-Funding-For-Schools/Traditional-School-Districts",
+  "records": [
+    "services"
+  ],
+  "covers": "600 districts. Riders and buses counted in fall 2024 and fall 2025, from the state's final payment reports. The state's target for riders on each bus, for funding in fiscal years 2025 and 2027. Matched to districts by state ID number.",
+  "leaves_out": "The 11 districts with no target, such as Lakewood City. Students on special education routes, public transit or vans. Spare buses. Fall 2026 counts, which can still change. Brookfield's 2025 buses: state files say both 0 and 3. The state prints no statewide total.",
+  "updates": "Yearly",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "06-30",
+  "measures": {
+    "riders": {
+      "record": "services",
+      "label": "Students who ride a school bus",
+      "unit": "students",
+      "basis": "count",
+      "definition": "Average daily riders in one October week, morning or afternoon, whichever is larger. Students who live in the district, including those it takes to private and charter schools.",
+      "topic": "schools"
+    },
+    "buses": {
+      "record": "services",
+      "label": "School buses in regular use",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Buses assigned to routes, owned by the district or a contractor. Spare buses are not counted. One bus can make several trips a day.",
+      "topic": "schools"
+    },
+    "target": {
+      "record": "services",
+      "label": "State target for riders on each bus",
+      "unit": "count",
+      "basis": "context",
+      "definition": "Not actual riders. The state sets it from riders per square mile, and uses it to decide who gets extra bus money. The 2025 target was used again in 2026. We round to two decimals.",
+      "topic": "schools"
+    }
+  },
+  "headline": {
+    "asks": "Does Ohio expect every school district to fill its buses equally?",
+    "answers": "No. For fiscal year 2027, the state's target runs from 25.48 riders on each bus in Vanlue to 76.43 in Reynoldsburg."
+  }
+}

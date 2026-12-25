@@ -1,0 +1,47 @@
+{
+  "title": "Local bond propositions in Texas",
+  "publisher": "Texas Bond Review Board",
+  "url": "https://data.texas.gov/dataset/Local-Debt-Bond-Election-Results/kbmc-qmvg/about_data",
+  "records": [
+    "elections"
+  ],
+  "covers": "Requests to borrow that cities, counties, school districts and other local districts put to voters, 1951 to May 2026: votes, result and amount. Few are listed before 1997. Governments are matched by name and county.",
+  "leaves_out": "Candidates, tax rate elections, other local questions. 317 governments with no sure match here, mostly water districts (1,143 propositions). Results blank, pending or cancelled. Vote counts of 1 to 0 or 0 to 1, which often stand for a count not given. Two Southside ISD rows.",
+  "updates": "The state says daily",
+  "retrieved": "2026-12-24",
+  "license": "Public domain",
+  "measures": {
+    "votes_for": {
+      "record": "elections",
+      "label": "Votes for",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Votes on one bond proposition, as the state lists them. One voter can vote on several propositions, so these are votes, not voters. Left blank where the state shows one vote or none in all."
+    },
+    "votes_against": {
+      "record": "elections",
+      "label": "Votes against",
+      "unit": "count",
+      "basis": "count",
+      "definition": "Votes on one bond proposition, as the state lists them. One voter can vote on several propositions, so these are votes, not voters. Left blank where the state shows one vote or none in all."
+    },
+    "approved": {
+      "record": "elections",
+      "label": "Borrowing voters approved",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "The most the proposition lets the government borrow. It is not money borrowed or spent. \"Refunding\" means replacing older debt. The Texas total is the one printed in the state's yearly report."
+    },
+    "turned_down": {
+      "record": "elections",
+      "label": "Borrowing voters turned down",
+      "unit": "usd",
+      "basis": "context",
+      "definition": "The amount in propositions that were defeated. The Texas total is the one printed in the state's yearly report."
+    }
+  },
+  "headline": {
+    "asks": "How much local borrowing did Texas voters approve in May 2025?",
+    "answers": "They approved $34.9 billion and turned down $3.7 billion, across the whole state."
+  }
+}

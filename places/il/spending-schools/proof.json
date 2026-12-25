@@ -1,0 +1,7792 @@
+{
+ "documents": [
+  {
+   "id": "afr-2025",
+   "url": "https://www.isbe.net/Documents/AFR-Deficit-Spending.pdf",
+   "sha256": "40cff6451e7bb38e243d608e82287ae24212c1787cbfe25c93b7421d02699b60",
+   "official": "The state's own page for the Illinois State Board of Education links to isbe.net. The Board's School District Financial Profile page links to this file.",
+   "official_url": "https://www.illinois.gov/agencies/agency.isbe.html"
+  }
+ ],
+ "totals": [
+  {
+   "says": "All four funds, every district that filed",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "Totals",
+   "as_printed": "760,603,789",
+   "adds_up": {
+    "measure": "left_over",
+    "period": "FY2025",
+    "place": "*",
+    "kind": "school"
+   }
+  },
+  {
+   "says": "Education fund, every district that filed",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "Totals",
+   "as_printed": "482,098,855",
+   "adds_up": {
+    "measure": "left_over",
+    "period": "FY2025",
+    "place": "*",
+    "kind": "school",
+    "category": "Teaching and most everyday needs (Education Fund)"
+   }
+  },
+  {
+   "says": "Operations and maintenance fund, every district that filed",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "Totals",
+   "as_printed": "205,301,863",
+   "adds_up": {
+    "measure": "left_over",
+    "period": "FY2025",
+    "place": "*",
+    "kind": "school",
+    "category": "Buildings and grounds (Operations and Maintenance Fund)"
+   }
+  },
+  {
+   "says": "Transportation fund, every district that filed",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "Totals",
+   "as_printed": "(152,478,720)",
+   "adds_up": {
+    "measure": "left_over",
+    "period": "FY2025",
+    "place": "*",
+    "kind": "school",
+    "category": "Buses and other student travel (Transportation Fund)"
+   }
+  },
+  {
+   "says": "Working cash fund, every district that filed",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "Totals",
+   "as_printed": "225,681,791",
+   "adds_up": {
+    "measure": "left_over",
+    "period": "FY2025",
+    "place": "*",
+    "kind": "school",
+    "category": "Money kept to lend to the other funds (Working Cash Fund)"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "place": "il",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "Totals",
+   "as_printed": "760,603,789"
+  },
+  {
+   "place": "il/schools/schaumburg",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "05016054004 Schaumburg CCSD 54",
+   "as_printed": "(39,786,433)"
+  },
+  {
+   "place": "il/schools/springfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "51084186025 Springfield SD 186",
+   "as_printed": "(23,592,062)"
+  },
+  {
+   "place": "il/schools/aurora-east",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "31045131022 Aurora East USD 131",
+   "as_printed": "(23,235,819)"
+  },
+  {
+   "place": "il/schools/chicago",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "15016299025 City of Chicago SD 299",
+   "as_printed": "(22,722,302)"
+  },
+  {
+   "place": "il/schools/east-st-louis",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "50082189022 East St Louis SD 189",
+   "as_printed": "(18,312,631)"
+  },
+  {
+   "place": "il/schools/waukegan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "34049060026 Waukegan CUSD 60",
+   "as_printed": "(15,317,496)"
+  },
+  {
+   "place": "il/schools/riverside-brookfield-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "06016208017 Riverside-Brookfield Twp SD 208",
+   "as_printed": "(11,263,917)"
+  },
+  {
+   "place": "il/schools/prairie-hills",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "07016144002 Prairie-Hills ESD 144",
+   "as_printed": "(10,539,572)"
+  },
+  {
+   "place": "il/schools/prairie-hills",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Teaching and most everyday needs (Education Fund)",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "07016144002 Prairie-Hills ESD 144",
+   "as_printed": "(10,911,158)"
+  },
+  {
+   "place": "il/schools/township-high-school-district-211",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "05016211017 Township HSD 211",
+   "as_printed": "(10,371,908)"
+  },
+  {
+   "place": "il/schools/palatine",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "05016015004 Palatine CCSD 15",
+   "as_printed": "(8,843,957)"
+  },
+  {
+   "place": "il/schools/round-lake",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "34049116026 Round Lake CUSD 116",
+   "as_printed": "(8,496,016)"
+  },
+  {
+   "place": "il/schools/lagrange-school-district-105",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "06016105002 La Grange SD 105 South",
+   "as_printed": "(8,481,805)"
+  },
+  {
+   "place": "il/schools/belvidere",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "04004100026 Belvidere CUSD 100",
+   "as_printed": "(7,882,470)"
+  },
+  {
+   "place": "il/schools/freeport",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "08089145022 Freeport SD 145",
+   "as_printed": "(7,854,955)"
+  },
+  {
+   "place": "il/schools/danville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "54092118024 Danville CCSD 118",
+   "as_printed": "(7,297,660)"
+  },
+  {
+   "place": "il/schools/urbana",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "09010116022 Urbana SD 116",
+   "as_printed": "(7,222,306)"
+  },
+  {
+   "place": "il/schools/berwyn-north",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "06016098002 Berwyn North SD 98",
+   "as_printed": "(6,499,862)"
+  },
+  {
+   "place": "il/schools/belleville-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "50082201017 Belleville Twp HSD 201",
+   "as_printed": "(6,265,059)"
+  },
+  {
+   "place": "il/schools/rockford",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "04101205025 Rockford SD 205",
+   "as_printed": "(6,218,512)"
+  },
+  {
+   "place": "il/schools/west-northfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "05016031002 West Northfield SD 31",
+   "as_printed": "(6,121,684)"
+  },
+  {
+   "place": "il/schools/clinton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "17020015026 Clinton CUSD 15",
+   "as_printed": "(5,976,868)"
+  },
+  {
+   "place": "il/schools/richmond-burton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "44063157016 Richmond-Burton CHSD 157",
+   "as_printed": "(5,945,077)"
+  },
+  {
+   "place": "il/schools/pekin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "53090303016 Pekin CSD 303",
+   "as_printed": "(5,843,933)"
+  },
+  {
+   "place": "il/schools/cahokia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "50082187026 Cahokia CUSD 187",
+   "as_printed": "(5,411,279)"
+  },
+  {
+   "place": "il/schools/oak-lawn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "07016229016 Oak Lawn CHSD 229",
+   "as_printed": "(4,971,382)"
+  },
+  {
+   "place": "il/schools/oswego",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "24047308026 CUSD 308",
+   "as_printed": "(4,962,623)"
+  },
+  {
+   "place": "il/schools/harlem",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "04101122022 Harlem UD 122",
+   "as_printed": "(4,859,503)"
+  },
+  {
+   "place": "il/schools/niles",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 1,
+   "near": "05016071002 Niles ESD 71",
+   "as_printed": "(4,649,409)"
+  },
+  {
+   "place": "il/schools/east-maine",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "05016063002 East Maine SD 63",
+   "as_printed": "(4,598,612)"
+  },
+  {
+   "place": "il/schools/community-consolidated-school-district-168",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "07016168004 CCSD 168",
+   "as_printed": "(4,522,497)"
+  },
+  {
+   "place": "il/schools/bradley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "32046061002 Bradley SD 61",
+   "as_printed": "(4,182,298)"
+  },
+  {
+   "place": "il/schools/des-plaines",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "05016062004 CCSD 62",
+   "as_printed": "(4,051,969)"
+  },
+  {
+   "place": "il/schools/wauconda",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "34049118026 Wauconda CUSD 118",
+   "as_printed": "(4,051,369)"
+  },
+  {
+   "place": "il/schools/evanston-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "05016202017 Evanston Twp HSD 202",
+   "as_printed": "(3,963,838)"
+  },
+  {
+   "place": "il/schools/belleville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "50082118002 Belleville SD 118",
+   "as_printed": "(3,925,548)"
+  },
+  {
+   "place": "il/schools/posen-robbins",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "07016143502 Posen-Robbins ESD 143-5",
+   "as_printed": "(3,895,072)"
+  },
+  {
+   "place": "il/schools/kaneland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "31045302026 Kaneland CUSD 302",
+   "as_printed": "(3,847,053)"
+  },
+  {
+   "place": "il/schools/skokie-school-district-73-5",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "05016073502 Skokie SD 73-5",
+   "as_printed": "(3,658,075)"
+  },
+  {
+   "place": "il/schools/herrin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "21100004026 Herrin CUSD 4",
+   "as_printed": "(3,581,720)"
+  },
+  {
+   "place": "il/schools/herscher",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "32046002026 Herscher CUSD 2",
+   "as_printed": "(3,544,749)"
+  },
+  {
+   "place": "il/schools/mercer-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "33066404026 Mercer County School District 404",
+   "as_printed": "(3,512,091)"
+  },
+  {
+   "place": "il/schools/macomb",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "26062185026 Macomb CUSD 185",
+   "as_printed": "(3,485,934)"
+  },
+  {
+   "place": "il/schools/chicago-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "07016170002 Chicago Heights SD 170",
+   "as_printed": "(3,410,295)"
+  },
+  {
+   "place": "il/schools/northbrook-elementary-school-district-27",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "05016027002 Northbrook ESD 27",
+   "as_printed": "(3,264,483)"
+  },
+  {
+   "place": "il/schools/berwyn-south",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "06016100002 Berwyn South SD 100",
+   "as_printed": "(3,213,004)"
+  },
+  {
+   "place": "il/schools/effingham",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "03025040026 Effingham CUSD 40",
+   "as_printed": "(3,188,445)"
+  },
+  {
+   "place": "il/schools/bensenville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "19022002002 Bensenville SD 2",
+   "as_printed": "(3,169,621)"
+  },
+  {
+   "place": "il/schools/komarek",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "06016094002 Komarek SD 94",
+   "as_printed": "(3,140,797)"
+  },
+  {
+   "place": "il/schools/lindop",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "06016092002 Lindop SD 92",
+   "as_printed": "(3,082,792)"
+  },
+  {
+   "place": "il/schools/mendota",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "35050289004 Mendota CCSD 289",
+   "as_printed": "(3,075,881)"
+  },
+  {
+   "place": "il/schools/valley-view-community-unit-school-district-365u",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "56099365U26 Valley View CUSD 365U",
+   "as_printed": "(3,018,076)"
+  },
+  {
+   "place": "il/schools/meridian-community-unit-school-district-223",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "47071223026 Meridian CUSD 223",
+   "as_printed": "(2,959,419)"
+  },
+  {
+   "place": "il/schools/peotone-community-unit-school-district-207u",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "56099207U26 Peotone CUSD 207U",
+   "as_printed": "(2,955,363)"
+  },
+  {
+   "place": "il/schools/lyons",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "06016103002 Lyons SD 103",
+   "as_printed": "(2,952,995)"
+  },
+  {
+   "place": "il/schools/kankakee",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "32046111025 Kankakee SD 111",
+   "as_printed": "(2,897,263)"
+  },
+  {
+   "place": "il/schools/barrington",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "34049220026 Barrington CUSD 220",
+   "as_printed": "(2,865,132)"
+  },
+  {
+   "place": "il/schools/ottawa",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "35050141002 Ottawa ESD 141",
+   "as_printed": "(2,795,416)"
+  },
+  {
+   "place": "il/schools/northbrook-school-district-28",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "05016028002 Northbrook SD 28",
+   "as_printed": "(2,685,561)"
+  },
+  {
+   "place": "il/schools/east-moline",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "49081037002 East Moline SD 37",
+   "as_printed": "(2,675,414)"
+  },
+  {
+   "place": "il/schools/canton-union",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 2,
+   "near": "26029066025 Canton Union SD 66",
+   "as_printed": "(2,616,038)"
+  },
+  {
+   "place": "il/schools/morris-school-district-54",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "24032054002 Morris SD 54",
+   "as_printed": "(2,519,253)"
+  },
+  {
+   "place": "il/schools/lagrange-school-district-102",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "06016102002 La Grange SD 102",
+   "as_printed": "(2,441,544)"
+  },
+  {
+   "place": "il/schools/hoopeston",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "54092011026 Hoopeston Area CUSD 11",
+   "as_printed": "(2,424,110)"
+  },
+  {
+   "place": "il/schools/mokena",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "56099159002 Mokena SD 159",
+   "as_printed": "(2,388,589)"
+  },
+  {
+   "place": "il/schools/pecatonica",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "04101321026 Pecatonica CUSD 321",
+   "as_printed": "(2,371,498)"
+  },
+  {
+   "place": "il/schools/geneseo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "28037228026 Geneseo CUSD 228",
+   "as_printed": "(2,353,279)"
+  },
+  {
+   "place": "il/schools/community-unit-school-district-200",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "19022200026 CUSD 200",
+   "as_printed": "(2,146,769)"
+  },
+  {
+   "place": "il/schools/sd-45-dupage-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "19022045002 SD 45 DuPage County",
+   "as_printed": "(2,143,337)"
+  },
+  {
+   "place": "il/schools/sd-45-dupage-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Buildings and grounds (Operations and Maintenance Fund)",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "19022045002 SD 45 DuPage County",
+   "as_printed": "(538,102)"
+  },
+  {
+   "place": "il/schools/troy-community-consolidated-school-district-30c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "56099030C04 Troy CCSD 30C",
+   "as_printed": "(2,077,065)"
+  },
+  {
+   "place": "il/schools/east-peoria-school-district-86",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "53090086002 East Peoria SD 86",
+   "as_printed": "(2,004,261)"
+  },
+  {
+   "place": "il/schools/marengo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "44063154016 Marengo CHSD 154",
+   "as_printed": "(1,972,116)"
+  },
+  {
+   "place": "il/schools/hazel-crest",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "07016152502 Hazel Crest SD 152-5",
+   "as_printed": "(1,783,185)"
+  },
+  {
+   "place": "il/schools/madison",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "41057012026 Madison CUSD 12",
+   "as_printed": "(1,757,305)"
+  },
+  {
+   "place": "il/schools/dunlap",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "48072323026 Dunlap CUSD 323",
+   "as_printed": "(1,748,835)"
+  },
+  {
+   "place": "il/schools/maywood-melrose-park-broadview",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "06016089002 Maywood-Melrose Park-Broadview 89",
+   "as_printed": "(1,746,253)"
+  },
+  {
+   "place": "il/schools/libertyville-school-district-70",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "34049070002 Libertyville SD 70",
+   "as_printed": "(1,718,521)"
+  },
+  {
+   "place": "il/schools/porta",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "51065202026 Porta CUSD 202",
+   "as_printed": "(1,716,487)"
+  },
+  {
+   "place": "il/schools/united",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "33094304026 United CUSD 304",
+   "as_printed": "(1,711,201)"
+  },
+  {
+   "place": "il/schools/oregon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "47071220026 Oregon CUSD 220",
+   "as_printed": "(1,701,184)"
+  },
+  {
+   "place": "il/schools/bushnell-prairie-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "26062170026 Bushnell Prairie City CUSD 170",
+   "as_printed": "(1,691,755)"
+  },
+  {
+   "place": "il/schools/hoover-schrum-memorial",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "07016157002 Hoover-Schrum Memorial SD 157",
+   "as_printed": "(1,666,968)"
+  },
+  {
+   "place": "il/schools/salem-school-district-111",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "13058111002 Salem SD 111",
+   "as_printed": "(1,629,817)"
+  },
+  {
+   "place": "il/schools/warsaw",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "26034316026 Warsaw CUSD 316",
+   "as_printed": "(1,609,134)"
+  },
+  {
+   "place": "il/schools/aptakisic-tripp",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "34049102004 Aptakisic-Tripp CCSD 102",
+   "as_printed": "(1,602,057)"
+  },
+  {
+   "place": "il/schools/meridian-community-unit-school-district-101",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "30077101026 Meridian CUSD 101",
+   "as_printed": "(1,587,413)"
+  },
+  {
+   "place": "il/schools/new-berlin-cusd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "51084016026 New Berlin CUSD 16",
+   "as_printed": "(1,576,864)"
+  },
+  {
+   "place": "il/schools/queen-bee",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "19022016002 Queen Bee SD 16",
+   "as_printed": "(1,576,659)"
+  },
+  {
+   "place": "il/schools/carlyle",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "13014001026 Carlyle CUSD 1",
+   "as_printed": "(1,468,996)"
+  },
+  {
+   "place": "il/schools/dixon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "47052170022 Dixon USD 170",
+   "as_printed": "(1,439,626)"
+  },
+  {
+   "place": "il/schools/brimfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "48072309026 Brimfield CUSD 309",
+   "as_printed": "(1,429,085)"
+  },
+  {
+   "place": "il/schools/big-hollow",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "34049038002 Big Hollow SD 38",
+   "as_printed": "(1,424,068)"
+  },
+  {
+   "place": "il/schools/rantoul-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 3,
+   "near": "09010137002 Rantoul City SD 137",
+   "as_printed": "(1,417,058)"
+  },
+  {
+   "place": "il/schools/westchester",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "06016092502 Westchester SD 92-5",
+   "as_printed": "(1,408,066)"
+  },
+  {
+   "place": "il/schools/willow-springs",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "07016108002 Willow Springs SD 108",
+   "as_printed": "(1,398,001)"
+  },
+  {
+   "place": "il/schools/arlington-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "05016025002 Arlington Heights SD 25",
+   "as_printed": "(1,377,394)"
+  },
+  {
+   "place": "il/schools/bloomington",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "17064087025 Bloomington SD 87",
+   "as_printed": "(1,358,185)"
+  },
+  {
+   "place": "il/schools/pana",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "03011008026 Pana CUSD 8",
+   "as_printed": "(1,259,712)"
+  },
+  {
+   "place": "il/schools/griggsville-perry",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "01075004026 Griggsville-Perry CUSD 4",
+   "as_printed": "(1,253,352)"
+  },
+  {
+   "place": "il/schools/skokie-fairview",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "05016072002 Fairview SD 72",
+   "as_printed": "(1,174,395)"
+  },
+  {
+   "place": "il/schools/winthrop-harbor",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "34049001002 Winthrop Harbor SD 1",
+   "as_printed": "(1,155,874)"
+  },
+  {
+   "place": "il/schools/fox-lake-grade",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "34049114002 Fox Lake GSD 114",
+   "as_printed": "(1,144,615)"
+  },
+  {
+   "place": "il/schools/williamsfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "33048210026 Williamsfield CUSD 210",
+   "as_printed": "(1,137,687)"
+  },
+  {
+   "place": "il/schools/skokie-school-district-68",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "05016068002 Skokie SD 68",
+   "as_printed": "(1,132,525)"
+  },
+  {
+   "place": "il/schools/richland-school-district-88a",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "56099088A02 Richland GSD 88A",
+   "as_printed": "(1,118,236)"
+  },
+  {
+   "place": "il/schools/chester",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "45079139026 Chester CUSD 139",
+   "as_printed": "(1,113,459)"
+  },
+  {
+   "place": "il/schools/union-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "06016086002 Union Ridge SD 86",
+   "as_printed": "(1,096,228)"
+  },
+  {
+   "place": "il/schools/morris-community-high-school-district-101",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "24032101016 Morris CHSD 101",
+   "as_printed": "(1,094,559)"
+  },
+  {
+   "place": "il/schools/keeneyville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "19022020002 Keeneyville SD 20",
+   "as_printed": "(1,089,272)"
+  },
+  {
+   "place": "il/schools/downers-grove-grade",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "19022058002 Downers Grove GSD 58",
+   "as_printed": "(1,076,618)"
+  },
+  {
+   "place": "il/schools/wilmington-community-unit-school-district-209u",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "56099209U26 Wilmington CUSD 209U",
+   "as_printed": "(1,062,493)"
+  },
+  {
+   "place": "il/schools/potomac",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "54092010026 Potomac CUSD 10",
+   "as_printed": "(1,057,805)"
+  },
+  {
+   "place": "il/schools/waterloo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "45067005026 Waterloo CUSD 5",
+   "as_printed": "(1,043,513)"
+  },
+  {
+   "place": "il/schools/casey-westfield-community-unit-school-district-4c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "11012004C26 Casey-Westfield CUSD 4C",
+   "as_printed": "(1,008,542)"
+  },
+  {
+   "place": "il/schools/pawnee",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "51084011026 Pawnee CUSD 11",
+   "as_printed": "(989,454)"
+  },
+  {
+   "place": "il/schools/county-of-winnebago-sd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "04101320026 County of Winnebago SD 320",
+   "as_printed": "(987,088)"
+  },
+  {
+   "place": "il/schools/marissa",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "50082040026 Marissa CUSD 40",
+   "as_printed": "(979,895)"
+  },
+  {
+   "place": "il/schools/coal-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "24032001026 Coal City CUSD 1",
+   "as_printed": "(978,938)"
+  },
+  {
+   "place": "il/schools/trico",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "30039176026 Trico CUSD 176",
+   "as_printed": "(964,588)"
+  },
+  {
+   "place": "il/schools/illini-bluffs",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "48072327026 Illini Bluffs CUSD 327",
+   "as_printed": "(950,506)"
+  },
+  {
+   "place": "il/schools/olympia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "17064016026 Olympia CUSD 16",
+   "as_printed": "(946,093)"
+  },
+  {
+   "place": "il/schools/river-bend",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "47098002026 River Bend CUSD 2",
+   "as_printed": "(938,276)"
+  },
+  {
+   "place": "il/schools/rock-island-milan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "49081041025 Rock Island SD 41",
+   "as_printed": "(912,297)"
+  },
+  {
+   "place": "il/schools/cairo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "30002001022 Cairo USD 1",
+   "as_printed": "(905,303)"
+  },
+  {
+   "place": "il/schools/hinckley-big-rock",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 4,
+   "near": "16019429026 Hinckley Big Rock CUSD 429",
+   "as_printed": "(868,321)"
+  },
+  {
+   "place": "il/schools/frankfort",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "21028168026 Frankfort CUSD 168",
+   "as_printed": "(865,628)"
+  },
+  {
+   "place": "il/schools/paris-union",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "11023095025 Paris-Union SD 95",
+   "as_printed": "(863,072)"
+  },
+  {
+   "place": "il/schools/hutsonville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "12017001026 Hutsonville CUSD 1",
+   "as_printed": "(850,117)"
+  },
+  {
+   "place": "il/schools/fisher",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "09010001026 Fisher CUSD 1",
+   "as_printed": "(846,001)"
+  },
+  {
+   "place": "il/schools/fisher",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Buses and other student travel (Transportation Fund)",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "09010001026 Fisher CUSD 1",
+   "as_printed": "89,929"
+  },
+  {
+   "place": "il/schools/millburn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "34049024004 Millburn CCSD 24",
+   "as_printed": "(832,571)"
+  },
+  {
+   "place": "il/schools/christopher",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "21028099026 Christopher USD 99",
+   "as_printed": "(826,260)"
+  },
+  {
+   "place": "il/schools/miller-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "35050210004 Miller Twp CCSD 210",
+   "as_printed": "(815,973)"
+  },
+  {
+   "place": "il/schools/kildeer-countryside",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "34049096004 Kildeer Countryside CCSD 96",
+   "as_printed": "(813,774)"
+  },
+  {
+   "place": "il/schools/central-community-unit-school-district-4",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "32038004026 Central CUSD 4",
+   "as_printed": "(795,844)"
+  },
+  {
+   "place": "il/schools/cumberland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "11018077026 Cumberland CUSD 77",
+   "as_printed": "(773,756)"
+  },
+  {
+   "place": "il/schools/marengo-union",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "44063165003 Marengo-Union E Cons D 165",
+   "as_printed": "(772,902)"
+  },
+  {
+   "place": "il/schools/mount-prospect",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "05016057002 Mount Prospect SD 57",
+   "as_printed": "(766,278)"
+  },
+  {
+   "place": "il/schools/lena-winslow",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "08089202026 Lena Winslow CUSD 202",
+   "as_printed": "(761,855)"
+  },
+  {
+   "place": "il/schools/wabash",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "20093348026 Wabash CUSD 348",
+   "as_printed": "(747,791)"
+  },
+  {
+   "place": "il/schools/kinnikinnick",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "04101131004 Kinnikinnick CCSD 131",
+   "as_printed": "(728,567)"
+  },
+  {
+   "place": "il/schools/peoria-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "48072325026 Peoria Heights CUSD 325",
+   "as_printed": "(726,661)"
+  },
+  {
+   "place": "il/schools/tri-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "51084001026 Tri City CUSD 1",
+   "as_printed": "(716,509)"
+  },
+  {
+   "place": "il/schools/pleasant-hill-community-unit-school-district-3",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "01075003026 Pleasant Hill CUSD 3",
+   "as_printed": "(714,005)"
+  },
+  {
+   "place": "il/schools/okaw-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "11070302026 Okaw Valley CUSD 302",
+   "as_printed": "(699,884)"
+  },
+  {
+   "place": "il/schools/north-chicago",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "34049187026 North Chicago SD 187",
+   "as_printed": "(691,694)"
+  },
+  {
+   "place": "il/schools/pikeland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "01075010026 Pikeland CUSD 10",
+   "as_printed": "(689,511)"
+  },
+  {
+   "place": "il/schools/waltham",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "35050185004 Waltham CCSD 185",
+   "as_printed": "(688,181)"
+  },
+  {
+   "place": "il/schools/east-alton-wood-river",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "41057014016 East Alton-Wood River CHSD 14",
+   "as_printed": "(684,468)"
+  },
+  {
+   "place": "il/schools/johnston-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "21100001026 Johnston City CUSD 1",
+   "as_printed": "(680,167)"
+  },
+  {
+   "place": "il/schools/joppa-maple-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "21061038026 Joppa-Maple Grove UD 38",
+   "as_printed": "(677,435)"
+  },
+  {
+   "place": "il/schools/grass-lake",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "34049036002 Grass Lake SD 36",
+   "as_printed": "(642,818)"
+  },
+  {
+   "place": "il/schools/palos-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "07016128002 Palos Heights SD 128",
+   "as_printed": "(634,512)"
+  },
+  {
+   "place": "il/schools/east-dubuque",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "08043119022 East Dubuque USD 119",
+   "as_printed": "(612,343)"
+  },
+  {
+   "place": "il/schools/deland-weldon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "39074057026 Deland-Weldon CUSD 57",
+   "as_printed": "(607,751)"
+  },
+  {
+   "place": "il/schools/knoxville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "33048202026 Knoxville CUSD 202",
+   "as_printed": "(587,822)"
+  },
+  {
+   "place": "il/schools/central-cusd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "01001003026 Central CUSD 3",
+   "as_printed": "(574,822)"
+  },
+  {
+   "place": "il/schools/eastland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 5,
+   "near": "08008308026 Eastland CUSD 308",
+   "as_printed": "(547,513)"
+  },
+  {
+   "place": "il/schools/iroquois-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "32038009026 Iroquois County CUSD 9",
+   "as_printed": "(540,794)"
+  },
+  {
+   "place": "il/schools/freeburg-community-consolidated-school-district-70",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "50082070004 Freeburg CCSD 70",
+   "as_printed": "(530,287)"
+  },
+  {
+   "place": "il/schools/bement",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "39074005026 Bement CUSD 5",
+   "as_printed": "(525,223)"
+  },
+  {
+   "place": "il/schools/goreville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "21044001026 Goreville CUD 1",
+   "as_printed": "(510,977)"
+  },
+  {
+   "place": "il/schools/riley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "44063018004 Riley CCSD 18",
+   "as_printed": "(501,564)"
+  },
+  {
+   "place": "il/schools/prairie-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "17053008026 Prairie Central CUSD 8",
+   "as_printed": "(498,599)"
+  },
+  {
+   "place": "il/schools/new-athens",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "50082060026 New Athens CUSD 60",
+   "as_printed": "(495,643)"
+  },
+  {
+   "place": "il/schools/metamora",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "53102001004 Metamora CCSD 1",
+   "as_printed": "(491,278)"
+  },
+  {
+   "place": "il/schools/meredosia-chambersburg",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "01069011026 Meredosia-Chambersburg CUSD 11",
+   "as_printed": "(491,250)"
+  },
+  {
+   "place": "il/schools/sullivan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "11070300026 Sullivan CUSD 300",
+   "as_printed": "(487,814)"
+  },
+  {
+   "place": "il/schools/earlville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "35050009026 Earlville CUSD 9",
+   "as_printed": "(486,229)"
+  },
+  {
+   "place": "il/schools/salt-fork",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "54092512026 Salt Fork Community Unit District 512",
+   "as_printed": "(485,709)"
+  },
+  {
+   "place": "il/schools/roxana",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "41057001026 Roxana CUSD 1",
+   "as_printed": "(484,950)"
+  },
+  {
+   "place": "il/schools/centralia-school-district-135",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "13058135002 Centralia SD 135",
+   "as_printed": "(481,765)"
+  },
+  {
+   "place": "il/schools/harvard",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "44063050026 Harvard CUSD 50",
+   "as_printed": "(479,178)"
+  },
+  {
+   "place": "il/schools/western",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "01075012026 Western CUSD 12",
+   "as_printed": "(474,060)"
+  },
+  {
+   "place": "il/schools/kansas",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "11023003026 Kansas CUSD 3",
+   "as_printed": "(466,187)"
+  },
+  {
+   "place": "il/schools/matteson",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "07016162002 Matteson ESD 162",
+   "as_printed": "(462,413)"
+  },
+  {
+   "place": "il/schools/maercker",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "19022060002 Maercker SD 60",
+   "as_printed": "(454,086)"
+  },
+  {
+   "place": "il/schools/centralia-high-school-district-200",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "13058200017 Centralia HSD 200",
+   "as_printed": "(449,109)"
+  },
+  {
+   "place": "il/schools/east-alton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "41057013002 East Alton SD 13",
+   "as_printed": "(432,682)"
+  },
+  {
+   "place": "il/schools/signal-hill",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "50082181002 Signal Hill SD 181",
+   "as_printed": "(431,536)"
+  },
+  {
+   "place": "il/schools/odin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "13058722026 Odin PSD 722",
+   "as_printed": "(430,435)"
+  },
+  {
+   "place": "il/schools/sterling",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "47098005026 Sterling CUSD 5",
+   "as_printed": "(420,611)"
+  },
+  {
+   "place": "il/schools/jersey",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "40042100026 Jersey CUSD 100",
+   "as_printed": "(417,426)"
+  },
+  {
+   "place": "il/schools/palestine",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "12017003026 Palestine CUSD 3",
+   "as_printed": "(410,494)"
+  },
+  {
+   "place": "il/schools/virginia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "01009064026 Virginia CUSD 64",
+   "as_printed": "(404,981)"
+  },
+  {
+   "place": "il/schools/opdyke-belle-rive",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "13041005004 Opdyke-Belle-Rive CCSD 5",
+   "as_printed": "(402,959)"
+  },
+  {
+   "place": "il/schools/union",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "56099081002 Union SD 81",
+   "as_printed": "(401,079)"
+  },
+  {
+   "place": "il/schools/dupage",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "19022088016 DuPage HSD 88",
+   "as_printed": "(395,938)"
+  },
+  {
+   "place": "il/schools/argenta-oreana",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "39055001026 Argenta-Oreana CUSD 1",
+   "as_printed": "(393,997)"
+  },
+  {
+   "place": "il/schools/pearl-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "08089200026 Pearl City CUSD 200",
+   "as_printed": "(390,743)"
+  },
+  {
+   "place": "il/schools/pearl-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Money kept to lend to the other funds (Working Cash Fund)",
+   "doc": "afr-2025",
+   "page": 6,
+   "near": "08089200026 Pearl City CUSD 200",
+   "as_printed": "44,097"
+  },
+  {
+   "place": "il/schools/riverdale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "49081100026 Riverdale CUSD 100",
+   "as_printed": "(386,403)"
+  },
+  {
+   "place": "il/schools/vienna-high-school-district-133",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "21044133017 Vienna HSD 133",
+   "as_printed": "(382,961)"
+  },
+  {
+   "place": "il/schools/antioch-community-high-school-district-117",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "34049117016 CHSD 117",
+   "as_printed": "(369,260)"
+  },
+  {
+   "place": "il/schools/ladd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "28006094004 Ladd CCSD 94",
+   "as_printed": "(366,266)"
+  },
+  {
+   "place": "il/schools/pontiac-william-holliday",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "50082105002 Pontiac-W Holliday SD 105",
+   "as_printed": "(358,323)"
+  },
+  {
+   "place": "il/schools/west-lincoln-broadwell",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "17054092004 West Lincoln-Broadwell ESD 92",
+   "as_printed": "(351,672)"
+  },
+  {
+   "place": "il/schools/pope-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "20076001026 Pope Co CUD 1",
+   "as_printed": "(345,752)"
+  },
+  {
+   "place": "il/schools/farmington-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "48072265026 Farmington Central CUSD 265",
+   "as_printed": "(339,448)"
+  },
+  {
+   "place": "il/schools/wolf-branch",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "50082113002 Wolf Branch SD 113",
+   "as_printed": "(320,959)"
+  },
+  {
+   "place": "il/schools/iuka",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "13058007004 Iuka CCSD 7",
+   "as_printed": "(319,186)"
+  },
+  {
+   "place": "il/schools/odell",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "17053435004 Odell CCSD 435",
+   "as_printed": "(319,033)"
+  },
+  {
+   "place": "il/schools/cerro-gordo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "39074100026 Cerro Gordo CUSD 100",
+   "as_printed": "(318,229)"
+  },
+  {
+   "place": "il/schools/saunemin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "17053438004 Saunemin CCSD 438",
+   "as_printed": "(316,703)"
+  },
+  {
+   "place": "il/schools/norwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "48072063002 Norwood ESD 63",
+   "as_printed": "(315,906)"
+  },
+  {
+   "place": "il/schools/rock-falls",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "47098013002 Rock Falls ESD 13",
+   "as_printed": "(315,898)"
+  },
+  {
+   "place": "il/schools/marseilles",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "35050150002 Marseilles ESD 150",
+   "as_printed": "(310,079)"
+  },
+  {
+   "place": "il/schools/central-school-district-51",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "53090051002 Central SD 51",
+   "as_printed": "(307,637)"
+  },
+  {
+   "place": "il/schools/bartonville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "48072066002 Bartonville SD 66",
+   "as_printed": "(306,724)"
+  },
+  {
+   "place": "il/schools/scott-morgan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "01086002026 Scott-Morgan CUSD 2",
+   "as_printed": "(304,938)"
+  },
+  {
+   "place": "il/schools/pinckneyville-school-district-50",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "30073050002 Pinckneyville SD 50",
+   "as_printed": "(303,424)"
+  },
+  {
+   "place": "il/schools/pleasant-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "48072062002 Pleasant Valley SD 62",
+   "as_printed": "(302,156)"
+  },
+  {
+   "place": "il/schools/ridgewood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "06016234016 Ridgewood CHSD 234",
+   "as_printed": "(293,230)"
+  },
+  {
+   "place": "il/schools/northwestern",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "40056002026 Northwestern CUSD 2",
+   "as_printed": "(287,055)"
+  },
+  {
+   "place": "il/schools/hillside",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "06016093002 Hillside SD 93",
+   "as_printed": "(282,852)"
+  },
+  {
+   "place": "il/schools/hampton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "49081029002 Hampton SD 29",
+   "as_printed": "(279,257)"
+  },
+  {
+   "place": "il/schools/hononegah",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "04101207016 Hononegah CHD 207",
+   "as_printed": "(277,164)"
+  },
+  {
+   "place": "il/schools/lasalle-peru-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "35050120017 La Salle-Peru Twp HSD 120",
+   "as_printed": "(274,254)"
+  },
+  {
+   "place": "il/schools/fairfield-public-school-district-112",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "20096112004 Fairfield PSD 112",
+   "as_printed": "(273,158)"
+  },
+  {
+   "place": "il/schools/liberty",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "01001002026 Liberty CUSD 2",
+   "as_printed": "(272,306)"
+  },
+  {
+   "place": "il/schools/east-coloma-nelson",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "47098020002 East Coloma - Nelson CESD 20",
+   "as_printed": "(270,694)"
+  },
+  {
+   "place": "il/schools/steeleville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "45079138026 Steeleville CUSD 138",
+   "as_printed": "(270,224)"
+  },
+  {
+   "place": "il/schools/buncombe",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 7,
+   "near": "21044043003 Buncombe Cons SD 43",
+   "as_printed": "(270,141)"
+  },
+  {
+   "place": "il/schools/pennoyer",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "06016079002 Pennoyer SD 79",
+   "as_printed": "(268,417)"
+  },
+  {
+   "place": "il/schools/sangamon-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "39055009026 Sangamon Valley CUSD 9",
+   "as_printed": "(260,666)"
+  },
+  {
+   "place": "il/schools/woodland-community-unit-school-district-5",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "17053005026 Woodland CUSD 5",
+   "as_printed": "(251,517)"
+  },
+  {
+   "place": "il/schools/winnebago",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "04101323026 Winnebago CUSD 323",
+   "as_printed": "(247,702)"
+  },
+  {
+   "place": "il/schools/burnham",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "07016154502 Burnham SD 154-5",
+   "as_printed": "(246,704)"
+  },
+  {
+   "place": "il/schools/franklin-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "06016084002 Franklin Park SD 84",
+   "as_printed": "(243,290)"
+  },
+  {
+   "place": "il/schools/west-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "33036235026 West Central CUSD 235",
+   "as_printed": "(237,382)"
+  },
+  {
+   "place": "il/schools/prairie-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "44063046003 Prairie Grove CSD 46",
+   "as_printed": "(225,452)"
+  },
+  {
+   "place": "il/schools/clay-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "12013010026 Clay City CUSD 10",
+   "as_printed": "(222,490)"
+  },
+  {
+   "place": "il/schools/braceville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "24032075002 Braceville SD 75",
+   "as_printed": "(220,211)"
+  },
+  {
+   "place": "il/schools/elverado",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "30039196026 Elverado CUSD 196",
+   "as_printed": "(216,977)"
+  },
+  {
+   "place": "il/schools/ludlow",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "09010142004 Ludlow CCSD 142",
+   "as_printed": "(211,399)"
+  },
+  {
+   "place": "il/schools/oak-lawn-hometown",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "07016123002 Oak Lawn-Hometown SD 123",
+   "as_printed": "(210,686)"
+  },
+  {
+   "place": "il/schools/limestone-walters",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "48072316004 Limestone Walters CCSD 316",
+   "as_printed": "(206,080)"
+  },
+  {
+   "place": "il/schools/chaney-monge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "56099088002 Chaney-Monge SD 88",
+   "as_printed": "(205,453)"
+  },
+  {
+   "place": "il/schools/bethel",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "13041082002 Bethel SD 82",
+   "as_printed": "(204,135)"
+  },
+  {
+   "place": "il/schools/hollis",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "48072328003 Hollis Cons SD 328",
+   "as_printed": "(202,261)"
+  },
+  {
+   "place": "il/schools/maroa-forsyth",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "39055002026 Maroa Forsyth CUSD 2",
+   "as_printed": "(201,917)"
+  },
+  {
+   "place": "il/schools/amboy",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "47052272026 Amboy CUSD 272",
+   "as_printed": "(198,555)"
+  },
+  {
+   "place": "il/schools/scales-mound",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "08043211026 Scales Mound CUSD 211",
+   "as_printed": "(197,831)"
+  },
+  {
+   "place": "il/schools/damiansville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "13014062002 Damiansville SD 62",
+   "as_printed": "(190,856)"
+  },
+  {
+   "place": "il/schools/unity-point",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "30039140004 Unity Point CCSD 140",
+   "as_printed": "(189,616)"
+  },
+  {
+   "place": "il/schools/gardner-south-wilmington-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "24032073017 Gardner S Wilmington Twp HSD 73",
+   "as_printed": "(187,484)"
+  },
+  {
+   "place": "il/schools/paris",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "11023004026 Paris CUSD 4",
+   "as_printed": "(186,748)"
+  },
+  {
+   "place": "il/schools/jasper",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "20096017004 Jasper CCSD 17",
+   "as_printed": "(180,895)"
+  },
+  {
+   "place": "il/schools/williamsville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "51084015026 Williamsville CUSD 15",
+   "as_printed": "(180,314)"
+  },
+  {
+   "place": "il/schools/farrington",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "13041099004 Farrington CCSD 99",
+   "as_printed": "(178,252)"
+  },
+  {
+   "place": "il/schools/bismarck-henning",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "54092001026 Bismarck Henning CUSD",
+   "as_printed": "(173,668)"
+  },
+  {
+   "place": "il/schools/bismarck-henning",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Teaching and most everyday needs (Education Fund)",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "54092001026 Bismarck Henning CUSD",
+   "as_printed": "208,599"
+  },
+  {
+   "place": "il/schools/cornell",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "17053426004 Cornell CCSD 426",
+   "as_printed": "(170,884)"
+  },
+  {
+   "place": "il/schools/riverview",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "53102002004 Riverview CCSD 2",
+   "as_printed": "(161,231)"
+  },
+  {
+   "place": "il/schools/robein",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "53090085002 Robein SD 85",
+   "as_printed": "(151,961)"
+  },
+  {
+   "place": "il/schools/southwestern",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 8,
+   "near": "40056009026 Southwestern CUSD 9",
+   "as_printed": "(150,458)"
+  },
+  {
+   "place": "il/schools/flanagan-cornell",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "17053074027 Flanagan-Cornell Dist 74",
+   "as_printed": "(146,806)"
+  },
+  {
+   "place": "il/schools/brownstown",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "03026201026 Brownstown CUSD 201",
+   "as_printed": "(143,783)"
+  },
+  {
+   "place": "il/schools/arbor-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "07016145002 Arbor Park SD 145",
+   "as_printed": "(141,954)"
+  },
+  {
+   "place": "il/schools/spring-lake",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "53090606004 Spring Lake CCSD 606",
+   "as_printed": "(140,551)"
+  },
+  {
+   "place": "il/schools/rondout",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "34049072002 Rondout SD 72",
+   "as_printed": "(138,491)"
+  },
+  {
+   "place": "il/schools/morrison",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "47098006026 Morrison CUSD 6",
+   "as_printed": "(135,172)"
+  },
+  {
+   "place": "il/schools/st-anne",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "32046024027 St Anne UD 24",
+   "as_printed": "(130,423)"
+  },
+  {
+   "place": "il/schools/la-harpe",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "26034347004 La Harpe CSD 347",
+   "as_printed": "(128,672)"
+  },
+  {
+   "place": "il/schools/west-carroll",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "08008314026 West Carroll CUSD 314",
+   "as_printed": "(125,258)"
+  },
+  {
+   "place": "il/schools/eswood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "47071269004 Eswood CCSD 269",
+   "as_printed": "(117,523)"
+  },
+  {
+   "place": "il/schools/rooks-creek",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "17053425004 Rooks Creek CCSD 425",
+   "as_printed": "(115,352)"
+  },
+  {
+   "place": "il/schools/pontiac",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "17053429004 Pontiac CCSD 429",
+   "as_printed": "(110,679)"
+  },
+  {
+   "place": "il/schools/prairieview-ogden",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "09010197004 Prairieview-Ogden CCSD 197",
+   "as_printed": "(107,327)"
+  },
+  {
+   "place": "il/schools/tolono",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "09010007026 Tolono CUSD 7",
+   "as_printed": "(107,087)"
+  },
+  {
+   "place": "il/schools/dalzell",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "28006098002 Dalzell SD 98",
+   "as_printed": "(104,042)"
+  },
+  {
+   "place": "il/schools/prairie-hill",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "04101133004 Prairie Hill CCSD 133",
+   "as_printed": "(94,254)"
+  },
+  {
+   "place": "il/schools/albers",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "13014063002 Albers SD 63",
+   "as_printed": "(94,151)"
+  },
+  {
+   "place": "il/schools/benjamin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "19022025002 Benjamin SD 25",
+   "as_printed": "(88,472)"
+  },
+  {
+   "place": "il/schools/geff",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "20096014004 Geff CCSD 14",
+   "as_printed": "(88,439)"
+  },
+  {
+   "place": "il/schools/georgetown-ridge-farm",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "54092004026 Georgetown-Ridge Farm CUD 4",
+   "as_printed": "(85,004)"
+  },
+  {
+   "place": "il/schools/ashley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "13095015004 Ashley CCSD 15",
+   "as_printed": "(80,754)"
+  },
+  {
+   "place": "il/schools/pekin-public-school-district108",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "53090108002 Pekin PSD 108",
+   "as_printed": "(79,459)"
+  },
+  {
+   "place": "il/schools/raccoon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "13058001003 Raccoon Cons SD 1",
+   "as_printed": "(78,981)"
+  },
+  {
+   "place": "il/schools/greenfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "40031010026 Greenfield CUSD 10",
+   "as_printed": "(63,680)"
+  },
+  {
+   "place": "il/schools/century",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "30077100026 Century CUSD 100",
+   "as_printed": "(61,284)"
+  },
+  {
+   "place": "il/schools/gardner-community-consolidated-school-district-72c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "24032072C04 Gardner CCSD 72C",
+   "as_printed": "(60,542)"
+  },
+  {
+   "place": "il/schools/venice",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "41057003026 Venice CUSD 3",
+   "as_printed": "(59,901)"
+  },
+  {
+   "place": "il/schools/waltonville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "13041001026 Waltonville CUSD 1",
+   "as_printed": "(59,564)"
+  },
+  {
+   "place": "il/schools/irvington-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "13095011004 Irvington CCSD 11",
+   "as_printed": "(56,126)"
+  },
+  {
+   "place": "il/schools/prairie-du-rocher",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "45079134004 Prairie Du Rocher CCSD 134",
+   "as_printed": "(51,604)"
+  },
+  {
+   "place": "il/schools/washington-school-district-52",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "53090052002 Washington SD 52",
+   "as_printed": "(50,786)"
+  },
+  {
+   "place": "il/schools/kell",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 9,
+   "near": "13058002003 Kell Cons SD 2",
+   "as_printed": "(49,827)"
+  },
+  {
+   "place": "il/schools/leland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "35050001026 Leland CUSD 1",
+   "as_printed": "(49,620)"
+  },
+  {
+   "place": "il/schools/stockton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "08043206026 Stockton CUSD 206",
+   "as_printed": "(48,782)"
+  },
+  {
+   "place": "il/schools/south-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "13058401026 South Central CUD 401",
+   "as_printed": "(44,002)"
+  },
+  {
+   "place": "il/schools/edwards-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "20024001026 Edwards County CUSD 1",
+   "as_printed": "(43,921)"
+  },
+  {
+   "place": "il/schools/robinson",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "12017002026 Robinson CUSD 2",
+   "as_printed": "(40,499)"
+  },
+  {
+   "place": "il/schools/pleasant-plains",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "51084008026 Pleasant Plains CUSD 8",
+   "as_printed": "(31,122)"
+  },
+  {
+   "place": "il/schools/nauvoo-colusa",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "26034325026 Nauvoo-Colusa CUSD 325",
+   "as_printed": "(29,140)"
+  },
+  {
+   "place": "il/schools/forrestville-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "47071221026 Forrestville Valley CUSD 221",
+   "as_printed": "(26,071)"
+  },
+  {
+   "place": "il/schools/north-wayne",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "20096200026 North Wayne CUSD 200",
+   "as_printed": "(23,920)"
+  },
+  {
+   "place": "il/schools/norris-city-omaha-enfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "20097003026 Norris City-Omaha-Enfield CUSD 3",
+   "as_printed": "(9,097)"
+  },
+  {
+   "place": "il/schools/grand-prairie",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "13041006004 Grand Prairie CCSD 6",
+   "as_printed": "(5,793)"
+  },
+  {
+   "place": "il/schools/germantown",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "13014060002 Germantown SD 60",
+   "as_printed": "(5,507)"
+  },
+  {
+   "place": "il/schools/flora",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "12013035026 Flora CUSD 35",
+   "as_printed": "(4,322)"
+  },
+  {
+   "place": "il/schools/zeigler-royalton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "21028188026 Zeigler-Royalton CUSD 188",
+   "as_printed": "(3,447)"
+  },
+  {
+   "place": "il/schools/mount-olive",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "40056005026 Mount Olive CUSD 5",
+   "as_printed": "(335)"
+  },
+  {
+   "place": "il/schools/south-wilmington",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "24032074003 South Wilmington CCSD 74",
+   "as_printed": "(229)"
+  },
+  {
+   "place": "il/schools/rockdale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "56099084002 Rockdale SD 84",
+   "as_printed": "1,784"
+  },
+  {
+   "place": "il/schools/crete-monee-community-unit-school-district-201-u",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "56099201U26 Crete Monee CUSD 201U",
+   "as_printed": "7,073"
+  },
+  {
+   "place": "il/schools/fairfield-community-high-school-district-225",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "20096225016 Fairfield Comm H S Dist 225",
+   "as_printed": "7,779"
+  },
+  {
+   "place": "il/schools/peru",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "35050124002 Peru ESD 124",
+   "as_printed": "9,827"
+  },
+  {
+   "place": "il/schools/westmont",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "19022201026 CUSD 201",
+   "as_printed": "12,392"
+  },
+  {
+   "place": "il/schools/le-roy",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "17064002026 LeRoy CUSD 2",
+   "as_printed": "14,341"
+  },
+  {
+   "place": "il/schools/grand-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "35050095004 Grand Ridge CCSD 95",
+   "as_printed": "16,743"
+  },
+  {
+   "place": "il/schools/giant-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "30039130004 Giant City CCSD 130",
+   "as_printed": "18,834"
+  },
+  {
+   "place": "il/schools/giant-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Buildings and grounds (Operations and Maintenance Fund)",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "30039130004 Giant City CCSD 130",
+   "as_printed": "(8,473)"
+  },
+  {
+   "place": "il/schools/palos",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 10,
+   "near": "07016118004 Palos CCSD 118",
+   "as_printed": "19,071"
+  },
+  {
+   "place": "il/schools/vienna-school-district-55",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "21044055002 Vienna SD 55",
+   "as_printed": "22,063"
+  },
+  {
+   "place": "il/schools/hardin-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "20035001026 Hardin County CUSD 1",
+   "as_printed": "23,351"
+  },
+  {
+   "place": "il/schools/wethersfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "28037230026 Wethersfield CUSD 230",
+   "as_printed": "27,528"
+  },
+  {
+   "place": "il/schools/rutland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "35050230004 Rutland CCSD 230",
+   "as_printed": "30,120"
+  },
+  {
+   "place": "il/schools/grant-community-consolidated-school-district-110",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "50082110004 Grant CCSD 110",
+   "as_printed": "35,275"
+  },
+  {
+   "place": "il/schools/mcclellan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "13041012004 McClellan CCSD 12",
+   "as_printed": "39,659"
+  },
+  {
+   "place": "il/schools/cambridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "28037227026 Cambridge CUSD 227",
+   "as_printed": "40,858"
+  },
+  {
+   "place": "il/schools/bradley-bourbonnais",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "32046307016 Bradley Bourbonnais CHSD 307",
+   "as_printed": "43,734"
+  },
+  {
+   "place": "il/schools/malden",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "28006084004 Malden CCSD 84",
+   "as_printed": "43,902"
+  },
+  {
+   "place": "il/schools/galva",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "28037224026 Galva CUSD 224",
+   "as_printed": "44,944"
+  },
+  {
+   "place": "il/schools/heyworth",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "17064004026 Heyworth CUSD 4",
+   "as_printed": "48,441"
+  },
+  {
+   "place": "il/schools/pleasant-hill-school-district-69",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "48072069002 Pleasant Hill SD 69",
+   "as_printed": "49,175"
+  },
+  {
+   "place": "il/schools/windsor",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "11087001026 Windsor CUSD 1",
+   "as_printed": "49,809"
+  },
+  {
+   "place": "il/schools/rome",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "13041002004 Rome CCSD 2",
+   "as_printed": "52,293"
+  },
+  {
+   "place": "il/schools/montmorency",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "47098145004 Montmorency CCSD 145",
+   "as_printed": "54,284"
+  },
+  {
+   "place": "il/schools/district-50",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "53090050002 District 50 Schools",
+   "as_printed": "58,058"
+  },
+  {
+   "place": "il/schools/morrisonville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "03011001026 Morrisonville CUSD 1",
+   "as_printed": "58,943"
+  },
+  {
+   "place": "il/schools/winchester",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "01086001026 Winchester CUSD 1",
+   "as_printed": "60,021"
+  },
+  {
+   "place": "il/schools/cypress",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "21044064002 Cypress SD 64",
+   "as_printed": "65,781"
+  },
+  {
+   "place": "il/schools/v-i-t",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "26029002026 V I T CUSD 2",
+   "as_printed": "71,424"
+  },
+  {
+   "place": "il/schools/anna",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "30091037004 Anna CCSD 37",
+   "as_printed": "73,505"
+  },
+  {
+   "place": "il/schools/crab-orchard",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "21100003026 Crab Orchard CUSD 3",
+   "as_printed": "74,027"
+  },
+  {
+   "place": "il/schools/community-consolidated-school-district-93",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "19022093004 CCSD 93",
+   "as_printed": "76,282"
+  },
+  {
+   "place": "il/schools/st-libory",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "50082030003 St Libory Cons SD 30",
+   "as_printed": "78,562"
+  },
+  {
+   "place": "il/schools/illini-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "53060189026 Illini Central CUSD 189",
+   "as_printed": "82,869"
+  },
+  {
+   "place": "il/schools/oblong",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "12017004026 Oblong CUSD 4",
+   "as_printed": "84,969"
+  },
+  {
+   "place": "il/schools/south-pekin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "53090137002 South Pekin SD 137",
+   "as_printed": "87,205"
+  },
+  {
+   "place": "il/schools/selmaville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "13058010004 Selmaville CCSD 10",
+   "as_printed": "87,344"
+  },
+  {
+   "place": "il/schools/monroe",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "48072070002 Monroe SD 70",
+   "as_printed": "87,940"
+  },
+  {
+   "place": "il/schools/triopia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "01069027026 Triopia CUSD 27",
+   "as_printed": "88,433"
+  },
+  {
+   "place": "il/schools/willow-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "13014046002 Willow Grove SD 46",
+   "as_printed": "90,695"
+  },
+  {
+   "place": "il/schools/high-mount",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 11,
+   "near": "50082116002 High Mount SD 116",
+   "as_printed": "92,783"
+  },
+  {
+   "place": "il/schools/oak-grove-school-district-68-lake-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "34049068002 Oak Grove SD 68 Green Oaks",
+   "as_printed": "92,965"
+  },
+  {
+   "place": "il/schools/spring-garden",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "13041178004 Spring Garden CCSD 178",
+   "as_printed": "97,022"
+  },
+  {
+   "place": "il/schools/smithton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "50082130004 Smithton CCSD 130",
+   "as_printed": "97,425"
+  },
+  {
+   "place": "il/schools/gifford",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "09010188004 Gifford CCSD 188",
+   "as_printed": "106,487"
+  },
+  {
+   "place": "il/schools/new-simpson-hill",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "21044032003 New Simpson Hill SD 32",
+   "as_printed": "110,018"
+  },
+  {
+   "place": "il/schools/heritage",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "09010008026 Heritage CUSD 8",
+   "as_printed": "110,491"
+  },
+  {
+   "place": "il/schools/elmwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "48072322026 Elmwood CUSD 322",
+   "as_printed": "112,385"
+  },
+  {
+   "place": "il/schools/oakdale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "13095001004 Oakdale CCSD 1",
+   "as_printed": "113,033"
+  },
+  {
+   "place": "il/schools/lowpoint-washburn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "53102021026 Lowpoint-Washburn CUSD 21",
+   "as_printed": "113,373"
+  },
+  {
+   "place": "il/schools/ewing-northern",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "21028115004 Ewing Northern CCSD 115",
+   "as_printed": "113,827"
+  },
+  {
+   "place": "il/schools/st-rose",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "13014141502 St Rose SD 14-15",
+   "as_printed": "114,583"
+  },
+  {
+   "place": "il/schools/tamaroa",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "30073005002 Tamaroa School Dist 5",
+   "as_printed": "117,350"
+  },
+  {
+   "place": "il/schools/midlothian",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "07016143002 Midlothian SD 143",
+   "as_printed": "123,404"
+  },
+  {
+   "place": "il/schools/beecher-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "03025020026 Beecher City CUSD 20",
+   "as_printed": "127,587"
+  },
+  {
+   "place": "il/schools/lick-creek",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "30091016004 Lick Creek CCSD 16",
+   "as_printed": "128,498"
+  },
+  {
+   "place": "il/schools/north-clay",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "12013025026 North Clay CUSD 25",
+   "as_printed": "130,915"
+  },
+  {
+   "place": "il/schools/medinah",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "19022011002 Medinah SD 11",
+   "as_printed": "131,079"
+  },
+  {
+   "place": "il/schools/armstrong-ellis",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "54092061003 Armstrong-Ellis Cons SD 61",
+   "as_printed": "133,125"
+  },
+  {
+   "place": "il/schools/shirland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "04101134004 Shirland CCSD 134",
+   "as_printed": "135,320"
+  },
+  {
+   "place": "il/schools/wood-river-hartford",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "41057015003 Wood River-Hartford ESD 15",
+   "as_printed": "141,122"
+  },
+  {
+   "place": "il/schools/edinburg",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "03011004026 Edinburg CUSD 4",
+   "as_printed": "147,469"
+  },
+  {
+   "place": "il/schools/lisbon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "24047090004 Lisbon CCSD 90",
+   "as_printed": "151,456"
+  },
+  {
+   "place": "il/schools/st-joseph-ogden",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "09010305016 St Joseph Ogden CHSD 305",
+   "as_printed": "154,316"
+  },
+  {
+   "place": "il/schools/central-a-m",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "11087021026 Central A & M CUD 21",
+   "as_printed": "156,316"
+  },
+  {
+   "place": "il/schools/thomasboro",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "09010130004 Thomasboro CCSD 130",
+   "as_printed": "157,524"
+  },
+  {
+   "place": "il/schools/oak-grove-school-district-68-peoria-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "48072068002 Oak Grove SD 68 Bartonville",
+   "as_printed": "159,057"
+  },
+  {
+   "place": "il/schools/summersville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "13041079002 Summersville SD 79",
+   "as_printed": "159,118"
+  },
+  {
+   "place": "il/schools/la-moille",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "28006303026 La Moille CUSD 303",
+   "as_printed": "161,424"
+  },
+  {
+   "place": "il/schools/midwest-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "53060191026 Midwest Central CUSD 191",
+   "as_printed": "163,875"
+  },
+  {
+   "place": "il/schools/brussels",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "40007042026 Brussels CUSD 42",
+   "as_printed": "166,404"
+  },
+  {
+   "place": "il/schools/dupo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "50082196026 Dupo CUSD 196",
+   "as_printed": "169,434"
+  },
+  {
+   "place": "il/schools/princeville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 12,
+   "near": "48072326026 Princeville CUSD 326",
+   "as_printed": "170,766"
+  },
+  {
+   "place": "il/schools/golf",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "05016067002 Golf ESD 67",
+   "as_printed": "172,402"
+  },
+  {
+   "place": "il/schools/north-pekin-marquette-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "53090102002 N Pekin & Marquette Hght SD 102",
+   "as_printed": "175,443"
+  },
+  {
+   "place": "il/schools/stewardson-strasburg-community-unit-district-5a",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "11087005A26 Stewardson-Strasburg CUD 5A",
+   "as_printed": "184,999"
+  },
+  {
+   "place": "il/schools/sandwich",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "16019430026 Sandwich CUSD 430",
+   "as_printed": "185,445"
+  },
+  {
+   "place": "il/schools/harrisburg",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "20083003026 Harrisburg CUSD 3",
+   "as_printed": "185,699"
+  },
+  {
+   "place": "il/schools/north-wamac",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "13014186002 North Wamac SD 186",
+   "as_printed": "185,919"
+  },
+  {
+   "place": "il/schools/princeton-high-school-district-500",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "28006500015 Princeton HSD 500",
+   "as_printed": "186,360"
+  },
+  {
+   "place": "il/schools/east-prairie",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "05016073002 East Prairie SD 73",
+   "as_printed": "194,899"
+  },
+  {
+   "place": "il/schools/breese",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "13014012004 Breese ESD 12",
+   "as_printed": "195,419"
+  },
+  {
+   "place": "il/schools/nashville-consolidated-community-school-district-49",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "13095049004 Nashville CCSD 49",
+   "as_printed": "197,327"
+  },
+  {
+   "place": "il/schools/kewanee",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "28037229026 Kewanee CUSD 229",
+   "as_printed": "198,890"
+  },
+  {
+   "place": "il/schools/teutopolis",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "03025050026 Teutopolis CUSD 50",
+   "as_printed": "203,933"
+  },
+  {
+   "place": "il/schools/steward",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "47052220002 Steward ESD 220",
+   "as_printed": "205,869"
+  },
+  {
+   "place": "il/schools/new-hope",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "20096006004 New Hope CCSD 6",
+   "as_printed": "206,636"
+  },
+  {
+   "place": "il/schools/monmouth-roseville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "33094238026 Monmouth-Roseville CUSD 238",
+   "as_printed": "211,696"
+  },
+  {
+   "place": "il/schools/harrison",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "44063036002 Harrison SD 36",
+   "as_printed": "213,682"
+  },
+  {
+   "place": "il/schools/dallas",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "26034327004 Dallas ESD 327",
+   "as_printed": "215,109"
+  },
+  {
+   "place": "il/schools/chester-non",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "45079122019 Chester N HSD 122",
+   "as_printed": "215,228"
+  },
+  {
+   "place": "il/schools/red-bud",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "45079132026 Red Bud CUSD 132",
+   "as_printed": "217,315"
+  },
+  {
+   "place": "il/schools/shiloh-village",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "50082085002 Shiloh Village SD 85",
+   "as_printed": "220,026"
+  },
+  {
+   "place": "il/schools/oakland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "11015005026 Oakland CUSD 5",
+   "as_printed": "224,838"
+  },
+  {
+   "place": "il/schools/rockton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "04101140004 Rockton SD 140",
+   "as_printed": "227,918"
+  },
+  {
+   "place": "il/schools/summit-hill",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "56099161002 Summit Hill SD 161",
+   "as_printed": "229,169"
+  },
+  {
+   "place": "il/schools/tri-point-community-unit-school-district-6-j",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "17053006J26 Tri Point CUSD 6-J",
+   "as_printed": "231,245"
+  },
+  {
+   "place": "il/schools/bartelso",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "13014057002 Bartelso SD 57",
+   "as_printed": "233,366"
+  },
+  {
+   "place": "il/schools/riverton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "51084014026 Riverton CUSD 14",
+   "as_printed": "233,621"
+  },
+  {
+   "place": "il/schools/allendale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "20093017024 Allendale CCSD 17",
+   "as_printed": "234,574"
+  },
+  {
+   "place": "il/schools/central-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "13058133002 Central City SD 133",
+   "as_printed": "236,360"
+  },
+  {
+   "place": "il/schools/eldorado",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "20083004026 Eldorado CUSD 4",
+   "as_printed": "237,048"
+  },
+  {
+   "place": "il/schools/crescent-iroquois",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "32038249026 Crescent Iroquois CUSD 249",
+   "as_printed": "237,574"
+  },
+  {
+   "place": "il/schools/allen-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "35050065004 Allen-Otter Creek CCSD 65",
+   "as_printed": "240,321"
+  },
+  {
+   "place": "il/schools/hamilton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 13,
+   "near": "26034328024 Hamilton CCSD 328",
+   "as_printed": "248,124"
+  },
+  {
+   "place": "il/schools/fulton-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "26029003026 CUSD 3 Fulton County",
+   "as_printed": "249,472"
+  },
+  {
+   "place": "il/schools/sesser-valier",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "21028196026 Sesser-Valier CUSD 196",
+   "as_printed": "250,361"
+  },
+  {
+   "place": "il/schools/millstadt",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "50082160004 Millstadt CCSD 160",
+   "as_printed": "251,418"
+  },
+  {
+   "place": "il/schools/carterville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "21100005026 Carterville CUSD 5",
+   "as_printed": "254,417"
+  },
+  {
+   "place": "il/schools/coulterville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "45079001022 Coulterville USD 1",
+   "as_printed": "256,215"
+  },
+  {
+   "place": "il/schools/martinsville-community-unit-school-district-3c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "11012003C26 Martinsville CUSD 3C",
+   "as_printed": "256,303"
+  },
+  {
+   "place": "il/schools/sherrard",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "49081200026 Sherrard CUSD 200",
+   "as_printed": "262,183"
+  },
+  {
+   "place": "il/schools/chadwick-milledgeville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "08008399026 Chadwick-Milledgeville CUSD 399",
+   "as_printed": "273,432"
+  },
+  {
+   "place": "il/schools/carbon-cliff-barstow",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "49081036002 Carbon Cliff-Barstow SD 36",
+   "as_printed": "274,489"
+  },
+  {
+   "place": "il/schools/mount-zion",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "39055003026 Mt Zion CUSD 3",
+   "as_printed": "276,715"
+  },
+  {
+   "place": "il/schools/cissna-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "32038006026 Cissna Park CUSD 6",
+   "as_printed": "285,463"
+  },
+  {
+   "place": "il/schools/deer-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "35050082004 Deer Park CCSD 82",
+   "as_printed": "286,766"
+  },
+  {
+   "place": "il/schools/henry-senachwine",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "35059005026 Henry-Senachwine CUSD 5",
+   "as_printed": "289,889"
+  },
+  {
+   "place": "il/schools/deer-creek-mackinaw",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "53090701026 Deer Creek-Mackinaw CUSD 701",
+   "as_printed": "290,216"
+  },
+  {
+   "place": "il/schools/dwight-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "17053230017 Dwight Twp HSD 230",
+   "as_printed": "292,507"
+  },
+  {
+   "place": "il/schools/rowva",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "33048208026 R O W V A CUSD 208",
+   "as_printed": "294,935"
+  },
+  {
+   "place": "il/schools/tremont",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "53090702026 Tremont CUSD 702",
+   "as_printed": "297,168"
+  },
+  {
+   "place": "il/schools/germantown-hills",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "53102069002 Germantown Hills SD 69",
+   "as_printed": "297,477"
+  },
+  {
+   "place": "il/schools/creve-coeur",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "53090076002 Creve Coeur SD 76",
+   "as_printed": "302,538"
+  },
+  {
+   "place": "il/schools/spring-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "28006099004 Spring Valley CCSD 99",
+   "as_printed": "305,822"
+  },
+  {
+   "place": "il/schools/lewistown",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "26029097026 Lewistown CUSD 97",
+   "as_printed": "310,802"
+  },
+  {
+   "place": "il/schools/beecher-community-unit-school-district-200u",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "56099200U26 Beecher CUSD 200U",
+   "as_printed": "314,439"
+  },
+  {
+   "place": "il/schools/nokomis",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "03068022026 Nokomis CUSD 22",
+   "as_printed": "315,511"
+  },
+  {
+   "place": "il/schools/nokomis",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Money kept to lend to the other funds (Working Cash Fund)",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "03068022026 Nokomis CUSD 22",
+   "as_printed": "54,739"
+  },
+  {
+   "place": "il/schools/wayne-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "20096100026 Wayne City CUSD 100",
+   "as_printed": "321,820"
+  },
+  {
+   "place": "il/schools/alwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "28037225026 AlWood CUSD 225",
+   "as_printed": "327,236"
+  },
+  {
+   "place": "il/schools/prospect-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "05016023002 Prospect Heights SD 23",
+   "as_printed": "327,284"
+  },
+  {
+   "place": "il/schools/fenton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "19022100016 Fenton CHSD 100",
+   "as_printed": "328,000"
+  },
+  {
+   "place": "il/schools/abingdon-avon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "33048276026 Abingdon-Avon CUSD 276",
+   "as_printed": "328,864"
+  },
+  {
+   "place": "il/schools/panhandle",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "03068002026 Panhandle CUSD 2",
+   "as_printed": "329,811"
+  },
+  {
+   "place": "il/schools/cowden-herrick-community-unit-school-district-3a",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "11087003A26 Cowden-Herrick CUSD 3A",
+   "as_printed": "331,709"
+  },
+  {
+   "place": "il/schools/thompsonville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "21028174026 Thompsonville CUSD 174",
+   "as_printed": "335,269"
+  },
+  {
+   "place": "il/schools/rankin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 14,
+   "near": "53090098002 Rankin CSD 98",
+   "as_printed": "337,361"
+  },
+  {
+   "place": "il/schools/du-quoin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "30073300026 Du Quoin CUSD 300",
+   "as_printed": "339,114"
+  },
+  {
+   "place": "il/schools/grant-community-high-school-district-124",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "34049124016 Grant CHSD 124",
+   "as_printed": "339,918"
+  },
+  {
+   "place": "il/schools/havana",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "53060126026 Havana CUSD 126",
+   "as_printed": "342,602"
+  },
+  {
+   "place": "il/schools/de-soto",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "30039086003 DeSoto Cons SD 86",
+   "as_printed": "346,307"
+  },
+  {
+   "place": "il/schools/nashville-community-high-school-district-99",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "13095099016 Nashville CHSD 99",
+   "as_printed": "347,612"
+  },
+  {
+   "place": "il/schools/athens",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "51065213026 Athens CUSD 213",
+   "as_printed": "349,244"
+  },
+  {
+   "place": "il/schools/jacksonville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "01069117022 Jacksonville SD 117",
+   "as_printed": "349,365"
+  },
+  {
+   "place": "il/schools/valmeyer",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "45067003026 Valmeyer CUSD 3",
+   "as_printed": "349,647"
+  },
+  {
+   "place": "il/schools/ridgeview",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "17064019026 Ridgeview CUSD 19",
+   "as_printed": "349,657"
+  },
+  {
+   "place": "il/schools/nettle-creek-community-consolidated-school-district-24c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "24032024C04 Nettle Creek CCSD 24C",
+   "as_printed": "353,722"
+  },
+  {
+   "place": "il/schools/polo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "47071222026 Polo CUSD 222",
+   "as_printed": "356,353"
+  },
+  {
+   "place": "il/schools/kings",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "47071144003 Kings Cons SD 144",
+   "as_printed": "359,054"
+  },
+  {
+   "place": "il/schools/community-consolidated-school-district-204",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "30073204004 CCSD 204",
+   "as_printed": "359,274"
+  },
+  {
+   "place": "il/schools/ohio-community-consolidated-school-district-17",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "28006017004 Ohio CCSD 17",
+   "as_printed": "370,397"
+  },
+  {
+   "place": "il/schools/creston",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "47071161004 Creston CCSD 161",
+   "as_printed": "371,833"
+  },
+  {
+   "place": "il/schools/milford",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "32038124026 Milford Area Public Schools District 124",
+   "as_printed": "372,258"
+  },
+  {
+   "place": "il/schools/cass",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "19022063002 Cass SD 63",
+   "as_printed": "384,530"
+  },
+  {
+   "place": "il/schools/akin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "21028091004 Akin CCSD 91",
+   "as_printed": "386,311"
+  },
+  {
+   "place": "il/schools/thornton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "07016154002 Thornton SD 154",
+   "as_printed": "387,658"
+  },
+  {
+   "place": "il/schools/neoga",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "11018003026 Neoga CUSD 3",
+   "as_printed": "395,698"
+  },
+  {
+   "place": "il/schools/bunker-hill",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "40056008026 Bunker Hill CUSD 8",
+   "as_printed": "403,232"
+  },
+  {
+   "place": "il/schools/mulberry-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "03003001026 Mulberry Grove CUSD 1",
+   "as_printed": "412,849"
+  },
+  {
+   "place": "il/schools/newark-community-high-school-district-18",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "24047018016 Newark CHSD 18",
+   "as_printed": "413,461"
+  },
+  {
+   "place": "il/schools/wallace",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "35050195004 Wallace CCSD 195",
+   "as_printed": "417,246"
+  },
+  {
+   "place": "il/schools/warren",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "08043205026 Warren CUSD 205",
+   "as_printed": "419,354"
+  },
+  {
+   "place": "il/schools/rossville-alvin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "54092007026 Rossville-Alvin CUSD 7",
+   "as_printed": "419,515"
+  },
+  {
+   "place": "il/schools/nippersink",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "44063002003 Nippersink SD 2",
+   "as_printed": "423,028"
+  },
+  {
+   "place": "il/schools/consolidated",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "07016230013 Cons HSD 230",
+   "as_printed": "423,584"
+  },
+  {
+   "place": "il/schools/south-fork",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "03011014024 South Fork SD 14",
+   "as_printed": "430,059"
+  },
+  {
+   "place": "il/schools/bellwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "06016088002 Bellwood SD 88",
+   "as_printed": "434,168"
+  },
+  {
+   "place": "il/schools/sycamore",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "16019427026 Sycamore CUSD 427",
+   "as_printed": "434,273"
+  },
+  {
+   "place": "il/schools/tonica",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 15,
+   "near": "35050079004 Tonica CCSD 79",
+   "as_printed": "441,699"
+  },
+  {
+   "place": "il/schools/lake-bluff",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "34049065002 Lake Bluff ESD 65",
+   "as_printed": "445,137"
+  },
+  {
+   "place": "il/schools/dieterich",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "03025030026 Dieterich CUSD 30",
+   "as_printed": "445,583"
+  },
+  {
+   "place": "il/schools/tri-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "17064003026 Tri Valley CUSD 3",
+   "as_printed": "448,125"
+  },
+  {
+   "place": "il/schools/grayville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "20097001026 Grayville CUSD 1",
+   "as_printed": "453,702"
+  },
+  {
+   "place": "il/schools/ramsey",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "03026204026 Ramsey CUSD 204",
+   "as_printed": "465,264"
+  },
+  {
+   "place": "il/schools/aviston",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "13014021002 Aviston SD 21",
+   "as_printed": "465,769"
+  },
+  {
+   "place": "il/schools/edgar-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "11023006026 Edgar County CUD 6",
+   "as_printed": "478,073"
+  },
+  {
+   "place": "il/schools/dimmick",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "35050017504 Dimmick Community Consolidated SD #175",
+   "as_printed": "478,790"
+  },
+  {
+   "place": "il/schools/ohio-community-high-school-district-505",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "28006505016 Ohio CHSD 505",
+   "as_printed": "485,463"
+  },
+  {
+   "place": "il/schools/lostant",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "35050425026 Lostant CUSD 425",
+   "as_printed": "485,785"
+  },
+  {
+   "place": "il/schools/galatia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "20083001026 Galatia CUSD 1",
+   "as_printed": "488,882"
+  },
+  {
+   "place": "il/schools/emmons",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "34049033002 Emmons SD 33",
+   "as_printed": "489,941"
+  },
+  {
+   "place": "il/schools/west-prairie",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "26062103026 West Prairie CUSD 103",
+   "as_printed": "494,412"
+  },
+  {
+   "place": "il/schools/st-joseph",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "09010169004 St Joseph CCSD 169",
+   "as_printed": "498,008"
+  },
+  {
+   "place": "il/schools/st-george",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "32046258004 St George CCSD 258",
+   "as_printed": "511,086"
+  },
+  {
+   "place": "il/schools/grant-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "32046006026 Grant Park CUSD 6",
+   "as_printed": "512,565"
+  },
+  {
+   "place": "il/schools/itasca",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "19022010002 Itasca SD 10",
+   "as_printed": "524,665"
+  },
+  {
+   "place": "il/schools/arcola",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "11021306026 Arcola CUSD 306",
+   "as_printed": "533,707"
+  },
+  {
+   "place": "il/schools/payson",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "01001001026 Payson CUSD 1",
+   "as_printed": "539,230"
+  },
+  {
+   "place": "il/schools/payson",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Teaching and most everyday needs (Education Fund)",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "01001001026 Payson CUSD 1",
+   "as_printed": "(787,371)"
+  },
+  {
+   "place": "il/schools/patoka",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "13058100026 Patoka CUSD 100",
+   "as_printed": "543,330"
+  },
+  {
+   "place": "il/schools/winfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "19022034002 Winfield SD 34",
+   "as_printed": "550,579"
+  },
+  {
+   "place": "il/schools/highland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "41057005026 Highland CUSD 5",
+   "as_printed": "559,634"
+  },
+  {
+   "place": "il/schools/bond-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "03003002026 Bond County CUSD 2",
+   "as_printed": "565,733"
+  },
+  {
+   "place": "il/schools/mazon-verona-kinsman-elementary-school-district-2c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "24032002C02 Mazon-Verona-Kinsman ESD 2C",
+   "as_printed": "574,581"
+  },
+  {
+   "place": "il/schools/roanoke-benson",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "53102060026 Roanoke Benson CUSD 60",
+   "as_printed": "574,973"
+  },
+  {
+   "place": "il/schools/carlinville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "40056001026 Carlinville CUSD 1",
+   "as_printed": "581,824"
+  },
+  {
+   "place": "il/schools/westville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "54092002026 Westville CUSD 2",
+   "as_printed": "583,865"
+  },
+  {
+   "place": "il/schools/taft",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "56099090002 Taft SD 90",
+   "as_printed": "589,600"
+  },
+  {
+   "place": "il/schools/iroquois-west",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "32038010026 Iroquois West CUSD 10",
+   "as_printed": "589,781"
+  },
+  {
+   "place": "il/schools/columbia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "45067004026 Columbia CUSD 4",
+   "as_printed": "590,508"
+  },
+  {
+   "place": "il/schools/momence",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "32046001026 Momence CUSD 1",
+   "as_printed": "595,005"
+  },
+  {
+   "place": "il/schools/annawan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 16,
+   "near": "28037226026 Annawan CUSD 226",
+   "as_printed": "598,597"
+  },
+  {
+   "place": "il/schools/depue",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "28006103022 DePue USD 103",
+   "as_printed": "599,027"
+  },
+  {
+   "place": "il/schools/brooklyn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "50082188022 Brooklyn UD 188",
+   "as_printed": "601,753"
+  },
+  {
+   "place": "il/schools/field",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "13041003004 Field CCSD 3",
+   "as_printed": "612,816"
+  },
+  {
+   "place": "il/schools/warrensburg-latham",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "39055011026 Warrensburg-Latham CUSD 11",
+   "as_printed": "620,884"
+  },
+  {
+   "place": "il/schools/hartsburg-emden",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "17054021026 Hartsburg Emden CUSD 21",
+   "as_printed": "621,094"
+  },
+  {
+   "place": "il/schools/calhoun",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "40007040026 Calhoun CUSD 40",
+   "as_printed": "623,761"
+  },
+  {
+   "place": "il/schools/huntley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "44063158022 Huntley Community School District 158",
+   "as_printed": "624,783"
+  },
+  {
+   "place": "il/schools/lockport",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "56099091002 Lockport SD 91",
+   "as_printed": "629,529"
+  },
+  {
+   "place": "il/schools/central-community-unit-school-district-301",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "31045301026 Central CUSD 301",
+   "as_printed": "630,141"
+  },
+  {
+   "place": "il/schools/river-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "08043210026 River Ridge CUSD 210",
+   "as_printed": "630,203"
+  },
+  {
+   "place": "il/schools/tuscola",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "11021301026 Tuscola CUSD 301",
+   "as_printed": "640,607"
+  },
+  {
+   "place": "il/schools/mundelein-consolidated-high-school-district-120",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "34049120013 Mundelein Cons HSD 120",
+   "as_printed": "641,043"
+  },
+  {
+   "place": "il/schools/newark-community-consolidated-school-district-66",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "24047066004 Newark CCSD 66",
+   "as_printed": "648,536"
+  },
+  {
+   "place": "il/schools/murphysboro",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "30039186026 Murphysboro CUSD 186",
+   "as_printed": "659,871"
+  },
+  {
+   "place": "il/schools/astoria",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "26029001026 Astoria CUSD 1",
+   "as_printed": "661,445"
+  },
+  {
+   "place": "il/schools/spoon-river-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "26029004026 Spoon River Valley CUSD 4",
+   "as_printed": "661,472"
+  },
+  {
+   "place": "il/schools/franklin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "01069001026 Franklin CUSD 1",
+   "as_printed": "667,713"
+  },
+  {
+   "place": "il/schools/sandoval",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "13058501026 Sandoval CUSD 501",
+   "as_printed": "667,973"
+  },
+  {
+   "place": "il/schools/gallatin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "20030007026 Gallatin CUSD 7",
+   "as_printed": "678,045"
+  },
+  {
+   "place": "il/schools/bluford",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "13041318027 Bluford Unit School District 318",
+   "as_printed": "678,655"
+  },
+  {
+   "place": "il/schools/fieldcrest",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "53102006026 Fieldcrest CUSD 6",
+   "as_printed": "679,585"
+  },
+  {
+   "place": "il/schools/waverly",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "01069006026 Waverly CUSD 6",
+   "as_printed": "680,745"
+  },
+  {
+   "place": "il/schools/serena-cusd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "35050002026 Serena CUSD 2",
+   "as_printed": "681,464"
+  },
+  {
+   "place": "il/schools/colona",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "28037190002 Colona SD 190",
+   "as_printed": "681,924"
+  },
+  {
+   "place": "il/schools/jasper-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "12040001026 Jasper County CUD 1",
+   "as_printed": "696,701"
+  },
+  {
+   "place": "il/schools/gavin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "34049037002 Gavin SD 37",
+   "as_printed": "701,740"
+  },
+  {
+   "place": "il/schools/oglesby",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "35050125002 Oglesby ESD 125",
+   "as_printed": "707,001"
+  },
+  {
+   "place": "il/schools/egyptian",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "30002005026 Egyptian CUSD 5",
+   "as_printed": "709,465"
+  },
+  {
+   "place": "il/schools/bannockburn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "34049106002 Bannockburn SD 106",
+   "as_printed": "716,140"
+  },
+  {
+   "place": "il/schools/rochester-community-unit-school-district-3a",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "51084003A26 Rochester CUSD 3A",
+   "as_printed": "719,175"
+  },
+  {
+   "place": "il/schools/marshall-community-unit-school-district-2c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "11012002C26 Marshall CUSD 2C",
+   "as_printed": "732,318"
+  },
+  {
+   "place": "il/schools/hinsdale-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 17,
+   "near": "19022086017 Hinsdale Twp HSD 86",
+   "as_printed": "732,508"
+  },
+  {
+   "place": "il/schools/orangeville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "08089203026 Orangeville CUSD 203",
+   "as_printed": "734,887"
+  },
+  {
+   "place": "il/schools/south-holland-school-district-150",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "07016150002 South Holland SD 150",
+   "as_printed": "742,146"
+  },
+  {
+   "place": "il/schools/chester-east-lincoln",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "17054061004 Chester-East Lincoln CCSD 61",
+   "as_printed": "751,467"
+  },
+  {
+   "place": "il/schools/armstrong-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "54092225017 Armstrong Twp HSD 225",
+   "as_printed": "751,914"
+  },
+  {
+   "place": "il/schools/ashton-franklin-center-cusd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "47052275026 Ashton-Franklin Center CUSD 275",
+   "as_printed": "755,516"
+  },
+  {
+   "place": "il/schools/dwight-common",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "17053232002 Dwight Common SD 232",
+   "as_printed": "765,139"
+  },
+  {
+   "place": "il/schools/anna-jonesboro",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "30091081016 Anna Jonesboro CHSD 81",
+   "as_printed": "768,770"
+  },
+  {
+   "place": "il/schools/prophetstown-lyndon-tampico",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "47098003026 Prophetstown-Lyndon-Tampico CUSD3",
+   "as_printed": "775,593"
+  },
+  {
+   "place": "il/schools/st-elmo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "03026202026 St Elmo CUSD 202",
+   "as_printed": "783,125"
+  },
+  {
+   "place": "il/schools/bourbonnais",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "32046053002 Bourbonnais SD 53",
+   "as_printed": "785,331"
+  },
+  {
+   "place": "il/schools/ford-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "07016169002 Ford Heights SD 169",
+   "as_printed": "787,185"
+  },
+  {
+   "place": "il/schools/paw-paw-cusd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "47052271026 Paw Paw CUSD 271",
+   "as_printed": "798,404"
+  },
+  {
+   "place": "il/schools/general-george-patton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "07016133002 Gen George Patton SD 133",
+   "as_printed": "808,781"
+  },
+  {
+   "place": "il/schools/morton-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "05016070002 Morton Grove SD 70",
+   "as_printed": "811,206"
+  },
+  {
+   "place": "il/schools/hiawatha",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "16019426026 Hiawatha CUSD 426",
+   "as_printed": "814,917"
+  },
+  {
+   "place": "il/schools/hiawatha",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Buildings and grounds (Operations and Maintenance Fund)",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "16019426026 Hiawatha CUSD 426",
+   "as_printed": "226,326"
+  },
+  {
+   "place": "il/schools/lake-forest-community-high-school-district-115",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "34049115016 Lake Forest CHSD 115",
+   "as_printed": "815,742"
+  },
+  {
+   "place": "il/schools/forest-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "06016091002 Forest Park SD 91",
+   "as_printed": "816,455"
+  },
+  {
+   "place": "il/schools/oakwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "54092076026 Oakwood CUSD 76",
+   "as_printed": "819,756"
+  },
+  {
+   "place": "il/schools/salem-community-high-school-district-600",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "13058600016 Salem CHSD 600",
+   "as_printed": "832,874"
+  },
+  {
+   "place": "il/schools/johnsburg",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "44063012026 Johnsburg CUSD 12",
+   "as_printed": "839,429"
+  },
+  {
+   "place": "il/schools/central-school-district-104",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "50082104002 Central SD 104",
+   "as_printed": "844,771"
+  },
+  {
+   "place": "il/schools/carrier-mills-stonefort",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "20083002026 Carrier Mills-Stonefort CUSD 2",
+   "as_printed": "854,613"
+  },
+  {
+   "place": "il/schools/staunton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "40056006026 Staunton CUSD 6",
+   "as_printed": "857,010"
+  },
+  {
+   "place": "il/schools/west-washington-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "13095010026 West Washington Co CUD 10",
+   "as_printed": "859,500"
+  },
+  {
+   "place": "il/schools/silvis",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "49081034002 Silvis SD 34",
+   "as_printed": "867,721"
+  },
+  {
+   "place": "il/schools/schuyler-industry",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "26085005026 Schuyler-Industry CUSD 5",
+   "as_printed": "873,427"
+  },
+  {
+   "place": "il/schools/gower",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "19022062002 Gower SD 62",
+   "as_printed": "875,772"
+  },
+  {
+   "place": "il/schools/putnam-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "35078535026 Putnam County CUSD 535",
+   "as_printed": "885,210"
+  },
+  {
+   "place": "il/schools/altamont",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "03025010026 Altamont CUSD 10",
+   "as_printed": "905,036"
+  },
+  {
+   "place": "il/schools/fox-river-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "44063003003 Fox River Grove Cons SD 3",
+   "as_printed": "906,337"
+  },
+  {
+   "place": "il/schools/delavan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "53090703026 Delavan CUSD 703",
+   "as_printed": "936,039"
+  },
+  {
+   "place": "il/schools/wood-dale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 18,
+   "near": "19022007002 Wood Dale SD 7",
+   "as_printed": "940,342"
+  },
+  {
+   "place": "il/schools/limestone",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "48072310016 Limestone CHSD 310",
+   "as_printed": "943,669"
+  },
+  {
+   "place": "il/schools/beach-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "34049003004 Beach Park CCSD 3",
+   "as_printed": "945,317"
+  },
+  {
+   "place": "il/schools/whiteside",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "50082115002 Whiteside SD 115",
+   "as_printed": "947,211"
+  },
+  {
+   "place": "il/schools/donovan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "32038003026 Donovan CUSD 3",
+   "as_printed": "965,303"
+  },
+  {
+   "place": "il/schools/fairmont",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "56099089002 Fairmont SD 89",
+   "as_printed": "972,883"
+  },
+  {
+   "place": "il/schools/southeastern",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "26034337026 Southeastern CUSD 337",
+   "as_printed": "973,849"
+  },
+  {
+   "place": "il/schools/stark-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "28088100026 Stark County CUSD 100",
+   "as_printed": "973,967"
+  },
+  {
+   "place": "il/schools/shiloh",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "11023001026 Shiloh CUSD 1",
+   "as_printed": "974,455"
+  },
+  {
+   "place": "il/schools/gurnee",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "34049056002 Gurnee SD 56",
+   "as_printed": "988,046"
+  },
+  {
+   "place": "il/schools/rantoul-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "09010193017 Rantoul Township HSD 193",
+   "as_printed": "1,013,030"
+  },
+  {
+   "place": "il/schools/lebanon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "50082009026 Lebanon CUSD 9",
+   "as_printed": "1,013,375"
+  },
+  {
+   "place": "il/schools/princeton-elementary-school-district-115",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "28006115002 Princeton ESD 115",
+   "as_printed": "1,018,916"
+  },
+  {
+   "place": "il/schools/alden-hebron",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "44063019024 Alden Hebron SD 19",
+   "as_printed": "1,022,742"
+  },
+  {
+   "place": "il/schools/lake-villa",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "34049041004 Lake Villa CCSD 41",
+   "as_printed": "1,022,968"
+  },
+  {
+   "place": "il/schools/meridian-community-unit-school-district-15",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "39055015026 Meridian CUSD 15",
+   "as_printed": "1,027,508"
+  },
+  {
+   "place": "il/schools/seneca",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "35050170004 Seneca CCSD 170",
+   "as_printed": "1,030,335"
+  },
+  {
+   "place": "il/schools/carmi-white-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "20097005026 Carmi-White County CUSD 5",
+   "as_printed": "1,039,481"
+  },
+  {
+   "place": "il/schools/bradford",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "28088001026 Bradford CUSD 1",
+   "as_printed": "1,060,607"
+  },
+  {
+   "place": "il/schools/community-consolidated-school-district-180",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "19022180004 CCSD 180",
+   "as_printed": "1,067,294"
+  },
+  {
+   "place": "il/schools/butler",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "19022053002 Butler SD 53",
+   "as_printed": "1,069,221"
+  },
+  {
+   "place": "il/schools/alsip-hazelgreen-oaklawn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "07016126002 Alsip-Hazlgrn-Oaklwn SD 126",
+   "as_printed": "1,078,750"
+  },
+  {
+   "place": "il/schools/sandridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "07016172002 Sandridge SD 172",
+   "as_printed": "1,080,535"
+  },
+  {
+   "place": "il/schools/indian-creek",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "16019425026 Indian Creek CUSD 425",
+   "as_printed": "1,105,201"
+  },
+  {
+   "place": "il/schools/saratoga-community-consolidated-school-district-60c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "24032060C04 Saratoga CCSD 60C",
+   "as_printed": "1,121,485"
+  },
+  {
+   "place": "il/schools/atwood-heights",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "07016125002 Atwood Heights SD 125",
+   "as_printed": "1,125,250"
+  },
+  {
+   "place": "il/schools/a-c-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "01009262026 A-C Central CUSD 262",
+   "as_printed": "1,126,963"
+  },
+  {
+   "place": "il/schools/hall",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "28006502017 Hall HSD 502",
+   "as_printed": "1,144,187"
+  },
+  {
+   "place": "il/schools/hillsboro",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "03068003026 Hillsboro CUSD 3",
+   "as_printed": "1,152,934"
+  },
+  {
+   "place": "il/schools/minooka-community-consolidated-school-district-201",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "24032201004 Minooka CCSD 201",
+   "as_printed": "1,155,322"
+  },
+  {
+   "place": "il/schools/shelbyville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "11087004026 Shelbyville CUSD 4",
+   "as_printed": "1,156,052"
+  },
+  {
+   "place": "il/schools/lincoln-community-high-school-district-404",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "17054404016 Lincoln CHSD 404",
+   "as_printed": "1,161,537"
+  },
+  {
+   "place": "il/schools/riverside",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 19,
+   "near": "06016096002 Riverside SD 96",
+   "as_printed": "1,177,420"
+  },
+  {
+   "place": "il/schools/gillespie",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "40056007026 Gillespie CUSD 7",
+   "as_printed": "1,179,325"
+  },
+  {
+   "place": "il/schools/illinois-valley-central",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "48072321026 Il Valley Central USD 321",
+   "as_printed": "1,181,688"
+  },
+  {
+   "place": "il/schools/north-boone",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "04004200026 North Boone CUSD 200",
+   "as_printed": "1,187,215"
+  },
+  {
+   "place": "il/schools/st-charles",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "31045303026 St Charles CUSD 303",
+   "as_printed": "1,191,911"
+  },
+  {
+   "place": "il/schools/woodlawn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "13041209027 Woodlawn Unit School District 209",
+   "as_printed": "1,202,501"
+  },
+  {
+   "place": "il/schools/edwardsville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "41057007026 Edwardsville CUSD 7",
+   "as_printed": "1,210,888"
+  },
+  {
+   "place": "il/schools/somonauk",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "16019432026 Somonauk CUSD 432",
+   "as_printed": "1,211,846"
+  },
+  {
+   "place": "il/schools/brookfield-lagrange-park-sd",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "06016095002 Brookfield Lagrange Park SD 95",
+   "as_printed": "1,213,799"
+  },
+  {
+   "place": "il/schools/lincolnwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "05016074002 Lincolnwood SD 74",
+   "as_printed": "1,218,638"
+  },
+  {
+   "place": "il/schools/mount-pulaski",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "17054023026 Mt Pulaski CUSD 23",
+   "as_printed": "1,235,072"
+  },
+  {
+   "place": "il/schools/gibson-city-melvin-sibley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "09027005026 Gibson City-Melvin-Sibley CUSD 5",
+   "as_printed": "1,247,555"
+  },
+  {
+   "place": "il/schools/gibson-city-melvin-sibley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Buses and other student travel (Transportation Fund)",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "09027005026 Gibson City-Melvin-Sibley CUSD 5",
+   "as_printed": "(157,776)"
+  },
+  {
+   "place": "il/schools/red-hill",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "12051010026 Red Hill CUSD 10",
+   "as_printed": "1,254,346"
+  },
+  {
+   "place": "il/schools/mount-vernon-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "13041201017 Mt Vernon Twp HSD 201",
+   "as_printed": "1,259,713"
+  },
+  {
+   "place": "il/schools/pinckneyville-community-high-school-district-101",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "30073101016 Pinckneyville CHSD 101",
+   "as_printed": "1,280,584"
+  },
+  {
+   "place": "il/schools/north-greene",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "40031003026 North Greene CUSD 3",
+   "as_printed": "1,286,997"
+  },
+  {
+   "place": "il/schools/forest-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "07016142002 Forest Ridge SD 142",
+   "as_printed": "1,294,446"
+  },
+  {
+   "place": "il/schools/ball-chatham",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "51084005026 Ball Chatham CUSD 5",
+   "as_printed": "1,303,209"
+  },
+  {
+   "place": "il/schools/north-mac",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "40056034026 North Mac CUSD 34",
+   "as_printed": "1,304,411"
+  },
+  {
+   "place": "il/schools/pontiac-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "17053090017 Pontiac Twp HSD 90",
+   "as_printed": "1,305,791"
+  },
+  {
+   "place": "il/schools/river-forest",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "06016090002 River Forest SD 90",
+   "as_printed": "1,321,013"
+  },
+  {
+   "place": "il/schools/wesclin",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "13014003026 Wesclin CUSD 3",
+   "as_printed": "1,324,530"
+  },
+  {
+   "place": "il/schools/lexington",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "17064007026 Lexington CUSD 7",
+   "as_printed": "1,327,537"
+  },
+  {
+   "place": "il/schools/center-cass",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "19022066002 Center Cass SD 66",
+   "as_printed": "1,330,924"
+  },
+  {
+   "place": "il/schools/kirby",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "07016140002 Kirby SD 140",
+   "as_printed": "1,340,067"
+  },
+  {
+   "place": "il/schools/grayslake-community-high-school-district-127",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "34049127016 Grayslake CHSD 127",
+   "as_printed": "1,362,356"
+  },
+  {
+   "place": "il/schools/skokie-school-district-69",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "05016069002 Skokie SD 69",
+   "as_printed": "1,365,814"
+  },
+  {
+   "place": "il/schools/pleasantdale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "06016107002 Pleasantdale SD 107",
+   "as_printed": "1,374,180"
+  },
+  {
+   "place": "il/schools/litchfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "03068012026 Litchfield CUSD 12",
+   "as_printed": "1,401,561"
+  },
+  {
+   "place": "il/schools/central-community-high-school-district-71",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "13014071016 Central CHSD 71",
+   "as_printed": "1,403,483"
+  },
+  {
+   "place": "il/schools/community-unit-school-district-4",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "01001004026 CUSD 4",
+   "as_printed": "1,405,856"
+  },
+  {
+   "place": "il/schools/lawrence-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "12051020026 Lawrence County CUD 20",
+   "as_printed": "1,417,499"
+  },
+  {
+   "place": "il/schools/mattoon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 20,
+   "near": "11015002026 Mattoon CUSD 2",
+   "as_printed": "1,417,885"
+  },
+  {
+   "place": "il/schools/vandalia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "03026203026 Vandalia CUSD 203",
+   "as_printed": "1,419,398"
+  },
+  {
+   "place": "il/schools/salt-creek",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "19022048002 Salt Creek SD 48",
+   "as_printed": "1,428,760"
+  },
+  {
+   "place": "il/schools/freeburg-community-high-school-district-77",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "50082077016 Freeburg CHSD 77",
+   "as_printed": "1,439,494"
+  },
+  {
+   "place": "il/schools/avoca",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "05016037002 Avoca SD 37",
+   "as_printed": "1,442,435"
+  },
+  {
+   "place": "il/schools/norridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "06016080002 Norridge SD 80",
+   "as_printed": "1,442,620"
+  },
+  {
+   "place": "il/schools/lake-forest-school-district-67",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "34049067005 Lake Forest SD 67",
+   "as_printed": "1,472,615"
+  },
+  {
+   "place": "il/schools/park-forest",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "07016163002 Park Forest SD 163",
+   "as_printed": "1,500,473"
+  },
+  {
+   "place": "il/schools/richland-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "12080001026 Richland County CUSD 1",
+   "as_printed": "1,503,009"
+  },
+  {
+   "place": "il/schools/indian-prairie",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "19022204026 Indian Prairie CUSD 204",
+   "as_printed": "1,505,743"
+  },
+  {
+   "place": "il/schools/indian-springs",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "07016109002 Indian Springs SD 109",
+   "as_printed": "1,515,279"
+  },
+  {
+   "place": "il/schools/eureka",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "53102140026 Eureka CUD 140",
+   "as_printed": "1,527,174"
+  },
+  {
+   "place": "il/schools/manhattan",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "56099114002 Manhattan SD 114",
+   "as_printed": "1,535,751"
+  },
+  {
+   "place": "il/schools/community-consolidated-school-district-59",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "05016059004 Comm Cons SD 59",
+   "as_printed": "1,537,994"
+  },
+  {
+   "place": "il/schools/rochelle-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "47071212017 Rochelle Twp HSD 212",
+   "as_printed": "1,546,300"
+  },
+  {
+   "place": "il/schools/champaign",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "09010004026 Champaign CUSD 4",
+   "as_printed": "1,547,226"
+  },
+  {
+   "place": "il/schools/sparta",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "45079140026 Sparta CUSD 140",
+   "as_printed": "1,549,528"
+  },
+  {
+   "place": "il/schools/darien",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "19022061002 Darien SD 61",
+   "as_printed": "1,552,813"
+  },
+  {
+   "place": "il/schools/illini-west",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "26034307016 Illini West H S Dist 307",
+   "as_printed": "1,579,955"
+  },
+  {
+   "place": "il/schools/byron",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "47071226026 Byron CUSD 226",
+   "as_printed": "1,596,927"
+  },
+  {
+   "place": "il/schools/brown-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "01005001026 Brown County CUSD 1",
+   "as_printed": "1,600,180"
+  },
+  {
+   "place": "il/schools/el-paso-gridley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "53102011026 El Paso-Gridley CUSD 11",
+   "as_printed": "1,614,418"
+  },
+  {
+   "place": "il/schools/lagrange-highlands",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "06016106002 LaGrange Highlands SD 106",
+   "as_printed": "1,649,125"
+  },
+  {
+   "place": "il/schools/carrollton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "40031001026 Carrollton CUSD 1",
+   "as_printed": "1,685,098"
+  },
+  {
+   "place": "il/schools/lincoln-elementary-school-district-27",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "17054027002 Lincoln ESD 27",
+   "as_printed": "1,689,229"
+  },
+  {
+   "place": "il/schools/lisle",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "19022202026 Lisle CUSD 202",
+   "as_printed": "1,700,648"
+  },
+  {
+   "place": "il/schools/villa-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "11021302026 Villa Grove CUSD 302",
+   "as_printed": "1,713,257"
+  },
+  {
+   "place": "il/schools/ofallon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "50082090004 O Fallon CCSD 90",
+   "as_printed": "1,724,074"
+  },
+  {
+   "place": "il/schools/chicago-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "07016127502 Chicago Ridge SD 127-5",
+   "as_printed": "1,732,521"
+  },
+  {
+   "place": "il/schools/elwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "56099203004 Elwood CCSD 203",
+   "as_printed": "1,763,343"
+  },
+  {
+   "place": "il/schools/paxton-buckley-loda",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "09027010026 Paxton-Buckley-Loda CUD 10",
+   "as_printed": "1,787,367"
+  },
+  {
+   "place": "il/schools/benton-consolidated-high-school-district-103",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "21028103013 Benton Cons HSD 103",
+   "as_printed": "1,792,407"
+  },
+  {
+   "place": "il/schools/belle-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 21,
+   "near": "50082119002 Belle Valley SD 119",
+   "as_printed": "1,794,212"
+  },
+  {
+   "place": "il/schools/county-of-woodford",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "53102122017 County of Woodford School",
+   "as_printed": "1,822,098"
+  },
+  {
+   "place": "il/schools/community-high-school-district-99",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "19022099016 CHSD 99",
+   "as_printed": "1,830,624"
+  },
+  {
+   "place": "il/schools/rock-falls-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "47098301017 Rock Falls Twp HSD 301",
+   "as_printed": "1,831,316"
+  },
+  {
+   "place": "il/schools/new-holland-middletown",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "17054088002 New Holland-Middletown ED 88",
+   "as_printed": "1,847,824"
+  },
+  {
+   "place": "il/schools/east-peoria-community-high-school-district-309",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "53090309016 East Peoria CHSD 309",
+   "as_printed": "1,850,198"
+  },
+  {
+   "place": "il/schools/benton-community-consolidated-school-district-47",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "21028047004 Benton CCSD 47",
+   "as_printed": "1,853,150"
+  },
+  {
+   "place": "il/schools/lasalle",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "35050122002 La Salle ESD 122",
+   "as_printed": "1,874,587"
+  },
+  {
+   "place": "il/schools/lasalle",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Money kept to lend to the other funds (Working Cash Fund)",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "35050122002 La Salle ESD 122",
+   "as_printed": "106,530"
+  },
+  {
+   "place": "il/schools/triad",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "41057002026 Triad CUSD 2",
+   "as_printed": "1,879,866"
+  },
+  {
+   "place": "il/schools/auburn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "51084010026 Auburn CUSD 10",
+   "as_printed": "1,888,304"
+  },
+  {
+   "place": "il/schools/mundelein-elementary-school-district-75",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "34049075002 Mundelein ESD 75",
+   "as_printed": "1,912,691"
+  },
+  {
+   "place": "il/schools/brookwood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "07016167002 Brookwood SD 167",
+   "as_printed": "1,914,890"
+  },
+  {
+   "place": "il/schools/dakota",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "08089201026 Dakota CUSD 201",
+   "as_printed": "1,917,925"
+  },
+  {
+   "place": "il/schools/lake-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "19022108016 Lake Park CHSD 108",
+   "as_printed": "1,927,619"
+  },
+  {
+   "place": "il/schools/massac",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "21061001026 Massac UD 1",
+   "as_printed": "1,927,690"
+  },
+  {
+   "place": "il/schools/mclean-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "17064005026 McLean County USD 5",
+   "as_printed": "1,935,547"
+  },
+  {
+   "place": "il/schools/summit",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "07016104002 Summit SD 104",
+   "as_printed": "1,946,883"
+  },
+  {
+   "place": "il/schools/durand",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "04101322026 Durand CUSD 322",
+   "as_printed": "1,954,343"
+  },
+  {
+   "place": "il/schools/river-grove",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "06016085502 River Grove SD 85-5",
+   "as_printed": "1,990,625"
+  },
+  {
+   "place": "il/schools/bethalto",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "41057008026 Bethalto CUSD 8",
+   "as_printed": "2,034,304"
+  },
+  {
+   "place": "il/schools/charleston",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "11015001026 Charleston CUSD 1",
+   "as_printed": "2,038,250"
+  },
+  {
+   "place": "il/schools/rockridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "49081300026 Rockridge CUSD 300",
+   "as_printed": "2,041,197"
+  },
+  {
+   "place": "il/schools/orion",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "28037223026 Orion CUSD 223",
+   "as_printed": "2,044,514"
+  },
+  {
+   "place": "il/schools/roselle",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "19022012002 Roselle SD 12",
+   "as_printed": "2,046,091"
+  },
+  {
+   "place": "il/schools/mendota-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "35050280017 Mendota Twp HSD 280",
+   "as_printed": "2,070,365"
+  },
+  {
+   "place": "il/schools/woodland-community-consolidated-school-district-50",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "34049050004 Woodland CCSD 50",
+   "as_printed": "2,079,522"
+  },
+  {
+   "place": "il/schools/west-harvey-dixmoor",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "07016147002 W Harvey-Dixmoor PSD 147",
+   "as_printed": "2,099,018"
+  },
+  {
+   "place": "il/schools/ottawa-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "35050140017 Ottawa Twp HSD 140",
+   "as_printed": "2,171,527"
+  },
+  {
+   "place": "il/schools/lincoln-elementary-school-district-156",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "07016156002 Lincoln ESD 156",
+   "as_printed": "2,174,531"
+  },
+  {
+   "place": "il/schools/harvey",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "07016152002 Harvey SD 152",
+   "as_printed": "2,243,227"
+  },
+  {
+   "place": "il/schools/plano",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "24047088026 Plano CUSD 88",
+   "as_printed": "2,262,937"
+  },
+  {
+   "place": "il/schools/streator",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "35050044002 Streator ESD 44",
+   "as_printed": "2,271,641"
+  },
+  {
+   "place": "il/schools/diamond-lake",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 22,
+   "near": "34049076002 Diamond Lake SD 76",
+   "as_printed": "2,277,755"
+  },
+  {
+   "place": "il/schools/blue-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "17020018026 Blue Ridge CUSD 18",
+   "as_printed": "2,281,675"
+  },
+  {
+   "place": "il/schools/fremont",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "34049079002 Fremont SD 79",
+   "as_printed": "2,286,380"
+  },
+  {
+   "place": "il/schools/midland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "35059007026 Midland CUSD 7",
+   "as_printed": "2,312,295"
+  },
+  {
+   "place": "il/schools/western-springs",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "06016101002 Western Springs SD 101",
+   "as_printed": "2,322,070"
+  },
+  {
+   "place": "il/schools/cary",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "44063026004 Cary CCSD 26",
+   "as_printed": "2,322,226"
+  },
+  {
+   "place": "il/schools/manteno",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "32046005026 Manteno CUSD 5",
+   "as_printed": "2,342,966"
+  },
+  {
+   "place": "il/schools/kenilworth",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "05016038002 Kenilworth SD 38",
+   "as_printed": "2,347,325"
+  },
+  {
+   "place": "il/schools/geneva",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "31045304026 Geneva CUSD 304",
+   "as_printed": "2,392,601"
+  },
+  {
+   "place": "il/schools/genoa-kingston",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "16019424026 Genoa Kingston CUSD 424",
+   "as_printed": "2,435,007"
+  },
+  {
+   "place": "il/schools/monticello",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "39074025026 Monticello CUSD 25",
+   "as_printed": "2,446,258"
+  },
+  {
+   "place": "il/schools/calumet-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "07016155002 Calumet City SD 155",
+   "as_printed": "2,482,646"
+  },
+  {
+   "place": "il/schools/arthur",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "11021305026 Arthur CUSD 305",
+   "as_printed": "2,483,617"
+  },
+  {
+   "place": "il/schools/harmony-emge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "50082175002 Harmony Emge SD 175",
+   "as_printed": "2,487,053"
+  },
+  {
+   "place": "il/schools/south-holland-school-district-151",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "07016151002 South Holland SD 151",
+   "as_printed": "2,522,397"
+  },
+  {
+   "place": "il/schools/carbondale-community-high-school-district-165",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "30039165016 Carbondale CHSD 165",
+   "as_printed": "2,543,538"
+  },
+  {
+   "place": "il/schools/hawthorn",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "34049073004 Hawthorn CCSD 73",
+   "as_printed": "2,544,981"
+  },
+  {
+   "place": "il/schools/will-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "56099092002 Will County SD 92",
+   "as_printed": "2,559,002"
+  },
+  {
+   "place": "il/schools/bloomingdale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "19022013002 Bloomingdale SD 13",
+   "as_printed": "2,572,431"
+  },
+  {
+   "place": "il/schools/grayslake-consolidated-community-school-district-46",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "34049046004 Grayslake CCSD 46",
+   "as_printed": "2,591,779"
+  },
+  {
+   "place": "il/schools/collinsville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "41057010026 Collinsville CUSD 10",
+   "as_printed": "2,692,811"
+  },
+  {
+   "place": "il/schools/streator-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "35050040017 Streator Twp HSD 40",
+   "as_printed": "2,714,541"
+  },
+  {
+   "place": "il/schools/sunset-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "05016029002 Sunset Ridge SD 29",
+   "as_printed": "2,732,771"
+  },
+  {
+   "place": "il/schools/libertyville-community-high-school-district-128",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "34049128016 CHSD 128",
+   "as_printed": "2,760,669"
+  },
+  {
+   "place": "il/schools/glen-ellyn-community-consolidated-school-district-89",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "19022089004 CCSD 89",
+   "as_printed": "2,799,042"
+  },
+  {
+   "place": "il/schools/mount-vernon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "13041080002 Mount Vernon SD 80",
+   "as_printed": "2,800,835"
+  },
+  {
+   "place": "il/schools/naperville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "19022203026 Naperville CUSD 203",
+   "as_printed": "2,875,743"
+  },
+  {
+   "place": "il/schools/glencoe",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "05016035002 Glencoe SD 35",
+   "as_printed": "2,943,423"
+  },
+  {
+   "place": "il/schools/beardstown",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "01009015026 Beardstown CUSD 15",
+   "as_printed": "2,952,979"
+  },
+  {
+   "place": "il/schools/lyons-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "06016204017 Lyons Twp HSD 204",
+   "as_printed": "2,981,889"
+  },
+  {
+   "place": "il/schools/calumet",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "07016132002 Calumet Public SD 132",
+   "as_printed": "2,982,255"
+  },
+  {
+   "place": "il/schools/bureau-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "28006340026 Bureau Valley CUSD 340",
+   "as_printed": "2,991,215"
+  },
+  {
+   "place": "il/schools/crystal-lake",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 23,
+   "near": "44063047004 Crystal Lake CCSD 47",
+   "as_printed": "3,043,835"
+  },
+  {
+   "place": "il/schools/sunnybrook",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016171002 Sunnybrook SD 171",
+   "as_printed": "3,058,683"
+  },
+  {
+   "place": "il/schools/oak-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "06016097002 Oak Park ESD 97",
+   "as_printed": "3,090,557"
+  },
+  {
+   "place": "il/schools/morton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "53090709026 Morton CUSD 709",
+   "as_printed": "3,094,913"
+  },
+  {
+   "place": "il/schools/morton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Teaching and most everyday needs (Education Fund)",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "53090709026 Morton CUSD 709",
+   "as_printed": "(286,160)"
+  },
+  {
+   "place": "il/schools/alton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "41057011026 Alton CUSD 11",
+   "as_printed": "3,108,259"
+  },
+  {
+   "place": "il/schools/united-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "49081030017 United Twp HSD 30",
+   "as_printed": "3,150,543"
+  },
+  {
+   "place": "il/schools/washington-community-high-school-district-308",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "53090308016 Washington CHSD 308",
+   "as_printed": "3,229,561"
+  },
+  {
+   "place": "il/schools/addison",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "19022004002 Addison SD 4",
+   "as_printed": "3,251,435"
+  },
+  {
+   "place": "il/schools/taylorville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "03011003026 Taylorville CUSD 3",
+   "as_printed": "3,273,539"
+  },
+  {
+   "place": "il/schools/ofallon-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "50082203017 O Fallon Twp HSD 203",
+   "as_printed": "3,292,179"
+  },
+  {
+   "place": "il/schools/elmhurst",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "19022205026 Elmhurst SD 205",
+   "as_printed": "3,417,751"
+  },
+  {
+   "place": "il/schools/flossmoor",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016161002 Flossmoor SD 161",
+   "as_printed": "3,426,588"
+  },
+  {
+   "place": "il/schools/mchenry-community-high-school-district-156",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "44063156016 McHenry CHSD 156",
+   "as_printed": "3,483,451"
+  },
+  {
+   "place": "il/schools/worth",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016127002 Worth SD 127",
+   "as_printed": "3,588,080"
+  },
+  {
+   "place": "il/schools/lincolnshire-prairieview",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "34049103002 Lincolnshire-Prairieview SD 103",
+   "as_printed": "3,642,373"
+  },
+  {
+   "place": "il/schools/galena",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "08043120022 Galena USD 120",
+   "as_printed": "3,720,060"
+  },
+  {
+   "place": "il/schools/lemont-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016210017 Lemont Twp HSD 210",
+   "as_printed": "3,736,913"
+  },
+  {
+   "place": "il/schools/lemont-bromberek-combined-school-district-113a",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016113A02 Lemont-Bromberek CSD 113A",
+   "as_printed": "3,766,070"
+  },
+  {
+   "place": "il/schools/community-high-school-district-155",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "44063155016 CHSD 155",
+   "as_printed": "3,766,927"
+  },
+  {
+   "place": "il/schools/channahon",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "56099017002 Channahon SD 17",
+   "as_printed": "3,823,666"
+  },
+  {
+   "place": "il/schools/carbondale-elementary-school-district-95",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "30039095002 Carbondale ESD 95",
+   "as_printed": "3,826,106"
+  },
+  {
+   "place": "il/schools/steger",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016194002 Steger SD 194",
+   "as_printed": "3,856,721"
+  },
+  {
+   "place": "il/schools/community-high-school-district-94",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "19022094016 CHSD 94",
+   "as_printed": "3,876,576"
+  },
+  {
+   "place": "il/schools/mahomet-seymour",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "09010003026 Mahomet-Seymour CUSD 3",
+   "as_printed": "3,882,544"
+  },
+  {
+   "place": "il/schools/rochelle",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "47071231004 Rochelle CCSD 231",
+   "as_printed": "3,893,751"
+  },
+  {
+   "place": "il/schools/hamilton-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "20033010026 Hamilton Co CUSD 10",
+   "as_printed": "3,944,265"
+  },
+  {
+   "place": "il/schools/laraway-community-consolidated-school-district-70c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "56099070C04 Laraway CCSD 70C",
+   "as_printed": "4,061,913"
+  },
+  {
+   "place": "il/schools/central-stickney",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016110002 Central Stickney SD 110",
+   "as_printed": "4,120,632"
+  },
+  {
+   "place": "il/schools/seneca-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "35050160017 Seneca Twp HSD 160",
+   "as_printed": "4,150,592"
+  },
+  {
+   "place": "il/schools/homewood",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "07016153002 Homewood SD 153",
+   "as_printed": "4,191,085"
+  },
+  {
+   "place": "il/schools/northbrook-glenview",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "05016030002 Northbrook/Glenview SD 30",
+   "as_printed": "4,234,041"
+  },
+  {
+   "place": "il/schools/erie",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "47098001026 Erie CUSD 1",
+   "as_printed": "4,236,191"
+  },
+  {
+   "place": "il/schools/berkeley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 24,
+   "near": "06016087002 Berkeley SD 87",
+   "as_printed": "4,250,891"
+  },
+  {
+   "place": "il/schools/mascoutah",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "50082019026 Mascoutah CUD 19",
+   "as_printed": "4,289,298"
+  },
+  {
+   "place": "il/schools/community-consolidated-school-district-146",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016146004 CCSD 146",
+   "as_printed": "4,325,962"
+  },
+  {
+   "place": "il/schools/lincoln-way",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "56099210016 Lincoln Way CHSD 210",
+   "as_printed": "4,346,988"
+  },
+  {
+   "place": "il/schools/rhodes",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "06016084502 Rhodes SD 84-5",
+   "as_printed": "4,385,154"
+  },
+  {
+   "place": "il/schools/river-trails",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "05016026002 River Trails SD 26",
+   "as_printed": "4,401,517"
+  },
+  {
+   "place": "il/schools/dolton-school-district-149",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016149002 Dolton SD 149",
+   "as_printed": "4,435,063"
+  },
+  {
+   "place": "il/schools/zion",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "34049006002 Zion ESD 6",
+   "as_printed": "4,620,114"
+  },
+  {
+   "place": "il/schools/elmwood-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "06016401026 Elmwood Park CUSD 401",
+   "as_printed": "4,698,300"
+  },
+  {
+   "place": "il/schools/winnetka",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "05016036002 Winnetka SD 36",
+   "as_printed": "4,704,894"
+  },
+  {
+   "place": "il/schools/park-ridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "05016064004 Park Ridge CCSD 64",
+   "as_printed": "4,886,907"
+  },
+  {
+   "place": "il/schools/moline-coal-valley",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "49081040022 Moline-Coal Valley CUSD 40",
+   "as_printed": "4,904,885"
+  },
+  {
+   "place": "il/schools/joliet-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "56099204017 Joliet Twp HSD 204",
+   "as_printed": "4,964,877"
+  },
+  {
+   "place": "il/schools/schiller-park",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "06016081002 Schiller Park SD 81",
+   "as_printed": "4,975,247"
+  },
+  {
+   "place": "il/schools/evanston",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "05016065004 Evanston CCSD 65",
+   "as_printed": "5,046,244"
+  },
+  {
+   "place": "il/schools/evergreen-park-elementary-school-district-124",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016124002 Evergreen Park ESD 124",
+   "as_printed": "5,170,914"
+  },
+  {
+   "place": "il/schools/adlai-e-stevenson",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "34049125013 Adlai E Stevenson HSD 125",
+   "as_printed": "5,197,716"
+  },
+  {
+   "place": "il/schools/lockport-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "56099205017 Lockport Twp HSD 205",
+   "as_printed": "5,421,565"
+  },
+  {
+   "place": "il/schools/woodridge",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "19022068002 Woodridge SD 68",
+   "as_printed": "5,465,923"
+  },
+  {
+   "place": "il/schools/rosemont",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "06016078002 Rosemont ESD 78",
+   "as_printed": "5,471,261"
+  },
+  {
+   "place": "il/schools/township-high-school-district-113",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "34049113017 Twp HSD 113",
+   "as_printed": "5,474,814"
+  },
+  {
+   "place": "il/schools/reed-custer-community-unit-school-district-255u",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "56099255U26 Reed Custer CUSD 255U",
+   "as_printed": "5,481,720"
+  },
+  {
+   "place": "il/schools/cook-county",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016130002 Cook County SD 130",
+   "as_printed": "5,491,656"
+  },
+  {
+   "place": "il/schools/glen-ellyn-school-district-41",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "19022041002 Glen Ellyn SD 41",
+   "as_printed": "5,639,381"
+  },
+  {
+   "place": "il/schools/minooka-community-high-school-district-111",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "24032111016 Minooka CHSD 111",
+   "as_printed": "5,718,640"
+  },
+  {
+   "place": "il/schools/ridgeland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016122002 Ridgeland SD 122",
+   "as_printed": "5,770,468"
+  },
+  {
+   "place": "il/schools/marion",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "21100002026 Marion CUSD 2",
+   "as_printed": "5,914,930"
+  },
+  {
+   "place": "il/schools/decatur",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "39055061025 Decatur SD 61",
+   "as_printed": "6,061,481"
+  },
+  {
+   "place": "il/schools/mchenry-community-consolidated-school-district-15",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "44063015004 McHenry CCSD 15",
+   "as_printed": "6,079,956"
+  },
+  {
+   "place": "il/schools/deerfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "34049109002 Deerfield SD 109",
+   "as_printed": "6,226,263"
+  },
+  {
+   "place": "il/schools/frankfort-community-consolidated-school-district-157c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "56099157C04 Frankfort CCSD 157C",
+   "as_printed": "6,379,437"
+  },
+  {
+   "place": "il/schools/dolton-school-district-148",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016148002 Dolton SD 148",
+   "as_printed": "6,401,288"
+  },
+  {
+   "place": "il/schools/dolton-school-district-148",
+   "measure": "left_over",
+   "period": "FY2025",
+   "category": "Buildings and grounds (Operations and Maintenance Fund)",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016148002 Dolton SD 148",
+   "as_printed": "(143,162)"
+  },
+  {
+   "place": "il/schools/reavis-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 25,
+   "near": "07016220017 Reavis Twp HSD 220",
+   "as_printed": "6,445,154"
+  },
+  {
+   "place": "il/schools/aurora-west",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "31045129022 Aurora West USD 129",
+   "as_printed": "6,522,564"
+  },
+  {
+   "place": "il/schools/marquardt",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "19022015002 Marquardt SD 15",
+   "as_printed": "6,609,610"
+  },
+  {
+   "place": "il/schools/yorkville",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "24047115026 Yorkville CUSD 115",
+   "as_printed": "6,749,105"
+  },
+  {
+   "place": "il/schools/rich-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016227017 Rich Twp HSD 227",
+   "as_printed": "6,766,359"
+  },
+  {
+   "place": "il/schools/thornton-fractional-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016215017 Thornton Fractional Twp HSD 215",
+   "as_printed": "6,793,249"
+  },
+  {
+   "place": "il/schools/wilmette",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "05016039002 Wilmette SD 39",
+   "as_printed": "6,979,466"
+  },
+  {
+   "place": "il/schools/new-lenox",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "56099122002 New Lenox SD 122",
+   "as_printed": "7,470,376"
+  },
+  {
+   "place": "il/schools/granite-city",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "41057009026 Granite City CUSD 9",
+   "as_printed": "7,500,588"
+  },
+  {
+   "place": "il/schools/dekalb",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "16019428026 DeKalb CUSD 428",
+   "as_printed": "7,600,335"
+  },
+  {
+   "place": "il/schools/homewood-flossmoor",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016233016 Homewood Flossmoor CHSD 233",
+   "as_printed": "7,615,203"
+  },
+  {
+   "place": "il/schools/orland",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016135002 Orland SD 135",
+   "as_printed": "7,738,683"
+  },
+  {
+   "place": "il/schools/lombard",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "19022044002 Lombard SD 44",
+   "as_printed": "7,778,532"
+  },
+  {
+   "place": "il/schools/lake-zurich",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "34049095026 Lake Zurich CUSD 95",
+   "as_printed": "8,019,244"
+  },
+  {
+   "place": "il/schools/galesburg",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "33048205026 Galesburg CUSD 205",
+   "as_printed": "8,149,216"
+  },
+  {
+   "place": "il/schools/evergreen-park-community-high-school-district-231",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016231016 Evergreen Park CHSD 231",
+   "as_printed": "8,210,969"
+  },
+  {
+   "place": "il/schools/glenview",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "05016034004 Glenview CCSD 34",
+   "as_printed": "8,227,011"
+  },
+  {
+   "place": "il/schools/batavia",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "31045101022 Batavia USD 101",
+   "as_printed": "8,275,228"
+  },
+  {
+   "place": "il/schools/plainfield",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "56099202022 Plainfield SD 202",
+   "as_printed": "8,478,686"
+  },
+  {
+   "place": "il/schools/oak-park-and-river-forest",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "06016200013 Oak Park - River Forest SD 200",
+   "as_printed": "8,568,152"
+  },
+  {
+   "place": "il/schools/mannheim",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "06016083002 Mannheim SD 83",
+   "as_printed": "8,605,338"
+  },
+  {
+   "place": "il/schools/argo",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016217016 Argo CHSD 217",
+   "as_printed": "8,747,154"
+  },
+  {
+   "place": "il/schools/zion-benton-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "34049126017 Zion-Benton Twp HSD 126",
+   "as_printed": "8,790,310"
+  },
+  {
+   "place": "il/schools/wheeling",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "05016021004 Wheeling CCSD 21",
+   "as_printed": "9,288,843"
+  },
+  {
+   "place": "il/schools/north-palos",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016117002 North Palos SD 117",
+   "as_printed": "9,658,873"
+  },
+  {
+   "place": "il/schools/joliet",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "56099086005 Joliet PSD 86",
+   "as_printed": "9,998,948"
+  },
+  {
+   "place": "il/schools/northfield-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "05016225017 Northfield Twp HSD 225",
+   "as_printed": "10,024,510"
+  },
+  {
+   "place": "il/schools/elementary",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "07016159002 ESD 159",
+   "as_printed": "10,059,159"
+  },
+  {
+   "place": "il/schools/quincy",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "01001172022 Quincy SD 172",
+   "as_printed": "10,060,329"
+  },
+  {
+   "place": "il/schools/glenbard-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "19022087017 Glenbard Twp HSD 87",
+   "as_printed": "10,419,220"
+  },
+  {
+   "place": "il/schools/antioch-community-consolidated-school-district-34",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "34049034004 Antioch CCSD 34",
+   "as_printed": "10,471,836"
+  },
+  {
+   "place": "il/schools/homer-community-consolidated-school-district-33c",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "56099033C04 Homer CCSD 33C",
+   "as_printed": "10,491,948"
+  },
+  {
+   "place": "il/schools/j-sterling-morton",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 26,
+   "near": "06016201017 J S Morton HSD 201",
+   "as_printed": "10,958,355"
+  },
+  {
+   "place": "il/schools/bloom-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "07016206017 Bloom Twp HSD 206",
+   "as_printed": "10,987,372"
+  },
+  {
+   "place": "il/schools/lansing",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "07016158002 Lansing SD 158",
+   "as_printed": "10,996,029"
+  },
+  {
+   "place": "il/schools/bremen",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "07016228016 Bremen CHSD 228",
+   "as_printed": "11,689,859"
+  },
+  {
+   "place": "il/schools/west-chicago",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "19022033002 West Chicago ESD 33",
+   "as_printed": "12,110,612"
+  },
+  {
+   "place": "il/schools/community-unit-school-district-300",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "31045300026 CUSD 300",
+   "as_printed": "12,262,519"
+  },
+  {
+   "place": "il/schools/north-shore",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "34049112002 North Shore SD 112",
+   "as_printed": "12,321,518"
+  },
+  {
+   "place": "il/schools/proviso-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "06016209017 Proviso Twp HSD 209",
+   "as_printed": "12,398,068"
+  },
+  {
+   "place": "il/schools/township-high-school-district-214",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "05016214017 Township HSD 214",
+   "as_printed": "12,590,889"
+  },
+  {
+   "place": "il/schools/warren-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "34049121017 Warren Twp HSD 121",
+   "as_printed": "12,601,156"
+  },
+  {
+   "place": "il/schools/woodstock",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "44063200026 Woodstock CUSD 200",
+   "as_printed": "12,616,224"
+  },
+  {
+   "place": "il/schools/hinsdale",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "19022181004 Hinsdale CCSD 181",
+   "as_printed": "12,843,316"
+  },
+  {
+   "place": "il/schools/new-trier-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "05016203017 New Trier Twp HSD 203",
+   "as_printed": "13,054,596"
+  },
+  {
+   "place": "il/schools/thornton-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "07016205017 Thornton Twp HSD 205",
+   "as_printed": "13,867,932"
+  },
+  {
+   "place": "il/schools/burbank",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "07016111002 Burbank SD 111",
+   "as_printed": "15,035,032"
+  },
+  {
+   "place": "il/schools/maine-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "05016207017 Maine Township HSD 207",
+   "as_printed": "15,040,525"
+  },
+  {
+   "place": "il/schools/leyden",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "06016212016 Leyden CHSD 212",
+   "as_printed": "16,478,872"
+  },
+  {
+   "place": "il/schools/cicero",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "06016099002 Cicero SD 99",
+   "as_printed": "20,443,578"
+  },
+  {
+   "place": "il/schools/community-high-school-district-218",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "07016218016 CHSD 218",
+   "as_printed": "20,949,981"
+  },
+  {
+   "place": "il/schools/niles-township",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "05016219017 Niles Twp HSD 219",
+   "as_printed": "35,885,069"
+  },
+  {
+   "place": "il/schools/school-district-u",
+   "measure": "left_over",
+   "period": "FY2025",
+   "doc": "afr-2025",
+   "page": 27,
+   "near": "31045046022 SD U-46",
+   "as_printed": "105,551,766"
+  }
+ ]
+}

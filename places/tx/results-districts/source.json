@@ -1,0 +1,28 @@
+{
+  "title": "Texas's ratings of its school districts",
+  "publisher": "Texas Education Agency",
+  "url": "https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/performance-reporting/2026-accountability-rating-system",
+  "records": [
+    "results"
+  ],
+  "covers": "State scores for 1,016 school districts, from its 2023 to 2026 ratings (school years 2022-23 to 2025-26). It kept the same grade cutoffs in these years, with small changes in what counts. Districts were matched by state number, using the federal list.",
+  "leaves_out": "Single campuses, charters, two university-run schools, Shepherd ISD. Years before 2022-23: other rules, so don't compare. No score means not rated, not a low score: Boys Ranch all years, Goodrich and San Vicente 2023-24, Monte Alto 2022-23.",
+  "updates": "every August",
+  "next": "2027-08-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "score": {
+      "record": "results",
+      "label": "State rating score for the school district",
+      "unit": "index",
+      "basis": "context",
+      "definition": "The state's rating out of 100, not a test pass rate. It mixes test results, progress and gaps between groups. 90 and up is an A, 80s a B, 70s a C, 60s a D, below 60 an F.",
+      "topic": "schools"
+    }
+  },
+  "headline": {
+    "asks": "How did the state rate the Houston and Dallas school districts?",
+    "answers": "Each scored 85 out of 100 for 2025-26, a B. These are state ratings, not test pass rates."
+  }
+}
