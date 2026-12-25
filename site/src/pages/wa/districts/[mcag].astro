@@ -46,7 +46,7 @@ const bar: MoneyBar | undefined = rivals.length > 1 && share >= 0.004 ? {
   caption: `The width of this page is **${words(total)}**, what ${rivals.length + 1} ${kind.many} spent in ${plain(year)}. This one is blue.`,
 } : undefined;
 ---
-<Page title={`${name}: what it spends`} description={`${name} is ${withArticle(kind.one, false)} in ${countyWords(district.county)}. It spent ${plainAnswer}`} path={path} fix={false} bar={bar}>
+<Page title={`${name}, Washington: what it spends`} description={`${name} is ${withArticle(kind.one, false)} in ${countyWords(district.county)}. It spent ${plainAnswer}`} path={path} fix={false} bar={bar}>
   <div class="wrap ask">
     <QA as="h1" size="big" question={question} answer={answer} />
     <div class="under split">

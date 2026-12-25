@@ -409,7 +409,7 @@ async function nationalRank(db: D1Database, input: Input) {
     .first<{ pk: number; unit: string; basis: string }>();
   if (!source) throw new UserError("Unknown national measure. Use find_data to check the measure_id.");
   if (per) checkResident(source.unit, measure_id);
-  const people = (through: string) => (per ? populationSQL(through) : "NULL");
+  const people = (through: string) => (per ? populationSQL(through, measure_id) : "NULL");
   const now = per ? "value/json_extract(population,'$.value')" : "value";
   const before = per ? "base/json_extract(base_population,'$.value')" : "base";
   const score = !since

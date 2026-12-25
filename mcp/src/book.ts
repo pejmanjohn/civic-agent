@@ -1,5 +1,7 @@
 import type { Databases } from "./data.ts";
+import { called } from "../../site/src/country/words.ts";
 import { keeping } from "./kept.ts";
+import { parishOf } from "./parish.ts";
 import type { Kind } from "./subjects.ts";
 import type { Period } from "./wording.ts";
 
@@ -128,7 +130,7 @@ export class Book {
     return this.rows.place.kind as Kind | "country" | "district" | "tribe";
   }
   get name() {
-    return this.system || this.rows.place.name;
+    return this.system || called(this.rows.place.name);
   }
   /** Says if a number comes from the state's own file. */
   isLocal(measure: string, category = "") {
@@ -196,6 +198,7 @@ export class Book {
   /** The people who lived there on the July 1 nearest the middle of the year that ended then. The rule of `people` in
       engine/facts.py and of populationSQL in national.ts. */
   residents(f: Figure) {
+    if (this.parish(f)) return;
     const list = this.all(
       people,
       "",
@@ -206,6 +209,36 @@ export class Book {
     if (!list.length) return this.place.population >= 50 ? this.place.population : undefined;
     const best = [...list].sort((a, b) => Math.abs(+a.period - year) - Math.abs(+b.period - year))[0];
     return best && Math.abs(+best.period - year) <= 2 && best.value >= 50 ? best.value : undefined;
+  }
+  /** The parish that a city's money is spent on, when the city governs all of it. */
+  parish(f: Figure) {
+    return parishOf(this.id, f.measure);
+  }
+  /** The newest count of residents, and the one its change starts from. `far` says that the change is too big, or came too much
+      in one year, to be only people who came or left. The rules of `lived` and `jumped` in engine/facts.py. */
+  lived() {
+    const list = this.all(people).filter((f) => f.period <= "2099");
+    const now = this.pick(list);
+    if (!now) return;
+    const since = (year: string) => list.find((f) => f.period.startsWith(year));
+    const [first, second] = [since("2020"), since("2021")];
+    // In 2020 students and others were away, so some towns look half empty that July.
+    const then =
+      first && second && first.value && Math.abs(second.value / first.value - 1) > 0.05 ? second : first;
+    if (!then || then.period >= now.period || !then.value) return { now };
+    const big = then.value >= 100 && Math.abs(now.value / then.value - 1) > 0.25;
+    const years = list.filter((f) => f.period >= "2021" && f.period <= now.period);
+    const steps = years.slice(1).map((f, i) => (years[i].value ? Math.abs(f.value / years[i].value - 1) : 0));
+    const most = Math.max(0, ...steps);
+    const whole = years[0]?.value ? Math.abs(years.at(-1)!.value / years[0].value - 1) : 0;
+    return { now, then, big, far: big || most > 0.1 || (most > 0.05 && most > 0.7 * whole) };
+  }
+  /** What the source says beside a number, such as who pays a debt back. */
+  beside(f: Figure) {
+    return this.rows.notes.find(
+      (n) =>
+        n.kind === "context" && n.measure === f.measure && n.category === f.category && n.period === f.period,
+    )?.note;
   }
   /** Did the Census Bureau fill in more than half of this total? */
   guessed(period: string, what: string, file = money) {
@@ -321,7 +354,7 @@ const figuresSQL = `SELECT substr(m.id,4) k,m.id measure,m.unit,c.category,d.per
   JOIN measures m ON m.pk=o.measure JOIN categories c ON c.pk=o.category JOIN periods d ON d.pk=o.period JOIN editions e ON e.pk=o.edition
   WHERE o.place=(SELECT pk FROM places WHERE id=?) ORDER BY o.measure,c.category,d.period`;
 const notesSQL = `SELECT substr(m.id,4) measure,n.category,n.period,n.kind,n.note FROM notes n JOIN measures m ON m.pk=n.measure
-  WHERE n.place=(SELECT pk FROM places WHERE id=?) AND n.kind<>'context'`;
+  WHERE n.place=(SELECT pk FROM places WHERE id=?) AND (n.kind<>'context' OR m.id='us/spending-governments/debt')`;
 const factsSQL = "SELECT json FROM facts WHERE place=(SELECT pk FROM places WHERE id=?)";
 
 function sorted(rows: (Figure & { k: string })[]) {

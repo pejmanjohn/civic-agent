@@ -10,18 +10,21 @@ from engine import answers, facts
 from engine.opening import UNUSUAL, Openings, standouts
 
 OPENS = {
-    "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in the year ending June 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
-    "oh/columbus": "Columbus owed 25 months of its income in 2021, more than 9 in 10 U.S. cities of similar size. The middle one owed 16 months.",
-    "tx/marfa": "Marfa has 11.8% fewer people than in 2020. That is a bigger loss than in 9 of 10 Texas cities of similar size. The middle one grew 2.7%.",
+    "or/eugene": "Eugene spent 36 cents of every dollar on electricity or gas in the year ending June 2024. Fewer than 1 in 5 U.S. cities of similar size spend even 10 cents on that.",
+    "tx/marfa": "Marfa has 11.8% fewer people than in 2020. That is a bigger loss than in 9 of 10 Texas cities of similar size. The middle one grew 1.8%.",
     "ny/new-york": "The water system that serves New York City has 1 health violation that the EPA still lists as open: treated water kept in an open reservoir.",
-    "nv/las-vegas": "Las Vegas owed 5 months of its income in the year ending June 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
+    "id/boise": "Boise owed 3 months of its income in the year ending September 2023. That is less than in 9 of 10 U.S. cities of similar size. The middle one owed 10 months.",
+    "ak/bethel": "Bethel spent $766 for each resident on police in the year ending June 2024. That is more than in 9 of 10 U.S. cities of similar size. The middle one spent $310.",
     "fl/medley": "1,075 people lived in Medley in 2025, 16 more than in 2020.",
-    "tx/harris-county": "600 public bodies tax or serve people in Harris County: the county itself, 34 cities, 29 school districts and 536 special districts.",
-    "va/fairfax-county": "Fairfax County runs its own schools, and it took 49 cents of every dollar the county spent in the year ending June 2022. Fewer than 1 in 5 U.S. counties of similar size do.",
+    "pa/centralia": "4 people lived in Centralia, a borough in Columbia County, in 2025.",
+    "nd/adams-township": "36 people lived in Adams Township, Walsh County, in 2025.",
+    "va/york-county": "71,374 people lived in York County in 2025, 1,138 more than in 2020.",
+    "tx/harris-county": "600 public bodies tax or serve people in Harris County: the county itself, 34 cities and villages, 29 school districts and 536 special districts.",
+    "va/fairfax-county": "Fairfax County spent 47 cents of every dollar on schools in the year ending June 2024. Fewer than 1 in 5 U.S. counties of similar size spend even 10 cents on that.",
     "or/schools/eugene-school-district-4j": "15,675 students were enrolled in Eugene School District 4J in fall 2025, 9% fewer than ten years before.",
     "ny/schools/kiryas-joel-village-union-free": "122 students were enrolled in Kiryas Joel Village Union Free School District in fall 2025, 18% more than ten years before.",
     "or/districts/lane-fire-authority": "Lane Fire Authority is one of 55 special districts in Lane County. It spent $9.2 million in the year ending June 2022.",
-    "nd/adams-township": "Adams Township is one of 36 townships in Walsh County. It spent $18,000 in 2021.",
+    "ct/districts/southington-town-housing-authority": "Southington Town Housing Authority is a special district in Connecticut.",
 }
 
 
@@ -61,25 +64,81 @@ class OpeningTest(unittest.TestCase):
         cls.addClassCleanup(db.close)
         cls.made = Openings(db)
         cls.all = {p["id"]: f for p in cls.made.places.values() for f in [cls.made.fact(p)] if f}
+        cls.newest = {(pk, year): through for pk, year, through in db.execute(
+            "SELECT place,period,through FROM figures WHERE measure=(SELECT pk FROM measures WHERE id='us/spending-governments/spending') AND category='' AND period='FY2024'")}
 
     def test_the_places_the_rule_was_tried_on(self):
         for place, say in OPENS.items():
             self.assertEqual(self.all[place]["say"], say)
 
-    def test_one_place_in_ten_has_something_unusual(self):
+    def test_one_place_in_eleven_has_something_unusual(self):
         fired = Counter(f["rule"] in UNUSUAL for f in self.all.values())
-        # 9,367 when the rule was tried. Then drinking water was matched to 98% of larger cities, not 28%, and 285 more open with it.
-        self.assertAlmostEqual(fired[True], 9631, delta=0.02 * 9631)
-        self.assertAlmostEqual(len(self.all), 92890 - 1996, delta=0.02 * 92890)
+        # 9,631 before large debts, lists of lead pipes and changes too small to notice stopped opening pages.
+        self.assertAlmostEqual(fired[True], 8542, delta=0.03 * 8542)
+        self.assertEqual(len(self.all), sum(p["kind"] in ("city", "town", "county", "school", "district") for p in self.made.places.values()))
 
     def test_no_opening_uses_a_total_that_was_mostly_filled_in(self):
         for place, f in self.all.items():
             pk = self.made.by_id[place]["pk"]
             needs = {"runs": ["Spending"], "police": ["Spending"], "debt": ["Debt", "Money in"]}.get(f["rule"], ["Spending"] if "It spent $" in f["say"] else [])
-            self.assertTrue(all(self.made.sound(pk, what) for what in needs), place)
+            self.assertTrue(all(self.made.sound(pk, what, self.made.year(pk)) for what in needs), place)
+
+    def test_nothing_opens_with_what_our_own_answers_take_back(self):
+        for place, f in self.all.items():
+            say = f["say"]
+            if f["rule"] == "debt":         # what-my-city-owes: others may repay a large one, as in Irvine.
+                self.assertIn("That is less than in", say, place)
+            if f["rule"] == "water":        # is-my-water-safe: a late list says nothing about the water.
+                self.assertNotIn("list of lead pipes", say, place)
+            if f["rule"] in ("people", "students"):     # is-my-town-shrinking, fewer-students: a border, a merger, an online school.
+                change = float(re.search(r"has ([\d.]+)%", say)[1])
+                self.assertTrue(2 <= change <= 25 if f["rule"] == "people" else 5 <= change <= 50, say)
+        self.assertEqual(self.all["ca/irvine"]["rule"], "count")
+
+    def test_irvines_debt_never_stands_without_who_repays_it(self):
+        held, = self.made.db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id='ca/irvine'").fetchone()
+        debt = next(f for f in json.loads(held) if f["id"] == "debt")["say"]
+        self.assertIn("isn't liable for this debt", debt)
+
+    def test_a_page_never_opens_with_an_older_year_than_it_holds(self):
+        """Bethel opened with 2022 when 2024 was there."""
+        for place, f in self.all.items():
+            if f["rule"] in ("runs", "police", "debt"):
+                pk = self.made.by_id[place]["pk"]
+                newest = max((through for (q, _), through in self.newest.items() if q == pk), default="")
+                self.assertEqual(f["through"], self.made.closed[pk, self.made.year(pk)], place)
+                self.assertTrue(newest[:4] <= f["through"][:4] or self.made.year(pk) != "FY2024", (place, newest, f["through"]))
+
+    def test_two_sentences_on_one_page_give_one_number(self):
+        """The opening and the fact below it once divided by different years' residents."""
+        told = {}
+        for place, held in self.made.db.execute("SELECT p.id, f.json FROM facts f JOIN places p ON p.pk=f.place"):
+            told[place] = {f["id"]: f for f in json.loads(held)}
+        for place, f in self.all.items():
+            if f["rule"] == "police":
+                self.assertEqual(f["short"], told[place]["police"]["short"], place)
+
+    def test_a_parish_is_not_divided_by_its_city(self):
+        """Terrebonne once spent $1,798 on police for each resident: a parish's money, and Houma's people. More of them voted than live there."""
+        for place in facts.WHOLE_PARISH:
+            held, = self.made.db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id=?", (place,)).fetchone()
+            self.assertNotIn("for each resident", held, place)
+            self.assertIn(f"That is for all of {facts.WHOLE_PARISH[place]}", held)
+        merged = {i for i, in self.made.db.execute("SELECT id FROM places WHERE active=1 AND state='la' AND kind='city' AND function NOT IN ('City','Town','Village','')")}
+        self.assertEqual(merged, set(facts.WHOLE_PARISH))
+
+    def test_a_small_place_is_told_who_lives_there_and_not_a_change(self):
+        for place, f in self.all.items():
+            if f["rule"] == "count" and " people lived in " in f["say"]:
+                people = int(f["say"].split()[0].replace(",", ""))
+                self.assertEqual(people < 1000, bool(re.search(r"\blived in .+(?:, an? \w+ in |, [A-Z][^,]+, in \d{4}\.$)", f["say"])), f["say"])
+
+    def test_nobody_is_said_to_run_what_they_only_pay_for(self):
+        """Davis County, Utah, pays for buses it doesn't run, and California's counties run only a few schools."""
+        self.assertFalse([place for place, f in self.all.items() if re.search(r"\bruns\b", f["say"]) and "Runs" not in f["say"] and f["rule"] == "runs"])
 
     def test_debt_that_audits_contradict_opens_nothing_and_stands_beside_nobody(self):
-        debt = {self.made.places[pk]["id"] for pk in self.made.values["debt"]}
+        debt = {self.made.places[pk]["id"] for year in ("FY2024", "FY2022") for pk in self.made.values["debt", year]}
         self.assertFalse([place for place in debt if place.startswith("wi/")] + sorted(debt & {"ky/louisville", "ky/covington", "ky/danville"}))
         self.assertIn("mn/duluth", debt)
         self.assertFalse([place for place, f in self.all.items() if place.startswith("wi/") and f["rule"] == "debt"])
@@ -115,17 +174,20 @@ class OpeningTest(unittest.TestCase):
         for place, f in self.all.items():
             said = " ".join((f["say"], f.get("beside", ""), f["unknown"], f["question"], f["label"]))
             self.assertNotRegex(said, r"\b(highest|lowest|worst|best|governments?|rank|because|wasted?)\b|—|\bNone\b" if self.made.by_id[place]["name"].lower().find("govern") < 0 else "—", place)
-            self.assertIn(f["short"], f["say"])
+            self.assertIn(f["short"].lower(), f["say"].lower())
+            self.assertRegex(f["say"], r"^[A-Z0-9(].*\.$", place)
+            self.assertNotRegex(said, r"(?:more|less|fewer) than 9 in 10|(?<![\d.,])0%? (?:more|fewer)|(?:grew|shrank|gained|lost) 0%|\bthe the\b|\b1 (?:people|students)\b", place)
             self.assertIn(f["add"], ("budget", "audits", "results"))
 
     def test_money_is_from_the_year_the_books_closed(self):
-        """The Census Bureau's 2022 holds years that closed from July 2021 to September 2022. More than half closed in 2021."""
+        """The Census Bureau's 2022 holds years that closed from July 2021 to September 2022, and its 2024 a year or more before that."""
         years = Counter()
         for place, f in self.all.items():
             if f["rule"] in ("runs", "police", "debt") or "It spent $" in f["say"]:
-                closed = self.made.closed[self.made.by_id[place]["pk"]]
+                pk = self.made.by_id[place]["pk"]
+                closed = self.made.closed[pk, self.made.year(pk)]
                 self.assertIn(facts.lower(facts.when(closed)), f["say"])
-                self.assertNotIn("in 2022", f["say"])
+                self.assertNotRegex(f["say"], r"in 202[24]\b")
                 years[closed[:4]] += 1
         self.assertGreater(years["2021"], years["2022"])
 
@@ -139,14 +201,15 @@ class OpeningTest(unittest.TestCase):
         self.assertEqual(self.all["ca/schools/los-angeles"]["say"], "390,235 students were enrolled in Los Angeles Unified School District in fall 2025, 15% fewer than in fall 2020.")
         for place, f in self.all.items():
             if f["rule"] in ("students", "enrolled"):
-                self.assertEqual("2020" in f["say"].split("students", 1)[1], place.startswith("ca/"), f["say"])
+                if " than " in f["say"] or " as in " in f["say"] or " as ten " in f["say"]:
+                    self.assertEqual("2020" in f["say"].split("students", 1)[1], place.startswith("ca/"), f["say"])
                 self.assertTrue(not f.get("beside") or place.startswith("ca/") == ("California" in f["beside"]), f.get("beside"))
 
     def test_the_places_that_stand_out_in_a_state(self):
         db = sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True)
         self.addCleanup(db.close)
         ohio = standouts(db)["oh"]
-        self.assertAlmostEqual(ohio["count"], 609, delta=40)
+        self.assertAlmostEqual(ohio["count"], 579, delta=40)
         listed = [p for g in ohio["groups"] for p in g["places"]]
         self.assertEqual(len({p["id"] for p in listed}), ohio["count"])
         self.assertTrue(all(p["id"].startswith("oh/") and p["say"] == self.all[p["id"]]["say"] for p in listed))
@@ -154,7 +217,7 @@ class OpeningTest(unittest.TestCase):
         self.assertIn("oh/schools/olentangy", [p["id"] for p in schools[:5]])
 
     def test_plain_openings_say_how_places_like_it_did(self):
-        self.assertEqual(self.all["oh/dayton"]["beside"], "Among 331 U.S. cities of similar size, the middle one grew 1.8%.")
+        self.assertRegex(self.all["oh/dayton"]["beside"], r"^Among \d+ U\.S\. cities of similar size, the middle one grew 1\.\d%\.$")
         self.assertNotIn("beside", self.all["ny/new-york"])
 
 

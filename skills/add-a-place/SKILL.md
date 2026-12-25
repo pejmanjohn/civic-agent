@@ -5,7 +5,7 @@ description: Add an official public record to civic.sh for a US city, county, st
 
 # Add a record to civic.sh
 
-The person picks a place, says yes once, and watches. You do all the work: find the official document, read it, copy the numbers, prove them and send them. Then a machine finds each number on the page, and a second agent reads it cold. Aim for one good source, not many.
+The person picks a place, says yes once, and watches. You do all the work: find the official document, read it, copy the numbers, prove them and send them. Then a machine finds each number on the page, and a second agent can read it cold. Aim for one good source, not many.
 
 Read `AGENTS.md` first if you haven't. Its list of things to stop for applies all the way through. Riverton is made up, and so are its numbers. On Windows, write `python civic` in place of `./civic`.
 
@@ -70,7 +70,7 @@ Fix what it finds in your folder. If totals don't match and the document doesn't
 
 ## 6. Read your own words
 
-`./civic preview <place>` draws the page as it will look. Read the title, every name, what it covers and what it leaves out, as somebody who lives there and has never seen a budget. In the records checked so far, the numbers were right and the words were what misled. If you can, have a fresh agent read only the page and say what it believes. Fix what it got wrong.
+`./civic preview <place>` draws the page as it will look. Read the title, every name, what it covers and what it leaves out, as somebody who lives there and has never seen a budget. In the records checked so far, the numbers were right and the words were what misled. **Read your headline beside `leaves_out` and the definition.** If they take something off its number, the headline has to say so, too. If it says who is first, is that still so with everything counted? If you can, have a fresh agent read only the page and say what it believes. Fix what it got wrong.
 
 ## 7. Send
 

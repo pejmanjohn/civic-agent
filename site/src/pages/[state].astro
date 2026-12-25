@@ -18,6 +18,7 @@ import { stateTrail } from '../country/where.ts';
 import { inWords, its, lead, list, marked, noun, num, TAKES, upper } from '../country/words.ts';
 import { answer, sources } from '../data.ts';
 import Page from '../layouts/Page.astro';
+import { clip } from '../lib/text.ts';
 
 export const getStaticPaths = () => states().map((s) => ({ params: { state: s.id } }));
 const id = Astro.params.state!, state = states().find((s) => s.id === id)!, about = near(id), seen = await view(db, id, about, cardOf(id)!), news = newsOf(id)[0];
@@ -51,9 +52,12 @@ const said = lit && !written && v.news.length ? v.news[0] : undefined;
 const litCounties = counties.filter((d) => d.lit), oneKind = present.find((r) => got.some((g) => g.record === r && g.kind === 'county' && g.n === litCounties.length)), crowd = local.length > 100;
 const files = stateFiles(id), lines = stateLines(id), kids = !said && !written ? kidsIn(id, state.name) : undefined, LINES = 6, more = parts.rest || parts.national;
 const line = (l: (typeof lines)[number]) => { const [first, rest] = lead(l.say, 20); return `<div><p class="qa s"><span class="q">${l.question}</span> <span class="a">${marked(first)}</span></p>${rest && `<p class="then">${marked(rest)}</p>`}<p class="note"><a href="/us/answers/${l.slug}">Read the whole answer</a></p></div>`; };
+/* What a search shows: what is here, and as many of the state's own numbers as fit. */
+const here = lit ? `${written ? `${written} plain answers about ${state.name}, from ${sources().length} official sources. ` : ''}${num(state.lit)} ${state.lit === 1 ? 'place in' : 'places in'} ${state.name} ${state.lit === 1 ? 'has' : 'have'} records of ${state.lit === 1 ? 'its' : 'their'} own here.` : '';
+const description = clip([here, ...['per-student', 'tax-bill', 'spending', 'people'].flatMap((f) => v.facts.find((x) => x.id === f)?.say ?? [])].filter(Boolean).join(' ') || `What is here about ${state.name}, and how to add its public records.`);
 const title = lit ? `${state.name}: what its cities, counties, schools and state decide, spend and get done` : `${state.name}: its schools, crime, towns and money, in numbers`;
 ---
-<Page title={title} path={`/${id}`} night={!lit} trail={stateTrail(id)} description={lit ? `${written ? `${written} plain answers about ${state.name}, from ${sources().length} official sources. ` : ''}${num(state.lit)} places in ${state.name} have records of their own here.` : parts.description} image={news ? `/share/${id}.png` : `/share/places/${id}.png`} imageAlt={`${state.name}. ${kids ? `${kids.answer.replaceAll('**', '')} ${kids.rest}` : 'Its numbers, beside the rest of the country.'}`}>
+<Page title={title} path={`/${id}`} night={!lit} trail={stateTrail(id)} description={description} image={news ? `/share/${id}.png` : `/share/places/${id}.png`} imageAlt={`${state.name}. ${kids ? `${kids.answer.replaceAll('**', '')} ${kids.rest}` : 'Its numbers, beside the rest of the country.'}`}>
   <div class="wrap state-top">
     <div>
       {kids ? <h1 class="qa big longer"><span class="q">{kids.question}</span> <span class="a" set:html={marked(kids.answer)} /></h1>

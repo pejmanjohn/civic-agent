@@ -1,0 +1,3512 @@
+{
+  "documents": [
+    {
+      "id": "towns-2023",
+      "url": "https://www.osa.state.mn.us/media/ooqdopiz/tnfinances_23_data.xlsx",
+      "sha256": "e6ad2768eb9ce7fc25350c9fe38ed1b2c0d7a53383be53d7eb7ab8f5b28c4c77",
+      "official": "Linked from the State Auditor's Local Government Finances Report page"
+    },
+    {
+      "id": "report-2023",
+      "url": "https://www.osa.state.mn.us/media/r2denogg/tnfinances23report.pdf",
+      "sha256": "32d577daed32912a01f0e23f6262d64e7aff384585ec2a093a24932044114dc5",
+      "official": "Linked from the State Auditor's Local Government Finances Report page"
+    }
+  ],
+  "totals": [
+    {
+      "says": "Total Expenditures, White Bear, Ramsey County",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EM1602",
+      "near": "White Bear",
+      "as_printed": "10858630",
+      "adds_up": {
+        "place": "mn/white-bear-township",
+        "measure": "spent",
+        "period": "2023",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Expenditures, Thomson, Carlton County",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EM1479",
+      "near": "Thomson",
+      "as_printed": "3157878",
+      "adds_up": {
+        "place": "mn/thomson-township",
+        "measure": "spent",
+        "period": "2023",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Expenditures, Acoma, McLeod County",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EM3",
+      "near": "Acoma",
+      "as_printed": "1024329",
+      "adds_up": {
+        "place": "mn/acoma-township",
+        "measure": "spent",
+        "period": "2023",
+        "category": "*"
+      }
+    },
+    {
+      "says": "Total Expenditures, Zumbrota, Goodhue County",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EM1660",
+      "near": "Zumbrota",
+      "as_printed": "286669",
+      "adds_up": {
+        "place": "mn/zumbrota-township",
+        "measure": "spent",
+        "period": "2023",
+        "category": "*"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "measure": "took_in",
+      "period": "2023",
+      "place": "mn/white-bear-township",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "BU1602",
+      "near": "White Bear",
+      "as_printed": "9997364"
+    },
+    {
+      "measure": "took_in",
+      "period": "2023",
+      "place": "mn/aastad-township",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "BU2",
+      "near": "Aastad",
+      "as_printed": "100894"
+    },
+    {
+      "measure": "spent",
+      "category": "Construction, equipment and land",
+      "period": "2023",
+      "place": "mn/adams-township",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EI5",
+      "near": "Adams",
+      "as_printed": "114725"
+    },
+    {
+      "measure": "spent",
+      "category": "Paying back other long-term loans",
+      "period": "2023",
+      "place": "mn/acoma-township",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EK3",
+      "near": "Acoma",
+      "as_printed": "250000"
+    },
+    {
+      "measure": "spent",
+      "category": "Day-to-day costs",
+      "period": "2023",
+      "place": "mn/zion-township",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EH1658",
+      "near": "Zion",
+      "as_printed": "340156"
+    },
+    {
+      "measure": "spent",
+      "period": "2023",
+      "place": "mn/crane-lake-township",
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "cell": "EM318",
+      "near": "Crane Lake",
+      "as_printed": "566950"
+    },
+    {
+      "measure": "took_in",
+      "period": "2023",
+      "place": "mn/white-bear-township",
+      "doc": "report-2023",
+      "near": "White Bear",
+      "as_printed": "9,997,364",
+      "page": 70
+    },
+    {
+      "measure": "spent",
+      "period": "2023",
+      "place": "mn/white-bear-township",
+      "doc": "report-2023",
+      "near": "White Bear",
+      "as_printed": "10,858,630",
+      "page": 137
+    },
+    {
+      "measure": "spent",
+      "period": "2023",
+      "place": "mn/thomson-township",
+      "doc": "report-2023",
+      "near": "Thomson",
+      "as_printed": "3,157,878",
+      "page": 96
+    },
+    {
+      "measure": "spent",
+      "period": "2023",
+      "place": "mn/aastad-township",
+      "doc": "report-2023",
+      "near": "Aastad",
+      "as_printed": "148,562",
+      "page": 130
+    }
+  ],
+  "replay": [
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Aitkin"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Aitkin": "mn/aitkin-township",
+        "Ball Bluff": "mn/ball-bluff-township",
+        "Balsam": "mn/balsam-township-aitkin-county",
+        "Beaver": "mn/beaver-township-aitkin-county",
+        "Clark": "mn/clark-township-aitkin-county",
+        "Cornish": "mn/cornish-township-aitkin-county",
+        "Farm Island": "mn/farm-island-township",
+        "Fleming": "mn/fleming-township-aitkin-county",
+        "Glen": "mn/glen-township",
+        "Haugen": "mn/haugen-township",
+        "Hazelton": "mn/hazelton-township-aitkin-county",
+        "Hill Lake": "mn/hill-lake-township",
+        "Idun": "mn/idun-township",
+        "Jevne": "mn/jevne-township",
+        "Kimberly": "mn/kimberly-township",
+        "Lakeside": "mn/lakeside-township-aitkin-county",
+        "Libby": "mn/libby-township",
+        "Logan": "mn/logan-township-aitkin-county",
+        "Macville": "mn/macville-township",
+        "Malmo": "mn/malmo-township",
+        "McGregor": "mn/mcgregor-township",
+        "Millward": "mn/millward-township",
+        "Morrison": "mn/morrison-township",
+        "Nordland": "mn/nordland-township-aitkin-county",
+        "Pliny": "mn/pliny-township",
+        "Rice River": "mn/rice-river-township",
+        "Salo": "mn/salo-township",
+        "Seavey": "mn/seavey-township",
+        "Shamrock": "mn/shamrock-township",
+        "Spalding": "mn/spalding-township",
+        "Spencer": "mn/spencer-township",
+        "Turner": "mn/turner-township",
+        "Verdon": "mn/verdon-township",
+        "Wagner": "mn/wagner-township",
+        "Waukenabo": "mn/waukenabo-township",
+        "Wealthwood": "mn/wealthwood-township",
+        "White Pine": "mn/white-pine-township",
+        "Williams": "mn/williams-township",
+        "Workman": "mn/workman-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Anoka"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Linwood": "mn/linwood-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Becker"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Atlanta": "mn/atlanta-township",
+        "Audubon": "mn/audubon-township",
+        "Burlington": "mn/burlington-township",
+        "Callaway": "mn/callaway-township",
+        "Carsonville": "mn/carsonville-township",
+        "Cormorant": "mn/cormorant-township",
+        "Cuba": "mn/cuba-township",
+        "Detroit": "mn/detroit-township",
+        "Eagle View": "mn/eagle-view-township",
+        "Erie": "mn/erie-township",
+        "Evergreen": "mn/evergreen-township",
+        "Forest": "mn/forest-township-becker-county",
+        "Green Valley": "mn/green-valley-township",
+        "Hamden": "mn/hamden-township",
+        "Height of Land": "mn/height-of-land-township",
+        "Holmesville": "mn/holmesville-township",
+        "Lake Eunice": "mn/lake-eunice-township",
+        "Lake Park": "mn/lake-park-township",
+        "Lake View": "mn/lake-view-township",
+        "Maple Grove": "mn/maple-grove-township-becker-county",
+        "Osage": "mn/osage-township",
+        "Pine Point": "mn/pine-point-township",
+        "Riceville": "mn/riceville-township",
+        "Richwood": "mn/richwood-township",
+        "Round Lake": "mn/round-lake-township-becker-county",
+        "Runeberg": "mn/runeberg-township",
+        "Savannah": "mn/savannah-township",
+        "Silver Leaf": "mn/silver-leaf-township",
+        "Spring Creek": "mn/spring-creek-township-becker-county",
+        "Spruce Grove": "mn/spruce-grove-township-becker-county",
+        "Sugar Bush": "mn/sugar-bush-township-becker-county",
+        "Toad Lake": "mn/toad-lake-township",
+        "Two Inlets": "mn/two-inlets-township",
+        "Walworth": "mn/walworth-township",
+        "White Earth": "mn/white-earth-township",
+        "Wolf Lake": "mn/wolf-lake-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Beltrami"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alaska": "mn/alaska-township",
+        "Battle": "mn/battle-township",
+        "Bemidji": "mn/bemidji-township",
+        "Benville": "mn/benville-township",
+        "Birch": "mn/birch-township",
+        "Buzzle": "mn/buzzle-township",
+        "Cormant": "mn/cormant-township",
+        "Durand": "mn/durand-township",
+        "Eckles": "mn/eckles-township",
+        "Frohn": "mn/frohn-township",
+        "Grant Valley": "mn/grant-valley-township",
+        "Hagali": "mn/hagali-township",
+        "Hamre": "mn/hamre-township",
+        "Hines": "mn/hines-township",
+        "Hornet": "mn/hornet-township",
+        "Jones": "mn/jones-township",
+        "Kelliher": "mn/kelliher-township",
+        "Lammers": "mn/lammers-township",
+        "Langor": "mn/langor-township",
+        "Lee": "mn/lee-township-beltrami-county",
+        "Liberty": "mn/liberty-township-beltrami-county",
+        "Maple Ridge": "mn/maple-ridge-township-beltrami-county",
+        "Minnie": "mn/minnie-township",
+        "Moose Lake": "mn/moose-lake-township-beltrami-county",
+        "Nebish": "mn/nebish-township",
+        "Northern": "mn/northern-township",
+        "O'Brien": "mn/obrien-township",
+        "Quiring": "mn/quiring-township",
+        "Roosevelt": "mn/roosevelt-township-beltrami-county",
+        "Shooks": "mn/shooks-township",
+        "Shotley": "mn/shotley-township",
+        "Spruce Grove": "mn/spruce-grove-township-beltrami-county",
+        "Steenerson": "mn/steenerson-township",
+        "Sugar Bush": "mn/sugar-bush-township-beltrami-county",
+        "Summit": "mn/summit-township-beltrami-county",
+        "Taylor": "mn/taylor-township-beltrami-county",
+        "Ten Lake": "mn/ten-lake-township",
+        "Turtle Lake": "mn/turtle-lake-township-beltrami-county",
+        "Turtle River": "mn/turtle-river-township",
+        "Waskish": "mn/waskish-township",
+        "Woodrow": "mn/woodrow-township-beltrami-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Benton"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alberta": "mn/alberta-township",
+        "Gilmanton": "mn/gilmanton-township",
+        "Graham": "mn/graham-township",
+        "Granite Ledge": "mn/granite-ledge-township",
+        "Langola": "mn/langola-township",
+        "Mayhew Lake": "mn/mayhew-lake-town",
+        "Maywood": "mn/maywood-township",
+        "Minden": "mn/minden-township",
+        "Saint George": "mn/st-george-township",
+        "Sauk Rapids": "mn/sauk-rapids-township",
+        "Watab": "mn/watab-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Big Stone"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Akron": "mn/akron-township-big-stone-county",
+        "Almond": "mn/almond-township",
+        "Artichoke": "mn/artichoke-township",
+        "Big Stone": "mn/big-stone-township",
+        "Browns Valley": "mn/browns-valley-township",
+        "Foster": "mn/foster-township-big-stone-county",
+        "Graceville": "mn/graceville-township",
+        "Malta": "mn/malta-township",
+        "Moonshine": "mn/moonshine-township",
+        "Odessa": "mn/odessa-township",
+        "Ortonville": "mn/ortonville-township",
+        "Otrey": "mn/otrey-township",
+        "Prior": "mn/prior-township",
+        "Toqua": "mn/toqua-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Blue Earth"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Beauford": "mn/beauford-township",
+        "Butternut Valley": "mn/butternut-valley-township",
+        "Cambria": "mn/cambria-township",
+        "Ceresco": "mn/ceresco-township",
+        "Danville": "mn/danville-township",
+        "Decoria": "mn/decoria-township",
+        "Jamestown": "mn/jamestown-township",
+        "Judson": "mn/judson-township",
+        "Le Ray": "mn/le-ray-township",
+        "Lime": "mn/lime-township",
+        "Lincoln": "mn/lincoln-township-blue-earth-county",
+        "Lyra": "mn/lyra-township",
+        "Mankato": "mn/mankato-township",
+        "Mapleton": "mn/mapleton-township",
+        "McPherson": "mn/mcpherson-township",
+        "Medo": "mn/medo-township",
+        "Pleasant Mound": "mn/pleasant-mound-township",
+        "Rapidan": "mn/rapidan-township",
+        "Shelby": "mn/shelby-township",
+        "South Bend": "mn/south-bend-township",
+        "Sterling": "mn/sterling-township",
+        "Vernon Center": "mn/vernon-center-town"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Brown"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Albin": "mn/albin-township",
+        "Bashaw": "mn/bashaw-township",
+        "Burnstown": "mn/burnstown-township",
+        "Cottonwood": "mn/cottonwood-township",
+        "Home": "mn/home-township",
+        "Lake Hanska": "mn/lake-hanska-township",
+        "Leavenworth": "mn/leavenworth-township",
+        "Linden": "mn/linden-township",
+        "Milford": "mn/milford-township",
+        "Mulligan": "mn/mulligan-township",
+        "North Star": "mn/north-star-township-brown-county",
+        "Prairieville": "mn/prairieville-township",
+        "Sigel": "mn/sigel-township",
+        "Stark": "mn/stark-township",
+        "Stately": "mn/stately-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Carlton"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Atkinson": "mn/atkinson-township",
+        "Automba": "mn/automba-township",
+        "Barnum": "mn/barnum-township",
+        "Beseman": "mn/beseman-township",
+        "Blackhoof": "mn/blackhoof-township",
+        "Eagle": "mn/eagle-township",
+        "Holyoke": "mn/holyoke-township",
+        "Lakeview": "mn/lakeview-township",
+        "Mahtowa": "mn/mahtowa-township",
+        "Moose Lake": "mn/moose-lake-township-carlton-county",
+        "Perch Lake": "mn/perch-lake-township",
+        "Silver": "mn/silver-township",
+        "Silver Brook": "mn/silver-brook-township",
+        "Split Rock": "mn/split-rock-township",
+        "Thomson": "mn/thomson-township",
+        "Twin Lakes": "mn/twin-lakes-township-carlton-county",
+        "Wrenshall": "mn/wrenshall-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Carver"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Benton": "mn/benton-township",
+        "Camden": "mn/camden-township",
+        "Dahlgren": "mn/dahlgren-township",
+        "Hancock": "mn/hancock-township",
+        "Hollywood": "mn/hollywood-township",
+        "Laketown": "mn/laketown-township",
+        "San Francisco": "mn/san-francisco-township",
+        "Waconia": "mn/waconia-township",
+        "Watertown": "mn/watertown-township",
+        "Young America": "mn/young-america-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Cass"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Ansel": "mn/ansel-township",
+        "Barclay": "mn/barclay-township",
+        "Becker": "mn/becker-township-cass-county",
+        "Beulah": "mn/beulah-township",
+        "Birch Lake": "mn/birch-lake-township",
+        "Blind Lake": "mn/blind-lake-township",
+        "Boy Lake": "mn/boy-lake-township",
+        "Boy River": "mn/boy-river-township",
+        "Bull Moose": "mn/bull-moose-township",
+        "Bungo": "mn/bungo-township",
+        "Byron": "mn/byron-township-cass-county",
+        "Crooked Lake": "mn/crooked-lake-township",
+        "Deerfield": "mn/deerfield-township-cass-county",
+        "Fairview": "mn/fairview-township-cass-county",
+        "Gould": "mn/gould-township",
+        "Hiram": "mn/hiram-township",
+        "Home Brook": "mn/home-brook-township",
+        "Inguadona": "mn/inguadona-township",
+        "Kego": "mn/kego-township",
+        "Leech Lake": "mn/leech-lake-township",
+        "Loon Lake": "mn/loon-lake-township",
+        "Maple": "mn/maple-township",
+        "May": "mn/may-township-cass-county",
+        "Meadow Brook": "mn/meadow-brook-township",
+        "Moose Lake": "mn/moose-lake-township-cass-county",
+        "Otter Tail Peninsula": "mn/otter-tail-peninsula-township",
+        "Pike Bay": "mn/pike-bay-township",
+        "Pine Lake": "mn/pine-lake-township-cass-county",
+        "Pine River": "mn/pine-river-township",
+        "Ponto Lake": "mn/ponto-lake-township",
+        "Poplar": "mn/poplar-township",
+        "Powers": "mn/powers-township",
+        "Remer": "mn/remer-township",
+        "Rogers": "mn/rogers-township",
+        "Salem": "mn/salem-township-cass-county",
+        "Shingobee": "mn/shingobee-township",
+        "Slater": "mn/slater-township",
+        "Smoky Hollow": "mn/smoky-hollow-township",
+        "Sylvan": "mn/sylvan-township",
+        "Thunder Lake": "mn/thunder-lake-township",
+        "Torrey": "mn/torrey-township",
+        "Trelipe": "mn/trelipe-township",
+        "Turtle Lake": "mn/turtle-lake-township-cass-county",
+        "Wabedo": "mn/wabedo-township",
+        "Walden": "mn/walden-township-cass-county",
+        "Wilkinson": "mn/wilkinson-township",
+        "Wilson": "mn/wilson-township-cass-county",
+        "Woodrow": "mn/woodrow-township-cass-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Chippewa"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Crate": "mn/crate-township",
+        "Grace": "mn/grace-township",
+        "Granite Falls": "mn/granite-falls-township",
+        "Havelock": "mn/havelock-township",
+        "Kragero": "mn/kragero-township",
+        "Lone Tree": "mn/lone-tree-township",
+        "Louriston": "mn/louriston-township",
+        "Mandt": "mn/mandt-township",
+        "Rheiderland": "mn/rheiderland-township",
+        "Rosewood": "mn/rosewood-township",
+        "Sparta": "mn/sparta-township",
+        "Stoneham": "mn/stoneham-township",
+        "Tunsberg": "mn/tunsberg-township",
+        "Woods": "mn/woods-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Chisago"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Amador": "mn/amador-township",
+        "Chisago Lake": "mn/chisago-lake-township",
+        "Fish Lake": "mn/fish-lake-township",
+        "Franconia": "mn/franconia-township",
+        "Nessel": "mn/nessel-township",
+        "Rushseba": "mn/rushseba-township",
+        "Shafer": "mn/shafer-township",
+        "Sunrise": "mn/sunrise-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Clay"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alliance": "mn/alliance-township",
+        "Barnesville": "mn/barnesville-township",
+        "Cromwell": "mn/cromwell-township",
+        "Eglon": "mn/eglon-township",
+        "Elkton": "mn/elkton-township",
+        "Elmwood": "mn/elmwood-township",
+        "Felton": "mn/felton-township",
+        "Flowing": "mn/flowing-township",
+        "Georgetown": "mn/georgetown-township",
+        "Glyndon": "mn/glyndon-township",
+        "Goose Prairie": "mn/goose-prairie-township",
+        "Hagen": "mn/hagen-township",
+        "Hawley": "mn/hawley-township",
+        "Highland Grove": "mn/highland-grove-township",
+        "Humboldt": "mn/humboldt-town",
+        "Keene": "mn/keene-township",
+        "Kragnes": "mn/kragnes-township",
+        "Kurtz": "mn/kurtz-township",
+        "Moland": "mn/moland-township",
+        "Moorhead": "mn/moorhead-township",
+        "Morken": "mn/morken-township",
+        "Parke": "mn/parke-township",
+        "Riverton": "mn/riverton-township",
+        "Skree": "mn/skree-township",
+        "Spring Prairie": "mn/spring-prairie-township",
+        "Tansem": "mn/tansem-township",
+        "Viding": "mn/viding-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Clearwater"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bear Creek": "mn/bear-creek-township",
+        "Clover": "mn/clover-township-clearwater-county",
+        "Copley": "mn/copley-township",
+        "Dudley": "mn/dudley-township",
+        "Falk": "mn/falk-township",
+        "Greenwood": "mn/greenwood-township-clearwater-county",
+        "Hangaard": "mn/hangaard-township",
+        "Holst": "mn/holst-township",
+        "Itasca": "mn/itasca-township",
+        "La Prairie": "mn/la-prairie-township",
+        "Leon": "mn/leon-township-clearwater-county",
+        "Long Lost Lake": "mn/long-lost-lake-township",
+        "Minerva": "mn/minerva-township",
+        "Moose Creek": "mn/moose-creek-township",
+        "Nora": "mn/nora-township-clearwater-county",
+        "Pine Lake": "mn/pine-lake-township-clearwater-county",
+        "Popple": "mn/popple-township",
+        "Rice": "mn/rice-township",
+        "Shevlin": "mn/shevlin-township",
+        "Winsor": "mn/winsor-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Cook"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Lutsen": "mn/lutsen-township",
+        "Schroeder": "mn/schroeder-township",
+        "Tofte": "mn/tofte-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Cottonwood"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Amboy": "mn/amboy-township",
+        "Amo": "mn/amo-township",
+        "Ann": "mn/ann-township",
+        "Carson": "mn/carson-township",
+        "Delton": "mn/delton-township",
+        "Germantown": "mn/germantown-township",
+        "Great Bend": "mn/great-bend-township",
+        "Highwater": "mn/highwater-township",
+        "Lakeside": "mn/lakeside-township-cottonwood-county",
+        "Midway": "mn/midway-township-cottonwood-county",
+        "Mountain Lake": "mn/mountain-lake-township",
+        "Rosehill": "mn/rose-hill-township",
+        "Selma": "mn/selma-township",
+        "Southbrook": "mn/southbrook-township",
+        "Springfield": "mn/springfield-township",
+        "Storden": "mn/storden-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Crow Wing"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bay Lake": "mn/bay-lake-township",
+        "Center": "mn/center-township",
+        "Crow Wing": "mn/crow-wing-township",
+        "Daggett Brook": "mn/daggett-brook-township",
+        "Deerwood": "mn/deerwood-township-crow-wing-county",
+        "Fairfield": "mn/fairfield-township-crow-wing-county",
+        "Gail Lake": "mn/gail-lake-township",
+        "Garrison": "mn/garrison-township",
+        "Ideal": "mn/ideal-township",
+        "Irondale": "mn/irondale-township",
+        "Jenkins": "mn/jenkins-township",
+        "Lake Edward": "mn/lake-edward-township",
+        "Little Pine": "mn/little-pine-township",
+        "Long Lake": "mn/long-lake-township-crow-wing-county",
+        "Maple Grove": "mn/maple-grove-township-crow-wing-county",
+        "Mission": "mn/mission-township",
+        "Nokay Lake": "mn/nokay-lake-township",
+        "Oak Lawn": "mn/oak-lawn-township",
+        "Pelican": "mn/pelican-township-crow-wing-county",
+        "Perry Lake": "mn/perry-lake-township",
+        "Platte Lake": "mn/platte-lake-township",
+        "Rabbit Lake": "mn/rabbit-lake-township",
+        "Roosevelt": "mn/roosevelt-township-crow-wing-county",
+        "Ross Lake": "mn/ross-lake-township",
+        "Saint Mathias": "mn/st-mathias-township",
+        "Timothy": "mn/timothy-township",
+        "Wolford": "mn/wolford-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Dakota"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Castle Rock": "mn/castle-rock-township",
+        "Douglas": "mn/douglas-township",
+        "Eureka": "mn/eureka-township",
+        "Greenvale": "mn/greenvale-township",
+        "Hampton": "mn/hampton-township",
+        "Marshan": "mn/marshan-township",
+        "Nininger": "mn/nininger-township",
+        "Randolph": "mn/randolph-township",
+        "Ravenna": "mn/ravenna-township",
+        "Sciota": "mn/sciota-township",
+        "Vermillion": "mn/vermillion-township",
+        "Waterford": "mn/waterford-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Dodge"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Ashland": "mn/ashland-township",
+        "Canisteo": "mn/canisteo-township",
+        "Claremont": "mn/claremont-township",
+        "Concord": "mn/concord-township",
+        "Ellington": "mn/ellington-township",
+        "Hayfield": "mn/hayfield-township",
+        "Mantorville": "mn/mantorville-township",
+        "Milton": "mn/milton-township",
+        "Ripley": "mn/ripley-township-dodge-county",
+        "Vernon": "mn/vernon-township",
+        "Wasioja": "mn/wasioja-township",
+        "Westfield": "mn/westfield-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Douglas"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alexandria": "mn/alexandria-township",
+        "Belle River": "mn/belle-river-township",
+        "Brandon": "mn/brandon-township",
+        "Carlos": "mn/carlos-township",
+        "Evansville": "mn/evansville-township",
+        "Holmes City": "mn/holmes-city-township",
+        "Hudson": "mn/hudson-township",
+        "Ida": "mn/ida-township",
+        "La Grand": "mn/lagrand-township",
+        "Lake Mary": "mn/lake-mary-township",
+        "Leaf Valley": "mn/leaf-valley-township",
+        "Lund": "mn/lund-township",
+        "Millerville": "mn/millerville-township",
+        "Miltona": "mn/miltona-township",
+        "Moe": "mn/moe-township",
+        "Orange": "mn/orange-township",
+        "Osakis": "mn/osakis-township",
+        "Solem": "mn/solem-township",
+        "Spruce Hill": "mn/spruce-hill-township",
+        "Urness": "mn/urness-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Faribault"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Barber": "mn/barber-township",
+        "Blue Earth City": "mn/blue-earth-city-township",
+        "Brush Creek": "mn/brush-creek-township",
+        "Clark": "mn/clark-township-faribault-county",
+        "Delavan": "mn/delavan-township",
+        "Dunbar": "mn/dunbar-township",
+        "Elmore": "mn/elmore-township",
+        "Emerald": "mn/emerald-township",
+        "Foster": "mn/foster-township-faribault-county",
+        "Jo Daviess": "mn/jo-daviess-township",
+        "Kiester": "mn/kiester-township",
+        "Lura": "mn/lura-township",
+        "Minnesota Lake": "mn/minnesota-lake-township",
+        "Pilot Grove": "mn/pilot-grove-township",
+        "Prescott": "mn/prescott-township",
+        "Rome": "mn/rome-township",
+        "Seely": "mn/seely-township",
+        "Verona": "mn/verona-township",
+        "Walnut Lake": "mn/walnut-lake-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Fillmore"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Amherst": "mn/amherst-township",
+        "Arendahl": "mn/arendahl-township",
+        "Beaver": "mn/beaver-township-fillmore-county",
+        "Bloomfield": "mn/bloomfield-township",
+        "Bristol": "mn/bristol-township",
+        "Canton": "mn/canton-township",
+        "Carimona": "mn/carimona-township",
+        "Carrolton": "mn/carrolton-township",
+        "Chatfield": "mn/chatfield-township",
+        "Fillmore": "mn/fillmore-township",
+        "Forestville": "mn/forestville-township",
+        "Fountain": "mn/fountain-township",
+        "Harmony": "mn/harmony-township",
+        "Holt": "mn/holt-township-fillmore-county",
+        "Jordan": "mn/jordan-township",
+        "Newburg": "mn/newburg-township",
+        "Norway": "mn/norway-township-fillmore-county",
+        "Pilot Mound": "mn/pilot-mound-township",
+        "Preble": "mn/preble-township",
+        "Preston": "mn/preston-township",
+        "Spring Valley": "mn/spring-valley-township",
+        "Sumner": "mn/sumner-township",
+        "York": "mn/york-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Freeborn"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Albert Lea": "mn/albert-lea-township",
+        "Alden": "mn/alden-township-freeborn-county",
+        "Bancroft": "mn/bancroft-township",
+        "Bath": "mn/bath-township",
+        "Carlston": "mn/carlston-township",
+        "Freeborn": "mn/freeborn-township",
+        "Freeman": "mn/freeman-township",
+        "Geneva": "mn/geneva-township",
+        "Hartland": "mn/hartland-township",
+        "Hayward": "mn/hayward-township",
+        "London": "mn/london-township",
+        "Manchester": "mn/manchester-township",
+        "Mansfield": "mn/mansfield-township",
+        "Moscow": "mn/moscow-township",
+        "Newry": "mn/newry-township",
+        "Nunda": "mn/nunda-township",
+        "Oakland": "mn/oakland-township-freeborn-county",
+        "Pickerel Lake": "mn/pickerel-lake-township",
+        "Riceland": "mn/riceland-township",
+        "Shell Rock": "mn/shell-rock-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Goodhue"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Belle Creek": "mn/belle-creek-township",
+        "Belvidere": "mn/belvidere-township",
+        "Cannon Falls": "mn/cannon-falls-township",
+        "Cherry Grove": "mn/cherry-grove-township",
+        "Featherstone": "mn/featherstone-township",
+        "Florence": "mn/florence-township",
+        "Goodhue": "mn/goodhue-township",
+        "Hay Creek": "mn/hay-creek-township",
+        "Holden": "mn/holden-township",
+        "Kenyon": "mn/kenyon-township",
+        "Leon": "mn/leon-township-goodhue-county",
+        "Minneola": "mn/minneola-township",
+        "Pine Island": "mn/pine-island-township",
+        "Roscoe": "mn/roscoe-township",
+        "Stanton": "mn/stanton-township",
+        "Vasa": "mn/vasa-township",
+        "Wacouta": "mn/wacouta-township",
+        "Wanamingo": "mn/wanamingo-township",
+        "Warsaw": "mn/warsaw-township-goodhue-county",
+        "Welch": "mn/welch-township",
+        "Zumbrota": "mn/zumbrota-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Grant"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Elbow Lake": "mn/elbow-lake-township",
+        "Elk Lake": "mn/elk-lake-township",
+        "Erdahl": "mn/erdahl-township",
+        "Gorton": "mn/gorton-township",
+        "Land": "mn/land-township",
+        "Lien": "mn/lien-township",
+        "Macsville": "mn/macsville-township",
+        "North Ottawa": "mn/north-ottawa-township",
+        "Pelican Lake": "mn/pelican-lake-township",
+        "Pomme de Terre": "mn/pomme-de-terre-township",
+        "Roseville": "mn/roseville-township-grant-county",
+        "Sanford": "mn/sanford-township",
+        "Stony Brook": "mn/stony-brook-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Houston"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Brownsville": "mn/brownsville-township",
+        "Caledonia": "mn/caledonia-township",
+        "Crooked Creek": "mn/crooked-creek-township",
+        "Hokah": "mn/hokah-township",
+        "Houston": "mn/houston-township",
+        "Jefferson": "mn/jefferson-township",
+        "La Crescent": "mn/la-crescent-township",
+        "Mayville": "mn/mayville-township",
+        "Money Creek": "mn/money-creek-township",
+        "Sheldon": "mn/sheldon-township",
+        "Union": "mn/union-township",
+        "Wilmington": "mn/wilmington-township",
+        "Winnebago": "mn/winnebago-township-houston-county",
+        "Yucatan": "mn/yucatan-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Hubbard"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Akeley": "mn/akeley-township",
+        "Arago": "mn/arago-township",
+        "Badoura": "mn/badoura-township",
+        "Clay": "mn/clay-township",
+        "Clover": "mn/clover-township-hubbard-county",
+        "Farden": "mn/farden-township",
+        "Fern": "mn/fern-township",
+        "Guthrie": "mn/guthrie-township",
+        "Hart Lake": "mn/hart-lake-township",
+        "Helga": "mn/helga-township",
+        "Hendrickson": "mn/hendrickson-township",
+        "Henrietta": "mn/henrietta-township",
+        "Hubbard": "mn/hubbard-township-hubbard-county",
+        "Lake Alice": "mn/lake-alice-township",
+        "Lake Emma": "mn/lake-emma-township",
+        "Lake George": "mn/lake-george-township-hubbard-county",
+        "Lake Hattie": "mn/lake-hattie-township",
+        "Lakeport": "mn/lakeport-township",
+        "Mantrap": "mn/mantrap-township",
+        "Nevis": "mn/nevis-township",
+        "Rockwood": "mn/rockwood-township-hubbard-county",
+        "Steamboat River": "mn/steamboat-river-township",
+        "Straight River": "mn/straight-river-township",
+        "Thorpe": "mn/thorpe-township",
+        "Todd": "mn/todd-township",
+        "White Oak": "mn/white-oak-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Isanti"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Athens": "mn/athens-township",
+        "Bradford": "mn/bradford-township-isanti-county",
+        "Cambridge": "mn/cambridge-town",
+        "Dalbo": "mn/dalbo-township",
+        "Isanti": "mn/isanti-township",
+        "Maple Ridge": "mn/maple-ridge-township-isanti-county",
+        "North Branch": "mn/north-branch-township",
+        "Oxford": "mn/oxford-township",
+        "Spencer Brook": "mn/spencer-brook-township",
+        "Springvale": "mn/springvale-township",
+        "Stanchfield": "mn/stanchfield-township",
+        "Stanford": "mn/stanford-township",
+        "Wyanett": "mn/wyanett-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Itasca"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Arbo": "mn/arbo-township",
+        "Ardenhurst": "mn/ardenhurst-township",
+        "Balsam": "mn/balsam-township-itasca-county",
+        "Bearville": "mn/bearville-township",
+        "Bigfork": "mn/bigfork-township",
+        "Blackberry": "mn/blackberry-township",
+        "Bowstring": "mn/bowstring-township",
+        "Carpenter": "mn/carpenter-township",
+        "Deer River": "mn/deer-river-township",
+        "Feeley": "mn/feeley-township",
+        "Good Hope": "mn/good-hope-township-itasca-county",
+        "Goodland": "mn/goodland-township",
+        "Grattan": "mn/grattan-township",
+        "Greenway": "mn/greenway-township",
+        "Harris": "mn/harris-township",
+        "Kinghurst": "mn/kinghurst-township",
+        "Lake Jessie": "mn/lake-jessie-township",
+        "Lawrence": "mn/lawrence-township-itasca-county",
+        "Lone Pine": "mn/lone-pine-township",
+        "Marcell": "mn/marcell-township",
+        "Max": "mn/max-township",
+        "Moose Park": "mn/moose-park-township",
+        "Morse": "mn/morse-township-itasca-county",
+        "Nashwauk": "mn/nashwauk-township",
+        "Nore": "mn/nore-township",
+        "Oteneagen": "mn/oteneagen-township",
+        "Pomroy": "mn/pomroy-township-itasca-county",
+        "Sago": "mn/sago-township",
+        "Sand Lake": "mn/sand-lake-township",
+        "Spang": "mn/spang-township",
+        "Splithand": "mn/splithand-township",
+        "Stokes": "mn/stokes-township-itasca-county",
+        "Third River": "mn/third-river-township",
+        "Trout Lake": "mn/trout-lake-township",
+        "Wabana": "mn/wabana-township",
+        "Wawina": "mn/wawina-township",
+        "Wildwood": "mn/wildwood-township",
+        "Wirt": "mn/wirt-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Jackson"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alba": "mn/alba-township",
+        "Belmont": "mn/belmont-township",
+        "Christiania": "mn/christiania-township",
+        "Delafield": "mn/delafield-township",
+        "Enterprise": "mn/enterprise-township",
+        "Ewington": "mn/ewington-township",
+        "Hunter": "mn/hunter-township",
+        "Kimball": "mn/kimball-township",
+        "Middletown": "mn/middletown-township",
+        "Minneota": "mn/minneota-township",
+        "Petersburg": "mn/petersburg-township",
+        "Round Lake": "mn/round-lake-township-jackson-county",
+        "Sioux Valley": "mn/sioux-valley-township",
+        "West Heron Lake": "mn/west-heron-lake-township",
+        "Wisconsin": "mn/wisconsin-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Kanabec"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Ann Lake": "mn/ann-lake-township",
+        "Arthur": "mn/arthur-township-kanabec-county",
+        "Brunswick": "mn/brunswick-township",
+        "Comfort": "mn/comfort-township",
+        "Ford": "mn/ford-township",
+        "Grass Lake": "mn/grass-lake-township",
+        "Hay Brook": "mn/hay-brook-township",
+        "Hillman": "mn/hillman-township-kanabec-county",
+        "Kanabec": "mn/kanabec-township",
+        "Knife Lake": "mn/knife-lake-township",
+        "Kroschel": "mn/kroschel-township",
+        "Peace": "mn/peace-township",
+        "Pomroy": "mn/pomroy-township-kanabec-county",
+        "South Fork": "mn/south-fork-township",
+        "Whited": "mn/whited-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Kandiyohi"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Arctander": "mn/arctander-township",
+        "Burbank": "mn/burbank-township",
+        "Colfax": "mn/colfax-township",
+        "Dovre": "mn/dovre-township",
+        "East Lake Lillian": "mn/east-lake-lillian-township",
+        "Edwards": "mn/edwards-township",
+        "Fahlun": "mn/fahlun-township",
+        "Gennessee": "mn/gennessee-township",
+        "Harrison": "mn/harrison-township",
+        "Holland": "mn/holland-township",
+        "Irving": "mn/irving-township",
+        "Kandiyohi": "mn/kandiyohi-township",
+        "Lake Andrew": "mn/lake-andrew-township",
+        "Lake Elizabeth": "mn/lake-elizabeth-township",
+        "Lake Lillian": "mn/lake-lillian-township",
+        "Mamre": "mn/mamre-township",
+        "New London": "mn/new-london-township",
+        "Norway Lake": "mn/norway-lake-township",
+        "Roseland": "mn/roseland-township",
+        "Roseville": "mn/roseville-township-kandiyohi-county",
+        "Saint Johns": "mn/st-johns-township",
+        "Willmar": "mn/willmar-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Kittson"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Arveson": "mn/arveson-township",
+        "Cannon": "mn/cannon-township",
+        "Caribou": "mn/caribou-township",
+        "Clow": "mn/clow-township",
+        "Davis": "mn/davis-township",
+        "Deerwood": "mn/deerwood-township-kittson-county",
+        "Granville": "mn/granville-township",
+        "Hallock": "mn/hallock-township",
+        "Hampden": "mn/hampden-township",
+        "Hazelton": "mn/hazelton-township-kittson-county",
+        "Hill": "mn/hill-township",
+        "Jupiter": "mn/jupiter-township",
+        "Norway": "mn/norway-township-kittson-county",
+        "Pelan": "mn/pelan-township",
+        "Percy": "mn/percy-township",
+        "Richardville": "mn/richardville-township",
+        "Saint Joseph": "mn/st-joseph-township-kittson-county",
+        "Saint Vincent": "mn/st-vincent-township",
+        "Skane": "mn/skane-township",
+        "South Red River": "mn/south-red-river-township",
+        "Spring Brook": "mn/spring-brook-township",
+        "Svea": "mn/svea-township",
+        "Teien": "mn/teien-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Lac qui Parle"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Arena": "mn/arena-township",
+        "Augusta": "mn/augusta-township",
+        "Baxter": "mn/baxter-township",
+        "Camp Release": "mn/camp-release-township",
+        "Cerro Gordo": "mn/cerro-gordo-township",
+        "Freeland": "mn/freeland-township",
+        "Garfield": "mn/garfield-township-lac-qui-parle-county",
+        "Hamlin": "mn/hamlin-township",
+        "Hantho": "mn/hantho-township",
+        "Lac qui Parle": "mn/lac-qui-parle-township",
+        "Lake Shore": "mn/lake-shore-township",
+        "Madison": "mn/madison-township",
+        "Manfred": "mn/manfred-township",
+        "Maxwell": "mn/maxwell-township",
+        "Mehurin": "mn/mehurin-township",
+        "Perry": "mn/perry-township",
+        "Riverside": "mn/riverside-township",
+        "Ten Mile Lake": "mn/ten-mile-lake-township",
+        "Walter": "mn/walter-township",
+        "Yellow Bank": "mn/yellow-bank-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Lake"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Beaver Bay": "mn/beaver-bay-township",
+        "Crystal Bay": "mn/crystal-bay-township",
+        "Fall Lake": "mn/fall-lake-township",
+        "Silver Creek": "mn/silver-creek-township-lake-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Le Sueur"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Cleveland": "mn/cleveland-township",
+        "Derrynane": "mn/derrynane-township",
+        "Elysian": "mn/elysian-township",
+        "Kasota": "mn/kasota-township",
+        "Kilkenny": "mn/kilkenny-township",
+        "Lanesburgh": "mn/lanesburgh-township",
+        "Lexington": "mn/lexington-township",
+        "Montgomery": "mn/montgomery-township",
+        "Ottawa": "mn/ottawa-township",
+        "Sharon": "mn/sharon-township",
+        "Tyrone": "mn/tyrone-township",
+        "Washington": "mn/washington-township",
+        "Waterville": "mn/waterville-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Lincoln"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alta Vista": "mn/alta-vista-township",
+        "Ash Lake": "mn/ash-lake-township",
+        "Diamond Lake": "mn/diamond-lake-township",
+        "Drammen": "mn/drammen-town",
+        "Hansonville": "mn/hansonville-township",
+        "Hendricks": "mn/hendricks-township",
+        "Hope": "mn/hope-township",
+        "Lake Benton": "mn/lake-benton-township",
+        "Lake Stay": "mn/lake-stay-township",
+        "Marble": "mn/marble-township",
+        "Marshfield": "mn/marshfield-township",
+        "Royal": "mn/royal-township",
+        "Shaokatan": "mn/shaokatan-township",
+        "Verdi": "mn/verdi-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Lyon"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Clifton": "mn/clifton-township-lyon-county",
+        "Coon Creek": "mn/coon-creek-township",
+        "Custer": "mn/custer-township",
+        "Eidsvold": "mn/eidsvold-township",
+        "Fairview": "mn/fairview-township-lyon-county",
+        "Grandview": "mn/grandview-township",
+        "Island Lake": "mn/island-lake-township-lyon-county",
+        "Lake Marshall": "mn/lake-marshall-township",
+        "Lucas": "mn/lucas-township",
+        "Lynd": "mn/lynd-township",
+        "Lyons": "mn/lyons-township-lyon-county",
+        "Monroe": "mn/monroe-township",
+        "Nordland": "mn/nordland-township-lyon-county",
+        "Rock Lake": "mn/rock-lake-township",
+        "Shelburne": "mn/shelburne-township",
+        "Sodus": "mn/sodus-township",
+        "Stanley": "mn/stanley-township",
+        "Vallers": "mn/vallers-township",
+        "Westerheim": "mn/westerheim-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Mahnomen"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bejou": "mn/bejou-township",
+        "Chief": "mn/chief-township",
+        "Clover": "mn/clover-township-mahnomen-county",
+        "Gregory": "mn/gregory-township",
+        "Heier": "mn/heier-township",
+        "Island Lake": "mn/island-lake-township-mahnomen-county",
+        "La Garde": "mn/la-garde-township",
+        "Lake Grove": "mn/lake-grove-township",
+        "Little Elbow": "mn/little-elbow-township",
+        "Marsh Creek": "mn/marsh-creek-township",
+        "Oakland": "mn/oakland-township-mahnomen-county",
+        "Pembina": "mn/pembina-township",
+        "Popple Grove": "mn/popple-grove-township",
+        "Rosedale": "mn/rosedale-township",
+        "Twin Lakes": "mn/twin-lakes-township-mahnomen-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Marshall"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Agder": "mn/agder-township",
+        "Alma": "mn/alma-township",
+        "Augsburg": "mn/augsburg-township",
+        "Bloomer": "mn/bloomer-township",
+        "Boxville": "mn/boxville-township",
+        "Cedar": "mn/cedar-township-marshall-county",
+        "Como": "mn/como-township",
+        "Comstock": "mn/comstock-township",
+        "Donnelly": "mn/donnelly-township-marshall-county",
+        "East Valley": "mn/east-valley-township",
+        "Eckvoll": "mn/eckvoll-township",
+        "Espelie": "mn/espelie-township",
+        "Excel": "mn/excel-township",
+        "Foldahl": "mn/foldahl-township",
+        "Fork": "mn/fork-township",
+        "Grand Plain": "mn/grand-plain-township",
+        "Holt": "mn/holt-township-marshall-county",
+        "Huntly": "mn/huntly-township",
+        "Lincoln": "mn/lincoln-township-marshall-county",
+        "Linsell": "mn/linsell-township",
+        "Marsh Grove": "mn/marsh-grove-township",
+        "McCrea": "mn/mccrea-township",
+        "Middle River": "mn/middle-river-township",
+        "Moose River": "mn/moose-river-township",
+        "Moylan": "mn/moylan-township",
+        "Nelson Park": "mn/nelson-park-township",
+        "New Folden": "mn/new-folden-township",
+        "New Solum": "mn/new-solum-township",
+        "Oak Park": "mn/oak-park-township",
+        "Parker": "mn/parker-township-marshall-county",
+        "Tamarac": "mn/tamarac-township",
+        "Thief Lake": "mn/thief-lake-township",
+        "Valley": "mn/valley-township",
+        "Vega": "mn/vega-township",
+        "Veldt": "mn/veldt-township",
+        "Viking": "mn/viking-township",
+        "Wanger": "mn/wanger-township",
+        "Warrenton": "mn/warrenton-township",
+        "West Valley": "mn/west-valley-township",
+        "Whiteford": "mn/whiteford-township",
+        "Wright": "mn/wright-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Martin"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Cedar": "mn/cedar-township-martin-county",
+        "Center Creek": "mn/center-creek-township",
+        "East Chain": "mn/east-chain-township",
+        "Elm Creek": "mn/elm-creek-township",
+        "Fairmont": "mn/fairmont-township",
+        "Fox Lake": "mn/fox-lake-township",
+        "Fraser": "mn/fraser-township",
+        "Galena": "mn/galena-township",
+        "Jay": "mn/jay-township",
+        "Lake Belt": "mn/lake-belt-township",
+        "Lake Fremont": "mn/lake-fremont-township",
+        "Manyaska": "mn/manyaska-township",
+        "Nashville": "mn/nashville-township",
+        "Pleasant Prairie": "mn/pleasant-prairie-township",
+        "Rolling Green": "mn/rolling-green-township",
+        "Rutland": "mn/rutland-township",
+        "Silver Lake": "mn/silver-lake-township",
+        "Tenhassen": "mn/tenhassen-township",
+        "Waverly": "mn/waverly-township",
+        "Westford": "mn/westford-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "McLeod"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Acoma": "mn/acoma-township",
+        "Bergen": "mn/bergen-township",
+        "Collins": "mn/collins-township",
+        "Glencoe": "mn/glencoe-township",
+        "Hale": "mn/hale-township",
+        "Hassan Valley": "mn/hassan-valley-township",
+        "Helen": "mn/helen-township",
+        "Hutchinson": "mn/hutchinson-township",
+        "Lynn": "mn/lynn-township",
+        "Penn": "mn/penn-township",
+        "Rich Valley": "mn/rich-valley-township",
+        "Round Grove": "mn/round-grove-township",
+        "Sumter": "mn/sumter-township",
+        "Winsted": "mn/winsted-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Meeker"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Acton": "mn/acton-township",
+        "Cedar Mills": "mn/cedar-mills-township",
+        "Collinwood": "mn/collinwood-township",
+        "Cosmos": "mn/cosmos-township",
+        "Danielson": "mn/danielson-township",
+        "Darwin": "mn/darwin-township",
+        "Dassel": "mn/dassel-township",
+        "Ellsworth": "mn/ellsworth-township",
+        "Forest City": "mn/forest-city-township",
+        "Forest Prairie": "mn/forest-prairie-township",
+        "Greenleaf": "mn/greenleaf-township",
+        "Harvey": "mn/harvey-township",
+        "Kingston": "mn/kingston-township",
+        "Litchfield": "mn/litchfield-township",
+        "Manannah": "mn/manannah-township",
+        "Swede Grove": "mn/swede-grove-township",
+        "Union Grove": "mn/union-grove-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Mille Lacs"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bogus Brook": "mn/bogus-brook-township",
+        "Borgholm": "mn/borgholm-township",
+        "Bradbury": "mn/bradbury-township",
+        "East Side": "mn/east-side-township",
+        "Greenbush": "mn/greenbush-township",
+        "Hayland": "mn/hayland-township",
+        "Isle Harbor": "mn/isle-harbor-township",
+        "Kathio": "mn/kathio-township",
+        "Lewis": "mn/lewis-township",
+        "Milaca": "mn/milaca-township",
+        "Milo": "mn/milo-township",
+        "Mudgett": "mn/mudgett-township",
+        "Onamia": "mn/onamia-township",
+        "Page": "mn/page-township",
+        "Princeton": "mn/princeton-township",
+        "South Harbor": "mn/south-harbor-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Morrison"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Agram": "mn/agram-township",
+        "Belle Prairie": "mn/belle-prairie-township",
+        "Bellevue": "mn/bellevue-township",
+        "Buckman": "mn/buckman-township",
+        "Buh": "mn/buh-township",
+        "Culdrum": "mn/culdrum-township",
+        "Cushing": "mn/cushing-township",
+        "Elmdale": "mn/elmdale-township",
+        "Granite": "mn/granite-township",
+        "Green Prairie": "mn/green-prairie-township",
+        "Hillman": "mn/hillman-township-morrison-county",
+        "Lakin": "mn/lakin-township",
+        "Leigh": "mn/leigh-township",
+        "Little Falls": "mn/little-falls-township",
+        "Morrill": "mn/morrill-township",
+        "Motley": "mn/motley-township",
+        "Mount Morris": "mn/mount-morris-township",
+        "Parker": "mn/parker-township-morrison-county",
+        "Pierz": "mn/pierz-township",
+        "Pike Creek": "mn/pike-creek-township",
+        "Platte": "mn/platte-township",
+        "Pulaski": "mn/pulaski-township",
+        "Richardson": "mn/richardson-township",
+        "Ripley": "mn/ripley-township-morrison-county",
+        "Rosing": "mn/rosing-township",
+        "Scandia Valley": "mn/scandia-valley-township",
+        "Swan River": "mn/swan-river-township",
+        "Swanville": "mn/swanville-township",
+        "Two Rivers": "mn/two-rivers-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Mower"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Adams": "mn/adams-township",
+        "Austin": "mn/austin-township",
+        "Bennington": "mn/bennington-township",
+        "Clayton": "mn/clayton-township",
+        "Dexter": "mn/dexter-township",
+        "Frankford": "mn/frankford-township",
+        "Grand Meadow": "mn/grand-meadow-township",
+        "Lansing": "mn/lansing-township",
+        "LeRoy": "mn/le-roy-township",
+        "Lodi": "mn/lodi-township",
+        "Lyle": "mn/lyle-township",
+        "Marshall": "mn/marshall-township",
+        "Pleasant Valley": "mn/pleasant-valley-township",
+        "Racine": "mn/racine-township",
+        "Red Rock": "mn/red-rock-township",
+        "Sargeant": "mn/sargeant-township",
+        "Udolpho": "mn/udolpho-township",
+        "Waltham": "mn/waltham-township",
+        "Windom": "mn/windom-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Murray"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Belfast": "mn/belfast-township",
+        "Bondin": "mn/bondin-township",
+        "Cameron": "mn/cameron-township",
+        "Chanarambie": "mn/chanarambie-township",
+        "Des Moines River": "mn/des-moines-river-township",
+        "Dovray": "mn/dovray-township",
+        "Ellsborough": "mn/ellsborough-township",
+        "Fenton": "mn/fenton-township",
+        "Holly": "mn/holly-township",
+        "Iona": "mn/iona-township-murray-county",
+        "Lake Sarah": "mn/lake-sarah-township",
+        "Leeds": "mn/leeds-township",
+        "Lime Lake": "mn/lime-lake-township",
+        "Lowville": "mn/lowville-township",
+        "Mason": "mn/mason-township",
+        "Moulton": "mn/moulton-township",
+        "Murray": "mn/murray-township",
+        "Shetek": "mn/shetek-township",
+        "Skandia": "mn/skandia-township",
+        "Slayton": "mn/slayton-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Nicollet"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Belgrade": "mn/belgrade-township",
+        "Bernadotte": "mn/bernadotte-township",
+        "Brighton": "mn/brighton-township",
+        "Courtland": "mn/courtland-township",
+        "Granby": "mn/granby-township",
+        "Lafayette": "mn/lafayette-township",
+        "Lake Prairie": "mn/lake-prairie-township",
+        "New Sweden": "mn/new-sweden-township",
+        "Nicollet": "mn/nicollet-township",
+        "Oshawa": "mn/oshawa-township",
+        "Ridgely": "mn/ridgely-township",
+        "Traverse": "mn/traverse-township",
+        "West Newton": "mn/west-newton-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Nobles"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bigelow": "mn/bigelow-township",
+        "Bloom": "mn/bloom-township",
+        "Dewald": "mn/dewald-township",
+        "Elk": "mn/elk-township",
+        "Graham Lakes": "mn/graham-lakes-township",
+        "Grand Prairie": "mn/grand-prairie-township",
+        "Indian Lake": "mn/indian-lake-town",
+        "Larkin": "mn/larkin-township",
+        "Leota": "mn/leota-township",
+        "Lismore": "mn/lismore-township",
+        "Little Rock": "mn/little-rock-township",
+        "Olney": "mn/olney-township",
+        "Ransom": "mn/ransom-township",
+        "Seward": "mn/seward-township",
+        "Summit Lake": "mn/summit-lake-township",
+        "Westside": "mn/westside-township",
+        "Wilmont": "mn/wilmont-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Norman"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Anthony": "mn/anthony-township",
+        "Bear Park": "mn/bear-park-township",
+        "Fossum": "mn/fossum-township",
+        "Good Hope": "mn/good-hope-township-norman-county",
+        "Green Meadow": "mn/green-meadow-township",
+        "Halstad": "mn/halstad-township",
+        "Hegne": "mn/hegne-township",
+        "Hendrum": "mn/hendrum-township",
+        "Home Lake": "mn/home-lake-township",
+        "Lake Ida": "mn/lake-ida-township",
+        "Lee": "mn/lee-township-norman-county",
+        "Lockhart": "mn/lockhart-township",
+        "Mary": "mn/mary-township",
+        "McDonaldsville": "mn/mcdonaldsville-township",
+        "Pleasant View": "mn/pleasant-view-township",
+        "Rockwell": "mn/rockwell-township",
+        "Strand": "mn/strand-township",
+        "Sundal": "mn/sundal-township",
+        "Waukon": "mn/waukon-township",
+        "Winchester": "mn/winchester-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Olmsted"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Cascade": "mn/cascade-township",
+        "Dover": "mn/dover-township",
+        "Elmira": "mn/elmira-township",
+        "Eyota": "mn/eyota-township",
+        "Farmington": "mn/farmington-township",
+        "Haverhill": "mn/haverhill-township",
+        "High Forest": "mn/high-forest-township",
+        "Kalmar": "mn/kalmar-township",
+        "Marion": "mn/marion-township",
+        "New Haven": "mn/new-haven-township",
+        "Orion": "mn/orion-township",
+        "Oronoco": "mn/oronoco-township",
+        "Pleasant Grove": "mn/pleasant-grove-township",
+        "Quincy": "mn/quincy-township",
+        "Rochester": "mn/rochester-township",
+        "Rock Dell": "mn/rock-dell-township",
+        "Salem": "mn/salem-township-olmsted-county",
+        "Viola": "mn/viola-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Otter Tail"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Aastad": "mn/aastad-township",
+        "Amor": "mn/amor-township",
+        "Aurdal": "mn/aurdal-township",
+        "Blowers": "mn/blowers-township",
+        "Bluffton": "mn/bluffton-township",
+        "Buse": "mn/buse-township",
+        "Butler": "mn/butler-township",
+        "Candor": "mn/candor-township",
+        "Carlisle": "mn/carlisle-township",
+        "Clitherall": "mn/clitherall-township",
+        "Compton": "mn/compton-township",
+        "Corliss": "mn/corliss-township",
+        "Dane Prairie": "mn/dane-prairie-township",
+        "Dead Lake": "mn/dead-lake-township",
+        "Deer Creek": "mn/deer-creek-township",
+        "Dora": "mn/dora-township",
+        "Dunn": "mn/dunn-township",
+        "Eagle Lake": "mn/eagle-lake-township",
+        "Eastern": "mn/eastern-township",
+        "Edna": "mn/edna-township",
+        "Effington": "mn/effington-township",
+        "Elizabeth": "mn/elizabeth-township",
+        "Elmo": "mn/elmo-township",
+        "Erhards Grove": "mn/erhards-grove-township",
+        "Everts": "mn/everts-township",
+        "Fergus Falls": "mn/fergus-falls-township",
+        "Folden": "mn/folden-township",
+        "Friberg": "mn/friberg-township",
+        "Girard": "mn/girard-township",
+        "Gorman": "mn/gorman-township",
+        "Henning": "mn/henning-township",
+        "Hobart": "mn/hobart-township",
+        "Homestead": "mn/homestead-township",
+        "Inman": "mn/inman-township",
+        "Leaf Mountain": "mn/leaf-mountain-township",
+        "Maplewood": "mn/maplewood-township",
+        "Newton": "mn/newton-township",
+        "Norwegian Grove": "mn/norwegian-grove-township",
+        "Oak Valley": "mn/oak-valley-township",
+        "Orwell": "mn/orwell-township",
+        "Oscar": "mn/oscar-township",
+        "Otter Tail": "mn/otter-tail-township",
+        "Otto": "mn/otto-township",
+        "Paddock": "mn/paddock-township",
+        "Parkers Prairie": "mn/parkers-prairie-township",
+        "Pelican": "mn/pelican-township-otter-tail-county",
+        "Perham": "mn/perham-township",
+        "Pine Lake": "mn/pine-lake-township-otter-tail-county",
+        "Rush Lake": "mn/rush-lake-township",
+        "Saint Olaf": "mn/st-olaf-township",
+        "Scambler": "mn/scambler-township",
+        "Star Lake": "mn/star-lake-township",
+        "Sverdrup": "mn/sverdrup-township",
+        "Tordenskjold": "mn/tordenskjold-township",
+        "Trondhjem": "mn/trondhjem-township",
+        "Tumuli": "mn/tumuli-township",
+        "Western": "mn/western-township",
+        "Woodside": "mn/woodside-township-otter-tail-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Pennington"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Black River": "mn/black-river-township",
+        "Bray": "mn/bray-township",
+        "Clover Leaf": "mn/cloverleaf-township",
+        "Deer Park": "mn/deer-park-township",
+        "Goodridge": "mn/goodridge-township",
+        "Hickory": "mn/hickory-township",
+        "Highlanding": "mn/highlanding-township",
+        "Kratka": "mn/kratka-township",
+        "Mayfield": "mn/mayfield-township",
+        "Norden": "mn/norden-township",
+        "North": "mn/north-township",
+        "Numedal": "mn/numedal-township",
+        "Polk Centre": "mn/polk-centre-township",
+        "Reiner": "mn/reiner-township",
+        "River Falls": "mn/river-falls-township",
+        "Rocksbury": "mn/rocksbury-township",
+        "Sanders": "mn/sanders-township",
+        "Silverton": "mn/silverton-township",
+        "Smiley": "mn/smiley-township",
+        "Star": "mn/star-township",
+        "Wyandotte": "mn/wyandotte-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Pine"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Arna": "mn/arna-township",
+        "Barry": "mn/barry-township",
+        "Birch Creek": "mn/birch-creek-township",
+        "Bremen": "mn/bremen-township",
+        "Brook Park": "mn/brook-park-township",
+        "Bruno": "mn/bruno-township",
+        "Chengwatana": "mn/chengwatana-township",
+        "Clover": "mn/clover-township-pine-county",
+        "Crosby": "mn/crosby-township",
+        "Danforth": "mn/danforth-township",
+        "Dell Grove": "mn/dell-grove-township",
+        "Fleming": "mn/fleming-township-pine-county",
+        "Hinckley": "mn/hinckley-township",
+        "Kerrick": "mn/kerrick-township",
+        "Kettle River": "mn/kettle-river-township",
+        "Mission Creek": "mn/mission-creek-township",
+        "Munch": "mn/munch-township",
+        "Nickerson": "mn/nickerson-township",
+        "Norman": "mn/norman-township-pine-county",
+        "Ogema": "mn/ogema-township",
+        "Park": "mn/park-township",
+        "Partridge": "mn/partridge-township",
+        "Pine City": "mn/pine-city-township",
+        "Pine Lake": "mn/pine-lake-township-pine-county",
+        "Pokegama": "mn/pokegama-township",
+        "Royalton": "mn/royalton-township",
+        "Sandstone": "mn/sandstone-township",
+        "Sturgeon Lake": "mn/sturgeon-lake-township",
+        "Wilma": "mn/wilma-township",
+        "Windemere": "mn/windemere-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Pipestone"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Aetna": "mn/aetna-township",
+        "Altona": "mn/altona-township",
+        "Burke": "mn/burke-township",
+        "Eden": "mn/eden-township-pipestone-county",
+        "Elmer": "mn/elmer-township-pipestone-county",
+        "Grange": "mn/grange-township",
+        "Gray": "mn/gray-township",
+        "Osborne": "mn/osborne-township",
+        "Rock": "mn/rock-township",
+        "Sweet": "mn/sweet-township",
+        "Troy": "mn/troy-township-pipestone-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Polk"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Andover": "mn/andover-township",
+        "Angus": "mn/angus-township",
+        "Belgium": "mn/belgium-township",
+        "Brandsvold": "mn/brandsvold-township",
+        "Brandt": "mn/brandt-township",
+        "Brislet": "mn/brislet-township",
+        "Bygland": "mn/bygland-township",
+        "Chester": "mn/chester-township-polk-county",
+        "Columbia": "mn/columbia-township",
+        "Crookston": "mn/crookston-township",
+        "Eden": "mn/eden-township-polk-county",
+        "Esther": "mn/esther-township",
+        "Euclid": "mn/euclid-township",
+        "Fanny": "mn/fanny-township",
+        "Farley": "mn/farley-township",
+        "Fisher": "mn/fisher-township",
+        "Garden": "mn/garden-township",
+        "Garfield": "mn/garfield-township-polk-county",
+        "Gentilly": "mn/gentilly-township",
+        "Godfrey": "mn/godfrey-township",
+        "Grand Forks": "mn/grand-forks-township",
+        "Grove Park-Tilden": "mn/grove-park-tilden-township",
+        "Gully": "mn/gully-township",
+        "Hammond": "mn/hammond-township",
+        "Helgeland": "mn/helgeland-township",
+        "Higdem": "mn/higdem-township",
+        "Huntsville": "mn/huntsville-township",
+        "Johnson": "mn/johnson-township",
+        "Kertsonville": "mn/kertsonville-township",
+        "Keystone": "mn/keystone-township",
+        "Knute": "mn/knute-township",
+        "Lessor": "mn/lessor-township",
+        "Liberty": "mn/liberty-township-polk-county",
+        "Lowell": "mn/lowell-township",
+        "Nesbit": "mn/nesbit-township",
+        "Onstad": "mn/onstad-township",
+        "Parnell": "mn/parnell-township-polk-county",
+        "Queen": "mn/queen-township",
+        "Reis": "mn/reis-township",
+        "Rhinehart": "mn/rhinehart-township",
+        "Roome": "mn/roome-township",
+        "Rosebud": "mn/rosebud-township",
+        "Russia": "mn/russia-township",
+        "Sandsville": "mn/sandsville-township",
+        "Scandia": "mn/scandia-township",
+        "Sletten": "mn/sletten-township",
+        "Sullivan": "mn/sullivan-township",
+        "Tabor": "mn/tabor-township",
+        "Vineland": "mn/vineland-township",
+        "Winger": "mn/winger-township",
+        "Woodside": "mn/woodside-township-polk-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Pope"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bangor": "mn/bangor-township",
+        "Barsness": "mn/barsness-township",
+        "Ben Wade": "mn/ben-wade-township",
+        "Blue Mounds": "mn/blue-mounds-township",
+        "Chippewa Falls": "mn/chippewa-falls-township",
+        "Gilchrist": "mn/gilchrist-township",
+        "Glenwood": "mn/glenwood-township",
+        "Grove Lake": "mn/grove-lake-township",
+        "Hoff": "mn/hoff-township",
+        "Lake Johanna": "mn/lake-johanna-township",
+        "Langhei": "mn/langhei-township",
+        "Leven": "mn/leven-township",
+        "Minnewaska": "mn/minnewaska-township",
+        "New Prairie": "mn/new-prairie-township",
+        "Reno": "mn/reno-township",
+        "Rolling Forks": "mn/rolling-forks-township",
+        "Walden": "mn/walden-township-pope-county",
+        "Westport": "mn/westport-township",
+        "White Bear Lake": "mn/white-bear-lake-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Ramsey"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "White Bear": "mn/white-bear-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Red Lake"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Browns Creek": "mn/browns-creek-township",
+        "Emardville": "mn/emardville-township",
+        "Equality": "mn/equality-township",
+        "Garnes": "mn/garnes-township",
+        "Gervais": "mn/gervais-township",
+        "Lake Pleasant": "mn/lake-pleasant-township",
+        "Lambert": "mn/lambert-township",
+        "Louisville": "mn/louisville-township-red-lake-county",
+        "Poplar River": "mn/poplar-river-township",
+        "Red Lake Falls": "mn/red-lake-falls-township",
+        "Wylie": "mn/wylie-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Redwood"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Brookville": "mn/brookville-township",
+        "Charlestown": "mn/charlestown-township",
+        "Delhi": "mn/delhi-township",
+        "Gales": "mn/gales-township",
+        "Granite Rock": "mn/granite-rock-township",
+        "Johnsonville": "mn/johnsonville-township",
+        "Kintire": "mn/kintire-township",
+        "Lamberton": "mn/lamberton-township",
+        "Morgan": "mn/morgan-township",
+        "New Avon": "mn/new-avon-township",
+        "North Hero": "mn/north-hero-township",
+        "Paxton": "mn/paxton-township",
+        "Redwood Falls": "mn/redwood-falls-township",
+        "Sheridan": "mn/sheridan-township",
+        "Sherman": "mn/sherman-township",
+        "Springdale": "mn/springdale-township",
+        "Sundown": "mn/sundown-township",
+        "Swedes Forest": "mn/swedes-forest-township",
+        "Three Lakes": "mn/three-lakes-township",
+        "Underwood": "mn/underwood-township",
+        "Vail": "mn/vail-township",
+        "Vesta": "mn/vesta-township",
+        "Waterbury": "mn/waterbury-township",
+        "Westline": "mn/westline-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Renville"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bandon": "mn/bandon-township",
+        "Beaver Falls": "mn/beaver-falls-township",
+        "Birch Cooley": "mn/birch-cooley-township",
+        "Bird Island": "mn/bird-island-township",
+        "Boon Lake": "mn/boon-lake-township",
+        "Brookfield": "mn/brookfield-township",
+        "Cairo": "mn/cairo-township",
+        "Camp": "mn/camp-township",
+        "Crooks": "mn/crooks-township",
+        "Emmet": "mn/emmet-township",
+        "Ericson": "mn/ericson-township",
+        "Flora": "mn/flora-township",
+        "Hawk Creek": "mn/hawk-creek-township",
+        "Hector": "mn/hector-township",
+        "Henryville": "mn/henryville-township",
+        "Kingman": "mn/kingman-township",
+        "Martinsburg": "mn/martinsburg-township",
+        "Melville": "mn/melville-township",
+        "Norfolk": "mn/norfolk-township",
+        "Osceola": "mn/osceola-township",
+        "Palmyra": "mn/palmyra-township",
+        "Preston Lake": "mn/preston-lake-township",
+        "Sacred Heart": "mn/sacred-heart-township",
+        "Troy": "mn/troy-township-renville-county",
+        "Wang": "mn/wang-township",
+        "Wellington": "mn/wellington-township",
+        "Winfield": "mn/winfield-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Rice"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bridgewater": "mn/bridgewater-township",
+        "Cannon City": "mn/cannon-city-township",
+        "Erin": "mn/erin-township",
+        "Forest": "mn/forest-township-rice-county",
+        "Morristown": "mn/morristown-township",
+        "Northfield": "mn/northfield-township",
+        "Richland": "mn/richland-township",
+        "Shieldsville": "mn/shieldsville-township",
+        "Walcott": "mn/walcott-township",
+        "Warsaw": "mn/warsaw-township-rice-county",
+        "Webster": "mn/webster-township",
+        "Wells": "mn/wells-township",
+        "Wheatland": "mn/wheatland-township",
+        "Wheeling": "mn/wheeling-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Rock"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Battle Plain": "mn/battle-plain-township",
+        "Beaver Creek": "mn/beaver-creek-township",
+        "Clinton": "mn/clinton-township-rock-county",
+        "Denver": "mn/denver-township",
+        "Kanaranzi": "mn/kanaranzi-township",
+        "Luverne": "mn/luverne-township",
+        "Martin": "mn/martin-township",
+        "Mound": "mn/mound-township",
+        "Rose Dell": "mn/rose-dell-township",
+        "Springwater": "mn/springwater-township",
+        "Vienna": "mn/vienna-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Roseau"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Barnett": "mn/barnett-township",
+        "Barto": "mn/barto-township",
+        "Dewey": "mn/dewey-township",
+        "Enstrom": "mn/enstrom-township",
+        "Falun": "mn/falun-township",
+        "Golden Valley": "mn/golden-valley-township",
+        "Hereim": "mn/hereim-township",
+        "Huss": "mn/huss-township",
+        "Jadis": "mn/jadis-township",
+        "Laona": "mn/laona-township",
+        "Lind": "mn/lind-township",
+        "Malung": "mn/malung-township",
+        "Mickinock": "mn/mickinock-township",
+        "Moose": "mn/moose-township",
+        "Moranville": "mn/moranville-township",
+        "Palmville": "mn/palmville-township",
+        "Polonia": "mn/polonia-township",
+        "Poplar Grove": "mn/poplar-grove-township",
+        "Skagen": "mn/skagen-township",
+        "Spruce": "mn/spruce-township",
+        "Stafford": "mn/stafford-township",
+        "Stokes": "mn/stokes-township-roseau-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Saint Louis"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alango": "mn/alango-township",
+        "Alborn": "mn/alborn-township",
+        "Alden": "mn/alden-township-st-louis-county",
+        "Angora": "mn/angora-township",
+        "Arrowhead": "mn/arrowhead-township",
+        "Ault": "mn/ault-township",
+        "Balkan": "mn/balkan-township",
+        "Bassett": "mn/bassett-township",
+        "Beatty": "mn/beatty-township",
+        "Biwabik": "mn/biwabik-township",
+        "Breitung": "mn/breitung-township",
+        "Brevator": "mn/brevator-township",
+        "Camp 5": "mn/camp-5-township",
+        "Canosia": "mn/canosia-township",
+        "Cedar Valley": "mn/cedar-valley-township",
+        "Cherry": "mn/cherry-township",
+        "Clinton": "mn/clinton-township-st-louis-county",
+        "Colvin": "mn/colvin-township",
+        "Cotton": "mn/cotton-township",
+        "Crane Lake": "mn/crane-lake-township",
+        "Culver": "mn/culver-township",
+        "Duluth": "mn/duluth-township",
+        "Eagles Nest": "mn/eagles-nest-township",
+        "Ellsburg": "mn/ellsburg-township",
+        "Elmer": "mn/elmer-township-st-louis-county",
+        "Embarrass": "mn/embarrass-township",
+        "Fayal": "mn/fayal-township",
+        "Field": "mn/field-township",
+        "Floodwood": "mn/floodwood-township",
+        "Fredenberg": "mn/fredenberg-township",
+        "French": "mn/french-township",
+        "Gnesen": "mn/gnesen-township",
+        "Grand Lake": "mn/grand-lake-township",
+        "Great Scott": "mn/great-scott-township",
+        "Greenwood": "mn/greenwood-township-st-louis-county",
+        "Industrial": "mn/industrial-township",
+        "Kabetogama": "mn/kabetogama-township",
+        "Kelsey": "mn/kelsey-township",
+        "Kugler": "mn/kugler-township",
+        "Lavell": "mn/lavell-township",
+        "Linden Grove": "mn/linden-grove-township",
+        "McDavitt": "mn/mcdavitt-township",
+        "Meadowlands": "mn/meadowlands-township",
+        "Midway": "mn/midway-township-st-louis-county",
+        "Morcom": "mn/morcom-township",
+        "Morse": "mn/morse-township-st-louis-county",
+        "Ness": "mn/ness-township",
+        "New Independence": "mn/new-independence-township",
+        "Normanna": "mn/normanna-township",
+        "North Star": "mn/north-star-township-st-louis-county",
+        "Northland": "mn/northland-township-st-louis-county",
+        "Owens": "mn/owens-township",
+        "Pequaywan": "mn/pequaywan-township",
+        "Pike": "mn/pike-township",
+        "Portage": "mn/portage-township",
+        "Sandy": "mn/sandy-township",
+        "Solway": "mn/solway-township",
+        "Stoney Brook": "mn/stoney-brook-township",
+        "Toivola": "mn/toivola-township",
+        "Van Buren": "mn/van-buren-township",
+        "Waasa": "mn/waasa-township",
+        "White": "mn/white-township",
+        "Willow Valley": "mn/willow-valley-township",
+        "Wuori": "mn/wuori-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Scott"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Belle Plaine": "mn/belle-plaine-township",
+        "Blakeley": "mn/blakeley-township",
+        "Cedar Lake": "mn/cedar-lake-township",
+        "Helena": "mn/helena-township",
+        "Jackson": "mn/jackson-township",
+        "Louisville": "mn/louisville-township-scott-county",
+        "New Market": "mn/new-market-township",
+        "Saint Lawrence": "mn/st-lawrence-township",
+        "Sand Creek": "mn/sand-creek-township",
+        "Spring Lake": "mn/spring-lake-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Sherburne"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Becker": "mn/becker-township-sherburne-county",
+        "Big Lake": "mn/big-lake-township",
+        "Blue Hill": "mn/blue-hill-township",
+        "Clear Lake": "mn/clear-lake-township",
+        "Haven": "mn/haven-township",
+        "Livonia": "mn/livonia-township",
+        "Orrock": "mn/orrock-township",
+        "Palmer": "mn/palmer-township",
+        "Santiago": "mn/santiago-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Sibley"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alfsborg": "mn/alfsborg-township",
+        "Arlington": "mn/arlington-township",
+        "Bismarck": "mn/bismarck-township",
+        "Cornish": "mn/cornish-township-sibley-county",
+        "Dryden": "mn/dryden-township",
+        "Faxon": "mn/faxon-township",
+        "Grafton": "mn/grafton-township",
+        "Green Isle": "mn/green-isle-township",
+        "Henderson": "mn/henderson-township",
+        "Jessenland": "mn/jessenland-township",
+        "Kelso": "mn/kelso-township",
+        "Moltke": "mn/moltke-township",
+        "New Auburn": "mn/new-auburn-township",
+        "Sibley": "mn/sibley-township",
+        "Transit": "mn/transit-township",
+        "Washington Lake": "mn/washington-lake-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Stearns"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Albany": "mn/albany-township",
+        "Ashley": "mn/ashley-township",
+        "Avon": "mn/avon-township",
+        "Brockway": "mn/brockway-township",
+        "Collegeville": "mn/collegeville-township",
+        "Crow Lake": "mn/crow-lake-township",
+        "Crow River": "mn/crow-river-township",
+        "Eden Lake": "mn/eden-lake-township",
+        "Fair Haven": "mn/fair-haven-township",
+        "Farming": "mn/farming-township",
+        "Getty": "mn/getty-township",
+        "Grove": "mn/grove-township",
+        "Holding": "mn/holding-township",
+        "Krain": "mn/krain-township",
+        "Lake Henry": "mn/lake-henry-township",
+        "Le Sauk": "mn/le-sauk-township",
+        "Luxemburg": "mn/luxemburg-township",
+        "Lynden": "mn/lynden-township",
+        "Maine Prairie": "mn/maine-prairie-township",
+        "Melrose": "mn/melrose-township",
+        "Millwood": "mn/millwood-township",
+        "Munson": "mn/munson-township",
+        "North Fork": "mn/north-fork-township",
+        "Oak": "mn/oak-township",
+        "Paynesville": "mn/paynesville-township",
+        "Raymond": "mn/raymond-township",
+        "Saint Joseph": "mn/st-joseph-township-stearns-county",
+        "Saint Martin": "mn/st-martin-township",
+        "Saint Wendel": "mn/st-wendel-township",
+        "Sauk Centre": "mn/sauk-centre-township",
+        "Spring Hill": "mn/spring-hill-township",
+        "Wakefield": "mn/wakefield-township",
+        "Zion": "mn/zion-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Steele"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Aurora": "mn/aurora-township",
+        "Berlin": "mn/berlin-township",
+        "Blooming Prairie": "mn/blooming-prairie-township",
+        "Clinton Falls": "mn/clinton-falls-township",
+        "Deerfield": "mn/deerfield-township-steele-county",
+        "Havana": "mn/havana-township",
+        "Lemond": "mn/lemond-township",
+        "Medford": "mn/medford-township",
+        "Meriden": "mn/meriden-township",
+        "Merton": "mn/merton-township",
+        "Owatonna": "mn/owatonna-township",
+        "Somerset": "mn/somerset-township",
+        "Summit": "mn/summit-township-steele-county"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Stevens"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Darnen": "mn/darnen-township",
+        "Donnelly": "mn/donnelly-township-stevens-county",
+        "Eldorado": "mn/eldorado-township",
+        "Everglade": "mn/everglade-township",
+        "Framnas": "mn/framnas-township",
+        "Hodges": "mn/hodges-township",
+        "Horton": "mn/horton-township",
+        "Moore": "mn/moore-township",
+        "Morris": "mn/morris-township",
+        "Pepperton": "mn/pepperton-township",
+        "Rendsville": "mn/rendsville-township",
+        "Scott": "mn/scott-township",
+        "Stevens": "mn/stevens-township",
+        "Swan Lake": "mn/swan-lake-township",
+        "Synnes": "mn/synnes-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Swift"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Appleton": "mn/appleton-township",
+        "Benson": "mn/benson-township",
+        "Camp Lake": "mn/camp-lake-township",
+        "Cashel": "mn/cashel-township",
+        "Clontarf": "mn/clontarf-township",
+        "Dublin": "mn/dublin-township",
+        "Edison": "mn/edison-township",
+        "Fairfield": "mn/fairfield-township-swift-county",
+        "Hayes": "mn/hayes-township",
+        "Hegbert": "mn/hegbert-township",
+        "Kerkhoven": "mn/kerkhoven-township",
+        "Kildare": "mn/kildare-township",
+        "Marysland": "mn/marysland-township",
+        "Moyer": "mn/moyer-township",
+        "Pillsbury": "mn/pillsbury-township",
+        "Shible": "mn/shible-township",
+        "Six Mile Grove": "mn/six-mile-grove-township",
+        "Swenoda": "mn/swenoda-township",
+        "Tara": "mn/tara-township-swift-county",
+        "Torning": "mn/torning-township",
+        "West Bank": "mn/west-bank-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Todd"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Bartlett": "mn/bartlett-township",
+        "Bertha": "mn/bertha-township",
+        "Birchdale": "mn/birchdale-township",
+        "Bruce": "mn/bruce-township",
+        "Burleene": "mn/burleene-township",
+        "Burnhamville": "mn/burnhamville-township",
+        "Germania": "mn/germania-township",
+        "Gordon": "mn/gordon-township",
+        "Grey Eagle": "mn/grey-eagle-township",
+        "Hartford": "mn/hartford-township",
+        "Iona": "mn/iona-township-todd-county",
+        "Kandota": "mn/kandota-township",
+        "Leslie": "mn/leslie-township",
+        "Little Elk": "mn/little-elk-township",
+        "Little Sauk": "mn/little-sauk-township",
+        "Long Prairie": "mn/long-prairie-township",
+        "Moran": "mn/moran-township",
+        "Reynolds": "mn/reynolds-township",
+        "Round Prairie": "mn/round-prairie-township",
+        "Staples": "mn/staples-township",
+        "Turtle Creek": "mn/turtle-creek-township",
+        "Villard": "mn/villard-township",
+        "Ward": "mn/ward-township",
+        "West Union": "mn/west-union-township",
+        "Wykeham": "mn/wykeham-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Traverse"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Arthur": "mn/arthur-township-traverse-county",
+        "Clifton": "mn/clifton-township-traverse-county",
+        "Croke": "mn/croke-township",
+        "Dollymount": "mn/dollymount-township",
+        "Folsom": "mn/folsom-township",
+        "Lake Valley": "mn/lake-valley-township",
+        "Leonardsville": "mn/leonardsville-township",
+        "Monson": "mn/monson-township",
+        "Tara": "mn/tara-township-traverse-county",
+        "Taylor": "mn/taylor-township-traverse-county",
+        "Tintah": "mn/tintah-township",
+        "Walls": "mn/walls-township",
+        "Windsor": "mn/windsor-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Wabasha"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Chester": "mn/chester-township-wabasha-county",
+        "Elgin": "mn/elgin-township",
+        "Gillford": "mn/gillford-township",
+        "Greenfield": "mn/greenfield-township",
+        "Highland": "mn/highland-township",
+        "Hyde Park": "mn/hyde-park-township",
+        "Lake": "mn/lake-township-wabasha-county",
+        "Mazeppa": "mn/mazeppa-township",
+        "Minneiska": "mn/minneiska-township",
+        "Mount Pleasant": "mn/mount-pleasant-township",
+        "Oakwood": "mn/oakwood-township",
+        "Pepin": "mn/pepin-township",
+        "Plainview": "mn/plainview-township",
+        "Watopa": "mn/watopa-township",
+        "West Albany": "mn/west-albany-township",
+        "Zumbro": "mn/zumbro-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Wadena"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Aldrich": "mn/aldrich-township",
+        "Blueberry": "mn/blueberry-township",
+        "Bullard": "mn/bullard-township",
+        "Huntersville": "mn/huntersville-township",
+        "Leaf River": "mn/leaf-river-township",
+        "Lyons": "mn/lyons-township-wadena-county",
+        "Meadow": "mn/meadow-township",
+        "North Germany": "mn/north-germany-township",
+        "Orton": "mn/orton-township",
+        "Red Eye": "mn/red-eye-township",
+        "Rockwood": "mn/rockwood-township-wadena-county",
+        "Shell River": "mn/shell-river-township",
+        "Thomastown": "mn/thomastown-township",
+        "Wadena": "mn/wadena-township",
+        "Wing River": "mn/wing-river-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Waseca"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Alton": "mn/alton-township",
+        "Blooming Grove": "mn/blooming-grove-township",
+        "Freedom": "mn/freedom-township",
+        "Iosco": "mn/iosco-township",
+        "Janesville": "mn/janesville-township",
+        "New Richland": "mn/new-richland-township",
+        "Otisco": "mn/otisco-township",
+        "Saint Mary": "mn/st-mary-township",
+        "Vivian": "mn/vivian-township",
+        "Wilton": "mn/wilton-township",
+        "Woodville": "mn/woodville-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Washington"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Baytown": "mn/baytown-township",
+        "Denmark": "mn/denmark-township",
+        "Grey Cloud Island": "mn/grey-cloud-island-township",
+        "May": "mn/may-township-washington-county",
+        "Stillwater": "mn/stillwater-township",
+        "West Lakeland": "mn/west-lakeland-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Watonwan"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Adrian": "mn/adrian-township",
+        "Butterfield": "mn/butterfield-township",
+        "Fieldon": "mn/fieldon-township",
+        "Long Lake": "mn/long-lake-township-watonwan-county",
+        "Madelia": "mn/madelia-township",
+        "Nelson": "mn/nelson-township",
+        "Odin": "mn/odin-township",
+        "Riverdale": "mn/riverdale-township",
+        "Rosendale": "mn/rosendale-township",
+        "Saint James": "mn/st-james-township",
+        "South Branch": "mn/south-branch-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Wilkin"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Akron": "mn/akron-township-wilkin-county",
+        "Andrea": "mn/andrea-township",
+        "Atherton": "mn/atherton-township",
+        "Bradford": "mn/bradford-township-wilkin-county",
+        "Brandrup": "mn/brandrup-township",
+        "Breckenridge": "mn/breckenridge-township",
+        "Champion": "mn/champion-township",
+        "Foxhome": "mn/foxhome-township",
+        "Manston": "mn/manston-township",
+        "McCauleyville": "mn/mccauleyville-township",
+        "Meadows": "mn/meadows-township",
+        "Mitchell": "mn/mitchell-township",
+        "Nilsen": "mn/nilsen-township",
+        "Nordick": "mn/nordick-township",
+        "Prairie View": "mn/prairie-view-township",
+        "Roberts": "mn/roberts-township",
+        "Sunnyside": "mn/sunnyside-township",
+        "Tanberg": "mn/tanberg-township",
+        "Wolverton": "mn/wolverton-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Winona"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Dresbach": "mn/dresbach-township",
+        "Elba": "mn/elba-township",
+        "Fremont": "mn/fremont-township",
+        "Hart": "mn/hart-township",
+        "Hillsdale": "mn/hillsdale-township",
+        "Homer": "mn/homer-township",
+        "New Hartford": "mn/new-hartford-township",
+        "Norton": "mn/norton-township",
+        "Pleasant Hill": "mn/pleasant-hill-township",
+        "Richmond": "mn/richmond-township",
+        "Rollingstone": "mn/rollingstone-township",
+        "Saint Charles": "mn/st-charles-township",
+        "Saratoga": "mn/saratoga-township",
+        "Utica": "mn/utica-township",
+        "Warren": "mn/warren-township",
+        "Whitewater": "mn/whitewater-township",
+        "Wilson": "mn/wilson-township-winona-county",
+        "Wiscoy": "mn/wiscoy-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Wright"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Albion": "mn/albion-township",
+        "Buffalo": "mn/buffalo-township",
+        "Chatham": "mn/chatham-township",
+        "Clearwater": "mn/clearwater-township",
+        "Corinna": "mn/corinna-township",
+        "Franklin": "mn/franklin-township",
+        "French Lake": "mn/french-lake-township",
+        "Maple Lake": "mn/maple-lake-township",
+        "Marysville": "mn/marysville-township",
+        "Middleville": "mn/middleville-township",
+        "Monticello": "mn/monticello-township",
+        "Rockford": "mn/rockford-township",
+        "Silver Creek": "mn/silver-creek-township-wright-county",
+        "Southside": "mn/southside-township",
+        "Stockholm": "mn/stockholm-township",
+        "Victor": "mn/victor-township",
+        "Woodland": "mn/woodland-township"
+      }
+    },
+    {
+      "doc": "towns-2023",
+      "sheet": "Governmental Funds",
+      "where": {
+        "CountyName": "Yellow Medicine"
+      },
+      "id_column": "Town Name",
+      "period": "2023",
+      "columns": {
+        "took_in": "Total Revenues",
+        "spent": "Total Expenditures",
+        "spent/Day-to-day costs": "Total Current Expenditures",
+        "spent/Construction, equipment and land": "Total Capital Outaly1",
+        "spent/Paying back bonds": "Bond Principal Payments",
+        "spent/Paying back other long-term loans": "Other Long-term Debt Principal Payments",
+        "spent/Interest and fees on debt": "Interest Payments & Fiscal Charges"
+      },
+      "places": {
+        "Burton": "mn/burton-township",
+        "Echo": "mn/echo-township",
+        "Florida": "mn/florida-township",
+        "Fortier": "mn/fortier-township",
+        "Friendship": "mn/friendship-township",
+        "Hammer": "mn/hammer-township",
+        "Hazel Run": "mn/hazel-run-township",
+        "Minnesota Falls": "mn/minnesota-falls-township",
+        "Normania": "mn/normania-township",
+        "Omro": "mn/omro-township",
+        "Oshkosh": "mn/oshkosh-township",
+        "Posen": "mn/posen-township",
+        "Sandnes": "mn/sandnes-township",
+        "Sioux Agency": "mn/sioux-agency-township",
+        "Stony Run": "mn/stony-run-township",
+        "Swede Prairie": "mn/swede-prairie-township",
+        "Tyro": "mn/tyro-township",
+        "Wergeland": "mn/wergeland-township",
+        "Wood Lake": "mn/wood-lake-township"
+      }
+    }
+  ]
+}

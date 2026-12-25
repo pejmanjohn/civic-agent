@@ -81,7 +81,7 @@ test("what can't be compared is said, with the reason", async () => {
     (await call("compare", { place, question })).cannot.map((c) => c.what + " | " + c.why).join("\n");
   assert.match(
     await why("or/eugene", "How do we compare?"),
-    /Its whole budget \| Eugene runs a power company \(\d+ cents of every dollar\)/,
+    /Its whole budget \| Eugene pays for electricity or gas \(\d+ cents of every dollar\)/,
   );
   const none = us
     .prepare(

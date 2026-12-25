@@ -136,7 +136,7 @@ export const recounted = (state: string) => state === "ca";
 /** Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared. */
 export const extras: Record<string, string> = {
   Schools: "schools",
-  "Electricity and gas": "a power company",
+  "Electricity and gas": "electricity or gas",
   "Health and hospitals": "hospitals and health care",
   Transit: "transit",
   Colleges: "a college",
@@ -354,17 +354,14 @@ export const subjects: Subject[] = [
     years: ["2023-24"],
     series: (y) => ({ each: ["spending-schools/current", "", y] }),
     value: ({ each }, { people }, beside) =>
-      beside && beside.size >= 300 && people < 300
-        ? undefined
-        : each?.status === "estimated"
-          ? guessed(each.value)
-          : each?.value,
+      beside && beside.size >= 300 && people < 300 ? undefined : each?.value,
     did: (v) => `spent ${dollars(v)} on each student`,
     short: (v) => "spent " + dollars(v),
     when: (y) => "In " + y,
     more: ["more", "less"],
     careful:
-      "This is day-to-day spending. Buildings and debt are left out. Pay and living costs differ from one region to the next.",
+      // The mark in the file means any part, and for most districts that is under a tenth.
+      "This is day-to-day spending. Buildings and debt are left out. Pay and living costs differ from one region to the next. The Census Bureau fills in part of some districts’ numbers itself.",
     size: "students",
     strange: half,
   },

@@ -1,7 +1,7 @@
 /* On every page: chart values, search, copy buttons and the theme switch. */
 import { combo } from './combo.ts';
 import type { Item } from './find.ts';
-import { none, places } from './places.ts';
+import { hint, none, places } from './places.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
@@ -17,7 +17,7 @@ if (search) {
       const rows = (await reply.json()) as [string, number, string, string, string[]][];
       return rows.map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
     },
-    ask: places,
+    ask: places, hint,
     pick: (hit) => { location.href = hit.href!; },
     none,
   });

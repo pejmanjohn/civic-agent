@@ -1,6 +1,7 @@
 import type { Databases } from "./data.ts";
 import { UserError } from "./errors.ts";
 import { locate, normalize } from "./lookup.ts";
+import { parishOf, whyNot } from "./parish.ts";
 import { pages } from "./routes.ts";
 import {
   extras,
@@ -180,6 +181,10 @@ function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined,
   if (people && ended && +ended.slice(0, 4) - Number(+ended.slice(5, 7) < 6) < +people[1][2])
     mine[people[0]] = got[slot(before(people[1]))] ?? mine[people[0]];
   const shown = year.startsWith("FY") ? year.slice(2) : year;
+  const [part] = Object.values(s.series(year));
+  const parish = people && s.id !== "debt" ? parishOf(place.id, part[0]) : undefined;
+  if (parish && mine[Object.keys(s.series(year))[0]])
+    return { why: whyNot(place.name, parish), few: "whose money is a whole parish’s" };
   return s.value(
     mine,
     { kind: place.kind, people: place.size, state: place.state, name: place.name, year: shown },
@@ -432,7 +437,7 @@ function apart(place: One, got: Record<string, Row>): Why | undefined {
   if (!runs.length) return;
   const list = runs.map((r) => `${r.words} (${r.cents} cents of every dollar)`);
   return {
-    why: `${place.name} runs ${list.join(" and ")}. Many ${called(place, "")} don't, so its whole budget is bigger for that reason. We compare the rest.`,
+    why: `${place.name} pays for ${list.join(" and ")}. Many ${called(place, "")} don't, so its whole budget is bigger for that reason. We compare the rest.`,
   };
 }
 

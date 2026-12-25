@@ -229,6 +229,7 @@ function service(
           : `**${money(f.value)}**, ${when(f)}.`,
         line: join(
           beside,
+          b.parish(f) && `That is for all of ${b.parish(f)}, which it also governs.`,
           b.skipped(f),
           b.isLocal(money_ + "spending", category) &&
             f.status === "provisional" &&
@@ -324,9 +325,10 @@ const spending: Topic = {
       say: `**${money(f.value)}** ${when(f)}.`,
       line: join(
         each && `That is ${usd(each)} for each resident.`,
+        b.parish(f) && `That is for all of ${b.parish(f)}, which it also governs.`,
         b.skipped(f),
         runs.length > 0 &&
-          `It includes ${runs.length > 1 ? runs.slice(0, -1).join(", ") + " and " + runs.at(-1) : runs[0]}, which many places don’t run.`,
+          `It includes ${runs.length > 1 ? runs.slice(0, -1).join(", ") + " and " + runs.at(-1) : runs[0]}, which many places don’t pay for.`,
       ),
       as_of: bare(when(f)),
       f,
@@ -461,6 +463,12 @@ const debt: Topic = {
         people && `That is ${usd(f.value / people)} for each resident.`,
         owed !== undefined &&
           `It is ${owed < 1 ? "less than one month" : `about ${many(owed, "month")}`} of its income.`,
+        // Who pays it back is what a number of debt can't show.
+        b.beside(f) ??
+          (["city", "town", "county"].includes(b.kind) &&
+            owed !== undefined &&
+            owed > 24 &&
+            "Some of it may be for customers or property owners to repay. This count doesn’t say."),
       ),
       cannot: "What it still has to pay into pensions isn’t in it.",
       as_of: end,
@@ -754,6 +762,7 @@ function home(
 }
 
 const folk = "about-population/population";
+const border = "A change this big can also come from a border that moved or a corrected count.";
 const people: Topic = {
   id: "people",
   which: ["is growing faster", "are growing the fastest", "are losing the largest share of their people"],
@@ -766,20 +775,21 @@ const people: Topic = {
   read: { us: "is-my-town-shrinking" },
   next: ["income", "rent", "tax-bill"],
   tell(b) {
-    const f = b.last(folk);
-    if (!f) return;
-    const then = b.at(folk, "2020");
+    const lived = b.lived();
+    if (!lived) return;
+    const { now: f, then, big } = lived;
     const more = then ? f.value - then.value : 0;
     const month = f.measure.startsWith("wa/") ? "April" : "July";
     return {
       question: `How many people live in ${b.name}?`,
       say: `**${count(f.value)}** in ${month} ${f.period}.`,
-      line:
-        then && f.period > "2020"
-          ? more
-            ? `That is ${count(Math.abs(more))} ${more > 0 ? "more" : "fewer"} than in 2020.`
-            : "That is as many as in 2020."
-          : undefined,
+      line: !then
+        ? undefined
+        : big
+          ? `The estimate for ${then.period} was ${count(then.value)}. ${border}`
+          : more
+            ? `That is ${count(Math.abs(more))} ${more > 0 ? "more" : "fewer"} than in ${then.period}.`
+            : `That is as many as in ${then.period}.`,
       as_of: `${month} ${f.period}`,
       f,
       big: count(f.value),
@@ -788,27 +798,41 @@ const people: Topic = {
   },
   over(b) {
     const t = trend(b, { list: b.all(folk), what: "people", says: count });
-    const from = b.at(folk, "2020");
+    const lived = b.lived();
+    const from = lived?.then;
     if (!t || !from) return;
     const more = t.last.value - from.value;
     const share = from.value ? (100 * more) / from.value : 0;
     const month = t.last.measure.startsWith("wa/") ? "April" : "July";
+    if (lived.far)
+      return {
+        question: `Is ${b.name} growing or shrinking?`,
+        say: `The counts can’t say. They have **${count(t.last.value)}** people in ${t.last.period} and ${count(from.value)} in ${from.period}.`,
+        line: lived.big
+          ? border
+          : "Most of the change came in one year, so it can also be a border that moved or a corrected count.",
+        draw: t.draw,
+        as_of: `${month} ${t.last.period}`,
+        f: t.last,
+        big: count(t.last.value),
+        tells: `people lived there in ${month} ${t.last.period}`,
+      };
     return {
       question: `Is ${b.name} growing or shrinking?`,
       say: !more
-        ? `Neither. It had **${count(t.last.value)}** people in 2020 and in ${t.last.period}.`
-        : `${Math.abs(share) < 0.5 ? "Hardly either" : more > 0 ? "Growing" : "Shrinking"}. It had **${count(Math.abs(more))} ${more > 0 ? "more" : "fewer"}** people in ${t.last.period} than in 2020.`,
+        ? `Neither. It had **${count(t.last.value)}** people in ${from.period} and in ${t.last.period}.`
+        : `${Math.abs(share) < 0.5 ? "Hardly either" : more > 0 ? "Growing" : "Shrinking"}. It had **${count(Math.abs(more))} ${more > 0 ? "more" : "fewer"}** people in ${t.last.period} than in ${from.period}.`,
       line: join(
         `${count(t.last.value)} people lived there in ${month} ${t.last.period}.`,
         Math.abs(share) >= 0.05 &&
-          `That is ${percent(Math.abs(share))} ${more > 0 ? "more" : "fewer"} than in 2020${t.first.period < "2020" ? `, and ${percent(Math.abs(t.change))} ${t.change >= 0 ? "more" : "fewer"} than in ${t.first.period}` : ""}.`,
+          `That is ${percent(Math.abs(share))} ${more > 0 ? "more" : "fewer"} than in ${from.period}${t.first.period < "2020" ? `, and ${percent(Math.abs(t.change))} ${t.change >= 0 ? "more" : "fewer"} than in ${t.first.period}` : ""}.`,
       ),
       cannot: "The records say how many, and not why people moved.",
       draw: t.draw,
       as_of: `${month} ${t.last.period}`,
       f: t.last,
       big: count(Math.abs(more)),
-      tells: `${more >= 0 ? "more" : "fewer"} people in ${t.last.period} than in 2020`,
+      tells: `${more >= 0 ? "more" : "fewer"} people in ${t.last.period} than in ${from.period}`,
     };
   },
 };
@@ -1389,10 +1413,9 @@ const perStudent: Topic = {
     const list = b.all(m).filter((f) => f.period >= "2018-19" || b.asked);
     const question = `How much ${b.kind === "school" ? `does ${b.name} spend` : `do ${whose(b.name)} schools spend`} on each student?`;
     const asked = b.asked && list.findLast((f) => inYear(f, b.asked!));
-    const f = asked ?? list.findLast((x) => x.status !== "estimated") ?? list.at(-1);
+    const f = asked ?? list.at(-1);
     if (!f) return;
     if (b.asked && !asked) b.missed = true;
-    if (f.status === "estimated") return unsure(b, question, usd(f.value) + " for each student", f);
     const all = b.forState(m, f.period);
     return {
       question,
@@ -1400,9 +1423,8 @@ const perStudent: Topic = {
       line: join(
         all && !local && `For all of ${b.home!.place.name} it was ${usd(all.value)}.`,
         "That is day-to-day spending. Buildings and debt are left out.",
-        !b.asked &&
-          list.at(-1)!.period > f.period &&
-          `A number for ${list.at(-1)!.period} exists, but the Census Bureau filled in most of it.`,
+        // The mark in the file means any part, and for most districts that is under a tenth.
+        f.status === "estimated" && "The Census Bureau filled in part of this number itself.",
       ),
       as_of: bare(when(f)),
       f,
@@ -1413,7 +1435,7 @@ const perStudent: Topic = {
     };
   },
   over(b) {
-    const list = b.all("spending-schools/current").filter((f) => f.status !== "estimated");
+    const list = b.all("spending-schools/current");
     const t = trend(b, { list, what: "spending for each student", says: usd, usd: true });
     if (!t) return;
     const real = t.real ?? t.change;
@@ -1423,7 +1445,11 @@ const perStudent: Topic = {
         Math.abs(real) < 1
           ? `About the same as in ${t.first.period}, with inflation taken out.`
           : `${moreLess(real)}. **${percent(Math.abs(real))} ${real > 0 ? "more" : "less"}** than in ${t.first.period}, with inflation taken out.`,
-      line: `${usd(t.last.value)} ${when(t.last)}, and ${usd(t.first.value)} ${when(t.first)}.`,
+      line: join(
+        `${usd(t.last.value)} ${when(t.last)}, and ${usd(t.first.value)} ${when(t.first)}.`,
+        [t.first, t.last].some((f) => f.status === "estimated") &&
+          "The Census Bureau filled in part of these numbers itself.",
+      ),
       draw: t.draw,
       as_of: bare(when(t.last)),
       f: t.last,
@@ -1473,6 +1499,17 @@ const students: Topic = {
     if (!t) return;
     const [now, then] = [t.last.period.slice(0, 4), t.first.period.slice(0, 4)];
     const same = Math.abs(t.change) < 1;
+    if (Math.abs(t.change) > 50)
+      return {
+        question: `${b.kind === "school" ? `Is ${b.name}` : `Are ${whose(b.name)} schools`} gaining or losing students?`,
+        say: `The counts can’t say. They have **${count(t.last.value)}** students in fall ${now} and ${count(t.first.value)} in ${then}.`,
+        line: "A change this big can also come from a merger, an online school or a new way of counting.",
+        draw: { ...t.draw, rows: t.draw.rows.map((r) => ({ ...r, name: r.name.slice(0, 4) })) },
+        as_of: "fall " + now,
+        f: t.last,
+        big: count(t.last.value),
+        tells: `students in fall ${now}`,
+      };
     return {
       question: `${b.kind === "school" ? `Is ${b.name}` : `Are ${whose(b.name)} schools`} gaining or losing students?`,
       say: same

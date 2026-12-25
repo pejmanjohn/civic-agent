@@ -75,7 +75,7 @@ def validate(doc):
             for row in item[key]:
                 require(type(row) is list and len(row) == width)
                 strings.extend(row)
-        require(all(type(s) is str and len(s) <= 500 for s in strings))
+        require(all(type(s) is str and len(s) <= 600 for s in strings))
         require(re.fullmatch(r"(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", item["source"]))
         facts = item["facts"]
         require(type(facts) is dict and set(facts) == {"kind", "mark", "tree", "host", "by", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
@@ -177,7 +177,7 @@ def render(doc, success, ran="none", said=()):
             say("**Single figures, beside the line they came from**\n")
             say(table(("Figure", "Ours", "The line in the document"), [[literal(c, 300) for c in row] for row in card["samples"]]))
         say("**3. Are the words fair and plain?** Somebody else wrote these.\n")
-        say(table((), [[literal(k, 80), literal(v)] for k, v in card["words"]]))
+        say(table((), [[literal(k, 80), literal(v, 600)] for k, v in card["words"]]))
         if card["questions"]:
             say("**What people can ask once this is in**\n")
             say(table((), [[literal(q)] for q in card["questions"]]))

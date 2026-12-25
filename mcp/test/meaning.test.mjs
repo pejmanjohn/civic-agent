@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { guard } from "../src/guard.ts";
 import { keeping } from "../src/kept.ts";
 import { normalize } from "../src/lookup.ts";
+import { wholeParish } from "../src/parish.ts";
 import { subjectOf } from "../src/straight.ts";
 import { periodOf, plainly } from "../src/wording.ts";
 import { others, wordings } from "./wordings.mjs";
@@ -85,4 +87,11 @@ test("a read that never ends holds up nobody else", async () => {
   await assert.rejects(keep("or", () => Promise.reject(new Error("no"))));
   assert.equal(await keep("or", async () => undefined), undefined);
   assert.equal(await keep("or", async () => "here"), "here");
+});
+test("the pages and the answers know the same cities that govern a whole parish", () => {
+  const [, list] = /WHOLE_PARISH = \{(.*?)\}/s.exec(readFileSync("../engine/facts.py", "utf8"));
+  assert.deepEqual(
+    Object.fromEntries([...list.matchAll(/"([^"]+)": "([^"]+)"/g)].map((m) => m.slice(1))),
+    wholeParish,
+  );
 });

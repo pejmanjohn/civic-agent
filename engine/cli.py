@@ -103,11 +103,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
 
-def _in_a_copy():
+def _in_a_copy() -> bool:
     """A copy made for one record starts from the newest main, which this clone's own origin/main may not have."""
     from engine import next as hand, source
-    if source.PLACES.parent.parent.name == hand.COPIES:
-        os.environ.setdefault("CIVIC_BASE", "refs/civic/main")
+    if source.PLACES.parent.parent.name != hand.COPIES:
+        return False
+    os.environ.setdefault("CIVIC_BASE", "refs/civic/main")
+    return True
 
 
 def _stop(says: str) -> int:
@@ -218,8 +220,19 @@ def next_(args):
     return 0 if given else 1
 
 
+def _open_elsewhere(name) -> bool:
+    """A record that is open in a copy of its own is only worked on there. Says where, when that isn't here."""
+    from engine import session
+    folder = session.elsewhere(re.sub(r"^places/|/$", "", name.strip()))
+    if folder:
+        _stop(f"This one is open in its own copy of the project, and this isn't it. First: cd {folder}")
+    return bool(folder)
+
+
 def new(args):
     from engine import new as start, next as hand
+    if _open_elsewhere(args.name):
+        return 2
     try:
         print("\n".join(start.make(args.name, args.numbers, args.entries)))
         hand.begin(args.name, args.token)
@@ -245,6 +258,8 @@ def _folders(names):
 
 def check(args):
     from engine import check as rules, source
+    if any(_open_elsewhere(name) for name in args.names):
+        return 2
     before = []
     if args.changed:
         names, before = rules.scope(rules.changed())
@@ -347,6 +362,8 @@ def send(args):
             return _stop(str(why))
         session.withdrawn(name)
         return 0
+    if _open_elsewhere(args.name):
+        return 2
     folders, missing = _folders([args.name])
     if missing or len(folders) != 1:
         return _stop(f"There is no source at places/{args.name}/. Start one with: ./civic new {args.name}" if missing else
@@ -413,7 +430,7 @@ def preview(args):
     print(f"Wrote {path}")
     mine = page.newest(place)
     print(f"Next: ./civic send {mine}. If they asked to see it first, wait for their word." if mine else f"Next: ./civic show {place.id}")
-    if not args.quiet:
+    if not args.quiet and not _in_a_copy():        # A loop would leave one window for each record behind.
         import webbrowser
         webbrowser.open(path.as_uri())
     return 0

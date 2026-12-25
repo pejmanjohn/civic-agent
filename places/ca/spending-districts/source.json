@@ -1,0 +1,34 @@
+{
+  "title": "What 2,515 of California's special districts took in and spent",
+  "publisher": "California State Controller's Office",
+  "url": "https://bythenumbers.sco.ca.gov/",
+  "records": [
+    "spending"
+  ],
+  "covers": "Water, fire, hospital, transit and other special districts, and agencies several governments run together. Fiscal years 2023-24 (FY2024) and 2024-25 (FY2025), as each reported to the state. Matched by name and county. extract.py lists the 55 matched by hand.",
+  "leaves_out": "Districts that hadn't filed. Over 2,100 names a year, with $40 billion of 2025 spending, that we couldn't surely match, such as Los Angeles County's transit agency. For districts whose year ends in December, 2025 here means 2024. The state doesn't vouch for the numbers.",
+  "updates": "Every fall, with late filings added after that",
+  "next": "2027-11-30",
+  "retrieved": "2026-12-24",
+  "license": "public domain",
+  "measures": {
+    "spending": {
+      "record": "spending",
+      "label": "Money spent",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Services paid by fees (water, hospitals, buses, airports, garbage) count yearly wear, not new building or loan principal. Others count both when paid. Two districts can both count the same money."
+    },
+    "income": {
+      "record": "spending",
+      "label": "Money taken in",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "All funds: taxes, fees, grants, bills paid by customers and investment earnings. Two districts can both count the same money when one pays the other."
+    }
+  },
+  "headline": {
+    "asks": "Which special district reported spending the most?",
+    "answers": "Inland Empire Health Plan. It reported spending $7.8 billion in the year that ended in December 2024."
+  }
+}

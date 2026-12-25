@@ -3,12 +3,16 @@ import { cpSync, constants, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { site } from './site.config.ts';
+import { listed } from './src/country/listed.ts';
 
 /* /_place is the page the Worker fills for a place with none of its own, and /cards holds what it fills in. */
 const places = { name: 'places', hooks: {
   'astro:config:setup': ({ injectRoute }) => injectRoute({ pattern: '/_place', entrypoint: './src/country/_place.astro' }),
   'astro:build:done': ({ dir }) => { if (existsSync('../build/cards')) cpSync('../build/cards', fileURLToPath(new URL('cards', dir)), { recursive: true, mode: constants.COPYFILE_FICLONE }); },
 } };
+
+/* The Worker draws these when somebody opens them. A search engine takes at most 50,000 addresses in one file. */
+const drawn = existsSync(process.env.US_DB ?? '../build/us.db') ? listed().map((id) => `${site.address}/${id}`) : [];
 
 // Pages are written as /answers.html and /answers/<slug>.html and served without
 // the extension, so links never end in a slash.
@@ -17,7 +21,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file', assets: '_a' },
-  integrations: [places, sitemap({ filter: (page) => !/\/(404|_place|design|design-deep)$/.test(page) })],
+  integrations: [places, sitemap({ filter: (page) => !/\/(404|_place|design|design-deep)$/.test(page), customPages: drawn, entryLimit: 45_000 })],
   devToolbar: { enabled: false },
   server: { port: 4321 },
 });

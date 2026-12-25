@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
 import { beside, one } from "../src/compare.ts";
-import { subjects } from "../src/subjects.ts";
 
 const file = (process.env.MCP_BUILD ?? "../build") + "/us.db";
 const db = new DatabaseSync(file, { readOnly: true });
@@ -19,18 +18,6 @@ const ask = {
   students: "enrollment",
   per_student: "spending per student",
 };
-// The page's first line keeps to 2022, the last year that asked every place. An agent gets 2024 when enough places have it.
-const only = {
-  police: "police",
-  debt: "debt",
-  people: "growth",
-  students: "students",
-  per_student: "per-student",
-};
-const of = (key) => {
-  const s = subjects.find((x) => x.id === only[key]);
-  return [{ ...s, years: s.years.includes("FY2022") ? ["FY2022"] : s.years }];
-};
 const near = (a, b) => Math.abs(a - b) <= Math.abs(b) * 0.001 + 0.001;
 const said = JSON.parse(
   execFileSync("python3", ["-B", "test/peers.py", file], { maxBuffer: 16 * 1024 * 1024 }),
@@ -38,8 +25,7 @@ const said = JSON.parse(
 const different = [];
 let same = 0;
 for (const page of said) {
-  const [ours] = (await beside(env, await one(env.DB_us, page.id), ask[page.key], undefined, of(page.key)))
-    .compared;
+  const [ours] = (await beside(env, await one(env.DB_us, page.id), ask[page.key])).compared;
   // Some districts have a number and no line on their page, so only a line is checked.
   if (page.mine === undefined) continue;
   const alike =

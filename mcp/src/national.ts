@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { Databases } from "./data.ts";
 import { database } from "./data.ts";
 import { comparison, lookup, compare, getFigures, UserError } from "./figures.ts";
+import { parishOf, wholeParish, whyNot } from "./parish.ts";
 import { pages } from "./routes.ts";
 import { nearest } from "./suggestions.ts";
 import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
@@ -13,11 +14,13 @@ export const everywhere =
   "(n.place=p.pk OR n.place=(SELECT pk FROM places WHERE id='us') AND n.kind='series_break')";
 
 // Use the July 1 count nearest the middle of the reporting year, as in engine/facts.py.
-export function populationSQL(through: string) {
+export function populationSQL(through: string, measure = "") {
   const year = "(CAST(substr(" + through + ",1,4) AS INTEGER)-(substr(" + through + ",6,2)<'06'))";
+  const parishes = Object.keys(wholeParish).filter((id) => parishOf(id, measure));
+  const own = parishes.length ? ` AND p.id NOT IN (${parishes.map((id) => `'${id}'`).join()})` : "";
   return `(SELECT json_object('value',n.value,'period',n.period,'status',n.status,'distance',min(abs(cast(n.period as integer)-${year})))
     FROM figures n WHERE n.place=p.pk AND n.measure=(SELECT pk FROM measures WHERE id='us/about-population/population')
-    AND n.category='' AND n.period BETWEEN CAST(${year}-2 AS TEXT) AND CAST(${year}+2 AS TEXT)
+    AND n.category=''${own} AND n.period BETWEEN CAST(${year}-2 AS TEXT) AND CAST(${year}+2 AS TEXT)
     HAVING count(*)>0)`;
 }
 
@@ -61,10 +64,14 @@ export async function figure(env: Databases, k: Lookup) {
   if (k.per) {
     const point = rows.results[0];
     checkResident(String(point.unit), k.measure_id);
-    const row = await env.DB_us.prepare(`SELECT ${populationSQL("?1")} AS count FROM places p WHERE id=?2`)
+    const row = await env.DB_us.prepare(
+      `SELECT ${populationSQL("?1", k.measure_id)} AS count FROM places p WHERE id=?2`,
+    )
       .bind(point.through || k.period.replace("FY", "") + "-12-31", k.government_id)
       .first<{ count: string }>();
     const count = JSON.parse(row?.count ?? "null");
+    const parish = parishOf(k.government_id, k.measure_id);
+    if (parish) throw new UserError(`${whyNot("This city", parish)} Omit per.`);
     if (!count?.value) throw new UserError("No matching population within two years. Omit per.");
     const per_resident = Number(point.value) / count.value;
     perResident = {

@@ -1,0 +1,28 @@
+{
+  "title": "Oklahoma's public school enrollment by district",
+  "publisher": "Oklahoma State Department of Education",
+  "url": "https://oklahoma.gov/education/services/student-information/state-public-enrollment-totals.html",
+  "records": [
+    "services"
+  ],
+  "covers": "Students in each school district at the fall count, 2022-23 to 2025-26, and the state's total. Charter schools sponsored by a district count as its schools. Districts were matched by state district code, using the federal school directory.",
+  "leaves_out": "Separate pages for charter schools that count as their own district. They are in the state total. Counts by school, grade, race or gender.",
+  "updates": "every year",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "students": {
+      "record": "services",
+      "label": "Students enrolled in the fall",
+      "unit": "students",
+      "basis": "count",
+      "definition": "The state's October 1 head count. In 2025-26, many district totals are larger than the grade columns beside them add up to.",
+      "topic": "schools"
+    }
+  },
+  "headline": {
+    "asks": "How many students go to Oklahoma's public schools?",
+    "answers": "686,718 in the 2025-26 school year, down from 697,358 the year before."
+  }
+}
