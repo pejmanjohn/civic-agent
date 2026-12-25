@@ -37,7 +37,9 @@ CAME_BACK = {"waiting on contributor", "disputed"}
 BOT = "github-actions[bot]"
 DRAWN = re.compile(r"\./civic read (\d{1,9}|[a-z0-9-]+(?:/[a-z0-9-]+)+) --draw ([a-z0-9]{8,64})\s")
 
-ASK = ("Each record goes out under your GitHub name as soon as it is ready, and so does each one I check. Shall I send them as I go?",
+# Measured on our own test agents in December 2026: 90 that read a record, and 4 that added one from the pasted line.
+ASK = ("Each record goes out under your GitHub name as soon as it is ready, and so does each one I check. It costs you only your own agent's usage, "
+       "in our tests about 60,000 tokens to check a record and 250,000 to add one, and nothing here. Shall I go on until you stop me, for an hour, or for five records?",
        "Do you work for a city, county, school district or state, for a campaign, or for a company that sells to one? Any answer is fine. The reviewer will see it.")
 
 
@@ -64,6 +66,8 @@ class Run:
     job: str = ""
     named: bool = True
     at_once: int = 1
+    lasts: int = 0              # seconds from the start, and 0 for until they stop it
+    records: int = 0
     open: dict = field(default_factory=dict)
     done: list = field(default_factory=list)
     failed: list = field(default_factory=list)
@@ -119,9 +123,11 @@ def load() -> Run:
         if do in ("take", "asked", "skipped", "failed") and run.handed and run.handed.get("id") in (event.get("id"), event.get("instead")):
             run.handed = {}
         if do == "start":
-            run = Run(True, event["at"], event["job"], event["named"], event["at_once"], last=event["at"], loop=run.loop, let_go=run.let_go, handed=run.handed)
+            run = Run(True, event["at"], event["job"], event["named"], event["at_once"], event.get("lasts", 0), event.get("records", 0), last=event["at"], loop=run.loop, let_go=run.let_go, handed=run.handed)
         elif do == "at once":
             run.at_once = event["n"]
+        elif do == "limit":
+            run.lasts, run.records = event["lasts"], event["records"]
         elif do == "take":
             run.open[key] = Item(**{k: event[k] for k in Item.__dataclass_fields__ if k in event})          # Its "at" is the line's own.
             run.asked = {} if event["kind"] == "read" else run.asked
@@ -183,13 +189,13 @@ def _alone():
 
 # The one call
 
-def go(yes: bool = False, job: str = "", named: bool = True, at_once: int = 0) -> tuple[str, int]:
+def go(yes: bool = False, job: str = "", named: bool = True, at_once: int = 0, lasts: int = 0, records: int = 0) -> tuple[str, int]:
     """What to print, and the exit code. Settles what was finished, then hands out the next thing."""
     source.PLACES = hand.notebook().parent / "places"          # The clone, even when this runs inside one of its copies.
     for wait in (*PATIENCE, None):
         try:
             with _alone():
-                return _go(yes, job, named, at_once)
+                return _go(yes, job, named, at_once, lasts, records)
         except send.Lost:
             if wait is None:
                 return "GitHub can't be reached. Nothing is lost. Wait five minutes, then run the same line again: ./civic next --keep-going", 3
@@ -200,7 +206,7 @@ def go(yes: bool = False, job: str = "", named: bool = True, at_once: int = 0) -
             return f"GitHub said no: {str(error).rstrip('.')}. Nothing is lost. If it goes away by itself, run this again in ten minutes: ./civic next --keep-going", 3
 
 
-def _go(yes, job, named, at_once):
+def _go(yes, job, named, at_once, lasts, records):
     if os.environ.get("CIVIC_OFFLINE"):
         return "CIVIC_OFFLINE is set, so nothing can be sent. Unset it, then run the same line again.", 2
     run, before = load(), ""
@@ -210,11 +216,13 @@ def _go(yes, job, named, at_once):
     if missing or not run.on and not (yes and job):
         return before + _first(run, missing), 2
     if not run.on:
-        note("start", job=job, named=named, at_once=min(max(at_once, 1), AT_ONCE))
+        note("start", job=job, named=named, at_once=min(max(at_once, 1), AT_ONCE), lasts=lasts, records=records)
         run = load()
     elif at_once and min(at_once, AT_ONCE) != run.at_once:
         note("at once", n=min(max(at_once, 1), AT_ONCE))
         run = load()
+    if (lasts or run.lasts, records or run.records) != (run.lasts, run.records):       # Both count from the start, so saying it again changes nothing.
+        note("limit", lasts=lasts or run.lasts, records=records or run.records)
     pulls = send._pulls()
     _settle(run, me, pulls)
     run = load()
@@ -223,11 +231,17 @@ def _go(yes, job, named, at_once):
         return stop(f"{_count(FAILURES, 'thing')} in a row didn't work out, so this stopped."), 0
     if shutil.disk_usage(hand.notebook()).free < ROOM_LEFT:
         return stop("This computer has less than 2 GB left, so this stopped."), 0
-    if len(run.open) >= run.at_once:
-        return "\n\n".join([_so_far(run) + " Still open:", *(_show(i) for i in run.open.values())]), 0
+    over = _over(run)
+    if over and not run.open:
+        return stop(over), 0
+    last = bool(over) or bool(run.records) and _tried(run) + len(run.open) >= run.records
+    if len(run.open) >= run.at_once or last:
+        return "\n\n".join([_so_far(run) + (" Nothing new comes after this." if last else "") + " Still open:", *(_show(i) for i in run.open.values())]), 0
     item, wait, why = _pick(run, me, pulls)
     if item is None and wait >= NOTHING:
         return stop(why), 0
+    if item is None and not run.open and run.lasts and _left(run) <= wait:
+        return stop("The time is nearly up, and there is nothing to do before then."), 0
     if item is None:
         others = f" Still open here: {', '.join(i.id for i in run.open.values())}." if run.open else ""
         return f"{_so_far(run)} {why}{others} Wait {_count(max(1, round(wait / 60)), 'minute')}, then: ./civic next --keep-going", 3
@@ -244,7 +258,24 @@ def _first(run, missing) -> str:
         for n, (what, fixes) in enumerate(missing, 1):
             lines += [f"  {n}. {what}", *(f"     {fix}" for fix in fixes)]
     return "\n".join([*lines, "", "Then:" if run.on else "If they say yes, with their answer about work:", "  ./civic next --keep-going" + ' --yes --job "no"' * (not run.on)]
-                     + ["To keep their name off civic.sh, add --no-name."] * (not run.on))
+                     + ["For an hour, add --for 1h. For five records, add --records 5. If they only say yes, it goes on until they stop it.",
+                        "To keep their name off civic.sh, add --no-name."] * (not run.on))
+
+
+def _tried(run) -> int:
+    """One that didn't work out used tokens, too, so it counts."""
+    return len(run.done) + len(run.failed)
+
+
+def _left(run) -> float:
+    return run.lasts - (datetime.now(timezone.utc) - hand._when(run.at)).total_seconds()
+
+
+def _over(run) -> str:
+    """Why this is the end they asked for, or nothing."""
+    if run.records and _tried(run) >= run.records:
+        return f"That was {_count(run.records, 'record')}, as you said, so this stopped."
+    return "The time you gave is up, so this stopped." if run.lasts and _left(run) <= 0 else ""
 
 
 def _count(n, noun) -> str:
@@ -252,10 +283,9 @@ def _count(n, noun) -> str:
 
 
 def _so_far(run) -> str:
-    if not run.done and not run.failed:
-        return "This is the first one."
     said = [f"{len(run.done)} done"] + [f"{len(run.failed)} didn't work out"] * bool(run.failed)
-    return f"So far: {', '.join(said)}."
+    limits = [f"{max(0, run.records - _tried(run))} of {run.records} to go"] * bool(run.records) + [f"{_count(max(0, round(_left(run) / 60)), 'minute')} left"] * bool(run.lasts)
+    return (f"So far: {', '.join(said)}." if _tried(run) else "This is the first one.") + f" {', '.join(limits).capitalize()}." * bool(limits)
 
 
 # What to hand out next

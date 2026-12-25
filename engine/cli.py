@@ -4,9 +4,25 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
+
+
+def _length(text) -> int:
+    """Seconds in 1h, 90m, 1h30m or "2 hours"."""
+    said = re.fullmatch(r"(?:(\d{1,3}) ?h(?:ours?)?)? ?(?:(\d{1,4}) ?m(?:in(?:ute)?s?)?)?", text.strip().lower())
+    seconds = int(said[1] or 0) * 3600 + int(said[2] or 0) * 60 if said else 0
+    if not seconds:
+        raise argparse.ArgumentTypeError(f'"{text}" isn\'t a length of time. Say 1h, 90m or 1h30m')
+    return seconds
+
+
+def _some(text) -> int:
+    if not text.isdigit() or not int(text):
+        raise argparse.ArgumentTypeError(f'"{text}" isn\'t a number of records. Say 5')
+    return int(text)
 
 
 def parser() -> argparse.ArgumentParser:
@@ -34,6 +50,8 @@ def parser() -> argparse.ArgumentParser:
         drop={**yes, "help": "let go of what is held for you"}, wrong_page={"default": "", "metavar": "RECORD", "help": "the page a neighbor sent isn't the record, so nobody gets it again"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
         keep_going={**yes, "help": "one thing after another, whatever is needed most, until you stop it"}, yes={**yes, "help": "they said yes to sending each one as it is ready"},
         job={"default": "", "metavar": "ANSWER", "help": "do they work for a city, county, school district or state, for a campaign, or for a company that sells to one"},
+        **{"for": {"dest": "lasts", "type": _length, "default": 0, "metavar": "1h", "help": "stop by itself after this long, such as 1h or 90m"}},
+        records={"type": _some, "default": 0, "metavar": "5", "help": "stop by itself after this many"},
         no_name={**yes, "help": "keep their GitHub name off civic.sh"}, at_once={"type": int, "default": 0, "metavar": "3", "help": "how many can be open at the same time"},
         failed={"nargs": 2, "metavar": ("RECORD", "WHY"), "help": "write down that it can't be done"}, skip={"nargs": 2, "metavar": ("RECORD", "WHY"), "help": "write down that there is nothing to do for it now"},
         stop={**yes, "help": "stop, and say what was lit"})
@@ -192,7 +210,7 @@ def next_(args):
     if args.keep_going:
         if words:
             return _stop(f"--keep-going takes whatever is needed most, anywhere. For one place: ./civic next {words}")
-        said, code = session.go(args.yes, args.job, not args.no_name, args.at_once)
+        said, code = session.go(args.yes, args.job, not args.no_name, args.at_once, args.lasts, args.records)
         print(said)
         return code
     said, given = hand.hand_out(place, "check" if args.check else "", args.token, record)

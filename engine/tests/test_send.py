@@ -13,6 +13,12 @@ from engine.tests.sample import pdf
 from engine.tests.signed_in import NAME, SignedIn
 
 
+def no_gh():
+    """This computer has no gh. GitHub's own computers keep one in /usr/bin, beside git."""
+    which = send.shutil.which
+    return mock.patch.object(send.shutil, "which", lambda name, *more, **named: None if name == "gh" else which(name, *more, **named))
+
+
 class Sending(SignedIn):
     # The way it should go
 
@@ -137,7 +143,7 @@ class Sending(SignedIn):
                 me, missing = send.needs()
                 self.assertIsNone(me)
                 self.assertIn(fix, "\n".join(missing[0][1]))
-        with mock.patch.dict(os.environ, {"PATH": f"{self.hub.bin}{os.pathsep}/usr/bin{os.pathsep}/bin"}):
+        with no_gh():
             said = self.send(expect=2)
         self.assertIn("1. GitHub's command, gh.", said)
         self.assertIn("2. A sign-in to GitHub.", said)
@@ -148,7 +154,7 @@ class Sending(SignedIn):
         kept = self.clone / ".civic/gh_2_macOS_arm64/bin"
         kept.mkdir(parents=True)
         (self.hub.bin / "gh").rename(kept / "gh")
-        with mock.patch.dict(os.environ, {"PATH": f"{self.hub.bin}{os.pathsep}/usr/bin{os.pathsep}/bin"}):
+        with no_gh():
             self.assertIn("Sent.", self.send())
         self.assertEqual(self.local("status", "--porcelain", "--", ".civic"), "")
 

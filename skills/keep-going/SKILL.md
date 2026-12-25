@@ -15,7 +15,7 @@ Read `AGENTS.md` first. Its list of things to stop for holds for every one of th
 ./civic next --keep-going
 ```
 
-It prints what to ask the person, and what this computer lacks. Ask it all in one message, once. Run the line it gives you with their answer. From then on nobody is asked anything.
+It prints what to ask the person, and what this computer lacks. Ask it all in one message, once, with what it costs them and how long it may go on: until they stop you, for an hour, or for five records. If they only say yes, it goes on until they stop you. Run the line it gives you with their answer, and add `--for 1h` or `--records 5` if they chose that. From then on nobody is asked anything.
 
 ## Each one
 
@@ -47,6 +47,6 @@ When the person says so:
 ./civic next --stop
 ```
 
-It stops by itself after three failures in a row, or when nothing is left. It keeps what isn't finished. Show the person what it prints, all of it. It is theirs to pass on:
+It stops by itself when the hour or the five records they chose are over, after three failures in a row, or when nothing is left. It finishes the one that is open first. A record that didn't work out counts as one of the five, because it used tokens too. It keeps what isn't finished. Show the person what it prints, all of it. It is theirs to pass on:
 
 > You lit 14 places and checked 9 records. Here they are.
