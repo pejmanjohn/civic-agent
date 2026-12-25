@@ -30,6 +30,7 @@ export const site = {
   } as Record<string, { name: string; links: { label: string; href: string }[] } | undefined>,
   more: [
     { label: 'National records', href: '/us' },
+    { label: 'How often are we wrong?', href: '/accuracy' },
     { label: 'About', href: '/about' },
     { label: 'The code', href: repo },
   ],
