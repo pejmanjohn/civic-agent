@@ -20,7 +20,7 @@ Ask which town, county, school district or state, unless they said. Then run `./
 
 ## Keep going
 
-Run `./civic next --keep-going`, and follow `skills/keep-going/SKILL.md`. It asks them one thing at the start, and then nobody is asked again.
+Run `./civic next --keep-going`, and follow `skills/keep-going/SKILL.md`. It asks them one thing at the start: until they stop you, for an hour, or for five records? After that nobody is asked again.
 
 ## If you can't run commands
 
