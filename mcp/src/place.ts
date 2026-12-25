@@ -1,21 +1,31 @@
-import { cardFor } from "./cards";
-import { immediate, paired, stateRank } from "./questions";
-import { recordFor } from "./vocabulary";
+import { cardFor } from "./cards.ts";
+import { immediate, paired, stateRank } from "./questions.ts";
+import { recordFor } from "./vocabulary.ts";
 import { z } from "zod";
-import { locate, normalize, weak, type Place } from "./lookup";
-import { stateSearch, type Result } from "./search";
-import { untested, waterIn } from "./water";
-import { pages } from "./routes";
-import { UserError } from "./errors";
-import type { Databases } from "./data";
-import { answerFor, compares, countyName, forEach, justThis, manyOf, one, which, whichOnes } from "./compare";
-import { schooling, subjectsFor, type Kind } from "./subjects";
-import { countryAnswer } from "./country";
-import { fileOf } from "./files";
-import { localPeers } from "./local-peers";
-import { asksChange, overTime } from "./change";
-import { notHere, wantedHere, type Visit, type Gap } from "./help";
-import { aboutCongress, congress, represented } from "./congress";
+import { locate, normalize, weak, type Place } from "./lookup.ts";
+import { stateSearch, type Result } from "./search.ts";
+import { untested, waterIn } from "./water.ts";
+import { pages } from "./routes.ts";
+import { UserError } from "./errors.ts";
+import type { Databases } from "./data.ts";
+import {
+  answerFor,
+  compares,
+  countyName,
+  forEach,
+  justThis,
+  manyOf,
+  one,
+  which,
+  whichOnes,
+} from "./compare.ts";
+import { schooling, subjectsFor, type Kind } from "./subjects.ts";
+import { countryAnswer } from "./country.ts";
+import { fileOf } from "./files.ts";
+import { localPeers } from "./local-peers.ts";
+import { asksChange, overTime } from "./change.ts";
+import { notHere, wantedHere, type Visit, type Gap } from "./help.ts";
+import { aboutCongress, congress, represented } from "./congress.ts";
 
 const records = [
   "officials",
@@ -677,7 +687,7 @@ function counted(f: Record<string, unknown>, place: string) {
   const label = String(f.label)
     .replace("this government bills", "billed")
     .replace("Tax rate this government charges", "Property tax rate");
-  return `${label}${f.category ? ", " + f.category : ""} in ${place}: ${shown} in ${String(f.period).replace("FY", "fiscal ")}.`;
+  return `${label}${f.category ? `, only ${f.category}` : ""} in ${place}: ${shown} in ${String(f.period).replace("FY", "fiscal ")}.`;
 }
 
 const within = (f: Record<string, unknown> | undefined, place: string) => f && counted(f, place);
@@ -793,7 +803,7 @@ const money = (v: number) =>
       : "$" + v.toLocaleString("en-US", { maximumFractionDigits: 0 });
 
 /** What a question finds. When it sets places beside each other, that comes first. */
-export async function findData(env: Databases, query: string, visit: Visit) {
+export async function searched(env: Databases, query: string, visit: Visit) {
   const found = await findAnswers(env, query, visit);
   if (!("alternatives" in found)) return found;
   const beside = await compared(env, query, found, visit).catch(() => undefined);

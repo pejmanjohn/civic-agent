@@ -32,9 +32,11 @@ const months = "January February March April May June July August September Octo
 export const day = (iso: string) => `${months[+iso.slice(5, 7) - 1]} ${+iso.slice(8)}, ${iso.slice(0, 4)}`;
 const list = (items: string[]) =>
   items.length < 3 ? items.join(" and ") : items.slice(0, -1).join(", ") + " and " + items.at(-1);
-export function nth(category: string) {
+/** They send a delegate, who can't vote when the House passes a bill, and no senators. */
+const DELEGATES = new Set(["dc", "pr", "gu", "vi", "as", "mp"]);
+export function nth(category: string, state = "") {
   const n = Number(/\d+$/.exec(category)?.[0]);
-  if (!n) return "whole state";
+  if (!n) return state === "dc" ? "whole district" : DELEGATES.has(state) ? "whole territory" : "whole state";
   const end = [11, 12, 13].includes(n % 100) ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
   return n + end + " District";
 }
@@ -129,7 +131,9 @@ export function findBill(all: Bill[], query: string): { bill?: Bill; close: Bill
   const [first, second] = scored;
   if (first?.score >= 0.6 && !(second?.score === first.score && second.words.length === first.words.length))
     return { bill: first.bill, close: [], words: first.words };
-  return { close: scored.slice(0, 5).map((b) => b.bill), words: first?.words ?? [] };
+  // One word in common isn't close: the SAVE Act has nothing to do with Save Our Seas.
+  const close = scored.filter((b) => b.words.length > 1 || b.score >= 0.5);
+  return { close: close.slice(0, 5).map((b) => b.bill), words: first?.words ?? [] };
 }
 
 /* What the records hold */
@@ -326,7 +330,8 @@ function describe(place: Place, m: Members, today: string) {
 }
 
 type Said = { name: string; seat: string; share_of_land?: string; vote: string; note?: string };
-const chair = (id: string) => (id.startsWith("senate-") ? "Senate" : nth("District " + Number(id.slice(-2))));
+const chair = (id: string) =>
+  id.startsWith("senate-") ? "Senate" : nth("District " + Number(id.slice(-2)), id.split("-")[1]);
 
 /** One vote, by the people who represent the place now, or by whoever held the seat that day. */
 function cast(entry: Entry, rows: Vote[], m: Members, chamber: "House" | "Senate"): Said[] {
@@ -418,15 +423,32 @@ const what = (e: Entry) => {
 };
 
 const HOLDS = "They hold every law since January 2025 and the ten newest votes on bills in each chamber.";
-/** The question didn't name one bill we hold. */
-function unnamed(query: string, close: Bill[]) {
+/** Words that ask for votes and don't say on what. */
+const ANY = new Set(
+  "newest latest recent recently last month year week today lately bill bills record records history new far key major big important show list tell me us they he she has have had been member members person people about house senate passed pass".split(
+    " ",
+  ),
+);
+/** The question didn't name one bill we hold. `place` is the name of the place in it. */
+function unnamed(query: string, close: Bill[], place = "") {
+  const past = /\b(?:19\d\d|20(?:[01]\d|2[0-4]))\b/.exec(query)?.[0];
+  if (past)
+    return {
+      summary: `The records here start in January 2025, so they don't have a vote from ${past}. The official lists in look_up do. Don't guess a vote from a party.`,
+      not_held: true,
+      votes: [],
+    };
   if (close.length)
     return {
       summary: `The records here have no bill by exactly that name. The closest: ${close.map((b) => `${b.bill}, ${b.name}`).join(". ")}. ${HOLDS} Don't guess a vote from a party.`,
       bills: close.map((b) => ({ bill: b.bill, name: b.name })),
       votes: [],
     };
-  if (/\b(?:act|bill|law|resolution|amendment)\b/i.test(query) || NUMBERED.test(query))
+  const names = new Set(normalize(place).split(" "));
+  const on = terms(query.replace(ITSELF, " ").replace(VOTED, " ")).filter(
+    (w) => !ANY.has(w) && !names.has(w.replace(/s$/, "")) && !names.has(w),
+  );
+  if (on.length || /\b(?:act|bill|law|resolution|amendment)\b/i.test(query) || NUMBERED.test(query))
     return {
       summary: `The records here don't have a vote on that bill. ${HOLDS} Use the official lists of votes in look_up. Don't guess a vote from a party.`,
       not_held: true,
@@ -460,8 +482,24 @@ async function votesOn(
   name: string,
 ) {
   const { bill, close } = found;
-  const unsure = bill ? undefined : unnamed(query, close);
+  const unsure = bill ? undefined : unnamed(query, close, `${name} ${m.stateName} ${m.state}`);
   if (unsure) return unsure;
+  if (DELEGATES.has(m.state)) {
+    const who = m.serving.find((s) => s.id.startsWith("house-"));
+    const none = `${m.state === "dc" ? "The " : ""}${m.stateName} has no vote when the House passes a bill, and it has no senators. ${who && !vacant(who) ? `${who.name} speaks for it in the House.` : ""}`;
+    return {
+      summary: [
+        none.trim(),
+        bill && `${everyday(bill.name).replace(/^t/, "T")} (${bill.bill}):`,
+        ...(bill?.votes ?? []).slice(0, 2).map((v) => `${chamberOf(v)}, ${day(v.date)}: ${v.text}`),
+        bill?.law && became(bill.law),
+      ]
+        .filter(Boolean)
+        .join(" "),
+      ...(bill && { bill: about(bill) }),
+      votes: (bill?.votes ?? []).map(shown),
+    };
+  }
   const chambers = wanted(query);
   const entries = newest(
     (bill ? bill.votes : all.flatMap((b) => b.votes)).filter((v) => chambers.includes(chamberOf(v))),
@@ -513,7 +551,7 @@ async function votesOf(
   all: Bill[],
 ) {
   const { bill, close } = found;
-  const unsure = bill ? undefined : unnamed(query, close);
+  const unsure = bill ? undefined : unnamed(query, close, s.name + " " + s.title);
   if (unsure) return unsure;
   const entries = newest(bill ? bill.votes : all.flatMap((b) => b.votes), bill ? 6 : 20);
   const rows = (await rollCalls(db, entries, s.id.split("-")[1])).filter((r) => s.numbers.includes(r.member));
@@ -595,7 +633,9 @@ export async function congress(db: D1Database, query: string, today = new Date()
   if (!voting && !aboutCongress(query)) return;
   const all = voting ? bills(await entriesOf(db, LAWS)) : [];
   const found = findBill(all, query);
-  if (!found.bill && !aboutCongress(query)) return;
+  // "How did Boise vote on the SAVE Act?" asks about its members, whether we hold that bill or not.
+  const law = /\bon (?:the )?(?:[\w'’-]+ ){1,6}act\b/i.test(query);
+  if (!found.bill && !law && !aboutCongress(query)) return;
   // "Laken Riley Act" holds the name of a county, and "Save" is a town.
   const rest = found.bill
     ? found.words.reduce((q, w) => q.replace(new RegExp(`\\b${w}\\b`, "gi"), " "), query)

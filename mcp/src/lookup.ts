@@ -1,3 +1,4 @@
+import { ordinary } from "./ordinary.ts";
 import { starting } from "./like.ts";
 import { vocabulary } from "./vocabulary.ts";
 import { zipAreas, zipIn } from "./zips.ts";
@@ -18,6 +19,21 @@ export function normalize(text: string) {
 export function names(id: string, name: string, kind: string) {
   const terms = new Set([normalize(name)]);
   if (kind === "city") terms.add(normalize(name).replace(/ (?:city|town|village)$/, ""));
+  // San Buenaventura (Ventura) has two names, and so has Haines Borough.
+  const [, outer, inner] = /^(.+) \((.+)\)$/.exec(name) ?? [];
+  if (inner && ["city", "town"].includes(kind)) for (const n of [outer, inner]) terms.add(normalize(n));
+  if (kind === "county" && id.startsWith("ak/"))
+    terms.add(normalize(name).replace(/(?: city and)? (?:borough|municipality)$/, ""));
+  if (["city", "town", "county"].includes(kind))
+    for (const term of [...terms])
+      for (const [short, long] of [
+        ["st", "saint"],
+        ["mt", "mount"],
+        ["ft", "fort"],
+      ]) {
+        if (term.startsWith(short + " ")) terms.add(long + term.slice(short.length));
+        if (term.startsWith(long + " ")) terms.add(short + term.slice(long.length));
+      }
   if (kind === "school") {
     const base = normalize(name).replace(
       / (?:public |unified |independent |community |elementary |high |central )*schools?\b.*$/,
@@ -109,7 +125,7 @@ function phrases(query: string, browse: boolean) {
   return [...keys];
 }
 
-type Resolution = {
+export type Resolution = {
   places: Place[];
   missing?: string;
   correction?: string;
@@ -365,7 +381,11 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
     // "Columbus, OH 43215" names its place. Only without a name does the ZIP code have to find one.
     const rest = query.replace(new RegExp(`\\b(?:zip ?(?:code)?\\s*)?${zip}(?:-\\d{4})?`, "i"), " ");
     const named = /[a-z]{2}/i.test(rest) ? await locate(db, rest, browse) : undefined;
-    if (named?.places.length && !named.correction && named.places.some((p) => p.kind !== "state" && p.kind !== "country"))
+    if (
+      named?.places.length &&
+      !named.correction &&
+      named.places.some((p) => p.kind !== "state" && p.kind !== "country")
+    )
       return named;
     const area = await zipAreas(db, zip);
     return {
@@ -393,6 +413,53 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
     .bind(JSON.stringify(keys))
     .all<Match>();
   const text = " " + normalize(query) + " ";
+  // "What is on the agenda" isn't about Agenda, Kansas. A name that is also an ordinary word is a place only when the
+  // sentence uses it as one: after "in" or "of", before its state, with a capital letter, or as the first word.
+  const used = (p: Match) => {
+    if (p.kind === "state" || p.kind === "country" || !ordinary.has(p.term) || browse) return 2;
+    // Congress is a village in Ohio, and nobody means it without its state.
+    const known = p.term === "congress";
+    let best = 0;
+    for (let at = text.indexOf(` ${p.term} `); at >= 0; at = text.indexOf(` ${p.term} `, at + 1)) {
+      const back = text.slice(0, at).trim().split(" ").at(-1) ?? "";
+      const [next = "", after = ""] = text
+        .slice(at + p.term.length + 2)
+        .trim()
+        .split(" ");
+      if (
+        /^(?:the|a|an|this|that|these|those|my|our|your|its|his|her|their|each|every|any|no|some|next|last|first|new|public|local|more|less|fewer|most|on)$/.test(
+          back,
+        )
+      )
+        continue;
+      const home = p.id.split("/")[0];
+      const state =
+        next === home ||
+        possible.some(
+          (o) => o.kind === "state" && o.id === home && (o.term === next || o.term === `${next} ${after}`),
+        );
+      const capital =
+        /[a-z]/.test(query) &&
+        /[A-Z]/.test(query) &&
+        new RegExp(`(?:[a-z,] )${p.term[0].toUpperCase()}${p.term.slice(1)}\\b`).test(query);
+      // "Chandler or Gilbert" are two places.
+      const beside =
+        /^(?:or|and|vs|versus)$/.test(next) &&
+        possible.some(
+          (o) => o.id !== p.id && o.kind === p.kind && text.includes(` ${p.term} ${next} ${o.term} `),
+        );
+      const cue =
+        beside ||
+        /^(?:in|of|for|at|near|from|to|around|outside|does|did|is|are|was|has|have|and|or|vs|versus|than|with|like)$/.test(
+          back,
+        );
+      best = Math.max(
+        best,
+        state || (capital && !known) ? 3 : known ? 0 : cue ? 2 : !back || p.population >= 50_000 ? 1 : 0,
+      );
+    }
+    return best;
+  };
   // Only a sizable city can stand behind a missing apostrophe. "Scores" isn't about a district called SCORE.
   const written = (p: Match) =>
     text.includes(" " + p.term + " ") ||
@@ -400,11 +467,39 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
     !text.includes(" " + p.term + "s ") ||
     p.kind === "state" ||
     (p.kind === "city" && p.population >= 20_000);
+  // Another name that is surely a place. "Phoenix schools" is no rival of Phoenix.
+  const rival = (p: Match) =>
+    possible.some(
+      (o) =>
+        o.kind !== "state" &&
+        o.kind !== "country" &&
+        !` ${o.term} `.includes(` ${p.term} `) &&
+        used(o) > 1 &&
+        written(o),
+    );
   // "Public schools" isn't the name of the Public Schools of Petoskey.
   const nameless = (p: Match) =>
     p.kind === "school" && p.term.split(" ").every((w) => common.has(w) || weak.has(w));
+  // "Buffalo, New York schools" isn't about York, and "Buffalo, New York city staff" isn't about New York City.
+  const named = possible.filter((p) => p.kind === "state" && p.term.length > 2);
+  const cutOff = (p: Match) =>
+    p.kind !== "state" &&
+    named.some((state) => {
+      const [first, second] = state.term.split(" ");
+      if (second && (p.term === second || p.term.startsWith(second + " ")))
+        return !text.replaceAll(` ${first} ${p.term} `, " ").includes(` ${p.term} `);
+      return (
+        p.term.startsWith(state.term + " ") &&
+        possible.some(
+          (o) =>
+            o.id.startsWith(state.id + "/") &&
+            !o.term.startsWith(state.term) &&
+            text.includes(` ${o.term} ${p.term} `),
+        )
+      );
+    });
   const results = possible
-    .filter((p) => written(p) && !nameless(p))
+    .filter((p) => written(p) && !nameless(p) && !cutOff(p) && (used(p) > 1 || (used(p) === 1 && !rival(p))))
     .filter(
       (p) =>
         !unlikely.has(p.term) ||
@@ -545,10 +640,17 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
       places: near ? [short(near)] : [],
       missing:
         `No ${unit} here has that name. ` +
-        (near ? `Ask for ${near.name} instead, which may run it or list it.` : "Give its official name and state."),
+        (near
+          ? `Ask for ${near.name} instead, which may run it or list it.`
+          : "Give its official name and state."),
     };
   }
-  const incomplete = text.match(/\b((?:[a-z]+ ){1,4}(?:fire|high school|parish sheriff|island))\b/)?.[1];
+  const incomplete = text
+    .replace(
+      / high school (?=(?:grad|diploma|drop|student|degree|education|test|math|reading|read|teacher)\w*)/,
+      " ",
+    )
+    .match(/\b((?:[a-z]+ ){1,4}(?:fire|high school|parish sheriff|island))\b/)?.[1];
   if (
     incomplete &&
     !rows.some((p) => p.term.includes(" ") && incomplete.endsWith(p.term)) &&

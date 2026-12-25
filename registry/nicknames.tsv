@@ -18,6 +18,7 @@ Beantown	ma/boston
 Bellevue schools	wa/schools/bellevue
 Bellevue SD	wa/schools/bellevue
 Bham WA	wa/bellingham
+Bibb County GA	ga/macon-bibb
 Big D	tx/dallas
 Block Island	ri/new-shoreham-town
 Boise City	id/boise
@@ -27,6 +28,7 @@ Bronx	ny/new-york
 Bronx County	ny/new-york
 Brooklyn	ny/new-york
 Butte	mt/butte-silver-bow
+Butte MT	mt/butte-silver-bow
 Cbus	oh/columbus
 Central Puget Sound Regional Transit Authority	wa/districts/sound-transit
 Charlotte NC	nc/charlotte
@@ -57,6 +59,7 @@ CPS Chicago	il/schools/chicago
 Crescent City	la/new-orleans
 Cusseta	ga/cusseta-chattahoochee-county
 D C	dc
+Dade County	fl/miami-dade-county
 Dade County FL	fl/miami-dade-county
 Dallas ISD	tx/schools/dallas
 Dallas schools	tx/schools/dallas
@@ -83,6 +86,7 @@ governor Ferguson	wa
 H Town	tx/houston
 Haines	ak/haines-borough
 Harris County TX	tx/harris-county
+Helena AR	ar/helena-west-helena
 HISD	tx/schools/houston
 Honolulu HI	hi/honolulu
 Houma	la/terrebonne
@@ -95,6 +99,7 @@ Jackson Hole	wy/jackson
 Jacksonville FL	fl/jacksonville
 Jax	fl/jacksonville
 JCPS	ky/schools/jefferson-county
+Jersey	nj
 Kansas City KS	ks/kansas-city
 Kansas City MO	mo/kansas-city
 KC	ks/kansas-city
@@ -230,6 +235,7 @@ Seattle WA	wa/seattle
 SF	ca/san-francisco
 SF Unified	ca/schools/san-francisco
 SFUSD	ca/schools/san-francisco
+Silver Bow County	mt/butte-silver-bow
 Sin City	nv/las-vegas
 SJ CA	ca/san-jose
 Skagway	ak/skagway-borough

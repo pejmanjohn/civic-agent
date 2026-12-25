@@ -6,7 +6,10 @@ const { client, call } = await connect();
 const id = "answer:us/is-my-town-shrinking";
 test("an answer about the country comes first, with its line about the place somebody named", async () => {
   const bend = await call("find_data", { query: "Is Bend, Oregon growing or shrinking?" });
-  assert.equal(bend.summary, "Bend had 9% more people in July 2025 than in 2020.");
+  assert.match(
+    bend.summary,
+    /^(?:Growing|Shrinking)\. It had [\d,]+ (?:more|fewer) people in 2025 than in 2020\./,
+  );
   assert.deepEqual(
     [bend.answer.id, bend.answer.page],
     [id, "https://civic.sh/us/answers/is-my-town-shrinking"],

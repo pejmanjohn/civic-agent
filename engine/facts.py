@@ -253,13 +253,13 @@ class Facts:
         return next((r for r in self.rows[measure, category].get(place["pk"], ()) if r[1] == period), None)
 
     def people(self, place, through):
-        """Residents on the July 1 closest to the middle of the year that ended then."""
+        """Residents on the July 1 closest to the middle of the year that ended then. Without a count within two years of it,
+        nobody divides: the money of 2017 for each person of 2025 is no number."""
         year = int(through[:4]) - (int(through[5:7]) < 6)
         rows = self.rows[PEOPLE, ""].get(place["pk"])
         if rows:
             best = min(rows, key=lambda r: abs(int(r[1][:4]) - year))
-            if abs(int(best[1][:4]) - year) <= 2:
-                return best[2]
+            return best[2] if abs(int(best[1][:4]) - year) <= 2 else None
         return place["population"] if place["kind"] in ("city", "town", "county", "state") else None
 
     def served(self, place, through):
@@ -281,6 +281,9 @@ class Facts:
             for new, old in zip(periods, [*periods[1:], None]):
                 if old is None or not any(self._jumps(place, m, c, new, old) for m, c in STEADY):
                     kept = new
+                    # A total the Census Bureau mostly filled in says little when the place reported the year before.
+                    if old and old >= "FY2022" and self.guessed(place, MONEY, new, "Spending") and not self.guessed(place, MONEY, old, "Spending"):
+                        kept = old
                     break
             self.editions[place["pk"]] = kept
         return self.editions[place["pk"]]
@@ -818,7 +821,8 @@ class Facts:
 
     def per_student(self, p):
         row = self.newest(p, SCHOOL + "current")
-        if not row or row[3] == "estimated" and p["kind"] == "school" or row[2] <= 0:
+        # What a district spent in 2013-14 says nothing about today, and some of those have closed.
+        if not row or row[3] == "estimated" and p["kind"] == "school" or row[2] <= 0 or row[1] < "2018-19":
             return None
         year = f"the {row[1][:4]}-{row[1][-2:]} school year"
         who = p["name"] if p["kind"] == "school" else f"Public schools in {p['name']}"

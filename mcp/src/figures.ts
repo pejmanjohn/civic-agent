@@ -1,11 +1,11 @@
-import { fileOf } from "./files";
-import { nearest } from "./suggestions";
+import { fileOf } from "./files.ts";
+import { nearest } from "./suggestions.ts";
 import { z } from "zod";
-import { figurePages, pages } from "./routes";
+import { figurePages, pages } from "./routes.ts";
 
-import { UserError } from "./errors";
-import { adjustments, prices } from "./prices";
-import { invalidPeriod, series, prohibitedBreak } from "./comparability";
+import { UserError } from "./errors.ts";
+import { adjustments, prices } from "./prices.ts";
+import { invalidPeriod, series, prohibitedBreak } from "./comparability.ts";
 export { UserError };
 
 export const key = z.strictObject({
@@ -191,6 +191,16 @@ async function present(
       after = population?.[i + rows.length];
     const result = {
       ...figure,
+      answers: [
+        figure.category ? `only ${figure.category}` : "in all",
+        options.per
+          ? `for each ${options.per}`
+          : figure.measure_id.endsWith("_per_student")
+            ? "for each student"
+            : "",
+      ]
+        .filter(Boolean)
+        .join(", "),
       page,
       source_page: figure.source_id.startsWith("us/") ? figure.url : pages.source(figure.source_id),
       ...(price && { inflation: price.method, adjusted_value: adjusted }),

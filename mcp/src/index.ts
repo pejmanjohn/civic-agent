@@ -3,29 +3,29 @@ import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import type { InferEnv } from "cf/config";
 import type config from "../cloudflare.config";
-import { displayName, publicBase } from "./config";
-import { UserError, comparison, lookup } from "./figures";
-import { search } from "./search";
-import { place, placeInput, findData } from "./place";
-import { resolve } from "./lookup";
-import { zipAreas, zipIn } from "./zips";
-import { site } from "./place-page";
-import { comparePlaces, figure, once } from "./national";
-import { trouble } from "./trouble";
-import { compareAnything } from "./compare";
-import { localPeers } from "./local-peers";
-import { database, type Databases } from "./data";
-import { dictionary, query, queryInput } from "./sql";
-import { clientLimit } from "./limits";
-import { rank, ranking } from "./rank";
-import { next } from "./next";
-import { send } from "./links";
-import { address, placeAt, who } from "./address";
-import { file, liveJson, tidy } from "./live";
-import { person } from "./people";
-import { shareCard } from "./share";
-import { published } from "./wanted";
-import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations";
+import { displayName, publicBase } from "./config.ts";
+import { UserError, comparison, lookup } from "./figures.ts";
+import { search } from "./search.ts";
+import { place, placeInput } from "./place.ts";
+import { changeAnything, findData } from "./find.ts";
+import { resolve } from "./lookup.ts";
+import { zipAreas, zipIn } from "./zips.ts";
+import { site } from "./place-page.ts";
+import { comparePlaces, figure, once } from "./national.ts";
+import { trouble } from "./trouble.ts";
+import { localPeers } from "./local-peers.ts";
+import { database, type Databases } from "./data.ts";
+import { dictionary, query, queryInput } from "./sql.ts";
+import { clientLimit } from "./limits.ts";
+import { rank, ranking } from "./rank.ts";
+import { next } from "./next.ts";
+import { send } from "./links.ts";
+import { address, placeAt, who } from "./address.ts";
+import { file, liveJson, tidy } from "./live.ts";
+import { person } from "./people.ts";
+import { shareCard } from "./share.ts";
+import { published } from "./wanted.ts";
+import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations.ts";
 
 type Env = InferEnv<typeof config.worker>;
 
@@ -87,8 +87,10 @@ const compareInput = z.strictObject({
 
 function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext) {
   // Setting places beside each other reads as much as a rank does, so they share a limit.
-  const analysis = async () =>
-    (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
+  // A question asks once, however many parts of the answer need it.
+  let allowed: Promise<boolean> | undefined;
+  const ask = async () => (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
+  const analysis = () => (allowed ??= ask());
   const visit = { ctx, address: key, analysis };
   const run = (tool: string, input: unknown, work: () => Promise<unknown>, structured = false) =>
     attempt(work, structured, (error) => ctx.waitUntil(trouble(data.LIVE, tool, error, input)));
@@ -115,7 +117,13 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
       annotations,
       inputSchema: search,
     },
-    ({ query }) => run("find_data", query, () => findData(data, query, visit)),
+    ({ query }) =>
+      run("find_data", query, () =>
+        findData(data, query, {
+          ...visit,
+          failed: (error) => ctx.waitUntil(trouble(data.LIVE, "find_data", error, query)),
+        }),
+      ),
   );
   mcp.registerTool(
     "place",
@@ -159,7 +167,7 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
           ? comparePlaces(data, { items, per, inflation, keep_up }).then(once)
           : analysis().then((ok) => {
               if (!ok) throw new UserError("Analysis rate limit reached. Retry in one minute.");
-              return compareAnything(data, asked, (place, question) => localPeers(data, place, question));
+              return changeAnything(data, asked, (place, question) => localPeers(data, place, question));
             }),
       ),
   );
