@@ -29,6 +29,7 @@ Read a place card from `GET /<place>.json` (for example `/id/boise.json`) with i
 | Address | What it does |
 | --- | --- |
 | `GET /next?for=<place>` or `/next/<id>` | Gives one thing to add or read, holds it for 15 minutes and offers another. `&begun=<id>` with its token says that work began: then it is held for 90 minutes and shows on the map. `./civic new` and `./civic read` send it. `&kind=check` gives a record to read. `&token=` returns the same thing. `&drop=<id>` with its token lets it go. A name that fits two places returns `which` and holds nothing. |
+| `POST /send` | A link to an official page, from somebody with no account. See below. |
 | `GET /live.json` | The file a workflow writes to the `live` branch, joined with the holds that somebody has begun. Kept for a minute. If GitHub is silent, it uses the last good copy. |
 | `GET /next?keep=1` | For an agent that takes one thing after another. `&token=` with the same token gives the next one, `&drop=<id>` lets one go first, and `&kind=check` gives only records to read. |
 
@@ -41,6 +42,35 @@ Link previews, crawlers, pages read ahead and `HEAD` get nothing and hold nothin
 **Answers about the country** are in `build/answers/us`. [national.mjs](scripts/national.mjs) works out every number in them again against `us.db` and writes them to `build/site/national`. They travel beside the pages, because in the national database one changed word would mean loading all of it again. `npm run load` and `--prepare` run it. The first run takes about a minute, and an answer that hasn't changed comes from `build/replayed`. Their ids start with `answer:us/`. `find_data` and `search` put the line about the place somebody named first.
 
 `GET /where` says which state a visitor is in, as Cloudflare guesses it, so that a page can open with their own. Nothing is stored.
+
+**Links from people with no account.** The page posts JSON to `/send` on its own origin, with exactly these three fields. `record` is one of the ids on the list, and never `payments`.
+
+```json
+{"place": "or/eugene", "record": "budget", "link": "https://www.eugene-or.gov/budget"}
+```
+
+Every answer is JSON with `ok` and `say`. `say` is ready to show as it is, as text.
+
+```json
+{"ok": true, "place": {"id": "or/eugene", "name": "Eugene, Oregon"}, "record": "budget", "waiting": 1,
+ "say": "Thank you. The next agent that takes Eugene’s budget opens your link."}
+```
+
+| `ok` | Status | `why` | When, and what else comes with it |
+| --- | --- | --- | --- |
+| true | 200 | | Kept, or kept before. `waiting` counts the links nobody has opened yet for this place. |
+| true | 200 | | `known: true`: we have that page. `enough: true`: three wait for this record already. Neither keeps the link. |
+| false | 422 | `official` | We can’t tell whose site it is. `github` is the form with the three fields filled in. |
+| false | 422 | `address`, `secure`, `forwards`, `long` | It isn’t a web address, starts with http://, sends people on to another page, or is too long. |
+| false | 409 | `here`, `opened` | We have the record, and `page` is where. Or an agent opened that link, and it wasn’t the record. |
+| false | 429 | `often`, `full` | Two links a minute from one address, and 1,000 a day from everybody. `github` still works. |
+| false | 400, 404, 415 | `address`, `place`, `record` | Something is missing or unknown. |
+| false | 422 | `record` | Lists of payments can hold private names. |
+| false | 403, 503 | `origin`, `down` | It came from another website. Or it couldn’t be kept just now. |
+
+Show how many links wait with `links_waiting` in `/live.json`, by place id. The site never shows a link that somebody sent.
+
+[src/links.ts](src/links.ts) keeps the place, the record, the link and the day, and nothing about who sent it. It never opens a link. It takes the place’s own website, its county’s and its state’s, any `.gov`, `.edu` for a school, and a document host such as Legistar when the place’s own name is in the address. [engine/wanted.py](../engine/wanted.py) makes the list of those hosts from the addresses in our own records. `/next` offers the first link that came in, after pages that agents found, as `"known": "sent"`. `&wrong=<id>` with the token of whoever holds the record throws it out for good, and `./civic next --wrong-page <id>` sends that. A link that nobody opens goes after 90 days.
 
 **`LIVE`** is the one database that people change. [local.ts](scripts/local.ts) lists its tables. The publisher makes `civic-live` once, never replaces it, and runs `CREATE … IF NOT EXISTS` at each release. Only ever add to the list. It holds no address, no name and no words of a question. Each hour the Worker deletes holds older than a day and counts of questions older than 31 days. What a loop was given stays a month, so that it never gets the same thing twice. `trouble` counts errors by day and tool, with every word of the question taken out, for a month.
 

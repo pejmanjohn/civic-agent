@@ -18,6 +18,7 @@ import { dictionary, query, queryInput } from "./sql";
 import { clientLimit } from "./limits";
 import { rank, ranking } from "./rank";
 import { next } from "./next";
+import { send } from "./links";
 import { file, liveJson, tidy } from "./live";
 import { person } from "./people";
 import { published } from "./wanted";
@@ -274,6 +275,23 @@ async function named(data: Databases, ctx: ExecutionContext) {
   return [...kept, ...[...now.now, ...now.new].flatMap((n) => (n as { by?: string | null }).by ?? [])];
 }
 
+/** A body up to a size, or nothing when it is bigger. */
+async function atMost(stream: ReadableStream<Uint8Array>, size: number) {
+  const reader = stream.getReader();
+  const body = new Uint8Array(size);
+  let length = 0;
+  for (;;) {
+    const chunk = await reader.read();
+    if (chunk.done) return body.subarray(0, length);
+    if (length + chunk.value.length > size) {
+      await reader.cancel();
+      return;
+    }
+    body.set(chunk.value, length);
+    length += chunk.value.length;
+  }
+}
+
 async function handle(
   request: Request<unknown, IncomingRequestCfProperties>,
   env: Env,
@@ -291,12 +309,15 @@ async function handle(
     return person(url.pathname.slice(8), request.method, () => named(data, ctx), ctx);
   const find = ["/find", "/find/"].includes(url.pathname);
   const handsOut = /^\/next(?:\/|$)/.test(url.pathname);
-  if (!find && !handsOut && !["/mcp", "/mcp/"].includes(url.pathname))
+  // The page to send a link from has the same address.
+  const sending = url.pathname === "/send" && request.method === "POST";
+  if (!find && !handsOut && !sending && !["/mcp", "/mcp/"].includes(url.pathname))
     return site(request, env.ASSETS, (env as unknown as Databases).DB_us, ctx);
   const { key, connector } = clientLimit(request.headers);
   if (!(await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success)
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
   if (handsOut) return next(request, data, ctx, key);
+  if (sending) return send(request, data, key, request.body ? await atMost(request.body, 4096) : undefined);
   if (find) {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     const parsed = search.safeParse({ query: url.searchParams.get("q") });
@@ -316,26 +337,15 @@ async function handle(
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json")
     return new Response(null, { status: 415 });
   if (!request.body) return new Response(null, { status: 400 });
-  const reader = request.body.getReader();
-  const body = new Uint8Array(16384);
-  let length = 0;
-  for (;;) {
-    const chunk = await reader.read();
-    if (chunk.done) break;
-    if (length + chunk.value.length > body.length) {
-      await reader.cancel();
-      return new Response(null, { status: 413 });
-    }
-    body.set(chunk.value, length);
-    length += chunk.value.length;
-  }
-  const decoded = new TextDecoder().decode(body.subarray(0, length)).trimStart();
+  const body = await atMost(request.body, 16384);
+  if (!body) return new Response(null, { status: 413 });
+  const decoded = new TextDecoder().decode(body).trimStart();
   if (!decoded.startsWith("{")) return new Response("Send one JSON-RPC object per POST.", { status: 400 });
   url.pathname = "/mcp";
   const incoming = new Request(url, {
     method: "POST",
     headers: request.headers,
-    body: body.subarray(0, length),
+    body,
   });
   const handler = createMcpHandler(() => server(env, key, connector, ctx), {
     allowedHostnames: allowed,

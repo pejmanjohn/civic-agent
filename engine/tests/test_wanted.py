@@ -44,6 +44,13 @@ class Wanted(unittest.TestCase):
             wanted.write(folder, ledger, saved)
         return {str(f.relative_to(folder / "site/wanted"))[:-5]: json.loads(f.read_text()) for f in (folder / "site/wanted").rglob("*.json")}
 
+    def test_the_document_hosts_come_from_our_own_records(self):
+        found = wanted.document_hosts()
+        self.assertIn("legistar.com", found)          # seattle.legistar.com, in Washington's records.
+        # Anybody can put a file on these, and records here use them.
+        self.assertFalse({"amazonaws.com", "arcgis.com", "box.com", "windows.net", "github.com"} & set(found))
+        self.assertEqual([wanted._bare(n) for n in ("City of Seattle", "seattle", "cityofseattle", "Lane County", "St. Joseph County")], ["seattle"] * 3 + ["lane", "stjoseph"])
+
     def test_an_item_has_the_shape_the_contract_names(self):
         first = self.build()["id"][0]
         self.assertEqual(set(first), {"id", "place", "record", "kind", "title", "why", "lights", "people", "where", "file", "format", "known", "notes", "asked", "score"})

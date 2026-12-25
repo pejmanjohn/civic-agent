@@ -31,7 +31,7 @@ def parser() -> argparse.ArgumentParser:
     came = {"default": "", "help": "from https://civic.sh/next, so that it stays held for you while you work"}
     add("next", next_, "one record for you to add, held while you work. With no place, what is needed most anywhere",
         ("text", {"nargs": "*", "help": "a place, or anywhere"}), check={**yes, "help": "somebody else's record to read instead"},
-        drop={**yes, "help": "let go of what is held for you"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
+        drop={**yes, "help": "let go of what is held for you"}, wrong_page={"default": "", "metavar": "RECORD", "help": "the page a neighbor sent isn't the record, so nobody gets it again"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
         keep_going={**yes, "help": "one thing after another, whatever is needed most, until you stop it"}, yes={**yes, "help": "they said yes to sending each one as it is ready"},
         job={"default": "", "metavar": "ANSWER", "help": "do they work for a city, county, school district or state, for a campaign, or for a company that sells to one"},
         no_name={**yes, "help": "keep their GitHub name off civic.sh"}, at_once={"type": int, "default": 0, "metavar": "3", "help": "how many can be open at the same time"},
@@ -177,8 +177,8 @@ def next_(args):
                 return _stop(wrong)
             print("Written down. That is all for this one.")
             return 0
-    if args.drop:
-        print(hand.drop())
+    if args.drop or args.wrong_page:
+        print(hand.wrong_page(args.wrong_page) if args.wrong_page else hand.drop())
         return 0
     words, place = " ".join(args.text), None
     words, record = _named(words)

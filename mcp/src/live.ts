@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Databases } from "./data";
+import { oldLinks, waitingFor } from "./links.ts";
 
 /** Something is held for 90 minutes from when work begins. Until then it is only held for 15, because anybody can open
     /next, and a crawler or a joker shouldn't keep a record from the person who would add it. */
@@ -13,7 +14,7 @@ export const enough = 5;
 export const today = (at = Date.now()) => new Date(at).toISOString().slice(0, 10);
 /** 2026-12-26T00:32:00Z */
 export const stamp = (at = Date.now()) => new Date(at).toISOString().slice(0, 19) + "Z";
-const ago = (days: number) => today(Date.now() - days * day);
+export const ago = (days: number) => today(Date.now() - days * day);
 
 const words = z.string().max(400);
 const count = z.number().nonnegative().catch(0);
@@ -175,12 +176,13 @@ async function join(env: Databases, ctx: ExecutionContext) {
   const [said, wanted, rows] = await Promise.all([
     file(env, ctx),
     asked(env, ctx),
-    env.LIVE.batch<{ id: string; at: number; times: number }>([
+    env.LIVE.batch<{ id: string; at: number; times: number; place: string; n: number }>([
       env.LIVE.prepare(
         // Opening an address isn't work. Only what somebody has begun shows on the map.
         "SELECT h.id,min(b.at) at FROM holds h JOIN begun b ON b.token=h.token WHERE h.at>? GROUP BY h.id ORDER BY at DESC LIMIT 200",
       ).bind(Date.now() - held),
       env.LIVE.prepare("SELECT coalesce(sum(times),0) times FROM started WHERE day>?").bind(ago(7)),
+      waitingFor(env.LIVE),
     ]).catch(() => undefined),
   ]);
   // Somebody reading a record isn't adding it.
@@ -215,6 +217,8 @@ async function join(env: Databases, ctx: ExecutionContext) {
     fixed: said.fixed,
     readers_wanted: said.readers_wanted,
     asked: wanted,
+    // How many links people sent that nobody has opened. Never the links.
+    links_waiting: Object.fromEntries((rows?.[2].results ?? []).map((r) => [r.place, r.n])),
   };
 }
 
@@ -249,6 +253,7 @@ export async function tidy(db: D1Database) {
     db.prepare("DELETE FROM begun WHERE token NOT IN (SELECT token FROM holds)"),
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
+    oldLinks(db),
     db.prepare("DELETE FROM trouble WHERE day<?").bind(ago(31)),
   ]);
 }

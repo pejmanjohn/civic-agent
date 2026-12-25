@@ -14,7 +14,7 @@ from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
-from engine import github, records, registry, source
+from engine import check as rules, github, records, registry, source
 
 FOLDER = registry.FOLDER / "wanted"
 FIELDS = ("source", "record", "topic", "title", "publisher", "url", "file", "covers", "places", "years", "format", "access", "notes")
@@ -248,6 +248,30 @@ def _live(path) -> dict:
     return said if isinstance(said, dict) else {}
 
 
+def _bare(name: str) -> str:
+    """seattle for Seattle, City of Seattle and seattle, so that a name and a part of an address can be the same."""
+    plain = re.sub(r"[^a-z]", "", re.sub(r"\b(county|parish|borough|township|city|town|village)\b( of\b)?", " ", name.lower()))
+    return re.sub(r"^(cityof|townof|villageof|countyof)", "", plain)
+
+
+def document_hosts() -> list[str]:
+    """Websites that keep documents for many places, each under its own name, such as legistar.com for seattle.legistar.com.
+    They come from the addresses in our own records, so the list grows with them. A website where anybody can put a file
+    isn't in it, because no place in our records has its own name there."""
+    used = {(row["source"].split("/")[0], row[k]) for state in registry.states() for row in rows(state) for k in ("url", "file")}
+    for path in [*source.PLACES.rglob("*.json"), *source.PLACES.rglob("*.md")]:
+        state = path.relative_to(source.PLACES).parts[0]
+        used |= {(state, url) for url in re.findall(r"https://[\w.-]+", path.read_text(encoding="utf-8", errors="ignore"))}
+    hosts = {(state, host) for state, url in used if url for host in [rules._host(url)] if host.count(".") > 1}
+    names = {state: {_bare(p.name) for p in registry.places(state).values() if p.kind in ("city", "town", "county", "state")} for state in {s for s, _ in hosts} & set(registry.states())}
+    found = set()
+    for state, host in hosts:
+        label, parent = _bare(host.rsplit(".", 2)[0]), ".".join(host.split(".")[-2:])
+        if len(label) > 3 and label in names.get(state, ()) and not rules._is_official(host, {}) and not rules._owners(host):
+            found.add(parent)
+    return sorted(found)
+
+
 def write(build: Path, ledger=None, live=None) -> None:
     """`ledger` is a folder with the reads people did. `live` is a saved copy of civic.sh/live.json, for what is waiting and what people asked for."""
     said, best = _live(live), []
@@ -265,6 +289,8 @@ def write(build: Path, ledger=None, live=None) -> None:
             count += len(found)
             best += found[:BEST]
             files += [i for i in found if i["id"] in covers or i["kind"] == "check"]
+    # What POST /send needs to tell a place's own website from anybody's. engine/check.py keeps the same rule.
+    (folder / "hosts.json").write_text(encode({"shared": sorted(rules.shared_hosts()), "documents": document_hosts()}), encoding="utf-8")
     (folder / "about.json").write_text(encode({"covers": covers, "lit": sorted(lit.states)}), encoding="utf-8")
     best.sort(key=lambda i: (-i["score"], i["kind"], i["id"]))
     (folder / "us.json").write_text(encode(best[:BEST]), encoding="utf-8")
