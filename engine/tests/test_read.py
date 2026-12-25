@@ -219,11 +219,11 @@ class Judging(Reading):
         (self.home / "cache/documents").mkdir(parents=True, exist_ok=True)
         for sha in ("../../secret", str(secret), "a" * 63, "g" * 64):
             self.proof["documents"][0]["sha256"] = sha
-            s = self.load()
-            self.assertEqual(read._documents(s), {})
-            self.assertIn("nobody should open", self.civic("read", "id/boise/budget", "--draw", DRAW, expect=2))
-            seen = read.judge(f"```json\n{json.dumps({'read': 1, 'source': s.id, 'draw': DRAW, 'mark': read.mark(s.folder)})}\n```", s, DRAW)
-            self.assertFalse(seen["ok"])
+            with self.assertRaisesRegex(source.SourceError, "the 64 letters and numbers"):
+                self.load()
+            said = self.civic("read", "id/boise/budget", "--draw", DRAW, expect=2)
+            self.assertIn("the 64 letters and numbers", said)
+            self.assertNotIn("20,164,159", said)
 
     def test_a_read_the_machine_could_not_follow_does_not_count(self):
         said = self.said()
