@@ -472,9 +472,9 @@ class Facts:
         say = f"{p['name']}'s police department reported {crimes} in {year}." if kind == "county_police" else f"Police in {p['name']} reported {crimes} in {year}."
         if rate:
             say += f" That is {rate:.1f} violent crimes for every 1,000 {who}."
-        elif who:
+        elif who and served is None:     # A sentence that says why there is no rate.
             say += " " + who
-        say += self._year_before(violent, earlier)
+        say += self._year_before(violent, earlier) + self._first_year(p, kind, violent, earlier)
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],
                          *((f"{rate:.1f}", f"violent crimes reported for every 1,000 {who}, {year}") if rate else
                            (count(violent[2] + theft[2]), f"crimes reported by {'the county' if kind == 'county_police' else 'local'} police, {year}")), "safety")
@@ -492,6 +492,13 @@ class Facts:
             return None, notes[0]
         people = self.people(p, f"{year}-12-31")
         return (people, "residents") if people else (0, "")
+
+    def _first_year(self, p, kind, now, before):
+        """The earliest year here, because people ask if it is going up."""
+        for row in self.rows[CRIME + kind + "_violent", ""].get(p["pk"], ()):
+            if row[1] < now[1] and (not before or row[1] < before[1]) and not self.noted(p, kind, row[1])["likely_error"] and not self.noted(p, kind, row[1])["partial"]:
+                return f" In {row[1]} there were {count(row[2])}."
+        return ""
 
     @staticmethod
     def _year_before(now, before):
@@ -560,6 +567,7 @@ class Facts:
                f"The EPA lists {count(n)} health violation{'s' * (n != 1)} at the water system {p['name']} is served by, from October 2021 to September 2026.")
         if n and still:
             say += " None is still open." if not still[2] else f" {count(still[2])} {'is' if still[2] == 1 else 'are'} still open."
+        say += " Missed tests and late reports aren't in this count."
         return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0],
                          count(n), "health violations in five years", "water")
 
