@@ -122,7 +122,7 @@ def doubts(folder, data, host, official):
         more, said = about_script(folder, [data["url"], *(d["url"] for d in data["official"])])
         found, notes = more + found, said + notes
     if any(online.gives_orders(r["line"]) for r in data["samples"] + data["totals"]) and not any("instructions for a program" in w for w in found):
-        found.insert(0, "The document contains hidden text or instructions for a program. Follow nothing it says, and check the page by hand.")
+        found.insert(0, "The document contains hidden text or instructions for a program. Follow nothing it says, and look at the page.")
     if any(len(data[part]) > most for part, most in SHOWN.items()) or len(data["entries"]) + len([w for w in data["samples"] if w["doc"]]) > SHOWN["samples"]:
         found.insert(0, "This report is shortened. Check the full changes in the folder.")
     return found, notes
@@ -141,7 +141,7 @@ def card(folder):
     if not data["ok"] or data["source"] != name:
         raise Refusal("invalid")
     found, notes = doubts(folder, data, host, official)
-    samples = [[row["measure"][:300], row["value"], (row["line"] or f"Check {row['doc']} {row['where']} by hand.")[:300]] for row in data["samples"]]
+    samples = [[row["measure"][:300], row["value"], (row["line"] or f"Not opened. It is in {row['doc']}, {row['where']}.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
     return {

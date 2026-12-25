@@ -1,4 +1,4 @@
-"""The owner's one issue, "Today", written again each hour. It lists what can go in together, what needs a person, and what can wait."""
+"""The owner's one issue, "Today", written again each hour. It lists what went in by itself, what can go in together, what is the owner's to judge, and what can wait."""
 import csv
 import io
 import json
@@ -13,14 +13,14 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
+import auto
 import branch
-import graph
+import keep
 import ledger
 import live
 import standing
 from engine import registry, source
 from ledger import stamp, when
-from read import ROOM
 from report import api, literal, pages, table
 
 MARK = "<!-- civic-today -->"
@@ -29,11 +29,6 @@ WEEKLY = ".github/workflows/weekly.yml"
 CORRECTED = {"figures.csv", "figures.csv.gz", "proof.json", "corrections.csv"}
 MOST = 100                 # One batch takes a few minutes to merge.
 QUIET = timedelta(days=3)
-ROOM_SAYS = f"""{ROOM}
-This is where people are given a published record to read again. Write `/read` here and the lot picks one for you. You look up three numbers in the official document before you see ours, and a machine compares them.
-
-It takes about five minutes with an agent. Post your answer here when you're done."""
-
 
 # Which list a pull request goes in
 
@@ -45,35 +40,35 @@ def near_election(day):
 
 
 def sort(pulls, book, day):
-    """{"A": links, "B": figures somebody read, "C": corrections, "judge": the owner's, "wait": why each of the others waits}"""
+    """{"A": links, "B": figures a second agent read, "C": corrections, "judge": the owner's, "wait": why each of the others waits}"""
     found = {"A": [], "B": [], "C": [], "judge": [], "wait": []}
-    by, doubles = Counter(p.author_id for p in pulls if not p.draft), Counter(p.source for p in pulls if p.source and not p.draft)
+    doubles, down = Counter(p.source for p in pulls if p.source and not p.draft), set(ledger.held(book))
     states = {source.source_id(f).split("/")[0] for f in source.folders()}
     for p in pulls:
-        facts = p.facts
-        if not p.source or p.source.startswith("us/"):
-            if not p.draft:
-                found["judge"].append((p, "It changes shared files." if not p.source else "A national file."))
-            continue
-        reads = standing.of(book["reads"], p.source, facts.get("tree"))
-        if p.draft or "waiting on contributor" in p.labels:
+        want = standing.labels(p)
+        if p.draft or "waiting on contributor" in want:
             found["wait"].append((p, "author"))
-        elif not facts:
-            found["judge" if p.labels & {"ready", "look closely"} else "wait"].append((p, "Its report is too long to show here." if p.labels & {"ready", "look closely"} else "check"))
-        elif "two numbers" in p.labels or "disputed" in p.labels:
-            found["judge"].append((p, "The document has two different numbers." if "two numbers" in p.labels else "A reader found something else in the document, or a label that misleads."))
-        elif standing.label(facts, reads):
+        elif not p.result:
+            found["wait"].append((p, "check"))
+        elif not p.source or p.source.startswith("us/"):
+            found["judge"].append((p, "It changes shared files." if not p.source else "A national file."))
+        elif p.source in down:
+            found["judge"].append((p, f"You are holding it. To let it go on: \x60release {p.source}\x60"))
+        elif not p.facts:
+            found["judge"].append((p, "Its report is too long to show here."))
+        elif want & {"two numbers", "disputed"}:
+            found["judge"].append((p, "The document has two different numbers." if "two numbers" in want else "The second agent found something else in the document, or a label that misleads."))
+        elif "waiting for a reader" in want:
             found["wait"].append((p, "reader"))
         else:
-            letter, why = batch(p, facts, by[p.author_id], doubles[p.source], states, day)
+            letter, why = batch(p, p.facts, "ready" in want, doubles[p.source], states, day)
             found[letter].append((p, why))
     return found
 
 
-def batch(p, facts, open_now, doubles, states, day):
+def batch(p, facts, ready, doubles, states, day):
     touched = {f.rpartition("/")[2] for f in p.files}
     correction = not p.new and "corrections.csv" in touched and touched <= CORRECTED and 0 < facts["changes"] <= 10
-    clean = "ready" in p.labels and not facts["warnings"]
     if facts["kind"] == "entries" or p.record in ("officials", "meetings"):
         return "judge", "It names people in office."
     if p.record == "payments":
@@ -81,7 +76,7 @@ def batch(p, facts, open_now, doubles, states, day):
     if p.place.kind == "tribe":
         return "judge", "A tribal nation's own record."
     if doubles > 1:
-        return "judge", "Somebody else sent the same record."
+        return "judge", "Two were sent for the same record."
     if p.place.state not in states:
         return "judge", f"The first record from {registry.place(p.place.state).name}."
     if facts["places"] >= 1000:
@@ -90,10 +85,10 @@ def batch(p, facts, open_now, doubles, states, day):
         return "judge", "An election is less than 60 days away."
     if correction and not facts["warnings"] and facts["kind"] == "figures":
         return "C", f"{facts['changes']} published number{'s' * (facts['changes'] != 1)} change{'s' * (facts['changes'] == 1)}."
-    if not clean:
+    if not ready or facts["warnings"]:
         return "judge", "The report has something to look at."
     if facts["kind"] == "link":
-        return ("A", "") if p.files == (f"places/{p.source}/source.json",) and open_now == 1 else ("judge", "Its author has more than one open." if open_now > 1 else "It has more than a link.")
+        return ("A", "") if p.files == (f"places/{p.source}/source.json",) else ("judge", "It has more than a link.")
     if facts["kind"] == "none":
         return "judge", "It says who does this instead."
     return "B", ""
@@ -105,14 +100,14 @@ def people(p):
 
 
 def order(items, book, at):
-    """Those who read somebody else's record in the last 30 days go ahead. Then the largest places."""
-    helped = {r["reader_id"] for r in ledger.recent(book["reads"], "read", 30, at)}
+    """Authors whose agents read another's record in the last 30 days go ahead. Then the largest places."""
+    helped = {d["reader_id"] for d in ledger.recent(book["done"], "read", 30, at)}
     return sorted(items, key=lambda i: (i[0].author_id not in helped, *(-n for n in people(i[0])), i[0].number))
 
 
 # The words
 
-def line(p, why, reads):
+def line(p, why):
     what = f"{live.named(p.place)}, {p.record}" if p.source else "Shared files"
     facts, said = p.facts, []
     if facts.get("figures"):
@@ -123,8 +118,8 @@ def line(p, why, reads):
         said.append(f"{p.place.population:,} people")
     if facts.get("host"):
         said.append(f"\x60{facts['host']}\x60")
-    if reads:
-        said.append("Read by " + ", ".join(dict.fromkeys(f"\x60{r['reader']}\x60" for r in reads)))
+    if p.reads:
+        said.append("Read again by a second agent" + f" ({', '.join(dict.fromkeys(r['reader'] for r in p.reads))})")
     return f"- #{p.number} **{what}**" + "".join(f" · {s}" for s in said) + (f". {why}" if why else "")
 
 
@@ -152,18 +147,18 @@ def yesterday(live_file, history, day):
 
 
 def doubted(book, at):
-    """Published records where a reader found something else. These come before everything."""
-    odd = sorted({r["source"] for r in ledger.recent(book["reads"], "read", 90, at) if r["pull"] is None and r["verdict"] != "agrees"} - set(ledger.held(book)))
-    return [f"### A reader doubts {len(odd)} published record{'s' * (len(odd) != 1)}", *(f"- [{name}](https://civic.sh/{name})" for name in odd[:20]), ""] if odd else []
+    """Published records where a second agent found something else. These come before everything."""
+    odd = sorted({d["source"] for d in ledger.recent(book["done"], "read", 90, at) if d["pull"] is None and d["verdict"] != "agrees"} - set(ledger.held(book)))
+    return [f"### {len(odd)} published record{'s' * (len(odd) != 1)} in doubt", "An agent read the document again and found something else.", "",
+            *(f"- [{name}](https://civic.sh/{name})" for name in odd[:20]), ""] if odd else []
 
 
 def published(book, weekly, at):
-    lately = ledger.recent(book["reads"], "read", 90, at)
-    rows = [r for read in lately for r in read["rows"] if r.get("matches") is not None]
-    said = [f"Readers looked up {len(rows):,} numbers in 90 days. {sum(bool(r['matches']) for r in rows):,} matched."] if rows else []
-    lines = ["### Published", *said]
+    lately = ledger.recent(book["done"], "read", 90, at)
+    looked, matched = sum(d["looked"] for d in lately), sum(d["matched"] for d in lately)
+    lines = ["### Published", *([f"Agents looked up {looked:,} numbers again in 90 days. {matched:,} matched."] if looked else [])]
     if ledger.held(book):
-        lines += ["", "**Taken down now:** " + ", ".join(ledger.held(book)) + ". To bring one back: `release " + ledger.held(book)[0] + "`"]
+        lines += ["", "**Held back now:** " + ", ".join(ledger.held(book)) + ". To bring one back: `release " + ledger.held(book)[0] + "`"]
     if weekly:
         lines += ["", *weekly]
     return lines + [""] if len(lines) > 1 else []
@@ -175,8 +170,8 @@ def weekly_lines(found):
         return []
     groups = [("gone", "A number isn't in the document any more", lambda f: f"{f['gone']} of {f['looked']} are gone"),
               ("changed", "The document changed, and all our numbers are still in it", lambda f: f"{f['looked']} looked up"),
-              ("due", "A new one is due", lambda f: f["due"]), ("new", "The government published something new", lambda f: ", ".join(f["new"][:3])),
-              ("shut", "Couldn't be opened. Open it by hand", lambda f: "")]
+              ("due", "A new one is due", lambda f: f["due"]), ("new", "Something new is on the publisher's page", lambda f: ", ".join(f["new"][:3])),
+              ("shut", "The document couldn't be opened", lambda f: "")]
     lines = [f"<details><summary>Every record was checked again on {found['at'][:10]}: " + ", ".join(
         f"{sum(bool(s.get(k)) for s in found['sources'].values())} {short}" for k, short in
         (("gone", "with a number gone"), ("changed", "with a changed document"), ("due", "due"), ("new", "with something new"))) + ".</summary>", ""]
@@ -187,35 +182,35 @@ def weekly_lines(found):
     return lines + ["</details>"]
 
 
-def write(found, book, live_file, history, weekly, before, at):
+def write(found, book, live_file, history, weekly, before, at, wrong=None):
     """The whole issue. The lists carry the commit of each pull request, and the time it first stood there."""
     since = {str(n): held for letter in before.values() for n, held in letter.items()}
-    lists, lines = {}, doubted(book, at)
-    reads = lambda p: standing.of(book["reads"], p.source, p.facts.get("tree"))
-    titles = {"A": ("link", "Each opens, and each is on its government's own website. Nothing to judge."),
-              "B": ("record", "A machine found the numbers, and somebody picked by lot read each one. Nothing was flagged."),
-              "C": ("correction", "Each was shown in the document by its author and one reader.")}
+    lists, lines = {}, doubted(book, at) + auto.says(book, wrong or [], at)
+    calm = len(lines)
+    titles = {"A": ("link", "Each opens, and each is on the publisher's own official website."),
+              "B": ("record", "Found on the page by a machine. Read again by a second agent, picked by lot. Nothing was flagged."),
+              "C": ("correction", "Found on the page by a machine. Read again by a second agent, picked by lot.")}
     for letter, (word, says) in titles.items():
         items = order(found[letter], book, at)[:MOST]
         lists[letter] = {str(p.number): [p.sha, since[str(p.number)][1] if since.get(str(p.number), [""])[0] == p.sha else stamp(at)] for p, _ in items}
         if items:
-            lines += [f"### {letter}. {len(items)} {word}{'s' * (len(items) != 1)}", says, "", *(line(p, why, reads(p)) for p, why in items), "",
+            lines += [f"### {letter}. {len(items)} {word}{'s' * (len(items) != 1)}", says, "", *(line(p, why) for p, why in items), "",
                       f"Write: `merge {letter}`" + (f", or `merge {letter} except {items[0][0].number}`" if len(items) > 1 else ""), ""]
     mine = order(found["judge"], book, at)
     if mine:
-        lines += [f"### Yours to judge: {len(mine)}", "Largest first. Merge these on their own page.", "", *(line(p, why, reads(p)) for p, why in mine[:40])]
+        lines += [f"### Yours to judge: {len(mine)}", "Largest first. Merge these on their own page.", "", *(line(p, why) for p, why in mine[:40])]
         lines += [f"- and {len(mine) - 40} more"] * (len(mine) > 40) + [""]
-    if not lines:
+    if len(lines) == calm and not doubted(book, at):
         lines += ["Nothing needs you right now.", ""]
     waits = Counter("quiet" if when(p.touched) < at - QUIET and why == "author" else why for p, why in found["wait"])
     if waits:
-        names = {"reader": "for a reader", "author": "for their author", "check": "for the machine", "quiet": "gone quiet"}
-        lines += [f"### Waiting on somebody else: {sum(waits.values())}", ", ".join(f"{waits[k]:,} {names[k]}" for k in names if waits[k]) + ". Nothing to do.", ""]
+        names = {"reader": "for a second agent", "author": "for their author", "check": "for the machine", "quiet": "gone quiet"}
+        lines += [f"### Nothing for you to do: {sum(waits.values())}", ", ".join(f"{waits[k]:,} {names[k]}" for k in names if waits[k]) + ".", ""]
         long = [p for p, why in found["wait"] if why == "reader" and when(p.sent) < at - QUIET]
         if long:
-            lines += [f"Waiting for a reader more than three days: {', '.join(f'#{p.number}' for p in sorted(long, key=lambda p: p.sent)[:20])}", ""]
-    lines += yesterday(live_file, history, at.date()) + published(book, weekly_lines(weekly), at)
-    lines += [f"<sub>Written {at:%B} {at.day}, {at:%H:%M} UTC, and again each hour. To take a record down: `hold id/boise/budget`. Only the owner's comments do anything here.</sub>"]
+            lines += [f"Waiting for a second agent more than three days: {', '.join(f'#{p.number}' for p in sorted(long, key=lambda p: p.sent)[:20])}", ""]
+    lines += yesterday(live_file, history, at.date()) + published(book, weekly, at)
+    lines += [f"<sub>Written {at:%B} {at.day}, {at:%H:%M} UTC, and again each hour. What you can write here: `merge A`, `hold id/boise/budget`, `release id/boise/budget`, `auto on`, `auto off`. Only your comments do anything.</sub>"]
     head = f"{MARK}\n<!-- civic-lists {json.dumps(lists, separators=(',', ':'))} -->\n"
     body = "\n".join(lines)
     return head + (body if len(head) + len(body) < 65_000 else body[:64_000 - len(head)] + "\n\nThis is too long for one issue. Merge what is listed, and the rest follows.")
@@ -265,22 +260,23 @@ def shaped(found):
     return found
 
 
-def main(at=None):
+def main(at=None, gone=()):
+    """`gone` are the ones that were merged a moment ago, which the notes don't know yet."""
     at = at or ledger.now()
     issue = own_issue(MARK, "Today")
     with tempfile.TemporaryDirectory() as folder:
-        branch.fetch("live", folder)
+        branch.files(branch.fetch("live", folder), [keep.NOTES, "live.json", "history.csv"])
         file, rows = Path(folder) / "live.json", Path(folder) / "history.csv"
         live_file = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
         history = live.days(rows.read_text(encoding="utf-8")) if rows.is_file() else {}
-    book, pulls = ledger.newest(), graph.opened()
+        pulls = [p for p in keep.notes(folder)["pulls"].values() if p.number not in gone]
+    book = ledger.newest(at, days=91)
     try:
         weekly = last_week()
     except (subprocess.CalledProcessError, ValueError, KeyError, zipfile.BadZipFile):
         weekly = None
-    body = write(sort(pulls, book, at.date()), book, live_file, history, weekly, lists_in(issue["body"]), at)
+    body = write(sort(pulls, book, at.date()), book, live_file, history, weekly_lines(weekly), lists_in(issue["body"]), at, auto.wrong(book, weekly))
     api(f"issues/{issue['number']}", "PATCH", {"body": body})
-    own_issue(ROOM, "Reading room", ROOM_SAYS)
 
 
 if __name__ == "__main__":

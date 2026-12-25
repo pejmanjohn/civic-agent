@@ -1,8 +1,9 @@
-"""How many people have to read a record before it goes in, and what its reads say. The rules are in one place because three workflows ask."""
+"""How often a record is read again before it goes in, and what its reads say. The rules are in one place because several workflows ask."""
 
 READER = ("waiting for a reader", "disputed", "two numbers")
 KINDS = ("link", "none", "figures", "entries")
 NUMBERS = ("figures", "places", "reads", "warnings", "changes", "script")
+SHORT = ("reader", "reader_id", "author_id", "read", "verdict", "known", "words_count", "tree")
 
 
 def facts(meta, record, entries, figures, places, warnings, changes, script, mark, tree, host):
@@ -13,14 +14,14 @@ def facts(meta, record, entries, figures, places, warnings, changes, script, mar
             "warnings": warnings, "changes": changes, "script": script, "mark": mark, "tree": tree, "host": host}
 
 
-def of(reads, source, tree):
-    """The reads that still hold. `tree` is Git's own fingerprint of every file in the folder, so changing any of them means somebody reads again."""
-    return [r for r in reads if r["source"] == source and r["tree"] == tree]
+def of(reads, tree):
+    """The reads that still hold, in short. `tree` is Git's own fingerprint of every file in the folder, so changing any of them means another agent reads again."""
+    return tuple({k: r.get(k, True if k == "words_count" else None) for k in SHORT} for r in reads if r["tree"] == tree)
 
 
 def on_words(reads):
     """The reads whose judgment of the words counts. A small model finds the numbers and misses most words that mislead."""
-    return [r for r in reads if r.get("words_count", True)]
+    return [r for r in reads if r["words_count"]]
 
 
 def label(facts, reads):
@@ -34,3 +35,11 @@ def label(facts, reads):
     readers = {r["reader_id"] for r in reads}
     enough = len(readers) >= facts["reads"] and (facts["reads"] < 2 or any(r["known"] for r in reads))
     return "" if enough else "waiting for a reader"
+
+
+def labels(pull):
+    """What GitHub should show on a pull request. Ours to decide, so what stands there is never asked."""
+    if not pull.result:
+        return set()
+    more = label(pull.facts, pull.reads) if pull.facts and pull.result != "waiting on contributor" else ""
+    return {pull.result, more} - {""}

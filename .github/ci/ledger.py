@@ -1,4 +1,10 @@
-"""Who read what. Lines in the branch `ledger`, which are never changed once written."""
+"""Who read what, what the owner said, and what went in by itself. Lines in the branch `ledger`, which are never changed once written.
+
+reads/<source>.jsonl   every read of a record, in full. The build uses these
+draws/<day>.jsonl      what was handed out that day, and what was answered that day in short
+orders.jsonl           the owner's `hold`, `release`, `auto on` and `auto off`, and when the machine turned itself off
+auto.jsonl             what went in by itself
+on.jsonl               each time the site was published"""
 import json
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -7,6 +13,8 @@ from pathlib import Path
 import branch
 
 NAME = "ledger"
+WINDOW = 31                # Days. Nobody's turn depends on anything older.
+BOOKS = ("orders", "auto", "on")
 
 
 def now():
@@ -25,32 +33,47 @@ def _lines(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.is_file() else []
 
 
-def load(folder):
-    folder = Path(folder)
-    reads = sorted((r for path in sorted((folder / "reads").glob("*.jsonl")) for r in _lines(path)), key=lambda r: r["read"])
-    return {"reads": reads, "draws": _lines(folder / "draws.jsonl"), "holds": _lines(folder / "holds.jsonl")}
+def load(folder, at=None, days=WINDOW):
+    """The book of the last days. `draws` are what was handed out, `done` what was answered."""
+    folder, first = Path(folder), ((at or now()) - timedelta(days=days)).date().isoformat()
+    wanted = [n for n in branch.listed(folder) if n.startswith("draws/") and n[6:16] >= first] + [f"{b}.jsonl" for b in BOOKS]
+    branch.files(folder, wanted)
+    lines = [line for path in sorted((folder / "draws").glob("*.jsonl")) for line in _lines(path)]
+    return {"draws": [l for l in lines if "done" not in l], "done": [l for l in lines if "done" in l], **{b: _lines(folder / f"{b}.jsonl") for b in BOOKS}}
 
 
-def newest():
+def newest(at=None, days=WINDOW):
     with tempfile.TemporaryDirectory() as folder:
-        return load(branch.fetch(NAME, folder))
+        return load(branch.fetch(NAME, folder), at, days)
 
 
-def write(folder, file, line):
+def write(folder, file, *lines):
+    branch.files(folder, [file])
     path = Path(folder) / file
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as out:
-        out.write(json.dumps(line, ensure_ascii=False, separators=(",", ":")) + "\n")
+        out.writelines(json.dumps(line, ensure_ascii=False, separators=(",", ":")) + "\n" for line in lines)
 
 
 def file_of(source):
     return f"reads/{source.replace('/', '__')}.jsonl"
 
 
+def reads_of(folder, source):
+    """Every read of one record, in full."""
+    branch.files(folder, [file_of(source)])
+    return _lines(Path(folder) / file_of(source))
+
+
 def held(book):
-    """The sources that are taken down now. The last word on each one counts."""
-    last = {h["source"]: h["held"] for h in book["holds"]}
+    """The records the owner is holding back now. The last word on each one counts."""
+    last = {o["source"]: o["held"] for o in book["orders"] if "source" in o}
     return sorted(source for source, down in last.items() if down)
+
+
+def switch(book):
+    """The newest word on whether records go in by themselves: {"auto": "" or the letters of the lists, "at", "by", "why"}. Off until the owner says otherwise."""
+    return next((o for o in reversed(book["orders"]) if "auto" in o), {"auto": "", "at": "", "by": "", "why": ""})
 
 
 def recent(lines, key, days, at):

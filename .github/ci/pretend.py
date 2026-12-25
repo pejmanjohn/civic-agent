@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import tempfile
 import zipfile
@@ -13,13 +14,14 @@ from unittest import mock
 from engine.tests import sample            # First, because it drops the Git variables a hook sets.
 from engine import cli, download, read as reading, source
 from engine.tests.test_read import BOOK, ROWS, TOTALS, number
+import auto
 import branch
 import contribution
 import graph
+import keep
 import ledger
 import merge
 import proposed
-import published
 import read
 import report
 import today
@@ -50,7 +52,8 @@ class GitHub:
     def __init__(self, home):
         self.remote, self.at = home / "remote.git", START
         self.pulls, self.issues, self.comments, self.runs, self.zips = {}, {}, {}, {}, {}
-        self.users, self.dispatched, self.writes, self.asked, self.next = {}, [], [], 0, 1000
+        self.users, self.dispatched, self.writes, self.next = {}, [], [], 1000
+        self.names, self.rest, self.graph, self.said = {}, 0, 0, []          # What was spent: requests, points, and comments with their time.
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.remote)], check=True)
         for setting in ("uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"):
             git(self.remote, "config", setting, "true")
@@ -96,7 +99,8 @@ class GitHub:
             "head": {"ref": "add/$(curl nowhere)", "sha": sha, "repo": {"id": user["id"]}}})
         held["head"]["sha"], held["updated_at"], held["changed"] = sha, self.now, [*files, *(name for name, _ in links)]
         held.update(more)
-        self.issues[number] = {"number": number, "state": "open", "user": user, "body": "", "pull_request": {"url": f"https://api.github.com/repos/o/r/pulls/{number}"}}
+        held.setdefault("node_id", f"PR_{number}")
+        self.issues[number] = {"number": number, "state": "open", "user": user, "body": "", "node_id": f"PR_{number}", "pull_request": {"url": f"https://api.github.com/repos/o/r/pulls/{number}"}}
         return held
 
     def label(self, number, *names):
@@ -112,7 +116,10 @@ class GitHub:
                 "comment": {**made, "author_association": association}, **more}
 
     def _comment(self, number, body, user):
-        made = {"id": self.id(), "body": body, "user": user, "created_at": self.now}
+        id = self.id()
+        made = {"id": id, "node_id": f"IC_{id}", "body": body, "user": user, "created_at": self.now, "thread": number}
+        if user is BOT:
+            self.said.append(self.now)
         self.comments.setdefault(number, []).append(made)
         if number in self.pulls:
             self.pulls[number]["updated_at"] = self.now
@@ -124,63 +131,66 @@ class GitHub:
     def run(self, path, event, sha, conclusion="success", files=None, status="completed", **more):
         id = self.id()
         self.runs[id] = {"id": id, "run_attempt": 1, "path": path, "event": event, "head_sha": sha, "conclusion": conclusion, "status": status, "head_branch": "add/$(curl nowhere)",
-                         "head_repository": {"id": NEIGHBOR["id"], "owner": {"login": NEIGHBOR["login"]}}, **more}
+                         "head_repository": {"id": NEIGHBOR["id"], "owner": {"login": NEIGHBOR["login"]}}, "at": self.now, **more}
         if files:
             packed = io.BytesIO()
             with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED) as archive:
                 for name, data in files[1].items():
                     archive.writestr(name, data)
             self.zips[id] = (files[0], packed.getvalue())
+        self.runs[id]["head_repository"].setdefault("id", 0)
         return self.runs[id]
+
+    def comment(self, node):
+        return next((c for cs in self.comments.values() for c in cs if c["node_id"] == node), None)
+
+    def number(self, node):
+        return next(n for n, i in self.issues.items() if i["node_id"] == node)
 
     # What `gh api` answers
 
     def api(self, path, method="GET", data=None, binary=False):
-        self.asked += 1
+        self.rest += 1
         path, _, query = path.partition("?")
         query = dict(q.split("=", 1) for q in query.split("&") if q)
-        parts = path.split("/")
+        parts, first = path.split("/"), query.get("page", "1") == "1"
         if method != "GET":
             self.writes.append((method, path, data))
-        if parts[0] == "pulls" and len(parts) == 1:
-            return [p for p in self.pulls.values() if p["state"] == "open"]
+        if parts == ["labels"]:
+            self.names[data["name"]] = f"LA_{len(self.names)}"
+            return None
         if parts[0] == "pulls":
             pr = self.pulls.get(int(parts[1])) or refuse(404, "Not Found")
             return self._merge(pr, data) if parts[2:] == ["merge"] else json.loads(json.dumps(pr))
         if parts[:2] == ["issues", "comments"]:
-            held = next(c for cs in self.comments.values() for c in cs if c["id"] == int(parts[2]))
-            return held.update(body=data["body"]) if method == "PATCH" else None
+            return None
         if parts[0] == "issues":
-            return self._issue(parts, method, data, query)
+            return self._issue(parts, method, data, first)
         if parts[:2] == ["actions", "workflows"]:
             if parts[3] == "dispatches":
                 return self.dispatched.append(parts[2])
-            return {"workflow_runs": [r for r in reversed(self.runs.values()) if r["path"].endswith("/" + parts[2]) and query.get("head_sha") in (None, r["head_sha"])]}
+            found = [r for r in reversed(self.runs.values()) if r["path"].endswith("/" + parts[2]) and query.get("event") in (None, r["event"])
+                     and query.get("status") in (None, r["status"], r["conclusion"])]
+            return {"workflow_runs": found[:int(query["per_page"])] if first else []}
         if parts[:2] == ["actions", "runs"]:
             name, blob = self.zips.get(int(parts[2]), ("", b""))
             return {"artifacts": [{"id": int(parts[2]), "size_in_bytes": len(blob), "expired": False}] if name == query["name"] else []}
+        if parts == ["actions", "artifacts"]:
+            return {"artifacts": [{"id": n, "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[n]["at"], "workflow_run": {"id": n}} for n, (name, blob) in reversed(self.zips.items()) if name == query["name"]][:100] if first else []}
         if parts[:2] == ["actions", "artifacts"]:
             return self.zips[int(parts[2])][1]
         raise AssertionError(f"Nobody expected {method} {path}")
 
-    def _issue(self, parts, method, data, query):
+    def _issue(self, parts, method, data, first):
         if len(parts) == 1 and method == "GET":
-            return [i for i in self.issues.values() if i["state"] == "open" and "pull_request" not in i] if query.get("page", "1") == "1" else []
+            return [i for i in self.issues.values() if i["state"] == "open" and "pull_request" not in i] if first else []
         if len(parts) == 1:
             number = 1 + max(self.issues, default=0)
-            self.issues[number] = {"number": number, "state": "open", "user": BOT, "body": data["body"], "title": data["title"]}
+            self.issues[number] = {"number": number, "node_id": f"I_{number}", "state": "open", "user": BOT, "body": data["body"], "title": data["title"], "comments": 0}
             return self.issues[number]
-        number = int(parts[1])
         if len(parts) == 2:
-            return self.issues[number].update(data)
-        if parts[2] == "comments":
-            return self._comment(number, data["body"], BOT) if method == "POST" else self.comments.get(number, []) if query.get("page", "1") == "1" else []
-        if method == "POST":
-            return self.label(number, *data["labels"])
-        if method == "DELETE":
-            self.pulls[number]["labels"] = [l for l in self.pulls[number]["labels"] if l["name"] != parts[3].replace("%20", " ")]
-            return None
-        return self.pulls[number]["labels"] if query.get("page", "1") == "1" else []
+            return self.issues[int(parts[1])].update(data)
+        return self._comment(int(parts[1]), data["body"], BOT)
 
     def _merge(self, pr, data):
         if data["sha"] != pr["head"]["sha"]:
@@ -199,30 +209,53 @@ class GitHub:
     # What the GraphQL questions answer
 
     def ask(self, query, **values):
-        self.asked += 1
-        if query is graph.MINE:
-            mine = [p for p in self.pulls.values() if p["user"]["login"] == values["login"]]
-            return {"user": {"createdAt": self.users.get(values["login"], "2020-01-01T00:00:00Z")}, "search": {"nodes": [self._node(p, False) for p in mine]}}
+        self.graph += 1
+        if query.startswith("mutation"):
+            return {f"m{n}": self._say(kind, values[f"v{n}"]) for n, kind in enumerate(re.findall(r"m\d+: (\w+)\(", query))}
+        if query is graph.COMMENTS:
+            found = [self.comment(i) for i in values["ids"]]
+            return {"nodes": [c and {"id": c["node_id"], "body": c["body"], "createdAt": c["created_at"], "author": {"__typename": c["user"]["type"], "login": c["user"]["login"], "databaseId": c["user"]["id"]},
+                                     "url": f"https://github.com/o/r/{'pull' if c['thread'] in self.pulls else 'issues'}/{c['thread']}#issuecomment-{c['id']}"} for c in found]}
+        if query is graph.LABELS:
+            return {"repository": {"labels": {"nodes": [{"id": i, "name": n} for n, i in self.names.items()]}}}
         if query is graph.AUTHORS:
             wrote = [p for p in self.pulls.values() if p["merged"] and any(f.startswith(values["path"] + "/") for f in p["changed"])]
             return {"repository": {"ref": {"target": {"history": {"nodes": [{"associatedPullRequests": {"nodes": [{"author": {"databaseId": p["user"]["id"]}}]}} for p in wrote]}}}}}
-        states = {"OPEN": lambda p: p["state"] == "open", "MERGED": lambda p: p["merged"]}
-        found = [p for p in self.pulls.values() if any(states[s](p) for s in values["states"])]
+        if "pullRequest(number:" in query:
+            found = {n: self.pulls.get(int(n)) for n in re.findall(r"p(\d+): pullRequest", query)}
+            return {"repository": {f"p{n}": p and {"state": "MERGED" if p["merged"] else p["state"].upper(), "isDraft": p["draft"], "headRefOid": p["head"]["sha"], "baseRefName": "main"} for n, p in found.items()}}
+        if "user(login:" in query:
+            return {f"u{k[1:]}": {"createdAt": self.users.get(login, "2020-01-01T00:00:00Z")} for k, login in values.items()}
+        assert query is graph.PULLS, query
+        state = lambda p: "MERGED" if p["merged"] else p["state"].upper()
+        found = [p for p in self.pulls.values() if state(p) in values["states"]]
         key = {"CREATED_AT": "created_at", "UPDATED_AT": "updated_at"}[values["order"]["field"]]
         found.sort(key=lambda p: p[key], reverse=values["order"]["direction"] == "DESC")
         first = int(values["after"] or 0)
         return {"rateLimit": {"remaining": 900, "cost": 2}, "repository": {"pullRequests": {
-            "pageInfo": {"hasNextPage": len(found) > first + 50, "endCursor": str(first + 50)}, "nodes": [self._node(p, values["talk"]) for p in found[first:first + 50]]}}}
+            "pageInfo": {"hasNextPage": len(found) > first + 50, "endCursor": str(first + 50)}, "nodes": [self._node(p, state(p), values["talk"]) for p in found[first:first + 50]]}}}
 
-    def _node(self, p, talk):
-        kind = lambda u: "Bot" if u["type"] == "Bot" else "User"
-        there = lambda f: subprocess.run(["git", "-C", str(self.remote), "cat-file", "-e", f"{p.get('based', 'main')}:{f}"], capture_output=True).returncode == 0
-        node = {"number": p["number"], "isDraft": p["draft"], "createdAt": p["created_at"], "updatedAt": p["updated_at"], "mergedAt": p["merged_at"], "headRefOid": p["head"]["sha"],
-                "mergeCommit": {"oid": p["merge_commit_sha"]} if p["merged"] else None, "author": {"__typename": "User", "login": p["user"]["login"], "databaseId": p["user"]["id"]},
+    def _say(self, kind, given):
+        if kind == "addComment":
+            return {"commentEdge": {"node": {"id": self._comment(self.number(given["subjectId"]), given["body"], BOT)["node_id"]}}}
+        if kind == "updateIssueComment":
+            self.comment(given["id"]).update(body=given["body"])
+            self.said.append(self.now)
+            return {"issueComment": {"id": given["id"]}}
+        pr = self.pulls[self.number(given["labelableId"])]
+        named = {n for n, i in self.names.items() if i in given["labelIds"]}
+        had = {l["name"] for l in pr["labels"]}
+        pr["labels"] = [{"name": n} for n in sorted(had | named if kind == "addLabelsToLabelable" else had - named)]
+        pr["updated_at"] = self.now
+        return {"clientMutationId": None}
+
+    def _node(self, p, state, talk):
+        node = {"id": p["node_id"], "number": p["number"], "state": state, "isDraft": p["draft"], "createdAt": p["created_at"], "updatedAt": p["updated_at"], "mergedAt": p["merged_at"], "headRefOid": p["head"]["sha"],
+                "body": p.get("body", ""), "mergeCommit": {"oid": p["merge_commit_sha"]} if p["merged"] else None, "author": {"__typename": "User", "login": p["user"]["login"], "databaseId": p["user"]["id"]},
                 "labels": {"nodes": p["labels"]},
                 "files": {"totalCount": len(p["changed"]), "nodes": [{"path": f, "changeType": "MODIFIED" if p.get("update") else "ADDED"} for f in p["changed"][:20]]}}
         if talk:
-            node["comments"] = {"nodes": [{"author": {"__typename": kind(c["user"]), "login": c["user"]["login"].removesuffix("[bot]")}, "body": c["body"], "createdAt": c["created_at"]}
+            node["comments"] = {"nodes": [{"id": c["node_id"], "author": {"__typename": c["user"]["type"], "login": c["user"]["login"].removesuffix("[bot]")}, "body": c["body"], "createdAt": c["created_at"]}
                                           for c in self.comments.get(p["number"], [])[:20]]}
         return node
 
@@ -238,7 +271,7 @@ class World(sample.Case):
         patch = mock.patch.dict(os.environ, GITHUB_REPOSITORY="somebody/records", GITHUB_REPOSITORY_ID="77")
         patch.start()
         self.addCleanup(patch.stop)
-        for target, values in [(m, {"api": self.hub.api}) for m in (report, read, merge, today, published)] + [
+        for target, values in [(m, {"api": self.hub.api}) for m in (report, keep, merge, today, auto)] + [
                 (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
                 (ledger, {"now": lambda: self.hub.at})]:
             patch = mock.patch.multiple(target, **values)
@@ -256,7 +289,7 @@ class World(sample.Case):
     def sync(self):
         """What actions/checkout does with ref: main."""
         os.chdir(self.home)
-        subprocess.run(["rm", "-rf", "trusted", "proposed", "report.json", "verdict.json"], check=True)
+        subprocess.run(["rm", "-rf", "trusted", "proposed", "report.json", "read.json"], check=True)
         subprocess.run(["git", "clone", "-q", "--branch", "main", str(self.hub.remote), "trusted"], check=True)
         os.chdir("trusted")
         self.places = self.home / "trusted/places"
@@ -282,12 +315,11 @@ class World(sample.Case):
         subprocess.run(["rm", "-rf", str(written)], check=True)
         return found
 
-    def checked(self, number, conclusion=None):
-        """The check, and then the report about it. Returns what the check said when it refused."""
+    def check(self, number, conclusion=None):
+        """The check, which leaves its report. Returns what it said when it refused."""
         self.sync()
         pr = self.hub.pulls[number]
-        event = {"number": number, "pull_request": pr}
-        (self.home / "event.json").write_text(json.dumps(event))
+        (self.home / "event.json").write_text(json.dumps({"number": number, "pull_request": pr}))
         said = ""
         with mock.patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(self.home / "event.json"), "CIVIC_BASE": "HEAD"}):
             try:
@@ -295,25 +327,74 @@ class World(sample.Case):
                 contribution.main()
             except SystemExit as error:
                 said = str(error)
-        done = self.hub.run(report.CHECK, "pull_request_target", pr["head"]["sha"], conclusion or ("failure" if said else "success"),
-                            ("report-1", {"report.json": (self.home / "report.json").read_text()}))
-        report.post(done)
+        self.hub.run(report.CHECK, "pull_request_target", pr["head"]["sha"], conclusion or ("failure" if said else "success"), ("report", {"report.json": (self.home / "report.json").read_text()}))
         return said
 
-    def commented(self, event):
-        """The three jobs of read.yml."""
+    def keep(self):
+        """One run of keep.yml. Returns live.json."""
         self.sync()
-        out = io.StringIO()
-        read.hear(event, out)
-        if "judge=yes" in out.getvalue():
-            read.judge(event)
-        if "kind=" in out.getvalue():
-            read.write(event)
-        return out.getvalue()
+        keep.main()
+        return json.loads(git(self.hub.remote, "show", "live:live.json"))
+
+    def checked(self, number, conclusion=None):
+        said = self.check(number, conclusion)
+        self.keep()
+        return said
+
+    def notes(self):
+        return keep.newest()
+
+    def commented(self, *events):
+        """read.yml for each comment, then one run of keep.yml."""
+        for event in events:
+            self.sync()
+            out = io.StringIO()
+            read.look(event, out)
+            if "answer=yes" in out.getvalue():
+                read.judge(event)
+            if read.FOUND.is_file():
+                self.hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": read.FOUND.read_text()}))
+        self.keep()
+
+    def book(self):
+        return ledger.newest(self.hub.at)
+
+    def reads(self, name=BOISE):
+        with tempfile.TemporaryDirectory() as folder:
+            return ledger.reads_of(branch.fetch(ledger.NAME, folder), name)
+
+    def today(self):
+        """The owner's issue, freshly written."""
+        self.sync()
+        today.main(self.hub.at)
+        return next(i for i in self.hub.issues.values() if i["body"].startswith(today.MARK))
+
+    def order(self, words, user=OWNER, association="OWNER"):
+        """The owner writes on "Today". Returns the answer, or None when there was none."""
+        issue = next(i for i in self.hub.issues.values() if i["body"].startswith(today.MARK))
+        before = len(self.hub.comments.get(issue["number"], []))
+        (self.home / "event.json").write_text(json.dumps(self.hub.says(issue["number"], words, user, association)))
+        out = self.home / "output"
+        out.write_text("")
+        with mock.patch.dict(os.environ, GITHUB_EVENT_PATH=str(self.home / "event.json"), GITHUB_OUTPUT=str(out)):
+            self.sync()
+            merge.main("hear")
+            if "merge=yes" in out.read_text():
+                merge.main("merge")
+        said = [c for c in self.hub.comments[issue["number"]][before:] if c["user"] is BOT]
+        return said[-1]["body"] if said else None
+
+    def published(self):
+        """A publish that reached the site, and the next run of keep.yml."""
+        self.sync()
+        import published
+        published.main()
+        self.hub.dispatched.clear()
+        return self.keep()
 
     def drawn(self, thread, user=READER, words="/read"):
         self.commented(self.hub.says(thread, words, user))
-        return ledger.newest()["draws"][-1]
+        return self.book()["draws"][-1]
 
     def answer(self, draw, rows=None, words=None, **more):
         """An honest answer to a draw for the Boise budget, unless the test changes it."""
