@@ -37,7 +37,7 @@ const one = (many: string) => many.replace(/\bcities\b/, 'city').replace(/\b(tow
 const peers = (f: Fact): Num['other'] => { const m = PEERS.exec(f.say); return m && !/far from places like it/.test(f.say) ? { name: m[1].replace(' of similar size', ' its size'), says: m[2], means: `That is the middle ${one(m[1])}.` } : undefined; };
 const whole = (f: Fact): Num['other'] => { const m = WHOLE.exec(f.say); return m ? { name: `All of ${m[1]}`, says: m[2], means: '' } : undefined; };
 /** The count of every town's money comes once in five years, so its numbers are old and still the newest. */
-export const FIVE = 'The Census Bureau counts every town’s money once in five years, and this is its newest count.';
+export const five = (kind: string) => `The Census Bureau counts every ${/county|district/.test(kind) ? kind : 'town'}’s money once in five years, and this is its newest count.`;
 /** "2021", or "the year ending June 2022", from the day the books closed. */
 const books = (f: Fact) => (/^\d{4}-12-31$/.test(f.through) ? f.through.slice(0, 4) : `the year ending ${month(f.through)}`);
 
@@ -76,11 +76,11 @@ export function numbers(card: Card, facts: Fact[], does = ''): Num[] {
   });
   /* The survey puts villages and towns with cities, and townships with towns. Here each is called what it is. */
   const own = noun(card), what = noun(card, does), many = card.kind === 'city' && what !== 'city' ? 'places' : card.kind === 'town' && what === 'township' ? 'townships' : '';
-  if (many) for (const n of all) if (n.other) n.other = { ...n.other, name: n.other.name.replace(own === 'city' ? 'cities' : /towns(?: and townships)?/, many), means: n.other.means.replace(new RegExp(` ${own}\\.`), ` ${many.replace(/s$/, '')}.`) };
+  if (many) for (const n of all) if (n.other) n.other = { ...n.other, name: n.other.name.replace(own === 'city' ? 'cities' : /towns(?: and townships)?/, many), means: n.other.means.replace(new RegExp(` ${own}\\b`), ` ${many.replace(/s$/, '')}`) };
   /* What most of the money went to says why a place spends more, and a power company says why so much goes to power. */
   const most = share && MAKE.biggest(share, card.name, card);
   for (const n of all) {
-    if (n.id === 'spending' && most?.label) n.note = [`${most.label} took the most: ${most.big}.`, n.note].filter(Boolean).join(' ');
+    if (n.id === 'spending' && most?.label) n.note = `${most.label} took the most: ${most.big}${/^That is/.test(n.note) ? n.note.replace(/^That is (.+?) in all\./, (_, all: string) => ` of ${all}.`) : `. ${n.note}`}`.trim();
     if (n.id === 'biggest' && includes && /electric|power/i.test(n.label + includes)) n.note = `It runs its own ${includes}.`;
   }
   return [...all.filter((n) => n.through >= FRESH), ...all.filter((n) => n.through < FRESH)];

@@ -2,7 +2,7 @@
    each, marked data-place="…". An empty part means the element goes away. No Node, no Astro and no database
    here, because the Worker runs this too. */
 import { order, record } from './records.ts';
-import { best, FIVE, numbers, shown, told, type Num } from './numbers.ts';
+import { best, five, numbers, shown, told, type Num } from './numbers.ts';
 import type { Pictured } from './sharepic.ts';
 import { credit, heading, marks, twelve } from './twelve.ts';
 import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
@@ -145,7 +145,7 @@ function lede(v: View): string {
     const year = YEAR.exec(lead(first.say)[0])?.[1];
     return `${[year && `That was in the year ending ${year}.`, crisp(v, first)[1], first.beside].filter(Boolean).map((x) => esc(x as string)).join(' ')}${by(first.url, first.by)}`;
   }
-  if (num) return `${esc([/^\d{4}$|^the/.test(num.when) ? `In ${num.when}.` : `${upper(num.when)}.`, num.other?.means, num.note, /^(police|spending|biggest)$/.test(num.id) && num.through < '2022-10' && v.card.kind !== 'school' ? FIVE : ''].filter(Boolean).join(' '))}${by(num.url, num.by)}`;
+  if (num) return `${esc([/^\d{4}$|^the/.test(num.when) ? `In ${num.when}.` : `${upper(num.when)}.`, num.other?.means, num.note, /^(police|spending|biggest)$/.test(num.id) && num.through < '2022-10' && v.card.kind !== 'school' ? five(v.card.kind) : ''].filter(Boolean).join(' '))}${by(num.url, num.by)}`;
   if (card.kind === 'tribe') return 'A tribe is a government of its own, and it decides what to publish. If its records are public, an AI agent can bring them here, with somebody who knows them.';
   return `They would say what it spends, who decided and what came of it.${twin(v)}`;
 }
@@ -188,7 +188,7 @@ const acts = (v: Pick<View, 'card'>) => `<div class="acts">${marks(v.card)}</div
 
 /** What the share picture says: the number the page opens with. */
 export function pictured(v: View): Pictured {
-  const { card } = v, all = numbers(card, v.facts, v.does), first = opens({ ...v, news: [] }), n = first ? undefined : best(all), at = { name: card.name, state: card.kind === 'town' && v.counties[0] ? `${v.counties[0].name}, ${v.stateName}` : v.stateName };
+  const { card } = v, all = numbers(card, v.facts, v.does), first = opens({ ...v, news: [] }), top = first ? undefined : best(all), n = top && /^(people|students|staff)$/.test(top.id) && /^[\d,]+$/.test(top.big) ? undefined : top, at = { name: card.name, state: card.kind === 'town' && v.counties[0] ? `${v.counties[0].name}, ${v.stateName}` : v.stateName };
   if (n) return { ...at, big: n.big, tells: n.tells, other: n.other, more: n.id === 'water' && n.note.length < 150 ? n.note : undefined, source: `${upper(n.when)}. ${n.by}.` };
   if (first) return { ...at, big: upper(first.short).replace('.0%', '%'), tells: first.label.replace(/, in the year ending .+$|, in \d{4}$/, ''), more: [crisp(v, first)[1], first.beside].filter(Boolean).join(' '), source: `${/^\d{4}-12-31$/.test(first.through) ? first.through.slice(0, 4) : month(first.through)}. ${first.by}.` };
   if (card.kind === 'tribe') return { ...at, question: `What would you ask ${card.name.length > 40 ? 'about it' : `about ${card.name}`}?`, more: 'Its page is ready for its own records.' };

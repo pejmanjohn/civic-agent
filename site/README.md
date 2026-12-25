@@ -65,11 +65,14 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 | `wanted.ts` | What is needed most, from `build/site/wanted/` |
 | `view.ts` | Everything one page needs. Runs in the build and in the Worker |
 | `slots.ts` | The parts of a place's page as HTML. Runs in both |
+| `numbers.ts` | A place's own numbers, from its facts: which come first, what each is held against, and what a resident would tell a neighbor. Runs in both |
+| `state-lines.ts` | The questions a state's page opens with, from the national answers |
+| `sharepic.ts` `draw.ts` | The share picture of any place, painted without a browser. `/card/<id>.png` in the Worker, `npm run serve` and the build. `letters.json` holds the shapes of the letters, and `scripts/letters.mjs` makes it |
 | `lit.ts` | The second line over the map, worked out from what is on |
 | `where.ts` | The trail in the header, worked out from the address |
 | `sources.ts` | Reads the folders in `places/` for source pages |
 
-`slots.ts` and `view.ts` must never import Node, Astro or a database.
+`slots.ts`, `view.ts`, `numbers.ts`, `sharepic.ts` and `draw.ts` must never import Node, Astro or a database.
 
 **Things that must stay true**
 
