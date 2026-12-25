@@ -1,0 +1,363 @@
+[
+ {
+  "place": "tx/schools/caldwell",
+  "measure": "income",
+  "category": "State",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/prairie-lea",
+  "measure": "income",
+  "category": "State",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/eden",
+  "measure": "paid_out",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "The state's file shows $19,552,428, and $4,354,887 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/nordheim",
+  "measure": "income",
+  "category": "State",
+  "period": "FY2010",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/westhoff",
+  "measure": "income",
+  "period": "FY2013",
+  "kind": "as_filed",
+  "note": "The state's file shows $7,128,810, and $1,158,798 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/westhoff",
+  "measure": "paid_out",
+  "period": "FY2014",
+  "kind": "as_filed",
+  "note": "The state's file shows $13,903,217, and $1,775,344 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/westhoff",
+  "measure": "income",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $16,794,890 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/westhoff",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $16,794,890 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/ramirez-common",
+  "measure": "income",
+  "category": "Other local and intermediate",
+  "period": "FY2017",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/avalon",
+  "measure": "running",
+  "category": "Other day-to-day costs",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/avalon",
+  "measure": "running",
+  "category": "Other day-to-day costs",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/maypearl",
+  "measure": "running",
+  "category": "Professional and contracted services",
+  "period": "FY2010",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/sherman",
+  "measure": "running",
+  "category": "Other day-to-day costs",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/canadian",
+  "measure": "income",
+  "period": "FY2010",
+  "kind": "as_filed",
+  "note": "The state's file shows $535,363, and $10,393,275 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/canadian",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2010",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $6,102,737 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/canadian",
+  "measure": "income",
+  "period": "FY2011",
+  "kind": "as_filed",
+  "note": "The state's file shows $13,537,978, and $535,363 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/monte-alto",
+  "measure": "income",
+  "category": "Other local and intermediate",
+  "period": "FY2014",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/karnes-city",
+  "measure": "income",
+  "period": "FY2020",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $91,105,206 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/karnes-city",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2020",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $91,105,206 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/karnes-city",
+  "measure": "income",
+  "category": "Other local and intermediate",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/kenedy-county-wide-common",
+  "measure": "income",
+  "category": "Other local and intermediate",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/normangee",
+  "measure": "income",
+  "category": "State",
+  "period": "FY2011",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "running",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows $4,857,565, and $24,432,255 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/mcmullen-county",
+  "measure": "running",
+  "period": "FY2017",
+  "kind": "as_filed",
+  "note": "The state's file shows $19,460,356, and $4,790,816 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/priddy",
+  "measure": "running",
+  "category": "Professional and contracted services",
+  "period": "FY2012",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/loraine",
+  "measure": "paid_out",
+  "period": "FY2013",
+  "kind": "as_filed",
+  "note": "The state's file shows $14,451,363, and $2,953,214 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/cushing",
+  "measure": "running",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows $1,130,453, and $6,062,091 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/cushing",
+  "measure": "running",
+  "period": "FY2016",
+  "kind": "as_filed",
+  "note": "The state's file shows $6,937,962, and $1,130,453 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/roscoe-collegiate",
+  "measure": "running",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state's file shows $15,767,474, and $99,010,524 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/roscoe-collegiate",
+  "measure": "paid_out",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state's file shows $18,949,364, and $101,097,250 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/blackwell",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2010",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $5,017,110 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/blackwell",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2020",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $4,949,564 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/wildorado",
+  "measure": "income",
+  "category": "State",
+  "period": "FY2009",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/wildorado",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2010",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $421,820 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/wildorado",
+  "measure": "paid_out",
+  "period": "FY2016",
+  "kind": "as_filed",
+  "note": "The state's file shows $15,204,303, and $2,369,105 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/buena-vista",
+  "measure": "income",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The state's file shows $850,703, and $6,063,886 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/buena-vista",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $11,194,146 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/buena-vista",
+  "measure": "income",
+  "period": "FY2025",
+  "kind": "as_filed",
+  "note": "The state's file shows $4,782,914, and $850,703 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/miami",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2017",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $4,859,336 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/ira",
+  "measure": "paid_out",
+  "period": "FY2015",
+  "kind": "as_filed",
+  "note": "The state's file shows $17,629,519, and $4,386,625 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/trent",
+  "measure": "income",
+  "category": "State",
+  "period": "FY2010",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/harmony",
+  "measure": "running",
+  "period": "FY2018",
+  "kind": "as_filed",
+  "note": "The state's file shows $109,695,874, and $9,615,498 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/harmony",
+  "measure": "paid_out",
+  "period": "FY2018",
+  "kind": "as_filed",
+  "note": "The state's file shows $110,648,057, and $10,183,366 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/harmony",
+  "measure": "running",
+  "period": "FY2019",
+  "kind": "as_filed",
+  "note": "The state's file shows $10,163,192, and $109,695,874 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/harmony",
+  "measure": "paid_out",
+  "period": "FY2019",
+  "kind": "as_filed",
+  "note": "The state's file shows $11,060,717, and $110,648,057 the year before. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/fort-elliott",
+  "measure": "income",
+  "category": "Local property taxes",
+  "period": "FY2021",
+  "kind": "as_filed",
+  "note": "The state's file shows this amount below zero, after $7,096,855 of recapture. It doesn't say more."
+ },
+ {
+  "place": "tx/schools/harmony",
+  "measure": "running",
+  "category": "Other day-to-day costs",
+  "period": "FY2018",
+  "kind": "as_filed",
+  "note": "The state's file shows $100,265,211. The years on each side show $272,950 and $292,525. It doesn't say why."
+ },
+ {
+  "place": "tx/schools/houston",
+  "measure": "recapture",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The state's file shows zero. It shows $276 million the year before and $56,900,029 the year after. It doesn't say why."
+ }
+]
