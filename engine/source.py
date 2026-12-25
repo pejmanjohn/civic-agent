@@ -107,8 +107,8 @@ TEXT, WORDS, NUMBER, BLOCK = "text in quotes", "a list of words in quotes", "tex
 MARK = "the 64 letters and numbers that ./civic fingerprint prints"
 _PLACE_IN_FILE = {**dict.fromkeys(("doc", "measure", "category", "period", "period_type", "place", "kind", "near", "says", "sheet", "file"), TEXT),
                   **dict.fromkeys(("page", "times", "as_printed", "cell", "row", "column"), NUMBER)}
-_REPLAY = {**dict.fromkeys(("doc", "id_column", "category_column", "matches", "period", "period_as", "period_column", "sheet", "file", "kind"), TEXT),
-           "times": NUMBER, "header_row": NUMBER, "columns": {"*": TEXT}, "where": {"*": NUMBER}, "places": {"*": TEXT}, "fixed": BLOCK}
+_REPLAY = {**dict.fromkeys(("doc", "id_column", "matches", "period", "period_as", "period_column", "category_column", "sheet", "file", "kind"), TEXT),
+           "categories": {"*": TEXT}, "times": NUMBER, "header_row": NUMBER, "columns": {"*": TEXT}, "where": {"*": NUMBER}, "places": {"*": TEXT}, "fixed": BLOCK}
 SHAPES = {
     "source.json": {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",

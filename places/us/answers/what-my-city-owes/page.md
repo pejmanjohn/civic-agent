@@ -60,7 +60,7 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 - We can't compare with the count for 2017. In 2022 the bureau changed how it counts pension funds, both as income and as spending, and stopped counting some debt. A change since 2017 could be only that.
 - Two states list each city's debt themselves. In Texas the typical city owes 11 months of income in the Census count and in the state's list. In California it owes 8 months in the Census count and about 6 in the state's list. We don't know what explains the gap.
 - We left out Wisconsin. We set eight of its cities beside their own audits. In six, the count is 1.4 to 1.7 times as much, and in two it matches. It seems to add water and sewer debt twice. In Marshfield, doing that gives the Census number exactly. Without Wisconsin the national answer hardly changes.
-- We left out Louisville, Covington and Danville, Kentucky, because their audits say something else too. Kentucky's cities jump in the 2024 count, so we don't follow them to 2024.
+- We left out Kentucky too. In the three cities we set beside their own audits, Louisville, Covington and Danville, the 2022 count was 0.6 to 1.8 times what the audit says.
 - In five cities elsewhere, from Duluth to Las Vegas, the count is between 15% below the city's own audit and 4% above it.
 - We also left out a few cities whose interest doesn't fit their debt.
 
@@ -137,6 +137,7 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 - $3.3 trillion
 - $3.5 trillion
 - 1.4 to 1.7 times
+- 0.6 to 1.8 times
 - 15%
 - 4%
 - $634 million

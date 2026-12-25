@@ -2,9 +2,11 @@
 
 No national record can say. But {clean} of water systems have no broken health rule on record in five years.
 
-A water system is the utility that sends water to your tap. The other {broke} broke at least one of the health rules set by the Environmental Protection Agency, the EPA. They serve about 1 in 7 people.
+Even a clean record isn't proof. {unsure} of those systems missed a test of the water in that time, or reported it late.
 
-For nearly half of them, the rule was about a list. Lead is harmful, so by October 16, 2024, every system had to list the pipes that run to people's homes and say which ones are lead, or might be. About 4,700 systems didn't finish that list or didn't make it public.^
+A water system is the utility that sends water to your tap. The {broke} without a clean record broke at least one of the health rules set by the Environmental Protection Agency, the EPA. They serve about 1 in 6 people.
+
+For more than 4 in 10 of them, the rule was about a list. Lead is harmful, so by October 16, 2024, every system had to list the pipes that run to people's homes and say which ones are lead, or might be. About 4,700 systems didn't finish that list or didn't make it public.^
 
 ^ Two out of three of these 4,700 cases are now marked resolved.
 
@@ -14,7 +16,7 @@ A missing list doesn't mean there is lead in the water. It doesn't mean there is
 
 @ Broke one, none still listed as open: Most are marked resolved. For about 1 in 6, the record doesn't say whether the problem was fixed.
 
-@ Has one still open: Mostly missing lists. For 6 in 10, the list of pipes is the only thing still open.
+@ Has one still open: Mostly missing lists. For about half, the list of pipes is the only thing still open.
 
 [place: my-water]
 
@@ -22,6 +24,8 @@ A missing list doesn't mean there is lead in the water. It doesn't mean there is
 Contents: A clean record
 > Not by itself. A clean record, which {clean} of systems have, only means that nobody recorded a broken rule.
 Key: clean
+
+**Missed tests.** When a system misses a test, nobody knows what it would have shown. Federal rules make the system tell its customers that it "cannot be sure of the quality" of the water in that time.
 
 **Flint, Michigan.** The city changed its water source in April 2014, and many people there were exposed to lead. The federal record has six broken health rules for Flint from 2014 and 2015. None of them is about lead.^
 
@@ -59,7 +63,8 @@ If something in the water could hurt people right away, your system has 24 hours
 
 ## How we know
 
-- Every number about water systems comes from the EPA's record of {systems} systems that serve homes all year, as of September 2026. A broken rule is what the EPA calls a health-based violation. We count those that began from October 2021 through September 2026. {broke_count} systems have at least one, and {open_count} have one that the EPA lists as unresolved.
+- Every number about water systems comes from the EPA's record of {systems} systems that serve homes all year, as of September 2026. A broken rule is what the EPA calls a health-based violation. We count those in effect at any time from October 2021 through September 2026, even if they began years earlier. New York City's has been open since 2017. {broke_count} systems have at least one, and {open_count} have one that the EPA lists as unresolved.
+- A missed test is what the EPA calls a monitoring or reporting violation, when it is about a test of the water. The test wasn't done, or the result wasn't sent on time. The record doesn't say which of the two.
 - We sorted the systems by kind of rule ourselves, from the code on each violation. A list of pipes that is late, unfinished or not public has a code of its own.
 - When a violation is marked archived, the EPA doesn't say whether the problem was fixed. We don't count those as open, so the real number still open could be higher.
 - One problem can be entered many times. Some limits are a yearly average that is checked every three months, and each time it's over counts again. So we count systems, not violations.
@@ -68,20 +73,20 @@ If something in the water could hurt people right away, your system has 24 hours
 ## What we couldn't find
 
 - Whether any one home's water is safe today. No public record tests every tap.
-- Which rule your own system broke. The EPA's file says it, and we haven't added it here yet.
+- What a missed test would have shown.
 - Why each system broke its rule.
 - How many broken rules were never reported.
 
 ## What this leaves out
 
 - Private wells, and systems that only sell water to other systems.
-- Water systems on tribal land. The EPA lists 745 of them, and 231 broke a health rule in the same five years.
+- Water systems on tribal land. The EPA lists 745 of them, and 256 broke a health rule in the same five years.
 - Schools, offices and campgrounds with a water system of their own.
-- Late tests and late reports. The EPA records them too, but not as broken health rules.
+- Late yearly reports and late notices to customers. The EPA records them too, but not as broken health rules.
 
 ## Sources
 
-- [EPA, drinking water data and what its words mean](https://echo.epa.gov/tools/data-downloads/sdwa-download-summary) The full file of violations, with a code for each rule, and what resolved, archived, addressed and unaddressed mean. We counted 4,672 systems with a pipe list violation, 3,532 of them with nothing else, and 1,555 still open. 3,556 systems went over a limit, 1,847 of them for disinfection byproducts. 1,360 have an archived case and none still open. The systems that broke a rule serve 47.8 million people, about 14% of everybody served. Of 639 cities and towns with a case still open, 282 have only the list of pipes open.
+- [EPA, drinking water data and what its words mean](https://echo.epa.gov/tools/data-downloads/sdwa-download-summary) The full file of violations, with a code for each rule, and what resolved, archived, addressed and unaddressed mean. We counted 4,673 systems with a pipe list violation, 3,404 of them with nothing else, and 1,556 still open. 3,567 systems went over a limit, 1,847 of them for disinfection byproducts. 1,338 have an archived case and none still open. The systems that broke a rule serve 58.6 million people, about 18% of everybody served. Of 2,609 systems with a case still open, 1,393 have only the list of pipes open. New York City's open case is for treated water kept in an open reservoir.
 - [EPA, guidance to states on the lead rule, October 2024](https://www.epa.gov/system/files/documents/2024-10/final-508-lcrr-state-implementation-guidance_10152024-1.pdf) A system breaks the rule if its first list of pipes wasn't ready by October 16, 2024, or if the public can't see it. Each pipe is marked lead, not lead, galvanized or unknown.
 
 ### What was wrong
@@ -91,6 +96,7 @@ If something in the water could hurt people right away, your system has 24 hours
 
 ### A clean record
 
+- [Federal rule on what a notice to customers must say, 40 CFR 141.205](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-Q/section-141.205) After a missed test the system has to write that it "did not monitor or test" or "did not complete all monitoring or testing" and "therefore cannot be sure of the quality of your drinking water during that time."
 - [EPA Inspector General, Flint water crisis, July 2018](https://www.epa.gov/sites/default/files/2018-07/documents/_epaoig_20180719-18-p-0221.pdf) After Flint switched its water supply in April 2014, inadequate treatment exposed many residents to lead.
 - [EPA, lead in drinking water](https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water) Lead is harmful to health, especially for children. The most common sources are lead pipes, faucets and fixtures. When more than 10 percent of samples are over the action level, the system has to take more steps.
 - [EPA, what PFAS are](https://www.epa.gov/pfas/pfas-explained) Widely used, long-lasting chemicals that break down very slowly.
@@ -123,14 +129,14 @@ If something in the water could hurt people right away, your system has 24 hours
 - April 2014
 - 2014 and 2015
 - 2029
+- 2017
 - July 1
 - 24 hours
 - 4,700
 - 745
-- 231
+- 256
 - 10%
-- 6 in 10
-- 1 in 7
+- 4 in 10
 - 1 in 6
 - 1 in 3
 - 10,000 people

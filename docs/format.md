@@ -188,7 +188,7 @@ One line for each member on a vote in `entries.csv`, when there are too many for
            "period": "FY2025", "columns": {"spending": "TOT_EXP"}}
 ```
 
-`matches` is a registry column: `census_id`, `geoid`, `nces_id`, `aka` or `name`. When the publisher has its own numbers, list them in `places` instead:
+`matches` is a registry column: `census_id`, `geoid`, `nces_id`, `aka` or `name`. `geo_id` is the Census Bureau's longer code, such as 1600000US1608830. When the publisher has its own numbers, list them in `places` instead:
 
 ```json
 "replay": {"doc": "rates-2025", "sheet": "Statewide", "header_row": 4, "id_column": "Unit",
@@ -198,7 +198,7 @@ One line for each member on a vote in `entries.csv`, when there are too many for
 
 A state's school files often use the state's own district numbers. NCES prints that number beside its own, and its own is `nces_id` in the registry. Join them once and keep the pairs in `places`.
 
-`replay` can also take `where` (`{"Year": "2025"}` keeps those rows), `period_column`, `category_column` (the column that names the category), `"adds": true` (adds up several rows for one place) and `fixed` (column positions). With several documents, make it a list, one for each. Every number the table holds is compared, whatever `doc` its row names.
+`replay` can also take `where` (`{"Year": "2025"}` keeps those rows), `period_column`, `"adds": true` (adds up several rows for one place) and `fixed` (column positions). When one column says what each number is for, name it in `category_column`. If it holds codes, `categories` says which of ours each one is (`{"E52": "Libraries"}`), and other codes are skipped. With several documents, make it a list, one for each. Every number the table holds is compared, whatever `doc` its row names.
 
 ## extract.py
 
