@@ -22,6 +22,10 @@ Very little.
 ## What this leaves out
 - Places without a match.
 
+## Related pages
+- wa/police-spending
+- not-written-yet
+
 ## Dates and other fixed labels
 - 2020
 """
@@ -75,14 +79,24 @@ class NationalTest(unittest.TestCase):
         self.assertEqual([r["id"] for r in block["rows"]], ["or/eugene"])
         self.assertEqual(len(block["states"]), 52)
         self.assertEqual(set(block["held"]), {"or", "oh"})
+        self.assertGreater(len(block["held"]["oh"]), 5)
         self.assertEqual((block["kinds"], list(block["few"])), (["city", "town"], []))
 
     def test_each_state_has_a_file_of_its_own_places(self):
-        rows = {r["id"]: r for r in self.read("is-my-town-growing/oh.json")["rows"]}
+        firsts = self.read("is-my-town-growing.json")["places"]["mine"]["held"]["oh"]
+        parts = [self.read(f"is-my-town-growing/oh-{i}.json")["rows"] for i in range(len(firsts))]
+        self.assertEqual([part[0]["id"] for part in parts], firsts)
+        self.assertEqual(firsts, sorted(firsts))
+        self.assertLessEqual(max(map(len, parts)), A.IN_A_FILE)
+        rows = {r["id"]: r for part in parts for r in part}
         self.assertTrue(all(name.startswith("oh/") for name in rows))
         self.assertIn("719 fewer", rows["oh/dayton"]["say"])
         self.assertEqual(rows["oh/dayton"]["sub"], "Greene and Montgomery counties")
         self.assertNotIn("link", rows["oh/dayton"])
+
+    def test_related_pages_can_be_washingtons_and_have_to_exist(self):
+        self.assertEqual(self.read("is-my-town-growing.json")["related"], ["police-spending"])
+        self.assertIn("there is no page called not-written-yet yet", self.said.getvalue())
 
     def test_the_view_holds_every_national_number(self):
         db = A.Database("us")

@@ -15,13 +15,14 @@ a difference in counting than news.
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 import sys
 from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from engine.facts import BY, MONTHS, NOUN, PLURAL, count, money
+from engine.facts import BY, MONTHS, NOUN, PLURAL, RECOUNTED, count, first_count, lower, money, when
 
 TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
 MONEY = "us/spending-governments/"
@@ -67,9 +68,9 @@ def lived(name, now, then):
     return f"{count(now)} people lived in {name} in 2025, {count(abs(now - then))} {more(now - then)} than in 2020."
 
 
-def enrolled(name, now, then):
+def enrolled(name, now, then, first="2015-16"):
     change = 100 * (now / then - 1)
-    return f"{count(now)} students were enrolled in {name} in fall 2025, {abs(change):.0f}% {more(change)} than ten years before."
+    return f"{count(now)} students were enrolled in {name} in fall 2025, {abs(change):.0f}% {more(change)} than {'ten years before' if first == '2015-16' else 'in fall ' + first[:4]}."
 
 
 def called(kind, state="", number=2):
@@ -101,10 +102,11 @@ class Openings:
         self.people = {year: self._column(PEOPLE, year) for year in ("2020", "2022", "2025")}
         self.spent, self.income, self.owed = (self._column(MONEY + m, "FY2022") for m in ("spending", "revenue", "debt"))
         self.police = self._column(MONEY + "spending", "FY2022", "Police")
-        self.closed = dict(db.execute("SELECT place,through FROM figures WHERE measure=? AND category='' AND period='FY2022'", (self.measures.get(MONEY + "spending"),)))
+        self.closed = {pk: through for m in ("debt", "revenue", "spending") for pk, through in db.execute(
+            "SELECT place,through FROM figures WHERE measure=? AND category='' AND period='FY2022'", (self.measures.get(MONEY + m),))}
         self.filled_in = {what: self._column(MONEY + "estimated_share", "FY2022", what) for what in ("Spending", "Money in", "Debt")}
         self.run = {c: self._column(MONEY + "spending", "FY2022", c) for c in RUNS}
-        self.students = {year: self._column(STUDENTS, year) for year in ("2015-16", "2025-26")}
+        self.students = {year: self._column(STUDENTS, year) for year in ("2015-16", "2020-21", "2025-26")}
         self.each_student = self._column(PER_STUDENT, "2023-24", reported=True)
         self.open_violations = self._by_category(WATER + "still_open")
         self.water_serves = self._by_category(WATER + "people_served")
@@ -168,8 +170,12 @@ class Openings:
         return 1 + sum(self.held[pk].values())
 
     def _students(self, pk):
-        now, then = self.students["2025-26"].get(pk), self.students["2015-16"].get(pk, 0)
+        now, then = self.enrollment(pk)
         return 100 * (now / then - 1) if now is not None and then >= 300 else None
+
+    def enrollment(self, pk):
+        """Students now, and in the first year that was counted the same way."""
+        return self.students["2025-26"].get(pk), self.students[first_count(self.places[pk]["state"])].get(pk, 0)
 
     def _per_student(self, pk):
         return self.each_student.get(pk) if self.students["2025-26"].get(pk, 0) >= 300 else None
@@ -184,20 +190,23 @@ class Openings:
 
     # The places to compare with
 
-    def peers(self, p, have):
+    def peers(self, p, have, recounted=False):
         """The values of places like this one, and what to call them. Same kind and half to twice the size, at most 200
         on each side: the state's when 30 of them have the number, otherwise the country's. For one of the 60 largest,
-        the 30 closest in size, if none is under a quarter of it. Otherwise nothing: New York City has no peers."""
+        the 30 closest in size, if none is under a quarter of it. Otherwise nothing: New York City has no peers.
+        A change that starts in another year in some states (`recounted`) is compared only where it starts in the same one."""
         if not self.size(p):
             return None, None
-        for state in (p["state"], ""):
+        if recounted:
+            have = {pk: v for pk, v in have.items() if first_count(self.places[pk]["state"]) == first_count(p["state"])}
+        for state in (p["state"],) if recounted and p["state"] in RECOUNTED else (p["state"], ""):
             held = self.ranked[p["kind"], state]
             low, high, middle = (bisect_left(held, (self.size(p) * x, 0)) for x in (0.5, 2, 1))
             found = [have[pk] for _, pk in held[max(low, middle - 200):min(high, middle + 200)] if pk != p["pk"] and pk in have]
             if len(found) >= 30:
                 return found, f"{self.by_id[p['state']]['name'] if state else 'U.S.'} {called(p['kind'], state)} of similar size"
         held = self.ranked[p["kind"], ""]
-        if bisect_left(held, (self.size(p), 0)) < len(held) - 60:
+        if recounted and p["state"] in RECOUNTED or bisect_left(held, (self.size(p), 0)) < len(held) - 60:
             return None, None
         held = [(size, pk) for size, pk in held[-90:] if pk in have and pk != p["pk"]]
         start = max(0, min(bisect_left(held, (self.size(p), 0)) - 15, len(held) - 30))
@@ -208,7 +217,7 @@ class Openings:
 
     def standing(self, p, key):
         mine = self.values[key].get(p["pk"])
-        found, said = self.peers(p, self.values[key]) if mine is not None else (None, None)
+        found, said = self.peers(p, self.values[key], key == "students") if mine is not None else (None, None)
         if not found:
             return None
         middle = sorted(found)[len(found) // 2]
@@ -238,7 +247,7 @@ class Openings:
         now, then = self.people["2025"].get(pk), self.people["2020"].get(pk)
         if kind in ("city", "town") and now is not None and then and (then >= 1000 or abs(now - then) >= 50):
             return "count", dict(now=now, then=then)
-        now, then = self.students["2025-26"].get(pk), self.students["2015-16"].get(pk, 0)
+        now, then = self.enrollment(pk)
         if kind == "school" and now is not None and then >= 100:
             return "enrolled", dict(now=now, then=then)
         county = p if kind == "county" else self.by_id.get((p["county"] or "").split("|")[0])
@@ -249,17 +258,18 @@ class Openings:
     def say(self, p, key, s):
         """The sentence, the words in it that carry the news, and what to put under those words when they stand alone."""
         name, m, of = p["name"], s.get("mine"), s.get("of")
+        year = lower(when(self.closed[p["pk"]])) if SOURCE.get(key) == MONEY else ""
         if key == "water":
             short = f"{m:.0f} health violation{'s' * (m != 1)}"
             return f"The water system that serves {name} has {short} that the EPA still lists as open.", short, "still open at the water system, September 2026"
         if key == "runs":
             short = f"{100 * m:.0f} cents"
-            return (f"{name} runs {RUNS[s['what']]}, and it took {short} of every dollar the {p['kind']} spent in 2022. Fewer than 1 in 5 {of} do.",
-                    short, f"of every dollar the {p['kind']} spent went to {RUNS[s['what']]}, 2022")
+            return (f"{name} runs {RUNS[s['what']]}, and it took {short} of every dollar the {p['kind']} spent {year}. Fewer than 1 in 5 {of} do.",
+                    short, f"of every dollar the {p['kind']} spent went to {RUNS[s['what']]}, {year}")
         if key == "count":
             return lived(name, s["now"], s["then"]), count(s["now"]), "people, 2025"
         if key == "enrolled":
-            return enrolled(name, s["now"], s["then"]), count(s["now"]), "students, fall 2025"
+            return enrolled(name, s["now"], s["then"], first_count(p["state"])), count(s["now"]), "students, fall 2025"
         if key == "where":
             return self._where(p, s["county"])
         if key == "name":
@@ -273,15 +283,15 @@ class Openings:
                     f"The middle one {'grew' if middle >= 0 else 'shrank'} {abs(middle):.1f}%."), short, "people than in 2020"
         if key == "debt":
             short = f"{max(m, 1):.0f} month{'s' * (m >= 1.5)}"
-            return f"{name} owed {short} of its income in 2022, {tenth} {of}. The middle one owed {middle:.0f} months.", short, "of its income is what it owed, 2022"
+            return f"{name} owed {short} of its income {year}, {tenth} {of}. The middle one owed {middle:.0f} months.", short, f"of its income is what it owed, {year}"
         if key == "students":
-            short = f"{abs(m):.0f}% {more(m)}"
-            return (f"{name} has {short} students than ten years ago, a bigger {'gain' if m > 0 else 'loss'} than in 9 of 10 {of}. "
-                    f"The middle one {'gained' if middle >= 0 else 'lost'} {abs(middle):.0f}%."), short, "students than ten years ago"
+            short, then = f"{abs(m):.0f}% {more(m)}", "in 2020" if p["state"] in RECOUNTED else "ten years ago"
+            return (f"{name} has {short} students than {then}, a bigger {'gain' if m > 0 else 'loss'} than in 9 of 10 {of}. "
+                    f"The middle one {'gained' if middle >= 0 else 'lost'} {abs(middle):.0f}%."), short, f"students than {then}"
         if key == "governments":
             return f"{count(m)} public bodies tax or serve people in {name}, {tenth} {of}. The middle one has {count(middle)}.", count(m), "public bodies tax or serve people here"
-        what, when = ("for each resident on police", "2022") if key == "police" else ("on each student", "2023-24")
-        return f"{name} spent ${count(m)} {what} in {when}, {tenth} {of}. The middle one spent ${count(middle)}.", f"${count(m)}", f"{what}, {when}"
+        what, year = ("for each resident on police", year) if key == "police" else ("on each student", "in 2023-24")
+        return f"{name} spent ${count(m)} {what} {year}, {tenth} {of}. The middle one spent ${count(middle)}.", f"${count(m)}", f"{what}, {year}"
 
     def _where(self, p, county):
         if p["kind"] == "county":
@@ -290,7 +300,7 @@ class Openings:
             return (f"{all_of_them} public bodies tax or serve people in {p['name']}: {', '.join(['the county itself', *parts[:-1]])} and {parts[-1]}.",
                     all_of_them, "public bodies tax or serve people here")
         spent, same = self.spent.get(p["pk"], 0), self.held[county["pk"]][p["kind"]] if p["census_id"] else 0
-        tail = f" It spent {money(spent)} in 2022." if spent > 0 and self.sound(p["pk"], "Spending") else ""
+        tail = f" It spent {money(spent)} {lower(when(self.closed[p['pk']]))}." if spent > 0 and self.sound(p["pk"], "Spending") else ""
         what = called(p["kind"], p["state"], 2 if same > 1 else 1)
         short = f"one of {count(same)} {what}" if same > 1 else what
         return one_of(p["name"], p["kind"], p["state"], same, county["name"]) + tail, short, f"in {county['name']}"
@@ -310,7 +320,7 @@ class Openings:
         return dict(
             id="opening", rule=key, record=RECORD[key], question=self._question(p, key), say=say, short=short, label=label,
             source=source or "registry", by=BY.get(publisher, publisher), url=url,
-            through=self.closed.get(p["pk"], "2022") if source == MONEY.rstrip("/") else THROUGH[key],
+            through=self.closed[p["pk"]] if source == MONEY.rstrip("/") else THROUGH[key],
             unknown=unknown.format(kind=NOUN[p["kind"]]), add=add, **({"beside": beside} if beside else {}))
 
     def beside(self, p, key):
@@ -326,6 +336,27 @@ class Openings:
         if key in UNUSUAL:
             return f"What stands out about {p['name']}?"
         return {"count": f"How many people live in {p['name']}?", "enrolled": f"How many students are in {p['name']}?"}.get(key, f"What is {p['name']}?" if p["kind"] != "county" else f"Who taxes or serves people in {p['name']}?")
+
+
+GROUPS = (("people", "Growing and shrinking", {"people"}), ("schools", "Schools", {"students", "per_student"}), ("debt", "What they owe", {"debt"}),
+          ("police", "Police", {"police"}), ("runs", "What they run themselves", {"runs"}), ("water", "Drinking water", {"water"}),
+          ("bodies", "Counties with many districts, or few", {"governments"}))
+
+
+def standouts(db: sqlite3.Connection) -> dict[str, dict]:
+    """The places of each state that open with something unusual, in groups, the largest first. Reads the finished facts,
+    so a state's page and the place's own page say the same words."""
+    found = defaultdict(lambda: defaultdict(list))
+    students = f"(SELECT max(value) FROM figures f JOIN measures m ON m.pk=f.measure WHERE m.id='{STUDENTS}' AND f.place=p.pk AND f.category='' AND f.period='2025-26')"
+    for id, name, kind, state, size, held in db.execute(
+            f"""SELECT p.id, p.name, p.kind, p.state, coalesce(CASE p.kind WHEN 'school' THEN {students} ELSE p.population END, 0),
+                       json_extract(f.json, '$[0]') FROM facts f JOIN places p ON p.pk=f.place
+                WHERE json_extract(f.json, '$[0].id')='opening' AND json_extract(f.json, '$[0].rule') IN ({','.join('?' * len(UNUSUAL))})""", sorted(UNUSUAL)):
+        fact = json.loads(held)
+        found[state][fact["rule"]].append((-size, id, dict(id=id, name=name, kind=kind, **{k: fact[k] for k in ("say", "short", "label", "through")})))
+    return {state: dict(state=state, count=sum(map(len, rules.values())), groups=[
+        dict(id=key, title=title, places=[place for *_, place in sorted((row for rule in wanted for row in rules[rule]), key=lambda row: row[:2])])
+        for key, title, wanted in GROUPS if any(rules[rule] for rule in wanted)]) for state, rules in sorted(found.items())}
 
 
 def main(argv):

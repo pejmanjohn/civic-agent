@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sqlite3
 import sys
 from bisect import bisect_left
@@ -37,7 +38,8 @@ WANTED = {
     SCHOOL + "current": [""], STUDENTS + "students": [""], STUDENTS + "students_per_teacher": [""],
     SCORES + "reading4": [""], SCORES + "math8": [""], SCORES + "graduation": [""],
     CRIME + "police_violent": [""], CRIME + "police_property": [""], CRIME + "estimated_violent": [""],
-    CRIME + "estimated_property": [""], CRIME + "sheriff_violent": [""],
+    CRIME + "estimated_property": [""], CRIME + "crime_population": [""],
+    CRIME + "county_police_violent": [""], CRIME + "county_police_property": [""],
     WORK + "unemployment_rate": [""], WORK + "weekly_pay": [""],
     VOTES + "voted": [""], VOTES + "turnout": [""],
     WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None,
@@ -46,6 +48,16 @@ STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "re
 # Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared.
 EXTRA = {"Schools": "schools", "Electricity and gas": "its own power company", "Health and hospitals": "hospitals and health care",
          "Transit": "transit", "Colleges": "a college"}
+# In 2015 California counted about 555,000 charter school students with their districts, and by 2020 most of them apart.
+# So a district's change there starts in 2020. Los Angeles would seem to have lost 39% of its students. It lost 15% since 2020.
+RECOUNTED = {"ca": "2020-21"}
+
+
+def first_count(state):
+    """The school year a district's change in students can start from."""
+    return RECOUNTED.get(state, "2015-16")
+
+
 KINDS = [("county", "county", "counties"), ("city", "city", "cities"), ("town", "town or township", "towns and townships"),
          ("school", "school district", "school districts"), ("district", "special district", "special districts, for things like fire and water")]
 LOCAL = {k for k, _, _ in KINDS}
@@ -86,6 +98,8 @@ def percent(v):
 
 
 def when(through):
+    """The year the books closed, as a reader would say it. The Census Bureau's 2022 covers years that closed from July 2021
+    on, and Columbus closed in December 2021, so its number is about 2021."""
     y, m = int(through[:4]), int(through[5:7])
     return f"In {y}" if m == 12 else f"In the year ending {MONTHS[m - 1]} {y}"
 
@@ -126,6 +140,12 @@ class Facts:
         for held in self.rows.values():
             for rows in held.values():
                 rows.sort()
+        self.crime_notes = defaultdict(lambda: defaultdict(list))
+        for pk, measure, period, kind, note in db.execute("""SELECT n.place,m.id,n.period,n.kind,n.note FROM notes n JOIN measures m ON m.pk=n.measure
+                WHERE m.id LIKE 'us/results-crime/%' ORDER BY m.id"""):
+            held = self.crime_notes[pk, measure.rsplit("/", 1)[1].rsplit("_", 1)[0], period][kind]
+            if note not in held:
+                held.append(note)
         self.editions = {}
         self.purposes = sorted({c for m, c in self.rows if m == MONEY + "spending"} - NOT_A_PURPOSE)
         self._neighborhood()
@@ -434,30 +454,73 @@ class Facts:
     school_staff = staffed
 
     def crime(self, p):
-        kind = "estimated" if p["kind"] == "state" else "police"
-        if p["kind"] == "county":
-            return None
+        if p["kind"] in ("state", "country"):
+            return self._crime_estimated(p)
+        kind = "county_police" if p["kind"] == "county" else "police"
         violent, theft = self.newest(p, CRIME + kind + "_violent"), self.newest(p, CRIME + kind + "_property")
         if not violent or not theft or violent[1] != theft[1]:
             return None
-        year = violent[1]
-        before = self.at(p, CRIME + kind + "_violent", "", str(int(year) - 1))
-        people = self.people(p, f"{year}-12-31")
-        if not people or people < 1000:
+        year, before = violent[1], str(int(violent[1]) - 1)
+        if self.noted(p, kind, year)["likely_error"]:
             return None
-        who = f"The FBI estimates that police in {p['name']} heard about" if kind == "estimated" else f"Police in {p['name']} reported"
+        earlier = None if self.noted(p, kind, before)["likely_error"] else self.at(p, CRIME + kind + "_violent", "", before)
+        served, who = self._served(p, kind, year)
+        if kind == "police" and served is not None and served < 1000:
+            return None
         crimes = f"{many(violent[2], 'violent crime', 'violent crimes')} and {many(theft[2], 'property crime', 'property crimes')}"
-        rate = violent[2] / people * 1000 if violent[2] >= 20 else None
-        say = f"{who} {crimes} in {year}."
+        rate = violent[2] / served * 1000 if served and violent[2] >= 20 else None
+        say = f"{p['name']}'s police department reported {crimes} in {year}." if kind == "county_police" else f"Police in {p['name']} reported {crimes} in {year}."
         if rate:
-            say += f" That is {rate:.1f} violent crimes for every 1,000 residents."
-        if before and before[2] >= 20:
-            change = 100 * (violent[2] / before[2] - 1)
-            if abs(change) >= 1:
-                say += f" The number of violent crimes went {'up' if change > 0 else 'down'} {percent(abs(change))} from {int(year) - 1}."
+            say += f" That is {rate:.1f} violent crimes for every 1,000 {who}."
+        elif who:
+            say += " " + who
+        say += self._year_before(violent, earlier)
         return self.fact("crime", "results", "How much crime is reported?", say, CRIME + kind + "_violent", violent[0],
-                         *((f"{rate:.1f}", f"violent crimes reported for every 1,000 residents, {year}") if rate else
-                           (count(violent[2] + theft[2]), f"crimes reported by police, {year}")), "safety")
+                         *((f"{rate:.1f}", f"violent crimes reported for every 1,000 {who}, {year}") if rate else
+                           (count(violent[2] + theft[2]), f"crimes reported by {'the county' if kind == 'county_police' else 'local'} police, {year}")), "safety")
+
+    def _served(self, p, kind, year):
+        """How many people the department serves, and what to call them. Its city's residents, unless a note says it serves a
+        wider area: Vinita Park has 1,934 people, and its police serve 8,852. None when nobody says how many."""
+        if kind == "county_police":
+            return None, "Cities with their own police aren't in it."
+        notes = self.noted(p, kind, year)["context"]
+        counted = next((m for note in notes for m in [re.match(r"The FBI puts ([\d,]+) people in this department's area", note)] if m), None)
+        if counted:
+            return int(counted[1].replace(",", "")), "people in the area they serve"
+        if notes:
+            return None, notes[0]
+        people = self.people(p, f"{year}-12-31")
+        return (people, "residents") if people else (0, "")
+
+    @staticmethod
+    def _year_before(now, before):
+        change = 100 * (now[2] / before[2] - 1) if before and before[2] >= 20 else 0
+        return f" The number of violent crimes went {'up' if change > 0 else 'down'} {percent(abs(change))} from {before[1]}." if abs(change) >= 1 else ""
+
+    def _crime_estimated(self, p):
+        """The FBI's own estimates, which go back to 1979. The rates use its count of people, and years it warns about stay out."""
+        rows = {m: {r[1]: r for r in self.rows[CRIME + m, ""].get(p["pk"], ())} for m in ("estimated_violent", "estimated_property", "crime_population")}
+        violent, theft, people = rows.values()
+        year = max(violent, default="")
+        if not year or year not in theft or year not in people:
+            return None
+        fair = {y: violent[y][2] / people[y][2] * 1000 for y in violent if y in people and y != "2021" and not any(self.noted(p, "estimated", y)[k] for k in ("likely_error", "partial"))}
+        if year not in fair:
+            return None
+        who = "police across the country" if p["kind"] == "country" else f"police in {p['name']}"
+        say = (f"The FBI estimates that {who} heard about {many(violent[year][2], 'violent crime', 'violent crimes')} and "
+               f"{many(theft[year][2], 'property crime', 'property crimes')} in {year}. That is {fair[year]:.1f} violent crimes for every 1,000 people.")
+        high = max(fair, key=fair.get)
+        if len(fair) >= 20 and int(year) - int(high) >= 5:
+            say += f" At its highest since {min(fair)}, in {high}, it was {fair[high]:.1f}."
+        say += self._year_before(violent[year], violent.get(str(int(year) - 1)) if str(int(year) - 1) in fair else None)
+        return self.fact("crime", "results", "How much crime is reported?", say, CRIME + "estimated_violent", violent[year][0],
+                         f"{fair[year]:.1f}", f"violent crimes for every 1,000 people, {year}", "safety")
+
+    def noted(self, p, kind, year):
+        """What the source says about this place's crime counts in one year, by the kind of note."""
+        return self.crime_notes[p["pk"], kind, year]
 
     def voted(self, p):
         row = self.newest(p, VOTES + "voted")
@@ -504,7 +567,7 @@ class Facts:
         rows = self.rows[STUDENTS + "students", ""].get(p["pk"])
         if not rows or rows[-1][2] < 1:
             return None
-        now, then = rows[-1], rows[0]
+        now, then = rows[-1], next((r for r in rows if p["kind"] == "state" or r[1] >= first_count(p["state"])), rows[-1])
         say = f"{count(now[2])} students were enrolled in {p['name']} in the fall of {now[1][:4]}."
         if then[1] != now[1] and then[2] >= 20:
             change = 100 * (now[2] / then[2] - 1)

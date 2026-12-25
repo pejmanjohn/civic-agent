@@ -116,7 +116,7 @@ def write(name, data):
     (HERE / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
-def save(source, figures, totals, checks, replay=None):
+def save(source, figures, totals, checks, replay=None, moved=()):
     assert len(totals) >= 2 and len(checks) >= 10
     assert len({d["id"] for d in DOCS}) == len(DOCS)
     for measure in source["measures"].values():
@@ -140,8 +140,8 @@ def save(source, figures, totals, checks, replay=None):
                 note = f"The Census Bureau lists {system} under this government. These figures cover that school system alone."
                 notes[key] = priority, dict(place=place, measure=measure, category=category, period=period,
                                            kind="other", note=note)
-    if notes:
-        write("notes.json", [note for _, note in notes.values()])
+    if notes or moved:
+        write("notes.json", [note for _, note in notes.values()] + list(moved))
     def csv_text(rows):
         stream = io.StringIO()
         stream.write(HEADER + "\n")

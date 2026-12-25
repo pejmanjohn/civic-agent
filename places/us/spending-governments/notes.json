@@ -1,5 +1,125 @@
 [
   {
+    "place": "us",
+    "measure": "spending",
+    "category": "",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Colleges",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Electricity and gas",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Fire",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Health and hospitals",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Housing",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Jails and courts",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Other services",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Parks and libraries",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Police",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Roads",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Running the government",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Schools",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Transit",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
+    "place": "us",
+    "measure": "spending",
+    "category": "Water and sewer",
+    "period": "FY2022",
+    "kind": "moved",
+    "note": "From 2022 the Census Bureau counts payments into a government's own pension fund as spending. Part of a change from 2017 is only that."
+  },
+  {
     "place": "mi/soo-township",
     "measure": "spending",
     "category": "Fire",

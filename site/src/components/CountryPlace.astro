@@ -1,6 +1,6 @@
 ---
 /* The second screen of an answer about the country: the reader's own state, without typing, then any place
-   they look for. Each place's sentence is in /data/your-place/<slug>/<state>.json, so a reader downloads one state. */
+   they look for. Each place's sentence is in /data/your-place/<slug>/, a few hundred to a file, so a reader downloads little. */
 import { chartHtml, chartTable, describe, tableHtml } from '../charts/index.ts';
 import { source } from '../data.ts';
 import { list } from '../lib/format.ts';
@@ -17,7 +17,7 @@ const main = (block.kinds ?? []).filter((k) => !block.few?.[k]), what = list([..
 const states = Object.entries(block.states ?? {}).toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
 const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (chart?.source_ids ?? []).map(source);
 ---
-<div class="country-place" data-country-place={block.id} data-id={row.id} data-kinds={(block.kinds ?? []).join(' ')} data-few={block.few && Object.keys(block.few).length ? JSON.stringify(block.few) : undefined} data-name={row.name} data-kind={row.kind} data-chart-of={chart && JSON.stringify(block.chart)}>
+<div class="country-place" data-country-place={block.id} data-id={row.id} data-kinds={(block.kinds ?? []).join(' ')} data-held={JSON.stringify(block.held ?? {})} data-few={block.few && Object.keys(block.few).length ? JSON.stringify(block.few) : undefined} data-name={row.name} data-kind={row.kind} data-chart-of={chart && JSON.stringify(block.chart)}>
   {states.length > 0 && <div class="state" data-state-line>
     <script type="application/json" data-states set:html={JSON.stringify(Object.fromEntries(states.map(([id, s]) => [id, s.say]))).replaceAll('<', '\\u003c')} />
     <div class="qa m">

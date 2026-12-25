@@ -1,27 +1,52 @@
 """The sentence a place opens with. The figures were worked out in strategy/editorial.md, part 3, before this code existed."""
 
 import re
+import json
 import sqlite3
 import unittest
 from collections import Counter
 
 from engine import answers, facts
-from engine.opening import UNUSUAL, Openings
+from engine.opening import UNUSUAL, Openings, standouts
 
 OPENS = {
-    "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
-    "oh/columbus": "Columbus owed 25 months of its income in 2022, more than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
+    "or/eugene": "Eugene runs its own power company, and it took 37 cents of every dollar the city spent in the year ending June 2022. Fewer than 1 in 5 U.S. cities of similar size do.",
+    "oh/columbus": "Columbus owed 25 months of its income in 2021, more than 9 in 10 U.S. cities of similar size. The middle one owed 15 months.",
     "tx/marfa": "Marfa has 11.8% fewer people than in 2020. That is a bigger loss than in 9 of 10 Texas cities of similar size. The middle one grew 2.7%.",
     "ny/new-york": "8,584,629 people lived in New York City in 2025, 166,559 fewer than in 2020.",
-    "nv/las-vegas": "Las Vegas owed 5 months of its income in 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 14 months.",
+    "nv/las-vegas": "Las Vegas owed 5 months of its income in the year ending June 2022, less than 9 in 10 U.S. cities of similar size. The middle one owed 14 months.",
     "fl/medley": "1,075 people lived in Medley in 2025, 16 more than in 2020.",
     "tx/harris-county": "600 public bodies tax or serve people in Harris County: the county itself, 34 cities, 29 school districts and 536 special districts.",
-    "va/fairfax-county": "Fairfax County runs its own schools, and it took 49 cents of every dollar the county spent in 2022. Fewer than 1 in 5 U.S. counties of similar size do.",
+    "va/fairfax-county": "Fairfax County runs its own schools, and it took 49 cents of every dollar the county spent in the year ending June 2022. Fewer than 1 in 5 U.S. counties of similar size do.",
     "or/schools/eugene-school-district-4j": "15,675 students were enrolled in Eugene School District 4J in fall 2025, 9% fewer than ten years before.",
     "ny/schools/kiryas-joel-village-union-free": "122 students were enrolled in Kiryas Joel Village Union Free School District in fall 2025, 18% more than ten years before.",
-    "or/districts/lane-fire-authority": "Lane Fire Authority is one of 55 special districts in Lane County. It spent $9.2 million in 2022.",
-    "nd/adams-township": "Adams Township is one of 36 townships in Walsh County. It spent $18,000 in 2022.",
+    "or/districts/lane-fire-authority": "Lane Fire Authority is one of 55 special districts in Lane County. It spent $9.2 million in the year ending June 2022.",
+    "nd/adams-township": "Adams Township is one of 36 townships in Walsh County. It spent $18,000 in 2021.",
 }
+
+
+class CrimeTest(unittest.TestCase):
+    """Read from the finished table, as the site does."""
+
+    @classmethod
+    def setUpClass(cls):
+        db = sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True)
+        cls.addClassCleanup(db.close)
+        cls.said = {place: next((f["say"] for f in json.loads(held) if f["id"] == "crime"), "") for place, held in db.execute(
+            "SELECT p.id, f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id IN ('mo/vinita-park','nc/charlotte','md/baltimore-county','oh','us','oh/columbus')")}
+
+    def test_a_rate_uses_the_people_the_police_serve(self):
+        self.assertIn("That is 10.1 violent crimes for every 1,000 people in the area they serve.", self.said["mo/vinita-park"])
+        self.assertNotIn("1,000", self.said["nc/charlotte"])
+        self.assertIn("also serves parts of Mecklenburg County", self.said["nc/charlotte"])
+        self.assertIn("for every 1,000 residents", self.said["oh/columbus"])
+
+    def test_a_county_police_department_is_not_the_whole_county(self):
+        self.assertIn("Cities with their own police aren't in it.", self.said["md/baltimore-county"])
+
+    def test_states_and_the_country_have_the_long_view(self):
+        self.assertIn("At its highest since 1979, in 1991, it was 7.6.", self.said["us"])
+        self.assertIn("The FBI estimates that police in Ohio heard about", self.said["oh"])
 
 
 class OpeningTest(unittest.TestCase):
@@ -38,7 +63,8 @@ class OpeningTest(unittest.TestCase):
 
     def test_one_place_in_ten_has_something_unusual(self):
         fired = Counter(f["rule"] in UNUSUAL for f in self.all.values())
-        self.assertAlmostEqual(fired[True], 9367, delta=0.02 * 9367)
+        # 9,367 when the rule was tried. Then drinking water was matched to 98% of larger cities, not 28%, and 285 more open with it.
+        self.assertAlmostEqual(fired[True], 9631, delta=0.02 * 9631)
         self.assertAlmostEqual(len(self.all), 92890 - 1996, delta=0.02 * 92890)
 
     def test_no_opening_uses_a_total_that_was_mostly_filled_in(self):
@@ -54,10 +80,40 @@ class OpeningTest(unittest.TestCase):
             self.assertIn(f["short"], f["say"])
             self.assertIn(f["add"], ("budget", "audits", "results"))
 
+    def test_money_is_from_the_year_the_books_closed(self):
+        """The Census Bureau's 2022 holds years that closed from July 2021 to September 2022. More than half closed in 2021."""
+        years = Counter()
+        for place, f in self.all.items():
+            if f["rule"] in ("runs", "police", "debt") or "It spent $" in f["say"]:
+                closed = self.made.closed[self.made.by_id[place]["pk"]]
+                self.assertIn(facts.lower(facts.when(closed)), f["say"])
+                self.assertNotIn("in 2022", f["say"])
+                years[closed[:4]] += 1
+        self.assertGreater(years["2021"], years["2022"])
+
     def test_a_number_far_from_its_peers_is_held_back_and_shown_lower(self):
         self.assertTrue(self.made.standing(self.made.by_id["nv/las-vegas"], "police")["strange"])
         self.assertIn("We don't know why yet.", facts.Facts.beside(8211, (400, "Florida cities of similar size", 30)))
         self.assertNotIn("why", facts.Facts.beside(391, (415, "U.S. cities of similar size", 34)))
+
+    def test_california_is_counted_from_2020(self):
+        """Its districts lost their charter schools to another line of the file, not to anything a reader would call a loss."""
+        self.assertEqual(self.all["ca/schools/los-angeles"]["say"], "390,235 students were enrolled in Los Angeles Unified School District in fall 2025, 15% fewer than in fall 2020.")
+        for place, f in self.all.items():
+            if f["rule"] in ("students", "enrolled"):
+                self.assertEqual("2020" in f["say"].split("students", 1)[1], place.startswith("ca/"), f["say"])
+                self.assertTrue(not f.get("beside") or place.startswith("ca/") == ("California" in f["beside"]), f.get("beside"))
+
+    def test_the_places_that_stand_out_in_a_state(self):
+        db = sqlite3.connect(f"file:{answers.HOMES['us'].db}?mode=ro", uri=True)
+        self.addCleanup(db.close)
+        ohio = standouts(db)["oh"]
+        self.assertAlmostEqual(ohio["count"], 609, delta=40)
+        listed = [p for g in ohio["groups"] for p in g["places"]]
+        self.assertEqual(len({p["id"] for p in listed}), ohio["count"])
+        self.assertTrue(all(p["id"].startswith("oh/") and p["say"] == self.all[p["id"]]["say"] for p in listed))
+        schools = next(g for g in ohio["groups"] if g["id"] == "schools")["places"]
+        self.assertIn("oh/schools/olentangy", [p["id"] for p in schools[:5]])
 
     def test_plain_openings_say_how_places_like_it_did(self):
         self.assertEqual(self.all["oh/dayton"]["beside"], "Among 331 U.S. cities of similar size, the middle one grew 1.8%.")

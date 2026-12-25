@@ -17,8 +17,13 @@ function setUp(box: HTMLElement) {
   const slug = box.dataset.countryPlace!, kinds = new Set((box.dataset.kinds ?? '').split(' ')), few = JSON.parse(box.dataset.few ?? '{}') as Record<string, string[]>, chart = box.dataset.chartOf && (JSON.parse(box.dataset.chartOf) as PlaceBlock['chart']);
   const part = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, st = (id: string) => id.split('/')[0];
   let here = st(box.dataset.id!), asked = 0;
-  const files = new Map<string, Promise<PlaceRow[]>>();
-  const held = (state: string) => files.get(state) ?? files.set(state, json<{ rows: PlaceRow[] }>(`/data/your-place/${slug}/${state}.json`).then((f) => f.rows, (error) => { files.delete(state); if (String(error.message) === '404') return []; throw error; })).get(state)!;
+  /* The places of a state are in one file or several, in the order of their addresses. `firsts` has the first in each. */
+  const firsts = JSON.parse(box.dataset.held ?? '{}') as Record<string, string[]>, files = new Map<string, Promise<PlaceRow[]>>();
+  const held = (state: string, id = ''): Promise<PlaceRow[]> => {
+    if (!firsts[state]) return Promise.resolve([]);
+    const file = `${state}-${Math.max(0, firsts[state].findLastIndex((first) => first <= id))}`;
+    return files.get(file) ?? files.set(file, json<{ rows: PlaceRow[] }>(`/data/your-place/${slug}/${file}.json`).then((f) => f.rows, (error) => { files.delete(file); throw error; })).get(file)!;
+  };
 
   /* The reader's own state. */
   const line = box.querySelector<HTMLElement>('[data-state-line]'), select = line?.querySelector('select');
@@ -64,7 +69,9 @@ function setUp(box: HTMLElement) {
   const only = kinds.has('school') ? ' school' : '';
   const ask = async (typed: string) => {
     const tries = await Promise.all([typed, ...(only && !/school/i.test(typed) ? [typed.replace(/(,|$)/, `${only}$1`)] : [])].map((q) => json<{ places: Found[] }>(`/find?q=${encodeURIComponent(q)}`).catch(() => ({ places: [] }))));
-    const all = tries.flatMap((t) => t.places).flatMap(fits);
+    const found = tries.flatMap((t) => t.places);
+    /* A question about schools is about the district first, and then the few cities and counties that run their own. */
+    const all = (only ? [...found.filter((f) => f.kind === 'school'), ...found.filter((f) => f.kind !== 'school')] : found).flatMap(fits);
     return all.filter((a, i) => all.findIndex((b) => b.href === a.href) === i);
   };
   combo(box.querySelector<HTMLInputElement>('#cp-place')!, {
@@ -73,7 +80,7 @@ function setUp(box: HTMLElement) {
     none: 'No place by that name. Try fewer letters, or add the state.', failed: 'The list did not load. Check your connection and try again.',
     pick: async (hit) => {
       const id = hit.href!.slice(1), name = hit.label.replace(/, [A-Z]{2}$/, ''), turn = ++asked;
-      try { const row = (await held(st(id))).find((r) => r.id === id); if (turn === asked) draw(id, row?.name ?? name, row); }
+      try { const row = (await held(st(id), id)).find((r) => r.id === id); if (turn === asked) draw(id, row?.name ?? name, row); }
       catch { if (turn === asked) { say(part('say'), [{ text: 'That did not load. Check your connection and pick it again.' }]); part('more').hidden = true; } }
     },
   });

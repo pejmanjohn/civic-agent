@@ -2,15 +2,17 @@
 
 from engine.answers import Chart, PageData, Places, Point, Series
 
-# The directory of governments has no source record of its own yet. Both come from the Census of Governments.
-SOURCE = "us/spending-governments"
-LISTED, SPENT = "June 2026", "2022"
+SOURCE, MONEY_SOURCE = "us/about-governments", "us/spending-governments"
+LISTED, SPENT = "June 2026", "budget years that ended from July 2021 to June 2022"
 
 LOCAL = "('county','city','town','school','district')"
 # The Census Bureau's own list. Washington's rows from its state auditor and Puerto Rico's towns have no Census number.
 ON_LIST = f"census_id <> '' AND kind IN {LOCAL}"
-# The bureau counts Washington, D.C. as a city. Here it is a state.
-COUNTED = f"census_id <> '' AND (kind IN {LOCAL} OR id = 'dc')"
+# The bureau's own totals for the country and each state. They count the dormant ones, and Washington, D.C. as a city.
+OFFICIAL = "FROM f WHERE measure = 'about-governments/listed'"
+JOB = "FROM f WHERE id = 'us' AND measure = 'about-governments/jobs'"
+KIND = {"county": "Counties", "city": "Cities, villages and boroughs", "town": "Towns and townships",
+        "school": "School and college districts", "district": "Special districts"}
 
 # One row for each county government, counting the county itself. Dormant governments are left out.
 COUNTIES = f"""SELECT k.pk, k.id, k.state, k.population AS people, 1 + count(p.pk) AS n, count(CASE WHEN p.kind = 'city' THEN 1 END) AS cities,
@@ -19,8 +21,7 @@ COUNTIES = f"""SELECT k.pk, k.id, k.state, k.population AS people, 1 + count(p.p
   FROM places k LEFT JOIN counties c ON c.county = k.pk
   LEFT JOIN places p ON p.pk = c.place AND p.active = 1 AND p.census_id <> '' AND p.kind IN ('city','town','school','district')
   WHERE k.kind = 'county' AND k.active = 1 AND k.census_id <> '' GROUP BY k.pk"""
-STATES = f"""SELECT s.id, s.name, count(*) AS n, 1.0 * s.population / count(*) AS people_each
-  FROM places p JOIN places s ON s.id = p.state WHERE p.active = 1 AND p.census_id <> '' AND p.kind IN {LOCAL} AND s.id <> 'dc' GROUP BY s.id"""
+STATES = f"SELECT id, name, value AS n, 1.0 * reg_pop / value AS people_each {OFFICIAL} AND category = '' AND kind = 'state' AND id <> 'dc'"
 IN_COUNTY = """FROM counties c JOIN places k ON k.pk = c.county JOIN places p ON p.pk = c.place
   WHERE k.id = ? AND p.active = 1 AND p.census_id <> '' AND p.kind = 'district'"""
 MONEY = "FROM f WHERE measure = 'spending-governments/spending' AND category = '' AND period = 'FY2022' AND kind = '{}'"
@@ -97,8 +98,8 @@ YOURS = f"""WITH c AS ({COUNTIES}),
 
 def build(db):
     count = lambda sql, *params: db.figure(sql, *params, unit="count", period=LISTED, source_id=SOURCE)
-    money = lambda sql, unit="usd": db.figure(sql, unit=unit, period=SPENT, source_id=SOURCE, status="estimated")
-    kind = lambda k: f"SELECT count(*) FROM places WHERE census_id <> '' AND kind = '{k}'"
+    money = lambda sql, unit="usd": db.figure(sql, unit=unit, period=SPENT, source_id=MONEY_SOURCE, status="estimated")
+    official = lambda kind, place="us": f"SELECT value {OFFICIAL} AND id = '{place}' AND category = '{KIND.get(kind, '')}'"
     districts = MONEY.format("district")
 
     figures = {
@@ -109,24 +110,24 @@ def build(db):
         "harris_districts": count(f"SELECT districts FROM ({COUNTIES}) WHERE id = ?", HARRIS),
         "harris_schools": count(f"SELECT schools FROM ({COUNTIES}) WHERE id = ?", HARRIS),
         "typical_county": count(f"WITH c AS ({COUNTIES}) SELECT n FROM c ORDER BY n LIMIT 1 OFFSET (SELECT count(*) / 2 FROM c)"),
-        "total": count(f"SELECT count(*) FROM places WHERE {COUNTED}"),
-        "districts": count(kind("district")),
-        "schools": count(kind("school")),
+        "total": count(official("")),
+        "districts": count(official("district")),
+        "schools": count(official("school")),
         "dormant": count(f"SELECT count(*) FROM places WHERE {ON_LIST} AND active = 0"),
-        "water": count(f"SELECT count(*) FROM places WHERE census_id <> '' AND kind = 'district' AND function IN {names(WATER)}"),
+        "water": count(f"SELECT sum(value) {JOB} AND category IN {names(WATER)}"),
         "dakota": count(f"SELECT people_each FROM ({STATES}) WHERE id = 'nd'"),
         "dakota_all": count(f"SELECT n FROM ({STATES}) WHERE id = 'nd'"),
         "hawaii": count(f"SELECT people_each FROM ({STATES}) WHERE id = 'hi'"),
-        "dakota_towns": count("SELECT count(*) FROM places WHERE census_id <> '' AND kind = 'town' AND state = 'nd' AND active = 1"),
-        "town_states": count("SELECT count(DISTINCT state) FROM places WHERE census_id <> '' AND kind = 'town'"),
+        "dakota_towns": count(official("town", "nd")),
+        "town_states": count(f"SELECT count(*) {OFFICIAL} AND kind = 'state' AND category = '{KIND['town']}'"),
         "spent": money(f"SELECT sum(value) {districts}"),
         "spent_each": money(f"SELECT sum(value) / (SELECT value FROM f WHERE id = 'us' AND measure = 'about-population/population' "
                             f"AND category = '' AND period = '2022') {districts}", "usd_per_person"),
         "cents": db.figure(f"SELECT 100.0 * sum(value) / (SELECT sum(value) {MONEY.format('city')}) {districts}", unit="count", period=SPENT,
-                           source_id=SOURCE, status="estimated"),
-        "reported": count(f"SELECT count(*) {districts}"),
+                           source_id=MONEY_SOURCE, status="estimated"),
+        "reported": money(f"SELECT count(*) {districts}", "count"),
         "typical": money(f"SELECT value {districts} ORDER BY value LIMIT 1 OFFSET (SELECT count(*) / 2 {districts})"),
-        "large": count(f"SELECT count(*) {districts} AND value >= 100000000"),
+        "large": money(f"SELECT count(*) {districts} AND value >= 100000000", "count"),
         "large_share": money(f"SELECT 100.0 * sum(CASE WHEN value >= 100000000 THEN value END) / sum(value) {districts}", "percent"),
         "filled": money(f"SELECT 100.0 * sum(CASE WHEN status = 'estimated' THEN value END) / sum(value) {districts}", "percent"),
     }
@@ -136,8 +137,8 @@ def build(db):
                                          Point("School and college districts", r["schools"]), Point("The county itself", 1)])
     kinds = [("Special districts", "district", True), ("Cities, villages and boroughs", "city", False), ("Townships and towns", "town", False),
              ("School and college districts", "school", False), ("Counties", "county", False)]
-    number = lambda k: db.value(f"SELECT count(*) FROM places WHERE census_id <> '' AND (kind = '{k}' OR '{k}' = 'city' AND id = 'dc')")
-    job = lambda functions: db.value(f"SELECT count(*) FROM places WHERE census_id <> '' AND kind = 'district' AND function IN {names(functions)}")
+    number = lambda k: db.value(official(k))
+    job = lambda functions: db.value(f"SELECT sum(value) {JOB} AND category IN {names(functions)}")
     biggest = db.rows(f"SELECT id, value {districts} ORDER BY value DESC LIMIT {len(BIGGEST)}")
     if [r["id"] for r in biggest] != list(BIGGEST):
         raise ValueError("the five special districts that spent the most have changed")
@@ -152,7 +153,7 @@ def build(db):
                       [Series("Special districts", sorted((Point(label, job(f), highlight=f is WATER) for label, f in JOBS.items()), key=lambda p: -p.value))], [SOURCE],
                       note="The ten most common jobs."),
         "biggest": Chart("bars", "The five special districts that spent the most", "usd",
-                         [Series("Spent", [Point(BIGGEST[r["id"]][0], r["value"], sub=BIGGEST[r["id"]][1]) for r in biggest])], [SOURCE],
+                         [Series("Spent", [Point(BIGGEST[r["id"]][0], r["value"], sub=BIGGEST[r["id"]][1]) for r in biggest])], [MONEY_SOURCE],
                          note="The Census Bureau estimated part of the health plan's figure."),
     }
 

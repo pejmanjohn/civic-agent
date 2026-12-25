@@ -186,7 +186,8 @@ class Sizes(PullRequest):
         from engine.tests.contributions.test_numbers import CITY_FILE, city_table
         table = [(c.id.split("/")[1], c.name, 1_000_000 + 1000 * n) for n, c in enumerate(cities)]
         self.meta.update(title="What Idaho's cities spent", publisher="State of Idaho", url="https://www.idaho.gov/reports", records=["spending"],
-                         covers="What 40 cities spent in 2025.", leaves_out="Every other city.")
+                         covers="What 40 cities spent in 2025.", leaves_out="Every other city.",
+                         headline={"asks": "How much did these cities spend?", "answers": "From $1 million to $1.04 million each in 2025."})
         self.meta["measures"] = {"spent": {"record": "spending", "label": "Money spent", "unit": "usd", "basis": "filed_actual", "definition": "All funds."}}
         self.rows = [[f"id/{id}", "spent", "", "fiscal_year", "FY2025", str(v), "final", "", "cities"] for id, _, v in table]
         spot = {"doc": "cities", "column": "Total Spending", "row": "Total", "as_printed": f"{sum(v for *_, v in table):,}",
@@ -197,7 +198,7 @@ class Sizes(PullRequest):
         self.publish(city_table(table), CITY_FILE)
         self.branch, self.title = "add/id/spending", "Add what Idaho's cities spent"
         got = self.send(self.files("places/id/spending"))
-        self.assertFalse(got.stopped, got.told)
+        self.welcome(got)
         self.assertIn("40 places", got.body)
 
     def test_the_same_record_twice(self):

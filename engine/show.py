@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 
 from engine import github, national, opening as words, records, registry, site, source, wanted
+from engine.facts import lower, when
 
 WIDTH = 118
 MONTHS = words.MONTHS
@@ -152,11 +153,11 @@ def national_words(place, most: int = 3) -> list[str]:
         if fact.source in used or len(said) == most:
             continue
         used.add(fact.source)
-        year = fact.period.replace("FY", "fiscal year ")
+        year = lower(when(fact.through)) if fact.period.startswith("FY") and fact.through else "in " + fact.period.replace("FY", "fiscal year ")
         value = big(fact.value, fact.unit)
-        text = f"{fact.label}: {value} in {year} ({fact.publisher})."
+        text = f"{fact.label}: {value} {year} ({fact.publisher})."
         if fact.same_as == "about/population":
-            text = f"{fact.value:,.0f} people lived in {place.name} in {year} ({fact.publisher})."
+            text = f"{fact.value:,.0f} people lived in {place.name} {year} ({fact.publisher})."
         if fact.same_as == "spending/total" and place.population:
             text = f"{fact.label}: {value}, about {big(fact.value / place.population, 'usd')} for each person, {year} ({fact.publisher})."
         said.append(text)
@@ -322,10 +323,12 @@ def built(place_id) -> list[dict]:
 
 
 def year_of(through) -> str:
-    """The time a national number is about: "year ending June 2022", "July 2025", "2023-24"."""
+    """The time a national number is about: "year ending June 2022", "2021", "July 2025", "2023-24"."""
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", through):
         return through
     year, month, day = map(int, through.split("-"))
+    if day >= 28 and month == 12:
+        return str(year)
     return ("year ending " if day >= 28 else "") + f"{MONTHS[month - 1]} {year}"
 
 
@@ -342,9 +345,10 @@ def plain(place) -> list[str]:
             return [words.lived(place.name, now, then), "(Census Bureau, July 2025)"]
     if place.kind == "school":
         held = column("services-schools", "students")
-        now, then = held.get("2025-26"), held.get("2015-16", 0)
+        first = words.first_count(place.state)
+        now, then = held.get("2025-26"), held.get(first, 0)
         if now is not None and then >= 100:
-            return [words.enrolled(place.name, now, then), "(National Center for Education Statistics, 2025-26)"]
+            return [words.enrolled(place.name, now, then, first), "(National Center for Education Statistics, 2025-26)"]
     county = registry.place(place.counties[0]) if place.counties else None
     if county and place.kind in ("city", "town", "school", "district"):
         same = sum(p.kind == place.kind and p.active and bool(p.census_id) and county.id in p.counties for p in registry.places(place.state).values())

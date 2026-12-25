@@ -48,10 +48,10 @@ export interface PlaceBlock {
     series_name?: string;
   };
   rows: PlaceRow[];
-  /** Answers about the country only: what is true of each state, and how many places its own file holds.
-      Then `rows` has the starting place and the rest are in /data/your-place/<id>/<state>.json. */
+  /** Answers about the country only: what is true of each state, and the first address in each of its files.
+      Then `rows` has the starting place and the rest are in /data/your-place/<id>/<state>-<number>.json. */
   states?: Record<string, { name: string; say: string }>;
-  held?: Record<string, number>;
+  held?: Record<string, string[]>;
   kinds?: PlaceKind[];
   /** The ids of a kind that has only a few places, such as cities that run their own schools. */
   few?: Partial<Record<PlaceKind, string[]>>;

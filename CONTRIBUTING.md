@@ -12,21 +12,22 @@
 
 ## Add a record
 
-Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-place/SKILL.md) yourself. This is what it looks like for Eugene, Oregon. The first two only look things up.
+Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-place/SKILL.md) yourself. This is what it looks like for Eugene, Oregon. Nothing is public until `send`.
 
 ```sh
-./civic show "eugene, oregon"          # what is there, and what would help most
-./civic ready                          # is this computer set up
+./civic next "eugene, oregon"          # one record nobody else is adding, held for you for 90 minutes
 ./civic new or/eugene/budget           # starts places/or/eugene/budget/
 ./civic check or/eugene/budget         # what a machine can check here
 ./civic check --online or/eugene/budget    # opens the documents and finds each number
+./civic preview or/eugene              # the page as it will look
 ./civic verify or/eugene/budget        # you read three numbers off the page yourself
-./civic report or/eugene/budget        # ours beside the document, for the pull request
+./civic send or/eugene/budget          # opens the pull request. The first step that needs GitHub
+./civic next --check                   # somebody else's record to read, while yours waits
 ```
 
 **Anyone can add a record or bring one up to date,** whoever added it first. A pull request from someone new changes one folder under `places/`. [The file format](docs/format.md) says what goes in it.
 
-**A draft is public.** Run `check` before every push. Never put a password, a private person's name or a raw list of payments in the folder.
+Your GitHub name goes on what you add, unless you say `--no-name`. Never put a password, a private person's name or a raw list of payments in the folder.
 
 **Two things only maintainers add:** the `payments` record, because lists of payments name private people, and national files in `places/us/`. Send us [the link](https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml) and say what it holds.
 
@@ -34,10 +35,13 @@ Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-p
 
 1. A clean computer runs the checks from `main`, not from your copy. If you wrote an `extract.py`, it runs alone, in a container with no access to anything of ours, and has to make the same table.
 2. A comment shows each new number beside the line in the document, and everything the change alters in the published record.
-3. A person reads it. They may ask you to change something. [This is what they look at](skills/check-a-source/SKILL.md), and you can review somebody else's.
-4. When it is merged, the map, the pages and the MCP update by themselves.
+3. Somebody who didn't write it is picked by lot to read it. They open the document before they see your numbers, then judge the words. [This is how](skills/check-a-source/SKILL.md). You can do the same for somebody else's while you wait.
+4. The owner merges what has passed, usually once a day. Votes, people in office and anything odd they read one by one.
+5. When it is merged, the map, the pages and the MCP update by themselves.
 
-The checks find numbers that don't match the document. They can't tell whether a title is fair or a better source exists. People do that.
+## What the checks can't see
+
+We planted 554 realistic mistakes in good records. The checks flagged 98 in 100. They still miss a wrong digit in a row nobody proved, and a number copied from the wrong column when the same number stands in both. They can't tell whether a title is fair, whether "total" means all of it, or whether a better source exists. In our first records every number was right, and eight of nine had words that would have misled somebody. That is what readers are for.
 
 ## Correct a number
 
