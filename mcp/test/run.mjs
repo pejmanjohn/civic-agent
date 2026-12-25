@@ -16,8 +16,14 @@ const first = Number(process.env.MCP_TEST_PORT || 4641);
 const groups = [
   ["test/protocol.test.mjs", "test/limits.test.mjs", "test/sql.test.mjs", "test/publish.test.mjs"],
   ["test/figures.test.mjs", "test/search.test.mjs", "test/rank.test.mjs"],
-  ["test/grammar.test.mjs", "test/places.test.mjs", "test/missing.test.mjs", "test/country.test.mjs"],
-  ["test/next.test.mjs", "test/keep.test.mjs"],
+  [
+    "test/grammar.test.mjs",
+    "test/places.test.mjs",
+    "test/missing.test.mjs",
+    "test/country.test.mjs",
+    "test/compare.test.mjs",
+  ],
+  ["test/next.test.mjs", "test/keep.test.mjs", "test/first-reply.test.mjs"],
   ["test/live.test.mjs"],
 ].map((files, i) => {
   const port = first + i;
@@ -63,9 +69,11 @@ async function check({ files, env }) {
   const { stdout, stderr } = await run.catch((error) => error);
   process.stdout.write(stdout + stderr);
   if (run.child.exitCode) throw new Error("Failed: " + files.join(" "));
-  let status;
-  for (let i = 0; i < 125 && status !== 429; i++) status = (await fetch(env.TEST_URL)).status;
-  assert.equal(status, 429);
+  // Side by side, because on a busy computer 125 in a row can take longer than the minute they are counted in.
+  let statuses = [];
+  for (let i = 0; i < 13 && !statuses.includes(429); i++)
+    statuses = await Promise.all(Array.from({ length: 10 }, () => fetch(env.TEST_URL).then((r) => r.status)));
+  assert.ok(statuses.includes(429));
 }
 
 try {

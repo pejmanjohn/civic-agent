@@ -12,7 +12,7 @@ test("an answer about the country comes first, with its line about the place som
     [id, "https://civic.sh/us/answers/is-my-town-shrinking"],
   );
   assert.equal(bend.answer.answer, "Many people lived in Bend.");
-  const state = await call("find_data", { query: "Which towns are losing people in Oregon?" });
+  const state = await call("find_data", { query: "Are towns losing people in Oregon?" });
   assert.equal(state.answer.here, "In Oregon, 40% got smaller.");
   // No line about this one. The answer still holds, and nothing is made up for the place.
   const other = await call("find_data", {

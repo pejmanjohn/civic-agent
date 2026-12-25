@@ -7,8 +7,13 @@ import { stateSearch, type Result } from "./search";
 import { pages } from "./routes";
 import { UserError } from "./errors";
 import type { Databases } from "./data";
+import { answerFor, compares, justThis, manyOf, one, which, whichOnes } from "./compare";
+import { schooling, subjectsFor, type Kind } from "./subjects";
 import { countryAnswer } from "./country";
-import { notHere, wantedHere, type Visit } from "./help";
+import { fileOf } from "./files";
+import { localPeers } from "./local-peers";
+import { asksChange, overTime } from "./change";
+import { notHere, wantedHere, type Visit, type Gap } from "./help";
 
 const records = [
   "officials",
@@ -100,9 +105,18 @@ export const nationalSQL = `SELECT m.id measure_id,m.label,m.record,m.basis,m.un
     JOIN measures m ON m.pk=f.measure JOIN sources s ON s.pk=m.source`;
 
 const topics: [(typeof records)[number], RegExp][] = [
+  // "Has our water broken any rules?" is about water, not about laws.
+  [
+    "results",
+    /\b(?:drinking|tap|city|town) water\b|\bwater\b.*\b(?:safe\w*|quality|violat\w*|test\w*|rules?|drink\w*|lead|clean)\b|\b(?:safe|clean)\b.*\bwater\b/,
+  ],
+  ["taxes", /assessed value|\bget a break\b.*\btax|homes? value.*\btaxed|\btaxed\b.*\bhomes? value/],
   ["budget", /police budget|approved budget/],
   ["spending", /rent relief|jail.*(cost|spen)|spen.*jail/],
-  ["meetings", /council.*vot|minutes|agenda|meetings?|roll call|council members voted|speak before/],
+  // Who sits in Congress, and how they voted, isn't about how many people here voted.
+  ["officials", /\b(?:senators?|congress(?:man|woman|person|ional)?|representatives?)\b/],
+  ["laws", /council\b.*\bvot|\bvot\w*\b.*\bcouncil|roll call/],
+  ["meetings", /minutes|agenda|meetings?|speak before/],
   ["lawsuits", /lawsuit|litigation|settlement/],
   ["laws", /\b(?:data centers?|farm bill|legislation|bill (?:pass|in congress|vote))\b/],
   ["officials", /delegate|represents?|speaks for .*congress/],
@@ -114,6 +128,10 @@ const topics: [(typeof records)[number], RegExp][] = [
     /ordinance|zoning|legal|duplex|\brules?\b|\blaws?\b|allowed|power to|eviction|ban |district lines|bill do|who decides|justices/,
   ],
   ["officials", /who (is|are|serves|holds)|holds this seat|incumbent|roster|officials|mayor/],
+  [
+    "officials",
+    /\b(?:on|members? of|seats? on|picked for|size of) (?:the |our )?(?:\w+ ){0,2}(?:council|board|commission)\b|\bcouncil ?(?:members?|seats?|wom[ae]n|m[ae]n)\b|\bcommissioners?\b/,
+  ],
   ["audits", /audit/],
   ["elections", /(?:levy|bond).*pass|elect|ballot|campaign|vot(e|ing)|candidate|registered|ads? about/],
   [
@@ -191,8 +209,11 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
   const score = (text: string, type: string) =>
     (record === type ? 1 : 0) + [...new Set(words(text))].filter((t) => terms.has(t)).length * 2;
   const year = query.match(/\b(?:FY)?(?:19|20)\d{2}(?:-\d{2})?\b/i)?.[0].toUpperCase();
+  const meant = meantBy(query, card.kind);
   const factScore = (f: Fact) =>
-    score([f.id, f.question, f.topic].join(" "), f.record) + (words(f.id).some((w) => terms.has(w)) ? 3 : 0);
+    (f.id === meant ? 20 : 0) +
+    score([f.id, f.question, f.topic].join(" "), f.record) +
+    (words(f.id).some((w) => terms.has(w)) ? 3 : 0);
   const matchWords = (text: string) =>
     words(text).filter(
       (t) =>
@@ -433,14 +454,67 @@ async function reported(db: D1Database | undefined, result?: Result) {
     JOIN measures m ON m.id=f.measure_id JOIN sources s ON s.id=m.source_id ORDER BY j.key`,
     )
     .bind(JSON.stringify(result.figures.slice(0, 3)))
-    .all();
-  return results;
+    .all<{ measure_id: string; period: string; url: string }>();
+  return results.map((f) => ({ ...f, url: fileOf(f.measure_id, f.period, f.url) }));
 }
 
 /** A square with nothing of the place's own. */
 const empty = (report: Report, record?: string) => !!record && report.squares.not_in.includes(record);
-const answers = (report: Report, record?: string) =>
-  report.facts.some((f) => f.record === record) || report.national.some((f) => f.record === record);
+/** The fact that answers a question about each subject. */
+const factFor: Record<string, string> = {
+  police: "police",
+  spending: "spending",
+  "property-tax": "property-tax",
+  debt: "debt",
+  "per-student": "per-student",
+  "class-size": "teachers",
+  students: "students",
+  "violent-crime": "crime",
+  "median-income": "income",
+  "median-rent": "rent",
+  unemployment: "unemployment",
+  growth: "people",
+  graduation: "graduation",
+  reading4: "reading",
+  turnout: "voted",
+};
+const aboutWater = topics[0][1];
+/** A county that runs schools is asked about them the way a district is. */
+const about = (query: string, kind: string) =>
+  (schooling(query) && kind !== "state" ? "school" : kind) as Kind;
+const meantBy = (query: string, kind: string) =>
+  aboutWater.test(query.toLowerCase())
+    ? "water"
+    : factFor[subjectsFor(query, about(query, kind))[0]?.id ?? ""];
+/** Words too wide to say what a question is about. */
+const wide = new Set(
+  "spend cost money number total results records public report reported local people year first most services".split(
+    " ",
+  ),
+);
+/** Says if a text is about the same thing as the question, by a word they share that isn't the place's name. */
+function shares(query: string, place: string) {
+  const names = new Set(words(place));
+  const asked = new Set(words(query).filter((w) => !names.has(w)));
+  const narrow = [...asked].some((w) => !wide.has(w));
+  return (text: string) => words(text).some((w) => asked.has(w) && (!narrow || !wide.has(w)));
+}
+/** What we hold on this record that is about the question. With no question, all of it. */
+function answers(report: Report, record: string | undefined, query = "") {
+  const about = shares(query, report.place.name);
+  const facts = report.facts.filter(
+    (f) => f.record === record && (!query || about([f.id, f.question, f.label, f.topic].join(" "))),
+  );
+  const national = report.national.filter(
+    (f) =>
+      f.record === record &&
+      (!query || about([f.label, f.category, f.measure_id.split("/").at(-1)].join(" "))),
+  );
+  const meant = meantBy(query, report.place.kind);
+  const exact = report.facts.find((f) => f.id === meant);
+  const fact = exact ?? facts.at(0);
+  return { exact, fact, number: national.at(0), any: !!fact || national.length > 0 };
+}
 
 export async function place(env: Databases, input: Input, visit: Visit) {
   const notice = immediate(input.place + " " + (input.text ?? ""));
@@ -463,7 +537,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     empty(report, input.record) &&
     !items.entries.length &&
     !available?.figures?.length &&
-    !answers(report, input.record)
+    !answers(report, input.record).any
       ? await notHere(env, visit, { place: chosen.id, record: input.record! }).catch(() => undefined)
       : undefined;
   return {
@@ -487,7 +561,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
   };
 }
 
-async function localRecords(
+export async function localRecords(
   db: D1Database,
   place: Place,
   query: string,
@@ -564,7 +638,51 @@ async function localRecords(
 }
 
 type Report = Awaited<ReturnType<typeof readPlace>>;
-function headline(report: Report, record: string | undefined, matched: boolean, query: string) {
+/** A figure as a sentence: "Graduating in four years in University Place School District: 96% in 2025-26." */
+function counted(f: Record<string, unknown>, place: string) {
+  const value = Number(f.value);
+  const unit = String(f.unit);
+  const shown =
+    unit === "usd"
+      ? money(value)
+      : unit.startsWith("usd")
+        ? "$" + value.toLocaleString("en-US", { maximumFractionDigits: 2 })
+        : value.toLocaleString("en-US", { maximumFractionDigits: 3 }) + (unit === "percent" ? "%" : "");
+  const label = String(f.label)
+    .replace("this government bills", "billed")
+    .replace("Tax rate this government charges", "Property tax rate");
+  return `${label}${f.category ? ", " + f.category : ""} in ${place}: ${shown} in ${String(f.period).replace("FY", "fiscal ")}.`;
+}
+
+const within = (f: Record<string, unknown> | undefined, place: string) => f && counted(f, place);
+
+/** How many people are signed up to vote, which isn't how many voted. */
+async function registered(db: D1Database, id: string, name: string) {
+  const { results } = await db
+    .prepare(
+      nationalSQL +
+        " WHERE f.place=(SELECT pk FROM places WHERE id=?) AND m.id IN ('us/elections-run/registered','us/elections-run/registered_active') AND f.category='' ORDER BY f.period DESC,m.id LIMIT 2",
+    )
+    .bind(id)
+    .all<{ measure_id: string; value: number; period: string }>();
+  const [all, active] = results;
+  if (!all?.measure_id.endsWith("/registered")) return;
+  const count = (v: number) => v.toLocaleString("en-US");
+  return `${name} had ${count(all.value)} registered voters in November ${all.period}${
+    active?.period === all.period && active.measure_id.endsWith("_active")
+      ? `, and ${count(active.value)} of them were listed as active`
+      : ""
+  }. The county’s election office has today’s number.`;
+}
+
+function headline(
+  report: Report,
+  record: string | undefined,
+  matched: boolean,
+  query: string,
+  unmatched: string[] = [],
+  number = "",
+) {
   const { name, state_name, kind } = report.place;
   const where = state_name && name !== state_name ? name + ", " + state_name : name;
   const topic = /crime|murder|homicide|shooting/i.test(query)
@@ -585,7 +703,12 @@ function headline(report: Report, record: string | undefined, matched: boolean, 
     return "No separate shooting count for " + where + ". Check any wider crime figures below.";
   if (record === "budget" && matched && !report.squares.in.includes("budget"))
     return where + " has spending records. These do not show an approved budget.";
-  if (matched) return where + " has matching " + topic + " records.";
+  if (matched)
+    return (
+      (unmatched.length
+        ? `We don’t have anything on “${unmatched.slice(0, 4).join(" ")}” for ${where}. The closest: `
+        : "") + (number || where + " has matching " + topic + " records.")
+    );
   if (
     report.national.some(
       (n) => n.record === record || (topic === "crime" && n.measure_id.includes("/results-crime/")),
@@ -593,6 +716,8 @@ function headline(report: Report, record: string | undefined, matched: boolean, 
     report.facts.some((f) => f.record === record && (topic !== "police" || f.id === "police"))
   )
     return "National records cover " + topic + " for " + where + ".";
+  if (!record && query && unmatched.length)
+    return `We don’t have anything on “${unmatched.slice(0, 4).join(" ")}” for ${where}.${report.place.website ? ` Its own site is ${report.place.website}.` : ""} Here is what we do have.`;
   if (!record) return "Here are the records available for " + where + " (" + kind + ").";
   if (report.squares.in.includes(record))
     return where + " has " + topic + " records, but no exact match for this question.";
@@ -604,27 +729,157 @@ function inferredRecord(query: string) {
   return records.find((r) => r === record);
 }
 
-/** What a question finds: the records of the place it names, and the page about the country that answers it. */
+/** One state's database can be down while the national one answers. Then the rest is still worth saying. */
+function broken(error: unknown): Result {
+  if (error instanceof UserError) throw error;
+  console.error("state database", error instanceof Error ? error.message : error);
+  return { unmatched: [] };
+}
+
+/** What a homeowner pays, or the rules behind it. What the county collects in all doesn't answer that. */
+const aboutHomeTax = (query: string) =>
+  /\b(?:tax|taxed|taxes|assess\w*)\b/i.test(query) &&
+  /\b(?:bills?|homeowners?|my (?:home|house)\w*|own (?:a|my) (?:home|house)|(?:home|house)s? value|homestead|exempt\w*|assessed value|a (?:home|house))\b/i.test(
+    query,
+  );
+
+const gapIn = (query: string): Gap | undefined =>
+  /\b(?:congress\w*|senators?|u\.? ?s\.? house|house of representatives|represents?|representative)\b/i.test(
+    query,
+  )
+    ? "congress"
+    : aboutHomeTax(query)
+      ? "home tax"
+      : /\bsales tax/i.test(query)
+        ? "sales tax"
+        : /\bmayor\b/i.test(query)
+          ? "mayor"
+          : undefined;
+
+/** Two places fit about as well, so somebody has to say which. */
+const unclear = (found: object) => "clarify" in found && !("assumed" in found);
+/** $7.7 billion, $193 million, $85,200 */
+const money = (v: number) =>
+  Math.abs(v) >= 1e9
+    ? "$" + (v / 1e9).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " billion"
+    : Math.abs(v) >= 1e6
+      ? "$" + (v / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " million"
+      : "$" + v.toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+/** What a question finds. When it sets places beside each other, that comes first. */
 export async function findData(env: Databases, query: string, visit: Visit) {
+  const found = await findAnswers(env, query, visit);
+  if (!("alternatives" in found)) return found;
+  const beside = await compared(env, query, found).catch(() => undefined);
+  if (beside) return beside;
+  if (!("place" in found) || !asksChange(query)) return found;
+  const place = await one(env.DB_us, found.place.id);
+  const { runs } = found as { runs?: { city: string } };
+  const over_time =
+    place && (await overTime(env, { ...place, city: runs?.city }, query).catch(() => undefined));
+  if (!over_time) return found;
+  const own = "answer" in found ? found.answer : undefined;
+  return {
+    ...found,
+    // A page's line about this place already says how it changed.
+    summary: unclear(found)
+      ? over_time.say +
+        " " +
+        String((found as { summary: string }).summary).replace(own ? own.answer + " " : "", "")
+      : own && !runs && (!("here" in own) || own.here)
+        ? found.summary
+        : over_time.say,
+    over_time,
+  };
+}
+
+/** The records of the place a question names, and the page about the country that answers it. */
+export async function findAnswers(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
   const found = await findRecords(env, query, visit);
+  const told = "told" in found ? found.told : undefined;
+  if ("told" in found) delete found.told;
   const place = "place" in found ? found.place : undefined;
-  const country = await countryAnswer(env.ASSETS, query, place).catch(() => undefined);
+  // "Which cities spend the most on police?" asks for a list. "What does my city spend the most on?" has a page.
+  const country = whichOnes(query)
+    ? undefined
+    : await countryAnswer(env.ASSETS, query, place).catch(() => undefined);
   if (!country) return found;
   if ("answer" in found && found.answer) return { ...found, country_answer: country };
-  if (place && !("clarify" in found)) {
+  if (place && !unclear(found)) {
     const { not_here, help, ...rest } = found as typeof found & { not_here?: string; help?: unknown };
-    return { ...rest, summary: country.here ?? found.summary, answer: country };
+    const subject = (question: string) => subjectsFor(question, about(question, place.kind))[0]?.id;
+    const other = told && subject(query) && subject(query) !== subject(country.question);
+    return { ...rest, summary: other ? told : (country.here ?? found.summary), answer: country };
   }
   // "Is my town shrinking?" has an answer before anybody says which town.
   return { ...found, summary: country.answer + " " + found.summary, answer: country };
 }
 
+/** The same find, when the question sets places beside each other: its answer first, and the rest cut down. */
+async function compared(env: Databases, query: string, found: Awaited<ReturnType<typeof findAnswers>>) {
+  const answered = "answer" in found && found.answer;
+  // Washington's own pages already set the state beside others.
+  if (answered && !answered.id.startsWith("answer:us/")) return;
+  const place = "place" in found ? found.place : undefined;
+  const next = "next" in found ? found.next : undefined;
+  const list = whichOnes(query);
+  if (list && aboutHomeTax(query)) return;
+  if (list && !answered && (!place || place.kind === "state" || place.id === "us")) {
+    const state = place?.kind === "state" ? place.id : undefined;
+    const ranking = await which(env, list.subject, { ...list, state }).catch((error) => {
+      if (error instanceof UserError) return { say: error.message, places: [] };
+      throw error;
+    });
+    // Washington's own records are newer than the national ones.
+    if (state === "wa") return { ...found, ranking };
+    return { summary: ranking.say, ranking, ...(place && { place }), alternatives: [], unmatched: [], next };
+  }
+  const pair = "places" in found ? (found.places as Place[]) : undefined;
+  if (pair) {
+    const ones = (await Promise.all(pair.map((p) => one(env.DB_us, p.id)))).filter((p) => !!p);
+    const comparison = await answerFor(env, ones, query);
+    return comparison.compared.length ? { ...found, summary: comparison.summary, comparison } : undefined;
+  }
+  if (!place || place.id === "us" || !compares(query)) return;
+  // "How does Ohio compare with other states?" says which Ohio.
+  const kind = manyOf.find(([, words]) => words.test(query.toLowerCase()))?.[0];
+  const said =
+    unclear(found) && "alternatives" in found
+      ? [place, ...(found.alternatives as Place[])].filter((p) => p.kind === kind)
+      : [place];
+  if (said.length !== 1) return;
+  const chosen = await one(env.DB_us, said[0].id);
+  if (!chosen) return;
+  const { runs } = found as { runs?: { city: string; say: string } };
+  if (runs) chosen.city = runs.city;
+  const asked = runs ? query.replace(new RegExp(runs.city, "gi"), " ") : query;
+  const comparison = await answerFor(env, [chosen], asked, (p, q) => localPeers(env, p, q));
+  // "Average rent" asks for a number. "Is that a lot?" asks for the places beside it.
+  if (
+    answered ||
+    !/\b(?:compar\w*|versus|vs|than|size|sized|similar|like|stack|lot|much|normal|other)\b/i.test(query)
+  )
+    return { ...found, comparison };
+  const { record } = found as { record?: string };
+  return {
+    summary: comparison.summary,
+    place: said[0] === place || !("place" in comparison) ? place : comparison.place,
+    comparison,
+    alternatives: [],
+    unmatched: [],
+    record,
+    next,
+  };
+}
+
 async function findRecords(env: Databases, query: string, visit: Visit) {
   const db = env.DB_us;
   const farm = /\bfarm bill\b/i.test(query);
-  const { places: matches, missing, correction, terms = [], pair } = await locate(db, query);
+  // "The US House" isn't the country.
+  const asked = query.replace(/\b(?:the )?u\.? ?s\.? (?=house|senat|congress|rep)/gi, "");
+  const { places: matches, missing, correction, terms = [], pair, sure, runs } = await locate(db, asked);
   if (pair && !(pair[0].id === "wa" && /\b(?:tax|shortfall|deficit)/i.test(query)))
     return paired(env, query, pair);
   if (!matches.length || matches[0].id === "us" || correction) {
@@ -678,7 +933,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
       ? (probe ??
         stateSearch(env.DB_wa, query.replace(/\bhand\b/i, "pay"), other && !comparison ? chosen : undefined))
       : state && code !== "us"
-        ? localRecords(state, chosen, query, record)
+        ? localRecords(state, chosen, query, record).catch(broken)
         : undefined,
     record
       ? entries(env, id, {
@@ -703,7 +958,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
       result.unmatched.length ||
       !result.figures[0].measure_id.includes("/" + record + "-"))
   ) {
-    const candidate = await localRecords(state, chosen, query, record);
+    const candidate = await localRecords(state, chosen, query, record).catch(broken);
     const overlap = (f: NonNullable<Result["figures"]>[number]) =>
       new Set(
         words(f.label + " " + f.category + " " + f.measure_id.split("/").at(-1)).filter((w) =>
@@ -760,27 +1015,101 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
     result.coverage ??=
       "No exact answer here. Check the dated national figures, missing records and official links.";
   }
-  const alternatives = matches.filter((m) => m.id !== id);
+  const others = matches.filter((m) => m.id !== id);
+  // People who say Omaha mean the one in Nebraska, not the one with 900 people. It still says which one this is.
+  const alternatives = sure && other ? [] : others;
   // A question that could mean two places says nothing about what either one is missing.
-  const missed =
+  // A record can hold plenty about a place and still not what was asked.
+  const gap = gapIn(query);
+  const aboutTax =
+    (gap === "home tax" || gap === "sales tax") &&
+    !["laws", "meetings", "elections", "lawsuits"].includes(record ?? "");
+  const known = ["sales", "homestead", "exempt", "assessed value"].some(
+    (word) =>
+      query.toLowerCase().includes(word) &&
+      (result.figures ?? [])
+        .slice(0, 1)
+        .some((f) => (f.label + " " + f.category).toLowerCase().includes(word)),
+  );
+  // The number itself, when nothing says it in a sentence yet.
+  const number =
     other &&
+    !["laws", "meetings", "officials", "lawsuits"].includes(record ?? "") &&
     !alternatives.length &&
-    !correction &&
-    empty(report, record) &&
-    !answers(report, record) &&
+    !aboutTax &&
     !result.answer &&
     !result.figures?.length &&
+    !items.entries.length
+      ? (answers(report, record, query).exact?.say ??
+        (await one(db, id)
+          .then((p) => p && justThis(env, { ...p, city: runs?.city }, query))
+          .catch(() => undefined)) ??
+        answers(report, record, query).fact?.say)
+      : undefined;
+  const missed =
+    other &&
+    !number &&
+    !alternatives.length &&
+    !correction &&
+    (aboutTax
+      ? !known
+      : empty(report, record) && !answers(report, record, query).any && !result.figures?.length) &&
+    !result.answer &&
     !result.payments &&
     !result.vendors?.length &&
     !items.entries.length
-      ? await notHere(env, visit, { place: id, record: record! }).catch(() => undefined)
+      ? await notHere(
+          env,
+          visit,
+          { place: id, record: aboutTax ? "taxes" : record! },
+          !aboutTax && gap?.endsWith("tax") ? undefined : gap,
+        ).catch(() => undefined)
       : undefined;
   const assumption = !other ? "Assuming Washington because this matches its state records." : undefined;
+  const evidence = [
+    ...terms,
+    chosen.name,
+    id,
+    correction,
+    record,
+    ...(record === "officials" ? ["congress", "speaks", "represents"] : []),
+    ...report.national.flatMap((f) => [f.measure_id, f.label, f.category]),
+    ...report.facts.flatMap((f) => [f.id, f.question, f.label, f.topic]),
+    ...(result.figures ?? []).flatMap((f) => [f.measure_id, f.label, f.category]),
+    ...(result.vendors ?? []).map((v) => v.vendor),
+    ...(result.agencies ?? []).map((a) => a.name),
+    result.answer?.question,
+    ...items.entries.flatMap((e) => [e.source_note.title, e.source_note.text]),
+  ];
+  const explained = new Set(words(evidence.join(" ")));
+  const unknown = normalize(query)
+    .split(" ")
+    .filter(
+      (w) =>
+        !weak.has(w) &&
+        !stop.has(w) &&
+        w.length > 2 &&
+        !/^(?:fy)?\d+$|^(?:please|exact|per|live|give|actually|really|over|each|now|would|about|better|more)$/.test(
+          w,
+        ) &&
+        !words(w).every((t) => explained.has(t)),
+    );
+  const ignored = (result.unmatched ?? []).filter(
+    (w) => w === "state" || w === "county" || (!weak.has(w) && !words(w).every((t) => explained.has(t))),
+  );
+  result.unmatched = [...new Set([...ignored, ...unknown])];
+
+  const numbers = result.answer ? undefined : await reported(state, result);
+  const dull =
+    /^(?:rates?|numbers?|percent|typical|fast|come|total|much|many|exact|current|latest|year|years)$/;
+  const nothing = result.unmatched.filter((w) => !dull.test(w));
   const text = headline(
     report,
     record,
     !!(result.answer || result.figures?.length || result.payments || items.entries.length),
     query,
+    nothing,
+    numbers?.[0] && counted(numbers[0], report.place.name),
   );
   const nearby =
     record === "results" &&
@@ -826,6 +1155,13 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
     : [];
   const ambiguity = alternatives.length ? "Which do you mean: " + choices.join(" or ") + "?" : undefined;
   const borough = /\b(bronx|brooklyn|queens|manhattan|staten island)\b/i.exec(query)?.[0];
+  // The sentence that answers it, when a national record does.
+  const told =
+    !result.figures?.length && !items.entries.length && !alternatives.length
+      ? ((/\bregistered\b/i.test(query) ? await registered(db, id, report.place.name) : undefined) ??
+        number ??
+        within(answers(report, record, query).number, report.place.name))
+      : undefined;
   const summary =
     assumption ??
     (borough && id === "ny/new-york"
@@ -835,7 +1171,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
         : (ambiguity ??
           (nearby
             ? text + " The nearest record covers " + report.place.state_name + " in " + nearby.period + "."
-            : (missed?.say ?? text))));
+            : [runs?.say, missed?.say ?? told ?? text].filter(Boolean).join(" "))));
   const note = result.figures?.[0]?.measure_id.endsWith("/school_ballot_passed")
     ? "A result of 100 means passed, 0 means failed. Check the status and yes vote needed."
     : result.figures?.[0]?.measure_id.includes("/results-crime/")
@@ -845,38 +1181,6 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
         : result.figures?.[0]?.measure_id.endsWith("/sao_spending")
           ? "The Washington State Auditor collects local filings. Census spending is a separate survey."
           : undefined;
-  const evidence = [
-    ...terms,
-    chosen.name,
-    id,
-    correction,
-    record,
-    ...(record === "officials" ? ["congress", "speaks", "represents"] : []),
-    ...report.national.flatMap((f) => [f.measure_id, f.label, f.category]),
-    ...report.facts.flatMap((f) => [f.id, f.question, f.label, f.topic]),
-    ...(result.figures ?? []).flatMap((f) => [f.measure_id, f.label, f.category]),
-    ...(result.vendors ?? []).map((v) => v.vendor),
-    ...(result.agencies ?? []).map((a) => a.name),
-    result.answer?.question,
-    ...items.entries.flatMap((e) => [e.source_note.title, e.source_note.text]),
-  ];
-  const explained = new Set(words(evidence.join(" ")));
-  const unknown = normalize(query)
-    .split(" ")
-    .filter(
-      (w) =>
-        !weak.has(w) &&
-        !stop.has(w) &&
-        w.length > 2 &&
-        !/^(?:fy)?\d+$|^(?:please|exact|per|live|give|actually|really|over|each|now|would|about|better|more)$/.test(
-          w,
-        ) &&
-        !words(w).every((t) => explained.has(t)),
-    );
-  const ignored = (result.unmatched ?? []).filter(
-    (w) => w === "state" || w === "county" || (!weak.has(w) && !words(w).every((t) => explained.has(t))),
-  );
-  result.unmatched = [...new Set([...ignored, ...unknown])];
 
   return {
     summary:
@@ -884,19 +1188,29 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
         ? "Ybor City is in Tampa. The records cover the whole city."
         : summary,
     assumption,
-    reported: await reported(state, result),
+    reported: numbers,
     ...result,
     ...report,
     ...items,
-    alternatives,
+    alternatives: others,
+    // It goes on with the big one, and still says that there are others.
+    ...(sure && others.length && { assumed: report.place.id }),
     record,
+    runs,
+    told,
     note,
-    ...(missed && { not_here: record, help: missed.help }),
+    ...(missed && { not_here: aboutTax ? "taxes" : record, look_for: missed.look_for, help: missed.help }),
     ...(nearby && {
       broader_area: { note: "Statewide violent crime is a different measure and area.", ...nearby },
     }),
-    ...((alternatives.length || correction) && {
-      clarify: "Confirm the place before using these figures.",
+    ...((others.length || correction) && {
+      clarify: runs
+        ? runs.say + " Say so."
+        : sure && !correction && report.place.kind === "state"
+          ? "This is the state. Say so."
+          : sure && !correction
+            ? `This is ${report.place.name}, ${report.place.state_name}, by far the largest with this name. Say so.`
+            : "Confirm the place before using these figures.",
     }),
   };
 }

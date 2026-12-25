@@ -2,7 +2,7 @@ import { cardFor } from "./cards";
 import { publicBase } from "./config";
 import type { Databases } from "./data";
 import { ask, enough, asked, type Miss } from "./live";
-import { missing, open, spot, statewide, titled } from "./next";
+import { missing, open, spot, statewide, titled, type Spot } from "./next";
 import { askFor, listed, nameOf } from "./wanted";
 
 /** The request a tool is answering. The address only meets Cloudflare's limiter. */
@@ -53,27 +53,85 @@ export async function wantedHere(env: Databases, { ctx }: Visit, id: string) {
   };
 }
 
-/** Two sentences for a record we don't hold: what is missing and where the official page is, then how to add it. */
-export async function notHere(env: Databases, { ctx, address }: Visit, miss: Miss) {
+/** Who has a record that we don't: the official page we know, the county that certifies elections, or the place itself. */
+async function holder(env: Databases, place: Spot, record: string, page: string, sure: boolean, about?: Gap) {
+  if (about === "home tax") {
+    const county = await biggest(env.DB_us, place.kind === "county" ? place.id : place.county);
+    return `State law sets the rules, and in most states the county works out each bill.${county?.website ? ` ${county.name}: ${county.website}.` : ""}`;
+  }
+  if (about === "sales tax") {
+    const state = await spot(env.DB_us, place.state);
+    return `The tax office of the state publishes it.${state?.website ? ` The state’s site is ${state.website}.` : ""}`;
+  }
+  if (about === "congress")
+    return "The U.S. House finds the member for an address: https://www.house.gov/representatives/find-your-representative.";
+  if (page && sure) return `The official record is at ${page}.`;
+  const county = record === "elections" && (await biggest(env.DB_us, place.county));
+  // In New England the towns count the votes.
+  if (county && ["city", "town", "school"].includes(place.kind) && !newEngland.has(place.state)) {
+    if (county.website) return `${county.name} certifies the results: ${county.website}.`;
+  }
+  const site = place.website && !/directo/i.test(place.website) ? place.website : "";
+  const does =
+    {
+      city: "The city",
+      town: "The town",
+      county: "The county",
+      school: "The district",
+      state: "The state",
+      tribe: "The nation",
+    }[place.kind] ?? "It";
+  if (page)
+    return `${does} may have it here, on a page a machine found: ${page}.${site ? ` Its own site is ${site}.` : ""}`;
+  const board =
+    about === "mayor" && place.kind === "county"
+      ? " Most counties are led by an elected board, not a mayor."
+      : "";
+  return (site ? `${does} does. Its own site is ${site}.` : `${does} does.`) + board;
+}
+/** A city in two counties is mostly in the one with more people. */
+const biggest = (db: D1Database, counties: string) =>
+  db
+    .prepare(
+      "SELECT name,website FROM places WHERE id IN (SELECT value FROM json_each(?)) ORDER BY population DESC LIMIT 1",
+    )
+    .bind(JSON.stringify(counties.split("|")))
+    .first<{ name: string; website: string }>();
+const newEngland = new Set(["ct", "ma", "me", "nh", "ri", "vt"]);
+
+/** What a question is about, when that is narrower than a record. */
+export type Gap = "congress" | "home tax" | "sales tax" | "mayor";
+
+/** For a record we don't hold: that we don't, who does, and only then how to add it. An agent can stop looking here. */
+export async function notHere(env: Databases, { ctx, address }: Visit, miss: Miss, about?: Gap) {
   const place = await spot(env.DB_us, miss.place);
   if (!place) return;
   ctx.waitUntil(ask(env, address, miss));
   const { squares } = await cardFor(env.ASSETS, miss.place);
   const item = (await missing(env, place, place.home)).find((i) => i.record === miss.record);
-  const how = help(place.id, titled(place), miss.record);
-  const page = !item?.where
-    ? ""
-    : item.known === "none"
-      ? `, and nobody has found the page, so start at its own site, ${item.where}`
-      : (squares as Record<string, { own?: string }>)[miss.record]?.own === "link"
-        ? `, but the official page is ${item.where}`
-        : `, but a machine found this page, which nobody has checked: ${item.where}`;
+  const link = (squares as Record<string, { own?: string }>)[miss.record]?.own === "link";
+  const page = item && item.known !== "none" ? item.where : "";
+  const what =
+    about === "home tax"
+      ? "We don’t have what homeowners pay, or the rules for taxing homes, in"
+      : about === "sales tax"
+        ? "We don’t have the sales tax rate of"
+        : about === "congress"
+          ? "We can’t say yet which member of Congress serves"
+          : miss.record === "officials"
+            ? "We don’t know yet who holds office in"
+            : miss.record === "budget"
+              ? "We don’t have the budget of"
+              : place.kind === "state" && miss.record === "laws"
+                ? "We don’t have the votes on bills in the legislature of"
+                : `We don’t have ${askFor(miss.record) || nameOf(miss.record)} for`;
   const add =
     miss.record === "payments"
-      ? `Payment lists can hold private names, so only maintainers load them, but you can send the official page with ${how.send}`
-      : `To add it, read ${publicBase}/start and open ${how.next}, which holds it for you while you work`;
+      ? "Lists of payments can hold private names, so only maintainers add them."
+      : "Anyone can add it. The line to paste is in help.";
   return {
-    say: `For ${titled(place)}, civic.sh doesn’t have ${miss.record === "budget" ? "the budget" : askFor(miss.record) || nameOf(miss.record)} yet${page}. ${add}.`,
-    help: how,
+    say: `${what} ${titled(place)}. ${await holder(env, place, miss.record, page, link, about)} ${add}`,
+    look_for: item?.notes,
+    help: help(place.id, titled(place), miss.record),
   };
 }

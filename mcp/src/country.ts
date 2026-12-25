@@ -9,7 +9,13 @@ type Told = {
   slug: string;
   question: string;
   answer: string;
-  here: { id: string; kinds: string[]; held: Record<string, string[]>; states: Record<string, string> }[];
+  here: {
+    id: string;
+    question: string;
+    kinds: string[];
+    held: Record<string, string[]>;
+    states: Record<string, string>;
+  }[];
 };
 type Kept = { document: { summary: Record<string, unknown> } & Record<string, unknown> } & Record<
   "body" | "outside" | "notes",
@@ -77,7 +83,7 @@ async function line(assets: Fetcher, blocks: Told["here"], place: Place) {
   const state = place.id.split("/")[0];
   for (const block of blocks) {
     if (place.id === state) {
-      if (block.states[state]) return plain(block.states[state]);
+      if (block.states[state]) return plain(block, place, block.states[state]);
       continue;
     }
     const firsts = block.held[state];
@@ -90,11 +96,15 @@ async function line(assets: Fetcher, blocks: Told["here"], place: Place) {
       rows: [] as { id: string; say: string }[],
     }).catch(() => ({ rows: [] }));
     const row = rows.find((r) => r.id === place.id);
-    if (row) return plain(row.say);
+    if (row) return plain(block, place, row.say);
   }
 }
-// The site prints the words between ** marks in blue.
-const plain = (say: string) => say.replaceAll("**", "");
+/** The site prints the words between ** marks in blue, and "Yes" below the page's own question. Here somebody may have
+    asked it the other way around, so the question comes along. */
+function plain({ question }: Told["here"][number], place: Place, say: string) {
+  const said = say.replaceAll("**", "");
+  return /^(?:yes|no|not|about)\b/i.test(said) ? question.replace("{place}", place.name) + " " + said : said;
+}
 
 /** One answer in full, or one piece of it, in the shape of Washington's. */
 export async function countryDocument(env: Databases, slug: string, part?: string, number?: string) {

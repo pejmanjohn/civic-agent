@@ -1,3 +1,4 @@
+import { starting } from "./like";
 import type { Read } from "./plan";
 import type { Budget } from "./slices";
 
@@ -15,7 +16,7 @@ function distance(a: string, b: string) {
   return costs[b.length];
 }
 
-export function nearest(q: string, values: string[]) {
+export function nearest(q: string, values: string[], most = 4) {
   const text = q.toLowerCase().replace(/[%_]+/g, " ").trim().slice(0, 60);
   return [...new Set(values)]
     .map((value) => {
@@ -24,7 +25,7 @@ export function nearest(q: string, values: string[]) {
       return { value, score };
     })
     .sort((a, b) => a.score - b.score || a.value.length - b.value.length)
-    .slice(0, 4)
+    .slice(0, most)
     .map((o) => o.value);
 }
 
@@ -68,7 +69,7 @@ export async function suggestions(b: Budget, reads: Read[]) {
           ? (
               await b.rows<{ v: string }>(
                 `SELECT DISTINCT ${col} v FROM ${table} WHERE ${col} LIKE ? LIMIT 50`,
-                prefix + "%",
+                starting(prefix),
               )
             ).map((r) => r.v)
           : [];

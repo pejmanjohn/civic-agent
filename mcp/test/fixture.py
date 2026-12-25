@@ -136,12 +136,16 @@ measures = [(2, "us/about-population/population", 3, "about", "Estimated populat
             (5, "us/spending-schools/current", 6, "spending", "Day-to-day spending per student", "filed_actual", "usd"),
             (6, "us/about-people-and-homes/median_rent", 7, "about", "Median monthly rent with utilities", "context", "usd"),
             (7, "us/results-crime/police_violent", 8, "results", "Violent crimes reported by local police", "count", "offenses"),
-            (8, "us/spending-governments/estimated_share", 4, "spending", "Share Census estimated", "context", "percent")]
-for key, sid in [(3, "us/about-population"), (4, "us/spending-governments"), (5, "us/services-schools"), (6, "us/spending-schools"),
+            (8, "us/spending-governments/estimated_share", 4, "spending", "Share Census estimated", "context", "percent"),
+            (9, "us/services-schools/students_per_teacher", 5, "services", "Students for each teacher", "context", "ratio"),
+            (10, "us/elections-run/registered", 9, "elections", "Registered voters", "count", "people"),
+            (11, "us/elections-run/registered_active", 9, "elections", "Active registered voters", "count", "people")]
+for key, sid in [(9, "us/elections-run"), (3, "us/about-population"), (4, "us/spending-governments"), (5, "us/services-schools"), (6, "us/spending-schools"),
                  (7, "us/about-people-and-homes"), (8, "us/results-crime")]:
     db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(?,?,?,'Fixture','https://example.org','Census Bureau')", (key, sid, ids["us"]))
 db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,?,?,?,?,?)", measures)
-db.executemany("INSERT INTO categories VALUES(?,?)", [(2, "Police"), (3, "Electricity and gas"), (4, "Spending"), (5, "Parks and libraries")])
+db.executemany("INSERT INTO categories VALUES(?,?)", [(2, "Police"), (3, "Electricity and gas"), (4, "Spending"), (5, "Parks and libraries"),
+               (6, "Wake County Schools"), (7, "Buncombe County Schools"), (8, "Asheville City Schools")])
 db.executemany("INSERT INTO periods VALUES(?,?,?)", [(3, "calendar_year", "2020"), (4, "calendar_year", "2022"), (5, "calendar_year", "2025"), (6, "fiscal_year", "FY2017"),
                (7, "fiscal_year", "FY2022"), (8, "school_year", "2015-16"), (9, "school_year", "2025-26"), (10, "school_year", "2023-24"), (11, "calendar_year", "2024")])
 db.executemany("INSERT INTO editions VALUES(?,?,?,'report')", [(50, "final", ""), (51, "final", "2022-06-30"), (52, "estimated", "2022-06-30")])
@@ -167,6 +171,10 @@ for p in places:
     if p.kind == "school" and n:
         size = n // 6
         made += [(pk, 4, 1, 9, size, 50), (pk, 4, 1, 8, round(size * (0.8 + pk % 41 / 100)), 50), (pk, 5, 1, 10, 9000 + pk % 9000, 50)]
+# North Carolina's counties keep their schools under the system's own name, and Buncombe County has two.
+for place, category, size in [("nc/wake-county", 6, 160000), ("nc/buncombe-county", 7, 21000), ("nc/buncombe-county", 8, 4000)]:
+    made += [(ids[place], 4, category, 9, size, 50), (ids[place], 4, category, 8, size * 0.9, 50), (ids[place], 9, category, 9, 15.2, 50), (ids[place], 5, category, 10, 11000, 50)]
+made += [(ids["ca/orange-county"], 10, 1, 11, 2190802, 50), (ids["ca/orange-county"], 11, 1, 11, 1902064, 50)]
 db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
 for category in ("", "Police"):
     db.execute("INSERT INTO notes VALUES(?,3,?,'FY2022','series_break','From 2022 the Census Bureau counts payments into its own pension fund as spending.')", (ids["us"], category))
@@ -184,6 +192,11 @@ db.execute("INSERT INTO facts VALUES(?,?)", (ids["tx/marfa"], json.dumps([dict(
     id="visits", record="services", question="How many visits were reported?", say="The test office estimated 100 visits in 2024.",
     through="2024-12-31", short="100", label="visits in 2024", source="us/services", by="Test office", url="https://example.org"
 )])))
+water = lambda n: dict(id="water", record="results", question="Did the drinking water meet health rules?", say=f"The EPA lists {n} health violations.", through="2026-09-30",
+                       short=n, label="health violations", source="us/results-drinking-water", by="EPA", url="https://example.org")
+crime = dict(id="crime", record="results", question="How much crime is reported?", say="Police reported 3 violent crimes.", through="2024-12-31", short="3", label="violent crimes",
+             source="us/results-crime", by="FBI", url="https://example.org")
+db.execute("INSERT INTO facts VALUES(?,?)", (ids["id/grangeville"], json.dumps([crime, water("no")])))
 # One lit square outside Washington, so there is something to read again.
 db.execute("INSERT INTO sources(pk,id,place,title,url,publisher) VALUES(2,'id/boise/budget',?,'Boise’s budget','https://example.org/budget','City')", (ids["id/boise"],))
 db.execute("INSERT INTO coverage VALUES(?,'budget',2,'loaded','FY2027','FY2027',0,'')", (ids["id/boise"],))

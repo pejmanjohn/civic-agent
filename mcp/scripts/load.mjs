@@ -205,6 +205,8 @@ function* statements(local) {
     yield* copy(names, indexes);
     yield db.prepare("SELECT sql FROM sqlite_schema WHERE type='view' AND name='figures'").get().sql;
     yield "CREATE INDEX period_label ON periods(period,period_type)";
+    // Finds places of one kind and about one size.
+    yield "CREATE INDEX by_size ON places(kind,active,population)";
     return;
   }
   yield "CREATE TABLE measure_links(id TEXT PRIMARY KEY,same_as TEXT NOT NULL) WITHOUT ROWID";
@@ -330,7 +332,8 @@ async function verify(value) {
     await same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
   if (national) {
     // Joining every national figure in one query can run past D1's time limit, so count the places in slices.
-    const last = db.prepare("SELECT max(place) n FROM observations").get().n, size = Math.ceil((last + 1) / 24);
+    const last = db.prepare("SELECT max(place) n FROM observations").get().n,
+      size = Math.ceil((last + 1) / 24);
     let seen = 0;
     for (let from = 0; from <= last; from += size)
       seen += await value(`SELECT count(*) n FROM figures WHERE place>=${from} AND place<${from + size}`);
@@ -369,7 +372,11 @@ async function localLoad() {
             mainModule: "load.js",
             modules: { "load.js": { type: "esm", contents: "export default {}" } },
           },
-          env: { DB: { type: "d1", id: localId }, ANALYTICS: { type: "d1", id: sqlId }, LIVE: { type: "d1", id: liveId } },
+          env: {
+            DB: { type: "d1", id: localId },
+            ANALYTICS: { type: "d1", id: sqlId },
+            LIVE: { type: "d1", id: liveId },
+          },
         },
       },
     ],
