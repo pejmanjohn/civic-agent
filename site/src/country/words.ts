@@ -67,4 +67,5 @@ export const TAKES = 'One pasted line, about ten minutes, free.';
 export const AGENT = 'An AI agent is a program like Claude Code or Codex that can read websites and work with files for you.';
 /** Beside every copy of KEEP, before anybody copies it. The choices and the measured tokens are the ones in ASK, engine/session.py. */
 export const HOW_LONG = 'It asks you once how long: until you stop it, an hour, or five records.';
+export const COSTS_ONE = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests one record took about 250,000.';
 export const COSTS = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests that was about 250,000 to add a record and 60,000 to check one.';

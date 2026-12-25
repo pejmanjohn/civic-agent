@@ -21,7 +21,7 @@ const said = JSON.stringify(Object.fromEntries(Object.entries(states).map(([id, 
 <script>import '../../scripts/home/state.ts';</script>
 <style>
   .mystate { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px var(--col); align-items: center; padding-block: var(--gap); }
-  .telling, .strandbox { min-width: 0; } .outline1 svg { display: block; height: clamp(84px, 9vw, 140px); max-width: 62%; margin-bottom: 18px; } .outline1 path { fill: var(--blue); }
+  .telling, .strandbox { min-width: 0; } .outline1 svg { display: block; height: clamp(84px, 9vw, 140px); max-width: 62%; margin-bottom: 18px; } .outline1 path { fill: var(--ink); }
   .yours-say { margin-top: 20px; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.45; max-width: 27em; min-height: 5.8em; text-wrap: pretty; } .yours-say :global(b) { font-weight: 800; } .yours-say :global(.n) { color: var(--blue); font-weight: 800; }
   .strandbox :global(.fig) { margin-top: 0; }
   @media (prefers-reduced-motion: no-preference) { .outline1:not([hidden]) { animation: set 1s cubic-bezier(.2, .7, .1, 1); } @keyframes set { from { opacity: 0; transform: translateY(14px); } } }
