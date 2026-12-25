@@ -229,10 +229,10 @@ def read(data):
 
 def main():
     proof = json.loads((HERE / "proof.json").read_text())
-    figures, state_police, short = [], {}, 0
+    figures, state_police, short = [], {}, 0      # county and year: the State Police's crimes, and the county's
     for doc in proof["documents"]:
         year = doc["id"][-4:]
-        request = urllib.request.Request(doc["url"], headers={"User-Agent": "civic.sh extract"})
+        request = urllib.request.Request(doc["url"], headers={"User-Agent": "civic-data-client/1.0"})
         with urllib.request.urlopen(request, timeout=120) as answer:
             data = answer.read()
         assert hashlib.sha256(data).hexdigest() == doc["sha256"], "The file changed: " + doc["url"]
@@ -253,9 +253,11 @@ def main():
             if any(counts[k] != sum(c[0][k] for c in here.values()) for k in COLUMNS):
                 print("left out, total is not the sum of its agencies:", place, year)
                 continue
+            troopers = {ori: row for ori, row in here.items() if "SP" in ori}
+            if any(months != "12" for _, months in troopers.values()):
+                continue      # In 2021 each county's total holds only five months of the State Police.
             found.append((place, "county", counts, doc["id"]))
-            if any("SP" in ori for ori in here):
-                state_police.setdefault(place, set()).add(year)
+            state_police[place, year] = sum(c["K"] for c, _ in troopers.values()) if troopers else None, counts["K"]
         for place, kind, counts, source in found:
             measure = "county_offenses" if kind == "county" else "police_offenses"
             for column, category in COLUMNS.items():
@@ -265,11 +267,17 @@ def main():
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow("place,measure,category,period_type,period,value,status,through,doc".split(","))
         writer.writerows(figures)
-    years = {(r[0], r[4]) for r in figures if r[1] == "county_offenses"}
-    notes = [{"place": place, "measure": "county_offenses", "category": "", "period": year, "kind": "moved",
-              "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."}
-             for place, had in sorted(state_police.items()) for year in ("2022", "2023")
-             if "2021" in had and year not in had and (place, year) in years]
+    notes = []
+    for (place, year), (troopers, _) in sorted(state_police.items()):
+        if year in ("2022", "2023") and troopers is None:
+            before, total = state_police.get((place, "2020"), (None, 0))
+            says = "This county total has no State Police numbers."
+            if before is not None:
+                says += f" In 2020 they were {before:,} of its {total:,} crimes. The 2019 and 2020 totals had them, so don't compare across that change."
+            elif (place, "2020") in state_police:
+                says += " Neither do the totals for 2019 and 2020."
+            notes.append({"place": place, "measure": "county_offenses", "category": "", "period": year,
+                          "kind": "other" if before is None else "moved", "note": says})
     # A town far below both the year before and the year after is kept as filed, with a warning.
     totals = {(r[0], r[4]): r[5] for r in figures if r[1] == "police_offenses" and not r[2]}
     for (place, year), value in sorted(totals.items()):
@@ -280,7 +288,7 @@ def main():
     for place, category, year in (("nj/jersey-city", "Burglary", "2021"), ("nj/lakewood-township", "Theft (Larceny)", "2021"),
                                   ("nj/lakewood-township", "Theft (Larceny)", "2022"), ("nj/toms-river-township", "", "2022")):
         notes.append({"place": place, "measure": "police_offenses", "category": category, "period": year, "kind": "as_filed",
-                      "note": "The 2021 count here is far below the years around it. It is what the State Police file shows."})
+                      "note": f"The 2021 count is far below the years around it{', so the rise to ' + year + ' looks larger than it was' if year > '2021' else ''}. It is what the State Police file shows."})
     (HERE / "notes.json").write_text(json.dumps(notes, indent=1) + "\n")
     print(len(figures), "figures,", len({r[0] for r in figures}), "places,", short, "short agency years left out,", len(notes), "notes")
 

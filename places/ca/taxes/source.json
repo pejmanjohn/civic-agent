@@ -1,5 +1,5 @@
 {
-  "title": "California property tax: each local government's share",
+  "title": "California property tax: each city's, county's and district's share",
   "publisher": "California State Controller's Office",
   "url": "https://bythenumbers.sco.ca.gov/",
   "records": [
@@ -31,7 +31,7 @@
     }
   },
   "headline": {
-    "asks": "How much of the basic 1% property tax goes to Los Angeles County's government?",
+    "asks": "How much of the basic 1% property tax goes to Los Angeles County itself?",
     "answers": "$5.3 billion in the year ending June 2026, up from $4.3 billion in 2022."
   }
 }

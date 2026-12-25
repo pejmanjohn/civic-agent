@@ -288,7 +288,7 @@ def _kind(want, words, s, say):
         passed = any(d.get("id") == want.doc and d.get("approved_by") for d in s.proof["documents"])
         words = {"proposed": "a proposal", "approved": "an approved budget", "happened": "what really happened"}
         say("look" if passed else "fix", "kind", want.line, f"{want.printed} is in a column for {words[kinds.pop()]}, and the figure is labeled as {words[meant]}.",
-            "Read the right column, or change the measure's basis. If lawmakers passed the proposal unchanged, add \"approved_by\" to the document.")
+            "Read the right column, or change the measure's basis. If the proposal was passed unchanged, add \"approved_by\" to the document.")
 
 
 def _loose(value):

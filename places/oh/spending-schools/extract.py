@@ -22,7 +22,7 @@ COLUMNS = {"students": "Enrolled ADM FY26", "teacher_pay": "Classroom Teachers' 
 proof = json.loads((HERE / "proof.json").read_text())
 doc = proof["documents"][0]
 places = proof["replay"]["places"]
-request = urllib.request.Request(doc["url"], headers={"User-Agent": "civic.sh"})
+request = urllib.request.Request(doc["url"], headers={"User-Agent": "civic-data-client/1.0"})
 data = urllib.request.urlopen(request).read()
 assert hashlib.sha256(data).hexdigest() == doc["sha256"], "The file has changed."
 

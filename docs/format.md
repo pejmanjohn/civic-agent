@@ -95,7 +95,7 @@ A property tax rate is a `percent`: $0.55 for each $100 of value is 0.55. Use `t
 
 | | |
 |---|---|
-| `enacted_budget` | what lawmakers approved |
+| `enacted_budget` | what was approved: by a council, a school board or lawmakers |
 | `proposed_budget` | what somebody proposed |
 | `filed_actual` | what the government reported it took in or spent |
 | `payment` | what was paid out |

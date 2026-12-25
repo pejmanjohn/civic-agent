@@ -56,16 +56,16 @@
    }
   },
   {
-   "says": "nj/bergen-county, all seven kinds, 2021",
-   "doc": "ucr-2021",
+   "says": "nj/bergen-county, all seven kinds, 2022",
+   "doc": "ucr-2022",
    "sheet": "Bergen",
-   "cell": "K452",
+   "cell": "K446",
    "near": "Number of Offenses",
-   "as_printed": "7297",
+   "as_printed": "10577",
    "adds_up": {
     "place": "nj/bergen-county",
     "measure": "county_offenses",
-    "period": "2021",
+    "period": "2022",
     "category": "*"
    }
   },
@@ -175,12 +175,12 @@
    "place": "nj/essex-county",
    "measure": "county_offenses",
    "category": "Murder",
-   "period": "2021",
-   "doc": "ucr-2021",
+   "period": "2022",
+   "doc": "ucr-2022",
    "sheet": "Essex",
-   "cell": "D188",
+   "cell": "D182",
    "near": "Number of Offenses",
-   "as_printed": "89"
+   "as_printed": "80"
   },
   {
    "place": "nj/allendale",

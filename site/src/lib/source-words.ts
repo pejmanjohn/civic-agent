@@ -219,7 +219,7 @@ const usedBy = (a: Answer) => new Set([...Object.values(a.figures).map((f) => f.
 export const usedIn = (id: string) => answers().filter((a) => usedBy(a).has(id));
 
 const BASIS: Record<string, string> = {
-  enacted_budget: 'A budget lawmakers passed', proposed_budget: 'A proposed budget', filed_actual: 'Reported after the year ended', forecast: 'A forecast or estimate', payment: 'Payments made', levy: 'Amounts billed', count: 'A count', context: 'For comparison',
+  enacted_budget: 'An approved budget', proposed_budget: 'A proposed budget', filed_actual: 'Reported after the year ended', forecast: 'A forecast or estimate', payment: 'Payments made', levy: 'Amounts billed', count: 'A count', context: 'For comparison',
 };
 /** What kind of figure it is. A budget, a payment and a forecast are never mixed. */
 export const basis = (id?: string) => (id && BASIS[id] ? BASIS[id] : undefined);

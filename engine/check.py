@@ -556,7 +556,7 @@ class _Checker:
         if status not in records.STATUSES:
             self.fix("status", *at, f'"{status[:30]}" isn\'t a status.', "Use one of: " + ", ".join(sorted(records.STATUSES)) + ".")
         if status == "proposed" and basis == "enacted_budget":
-            self.fix("proposal", *at, f'This row is "proposed", and "{row["measure"]}" means what lawmakers approved.',
+            self.fix("proposal", *at, f'This row is "proposed", and "{row["measure"]}" means what was approved.',
                      "Use a measure with the basis proposed_budget, or use the adopted budget.")
         if basis == "proposed_budget" and status == "final" and m.get("record") == "budget":
             self.fix("proposal", *at, "This row is a proposal, and its status says final.", 'Write "proposed" as the status.')

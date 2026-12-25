@@ -873,7 +873,7 @@ def agencies(data):
 
 
 def main():
-    with urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "civic.sh"}), timeout=120) as answer:
+    with urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "civic-data-client/1.0"}), timeout=120) as answer:
         data = answer.read()
     if hashlib.sha256(data).hexdigest() != SHA256:
         raise SystemExit("The state has changed this file. Read it again before using it.")

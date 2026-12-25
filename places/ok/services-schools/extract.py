@@ -5,7 +5,7 @@ import xml.etree.ElementTree as E
 proof = json.load(open("proof.json"))
 doc = proof["documents"][0]
 places = proof["replay"][0]["places"]
-ask = urllib.request.Request(doc["url"], headers={"User-Agent": "civic.sh"})
+ask = urllib.request.Request(doc["url"], headers={"User-Agent": "civic-data-client/1.0"})
 raw = urllib.request.urlopen(ask, timeout=120).read()
 if hashlib.sha256(raw).hexdigest() != doc["sha256"]:
     raise SystemExit("The state's file has changed.")

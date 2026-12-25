@@ -22,7 +22,7 @@ document, = proof["documents"]
 PLACES = proof["replay"][0]["places"]
 YEARS = {spec["period"]: spec["columns"]["score"] for spec in proof["replay"]}
 
-request = urllib.request.Request(document["url"], headers={"User-Agent": "Mozilla/5.0"})
+request = urllib.request.Request(document["url"], headers={"User-Agent": "civic-data-client/1.0"})
 with urllib.request.urlopen(request, timeout=120) as answer:
     data = answer.read()
 assert hashlib.sha256(data).hexdigest() == document["sha256"], "The official file has changed. Read it again."

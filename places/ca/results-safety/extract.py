@@ -90,7 +90,7 @@ SHORT = {
 
 def main():
     doc = next(d for d in PROOF["documents"] if d["id"] == "file")
-    with urlopen(Request(doc["url"], headers={"User-Agent": "civic.sh"}), timeout=900) as answer:
+    with urlopen(Request(doc["url"], headers={"User-Agent": "civic-data-client/1.0"}), timeout=900) as answer:
         data = answer.read()
     if hashlib.sha256(data).hexdigest() != doc["sha256"]:
         raise SystemExit("The state's file has changed. Look at it before using this.")
