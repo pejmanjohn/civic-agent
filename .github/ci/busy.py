@@ -157,6 +157,7 @@ class Day:
         first_bad = fresh and self.random.random() < AGAIN
         self.asked[f"PR_{number}"] = self.at
         self.job(CHECK, self.check, number, name, sha, first_bad)
+        self.job(LOOK, self.wake)                        # code.yml, which has little to do for a record.
         if first_bad:
             self.soon(20 * 60, self.send, number, name, who)
 

@@ -864,11 +864,18 @@ class Stay(World):
                 clock.main()
             return hub.dispatched
         self.assertEqual(started(), ["today.yml", "weekly.yml"])
-        week = hub.run(".github/workflows/weekly.yml", "schedule", "a" * 40, created_at=hub.now)
+        ours = {"head_repository": {"id": 77}}
+        hub.run(".github/workflows/weekly.yml", "schedule", "a" * 40)              # Somebody's copy of this repository.
+        self.assertEqual(started(), ["today.yml", "weekly.yml"])
+        hub.run(".github/workflows/weekly.yml", "workflow_dispatch", "a" * 40, "failure", **ours)
+        self.assertEqual(started(), ["today.yml"])
+        hub.later(minutes=60 * 25)
+        self.assertEqual(started(), ["today.yml", "weekly.yml"])
+        hub.run(".github/workflows/weekly.yml", "schedule", "a" * 40, **ours)
         self.assertEqual(started(), ["today.yml"])
         branch.add("ledger", "x", lambda folder: ledger.write(folder, "orders.jsonl", {"auto": "AB", "at": hub.now, "by": "owner", "why": ""}))
         self.assertEqual(started(), ["today.yml", "auto.yml"])
-        run = hub.run(".github/workflows/auto.yml", "workflow_dispatch", "a" * 40, None, status="in_progress")
+        run = hub.run(".github/workflows/auto.yml", "workflow_dispatch", "a" * 40, None, status="in_progress", **ours)
         self.assertEqual(started(), ["today.yml"])
         run["status"] = "completed"
         hub.later(minutes=60 * 24 * 8 + 1)

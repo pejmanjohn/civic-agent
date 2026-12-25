@@ -74,7 +74,7 @@ def says(book, bad, at):
     names = " and ".join({"A": "links", "B": "records with numbers"}[l] for l in switch["auto"])
     lines = [f"**Going in by themselves: {names}.** To stop: \x60auto off\x60" if names else
              f"**It turned itself off** on {when(switch['at']):%B} {when(switch['at']).day}. {switch['why']} To turn it on again: \x60auto on\x60" if switch["by"] == "itself" else
-             "**Nothing goes in by itself.** To let lists A and B go in each hour, once a second agent has read them: \x60auto on\x60"]
+             "**Nothing goes in by itself.** To let lists A and B go in, once a second agent has read them: \x60auto on\x60"]
     if lately:
         lines += ["", f"<details><summary>{len(lately)} went in by themselves in the last day.</summary>", "",
                   *(f"- [{a['source']}](https://civic.sh/{a['source']}) #{a['pull']}" for a in reversed(lately[-100:])), "", "</details>"]
@@ -93,12 +93,11 @@ def turn_off(book, bad, at):
                  + "\n\nThey are on your lists again. When you have looked, `auto on` starts it again and counts from zero.")
 
 
-def ripen(book, before, at):
+def ripen(tip, book, before, at):
     """Nothing may go in yet. When something may within the hour, wait for it, because nothing else might wake us then. False when there is no such thing, or
     when the owner wrote an order."""
     import keep
     until = min((when(p.pushed) + QUIET for p, _ in candidates(list(keep.newest()["pulls"].values()), book, at + QUIET)), default=at)
-    tip = branch.tip(ledger.NAME)
     while ledger.now() < until:
         time.sleep(60)
         if branch.tip(ledger.NAME) != tip:
@@ -113,7 +112,7 @@ def main(at=None, patient=True):
     import merge
     import today
     at = at or ledger.now()
-    book = ledger.newest(at)
+    tip, book = branch.tip(ledger.NAME), ledger.newest(at)              # In this order, or an order written between the two would be missed.
     if not ledger.switch(book)["auto"]:
         return None
     try:
@@ -126,9 +125,9 @@ def main(at=None, patient=True):
         return today.main(at)
     before = orders(book)
     ready = candidates(list(keep.newest()["pulls"].values()), book, at)[:MOST]
-    if not ready and patient and ripen(book, before, at):
+    if not ready and patient and ripen(tip, book, before, at):
         return main(patient=False)
-    tip, began = branch.tip(ledger.NAME), time.monotonic()
+    began = time.monotonic()
     now, wait, done = merge.look([p for p, _ in ready]), FAST if len(ready) > TIME // CALM else CALM, []
     for p, letter in ready:
         if time.monotonic() - began > TIME:

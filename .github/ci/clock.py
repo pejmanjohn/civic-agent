@@ -7,23 +7,23 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import ledger
 from report import api
+from today import WEEKLY, our_runs
 
 WEEK = timedelta(days=8)           # One day more than the clock's, so this only steps in when that one didn't come.
 
 
-def due(newest, at):
-    """The workflows to start now. `newest` gives the last run of one, or None."""
+def due(at):
+    """The workflows to start now."""
     yield "today.yml"
-    if ledger.switch(ledger.newest(at))["auto"] and (newest("auto.yml") or {"status": "completed"})["status"] == "completed":
+    if ledger.switch(ledger.newest(at))["auto"] and all(r["status"] == "completed" for r in our_runs(".github/workflows/auto.yml")):
         yield "auto.yml"
-    last = newest("weekly.yml")
-    if not last or ledger.when(last["created_at"]) < at - WEEK:
+    # One that failed is tried again the next day.
+    if not any(ledger.when(r["created_at"]) > at - (WEEK if r["conclusion"] == "success" else timedelta(days=1)) for r in our_runs(WEEKLY)):
         yield "weekly.yml"
 
 
 def main():
-    newest = lambda name: next(iter(api(f"actions/workflows/{name}/runs?per_page=1")["workflow_runs"]), None)
-    for name in list(due(newest, ledger.now())):
+    for name in list(due(ledger.now())):
         api(f"actions/workflows/{name}/dispatches", "POST", {"ref": "main"})
         print("Started", name)
 

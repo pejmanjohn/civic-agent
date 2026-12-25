@@ -19,7 +19,7 @@ from xml.etree import ElementTree
 BIGGEST_INSIDE = 1_500_000_000
 BIGGEST_TEXT = 60_000_000
 MOST_ROWS = 5_000_000
-BIGGEST_KEPT = 50_000_000              # Packed. A larger workbook is read again each time, or it would fill the memory.
+BIGGEST_KEPT = 200_000_000              # Letters. A larger sheet is read again each time, or it would fill the memory.
 
 
 class CannotRead(Exception):
@@ -266,18 +266,23 @@ def _sheet(path, name):
 
 @lru_cache(maxsize=2)
 def _kept(path, name):
-    """A whole sheet in little memory: for each row its number, its columns, and its values as one text."""
-    shapes = {}
-    return [(number, shapes.setdefault(tuple(cells), tuple(cells)), "\0".join(cells.values())) for number, cells in _sheet(path, name)]
+    """A whole sheet in little memory: for each row its number, its columns, and its values as one text. None when it is too large."""
+    found, shapes, size = [], {}, 0
+    for number, cells in _sheet(path, name):
+        size += 100 + sum(map(len, cells.values()))              # Counted before it is put together, because one word can be in a million cells.
+        if size > BIGGEST_KEPT:
+            return None
+        found.append((number, shapes.setdefault(tuple(cells), tuple(cells)), "\0".join(cells.values())))
+    return found
 
 
 def _rows(path, name):
     """The same rows as _sheet, and quick from the second time on. A proof asks for one cell after another, and opening a large sheet takes seconds."""
-    if path.stat().st_size > BIGGEST_KEPT:
+    kept = _kept(path, name)
+    if kept is None:
         yield from _sheet(path, name)
-    else:
-        for number, columns, values in _kept(path, name):
-            yield number, dict(zip(columns, values.split("\0")))
+    for number, columns, values in kept or ():
+        yield number, dict(zip(columns, values.split("\0")))
 
 
 def _letters(index):

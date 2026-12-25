@@ -427,7 +427,9 @@ class Tables(Case):
                 self.assertEqual(documents.cell(path, "Cities", f"A{n}")[0], f"Town {n - 2}")
             self.assertEqual(documents.row_value(path, {"sheet": "Cities", "row": "Town 350", "column": "Rate"})[0], str(350 / 7))
         self.assertEqual(opened.call_count, 1)
-        with mock.patch.object(documents, "BIGGEST_KEPT", 10):                 # Too large to keep: slower, and the same.
+        documents._kept.cache_clear()
+        with mock.patch.object(documents, "BIGGEST_KEPT", 1000):                 # Too large to keep: slower, and the same.
+            self.assertIsNone(documents._kept(path, "Cities"))
             self.assertEqual(documents.cell(path, "Cities", "A5")[0], "Town 3")
 
     def test_a_spreadsheet(self):
