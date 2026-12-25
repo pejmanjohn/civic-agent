@@ -47,5 +47,5 @@ export const questionUrl = form('question');
 export const linkUrl = (place = '') => form('link', place ? { place } : {});
 /** Only the people who run the project can read what is sent here. */
 export const privateUrl = `${site.repo}/security/advisories/new`;
-export const editUrl = (slug: string) => `${site.repo}/edit/main/places/wa/answers/${slug}/page.md`;
+export const editUrl = (slug: string) => `${site.repo}/edit/main/places/${slug.startsWith('us/') ? `us/answers/${slug.slice(3)}` : `wa/answers/${slug}`}/page.md`;
 export const licenseUrl = (file: string) => `${site.repo}/blob/main/licenses/${file}`;

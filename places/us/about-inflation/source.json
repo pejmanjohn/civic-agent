@@ -1,0 +1,27 @@
+{
+  "title": "Inflation across the country",
+  "publisher": "U.S. Bureau of Labor Statistics",
+  "url": "https://www.bls.gov/cpi/",
+  "records": [
+    "about"
+  ],
+  "covers": "The consumer price index for all city residents and all items, from 1913. Calendar years are the Bureau's own averages. Fiscal years run July to June and school years September to August, and are averages of its 12 monthly numbers.",
+  "leaves_out": "Prices in one state or town, and in the countryside. What a government pays for, such as roads and wages. The Bureau did not publish October 2025, so its 2025 average has 11 months and the 2026 fiscal and school years are provisional.",
+  "updates": "Monthly, around the middle of the next month",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-23",
+  "data_through": "2026-11-30",
+  "license": "public domain",
+  "beside": "Income, jobs and population say how much and how many. This compares dollars of different years.",
+  "how": "Moved from places/wa/about-income-and-inflation, which read the Bureau's monthly file. The Bureau's sites ask programs not to read them, so a person opens the pages in proof.json.",
+  "measures": {
+    "cpi_us": {
+      "record": "about",
+      "label": "Consumer price index",
+      "unit": "index",
+      "basis": "context",
+      "topic": "general",
+      "definition": "CPI-U, all items, not seasonally adjusted. The average from 1982 to 1984 is 100. Divide one year by another to get the inflation between them."
+    }
+  }
+}

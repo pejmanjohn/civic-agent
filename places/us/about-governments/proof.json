@@ -1,0 +1,250 @@
+{
+  "documents": [
+    {
+      "id": "totals26.zip",
+      "url": "https://www2.census.gov/programs-surveys/gus/tables/2026/2026_GS2600ORG02.zip",
+      "sha256": "130b21d45d18bc6dd93a6d32136a31ad5e628f65f9e81cb177328db8bbbe90b4"
+    },
+    {
+      "id": "units26.zip",
+      "url": "https://www2.census.gov/programs-surveys/gus/datasets/2026/gov_units_2026.zip",
+      "sha256": "175d1346edcf374a9cf28b7d5d61b5b65395732bdaa6488e0bad0f106e368b1d"
+    }
+  ],
+  "totals": [
+    {
+      "says": "United States, total local government units",
+      "adds_up": {
+        "place": "us",
+        "measure": "listed",
+        "period": "2026",
+        "category": "*"
+      },
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D2",
+      "near": "United States",
+      "as_printed": "91729"
+    },
+    {
+      "says": "Ohio, total local government units",
+      "adds_up": {
+        "place": "oh",
+        "measure": "listed",
+        "period": "2026",
+        "category": "*"
+      },
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D326",
+      "near": "Ohio",
+      "as_printed": "3977"
+    }
+  ],
+  "checks": [
+    {
+      "place": "us",
+      "measure": "listed",
+      "category": "",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D2",
+      "near": "United States",
+      "as_printed": "91729"
+    },
+    {
+      "place": "us",
+      "measure": "listed",
+      "category": "Special districts",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D9",
+      "near": "United States",
+      "as_printed": "40511"
+    },
+    {
+      "place": "us",
+      "measure": "listed",
+      "category": "School and college districts",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D10",
+      "near": "United States",
+      "as_printed": "12525"
+    },
+    {
+      "place": "hi",
+      "measure": "listed",
+      "category": "",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D110",
+      "near": "Hawaii",
+      "as_printed": "21"
+    },
+    {
+      "place": "hi",
+      "measure": "listed",
+      "category": "Special districts",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D117",
+      "near": "Hawaii",
+      "as_printed": "17"
+    },
+    {
+      "place": "nd",
+      "measure": "listed",
+      "category": "",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D317",
+      "near": "North Dakota",
+      "as_printed": "2544"
+    },
+    {
+      "place": "nd",
+      "measure": "listed",
+      "category": "Special districts",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D324",
+      "near": "North Dakota",
+      "as_printed": "660"
+    },
+    {
+      "place": "nd",
+      "measure": "listed",
+      "category": "School and college districts",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D325",
+      "near": "North Dakota",
+      "as_printed": "172"
+    },
+    {
+      "place": "tx",
+      "measure": "listed",
+      "category": "",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D398",
+      "near": "Texas",
+      "as_printed": "5795"
+    },
+    {
+      "place": "tx",
+      "measure": "listed",
+      "category": "Special districts",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D405",
+      "near": "Texas",
+      "as_printed": "3247"
+    },
+    {
+      "place": "tx",
+      "measure": "listed",
+      "category": "School and college districts",
+      "period": "2026",
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "cell": "D406",
+      "near": "Texas",
+      "as_printed": "1068"
+    }
+  ],
+  "replay": [
+    {
+      "doc": "totals26.zip",
+      "file": "2026_GS2600ORG02_Data_Aggregate Descriptions.xlsx",
+      "sheet": "GS2600ORG02_Data",
+      "header_row": 1,
+      "id_column": "GEO_ID_TTL",
+      "period": "2026",
+      "where": {
+        "AGG_DESC": "GO0002"
+      },
+      "columns": {
+        "listed": "AMOUNT"
+      },
+      "places": {
+        "Alaska": "ak",
+        "Alabama": "al",
+        "Arkansas": "ar",
+        "Arizona": "az",
+        "California": "ca",
+        "Colorado": "co",
+        "Connecticut": "ct",
+        "District of Columbia": "dc",
+        "Delaware": "de",
+        "Florida": "fl",
+        "Georgia": "ga",
+        "Hawaii": "hi",
+        "Iowa": "ia",
+        "Idaho": "id",
+        "Illinois": "il",
+        "Indiana": "in",
+        "Kansas": "ks",
+        "Kentucky": "ky",
+        "Louisiana": "la",
+        "Massachusetts": "ma",
+        "Maryland": "md",
+        "Maine": "me",
+        "Michigan": "mi",
+        "Minnesota": "mn",
+        "Missouri": "mo",
+        "Mississippi": "ms",
+        "Montana": "mt",
+        "North Carolina": "nc",
+        "North Dakota": "nd",
+        "Nebraska": "ne",
+        "New Hampshire": "nh",
+        "New Jersey": "nj",
+        "New Mexico": "nm",
+        "Nevada": "nv",
+        "New York": "ny",
+        "Ohio": "oh",
+        "Oklahoma": "ok",
+        "Oregon": "or",
+        "Pennsylvania": "pa",
+        "Rhode Island": "ri",
+        "South Carolina": "sc",
+        "South Dakota": "sd",
+        "Tennessee": "tn",
+        "Texas": "tx",
+        "United States": "us",
+        "Utah": "ut",
+        "Virginia": "va",
+        "Vermont": "vt",
+        "Washington": "wa",
+        "Wisconsin": "wi",
+        "West Virginia": "wv",
+        "Wyoming": "wy"
+      }
+    }
+  ]
+}

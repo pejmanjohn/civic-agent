@@ -3,7 +3,7 @@
    column starts at zero, and that words on a chart are both on it, or in its list, and never too tall.
    node scripts/check-scale.mjs */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { withTotals } from '../src/charts/bars.ts';
 import { chartHtml, chartTable } from '../src/charts/index.ts';
 
@@ -23,8 +23,9 @@ function hold(name, sizes, values, whole) {
   });
 }
 
-for (const file of readdirSync(`${root}/answers`)) {
-  const a = read(`answers/${file}`);
+const pages = ['answers', 'answers/us'].flatMap((folder) => (existsSync(`${root}/${folder}`) ? readdirSync(`${root}/${folder}`).filter((f) => f.endsWith('.json')).map((f) => `${folder}/${f}`) : [])).filter((f) => !/^answers\/us(-sources)?\.json$/.test(f));
+for (const file of pages) {
+  const a = read(file);
   for (const [id, raw] of Object.entries(a.charts)) {
     if (raw.kind === 'map') continue;
     const chart = { ...raw, callouts: raw.callouts?.map((c) => ({ ...c, text: c.text.replace(/\{([a-z0-9_]+)\}/g, (_, k) => a.figures[k].display) })) }, html = chartHtml(chart), name = `${a.slug} ${id}`, points = chart.series[0].points, values = points.map((p) => p.value);

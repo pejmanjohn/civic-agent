@@ -1,20 +1,22 @@
 /* Checks that the site says every figure the way the engine does, and that no link inside an
    answer points at a place the search index does not know. Run after npm run build:fast.
    node scripts/check-data.mjs */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { words } from '../src/lib/format.ts';
 
 const root = process.env.SITE_DATA ?? '../build/site', read = (p) => JSON.parse(readFileSync(`${root}/${p}`, 'utf8'));
 const paths = new Set(read('search.json').map((r) => r.path));
 let figures = 0; const wrong = [];
-for (const file of readdirSync(`${root}/answers`)) {
-  const a = read(`answers/${file}`);
+/* Washington's answers, then the country's. check-text.mjs checks the links of the country's against the registry. */
+const pages = ['answers', 'answers/us'].flatMap((folder) => (existsSync(`${root}/${folder}`) ? readdirSync(`${root}/${folder}`).filter((f) => f.endsWith('.json')).map((f) => `${folder}/${f}`) : [])).filter((f) => !/^answers\/us(-sources)?\.json$/.test(f));
+for (const file of pages) {
+  const a = read(file), national = a.slug.startsWith('us/');
   for (const [key, f] of Object.entries(a.figures)) {
     if (f.exact) continue;
     figures++;
     if (words(f.value, f.unit) !== f.display) wrong.push(`${a.slug} ${key}: data says ${f.display}, site says ${words(f.value, f.unit)}`);
   }
-  for (const c of Object.values(a.charts)) for (const s of c.series) for (const p of s.points) if (p.link && !paths.has(p.link)) wrong.push(`${a.slug}: no page for ${p.link}`);
+  for (const c of Object.values(a.charts)) for (const s of c.series) for (const p of s.points) if (!national && p.link && !paths.has(p.link)) wrong.push(`${a.slug}: no page for ${p.link}`);
 }
 /* The same check on every place, which covers small dollar amounts and counts. */
 for (const file of readdirSync(`${root}/places`)) {

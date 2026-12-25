@@ -67,7 +67,7 @@ export interface Answer {
   story?: Story;
 }
 
-export type Topic = 'state' | 'taxes' | 'payments' | 'places' | 'schools';
+export type Topic = 'state' | 'taxes' | 'payments' | 'places' | 'schools' | 'people' | 'safety' | 'elections';
 
 export interface Source {
   id: string; title: string; publisher: string; url: string; retrieved_at: string; data_through: string;
@@ -75,9 +75,16 @@ export interface Source {
   measures: { id: string; label: string; definition: string; unit?: string; basis?: string; first_period?: string; last_period?: string }[];
 }
 
+/* A page's slug is its folder in places/wa/answers, or "us/" and its folder in places/us/answers. */
 export const answerSlugs = () => load<{ slug: string }[]>('answers.json').map((a) => a.slug);
 export const answer = (slug: string) => load<Answer>(`answers/${slug}.json`);
+/** Washington's answers. */
 export const answers = () => answerSlugs().map(answer);
+/** Answers about the whole country. */
+export const nationalAnswers = () => (has('answers/us.json') ? load<{ slug: string }[]>('answers/us.json').map((a) => answer(a.slug)) : []);
+export const isNational = (a: { slug: string }) => a.slug.startsWith('us/');
+/** Where an answer is on the site: /wa/answers/police-spending or /us/answers/how-many-governments. */
+export const answerPath = (slug: string) => (slug.startsWith('us/') ? `/us/answers/${slug.slice(3)}` : `/wa/answers/${slug}`);
 
 /* The address in the data for these opens a raw file or a page of code. This is the page for people.
    sources() applies it, so every link on the site uses it. */
@@ -91,7 +98,7 @@ const READER_URL: Record<string, string> = {
 };
 export const sources = () => load<Source[]>('sources.json').map((s) => ({ ...s, url: READER_URL[s.id] ?? s.url }));
 export const source = (id: string): Source => {
-  const found = sources().find((s) => s.id === id);
+  const found = (id.startsWith('us/') && has('answers/us-sources.json') ? load<Source[]>('answers/us-sources.json') : sources()).find((s) => s.id === id);
   if (!found) throw new Error(`Unknown source ${id}`);
   return found;
 };

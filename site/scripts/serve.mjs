@@ -28,6 +28,8 @@ createServer((req, res) => answer(req, res).catch((error) => { console.error(req
 async function answer(req, res) {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/find') { res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ places: find(url.searchParams.get('q') ?? '') })); return; }
+  /* The Worker answers with the state Cloudflare attached to the request. STATE= tries another one, or none. */
+  if (url.pathname === '/where') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'private, no-store' }).end(JSON.stringify({ state: process.env.STATE ?? 'oh' })); return; }
   let path = normalize(decodeURIComponent(url.pathname)).replace(/\/$/, '');
   const go = moved.get(path);
   if (go && go.code !== 200) { res.writeHead(go.code, { location: go.to }).end(); return; }

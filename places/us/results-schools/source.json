@@ -7,15 +7,15 @@
   "url": "https://www.nationsreportcard.gov/api_documentation.aspx",
   "updates": "Graduation rates yearly. Tests usually every two years.",
   "next": "2027-03-31",
-  "covers": "State graduation rates for 2017-18 and 2021-22 from the Digest of Education Statistics, table 219.46. National and state reading and math scores for 2015, 2019 and 2024.",
-  "leaves_out": "No district rates, hidden ranges or missing reports. Earlier diplomas counted differently. Puerto Rico has graduation rates only. Tests sample students. Margins show sampling uncertainty. Small score gaps may be due to chance.",
+  "covers": "State graduation rates for 2017-18 and 2021-22 from the Digest of Education Statistics, table 219.46. National and state reading and math scores for every year a state could take the test, 1990 to 2024. Not every state took part before 2003.",
+  "leaves_out": "No district rates, hidden ranges or missing reports. Earlier diplomas counted differently. Puerto Rico takes only the math test. Tests sample students. Small score gaps may be due to chance.",
   "measures": {
     "math4": {
       "record": "results",
       "label": "Grade 4 math score",
       "unit": "index",
       "basis": "context",
-      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject.",
+      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject. Years to 2000 that left out students who needed extra help are kept apart.",
       "topic": "schools"
     },
     "math4_margin": {
@@ -31,7 +31,7 @@
       "label": "Grade 8 math score",
       "unit": "index",
       "basis": "context",
-      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject.",
+      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject. Years to 2000 that left out students who needed extra help are kept apart.",
       "topic": "schools"
     },
     "math8_margin": {
@@ -47,7 +47,7 @@
       "label": "Grade 4 reading score",
       "unit": "index",
       "basis": "context",
-      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject.",
+      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject. Years to 2000 that left out students who needed extra help are kept apart.",
       "topic": "schools"
     },
     "reading4_margin": {
@@ -63,7 +63,7 @@
       "label": "Grade 8 reading score",
       "unit": "index",
       "basis": "context",
-      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject.",
+      "definition": "Average public school score from 0 to 500 on the national test. Compare only the same grade and subject. Years to 2000 that left out students who needed extra help are kept apart.",
       "topic": "schools"
     },
     "reading8_margin": {

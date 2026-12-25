@@ -355,7 +355,7 @@ class Papers:
         added = _sum(self.s, row)
         if added:      # No line of the file has this sum. What picks its lines is the document's own word for it.
             words = "; ".join(_clean(v, 80) for v in (added.get("where") or {}).values())
-            return (added.get("sheet") or "many lines", words) if words else None
+            return ("many lines", words) if words else None
         number = Decimal(row["value"]) / self.scale(row)
         if documents.kind(path) == "xlsx":
             return self._cell(path, row, number)
@@ -944,7 +944,7 @@ def begin(name: str = "", draw: str = "") -> str:
     with tempfile.TemporaryDirectory() as folder:
         papers = Papers(s, folder)
         used = list(dict.fromkeys(q.doc for q in asked if q.doc))
-        if any(not (source.CACHE / "documents" / str(papers.docs[d].get("sha256") or "none").lower()).is_file() for d in used if d in papers.docs):
+        if any(not ((kept := source.kept_document(papers.docs[d])) and kept.is_file()) for d in used if d in papers.docs):
             print("Opening the official documents. Some websites take a minute or two.", file=sys.stderr, flush=True)
         papers.open(used)
         for doc in used:
@@ -999,7 +999,7 @@ def _ask(q, s, papers) -> list[str]:
     if q.kind == "twin":
         spec = next((x for x in online._replays(s.proof) if x.get("doc") == q.doc), {})
         column = (spec.get("columns") or {}).get(f"{r['measure']}/{r['category']}".rstrip("/"), "")
-        where = f"the sheet {spec['sheet']} of {name}" if spec.get("sheet") else name
+        where = f"the sheet {_clean(spec['sheet'], 60)} of {name}" if spec.get("sheet") else name
         return [f"In {where}, more than one row could be {place.name}. Find the one for this {_which(place)}, {period}.",
                 f"The first words of its row, with its id, and the number under \"{_clean(column, 80)}\"?"]
     if q.kind == "elsewhere":
@@ -1137,7 +1137,7 @@ def _beside(q, seen, papers):
 
 
 def _where(spot):
-    return f"page {spot[0]}, beside \"{spot[1]}\"" if isinstance(spot[0], int) else f"the sheet {spot[0]}, beside \"{spot[1]}\""
+    return f"page {spot[0]}, beside \"{spot[1]}\"" if isinstance(spot[0], int) else f"the sheet {_clean(spot[0], 60)}, beside \"{spot[1]}\""
 
 
 def _money(row):
@@ -1154,7 +1154,7 @@ def _show(n, item, papers):
             return [f"{n}. We call a row {ours}, {_money(r)}. The machine didn't find it in the document."]
         words = spot[2] if len(spot) > 2 and spot[2] else spot[1]      # In a spreadsheet a category is a column.
         told = papers.tells(r["doc"], words)
-        return [f"{n}. The document's row is \"{words}\" ({_clean(r['doc'], 60)}, {f'page {spot[0]}' if isinstance(spot[0], int) else spot[0] if spot[0] == 'many lines' else f'sheet {spot[0]}'}). We call it {ours}. {_money(r)}"] + (
+        return [f"{n}. The document's row is \"{words}\" ({_clean(r['doc'], 60)}, {f'page {spot[0]}' if isinstance(spot[0], int) else spot[0] if spot[0] == 'many lines' else f'sheet {_clean(spot[0], 60)}'}). We call it {ours}. {_money(r)}"] + (
             [f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
     ask = {"leaves_out": "Is anything a neighbor would need missing from this list?",
            "status": "Does the document call itself proposed or draft, or was it amended later?" if "as adopted" in ours else "Does the publisher say working, preliminary or subject to change?",
