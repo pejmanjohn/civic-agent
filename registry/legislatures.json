@@ -95,6 +95,26 @@
    "seats": 120
   }
  },
+ "ga": {
+  "upper": {
+   "name": "Georgia State Senate",
+   "seats": 56
+  },
+  "lower": {
+   "name": "Georgia House of Representatives",
+   "seats": 180
+  }
+ },
+ "hi": {
+  "upper": {
+   "name": "Hawaii Senate",
+   "seats": 25
+  },
+  "lower": {
+   "name": "Hawaii House of Representatives",
+   "seats": 51
+  }
+ },
  "ia": {
   "upper": {
    "name": "Iowa Senate",
@@ -113,6 +133,36 @@
   "lower": {
    "name": "Idaho House of Representatives",
    "seats": 70
+  }
+ },
+ "il": {
+  "upper": {
+   "name": "Illinois Senate",
+   "seats": 59
+  },
+  "lower": {
+   "name": "Illinois House of Representatives",
+   "seats": 118
+  }
+ },
+ "in": {
+  "upper": {
+   "name": "Indiana Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Indiana House of Representatives",
+   "seats": 100
+  }
+ },
+ "ks": {
+  "upper": {
+   "name": "Kansas Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Kansas House of Representatives",
+   "seats": 125
   }
  },
  "ky": {
@@ -183,6 +233,16 @@
   "lower": {
    "name": "Minnesota House of Representatives",
    "seats": 134
+  }
+ },
+ "mo": {
+  "upper": {
+   "name": "Missouri Senate",
+   "seats": 34
+  },
+  "lower": {
+   "name": "Missouri House of Representatives",
+   "seats": 163
   }
  },
  "ms": {
@@ -271,6 +331,16 @@
    "seats": 42
   }
  },
+ "ny": {
+  "upper": {
+   "name": "New York State Senate",
+   "seats": 63
+  },
+  "lower": {
+   "name": "New York State Assembly",
+   "seats": 150
+  }
+ },
  "oh": {
   "upper": {
    "name": "Ohio Senate",
@@ -279,6 +349,16 @@
   "lower": {
    "name": "Ohio House of Representatives",
    "seats": 99
+  }
+ },
+ "ok": {
+  "upper": {
+   "name": "Oklahoma Senate",
+   "seats": 48
+  },
+  "lower": {
+   "name": "Oklahoma House of Representatives",
+   "seats": 101
   }
  },
  "or": {
@@ -341,6 +421,16 @@
    "seats": 70
   }
  },
+ "tn": {
+  "upper": {
+   "name": "Tennessee Senate",
+   "seats": 33
+  },
+  "lower": {
+   "name": "Tennessee House of Representatives",
+   "seats": 99
+  }
+ },
  "tx": {
   "upper": {
    "name": "Texas Senate",
@@ -399,6 +489,16 @@
   "lower": {
    "name": "Wisconsin State Assembly",
    "seats": 99
+  }
+ },
+ "wv": {
+  "upper": {
+   "name": "West Virginia Senate",
+   "seats": 34
+  },
+  "lower": {
+   "name": "West Virginia House of Delegates",
+   "seats": 100
   }
  },
  "wy": {

@@ -1,42 +1,34 @@
 # Who sits in a state's legislature
 
-`places/<state>/officials-legislature/` has one row for each seat in the state's senate and house: who holds it, their party, the district, and when the term ends. `places/us/officials-legislative-districts/` says which districts each town, county and school district is in. The Census Bureau's number for the district joins the two. That is how a town, or an address, leads to a name.
+[Idaho](../places/id/officials-legislature) is the example to copy: one row for each seat, a small script that reads the state's own list, and the day the terms end. `places/us/officials-legislative-districts/` says which districts each town is in. The Census Bureau's number for the district joins the two. So once a state's folder is merged, its towns, its addresses and the MCP all name the members, with nothing else to change.
 
-## Bring one state up to date
+## Add a state
 
-New members start on a day the state's law sets, most often in January after an election. That day is `next` in `source.json`, and the state then comes up in `./civic next --keep-going`. A seat can also change hands on any other day.
-
-1. In the state's folder, run `python3 -I extract.py`. It reads the state's own list and writes `entries.csv`.
-2. If a new term has started, make sure that the list shows the new members. The state's site can be days late. If it still shows the old ones, say so and let it go.
-3. Change the days of the term at the top of `extract.py`, and run it again.
-4. In `source.json`, change `retrieved`, `next`, and what `covers` says about new and old members.
-5. Run `./civic check --online <state>/officials-legislature`. It stops if a seat is missing, if a seat is there twice, or if a district isn't one of the Census Bureau's.
-
-If the state's site has changed and the script stops, mend the script. Never type in a name.
-
-## Add a state that is missing
-
-`registry/wanted/<state>.csv` says where its list is and what to look out for. [Idaho's folder](../places/id/officials-legislature) is a good one to copy.
-
-- Take the names from the legislature's own list, or from the state's Secretary of State. Open States, Ballotpedia and Wikipedia are not sources.
-- If the site's `robots.txt` says no, or the site turns programs away, stop there.
-- Never copy a home address, a private phone number or a birthday, even when the state prints them.
-
-## The rows
+1. `registry/wanted/<state>.csv` says where its list is, how many seats there are, when new members start and what makes it hard.
+2. `./civic new <state>/officials-legislature --entries`. Then copy Idaho's `extract.py`, and change how it reads the page.
+3. Write one row for each seat:
 
 | Column | |
 |---|---|
-| `id` | `upper-` for the senate or `lower-` for the house, then the Census number of the district: `upper-16014`. Several people for one district each add their own seat: `lower-16014-a`. If the seats have no names, the last name does it: `lower-34014-smith`. A seat that a whole state elects, or that lies over several districts, starts with the state's two digits: `upper-72-at-large-smith`. Nebraska's one chamber and D.C.'s Council are `upper` |
-| `title` | The office, the district and the party, in that order: `State Senator, District 14. Republican.` One short fact can follow, such as `In the Senate since 2019.` The party is written the way the state means it. Nebraska's says `Elected without a party label.` |
-| `text` | The name as the state prints it, or `Vacant` |
-| `date` | The day the person's term in this seat began. Blank if no official page says it |
+| `id` | `upper-` for the senate or `lower-` for the house, the Census number, and the seat if a district has several: `lower-16014-a`. If the seats have no names, use the last name: `lower-34014-smith`. A seat that everybody in the state elects, or that lies over several districts, has only the state's two digits: `upper-72-at-large-smith`. Nebraska's one chamber and D.C.'s Council are `upper` |
+| `title` | `State Senator, District 14. Republican.` The party is written the way the state means it. One short fact can follow: `In the Senate since 2019.` |
+| `text` | The name, or `Vacant` |
+| `date` | The day this person's term in this seat began. Blank if no official page says it |
 | `until` | The day the term ends |
 | `url` | The member's own official page |
 
-`registry/legislatures.json` has the name of each chamber and how many seats it has.
+4. In `source.json`, `covers` says if these are the old or the new members, and `next` is the day new ones start.
+5. `./civic check --online <state>/officials-legislature`. It stops if a seat is missing or a district isn't one of the Census Bureau's.
 
-## What it can't say
+## Watch out
 
-- How many people live in each part of a split town. Land isn't people, so only the address is sure.
-- Which towns share a "floterial" seat in New Hampshire's House. The Census Bureau has no borders for those.
-- How members voted.
+- **The list can be ahead or behind.** Some show the winners before they start. Write down who sits there today.
+- **Never guess a first day.** Look for who was appointed or won a special election. Leave the day blank if no official page has it.
+- **Half a senate at a time.** Find out from the election results which districts end when.
+- **Districts with names.** In Alaska, Massachusetts, New Hampshire and Vermont the Census numbers aren't the district's own. The Bureau's tables, linked in `places/us/officials-legislative-districts/proof.json`, have the name beside each number.
+- **Private things.** Many lists print home addresses, phones, birthdays and families. Take the name, the seat and the party.
+- **A site that says no.** If `robots.txt` or the site turns programs away, stop there, and look for another official list: the Secretary of State, or the state's map office. Open States, Ballotpedia and Wikipedia are not sources.
+
+## Bring a state up to date
+
+On the day in `next`, the state comes up in `./civic next --keep-going`. Run `python3 -I extract.py` in its folder. If the state's list still has the old members, let it go and try again later. If it has the new ones, change the days of the term at the top of the script, run it again, and change `retrieved`, `next` and `covers`.

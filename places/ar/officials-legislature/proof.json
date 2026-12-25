@@ -1,6 +1,0 @@
-{
-  "documents": [
-    {"id": "members", "url": "https://www.arkleg.state.ar.us/Legislators/List", "changes": "when a seat changes hands"},
-    {"id": "district-18", "url": "https://governor.arkansas.gov/news_post/sanders-calls-for-special-election-to-fill-vacancy-in-office-for-state-senator-for-district-18-2/", "changes": "only if the governor calls the election again"}
-  ]
-}

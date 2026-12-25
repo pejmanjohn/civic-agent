@@ -137,7 +137,8 @@ def statewide(state: str, lit: Lit, asked: dict) -> list[dict]:
         share = min(1.0, count / len(covered)) if count else 1.0
         found.append({"id": row["source"], "place": state, "record": row["record"], "kind": "load" if row["access"] == "open" else "link",
                       "title": row["title"], "why": asks(row, home), "lights": min(count or 0, len(dark)), "people": people,
-                      "where": row["url"], "file": row["file"], "format": row["format"], "known": known, "notes": row["notes"], "asked": times,
+                      "where": row["url"], "file": row["file"], "format": row["format"], "known": known, "asked": times,
+                      "notes": row["notes"] + (f" Copy places/id/{legislature.NAME}, as docs/legislatures.md says." if row["source"].endswith("/" + legislature.NAME) else ""),
                       "score": score(people, known, row["format"], 1 if state in lit.states else 3, times, share)})
     return found
 

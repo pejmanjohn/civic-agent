@@ -91,6 +91,7 @@ test("a state whose roster isn't here gets the state's own finder, and no names"
   assert.equal(r.not_held, true);
   assert.match(r.summary, /^The records here don’t have the members of the Oregon legislature yet\./);
   assert.match(r.look_up.state_legislators, /^https:/);
+  assert.match(r.help.paste, /Oregon to civic\.sh\. Start here/);
 });
 
 test("no place, and a vote we don't hold", async () => {

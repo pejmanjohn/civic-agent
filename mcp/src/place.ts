@@ -838,6 +838,16 @@ export async function findAnswers(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
   const legislators = await legislature(env, query);
+  if (legislators && "not_held" in legislators) {
+    const state = legislators.place.id.split("/")[0];
+    const missed = await notHere(env, visit, { place: state, record: "officials" }).catch(() => undefined);
+    if (!missed) return legislators;
+    return {
+      ...legislators,
+      summary: legislators.summary + " Anyone can add them. The line to paste is in help.",
+      help: missed.help,
+    };
+  }
   if (legislators) return legislators;
   const members = await congress(env.DB_us, query);
   if (members) return both(env, query, members);
