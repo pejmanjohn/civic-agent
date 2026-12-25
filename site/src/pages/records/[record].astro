@@ -15,7 +15,7 @@ const sources = query<{ id: string; title: string; place: string }>(`SELECT DIST
 const national = query<{ id: string; title: string }>(`SELECT DISTINCT s.id, s.title FROM measures m JOIN sources s ON s.pk = m.source WHERE m.record = ? AND s.id LIKE 'us/%' ORDER BY s.title`, id);
 const ask = (q: string) => q.replaceAll('{place}', 'your town'), WHO: Record<string, string> = { country: 'the federal government', state: 'states', county: 'counties', city: 'cities', town: 'towns', school: 'school districts', district: 'special districts', tribe: 'tribes' };
 ---
-<Page title={`${r.name}: ${r.question.toLowerCase().replace(/\?$/, '')}`} path={`/records/${id}`} description={`${ask(r.opens[0])} ${ask(r.opens[1])} Where this record is kept, what to watch for, and which places have it on civic.sh.`} fix={false}>
+<Page title={`${r.name}: ${r.question.replace(/\b(?:this|the) government\b/, 'your town').replace(/^./, (c) => c.toLowerCase())}`} path={`/records/${id}`} description={`${ask(r.opens[0])} ${ask(r.opens[1])} Where this record is kept, what to watch for, and which places have it on civic.sh.`} fix={false}>
   <div class="wrap top"><p class="note"><a href="/records">The twelve records</a> / {row.question}</p>
     <QA as="h1" size="big" question={r.question} answer={`${r.name}.`} />
     <div class="split under"><p class="dek">{r.usually} {list(r.who_has_it.filter((k) => k !== 'country').map((k) => WHO[k])).replace(/^./, (c) => c.toUpperCase())} keep it.</p>

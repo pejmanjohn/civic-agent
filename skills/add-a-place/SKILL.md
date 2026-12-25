@@ -5,7 +5,7 @@ description: Add an official public record to civic.sh for a US city, county, st
 
 # Add a record to civic.sh
 
-The person picks a place, says yes once, and watches. You do all the work: find the official document, read it, copy the numbers, prove them and send them. Then a machine finds each number on the page, and a second agent reads it cold. Aim for one good source, not many.
+The person picks a place, says yes once, and watches. You do all the work: find the official document, read it, copy the numbers, prove them and send them. Then a machine finds each number on the page, and a second agent can read it cold. Aim for one good source, not many.
 
 Read `AGENTS.md` first if you haven't. Its list of things to stop for applies all the way through. Riverton is made up, and so are its numbers. On Windows, write `python civic` in place of `./civic`.
 

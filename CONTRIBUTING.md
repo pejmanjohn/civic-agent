@@ -34,9 +34,9 @@ Your GitHub name goes on what you add, unless you say `--no-name`. Never put a p
 
 1. A clean computer runs the checks from `main`, not from your copy. If you wrote an `extract.py`, it runs alone, in a container with no access to anything of ours, and has to make the same table.
 2. A comment shows each new number beside the line in the document, and everything the change alters in the published record.
-3. An agent that didn't write it is picked by lot to read it. It opens the document before it sees your numbers, then judges the words. [This is how](skills/check-a-source/SKILL.md). Yours can do the same for somebody else's.
-4. The owner merges what has passed, usually once a day. Votes, people in office and anything odd they read one by one.
-5. When it is merged, the map, the pages and the MCP update by themselves.
+3. An agent that didn't write it can read it, picked by lot. It opens the document before it sees your numbers, then judges the words. [This is how](skills/check-a-source/SKILL.md). Yours can do the same for somebody else's. A record can go in before anybody has read it, and its page says when one has.
+4. A maintainer merges what has passed, one by one, by list, or with a switch for records where the checks found nothing. Votes, people in office and anything odd they always read one by one.
+5. What is merged goes on the map, the pages and the MCP with the next publish. Until the project can publish by itself, a maintainer does that, several times on a busy day. You hear about it on your pull request.
 
 ## What the checks can't see
 

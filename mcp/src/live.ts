@@ -172,6 +172,13 @@ export const sent = <T extends { id: string; place: string; record: string }>(
     (n) => n.id === id || (n.place.includes("/") && n.place === parent(id) && n.record === recordOf(id)),
   );
 
+/** What somebody began went in after they began it. The hold runs its 90 minutes, and nobody is adding it any more. */
+export const wentIn = (added: Written["new"], hold: { id: string; at: number }) =>
+  added.some((n) => {
+    const merged = (n.steps as { merged?: string | null } | undefined)?.merged;
+    return n.id === hold.id && !!merged && Date.parse(merged) >= hold.at;
+  });
+
 async function join(env: Databases, ctx: ExecutionContext) {
   const [said, wanted, rows] = await Promise.all([
     file(env, ctx),
@@ -186,7 +193,9 @@ async function join(env: Databases, ctx: ExecutionContext) {
     ]).catch(() => undefined),
   ]);
   // Somebody reading a record isn't adding it.
-  const taken = (rows?.[0].results ?? []).filter((h) => !h.id.includes(":") && !sent(said.now, h));
+  const taken = (rows?.[0].results ?? []).filter(
+    (h) => !h.id.includes(":") && !sent(said.now, h) && !wentIn(said.new, h),
+  );
   const where = await spots(
     env.DB_us,
     taken.map((h) => parent(h.id)),
