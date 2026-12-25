@@ -1056,7 +1056,7 @@ class _Checker:
         others = self.others if self.others is not None else survey()
         said = str(meta.get("beside") or "")
         mine = {"url": meta.get("url") if not (self.result.figures or self.source.entries) else None}
-        docs = {str(d.get("url")) for d in self.documents.values()} | {str(d.get("sha256")).lower() for d in self.documents.values() if d.get("sha256")}
+        docs = _marks(_read_for_numbers(self.source.proof))
         if self.trusted:
             return
         same_record = []
@@ -1293,6 +1293,19 @@ def _related(a, b):
     return bool(a and b) and (covers(a, b) or covers(b, a))
 
 
+def _read_for_numbers(given: dict) -> list[dict]:
+    """The documents the numbers come from. A directory that only matches names to places can stand behind any number of sources."""
+    docs = [d for d in given.get("documents") or [] if isinstance(d, dict)] if isinstance(given.get("documents") or [], list) else []
+    replays = given.get("replay") or []
+    items = [i for part in (given.get("totals") or [], given.get("checks") or [], replays if isinstance(replays, list) else [replays]) for i in part if isinstance(i, dict)]
+    named = {i.get("doc") for i in items} - {None}
+    return [d for d in docs if d.get("id") in named] or docs
+
+
+def _marks(docs: list[dict]) -> set[str]:
+    return {str(d.get("url")) for d in docs} | {str(d.get("sha256")).lower() for d in docs if d.get("sha256")}
+
+
 def survey() -> dict[str, dict]:
     """What every source folder says about itself, without its numbers."""
     found = {}
@@ -1301,10 +1314,10 @@ def survey() -> dict[str, dict]:
             s = source.read(folder, figures=False)
         except source.SourceError:
             continue
-        docs = [d for d in s.proof.get("documents") or [] if isinstance(d, dict)] if isinstance(s.proof.get("documents") or [], list) else []
+        docs = _read_for_numbers(s.proof)
         found[s.id] = {
             "place": s.place, "record": s.record, "beside": str(s.meta.get("beside") or ""), "link": s.meta.get("url") if not docs else None,
-            "documents": {str(d.get("url")) for d in docs} | {str(d.get("sha256")).lower() for d in docs if d.get("sha256")},
+            "documents": _marks(docs),
             "same_as": {m.get("same_as") for m in s.measures.values()} - {None}, "shapes": {_shape(m) for m in s.measures.values()},
         }
     return found
