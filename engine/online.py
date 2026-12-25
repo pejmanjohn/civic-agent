@@ -638,6 +638,13 @@ def _say_misnamed(matched, by_hand, say):
                 + ", ".join(f'"{cell}" to {place}' + f", and that names {names}" * bool(names) for cell, place, names in rows[:3]) + ".", "Look at each of these.")
 
 
+def joined(row: dict, columns: str) -> str:
+    """What stands in a column, or in several: "County + Code" is both, with a bar between them."""
+    if columns in row or " + " not in columns:
+        return str(row.get(columns, "")).strip()
+    return "|".join(str(row.get(c, "")).strip() for c in columns.split(" + "))
+
+
 def _plain(name):
     return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
 
@@ -665,15 +672,15 @@ def _replay(spec, path, folder, result, say, missed):
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
             if not rows:
-                missing = [c for c in [spec["id_column"], *([sorts] if sorts else []), *columns.values()] if c not in row]
+                missing = [c for c in [*([spec["id_column"]] if spec["id_column"] in row else spec["id_column"].split(" + ")), *([sorts] if sorts else []), *columns.values()] if c not in row]
                 if missing:
                     raise documents.NotThere(f"The official file has no column called {', '.join(missing)}. It has: {', '.join(sorted(k for k in row if k)[:12])}")
             rows += 1
             sort = str(row[sorts]).strip() if sorts else ""
             if named is not None and sort not in named:
                 continue
-            said = str(row.get(spec["id_column"], "")).strip()
-            if not said:
+            said = joined(row, spec["id_column"])
+            if not said.strip("|"):
                 continue
             place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
             label = _squeeze(" ".join(v for k, v in row.items() if k and str(v).strip() != said and re.search("[A-Za-z]", str(v))))
@@ -723,9 +730,10 @@ ADDED_UP = re.compile(r"\b(?:sub)?totals?\b|\bstate-?wide\b|\baverages?\b|\bgran
 FIRST_IS = re.compile(r"\b(?:first|most|largest|biggest|highest|top|leads?|more than any|ahead of|second)\b", re.I)
 
 
-def _shown_name(text) -> str:
-    """A name from somebody else's file, for an agent to read: one line, no sign that can't be seen, and never an order."""
-    plain = " ".join("".join(c if unicodedata.category(c)[0] != "C" else " " for c in HIDDEN.sub("", str(text))).split())[:80]
+def shown_name(text, most=80) -> str:
+    """A name from somebody else's file, for an agent to read: only what names are written with, on one line, and never an order."""
+    plain = unicodedata.normalize("NFKC", HIDDEN.sub("", str(text)))
+    plain = " ".join("".join(c if c.isalnum() or c in " .,'&()-/#" else " " for c in plain).split())[:most]
     return "(a name that reads like an order)" if gives_orders(plain) else plain
 
 
@@ -733,7 +741,7 @@ def _missed(missed, period, said, row, values, times):
     """Remember a name that no place here has, with its own numbers."""
     names = [" ".join(str(v).split()) for k, v in row.items() if k and re.search("[A-Za-z]{3}", str(v))]
     name = said if re.search("[A-Za-z]{3}", said) else max(names, key=len, default=said)
-    held = missed.setdefault(period, {}).setdefault(said, [_shown_name(name), {}, any(map(ADDED_UP.search, [said, *names]))])
+    held = missed.setdefault(period, {}).setdefault(said, [shown_name(name), {}, any(map(ADDED_UP.search, [said, *names]))])
     for measure, value in values.items():
         if value is not None and value.is_finite():
             held[1][measure] = held[1].get(measure, Decimal(0)) + value * times
@@ -749,7 +757,7 @@ def _say_missing(missed, tables, result, say):
     if not names:
         return
     measure = next((m for m, about in s.measures.items() if about.get("unit") not in records.CANNOT_ADD and any(m in held[1] for held in names.values())), None)
-    says = f"{len(names):,} name{'s' * (len(names) != 1)} in the official file match{'es' * (len(names) == 1)} no place here" + f" for {period}" * (len(missed) > 1)
+    says = f"{len(names):,} name{'s' * (len(names) != 1)} in the official file match{'es' * (len(names) == 1)} no place here" + f" for {shown_name(period, 20)}" * (len(missed) > 1)
     if measure is None:
         say("look", "replay-unknown", '"replay"', f"{says}, such as \"{sorted(held[0] for held in names.values())[0][:60]}\".", 'Match them in "places", or say in "leaves_out" what is missing.')
         return

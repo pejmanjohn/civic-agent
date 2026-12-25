@@ -425,7 +425,7 @@ def table(papers, spec):
     try:
         path, _ = online._inside(path, spec, papers.folder)
         same = [x for x in online._replays(papers.s.proof) if (x.get("doc"), x.get("sheet"), x.get("file")) == (spec.get("doc"), spec.get("sheet"), spec.get("file"))]
-        wanted = {c for x in same for c in [x.get("id_column"), x.get("period_column"), *(x.get("columns") or {}).values(), *(x.get("where") or {})] if c}
+        wanted = {c for x in same for c in [x.get("id_column"), *str(x.get("id_column")).split(" + "), x.get("period_column"), *(x.get("columns") or {}).values(), *(x.get("where") or {})] if c}
         fixed = tuple((k, tuple(v)) for k, v in (spec.get("fixed") or {}).items())
         return _table(path, spec.get("sheet") or "", int(spec.get("header_row") or 1), fixed, tuple(sorted(wanted)))
     except (documents.CannotRead, documents.NotThere, ValueError, KeyError, IndexError):
@@ -454,8 +454,8 @@ def _files(s, papers) -> list[File]:
             file = found.setdefault((measure, category), File(str(spec["doc"]), [measure], defaultdict(list), []))
             others = defaultdict(set)
             for row in table(papers, spec):
-                id = row.get(spec.get("id_column"), "")
-                if not id or len(id) > 90:      # A footnote isn't somebody.
+                id = online.joined(row, str(spec.get("id_column")))
+                if not id.strip("|") or len(id) > 90:      # A footnote isn't somebody.
                     continue
                 off = [k for k, v in where.items() if row.get(k) != str(v)]
                 if len(off) == 1:
@@ -562,6 +562,6 @@ def beside(s, papers) -> list[str]:
             first = next(documents.table(path, spec), {})
         except (documents.CannotRead, documents.NotThere, ValueError, KeyError, IndexError):
             continue
-        used = {spec.get("id_column"), *(spec.get("columns") or {}).values()}
+        used = {*str(spec.get("id_column")).split(" + "), spec.get("id_column"), *(spec.get("columns") or {}).values()}
         return [_short(c, 40) for c in first if c and c not in used][:14]
     return []

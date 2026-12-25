@@ -48,6 +48,7 @@ Save the official file outside the project. Then start the folder. Name it after
 
 Answer the questions in `source.json`. [docs/format.md](../../docs/format.md) has every column of the others.
 
+- A table about many places: don't match the names yourself. Give the file to `./civic match <place>/<record> <file>`. It shows the columns, and you say which one has the number, the name and the county. It puts every place it is sure of into `proof.json`, where `extract.py` can read them, and lists the rest for you to settle. Two places often share a name. And `tx/reno-parker-county` is a city, so never tell from an address what kind of place it is.
 - Copy numbers as printed. Turn "in thousands" into whole dollars, and say so in `proof.json`. Leave a blank as a blank. It is not a zero.
 - Use the publisher's own categories, and read each name alone, as a neighbor would. If it doesn't say what the money pays for, say that and keep the publisher's name in brackets: "Rides for older people (Silver Fund)".
 - Use `same_as` when a measure means exactly the same as a shared one in `records/`. That lets people compare two towns. If you're not sure, leave it off.

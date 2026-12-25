@@ -835,7 +835,7 @@ def _lines_of(spec, row, papers, s) -> list[dict]:
     """The lines of the official file that the author matched to this place."""
     ids, where, found = tally.ids(spec, s), spec.get("where") or {}, []
     for line in tally.table(papers, spec):
-        id = line.get(spec["id_column"], "")
+        id = online.joined(line, spec["id_column"])
         if id and (ids.get(online._plain(id) if spec.get("matches") == "name" else id) or ids.get(id)) == row["place"] and all(line.get(k) == str(v) for k, v in where.items()):
             if tally.period_of(spec, line) == row["period"]:
                 found.append(line)
@@ -1135,7 +1135,7 @@ def _ask(q, s, papers) -> list[str]:
             only[spec["period_column"]] = r["period"][len(before):len(r["period"]) - len(after)]
         only = "".join(f", where \"{_clean(k, 50)}\" is \"{_clean(v, 50)}\"" for k, v in only.items())
         where = f"the sheet \"{_clean(spec['sheet'], 60)}\" of {name}" if spec.get("sheet") else name
-        return [f"In {where}, take {'every row' if many else 'the row'} whose \"{_clean(spec['id_column'], 60)}\" is {_clean(' or '.join(ids[:3]), 120)}{only}. "
+        return [f"In {where}, take {'every row' if many else 'the row'} whose \"{_clean(spec['id_column'], 60)}\" is {_clean(' or '.join(k.replace('|', ' + ') for k in ids[:3]), 120)}{only}. "
                 f"What name does it print (\"near\"), and what {'do the numbers add up to' if many else 'number is'} under \"{_clean(spec['column'], 80)}\"{_letter(papers.path(q.doc)[0], spec)}?",
                 f"We take it for {place.name if place else r['place']}{f' ({_which(place)})' if place else ''}, {period}. In \"is_it\": yes, no, or can't tell."]
     if q.kind == "holds":
@@ -1530,7 +1530,7 @@ def _library(folder, only=""):
 
 def _hits(path, wants, papers, table=()) -> list[list]:
     """For each of the words: (page or sheet, the line, the headings above it). In a table the columns that the record uses come first, because a wide row is cut."""
-    asked = {" ".join(str(c).split()) for x in table for c in (x.get("id_column"), *(x.get("columns") or {}).values())}
+    asked = {" ".join(str(c).split()) for x in table for c in (x.get("id_column"), *str(x.get("id_column")).split(" + "), *(x.get("columns") or {}).values())}
     mine = lambda row: "".join(f"\"{_clean(c, 60)}\" {_cells({c: v})} | " for c, v in row if c in asked and v)
     found = {want: [] for want in wants}
     if table and documents.kind(path) == "text":

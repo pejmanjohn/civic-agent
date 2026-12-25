@@ -22,6 +22,7 @@ Riverton, Idaho, is made up. It stands for your place in every example here.
 ./civic ready                         is this computer set up, and how to fix it if not
 ./civic show riverton                 what is here, what is missing, where to look
 ./civic new id/riverton/budget        start the folder. --numbers or --entries for more than a link
+./civic match id/riverton-county/taxes rates.csv    which place each row of a big table is about
 ./civic check --online id/riverton/budget    opens the documents and finds each number, count and name
 ./civic preview id/riverton           the page as it will look
 ./civic send id/riverton/budget       opens the pull request. Safe to run again
