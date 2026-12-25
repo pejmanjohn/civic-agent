@@ -62,6 +62,7 @@ export function others(all: Other[], county: string, more = ''): string {
   const item = (p: Other) => `<li>${link(p.id, p.name)}</li>`;
   return `<h2 class="qa l"><span class="q">Who else decides things here?</span> <span class="a"><span class="n">${all.length.toLocaleString('en-US')}</span> ${all.length === 1 ? 'other' : 'others'} in ${esc(county)}.</span></h2>
 <p class="dek">Roads, water, schools and jails often belong to somebody else. If a record is not here, one of these may have it.${more}</p>
+<p class="mine"><a class="btn" href="/address">See which are yours, by address</a></p>
 <div class="bodies">${groups.map((g) => `<section><h3>${esc(g.name)}</h3><ul>${g.mine.slice(0, FEW).map(item).join('')}</ul>${g.mine.length > FEW ? `<details><summary>${g.mine.length - FEW} more</summary><ul>${g.mine.slice(FEW).map(item).join('')}</ul></details>` : ''}</section>`).join('')}</div>`;
 }
 

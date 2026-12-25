@@ -5,9 +5,9 @@ import { defineConfig } from 'astro/config';
 import { site } from './site.config.ts';
 import { listed } from './src/country/listed.ts';
 
-/* /_place is the page the Worker fills for a place with none of its own, and /cards holds what it fills in. */
+/* /_place is the page the Worker fills for a place with none of its own, /_who the one for everybody who decides at an address, and /cards holds what it fills in. */
 const places = { name: 'places', hooks: {
-  'astro:config:setup': ({ injectRoute }) => injectRoute({ pattern: '/_place', entrypoint: './src/country/_place.astro' }),
+  'astro:config:setup': ({ injectRoute }) => { for (const name of ['_place', '_who']) injectRoute({ pattern: `/${name}`, entrypoint: `./src/country/${name}.astro` }); },
   'astro:build:done': ({ dir }) => { if (existsSync('../build/cards')) cpSync('../build/cards', fileURLToPath(new URL('cards', dir)), { recursive: true, mode: constants.COPYFILE_FICLONE }); },
 } };
 
@@ -21,7 +21,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file', assets: '_a' },
-  integrations: [places, sitemap({ filter: (page) => !/\/(404|_place|design|design-deep)$/.test(page), customPages: drawn, entryLimit: 45_000 })],
+  integrations: [places, sitemap({ filter: (page) => !/\/(404|_place|_who|design|design-deep)$/.test(page), customPages: drawn, entryLimit: 45_000 })],
   devToolbar: { enabled: false },
   server: { port: 4321 },
 });

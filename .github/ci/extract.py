@@ -71,6 +71,7 @@ def alone(folder, copy):
             raise SystemExit("A source folder holds files, not links.")
         if (folder / name).is_file():
             shutil.copyfile(folder / name, copy / name)
+            (copy / name).chmod(0o666)       # A script may write its notes again. The copy is thrown away.
 
 
 def rows(folder, kind):

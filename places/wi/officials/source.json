@@ -1,0 +1,17 @@
+{
+  "title": "Wisconsin's city, village, town and county clerks",
+  "publisher": "Wisconsin Department of Administration",
+  "url": "https://mds.wi.gov/View/Clerks",
+  "records": [
+    "officials"
+  ],
+  "covers": "The clerk the state lists for each city, village, town and county, as of December 24, 2026. The list doesn't say when each name was last confirmed, and some may be years old.",
+  "leaves_out": "Mayors, boards and other offices. When each term starts and ends. Contact details. Nine clerks whose name is missing or in doubt in the state's list. The towns of Harrison (Calumet County) and Williamstown, and the village of French Island, which have no page here.",
+  "updates": "whenever a place reports a change",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Who is the clerk where I live?",
+    "answers": "The state lists a clerk for nearly every city, village, town and county in Wisconsin."
+  }
+}

@@ -1,0 +1,13 @@
+---
+/* /_who, the page of everybody who decides something at an address or in a town. The Worker fills it with the parts from
+   over.ts, as it fills /_place: every element marked data-place gets the part with that name, and one whose part is empty
+   goes away. */
+import '../styles/over.css';
+import Page from '../layouts/Page.astro';
+---
+<Page title="Who decides things here" description="Everybody who decides something at one front door." path="/_who" listed={false} fix={false} trail="<ol></ol>" image="/share/place.png" imageAlt="civic.sh. Everybody who decides something at one front door.">
+  <section class="door"><div class="wrap" data-place="top"></div></section>
+  <div data-place="list"></div>
+  <section class="field"><div class="wrap over-foot" data-place="foot"></div></section>
+</Page>
+<script>import '../scripts/over.ts';</script>

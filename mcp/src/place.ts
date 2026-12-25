@@ -49,14 +49,24 @@ export const placeInput = z.strictObject({
     .trim()
     .min(1)
     .max(240)
+    .optional()
     .describe("Place id such as tx/marfa, or a city, county, school district or state by name."),
+  address: z
+    .string()
+    .trim()
+    .min(5)
+    .max(200)
+    .optional()
+    .describe(
+      "Street, city and state. Only when the person gave it for this and said yes to sending it to the Census Bureau. Never kept.",
+    ),
   record: z.enum(records).optional(),
   date: date.describe("First date, inclusive. Use the same until for one day."),
   until: date,
   text: z.string().trim().min(1).max(100).optional(),
   offset: z.number().int().min(0).max(10000).optional(),
 });
-type Input = z.infer<typeof placeInput>;
+type Input = Omit<z.infer<typeof placeInput>, "address" | "place"> & { place: string };
 type Square = {
   own?: "loaded" | "link" | "none";
   first_period?: string;
