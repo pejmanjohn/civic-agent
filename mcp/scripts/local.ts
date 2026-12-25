@@ -45,3 +45,7 @@ export const liveTables = [
   "CREATE TABLE IF NOT EXISTS trouble(day TEXT NOT NULL, tool TEXT NOT NULL, error TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(day, tool, error)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS kept(name TEXT PRIMARY KEY, json TEXT NOT NULL, at TEXT NOT NULL) WITHOUT ROWID",
 ];
+
+/** Cloudflare takes 1,200 requests in five minutes from one account, and says so when that is used up. */
+export const tooFast = (error: unknown) =>
+  /"status":\s*429|code: (?:971|10500)\b/.test(String((error as { stderr?: unknown } | undefined)?.stderr));
