@@ -8,7 +8,7 @@ import { find as folder } from '../../country/sources.ts';
 import { sources, type Source } from '../../data.ts';
 import Page from '../../layouts/Page.astro';
 import { dateWords, sentences, words } from '../../lib/format.ts';
-import { about, basis, means, problems, reach, span, spanWords, usedIn, type Problem } from '../../lib/source-words.ts';
+import { about, basis, means, problems, reach, readable, span, spanWords, usedIn, type Problem } from '../../lib/source-words.ts';
 import { clip, rich } from '../../lib/text.ts';
 
 /* /wa/payments is the page about who got paid, so its source has another address. */
@@ -49,8 +49,8 @@ const file = /\.(pdf|xlsx?|csv|txt)(\?|$)/i.test(s.url) ? s.url.match(/\.(pdf|xl
     </div>
 
     <div class="wrap stories">
-      <section class="story s6"><h2 class="qa m"><span class="a">What it covers</span></h2><ul class="rows">{sentences(s.covers).map((t) => <li set:html={rich(t)} />)}</ul></section>
-      <section class="story s6"><h2 class="qa m"><span class="a">What it leaves out</span></h2><ul class="rows">{sentences(s.leaves_out).map((t) => <li set:html={rich(t)} />)}</ul></section>
+      <section class="story s6"><h2 class="qa m"><span class="a">What it covers</span></h2><ul class="rows">{sentences(readable(s.covers)).map((t) => <li set:html={rich(t)} />)}</ul></section>
+      <section class="story s6"><h2 class="qa m"><span class="a">What it leaves out</span></h2><ul class="rows">{sentences(readable(s.leaves_out)).map((t) => <li set:html={rich(t)} />)}</ul></section>
       {known.length > 0 && (
         <section class="story s12 split">
           <div><h2 class="qa m"><span class="a">Known problems</span></h2><p class="say">These are the warnings we keep next to the figures. They come from the source itself or from our own checks.</p></div>
@@ -76,7 +76,7 @@ const file = /\.(pdf|xlsx?|csv|txt)(\?|$)/i.test(s.url) ? s.url.match(/\.(pdf|xl
         {s.measures.map((m) => (
           <div id={m.id}>
             <dt>{m.label}<span class="note">{[basis(m.basis), spanWords(span(m))].filter(Boolean).join('. ')}</span></dt>
-            <dd>{means(m.id) ? <><p>{means(m.id)}</p><p class="note">In the source's terms: <Fragment set:html={rich(m.definition)} /></p></> : <Fragment set:html={rich(m.definition)} />}</dd>
+            <dd>{means(m.id) ? <><p>{means(m.id)}</p><p class="note">In the source's terms: <Fragment set:html={rich(readable(m.definition))} /></p></> : <Fragment set:html={rich(readable(m.definition))} />}</dd>
           </div>
         ))}
       </dl>

@@ -29,7 +29,7 @@ export interface Said { question: string; answer: string }
 export interface Fact {
   id: string; record: string; question: string; say: string; short: string; label: string; by: string; url: string; source: string; through: string;
   /** Only the opening has these: what it can't tell, the record that would, and how it sits beside others. */
-  unknown?: string; add?: string; beside?: string;
+  unknown?: string; add?: string; beside?: string; rule?: string;
   /** The place itself first, then two others. */
   bars?: { id: string; name: string; value: number; through: string }[];
 }
