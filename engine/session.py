@@ -295,9 +295,9 @@ def _pick(run, me, pulls) -> tuple[Item | None, int, str]:
         # What was handed over just before something stopped us is still ours, and civic.sh won't give it again.
         given = {"take": run.handed} if run.handed and (run.handed.get("kind") == "check" or not full) else \
             hand.ask("next", keep="1", token=run.loop, drop=next(iter(run.let_go), ""), kind="check" if full else "")
-        if given is None:
+        if given is None or "take" not in given:           # Silent, or not the answer to this question. The clone has a list, too.
             break
-        take = hand._item(given.get("take"))
+        take = hand._item(given["take"])
         if not take:
             wait = given.get("wait")
             if full:

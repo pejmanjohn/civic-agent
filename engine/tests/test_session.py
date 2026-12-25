@@ -234,6 +234,16 @@ class KeepGoing(Work):
             second = re.search(r"ADD (\S+)", self.give_up("--failed", first, "a login"))[1]
         self.assertEqual({first, second}, {"id/taxes", "id/spending"})
 
+    def test_a_website_that_doesnt_know_loops_yet(self):
+        """It gives the same thing again for the same token, and answers a drop with nothing to take."""
+        row = dict.fromkeys(wanted.FIELDS, "") | {"source": "id/taxes", "record": "taxes", "title": "Every tax rate", "url": "https://x.idaho.gov/", "covers": "city", "places": "200", "format": "csv", "access": "open"}
+        self.worker.answer = lambda query: {"dropped": query["drop"]} if "drop" in query else {"take": {**self.item("id/boise/audits"), "token": "same"}}
+        with mock.patch.object(wanted, "rows", lambda state: (row,) if state == "id" else ()):
+            folder = self.copy(self.go(*YES))
+            self.link("id/boise/audits", folder)
+            self.send("id/boise/audits", folder)
+            self.assertIn("ADD id/taxes", self.go())
+
     # Reading
 
     DRAW = "the lot gave you **id/nampa/budget** (#1, Nampa). Nobody chose it for you.\n\n```\n./civic read 1 --draw 3f9c04d1a2b7\n```\n\nSend your answer soon."
