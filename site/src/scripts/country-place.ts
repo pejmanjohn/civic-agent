@@ -65,7 +65,9 @@ function setUp(box: HTMLElement) {
   const only = kinds.has('school') ? ' school' : '';
   const ask = async (typed: string) => {
     const tries = await Promise.all([typed, ...(only && !/school/i.test(typed) ? [typed.replace(/(,|$)/, `${only}$1`)] : [])].map((q) => json<{ places: Found[] }>(`/find?q=${encodeURIComponent(q)}`).catch(() => ({ places: [] }))));
-    const all = tries.flatMap((t) => t.places).flatMap(fits);
+    const found = tries.flatMap((t) => t.places);
+    /* A question about schools is about the district first, and then the few cities and counties that run their own. */
+    const all = (only ? [...found.filter((f) => f.kind === 'school'), ...found.filter((f) => f.kind !== 'school')] : found).flatMap(fits);
     return all.filter((a, i) => all.findIndex((b) => b.href === a.href) === i);
   };
   combo(box.querySelector<HTMLInputElement>('#cp-place')!, {
