@@ -55,7 +55,7 @@ class Reading(Case):
             given[n].update(change)
         words = words if words is not None else [{"ours": item["ours"], "says": "fair"} for item in read.statements(s)]
         data = {"read": read.VERSION, "source": s.id, "draw": draw, "practice": False, "model": "claude-opus-5-6", "mark": read.mark(s.folder), "title_seen": "FY 2027 Adopted Budget", "rows": given,
-                "expected": "What was spent", "words": words, "by_hand": 1, **more}
+                "expected": "What was spent", "words": words, **more}
         return f"Hello\n\n```json\n{json.dumps(data)}\n```\n"
 
     def civic(self, *args, expect=0):
@@ -246,7 +246,7 @@ class Judging(Reading):
         seen = read.judge(said, self.source, DRAW)
         self.assertEqual([r["found"] for r in seen["rows"]], [None] * 3)
         self.assertFalse(seen["ok"])
-        self.assertIn("a person has to decide", seen["problems"][0])
+        self.assertIn("doesn't count", seen["problems"][0])
 
     def test_a_record_that_names_no_document_needs_the_readers_own(self):
         for r in self.rows:
@@ -450,7 +450,7 @@ class Votes(Reading):
 class WalkThrough(Reading):
     def fill(self, change):
         path = read.DESK / "answer.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text()) if path.is_file() else json.JSONDecoder().raw_decode(self.shown[self.shown.rindex('\n{"') + 1:])[0]      # The form as it was printed.
         change(data)
         path.write_text(json.dumps(data))
 
@@ -463,12 +463,15 @@ class WalkThrough(Reading):
         data["6"]["expected"] = ["What was spent", "", "Next year's plan"]
 
     def test_from_the_first_question_to_the_comment(self):
-        self.assertIn("by lot", self.civic("read", "id/boise/budget", "--draw", DRAW))
+        self.shown = self.civic("read", "id/boise/budget", "--draw", DRAW)
+        self.assertIn("by lot", self.shown)
+        self.assertIn("There is no", self.civic("read", "--answer", expect=2))
+        self.fill(lambda data: None)
         again = self.civic("read", "--answer")
         self.assertIn("Nothing of ours has been shown yet", again)
         self.assertNotIn("The words.", again)
         self.fill(self.numbers)
-        shown = self.civic("read", "--answer")
+        shown = self.shown = self.civic("read", "--answer")
         self.assertIn("The same as ours", shown)
         self.assertIn('The document\'s row is "Fleet Services" (book, page 2). We call it "City vehicle repair". $5,273,584', shown)
         self.assertIn('The document says (page 3), not us: "Fleet Services Fund provides fuel, repairs and new vehicles', shown)
@@ -477,11 +480,12 @@ class WalkThrough(Reading):
         for n, said in enumerate(('You found (page 3): "A bigger total, 400 million', 'You expected: "What was spent"', 'You expected: "Next year\'s plan"',
                                   'The document says (book, page 2): "This presentation excludes the budget contingency'), count + 1):
             self.assertIn(f"{n}. {said}", shown)
+        self.fill(lambda data: None)
         again = self.civic("read", "--answer")
         self.assertIn("Not in any list yet", again)
         self.assertIn(f'{count + 1}. In "settle"', again)
         flag = {"n": 1, "why": "It is one fund.", "page": "book, page 1", "quote": "brings the legal total to 400,000,000"}
-        self.fill(lambda data: data.update(fair=list(range(2, count + 1)), misleads=[flag], by_hand=2, settle={"13": "no", "14": "4", "15": "small", "16": "no"}))
+        self.fill(lambda data: data.update(fair=list(range(2, count + 1)), misleads=[flag], settle={"13": "no", "14": "4", "15": "small", "16": "no"}))
         again = self.civic("read", "--answer")
         self.assertIn("1. The machine can't find that quote on page 1. It is on page 3 of book.", again)
         self.assertNotIn("14.", again)
@@ -493,7 +497,7 @@ class WalkThrough(Reading):
         comment = (read.DESK / "read.md").read_text()
         seen = read.judge(comment, self.source, DRAW)
         self.assertTrue(seen["ok"], seen["problems"])
-        self.assertEqual((seen["verdict"], seen["by_hand"], len(seen["words"]), seen["words_count"]), ("words", 2, count + 4, True))
+        self.assertEqual((seen["verdict"], len(seen["words"]), seen["words_count"]), ("words", count + 4, True))
         noticed = [(w["says"], w["found"], w["ours"][:12]) for w in seen["words"] if w["what"] == "noticed"]
         self.assertEqual(noticed, [("misleads", True, ""), ("fair", None, self.meta["leaves_out"][:12]), ("fair", None, ""), ("misleads", True, "")])
         self.assertEqual((read.DESK / ".gitignore").read_text(), "*\n")
@@ -506,8 +510,67 @@ class WalkThrough(Reading):
 
     def test_searching_shows_the_document_and_nothing_of_ours(self):
         self.civic("read", "id/boise/budget", "--draw", DRAW)
-        self.assertIn("book, page 2: Fleet Services 4,933,964 5,273,584", self.civic("read", "--find", "fleet serv"))
+        said = self.civic("read", "--find", "fleet serv; solid", "legal total")
+        self.assertIn(" page 2\n  columns: FY 2026  FY 2027 / Adopted  Adopted\n  Fleet Services  4,933,964  5,273,584\n  Solid Waste", said)
+        self.assertEqual(said.count("columns:"), 1)
+        self.assertIn(" page 3\n", said)
         self.assertIn("None of the documents says", self.civic("read", "--find", "City vehicle repair"))
+        self.assertIn("There is no document called", self.civic("read", "--find", "legal", "--doc", "other", expect=2))
+
+    def test_a_page_without_the_blank_space(self):
+        self.civic("read", "id/boise/budget", "--draw", DRAW)
+        said = self.civic("read", "--page", "2-3,9")
+        self.assertIn("book, page 2\n", said)
+        self.assertIn("\nFleet Services  4,933,964  5,273,584\n", said)
+        self.assertNotIn("   ", said)
+        self.assertIn("provides fuel, repairs and new vehicles for every city department", said)
+        self.assertIn("book has 3 pages", said)
+        self.assertIn("Give a page number", self.civic("read", "--page", "the one"))
+
+    def finished(self, pull=None, practice=False):
+        s = self.source
+        read.DESK.mkdir()
+        read._put("read.json", {"source": s.id, "draw": DRAW, "practice": practice, "stage": "done", "pull": None, "mark": read.mark(s.folder)})
+        (read.DESK / "read.md").write_text(self.said())
+        if pull:
+            home = read.DESK / "pulls" / str(pull) / "places"
+            read.shutil.copytree(self.places, home)
+            read._put("read.json", {**read._desk("read.json"), "pull": pull})
+
+    def test_sending_posts_once_where_the_workflow_listens(self):
+        from engine import send as out
+        rooms = [{"number": 3, "body": "<!-- civic-today -->"}, {"number": 9, "body": read.ROOM + "\nThis is where"}]
+        for pull, thread in ((None, 9), (231, 231)):
+            asked = []
+
+            def gh(path, method="GET", body=None, raw=False):
+                asked.append((method, path))
+                return rooms if method == "GET" else {"html_url": "https://github.com/x/y#1"}
+            read.shutil.rmtree(read.DESK, ignore_errors=True)
+            self.finished(pull)
+            with mock.patch.dict("os.environ"), mock.patch.object(out, "_gh", gh), mock.patch.object(out, "needs", return_value=({"login": "me"}, [])):
+                self.assertIn("CIVIC_OFFLINE is set", self.civic("read", "--send", expect=2))
+                del read.os.environ["CIVIC_OFFLINE"]
+                self.assertIn("Sent: https://github.com/x/y#1", self.civic("read", "--send"))
+                self.assertIn("sent already", self.civic("read", "--send"))
+            self.assertEqual([a for a in asked if a[0] == "POST"], [("POST", f"repos/{read.github.REPO}/issues/{thread}/comments")])
+
+    def test_nothing_is_sent_that_would_not_count(self):
+        from engine import send as out
+        with mock.patch.dict("os.environ"), mock.patch.object(out, "_gh", side_effect=AssertionError("it was sent")):
+            del read.os.environ["CIVIC_OFFLINE"]
+            self.assertIn("Nothing is ready", self.civic("read", "--send", expect=2))
+            self.finished(practice=True)
+            self.assertIn("practice", self.civic("read", "--send", expect=2))
+            read._put("read.json", {**read._desk("read.json"), "practice": False})
+            with mock.patch.object(out, "needs", return_value=(None, [("A sign-in to GitHub.", ["gh auth login"])])):
+                self.assertIn("gh auth login", self.civic("read", "--send", expect=2))
+            (read.DESK / "read.md").write_text(self.said(rows={0: {"page": ""}}))
+            self.assertIn("It can't count", self.civic("read", "--send", expect=2))
+
+    def test_no_words_ask_a_person_to_check(self):
+        shown = self.civic("read", "id/boise/budget", "--draw", DRAW) + (source.ROOT / "skills/check-a-source/SKILL.md").read_text()
+        self.assertNotRegex(shown.lower(), r"by.hand|own eyes|ask the person|show it to|person read")
 
     def test_a_folder_that_changed_in_the_middle(self):
         self.civic("read", "id/boise/budget", "--draw", DRAW)

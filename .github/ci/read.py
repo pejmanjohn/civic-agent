@@ -19,7 +19,7 @@ from ledger import stamp, when
 from report import api, literal, pages, table
 from urllib.parse import quote
 
-ROOM = "<!-- civic-reading-room -->"
+ROOM = reading.ROOM
 VERDICT = Path("../verdict.json")
 HOURS, APART, WAIT = 48, 30, 7
 TEXT = ("title_seen", "expected", "model")
@@ -206,7 +206,7 @@ def lines_for(verdict, draw, at):
         raise ValueError("This isn't a verdict on that draw.")
     return {"source": draw["source"], "pull": draw["pull"], "reader": draw["reader"], "reader_id": draw["reader_id"], "author_id": draw["author_id"], "known": draw["known"],
             "kind": "lot", "draw": draw["draw"], "given": draw["given"], "read": stamp(at), "mark": draw["mark"], "tree": draw["tree"], "verdict": verdict["verdict"],
-            **{k: kept(verdict.get(k), draw) for k in TEXT}, "words_count": verdict.get("words_count") is True, "rows": rows, "words": words, "by_hand": min(3, max(0, int(verdict["by_hand"])))}
+            **{k: kept(verdict.get(k), draw) for k in TEXT}, "words_count": verdict.get("words_count") is True, "rows": rows, "words": words}
 
 
 def quoted(says, draw):

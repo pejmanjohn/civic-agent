@@ -329,5 +329,5 @@ class World(sample.Case):
         for n, change in (words or {}).items():
             judged[n].update(change)
         said = {"read": reading.VERSION, "source": s.id, "draw": draw["draw"], "practice": False, "model": "claude-opus-5-6", "mark": reading.mark(s.folder), "title_seen": "FY 2027 Adopted Budget", "rows": given,
-                "expected": "What was spent", "words": judged, "by_hand": 1, **more}
+                "expected": "What was spent", "words": judged, **more}
         return f"Here it is.\n\n```json\n{json.dumps(said)}\n```\n"

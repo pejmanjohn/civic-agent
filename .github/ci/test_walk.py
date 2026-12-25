@@ -65,7 +65,8 @@ class Walk(World):
         self.assertIn("**Read by @reader, picked by lot.**", hub.last(7))
         self.assertIn("3 of 3 are in the document where they said. 3 match ours.", hub.last(7))
         line = ledger.newest()["reads"][0]
-        self.assertEqual((line["source"], line["verdict"], line["by_hand"], line["known"], len(line["rows"])), (BOISE, "agrees", 1, True, 3))
+        self.assertEqual((line["source"], line["verdict"], line["known"], len(line["rows"])), (BOISE, "agrees", True, 3))
+        self.assertNotIn("by_hand", line)
         self.assertEqual(hub.labels(7), {"ready"})
         self.assertEqual(self.live()[0]["now"][0]["step"], "ready")
         self.commented(hub.says(7, self.answer(draw)))

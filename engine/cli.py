@@ -51,7 +51,9 @@ def parser() -> argparse.ArgumentParser:
     add("read", read, "read somebody else's record against the document, before you see their answer",
         ("name", {"nargs": "?", "default": "", "help": "a source, or a pull request number. With none, one by lot to practice on"}),
         answer={**yes, "help": "take what you wrote, and show what comes next"}, draw={"default": "", "help": "the letters and digits you were given with it"},
-        find={"default": "", "metavar": "WORDS", "help": "search the documents of the record you are reading"})
+        find={"nargs": "+", "default": [], "metavar": "WORDS", "help": "lines of the documents that say this, with their columns' headings. Several at once: \"a; b\""},
+        page={"default": "", "help": "one or a few pages of the document, such as 48 or 48,50-52, or a sheet's name"}, doc={"default": "", "help": "which document, for --find and --page"},
+        send={**yes, "help": "post the finished read, under your person's GitHub name"})
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
@@ -325,7 +327,8 @@ def send(args):
 def read(args):
     from engine import read as reading, source
     try:
-        print(reading.find(args.find) if args.find else reading.answer() if args.answer else reading.begin(args.name, args.draw))
+        print(reading.find(args.find, args.doc) if args.find else reading.page(args.page, args.doc) if args.page else reading.answer() if args.answer else
+              reading.send() if args.send else reading.begin(args.name, args.draw))
         return 0
     except (reading.Refused, source.SourceError) as error:
         return _stop(str(error))
