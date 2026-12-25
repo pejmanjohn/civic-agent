@@ -1,0 +1,2386 @@
+[
+ {
+  "place": "ca/adelanto",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/adelanto",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/adelanto",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/adelanto",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/apple-valley",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/apple-valley",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/apple-valley",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/apple-valley",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/big-bear-lake",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/big-bear-lake",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/big-bear-lake",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/big-bear-lake",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/biggs",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says the Gridley-Biggs police began as a new contract agency in July 2025."
+ },
+ {
+  "place": "ca/biggs",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says the Gridley-Biggs police began as a new contract agency in July 2025."
+ },
+ {
+  "place": "ca/biggs",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says the Gridley-Biggs police began as a new contract agency in July 2025."
+ },
+ {
+  "place": "ca/biggs",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says the Gridley-Biggs police began as a new contract agency in July 2025."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report January 2024."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report January 2024."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report January 2024."
+ },
+ {
+  "place": "ca/brawley",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report January 2024."
+ },
+ {
+  "place": "ca/cathedral",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/cathedral",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/cathedral",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/cathedral",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/schools/chaffey-community-college",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/schools/chaffey-community-college",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/schools/chaffey-community-college",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/schools/chaffey-community-college",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/chino-hills",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/chino-hills",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/chino-hills",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/chino-hills",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/costa-mesa",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/costa-mesa",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/costa-mesa",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/costa-mesa",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-mar",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/del-norte-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/del-norte-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/del-norte-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/del-norte-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/encinitas",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/fresno-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January 2025."
+ },
+ {
+  "place": "ca/fresno-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January 2025."
+ },
+ {
+  "place": "ca/fresno-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January 2025."
+ },
+ {
+  "place": "ca/fresno-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January 2025."
+ },
+ {
+  "place": "ca/garden-grove",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/garden-grove",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/garden-grove",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/garden-grove",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/grand-terrace",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/grand-terrace",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/grand-terrace",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/grand-terrace",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/hesperia",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/hesperia",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/hesperia",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/hesperia",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/highland",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/highland",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/highland",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/highland",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/huron",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report October and November 2025."
+ },
+ {
+  "place": "ca/huron",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report October and November 2025."
+ },
+ {
+  "place": "ca/huron",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report October and November 2025."
+ },
+ {
+  "place": "ca/huron",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report October and November 2025."
+ },
+ {
+  "place": "ca/imperial",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/imperial",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/imperial",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/imperial",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/imperial-beach",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lakeport",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/lakeport",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/lakeport",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/lakeport",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lemon-grove",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/lodi",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency began reporting in August 2024."
+ },
+ {
+  "place": "ca/lodi",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency began reporting in August 2024."
+ },
+ {
+  "place": "ca/lodi",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency began reporting in August 2024."
+ },
+ {
+  "place": "ca/lodi",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency began reporting in August 2024."
+ },
+ {
+  "place": "ca/loma-linda",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/loma-linda",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/loma-linda",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/loma-linda",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/lompoc",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/lompoc",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/lompoc",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/lompoc",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/montebello",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/montebello",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/montebello",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/montebello",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/morgan-hill",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/morgan-hill",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/morgan-hill",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/morgan-hill",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/needles",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/needles",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/needles",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/needles",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/orange",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/orange",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/orange",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/orange",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/schools/palomar-community-college",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in July 2025."
+ },
+ {
+  "place": "ca/schools/palomar-community-college",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in July 2025."
+ },
+ {
+  "place": "ca/schools/palomar-community-college",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in July 2025."
+ },
+ {
+  "place": "ca/schools/palomar-community-college",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in July 2025."
+ },
+ {
+  "place": "ca/plumas-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency didn't report the full year for 2024 because of system issues."
+ },
+ {
+  "place": "ca/plumas-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency didn't report the full year for 2024 because of system issues."
+ },
+ {
+  "place": "ca/plumas-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency didn't report the full year for 2024 because of system issues."
+ },
+ {
+  "place": "ca/plumas-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency didn't report the full year for 2024 because of system issues."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/poway",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/rancho-cucamonga",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/rancho-cucamonga",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/rancho-cucamonga",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/rancho-cucamonga",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't submit December 2024."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't submit December 2024."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't submit December 2024."
+ },
+ {
+  "place": "ca/redding",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency couldn't submit December 2024."
+ },
+ {
+  "place": "ca/san-bernardino-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-bernardino-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-bernardino-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-bernardino-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency moved to a new system, and that its counts for November and December 2024 are low."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency moved to a new system, and that its counts for November and December 2024 are low."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency moved to a new system, and that its counts for November and December 2024 are low."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this agency moved to a new system, and that its counts for November and December 2024 are low."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January through June 2025."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January through June 2025."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January through June 2025."
+ },
+ {
+  "place": "ca/san-diego-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The state says this agency couldn't report all its data for January through June 2025."
+ },
+ {
+  "place": "ca/san-jose",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-jose",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-jose",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-jose",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/san-marcos",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santa-cruz",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/santa-cruz",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/santa-cruz",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/santa-cruz",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/santee",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/shasta-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/shasta-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/shasta-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/shasta-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solana-beach",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/solano-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/solano-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/solano-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/solano-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/twentynine-palms",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/twentynine-palms",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/twentynine-palms",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/twentynine-palms",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/victorville",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/victorville",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/victorville",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/victorville",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff's November and December 2024 counts are low. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/vista",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "partial",
+  "note": "The county sheriff polices this city (county report, page 3). The state says the sheriff couldn't report all of January to June 2025. It doesn't name this city. We treat it as partial."
+ },
+ {
+  "place": "ca/wasco",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in June 2024."
+ },
+ {
+  "place": "ca/wasco",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in June 2024."
+ },
+ {
+  "place": "ca/wasco",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in June 2024."
+ },
+ {
+  "place": "ca/wasco",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "partial",
+  "note": "The state says this was a new agency, beginning in June 2024."
+ },
+ {
+  "place": "ca/west-sacramento",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/west-sacramento",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/west-sacramento",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/west-sacramento",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/westminster",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/westminster",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/westminster",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/westminster",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/willits",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/willits",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/willits",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/willits",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yreka",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yreka",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yreka",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yreka",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yuba-county",
+  "measure": "sheriff_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yuba-county",
+  "measure": "sheriff_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yuba-county",
+  "measure": "sheriff_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yuba-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The state lists this agency among those that couldn't report a full year for 2023. It doesn't say which months are missing."
+ },
+ {
+  "place": "ca/yucaipa",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/yucaipa",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/yucaipa",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/yucaipa",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/yucca-valley",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/yucca-valley",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/yucca-valley",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/yucca-valley",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "partial",
+  "note": "The county sheriff polices this place (county budget, page 220). The state says the sheriff sent less than a full year for 2023. It doesn't name this place. We treat it as partial."
+ },
+ {
+  "place": "ca/los-angeles",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file says 29,089. The FBI's own table for 2024 says 27,656. We don't know why they differ. The state's figure is closer to its own for 2023 and 2025."
+ },
+ {
+  "place": "ca/los-angeles",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file says 102,289. The FBI's own table for 2024 says 56,335. We don't know why they differ. The state's figure is closer to its own for 2023 and 2025."
+ },
+ {
+  "place": "ca/west-sacramento",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows about four times as many solved as in 2024. The state doesn't say why."
+ },
+ {
+  "place": "ca/west-sacramento",
+  "measure": "police_property_solved",
+  "category": "Other theft",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows about four times as many solved as in 2024. The state doesn't say why."
+ },
+ {
+  "place": "ca/districts/san-francisco-bay-area-rapid-transit-district",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The state lists BART police once in each of five counties. This adds the five together."
+ },
+ {
+  "place": "ca/districts/san-francisco-bay-area-rapid-transit-district",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "The state lists BART police once in each of five counties. This adds the five together."
+ },
+ {
+  "place": "ca/districts/san-francisco-bay-area-rapid-transit-district",
+  "measure": "police_violent",
+  "category": "",
+  "period": "2025",
+  "kind": "other",
+  "note": "The state lists BART police once in each of five counties. This adds the five together."
+ },
+ {
+  "place": "ca/districts/san-francisco-bay-area-rapid-transit-district",
+  "measure": "police_property",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The state lists BART police once in each of five counties. This adds the five together."
+ },
+ {
+  "place": "ca/districts/san-francisco-bay-area-rapid-transit-district",
+  "measure": "police_property",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "The state lists BART police once in each of five counties. This adds the five together."
+ },
+ {
+  "place": "ca/districts/san-francisco-bay-area-rapid-transit-district",
+  "measure": "police_property",
+  "category": "",
+  "period": "2025",
+  "kind": "other",
+  "note": "The state lists BART police once in each of five counties. This adds the five together."
+ },
+ {
+  "place": "ca/oakland",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 40 solved and 39,069 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/schools/contra-costa-community-college",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 78 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/fowler",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 39 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/fowler",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 80 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/orange-cove",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 58 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/hidden-hills",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 2 solved and 1 reported. It doesn't say why more were solved than reported."
+ },
+ {
+  "place": "ca/la-habra-heights",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 4 solved and 3 reported. It doesn't say why more were solved than reported."
+ },
+ {
+  "place": "ca/truckee",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 86 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/oakland",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 17 solved and 31,455 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/schools/contra-costa-community-college",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 85 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/kerman",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 58 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/kerman",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 269 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/orange-cove",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 29 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/glenn-county",
+  "measure": "sheriff_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 1 solved and 277 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/orland",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 23 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/orland",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 70 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/montebello",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 3 solved and 1,548 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/canyon-lake",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 84 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/oakland",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows 23 solved and 23,212 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/orland",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 24 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/orland",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows 0 solved and 60 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/montebello",
+  "measure": "police_property_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows 5 solved and 1,243 reported. It doesn't say why so few were solved, or if some were left out."
+ },
+ {
+  "place": "ca/westlake-village",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows 12 solved and 10 reported. It doesn't say why more were solved than reported."
+ },
+ {
+  "place": "ca/schools/san-joaquin-delta-community-college",
+  "measure": "police_violent_solved",
+  "category": "",
+  "period": "2025",
+  "kind": "as_filed",
+  "note": "The state file shows 4 solved and 3 reported. It doesn't say why more were solved than reported."
+ }
+]
