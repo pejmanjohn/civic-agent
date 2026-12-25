@@ -49,8 +49,10 @@ function setUp(box: HTMLElement) {
     part('more').textContent = more;
     part('more').hidden = !more;
     const figure = box.querySelector<HTMLElement>('.fig'), go = part<HTMLAnchorElement>('go');
-    if (figure) figure.hidden = !row;
-    if (chart && row) drawPlace(box, placeChart({ chart, rows: [row] } as PlaceBlock, row.id), row.name);
+    /* A page can hold a place's bars back, when its number changed too much to call growth or loss. Then there is no picture to draw. */
+    const drawn = !!row && !(chart && chart.kind === 'bars' && !row.bars?.length);
+    if (figure) figure.hidden = !drawn;
+    if (chart && row && drawn) drawPlace(box, placeChart({ chart, rows: [row] } as PlaceBlock, row.id), row.name);
     go.href = `/${id}`;
     go.textContent = `See more about ${name}`;
     tell(TOWN, { id, name, at: row?.at, value: row?.value });

@@ -1,12 +1,16 @@
 """Which places have more or fewer people than in 2020, by size, by state and by year, and the country's own growth."""
 
 from engine.answers import Chart, Database, PageData, Places, Point, Series
+from engine.opening import CHANGES
 
 SOURCE = "us/about-population"
 TOWN_YEARS = "July 2020 to July 2025"
 FIVE = "five years to July 2025"
 # States with a single local government have no share to speak of. Hawaii has Honolulu, and D.C. is one city.
 FEWEST = 5
+# The engine's own line. A change bigger than this in five years is more likely a moved border, a corrected count,
+# or a dorm or prison that filled or emptied than people moving, so the box gives the two counts and no verdict.
+FAR = CHANGES["people"]
 
 POP = ("(SELECT value FROM f WHERE pk = p.pk AND measure = 'about-population/population' AND category = '' "
        "AND period_type = 'calendar_year' AND period = '{}')")
@@ -50,6 +54,10 @@ def towns(db: Database):
         "added": db.figure(f"SELECT (({COUNTRY}) - ({COUNTRY})) / 1e6", "2025", "2020", unit="index", period=TOWN_YEARS, source_id=SOURCE, status="estimated"),
         "fewer": db.figure(share("y2025 < y2020"), period=TOWN_YEARS, **percent),
         "all_towns": db.figure(TOWNS + "SELECT COUNT(*) FROM towns", period="2025", **count),
+        "fewer_exact": db.figure(share("y2025 < y2020"), period=TOWN_YEARS, exact=True, **percent),
+        "far": db.figure(TOWNS + f"SELECT COUNT(*) FROM towns WHERE ABS(y2025 / y2020 - 1) > {FAR / 100}", period=TOWN_YEARS, **count),
+        "far_down": db.figure(TOWNS + f"SELECT COUNT(*) FROM towns WHERE y2025 / y2020 - 1 < -{FAR / 100}", period=TOWN_YEARS, **count),
+        "without_far": db.figure(share("y2025 < y2020", f"ABS(y2025 / y2020 - 1) <= {FAR / 100}"), period=TOWN_YEARS, exact=True, **percent),
         "no_dot": db.figure(TOWNS + "SELECT COUNT(*) FROM towns JOIN places p ON p.id = towns.id WHERE p.lat IS NULL", period="2025", **count),
         "two_people": db.figure("SELECT 100.0 * SUM(CASE WHEN id IN ('tx', 'fl') THEN value END) / (" + COUNTRY + ") FROM f "
                                 "WHERE kind = 'state' AND measure = 'about-population/population' AND period = '2020'", "2020", period="July 2020", **percent),
@@ -143,6 +151,10 @@ def my_town(db: Database) -> Places:
             return (f"In {{place}}, **{{smaller}}** of {kinds} got smaller from 2020 to 2025. "
                     f"{{place}} as a whole {whole} {{change}} people, or {{size}}.")
         around = f" In {r['state_name']}, {'{smaller} of' if r['smaller'] else 'none of the'} {kinds} got smaller." if enough else ""
+        if r["kind"] != "state" and pct > FAR:
+            return ("The Census Bureau's number for {place} went from **{was}** in July 2020 to **{now}** in July 2025. "
+                    "A change that big isn't always people moving. A border can move, a count can be corrected, or a dorm or prison can fill or empty. "
+                    "We can't tell you how much of it is which.")
         if r["change"] == 0:
             return f"{{place}} has the same number of people as in 2020, **{{now}}**." + around
         if r["was"] < 100:
@@ -161,6 +173,7 @@ def my_town(db: Database) -> Places:
 
     rows = db.place_rows(sql, say=remember,
                          now=dict(unit="count", period="July 2025", source_id=SOURCE, status="estimated"),
+                         was=dict(unit="count", period="July 2020", source_id=SOURCE, status="estimated"),
                          change=dict(unit="count", period=TOWN_YEARS, source_id=SOURCE, status="estimated"),
                          size=dict(unit="percent", period=TOWN_YEARS, source_id=SOURCE, status="estimated", exact=True),
                          smaller=dict(unit="percent", period=TOWN_YEARS, source_id=SOURCE, status="estimated"))
@@ -168,7 +181,10 @@ def my_town(db: Database) -> Places:
     country = db.value(f"SELECT 100.0 * (({COUNTRY}) / ({COUNTRY}) - 1)", "2025", "2020")
     for row in rows:
         change, among, places, state, kind = middles[row.id]
-        row.at, row.value = where.get(row.id, []), change
+        row.at = where.get(row.id, [])
+        if kind != "state" and abs(change) > FAR:
+            continue  # no bar, and no "up 47%" beside its name on the map, for a change we can't call growth or loss
+        row.value = change
         row.bars = [Point(row.name, change, highlight=True)]
         if kind != "state" and places >= FEWEST:
             row.bars.append(Point(f"The typical {'county' if kind == 'county' else 'city or town'} in {state}", among))

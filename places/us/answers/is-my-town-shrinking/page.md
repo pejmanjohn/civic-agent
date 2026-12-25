@@ -54,6 +54,8 @@ The records stop there. They don't say why people moved, or why there were more 
 
 - Every number of people is a Census Bureau estimate for July 1, through July 2025.
 - A place with one person fewer counts as smaller. The second chart shows how big the changes were.
+- {far} places changed by more than 25% in five years, and {far_down} of them fell. A change that big can come from a border that moved, a corrected count, or a dorm or prison, so the box gives their two numbers and doesn't call them growing or shrinking. They are still counted in the answer. With them, {fewer_exact} of places got smaller. Without them it would be {without_far}.
+- We set five of those places beside the Census Bureau's own files. Amherst, Massachusetts: the Bureau starts from 39,269 people in April 2020, which is the full count with its later corrections. Its estimate for July 2020 is 27,803, and for July 2021 it is 40,328. Set against April 2020, the 2025 number is 4% higher, not 47%. Celina, Texas rose every year, and the Bureau recorded 50 changes to its border in the 2021, 2022 and 2024 surveys. Marble Falls, Texas went from 7,596 in 2023 to 9,431 in 2024, with four changes to its border on record. Post, Texas went from 5,227 in 2021 to 3,472 in 2022, and Aurora, New York from 620 in 2024 to 329 in 2025. For those two the Bureau lists no change of border, and we found no note from it that says why. None of the five is on its list of estimates revised after a challenge.
 - Shrinking isn't new. More than half of cities and towns got smaller from 2010 to 2020.
 - In some states a village is also part of a township. Then both are on the list. Counted by people instead of places, {residents} of everybody who lives in a city, village or borough lives in one that got smaller. Towns and townships are left out of that share, because their people would count twice.
 - Since the 2020 count, the Census Bureau has worked out each county's people from births, deaths and moves, and divided them among its towns, mostly by how many homes each one has. So when no new homes go up in a town, its number mostly follows its county's. College dorms, prisons and nursing homes are added separately, and one of them opening, closing or filling up can move a small town's number a lot.
@@ -74,6 +76,9 @@ The records stop there. They don't say why people moved, or why there were more 
 
 ## Sources
 
+- [Census Bureau, city and town population estimates, 2020 to 2025](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv) The count for April 2020 and the estimate for each July. Amherst Town city, Massachusetts: 39,269, then 27,803, 40,328, 40,740, 40,996, 40,925 and 40,920. Post city, Texas: 4,788, then 4,782, 5,227, 3,472, 3,508, 3,532 and 3,494.
+- [Census Bureau, boundary changes reported in the 2021 survey](https://www2.census.gov/geo/pvs/bas/annexation/national/US_bas2021.txt) Celina city, Texas has 27 entries and Marble Falls city has 3. The files for the 2022 and 2024 surveys have 16 and 7 for Celina, and the 2024 file has 1 for Marble Falls. Amherst, Post and Aurora, New York have none.
+- [Census Bureau, accepted challenges to population estimates](https://www.census.gov/programs-surveys/popest/about/challenge-program/results.html) The estimates the Bureau revised after a place challenged them. None of the five places is listed since 2020.
 
 - [Census Bureau, how city and town estimates are made, 2025](https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/2025-subco-meth.pdf) The Bureau estimates each county from births, deaths and moves, divides its people among its towns by their homes, and adds dorms, prisons and nursing homes separately.
 
@@ -101,5 +106,18 @@ The records stop there. They don't say why people moved, or why there were more 
 - 100,000
 - 1,000
 - 50 people
+- 25%
+- 4%
+- 47%
+- 39,269
+- 27,803
+- 40,328
+- 50 changes
+- 7,596
+- 9,431
+- 5,227
+- 3,472
+- 620
+- 329
 - July 1
 - 5%
