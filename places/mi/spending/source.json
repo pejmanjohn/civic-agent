@@ -1,0 +1,54 @@
+{
+  "title": "What Michigan's cities, villages, townships and counties took in and spent",
+  "publisher": "Michigan Department of Treasury",
+  "url": "https://data.michigan.gov/search?tags=Local%2520Government",
+  "records": [
+    "spending"
+  ],
+  "covers": "Form F-65 annual reports for fiscal years ending in 2024 and 2025: money in, money spent, police, fire and wages. Matched by name and county.",
+  "leaves_out": "Schools and special districts. 2026, still being filed. Years before 2024. Governments with no report in the files. Debt, savings and budgets. Staff counts.",
+  "updates": "Yearly, as governments file their reports",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "spending": {
+      "record": "spending",
+      "label": "All spending reported",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "All accounts and linked bodies, with money moved between accounts, debt payments and wear on assets. A cost may be filed under another heading the next year."
+    },
+    "revenue": {
+      "record": "spending",
+      "label": "All money taken in, including borrowing",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "All accounts and linked bodies. Includes borrowing and money moved between accounts, so it is more than new income."
+    },
+    "police": {
+      "record": "spending",
+      "label": "Police, sheriff or constable spending",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "The one police line of the report. Zero can mean the service is paid another way or filed on another line, such as a combined safety department."
+    },
+    "fire": {
+      "record": "spending",
+      "label": "Fire spending",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "The one fire line of the report. Zero can mean a fire authority or another government pays, or it is filed on another line."
+    },
+    "wages": {
+      "record": "spending",
+      "label": "Wages and salaries",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Total wage and salary costs as reported. Benefits are not part of this line."
+    }
+  },
+  "headline": {
+    "asks": "How much did Detroit's city government report spending?",
+    "answers": "About $3.8 billion in fiscal year 2025, including money moved between its own accounts and $409 million by bodies linked to the city."
+  }
+}
