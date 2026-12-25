@@ -22,8 +22,8 @@ const MOST = 7;
 const touch = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
 /** States with records of their own, and the places that are lit alone in theirs. Each name takes the side with the
-    fewest lights and points under it, and a name that would touch another is left out. `px` is how wide the map is
-    drawn, and `letter` how wide a letter is. */
+    fewest lights and points under it, and a name that would touch another is left out. `px` is the narrowest the
+    map is ever drawn with these names, and `letter` how wide a letter is. */
 export function names(px: number, letter: number, gap: number): Name[] {
   const one = wide / px, LETTER = letter * one, GAP = gap * one, TALL = 19 * one;
   const some = states().filter((s) => s.lit), whole = some.filter((s) => s.card.lit), alone = some.filter((s) => s.lit <= 3 && !s.card.lit);
@@ -31,7 +31,7 @@ export function names(px: number, letter: number, gap: number): Name[] {
   const put = (text: string, spots: { x: number; y: number; flip: boolean }[]) => {
     const best = spots.map((s) => {
       const long = text.length * LETTER + GAP, box: Box = { x0: s.flip ? s.x - long : s.x + GAP / 2, x1: s.flip ? s.x - GAP / 2 : s.x + long, y0: s.y - TALL / 2, y1: s.y + TALL / 2 };
-      const off = box.x0 < left || box.x1 > left + wide || taken.some((t) => touch(t, box));
+      const off = box.x0 < left + GAP / 2 || box.x1 > left + wide - GAP / 2 || taken.some((t) => touch(t, box));
       return { ...s, box, cost: off ? Infinity : points.reduce((n, p) => n + (p.x > box.x0 && p.x < box.x1 && p.y > box.y0 && p.y < box.y1 ? (p.lit ? 40 : 1) : 0), 0) };
     }).toSorted((a, b) => a.cost - b.cost)[0];
     if (!best || best.cost === Infinity) return;

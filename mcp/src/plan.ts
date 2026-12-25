@@ -188,8 +188,11 @@ function validateExpressions(tokens: string[], sources: Relation[], aliases: Set
         if (tokens[j] === "(" && close(tokens, j) > i && tokens[close(tokens, j) + 1] === "over")
           throw new UserError("Nested windows are not supported.");
     }
-    if (t === "like" && (!tokens[i + 1]?.startsWith("'") || tokens[i + 1].length > 66))
-      throw new UserError("Use LIKE with a short literal pattern.");
+    if (
+      t === "like" &&
+      (!tokens[i + 1]?.startsWith("'") || new TextEncoder().encode(tokens[i + 1]).length > 52)
+    )
+      throw new UserError("Use LIKE with a literal pattern of at most 50 characters.");
     if ((t === "limit" || t === "offset") && !/^\d{1,4}$/.test(tokens[i + 1])) reject();
     if (!/^[a-z_]/.test(t)) continue;
     if (tokens[i + 1] === "(" && !safeFunctions.has(t) && !functions.has(t))

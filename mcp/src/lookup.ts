@@ -1,3 +1,4 @@
+import { starting } from "./like.ts";
 import { vocabulary } from "./vocabulary.ts";
 export type Place = { id: string; name: string; kind: string; county?: string };
 type Match = Place & { term: string; population: number };
@@ -42,7 +43,7 @@ export function names(id: string, name: string, kind: string) {
 }
 
 const common = new Set(
-  "a about act actually again agency all already amount annual apple at average better big biggest bill board bond bonds bridge budget came camera cameras can care cash center change charter children city college commerce companies company congress contractors contracts costing costs council count country county court crime debt deficit district do during east education election emergency employees enough enrollment every farm federal fees few fire for force forecast funding gave general getting going government grade grades grant hall health healthcare help hi high hill home homeless homes homicides hope hospital how i id in income insurance into is issued it jail jobs justice la labor large last law levy liberty library living local long losing many may me minimum money monthly mount much my national need new north numbers of office ok or our park parks pass passed patrol pay paying payroll pension pensions people per permit person planning please police poorest population price prices program programs projects property protection public pupil question rate rates reading record register rent results revenue rising road roads safety savings school schools security service services shooting shootings social someone south speeding spend spending staff state station student students take tax taxes teacher teachers term the ticket tickets to town traffic troopers union value vendor vendors village violent vote voted voters wage wages was water we well west what where who why words work worst year years".split(
+  "a about act actually again agency all already amount annual apple at average better big biggest bill board bond bonds bridge budget came camera cameras can care cash center change charter children city college commerce companies company congress contractors contracts costing costs council count country county court crime debt deficit district do during east education election emergency employees enough enrollment every farm federal fees few fire for force forecast funding gave general getting going government grade grades grant hall health healthcare help hi high hill home homeless homes homicides hope hospital house how i id in income insurance into is issued it jail jobs justice la labor large last law levy liberty library living local long losing many may me minimum money monthly mount much my national need new north numbers of office ok or our park parks pass passed patrol pay paying payroll pension pensions people per permit person planning please police poorest population price prices program programs projects property protection public pupil question rate rates reading record register rent results revenue rising road roads safety savings school schools security senate service services shooting shootings social someone south speeding spend spending staff state station student students take tax taxes teacher teachers term the ticket tickets to town traffic troopers union value vendor vendors village violent vote voted voters wage wages was water we well west what where who why words work worst year years".split(
     " ",
   ),
 );
@@ -87,6 +88,9 @@ function phrases(query: string, browse: boolean) {
       (distinctive(w) && w.length > 2 && (browse || words.length === 1 || !common.has(w) || qualified))
     )
       keys.add(w);
+    // "Clevelands population" is Cleveland's.
+    const one = w.slice(0, -1);
+    if (/^[a-z]{5,}s$/.test(w) && isName(w) && isName(one) && !w.endsWith("ss")) keys.add(one);
     if (
       w.endsWith("s") &&
       text
@@ -110,11 +114,19 @@ type Resolution = {
   correction?: string;
   terms?: string[];
   pair?: [Place, Place];
+  /** The first is so much bigger than the rest that people mean it, unless they say otherwise. */
+  sure?: boolean;
+  /** Who runs the schools of the city somebody named, when it isn't the city's own district. */
+  runs?: { city: string; say: string };
 };
 
+const runsSchools = new Set("ak ct hi ma md me nc nh ri tn va vt".split(" "));
 const directions = new Set(
   "north south west east upper lower greater big little mount lake port fort new san saint st".split(" "),
 );
+/** What a school district's name has after the place it serves. */
+const tail =
+  /^(?:(?:joint|unified|independent|consolidated|city|public|community|usd|isd|cusd|r|\w?\d+\w?|[ivx]+)(?: |$))+(?:school.*)?$/;
 const isName = (w: string) => /^[a-z]+$/.test(w) && !weak.has(w) && !vocabulary.has(w) && !common.has(w);
 function partialName(query: string, term: string) {
   const [before, after] = (" " + normalize(query) + " ").split(" " + term + " ");
@@ -134,7 +146,10 @@ function partialName(query: string, term: string) {
 
 function pairOfPlaces(query: string, rows: Match[], school: boolean): [Match, Match] | undefined {
   const text = " " + normalize(query) + " ";
-  for (const sep of text.matchAll(/ (?:or|and|vs|versus|than|compared to|compared with) /g)) {
+  const between = / from .* to /.test(text)
+    ? / (?:or|and|vs|versus|than|compared to|compared with|to) /g
+    : / (?:or|and|vs|versus|than|compared to|compared with) /g;
+  for (const sep of text.matchAll(between)) {
     const [left, right] = [text.slice(0, sep.index + 1), text.slice(sep.index + sep[0].length - 1)];
     if (rows.some((r) => (" " + r.term + " ").includes(sep[0]))) continue;
     const onSide = (side: string) => {
@@ -154,8 +169,18 @@ function pairOfPlaces(query: string, rows: Match[], school: boolean): [Match, Ma
         best
       );
     };
-    const a = onSide(left),
+    let a = onSide(left),
       b = onSide(right);
+    // "Lake County or St. Joseph County, Indiana" means both in Indiana. "Miami or Cleveland, Texas" doesn't: the Miami in
+    // Texas has 500 people.
+    const alike = (p: Match | undefined, side: string, other: Match | undefined) => {
+      if (!p || !other || p.id.includes("/") === false || p.id.split("/")[0] === other.id.split("/")[0])
+        return p;
+      if (rows.some((r) => r.kind === "state" && side.includes(" " + r.term + " "))) return p;
+      const near = rows.find((r) => r.term === p.term && r.id.startsWith(other.id.split("/")[0] + "/"));
+      return near && near.population * 10 >= p.population ? near : p;
+    };
+    [a, b] = [alike(a, left, b), alike(b, right, a)];
     if (a && b && a.id !== b.id && !partialName(left, a.term) && !partialName(right, b.term)) return [a, b];
   }
 }
@@ -180,13 +205,20 @@ async function districtNames(db: D1Database, text: string, state?: string): Prom
   );
   const anchor = parts.find((w) => !directions.has(w) && !districtTypes.has(w));
   if (!anchor || parts.length < 3) return;
-  const { results: choices } = await db
-    .prepare(
-      columns +
-        "n.term=? AND (? IS NULL OR p.state=?) AND lower(p.name) LIKE ? ORDER BY p.population DESC LIMIT 8",
-    )
-    .bind("@" + anchor, state ?? null, state ?? null, "%" + parts.join("%") + "%")
+  // D1 refuses a LIKE pattern over 50 bytes, and the words of a long question make one. So the words are matched here.
+  const { results } = await db
+    .prepare(columns + "n.term=? AND (? IS NULL OR p.state=?) ORDER BY p.population DESC LIMIT 2000")
+    .bind("@" + anchor, state ?? null, state ?? null)
     .all<Match>();
+  const inOrder = (name: string) => {
+    let from = 0;
+    return parts.every((w) => {
+      const at = name.indexOf(w, from);
+      from = at + w.length;
+      return at >= 0;
+    });
+  };
+  const choices = results.filter((p) => inOrder(p.name.toLowerCase()));
   if (!choices.length) return;
   const places = choices.slice(0, 8).map(short);
   return {
@@ -233,6 +265,86 @@ async function similar(db: D1Database, words: string[], state?: string) {
     .slice(0, 6);
 }
 
+/** The school districts somebody means by a city's name: its own, one with a longer name, or the county's. */
+async function districtsOf(
+  db: D1Database,
+  first: Match,
+  pool: Match[],
+  state?: string,
+): Promise<Resolution | undefined> {
+  // "Miami schools" is a name too. The city in it is Miami.
+  const best = { ...first, term: first.term.replace(/ (?:public )?(?:schools?|school district)$/, "") };
+  // Davis Joint Unified and Kansas City 33 are what people call the Davis schools and the Kansas City schools.
+  const { results: longer } = await db
+    .prepare(
+      columns +
+        "n.term>=? AND n.term<? AND p.kind='school' AND (? IS NULL OR p.state=?) ORDER BY p.population DESC LIMIT 60",
+    )
+    .bind(best.term + " ", best.term + " ~", state ?? null, state ?? null)
+    .all<Match>();
+  const named = [
+    ...pool.filter((p) => p.kind === "school" && [best.term, first.term].includes(p.term)),
+    ...longer.filter((p) => tail.test(p.term.slice(best.term.length + 1))),
+  ]
+    .filter((p, i, a) => a.findIndex((o) => o.id === p.id) === i)
+    .sort((a, b) => b.population - a.population);
+  const places = named.filter((p) => p.population * 100 > named[0].population).slice(0, 6);
+  const city = pool
+    .filter((p) => ["city", "town"].includes(p.kind) && p.term === best.term)
+    .sort((a, b) => b.population - a.population)[0];
+  const home = city?.id.split("/")[0];
+  if (
+    city?.population >= 25_000 &&
+    !named.some((p) => p.id.startsWith(home + "/") && p.population * 3 > city.population)
+  ) {
+    // Las Vegas goes to Clark County's schools, Charlotte's are the county's own, and Richmond runs its schools itself.
+    const system = await db
+      .prepare(
+        `WITH home AS (SELECT id,population FROM places WHERE id IN (SELECT value FROM json_each(?1)) ORDER BY population DESC LIMIT 1),
+        counted AS (SELECT DISTINCT place FROM figures WHERE measure=(SELECT pk FROM measures WHERE id='us/services-schools/students') AND place IN (SELECT pk FROM places WHERE id=?2 OR id=(SELECT id FROM home)))
+        SELECT p.id,p.name,p.kind,p.population,p.county FROM places p LEFT JOIN home ON 1 WHERE p.state=?3 AND p.active=1 AND (
+          p.id=?2 AND p.pk IN (SELECT place FROM counted)
+          OR p.kind='school' AND instr('|'||p.county||'|','|'||home.id||'|')>0 AND p.population*2>home.population
+          OR ?4 AND p.id=home.id AND p.pk IN (SELECT place FROM counted)) ORDER BY p.id=?2 DESC,p.kind='school' DESC,p.population DESC LIMIT 1`,
+      )
+      .bind(JSON.stringify((city.county ?? "").split("|")), city.id, home, runsSchools.has(home) ? 1 : 0)
+      .first<Match>();
+    if (system) {
+      // Asheville's own schools are counted inside Buncombe County's.
+      const own =
+        system.kind === "county"
+          ? await db
+              .prepare(
+                `SELECT DISTINCT category FROM figures WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id='us/services-schools/students') AND category LIKE ? LIMIT 1`,
+              )
+              .bind(system.id, starting(city.name))
+              .first<string>("category")
+          : undefined;
+      return {
+        places: [system, ...places].slice(0, 4).map(short),
+        sure: true,
+        ...(system.id !== city.id && {
+          runs: {
+            city: best.term,
+            say: own
+              ? `The schools in ${city.name} are ${own}.`
+              : system.kind === "school"
+                ? `The schools in ${city.name} are part of ${system.name}.`
+                : `${system.name} runs the schools in ${city.name}.`,
+          },
+        }),
+      };
+    }
+    if (city.population >= 100_000)
+      return {
+        places: places.slice(0, 4).map(short),
+        missing: `We don’t know which school district you mean in ${city.name}. Give the district’s name and its state.`,
+      };
+  }
+  if (places.some((p) => p.term !== best.term) && places[0].population >= best.population / 20)
+    return { places: places.map(short) };
+}
+
 export async function locate(db: D1Database, query: string, browse = false): Promise<Resolution> {
   const input = query.trim().toLowerCase();
   const id = input.match(/(?:^|\s)((?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+)+)(?=$|[\s,.:?])/i)?.[1];
@@ -262,21 +374,34 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
     .bind(JSON.stringify(keys))
     .all<Match>();
   const text = " " + normalize(query) + " ";
-  const results = possible.filter(
-    (p) =>
-      !unlikely.has(p.term) ||
-      (p.term === "la" && (/\bLA\b/.test(query) || text.includes(" in la "))) ||
-      possible.some(
-        (other) =>
-          other.term.length > 2 &&
-          other.id.startsWith(p.term + "/") &&
-          text.includes(" " + other.term + " " + p.term + " "),
-      ),
-  );
+  // Only a sizable city can stand behind a missing apostrophe. "Scores" isn't about a district called SCORE.
+  const written = (p: Match) =>
+    text.includes(" " + p.term + " ") ||
+    /['’]/.test(query) ||
+    !text.includes(" " + p.term + "s ") ||
+    p.kind === "state" ||
+    (p.kind === "city" && p.population >= 20_000);
+  // "Public schools" isn't the name of the Public Schools of Petoskey.
+  const nameless = (p: Match) =>
+    p.kind === "school" && p.term.split(" ").every((w) => common.has(w) || weak.has(w));
+  const results = possible
+    .filter((p) => written(p) && !nameless(p))
+    .filter(
+      (p) =>
+        !unlikely.has(p.term) ||
+        (p.term === "la" && (/\bLA\b/.test(query) || text.includes(" in la "))) ||
+        possible.some(
+          (other) =>
+            other.term.length > 2 &&
+            other.id.startsWith(p.term + "/") &&
+            text.includes(" " + other.term + " " + p.term + " "),
+        ),
+    );
   const school = /\b(schools?|students?|kids|math|superintendent|pupils?|teachers?|enrollment|isd)\b/i.test(
     query,
   );
-  const city = /\b(city|town|village|mayor|borough)\b/i.test(query);
+  const cityWord = /\b(city|town|village|mayor|borough)\b/i;
+  const city = cityWord.test(query);
   const explicitState = results.find(
     (r) =>
       r.kind === "state" &&
@@ -284,9 +409,26 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
       (" " + normalize(query) + " ").includes(" " + r.term + " ") &&
       results.some((o) => o.id.startsWith(r.id + "/") || o.term.endsWith(" " + r.term)),
   );
-  const rows = results.filter(
-    (p) => p.kind !== "school" || school || browse || p.term.endsWith("sd") || p.term.endsWith("ps"),
-  );
+  // "Ohio schools" are the schools of the state, and "Kansas" isn't short for Kansas City. New York is both.
+  const ofState = (p: Match) => {
+    const same = results.find(
+      (r) =>
+        r.kind === "state" &&
+        r.id !== p.id.split("/")[0] &&
+        r.term.length > 2 &&
+        r.term === p.term.replace(/ (?:public )?(?:schools?|school district)$/, ""),
+    );
+    const own = results.some((r) => r.kind === "state" && r.id === p.id.split("/")[0]);
+    return p.kind === "school" ? !!same && !own : false;
+  };
+  const shortened = (p: Match) =>
+    p.kind === "city" &&
+    p.term !== "new york" &&
+    p.name.toLowerCase() === p.term + " city" &&
+    results.some((r) => r.kind === "state" && r.term === p.term);
+  const rows = results
+    .filter((p) => !ofState(p) && !shortened(p))
+    .filter((p) => p.kind !== "school" || school || browse || p.term.endsWith("sd") || p.term.endsWith("ps"));
   const pair = pairOfPlaces(query, rows, school);
   if (pair && !browse)
     return {
@@ -452,26 +594,106 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
   const score = (r: Match) => {
     let n = r.term.length + 12 * r.term.split(" ").length;
     if (comparing && subject.includes(" " + r.term + " ")) n += 35;
-    if (r.kind === "school") n += school ? 8 : -7;
-    if (["city", "town"].includes(r.kind) && city) n += 9;
-    if (r.kind === "state") n += city ? -12 : /\bstate\b/i.test(query) || r.term === "washington" ? 12 : 3;
+    // "How much does Kansas spend on schools" is about the state, not about a district called Kansas.
+    if (r.kind === "school")
+      n +=
+        school && !states.some((p) => r.term.replace(/ schools?$/, "") === p.term)
+          ? 8
+          : r.kind === "school" && school
+            ? -30
+            : -7;
+    // The city in "Kansas City" is part of the name.
+    const typed = city && cityWord.test(text.replace(" " + r.term + " ", " "));
+    if (["city", "town"].includes(r.kind) && typed) n += 9;
+    // "Which Michigan counties" is about the state, not about Michigan City.
+    if (
+      r.kind === "state" &&
+      new RegExp(` ${r.term} (?:counties|cities|towns|(?:school )?districts|places) `).test(text)
+    )
+      n += 30;
+    else if (r.kind === "state")
+      n += typed ? -12 : /\bstate\b/i.test(query) || r.term === "washington" ? 12 : 3;
     if (r.kind === "country" || r.id === "dc") n += 10;
     if (ambiguousLA && r.term === "la") n += 5;
     return n;
   };
   pool.sort((a, b) => score(b) - score(a) || b.population - a.population || a.id.localeCompare(b.id));
+  // "New York City schools" isn't about the York City School District.
+  const whole = pool.filter((p) => !partialName(query, p.term));
+  if (pool[0].kind === "school" && partialName(query, pool[0].term) && whole[0]?.term.includes(" "))
+    pool.splice(0, pool.length, ...whole);
   const best = pool[0];
+  // In some states the county or the town runs the schools. Then its schools have no name of their own here, and a small
+  // district elsewhere would take their place.
+  const runs =
+    best.kind === "school" && !state
+      ? rows.filter(
+          (r) =>
+            ["county", "city", "town"].includes(r.kind) &&
+            runsSchools.has(r.id.split("/")[0]) &&
+            r.term.split(" ").length > 1 &&
+            r.population > 3 * best.population,
+        )
+      : [];
+  if (runs.length)
+    return {
+      terms: [best.term],
+      places: [...runs, best]
+        .filter((p, i, a) => a.findIndex((o) => o.id === p.id) === i)
+        .slice(0, 4)
+        .map(short),
+    };
   if (!browse && partialName(query, best.term) && !state)
     return {
       places: pool.slice(0, 4).map(short),
       missing: "Only part of the place name matched. Which place and state do you mean?",
     };
+  if (
+    !browse &&
+    ["city", "town", "school"].includes(best.kind) &&
+    /\b(?:schools?|students?|pupils?|teachers?|enrollment|superintendent)\b/i.test(query)
+  ) {
+    const found = await districtsOf(db, best, pool, state?.id);
+    if (found)
+      return {
+        ...found,
+        terms: [best.term, best.term.replace(/ schools?$/, ""), ...(state ? [state.term] : [])],
+      };
+  }
+  // Boonton and Boonton Township are two places next to each other, and people say Boonton for both.
+  const twins =
+    ["city", "town"].includes(best.kind) && !/\b(?:township|twp|town|village|borough|city) of\b/i.test(query)
+      ? (
+          await db
+            .prepare(
+              columns +
+                "n.term IN (SELECT value FROM json_each(?)) AND p.state=? AND p.kind IN ('city','town') AND p.id<>? ORDER BY p.population DESC LIMIT 3",
+            )
+            .bind(
+              JSON.stringify(
+                ["township", "town", "village", "borough", "city"].map((w) => best.term + " " + w),
+              ),
+              best.id.split("/")[0],
+              best.id,
+            )
+            .all<Match>()
+        ).results.filter((p) => !text.includes(" " + p.term + " ") && p.population * 10 > best.population)
+      : [];
+  const second = [...pool, ...twins]
+    .filter((p) => p.id !== best.id && (p.term === best.term || twins.includes(p)))
+    .sort((a, b) => b.population - a.population)[0];
   return {
+    // People who say Kansas mean the state, not the village in Illinois. New York is both.
+    sure:
+      ["city", "county", "town", "state"].includes(best.kind) &&
+      best.population >= 25_000 &&
+      (!second || best.population >= (best.kind === "state" ? 50 : 10) * second.population),
     terms: [best.term, ...(state ? [state.term] : [])],
     places: pool
       .filter((p) => p.term === best.term && score(p) >= score(best) - 6)
       .filter((p, i, a) => a.findIndex((o) => o.id === p.id) === i)
       .slice(0, 12)
+      .concat(twins)
       .map(short),
   };
 }

@@ -25,7 +25,7 @@ const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own record
       {alone().map(([x, y]) => <g><circle class="halo" cx={x.toFixed(1)} cy={y.toFixed(1)} r="8" /><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3" /></g>)}</svg>
   </div>
   <div class="spots" aria-hidden="true">
-    {[...names(960, 8, 12).map((n) => ({ ...n, on: 'roomy' })), ...names(370, 7.1, 8).map((n) => ({ ...n, on: 'tight' }))].map((n) => <span class:list={['spot', n.on, n.flip && 'flip']} style={`left:${n.left}%;top:${n.top}%`}>{n.text}</span>)}
+    {[...names(690, 8.2, 12).map((n) => ({ ...n, on: 'roomy' })), ...names(320, 7.1, 8).map((n) => ({ ...n, on: 'tight' }))].map((n) => <span class:list={['spot', n.on, n.flip && 'flip']} style={`left:${n.left}%;top:${n.top}%`}>{n.text}</span>)}
   </div>
   <div class="maptip" hidden></div>
 </div>

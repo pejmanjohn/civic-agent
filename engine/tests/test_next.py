@@ -10,12 +10,16 @@ from unittest import mock
 from engine import cli, download, next as hand, wanted
 from engine.tests.sample import Case
 
-SOON = (datetime.now(timezone.utc) + timedelta(minutes=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
+def minutes(n):
+    return (datetime.now(timezone.utc) + timedelta(minutes=n)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+SOON = minutes(90)
 GIVEN = {"place": {"id": "or/eugene", "name": "Eugene", "state": "Oregon"}, "say": "Eugene spent $1,100 for each person who lives there.",
          "take": {"id": "or/eugene/budget", "place": "or/eugene", "record": "budget", "kind": "load", "title": "Eugene's adopted budget", "why": "How much did Eugene approve for next year?",
                   "lights": 1, "where": "https://www.eugene-or.gov/budget", "known": "found", "asked": 42, "held_until": SOON, "token": "k3v"},
          "or": {"id": "or/taxes", "kind": "load", "title": "Tax rates of every city and county", "why": "What is my tax rate?", "lights": 276, "file": "https://example.oregon.gov/rates.xlsx", "asked": 2},
-         "busy": [{"id": "or/audits", "state": "held", "since": (datetime.now(timezone.utc) - timedelta(minutes=12)).strftime("%Y-%m-%dT%H:%M:%SZ")}], "then": "…"}
+         "busy": [{"id": "or/audits", "state": "held", "since": minutes(-12)}], "then": "…"}
 
 
 class Next(Case):
@@ -32,7 +36,8 @@ class Next(Case):
                 self.asked.append(url.partition("?")[2])
                 self.web.setdefault(url, self.answer)
             return real(url, *args, **more)
-        self.answer = json.dumps(GIVEN).encode()
+        # The whole suite takes minutes, so "12 minutes ago" is counted from this test.
+        self.answer = json.dumps({**GIVEN, "busy": [{**GIVEN["busy"][0], "since": minutes(-12)}]}).encode()
         patch = mock.patch.object(download, "fetch", fetch)
         patch.start()
         self.addCleanup(patch.stop)

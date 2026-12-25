@@ -1,8 +1,12 @@
 ---
-/* Where a chart's numbers come from: each source, linked to its page, and how far it goes. */
+/* Where a chart's numbers come from: each source, linked to its page, and how far it goes. A source can go further
+   than the chart does, and then the last year in the chart is the one to name. */
+import type { Chart } from '../charts/index.ts';
 import type { Source } from '../data.ts';
 import { dateWords } from '../lib/format.ts';
-interface Props { sources: Source[] }
-const { sources } = Astro.props;
+import { lastYear } from '../charts/last-year.ts';
+interface Props { sources: Source[]; chart?: Pick<Chart, 'title' | 'series'> }
+const { sources, chart } = Astro.props, last = chart && lastYear(chart);
+const through = (s: Source) => (last && Number(/(?:19|20)\d\d/.exec(s.data_through)?.[0]) > last ? String(last) : dateWords(s.data_through));
 ---
-{sources.length > 1 ? 'Sources' : 'Source'}: {sources.map((s, i) => <>{i > 0 && ' '}<a href={`/${s.id}`}>{s.title}</a>, through {dateWords(s.data_through)}.</>)}
+{sources.length > 1 ? 'Sources' : 'Source'}: {sources.map((s, i) => <>{i > 0 && ' '}<a href={`/${s.id}`}>{s.title}</a>, through {through(s)}.</>)}

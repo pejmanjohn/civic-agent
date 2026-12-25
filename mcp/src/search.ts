@@ -1,4 +1,5 @@
 import { figurePages, pages, vendorPaths } from "./routes";
+import { starting } from "./like";
 import { weak } from "./lookup";
 import { z } from "zod";
 import { answerTopic, levyResults, topic } from "./topics";
@@ -275,7 +276,7 @@ async function vendorMatches(db: D1Database, names: string[]) {
         .prepare(
           `SELECT vendor,amount FROM vendor_totals WHERE vendor LIKE ? ORDER BY vendor COLLATE NOCASE LIMIT 100`,
         )
-        .bind(prefix + "%")
+        .bind(starting(prefix))
         .all<{ vendor: string; amount: number }>()
     ).results;
   let candidates = await lookup(q);
