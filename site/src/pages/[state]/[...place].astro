@@ -11,4 +11,4 @@ import { view } from '../../country/view.ts';
 export const getStaticPaths = () => [...new Set(elsewhere().map((id) => id.slice(0, id.lastIndexOf('/'))))].filter((id) => id.includes('/')).map((id) => ({ params: { state: id.split('/')[0], place: id.slice(id.indexOf('/') + 1) } }));
 const id = `${Astro.params.state}/${Astro.params.place}`, about = near(Astro.params.state!), v = await view(db, id, about, card(id)!), best = newsOf(id);
 ---
-<PlacePage id={id} parts={slots({ ...v, held: dressed(v.held), news: best.length ? best : v.news }, about)} />
+<PlacePage id={id} image={`/share/${id}.png`} parts={slots({ ...v, held: dressed(v.held), news: best.length ? best : v.news }, about)} />
