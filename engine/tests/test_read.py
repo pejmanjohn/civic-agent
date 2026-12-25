@@ -360,6 +360,35 @@ class Tables(Reading):
                 self.assertEqual((seen["found"], seen["matches"]), (True, place == q.row["place"]))
 
 
+    def test_without_twins_there_is_still_a_row_and_one_other_office(self):
+        self.rows = [r for r in self.rows if "clarksville" not in r[0]]
+        with mock.patch.object(read, "_twins", return_value=[]):
+            self.assertEqual([q.kind for q in read.questions(self.load("tx/taxes"), DRAW)], ["row", "row", "elsewhere"])
+
+    def test_a_figure_that_adds_up_many_lines_is_asked_for_as_a_sum(self):
+        url = "https://comptroller.texas.gov/funds.csv"
+        lines = [("Clarksville", "194", "Fund A", "Tax", "1000"), ("Clarksville", "194", "Fund B", "Tax", "2,500"), ("Clarksville", "194", "Fund B", "Fee", "9"),
+                 ("Clarksville", "092", "Fund A", "Tax", "700"), ("Abilene", "221", "Fund A", "Tax", "50000")]
+        self.meta["measures"] = {"levy": {"record": "taxes", "label": "Property tax billed", "unit": "usd", "basis": "levy", "definition": "All funds."}}
+        self.rows = [[p, "levy", "", "tax_year", "2025", v, "final", "", "rates"] for p, v in (("tx/clarksville", "3500"), ("tx/clarksville-city", "700"), ("tx/abilene", "50000"))]
+        self.proof["replay"] = {"doc": "rates", "id_column": "ID", "period": "2025", "adds": True, "where": {"Kind": "Tax"}, "columns": {"levy": "Amount"},
+                                "places": {"194": "tx/clarksville", "092": "tx/clarksville-city", "221": "tx/abilene"}}
+        self.publish("\n".join(["Name,ID,Fund,Kind,Amount", *(",".join(f'"{v}"' for v in line) for line in lines)]).encode(), url)
+        s = self.load("tx/taxes")
+        q = read.Question("twin", "rates", s.figures[0])
+        with read.tempfile.TemporaryDirectory() as folder:
+            papers = read.Papers(s, folder)
+            self.assertIn('Add up the column "Amount" for Clarksville', read._ask(q, s, papers)[0])
+            self.assertNotIn("3,500", " ".join(read._ask(q, s, papers)))
+            judge = lambda near, total: {k: v for k, v in read._judge_row(q, {"near": near, "as_printed": total}, s, papers).items() if k in ("found", "matches", "says")}
+            self.assertEqual(judge("Clarksville 194", "3,500"), {"found": True, "matches": True, "says": ""})
+            self.assertEqual(judge("Clarksville 092", "700"), {"found": True, "matches": False, "says": "That is another government's."})
+            self.assertEqual(papers.locate(s.figures[0]), ("many lines", "Tax"))
+            self.assertEqual(judge("194", "3500")["found"], True)
+            self.assertIn("2 different ids", judge("Clarksville", "4,200")["says"])
+            self.assertIn("don't add up", judge("194", "3,509")["says"])
+            self.assertIn("No line there", judge("Dallas", "3,500")["says"])
+
     def test_odd_cells_do_not_stop_it(self):
         url = "https://comptroller.texas.gov/odd.xlsx"
         self.publish(xlsx({"All": [["Name", "ID", "Rate"], ["Odd", "NaN", "1E30"], ["Odder", "Infinity", "1E-400"], ["Abilene", "221-101-03", 0.7542], ["Clarksville", "194-104-03", 0.6823580000000001]]}), url)

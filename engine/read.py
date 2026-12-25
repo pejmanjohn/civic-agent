@@ -111,8 +111,9 @@ def questions(s: source.Source, draw: str) -> list[Question]:
     if replayed and len(replayed) >= READ_WHOLE * len(figures):
         fresh = [r for r in replayed if _key(r) not in known]
         asked = [Question("twin", r["doc"], r) for r in _twins(fresh, order)[:2]]
-        asked += [Question("elsewhere", r["doc"], r) for r in _odd(fresh, order)[:3 - len(asked)]]
-        free = free[:1]
+        free = (free[:1] + sorted(fresh, key=order))[:2 - len(asked)]
+        asked += [Question("row", r["doc"], r) for r in free] + [Question("elsewhere", r["doc"], r) for r in _odd(fresh or replayed, order)[:1]]
+        free = []
     if free and not _documents(s):      # The reader has to find the document first, and the newest is the easiest to find.
         last = max(records.period_year(r["period_type"], r["period"]) or 0 for r in free)
         free = [r for r in free if (records.period_year(r["period_type"], r["period"]) or 0) == last][:2]
@@ -131,6 +132,15 @@ def questions(s: source.Source, draw: str) -> list[Question]:
     if not asked:
         raise Refused(f"{s.id} is a link with no numbers. A machine opens those, so there is nothing here to read.")
     return asked
+
+
+def _sum(s, row):
+    """The part of the proof that adds up several lines of the official file into this figure, or None. No single number is printed for it."""
+    if row["measure"] is None:
+        return None
+    column = f"{row['measure']}/{row['category']}".rstrip("/")
+    return next((spec for spec in online._replays(s.proof) if spec.get("adds") and spec.get("doc") == row["doc"] and column in (spec.get("columns") or {})
+                 and row["place"] in (spec.get("places") or {}).values() and spec.get("period", row["period"]) == row["period"]), None)
 
 
 def _documents(s):
@@ -342,6 +352,10 @@ class Papers:
         path = self.path(row["doc"])[0]
         if not path or not row.get("value"):
             return None
+        added = _sum(self.s, row)
+        if added:      # No line of the file has this sum. What picks its lines is the document's own word for it.
+            words = "; ".join(_clean(v, 80) for v in (added.get("where") or {}).values())
+            return (added.get("sheet") or "many lines", words) if words else None
         number = Decimal(row["value"]) / self.scale(row)
         if documents.kind(path) == "xlsx":
             return self._cell(path, row, number)
@@ -406,7 +420,7 @@ class Papers:
         """What the document itself warns about, on and around the pages the numbers came from."""
         found = []
         for doc, number in near:
-            pages = self.prose(self.path(doc)[0])
+            pages = self.prose(self.path(doc)[0]) if self.kind(doc) in ("pdf", "html", "docx") else []      # A table of a million lines warns of nothing.
             for n in (number, number - 1, number + 1) if isinstance(number, int) else (1,):
                 for sentence in _warnings(pages[n - 1]) if 0 < n <= len(pages) else ():
                     if not any(_alike(sentence, other) for *_, other in found):      # Each year's book has the same footnote.
@@ -588,7 +602,8 @@ def _judge_row(q, a, s, papers) -> dict:
         return _judge_list(q, a["all"], row, s, papers)
     if q.kind in ("row", "twin", "again", "elsewhere") and proof.printed_number(row["as_printed"]) is None:
         return {**row, "says": "No number was given."}
-    if len(_plain(row["near"])) < 3:
+    added = _sum(s, q.row) if q.kind in ("row", "twin", "again") else None
+    if len(_plain(row["near"])) < (1 if added else 3):
         return {**row, "says": "No words from the row were given."}
     path = None
     try:
@@ -602,7 +617,7 @@ def _judge_row(q, a, s, papers) -> dict:
             return {**row, "found": there, "says": "" if there else "Those words aren't on that page."}
         if q.kind == "item":
             return _judge_item(q.row, row, path, papers)
-        return _judge_number(q, row, path, s, papers)
+        return _add_up(q, row, path, added, papers, s) if added else _judge_number(q, row, path, s, papers)
     except Refused as error:
         return {**row, "says": str(error)}
     except documents.CannotRead as error:
@@ -659,6 +674,35 @@ def _judge_number(q, row, path, s, papers):
         if not row["matches"]:
             row["ours_there"] = bool(papers.locate(ours)) if q.kind != "elsewhere" else True
     return row
+
+
+def _add_up(q, row, path, spec, papers, s):
+    """Add the lines their words pick out, the way the proof says, and see whether that is their sum."""
+    column, want = spec["columns"][f"{q.row['measure']}/{q.row['category']}".rstrip("/")], set(_plain(row["near"]).split())
+    path, _ = online._inside(path, spec, papers.folder)
+    sums, lines = defaultdict(Decimal), Counter()
+    for line in documents.table(path, spec):
+        if any(str(line.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()) or not want <= set(_plain(line.get("", "")).split()):
+            continue
+        if spec.get("period_column") and str(spec.get("period_as", "{}")).replace("{}", str(line.get(spec["period_column"], "")).strip()) != q.row["period"]:
+            continue
+        value = online._loose(line.get(column, ""))
+        if value is not None and value.is_finite():
+            sums[str(line.get(spec["id_column"], "")).strip()] += value
+            lines[str(line.get(spec["id_column"], "")).strip()] += 1
+    ours = {k for k, place in spec["places"].items() if place == q.row["place"]}
+    alone = [id for id in sums if _plain(id) == _plain(row["near"])]      # An id by itself is enough, though its digits stand in other columns too.
+    sums = {id: total for id, total in sums.items() if id in alone or not alone}
+    if not sums or len(sums) > 1:
+        return {**row, "says": "No line there has those words." if not sums else f"Those words pick out {len(sums):,} different ids. Give the id too."}
+    (id, total), number = next(iter(sums.items())), proof.printed_number(row["as_printed"])[0]
+    row["found"] = abs(total - number) <= max(1, abs(total) / 10**6) if abs(total) >= 1000 else abs(total - number) <= abs(total) / 1000
+    row["line"] = f"{lines[id]:,} lines of {_clean(id, 60)}"
+    if not row["found"]:
+        return {**row, "says": f"The {lines[id]:,} lines with those words don't add up to that."}
+    times = papers.scale(q.row)
+    row["matches"] = id in ours and online._same(q.row["value"], total * times, s.measures.get(q.row["measure"], {}).get("unit") in records.CANNOT_ADD, times)
+    return row if row["matches"] else {**row, "ours_there": True, "says": "" if id in ours else "That is another government's."}
 
 
 def _in_sheet(path, sheet, near, number):
@@ -946,6 +990,12 @@ def _ask(q, s, papers) -> list[str]:
     period = _period(r)
     label = _clean(s.measures.get(r["measure"], {}).get("label", r["measure"]), 100)
     place = registry.place(r["place"])
+    added = _sum(s, r) if q.kind in ("row", "twin", "again") else None
+    if added:
+        only = "".join(f", only where \"{_clean(k, 40)}\" is \"{_clean(v, 40)}\"" for k, v in (added.get("where") or {}).items())
+        column = _clean(added["columns"][f"{r['measure']}/{r['category']}".rstrip("/")], 80)
+        return [f"{name} has many lines for each government. Add up the column \"{column}\" for {place.name} ({_which(place)}), {period}{only}.",
+                "In \"near\", its id or the words that pick out its lines. In \"as_printed\", your sum. Leave \"page\" blank."]
     if q.kind == "twin":
         spec = next((x for x in online._replays(s.proof) if x.get("doc") == q.doc), {})
         column = (spec.get("columns") or {}).get(f"{r['measure']}/{r['category']}".rstrip("/"), "")
@@ -1104,7 +1154,7 @@ def _show(n, item, papers):
             return [f"{n}. We call a row {ours}, {_money(r)}. The machine didn't find it in the document."]
         words = spot[2] if len(spot) > 2 and spot[2] else spot[1]      # In a spreadsheet a category is a column.
         told = papers.tells(r["doc"], words)
-        return [f"{n}. The document's row is \"{words}\" ({_clean(r['doc'], 60)}, {'page ' if isinstance(spot[0], int) else 'sheet '}{spot[0]}). We call it {ours}. {_money(r)}"] + (
+        return [f"{n}. The document's row is \"{words}\" ({_clean(r['doc'], 60)}, {f'page {spot[0]}' if isinstance(spot[0], int) else spot[0] if spot[0] == 'many lines' else f'sheet {spot[0]}'}). We call it {ours}. {_money(r)}"] + (
             [f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
     ask = {"leaves_out": "Is anything a neighbor would need missing from this list?",
            "status": "Does the document call itself proposed or draft, or was it amended later?" if "as adopted" in ours else "Does the publisher say working, preliminary or subject to change?",
