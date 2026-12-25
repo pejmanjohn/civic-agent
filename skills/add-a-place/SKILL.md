@@ -70,7 +70,7 @@ Fix what it finds in your folder. If totals don't match and the document doesn't
 
 ## 6. Read your own words
 
-`./civic preview <place>` draws the page as it will look. Read the title, every name, what it covers and what it leaves out, as somebody who lives there and has never seen a budget. In the records checked so far, the numbers were right and the words were what misled. If you can, have a fresh agent read only the page and say what it believes. Fix what it got wrong.
+`./civic preview <place>` draws the page as it will look. Read the title, every name, what it covers and what it leaves out, as somebody who lives there and has never seen a budget. In the records checked so far, the numbers were right and the words were what misled. **Read your headline beside `leaves_out` and the definition.** If they take something off its number, the headline has to say so, too. If it says who is first, is that still so with everything counted? If you can, have a fresh agent read only the page and say what it believes. Fix what it got wrong.
 
 ## 7. Send
 

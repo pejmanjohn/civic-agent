@@ -79,7 +79,7 @@ A folder writes about its own place and the places inside it. A state's folder c
 
 `asks` ends with a question mark. `answers` has at most 25 words. Every number in it has to be a figure in this folder, rounded fairly, or a plain comparison of two: two years, a part and its total, or how many times one is the other. Don't say why.
 
-`covers` and `leaves_out` have up to 300 characters. Other sentences have up to 200. Say what the record says. Don't say why something happened or who is to blame.
+`leaves_out` has up to 600 characters, because naming the largest thing that is missing takes room. `covers` and a `definition` have up to 300, and other sentences up to 200. Say what the record says. Don't say why something happened or who is to blame.
 
 A measure about payments also says what its categories are: `"lists": "payees"` or `"lists": "departments"`. Payees must be organizations.
 
@@ -181,14 +181,7 @@ One line for each member on a vote in `entries.csv`, when there are too many for
 - `file` names one file inside a ZIP.
 - An address that gives a new answer each time, such as an API, uses `changes` instead of `sha256`: say how often.
 
-**A big table** (over 200 figures) should say how to read the whole official file, so the checker can read it too, without your script:
-
-```json
-"replay": {"doc": "filings-2025", "id_column": "GovID", "matches": "census_id", "times": 1,
-           "period": "FY2025", "columns": {"spending": "TOT_EXP"}}
-```
-
-`matches` is a registry column: `census_id`, `geoid`, `nces_id`, `aka` or `name`. `geo_id` is the Census Bureau's longer code, such as 1600000US1608830. When the publisher has its own numbers, list them in `places` instead:
+**A big table** (over 200 figures) says in `replay` how to read the whole official file. The checker then reads it too, without your script, and compares every number. When `replay` covers every figure, two printed totals aren't needed. Without them, `checks` needs ten single figures instead of five.
 
 ```json
 "replay": {"doc": "rates-2025", "sheet": "Statewide", "header_row": 4, "id_column": "Unit",
@@ -196,9 +189,32 @@ One line for each member on a vote in `entries.csv`, when there are too many for
            "places": {"101-01": "id/riverton", "101-02": "id/river-county"}}
 ```
 
-A state's school files often use the state's own district numbers. NCES prints that number beside its own, and its own is `nces_id` in the registry. Join them once and keep the pairs in `places`.
+`./civic match` makes `places` for you. This table is everything the checker does with `replay`. You don't have to open our code.
 
-`replay` can also take `where` (`{"Year": "2025"}` keeps those rows), `period_column`, `"adds": true` (adds up several rows for one place) and `fixed` (column positions). When one column says what each number is for, name it in `category_column`. If it holds codes, `categories` says which of ours each one is (`{"E52": "Libraries"}`), and other codes are skipped. With several documents, make it a list, one for each. Every number the table holds is compared, whatever `doc` its row names.
+| Key | What it does |
+|---|---|
+| `doc` | The id of a document in this file. Needed |
+| `id_column` | The column that says which place a row is about. Needed. A row where it is blank is skipped |
+| `columns` | Which column holds each number: `{"spending": "TOT_EXP"}`, or `{"spending/Police": "POL_EXP"}` for one category. Needed |
+| `places` | The publisher's name or number for each place, and ours: `{"101-01": "id/riverton"}`. It has to be written as in the file, with its zeros and spaces inside. It wins over `matches` |
+| `matches` | Instead of `places`, when the column holds a number we have for every place: `census_id`, `geoid`, `nces_id`, `geo_id` (such as 1600000US1608830), `aka` or `name` |
+| `kind` | With `matches`: only places of this kind, such as `city`, when a city and a county share a name |
+| `period` | The period of every row, as in `figures.csv`: `"FY2025"` |
+| `period_column`, `period_as` | Instead of `period`: the column that says it, and how ours is written. `"period_as": "FY{}"` turns 2025 into FY2025 |
+| `category_column`, `categories` | The column that says what each number is for. Without `categories`, its words are our category. With `{"E52": "Libraries"}`, each code gets our name, and other codes are skipped |
+| `where` | Keep only the rows where a column says exactly this: `{"Year": "2025"}` |
+| `adds` | `true` adds up the rows of one place, period and category. Without it, a second row for the same place stops the check |
+| `times` | What a printed number is multiplied by: `1000` for a table in thousands. 1 when it isn't there |
+| `sheet`, `header_row` | For a spreadsheet: its name, and the row with the columns' names, counted from 1. A text file can have `header_row`, too |
+| `file` | The name of the file inside a ZIP |
+| `fixed` | For a text file with no commas: the first and last character of each column, `{"GovID": [1, 8]}` |
+
+- **It reads** `.xlsx`, CSV, text with tabs, semicolons or bars, JSON, and those inside a ZIP. It can't read `.xls`, `.pdf` or a web page. Look for the same table in another form first.
+- **A column's name** is matched exactly, after several spaces in a row become one. A column with no name has its letter, such as `C`.
+- **A blank** is a cell with no number in it: empty, `-`, `N/A`, `*`. It is skipped, and your row for it has to be gone, too. `0` is a number. `(1,234)` and `1,234-` are below zero. `$` and `%` are ignored.
+- **Rounding:** an amount may be off by less than half a cent, or by half when yours has no cents, and by half of `times` when that is 1000 or more. A rate has to be right to its last digit, and never more than 1% off.
+- **Several documents or sheets:** make `replay` a list, one block for each. A number is compared with every table that holds it, whatever `doc` its row names.
+- **What it says at the end:** how many figures it compared, which of yours no table has, which of theirs you don't have, how many names match no place, and the largest of them. Put that one in `leaves_out`, with its number.
 
 ## extract.py
 

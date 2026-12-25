@@ -81,10 +81,10 @@ def check(result: Result) -> dict:
                 loose = NOT_FINAL.search(evidence["lines"][n])
                 if loose and finals.get((want.place, want.measure, want.category, want.period)) == "final":
                     say("look", "status", want.line, f"The document calls this row \"{loose[0]}\", and the figure says final.", "Use the status provisional, unless the publisher has since closed that year.")
-        tables, slack = {}, {}
+        tables, slack, missed = {}, {}, {}
         for spec in _replays(s.proof):
             if spec.get("doc") in paths:
-                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say)
+                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say, missed)
                 if held is not None:
                     # Each table is compared by itself and keeps its own rounding, so a second one can't replace or loosen the first.
                     name = str(spec["doc"]) if str(spec["doc"]) not in tables else f"{spec['doc']}, table {len(tables) + 1}"
@@ -93,10 +93,12 @@ def check(result: Result) -> dict:
                 say("fix", "replay", '"replay"', f'"replay" names the document "{spec.get("doc")}", which isn\'t in this file.', "Use the id of a document in this file.")
         if tables:
             _compare(tables, slack, result, say, evidence)
+            _say_missing(missed, tables, result, say)
             alone = result.figures - evidence["replayed"] - len(result.wants)
             if alone > result.figures / 20 and not s.id.startswith("us/"):
                 say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
                     "Add the rest to replay.")
+        _unproven(result, evidence, say)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
             _entries(s, paths, say, evidence["entries"])
             _votes(s, paths, say, evidence["entries"])
@@ -640,7 +642,7 @@ def _plain(name):
     return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
 
 
-def _replay(spec, path, folder, result, say):
+def _replay(spec, path, folder, result, say, missed):
     """What the official table says, by place, measure, category and period, or None when it can't be read."""
     s = result.source
     line = '"replay"'
@@ -656,7 +658,7 @@ def _replay(spec, path, folder, result, say):
             say("fix", "replay", line, '"times" in "replay" has to be 1 with zeros, such as 1000.', "Use 1, or 1000 for a table printed in thousands.")
             return
         ids = _ids(spec, s)
-        theirs, unknown, rows = {}, set(), 0
+        theirs, rows = {}, 0
         labels, matched = {}, []
         sorts, named = spec.get("category_column"), spec.get("categories")
         for row in documents.table(path, spec):
@@ -678,10 +680,10 @@ def _replay(spec, path, folder, result, say):
             labels.setdefault(label, {})[said] = place
             if place not in (None, "us"):
                 matched.append((registry.place(place), row))
-            if not place:
-                unknown.add(said)
-                continue
             period = spec.get("period") or str(spec.get("period_as", "{}")).replace("{}", str(row.get(spec.get("period_column", ""), "")).strip())
+            if not place:
+                _missed(missed, period, said, row, {target.partition("/")[0]: _loose(row.get(column, "")) for target, column in columns.items() if "/" not in target and not sorts}, times)
+                continue
             for target, column in columns.items():
                 value = _loose(row.get(column, ""))
                 if value is None:
@@ -704,10 +706,68 @@ def _replay(spec, path, folder, result, say):
             + ", ".join(f"{label[:60]} ({', '.join(sorted(held)[:3])}{', …' * (len(held) > 3)})" for label, held in twice[:6]) + ".", "Make sure each is matched to the right government. If you can't tell, leave it out.")
     if not s.id.startswith("us/"):
         _say_misnamed(matched, bool(spec.get("places")), say)
-    if unknown:
-        say("look", "replay-unknown", line, f"{len(unknown):,} names in the official file match no government here, such as {sorted(unknown)[0][:60]!r}.",
-            'Match them in "places", or say in "leaves_out" that they are missing.')
     return theirs
+
+
+def _unproven(result, evidence, say):
+    """A record may leave out printed totals when replay reads every figure. When it turns out that it didn't, whatever the reason, the totals are needed after all."""
+    s, left = result.source, result.figures - evidence["replayed"]
+    totals = {(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in result.wants if w.kind == "total"}
+    if left <= 0 or result.older or not s.proof or len(totals) >= min(2, result.figures) or all(m.get("unit") in records.CANNOT_ADD for m in s.measures.values()):
+        return
+    say("fix", "totals", '"totals"', f"{left:,} figure{'s were' if left != 1 else ' was'}n't found in any table that \"replay\" reads, so nothing but totals speaks for them, and there {'is 1' if len(totals) == 1 else f'are {len(totals)}'}.",
+        "Add two totals the document prints, or make replay read these figures, too.")
+
+
+ADDED_UP = re.compile(r"\b(?:sub)?totals?\b|\bstate-?wide\b|\baverages?\b|\bgrand\b|\ball (?:counties|cities|districts|schools)\b", re.I)
+FIRST_IS = re.compile(r"\b(?:first|most|largest|biggest|highest|top|leads?|more than any|ahead of|second)\b", re.I)
+
+
+def _shown_name(text) -> str:
+    """A name from somebody else's file, for an agent to read: one line, no sign that can't be seen, and never an order."""
+    plain = " ".join("".join(c if unicodedata.category(c)[0] != "C" else " " for c in HIDDEN.sub("", str(text))).split())[:80]
+    return "(a name that reads like an order)" if gives_orders(plain) else plain
+
+
+def _missed(missed, period, said, row, values, times):
+    """Remember a name that no place here has, with its own numbers."""
+    names = [" ".join(str(v).split()) for k, v in row.items() if k and re.search("[A-Za-z]{3}", str(v))]
+    name = said if re.search("[A-Za-z]{3}", said) else max(names, key=len, default=said)
+    held = missed.setdefault(period, {}).setdefault(said, [_shown_name(name), {}, any(map(ADDED_UP.search, [said, *names]))])
+    for measure, value in values.items():
+        if value is not None and value.is_finite():
+            held[1][measure] = held[1].get(measure, Decimal(0)) + value * times
+
+
+def _say_missing(missed, tables, result, say):
+    """How much isn't here, and the largest of it by name. "Such as some lighting districts" hides a fire department with a billion dollars."""
+    s, known = result.source, {k[3] for held in tables.values() for k in held}
+    if not any(missed.values()):
+        return
+    period = max((p for p, names in missed.items() if names), key=lambda p: (p in known, p))
+    names = {said: held for said, held in missed[period].items() if not held[2]}
+    if not names:
+        return
+    measure = next((m for m, about in s.measures.items() if about.get("unit") not in records.CANNOT_ADD and any(m in held[1] for held in names.values())), None)
+    says = f"{len(names):,} name{'s' * (len(names) != 1)} in the official file match{'es' * (len(names) == 1)} no place here" + f" for {period}" * (len(missed) > 1)
+    if measure is None:
+        say("look", "replay-unknown", '"replay"', f"{says}, such as \"{sorted(held[0] for held in names.values())[0][:60]}\".", 'Match them in "places", or say in "leaves_out" what is missing.')
+        return
+    about = s.measures[measure]
+    show = lambda value: _big(float(value), about.get("unit", ""))
+    largest, held = max(names.items(), key=lambda item: item[1][1].get(measure, Decimal(0)))
+    most = held[1].get(measure, Decimal(0))
+    say("look", "replay-unknown", '"replay"', f"{says}. Together: {show(sum(h[1].get(measure, Decimal(0)) for h in names.values()))}, {str(about.get('label', measure)).rstrip('.')}. "
+        f"The largest: \"{held[0][:80]}\", {show(most)}.", 'Match it, or name it in "leaves_out" with its number. Small names hide a big one.')
+    answers = str((s.meta.get("headline") or {}).get("answers") or "")
+    ours = max((v for table in tables.values() for k, v in table.items() if k[1] == measure and not k[2] and k[3] == period), default=Decimal(0))
+    if most > ours > 0 and FIRST_IS.search(answers):
+        say("look", "headline-first", '"replay"', f"The headline says who comes first, and \"{held[0][:80]}\" has more, {show(most)}. It isn't in this record.", "Say in the headline what the order leaves out, or choose another headline.")
+
+
+def _big(value, unit):
+    from engine import show          # show reads the national files through this module's neighbors.
+    return show.big(value, unit)
 
 
 def _compare(tables, slack, result, say, evidence):

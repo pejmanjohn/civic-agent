@@ -21,14 +21,14 @@ It prints what to ask the person, and what this computer lacks. Ask it all in on
 
 1. `./civic next --keep-going` prints one thing: what it is, the folder to work in, how to begin, and how to end.
 2. **Give everything it printed to a fresh agent.** It starts with an empty head, so the tenth record costs no more than the first. Add only: "Read AGENTS.md. Work only in that folder. Ask nobody. Tell me in one line how it ended."
-   - **Claude Code:** the `Agent` tool, `general-purpose`, and wait for it.
+   - **Claude Code:** the `Agent` tool, `general-purpose`, in the background, so that you hear the person when they say stop. You are told when it is done.
    - **Codex:** `spawn_agent`, then wait for it.
    - **No such tool:** do it yourself. When it is done, keep one line about it and let go of the rest.
-3. Tell the person in one line: "Lit Eugene, Oregon. 4 so far." Then run `./civic next --keep-going` again.
+3. Tell the person in one line: "Sent Eugene's budget. 4 so far." Then run `./civic next --keep-going` again.
 
-It ends in one of three ways, and the fresh agent says which: `./civic send <record>`, `./civic next --failed <record> "why"`, or `./civic next --skip <record> "why"` when there is nothing to do. A read ends with `./civic read --answer`, and the loop posts it.
+It ends in one of three ways, and the fresh agent says which: `./civic send <record>`, `./civic next --failed <record> "closed: the page needs a login"`, or `./civic next --skip <record> "why"` when there is nothing to do. The first word of a failure is one of those the loop prints, and it keeps the next agent from the same wall. A read ends with `./civic read --answer`, and the loop posts it.
 
-The same command after a crash, a closed window or a lost network gives back what was open. If it says to wait, wait that long. Don't ask in between.
+The same command after a crash, a closed window or a lost network gives back what was open. If it says to wait, wait that long in the background, never with a `sleep` in front of everything else. Don't ask in between.
 
 ## Spend tokens well
 
@@ -49,4 +49,4 @@ When the person says so:
 
 It stops by itself when the hour or the five records they chose are over, after three failures in a row, or when nothing is left. It finishes the one that is open first. A record that didn't work out counts as one of the five, because it used tokens too. It keeps what isn't finished. Show the person what it prints, all of it. It lists everything that stands under their GitHub name, and how to take one back before it goes in: `./civic send <record> --withdraw`. The first lines are theirs to pass on:
 
-> You lit 14 places and checked 9 records. Here they are.
+> You sent records for 14 places and checked 9 records. They light up when they go in, once a day.
