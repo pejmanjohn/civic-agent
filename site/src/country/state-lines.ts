@@ -7,10 +7,10 @@ import type { Fact } from './types.ts';
 
 export interface Line { slug: string; question: string; say: string }
 /** The ones a neighbor would want first. */
-const ORDER = ['are-students-doing-better', 'is-crime-going-up', 'is-my-town-shrinking', 'who-pays-for-schools', 'fewer-students', 'what-cities-spend-most-on', 'is-my-water-safe', 'what-my-city-owes', 'how-many-governments'];
+const ORDER = ['are-students-doing-better', 'is-crime-going-up', 'is-my-town-shrinking', 'who-pays-for-schools', 'fewer-students', 'what-cities-spend-most-on', 'is-my-water-safe', 'what-my-city-owes', 'special-districts-where-i-live'];
 const ASK: Record<string, string> = {
   'are-students-doing-better': 'We spend more on schools. Are kids doing better?', 'is-crime-going-up': 'Is crime going up?', 'is-my-town-shrinking': 'Are its towns growing or shrinking?', 'who-pays-for-schools': 'Who pays for the schools?', 'fewer-students': 'Are its school districts losing students?',
-  'what-cities-spend-most-on': 'What do its cities spend the most on?', 'is-my-water-safe': 'What does the record say about the water?', 'what-my-city-owes': 'How much do its cities owe?', 'how-many-governments': 'Who can tax or serve people here?',
+  'what-cities-spend-most-on': 'What do its cities spend the most on?', 'is-my-water-safe': 'What does the record say about the water?', 'what-my-city-owes': 'How much do its cities owe?', 'special-districts-where-i-live': 'How many special districts does it have?',
 };
 export function stateLines(id: string): Line[] {
   return ORDER.flatMap((slug) => {
