@@ -300,8 +300,19 @@ test("nothing keeps the address: no cache, no database, no log, no link", async 
     readdirSync(folder, { withFileTypes: true, recursive: true })
       .filter((f) => f.isFile() && !/d1/.test(f.parentPath))
       .map((f) => join(f.parentPath, f.name));
-  for (const file of files(process.env.MCP_LOCAL_STATE))
-    assert.doesNotMatch(readFileSync(file, "latin1"), /100 example/i, file);
+  let read = 0;
+  for (const file of files(process.env.MCP_LOCAL_STATE)) {
+    let text;
+    try {
+      text = readFileSync(file, "latin1");
+    } catch (error) {
+      if (error.code === "ENOENT") continue;            // SQLite took it away since it was listed, so it keeps nothing.
+      throw error;
+    }
+    read++;
+    assert.doesNotMatch(text, /100 example/i, file);
+  }
+  assert.ok(read, "no file was read");
 });
 
 test("an address can't be put in a link, and another website can't ask with somebody's browser", async () => {

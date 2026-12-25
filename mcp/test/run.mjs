@@ -95,7 +95,7 @@ async function start(group) {
   group.server.stderr.on("data", (chunk) => {
     group.log = (group.log + chunk).slice(-40_000);
   });
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 1500; i++) {            // Up to five minutes. When it stops, we hear it at once.
     if (group.server.exitCode !== null) throw new Error("cf dev stopped. " + group.log);
     const up = await fetch(new URL("/", group.env.TEST_URL)).then(
       (r) => r.ok,

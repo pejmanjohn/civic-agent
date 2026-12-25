@@ -1653,7 +1653,9 @@ def many(folders: list[Path], processes: int = 4) -> list[Result]:
     if len(folders) < 4 or processes < 2:
         return [_light(check(f, others)) for f in folders]
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(processes, initializer=_share, initargs=(others,)) as pool:
+    from multiprocessing import get_context
+    # "spawn" on every computer. From Python 3.14 on, Linux would talk to its helpers through a Unix socket, and engine/fence.py lets none open.
+    with ProcessPoolExecutor(processes, get_context("spawn"), _share, (others,)) as pool:
         done = dict(zip(ordered, pool.map(_one, ordered)))
     return [done[f] for f in folders]
 
