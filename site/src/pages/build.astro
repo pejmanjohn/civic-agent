@@ -6,17 +6,17 @@ import Prompt from '../components/country/Prompt.astro';
 import QA from '../components/QA.astro';
 import { states } from '../country/db.ts';
 import { order, record } from '../country/records.ts';
-import { AGENT, num } from '../country/words.ts';
+import { AGENT, HOW, TAKES } from '../country/words.ts';
 import { rows } from '../country/db.ts';
 import Page from '../layouts/Page.astro';
 
 const steps = [
-  { size: 16, question: 'What happens first?', answer: 'It finds your place and looks at what is there.', text: 'Your agent makes a folder on your computer for this project and works only there. Then it tells you what your place has, what is missing, and whether somebody is already working on it.', side: ['<b>It checks who does the job.</b> Roads, water, schools and jails often belong to a different government than you’d think.', '<b>It checks the state first.</b> Some states publish one file that covers all their cities. Adding that file turns on every one of them.'] },
-  { size: 30, question: 'What do I choose?', answer: 'The record you care about.', text: 'It looks for the official records and shows you up to three, with what each would answer and how much work it is. You pick one. It does nothing more until you do.', side: ['It has to be official: published by the government that made it, or by the body that collects it by law.', 'Short on time? Add only the link. That takes about five minutes and still helps the next person.'] },
+  { size: 16, question: 'What happens first?', answer: 'It finds your place and looks at what is there.', text: 'Your agent makes a folder on your computer for this project and works only there. Then it tells you what your place has, what is missing, and whether somebody is already working on it.', side: ['<b>It checks who does the job.</b> Roads, water, schools and jails often belong to somebody other than you’d think.', '<b>It checks the state first.</b> Some states publish one file that covers all their cities. Adding that file turns on every one of them.'] },
+  { size: 30, question: 'What do I choose?', answer: 'The record you care about.', text: 'It looks for the official records and shows you up to three, with what each would answer and how much work it is. You pick one. It does nothing more until you do.', side: ['It has to be official: published by the office that made it, or by the body that collects it by law.', 'Short on time? Add only the link. That takes about five minutes and still helps the next person.'] },
   { size: 52, question: 'Does anyone see that I’m on it?', answer: 'Yes. Your place says somebody is working on it.', text: 'Your GitHub name shows on what you send, so your agent asks you before it sends anything. If nothing happens for seven days, somebody else can take over.', side: ['<b>Nothing leaves your computer</b> until you say yes.', '<b>Before you send it,</b> your agent looks for names of private people in what it found, and takes them out.'] },
-  { size: 78, question: 'How do we know the numbers are right?', answer: 'It has to prove them.', text: 'Your agent writes down where every number is printed. Our computers open the official document and look for it there. If something doesn’t match, they say what is wrong in plain words.', side: ['The parts have to add up to a total the government itself printed.', 'No private person is named.', 'What is missing is written down. Nothing is estimated.', 'A published number can’t change without a dated correction.'] },
+  { size: 78, question: 'How do we know the numbers are right?', answer: 'It has to prove them.', text: 'Your agent writes down where every number is printed. Our computers open the official document and look for it there. If something doesn’t match, they say what is wrong in plain words.', side: ['The parts have to add up to a total printed in the same document.', 'No private person is named.', 'What is missing is written down. Nothing is estimated.', 'A published number can’t change without a dated correction.'] },
   { size: 104, question: 'What do only I know?', answer: 'Whether it looks right.', text: 'Your agent picks three numbers and asks you to find them in the document. It doesn’t show you its own until you’ve said yours. Then it reads you the title and what the record leaves out.', quotes: ['Open the budget at page 44 and find the row “Police Department”. What number do you see?', 'Would your neighbor understand this sentence?'] },
-  { size: 128, question: 'Then what?', answer: 'Your light comes on.', text: 'Our computers check it once more. Then a person reads it and decides. When it goes in, the map, your place’s page and the answers for AI agents all update by themselves.', side: ['<b>Your place</b> gets brighter on the map of the country.', '<b>Its page</b> goes from night to day.', '<b>Anyone</b> can read it, and any AI can use it.', '<b>Your GitHub name</b> goes on the record, only if you want it there.'] },
+  { size: 128, question: 'Then what?', answer: 'Your light comes on.', text: 'Our computers check it once more. Then one person reads it and decides. When it goes in, the map, your place’s page and the answers for AI agents all update by themselves.', side: ['<b>Your place</b> gets brighter on the map of the country.', '<b>Its page</b> goes from night to day.', '<b>Anyone</b> can read it, and any AI can use it.', '<b>Your GitHub name</b> goes on the record, only if you want it there.'] },
 ];
 /* What is missing in the place that has the most. Counted, so the list changes by itself. */
 const wa = states().find((s) => s.id === 'wa')!, n = (kind: string) => rows<{ n: number }>(`SELECT count(*) AS n FROM places WHERE state = 'wa' AND kind = ? AND active = 1`, kind)[0].n;
@@ -25,17 +25,15 @@ const jobs = [
   ...(['budget', 'laws', 'officials', 'meetings', 'audits'] as const).filter((r) => has(r, 'city') < n('city') / 10).slice(0, 3).map((r) => ({ name: `${record(r).name} for Washington’s ${n('city')} cities`, says: record(r).question, place: 'a record for Washington’s cities', record: record(r).name })),
   { name: 'The first record for another state', says: `${states().filter((s) => !s.card.lit).length} states and territories have nothing of their own yet. The state budget is a good place to begin.`, place: 'my state', record: 'Budget' },
 ];
-const total = states().reduce((sum, s) => sum + s.all, 0);
 ---
-<Page bare path="/build" title="Light up your place" description="Give one line to your AI agent. It finds the official record, does the reading, proves its numbers and asks you what only a local would know. Then your place comes on." fix={false} image="/share/build.png" imageAlt="civic.sh. Light up your place.">
+<Page bare path="/build" title="Light up your town" description="Give one line to your AI agent. It finds the official record, does the reading, proves its numbers and asks you what only a local would know. Then your place comes on." fix={false} image="/share/build.png" imageAlt="civic.sh. Light up your town.">
   <div class="night"><Masthead path="/build" />
     <main id="main" tabindex="-1"><div class="wrap lead">
-      <QA as="h1" size="big" question="How do I light up my place?" answer="Give this to your AI agent." />
+      <QA as="h1" size="big" question="Light up your town." answer="Paste this line into an AI agent." />
       <div class="find-row"><div class="combo find big-find"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Type your place to put it in</span></div></div>
-      <p class="send"><button class="btn" type="button" data-send="your town"><span data-words>Send this to someone who can</span></button></p>
       <Prompt />
-      <p class="dek">{AGENT} You don’t need to know how to code. You need a computer and a free account on GitHub, the website where the work is kept. This site is free. Your AI program may have a price of its own.</p>
-      <p class="dek"><b>Who checks it?</b> Every number is checked against the official document, and a person reads each change before it goes in.</p>
+      <p class="dek"><b>{TAKES}</b> {AGENT} You don’t need to know how to code. You need a computer and a free account on GitHub, the website where the work is kept. This site is free. Your AI program may have a price of its own.</p>
+      <p class="dek"><b>Who checks it?</b> {HOW}</p>
     </div></main>
   </div>
 
@@ -61,7 +59,7 @@ const total = states().reduce((sum, s) => sum + s.all, 0);
   </div></section>
 
   <section class="wrap cut split" id="jobs" aria-labelledby="jobs-h">
-    <div><QA id="jobs-h" size="l" question="Don’t know where to start?" answer="Take one of these." /><p class="dek">Washington has the most, and even there {order.filter((r) => wa.card.squares[r]?.own !== 'loaded').length} of the state government’s own 12 squares are not here yet. Across the country, {num(total - states().reduce((sum, s) => sum + s.lit, 0))} governments have nothing yet.</p></div>
+    <div><QA id="jobs-h" size="l" question="Don’t know where to start?" answer="Take one of these." /><p class="dek">Washington has the most, and even there {order.filter((r) => wa.card.squares[r]?.own !== 'loaded').length} of the state government’s own twelve records are missing. Across the country, most places have nothing yet.</p></div>
     <ul class="jobs">{jobs.map((j) => <li><b>{j.name}</b><span>{j.says}</span><button class="plain" type="button" data-copy={`Help me add ${j.place} to civic.sh. Start here: ${site.address}/start\nStart with this record: ${j.record}.`} aria-label={`Copy the words for: ${j.name}`}><span data-words>Copy the words</span></button></li>)}</ul>
   </section>
 </Page>

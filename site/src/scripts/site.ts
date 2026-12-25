@@ -1,7 +1,7 @@
 /* On every page: chart values, search, copy buttons and the theme switch. */
 import { combo } from './combo.ts';
 import type { Item } from './find.ts';
-import { places } from './places.ts';
+import { none, places } from './places.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
@@ -19,8 +19,7 @@ if (search) {
     },
     ask: places,
     pick: (hit) => { location.href = hit.href!; },
-    none: 'No match. Try fewer letters, or add the state.',
-    failed: 'Search did not load. Check your connection and try again.',
+    none,
   });
 }
 
@@ -36,14 +35,15 @@ document.querySelectorAll<HTMLElement>('button[data-copy]').forEach((button) => 
   });
 });
 
-/* ---------- send this page to somebody ---------- */
+/* ---------- send a line to a computer ---------- */
 document.querySelectorAll<HTMLButtonElement>('[data-send]').forEach((button) => {
-  const words = button.querySelector('[data-words]')!, was = words.textContent, url = location.origin + location.pathname, text = `Could you help add ${button.dataset.send} to civic.sh? It takes an AI agent like Claude Code or Codex.`;
+  const words = button.querySelector('[data-words]')!, was = words.textContent;
   button.addEventListener('click', async () => {
+    const text = document.querySelector(button.dataset.send!)!.textContent!.trim();
     try {
-      if (navigator.share) { await navigator.share({ title: document.title, text, url }); return; }
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      words.textContent = 'Copied. Paste it in a message';
+      if (navigator.share) { await navigator.share({ text }); return; }
+      await navigator.clipboard.writeText(text);
+      words.textContent = 'Copied. Paste it in a message to yourself';
     } catch (error) { if ((error as Error).name === 'AbortError') return; words.textContent = 'Not copied'; }
     setTimeout(() => { words.textContent = was; }, 2400);
   });

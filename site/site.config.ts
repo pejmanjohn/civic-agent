@@ -8,14 +8,17 @@ const repo = 'https://github.com/pejmanjohn/civic-agent';
 export const site = {
   name: 'civic.sh',
   address: (env.SITE_ADDRESS ?? 'https://civic.sh').replace(/\/$/, ''),
-  tagline: 'What your government decides, spends and gets done, from its own records.',
-  description: 'Every government in the United States is a light on this map. Washington’s are on. See what a city, county, school district or state decided, what it cost and what came of it, from the official record.',
+  tagline: 'What your city, county, school district and state decide, spend and get done, from their own records.',
+  description: 'See what your city, county, school district and state decided, what it cost and what came of it, from the official record.',
   repo,
+  /** Who signs the site, and one line on why they made it and who pays. Both come from the owner. While they are empty,
+      the page says it is an open project and names nobody. */
+  signed: { name: '', line: '' },
   mcpPath: '/mcp',
   /* `brief` is for a phone, where the links have to fit on one line. */
   nav: [
     { label: 'The twelve records', brief: 'Records', href: '/records' },
-    { label: 'Light up a place', brief: 'Light it up', href: '/build' },
+    { label: 'Light up your town', brief: 'Light it up', href: '/build' },
     { label: 'Ask your AI', brief: 'Ask', href: '/ask' },
     { label: 'About', href: '/about' },
   ] as { label: string; brief?: string; href: string }[],

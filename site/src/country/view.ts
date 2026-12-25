@@ -1,18 +1,29 @@
 /* Everything the page of one place needs, from the national tables and one small file for its state.
    The site runs this while it is built. The Worker runs the same code when somebody opens a place that has no page of its own. */
 import { cone, type Cone } from './geo.ts';
-import type { Card, Fact, Held, Named, Other, Said, Sql, Square, View } from './types.ts';
+import { order } from './records.ts';
+import type { Card, Fact, Held, Kind, Named, News, Other, RecordId, Sql, Square, View } from './types.ts';
+import type { StateFile } from './twelve.ts';
+import { blue, called, its } from './words.ts';
+
+/** How many places there are, the middle one, and how many fall in each of the steps from `low` to `high`. */
+export interface Peers { n: number; middle: string; low: number; high: number; steps: number[] }
 
 /** /near/<state>.json, made by near.ts. */
 export interface Near {
   map: { width: number; height: number; cone: Cone };
-  /** By the end of the address: the nearest place with records, how many miles away it is, and 1 when the lights
-      stop at the state line between them. */
-  places: Record<string, [neighbor: string, miles: number, edge?: 1]>;
+  /** By the end of the address: the place with records just across the state line, where the lights stop at that line. */
+  places: Record<string, string>;
   /** For a place in several counties, the one its center is in. */
   homes: Record<string, string>;
-  /** What each of those neighbors can say. */
-  said: Record<string, Named & { said: Said[]; lat: number; lon: number }>;
+  /** Those places across the line. */
+  said: Record<string, Named & { lat: number; lon: number; spends?: boolean }>;
+  /** By the question on a card and the kind of place: how every place in the state answers it, so one can be held against the rest. */
+  peers?: Record<string, Partial<Record<Kind, Peers>>>;
+  /** Files from the state that hold one record for many places at once. */
+  files?: Partial<Record<RecordId, StateFile>>;
+  /** Three things people can already look up, as finished HTML. {place} stands for the name. */
+  examples?: string;
 }
 
 /** Counties where the state line runs down a river, so "the lights stop at the river" is true. */
@@ -20,7 +31,7 @@ const RIVER = new Set(['clatsop', 'columbia', 'multnomah', 'hood-river', 'wasco'
 
 /** `card` comes from /cards/<state>/<nn>.json, which a merge changes. The rest is national and changes rarely. */
 export async function view(sql: Sql, id: string, near: Near, card: Card): Promise<View> {
-  const tail = id.slice(id.indexOf('/') + 1), [neighborId, miles, stops] = near.places[tail] ?? ['', 0], from = near.said[neighborId], away = neighborId.split('/')[0];
+  const tail = id.slice(id.indexOf('/') + 1), from = near.said[near.places[tail] ?? ''], away = from?.id.split('/')[0] ?? '', name = called(card.name);
   const inCounty = card.county.split('|').filter(Boolean).sort((a, b) => Number(b === near.homes[tail]) - Number(a === near.homes[tail]));
   const [[row], others, named] = await Promise.all([
     sql.all<{ facts: string | null; does: string; lat: number | null; lon: number | null }>('SELECT f.json AS facts, p.function AS does, p.lat, p.lon FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?', id),
@@ -29,36 +40,43 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
     sql.all<Named>('SELECT id, name FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify([card.state, away, ...inCounty])),
   ]);
   const spot = row?.lat == null || row.lon === null || !near.map.width ? undefined : { lat: row.lat, lon: row.lon };
-  const name = (place: string) => named.find((n) => n.id === place)?.name ?? '';
-  const across = from && stops;
+  const nameOf = (place: string) => named.find((n) => n.id === place)?.name ?? '', held = holds(card);
   return {
-    card, held: holds(card), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : name(card.state),
-    counties: inCounty.map((c) => ({ id: c, name: name(c) })),
-    facts: row?.facts ? (JSON.parse(row.facts) as Fact[]) : [], others,
-    neighbor: from && { id: neighborId, name: from.name, state: away, stateName: name(away), miles, said: from.said },
-    edge: across ? (inCounty.some((c) => RIVER.has(c)) ? 'the river' : `the ${name(away)} line`) : undefined,
-    crop: spot && crop(near.map, spot, across ? from : undefined), spot,
+    card: { ...card, name }, held, news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
+    counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
+    facts: row?.facts ? (JSON.parse(row.facts.replaceAll(card.name, name)) as Fact[]) : [], others: others.map((o) => ({ ...o, name: called(o.name) })),
+    neighbor: from && { id: from.id, name: called(from.name), stateName: nameOf(away), spends: from.spends },
+    edge: from && (inCounty.some((c) => RIVER.has(c)) ? 'the river' : `the ${nameOf(away)} line`),
+    crop: spot && crop(near.map, spot, from), spot,
   };
 }
 
-/** For a tribe. Tribes are not in any state's file, so there is no map and no neighbor to show. */
+/** For a tribe. Tribes are not in any state's file, so there is no map to show. */
 export const NOWHERE: Near = { map: { width: 0, height: 0, cone: [0, 0, 0, 0, 1, 0, 0] }, places: {}, homes: {}, said: {} };
 
-/** The start of an answer that is a number. It is drawn in blue. */
-const NUMBER = /^-?\$?\d[\d,.]*%?(?: (?:thousand|million|billion|trillion))?/;
-const blue = ({ question, answer }: Said): Said => ({ question, answer: answer.replace(NUMBER, '**$&**') });
-
-/** The source to open for a square. Several can fill one. The one nearest to the place and named after the record comes first. */
+/** The source to open for a record. Several can fill one. The one nearest to the place and named after the record comes first. */
 function leading(card: Card, record: string, { sources = [] }: Square): string {
   const rank = (id: string) => Number(id.startsWith(`${card.id}/`)) * 2 + Number(id.slice(id.lastIndexOf('/') + 1).startsWith(record));
   return sources.filter((id) => !id.startsWith('us/')).toSorted((a, b) => rank(b) - rank(a) || a.length - b.length)[0];
 }
-/** What is in each lit square, and the page of the source it came from. A square with no number that sums it up names its source. */
+/** What is in each record that is here, and the page of the source it came from. One with no number that sums it up names its source. */
+export const PLAIN = 'What is here:';
 export function holds(card: Card): View['held'] {
   return Object.fromEntries(Object.entries(card.squares).filter(([, s]) => s.own === 'loaded').map(([record, s]): [string, Held] => {
     const from = leading(card, record, s);
-    return [record, { ...(s.say ? blue(s.say) : { question: 'What is here:', answer: card.sources?.find((t) => t.id === from)?.title ?? 'Its own records' }), href: `/${from}` }];
+    return [record, { ...(s.say ? { question: s.say.question, answer: blue(s.say.answer) } : { question: PLAIN, answer: card.sources?.find((t) => t.id === from)?.title ?? 'Its own records' }), title: card.sources?.find((t) => t.id === from)?.title ?? '', href: `/${from}` }];
   }));
+}
+
+/** The newest number or entry of each record, as the opening of a page. A place with a folder of its own gets better words from news.ts. */
+function opening(name: string, held: View['held']): News[] {
+  const best = order.flatMap((r) => (held[r] && held[r].question !== PLAIN ? [held[r]] : []));
+  return (best.length ? best : Object.values(held).slice(0, 1)).map((held): News => {
+    const h = { ...held, asked: held.question };
+    const [, rate, year] = /^((?:city |county )?property tax rate), (\d{4})$/i.exec(h.question) ?? [];
+    if (rate) return { ...h, question: `What is ${its(name)} property tax rate?`, answer: `${h.answer} in ${year}.` };
+    return { ...h, question: h.question === PLAIN ? `What is here about ${name}?` : `${name}. ${h.question}:` };
+  });
 }
 
 /** The part of the state's map around a place. It holds the neighbor too, when that one is just across the line. */

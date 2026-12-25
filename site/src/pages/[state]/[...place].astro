@@ -3,12 +3,12 @@
 import PlacePage from '../../components/country/PlacePage.astro';
 import { card, db } from '../../country/db.ts';
 import { near } from '../../country/near.ts';
+import { dressed, newsOf } from '../../country/news.ts';
 import { slots } from '../../country/slots.ts';
 import { elsewhere } from '../../country/sources.ts';
 import { view } from '../../country/view.ts';
-import { full } from '../../country/words.ts';
 
 export const getStaticPaths = () => [...new Set(elsewhere().map((id) => id.slice(0, id.lastIndexOf('/'))))].filter((id) => id.includes('/')).map((id) => ({ params: { state: id.split('/')[0], place: id.slice(id.indexOf('/') + 1) } }));
-const id = `${Astro.params.state}/${Astro.params.place}`, about = near(Astro.params.state!), v = await view(db, id, about, card(id)!);
+const id = `${Astro.params.state}/${Astro.params.place}`, about = near(Astro.params.state!), v = await view(db, id, about, card(id)!), best = newsOf(id);
 ---
-<PlacePage id={id} parts={slots(v, about)} where={full(v.card, v.stateName)} />
+<PlacePage id={id} parts={slots({ ...v, held: dressed(v.held), news: best.length ? best : v.news }, about)} />

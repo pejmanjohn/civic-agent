@@ -1,7 +1,7 @@
 ---
-/* The words to give an agent, with a copy button. The place can be changed by a script on the page. */
-import { promptFor } from '../../country/words.ts';
-interface Props { place?: string; id?: string; /** The Worker fills it with the name of the place. */ slot2?: boolean; /** The place has records already. */ on?: boolean }
-const { place = '______', id = 'prompt', slot2 = false, on = false } = Astro.props;
+/* The line to give an agent. The place can be changed by a script on the page. */
+import { ANY, promptFor } from '../../country/words.ts';
+interface Props { /** Left out, the agent asks which town. */ place?: string; id?: string; /** The place has records already. */ on?: boolean }
+const { place, id = 'prompt', on = false } = Astro.props;
 ---
-<div class="handoff"><pre id={id} tabindex="0" data-place={slot2 ? 'prompt' : undefined}>{promptFor(place, on)}</pre><button type="button" data-copy={`#${id}`}><span data-words>Copy</span></button></div>
+<div class="handoff"><pre id={id} tabindex="0">{place ? promptFor(place, on ? 'a record' : '') : ANY}</pre><button type="button" data-copy={`#${id}`}><span data-words>Copy</span></button><button type="button" class="far" data-send={`#${id}`}><span data-words>Send this line to my computer</span></button></div>

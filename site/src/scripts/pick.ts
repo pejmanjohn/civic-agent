@@ -1,27 +1,43 @@
-/* On a place with empty squares. Picking one changes the words to copy. If somebody is already working on a
-   square, GitHub's public list says so: branches named add/<place>/<record>. Nothing else is read from it,
-   and if GitHub doesn't answer, the page stays as it is. */
-const picked = document.querySelector<HTMLElement>('#picked'), first = picked?.textContent ?? '';
-export {};
-const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+/* The twelve records of a place. A missing one opens in place, under its own row. If somebody is already adding one,
+   /live.json says so, and if it doesn't answer, the page stays as it is. */
+import type { Live } from '../country/live.ts';
 
-for (const b of buttons) b.addEventListener('click', () => {
-  const on = b.getAttribute('aria-pressed') !== 'true';
-  /* A question to begin with and its square are the same record, so both show it. */
-  for (const x of buttons) x.setAttribute('aria-pressed', String(x.dataset.pick === b.dataset.pick && on));
-  if (picked) picked.textContent = on ? `${first}\nStart with this record: ${b.dataset.pick}.` : first;
-});
-
-const REPO = 'pejmanjohn/civic-agent', WEEK = 7 * 864e5, place = location.pathname.slice(1).replace(/\/$/, ''), busy = document.querySelector<HTMLElement>('#busy');
-if (busy && place && !place.startsWith('_')) {
-  fetch(`https://api.github.com/repos/${REPO}/pulls?state=open&per_page=100`, { headers: { accept: 'application/vnd.github+json' } })
-    .then((r) => (r.ok ? r.json() : []))
-    .then((pulls: { updated_at: string; head: { ref: string } }[]) => {
-      const records = new Set(pulls.filter((p) => Date.now() - Date.parse(p.updated_at) < WEEK).map((p) => p.head.ref).filter((ref) => /^add\/[a-z0-9/-]+$/.test(ref) && ref.startsWith(`add/${place}/`)).map((ref) => ref.slice(place.length + 5).split('-')[0]));
-      const names = buttons.filter((b) => records.has((b.parentElement as HTMLElement).dataset.record ?? ''));
-      for (const b of names) b.querySelector('.top')!.append(Object.assign(document.createElement('span'), { textContent: 'Someone is on it' }));
-      if (!names.length) return;
-      busy.textContent = `Somebody is working on this place now: ${names.map((b) => b.dataset.pick!.toLowerCase()).join(', ')}.`;
-      busy.hidden = false;
-    }).catch(() => {});
+const all = [...document.querySelectorAll<HTMLButtonElement>('button.leaf')], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const panel = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls')!)!, isOpen = (b: HTMLButtonElement) => b.getAttribute('aria-expanded') === 'true';
+/** The small arrow points at the record that was picked. */
+function point(b: HTMLButtonElement) {
+  const p = panel(b);
+  if (innerWidth > 760) p.style.setProperty('--at', `${b.offsetLeft - p.offsetLeft + b.offsetWidth / 2}px`); else p.style.removeProperty('--at');
+  return p;
 }
+function toggle(b: HTMLButtonElement) {
+  for (const x of all) { const on = x === b && !isOpen(x); x.setAttribute('aria-expanded', String(on)); panel(x).hidden = !on; }
+  const p = point(b);
+  if (p.hidden) return;
+  const wide = innerWidth > 760;
+  if (p.getBoundingClientRect().bottom > innerHeight) (wide ? p : b).scrollIntoView({ block: wide ? 'end' : 'start', behavior: calm ? 'auto' : 'smooth' });
+}
+for (const b of all) b.addEventListener('click', () => toggle(b));
+addEventListener('resize', () => all.filter(isOpen).forEach(point));
+document.querySelectorAll<HTMLElement>('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
+  const b = all.find((x) => x.dataset.rec === a.dataset.open);
+  if (!b) return;
+  e.preventDefault();
+  if (!isOpen(b)) toggle(b);
+  b.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  b.focus({ preventScroll: true });
+}));
+
+const place = location.pathname.slice(1).replace(/\/$/, ''), ago = (since: string) => { const m = Math.max(1, Math.round((Date.now() - Date.parse(since)) / 6e4)); return m < 60 ? `${m} ${m === 1 ? 'minute' : 'minutes'} ago` : m < 2880 ? `${Math.round(m / 60)} ${Math.round(m / 60) === 1 ? 'hour' : 'hours'} ago` : `${Math.round(m / 1440)} days ago`; };
+const STEP: Record<string, (since: string) => string> = { held: (t) => `Picked up ${ago(t)}`, sent: (t) => `Sent in ${ago(t)}`, checked: () => 'Waiting for a reader', ready: () => 'Coming on soon' };
+if (all.length && place && !place.startsWith('_')) fetch('/live.json').then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
+  for (const n of live?.now ?? []) {
+    const st = n.place === place && STEP[n.step] ? all.find((b) => b.dataset.rec === n.record)?.querySelector('.st') : undefined;
+    if (st) st.replaceChildren(Object.assign(document.createElement('u'), { textContent: STEP[n.step](n.since) }));
+  }
+  /* The name of who added a record, when its page was built before the name was known. */
+  for (const n of live?.new ?? []) {
+    const small = n.place === place && n.by ? document.querySelector(`a.leaf[href="/${CSS.escape(n.id).replaceAll('\\/', '/')}"] small`) : undefined;
+    if (small && !small.textContent!.includes('Added by')) small.append(` Added by ${n.by}.`);
+  }
+}).catch(() => {});

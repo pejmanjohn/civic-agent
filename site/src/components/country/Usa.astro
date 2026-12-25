@@ -7,16 +7,17 @@ import { num } from '../../country/words.ts';
 
 const all = states(), on = all.filter((s) => s.lit), order = [...on, ...all.filter((s) => !s.lit)];
 const stamp = createHash('sha256').update((await Promise.all([lights(dots(), false), lights(dots(), true)])).map((b) => b.toString('base64')).join('')).digest('hex').slice(0, 8);
-const says = (s: (typeof all)[number]) => `${num(s.all)} governments. ${s.lit ? `${num(s.lit)} on.` : 'All off.'}`;
+const underway = (s: (typeof all)[number]) => s.lit / s.all >= 0.1;
+const says = (s: (typeof all)[number]) => `${num(s.all)} places. ${s.lit ? `${num(s.lit)} on.` : 'All off.'}`;
 const [left, top, wide, high] = FRAME, only = on.length === 1 ? stateBox(on[0].id) : undefined;
 /* The territories sit in open water, far from where they are, so they carry their names. */
 const isles = [{ of: ['pr', 'vi'], says: 'Puerto Rico, Virgin Islands' }, { of: ['gu', 'mp', 'as'], says: 'Guam, Northern Marianas, American Samoa' }].map(({ of, says }) => {
   const boxes = of.map(stateBox), x = (Math.min(...boxes.map((b) => b[0])) + Math.max(...boxes.map((b) => b[2]))) / 2, y = Math.max(...boxes.map((b) => b[3]));
   return { says, left: (((x - left) / wide) * 100).toFixed(1), top: (((y - top + 4) / high) * 100).toFixed(1) };
 });
-/* A state with a few lights gets each of them by name, so one new place can be found from across the country.
+/* A state looks underway only once a tenth of it is. Before that, a few lights get names, so one new place can be found from across the country.
    A name goes on the side with more room, and is left out where it would touch another. */
-const FEW = 5, lone = on.length > 1 ? on.filter((s) => s.lit <= FEW).flatMap((s) => dots().filter((d) => d.state === s.id && d.lit)).flatMap((d) => { const at = onMap(d); return at ? [{ name: d.name.replace(/ Town$/, ''), x: at[0], y: at[1] }] : []; }) : [];
+const FEW = 5, lone = on.length > 1 ? on.filter((s) => s.lit <= FEW).flatMap((s) => dots().filter((d) => d.state === s.id && d.lit)).flatMap((d) => { const at = onMap(d); return at ? [{ name: d.name, x: at[0], y: at[1] }] : []; }) : [];
 /** Which names fit beside their lights on a map this many pixels wide, and on which side. */
 function fit(width: number, gap: number) {
   const k = width / wide, taken: { left: number; right: number; y: number }[] = [];
@@ -34,9 +35,9 @@ function fit(width: number, gap: number) {
 const names = [...fit(860, 16).map((n) => ({ ...n, on: 'roomy' })), ...fit(320, 11).map((n) => ({ ...n, on: 'tight' }))];
 ---
 <div class="usa" id="usa">
-  <svg viewBox={FRAME.join(' ')} role="group" aria-label="Map of the United States. Each point is one government. Each state is a link.">
-    {order.map((s) => <a href={`/${s.id}`} class={s.lit ? 'on' : undefined} style={s.lit ? `--share:${(s.lit / s.all).toFixed(2)}` : undefined} data-name={s.name} data-says={says(s)} aria-label={`${s.name}. ${says(s)}`}><path id={`s-${s.id}`} d={statePath(s.id)} /></a>)}
-    {on.map((s) => <use class="rim" href={`#s-${s.id}`} style={`--share:${(s.lit / s.all).toFixed(2)}`} />)}
+  <svg viewBox={FRAME.join(' ')} role="group" aria-label="Map of the United States. Each point is a state, county, city, town, school district, special district or tribe. Each state is a link.">
+    {order.map((s) => <a href={`/${s.id}`} class={underway(s) ? 'on' : undefined} style={underway(s) ? `--share:${(s.lit / s.all).toFixed(2)}` : undefined} data-name={s.name} data-says={says(s)} aria-label={`${s.name}. ${says(s)}`}><path id={`s-${s.id}`} d={statePath(s.id)} /></a>)}
+    {on.filter(underway).map((s) => <use class="rim" href={`#s-${s.id}`} style={`--share:${(s.lit / s.all).toFixed(2)}`} />)}
     {(['off', 'on'] as const).map((k) => <image href={`/map/lights-${k}.webp?v=${stamp}`} x={left} y={top} width={wide} height={high} />)}
     {lone.map((p) => <g class="lone"><circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="9" /><circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="3.4" /></g>)}
     {only && only[1] < 60 && <line class="lead" x1={only[0] + (only[2] - only[0]) * 0.66} x2={only[0] + (only[2] - only[0]) * 0.66} y1={only[1] - 15} y2={only[1] + 13} />}
