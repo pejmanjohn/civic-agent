@@ -69,7 +69,7 @@ class NationalTest(unittest.TestCase):
 
     def test_it_builds_and_prints_the_page(self):
         self.assertEqual(self.failed, 0, self.said.getvalue())
-        self.assertIn("16,851 cities and towns", self.said.getvalue())
+        self.assertIn("16,853 cities and towns", self.said.getvalue())
         self.assertIn("people live in Eugene", self.said.getvalue())
 
     def test_the_page_holds_the_starting_place_and_every_state(self):

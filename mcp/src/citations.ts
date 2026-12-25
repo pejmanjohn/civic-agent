@@ -7,9 +7,11 @@ import { congress } from "./congress.ts";
 import { legislature } from "./legislature.ts";
 import { figure } from "./national.ts";
 import { countryDocument } from "./country.ts";
+import { citedCouncil, councilText } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
 import type { Visit } from "./help.ts";
 import { pages } from "./routes.ts";
+import { taxId, taxRules } from "./taxes.ts";
 
 const citation = z.object({ id: z.string(), title: z.string(), url: z.string() });
 export const listOutput = z.object({
@@ -49,6 +51,8 @@ const cite = (a: Cited) => ({
 });
 
 export async function searchFigures(db: Databases, query: string, visit: Visit) {
+  const council = await citedCouncil(db, query);
+  if (council) return { results: council };
   const [data, found] = await Promise.all([
     findAnswers(db, query, visit),
     // The same figure as find_data comes first here, too.
@@ -58,6 +62,7 @@ export async function searchFigures(db: Databases, query: string, visit: Visit) 
       answer_page?: string;
       not_here?: string;
       summary?: string;
+      tax_rules?: { id: string };
     }>,
   ]);
   const { meaning: is } = found;
@@ -92,6 +97,17 @@ export async function searchFigures(db: Databases, query: string, visit: Visit) 
       ],
     };
   }
+  if (found.tax_rules)
+    return {
+      results: [
+        {
+          id: found.tax_rules.id,
+          title: found.question!,
+          answer: found.summary,
+          url: found.answer_page!,
+        },
+      ],
+    };
   const answers = [
     ...("answer" in data && data.answer ? [data.answer] : []),
     ...("country_answer" in data ? [data.country_answer] : []),
@@ -155,6 +171,18 @@ export async function fetchFigure(db: Databases, id: string) {
       url: said.look_up.house_member,
       text: JSON.stringify(said),
     };
+  }
+  if (id.startsWith("taxes:")) {
+    const { place, asked } = taxId(id);
+    const { place: p } = await readPlace(db, place);
+    const said = await taxRules(db, p, p.state_name ?? p.name, asked);
+    if (!said) throw new UserError("Unknown answer. Use the exact id from search.");
+    return { id, title: "Tax rules: " + p.name, url: said.page, text: JSON.stringify(said) };
+  }
+  if (id.startsWith("council:")) {
+    const said = await councilText(db, id);
+    if (!said) throw new UserError("Unknown answer. Use the exact id from search.");
+    return said;
   }
   if (id.startsWith("legislature:")) {
     const said = await legislature(db, id.slice(12));

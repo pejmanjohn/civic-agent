@@ -14,6 +14,10 @@ interface Options {
   failed?: string;
   /** Also ask the server, once typing pauses. Its matches come first, and the list still works without them. */
   ask?: (typed: string) => Promise<Item[]>;
+  /** Lines that need no server, shown at the first letters and kept while the server is asked. */
+  now?: (typed: string) => Item[];
+  /** What Enter does with the words themselves, unless somebody moved to a line of the list. Says whether it took them. */
+  enter?: (typed: string) => boolean;
   /** Keep the picked name in the box, and show the whole list on a click. For the blank in a question. */
   keep?: boolean;
 }
@@ -25,7 +29,7 @@ const make = (tag: string, props: Record<string, string> = {}, ...kids: (Node | 
   return node;
 };
 
-export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, ask, hint }: Options) {
+export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, ask, now, enter, hint }: Options) {
   const box = input.closest<HTMLElement>('.combo')!, id = `${input.id}-list`, ghost = box.querySelector('.ghost');
   const list = make('ul', { class: 'list', role: 'listbox', id, 'aria-label': input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent ?? 'Matches', hidden: '' });
   const status = make('span', { class: 'sr', role: 'status' });
@@ -37,7 +41,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
 
   let all: Item[] | undefined = Array.isArray(items) ? items : undefined, loading: Promise<void> | undefined, broken = false;
   let answered = { typed: '', items: [] as Item[] }, timer: ReturnType<typeof setTimeout> | undefined;
-  let hits: Item[] = [], at = 0, kept = input.value, whole = false;
+  let hits: Item[] = [], at = 0, moved = false, kept = input.value, whole = false;
   const load = () => (all || loading ? loading : (loading = (items as () => Promise<Item[]>)().then((got) => { all = got; broken = false; }, () => { broken = true; loading = undefined; }).then(() => { if (!list.hidden) open(whole); })));
   /* The ghost gives the box its size. Closed, it is the name people read, and it can wrap. Open, it follows the typing. */
   const fit = () => {
@@ -78,7 +82,8 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   const again = () => { place(); if (hits.length) mark(at); };
   const choose = (i: number) => {
     const hit = hits[i];
-    if (!hit) return;
+    if (hit?.enter) { if (enter?.(input.value.trim())) { clearTimeout(timer); close(); } return; }
+    if (!hit || (!keep && !hit.href && !hit.subject)) return;
     if (keep) kept = hit.label; else input.value = '';
     close();
     /* A phone's keyboard would stay up and cover the answer. */
@@ -89,14 +94,14 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   function open(everything = false) {
     whole = everything;
     if (everything) input.value = '';
-    const typed = input.value.trim(), first = answered.typed === typed ? answered.items : [], waiting = ask && answered.typed !== typed;
+    const typed = input.value.trim(), first = answered.typed === typed ? answered.items : now?.(typed) ?? [], waiting = ask && answered.typed !== typed;
     if (!all && !first.length) { hits = []; say(broken ? failed : 'Loading names'); }
     else {
       const near = everything ? all! : find(all ?? [], input.value, keep ? 40 : 12);
       hits = [...first, ...near.filter((n) => !first.some((f) => f.href === n.href))].slice(0, keep ? 40 : 14);
       if (hits.length) {
         list.replaceChildren(...hits.map((h, i) => {
-          const li = make('li', { role: 'option', id: `${id}-${i}` }, make('span', {}, h.label), make('span', {}, h.sub));
+          const li = make('li', { role: 'option', id: `${id}-${i}`, ...(h.head && { 'data-head': h.head }) }, make('span', {}, h.label), make('span', {}, h.sub));
           li.addEventListener('click', () => choose(i));
           return li;
         }));
@@ -128,6 +133,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   input.addEventListener('focus', () => { load(); if (keep) input.select(); });
   input.addEventListener('click', (e) => { if (keep && (list.hidden || onArrow(e))) { load(); open(true); } });
   const later = () => {
+    moved = false;
     clearTimeout(timer);
     const typed = input.value.trim();
     if (!ask || typed.length < 2) return;
@@ -139,12 +145,19 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       if (!keep && !input.value.trim()) return;
       e.preventDefault();
+      moved = true;
       if (list.hidden) open(keep); else if (hits.length) mark((at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length);
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (!list.hidden) choose(at); else if (keep) open(true);
+      const typed = input.value.trim();
+      if (enter && typed && !(moved && !list.hidden) && enter(typed)) { clearTimeout(timer); close(); }
+      else if (!list.hidden) choose(at); else if (keep) open(true);
     } else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); close(); }
   });
   fit();
-  return { set(value: string) { kept = value; if (list.hidden) { input.value = value; fit(); } } };
+  return {
+    set(value: string) { kept = value; if (list.hidden) { input.value = value; fit(); } },
+    /** Opens the list on these lines, under the words that are in the box. */
+    offer(items: Item[]) { clearTimeout(timer); answered = { typed: input.value.trim(), items }; open(); },
+  };
 }

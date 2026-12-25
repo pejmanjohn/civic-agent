@@ -8,8 +8,10 @@ import io
 import json
 import os
 import re
+import struct
 import subprocess
 import unicodedata
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -160,7 +162,8 @@ def display(x):
 
 def places(rows):
     ids = allocate(rows)
-    counties = {x["geoid"]: p for p, x in zip(ids, rows) if x["kind"] == "county"}
+    # New York City holds its five counties, and not the other way round.
+    counties = {x["geoid"]: p for p, x in zip(ids, rows) if x["kind"] == "county" and x["geoid"] not in BOROUGHS}
     for x, p in zip(rows, ids):
         kind = KINDS.get(x["kind"], x["kind"])
         parents = [counties[c] for c in x["county_fips"].split("|") if c in counties and counties[c] != p]
@@ -178,7 +181,9 @@ def identity(x):
 
 
 def retain(data, previous, changes):
+    previous = list(previous)
     assigned = {identity(r): r["id"] for r in previous}
+    order = {r["id"]: r.get("county", "") for r in previous}
     occupied = set(assigned.values()) | {x["id"] for x in changes}
     retired = {x["id"] for x in changes if x["action"] in ("merge", "end")}
     missing = set(assigned) - {identity(x) for x in data}
@@ -208,6 +213,10 @@ def retain(data, previous, changes):
             raise ValueError(f"Place conflicts with a source folder: {x['id']}")
         if x.get("county"):
             x["county"] = "|".join(mapped[k] for k in x["county"].split("|"))
+            # Which county comes first was put right by hand for many. While the counties are the same, their order stays.
+            before = order.get(x["id"], "")
+            if set(before.split("|")) == set(x["county"].split("|")):
+                x["county"] = before
 
 
 def write(data):
@@ -372,6 +381,57 @@ def states(raw):
         yield {name: dbf.read(size).decode().strip() for name, size in fields}
 
 
+def outlines(raw):
+    """Each state's edges as the Census Bureau draws them, its water included: (state, [(x, y, next x, next y)]). Alaska's last islands
+    are past the date line, so what is east of it is counted on from -180."""
+    shapes = member(raw / "state26.zip", ".shp").read()
+    at = 100
+    for state in states(raw):
+        size = 2 * int.from_bytes(shapes[at + 4:at + 8], "big")
+        parts, count = struct.unpack_from("<2i", shapes, at + 44)
+        starts = struct.unpack_from(f"<{parts}i", shapes, at + 52)
+        flat = struct.unpack_from(f"<{2 * count}d", shapes, at + 52 + 4 * parts)
+        xs, ys = [x - 360 if x > 0 and state["STUSPS"] == "AK" else x for x in flat[::2]], flat[1::2]
+        yield state["STUSPS"].lower(), [(xs[i], ys[i], xs[i + 1], ys[i + 1]) for a, b in zip(starts, (*starts[1:], count)) for i in range(a, b - 1)]
+        at += 8 + size
+
+
+def positions(raw, data):
+    """Hold every city, town and county against the outline of its own state, and keep the box around each state for the tests."""
+    points, boxes, outside = defaultdict(list), [], []
+    for x in data:
+        if x["kind"] in ("city", "town", "county") and x["lat"]:
+            st, lon = x["id"].split("/")[0], float(x["lon"])
+            points[st].append((float(x["lat"]), lon - 360 if lon > 0 and st == "ak" else lon, x["id"]))
+    for st, edges in outlines(raw):
+        here = sorted(points[st])
+        lats, inside = [p[0] for p in here], [False] * len(here)
+        for x1, y1, x2, y2 in edges:
+            for i in range(bisect_left(lats, min(y1, y2)), bisect_left(lats, max(y1, y2))):
+                inside[i] ^= here[i][1] < x1 + (lats[i] - y1) * (x2 - x1) / (y2 - y1)
+        outside += [p[2] for p, yes in zip(here, inside) if not yes]
+        xs, ys = [e[0] for e in edges], [e[1] for e in edges]
+        boxes.append((st, *(f"{v:.4f}" for v in (min(xs), min(ys), max(xs), max(ys)))))
+    assert not outside, outside
+    evidence("state-boxes.tsv", "state west south east north", boxes)
+
+
+def run_by_cities(raw, county, data):
+    """The counties that a city's government runs. They have no row, so the city answers to the county's name too. It is the largest
+    city of a county with no government of its own, when its government is called more than a city or it has over nine tenths of the land."""
+    city, joined = gaz(raw, "place"), whole(raw)
+    held, here, largest = {x["census_id"]: x for x in data if x["census_id"]}, {x["geoid"] for x in data if x["kind"] == "county"}, {}
+    for x in sheet(raw / "units26.zip", 1):
+        code, r = x["FIPS_STATE"] + x["FIPS_COUNTY"], held.get(x["CENSUS_ID_PID6"], {})
+        if r.get("kind") == "city" and code in county and code not in here:
+            largest[code] = max(largest.get(code, r), r, key=lambda r: int(r["population"] or 0))
+    for code, r in largest.items():
+        number, name = r["geoid"], county[code]["NAME"]
+        land = int(city.get(joined[number][2] if number in joined else number, {}).get("ALAND", 0)) / int(county[code]["ALAND"])
+        if name.endswith((" County", " Parish")) and name != r["name"] and (land > 0.9 or r["function"] not in ("City", "Town", "Village", "Borough")):
+            yield code, name, r["id"]
+
+
 # Anyone can make a page on these, so an address there says nothing about who runs it.
 BY_PATH = set("""google.com facebook.com instagram.com twitter.com x.com linkedin.com youtube.com geocities.com wikipedia.org manta.com
 answers.com familyeducation.com myschoolonline.com edline.net eboard.com youseemore.com tinyurl.com""".split())
@@ -468,6 +528,22 @@ def puerto_rico(raw, county):
         yield row
 
 
+# New York City's five counties are "substantially consolidated with the city for governmental purposes and are not counted as
+# operating governments" (Census Bureau, Individual State Descriptions, 2022, page 214). So they aren't in its list, and people
+# still ask about them. They have an address and no Census number.
+BOROUGHS = {"36005": "the Bronx", "36047": "Brooklyn", "36061": "Manhattan", "36081": "", "36085": "Staten Island"}
+
+
+def boroughs(raw, county):
+    pop = {x["STATE"] + x["COUNTY"]: x["POPESTIMATE2024"] for x in text_rows(raw / "sub25.csv", "latin1") if x["SUMLEV"] == "050"}
+    for code, called in BOROUGHS.items():
+        name = county[code]["NAME"]
+        row = dict(kind="county", state="NY", name="COUNTY OF " + name.removesuffix(" County").upper(), plain_name=name + f" ({called})" * bool(called),
+                   population=pop[code], population_year=2024, function="County")
+        point(row, county[code])
+        yield row
+
+
 STATES = """Alabama Alaska Arizona Arkansas California Colorado Connecticut Florida Idaho Indiana Iowa Kansas Louisiana Maine Massachusetts
 Michigan Minnesota Mississippi Montana Nebraska Nevada Oklahoma Oregon Texas Utah Virginia Washington Wisconsin Wyoming""".split() + [
     "New Mexico", "New York", "North Carolina", "North Dakota", "Rhode Island", "South Carolina", "South Dakota"]
@@ -493,27 +569,147 @@ def tribes(raw):
                    website=site(a["website"]))
 
 
-def local(raw, county, dc, ccd, state):
+OPEN = {"Open", "New", "Added", "Reopened", "Changed Boundary/Agency"}
+LEVEL = "03 - ELEMENTARY AND SECONDARY"
+
+
+def regular(agency):
+    """An open school district, and not a charter, a service agency or a state's own school. Bureau of Indian Education schools are federal."""
+    return agency.get("UPDATED_STATUS_TEXT") in OPEN and agency["LEA_TYPE"] in ("1", "2") and agency["ST"] != "BI"
+
+
+def why_not(agency, run, schools, ccd):
+    """Why an open school district has no address of its own here, or "" when it should have one. `run` is its line in the Census
+    Bureau's list of school systems that another government runs."""
+    if run and run["UNIT_TYPE"][0] != "0":
+        return "run by its " + {"1": "county", "2": "city", "3": "town"}.get(run["UNIT_TYPE"][0], "parent government")
+    if agency["ST"] in PAIRED:
+        return "shares one board with the district beside it"
+    if agency["LEAID"] not in schools:
+        return "no area on the Census Bureau's school map"
+    if sum(a["ST"] == agency["ST"] and regular(a) and lea in schools for lea, a in ccd.items()) == 1:
+        return "the only one, run by the state or territory"
+    return "" if int(agency["OPERATIONAL_SCHOOLS"] or 0) else "runs no school"
+
+
+def left_out(county, ccd, taken, parents, schools, edge, land, pop):
+    """The open school districts that the Census Bureau's list of governments doesn't count as governments of their own.
+
+    It files a district that a state has taken over under the state, so Blytheville, Arkansas had no address here. And it lacks a few
+    that are new. Each has land on the Bureau's school map and runs a school. A district that a city or county runs is on that
+    government's page, and Hawaii and the District of Columbia run their only one themselves."""
+    for lea, agency in sorted(ccd.items()):
+        run = parents.get(lea)
+        if lea in taken or why_not(agency, run, schools, ccd):
+            continue
+        row = dict(name=run["UNIT_NAME"].strip() if run else agency["LEA_NAME"].upper(), plain_name=schools[lea]["NAME"], state=agency["ST"], census_id="", kind="school",
+                   active="Y", website=site(agency["WEBSITE"]) or site((run or {}).get("WEB_ADDRESS")), nces_id=lea, function=(run or {}).get("SCHOOL_LEVEL_DESCRIPTION") or LEVEL)
+        point(row, schools[lea])
+        if lea in pop:
+            row.update(population=pop[lea], population_year=2025)
+        codes = edge.get(lea, set())
+        most = max(sorted(codes), key=lambda c: land.get((lea, c), 0))
+        row.update(county_fips="|".join(sorted(codes, key=lambda c: (c != most, c))), counties="|".join(county[k]["NAME"] for k in sorted(codes)))
+        yield row
+
+
+# Where an elementary and a high school district share one board, the Census Bureau counts them as one government, and so do we.
+PAIRED = {"MT", "CA"}
+
+
+# What a district's name says about its kind. "Steel Valley SD" and "STEEL VALLEY SCHOOL DISTRICT" are one.
+SAYS_SCHOOL = set("school schools district public unified community unit cusd sd isd sau of the and no regional reg area".split())
+
+
+def same_name(units, nces, ccd, schools, state):
+    """{Census number: federal number} for the districts that the finance file has no open one for, when exactly one open district
+    of the state, and one of ours, has the name."""
+    def plain(text):
+        words = re.findall(r"[a-z]+", readable(text.upper()).lower())
+        return " ".join(sorted(set(words) - SAYS_SCHOOL))
+
+    taken = {nces[x["CENSUS_ID_PID6"]] for x in units if ccd.get(nces.get(x["CENSUS_ID_PID6"]), {}).get("UPDATED_STATUS_TEXT") in OPEN}
+    theirs, ours = defaultdict(set), defaultdict(list)
+    for lea, agency in ccd.items():
+        if regular(agency) and lea not in taken and lea in schools and agency["ST"] not in PAIRED:
+            for name in {plain(agency["LEA_NAME"]), plain(schools[lea]["NAME"])}:
+                theirs[agency["ST"], name].add(lea)
+    for x in units:
+        if x["ACTIVE"] == "Y" and nces.get(x["CENSUS_ID_PID6"]) not in taken:
+            ours[state[x["FIPS_STATE"]], plain(x["UNIT_NAME"])].append(x["CENSUS_ID_PID6"])
+    return {found[0]: min(theirs[key]) for key, found in ours.items() if key[1] and len(found) == len(theirs.get(key, ())) == 1}
+
+
+def whole(raw):
+    """The cities that joined with their county, from the estimates file: {the number of the city, or of its "balance": (the number of
+    the whole, its line, the number of its balance)}. The balance is the city without the towns inside it that kept a government, so
+    its residents are only a part: 899,274 of the 908,776 that Indianapolis had in 2024."""
+    lines, rest = {}, {}
+    for x in text_rows(raw / "sub25.csv", "latin1"):
+        if x["SUMLEV"] == "170":
+            lines[x["STATE"] + x["CONCIT"]] = x
+        elif x["SUMLEV"] == "172" and x["NAME"].endswith("(balance)"):
+            rest[x["STATE"] + x["CONCIT"]] = x["STATE"] + x["PLACE"]
+    return {number: (key, x, rest[key]) for key, x in lines.items() for number in (key, rest[key])}
+
+
+KIND_WORDS = re.compile(r"\b(?:city|town|township|village|borough|plantation|parish|county|consolidated|unified|metro|metropolitan|government|of|the)\b")
+
+
+def base_name(name):
+    return " ".join(KIND_WORDS.sub(" ", name.lower()).split())
+
+
+def elsewhere(x, key, maps, alone, listed):
+    """Where a government is whose number isn't on the Bureau's map as a working one, with why: (its line on the map, the reason).
+    `alone` are the counties with no government of their own, and `listed` the numbers that other governments have."""
+    city, town, county = maps
+    st, typ, name = key[:2], len(key), base_name(x["UNIT_NAME"])
+    mine = city if typ == 7 else town
+    # A parish or county that a city's government runs. The city's own number belongs to a town that no longer has a government.
+    if st + x["FIPS_COUNTY"] in alone and base_name(county[st + x["FIPS_COUNTY"]]["NAME"]) == name:
+        return county[st + x["FIPS_COUNTY"]], "governs its whole county"
+    # The land under the same number. The Bureau draws it, and no longer as a town with a government.
+    if key in mine and base_name(re.sub(r" (?:CDP|UT)$", "", mine[key]["NAME"])) == name:
+        return mine[key], "the map has its land, and no government there"
+    # The same town in another county, or a town of exactly the same name in the same county, with a number no other government has.
+    for says, found in (("its county has another number on the map", [g for k, g in mine.items() if typ == 10 and k[:2] == st and k[5:] == key[5:]]),
+                        ("has another number on the map", [g for k, g in mine.items() if k[:2] == st and k not in listed and base_name(re.sub(r" CDP$", "", g["NAME"])) == name])):
+        found = [g for g in found if g["FUNCSTAT"] == "A"]
+        if len(found) == 1:
+            return found[0], says
+    return None, "not on the Census Bureau's 2026 map"
+
+
+def local(raw, county, dc, ccd, state, reasons, placed):
     city, town = gaz(raw, "place"), gaz(raw, "cousubs")
     schools = {k: v for level in ("elsd", "scsd", "unsd") for k, v in gaz(raw, level).items()
                if not k.endswith("99999")}
-    parts = defaultdict(set)
-    consolidated = {}
+    parts, parish = defaultdict(set), {}
     for x in text_rows(raw / "sub25.csv", "latin1"):
         if x["SUMLEV"] == "157":
             parts[x["STATE"] + x["PLACE"]].add(x["STATE"] + x["COUNTY"])
-        if x["SUMLEV"] == "170":
-            consolidated[x["STATE"] + x["CONCIT"]] = x["NAME"]
-    edge = defaultdict(set)
+        if x["SUMLEV"] == "050":
+            parish[x["STATE"] + x["COUNTY"]] = x
+    joined, governments = whole(raw), list(sheet(raw / "units26.zip", 1))
+    alone = county.keys() - {x["FIPS_STATE"] + x["FIPS_COUNTY"] for x in governments if x["UNIT_TYPE"][0] == "1"}
+    listed = {x["FIPS_STATE"] + x["FIPS_PLACE"] for x in governments if x["UNIT_TYPE"][0] == "2"}
+    edge, land = defaultdict(set), {}
     for x in sheet(raw / "grf.zip", suffix="lea_county.xlsx"):
         edge[x["LEAID"]].add(x["STCOUNTY"])
+        land[x["LEAID"], x["STCOUNTY"]] = float(x["LANDAREA"])
     with (raw / "saipe25.txt").open(encoding="latin1") as f:
         pop = {r[:2] + r[3:8]: int(r[82:90]) for r in f}
     nces = {x["PID6"]: x["NCESID"] for x in sheet(raw / "schools24.xlsx", limit=10)}
     assert len(nces) == 14077 and len(pop) == 13119
     kinds = {"1": "county", "2": "municipality", "3": "township", "4": "special", "5": "school"}
+    units, dependents = (list(sheet(raw / "units26.zip", i)) for i in (3, 4))
+    nces.update(same_name(units + dependents, nces, ccd, schools, state))
+    parents = {nces[x["CENSUS_ID_PID6"]]: x for x in dependents if x["CENSUS_ID_PID6"] in nces}
+    yield from left_out(county, ccd, {nces.get(x["CENSUS_ID_PID6"]) for x in units}, parents, schools, edge, land, pop)
+    reasons.update((lea, why_not(a, parents.get(lea), schools, ccd)) for lea, a in ccd.items() if regular(a))
     for i in (1, 2, 3):
-        for x in sheet(raw / "units26.zip", i):
+        for x in governments if i == 1 else sheet(raw / "units26.zip", i):
             pid = x["CENSUS_ID_PID6"]
             typ = x["UNIT_TYPE"][0] if i == 1 else str(i + 2)
             st = x["FIPS_STATE"]
@@ -542,16 +738,27 @@ def local(raw, county, dc, ccd, state):
                         codes = parts.get(key, codes)
                     if typ == "1":
                         row["plain_name"] = geo["NAME"]
-                elif typ == "2":
-                    key = {"0947515": "0947500", "1304204": "1304200", "1836003": "1836000"}.get(key, key)
-                    if key in consolidated:
-                        row.update(geoid=key, geo_name=consolidated[key])
+                elif key in joined:
+                    number, line, balance = joined[key]
+                    point(row, city[balance])
+                    row.update(geoid=number, geo_name=line["NAME"])
+                    if int(row["population_year"] or 0) >= 2020:
+                        row["population"] = line["POPESTIMATE" + row["population_year"]]
+                    placed.append((pid, name, "the middle of the city without the towns inside it"))
+                else:
+                    geo, why = elsewhere(x, key, (city, town, county), alone, listed)
+                    if geo:
+                        point(row, geo)
+                        row["geo_name"] = geo["NAME"] if geo.get("FUNCSTAT") == "A" else ""      # "Mitchell UT" isn't what anybody calls it.
+                        if geo is county.get(co) and int(row["population_year"] or 0) >= 2020:
+                            row["population"] = parish[co]["POPESTIMATE" + row["population_year"]]
+                    placed.append((pid, name, why if geo else "no position: " + why))
             if i == 3 and pid in nces:
                 lea = row["nces_id"] = nces[pid]
                 agency = ccd.get(lea, {})
                 if lea[:2] == st and agency:
                     row["website"] = row["website"] or site(agency["WEBSITE"])
-                    if agency["UPDATED_STATUS_TEXT"] == "Open":
+                    if agency["UPDATED_STATUS_TEXT"] in OPEN:
                         if lea in pop:
                             row.update(population=pop[lea], population_year=2025)
                         if lea in schools:
@@ -665,15 +872,35 @@ def build(raw):
     ccd = {x["LEAID"]: x for x in csv.DictReader(
         io.TextIOWrapper(member(raw / "districts26.zip", ".csv"), encoding="utf-8-sig"))}
     county = gaz(raw, "counties")
-    dc = {}
-    rows = [defaultdict(str, x) for group in (national(raw, state, dc), local(raw, county, dc, ccd, state),
-                                             puerto_rico(raw, county), tribes(raw)) for x in group]
-    assert len(rows) == 92438
+    dc, reasons, placed = {}, {}, []
+    rows = [defaultdict(str, x) for group in (national(raw, state, dc), local(raw, county, dc, ccd, state, reasons, placed),
+                                             puerto_rico(raw, county), boroughs(raw, county), tribes(raw)) for x in group]
+    assert len(rows) == 92488
     data = list(places(rows))
     washington(data, ccd)
     previous = (row for p in ROOT.glob("*.csv") if p.name != "changes.csv" for row in text_rows(p))
-    retain(data, previous, list(text_rows(ROOT / "changes.csv")))
+    changes = list(text_rows(ROOT / "changes.csv"))
+    retain(data, previous, changes)
+    # The Census Bureau's list of governments can keep one for a while after it ended.
+    ended = {x["id"] for x in changes if x["action"] in ("merge", "end")}
+    for x in data:
+        if x["id"] in ended:
+            x["active"] = "N"
+    # What websites.py found out about addresses that no longer opened.
+    held = {r["place"]: r for r in text_rows(ROOT / "websites" / "checked.csv")}
+    for x in data:
+        found = held.get(x["id"])
+        if found and x["website"] in (found["was"], found["website"]):
+            x["website"] = found["website"]
     audit(raw, state, data, ccd)
+    positions(raw, data)
+    evidence("joined-counties.tsv", "geoid county place", run_by_cities(raw, county, data))
+    # The places whose number isn't on the Bureau's map as a working government, and where they stand instead.
+    evidence("positions.tsv", "census_id name position", placed)
+    # Every open district of the newest federal list, and why it isn't here when it isn't. test_registry.py holds our list against it.
+    here = {x.get("nces_id") for x in data}
+    evidence("open-districts.tsv", "nces_id name why_not_here",
+             [(lea, "", "") if lea in here else (lea, ccd[lea]["LEA_NAME"], why) for lea, why in reasons.items()])
     return data
 
 

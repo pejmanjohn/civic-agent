@@ -4,6 +4,8 @@ import { names, normalize } from "../src/lookup.ts";
 /** In these states a large township is the town people live in, and they say Edison. In others it lies around the cities. */
 const OWN_TOWN = /^(?:nj|pa|mi)\//;
 const LARGE = 10_000;
+/** Everybody in New York lives in a city or a town, and nobody says Town of Brookhaven. */
+const TOWN_OF = /^ny\//;
 const ONLY_A_WORD = /^(?:upper|lower|middle|north|south|east|west|center|central)$/;
 
 export function indexNames(db, rows) {
@@ -22,8 +24,8 @@ export function indexNames(db, rows) {
     for (const text of said) if (text) term.run(text, row[0]);
     const state = row[0].slice(0, 3);
     if (row[2] === "city") for (const text of said) cities.add(state + text);
-    if (row[2] === "town" && row[3] >= LARGE && OWN_TOWN.test(row[0]))
-      towns.push([state, normalize(row[1]).replace(/ (?:charter )?township$/, ""), row[0]]);
+    if (row[2] === "town" && ((row[3] >= LARGE && OWN_TOWN.test(row[0])) || TOWN_OF.test(row[0])))
+      towns.push([state, normalize(row[1]).replace(/^town of | (?:charter )?township$/, ""), row[0]]);
   }
   for (const [state, short, id] of towns)
     if (!cities.has(state + short) && !ONLY_A_WORD.test(short)) term.run(short, id);

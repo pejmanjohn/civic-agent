@@ -15,14 +15,14 @@ PROOF = json.loads((HERE / "proof.json").read_text())
 FIELDS = "place measure category period_type period value status through doc".split()
 STATE_YEARS = [str(y) for y in range(2020, 2026)]
 
-# Agencies the state's yearly reports name as sending less than a full year, and the last day each count covers.
+# Agencies the state's yearly reports and its read-me name as sending less than a full year, and the last day each count covers.
 # The cities policed by the San Bernardino (2023) and San Diego (2024, 2025) sheriffs are here too.
 # The state doesn't name those cities. The county documents in proof.json do.
 SHORT = {
     ("ca/adelanto", "2023"): "2023-12-31",
     ("ca/apple-valley", "2023"): "2023-12-31",
     ("ca/big-bear-lake", "2023"): "2023-12-31",
-    ("ca/brawley", "2023"): "2023-12-31",
+    ("ca/brawley", "2023"): "2023-11-30",
     ("ca/cathedral", "2023"): "2023-12-31",
     ("ca/chino-hills", "2023"): "2023-12-31",
     ("ca/costa-mesa", "2023"): "2023-12-31",
@@ -32,21 +32,21 @@ SHORT = {
     ("ca/hesperia", "2023"): "2023-12-31",
     ("ca/highland", "2023"): "2023-12-31",
     ("ca/imperial", "2023"): "2023-12-31",
-    ("ca/lakeport", "2023"): "2023-12-31",
+    ("ca/lakeport", "2023"): "2023-01-31",
     ("ca/loma-linda", "2023"): "2023-12-31",
     ("ca/lompoc", "2023"): "2023-12-31",
-    ("ca/montebello", "2023"): "2023-12-31",
+    ("ca/montebello", "2023"): "2023-10-31",
     ("ca/morgan-hill", "2023"): "2023-12-31",
     ("ca/needles", "2023"): "2023-12-31",
     ("ca/orange", "2023"): "2023-12-31",
     ("ca/rancho-cucamonga", "2023"): "2023-12-31",
     ("ca/redding", "2023"): "2023-12-31",
     ("ca/san-bernardino-county", "2023"): "2023-12-31",
-    ("ca/san-jose", "2023"): "2023-12-31",
+    ("ca/san-jose", "2023"): "2023-10-31",
     ("ca/santa-cruz", "2023"): "2023-12-31",
     ("ca/schools/chaffey-community-college", "2023"): "2023-12-31",
     ("ca/shasta-county", "2023"): "2023-12-31",
-    ("ca/solano-county", "2023"): "2023-12-31",
+    ("ca/solano-county", "2023"): "2023-01-31",
     ("ca/twentynine-palms", "2023"): "2023-12-31",
     ("ca/victorville", "2023"): "2023-12-31",
     ("ca/west-sacramento", "2023"): "2023-12-31",

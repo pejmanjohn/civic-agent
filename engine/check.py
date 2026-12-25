@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import calendar
 import hashlib
+import csv
+import io
 import json
 import os
 import re
@@ -17,7 +19,7 @@ from operator import itemgetter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, entries, headline, legislature, privacy, proof, records, registry, source
+from engine import council, councils, download, entries, headline, legislature, privacy, proof, records, registry, source
 
 OLDER = Path(__file__).resolve().parent / "older.txt"
 FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.json", "corrections.csv",
@@ -116,6 +118,8 @@ class _Checker:
             self.trusted = self.older or done.id.startswith("us/")
             cleared = self.meta.get("not_private") or {}
             self.cleared = frozenset(cleared) if isinstance(cleared, dict) else frozenset()
+            if councils.made(self.source):      # Whoever votes in a council holds an office. `check --online` asks the city's system for these names again.
+                self.cleared |= {row["name"] for row in council.votes(self.folder)}
             self._address()
             self._about()
             self._measures()
@@ -184,7 +188,7 @@ class _Checker:
                 self.fix("files", shown, None, "This is a link to another file.", "Put the file itself here.")
             elif path.is_file() and "__pycache__" not in name:
                 big += path.stat().st_size
-                known = name in FILES or re.fullmatch(r"figures/[a-z]+\.csv(\.gz)?", name)
+                known = name in FILES or re.fullmatch(r"figures/[a-z]+\.csv(\.gz)?", name) or name in ("votes.csv", "members.csv") and self.folder.name == "laws" and councils.fills(self.result.id.rpartition("/")[0], "laws")
                 if not known and not national and self.result.id not in _older():
                     self.fix("files", shown, None, "civic.sh doesn't use this file.",
                              "Take it out. Keep the official document outside the repository. proof.json points to it.")
@@ -252,6 +256,10 @@ class _Checker:
                      "Use its address, such as id/ada-county.")
         if meta.get("added_by") and not re.fullmatch(r"(?=.{1,39}$)[A-Za-z0-9]+(-[A-Za-z0-9]+)*", str(meta["added_by"])):
             self.fix("source", *self.in_source('"added_by"'), '"added_by" isn\'t a GitHub name.', "Use letters, numbers and single hyphens, as in your profile's address, or leave it out.")
+        if meta.get("wanted"):
+            from engine import wanted
+            if self.source.place != self.source.id.split("/")[0] or meta["wanted"] not in {r["source"] for r in wanted.rows(self.source.place)}:
+                self.fix("source-wanted", *self.in_source('"wanted"'), f'"wanted" has to be a line of registry/wanted/{self.source.id.split("/")[0]}.csv.', "Take it out. ./civic new writes it when the work came from there.")
         if meta.get("none"):
             if meta.get("measures"):
                 self.fix("source", *self.in_source('"none"'), "This says there is no such record, and also has figures.",
@@ -379,6 +387,8 @@ class _Checker:
         elif other and (doc.get("official") or _is_official(host, hosts)):
             self.look("host", shown, line, f"{host} is the website of {other.name} ({other.id}), not {self.place.name} ({self.place.id}).",
                       "Make sure this is the right government.")
+        elif host in self._system_hosts():
+            pass        # registry/systems.tsv says how we know that this is the council's own.
         elif not _is_official(host, hosts):
             shares = _is_shared(host)
             if doc.get("official"):
@@ -648,7 +658,10 @@ class _Checker:
         """Two neighbors with the same rate to the last digit. An official file can copy one into the other."""
         groups = defaultdict(dict)
         for (place_id, name, category, _, period), (value, line, *_) in values.items():
-            if self.source.measures.get(name, {}).get("unit") not in records.CANNOT_ADD or len(re.sub(r"\D", "", value).strip("0")) < 4:
+            about = self.source.measures.get(name, {})
+            if re.search(r"\bsales tax\b", str(about.get("label")), re.I):
+                continue      # It moves in steps of a quarter or an eighth, so neighbors share it.
+            if about.get("unit") not in records.CANNOT_ADD or len(re.sub(r"\D", "", value).strip("0")) < 4:
                 continue
             place = registry.place(place_id)
             for county in place.counties if place else ():
@@ -713,15 +726,18 @@ class _Checker:
                 continue
             place = registry.place(place_id)
             value = totals[key][0] if key in totals else parts[key]
-            if place and place.population and value > 0:
-                rates[(name, period, place.kind)].append((float(value) / place.population, place, value))
+            year = re.search(r"\d{4}", period)
+            people = place and value > 0 and year and national.residents(place, f"{year[0]}-12-31")
+            if people:
+                rates[(name, period, place.kind)].append((float(value) / people, place, value))
         for (name, period, kind), found in sorted(rates.items()):
             middle = sorted(r for r, *_ in found)[len(found) // 2]
             for rate, place, value in found:
                 usual, whose = (middle, "the middle of this file") if len(found) >= 20 else (None, "")
                 if usual is None and place.id == self.source.place:
                     fact = national.spending(place)
-                    usual, whose = (fact.value / place.population, f"the Census Bureau's {fact.period} figure") if fact else (None, "")
+                    then = fact and national.residents(place, fact.through)
+                    usual, whose = (fact.value / then, f"the Census Bureau's {fact.period} figure") if then else (None, "")
                 if usual and usual > 0 and not usual / 5 < rate < usual * 5:
                     self.look("per-person", *self.in_source(f'"{name}"'),
                               f"{place.id}, {period}: {proof.money(value, 'usd')} is ${rate:,.0f} for each person. By {whose} it is ${usual:,.0f}.",
@@ -731,16 +747,19 @@ class _Checker:
 
     def _entries(self):
         seen = set()
-        hosts = _hosts_of(self.place)
+        hosts, named = {**_hosts_of(self.place), **self._system_hosts()}, councils.named(self.source, self.cleared)
         for row in self.source.entries:
             at = (row.file, row.line)
+            if row["id"] in named:          # Everybody can read what a check says on GitHub, so it never repeats the title.
+                self.fix("named", *at, f"The title of {row['id'] if re.fullmatch(r'[a-z0-9-]{1,40}', row['id']) else 'this entry'} may name a private person.",
+                         f'Write "{named[row["id"]]}" instead, or say what it is about without anybody\'s name. The link leads to the city\'s own title.')
             if not row["id"] or row["id"] in seen:
                 self.fix("entry", *at, "Each entry needs its own id." if not row["id"] else f'The id "{row["id"][:40]}" is used twice.',
                          "Use the publisher's own number if there is one.")
             seen.add(row["id"])
             if row["record"] != "officials":
                 self._id(at, "The id of this entry", row["id"])
-                if not any(privacy.text_problem(row[p], self.cleared) for p in ("title", "text")):
+                if not any(privacy.text_problem(said, self.cleared) for said in (row["title"], row["text"])):
                     problem = privacy.text_problem(f"{row['title']} {row['text']}", self.cleared)
                     if problem and not self.trusted:
                         self._private(at, "The title and the text on this line, read together,", problem)
@@ -772,10 +791,27 @@ class _Checker:
             self._vote(row, at)
             for part, most in (("title", 200), ("text", 300), ("where", 80)):
                 self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
+        self._adapter()
         self._council()
         self._legislature()
         self._votes()
+        self._printed_words()
         self.result.figures or self.source.entries or self._link_only()
+
+    def _system_hosts(self):
+        """The council's own meeting site and the service behind it, when a program made this folder and nothing else is in it."""
+        return dict.fromkeys(councils.hosts(councils.adapter(self.source.place)), self.source.place) if councils.made(self.source) else {}
+
+    def _adapter(self):
+        if self.meta.get("adapter") and not councils.made(self.source):
+            self.fix("adapter", *self.in_source('"adapter"'), "No program of ours makes a folder like this one.",
+                     "Take \"adapter\" out, and give the document for each item in proof.json.")
+        body, system = self.meta.get("body"), councils.adapter(self.source.place)
+        if body is not None:
+            self._words(self.json, "body", body, 120)
+            known = system["bodies"].partition("|")[0].partition(":")[2] if system else ""
+            if not councils.made(self.source) or body not in ({council.tidy(known)} if known else {row["title"] for row in self.source.entries}):
+                self.fix("adapter", *self.in_source('"body"'), "This isn't what the city calls its council.", "Take \"body\" out. The program fills it in.")
 
     def _same_site(self, row):
         """Does this item link to the website of its own document? On a website that many people share, that says nothing."""
@@ -797,10 +833,13 @@ class _Checker:
     def _votes(self):
         """votes.csv has one line for each side of a vote, and the sides add up to the count in the entry."""
         said = {row["id"]: (row["date"], entries.vote(row["text"])) for row in self.source.entries}
-        known, held = set(), defaultdict(dict)
+        known, held, city = set(), defaultdict(dict), bool(self.place) and self.place.kind in ("city", "town", "county")      # A council has no terms like a Congress.
+        words = council.WAYS if city else ("yes", "no", "present", "absent")
         for row in source.members(self.folder):
-            at, place, year = (row.file, row.line), registry.place(row["place"]), records.period_year("biennium", row["period"])
-            if not (row["member"] and row["name"] and row["seat"] and place and place.kind == "state" and year):
+            at, place, year = (row.file, row.line), registry.place(row["place"]), "" if city else records.period_year("biennium", row["period"])
+            if city and not (row["member"] and row["name"] and row["seat"] and place == self.place and not row["period"]):
+                self.fix("votes", *at, "This line needs the member's official number, name, place and seat, and no term.", "Copy them from the official list.")
+            elif not city and not (row["member"] and row["name"] and row["seat"] and place and place.kind == "state" and year):
                 self.fix("votes", *at, "This line needs the member's official number, name, state, seat and term, such as 2025-27.", "Copy them from the official list.")
             elif (row["member"], year) in known:
                 self.fix("votes", *at, f"{row['name']} is here twice for {row['period']}.", "Keep one line for each member and term.")
@@ -810,10 +849,10 @@ class _Checker:
             if not count:
                 self.fix("votes", *at, f'"{row["entry"][:40]}" isn\'t an entry here with a count of votes.', "Use the id of a vote in entries.csv.")
                 continue
-            if row["vote"] not in ("yes", "no", "present", "absent"):
-                self.fix("votes", *at, f'"{row["vote"][:20]}" isn\'t a vote.', "Use yes, no, present or absent.")
+            if row["vote"] not in words:
+                self.fix("votes", *at, f'"{row["vote"][:20]}" isn\'t a vote.', f"Use {', '.join(words[:-1])} or {words[-1]}.")
             year = int(day[:4])      # A Congress starts on January 3 of an odd year.
-            term = year - 1 if year % 2 == 0 else year - 2 if day[5:] < "01-03" else year
+            term = "" if city else year - 1 if year % 2 == 0 else year - 2 if day[5:] < "01-03" else year
             for member in row["members"].split():
                 if member in sides:
                     self.fix("votes", *at, f"{member} is on the vote {row['entry']} twice.", "Put each member on one side.")
@@ -825,6 +864,21 @@ class _Checker:
             if count and (count.yes, count.no) != (counted["yes"], counted["no"]):
                 self.fix("votes", source.shown(self.folder / "votes.csv"), None, f"{name} says {count.yes} yes to {count.no} no, and the lines add up to "
                          f"{counted['yes']} to {counted['no']}.", "Read the official list again.")
+
+    def _printed_words(self):
+        """What the document says about an item, letter by letter. It is how anybody finds out that a law has changed."""
+        path = self.folder / "proof.json"
+        mine = {row["id"] for row in self.source.entries}
+        for item in self.source.proof.get("words") or [] if not self.older else ():
+            said = str(item.get("as_printed") or "")
+            at = (source.shown(path), source.line_of(path, json.dumps(said, ensure_ascii=False)[1:40]) if said else None)
+            self._quoted(at, "as_printed", said)
+            if item.get("entry") not in mine:
+                self.fix("proof", *at, f'"{str(item.get("entry"))[:40]}" isn\'t an entry here.', "Use an id from entries.csv.")
+            if item.get("doc") not in self.documents:
+                self.fix("proof", *at, f'"{str(item.get("doc"))[:40]}" isn\'t a document in this file.', "Use the id of a document in this file.")
+            if not 2 <= len(said.split()) <= 40:
+                self.fix("proof", *at, f'"as_printed" has {len(said.split())} words.', "Copy between 2 and 40 words, with the number, the age or the limit in them.")
 
     def _council(self):
         """Every roll call of one council names the same number of people, counting who was absent."""
@@ -1111,7 +1165,7 @@ class _Checker:
         said = str(meta.get("beside") or "")
         mine = {"url": meta.get("url") if not (self.result.figures or self.source.entries) else None}
         docs = _marks(_read_for_numbers(self.source))
-        if self.trusted:
+        if self.trusted or self.meta.get("adapter"):
             return
         same_record = []
         for name, other in others.items():
@@ -1392,8 +1446,11 @@ def base() -> str | None:
     """The commit that holds what is published: $CIVIC_BASE, or where this branch left main."""
     for name in filter(None, (os.environ.get("CIVIC_BASE"), "upstream/main", "origin/main", "main")):
         if _git("rev-parse", "--verify", "--quiet", name + "^{commit}"):
+            if name.startswith("refs/civic/"):            # A copy made for one record says exactly which main its folder came from.
+                return name
             fork = _git("merge-base", name, "HEAD")
-            return fork.strip() if fork else name
+            # https://civic.sh/start names one commit, and a shallow clone doesn't know that main came after it. Its folders are that commit's, not main's.
+            return fork.strip() if fork else name if _git("symbolic-ref", "--quiet", "HEAD") else "HEAD"
     return None
 
 
@@ -1406,6 +1463,11 @@ def _published_folders() -> frozenset[str]:
 
 def is_published(folder: Path) -> bool:
     return "places/" + source.source_id(folder) in _published_folders()
+
+
+def unsent(folder: Path) -> bool:
+    """Is its extract.py work that was never committed here? Somebody else's comes with a commit, and what a person writes stays uncommitted until it is sent."""
+    return bool(_git("status", "--porcelain", "--untracked-files=all", "--", f"places/{source.source_id(folder)}/extract.py"))
 
 
 def published(folder: Path) -> dict[tuple, tuple]:
@@ -1421,10 +1483,27 @@ def published(folder: Path) -> dict[tuple, tuple]:
     return {}
 
 
+def published_proof(folder: Path) -> dict:
+    """This folder's proof.json on main, or {}."""
+    raw = _git("show", f"{base()}:places/{source.source_id(folder)}/proof.json") if is_published(folder) else None
+    try:
+        found = json.loads(raw or "{}")
+    except ValueError:
+        return {}
+    return found if isinstance(found, dict) else {}
+
+
 def published_entries(folder: Path) -> dict[str, dict]:
     """The dated items of this folder on main, by id."""
     raw = _git("show", f"{base()}:places/{source.source_id(folder)}/entries.csv", text=False) if is_published(folder) else None
     return {row["id"]: row for row in source.parse_entries(raw, "entries.csv on main")} if raw else {}
+
+
+def published_votes(folder: Path) -> set[tuple]:
+    """Each council member on each vote on main."""
+    raw = [_git("show", f"{base()}:places/{source.source_id(folder)}/{file}", text=False) if is_published(folder) else None for file in ("votes.csv", "members.csv")]
+    sides, people = (list(csv.DictReader(io.StringIO(r.decode("utf-8", "replace")))) if r else [] for r in raw)
+    return {tuple(row[k] for k in council.VOTE) for row in council.joined(sides, people)}
 
 
 def _pieces(data, path=()) -> Counter:
@@ -1461,9 +1540,12 @@ def rewritten(folder: Path, ours: source.Source, before: dict, now: dict) -> lis
     if not is_published(folder) or ours.id.startswith("us/"):
         return []
 
+    council_votes = councils.about_votes(ours)
+
     def quote(text):
         text = str(text)
-        return "text with something private in it" if privacy.text_problem(text) else f'"{text}"'
+        private = privacy.text_problem(text) or council_votes and council.screened(text) != text
+        return "text with something private in it" if private else f'"{text}"'
 
     said = []
     for spot, name in ((2, "status"), (3, "last day covered"), (4, "document")):

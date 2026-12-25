@@ -1,0 +1,28 @@
+{
+  "title": "Who gets the property tax on a main home in Michigan",
+  "publisher": "Michigan Department of Treasury",
+  "url": "https://www.michigan.gov/taxes/property/estimator/related/millage-rates",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The 2024 property tax rate on a main home in 1,397 cities, villages and townships, and who gets each part. It is for the school district with the most homes. Police and fire charges on taxable value are in.",
+  "leaves_out": "376 towns where school districts differ too much or two state tables disagree, such as Warren and Troy. Community colleges are in the schools' line, as the state prints them. Second homes and businesses, which pay more. Flat fees and the 1% collection fee.",
+  "updates": "every spring",
+  "next": "2027-06-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Who gets the most from a homeowner's property tax in Detroit?",
+    "answers": "The city. Its rate is 2.65% of taxable value. The schools' is 2.21%."
+  },
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate on a main home, by who gets it",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Dollars for each $100 of taxable value, where the owner lives in the home. Schools are what the whole rate leaves after the other lines. The state's part is its tax for schools."
+    }
+  }
+}

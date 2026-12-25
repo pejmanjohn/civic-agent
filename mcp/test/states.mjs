@@ -8,12 +8,12 @@ test("the Amherst data center vote comes from town entries", async () => {
   assert.equal(r.place.id, "ma/amherst-town");
   assert.ok(r.clarify);
   const vote = r.entries.find((e) => e.date === "2026-11-16");
-  assert.match(vote.source_note.text, /failed 1 to 12/);
+  assert.match(vote.source_note.text, /failed 1 to 12/i);
   const day = await call("place", {
     place: r.place.id,
     date: vote.date,
     until: vote.date,
-    text: "committees",
+    text: "committee",
   });
   assert.ok(day.entries.some((e) => e.id === vote.id));
 });

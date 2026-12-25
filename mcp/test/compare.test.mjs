@@ -83,12 +83,7 @@ test("what can't be compared is said, with the reason", async () => {
     await why("or/eugene", "How do we compare?"),
     /Its whole budget \| Eugene pays for electricity or gas \(\d+ cents of every dollar\)/,
   );
-  const none = us
-    .prepare(
-      "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%10=0 AND pk%50<>1 AND population>5000 LIMIT 1",
-    )
-    .get().id;
-  assert.match(await why(none, "police"), /file says \$0 on police for Sitka in 2022, and we don’t know why/);
+  assert.match(await why("ak/sitka", "police"), /file says \$0 on police for Sitka in 2022, and we don’t know why/);
   const guessed = us
     .prepare(
       "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%50=1 AND pk%10<>0 AND population>5000 LIMIT 1",
@@ -144,7 +139,7 @@ test("places somebody names stand side by side, in the state they said", async (
   );
   assert.match(
     pair.summary,
-    /^(?:Lake|St\. Joseph) County\. \$[\d,]+, and \$[\d,]+ in (?:Lake|St\. Joseph) County\. In a survey from 2020 to 2024\.$/,
+    /^About the same\. \$[\d,]+ in (?:Lake|St\. Joseph) County, and \$[\d,]+ in (?:Lake|St\. Joseph) County\. In a survey from 2020 to 2024\.$/,
   );
   const far = await call("find_data", {
     query: "moving from Miami to Cleveland, Texas, is rent lower there",

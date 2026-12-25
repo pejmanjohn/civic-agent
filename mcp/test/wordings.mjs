@@ -147,6 +147,62 @@ export const wordings = [
     places: some(cities, 0, 2, 6, 7),
   },
   {
+    topic: "murder",
+    asks: "level",
+    says: [
+      "How many murders were there in {p}?",
+      "{p} homicides",
+      "number of murders in {p}",
+      "how many homicides did {p} have",
+      "murders reported in {p}",
+    ],
+    places: list(
+      "North Little Rock, Arkansas=ar/north-little-rock|Clayton County, Georgia=ga/clayton-county|Columbus, Ohio=oh/columbus",
+    ),
+  },
+  {
+    topic: "vehicle-theft",
+    asks: "level",
+    says: [
+      "How many cars were stolen in {p}?",
+      "{p} car thefts",
+      "number of vehicle thefts in {p}",
+      "how many vehicles are stolen in {p}",
+      "auto theft in {p}",
+    ],
+    places: list(
+      "North Little Rock, Arkansas=ar/north-little-rock|Clayton County, Georgia=ga/clayton-county|Glendale, Wisconsin=wi/glendale",
+    ),
+  },
+  {
+    topic: "burglary",
+    asks: "level",
+    says: [
+      "How many burglaries were there in {p}?",
+      "{p} burglaries",
+      "number of break-ins in {p}",
+      "burglary in {p}",
+      "how many break ins were reported in {p}",
+    ],
+    places: list(
+      "North Little Rock, Arkansas=ar/north-little-rock|Eugene, Oregon=or/eugene",
+    ),
+  },
+  {
+    topic: "schools",
+    asks: "level",
+    says: [
+      "How many public schools are there in {p}?",
+      "how many schools does {p} have",
+      "number of schools in {p}",
+      "{p} how many public schools",
+      "count of public schools in {p}",
+    ],
+    places: list(
+      "Prince George's County, Maryland=md/prince-georges-county|New York City=ny/new-york|Houston ISD, Texas=tx/schools/houston",
+    ),
+  },
+  {
     topic: "crime",
     asks: "change",
     says: [
@@ -378,14 +434,45 @@ export const wordings = [
     ],
     places: some(schools, 1, 2, 6),
   },
+  {
+    topic: "sales-tax",
+    says: [
+      "What is the sales tax in {p}?",
+      "{p} sales tax rate",
+      "how much is sales tax in {p}",
+      "whats the total sales tax {p}",
+      "sales tax percentage in {p}",
+    ],
+    places: some(cities, 3, 7, 8, 16, 17),
+  },
+  {
+    topic: "home-tax-seniors",
+    says: [
+      "Do seniors get a break on property tax in {p}?",
+      "property tax exemption for seniors in {p}",
+      "im 67, do i get money off my property tax in {p}",
+      "{p} senior citizen property tax discount",
+      "my mom is 70, does she get a property tax freeze in {p}",
+    ],
+    places: some(cities, 0, 1, 6, 7, 10, 11, 16),
+  },
+  {
+    topic: "home-tax-rise",
+    says: [
+      "How much can my property tax go up in {p}?",
+      "how much can they raise my assessed value in {p}",
+      "is there a cap on property tax increases in {p}",
+      "{p} limit on property tax increases",
+      "how fast can the taxable value of my house rise in {p}",
+    ],
+    places: some(cities, 0, 1, 6, 7, 10, 11, 16),
+  },
 ];
 
 /** What sounds like something we hold and isn't. None of these may get a number as its answer. */
 export const others = [
   ["where can i drop off my ballot in {p}", "ballot-return"],
   ["ballot drop box locations {p}", "ballot-return"],
-  ["what is the sales tax in {p}", "sales-tax"],
-  ["{p} sales tax rate", "sales-tax"],
   ["minimum wage in {p}", "minimum-wage"],
   ["how do i report a pothole in {p}", "repairs"],
   ["who fixes potholes in {p}", "repairs"],
@@ -394,8 +481,7 @@ export const others = [
   ["who is the mayor of {p}", "council"],
   ["when are property taxes due in {p}", "tax-dates"],
   ["how much is my water bill in {p}", "utility-bill"],
-  ["how many murders in {p}", "murder"],
-  ["property tax exemption for seniors in {p}", "home-tax-rules"],
+  ["how many shootings in {p}", "murder"],
   ["did the school levy pass in {p}", "results"],
   ["how many people moved to {p}", "moved"],
   ["car crashes in {p}", "traffic"],

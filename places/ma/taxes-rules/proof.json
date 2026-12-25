@@ -1,0 +1,156 @@
+{
+ "documents": [
+  {
+   "id": "section38",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section38",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section21c",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section21C",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section5c",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5C",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section6",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section5",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section59",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section59",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section23",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section23",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section2",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64H/Section2",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "section2-2",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64L/Section2",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "section38",
+   "as_printed": "shall at the time appointed therefor make a fair cash valuation of all the estate, real and personal"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "section21c",
+   "as_printed": "shall not exceed an amount equal to one hundred and two and one-half per cent of the maximum levy limit for the preceding fiscal year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "section5c",
+   "as_printed": "not more than 35 per cent of the average assessed value of all Class One, residential, parcels"
+  },
+  {
+   "entry": "own-home",
+   "doc": "section5c",
+   "as_printed": "shall be applied only to the principal residence of a taxpayer"
+  },
+  {
+   "entry": "over-65",
+   "doc": "section6",
+   "as_printed": "who is 65 years of age or older, who is not a dependent of another taxpayer and who occupies said property as his principal residence"
+  },
+  {
+   "entry": "over-65",
+   "doc": "section6",
+   "as_printed": "exceeds 10 per cent of the taxpayer's total income"
+  },
+  {
+   "entry": "over-65-exemption",
+   "doc": "section5",
+   "as_printed": "the sum of five hundred dollars, whichever would amount in an exemption of the greater amount"
+  },
+  {
+   "entry": "over-65-exemption",
+   "doc": "section5",
+   "as_printed": "has reached his seventieth birthday"
+  },
+  {
+   "entry": "over-65-exemption",
+   "doc": "section5",
+   "as_printed": "reducing the requisite age of eligibility to any person age 65 years or older"
+  },
+  {
+   "entry": "disability",
+   "doc": "section5",
+   "as_printed": "the sum of four hundred and thirty-seven dollars and fifty cents, whichever would result in an abatement of the greater amount"
+  },
+  {
+   "entry": "disability",
+   "doc": "section5",
+   "as_printed": "of a blind person who is a legal resident of the commonwealth"
+  },
+  {
+   "entry": "veterans",
+   "doc": "section5",
+   "as_printed": "to the amount of two thousand dollars of assessed taxable valuation or the sum of $400"
+  },
+  {
+   "entry": "veterans",
+   "doc": "section5",
+   "as_printed": "have a disability rating of ten per cent or more"
+  },
+  {
+   "entry": "veterans",
+   "doc": "section5",
+   "as_printed": "have a disability rating of one hundred per cent"
+  },
+  {
+   "entry": "veterans",
+   "doc": "section5",
+   "as_printed": "six thousand dollars of the taxable valuation of real property or the sum of $1,000"
+  },
+  {
+   "entry": "appeal",
+   "doc": "section59",
+   "as_printed": "on or before the last day for payment, without incurring interest"
+  },
+  {
+   "entry": "appeal",
+   "doc": "section59",
+   "as_printed": "of the first installment of the actual tax bill issued upon the establishment of the tax rate for the fiscal year"
+  },
+  {
+   "entry": "state-part",
+   "doc": "section23",
+   "as_printed": "The assessors shall annually assess taxes to an amount not less than the aggregate of all amounts appropriated, granted or lawfully expended by their respective towns"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "section2",
+   "as_printed": "at the rate of 6.25 per cent of the gross receipts of the vendor"
+  },
+  {
+   "entry": "sales-tax-meals",
+   "doc": "section2-2",
+   "as_printed": "may impose a local sales tax upon the sale of restaurant meals"
+  },
+  {
+   "entry": "sales-tax-meals",
+   "doc": "section2-2",
+   "as_printed": "at a rate of.75 per cent of the gross receipts"
+  }
+ ]
+}

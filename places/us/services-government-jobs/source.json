@@ -7,7 +7,7 @@
     "spending"
   ],
   "covers": "Employees and pay for March 2015, 2017, 2022 and 2025. The pay period includes March 12. Two jobs can count twice. Census checks statewide figures. It gives no local error range and has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
-  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated figures include values Census filled in. A final figure can have no flag. Contractors and unpaid volunteers stay out.",
+  "leaves_out": "Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated means Census filled in more than half. Contractors and unpaid volunteers stay out.",
   "beside": "See spending-governments for a year's spending and services-schools for school staffing. These March counts cover the whole government.",
   "retrieved": "2026-12-24",
   "updates": "Every year, usually the following year.",
@@ -59,8 +59,8 @@
   },
   "files": {
     "name": "figures.zip",
-    "size": 13082829,
-    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/services-government-jobs.zip",
-    "sha256": "8e095205a744747d8c91b0abc790b8d06744fab52ac817a755ba628be8ddac98"
+    "size": 13071189,
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/services-government-jobs-3.zip",
+    "sha256": "6b450deb166ea2dd2611fd6cebcd9d0f0a2683c5c294b411233c87ba19ee3e5c"
   }
 }

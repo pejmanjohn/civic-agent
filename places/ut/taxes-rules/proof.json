@@ -1,0 +1,220 @@
+{
+ "documents": [
+  {
+   "id": "law-c592s1032025070120250507",
+   "url": "https://le.utah.gov/xcode/Title59/Chapter2/C59-2-S103_2025070120250507.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-c592s30312025050720250507",
+   "url": "https://le.utah.gov/xcode/Title59/Chapter2/C59-2-S303.1_2025050720250507.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "pub-36",
+   "url": "https://files.tax.utah.gov/tax/forms/pubs/pub-36.pdf",
+   "sha256": "98e88a789052937153f801bcff69d1e217c484e40c6b9f42ddfa8955b80afa7f"
+  },
+  {
+   "id": "law-c592s10042026010120250507",
+   "url": "https://le.utah.gov/xcode/Title59/Chapter2/C59-2-S1004_2026010120250507.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-c53f2s3012026050620260701",
+   "url": "https://le.utah.gov/xcode/Title53F/Chapter2/C53F-2-S301_2026050620260701.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "26q4simple",
+   "url": "https://files.tax.utah.gov/tax/salestax/rate/26q4simple.pdf",
+   "sha256": "94ca40b9644324acb4315be472f941113a5ea4ec627b87029c957d2094ce99e0"
+  },
+  {
+   "id": "law-c592s10352026050620270101",
+   "url": "https://le.utah.gov/xcode/Title59/Chapter2/C59-2-S103.5_2026050620270101.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-c592s1032025070120250507",
+   "as_printed": "a residential exemption equal to a 45% reduction in the value of the property"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "law-c592s1032025070120250507",
+   "as_printed": "at a uniform and equal rate on the basis of its fair market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-c592s30312025050720250507",
+   "as_printed": "shall annually update property values of property"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-c592s1032025070120250507",
+   "as_printed": "a residential exemption equal to a 45% reduction in the value of the property"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-c592s1032025070120250507",
+   "as_printed": "183 or more consecutive calendar days"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-c592s1032025070120250507",
+   "as_printed": "No more than one acre of land per residential unit"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-c592s1032025070120250507",
+   "as_printed": "limited to one primary residence per household"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-36",
+   "page": 1,
+   "as_printed": "you are at least 67 years of age"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-36",
+   "page": 1,
+   "as_printed": "you qualified for the credit in 2025"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-36",
+   "page": 1,
+   "as_printed": "Up to $1,412 of property tax can be abated"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-36",
+   "page": 1,
+   "as_printed": "you are an unmarried surviving spouse"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-36",
+   "page": 1,
+   "as_printed": "You owned the home for the entire calendar year"
+  },
+  {
+   "entry": "over-65-from-75-deferral",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "you must be at least 75 years old"
+  },
+  {
+   "entry": "over-65-from-75-deferral",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "$88,442; and"
+  },
+  {
+   "entry": "over-65-from-75-deferral",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "You must reapply each year to continue the deferral"
+  },
+  {
+   "entry": "over-65-from-75-deferral",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "do not reapply, the total amount of the deferred taxes will"
+  },
+  {
+   "entry": "disability",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "you can show a disability or extreme hardship"
+  },
+  {
+   "entry": "disability",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "your 2025 income must be less than $44,221"
+  },
+  {
+   "entry": "disability",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "The abatement is 50 percent of the total tax for the current"
+  },
+  {
+   "entry": "disability",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "a maximum of $1,412, whichever is less"
+  },
+  {
+   "entry": "disability-blind",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "Up to $11,500 of the taxable value of real and tangible"
+  },
+  {
+   "entry": "disability-blind",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "There are no income or age requirements"
+  },
+  {
+   "entry": "veterans",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "at least 10 percent disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "The exemption is up to $535,459 of taxable value of a residence"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-c592s10042026010120250507",
+   "as_printed": "September 15 of the current calendar year"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-c592s10042026010120250507",
+   "as_printed": "the last day of a 45-day period beginning on the day on which the county auditor provides the notice"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-c53f2s3012026050620260701",
+   "as_printed": "The preliminary estimate of the minimum basic tax rate for a fiscal year that begins on July 1, 2026, is .001352"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "26q4simple",
+   "as_printed": "Rates In effect as of October 1, 2026"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "26q4simple",
+   "as_printed": "Milford 01-008 6.35% 3.00%"
+  },
+  {
+   "entry": "coming-value-taxed",
+   "doc": "law-c592s10352026050620270101",
+   "as_printed": "an owner shall file an application with the county board of equalization before the county applies a residential exemption"
+  },
+  {
+   "entry": "over-65-half",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "your 2025 income must be less than $44,221"
+  },
+  {
+   "entry": "over-65-half",
+   "doc": "pub-36",
+   "page": 2,
+   "as_printed": "you can show a disability or extreme hardship"
+  }
+ ]
+}

@@ -13,6 +13,8 @@ const json = async <T>(address: string): Promise<T> => { const reply = await fet
 const titled = (id: string) => id.split('/').at(-1)!.split('-').map((w) => (w === 'of' || w === 'and' ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
 const KIND: Record<string, string> = { county: 'County', city: 'City or town', town: 'Town or township', school: 'School district', district: 'Special district' };
 
+/** Whoever read about crime goes on to the crime of their own town, and not to its page. The property tax receipt is on the page itself. */
+const SAME: Record<string, string> = { 'is-crime-going-up': 'crime', 'is-my-water-safe': 'water', 'what-my-city-owes': 'debt', 'what-cities-spend-most-on': 'biggest', 'is-my-town-shrinking': 'people-over-time', 'fewer-students': 'students-over-time' };
 function setUp(box: HTMLElement) {
   const slug = box.dataset.countryPlace!, kinds = new Set((box.dataset.kinds ?? '').split(' ')), few = JSON.parse(box.dataset.few ?? '{}') as Record<string, string[]>, chart = box.dataset.chartOf && (JSON.parse(box.dataset.chartOf) as PlaceBlock['chart']);
   const part = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, st = (id: string) => id.split('/')[0];
@@ -59,7 +61,7 @@ function setUp(box: HTMLElement) {
 
   /* Any place in the country. */
   function draw(id: string, name: string, row?: PlaceRow) {
-    const { answer, more } = row ? sayParts(row.say) : { answer: `We have no number we trust for ${name}.`, more: 'It may be too small, or it may not have reported.' };
+    const { answer, more } = row ? sayParts(row.say) : { answer: `We don’t have that for ${name} yet.`, more: '' };
     say(part('say'), marked(answer));
     part('more').textContent = more;
     part('more').hidden = !more;
@@ -68,7 +70,7 @@ function setUp(box: HTMLElement) {
     const drawn = !!row && !(chart && (chart.kind === 'bars' || chart.kind === 'versus') && !row.bars?.length);
     if (figure) figure.hidden = !drawn;
     if (chart && row && drawn) drawPlace(box, placeChart({ chart, rows: [row] } as PlaceBlock, row.id), row.name);
-    go.href = `/${id}`;
+    go.href = row && SAME[slug] ? `/${id}/ask/${SAME[slug]}` : `/${id}`;
     go.textContent = `See more about ${name}`;
     tell(TOWN, { id, name, at: row?.at, value: row?.value });
   }

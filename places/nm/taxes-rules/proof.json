@@ -1,0 +1,144 @@
+{
+ "documents": [
+  {
+   "id": "law-rstp2009232420item20320property",
+   "url": "https://www.nmlegis.gov/handouts/RSTP%20092324%20Item%203%20Property%20Tax%20Overview%20and%20Technology.pdf",
+   "sha256": "548424189e2ed8fe82bec4565ee1397486b7044a63d90e8e2425b73de9852ab0"
+  },
+  {
+   "id": "hb0103",
+   "url": "https://www.nmlegis.gov/Sessions/26%20Regular/bills/house/HB0103.pdf",
+   "sha256": "efe47b665c8a485b580d2b73a5d5abbe59957dc86d3d4a74eed2428ec0a583ea"
+  },
+  {
+   "id": "headofhouseholdflyer",
+   "url": "https://www.sandovalcountynm.gov/wp-content/uploads/2026/06/HeadofHouseholdFlyer.pdf",
+   "sha256": "d5237bd2621e902f8bf79c6f9d88e24dfad6329894feb43669db350c50632ade"
+  },
+  {
+   "id": "ptd-order-no-25-44-limitation-on-inc",
+   "url": "https://www.santafecountynm.gov/assessor/uploads/publications/PTD_Order_No_25-44_Limitation_on_increase_in_value_for_Single-family_dwellings_for_TY2026_cl.pdf",
+   "sha256": "c950f75b815858db61a3f2cff5f2bc064ab9fc0e4b70abc43bfb76afc800f738"
+  },
+  {
+   "id": "law-20260813newmexicoveteransbenefit",
+   "url": "https://www.tax.newmexico.gov/wp-content/uploads/2026/08/20260813_New-Mexico-Veterans-Benefit-from-Expanded-Property-Tax-Exemptions.pdf",
+   "sha256": "fe868817b7af57726cf1b598ec99ddd537795c7e8055db66a7acee51bdce74c9"
+  },
+  {
+   "id": "hb0285",
+   "url": "https://www.nmlegis.gov/Sessions/26%20Regular/final/HB0285.pdf",
+   "sha256": "2bd8f5b97c08579998c5725b0bf7638611c0645e106fa330cc03e66e5885149d"
+  },
+  {
+   "id": "faqs",
+   "url": "https://www.sandovalcountynm.gov/elected-officials/county-assessor/faqs/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "tax-certificate-2026-dona-ana-county",
+   "url": "https://www.nmdfa.state.nm.us/wp-content/uploads/2026/09/tax_certificate_2026_Dona_Ana_County.pdf",
+   "sha256": "e09c004874a97b7e24f03943e07db9a4c14a256188997157c83b8e1eee58106b"
+  },
+  {
+   "id": "local-option-taxes",
+   "url": "https://www.tax.newmexico.gov/governments/municipal-county-governments/local-option-taxes/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-rstp2009232420item20320property",
+   "page": 5,
+   "as_printed": "Taxable value of a property is 33 1/3% of assessed value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "hb0103",
+   "page": 1,
+   "as_printed": "shall not exceed the higher of one hundred three percent of the"
+  },
+  {
+   "entry": "own-home",
+   "doc": "headofhouseholdflyer",
+   "as_printed": "two thousand dollars ($2,000) reduction of the taxable value of residential property"
+  },
+  {
+   "entry": "own-home",
+   "doc": "headofhouseholdflyer",
+   "as_printed": "property tax savings between $48 and $77 per year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "ptd-order-no-25-44-limitation-on-inc",
+   "as_printed": "modified gross income does not exceed the greater of forty-four thousand two hundred dollars ($44,200)"
+  },
+  {
+   "entry": "over-65",
+   "doc": "ptd-order-no-25-44-limitation-on-inc",
+   "as_printed": "for a person sixty-five years of age or older in the tax year in which the owner qualifies"
+  },
+  {
+   "entry": "over-65-apply",
+   "doc": "ptd-order-no-25-44-limitation-on-inc",
+   "as_printed": "The application shall be filed no later than thirty days after the date of mailing by the assessor of the notice of valuation"
+  },
+  {
+   "entry": "over-65-apply",
+   "doc": "ptd-order-no-25-44-limitation-on-inc",
+   "as_printed": "for the three consecutive years immediately subsequent to the tax year for which the application is made"
+  },
+  {
+   "entry": "disability",
+   "doc": "ptd-order-no-25-44-limitation-on-inc",
+   "as_printed": "for a person who is disabled in the tax year in which the owner qualified and files an application"
+  },
+  {
+   "entry": "disability",
+   "doc": "ptd-order-no-25-44-limitation-on-inc",
+   "as_printed": "greater of forty-four thousand two hundred dollars ($44,200)"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-20260813newmexicoveteransbenefit",
+   "as_printed": "increased from $4,000 to $10,000, adjusted annually for inflation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-20260813newmexicoveteransbenefit",
+   "as_printed": "NMDVS to obtain a certificate of eligibility"
+  },
+  {
+   "entry": "veterans-disabled",
+   "doc": "hb0285",
+   "as_printed": "to the percentage of the veteran's disability as determined"
+  },
+  {
+   "entry": "veterans-disabled",
+   "doc": "hb0285",
+   "as_printed": "to have a permanent service-connected disability"
+  },
+  {
+   "entry": "appeal",
+   "doc": "faqs",
+   "as_printed": "This must be done within 30 days of the mailing of the Notice of Valuation"
+  },
+  {
+   "entry": "appeal",
+   "doc": "faqs",
+   "as_printed": "The Assessor is required to mail the Notice of Value by April 1st of each year"
+  },
+  {
+   "entry": "state-part",
+   "doc": "tax-certificate-2026-dona-ana-county",
+   "page": 1,
+   "as_printed": "State Debt Service 1.360 1.360"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "local-option-taxes",
+   "as_printed": "Generally speaking, the state rate of 4.875% is the base"
+  }
+ ]
+}

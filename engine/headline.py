@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations
 from typing import NamedTuple
 
@@ -124,7 +124,9 @@ def unknown_numbers(text, result) -> list[tuple[str, str]]:
     if s.id.startswith("us/"):      # Its rows aren't kept in memory.
         return []
     if s.entries and not result.values:
-        said = " ".join(f"{e['title']} {e['text']} {e['date']}" for e in s.entries) + f" {len(s.entries)}"
+        said = " ".join(f"{e['title']} {e['text']} {e['date']} {e['until']}" for e in s.entries) + f" {len(s.entries)}"
+        said += "".join(f" {int(e['date'][8:])}" for e in s.entries if e["date"][8:].isdigit())      # "January 4" is 2027-01-04.
+        said += "".join(f" {n}" for n in Counter(e["until"][:4] for e in s.entries if e["until"]).values())      # How many terms end in one year.
         return [(m[0].strip(), "") for m in NUMBER.finditer(text) if not re.search(rf"(?<![\d.,]){re.escape(m[2])}(?![\d]|[.,]\d)", said) and not A_NAME.search(text[:m.start()])]
     held = {k[0] for k in result.values}
     named = {p for p in held if p != s.place and len(held) > 1 and re.search(rf"\b{re.escape(getattr(registry.place(p), 'name', p))}\b", text)}

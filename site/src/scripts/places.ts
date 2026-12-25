@@ -1,4 +1,5 @@
 /* Any government in the country, asked of the server: /find?q=boise. */
+import { withoutStreet } from '../country/typed.ts';
 import type { Item } from './find.ts';
 
 const KIND: Record<string, string> = { state: 'State', county: 'County', city: 'City or town', town: 'Town or township', school: 'School district', district: 'Special district', tribe: 'Tribe' };
@@ -19,15 +20,25 @@ const ABOUT: [RegExp, string, string][] = [
 ];
 const topic = (typed: string) => { for (const [words, id, says] of ABOUT) { const m = new RegExp(`^(.+?)[\\s,]+(?:${words.source})$`, 'i').exec(typed.trim()); if (m) return { rest: m[1], id, says }; } return undefined; };
 
+/** The reader's state, so that "Auburn" in Maine is the one in Maine. /where reads what Cloudflare attached to the request, and
+    it is asked for once, when somebody goes to the box. Nothing is kept. */
+let state = '';
+export const lives = () => state;
+export const locate = () => { window.where ??= fetch('/where').then((r) => (r.ok ? (r.json() as Promise<{ state?: string }>) : undefined)).catch(() => undefined); return window.where.then((w) => { state = /^[a-z]{2}$/.test(w?.state ?? '') ? w!.state! : ''; return state; }); };
+declare global { interface Window { where?: Promise<{ state?: string } | undefined> } }
 interface Found { id: string; name: string; kind: string; county?: string }
 /** `alone` when nearly all of a ZIP code's area is in one town. */
 interface Reply { places: Found[]; zip?: { zip: string; alone: boolean; say: string } }
-async function reply(typed: string): Promise<Reply> {
-  const got = await fetch(`/find?q=${encodeURIComponent(typed)}`);
+/** The one way a name goes to /find, whose words stand in an address. A street never does. */
+async function reply(words: string, within = ''): Promise<Reply> {
+  const safe = withoutStreet(words);
+  if ('address' in safe && !/^\s*\d+(?:-\d*)?\s*$/.test(words)) return { places: [] };
+  const typed = 'words' in safe ? safe.words : words;
+  const near = within || lives(), got = await fetch(`/find?q=${encodeURIComponent(typed)}${near && `&state=${near}`}`);
   if (!got.ok) throw new Error(String(got.status));
   return (await got.json()) as Reply;
 }
-const ask = async (typed: string) => (await reply(typed)).places;
+const ask = async (typed: string, within = '') => (await reply(typed, within)).places;
 /** The Census Bureau's word at the end of thirteen names in Massachusetts, which people there don't use. */
 const called = (name: string) => name.replace(/(?<!^(?:Charles|New|Boys|Old)) Town$/, '');
 function row({ id, name, kind, county }: Found, about?: { id: string; says: string }): Item {
@@ -37,7 +48,8 @@ function row({ id, name, kind, county }: Found, about?: { id: string; says: stri
   const at = about && (id.startsWith('wa/') && kind === 'city' ? { Police: 'police', 'Taxes and debt': 'property-tax' }[about.says] : undefined) || about?.id;
   return { label: kind === 'state' || kind === 'tribe' ? name : `${called(name)}, ${st}`, href: `/${id}${at ? `#${at}` : ''}`, sub: about ? about.says : where };
 }
-export async function places(typed: string): Promise<Item[]> {
+/** `within` is the state that a question is about. Its places come first, before those of the reader's own state. */
+export async function places(typed: string, within = ''): Promise<Item[]> {
   /* A ZIP code follows mail routes and not town lines, so each town it touches is offered, the likeliest first. */
   if (/^\s*\d+/.test(typed)) {
     if (!/^\s*\d{5}(?:-\d{4})?\s*$/.test(typed)) return [];
@@ -46,8 +58,8 @@ export async function places(typed: string): Promise<Item[]> {
     several = got.places.length > 1;
     return got.places.map((f) => ({ ...row(f), sub: got.zip?.alone ? `All of ${got.zip.zip}` : f.kind === 'county' ? `Outside a city or town` : `Part of ${got.zip?.zip}` }));
   }
-  let about = topic(typed), found = await ask(about?.rest ?? typed);
-  if (about && !found.length) { about = undefined; found = await ask(typed); }
+  let about = topic(typed), found = await ask(about?.rest ?? typed, within);
+  if (about && !found.length) { about = undefined; found = await ask(typed, within); }
   const first = found[0];
   /* Somebody who types a city may want its schools, which are a place of their own. */
   const schools = !about && first && /^(city|town)$/.test(first.kind) && !/school|isd/i.test(typed) ? (await ask(`${first.name} schools, ${first.id.slice(0, 2).toUpperCase()}`).catch(() => [])).filter((s) => s.kind === 'school' && s.id.startsWith(first.id.slice(0, 3))).slice(0, 2) : [];

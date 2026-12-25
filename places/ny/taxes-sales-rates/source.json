@@ -1,0 +1,37 @@
+{
+  "title": "Sales tax rates in New York",
+  "publisher": "New York State Department of Taxation and Finance",
+  "url": "https://www.tax.ny.gov/bus/st/rates.htm",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The total sales tax in every New York county outside New York City, in the city, and in the 20 cities the state lists by themselves. It is the state's list in force on the day we read it, dated March 1, 2025.",
+  "leaves_out": "Clothing and shoes under $110, which the state and some counties don't tax. Meals, parking, hotel rooms and fuel, which can have other rates.",
+  "headline": {
+    "asks": "What is the sales tax in New York City?",
+    "answers": "8.875%, state and local together, in the last three months of 2026."
+  },
+  "updates": "When a rate changes",
+  "next": "2027-03-01",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "ny/taxes-rules says what the state's law allows. This folder has the rate of each city and county. ny/taxes has property tax, not sales tax.",
+  "measures": {
+    "total": {
+      "record": "taxes",
+      "label": "Sales tax in total",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State, county, city and special districts added up, on most things you buy in a shop. Groceries, meals, cars and hotel rooms can have other rates. For a county, it is the rate outside its cities."
+    },
+    "total_all_county": {
+      "record": "taxes",
+      "label": "Sales tax in total, whole county",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State and local tax added up, on most things you buy in a shop. It is the same in every town of the county, unless a town has a rate of its own here."
+    }
+  }
+}

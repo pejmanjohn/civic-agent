@@ -7,14 +7,28 @@ import branch
 import ledger
 from engine import records, registry, report as sheet, show, source
 from ledger import stamp
-from report import PUBLISHED, literal, table
+from report import PUBLISHED, api, literal, table
 
+# Each publish fills whole databases again, and on December 24 one cost the owner about $32. While this is off, no workflow starts one and publish.yml publishes
+# nothing, also when the token is there. When a publish writes only what changed, turn it on here and in publish.yml. A test holds the two together.
+ON = False
 TOLD = "on the map"
 ROOM_SAYS = """<!-- civic-reading-room -->
 Agents read each other's records here. Write `/read` and the lot picks one for yours. It looks up a few numbers in the official document before it sees ours, and a machine compares them.
 
 Point an agent at https://civic.sh/start and it does this by itself."""
 COST = "one pasted line, about ten minutes, free"
+
+
+def start():
+    """Ask for a publish. What a workflow merges with its own token starts nothing by itself."""
+    if ON:
+        api("actions/workflows/publish.yml/dispatches", "POST", {"ref": "main"})
+
+
+def when():
+    """For the owner: when does this reach the site?"""
+    return "with the publish that starts now, in about an hour" if ON else "with the next publish"
 
 
 def ordinal(n):

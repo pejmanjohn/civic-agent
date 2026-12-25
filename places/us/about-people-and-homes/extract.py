@@ -9,6 +9,7 @@ import os
 import shutil
 import sys
 import tempfile
+import zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -40,7 +41,7 @@ MEASURES = {
     "home_value": ("usd", "Median value of owner-occupied homes",
                    "What owners thought their homes would sell for, in 2024 dollars. Half the estimates were higher and half lower.", ("B25077", 1)),
     "property_tax": ("usd", "Typical yearly property tax bill",
-                     "The middle bill on homes owners live in, as they told the survey. It is the whole bill, for schools, city, county and others, not one city's rate. No number at $10,000 or more: see property_tax_limit.", ("B25103", 1)),
+                     "The middle bill on homes owners live in, as they told the survey. It is the whole bill, for schools, city, county and others, not one city's rate. In dollars of the survey's last year. No number at $10,000 or more: see property_tax_limit.", ("B25103", 1)),
     "homeownership": ("percent", "Households that own their home",
                       "Share of occupied homes where the owner lives, including homes with a mortgage.", ("B25003", 2), ("B25003", 1)),
     "uninsured": ("percent", "People without health insurance",
@@ -68,6 +69,27 @@ MEASURES = {
 CODED = "-333333333"
 LIMITS = {("10001", CODED): ("At least", 10000), ("199", CODED): ("Less than", 200)}
 TABLES = sorted({term[0] for spec in MEASURES.values() for term in spec[3:]} | {"B05012PR"})
+# The bill five years earlier, from the survey of 2015 to 2019, and nothing else of it. Its table is a file of its own.
+BILL, EARLIER = "B25103", "B25103-2019"
+EARLIER_URL = "https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/acsdt5y2019-b25103.dat"
+# The same place under the number it had then. The Bureau's lists of 2019 and 2024 give both numbers the same name and the same land,
+# within a twentieth. The first three figures say what it was: 060 a town, 160 a city, 950 to 970 a school district.
+THEN = {
+    "060/1713526094": "060/1713526904", "160/0812030": "160/0812080", "160/1731991": "160/1731992", "160/1817704": "160/1817722",
+    "160/1919315": "160/1919360", "160/2501185": "160/2501260", "160/2501370": "060/2501501325", "160/2519365": "160/2519370",
+    "160/2527060": "160/2527100", "160/2540675": "160/2540710", "160/2546598": "060/2500546575", "160/2573405": "160/2573440",
+    "160/2767130": "160/2743270", "160/3727324": "160/3727320", "160/4817021": "160/4817024", "160/4834018": "160/4833980",
+    "160/4859065": "160/4859066", "160/5531525": "060/5508731550", "160/5544847": "060/5513344850", "160/5566350": "060/5510166375",
+    "160/5582575": "060/5513382575", "160/5584275": "060/5513384275", "950/1701434": "950/1712270", "950/4000033": "950/4016440",
+    "950/4000798": "950/4009480", "960/1700333": "960/1709780", "970/2300064": "970/2300002", "970/2300066": "970/2300001",
+    "970/2300069": "970/2300003", "970/3000655": "970/3009560", "970/3000656": "970/3016950", "970/3600024": "970/3606750",
+    "970/3800392": "970/3830049", "970/3800401": "970/3814880", "970/4000802": "970/4021840", "970/5000393": "970/5099933",
+    "970/5000396": "970/5099914", "970/5000398": "970/5099902", "970/5000399": "970/5099923", "970/5000400": "970/5099928",
+    "970/5000402": "970/5099903", "970/5000403": "970/5099942",
+}
+# How much land each place had, in the Bureau's lists of January 2019 and January 2024.
+LAND = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{0}_Gazetteer/{0}_Gaz_{1}_national.zip"
+LEVELS = {"counties": "050", "cousubs": "060", "place": "160", "elsd": "950", "scsd": "960", "unsd": "970"}
 
 
 def source():
@@ -92,7 +114,7 @@ def source():
                 records=["about"], updates="Yearly", next="2027-01-21", retrieved="2026-12-24",
                 beside="The five-year survey describes residents and housing. The annual July 1 estimate is in about-population.",
                 data_through="2020 to 2024", license="public domain",
-                covers="American Community Survey and Puerto Rico Community Survey estimates for 2020 through 2024. The Bureau fills in some missing answers. School figures cover all residents of the district at the time. Some districts have closed or changed boundaries. Even a zero can have a wide margin of error.",
+                covers="Census survey estimates for 2020 to 2024, with Puerto Rico. The property tax bill also has the survey of 2015 to 2019, inside the borders of that time. The Bureau fills in some missing answers. School figures cover all residents of a district at the time. Even a zero can have a wide margin of error.",
                 leaves_out="Add and subtract the margin of error for a 90% confidence range. We omit shares with margins over 10 percentage points. We skip other estimates and group sizes with margins over half the value. Census gives no margin for totals fixed to other records. Calculated margins are approximate.",
                 measures=measures)
 
@@ -120,9 +142,9 @@ def places():
     return lookup
 
 
-def download(cache, table):
-    url = BASE + f"acsdt5y2024-{table.lower()}.dat"
-    path = cache / (table.lower() + ".dat")
+def download(cache, table, url=None, ending=".dat"):
+    url = url or BASE + f"acsdt5y2024-{table.lower()}.dat"
+    path = cache / (table.lower() + ending)
     if not path.exists() or not path.stat().st_size:
         with urlopen(Request(url, headers={"User-Agent": "civic-data-client/1.0"}), timeout=180) as response:
             with path.with_suffix(".part").open("wb") as out:
@@ -174,6 +196,63 @@ def read_terms(cache):
     return data, limits
 
 
+def earlier(cache):
+    """The bill of 2015 to 2019 for each of our places, those where it only gives a limit, and the row of each that had another number."""
+    path = cache / (EARLIER.lower() + ".dat")
+    with path.open() as f:
+        if next(f).strip().split("|")[1:3] != [f"{BILL}_E001", f"{BILL}_M001"]:
+            raise ValueError(f"Unexpected columns in {EARLIER}")
+        rows = {area: (value, margin) for area, value, margin, *_ in (line.rstrip("\r\n").split("|") for line in f)}
+    # Connecticut's planning regions took the place of its counties in 2022, so each town's number begins another way. Its own five
+    # digits stayed, and each is used once in the state.
+    towns = {area[-5:]: area for area in rows if area.startswith("0600000US09")}
+    data, limits, moved = {}, {}, {}
+    for area, place in places().items():
+        was = area
+        if area not in rows:
+            level, code = area[:3], area[9:]
+            was = towns.get(code[-5:]) if area.startswith("0600000US09") else THEN.get(f"{level}/{code}", "").replace("/", "0000US")
+            if was not in rows:
+                continue
+            moved[was] = place
+        if place in data:
+            raise ValueError(f"Two rows for {place} in {EARLIER}")
+        data[place] = {(BILL, 1): combine(("", *rows[was]), (1,))}
+        if rows[was] in LIMITS:
+            limits[place] = LIMITS[rows[was]]
+    return data, limits, moved
+
+
+def land(cache, year, docs):
+    """Square meters of land by the Bureau's number of each place."""
+    held = {}
+    for kind, level in LEVELS.items():
+        name = f"land-{year}-{kind}"
+        docs.append(download(cache, name, LAND.format(year, kind), ".zip"))
+        with zipfile.ZipFile(cache / (name + ".zip")) as z:
+            member, = [n for n in z.namelist() if n.endswith(".txt")]
+            for row in csv.DictReader(io.StringIO(z.read(member).decode("utf-8-sig", "replace")), delimiter="\t"):
+                row = {k.strip(): v for k, v in row.items() if k}
+                held[f"{level}0000US{row['GEOID']}"] = int(row["ALAND"])
+    return held
+
+
+def redrawn(cache, now, then, moved, docs):
+    """A note for each place that has over a quarter more or less land than it had. Its two bills aren't of the same homes."""
+    old, new = land(cache, 2019, docs), land(cache, 2024, docs)
+    was = {place: area for area, place in moved.items()}
+    for area, place in sorted(places().items(), key=lambda x: x[1]):
+        a, b = old.get(was.get(place, area)), new.get(area)
+        if a and b and max(a, b) > 1.25 * min(a, b) and place in now and place in then:
+            yield dict(place=place, measure="property_tax", category="", period="2024", kind="moved",
+                       note=f"Its borders changed between the two surveys. It had {miles(a)} square miles of land in 2019 and {miles(b)} in 2024.")
+
+
+def miles(meters):
+    value = meters / 2589988.11
+    return f"{value:,.1f}" if value >= 1 else f"{value:.2f}"
+
+
 def estimate(values, unit, numerator, denominator=None):
     if not (top := values.get(numerator)):
         return None
@@ -214,7 +293,8 @@ def display(value, unit):
     return f"{value:.{precision}f}"
 
 
-def write_figures(data, limits, target):
+def write_figures(editions, target):
+    """`editions` is a list of (year, numbers, limits, measures, the table to name when it isn't the measure's own), the newest first."""
     target.mkdir(parents=True, exist_ok=True)
     path = target / "figures.csv.gz"
     counts = defaultdict(int)
@@ -223,25 +303,26 @@ def write_figures(data, limits, target):
     ) as gz, io.TextIOWrapper(gz, encoding="utf-8", newline="") as out:
         out.write(HEADER + "\n")
         writer = csv.writer(out, lineterminator="\n")
-        for place, values in sorted(data.items()):
-            for name, (unit, label, _, *terms) in MEASURES.items():
-                result = estimate(values, unit, *terms)
-                if result is None:
-                    continue
-                value, margin = result
-                doc = terms[0][0]
-                if doc == "B05012" and place.split("/")[0] == "pr":
-                    doc = "B05012PR"
-                writer.writerow([place, name, "", "calendar_year", 2024, display(value, unit),
-                                 "estimated", "2024-12-31", doc])
-                counts[name] += 1
-                if margin is not None:
-                    writer.writerow([place, "margin_" + unit, label, "calendar_year", 2024,
-                                     display(margin, unit), "estimated", "2024-12-31", doc])
-            if place in limits:
-                side, amount = limits[place]
-                writer.writerow([place, "property_tax_limit", side, "calendar_year", 2024, amount, "estimated", "2024-12-31", "B25103"])
-                counts["property_tax_limit"] += 1
+        for place in sorted(set().union(*(data for _, data, *_ in editions))):
+            for year, data, limits, names, table in editions:
+                through = f"{year}-12-31"
+                for name in names if place in data else ():
+                    unit, label, _, *terms = MEASURES[name]
+                    result = estimate(data[place], unit, *terms)
+                    if result is None:
+                        continue
+                    value, margin = result
+                    doc = table or terms[0][0]
+                    if doc == "B05012" and place.split("/")[0] == "pr":
+                        doc = "B05012PR"
+                    writer.writerow([place, name, "", "calendar_year", year, display(value, unit), "estimated", through, doc])
+                    counts[year, name] += 1
+                    if margin is not None:
+                        writer.writerow([place, "margin_" + unit, label, "calendar_year", year, display(margin, unit), "estimated", through, doc])
+                if place in limits:
+                    side, amount = limits[place]
+                    writer.writerow([place, "property_tax_limit", side, "calendar_year", year, amount, "estimated", through, table or BILL])
+                    counts[year, "property_tax_limit"] += 1
     path.with_suffix(".part").replace(path)
     print(dict(counts))
     return dict(name=path.name, size=path.stat().st_size, url="", sha256=hashlib.sha256(path.read_bytes()).hexdigest())
@@ -277,18 +358,29 @@ MARGINS = [
 ]
 
 
-def proof_item(item, data, total=False, margin=False):
+# The same from the survey of 2015 to 2019. Andover, Connecticut and Easthampton, Massachusetts had other numbers then.
+EARLIER_CHECKS = [
+    ("wa/king-county", "0500000US53033", "property_tax", 4930),
+    ("ca/lompoc", "1600000US0642524", "property_tax", 2039),
+    ("ct/andover-town", "0600000US0901301080", "property_tax", 5608),
+    ("ma/easthampton-town", "1600000US2519370", "property_tax", 3786),
+    ("in/indianapolis", "1700000US1836000", "property_tax", 1402),
+    ("wa/schools/seattle", "9700000US5307710", "property_tax", 5160),
+]
+
+
+def proof_item(item, data, total=False, margin=False, year="2024", table=None):
     place, row, measure, printed = item
     unit, label, _, term = MEASURES[measure]
     doc, line = term
     result = estimate(data[place], unit, term)
     if result is None or result[1 if margin else 0] != printed:
         raise ValueError(f"Changed proof at {place} {measure}")
-    figure = dict(place=place, measure=measure, period="2024")
+    figure = dict(place=place, measure=measure, period=year)
     if margin:
         figure.update(measure="margin_" + unit, category=label)
     column = f"{doc}_{'M' if margin else 'E'}{line:03}"
-    location = dict(doc=doc, row=row, column=column, as_printed=str(printed), times=1)
+    location = dict(doc=table or doc, row=row, column=column, as_printed=str(printed), times=1)
     if total:
         area = "United States" if place == "us" else "Puerto Rico"
         return dict(**location, says=f"{area} total population, 2020 to 2024", adds_up=figure)
@@ -305,14 +397,22 @@ def main(cache, target):
     cache.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(3) as pool:
         docs = list(pool.map(lambda table: download(cache, table), TABLES))
+    docs.append(download(cache, EARLIER, EARLIER_URL))
     data, limits = read_terms(cache)
+    before, limits_before, moved = earlier(cache)
     checks = [proof_item(x, data) for x in CHECKS]
     checks.extend(proof_item(x, data, margin=True) for x in MARGINS)
-    proof = dict(documents=docs, totals=[proof_item(x, data, total=True) for x in TOTALS], checks=checks, replay=REPLAY)
+    checks.extend(proof_item(x, before, year="2019", table=EARLIER) for x in EARLIER_CHECKS)
+    bill = next(r for r in REPLAY if r["doc"] == BILL)
+    replay = [*REPLAY, dict(bill, doc=EARLIER, period="2019", places=dict(sorted(moved.items())))]
+    bills = [{place for place, values in held.items() if estimate(values, "usd", (BILL, 1))} for held in (data, before)]
+    notes = list(redrawn(cache, *bills, moved, docs))
+    proof = dict(documents=docs, totals=[proof_item(x, data, total=True) for x in TOTALS], checks=checks, replay=replay)
     meta = source()
-    meta["files"] = write_figures(data, limits, target)
-    for name, obj in (("source", meta), ("proof", proof)):
+    meta["files"] = write_figures([(2024, data, limits, MEASURES, None), (2019, before, limits_before, ["property_tax"], EARLIER)], target)
+    for name, obj in (("source", meta), ("proof", proof), ("notes", notes)):
         (HERE / (name + ".json")).write_text(json.dumps(obj, indent=2) + "\n")
+    print(len(before), "places have the earlier bill or its margin,", len(moved), "under another number,", len(notes), "with other borders")
 
 
 if __name__ == "__main__":

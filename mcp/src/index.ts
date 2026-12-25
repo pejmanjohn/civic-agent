@@ -16,20 +16,22 @@ import { trouble } from "./trouble.ts";
 import { localPeers } from "./local-peers.ts";
 import { database, type Databases } from "./data.ts";
 import { dictionary, query, queryInput } from "./sql.ts";
-import { answer, answerJson, isAnswer } from "./answer.ts";
+import { answer } from "./answer.ts";
+import { addressed, formOf } from "./answer-page.ts";
 import { clientLimit } from "./limits.ts";
 import { rank, ranking } from "./rank.ts";
-import { next } from "./next.ts";
-import { send } from "./links.ts";
+import { next, onlyLooks } from "./next.ts";
+import { serve, servedJson } from "./served.ts";
+import { send, sentWebsites } from "./links.ts";
 import { address, placeAt, who } from "./address.ts";
 import { file, liveJson, tidy } from "./live.ts";
 import { person } from "./people.ts";
+import { without } from "./hide.ts";
 import { shareCard } from "./share.ts";
 import { published } from "./wanted.ts";
 import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations.ts";
 
 type Env = InferEnv<typeof config.worker>;
-declare const __BUILD__: string;
 
 /** The limit for setting places beside each other, which reads as much as a rank does. One request asks once. */
 function analysisOf(env: Env, key: string, connector: boolean) {
@@ -94,12 +96,19 @@ const compareInput = z.strictObject({
   ...comparison.partial().shape,
 });
 
-function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext) {
+function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext, counts: boolean) {
   const analysis = analysisOf(env, key, connector);
   const visit = { ctx, address: key, analysis };
   const run = (tool: string, input: unknown, work: () => Promise<unknown>, structured = false) =>
     attempt(work, structured, (error) => ctx.waitUntil(trouble(data.LIVE, tool, error, input)));
   const data = env as unknown as Databases;
+  /** Counts the records that an answer cites. */
+  const count = async (work: Promise<CallToolResult>) => {
+    const result = await work;
+    if (counts && !result.isError)
+      for (const part of result.content) if (part.type === "text") ctx.waitUntil(serve(data, part.text));
+    return result;
+  };
   const mcp = new McpServer(
     { name: displayName, version: "1.2.0", websiteUrl: publicBase },
     {
@@ -118,16 +127,18 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
     {
       title: "Find public records across the United States",
       description:
-        "Start with the whole question, including the place and state. Also answers who represents a place in Congress and how they voted on a law. Check alternatives before choosing. Fetch answer.id for a checked answer. Otherwise use local figures or entries first, then dated facts and national figures. Include 'exact' to find national measure keys. A gap is not zero.",
+        "Start with the whole question, including the place and state. Also answers how a state taxes a home, its breaks at 65 and for veterans, how to appeal, the sales tax of a city, who represents a place in Congress and how they voted on a law. And who sits on a city or county council, what it decided, how a member voted, and when it meets next. Check alternatives before choosing. Fetch answer.id for a checked answer. Otherwise use local figures or entries first, then dated facts and national figures. Include 'exact' to find national measure keys. A gap is not zero.",
       annotations,
       inputSchema: search,
     },
     ({ query }) =>
-      run("find_data", query, () =>
-        findData(data, query, {
-          ...visit,
-          failed: (error) => ctx.waitUntil(trouble(data.LIVE, "find_data", error, query)),
-        }),
+      count(
+        run("find_data", query, () =>
+          findData(data, query, {
+            ...visit,
+            failed: (error) => ctx.waitUntil(trouble(data.LIVE, "find_data", error, query)),
+          }),
+        ),
       ),
   );
   mcp.registerTool(
@@ -140,11 +151,13 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
       inputSchema: placeInput,
     },
     ({ address: at, ...input }) =>
-      run("place", { at, ...input }, () => {
-        if (at && !input.place) return placeAt(data, at, { key, connector });
-        if (!input.place || at) throw new UserError("Give place, or address alone.");
-        return place(data, { ...input, place: input.place }, visit);
-      }),
+      count(
+        run("place", { at, ...input }, () => {
+          if (at && !input.place) return placeAt(data, at, { key, connector });
+          if (!input.place || at) throw new UserError("Give place, or address alone.");
+          return place(data, { ...input, place: input.place }, visit);
+        }),
+      ),
   );
   mcp.registerTool(
     "get_figures",
@@ -325,8 +338,19 @@ async function handle(
   }
   const data = env as unknown as Databases;
   if (url.pathname === "/where") return where(request);
-  if (url.pathname === "/live.json") return liveJson(data, ctx);
+  if (url.pathname === "/live.json") return liveJson(data, ctx, url.searchParams.get("place") ?? "");
+  if (url.pathname === "/served.json") return servedJson(request, data);
   if (/^(?:\/card)?\/who\//.test(url.pathname)) return who(request, data, ctx);
+  const { key, connector } = clientLimit(request.headers);
+  const mayAsk = async () =>
+    (await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success;
+  // An answer at its own address: the page, its picture and the same as JSON.
+  const told = request.method === "GET" || request.method === "HEAD" ? formOf(url.pathname) : undefined;
+  if (told)
+    return addressed(request, data, ctx, told, {
+      allowed: mayAsk,
+      analysis: analysisOf(env, key, connector),
+    });
   if (url.pathname.startsWith("/card/")) return shareCard(request, env.ASSETS, data.DB_us, ctx);
   if (url.pathname.startsWith("/people/"))
     return person(url.pathname.slice(8), request.method, () => named(data, ctx), ctx);
@@ -336,29 +360,34 @@ async function handle(
   const sending = url.pathname === "/send" && request.method === "POST";
   // So has the page to type a street address on.
   const looking = url.pathname === "/address" && request.method === "POST";
-  // The question box, and the same answers at addresses of their own.
   const asking = url.pathname === "/answer";
-  const told = request.method === "GET" && url.pathname.endsWith(".json") && isAnswer(url.pathname);
   if (
     !find &&
     !handsOut &&
     !sending &&
+    url.pathname !== "/send/websites.json" &&
     !looking &&
     !asking &&
-    !told &&
     !["/mcp", "/mcp/"].includes(url.pathname)
   )
     return site(request, env.ASSETS, (env as unknown as Databases).DB_us, ctx);
-  const { key, connector } = clientLimit(request.headers);
-  if (!(await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success)
+  if (!(await mayAsk()))
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
   if (handsOut) return next(request, data, ctx, key);
-  if (told) return answerJson(request, data, ctx, analysisOf(env, key, connector), __BUILD__);
   if (asking) {
     const body = request.method === "POST" && request.body ? await atMost(request.body, 2048) : undefined;
-    return answer(request, data, ctx, { key, analysis: analysisOf(env, key, connector) }, body);
+    const said = await answer(request, data, ctx, { key, analysis: analysisOf(env, key, connector) }, body);
+    if (said.ok && said.body && !onlyLooks(request))
+      ctx.waitUntil(
+        said
+          .clone()
+          .text()
+          .then((text) => serve(data, text)),
+      );
+    return said;
   }
-  if (sending) return send(request, data, key, request.body ? await atMost(request.body, 4096) : undefined);
+  if (url.pathname === "/send/websites.json") return sentWebsites(data, url.searchParams.get("after") ?? "");
+  if (sending) return send(request, data, ctx, key, request.body ? await atMost(request.body, 4096) : undefined);
   if (looking)
     return address(
       request,
@@ -398,7 +427,7 @@ async function handle(
     headers: request.headers,
     body,
   });
-  const handler = createMcpHandler(() => server(env, key, connector, ctx), {
+  const handler = createMcpHandler(() => server(env, key, connector, ctx, !onlyLooks(request)), {
     allowedHostnames: allowed,
     allowedOriginHostnames: [...allowed, ...connectorOrigins.map((x) => new URL(x).hostname)],
     corsOptions: false,
@@ -417,7 +446,9 @@ async function handle(
 export default {
   async fetch(request, env, ctx) {
     try {
-      return await handle(request, env, ctx);
+      return await without(request, env as unknown as Databases, ctx, (asked) =>
+        handle(asked as typeof request, env, ctx),
+      );
     } catch {
       return new Response("Request failed", { status: 500 });
     }

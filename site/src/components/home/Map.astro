@@ -1,54 +1,83 @@
 ---
-/* The country, calm. A state that has its own records is outlined, a county is filled and every other place is a point.
-   Only places are named here, never people. A place somebody is adding right now is put in by scripts/home/map.ts. */
+/* The country, calm. One light is one place, and all are the same size. The only name on it is the reader's own state, or
+   the place the answer above is about. A press on a state goes in, on the spot: the state fills the map, its
+   largest places have their names, and a box beside it finds the others. scripts/home/map.ts does that. Without it, every
+   state is a link to its page. Only places are named here, never people. */
 import { createHash } from 'node:crypto';
 import { dots, states } from '../../country/db.ts';
 import { FRAME, lights, statePath } from '../../country/map.ts';
-import { alone, cones, litCounties, names } from './map.ts';
+import { lies } from '../../country/closer.ts';
+import '../../styles/map.css';
+import { worth } from './opening.ts';
 
-const all = states(), own = all.filter((s) => s.card.lit), counties = litCounties(), [, , wide, high] = FRAME;
+const all = states(), [, , wide, high] = FRAME, line = worth();
 const stamp = createHash('sha256').update((await Promise.all([lights(dots(), false), lights(dots(), true)])).map((b) => b.toString('base64')).join('')).digest('hex').slice(0, 8);
-const says = (s: (typeof all)[number]) => (s.lit ? (s.card.lit ? 'Its own records are here.' : `${s.lit === 1 ? 'One place' : 'Some places'} here ${s.lit === 1 ? 'is' : 'are'} bright.`) : 'National numbers and stories are in. An AI agent can add its own records.');
+/* A press on one of these opens its page, because there is no town in it to choose. */
+const inside = new Set(dots().filter((d) => d.kind === 'city' || d.kind === 'town').map((d) => d.state));
 ---
-<div class="usmap" id="usmap" data-cones={JSON.stringify(cones())}>
-  <div class="flatmap">
-    <svg viewBox={FRAME.join(' ')} role="group" aria-label="Map of the United States. Each state is a link.">
-      {all.map((s) => <a href={`/${s.id}`} data-name={s.name} data-says={says(s)} data-bright={s.card.lit ? '' : undefined} aria-label={`${s.name}. ${says(s)}`}><path id={`m-${s.id}`} d={statePath(s.id)} /></a>)}
-    </svg>
-    <img class="dim" src={`/map/lights-off.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />
-    <img class="bright" src={`/map/lights-on.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />
-    <svg class="upper" viewBox={FRAME.join(' ')} aria-hidden="true">
-      {/* Drawn above the points and not in the first picture, because WebKit leaves them out there. */}
-      {counties && <path class="counties" d={counties} />}
-      {own.map((s) => <path class="rim1" d={statePath(s.id)} />)}
-      <path class="rim2" />
-      {alone().map(([x, y]) => <g><circle class="halo" cx={x.toFixed(1)} cy={y.toFixed(1)} r="8" /><circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="3" /></g>)}</svg>
+<div class="usmap" id="usmap" data-lies={JSON.stringify(Object.fromEntries(all.map((s) => [s.id, lies(s.id)])))}>
+  <div class="board">
+    <div class="stage">
+      <div class="flatmap">
+        <svg viewBox={FRAME.join(' ')} role="group" aria-label="Map of the United States. Each state is a link.">
+          <g>{all.map((s) => <a href={`/${s.id}`} data-name={s.name} data-says={line[s.id]?.say} data-link={line[s.id]?.link} data-alone={inside.has(s.id) ? undefined : ''} aria-label={s.name}><path id={`m-${s.id}`} d={statePath(s.id)} /></a>)}</g>
+        </svg>
+        <img class="dim" src={`/map/lights-off.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />
+        <img class="bright" src={`/map/lights-on.webp?v=${stamp}`} width={wide} height={high} alt="" decoding="async" />
+        {/* Above the points and not in the first picture, because WebKit leaves it out there. */}
+        <svg class="upper" viewBox={FRAME.join(' ')} aria-hidden="true"><path class="rim2" /></svg>
+      </div>
+      <svg class="close1" role="group"><g /></svg>
+      <div class="spots" aria-hidden="true"></div>
+      <div class="tags"></div>
+      <div class="corner" hidden></div>
+      <button class="back1" type="button" hidden></button>
+      <div class="maptip" hidden></div>
+    </div>
+    <div class="inside" hidden>
+      <p class="name1" tabindex="-1"></p>
+      <p class="worth"><a href="/"></a></p>
+      <div class="combo find find1"><label class="sr" for="in-box"></label><input id="in-box" type="text" placeholder=" " enterkeyhint="go" autocapitalize="words" readonly /><span class="hint" aria-hidden="true"></span><button type="button">Go</button></div>
+      <p class="how1"></p>
+      <ul class="rows1"></ul>
+      <p class="more1"><a href="/"></a></p>
+    </div>
   </div>
-  <div class="spots" aria-hidden="true">
-    {[...names(690, 8.2, 12).map((n) => ({ ...n, on: 'roomy' })), ...names(320, 7.1, 8).map((n) => ({ ...n, on: 'tight' }))].map((n) => <span class:list={['spot', n.on, n.flip && 'flip']} data-state={n.state} style={`left:${n.left}%;top:${n.top}%`}>{n.text}</span>)}
-  </div>
-  <div class="maptip" hidden></div>
 </div>
+<p class="under1">Each light is a place. Bright ones have more to read.</p>
 <script>import '../../scripts/home/map.ts';</script>
 <style>
-  .usmap { position: relative; aspect-ratio: 1025 / 604; }
-  .flatmap, .spots { position: absolute; inset: 0; } .flatmap { transform-origin: 0 0; } .spots { pointer-events: none; }
+  .usmap { position: relative; aspect-ratio: 1025 / 604; } .board, .stage, .flatmap, .spots { position: absolute; inset: 0; }
   .flatmap > * { position: absolute; inset: 0; width: 100%; height: 100%; } .flatmap img, .upper { pointer-events: none; }
-  svg { overflow: visible; } a path { fill: #14291f; stroke: #35523f; stroke-width: .8; vector-effect: non-scaling-stroke; } a:hover path, a:focus-visible path { fill: #24432f; } a:focus-visible { outline: none; } a:focus-visible path { stroke: var(--slab-ink); stroke-width: 2; }
-  .counties { fill: var(--lamp); fill-opacity: .13; stroke: var(--lamp); stroke-opacity: .16; stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
-  .rim1 { fill: none; stroke: var(--lamp); stroke-width: 1.4; vector-effect: non-scaling-stroke; pointer-events: none; } .rim2 { fill: none; stroke: var(--slab-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
-  .dim { opacity: .8; } .upper circle { fill: var(--lamp); } .upper .halo { opacity: .22; }
-  .spot, .usmap :global(.live) { position: absolute; font-size: 14.5px; line-height: 1.15; font-weight: 600; color: var(--slab-ink); white-space: nowrap; transform: translate(12px, -50%); text-shadow: 0 0 4px var(--slab), 0 0 4px var(--slab), 0 0 7px var(--slab); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 12px), -50%); }
-  .usmap :global(.live small) { display: block; font-size: 13px; font-weight: 400; color: var(--slab-ink-2); } .usmap :global(.beat) { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 5px rgb(255 226 154 / .35); }
-  .usmap :global(.yours) { position: absolute; font-size: 13.5px; line-height: 1.15; color: var(--slab-ink-2); white-space: nowrap; text-shadow: 0 0 4px var(--slab), 0 0 6px var(--slab); } .spot :global(small) { display: block; font-size: 13px; font-weight: 400; color: var(--slab-ink-2); }
-  /* A name with no room for it keeps its size, so it can be tried again when the window changes. */
-  .spots :global(.silent) { visibility: hidden; }
+  .flatmap svg { overflow: visible; } a path { fill: #14291f; stroke: #35523f; stroke-width: .8; vector-effect: non-scaling-stroke; cursor: pointer; } a:hover path, a:focus-visible path { fill: #24432f; } a:focus-visible { outline: none; } a:focus-visible path { stroke: var(--slab-ink); stroke-width: 2; }
+  .rim2 { fill: none; stroke: var(--slab-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .dim { opacity: .8; } .spots { pointer-events: none; } .close1 { visibility: hidden; }
+  .spots :global(.yours) { position: absolute; pointer-events: auto; text-decoration: none; font-size: 14.5px; line-height: 1.15; font-weight: 600; color: var(--slab-ink); white-space: nowrap; text-shadow: 0 0 4px var(--slab), 0 0 4px var(--slab), 0 0 7px var(--slab); } .spots :global(.yours)::after { content: ""; position: absolute; inset: -14px -10px; } .spots :global(.yours:hover) { text-decoration: underline; text-underline-offset: .2em; } .spots :global(.here) { position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--slab-ink); box-shadow: 0 0 0 4px rgb(16 35 26 / .8); } .spots :global([hidden]) { display: none; }
+  .under1 { font-size: 17px; line-height: 1.4; color: var(--slab-ink-2); margin-top: 8px; text-align: center; text-wrap: balance; }
+
+  /* Going in. The lights and the names of the country fade, and the shapes grow. */
+  .usmap.moving .flatmap img { inset: 0 auto auto 0; width: 1025px; height: 604px; transform-origin: 0 0; opacity: 0; } .usmap.moving :is(.spots, .upper) { opacity: 0; } .usmap.in + .under1 { visibility: hidden; }
+  .usmap.in .stage { overflow: hidden; } .usmap.in .back1 { position: absolute; }
+  .usmap.drawn .flatmap { visibility: hidden; } .usmap.drawn .close1 { visibility: visible; }
+  .usmap.cornered .flatmap :global(.near2) path { fill: #234633; stroke: #7d9c89; } .corner :global(a) { position: absolute; right: 0; white-space: nowrap; display: flex; align-items: center; min-height: 44px; padding: 0 14px 0 10px; font-weight: 700; font-size: 16px; text-decoration: none; } .corner :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .corner :global(line) { stroke: var(--slab-ink-2); stroke-width: 1; } .corner :global(circle) { fill: var(--slab-ink); }
+
+  .inside { padding: 14px var(--gut) 26px; } .inside[hidden] { display: none; } .name1 { font: 800 clamp(36px, 4.4vw, 68px)/1 var(--head); letter-spacing: -.028em; text-wrap: balance; outline: none; } .worth { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; margin-top: 10px; max-width: 25em; text-wrap: pretty; } .worth a { text-decoration: underline; text-decoration-color: var(--slab-line); text-underline-offset: .25em; } .worth a:hover { text-decoration-color: currentcolor; }
+  .find1 { display: flex; margin-top: 18px; max-width: 560px; } .find1 input { height: 56px; font-size: 17px; padding-inline: 14px; border-color: var(--lamp); } .find1 .hint { font-size: 16.5px; left: 16px; right: 80px; overflow: hidden; text-overflow: ellipsis; } .find1 button { flex: none; border: 0; border-radius: 0; background: var(--lamp); color: var(--lamp-ink); font-weight: 700; font-size: 17px; padding: 0 20px; } .find1 button:hover { background: var(--ink); }
+  .how1 { margin-top: 14px; font-size: 15.5px; color: var(--ink-2); } .rows1 { margin-top: 8px; } .rows1 :global(a) { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-top: 1px solid var(--line); font-weight: 600; text-decoration: none; } .rows1 :global(a::after) { content: "→"; font-weight: 400; color: var(--ink-2); }
+  .more1 a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; text-underline-offset: .25em; }
+
   @media (prefers-reduced-motion: no-preference) {
-    .flatmap { transition: transform .95s cubic-bezier(.5, 0, .2, 1); } .spots { transition: opacity .25s; }
-    .bright, .upper, .counties, .rim1 { animation: up 1.6s ease-out backwards; } @keyframes up { from { opacity: .15; } }
-    .usmap :global(.beat) { animation: beat 2.6s infinite; } @keyframes beat { 0% { box-shadow: 0 0 0 0 rgb(255 226 154 / .6); } 70%, 100% { box-shadow: 0 0 0 12px rgb(255 226 154 / 0); } }
+    .bright, .upper { animation: up 1.6s ease-out backwards; } @keyframes up { from { opacity: .15; } }
+    .usmap.moving .flatmap img { transition: opacity .3s; } .spots { transition: opacity .2s; } .close1 { transition: opacity .2s; opacity: 0; } .usmap.drawn .close1 { opacity: 1; }
+    .usmap.in .inside { animation: come .35s ease-out; } @keyframes come { from { opacity: 0; transform: translateY(12px); } }
   }
-  .usmap:global(.going) .spots { opacity: 0; }
-  @media (min-width: 761px) { .tight { display: none; } }
-  @media (max-width: 760px) { .usmap :global(.beat) { width: 5px; height: 5px; margin: -2.5px; box-shadow: 0 0 0 3px rgb(255 226 154 / .35); } .spot, .usmap :global(.live) { font-size: 12.5px; transform: translate(8px, -50%); } .flip, .usmap :global(.live.flip) { transform: translate(calc(-100% - 8px), -50%); } .roomy { display: none; } .usmap :global(.live small) { font-size: 12px; } .upper circle:not(.halo) { r: 5; } .upper .halo { r: 13; } }
+  /* On a laptop the state takes the whole first screen, beside its name and the box. */
+  @media (min-width: 961px) {
+    :global(.opening) { position: relative; } :global(.opening:has(.usmap.in)) { min-height: min(100svh - 76px, 900px); } .usmap.in { position: static; } .usmap.in .board { z-index: 5; display: grid; grid-template-columns: minmax(360px, 5fr) minmax(0, 9fr); background: var(--slab); } .usmap.in .stage { position: relative; inset: auto; order: 2; height: 100%; }
+    .inside { align-self: center; padding: 24px 28px 24px var(--gut); } .usmap.in :is(.close1, .flatmap) { mask-image: linear-gradient(to right, transparent, #000 110px); } .rows1 { display: none; } .usmap.in .back1 { left: 0; }
+  }
+  @media (max-width: 960px) {
+    .usmap.in { aspect-ratio: auto; } .usmap.in :is(.board, .stage) { position: relative; inset: auto; } .usmap.in .board { scroll-margin-top: 0; } .usmap.in .stage { height: clamp(300px, 86vw, 520px); } .usmap.cornered .stage { height: 392px; } .under1 { padding: 0 var(--gut) 24px; text-align: left; }
+  }
+  @media (max-width: 760px) { .spots :global(.yours) { font-size: 13px; } }
 </style>

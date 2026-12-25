@@ -2,6 +2,7 @@
 that needs the owner's token, or somebody else's agent, says so."""
 
 import csv
+import json
 import re
 import sqlite3
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 from engine import answers, source
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = ("README.md", "AGENTS.md", "CONTRIBUTING.md", "docs/vision.md", "docs/owner.md", "skills/add-a-place/SKILL.md", "site/public/start.md",
+PAGES = ("README.md", "AGENTS.md", "CONTRIBUTING.md", "docs/vision.md", "docs/owner.md", "skills/add-a-place/SKILL.md", "docs/start.md",
          "site/src/pages/build.astro", "site/src/pages/send.astro", "site/src/pages/about.astro", "site/src/country/words.ts")
 NEVER = {
     r"(?:map|site|page|pages|MCP|agents)[^.]{0,60}updates? by (?:themselves|itself)": "Publishing waits for a maintainer until the owner adds a token.",
@@ -41,6 +42,16 @@ class PromiseTest(unittest.TestCase):
         self.assertGreater(total, 500)
         self.assertGreater(access["open"], total / 2)
         self.assertTrue(24 <= closed < 100, closed)
+
+    def test_the_front_pages_say_how_much_the_checks_miss_as_the_site_does(self):
+        """The README once said 98 in 100, from simple mistakes, while the site's About page said that a hard test missed 6 of 21."""
+        tests = json.loads((ROOT / "site/src/country/tested.json").read_text(encoding="utf-8"))
+        hard, simple = tests["hard"][0], tests["simple"]
+        for page in ("README.md", "CONTRIBUTING.md"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn(f"caught {hard['found']} of {hard['serious']} serious ones and missed {hard['serious'] - hard['found']}", text, page)
+        self.assertNotIn(" in 100", (ROOT / "README.md").read_text(encoding="utf-8"), "The easy test alone sounds better than we are.")
+        self.assertIn(f"of {simple['planted']} that we planted, the checks flagged {round(100 * (simple['refused'] + simple['warned']) / simple['planted'])} in 100", text)
 
     def test_the_readme_counts_washington_as_it_is(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")

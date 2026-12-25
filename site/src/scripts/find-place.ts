@@ -4,7 +4,7 @@ import { hint, none, places } from './places.ts';
 
 /* Whatever is in the box also goes into the line for an agent, so it is right when somebody copies it instead. */
 const box = document.querySelector<HTMLInputElement>('#your-place')!, prompt = document.querySelector('#prompt'), was = prompt?.textContent ?? '';
-const fill = (name: string) => { if (prompt) prompt.textContent = name ? was.replace(/my town.s public records/, name) : was; };
+const fill = (name: string) => { if (prompt) prompt.textContent = was.replace('my town', name || 'my town'); };
 box.addEventListener('input', () => fill(box.value.trim().replace(/[^\p{L}\p{N} ,.'-]/gu, '').slice(0, 60)));
 
 combo(box, {

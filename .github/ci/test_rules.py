@@ -25,13 +25,14 @@ import graph
 import keep
 import ledger
 import proposed
+import published
 import read
 import report
 import standing
 import stay
 import today
 import weekly
-from engine import source
+from engine import registry, source
 
 FILES = {p.name: p.read_text() for p in sorted((Path(__file__).parents[1] / "workflows").glob("*.y*ml"))}
 FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov", "by": ""}
@@ -57,8 +58,8 @@ class Files(unittest.TestCase):
             kept = re.findall(r"(?s)actions/upload-artifact@.*?path: (\S+).*?retention-days: (\d+)", text)
             self.assertEqual(text.count("upload-artifact@"), len(kept), f"{name}: every stored file says how long it stays.")
             for path, days in kept:
-                self.assertRegex(path, r"^(report|read|script|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
-                self.assertLessEqual(int(days), 15)
+                self.assertRegex(path, r"^(report|read|script|councils|addresses|\$\{\{ runner\.temp \}\}/(?:weekly|websites|renewals|newer))\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
+                self.assertLessEqual(int(days), 40 if name == "monthly.yml" else 15)     # The next round, a month later, compares with it.
 
     def test_every_script_starts_the_way_its_workflow_starts_it(self):
         """With -I, Python doesn't look beside the script or in this folder, so each one has to say where its neighbors are."""
@@ -88,13 +89,16 @@ class Files(unittest.TestCase):
         self.assertNotRegex(FILES["code.yml"], r"secrets\.|github\.token|: write")
         self.assertNotRegex(FILES["check.yml"], r"secrets\.|github\.token|GH_TOKEN|: write")
         self.assertEqual([n for n, t in FILES.items() if "secrets." in t], ["publish.yml"])
-        for name in ("read.yml", "weekly.yml"):          # Whoever opens a stranger's document holds no token.
-            job = re.search(r"(?ms)^  (?:read|review):\n(.*?)(?=^  \w+:\n|\Z)", FILES[name])[1]
-            self.assertIn("contents: read", job)
-            self.assertNotRegex(job, r"GH_TOKEN|: write")
+        for name, many in (("read.yml", 1), ("weekly.yml", 2), ("monthly.yml", 1), ("councils.yml", 1), ("addresses.yml", 1)):          # Whoever opens a stranger's document, or runs a script, holds no token.
+            jobs = re.findall(r"(?ms)^  (?:read|review|ask|renew|open):\n(.*?)(?=^  \w+:\n|\Z)", FILES[name])
+            jobs = [job for job in jobs if "renewals.json" not in job or "renew.py find" in job]          # weekly.yml's "open" writes, and opens nothing but our own file.
+            self.assertEqual(len(jobs), many)
+            for job in jobs:
+                self.assertIn("contents: read", job)
+                self.assertNotRegex(job, r"GH_TOKEN|: write")
 
     def test_no_words_of_a_stranger_reach_an_expression(self):
-        fine = re.compile(r"(needs|steps|runner)\.[\w.-]+|secrets\.CLOUDFLARE_API_TOKEN|github\.(token|event_name|run_attempt|event\.number)")
+        fine = re.compile(r"(needs|steps|runner)\.[\w.-]+|secrets\.CLOUDFLARE_API_TOKEN|github\.(token|event_name|run_attempt|event\.number|ref)")
         for name, text in FILES.items():
             for expression in re.findall(r"\$\{\{(.*?)\}\}", text):
                 for part in re.findall(r"[a-z_]+(?:\.[\w-]+)+", re.sub("'[^']*'", "", expression)):
@@ -126,12 +130,26 @@ class Files(unittest.TestCase):
         ready = re.search(r"(?ms)^  ready:\n(.*?)^  \w+:\n|\Z", text)[1]
         script = re.search(r"(?ms)run: \|\n(.*?)(?:^\n|\Z)", ready)[1].partition("\n  #")[0]
         with tempfile.NamedTemporaryFile("r") as output:
-            for token, said, there in (("", "::notice::", ""), ("x", "", "there=yes\n")):
+            for switch, token, said, there in (("on", "", "::notice::", ""), ("on", "x", "", "there=yes\n"), ("off", "x", "::notice::", ""), ("", "x", "::notice::", "")):
                 open(output.name, "w").close()
-                done = subprocess.run(["bash", "-e", "-c", script], env={"CLOUDFLARE_API_TOKEN": token, "GITHUB_OUTPUT": output.name}, capture_output=True, text=True)
+                done = subprocess.run(["bash", "-e", "-c", script], env={"PUBLISH": switch, "CLOUDFLARE_API_TOKEN": token, "GITHUB_OUTPUT": output.name}, capture_output=True, text=True)
                 self.assertEqual((done.returncode, done.stdout[:10], open(output.name).read()), (0, said, there))
         self.assertIn("if: needs.ready.outputs.token == 'yes'", text)
         self.assertNotIn("exit 1", text)
+
+    def test_nothing_publishes_while_each_publish_costs_money(self):
+        """One switch in two places. Nobody else may start a publish, whatever the switch says."""
+        self.assertIn(f'PUBLISH: "{"on" if published.ON else "off"}"\n', FILES["publish.yml"])
+        self.assertEqual(len(re.findall(r"(?m)^\s+PUBLISH:", FILES["publish.yml"])), 1)
+        for name, text in FILES.items():
+            self.assertNotRegex(text, r"workflow run|workflow_call|publish\.mjs(?! --prepare)", name)
+        here = Path(__file__).parent
+        self.assertEqual([p.name for p in sorted(here.glob("*.py")) if "publish.yml/dispatches" in p.read_text() and not p.name.startswith("test_")], ["published.py"])
+        for on, asked in ((True, 1), (False, 0)):
+            with patch.object(published, "ON", on), patch.object(published, "api") as api:
+                published.start()
+                self.assertEqual(api.call_count, asked)
+                self.assertEqual("starts now" in published.when(), on)
 
     def test_no_run_is_dropped_that_somebody_waits_for(self):
         self.assertNotIn("concurrency:", FILES["read.yml"])
@@ -787,6 +805,21 @@ class Weekly(World):
                 today.shaped(wrong)
 
 
+class Monthly(World):
+    def test_the_owner_sees_which_websites_stopped_opening(self):
+        site = registry.place("wa/yakima").website
+        found = {"at": "2027-01-03T08:00:00Z", "looked": 22000, "first": False, "new": ["wa/yakima"],
+                 "dead": {"wa/yakima": {"site": site, "what": "Nothing answers."}, "wa/spokane": {"site": "http://an-old-address.example", "what": "The name is for sale."}}}
+        self.hub.run(today.MONTHLY, "schedule", "a" * 40, files=("websites", {"websites.json": json.dumps(found)}), head_repository={"id": 77})
+        said = "\n".join(today.monthly_lines(today.last_month()))
+        self.assertIn("1 official website stopped opening, of 22,000 we opened on 2027-01-03.", said)
+        self.assertIn("wa/yakima", said)
+        self.assertNotIn("wa/spokane", said)        # Somebody has put it right since then.
+        for wrong in ({}, {**found, "dead": {"wa/yakima": {"site": site, "what": "Click here"}}}, {**found, "dead": {"zz/nowhere": found["dead"]["wa/yakima"]}}, {**found, "new": ["wa/tacoma"]}, {**found, "at": "soon"}):
+            with self.assertRaises(ValueError):
+                today.websites(wrong)
+
+
 class Stay(World):
     """The writer stays while things happen. Whatever happens while its promise holds, it still sees."""
 
@@ -882,6 +915,13 @@ class Stay(World):
         run["status"] = "completed"
         hub.later(minutes=60 * 24 * 8 + 1)
         self.assertEqual(started(), ["today.yml", "auto.yml", "weekly.yml"])
+        Path(clock.DAILY).parent.mkdir(parents=True, exist_ok=True)
+        Path(clock.DAILY).write_text("")
+        self.assertIn("councils.yml", started())
+        hub.run(clock.DAILY, "workflow_dispatch", "a" * 40, "failure", **ours)
+        self.assertNotIn("councils.yml", started())
+        hub.later(minutes=60 * 26)
+        self.assertIn("councils.yml", started())
         # Started like this it isn't the owner who asks. So it makes no empty issue and mails nobody.
         for who, asked in (("github-actions[bot]", False), ("owner", True)):
             with patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_ACTOR=who):

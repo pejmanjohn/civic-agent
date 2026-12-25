@@ -1,0 +1,15 @@
+{
+  "id": "graduation",
+  "title": "How are students doing in our district?",
+  "asks": "How many students graduate in each school district in {place}?",
+  "opens": "Which districts like ours do better, and which do worse?",
+  "measure": "results/graduation",
+  "each": "state",
+  "pieces": [
+    "ca/results-schools", "ia/results-schools", "la/results-schools", "nm/results-schools", "ok/results-schools", "pa/results-schools",
+    "tx/results", "wa/results-schools", "ak/results-schools", "al/results-schools", "dc/results-schools", "de/results-schools",
+    "ga/results-schools", "il/results-schools", "in/results-graduation", "ky/results-schools", "ma/results-schools", "mi/results-schools",
+    "nc/results-schools", "nj/results-schools", "or/results-schools", "sc/results-schools", "ut/results-schools", "va/results-schools",
+    "vt/results-schools", "wi/results-schools"
+  ]
+}

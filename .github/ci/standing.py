@@ -1,8 +1,10 @@
 """How often a record is read again before it goes in, and what its reads say. The rules are in one place because several workflows ask."""
+import re
 
 READER = ("waiting for a reader", "disputed", "two numbers")
-KINDS = ("link", "none", "figures", "entries")
+KINDS = ("link", "none", "figures", "entries", "row")
 NUMBERS = ("figures", "places", "reads", "warnings", "changes", "script")
+WANTED = r"[a-z]{2}/[a-z]+(?:-[a-z-]+)?"              # A line of registry/wanted.
 SHORT = ("reader", "reader_id", "author_id", "read", "verdict", "known", "words_count", "tree")
 
 
@@ -11,7 +13,13 @@ def facts(meta, record, entries, figures, places, warnings, changes, script, mar
     kind = "entries" if entries else "figures" if figures else "none" if meta.get("none") else "link"
     named = kind == "entries" or record in ("officials", "meetings") and kind == "figures"
     return {"kind": kind, "figures": figures, "places": places, "reads": 0 if kind == "link" else 2 if named else 1,
-            "warnings": warnings, "changes": changes, "script": script, "mark": mark, "tree": tree, "host": host, "by": by}
+            "warnings": warnings, "changes": changes, "script": script, "mark": mark, "tree": tree, "host": host, "by": by,
+            "wanted": str(meta.get("wanted") or "") if re.fullmatch(WANTED, str(meta.get("wanted") or "")) else ""}
+
+
+def line(warnings, mark, tree, host):
+    """The same for one line of the list. It is read once, because every agent that takes the file acts on its words."""
+    return {"kind": "row", "figures": 0, "places": 0, "reads": 1, "warnings": warnings, "changes": 0, "script": 0, "mark": mark, "tree": tree, "host": host, "by": "", "wanted": ""}
 
 
 def of(reads, tree):

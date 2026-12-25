@@ -1,5 +1,5 @@
 ---
-import { questionUrl, site } from '../../site.config.ts';
+import { site } from '../../site.config.ts';
 import Correct from './Correct.astro';
 interface Props {
   /** The page this is under, to offer a correction. */
@@ -9,12 +9,14 @@ const { path } = Astro.props;
 ---
 <footer class="wrap foot">
   {path && <div class="fix-row"><Correct path={path} /></div>}
+  <nav class="foot-main" aria-label="All of civic.sh"><ul>{site.foot.map((n) => <li><a href={n.href}>{n.label}</a>{n.beside && <> <a class="beside" href={n.beside.href}>{n.beside.label}</a></>}</li>)}</ul></nav>
   <div class="colophon">
     <p>{site.name} is independent. It is not a government website, and no agency reviews what it says.</p>
-    <nav aria-label="More"><ul>{[...site.more, { label: 'Suggest a question', href: questionUrl }].map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
     <button id="theme" type="button" hidden>Use dark page</button>
   </div>
 </footer>
 <style>
+  .foot-main ul { display: flex; flex-wrap: wrap; gap: 4px 32px; padding-bottom: 18px; } .foot-main a { font-weight: 700; font-size: 17px; } .foot-main .beside { font-weight: 400; font-size: 15px; margin-left: 12px; white-space: nowrap; }
+  @media (max-width: 760px) { .foot-main ul { display: block; } .foot-main a { padding-block: 9px; } .foot-main .beside { display: block; margin-left: 0; padding-top: 0; } }
   .fix-row { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
 </style>

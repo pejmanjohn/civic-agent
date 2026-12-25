@@ -1,88 +1,36 @@
 ---
-/* Find a place. A big search box, the county map, and every city and school by county. */
-import type { Chart as Spec } from '../../../charts/index.ts';
-import Chart from '../../../components/Chart.astro';
+/* Find a place in Washington: a box that knows every city, county, school and special district, the twelve largest cities, and the
+   rest in three closed lists. */
+import List, { type Row } from '../../../components/List.astro';
+import QA from '../../../components/QA.astro';
+import Fold from '../../../components/Fold.astro';
 import { load } from '../../../data.ts';
 import Page from '../../../layouts/Page.astro';
 import { words } from '../../../lib/format.ts';
-import { others, pageYear, rows, table, type PlaceFile } from '../../../lib/placeData.ts';
-import { districts, inCounty } from '../../../lib/placeDistricts.ts';
+import { pageYear, rows, table, type PlaceFile } from '../../../lib/placeData.ts';
+import { districts } from '../../../lib/placeDistricts.ts';
 
-const counties = table('counties').rows.map((r) => load<PlaceFile>(`places/${r.slug}.json`)).sort((a, b) => a.name.localeCompare(b.name));
-const year = counties[0].latest_complete_year, figures = others('counties', year), total = { cities: table('cities').rows.length, schools: table('schools').rows.length, districts: districts().length };
-const map: Spec = {
-  kind: 'map', title: `What each county government spent per resident in ${year}, without utilities`, unit: 'usd_per_person', noun: 'County', source_ids: ['wa/spending-cities-and-counties', 'wa/about-population'], note: 'Pick a county to open its page. Stripes mean the county had not filed.',
-  series: [{ name: 'Per resident', points: figures.map((c) => ({ label: c.name.replace(/ County$/, ''), value: c.row.core, link: `/wa/${c.slug}`, named: ['king-county', 'yakima-county', 'spokane-county'].includes(c.slug), more: [`${words(c.row.people, 'count')} residents`] })) }],
-};
-const spent = (slug: string) => { const r = pageYear(rows('cities', slug), year); return r && { value: words(r.core, 'usd_per_person'), year: r.year }; };
+const year = load<PlaceFile>('places/king-county.json').latest_complete_year, by = (kind: 'cities' | 'counties') => table(kind).rows.map(({ name, slug, county }) => ({ name, slug, county, now: pageYear(rows(kind, slug), year) })).toSorted((a, b) => (b.now?.people ?? 0) - (a.now?.people ?? 0));
+const line = ({ name, slug, now }: ReturnType<typeof by>[number]): Row => ({ id: slug, href: `/wa/${slug}`, name, number: now ? `${words(now.core, 'usd_per_person')}${now.year === year ? '' : ` in ${now.year}`}` : 'No report' });
+const cities = by('cities'), counties = by('counties'), schools = table('schools').rows.toSorted((a, b) => a.name.localeCompare(b.name));
 ---
-<Page title="Find your city, county or school district" description={`What ${total.cities} Washington cities and towns, ${counties.length} counties and ${total.schools} school districts spend, tax and save. Search by name or pick from the map.`} path="/wa/places">
-  <div class="wrap ask">
-    <h1 class="qa big stack"><span class="q">Where do you live?</span> <span class="a">Find your city, county or school district and see where its money goes.</span></h1>
-    <div class="combo find place-find" id="search-box">
-      <label for="place-find">Type a name</label>
-      <input id="place-find" type="text" placeholder="Walla Walla" readonly />
-    </div>
-    <p class="note" id="search-note">You can search {total.cities} cities and towns, {counties.length} counties, {total.schools} school districts and public schools, and {words(total.districts, 'count')} special districts, such as fire, water and library districts. If you live outside a city, start with your county.</p>
+<Page title="Find your city, county or school district" description={`What ${cities.length} Washington cities and towns, ${counties.length} counties and ${schools.length} school districts spend, tax and save. Search by name or pick from the list.`} path="/wa/places">
+  <div class="wrap page four">
+    <QA as="h1" size="l" question="Where do you live in Washington?" />
+    <div class="combo find place-find"><label class="sr" for="place-find">Your city, county, school or special district</label><input id="place-find" type="text" placeholder="City, county or school district" readonly /></div>
     <noscript><style is:inline>.place-find { display: none }</style></noscript>
+    <h2 class="qa m"><span class="a">The largest cities</span></h2>
+    <p class="note">What each city spent for each resident in {year}, without utilities such as water and power.</p>
+    <List rows={cities.map(line)} things="cities and towns" held="The largest first" />
+    <Fold title={`All ${counties.length} counties`} held="The largest first"><ul class="rows more1">{counties.map(line).map((r) => <li id={r.id}><a href={r.href}>{r.name}</a><b>{r.number}</b></li>)}</ul></Fold>
+    <Fold title={`All ${schools.length} school districts`} held="A to Z, with public schools that stand alone"><ul class="names1">{schools.map((s) => <li><a href={`/wa/schools/${s.slug}`}>{s.name}</a></li>)}</ul></Fold>
+    <p class="note">The box also finds {words(districts().length, 'count')} special districts, such as fire, water and library districts.</p>
   </div>
-
-  <section class="wrap map-part"><div class="story"><h2 class="qa m"><span class="a">Or pick a county</span></h2>
-    <div class="map-and-list"><div class="the-map"><Chart chart={map} /></div>
-      <ul class="county-list">{counties.map((c) => { const f = figures.find((x) => x.slug === c.slug); return <li><a href={`/wa/${c.slug}`}>{c.name.replace(/ County$/, '')}</a><span>{f ? words(f.row.core, 'usd_per_person') : 'No filing'}</span></li>; })}</ul></div>
-  </div></section>
-
-  <section class="wrap by-county"><div class="story">
-    <h2 class="qa m"><span class="a">Every place, by county</span></h2>
-    <div class="list-by">
-      {counties.map((c) => (
-        <section id={c.slug}>
-          <h3><a href={`/wa/${c.slug}`}>{c.name}</a></h3>
-          <ul class="cities">{c.cities!.map((t) => { const s = spent(t.slug); return <li><a href={`/wa/${t.slug}`}>{t.name}</a><span>{s ? s.value : 'No filing'}{s && s.year !== year && <small> in {s.year}</small>}</span></li>; })}</ul>
-          <details><summary>{c.schools!.length} school {c.schools!.length === 1 ? 'district' : 'districts and schools'}</summary><ul>{c.schools!.map((s) => <li><a href={`/wa/schools/${s.slug}`}>{s.name}</a></li>)}</ul></details>
-          <p class="more-in"><a href={`/wa/${c.slug}#districts`}>{inCounty(c.name.replace(/ County$/, '')).length} special districts</a></p>
-        </section>
-      ))}
-    </div>
-    <p class="note">The amount beside each city is what it spent per resident in {year}, without utilities such as water and power. A city that crosses a county line is listed in each county.</p>
-  </div></section>
 </Page>
 <script>import '../../../scripts/placeSearch.ts';</script>
-
 <style>
-  .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }
-  .ask h1 { max-width: 20em; }
-  .place-find { margin-top: 28px; max-width: 760px; }
-  .place-find label { display: block; font-weight: 700; margin-bottom: 8px; }
-  .place-find input { height: clamp(58px, 5vw, 72px); font-size: clamp(20px, 2vw, 28px); font-weight: 600; padding-inline: 18px; border-width: 3px; }
-  .place-find input::placeholder { font-weight: 400; }
-  .place-find :global(.list) { font-size: 18px; max-height: min(420px, var(--room, 420px)); }
-  #search-note { margin-top: 14px; max-width: 48em; }
-  .map-part { padding-top: var(--gap); }
-  .by-county { padding-block: var(--gap); }
-  .map-and-list { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px var(--col); align-items: start; }
-  .county-list { columns: 2; column-gap: 32px; margin-top: 22px; }
-  .county-list li { display: flex; justify-content: space-between; gap: 10px; padding-block: 5px; border-top: 1px solid var(--line); break-inside: avoid; }
-  .county-list a { font-weight: 600; }
-  .county-list span { color: var(--ink-2); font-size: 15px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 1100px) { .map-and-list { grid-template-columns: minmax(0, 1fr); } .county-list { columns: 3; } }
-  .list-by { columns: 4 15em; column-gap: var(--col); margin-top: 30px; }
-  .list-by section { break-inside: avoid; border-top: 2px solid var(--ink); padding: 10px 0 30px; scroll-margin-top: 16px; }
-  .list-by h3 { font: 800 21px/1.2 var(--head); letter-spacing: -.012em; margin-bottom: 6px; }
-  .cities li { display: flex; justify-content: space-between; gap: 12px; padding-block: 6px; }
-  .cities li + li { border-top: 1px solid var(--line); }
-  .cities span { flex: none; color: var(--ink-2); font-size: 15px; font-variant-numeric: tabular-nums; }
-  .cities small { font-size: 13px; }
-  details { margin-top: 8px; font-size: 15px; }
-  summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; padding-block: 6px; }
-  details li { padding-block: 5px; }
-  .more-in { font-size: 15px; font-weight: 600; padding-block: 6px; }
-  @media (max-width: 760px) {
-    /* The map is too small to tap, so the names take its place. */
-    .the-map { display: none; }
-    .county-list { columns: 2; column-gap: 22px; margin-top: 12px; } .county-list li { padding-block: 10px; } .county-list span { display: none; }
-    .cities { display: flex; flex-wrap: wrap; gap: 0 22px; } .cities li, .cities li + li { border: 0; padding: 0; } .cities a { display: block; padding-block: 9px; } .cities span { display: none; }
-    .by-county .note { display: none; }
-    details li { padding-block: 8px; }
-  }
+  .page { padding-block: clamp(22px, 3.2vw, 46px) var(--gap); } .page > :global(.qa) { max-width: 16em; }
+  .place-find { max-width: 34em; margin-top: 20px; } .place-find input { height: 52px; font-size: 18px; } h2 { margin-top: clamp(30px, 3.6vw, 54px); } .note { margin-top: 10px; }
+  .page > :global(.fold1) { border-top: 0; } .more1 li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; max-width: 60em; } .more1 b { font-variant-numeric: tabular-nums; }
+  .names1 { columns: 3 16em; column-gap: var(--col); } .names1 a { display: block; padding-block: 8px; break-inside: avoid; }
 </style>

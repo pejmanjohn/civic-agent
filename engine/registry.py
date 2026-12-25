@@ -31,6 +31,11 @@ class Place:
     population_year: str = ""
 
 
+# New York City's five counties have people and no government of their own. The Census Bureau calls them "substantially
+# consolidated with the city". So every record of theirs is the city's, and nobody is asked to look for their budget.
+RUN_BY = dict.fromkeys(("ny/bronx-county", "ny/kings-county", "ny/new-york-county", "ny/queens-county", "ny/richmond-county"), "ny/new-york")
+
+
 def own_site(place: Place) -> str:
     """The government's own website, or "" when the list only has its page in somebody else's directory."""
     host = lambda url: re.sub(r"^https?://(?:www\.)?|[/?#].*$", "", url.lower())
@@ -111,6 +116,12 @@ def zips() -> dict[str, tuple[tuple[str, ...], bool]]:
         return {r["zip"]: (tuple(r["places"].split("|")), r["alone"] == "Y") for r in csv.DictReader(stream)}
 
 
+@lru_cache(maxsize=1)
+def _rows_of(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream, delimiter="\t"))
+
+
 def find(text: str, limit: int = 8) -> list[Place]:
     """The governments a person might mean, best first."""
     exact = _by_id(text.strip().lower().strip("/"))
@@ -134,6 +145,11 @@ def find(text: str, limit: int = 8) -> list[Place]:
         elif said.startswith(name + "-") and said[len(name) + 1:] not in KINDS:
             readings.append((said[len(name) + 1:], st))
     best = {}
+    # A county that a city runs has no row, so the city answers to its name.
+    for row in _rows_of(FOLDER / "evidence" / "joined-counties.tsv"):
+        for words, state in readings:
+            if words == slug(row["county"]) and state in ("", row["place"][:2]):
+                best[row["place"]] = (150 if state else 100, next(r for r in _rows(row["place"][:2]) if r["id"] == row["place"]))
     for words, state in readings:
         words = re.sub(r"^(?:the-)?(?:(?:city|town|village|borough|township|municipality)-of-)?", "", words)
         kind = next((k for ending, k in KINDS.items() if words.endswith("-" + ending)), "")

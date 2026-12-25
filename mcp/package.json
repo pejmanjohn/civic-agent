@@ -15,6 +15,7 @@
     "test:real": "node --test test/real.mjs",
     "test:answers": "node --test test/answers-real.mjs",
     "test:everyday": "node --test test/everyday-real.mjs",
+    "test:taxes": "node --test test/taxes-real.mjs",
     "test:expanded": "node --test test/expanded-real.mjs",
     "test:pages": "node test/pages.mjs",
     "test:links": "node test/links.mjs",
@@ -27,6 +28,10 @@
     "test:cost": "node test/cost.mjs",
     "test:search": "node test/score.mjs",
     "test:meaning": "node test/meaning.mjs",
+    "test:words": "node test/words.mjs",
+    "test:where": "node test/where.mjs",
+    "test:readers": "node --test test/readers.mjs",
+    "test:addresses": "node test/addresses.mjs",
     "test:same": "node test/pages-same.mjs"
   },
   "dependencies": {

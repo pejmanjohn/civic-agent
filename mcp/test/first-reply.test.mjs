@@ -69,6 +69,63 @@ test("a question about water gets water, even when it asks about rules", async (
     /^\d+ violent crimes reported in 20\d\d\./,
   );
 });
+test("a kind of crime has its own number, and New York City answers for Brooklyn", async () => {
+  assert.match((await ask("How many murders were there in Grangeville, Idaho?")).summary, /^2 murders reported in 2024\./);
+  assert.match(
+    (await ask("How much does Brooklyn spend on police?")).summary,
+    /^New York City runs this for Kings County \(Brooklyn\)\. The number is for the whole city\. \$/,
+  );
+  const people = await ask("How many people live in Brooklyn?");
+  assert.equal(people.place.id, "ny/kings-county");
+  assert.match(people.summary, /^[\d,]+ in July 2025\./);
+});
+test("crimes aren't divided by people whom the police don't serve", async () => {
+  const count = { measure_id: "us/results-crime/police_violent", category: "", period: "2025" };
+  const anna = (await ask("How much violent crime is there in Anna, Texas?")).summary;
+  // 200 crimes and 23,541 people.
+  assert.match(anna, /^8\.5 violent crimes for every 1,000 people/);
+  assert.match(anna, /The FBI puts 23,541 people in this department's area\./);
+  const terrebonne = (await ask("How much violent crime is there in Terrebonne, Louisiana?")).summary;
+  assert.match(terrebonne, /^200 violent crimes reported in 2025\./);
+  assert.match(terrebonne, /This is the Houma police department\./);
+  assert.match((await ask("Is crime going up in Terrebonne, Louisiana?")).summary, /This is the Houma police department\./);
+  for (const government_id of ["tx/anna", "la/terrebonne"])
+    await call("get_figures", { ...count, government_id, per: "resident" }, /Its police serve a different area/);
+  assert.match(
+    (await ask("is there more violent crime in Terrebonne, Louisiana or Anna, Texas")).summary,
+    /The police of Terrebonne serve a different area/,
+  );
+});
+test("a city answers for the county it runs, and says whose number it is", async () => {
+  for (const [query, id, says] of [
+    ["How many people live in Marion County, Indiana?", "in/indianapolis", /Indianapolis runs Marion County\. This is the number for Indianapolis\./],
+    ["population of Lafayette Parish, Louisiana", "la/lafayette", /Lafayette runs Lafayette Parish\./],
+    ["Houma, Louisiana population", "la/terrebonne", /runs Houma too, so this is for all of the parish\./],
+    ["How many people live in South New Castle, Pennsylvania?", "pa/shenango-township-lawrence-county", /became part of Shenango Township/],
+    ["How many people live in Terrebonne Parish, Louisiana?", "la/terrebonne", /^[\d,]+ in July 2025\./],
+    ["How many people live in Minnetonka Beach, Minnesota?", "mn/village-of-minnetonka-beach", /^[\d,]+ in July 2025\./],
+    ["How many people live in Brookhaven, New York?", "ny/brookhaven-town", /^[\d,]+ in July 2025\./],
+    ["How many people live in Overland Park, Kansas?", "ks/overland-park", /^[\d,]+ in July 2025\./],
+    ["police spending in College Park, Maryland", "md/college-park", /for each resident/],
+  ]) {
+    const r = await ask(query);
+    assert.match(r.summary, says, query);
+    assert.match(JSON.stringify(r), new RegExp(`"${id}"`), query);
+  }
+});
+test("money isn't divided by people who came with new borders", async () => {
+  const police = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
+  const stacy = { ...police, government_id: "mn/stacy" };
+  assert.ok((await call("get_figures", stacy)).value > 0);
+  await call("get_figures", { ...stacy, per: "resident" }, /borders have changed since/);
+  assert.doesNotMatch((await ask("police spending in Stacy, Minnesota")).summary, /for each resident/);
+  assert.match((await ask("police spending in Bend, Oregon")).summary, /for each resident/);
+});
+test("a year that isn't here comes with the years that are", async () => {
+  const police = { government_id: "or/bend", measure_id: "us/spending-governments/spending", category: "Police" };
+  const text = await call("get_figures", { ...police, period: "FY2019" }, /We don't have FY2019 here/);
+  assert.match(text, /We have FY2017 and FY2022\./);
+});
 test("a clean water record never stands alone when tests were missed", async () => {
   const key = { measure_id: "us/results-drinking-water/health_violations", period: "2026-09" };
   const { value, warning } = await call("get_figures", { government_id: "id/grangeville", ...key });
@@ -125,7 +182,7 @@ test("what homeowners pay has a number, and the rules behind it are the state's"
   );
   assert.ok(ranking.places.every((p, i, a) => !i || p.value <= a[i - 1].value));
   const bill = await ask("whats a typical property tax bill for a house in Ingham County Michigan");
-  assert.match(bill.summary, /^\$[\d,]+ a year, for the middle homeowner\./);
+  assert.match(bill.summary, /^\$[\d,]+ a year, for a typical homeowner\./);
 });
 test("nobody's member of Congress, mayor or vote is guessed", async () => {
   const { summary, look_up } = await ask("who is the congressman for Lebanon Kentucky");
@@ -146,7 +203,7 @@ test("nobody's member of Congress, mayor or vote is guessed", async () => {
   assert.match(vote.summary, /^We don’t have the votes on bills in the legislature of New Mexico\./);
   assert.equal(vote.place.id, "nm");
   const council = await ask("how did the milwaukee common council vote on the city sales tax");
-  assert.match(council.summary, /^We don’t have council votes and local laws for Milwaukee, Wisconsin\./);
+  assert.match(council.summary, /^We don’t have council votes and local laws in Milwaukee, Wisconsin\./);
 });
 test("the place somebody means comes first, and two that fit are both offered", async () => {
   const first = async (query) => (await ask(query)).place?.id;
@@ -189,7 +246,7 @@ test("a city's schools are found under whatever name they have", async () => {
   const asheville = await ask("is Asheville schools enrollment growing");
   assert.match(
     asheville.summary,
-    /^The schools in Asheville are Asheville City Schools\. Gaining\. There were 11% more in fall 2025 than in 2015\./,
+    /^The schools in Asheville are Asheville City Schools\. Gaining\. 11% more students in fall 2025 than in 2015\./,
   );
   assert.match(
     (await ask("Phoenix schools spending per student")).summary,

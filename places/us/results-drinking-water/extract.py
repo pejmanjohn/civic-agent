@@ -41,10 +41,18 @@ TYPE = r" (Charter Township|Township|Village|Borough|Town|City)$"
 WATER = {"", *"water waterdepartment waterdept waterworks watersystem watersupply waterutility waterutilities waterandsewer watersewer utilities publicworks pwd pws "
          "publicwatersystem municipalwater municipalwatersystem municipalwatersupply cityof townof villageof city town village boro borough twp township citypws villagepws".split()}
 MILITARY = re.compile(r"\b(FT|FORT|AFB|BASE|BARRACKS|ARMY|NAVAL|NAVY|MARINE|USAF|CORRECTION\w*|PRISON)\b")
-# EPA's codes for "monitoring and reporting" that are about a test of the water, and the ones about another report, such as
-# a plan, or a notice to people whose tap was tested.
+# EPA's codes for a test of the water that wasn't done or wasn't reported on time.
 TESTS = set("03 04 19 23 24 25 26 27 30 31 32 34 36 38 51 52 53 56 3A 3B 3C 3D 3E 3F 4B 4J 4K".split())
-REPORTS = set("10 29 33 35 39 66 4A 4C 4D 4E 4F 4G 4H".split())
+# Its codes for everything else that isn't a health rule, in plain words.
+NOTICES = {
+    **dict.fromkeys("06 65 75 76 77".split(), "Telling customers about a problem, late or not at all"),
+    **dict.fromkeys("71 72".split(), "The yearly water report, late, missing or incomplete"),
+    "66": "Telling people the lead test results of their own tap, late or not at all",
+    "4H": "Telling people that their pipe is or may be lead, late or not at all",
+    **dict.fromkeys("05 73 4D 4E 4F".split(), "Telling the state or another water system, late or not at all"),
+    "4G": "Reports to the state on lead pipes, late or missing",
+    **dict.fromkeys("08 09 10 20 28 29 33 35 39 4A 4C 5A 5B".split(), "Plans, records and other reports, late or missing"),
+}
 BYPRODUCT, CHEMICAL, DISINFECTANT = "a byproduct of disinfecting the water", "an industrial chemical", "used to kill germs"
 # Limits on a substance, by EPA's contaminant code: its name, and what it is where the name doesn't say. From EPA's list of limits.
 SUBSTANCES = {
@@ -91,8 +99,9 @@ RULES = {
     ("65", "350"): "people not told in time about high lead and how to avoid it",
     ("07", "320"): "a limit on a chemical used to treat the water, not met",
 }
-# San Francisco's boundary is mostly ocean, and Honolulu's three largest systems have no map.
-KNOWN = {"ca/san-francisco": ["CA3810011"], "hi/honolulu": ["HI0000331", "HI0000335"]}
+# San Francisco's boundary is mostly ocean, and Honolulu's three largest systems have no map. Terrebonne is a whole parish, mostly marsh
+# and the Gulf, and these are the only two community systems that EPA lists there.
+KNOWN = {"ca/san-francisco": ["CA3810011"], "hi/honolulu": ["HI0000331", "HI0000335"], "la/terrebonne": ["LA1109001", "LA1109002"]}
 
 
 def download(cache, filename, remote):
@@ -327,7 +336,7 @@ def day(text):
 
 
 def violations(archive, active):
-    """Each system's violations of a health rule, a test or a report that were in effect in the five years, by EPA's own number."""
+    """Each system's violations that were in effect in the five years, by EPA's own number."""
     events = defaultdict(dict)
     with archive.open("SDWA_VIOLATIONS_ENFORCEMENT.csv") as f:
         data = csv.reader(io.TextIOWrapper(f, encoding="latin1", newline=""))
@@ -337,7 +346,7 @@ def violations(archive, active):
             "IS_HEALTH_BASED_IND", "CONTAMINANT_CODE", "RULE_CODE", "VIOLATION_STATUS")]
         for row in data:
             # Rows with no violation in them only record an enforcement action.
-            if row[pi] not in active or row[gi] == "Other" or not (row[hi] or row[vi] or row[bi]):
+            if row[pi] not in active or not (row[hi] or row[vi] or row[bi]):
                 continue
             began, ended = day(row[bi]), None if row[ei] == "--->" else day(row[ei])
             # EPA sometimes says a violation ended before it began. It still lists it.
@@ -345,7 +354,7 @@ def violations(archive, active):
                 continue
             key, code, status = row[vi], row[ci], row[si]
             health = row[hi] == "Y"
-            kind = "health" if health else "test" if code in TESTS else "report" if code in REPORTS else ""
+            kind = "health" if health else "test" if code in TESTS else NOTICES.get(code, "")
             if not key or not kind or health != (row[gi] in ("MCL", "MRDL", "TT")) or status not in {"Resolved", "Addressed", "Unaddressed", "Archived"}:
                 raise ValueError(f"Review violation {key} of {row[pi]}, code {code}")
             found = [kind, code, row[ri], row[ti], began.isoformat(), ended and ended.isoformat(), status]
@@ -459,15 +468,18 @@ def build(cache):
         figures.append((place, measure, category, "month", PERIOD, value, status, END.isoformat(), doc))
     serves = Counter(pid for pids in matched.values() for pid in pids)
     for place, pids in sorted(matched.items()):
+        others = Counter()
         for pid in pids:
             category = "Water system " + pid if len(pids) > 1 else ""
             held = Counter(v[6] for v in events.get(pid, {}).values() if v[0] == "health")
             kinds = Counter(v[0] for v in events.get(pid, {}).values())
+            notices = Counter({k: n for k, n in kinds.items() if k not in ("health", "test")})
+            others += notices
             # Both files print it. The checker reads "search" for a system that serves one place.
             add(place, "people_served", category, active[pid]["people"], "estimated", "search" if serves[pid] == 1 and not category else "sdwis")
             add(place, "health_violations", category, held.total(), "final", "sdwis")
-            add(place, "testing_violations", category, kinds["test"] + kinds["report"], "final", "sdwis")
             add(place, "missed_tests", category, kinds["test"], "final", "sdwis")
+            add(place, "other_violations", category, notices.total(), "final", "sdwis")
             if not held["Archived"]:
                 add(place, "still_open", category, held["Addressed"] + held["Unaddressed"], "final", "sdwis")
             else:
@@ -479,6 +491,8 @@ def build(cache):
             entries += items(place, pid, events.get(pid, {}), serves[pid] > 1, len(pids) > 1)
             if not category and serves[pid] == 1:
                 pairs.setdefault(pid, []).append(place)
+        for kind, n in others.items():
+            add(place, "other_violations", kind, n, "final", "sdwis")
     # Every system, by the county EPA lists, then by state and for the country.
     counts = defaultdict(Counter)
     by_code = {r["geoid"]: r["id"] for r in registry.values() if r["kind"] == "county"}

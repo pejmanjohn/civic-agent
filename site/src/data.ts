@@ -37,7 +37,7 @@ export interface HeadingBlock {
   /** Names a group of sections that starts here, such as "How we got here". */
   part?: string;
 }
-/** A multiple-choice question for the end of a long page. `right` counts from zero. */
+/** A multiple-choice question for the end of a long page. `right` counts from zero. The answers have them, and no page shows them now. */
 export interface QuizItem { question: string; choices: string[]; right: number; why: string }
 /** Something true that would interrupt the sentence. `at` counts characters into the text, before figures are filled in. */
 export interface NoteAt { at: number; text: string }

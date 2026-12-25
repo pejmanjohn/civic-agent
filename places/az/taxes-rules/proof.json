@@ -1,0 +1,197 @@
+{
+ "documents": [
+  {
+   "id": "15003",
+   "url": "https://www.azleg.gov/ars/42/15003.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "13301",
+   "url": "https://www.azleg.gov/ars/42/13301.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "00972",
+   "url": "https://www.azleg.gov/ars/15/00972.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "18",
+   "url": "https://www.azleg.gov/const/9/18.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-annualratesandamounts",
+   "url": "https://azdor.gov/sites/default/files/2023-03/PROPERTY_AnnualRatesAndAmounts.pdf",
+   "sha256": "e910c564f9be506b45f669fb3952dba7ff6e81b9cb2b3de11cc1513376e796e0"
+  },
+  {
+   "id": "property-legalcalendar",
+   "url": "https://azdor.gov/sites/default/files/2023-03/PROPERTY_LegalCalendar.pdf",
+   "sha256": "17a64029ca2052345dadf32ddd953bce244c35d63cba39c61c1c7d6e7761136b"
+  },
+  {
+   "id": "11153",
+   "url": "https://www.azleg.gov/ars/42/11153.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "0002",
+   "url": "https://www.azleg.gov/legtext/57leg/2R/laws/0002.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-faqs",
+   "url": "https://azdor.gov/business/property-tax/property-tax-faqs",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "16051",
+   "url": "https://www.azleg.gov/ars/42/16051.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "26taxbk",
+   "url": "https://www.azjlbc.gov/revenues/26taxbk.pdf",
+   "sha256": "91db6551a8d72c5d239a9c32b56c04d274cb03c0fe300bd6d530b7cafb92733d"
+  },
+  {
+   "id": "law-tptratetable12012026",
+   "url": "https://azdor.gov/sites/default/files/document/TPT_RATETABLE_12012026.pdf",
+   "sha256": "d1dea1377797357f3d72d41ce0e30e5aff9a91042f6d951a55eca9e27a87c6c4"
+  },
+  {
+   "id": "tax-rate-table",
+   "url": "https://azdor.gov/business/transaction-privilege-tax/tax-rate-table",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "15003",
+   "as_printed": "ten per cent of its full cash value or limited valuation"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "13301",
+   "as_printed": "in the preceding valuation year plus five per cent of that value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "13301",
+   "as_printed": "shall not exceed its current full cash value"
+  },
+  {
+   "entry": "yearly-rise-tax-ceiling",
+   "doc": "00972",
+   "as_printed": "on each parcel of residential property, in lieu of this subsection, violate article IX, section 18, Constitution of Arizona"
+  },
+  {
+   "entry": "yearly-rise-tax-ceiling",
+   "doc": "00972",
+   "as_printed": "owner-occupied mobile homes that are the owner's primary residence and classified as class three property"
+  },
+  {
+   "entry": "own-home",
+   "doc": "00972",
+   "as_printed": "shall not exceed $600"
+  },
+  {
+   "entry": "own-home",
+   "doc": "00972",
+   "as_printed": "Fifty percent beginning from and after December 31, 2021"
+  },
+  {
+   "entry": "over-65",
+   "doc": "18",
+   "as_printed": "sixty-five years of age or older"
+  },
+  {
+   "entry": "over-65",
+   "doc": "18",
+   "as_printed": "after residing in the primary residence for two years"
+  },
+  {
+   "entry": "over-65",
+   "doc": "18",
+   "as_printed": "reapply for the property valuation protection option every three years"
+  },
+  {
+   "entry": "over-65-income",
+   "doc": "property-annualratesandamounts",
+   "page": 4,
+   "as_printed": "Senior Valuation Protection Option Limitations"
+  },
+  {
+   "entry": "over-65-by-when",
+   "doc": "property-legalcalendar",
+   "page": 24,
+   "as_printed": "a qualifying resident must file an application and furnish any other documentation required by the county assessor on or before September 1"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-annualratesandamounts",
+   "page": 4,
+   "as_printed": "Individual Exemption Limitations"
+  },
+  {
+   "entry": "disability-by-when",
+   "doc": "11153",
+   "as_printed": "between the first Monday in January and March 1 of the year constitutes a waiver of the exemption"
+  },
+  {
+   "entry": "veterans",
+   "doc": "0002",
+   "as_printed": "is one hundred percent is fully exempt from taxation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "0002",
+   "as_printed": "the total income from all sources of the claimant and the claimant's spouse"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "property-tax-faqs",
+   "as_printed": "Total Disability Based on Individual Unemployability (TDIU) Eligible for a full exemption of your primary residence"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "property-tax-faqs",
+   "as_printed": "apply to tax years beginning on or after January 1, 2027"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "property-tax-faqs",
+   "as_printed": "Household Income Limitation This limitation was eliminated for the veteran with a disability exemption"
+  },
+  {
+   "entry": "appeal",
+   "doc": "16051",
+   "as_printed": "The petition shall be filed within sixty days after the date the assessor mailed the notice of valuation"
+  },
+  {
+   "entry": "state-part",
+   "doc": "26taxbk",
+   "page": 92,
+   "as_printed": "revenues from unorganized and MQTR districts are deposited in the state General Fund"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-tptratetable12012026",
+   "page": 1,
+   "as_printed": "transaction privilege tax rate of 5.6% and the county excise tax rate"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-tptratetable12012026",
+   "page": 1,
+   "as_printed": "the counties, and 91 Arizona cities/towns"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "tax-rate-table",
+   "as_printed": "TPT and Other Tax Rate Tables are updated monthly"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "documents": [
+  {
+   "id": "local-property-appraisal",
+   "url": "https://www.dor.ms.gov/county-services/local-property-appraisal",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-exemption",
+   "url": "https://www.dor.ms.gov/county-services/homestead-exemption",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-tax-frequently-asked-questi",
+   "url": "https://www.dor.ms.gov/county-services/property-tax-frequently-asked-questions",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales-tax-rates",
+   "url": "https://www.dor.ms.gov/business/sales-use-tax/sales-tax-rates",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "business-tax-frequently-asked-questi",
+   "url": "https://www.dor.ms.gov/business/business-tax-frequently-asked-questions",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "hb0420sg",
+   "url": "https://billstatus.ls.state.ms.us/documents/2026/html/HB/0400-0499/HB0420SG.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "local-property-appraisal",
+   "as_printed": "Single-family, owner-occupied, residential real property 10%"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "local-property-appraisal",
+   "as_printed": "All other real property, except for real property included in Class I or IV 15%"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "local-property-appraisal",
+   "as_printed": "Real property must be revalued at least once every four years"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "local-property-appraisal",
+   "as_printed": "Taxing authorities have the flexibility to adjust their millage rates each year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-exemption",
+   "as_printed": "Eligible applicants can receive a tax credit of up to $300 (based on property value)"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-exemption",
+   "as_printed": "Applicants must own and occupy their home as their primary residence on January 1"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "homestead-exemption",
+   "as_printed": "during normal business hours between January 1 and April 1 of each year"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "homestead-exemption",
+   "as_printed": "when a homestead applicant turns 65 years old, they will need to reapply during the next filing period"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-exemption",
+   "as_printed": "Applicants in this tier are exempt from taxes on the first $7,500 of assessed value of their homestead"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-exemption",
+   "as_printed": "at least 65 years of age, or totally disabled, by January 1 of the year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-exemption",
+   "as_printed": "the exemption can increase to include most future increases in value"
+  },
+  {
+   "entry": "disability",
+   "doc": "homestead-exemption",
+   "as_printed": "exempt from taxes on the first $7,500 of assessed value"
+  },
+  {
+   "entry": "disability",
+   "doc": "homestead-exemption",
+   "as_printed": "Classification as totally disabled under the federal Social Security Act"
+  },
+  {
+   "entry": "veterans",
+   "doc": "homestead-exemption",
+   "as_printed": "service-connected, total disability as an American veteran who has been honorably discharged"
+  },
+  {
+   "entry": "veterans",
+   "doc": "homestead-exemption",
+   "as_printed": "honorably discharged American veterans at least 90 years old on or before January 1"
+  },
+  {
+   "entry": "appeal",
+   "doc": "local-property-appraisal",
+   "as_printed": "you can request a hearing with the Board of Supervisors"
+  },
+  {
+   "entry": "appeal",
+   "doc": "local-property-appraisal",
+   "as_printed": "must be filed by the first Monday in August preceding the due date of the taxes"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-tax-frequently-asked-questi",
+   "as_printed": "Property tax revenues are used to support county and city governments, and local school districts"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-tax-frequently-asked-questi",
+   "as_printed": "This includes the county, municipality, and school districts"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-tax-rates",
+   "as_printed": "The following are subject to sales tax equal to 7% of the gross proceeds of the retail sales"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-tax-rates",
+   "as_printed": "eligible to be purchased with Supplemental Nutrition Assistance Program (SNAP) benefits) ...... 5%"
+  },
+  {
+   "entry": "sales-tax-local",
+   "doc": "business-tax-frequently-asked-questi",
+   "as_printed": "Mississippi has two local tax levies at the city level, and none at the county level"
+  },
+  {
+   "entry": "sales-tax-local",
+   "doc": "business-tax-frequently-asked-questi",
+   "as_printed": "The City of Tupelo levies an additional .25% on all retail sales"
+  },
+  {
+   "entry": "sales-tax-local",
+   "doc": "business-tax-frequently-asked-questi",
+   "as_printed": "The City of Jackson levies an additional 1% on certain retail sales"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "hb0420sg",
+   "as_printed": "From and after January 1, 2027, a qualified homeowner who is an American veteran who has been honorably discharged from military service and has reached eighty-five (85) years of age"
+  }
+ ]
+}

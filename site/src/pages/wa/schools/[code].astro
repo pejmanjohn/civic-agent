@@ -8,10 +8,9 @@ import PlaceClose from '../../../components/PlaceClose.astro';
 import PlaceNotes from '../../../components/PlaceNotes.astro';
 import PlaceTax from '../../../components/PlaceTax.astro';
 import QA from '../../../components/QA.astro';
-import Squares from '../../../components/country/Squares.astro';
+import DeepPlace from '../../../components/country/DeepPlace.astro';
 import StandsOut from '../../../components/StandsOut.astro';
 import { load } from '../../../data.ts';
-import Page from '../../../layouts/Page.astro';
 import { exact, list, words } from '../../../lib/format.ts';
 import { SCHOOL, moreThanBefore, nextTo, paceChart, spendingBar, topParts, usable, whatChanged, yearNotes } from '../../../lib/placeCharts.ts';
 import { closest, countyWords, gaps, inDollarsOf, others, pageYear, priceIndex, priceNote, rows, shortSchool, table, type SchoolFile } from '../../../lib/placeData.ts';
@@ -111,9 +110,9 @@ const homeSlug = school.county_slug, jump = [
 ].filter((j) => Boolean(j)) as { href: string; label: string }[];
 const neighbors = table('schools').rows.filter((r) => r.slug !== code && r.county === school.county).flatMap((r) => { const y = rows('schools', r.slug).find((x) => x.year === last); return y ? [{ name: r.name, slug: r.slug, row: y }] : []; }).sort((a, b) => b.row.people - a.row.people);
 ---
-<Page title={`${name}, Washington: spending, staff and enrollment`} description={`${row ? `${name}, Washington spent ${plainAnswer.replace(' in ', ' for each student in ')}` : `${name}, Washington. ${plainAnswer}`} See its teachers, enrollment, savings and local levy.`} path={path} fix={false} bar={row && spendingBar(row, name, SCHOOL)}>
+<DeepPlace id={`wa/schools/${code}`} name={name} title={`${name}, Washington: spending, staff and enrollment`} description={`${row ? `${name}, Washington spent ${plainAnswer.replace(' in ', ' for each student in ')}` : `${name}, Washington. ${plainAnswer}`} See its teachers, enrollment, savings and local levy.`} question={question} answer={answer} from={SCHOOL.sources[0]} when={year} bar={row && spendingBar(row, name, SCHOOL)}>
   <div class="wrap ask">
-    <QA as="h1" size="big" question={question} answer={answer} />
+    <QA as="h2" size="big" question={question} answer={answer} />
     <div class="under split">
       <p class="dek">{kind.one.charAt(0).toUpperCase() + kind.one.slice(1)} in <a href={`/wa/${homeSlug}`}>{countyWords(school.county)}</a>. {row
         ? <>{count(row.people)} students in {year}, by the count the state uses for these figures. It spent {now.display.spending} in all.</>
@@ -129,8 +128,6 @@ const neighbors = table('schools').rows.filter((r) => r.slug !== code && r.count
       {found.similar.length > 0 && <p class="note who">{kind.many === 'school districts' ? 'Districts' : kind.many.charAt(0).toUpperCase() + kind.many.slice(1)} “its size” are the closest in enrollment: {found.similar.map((s, i, a) => <>{i > 0 && (i === a.length - 1 ? ' and ' : ', ')}<a href={pageOf(s.id)}>{shortSchool(s.name)}</a></>)}. Each comparison uses the middle of three years, so one odd year does not decide it.</p>}
     </div>
   )}
-
-  <Squares id={`wa/schools/${code}`} />
 
   <div class="wrap stories">
     {against && (
@@ -227,7 +224,7 @@ const neighbors = table('schools').rows.filter((r) => r.slug !== code && r.count
       near[0] ? `Compare ${name} with ${near[0].name} on teachers per student and savings.` : `How does ${name} compare with the state average?`,
       `Which ${kind.many} near the size of ${name} spend the most on teaching?`,
     ]} />
-</Page>
+</DeepPlace>
 
 <style>
   .ask { padding-block: clamp(26px, 3.2vw, 46px) 0; }

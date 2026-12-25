@@ -64,38 +64,6 @@
   "note": "This is much lower than the year before. It is what the state's file shows for this town."
  },
  {
-  "place": "nj/deal",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/deal",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/deal",
-  "measure": "levy",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/deal",
-  "measure": "levy",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
   "place": "nj/deerfield-township",
   "measure": "debt",
   "category": "",
@@ -104,14 +72,6 @@
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
  },
  {
-  "place": "nj/deerfield-township",
-  "measure": "debt",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
   "place": "nj/downe-township",
   "measure": "debt",
   "category": "",
@@ -124,14 +84,6 @@
   "measure": "debt",
   "category": "",
   "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/egg-harbor",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2024",
   "kind": "as_filed",
   "note": "This is much lower than the year before. It is what the state's file shows for this town."
  },
@@ -176,6 +128,22 @@
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
  },
  {
+  "place": "nj/franklin-township-hunterdon-county",
+  "measure": "staff",
+  "category": "",
+  "period": "FY2026",
+  "kind": "as_filed",
+  "note": "This is far from the town's other years. It is what the state's file shows, and it has no second number to compare it with."
+ },
+ {
+  "place": "nj/franklin-township-warren-county",
+  "measure": "staff",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "This is far from the town's other years. It is what the state's file shows, and it has no second number to compare it with."
+ },
+ {
   "place": "nj/franklin-township-warren-county",
   "measure": "staff",
   "category": "",
@@ -184,12 +152,12 @@
   "note": "This is much lower than the year before. It is what the state's file shows for this town."
  },
  {
-  "place": "nj/glen-gardner",
-  "measure": "approved",
+  "place": "nj/glen-rock",
+  "measure": "staff",
   "category": "",
-  "period": "FY2023",
+  "period": "FY2024",
   "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
+  "note": "This is far from the town's other years. It is what the state's file shows, and it has no second number to compare it with."
  },
  {
   "place": "nj/green-brook-township",
@@ -198,54 +166,6 @@
   "period": "FY2026",
   "kind": "as_filed",
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/green-township",
-  "measure": "staff",
-  "category": "",
-  "period": "FY2024",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/hamburg",
-  "measure": "staff",
-  "category": "",
-  "period": "FY2024",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/helmetta",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/helmetta",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/helmetta",
-  "measure": "levy",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/helmetta",
-  "measure": "levy",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
  },
  {
   "place": "nj/lebanon-township",
@@ -272,14 +192,6 @@
   "note": "This is much lower than the year before. It is what the state's file shows for this town."
  },
  {
-  "place": "nj/millstone-township",
-  "measure": "staff",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
   "place": "nj/mine-hill-township",
   "measure": "debt",
   "category": "",
@@ -291,53 +203,13 @@
   "place": "nj/monroe-township-gloucester-county",
   "measure": "staff",
   "category": "",
-  "period": "FY2026",
+  "period": "FY2024",
   "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
+  "note": "This is far from the town's other years. It is what the state's file shows, and it has no second number to compare it with."
  },
  {
   "place": "nj/new-hanover-township",
   "measure": "levy",
-  "category": "",
-  "period": "FY2024",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/north-hanover-township",
-  "measure": "debt",
-  "category": "",
-  "period": "FY2023",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/north-plainfield",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/north-plainfield",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/pittsgrove-township",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2023",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/pittsgrove-township",
-  "measure": "approved",
   "category": "",
   "period": "FY2024",
   "kind": "as_filed",
@@ -352,28 +224,20 @@
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
  },
  {
-  "place": "nj/rocky-hill",
-  "measure": "approved",
+  "place": "nj/upper-pittsgrove-township",
+  "measure": "debt",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
+ },
+ {
+  "place": "nj/upper-pittsgrove-township",
+  "measure": "debt",
   "category": "",
   "period": "FY2023",
   "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/tuckerton",
-  "measure": "staff",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/tuckerton",
-  "measure": "staff",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
+  "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
  },
  {
   "place": "nj/upper-pittsgrove-township",
@@ -390,46 +254,6 @@
   "period": "FY2026",
   "kind": "as_filed",
   "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
- },
- {
-  "place": "nj/ventnor-city",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/ventnor-city",
-  "measure": "approved",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/ventnor-city",
-  "measure": "levy",
-  "category": "",
-  "period": "FY2025",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/ventnor-city",
-  "measure": "levy",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/vineland",
-  "measure": "staff",
-  "category": "",
-  "period": "FY2026",
-  "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
  },
  {
   "place": "nj/washington-township-morris-county",
@@ -454,21 +278,5 @@
   "period": "FY2026",
   "kind": "as_filed",
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
- },
- {
-  "place": "nj/upper-pittsgrove-township",
-  "measure": "debt",
-  "category": "",
-  "period": "FY2022",
-  "kind": "as_filed",
-  "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
- },
- {
-  "place": "nj/upper-pittsgrove-township",
-  "measure": "debt",
-  "category": "",
-  "period": "FY2023",
-  "kind": "as_filed",
-  "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
  }
 ]

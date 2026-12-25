@@ -31,8 +31,8 @@ const said = question + ' ' + answer.map((a) => a.text).join('');
 
 /* ---------- the bar ---------- */
 const large = current && share >= 1;
-const bar: MoneyBar = large ? { ...checkbook(p.name), caption: `The width of this page is **${payments()[year].display}**, every payment in the state's checkbook from ${span(year)}. The part for ${name} is blue.` } : {
-  total: p.total, caption: `The width of this page is **${p.display.total}**, every payment to ${name} from July ${Number(p.full_years[0].slice(2)) - 1} to June ${last.slice(2)}. ${yearWords(year).replace('the', 'The')} is blue.`,
+const bar: MoneyBar = large ? { ...checkbook(p.name), caption: `The whole bar is **${payments()[year].display}**, every payment in the state's checkbook from ${span(year)}. The part for ${name} is blue.` } : {
+  total: p.total, caption: `The whole bar is **${p.display.total}**, every payment to ${name} from July ${Number(p.full_years[0].slice(2)) - 1} to June ${last.slice(2)}. ${yearWords(year).replace('the', 'The')} is blue.`,
   slices: p.full_years.filter((y) => amount(p, y) > 0).map((y) => ({ value: amount(p, y), label: y, answer: y === year, tip: [exact(amount(p, y)), y, `${words((amount(p, y) / p.total) * 100, 'percent')} of the width`] })),
 };
 

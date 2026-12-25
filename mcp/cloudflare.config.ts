@@ -32,6 +32,8 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       ...data,
       LIVE: bindings.d1({ id: liveId }),
+      // The fingerprint of each database this version was built to read. The publisher checks it before going back to a version.
+      RELEASE: bindings.text(process.env.CIVIC_RELEASE ?? ""),
       // A workflow writes this file. A local server reads it only when told where it is.
       LIVE_FILE: bindings.text(
         process.env.CIVIC_LIVE === "1"

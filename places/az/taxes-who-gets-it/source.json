@@ -1,0 +1,24 @@
+{
+  "title": "Who gets the property tax in Maricopa and Pima counties and nine of their towns",
+  "publisher": "Maricopa County and Pima County",
+  "url": "https://www.maricopa.gov/5160/Tax-Levy-and-Rates",
+  "records": ["taxes"],
+  "covers": "Who charges the property tax on 2024 bills: in dollars for all of Maricopa and Pima counties, and as a home's rate in nine cities and towns of Maricopa County, after the part of the school tax that the state pays.",
+  "leaves_out": "The other 13 counties. Towns where school districts are over 5 points apart, such as Phoenix and Scottsdale, or where another county or a fire district may charge too. Street light and new-neighborhood districts in towns. The two county rows don't take off what the state pays for homes.",
+  "updates": "every September",
+  "next": "2027-09-30",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {"asks": "Who gets the property tax in Pima County?",
+               "answers": "School districts got $613 million on the 2024 bills, and the county got $571 million. All cities and towns together got $47 million."},
+  "measures": {
+    "levied": {
+      "record": "taxes", "label": "Property tax charged in this place, by who gets it", "unit": "usd", "basis": "levy", "topic": "general",
+      "definition": "All property, not only homes. The county's line holds its flood control and library districts. Add the parts to get the total."
+    },
+    "rate": {
+      "record": "taxes", "label": "Property tax rate on a home, by who gets it", "unit": "percent", "basis": "levy", "topic": "general",
+      "definition": "Dollars for each $100 of taxable value. In a town with several school districts it is the middle one, and no other differs by over 5 points of the bill."
+    }
+  }
+}

@@ -41,7 +41,8 @@ HELP |= {f"land-{code}": f"{REL}t10t20/TAB2010_TAB2020_ST{code}.zip" for code in
 HELP["towns-39"] = CENSUS + "programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Ohio/oh2020.pl.zip"
 # The Bureau gave these a new number after the 2020 count, or its table lists them under another one.
 RENUMBERED = {"0812900": "0812910", "0947500": "0947515", "1731991": "1731992", "1836000": "1836003", "1919315": "1919360",
-              "2501185": "2501260", "2540675": "2540710", "2573405": "2573440", "3908859": "3929288", "4834018": "4833980", "4859065": "4859066"}
+              "2501185": "2501260", "2519365": "2519370", "1817704": "1817722", "2767130": "2743270",
+              "4873493": "4856516", "2540675": "2540710", "2573405": "2573440", "3908859": "3929288", "4834018": "4833980", "4859065": "4859066"}
 # One government for the city and the county. The table splits off the towns inside, so take the county's row.
 WHOLE_COUNTY = {"1303436": "13059", "1304200": "13245", "2028410": "20071", "2148003": "21111", "3011390": "30093", "4752004": "47037"}
 NOW, NEXT = ("2025-27", "2027-01-03"), ("2027-29", "2029-01-03")
@@ -77,7 +78,9 @@ def registry():
                 number = row["geoid"]
                 if not number or row["active"] == "0" or row["kind"] == "state":
                     continue
-                ours, number = number, RENUMBERED.get(number) or WHOLE_COUNTY.get(number) or number
+                ours = number
+                if row["kind"] == "city":       # A school district can have the same number as a city elsewhere: 1304200 is Polk County's schools and Augusta.
+                    number = RENUMBERED.get(number) or WHOLE_COUNTY.get(number) or number
                 if row["kind"] == "town" and number[:2] == "09":    # Connecticut's counties have new numbers. Its towns kept theirs.
                     number = number[-5:]
                 doc = "counties-119" if len(number) == 5 and row["kind"] != "town" else next(d for d, (_, _, kinds) in TABLES.items() if row["kind"] in kinds)

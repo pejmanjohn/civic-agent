@@ -2,16 +2,15 @@
 import { site } from '../../../site.config.ts';
 import { answerBar, quickParts } from '../../answers.ts';
 import { answer, answers } from '../../data.ts';
-import { countryPicture, paperPicture } from '../../lib/pictures.ts';
+import { countryPicture } from '../../lib/pictures.ts';
 import { icon, shareImage } from '../../lib/share.ts';
 
-export const getStaticPaths = () => ['home', 'place', 'build', 'map', 'icon', ...answers().map((a) => a.slug)].map((slug) => ({ params: { slug } }));
+export const getStaticPaths = () => ['home', 'place', 'build', 'icon', ...answers().map((a) => a.slug)].map((slug) => ({ params: { slug } }));
 
 export async function GET({ params }: { params: { slug: string } }) {
   if (params.slug === 'icon') return png(await icon());
   if (params.slug === 'home') return png(await countryPicture());
-  if (params.slug === 'build') return png(await countryPicture('Light up your town.', 'One pasted line, about ten minutes, free.'));
-  if (params.slug === 'map') return png(await paperPicture());
+  if (params.slug === 'build') return png(await countryPicture('Light up your town.', 'One pasted line shows what it is missing.'));
   if (params.slug === 'place') return png(await countryPicture(undefined, 'Look up yours.'));
   const a = answer(params.slug);
   return png(await shareImage({ name: site.name, question: a.question, answer: quickParts(a), bar: answerBar(a) }));

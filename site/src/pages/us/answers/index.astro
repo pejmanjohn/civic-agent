@@ -1,29 +1,25 @@
 ---
 /* Questions about the whole country, each with its answer. */
-import { quickParts } from '../../../answers.ts';
-import QA from '../../../components/QA.astro';
 import { questionUrl } from '../../../../site.config.ts';
-import { answerPath, nationalAnswers } from '../../../data.ts';
+import { asked, lineParts } from '../../../answers.ts';
+import List, { type Row } from '../../../components/List.astro';
+import QA from '../../../components/QA.astro';
+import { answerPath, answers, nationalAnswers } from '../../../data.ts';
 import Page from '../../../layouts/Page.astro';
 
 /* In the order to read them. A page that is not named here comes after these. */
-const ORDER = ['are-students-doing-better', 'special-districts-where-i-live', 'is-my-town-shrinking', 'is-crime-going-up', 'are-paychecks-keeping-up', 'what-cities-spend-most-on', 'fewer-students', 'what-my-city-owes', 'who-pays-for-schools', 'did-mail-voting-stick'];
+const ORDER = ['who-gets-my-property-tax', 'are-students-doing-better', 'special-districts-where-i-live', 'is-my-town-shrinking', 'is-crime-going-up', 'are-paychecks-keeping-up', 'what-cities-spend-most-on', 'fewer-students', 'what-my-city-owes', 'who-pays-for-schools', 'did-mail-voting-stick'];
 const place = (slug: string) => (ORDER.indexOf(slug.slice(3)) + ORDER.length + 1) % (ORDER.length + 1);
-const all = nationalAnswers().toSorted((a, b) => place(a.slug) - place(b.slug));
+const all = nationalAnswers().toSorted((a, b) => place(a.slug) - place(b.slug)), rows: Row[] = all.map((a) => ({ href: answerPath(a.slug), question: asked(a), answer: lineParts(a), also: a.question }));
 ---
 <Page title="Answers about the country" path="/us/answers" description="Questions people ask about towns, schools and governments across the United States, each answered with numbers from official records.">
-  <div class="wrap top">
-    <QA as="h1" size="big" question="What is happening across the country?" answer={all.length ? 'Pick a question, then see your own place.' : 'The first answers are being written.'} />
-    <p class="note">Don't see yours? <a href={questionUrl}>Suggest a question</a>. For one state in depth, read <a href="/wa/answers">the answers about Washington</a>.</p>
+  <div class="wrap page four">
+    <QA as="h1" size="l" question="What do you want to know about your town?" />
+    <List rows={rows} find="Find an answer" things="answers" />
+    <p class="note">About one state, there are <a href="/wa/answers">{answers().length} answers for Washington</a>. Don't see yours? <a href={questionUrl}>Suggest a question</a>.</p>
   </div>
-  <ul class="wrap all">{all.map((a) => <li><QA as="h2" size="m" question={a.question} answer={quickParts(a)} href={answerPath(a.slug)} /></li>)}</ul>
 </Page>
 <style>
-  .top { padding-block: clamp(26px, 3.2vw, 46px) clamp(20px, 2.4vw, 36px); }
-  .top :global(.qa) { max-width: 17em; }
-  .top .note { margin-top: 18px; }
-  .all { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--col); padding-bottom: var(--gap); }
-  .all li { border-top: 1px solid var(--line); padding-block: 22px 28px; }
-  .all li:nth-child(-n + 2) { border-top: 5px solid var(--ink); }
-  @media (max-width: 860px) { .all { grid-template-columns: minmax(0, 1fr); } .all li:nth-child(2) { border-top: 1px solid var(--line); } }
+  .page { padding-block: clamp(22px, 3.2vw, 46px) var(--gap); } .page > :global(.qa) { max-width: 16em; margin-bottom: 20px; }
+  .note { margin-top: 20px; }
 </style>

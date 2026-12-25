@@ -1,6 +1,8 @@
 """The owner's words on "Today". Anybody else's do nothing.
 merge A            merge B except 214, 215        what stands on that list, at the commit that stood there
 hold id/boise/budget     release id/boise/budget  keep one record off the site and out of the lists, and let it go again
+hold id/boise/website    release id/boise/website the same for a town's official website that somebody sent
+hide wi/milwaukee/laws item-500394       show ... take the words of one line off the site, and bring them back
 auto on            auto on B            auto off  let lists A and B, or one of them, go in by themselves. hold alone is the same as auto off"""
 import json
 import os
@@ -16,7 +18,9 @@ import branch
 import graph
 import keep
 import ledger
+import published
 import standing
+import sites
 import today
 from engine import source
 from ledger import stamp, when
@@ -26,6 +30,7 @@ from report import api
 SEEN = timedelta(minutes=10)
 ASKED = re.compile(r"\s*merge\s+([abc])(?:\s+except\s+((?:#?\d+[\s,]*(?:and\s+)?)+))?\s*\.?\s*", re.I)
 DOWN = re.compile(r"\s*(hold|release)\s+(?:https://civic\.sh/|places/)?([a-z0-9-]+(?:/[a-z0-9-]+){1,4})/?\s*", re.I)
+LINE = re.compile(r"\s*(hide|show)\s+(?:https://civic\.sh/|places/)?([a-z0-9-]+(?:/[a-z0-9-]+){1,4})/?(?:\s+|#)(\S.{0,119}?)\s*", re.I)
 AUTO = re.compile(r"\s*(?:auto\s+(on|off)(?:\s+(a|b|a\s+and\s+b))?|(hold|stop))\s*\.?\s*", re.I)
 
 
@@ -56,7 +61,7 @@ def one(p, letter, now, how):
     if want & {*standing.READER, "waiting on contributor"} or not want & ({"ready"} if letter != "C" else {"ready", "look closely"}):
         raise Skip("something was flagged after it was listed")
     # Our own words, because a title or a message in the branch is a stranger's, and what goes into main stays.
-    words = {"sha": p.sha, "merge_method": "squash", "commit_title": f"{'Correct' if letter == 'C' else 'Add'} {p.source} (#{p.number})", "commit_message": f"It went in {how}"}
+    words = {"sha": p.sha, "merge_method": "squash", "commit_title": f"{'List:' if p.line else 'Correct' if letter == 'C' else 'Add'} {p.source} (#{p.number})", "commit_message": f"It went in {how}"}
     for wait in (2, 5, 10, 0):
         try:
             return api(f"pulls/{p.number}/merge", "PUT", words)
@@ -111,6 +116,8 @@ def merge(event, letter, but, at):
 
 def down(word, name, at):
     """Keep a record off the site and out of the lists, or let it go again. The folder in main stays as it is."""
+    if name.endswith("/website"):
+        return sites.order(word.lower() == "hold", name, at), False
     held, there = word.lower() == "hold", (source.PLACES / name / "source.json").is_file()
     if not there and name not in {p.source for p in keep.newest()["pulls"].values()} and held:
         return f"There is no record at \x60{name}\x60, and nobody is sending one. Copy its address from civic.sh, such as \x60id/boise/budget\x60.", False
@@ -128,8 +135,33 @@ def down(word, name, at):
         return f"\x60{name}\x60 is {'held' if held else 'not held'} already.", False
     if not there:
         return f"\x60{name}\x60 " + ("stays out until you write \x60release " + name + "\x60." if held else "is back on its way in."), False
-    return (f"\x60{name}\x60 {'comes off the site and out of the MCP' if held else 'comes back'} with the publish that starts now."
+    return (f"\x60{name}\x60 {'comes off the site and out of the MCP' if held else 'comes back'} {published.when()}."
             + (" To hide it this minute, see \"Hide a record\" in docs/owner.md." if held else "")), True
+
+
+def line(word, name, id, at):
+    """Take the words of one line off the site, or bring them back. The words are never repeated here, because they may name a private person."""
+    away = word.lower() == "hide"
+    if not source.SOURCE_NAME.fullmatch(name.rpartition("/")[2]):
+        return f"Nothing changed. \x60{name}\x60 is a place. Name the record too, such as \x60{name}/laws\x60.", False
+
+    table = source.PLACES / name / "entries.csv"
+    seen = table.is_file() and id in {row["id"] for row in source.parse_entries(table.read_bytes(), name)}
+    if not seen and not re.fullmatch(r"[\w.:-]{1,80}", id):
+        return f"Nothing changed. I don't see that line in \x60{name}\x60. Write it like this: \x60hide wi/milwaukee/laws item-500394\x60", False
+    id_said = id.replace("\x60", "")
+
+    def change(folder):
+        if (id in ledger.hidden(ledger.load(folder)).get(name, [])) == away:
+            return False
+        ledger.write(folder, "orders.jsonl", {"line_of": name, "line": id, "hidden": away, "at": stamp(at), "by": "owner"})
+        return True
+
+    if not branch.add(ledger.NAME, "The owner hides a line" if away else "The owner shows a line again", change):
+        return f"\x60{id_said}\x60 in \x60{name}\x60 is {'hidden' if away else 'not hidden'} already.", False
+    return (f"The words of \x60{id_said}\x60 in \x60{name}\x60 {'leave the site and the MCP' if away else 'come back'} {published.when()}."
+            + (" A headline or a note that says the same stays, so look at the page then. To hide the page this minute, see \"Hide a record\" in docs/owner.md." if away else "")
+            + ("" if seen else " I don't see that line in main. Councils are brought up to date every day, so it may be newer. If not, check its name.")), True
 
 
 def auto(on, which, at):
@@ -140,7 +172,7 @@ def auto(on, which, at):
         return "**Off.** From now on nothing goes in by itself. Lists A and B wait for your \x60merge\x60."
     what = {"A": "- Links: the page opened, and it is on the publisher's own official website. **No second agent reads these.** For records with numbers only, write \x60auto on B\x60.",
             "B": "- Records with numbers: a machine found them on the page, a second agent picked by lot read them again, and nothing was flagged."}
-    return "\n".join(["**On.** Each hour these go in by themselves, at most 100, and none sooner than an hour after its last push:", "", *(what[l] for l in letters), "",
+    return "\n".join(["**On.** From now on these go in by themselves, at most 100 an hour, and none sooner than an hour after its last push:", "", *(what[l] for l in letters), "",
                       "Votes, people in office, tribal nations, files for 1,000 places and more, corrections, anything with a script, and everything with a doubt still wait for you. "
                       "If more than 1 in 50 turns out wrong, it turns itself off and tells you here. To stop it at once: \x60auto off\x60"])
 
@@ -150,8 +182,8 @@ def main(part):
     if not allowed(event):
         return
     said, at, number = event["comment"]["body"] or "", when(event["comment"]["created_at"]), event["issue"]["number"]
-    asked, other, switch = ASKED.fullmatch(said), DOWN.fullmatch(said), AUTO.fullmatch(said)
-    if part == "hear" and (asked or other or switch):
+    asked, other, one_line, switch = ASKED.fullmatch(said), DOWN.fullmatch(said), LINE.fullmatch(said), AUTO.fullmatch(said)
+    if part == "hear" and (asked or other or one_line or switch):
         # This part never waits, so `auto off` and `hold` count while something is still being merged.
         api(f"issues/comments/{event['comment']['id']}/reactions", "POST", {"content": "eyes"})
         if asked:
@@ -159,16 +191,19 @@ def main(part):
             with open(os.environ["GITHUB_OUTPUT"], "a") as output:
                 print("merge=yes", file=output)
             return
-        text, publish = down(other[1], other[2].lower(), at) if other else (auto((switch[1] or "").lower() == "on", switch[2], at), False)
+        text, publish = down(other[1], other[2].lower(), at) if other else line(one_line[1], one_line[2].lower(), one_line[3], at) if one_line else (auto((switch[1] or "").lower() == "on", switch[2], at), False)
         if publish:
-            api("actions/workflows/publish.yml/dispatches", "POST", {"ref": "main"})
+            published.start()
+        if one_line:
+            api("actions/workflows/keep.yml/dispatches", "POST", {"ref": "main"})              # live.json says it within a minute or two.
         answer(number, text)
         today.main()
+    elif part == "hear" and re.match(r"\s*(?:hide|show)\b", said, re.I):              # Whoever writes this is in a hurry, and should know that it didn't work.
+        answer(number, "Nothing changed. Write it like this, and nothing else: \x60hide wi/milwaukee/laws item-500394\x60")
     if part == "merge" and asked:
         text, done = merge(event, asked[1].upper(), set(re.findall(r"\d+", asked[2] or "")), at)
         if done:
-            # A merge made with a workflow's own token starts nothing by itself, so this is the one publish for all of them.
-            api("actions/workflows/publish.yml/dispatches", "POST", {"ref": "main"})
+            published.start()              # One for all of them.
         answer(number, text)
         today.main(gone=done)
 

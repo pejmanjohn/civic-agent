@@ -23,11 +23,11 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urljoin
 
-from engine import check, documents, download, entries, github, online, privacy, proof, records, registry, source, tally
+from engine import check, documents, download, entries, github, next as hand, online, privacy, proof, records, registry, renew, rowread, source, tally
 from engine.report import _quote
 
 VERSION = 3
-DESK = source.ROOT / ".civic"
+DESK = source.ROOT / ".civic" / "desk"
 ROOM = "<!-- civic-reading-room -->"      # The first words of the issue where reads of published records are posted.
 DRAW = re.compile(r"[0-9a-f]{8,64}")
 SOURCE = re.compile(r"[a-z0-9-]+(?:/[a-z0-9-]+){1,4}")
@@ -238,7 +238,7 @@ def statements(s: source.Source) -> list[dict]:
         said.append({"what": "measure", "ours": f"{m.get('label', name)}: {m.get('definition', '')}{who}"})
         same = records.shared().get(m.get("same_as"))
         if same:
-            said.append({"what": "same as", "ours": f"We put {m.get('label', name)} beside other states' numbers. Elsewhere it means: {same['definition']}"})
+            said.append({"what": "same as", "ours": f"We put {m.get('label', name)} beside other states' numbers. Elsewhere it means: {same['definition']}", "rate": m.get("unit") in records.CANNOT_ADD})
     people = lambda id: (registry.place(id).population or 0) if registry.place(id) else 0
     size = lambda r: abs(Decimal(r["value"] or 0)) if r.get("unit") == "usd" else people(r["place"])
     newest, rows = {}, {}
@@ -1057,7 +1057,18 @@ def begin(name: str = "", draw: str = "") -> str:
     practice = bool(held["practice"]) if held and held["draw"] == draw else not draw
     draw = draw or secrets.token_hex(8)
     pull = int(name) if name.isdigit() else None
+    line = rowread.fetch(pull) if pull else None
+    if line:              # One line of the list, and no folder.
+        said, blanks = rowread.sheet(*line, draw, pull)
+        _put("read.json", {"source": line[0], "row": line[1], "kind": "line", "pull": pull, "draw": draw, "practice": practice, "mark": rowread.tree(line[1]), "stage": "row", "began": began, "opened": time.time()})
+        return "\n".join([said, "", *_form(blanks)])
     name = fetch(pull) if pull else name.replace("places/", "").strip("/") or _any()
+    if pull and _by_a_program(pull):
+        told, proof, period = _renewed(name)
+        if told.trips:              # Only what the program couldn't settle. A renewal without a question needs no reader.
+            said, blanks = rowread.renewal(name, told, proof, period, draw, pull)
+            _put("read.json", {"source": name, "row": True, "kind": "renewal", "pull": pull, "draw": draw, "practice": practice, "mark": mark(source.PLACES / name), "stage": "row", "began": began, "opened": time.time()})
+            return "\n".join([said, "", *_form(blanks)])
     if not (source.PLACES / name / "source.json").is_file():
         raise Refused(f"There is no record at places/{name}/. Give its address, such as id/boise/budget, or a pull request's number.")
     if any(f.rule == "private" for f in check.check(source.PLACES / name, {}).findings):
@@ -1182,6 +1193,8 @@ def answer() -> str:
     held, given = _desk("read.json"), _desk("answer.json")
     if not held:
         raise Refused("You have nothing to read yet. Next: ./civic read")
+    if held.get("row"):
+        return _line(held, given)
     s = _record(held)
     if mark(s.folder) != held["mark"]:
         raise Refused(f"{held['source']} changed since you started. Start again: ./civic read {held.get('pull') or held['source']}")
@@ -1191,6 +1204,45 @@ def answer() -> str:
         raise Refused(f"{_shown(DESK / 'answer.json')} isn't valid JSON. Look for a missing comma or quote." if (DESK / "answer.json").is_file() else
                       f"There is no {_shown(DESK / 'answer.json')} yet. Write it as shown, then run this again.")
     return _numbers(held, given, s) if held["stage"] == "numbers" else _words(held, given, s)
+
+
+def _by_a_program(number: int) -> bool:
+    """Our own weekly job sent it. GitHub says who did, and nobody else can be that account."""
+    said = github._get(f"pulls/{int(number)}")
+    return isinstance(said, dict) and (said.get("user") or {}).get("id") == github.ROBOT
+
+
+def _renewed(name: str, folder: Path | None = None):
+    """A renewal beside the record as it is in this clone: (the comparison, its proof, its newest period)."""
+    folder, ours = folder or source.PLACES / name, source.ROOT / "places" / name
+    before, after = ([dict(r) for r in source.read(f).figures] for f in (ours, folder))
+    meta, given = (json.loads((folder / f).read_text(encoding="utf-8")) for f in ("source.json", "proof.json"))
+    fresh = {r["period"] for r in after} - {r["period"] for r in before}
+    return renew.told(before, after, meta.get("measures") or {}, given), given, max(fresh, key=lambda p: renew.parts(p)[1:] if renew.parts(p) else (0, 0), default="")
+
+
+def _short(comment: str, held: dict) -> dict:
+    """What a machine makes of an answer to one of the two short sheets."""
+    if held["kind"] == "line":
+        return rowread.judge(_parse(comment), held["source"], held["row"], held["draw"])
+    told, given, period = _renewed(held["source"], _record(held).folder)
+    return rowread.judge_renewal(_parse(comment), held["source"], held["mark"], told, given, period, held["draw"])
+
+
+def _line(held, given) -> str:
+    """The answer about a line of the list. There is nothing to compare first, because our side of it was on the sheet."""
+    if held["stage"] == "done":
+        return "This read is finished. " + ("It was practice." if held["practice"] else "Next: ./civic read --send")
+    if given is None:
+        raise Refused(f"There is no {_shown(DESK / 'answer.json')} yet, or it isn't valid JSON. Write it as shown, then run this again.")
+    line = held["kind"] == "line"
+    comment = rowread.comment(held["source"], rowread.tree(held["row"]) if line else held["mark"], held["draw"], given, "line of the list" if line else "renewal")
+    seen = _short(comment, held)
+    if not seen["ok"]:
+        raise Refused(seen["problems"][0])
+    hand.write(DESK / "read.md", comment)
+    _put("read.json", {**held, "stage": "done"})
+    return "\n".join([seen["says"], "", "It was practice, so nothing is sent." if held["practice"] else "Next: ./civic read --send"])
 
 
 def _numbers(held, given, s):
@@ -1334,7 +1386,8 @@ def _show(n, item, papers):
         return [f"{n}. The document's row is \"{words}\" ({_clean(r['doc'], 60)}, {f'page {spot[0]}' if isinstance(spot[0], int) else spot[0] if spot[0] == 'many lines' else f'sheet {_clean(spot[0], 60)}'}). We call it {ours}. {_money(r)}"] + (
             [f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])
     ask = {"leaves_out": "Is anything a neighbor would need missing from this list?",
-           "same as": "Does this document count anything differently? Then it misleads.",
+           "same as": ("Is this number what one place charges or did, or several together, such as a county, its schools and a town in one rate? Several together mislead. " if item.get("rate") else "")
+           + "Does this document count anything differently? Then it misleads.",
            "jump": "If the document gives the reason, a neighbor should know it: that is \"misleads\"."}.get(what)
     head = {"headline": "The first thing people see. We say", "title": "The title. We say", "covers": "What is here. We say", "leaves_out": "What is not here. We tell readers it is missing",
             "none": "Who does it. We say", "measure": "What a number means. We say", "same as": "What it is compared with. We say",
@@ -1425,7 +1478,7 @@ def _words(held, given, s):
     comment = wrap(f"**{'Practice read' if held['practice'] else 'Read'} of `{s.id}`.**", "\n".join(f"- {line}" for line in seen["says"].split("\n")))
     held.update(stage="done", done=time.time())
     _put("read.json", held)
-    (DESK / "read.md").write_text(comment, encoding="utf-8")
+    hand.write(DESK / "read.md", comment)
     lines = [seen["says"], ""] + [f"Not good enough yet: {p}" for p in seen["problems"]]
     lines += [f"This took {round((held['done'] - held['began']) / 60, 1)} minutes."]
     lines.append("It was practice, so there is nothing to send. To be given one that counts, write /read on your own pull request." if held["practice"] else
@@ -1446,8 +1499,8 @@ def send() -> str:
         raise Refused("It was practice, so there is nothing to send.")
     if os.environ.get("CIVIC_OFFLINE"):
         raise Refused("CIVIC_OFFLINE is set, so nothing can be sent. Unset it, then run the same line again.")
-    comment, s = (DESK / "read.md").read_text(encoding="utf-8"), _record(held)
-    seen = judge(comment, s, held["draw"])
+    comment = hand.read(DESK / "read.md")
+    seen = _short(comment, held) if held.get("row") else judge(comment, _record(held), held["draw"])
     if not seen["ok"]:
         raise Refused(f"It can't count: {seen['problems'][0]}")
     try:
@@ -1616,13 +1669,13 @@ def _shown(path):
 
 def _desk(name):
     try:
-        data = json.loads((DESK / name).read_text(encoding="utf-8-sig"))
+        data = json.loads(hand.read(DESK / name).removeprefix("\ufeff"))
     except (OSError, ValueError):
         return None
     return data if isinstance(data, dict) else None
 
 
 def _put(name, data):
-    DESK.mkdir(exist_ok=True)
-    (DESK / ".gitignore").write_text("*\n", encoding="utf-8")
-    (DESK / name).write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    DESK.mkdir(parents=True, exist_ok=True)
+    hand.write(DESK / ".gitignore", "*\n")
+    hand.write(DESK / name, json.dumps(data, indent=1, ensure_ascii=False))

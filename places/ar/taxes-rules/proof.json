@@ -1,0 +1,157 @@
+{
+ "documents": [
+  {
+   "id": "ftpdocument-ual-report-pdf",
+   "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2FMeeting+Attachments%2F000%2F27925%2FExhibit+H.08.b+-+DFA+-+ACD+-+2026+Annual+Report.pdf",
+   "sha256": "1d72f0068bdadb229c8439feae91e841df8a03ae54f71c929b7ae5c7f5506b92"
+  },
+  {
+   "id": "property-tax-relief",
+   "url": "https://www.dfa.arkansas.gov/office/arkansas-assessment-coordination-division/real-property/property-tax-relief/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "assessment-coordination-division-faq",
+   "url": "https://www.dfa.arkansas.gov/service/assessment-coordination-division-faqs/",
+   "sha256": "ee3a9c86f7e9c5c1862bbe9babe46fbfb0c4d26885ad8731a9cc583a5f9e807f"
+  },
+  {
+   "id": "state-benefits",
+   "url": "https://www.veterans.arkansas.gov/state-benefits",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "state-sales-use-tax-rates",
+   "url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/state-sales-use-tax-rates/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "local-tax-lookup-tools",
+   "url": "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/local-tax-lookup-tools/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "citycountytaxtable-oct-dec-2026",
+   "url": "https://www.dfa.arkansas.gov/wp-content/uploads/cityCountyTaxTable_Oct_Dec_2026.pdf",
+   "sha256": "e5022c9065eb543e255eec6829094eb5581e920574db589ed1b1820b1e9ba019"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "ftpdocument-ual-report-pdf",
+   "page": 13,
+   "as_printed": "assessment rates for all counties have been set at twenty percent of market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "property-tax-relief",
+   "as_printed": "The taxable value of a homestead property can only increase 5% per year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "property-tax-relief",
+   "as_printed": "can only increase 10% per year until the property reaches full assessed value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "ftpdocument-ual-report-pdf",
+   "page": 25,
+   "as_printed": "a homestead property tax credit of up to $675 per year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "ftpdocument-ual-report-pdf",
+   "page": 25,
+   "as_printed": "Homeowners must apply for the credit with their County Assessor"
+  },
+  {
+   "entry": "own-home-by-when",
+   "doc": "assessment-coordination-division-faq",
+   "page": 20,
+   "as_printed": "on or before October 15th of the year after the assessment"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-relief",
+   "as_printed": "either age 65 or older or disabled may be eligible for additional property tax relief"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-relief",
+   "as_printed": "at the next assessment date after the owner turns 65 or becomes disabled"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-relief",
+   "as_printed": "Eligible homeowners must apply"
+  },
+  {
+   "entry": "disability",
+   "doc": "assessment-coordination-division-faq",
+   "page": 27,
+   "as_printed": "has received permanent and total disability insurance benefits for any period of time during the calendar year"
+  },
+  {
+   "entry": "disability",
+   "doc": "assessment-coordination-division-faq",
+   "page": 27,
+   "as_printed": "a veteran who is permanently and totally disabled"
+  },
+  {
+   "entry": "veterans",
+   "doc": "state-benefits",
+   "as_printed": "homestead and personal property of veterans rated 100% permanent and total"
+  },
+  {
+   "entry": "veterans",
+   "doc": "state-benefits",
+   "as_printed": "Special Monthly Compensation for loss or loss of use of limbs or total blindness"
+  },
+  {
+   "entry": "appeal",
+   "doc": "ftpdocument-ual-report-pdf",
+   "page": 29,
+   "as_printed": "is the third Monday in August"
+  },
+  {
+   "entry": "appeal",
+   "doc": "ftpdocument-ual-report-pdf",
+   "page": 29,
+   "as_printed": "cannot hear appeals of previous years"
+  },
+  {
+   "entry": "state-part",
+   "doc": "ftpdocument-ual-report-pdf",
+   "page": 4,
+   "as_printed": "100% of the taxes stay"
+  },
+  {
+   "entry": "state-part",
+   "doc": "ftpdocument-ual-report-pdf",
+   "page": 4,
+   "as_printed": "Millage rates are voted on locally"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "state-sales-use-tax-rates",
+   "as_printed": "State Sales and Use Tax – 07/01/2013 6.500%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "state-sales-use-tax-rates",
+   "as_printed": "State Reduced Food Tax – 01/01/2026 0.000%"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "local-tax-lookup-tools",
+   "as_printed": "Cities and Counties Tax Rates Table"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "citycountytaxtable-oct-dec-2026",
+   "page": 2,
+   "as_printed": "Gillham 66-03 04/01/21 3.000% Sevier 3.125% 6.125%"
+  }
+ ]
+}

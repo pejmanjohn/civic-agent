@@ -1,0 +1,150 @@
+{
+ "documents": [
+  {
+   "id": "crs2026-title-39",
+   "url": "https://olls.info/crs/crs2026-title-39.pdf",
+   "sha256": "4bd401ea10ed5ce5e316e9aaad4da25f523044f2034317e298435cca48abd53a",
+   "official": "The Office of Legislative Legal Services, the legislature's office that publishes Colorado's laws.",
+   "official_url": "https://leg.colorado.gov/colorado-revised-statutes"
+  },
+  {
+   "id": "dec2026-forecast-for-web-accessible",
+   "url": "https://content.leg.colorado.gov/sites/default/files/2026-12/dec2026-forecast-for-web-accessible.pdf",
+   "sha256": "32ab8cce6dcbfc679f52eecb6f696a7dacf8747e901004e339b82fdf3e500eec"
+  },
+  {
+   "id": "law-book104ptc2025",
+   "url": "https://tax.colorado.gov/sites/tax/files/documents/Book104PTC_2025.pdf",
+   "sha256": "24b5074fbdede9c313278662870cdd6488fa503941f524fdb212242a4355203a"
+  },
+  {
+   "id": "sb26-046",
+   "url": "https://leg.colorado.gov/bills/sb26-046",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-taxes-colorado",
+   "url": "https://content.leg.colorado.gov/publications/property-taxes-colorado",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "crs2026-title-39",
+   "page": 80,
+   "as_printed": "6.8 percent of the amount equal to the actual value of the property minus the lesser of ten percent of the actual value of the property, seventy thousand dollars"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "crs2026-title-39",
+   "page": 80,
+   "as_printed": "7.05 percent of the amount equal to the actual value of the property"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "dec2026-forecast-for-web-accessible",
+   "page": 5,
+   "as_printed": "value for property classes on a 2-year reassessment cycle"
+  },
+  {
+   "entry": "own-home",
+   "doc": "dec2026-forecast-for-web-accessible",
+   "page": 81,
+   "as_printed": "The subtraction is equal to 10 percent of the actual value of the property, up to $70,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "crs2026-title-39",
+   "page": 228,
+   "as_printed": "fifty percent of the first two hundred thousand dollars of actual value of residential real property"
+  },
+  {
+   "entry": "over-65",
+   "doc": "crs2026-title-39",
+   "page": 228,
+   "as_printed": "for the ten years preceding the assessment date"
+  },
+  {
+   "entry": "over-65-by-when",
+   "doc": "crs2026-title-39",
+   "page": 236,
+   "as_printed": "by July 15, may file a late exemption application no later than the August 15 that immediately follows that deadline"
+  },
+  {
+   "entry": "over-65-moved",
+   "doc": "crs2026-title-39",
+   "page": 86,
+   "as_printed": "commencing on or after January 1, 2025, but before January 1, 2027"
+  },
+  {
+   "entry": "over-65-moved",
+   "doc": "crs2026-title-39",
+   "page": 87,
+   "as_printed": "through July 15, 2026"
+  },
+  {
+   "entry": "over-65-rebate",
+   "doc": "law-book104ptc2025",
+   "page": 3,
+   "as_printed": "Single: $19,094"
+  },
+  {
+   "entry": "over-65-rebate",
+   "doc": "law-book104ptc2025",
+   "page": 3,
+   "as_printed": "Married (combined income): $25,788"
+  },
+  {
+   "entry": "disability",
+   "doc": "crs2026-title-39",
+   "page": 1765,
+   "as_printed": "One thousand two hundred dollars for: (A) A qualified individual filing a single return"
+  },
+  {
+   "entry": "disability",
+   "doc": "crs2026-title-39",
+   "page": 1765,
+   "as_printed": "less than or equal to twenty thousand dollars"
+  },
+  {
+   "entry": "veterans",
+   "doc": "crs2026-title-39",
+   "page": 228,
+   "as_printed": "fifty percent of the first two hundred thousand dollars of actual value of residential real property"
+  },
+  {
+   "entry": "veterans",
+   "doc": "crs2026-title-39",
+   "page": 228,
+   "as_printed": "is a qualifying veteran with a disability shall be exempt from taxation"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "sb26-046",
+   "as_printed": "Changes the real property protest deadline from June 8 to June 1"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "sb26-046",
+   "as_printed": "The regular application deadline is July 15, and late applications may be accepted until August 15"
+  },
+  {
+   "entry": "appeal",
+   "doc": "crs2026-title-39",
+   "page": 317,
+   "as_printed": "must be delivered, postmarked, or given in person by June 8 in the case of real property"
+  },
+  {
+   "entry": "state-part",
+   "doc": "property-taxes-colorado",
+   "as_printed": "Property taxes in Colorado are imposed by local governments. There is no state property tax"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "dec2026-forecast-for-web-accessible",
+   "page": 48,
+   "as_printed": "The 2.9 percent state sales tax applies to the purchase of most goods"
+  }
+ ]
+}

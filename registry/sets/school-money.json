@@ -1,0 +1,14 @@
+{
+  "id": "school-money",
+  "title": "Does our school district spend more than others?",
+  "asks": "What did each school district in {place} take in and spend?",
+  "opens": "What do districts like ours spend for each student, and how are their students doing?",
+  "measure": "spending/per_student",
+  "each": "state",
+  "pieces": [
+    "il/spending-schools", "ky/spending-schools", "nj/spending-schools", "oh/spending-schools", "wa/spending-schools", "al/spending-schools",
+    "ar/spending-schools", "az/spending-schools", "ga/spending-schools", "la/spending-school-system", "ma/spending-schools", "mi/spending-schools",
+    "nc/spending-schools", "nd/spending-schools", "nv/spending-schools", "or/spending-districts", "pa/spending-schools", "sd/spending-schools",
+    "tx/spending-schools", "va/spending-schools", "vt/spending-schools", "wi/spending-schools", "wv/spending-schools"
+  ]
+}

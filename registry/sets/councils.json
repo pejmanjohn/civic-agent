@@ -1,0 +1,8 @@
+{
+  "id": "councils",
+  "title": "What will my city council decide next?",
+  "asks": "What is on the council's next agenda in {place}, and how did each member vote?",
+  "opens": "How did my council member vote?",
+  "each": "city",
+  "pieces": {"largest_cities": 100, "record": "laws", "system": true}
+}

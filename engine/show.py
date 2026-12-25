@@ -10,7 +10,7 @@ from contextlib import closing
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-from engine import github, national, opening as words, records, registry, site, source, wanted
+from engine import council, councils, github, national, opening as words, records, registry, site, source, wanted
 from engine.facts import CHANGES, MONTHS, lower, when
 
 WIDTH = 118
@@ -51,6 +51,10 @@ class Square:
 def squares(place) -> dict[str, Square]:
     """The squares this place can have, from its own folders and its county's and state's."""
     found = {r: Square(r) for r in records.applies(place)}
+    if place.id in registry.RUN_BY:
+        city = registry.place(registry.RUN_BY[place.id])
+        for square in found.values():
+            square.elsewhere, square.see = f"{city.name} runs this for {place.name}. It has no government of its own", city.id
     owners = [place.id] + [c for c in place.counties if c != place.id]
     if place.state != place.id:
         owners.append(place.state)
@@ -157,8 +161,9 @@ def national_words(place, most: int = 3) -> list[str]:
         text = f"{fact.label}: {value} {year} ({fact.publisher})."
         if fact.same_as == "about/population":
             text = f"{fact.value:,.0f} people lived in {place.name} {year} ({fact.publisher})."
-        if fact.same_as == "spending/total" and place.population:
-            text = f"{fact.label}: {value}, about {big(fact.value / place.population, 'usd')} for each person, {year} ({fact.publisher})."
+        people = fact.same_as == "spending/total" and national.residents(place, fact.through or f"{records.period_year(fact.period_type, fact.period)}-12-31")
+        if people:
+            text = f"{fact.label}: {value}, about {big(fact.value / people, 'usd')} for each person, {year} ({fact.publisher})."
         said.append(text)
     return said
 
@@ -226,7 +231,7 @@ def leads(place, missing, most: int = 5) -> list[dict]:
     if not path.is_file():
         return []
     with path.open(encoding="utf-8", newline="") as stream:
-        rows = [r for r in csv.DictReader(stream) if r["place"] in (place.id, place.state) and r["record"] in missing]
+        rows = [r for r in (*csv.DictReader(stream), *councils.leads(place.state)) if not councils.shut(r["url"]) and r["place"] in (place.id, place.state) and r["record"] in missing]
 
     about = COLLEGE if college(place) else SCHOOL if place.kind == "school" else LOCAL
 
@@ -408,6 +413,8 @@ def about_record(place, record) -> str:
     lines += ["", f"Where to look: {kind.get('where_to_look', '')}", f"What misleads: {kind.get('misleads', '')}"]
     lines += [f"  In a place like this one: {s['asks'].format(place=place.name)} {s['look']}" for s in records.first(place.kind, does(place)) if s["record"] == record]
     lines += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])]
+    system = councils.where(place.id, record) if record in council.RECORDS and square.own != "loaded" else []
+    lines += ["", *system] if system else []
     nearby_leads = leads(place, [record], 4)
     if nearby_leads:
         lines += ["", "Found by machine, not checked yet"] + [f"  {l['title'][:70]}  {l['url']}" for l in nearby_leads]
@@ -446,6 +453,9 @@ def text(place) -> str:
         for pull in d["working"][:3]:
             lines.append(f"Being worked on: {pull['source']}, by {pull['by']}, {'draft, ' if pull['draft'] else ''}last touched {pull['days']} days ago"
                          + (". It has been quiet for a week, so it no longer counts" if pull["stale"] else "") + f". {pull['url']}")
+    easy = [r for r in council.RECORDS if councils.fills(place.id, r) and by_record.get(r, {}).get("words") == "Not here yet"]
+    if easy:
+        lines += ["", "A program can fill these from the city's own meeting system. Each takes a few minutes and almost no tokens"] + [f"  ./civic new {place.id}/{r}" for r in easy]
     if d["help_most"]:
         lines += ["", "What would help most"]
         for n, idea in enumerate(d["help_most"], 1):

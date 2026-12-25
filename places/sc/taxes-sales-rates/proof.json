@@ -1,0 +1,3048 @@
+{
+ "documents": [
+  {
+   "id": "st-575",
+   "url": "https://dor.sc.gov/sites/dor/files/forms/ST575.pdf",
+   "sha256": "e2c049c2d47058c9646d91f42a25053696c204cef54b35e2a47b7f776878cd78"
+  }
+ ],
+ "checks": [
+  {
+   "place": "sc/abbeville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Abbeville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/abbeville-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/aiken",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Aiken",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/aiken-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/allendale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Allendale",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/allendale-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/anderson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Anderson",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/anderson-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/andrews",
+   "measure": "total",
+   "category": "In Georgetown County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Andrews",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/andrews",
+   "measure": "total",
+   "category": "In Williamsburg County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Andrews",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/arcadia-lakes",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Arcadia Lakes",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/atlantic-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Atlantic Beach",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/awendaw",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Awendaw",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/aynor",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Aynor",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/bamberg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Bamberg",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/bamberg-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/barnwell",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Barnwell",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/barnwell-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/batesburg-leesville",
+   "measure": "total",
+   "category": "In Saluda County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Batesburg-Leesville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/batesburg-leesville",
+   "measure": "total",
+   "category": "In Lexington County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Batesburg-Leesville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/beaufort",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Beaufort",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/beaufort-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/belton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Belton",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/bennettsville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Bennettsville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/berkeley-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/bethune",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Bethune",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/bishopville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Bishopville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/blacksburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Blacksburg",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/blackville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Blackville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/blenheim",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Blenheim",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/bluffton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Bluffton",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/blythewood",
+   "measure": "total",
+   "category": "In Fairfield County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Blythewood",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/blythewood",
+   "measure": "total",
+   "category": "In Richland County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Blythewood",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/bonneau",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Bonneau",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/bowman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Bowman",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/branchville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Branchville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/briarcliffe-acres",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Briarcliffe Acres",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/brunson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Brunson",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/burnettown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Burnettown",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/calhoun-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/calhoun-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 1,
+   "near": "Calhoun Falls",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/camden",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Camden",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/cameron",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cameron",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/campobello",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Campobello",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/carlisle",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Carlisle",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/cayce",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cayce",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/central",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Central",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/central-pacolet",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Central Pacolet",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/chapin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Chapin",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/charleston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Charleston",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/charleston-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/cheraw",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cheraw",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/cherokee-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/chesnee",
+   "measure": "total",
+   "category": "In Cherokee County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Chesnee",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/chesnee",
+   "measure": "total",
+   "category": "In Spartanburg County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Chesnee",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/chester",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Chester",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/chester-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/chesterfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Chesterfield",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/chesterfield-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/clarendon-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/clemson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Clemson",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/clinton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Clinton",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/clio",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Clio",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/clover",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Clover",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/colleton-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/columbia",
+   "measure": "total",
+   "category": "In Lexington County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Columbia",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/columbia",
+   "measure": "total",
+   "category": "In Richland County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Columbia",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/conway",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Conway",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/cope",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cope",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/cordova",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cordova",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/cottageville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cottageville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/coward",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Coward",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/cowpens",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cowpens",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/cross-hill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Cross Hill",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/darlington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Darlington",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/darlington-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/denmark",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Denmark",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/dillon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Dillon",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/dillon-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/donalds",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Donalds",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/dorchester-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/due-west",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Due West",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/duncan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Duncan",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/easley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Easley",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/eastover",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Eastover",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/edgefield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Edgefield",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/edgefield-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/edisto-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Edisto Beach",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/ehrhardt",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Ehrhardt",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/elgin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Elgin",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/elko",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Elko",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/elloree",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Elloree",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/estill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Estill",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/eutawville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Eutawville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/fairfax",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Fairfax",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/fairfield-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/florence",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Florence",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/florence-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/folly-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Folly Beach",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/forest-acres",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Forest Acres",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/fort-lawn",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Fort Lawn",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/fort-mill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 2,
+   "near": "Fort Mill",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/fountain-inn",
+   "measure": "total",
+   "category": "In Greenville County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Fountain Inn",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/fountain-inn",
+   "measure": "total",
+   "category": "In Laurens County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Fountain Inn",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/furman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Furman",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/gaffney",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Gaffney",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/gaston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Gaston",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/georgetown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Georgetown",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/georgetown-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/gifford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Gifford",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/gilbert",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Gilbert",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/goose-creek",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Goose Creek",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/govan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Govan",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/gray-court",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Gray Court",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/great-falls",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Great Falls",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/greeleyville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Greeleyville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/greenville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Greenville",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/greenville-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/greenwood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Greenwood",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/greenwood-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/greer",
+   "measure": "total",
+   "category": "In Greenville County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Greer",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/greer",
+   "measure": "total",
+   "category": "In Spartanburg County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Greer",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/hampton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hampton",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/hampton-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/hanahan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hanahan",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/hardeeville",
+   "measure": "total",
+   "category": "In Beaufort County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hardeeville",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/hardeeville",
+   "measure": "total",
+   "category": "In Jasper County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hardeeville",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/harleyville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Harleyville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/hartsville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hartsville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/heath-springs",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Heath Springs",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/hemingway",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hemingway",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/hickory-grove",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hickory Grove",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/hilda",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hilda",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/hilton-head-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hilton Head Island",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/hodges",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hodges",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/holly-hill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Holly Hill",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/hollywood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Hollywood",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/honea-path",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Honea Path",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/horry-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/inman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Inman",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/irmo",
+   "measure": "total",
+   "category": "In Lexington County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Irmo",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/irmo",
+   "measure": "total",
+   "category": "In Richland County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Irmo",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/isle-of-palms",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Isle of Palms",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/iva",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Iva",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/jackson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Jackson",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/james-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "James Island",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/jamestown",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Jamestown",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/jasper-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/jefferson",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Jefferson",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/jenkinsville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Jenkinsville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/johnsonville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Johnsonville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/johnston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Johnston",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/jonesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Jonesville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/kershaw",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Kershaw",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/kershaw-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/kiawah-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Kiawah Island",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/kingstree",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Kingstree",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/kline",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Kline",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lake-city",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Lake City",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lake-view",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 3,
+   "near": "Lake View",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lamar",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lamar",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lancaster",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lancaster",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lancaster-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/landrum",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Landrum",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lane",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lane",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/latta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Latta",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/laurens",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Laurens",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/laurens-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lee-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lexington",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lexington",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lexington-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/liberty",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Liberty",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lincolnville",
+   "measure": "total",
+   "category": "In Charleston County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lincolnville",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/lincolnville",
+   "measure": "total",
+   "category": "In Dorchester County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lincolnville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/little-mountain",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Little Mountain",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/livingston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Livingston",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lockhart",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lockhart",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lodge",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lodge",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/loris",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Loris",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/lowndesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lowndesville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lowrys",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lowrys",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/luray",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Luray",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lyman",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lyman",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/lynchburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Lynchburg",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/manning",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Manning",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/marion",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Marion",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/marion-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/marlboro-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/mauldin",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Mauldin",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/mayesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Mayesville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/mcbee",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "McBee",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/mcclellanville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "McClellanville",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/mccoll",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "McColl",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/mcconnells",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "McConnells",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/mccormick",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "McCormick",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/mccormick-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/meggett",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Meggett",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/moncks-corner",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Moncks Corner",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/monetta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Monetta",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/mount-croghan",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Mount Croghan",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/mount-pleasant",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Mount Pleasant",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/mullins",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Mullins",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/myrtle-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Myrtle Beach",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/neeses",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Neeses",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/new-ellenton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "New Ellenton",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/newberry",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Newberry",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/newberry-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/nichols",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Nichols",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/ninety-six",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Ninety Six",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/norris",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Norris",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/north",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "North",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/north-augusta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "North Augusta",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/north-charleston",
+   "measure": "total",
+   "category": "In Berkeley County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "North Charleston",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/north-charleston",
+   "measure": "total",
+   "category": "In Charleston County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "North Charleston",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/north-charleston",
+   "measure": "total",
+   "category": "In Dorchester County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "North Charleston",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/north-myrtle-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "North Myrtle Beach",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/norway",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Norway",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/oconee-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/olanta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 4,
+   "near": "Olanta",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/olar",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Olar",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/orangeburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Orangeburg",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/orangeburg-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pacolet",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pacolet",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pageland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pageland",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/pamplico",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pamplico",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/parksville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Parksville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/patrick",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Patrick",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/pawleys-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pawleys Island",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/paxville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Paxville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/peak",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Peak",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pelion",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pelion",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pelzer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pelzer",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pendleton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pendleton",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/perry",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Perry",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/pickens",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pickens",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pickens-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pine-ridge",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pine Ridge",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/pinewood",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pinewood",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/plum-branch",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Plum Branch",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/pomaria",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Pomaria",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/port-royal",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Port Royal",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/prosperity",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Prosperity",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/quinby",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Quinby",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/ravenel",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Ravenel",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/reevesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Reevesville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/reidville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Reidville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/richburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Richburg",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/richland-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/ridge-spring",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Ridge Spring",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/ridgeland",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Ridgeland",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/ridgeville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Ridgeville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/ridgeway",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Ridgeway",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/rock-hill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Rock Hill",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/rockville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Rockville",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/rowesville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Rowesville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/ruby",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Ruby",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/salem",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Salem",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/salley",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Salley",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/saluda",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Saluda",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/saluda-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/santee",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Santee",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/scotia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Scotia",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/scranton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Scranton",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/seabrook-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Seabrook Island",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/sellers",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Sellers",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/seneca",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Seneca",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/sharon",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Sharon",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/silverstreet",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Silverstreet",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/simpsonville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Simpsonville",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/six-mile",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Six Mile",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/smoaks",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Smoaks",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/smyrna",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Smyrna",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/snelling",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Snelling",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/society-hill",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "Society Hill",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/south-congaree",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 5,
+   "near": "South Congaree",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/spartanburg",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Spartanburg",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/spartanburg-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/springdale",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Springdale",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/springfield",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Springfield",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/st-george",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "St. George",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/st-matthews",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "St. Matthews",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/st-stephen",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "St. Stephen",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/starr",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Starr",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/stuckey",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Stuckey",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/sullivans-island",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Sullivans Island",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/summerton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Summerton",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/summerville",
+   "measure": "total",
+   "category": "In Berkeley County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Summerville",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/summerville",
+   "measure": "total",
+   "category": "In Charleston County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Summerville",
+   "as_printed": "9%"
+  },
+  {
+   "place": "sc/summerville",
+   "measure": "total",
+   "category": "In Dorchester County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Summerville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/summit",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Summit",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/sumter",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Sumter",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/sumter-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/surfside-beach",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Surfside Beach",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/swansea",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Swansea",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/sycamore",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Sycamore",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/tatum",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Tatum",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/tega-cay",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Tega Cay",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/timmonsville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Timmonsville",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/travelers-rest",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Travelers Rest",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/trenton",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Trenton",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/troy",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Troy",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/turbeville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Turbeville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/ulmer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 6,
+   "near": "Ulmer",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/union",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Union",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/union-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/van-wyck",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Van Wyck",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/vance",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Vance",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/varnville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Varnville",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/wagener",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Wagener",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/walhalla",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Walhalla",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/walterboro",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Walterboro",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/ward",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Ward",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/ware-shoals",
+   "measure": "total",
+   "category": "In Abbeville County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Ware Shoals",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/ware-shoals",
+   "measure": "total",
+   "category": "In Greenwood County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Ware Shoals",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/ware-shoals",
+   "measure": "total",
+   "category": "In Laurens County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Ware Shoals",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/waterloo",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Waterloo",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/wellford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Wellford",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/west-columbia",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "West Columbia",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/west-pelzer",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "West Pelzer",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/west-union",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "West Union",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/westminster",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Westminster",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/whitmire",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Whitmire",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/williams",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Williams",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/williamsburg-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/williamston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Williamston",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/williston",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Williston",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/windsor",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Windsor",
+   "as_printed": "8%"
+  },
+  {
+   "place": "sc/winnsboro",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Winnsboro",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/woodford",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Woodford",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/woodruff",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Woodruff",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/yemassee",
+   "measure": "total",
+   "category": "In Beaufort County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Yemassee",
+   "as_printed": "6%"
+  },
+  {
+   "place": "sc/yemassee",
+   "measure": "total",
+   "category": "In Hampton County",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Yemassee",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/york",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "York",
+   "as_printed": "7%"
+  },
+  {
+   "place": "sc/york-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "st-575",
+   "page": 7,
+   "near": "Unincorporated",
+   "as_printed": "7%"
+  }
+ ]
+}

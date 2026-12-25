@@ -1,21 +1,20 @@
 ---
-/* The name, where you are, the main links and the search box. Inside a state that has pages of its own,
-   a second line lists them. */
+/* The name, the search box, where you are, and the main links. On a phone it takes 88 pixels, a tenth of the screen, and
+   the links stand at the foot of the page. */
 import { site } from '../../site.config.ts';
 import { trailFor } from '../country/where.ts';
-interface Props { path: string; trail?: string; title?: string }
-const { path, trail = trailFor(Astro.props.path, Astro.props.title), } = Astro.props;
+interface Props { path: string; trail?: string }
+const { path, trail = trailFor(Astro.props.path) } = Astro.props;
 const here = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
-const inside = site.inside[path.split('/')[1]];
 ---
 <header class:list={['wrap', 'mast', trail && 'where']}>
   <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
-  {trail ? <nav class="trail" aria-label="Where you are" data-place="trail" set:html={trail} /> : <p class:list={['what', path !== '/' && 'inner']}>{site.tagline}</p>}
+  {trail && trail !== '<ol></ol>' || path.startsWith('/_') ? <nav class="trail" aria-label="Where you are" data-place="trail" set:html={trail} /> : <p class:list={['what', path !== '/' && 'inner']}>{site.tagline}</p>}
   <nav class="main" aria-label="Main"><ul>{site.nav.map((n) => <li><a href={n.href} aria-current={here(n.href)} aria-label={n.brief && n.label}>{n.brief ? <><span class="long">{n.label}</span><span class="brief">{n.brief}</span></> : n.label}</a></li>)}</ul></nav>
   <div class="combo find" role="search" aria-label="This site">
-    <label class="sr" for="find">Find a city, county, school district, state or answer</label>
+    <label class="sr" for="find">Ask a question, or find a city, county, school district or state</label>
     <input id="find" type="text" placeholder=" " readonly />
-    <span class="hint" aria-hidden="true"><span class="long">City, county or school</span><span class="brief">Find a place</span></span>
+    <span class="hint" aria-hidden="true"><span class="long">Ask, or find a place</span><span class="brief">Ask a question</span></span>
   </div>
 </header>
-{inside && <nav class="wrap instate" aria-label={`In ${inside.name}`}><ul><li><span>In {inside.name}</span></li>{inside.links.map((n) => <li><a href={n.href} aria-current={n.href.split('/').length === 2 ? (path === n.href ? 'page' : undefined) : here(n.href)}>{n.label}</a></li>)}</ul></nav>}
+

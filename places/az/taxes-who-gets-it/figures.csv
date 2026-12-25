@@ -1,0 +1,56 @@
+place,measure,category,period_type,period,value,status,through,doc
+az/chandler,rate,City or town,tax_year,2024,1.0826,final,,maricopa-levy
+az/chandler,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/chandler,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/chandler,rate,Schools,tax_year,2024,4.2024,final,,maricopa-levy
+az/chandler,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/el-mirage,rate,City or town,tax_year,2024,2.7856,final,,maricopa-levy
+az/el-mirage,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/el-mirage,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/el-mirage,rate,Schools,tax_year,2024,4.1,final,,maricopa-levy
+az/el-mirage,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/gila-bend,rate,City or town,tax_year,2024,0.6559,final,,maricopa-levy
+az/gila-bend,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/gila-bend,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/gila-bend,rate,Schools,tax_year,2024,3.2581,final,,maricopa-levy
+az/gila-bend,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/gilbert,rate,City or town,tax_year,2024,0.98,final,,maricopa-levy
+az/gilbert,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/gilbert,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/gilbert,rate,Schools,tax_year,2024,4.3237,final,,maricopa-levy
+az/gilbert,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/guadalupe,rate,City or town,tax_year,2024,0,final,,maricopa-levy
+az/guadalupe,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/guadalupe,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/guadalupe,rate,Schools,tax_year,2024,4.8675,final,,maricopa-levy
+az/guadalupe,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/litchfield-park,rate,City or town,tax_year,2024,0,final,,maricopa-levy
+az/litchfield-park,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/litchfield-park,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/litchfield-park,rate,Schools,tax_year,2024,4.8379,final,,maricopa-levy
+az/litchfield-park,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/maricopa-county,levied,City or town,tax_year,2024,772147521,final,,maricopa-levy
+az/maricopa-county,levied,Community college,tax_year,2024,644369338,final,,maricopa-levy
+az/maricopa-county,levied,County,tax_year,2024,782700870,final,,maricopa-levy
+az/maricopa-county,levied,Schools,tax_year,2024,3392380280,final,,maricopa-levy
+az/maricopa-county,levied,Special districts,tax_year,2024,442162429,final,,maricopa-levy
+az/mesa,rate,City or town,tax_year,2024,0.8582,final,,maricopa-levy
+az/mesa,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/mesa,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/mesa,rate,Schools,tax_year,2024,4.3237,final,,maricopa-levy
+az/mesa,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/peoria,rate,City or town,tax_year,2024,1.44,final,,maricopa-levy
+az/peoria,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/peoria,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/peoria,rate,Schools,tax_year,2024,4.0852,final,,maricopa-levy
+az/peoria,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy
+az/pima-county,levied,City or town,tax_year,2024,47061276,final,,pima-shares
+az/pima-county,levied,Community college,tax_year,2024,141019025,final,,pima-shares
+az/pima-county,levied,County,tax_year,2024,571228635,final,,pima-shares
+az/pima-county,levied,Schools,tax_year,2024,613023825,final,,pima-shares
+az/pima-county,levied,Special districts,tax_year,2024,165432024,final,,pima-shares
+az/tolleson,rate,City or town,tax_year,2024,2.6796,final,,maricopa-levy
+az/tolleson,rate,Community college,tax_year,2024,1.1047,final,,maricopa-levy
+az/tolleson,rate,County,tax_year,2024,1.3531,final,,maricopa-levy
+az/tolleson,rate,Schools,tax_year,2024,7.3188,final,,maricopa-levy
+az/tolleson,rate,Special districts,tax_year,2024,0.4145,final,,maricopa-levy

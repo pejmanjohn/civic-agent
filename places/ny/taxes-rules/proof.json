@@ -1,0 +1,193 @@
+{
+ "documents": [
+  {
+   "id": "loa",
+   "url": "https://www.tax.ny.gov/pubs_and_bulls/orpts/loa.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "property-determining-your-assessed-v",
+   "url": "https://www.nyc.gov/site/finance/property/property-determining-your-assessed-value.page",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "what-real-property-tax-cap",
+   "url": "https://www.osc.ny.gov/local-government/property-tax-cap/what-real-property-tax-cap",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "types",
+   "url": "https://www.tax.ny.gov/pit/property/star/types.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "seniorexempt",
+   "url": "https://www.tax.ny.gov/pit/property/exemption/seniorexempt.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "disablexempt",
+   "url": "https://www.tax.ny.gov/pit/property/exemption/disablexempt.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sec458-a",
+   "url": "https://www.tax.ny.gov/research/property/assess/manuals/vol4/pt1/sec4_01/sec458_a.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "contestasmt",
+   "url": "https://www.tax.ny.gov/pit/property/contest/contestasmt.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "proptax",
+   "url": "https://www.tax.ny.gov/pit/property/learn/proptax.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "rates",
+   "url": "https://www.tax.ny.gov/bus/st/rates.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "pub718",
+   "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+   "sha256": "697364430b70f44db8d6a5b89b743afa97d0ebb2daa0d53a728b8c253aa7d127"
+  },
+  {
+   "id": "26bills",
+   "url": "https://www.tax.ny.gov/research/property/legal/legis/26bills.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "loa",
+   "as_printed": "each municipality is allowed to choose its LOA"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "loa",
+   "as_printed": "if a town chooses to assess at 40% of market value, then all of the properties in the town should be assessed at 40%"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "property-determining-your-assessed-v",
+   "as_printed": "Tax class 1: 6% per year and no more than 20% over 5 years"
+  },
+  {
+   "entry": "yearly-rise-total",
+   "doc": "what-real-property-tax-cap",
+   "as_printed": "to the lower of two percent or the rate of inflation"
+  },
+  {
+   "entry": "yearly-rise-total",
+   "doc": "what-real-property-tax-cap",
+   "as_printed": "they may increase more than two percent"
+  },
+  {
+   "entry": "yearly-rise-total",
+   "doc": "what-real-property-tax-cap",
+   "as_printed": "by at least a 60 percent vote to override"
+  },
+  {
+   "entry": "own-home",
+   "doc": "types",
+   "as_printed": "the income limit for the Basic STAR credit is $500,000"
+  },
+  {
+   "entry": "own-home",
+   "doc": "types",
+   "as_printed": "based on the first $30,000 of the full value of a home"
+  },
+  {
+   "entry": "over-65",
+   "doc": "types",
+   "as_printed": "$110,750 or less for the 2026-2027 school year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "types",
+   "as_printed": "increased benefit for the primary residences of senior citizens (age 65 and older)"
+  },
+  {
+   "entry": "over-65-local",
+   "doc": "seniorexempt",
+   "as_printed": "set the maximum income limit at any figure between $3,000 and $50,000"
+  },
+  {
+   "entry": "over-65-local",
+   "doc": "seniorexempt",
+   "as_printed": "Less than $47,000 = 65% exemption"
+  },
+  {
+   "entry": "disability",
+   "doc": "disablexempt",
+   "as_printed": "This exemption provides a reduction of up to 50% in the assessed value"
+  },
+  {
+   "entry": "disability",
+   "doc": "disablexempt",
+   "as_printed": "The income limit may be as low as $3,000 and as high as $50,000"
+  },
+  {
+   "entry": "veterans",
+   "doc": "sec458-a",
+   "as_printed": "on active duty during a period of war are eligible for a 15% exemption"
+  },
+  {
+   "entry": "veterans",
+   "doc": "sec458-a",
+   "as_printed": "An additional exemption of 10%"
+  },
+  {
+   "entry": "veterans",
+   "doc": "sec458-a",
+   "as_printed": "a percentage exemption equal to one-half of their disability rating"
+  },
+  {
+   "entry": "appeal",
+   "doc": "contestasmt",
+   "as_printed": "prior to Grievance Day (typically the fourth Tuesday in May, but confirm the date with your assessor)"
+  },
+  {
+   "entry": "state-part",
+   "doc": "proptax",
+   "as_printed": "the State itself does not collect or receive any direct benefit from the property tax"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "rates",
+   "as_printed": "equals the state rate (currently 4%) plus any local tax rate"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "rates",
+   "as_printed": "An additional sales tax rate of 0.375%"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "pub718",
+   "page": 1,
+   "as_printed": "*New York City 8⅞ 8081"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "pub718",
+   "page": 1,
+   "as_printed": "*Yonkers (city) 8⅞ 6511"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "types",
+   "as_printed": "$113,550 or less for the 2027-2028 school year"
+  },
+  {
+   "entry": "over-65-local-2026",
+   "doc": "26bills",
+   "as_printed": "disabled, SCRIE and DRIE exemptions to be set as high as $75,000 at local option"
+  }
+ ]
+}

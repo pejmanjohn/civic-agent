@@ -1,0 +1,186 @@
+{
+ "documents": [
+  {
+   "id": "statutes-statute-77-201",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-201",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "statutes-tatute-13-3403",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=13-3403",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "statutes-tatute-77-7305",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-7305",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-202620income20table",
+   "url": "https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/2026%20Income%20Table.pdf",
+   "sha256": "6067318cf70eca4e0fbe3737e26e4cb5f60ec4aa1a7c885a5cf7d960f79385f9"
+  },
+  {
+   "id": "law-statutesute77350101",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-3501.01",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "statutes-tatute-77-3512",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-3512",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-20exemption-20information",
+   "url": "https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/Homestead%20Exemption%20Information%20Guide.pdf",
+   "sha256": "1f6c2e9d89669856caabbea00b06706a3f7bfff44dca6192623cdc3dc8213986"
+  },
+  {
+   "id": "statutes-tatute-77-3506",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-3506",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "statutes-tatute-77-1502",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-1502",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "articles-rticle-viii-1a",
+   "url": "https://nebraskalegislature.gov/laws/articles.php?article=VIII-1A",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-slstaxrates07012026",
+   "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/salestax/slstax_rates_07-01-2026.pdf",
+   "sha256": "46be1aa35bdce3fc1d6fddf91ed80e3072d0200f64b778651058c9774aa92160"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "statutes-statute-77-201",
+   "as_printed": "shall be subject to taxation and shall be valued at its actual value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "statutes-tatute-13-3403",
+   "as_printed": "for fiscal years beginning on or after July 1, 2025, a political subdivision's property tax request for any year shall not exceed its property tax request authority"
+  },
+  {
+   "entry": "own-home",
+   "doc": "statutes-tatute-77-7305",
+   "as_printed": "property tax credits which appear on property tax statements"
+  },
+  {
+   "entry": "own-home",
+   "doc": "statutes-tatute-77-7305",
+   "as_printed": "For tax year 2026, the minimum amount of relief granted under the act shall be eight hundred eight million dollars"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-202620income20table",
+   "page": 1,
+   "as_printed": "Income based on 2025 income sources"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-202620income20table",
+   "page": 1,
+   "as_printed": "54,301 and over"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-202620income20table",
+   "page": 1,
+   "as_printed": "64,501 and over"
+  },
+  {
+   "entry": "over-65-amount",
+   "doc": "law-statutesute77350101",
+   "as_printed": "one hundred percent of the average assessed value of single-family residential property in the claimant's county of residence"
+  },
+  {
+   "entry": "over-65-amount",
+   "doc": "law-statutesute77350101",
+   "as_printed": "forty thousand dollars, whichever is greater"
+  },
+  {
+   "entry": "over-65-apply",
+   "doc": "statutes-tatute-77-3512",
+   "as_printed": "after February 1 and on or before June 30 of each year"
+  },
+  {
+   "entry": "over-65-apply",
+   "doc": "statutes-tatute-77-3512",
+   "as_printed": "extend the deadline for an applicant to on or before July 20"
+  },
+  {
+   "entry": "over-65-live-there",
+   "doc": "homestead-20exemption-20information",
+   "page": 6,
+   "as_printed": "must be filed with the county assessor where the new residence is located by August 15"
+  },
+  {
+   "entry": "disability",
+   "doc": "homestead-20exemption-20information",
+   "page": 1,
+   "as_printed": "Veterans totally disabled by a non-service-connected accident or illness"
+  },
+  {
+   "entry": "disability-income",
+   "doc": "law-202620income20table",
+   "page": 1,
+   "as_printed": "59,001 and over"
+  },
+  {
+   "entry": "disability-income",
+   "doc": "law-202620income20table",
+   "page": 1,
+   "as_printed": "68,701 and over"
+  },
+  {
+   "entry": "disability-income",
+   "doc": "law-202620income20table",
+   "page": 1,
+   "as_printed": "Disabled Veterans & Disabled Individuals"
+  },
+  {
+   "entry": "veterans",
+   "doc": "statutes-tatute-77-3506",
+   "as_printed": "one hundred percent service-connected permanent disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "statutes-tatute-77-3506",
+   "as_printed": "one hundred percent of the exempt amount"
+  },
+  {
+   "entry": "appeal",
+   "doc": "statutes-tatute-77-1502",
+   "as_printed": "shall be signed and filed after the county assessor's completion of the real property assessment roll required by section 77-1315 and on or before June 30"
+  },
+  {
+   "entry": "state-part",
+   "doc": "articles-rticle-viii-1a",
+   "as_printed": "The state shall be prohibited from levying a property tax for state purposes"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-slstaxrates07012026",
+   "page": 2,
+   "as_printed": "Sargent 2.0% 7.5%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-slstaxrates07012026",
+   "page": 2,
+   "as_printed": "Dakota County* 0.5% 6.0%"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "statutes-tatute-77-7305",
+   "as_printed": "For tax year 2027, the minimum amount of relief granted under the act shall be eight hundred thirty-eight million dollars"
+  }
+ ]
+}

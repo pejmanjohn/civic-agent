@@ -1,21 +1,21 @@
-import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { setTimeout as delay } from "node:timers/promises";
 import { Miniflare } from "miniflare";
-import { databases, liveId, liveTables, localPair, state, tooFast } from "./local.ts";
+import { databases, liveId, liveTables, localPair, state } from "./local.ts";
 import { answerParts } from "./answers.mjs";
 import { indexNames } from "./names.mjs";
+import { assign, numbered, pointing } from "./numbers.mjs";
+import { apply, literal, local, plan, seal } from "./sync.mjs";
 
 const mode = process.argv[2];
 const target = process.argv[3];
 const fixture = mode === "--fixture";
-const code = (mode === "--remote" ? process.argv[4] : target) ?? "wa";
-if (![undefined, "--fixture", "--remote", "--hash", "--local"].includes(mode) || !/^[a-z]{2}$/.test(code))
-  throw new Error("Use --fixture, --local <code>, --hash <code> or --remote <id> <code>.");
+const code = target ?? "wa";
+if (![undefined, "--fixture", "--local", "--file"].includes(mode) || !/^[a-z]{2}$/.test(code))
+  throw new Error("Use --fixture, --local <code> or --file <code> <path>.");
 if (!mode || (fixture && !target)) {
   for (const name of fixture ? ["wa", "us"] : Object.keys(databases))
     execFileSync(process.execPath, ["scripts/load.mjs", fixture ? "--fixture" : "--local", name], {
@@ -27,7 +27,6 @@ if (!mode || (fixture && !target)) {
 }
 const { lookups: localId, queries: sqlId } = localPair(code);
 const national = code === "us";
-const small = !national && code !== "wa";
 const folder = process.env.MCP_BUILD || "../build";
 const path = fixture ? (national ? ".local/us.db" : ".local/fixture.db") : join(folder, code + ".db");
 const db = new DatabaseSync(path, { readOnly: true });
@@ -54,19 +53,20 @@ const filters = national
       entries: " WHERE source IN (SELECT pk FROM sources WHERE id LIKE 'us/%')",
     }
   : {};
-// Source keys in the build depend on folder order. Number the national rows
-// separately so adding a town leaves every national reference unchanged.
-function nationalKeys(table) {
-  if (!national) return;
-  return new Map(
-    db
-      .prepare("SELECT pk FROM " + table + filters[table] + " ORDER BY pk")
-      .all()
-      .map(({ pk }, i) => [pk, i + 1]),
-  );
-}
-const sourceKeys = nationalKeys("sources"),
-  measureKeys = nationalKeys("measures");
+// Source keys in the build depend on folder order. Number the national rows separately so adding a town
+// leaves every national reference unchanged. CIVIC_KEYS names a file with the numbers the site's database
+// has now: those stay, and only what is new gets a number, after the highest. Without it, as the build says.
+const kept = national && process.env.CIVIC_KEYS ? JSON.parse(readFileSync(process.env.CIVIC_KEYS, "utf8")) : {};
+const alone = (table) => (filters[table] ? (row, i) => i + 1 : (row) => row.pk);
+let moved = false;
+const keys = Object.fromEntries(
+  (national ? Object.entries(numbered) : []).map(([table, what]) => {
+    const rows = db.prepare(`SELECT pk,${what} AS what FROM ${table}${filters[table] ?? ""} ORDER BY pk`).all();
+    const given = assign(rows, kept[table], alone(table));
+    moved ||= rows.some((row, i) => given.get(row.pk) !== alone(table)(row, i));
+    return [table, given];
+  }),
+);
 const tables = db
   .prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid")
   .all()
@@ -82,26 +82,6 @@ const groups =
   code === "wa" && !fixture
     ? JSON.parse(readFileSync("../places/wa/payments/vendor_aliases.json", "utf8"))
     : [];
-const derived = [
-  "measure_links",
-  "price_indexes",
-  "vendor_pages",
-  "answers",
-  "vendor_aliases",
-  "payments_by_year",
-  "payments_by_agency",
-  "payments_by_category",
-  "payments_by_vendor",
-  "vendor_totals",
-  "catalogue",
-  "payment_periods",
-  "payment_sizes",
-  "figure_sizes",
-  "category_sizes",
-  "vendor_grams",
-  "answer_words",
-  "agency_words",
-];
 
 // A leading wildcard cannot use SQLite's prefix index. Keep a short posting
 // list for each selective three-character sequence, keyed to the raw vendor id.
@@ -139,13 +119,6 @@ function* vendorIndex() {
   if (sql !== start) yield sql;
 }
 
-function literal(value) {
-  if (value === null) return "NULL";
-  if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  if (typeof value !== "string" || value.includes("\0")) throw new Error("Unexpected cell in snapshot.");
-  return "'" + value.replaceAll("'", "''") + "'";
-}
-
 function answerInsert(answer) {
   const { page, parts } = answerParts(answer);
   const { slug } = page.summary;
@@ -166,11 +139,10 @@ function* copy(from, tables) {
     let sql = prefix;
     let bytes = prefix.length;
     for (const row of from.prepare("SELECT * FROM " + table + (filters[table] ?? "")).iterate()) {
-      if (national) {
-        if (table === "sources") row.pk = sourceKeys.get(row.pk);
-        if (table === "measures") row.pk = measureKeys.get(row.pk);
-        if (["measures", "entries", "votes", "members", "words"].includes(table)) row.source = sourceKeys.get(row.source);
-        if (table === "observations" || table === "notes") row.measure = measureKeys.get(row.measure);
+      if (national && from === db) {
+        if (keys[table]) row.pk = keys[table].get(row.pk);
+        for (const [column, to, only] of pointing)
+          if (column in row && (!only || only === table)) row[column] = keys[to].get(row[column]);
       }
       const tuple = "(" + Object.values(row).map(literal).join(",") + ")";
       const size = Buffer.byteLength(tuple) + 1;
@@ -191,18 +163,10 @@ function* copy(from, tables) {
     if (tables.includes(tbl_name)) yield sql;
 }
 
-function* statements(local) {
-  if (local) {
-    if (!national) yield "DROP VIEW IF EXISTS payments";
-    else {
-      yield "DROP VIEW IF EXISTS figures";
-    }
-    if (!national) for (const table of derived) yield `DROP TABLE IF EXISTS ${table}`;
-    for (const table of [...excluded, ...tables.toReversed()]) yield `DROP TABLE IF EXISTS ${table}`;
-  }
+// Everything a database holds, as if it were filled from nothing.
+function* statements() {
   yield* copy(db, tables);
   if (national) {
-    if (local) for (const t of indexes) yield "DROP TABLE IF EXISTS " + t;
     yield* copy(names, indexes);
     yield db.prepare("SELECT sql FROM sqlite_schema WHERE type='view' AND name='figures'").get().sql;
     yield "CREATE INDEX period_label ON periods(period,period_type)";
@@ -282,14 +246,14 @@ function* statements(local) {
   yield "CREATE INDEX figure_period ON figures(period)";
   yield "CREATE INDEX by_place_period ON figures(government_id,period)";
   yield "CREATE UNIQUE INDEX figure_series ON figures(measure_id,category,period,government_id)";
-  yield "CREATE TABLE category_sizes AS SELECT measure_id,category,period,count(*) n FROM figures GROUP BY measure_id,category,period";
-  yield "CREATE UNIQUE INDEX category_slice ON category_sizes(measure_id,category,period)";
-
-  yield `CREATE TABLE catalogue AS SELECT government_id,measure_id,
+  // These two are kept in the order of their keys, so a new place or measure adds its own rows and moves no others.
+  yield "CREATE TABLE category_sizes(measure_id TEXT,category TEXT,period TEXT,n,PRIMARY KEY(measure_id,category,period)) WITHOUT ROWID";
+  yield "INSERT INTO category_sizes SELECT measure_id,category,period,count(*) FROM figures GROUP BY measure_id,category,period";
+  yield "CREATE TABLE catalogue(government_id TEXT,measure_id TEXT,entries,PRIMARY KEY(government_id,measure_id)) WITHOUT ROWID";
+  yield `INSERT INTO catalogue SELECT government_id,measure_id,
     json_group_array(json_array(category,period_type,period,status)) AS entries
     FROM (SELECT government_id,measure_id,category,period_type,max(period) AS period,status FROM figures
     GROUP BY government_id,measure_id,category,period_type) GROUP BY government_id,measure_id`;
-  yield "CREATE INDEX catalogue_government ON catalogue(government_id,measure_id)";
   yield "CREATE TABLE figure_sizes(field TEXT, value TEXT, measure TEXT, n INTEGER, PRIMARY KEY(field,value,measure)) WITHOUT ROWID";
   for (const field of ["government_id", "period", "measure_id"]) {
     yield `INSERT INTO figure_sizes SELECT '${field}',${field},'',count(*) FROM figures GROUP BY ${field}`;
@@ -324,27 +288,19 @@ function* statements(local) {
   yield "CREATE UNIQUE INDEX known_years ON payment_periods(fiscal_year)";
 }
 
-// Compare a loaded copy with the snapshot. `value` runs one query and returns its column n.
-async function verify(value) {
-  const same = async (sql, expected, problem) => {
-    if ((await value(sql)) !== expected) throw new Error(problem);
+// Check the finished file against the snapshot it was made from.
+function verify(out) {
+  const value = (sql) => out.prepare(sql).get().n;
+  const same = (sql, expected, problem) => {
+    if (value(sql) !== expected) throw new Error(problem);
   };
   for (const [table, count] of Object.entries(counts))
-    await same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
-  if (national) {
-    // Joining every national figure in one query can run past D1's time limit, so count the places in slices.
-    const last = db.prepare("SELECT max(place) n FROM observations").get().n,
-      size = Math.ceil((last + 1) / 24);
-    let seen = 0;
-    for (let from = 0; from <= last; from += size)
-      seen += await value(`SELECT count(*) n FROM figures WHERE place>=${from} AND place<${from + size}`);
-    if (seen !== counts.observations) throw new Error("National figures view is incomplete.");
-    return;
-  }
-  await same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
-  await same("SELECT count(*) n FROM answers", snapshot.pages.length, "Incomplete answer catalogue.");
+    same(`SELECT count(*) n FROM ${table}`, count, `Wrong row count for ${table}`);
+  if (national) return same("SELECT count(*) n FROM figures", counts.observations, "National figures view is incomplete.");
+  same("SELECT count(*) n FROM payments", counts.payment_rows, "Payments view is incomplete.");
+  same("SELECT count(*) n FROM answers", snapshot.pages.length, "Incomplete answer catalogue.");
   const cents = "SELECT sum(cast(round(amount*100) AS INTEGER)) n FROM payment_rows";
-  await same(cents, db.prepare(cents).get().n, "Payment dollars changed during import.");
+  same(cents, db.prepare(cents).get().n, "Payment dollars changed during import.");
   for (const table of [
     "payments_by_year",
     "payments_by_agency",
@@ -352,14 +308,57 @@ async function verify(value) {
     "payments_by_vendor",
     "vendor_totals",
   ])
-    await same(
-      `SELECT coalesce(sum(row_count),0) n FROM ${table}`,
-      counts.payment_rows,
-      `Wrong payment count in ${table}`,
-    );
+    same(`SELECT coalesce(sum(row_count),0) n FROM ${table}`, counts.payment_rows, `Wrong payment count in ${table}`);
 }
 
-async function localLoad() {
+// Numbers were changed on the way. Count the rows under each name, in the build and in the file. A number that
+// went to the wrong name would move rows from one name to another.
+function renumbered(out) {
+  const named = (d, sql) => JSON.stringify(d.prepare(sql).all());
+  for (const table of tables.filter((t) => t !== "observations"))
+    for (const [column, to, only] of pointing) {
+      if ((only && only !== table) || !db.prepare(`SELECT 1 FROM pragma_table_info('${table}') WHERE name=?`).get(column)) continue;
+      const counted = (d, rows) =>
+        named(d, `SELECT t.what,count(*) n FROM ${rows} x JOIN (SELECT pk,${numbered[to]} what FROM ${to}) t ON t.pk=x.${column} GROUP BY 1 ORDER BY 1`);
+      if (counted(db, `(SELECT * FROM ${table}${filters[table] ?? ""})`) !== counted(out, table))
+        throw new Error(`The numbers in ${table}.${column} don't stand for what they stood for.`);
+    }
+  // The figures are millions, so they are grouped by their numbers first and named afterward.
+  const figures = (d) => {
+    const name = Object.fromEntries(
+      ["measures", "categories", "periods", "editions"].map((t) => [
+        t,
+        new Map(d.prepare(`SELECT pk,${numbered[t]} what FROM ${t}`).all().map((r) => [r.pk, r.what])),
+      ]),
+    );
+    return d
+      .prepare(
+        `SELECT o.measure,o.category,o.period,o.edition,count(*) n,min(p.id) a,max(p.id) b,sum(length(p.id)) l
+         FROM observations o JOIN places p ON p.pk=o.place GROUP BY 1,2,3,4`,
+      )
+      .all()
+      .map((r) => [name.measures.get(r.measure), name.categories.get(r.category), name.periods.get(r.period), name.editions.get(r.edition), r.n, r.a, r.b, r.l].join("\u001f"))
+      .sort()
+      .join("\n");
+  };
+  if (figures(db) !== figures(out)) throw new Error("The national figures don't say what they said before their numbers were kept.");
+}
+
+/** Writes the whole database to a file, as if filled from nothing, with a fingerprint for each part of it. */
+function write(path) {
+  rmSync(path, { force: true });
+  const out = new DatabaseSync(path);
+  out.exec("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA foreign_keys=ON; BEGIN");
+  for (const sql of statements()) out.exec(sql);
+  out.exec("COMMIT");
+  verify(out);
+  if (moved) renumbered(out);
+  out.close();
+  return seal(path);
+}
+
+// Makes the local databases hold what the file holds. Only rows that differ are written, so a second load is quick.
+async function localLoad(path) {
   const mf = new Miniflare({
     resourcePersistencePath: `${state}/v3`,
     cf: false,
@@ -385,150 +384,26 @@ async function localLoad() {
   try {
     const live = await mf.getD1Database("LIVE");
     await live.batch(liveTables.map((sql) => live.prepare(sql)));
-    const databases = await Promise.all(
-      (localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]).map((name) => mf.getD1Database(name)),
-    );
-    await Promise.all(
-      databases.map(async (d1) => {
-        let batch = [];
-        for (const sql of statements(true)) {
-          batch.push(d1.prepare(sql));
-          if (batch.length === 12 || sql.startsWith("CREATE INDEX")) {
-            await d1.batch(batch);
-            batch = [];
-          }
-        }
-        if (batch.length) await d1.batch(batch);
-        await verify((sql) => d1.prepare(sql).first("n"));
-        console.log("Verified local D1", counts);
-        console.log("Database bytes", (await d1.prepare("SELECT 1").all()).meta.size_after);
-      }),
-    );
+    for (const name of localId === sqlId ? ["DB"] : ["DB", "ANALYTICS"]) {
+      const d1 = await mf.getD1Database(name),
+        to = local(d1);
+      const written = await apply(await plan(path, to), to);
+      console.log("Verified local D1", code, { written, bytes: (await d1.prepare("SELECT 1").all()).meta.size_after });
+    }
   } finally {
     await mf.dispose();
   }
 }
 
-// Group inserts into requests of about a megabyte. Slow statements get a request each.
-function* requests() {
-  let group = [];
-  let bytes = 0;
-  for (const sql of statements(false)) {
-    // A small state's statements are all quick, so they travel together.
-    const insert = small ? group.length < 60 : sql.startsWith("INSERT INTO") && !sql.includes(" SELECT ");
-    if (group.length && (!insert || bytes + sql.length > 1_000_000)) {
-      yield group;
-      group = [];
-      bytes = 0;
-    }
-    group.push(sql);
-    bytes += sql.length;
-    if (!insert) {
-      yield group;
-      group = [];
-      bytes = 0;
-    }
+if (mode === "--file") console.log(write(process.argv[4]));
+else {
+  const folder = mkdtempSync(join(tmpdir(), "civic-"));
+  try {
+    write(join(folder, code + ".db"));
+    await localLoad(join(folder, code + ".db"));
+  } finally {
+    rmSync(folder, { recursive: true });
   }
-  if (group.length) yield group;
 }
-
-// One remote database, through the Cloudflare CLI's own sign-in. The same account can hold unrelated
-// databases, so the name has to match.
-function remote(id) {
-  if (!/^[0-9a-f-]{36}$/.test(id ?? "") || id === localId || id === sqlId)
-    throw new Error("Give the id of a remote D1 database.");
-  const cf = (...args) => {
-    for (let waited = 0; ; waited++)
-      try {
-        return JSON.parse(
-          execFileSync("cf", ["d1", ...args], {
-            env: { ...process.env, NODE_OPTIONS: "--network-family-autoselection-attempt-timeout=5000" },
-            encoding: "utf8",
-            maxBuffer: 64 * 1024 * 1024,
-            stdio: ["ignore", "pipe", "pipe"],
-          }),
-        );
-      } catch (error) {
-        if (!tooFast(error) || waited === 10) throw error;
-        // Nothing was done, so the same request can go again.
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 60_000);
-      }
-  };
-  const { name } = cf("get", id);
-  if (![`civic-${code}-${version}-lookups`, `civic-${code}-${version}-rankings`].includes(name))
-    throw new Error("Refusing to change a database named " + name);
-  const send = (list) => {
-    const folder = mkdtempSync(join(tmpdir(), "civic-"));
-    try {
-      const file = join(folder, "request.json");
-      writeFileSync(file, JSON.stringify(list.map((sql) => ({ sql }))));
-      return cf("query", id, "--batch:file", file).map((r) => r.results);
-    } finally {
-      rmSync(folder, { recursive: true });
-    }
-  };
-  // A read changes nothing, so try it again when the database is briefly busy.
-  const value = async (sql) => {
-    for (let attempt = 1; ; attempt++) {
-      try {
-        return send([sql])[0][0].n;
-      } catch (error) {
-        if (attempt === 5) throw error;
-        await delay(attempt * 5000);
-      }
-    }
-  };
-  return { name, send, value };
-}
-
-// Load one new database. Each request commits with its step number, so a stopped load continues where
-// it left off. A database holding anything else is refused.
-async function remoteLoad(id) {
-  const { name, send, value } = remote(id);
-  const held = send([
-    "SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE '\\_cf%' ESCAPE '\\'",
-  ])[0];
-  if (!held.length) send(["CREATE TABLE load_steps(step INTEGER PRIMARY KEY, version TEXT NOT NULL)"]);
-  else if (!held.some((t) => t.name === "load_steps")) throw new Error(name + " is not empty.");
-  else if (await value(`SELECT count(*) n FROM load_steps WHERE version<>'${version}'`))
-    throw new Error(name + " holds part of another snapshot. Start with a new database.");
-  const finished = () => value("SELECT coalesce(max(step),0) n FROM load_steps");
-  let done = await finished();
-  let step = 0;
-  for (const group of requests()) {
-    if (++step <= done) continue;
-    const list = [...group, `INSERT INTO load_steps VALUES(${step},'${version}')`];
-    for (let attempt = 1; done < step; attempt++) {
-      try {
-        send(list);
-        done = step;
-      } catch (error) {
-        if (attempt === 4) throw new Error(`Step ${step} failed. ${String(error.stderr).slice(0, 600)}`);
-        await delay(attempt * 3000);
-        done = await finished();
-      }
-    }
-    if (step % 20 === 0 || step === total) console.log(name, step, "of", total);
-  }
-  await verify(value);
-  send(["DROP TABLE load_steps"]);
-  console.log("Verified", name, counts);
-}
-
-function digest() {
-  const hash = createHash("sha256");
-  // A load that stopped goes on by its step number, so another way of grouping needs another name.
-  if (small) hash.update("grouped by 60;");
-  for (const group of requests()) {
-    total++;
-    for (const sql of group) hash.update(sql + ";");
-  }
-  return hash.digest("hex").slice(0, 12);
-}
-let total = 0;
-const version = ["--remote", "--hash"].includes(mode) ? digest() : "";
-if (mode === "--hash") console.log(version);
-else if (mode === "--remote") await remoteLoad(target);
-else await localLoad();
 db.close();
 names.close();

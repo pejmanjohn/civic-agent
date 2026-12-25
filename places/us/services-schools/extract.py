@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "spending-schools"))
-from schools import DOCS, NCES, PLACES, STATES, districts, file, save
+from schools import CACHE, DOCS, NCES, PLACES, STATES, districts, file, save
 
 for _ in districts():
     pass
@@ -25,11 +25,13 @@ def records(doc, filename):
             yield from csv.DictReader(stream)
 
 
+DIRECTORY = {16: "data/zip/ccd_lea_029_1516_w_1a_011717_csv.zip", 21: "Data/zip/ccd_lea_029_2021_w_1a_080621.zip",
+             26: "Data/zip/ccd_lea_029_2526_w_1a_072926.zip"}
+
+
 def combined_systems(end):
     # NCES F-33 state notes, rows 22 and 151. The offices report money together.
-    file_name = {16: "data/zip/ccd_lea_029_1516_w_1a_011717_csv.zip",
-                 21: "Data/zip/ccd_lea_029_2021_w_1a_080621.zip",
-                 26: "Data/zip/ccd_lea_029_2526_w_1a_072926.zip"}[end]
+    file_name = DIRECTORY[end]
     offices = {"0601325", "0601327", "0601328", "0601329", "0601330", "3620580"}
     groups, members = {}, defaultdict(set)
     for row in records(f"districts{end}.zip", file_name):
@@ -101,6 +103,29 @@ def counts(end, level, staff):
                 yield PLACES[office], sum(components[x] for x in parts), doc, col, None
 
 
+def open_schools(end):
+    """How many schools each district runs, and each state in all, from the directory that lists every district."""
+    doc, col = f"districts{end}.zip", "SCH" if end == 16 else "OPERATIONAL_SCHOOLS"
+    held, states = {}, defaultdict(int)
+    with zipfile.ZipFile(CACHE / doc) as book:
+        name, = [s for s in book.namelist() if s.lower().endswith(".csv")]
+        with io.TextIOWrapper(book.open(name), encoding="latin1", newline="") as stream:
+            for r in csv.DictReader(stream):
+                if r[col].isdigit():
+                    held[r["LEAID"]] = int(r[col])
+                    states[r["STABR" if end == 16 else "ST"].lower()] += int(r[col])
+    for office, parts in combined.items():
+        if parts <= held.keys():
+            yield PLACES[office], sum(held[x] for x in parts), doc, col, None
+    inside = set(combined).union(*combined.values())
+    for lea, n in held.items():
+        if lea in PLACES and lea not in inside and n:
+            yield PLACES[lea], n, doc, col, lea
+    for st, n in states.items():
+        if st in STATES.values():
+            yield (st, ""), n, doc, col, None
+
+
 def recounted(rows):
     """California's districts. Their files for fall 2015 hold 554,706 students at 1,233 charter schools. Agencies that run
     only charter schools had 14,193 students there in 2015 and 561,502 in 2020, so a change from 2015 is mostly counting."""
@@ -161,6 +186,10 @@ for end in (16, 21, 26):
             ratio = round(students[target] / teachers[target], 2)
             figures.append((target[0], "students_per_teacher", target[1], "school_year", period, ratio,
                             "final", "", ("staff" if target[1] or "/" in target[0] else "seastaff") + str(end)))
+    for (place, category), n, doc, col, row in open_schools(end):
+        figures.append((place, "schools", category, "school_year", period, n, "final", "", doc))
+        if (place in ("wa/schools/seattle", "ak/anchorage") or category == "Prince Georges County Schools") and end != 21 or place == "tx/schools/houston" and end == 21:
+            checks.append(dict(place=place, category=category, measure="schools", period=period, doc=doc, file=".csv", row=row, column=col, as_printed=str(n)))
     print(period, len(students), len(teachers), flush=True)
 
 for target, n in lunch_counts():
@@ -177,6 +206,8 @@ save(dict(title="Public school students and teachers", records=["services"],
           measures=dict(
               students=dict(record="services", label="Students enrolled", unit="students", basis="count", same_as="services/students",
                             definition="Students enrolled in the fall, including part-time students and preschool. Excludes adult education. This is a head count."),
+              schools=dict(record="services", label="Public schools", unit="count", basis="count",
+                           definition="Schools the district runs that were open that year. A state's number adds up all of its districts, with charter schools."),
               teachers=dict(record="services", label="Full-time teaching jobs", unit="fte", basis="count", same_as="services/teachers",
                             definition="Teachers counted by time worked. Two half-time teachers count as one full-time job."),
               students_per_teacher=dict(record="services", label="Students per teacher", unit="count", basis="context",

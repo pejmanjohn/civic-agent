@@ -6,7 +6,7 @@ import json
 import re
 from datetime import date
 
-from engine import records, registry, show, source
+from engine import check, council, councils, next as hand, records, registry, show, source
 
 ASKS = {
     "title": "? What would a neighbor call this? Such as \"{name}'s {record}\"",
@@ -54,6 +54,8 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
     beside = [p.name for p in folder.parent.glob(record + "*") if p != folder and (p / "source.json").is_file()] if folder.parent.is_dir() else []
     if last != record and not beside and place.kind not in ("state", "country") and record != "about":
         raise Refused(f"This would be the first {record} source for {place.name}. Next: ./civic new {place_id}/{record}")
+    if last == record and not folder.exists() and councils.fills(place_id, record):
+        return _by_program(place, record)
     made = []
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "source.json"
@@ -65,10 +67,15 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
         meta = {**{k: meta[k] for k in ("title", "publisher", "url")}, "records": [record], "covers": meta["covers"],
                 "leaves_out": meta["leaves_out"], "updates": "? How often does a new one come out? Such as every September",
                 "retrieved": date.today().isoformat()}
+        row = hand.row(name)
+        if row.get("id"):
+            meta["wanted"] = row["id"]            # So that nobody is handed the same file again, whatever this folder is called.
         if beside:
             meta["beside"] = f"? Why is this needed beside {place_id}/{beside[0]}? Or add to that folder instead."
         _write(path, meta)
         made.append("source.json")
+    if numbers and any((folder / f).exists() for f in ("figures.csv.gz", "figures")):
+        return [f"places/{name}/ is here already, with its figures. Nothing was changed.", "To bring it up to date: open the page behind its url, and add the newer year with its extract.py. Then: ./civic check " + name]
     if numbers or entries:
         meta = json.loads(path.read_text(encoding="utf-8"))
         if numbers and "measures" not in meta:
@@ -87,6 +94,59 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
     return _next(name, place, record, kind, made, numbers or entries)
 
 
+def _by_program(place, record):
+    """The city's own meeting system says it all. What is left is reading the words the way a neighbor would."""
+    day = councils.update(place.id, date.today(), (record,))
+    name = f"{place.id}/{record}"
+    if day.stopped:
+        raise Refused(f"A program reads this council's meeting system, and today it can't: {day.stopped}. Try again tomorrow, or take another record.")
+    rows = council.load(source.PLACES / name, "entries.csv", source.ENTRY_FIELDS)
+    said = [f"Made places/{name}/ from {_its(place.name)} own meeting system: {len(rows)} dated items. A program did it, and brings it up to date every day."]
+    if record == "laws":
+        split = [r for r in rows if re.search(r"\d+ to [1-9]|failed", r["text"], re.I)]
+        named = [r for r in rows if r not in split and (len(r["title"]) > 120 or r["title"] in {says for _, says in council.CASES})]
+        said += ["", "What is left for you: the titles. The program only shortens the city's own words. Open the link when one is unclear, and make it plainer in entries.csv.",
+                 "Say what the city's title says and no more. Leave out private people's names. Where ours says \"A contract\" or \"A claim\", the city's title seemed to name a person.",
+                 "Change only the title column, and only where a neighbor would misread it. The daily run keeps your titles. You need no other page of ours for this.",
+                 "If a result itself is wrong, such as \"Put off\" for something that passed, don't send it and don't correct it by hand. Tell your person: our rule is wrong, for every city.",
+                 "Don't open attachments or agenda files. The website that holds them tells programs to stay out.", "", "Split votes first:"]
+        said += [f"  line {rows.index(r) + 2}: {r['title']}  {r['url']}" for r in (split + named)[:25]]
+    else:
+        said += [f"  {r['date']}  {r['title']}{': ' + r['text'] if record == 'officials' else ''}" for r in rows[:12]]
+        if record == "meetings" and not any(r["status"] == "planned" for r in rows):
+            said += ["", f"No meeting of {place.name} is on its calendar yet. The daily run adds one as soon as the city does. Tell them so."]
+        said += ["", "Nothing here was typed by hand, so there is nothing to look up. To see the city's own page, open this one. If it turns you away, that is fine: go on.", f"  {rows[0]['url']}"]
+    if record == "laws":
+        return said + ["", f"If you changed a title, put it in the headline too: ./civic councils {place.id}", f"Next: ./civic check --online {name}", f"Then: {_send(name)}"]
+    result = check.check(source.PLACES / name)
+    if result.fixes:
+        return said + ["", *(f"  {f.says} {f.do}" for f in result.fixes[:5]), "", "A program made this, so the mistake is ours. Tell your person, and take another record."]
+    more = next((r for r in councils.EASIEST if r != record and councils.fills(place.id, r) and not (source.PLACES / place.id / r).exists()), None)
+    return said + ["", "Checked: nothing to fix.", f"If they want to see it first: ./civic preview {place.id}", f"Then the last step: {_send(name)}", 'In place of "no", say who they work for if it is one of those three.',
+                   *([f"Only if they ask for more: {'who is on the council' if more == 'officials' else 'how it voted'} can come the same way, with ./civic new {place.id}/{more}"] if more else [])]
+
+
+def _its(name):
+    return name + ("'" if name.endswith("s") else "'s")
+
+
+def _send(name):
+    return f'./civic send {name} --job "no"'
+
+
+def keep_line(folder) -> None:
+    """Agents often write source.json anew, and the file's line on the list gets lost. Then somebody else would be handed the same file."""
+    path, line = folder / "source.json", hand.row(source.source_id(folder)).get("id")
+    if path.is_symlink():
+        return
+    try:
+        meta = json.loads(path.read_text(encoding="utf-8")) if line else {}
+    except (OSError, ValueError):
+        return            # The check says what is wrong with it.
+    if isinstance(meta, dict) and meta and "wanted" not in meta:
+        _write(path, {**meta, "wanted": line})
+
+
 def _proof(numbers):
     given = {"documents": [{"id": "book-2027", "url": "? The address of the file itself", "sha256": "? Run: ./civic fingerprint <the file you saved>"}]}
     return {**given, "totals": [], "checks": []} if numbers else given
@@ -98,6 +158,8 @@ def _write(path, data):
 
 def _next(name, place, record, kind, made, more):
     said = [f"Made places/{name}/ with {', '.join(made)}." if made else f"places/{name}/ is already there, and nothing was missing."]
+    row = hand.row(name)
+    said += hand.row_says(name, row) if row and more else []
     if kind.get("where_to_look") and not more:
         said += ["", f"Where to look: {kind['where_to_look']}", f"What misleads: {kind.get('misleads', '')}"]
         said += [f"  {l['name']}: {l['where_to_look']}" for l in kind.get("look_for", [])[:4] if not (show.college(place) and l["id"] == "graduation")]
@@ -107,8 +169,11 @@ def _next(name, place, record, kind, made, more):
     if more:
         shared = {k: m for k, m in records.shared().items() if k.startswith(record + "/") and not (show.college(place) and m.get("topic") == "schools")}
         if shared and (source.PLACES / name / "figures.csv").exists():
-            said += ["", "If a measure means exactly the same as one of these, add \"same_as\", so people can compare places. If not, leave it out:"]
+            said += ["", "Does your number mean exactly the same as one of these? Then say so with \"same_as\", and people can compare places. If not, leave it out:"]
             said += [f"  {k}: {m['label']}. {m['unit']}, {m['basis']}" for k, m in shared.items()]
+        table = place.kind == "state" and (source.PLACES / name / "figures.csv").exists()
+        if table:
+            return [*said, "", "Next: docs/table.md has every step for a file about many places."]
         said += ["", "Next: fill in figures.csv or entries.csv, then proof.json. docs/format.md has every column."]
     else:
         said += ["", "Next: answer each question in source.json. That is enough for a link.",

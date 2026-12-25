@@ -1,0 +1,19 @@
+{
+  "title": "What Wake County's board decided, and who voted no",
+  "publisher": "Wake County",
+  "url": "https://wake.legistar.com/Calendar.aspx",
+  "records": [
+    "laws"
+  ],
+  "covers": "What the Board of Commissioners voted on since September 21, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
+  "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself.",
+  "headline": {
+    "asks": "What did Wake County's board split on last?",
+    "answers": "3211 Bramer Drive Acquisition and Transfer Authorization. Passed, 5 to 2."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "Board of Commissioners"
+}

@@ -6,7 +6,7 @@
     "results"
   ],
   "covers": "EPA's September 2026 records for 49,000 active community water systems, whoever owns them. A system is matched to a city when EPA's map of its area covers a quarter of the city or more. Every system also counts in the county EPA lists. City numbers cover the whole system.",
-  "leaves_out": "Private wells, and systems that only sell to others. Late yearly reports and public notices. EPA draws some areas itself, so a few may be wrong. Reports can arrive late. Zero means EPA lists no such violation. These records can't tell you whether your tap water is safe today.",
+  "leaves_out": "Private wells, and systems that only sell to others. EPA draws some areas itself, so a few may be wrong. Reports can arrive late. Zero means EPA lists no such violation. These records can't tell you whether your tap water is safe today.",
   "updates": "quarterly",
   "next": "2027-01-31",
   "retrieved": "2026-12-24",
@@ -37,21 +37,21 @@
       "label": "Five-year health violations still open",
       "definition": "Of those violations, how many EPA still listed as unresolved in September 2026. Some began years earlier. Officials may have acted without EPA recording that it was resolved."
     },
-    "testing_violations": {
-      "record": "results",
-      "topic": "water",
-      "basis": "count",
-      "unit": "count",
-      "label": "Testing and reporting violations in five years",
-      "definition": "Times it didn't do a required test, or didn't send a result or report on time, from October 2021 through September 2026. One missed test can count once for each substance. Some are since resolved."
-    },
     "missed_tests": {
       "record": "results",
       "topic": "water",
       "basis": "count",
       "unit": "count",
       "label": "Violations for missed or late tests in five years",
-      "definition": "The part of those that is about a test of the water. It wasn't done, or the result wasn't sent on time. EPA doesn't say which. The rest are other reports, such as plans and notices."
+      "definition": "Times a required test wasn't done, or the result wasn't sent on time, from October 2021 through September 2026. EPA doesn't say which. One test can count for each substance. Some are since resolved."
+    },
+    "other_violations": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Other violations in five years, such as late reports and notices",
+      "definition": "All others EPA lists from October 2021 through September 2026: a report or notice that was late, missing or incomplete. None is a broken health rule or a missed test. The category says what it was."
     },
     "systems": {
       "record": "results",

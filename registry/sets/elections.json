@@ -1,0 +1,13 @@
+{
+  "id": "elections",
+  "title": "Who won here, and how many people voted?",
+  "asks": "Who won, and how many people voted, in every county in {place}?",
+  "opens": "Where do most people vote, and where do few?",
+  "measure": "elections/turnout",
+  "each": "state",
+  "pieces": [
+    "ak/elections", "az/elections", "ca/elections", "co/elections", "de/elections", "ga/elections",
+    "ks/elections", "ma/elections-cities", "md/elections", "me/elections", "ri/elections", "va/elections",
+    "wa/elections", "wv/elections", "wy/elections"
+  ]
+}

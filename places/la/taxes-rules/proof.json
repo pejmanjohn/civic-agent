@@ -1,0 +1,209 @@
+{
+ "documents": [
+  {
+   "id": "law-d-206545",
+   "url": "https://legis.la.gov/legis/Law.aspx?d=206545",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-d-206550",
+   "url": "https://legis.la.gov/legis/Law.aspx?d=206550",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "forms",
+   "url": "https://stpao.org/forms/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "The St. Tammany Parish assessor's own site. The parish government links to it.",
+   "official_url": "https://www.stpgov.org/"
+  },
+  {
+   "id": "law-d-206551",
+   "url": "https://legis.la.gov/legis/Law.aspx?d=206551",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-d-101450",
+   "url": "https://legis.la.gov/legis/Law.aspx?d=101450",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-d-206546",
+   "url": "https://legis.la.gov/legis/Law.aspx?d=206546",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "what-is-the-sales-tax-rate-in-louisi",
+   "url": "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "freeze-2027",
+   "url": "https://www.lafayetteassessor.com/posts/special-assessment-level-150000-income-limit-2027",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "The Lafayette Parish assessor's own site. The parish government links to it.",
+   "official_url": "https://www.lafayettela.gov/"
+  },
+  {
+   "id": "amendment-1",
+   "url": "https://www.lafayetteassessor.com/posts/2026-constitutional-amendment-1",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "The Lafayette Parish assessor's own site. The parish government links to it.",
+   "official_url": "https://www.lafayettela.gov/"
+  },
+  {
+   "id": "amendment-6",
+   "url": "https://www.lafayetteassessor.com/posts/2026-constitutional-amendment-6",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "The Lafayette Parish assessor's own site. The parish government links to it.",
+   "official_url": "https://www.lafayettela.gov/"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-d-206545",
+   "as_printed": "Improvements for residential purposes 10%"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "law-d-206545",
+   "as_printed": "Land 10%"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-d-206545",
+   "as_printed": "at intervals of not more than four years"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-d-206545",
+   "as_printed": "greater than fifty percent of the property's assessed value in the previous year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-d-206545",
+   "as_printed": "shall cease to apply upon the transfer or conveyance of ownership"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-d-206550",
+   "as_printed": "to the extent of seven thousand five hundred dollars of the assessed valuation"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-d-206550",
+   "as_printed": "This exemption shall not extend to municipal taxes"
+  },
+  {
+   "entry": "over-65",
+   "doc": "forms",
+   "as_printed": "increases from $102,700 to $150,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "forms",
+   "as_printed": "Age 65 or older, commonly called the Senior Freeze"
+  },
+  {
+   "entry": "over-65",
+   "doc": "forms",
+   "as_printed": "It does not freeze your property tax bill"
+  },
+  {
+   "entry": "disability",
+   "doc": "law-d-206545",
+   "as_printed": "Any person or persons permanently totally disabled as determined by a final non-appealable judgment of a court"
+  },
+  {
+   "entry": "disability",
+   "doc": "law-d-206545",
+   "as_printed": "shall not be increased above the total assessment of that property for the first year"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-d-206551",
+   "as_printed": "the next two thousand five hundred dollars of the assessed valuation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-d-206551",
+   "as_printed": "the next four thousand five hundred dollars of the assessed valuation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-d-206551",
+   "as_printed": "rating of one hundred percent unemployability or totally disabled"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-d-206551",
+   "as_printed": "applies to the first seven thousand five hundred dollars"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-d-101450",
+   "as_printed": "be a period of fifteen days, beginning no earlier than August fifteenth and ending no later than September fifteenth"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-d-206546",
+   "as_printed": "shall not exceed an annual rate of five and three-quarter mills on the dollar of assessed valuation"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "what-is-the-sales-tax-rate-in-louisi",
+   "as_printed": "levied by political subdivisions of the state are in addition to the sales and use taxes levied by the state"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "what-is-the-sales-tax-rate-in-louisi",
+   "as_printed": "Rate as of January 1, 2025 Sales Tax ; 5.00%"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "forms",
+   "as_printed": "The income limit increases to $150,000 in 2027"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "forms",
+   "as_printed": "service-connected disability of 50% or more"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "forms",
+   "as_printed": "Louisiana voters approved Constitutional Amendment No. 9 on November 3, 2026"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "freeze-2027",
+   "as_printed": "Louisiana voters approved a constitutional amendment increasing the income eligibility threshold"
+  },
+  {
+   "entry": "coming-veterans-widow",
+   "doc": "amendment-1",
+   "as_printed": "Approved November 3, 2026 | Effective January 1, 2027"
+  },
+  {
+   "entry": "coming-veterans-widow",
+   "doc": "amendment-1",
+   "as_printed": "The transferred exemption cannot exceed the amount received on the prior homestead"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "amendment-6",
+   "as_printed": "Approved Statewide on November 3, 2026, Local Adoption Required | Effective January 1, 2028"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "amendment-6",
+   "as_printed": "Age Additional Exemption 65-68 $60,000"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "amendment-6",
+   "as_printed": "77–80 $240,000 81+ $300,000"
+  }
+ ]
+}

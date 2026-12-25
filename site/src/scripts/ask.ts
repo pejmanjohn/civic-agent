@@ -1,0 +1,135 @@
+/* The box that takes a question or a place, on the home page and in every header. A question is sent in the body of a
+   request and never put in an address, so it can't end up in a history or a log. /find has what it is asked in its
+   address, so it only ever gets the name of a place or a ZIP code: when somebody changes the place of an answer, or when
+   /answer doesn't answer and the words can't be a question. A street address is a home. Nothing is sent while somebody
+   types one, and then it goes to /address and nowhere else. */
+import type { Answer } from '../country/answer.ts';
+import { PROMISE } from '../country/over.ts';
+import { exactly, holds, KNOWS } from '../country/holds.ts';
+import { startsLikeAddress, streetAddress, withoutStreet } from '../country/typed.ts';
+import { combo } from './combo.ts';
+import type { Item } from './find.ts';
+import { hand } from './over.ts';
+import { hint as beside, lives, locate, none, places } from './places.ts';
+
+const kept = new Map<string, Promise<Answer>>();
+/** The answer at an address, such as /oh/toledo/ask/crime. Asked for once. */
+export const answerAt = (link: string): Promise<Answer> => kept.get(link) ?? kept.set(link, fetch(`${link}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Answer>; }).catch((error) => { kept.delete(link); throw error; })).get(link)!;
+/** The one way a question leaves the page. An address is stopped here too, whatever the box did before. */
+export async function ask(typed: string, place?: string, typing = false): Promise<Answer> {
+  const safe = withoutStreet(typed);
+  if ('address' in safe) throw new Error('address');
+  const q = safe.words;
+  const reply = await fetch('/answer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q.slice(0, 300), ...(place && { place }), ...(lives() && { state: lives() }), ...(typing && { typing: true }) }) });
+  if (!reply.ok) throw new Error(String(reply.status));
+  const answer = (await reply.json()) as Answer;
+  if (answer.link?.includes('/ask/') && !typing) kept.set(answer.link, Promise.resolve(answer));
+  return answer;
+}
+
+const question = (q: { question: string; link: string }, head?: string): Item => ({ label: q.question, href: q.link, sub: '', head });
+const spot = (p: { id: string; name: string; link: string }, sub = '', head?: string): Item => ({ label: p.id.includes('/') && !/, /.test(p.name) ? `${p.name}, ${p.id.slice(0, 2).toUpperCase()}` : p.name, href: p.link, sub, head });
+/** The last line when we don't have it. A tap on it does what Enter does. */
+const ELSE: Item = { label: 'We don’t have exactly that. See where to look', sub: '', enter: true };
+/** The line for what was typed, then questions about the place, then other places. */
+export function lines(reply: Answer): Item[] {
+  const p = reply.place, first = <T>(all: T[] | undefined, most: number, head: string, make: (x: T, head?: string) => Item) => (all ?? []).slice(0, most).map((x, i) => make(x, i ? undefined : head));
+  if ((reply.kind === 'answer' || reply.kind === 'missing') && reply.link) return [question({ question: reply.question, link: reply.link }), ...first(reply.more, 2, p ? `Also about ${p.name}` : 'Also', question), ...first(reply.choose, 2, 'The same question in', (c, head) => ({ label: c.name, href: c.link, sub: '', head, place: c.id }))];
+  if (reply.kind === 'place' && p) return [spot(p, 'Its page'), ...first(reply.more, 3, `Ask about ${p.name}`, question), ...first(reply.choose, 3, 'Other places', (c, head) => spot(c, c.say ?? '', head))];
+  return reply.kind !== 'urgent' && reply.choose?.length ? reply.choose.map((c) => ({ ...spot(c, c.say ?? ''), place: c.id })) : [reply.kind === 'missing' ? ELSE : { label: reply.say.replaceAll('**', ''), sub: '' }];
+}
+/** Whether words can only be a name: short, and nothing that a question begins with or ends in. */
+export const isName = (typed: string) => typed.length <= 40 && !/[?!]|\d{3}|^(?:who|what|when|where|why|how|is|are|was|were|do|does|did|can|could|has|have|will|should|my|i|we)\b/i.test(typed);
+
+const isZip = (typed: string) => /^\s*\d+(?:-\d*)?\s*$/.test(typed), isHome = (typed: string) => startsLikeAddress(typed) || !!streetAddress(typed);
+
+interface Box { /** The place this page is about, or on the home page the place of the last answer, so that "and the schools?" is enough. */ place?: () => { id: string; name?: string } | undefined; /** Somebody chose a question, and the next name is its place. */ which?: (subject: string) => void; /** Their own question needs a place. It says so in our words, with the places it could be, if there are some. */ where?: (reply: Answer) => void; /** Somebody asked, and the answer is on its way. */ busy?: (on: boolean) => void; more?: () => Promise<Item[]>; open(link: string): void; show(reply: Answer): void; go(hit: Item): void }
+export function askbox(input: HTMLInputElement, { place, more, open, show, go, which, where, busy = () => {} }: Box) {
+  const hint = input.closest('.combo')!.querySelector<HTMLElement>('.hint span'), other = hint?.nextElementSibling;
+  let was = '', said = '', /** Nothing answers questions here, so the box only finds places. */ silent = false;
+  /** What to do with the next place somebody names: one of our questions, or their own words again. Those stay here, in this
+      variable, until they are asked. They are never printed, put in an address or stored. */
+  let next: ((at: string) => void) | undefined, /** The state it has to be in, when they said so. */ within = '';
+  const say = (words: string) => { for (const h of [hint, other]) if (h) h.textContent = words; };
+  const forget = () => { if (next) say(was); next = undefined; within = ''; };
+  const wait = (then: (at: string) => void, words: string, state = '') => { if (!next) was = hint?.textContent ?? ''; next = then; within = state; say(words); input.focus(); };
+  const give = (at: string) => { const then = next; forget(); then?.(at); };
+  const blank = (id: string, words: string) => { wait((at) => open(`/${at}/ask/${id}`), words); which?.(id); };
+  const isPlace = (typed: string) => isName(typed) || isZip(typed);
+  const towns = async (typed: string): Promise<Item[]> => (await places(typed, within)).filter((p) => !p.href!.includes('#')).map((p) => ({ ...p, place: p.href!.slice(1) }));
+  /** Sends a question, and again with its place when that is what is missing. */
+  function send(words: string, at = place?.()?.id) {
+    busy(true);
+    ask(words, at).then((reply) => {
+      if (reply.kind === 'choose') {
+        const some = reply.choose?.length ? lines(reply) : [], typing = some.length ? 'Type the town and its state' : 'Type your town or ZIP code';
+        if (!where && !some.length) input.value = '';
+        wait((id) => send(words, id), where || some.length ? typing : 'Where? Type your town', /^[a-z]{2}$/.test(reply.place?.id ?? '') ? reply.place!.id : '');
+        if (where) where(reply); else if (some.length) list.offer(some);
+      } else if (reply.kind === 'place' && reply.link === '/address') hand(words);
+      else if (reply.kind === 'place' && reply.place && isName(words)) go({ label: reply.place.name, sub: '', href: reply.place.link });
+      else show(reply);
+    }, (error: Error) => show({ kind: 'choose', ...(error.message === '429' ? { question: 'That was a lot of questions.', say: 'Try again in a minute.' } : { question: 'That didn’t load.', say: 'Check your connection, and ask again.' }), more: [] })).finally(() => busy(false));
+  }
+  const own = (typed: string) => { const at = place?.(); return holds(typed, at?.name, at?.id); };
+  input.addEventListener('focus', () => { locate(); }, { once: true });
+  const list = combo(input, {
+    items: more ?? [],
+    none: (typed) => (next || isName(typed) || /^\s*\d/.test(typed) ? none(typed) : KNOWS),
+    now: (typed) => (next || silent || isHome(typed) || isZip(typed) ? [] : own(typed)),
+    hint: (typed) => (isHome(typed) ? PROMISE : beside(typed)),
+    ask: async (typed) => {
+      if (isHome(typed)) return [{ label: 'address' in withoutStreet(typed) ? 'Press Enter to see who decides at this address.' : 'Press Enter. We leave the street out of it.', sub: '' }];
+      if (next && isPlace(typed)) { const found = await towns(typed); if (found.length) return found; }
+      said = typed;
+      if (isZip(typed)) return places(typed);
+      const reply = await ask(typed, place?.()?.id, true).catch(() => undefined), mine = reply ? own(typed) : [];
+      silent = !reply;
+      const theirs = reply ? lines(reply) : isName(typed) ? await places(typed) : [];
+      /* The server knows the place and the subject, so its line is exactly what was asked. With only one of the two, what we
+         hold comes first, and then the places. "tax" and "cri" are no towns. */
+      if (reply?.place && (reply.kind === 'answer' || reply.kind === 'missing')) return reply.kind === 'missing' ? [...mine.filter((m) => m.href), ELSE] : theirs;
+      return mine.length ? [...mine, ...theirs.filter((t) => t.href && isName(typed)).slice(0, 2)] : theirs.some((t) => t.href) ? theirs : [{ label: KNOWS, sub: '' }];
+    },
+    /* The server decides whether the words are a place or a question, and says so when its answer is only close. Only a name
+       leads to a place's page. Whoever asked something reads the reply where they asked it. */
+    enter: (typed) => {
+      const safe = withoutStreet(typed);
+      if ('address' in safe) { hand(safe.address); return true; }
+      typed = safe.words;
+      if (next && isPlace(typed)) {
+        /* The first line of the list, also when it isn't there yet. Words that are no place are a new question. */
+        busy(true);
+        towns(typed).catch(() => []).then(([first]) => { busy(false); if (first) give(first.place!); else { forget(); send(typed); } });
+        return true;
+      }
+      forget();
+      if (silent || isZip(typed)) return false;
+      const at = place?.(), known = exactly(typed, at?.id, at?.name);
+      if (known) open(known); else send(typed);
+      return true;
+    },
+    pick: (hit) => {
+      if (hit.subject) { blank(hit.subject, which ? 'Type your town or ZIP code' : `${hit.about}: in which town?`); return; }
+      if (hit.place && next) { give(hit.place); return; }
+      forget();
+      /* The page of a place would lose the question. */
+      if (hit.place && !hit.href!.includes('/ask/')) send(said, hit.place); else if (hit.href!.includes('/ask/')) open(hit.href!); else go(hit);
+    },
+  });
+  /* In a header, whoever leaves the box has given up on it. On the home page the whole screen asks which town, and a phone's
+     keyboard can be closed without giving up. */
+  if (!which) input.addEventListener('blur', () => setTimeout(forget, 200));
+  /* The place in an answer's question can be changed right there. The next name that is picked gets the same question. */
+  document.addEventListener('click', (e) => {
+    const change = (e.target as Element).closest<HTMLElement>('[data-change], [data-blank], [data-at]');
+    if (!change || (change.dataset.at && !next)) return;
+    e.preventDefault();
+    if (change.dataset.at) { give(change.dataset.at); return; }
+    if (change.dataset.blank) blank(change.dataset.blank, 'Type your town or ZIP code'); else blank(change.dataset.change!.split('/ask/')[1], 'Same question, where?');
+    input.closest('.combo')!.scrollIntoView({ block: 'nearest' });
+  });
+  return { forget };
+}
+/* Whoever takes the line for a missing record sees what it would light. */
+document.addEventListener('click', (e) => { (e.target as Element).closest('.ans-add [data-copy], .ans-add [data-send]')?.closest('.ans-add')?.classList.add('taken'); });

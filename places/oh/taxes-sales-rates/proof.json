@@ -1,0 +1,794 @@
+{
+ "documents": [
+  {
+   "id": "rates-2026-10",
+   "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/tax_analysis/tax_data_series/sales_and_use/Salestaxmap.pdf",
+   "sha256": "0f83a7e567285425f81cb10b47c61212a24b8235554be882fe795a25e356efba"
+  }
+ ],
+ "checks": [
+  {
+   "place": "oh/adams-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Adams",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/licking-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Licking",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/allen-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Allen",
+   "as_printed": "6.85%"
+  },
+  {
+   "place": "oh/logan-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Logan",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/ashland-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Ashland",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/lorain-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Lorain",
+   "as_printed": "6.50%"
+  },
+  {
+   "place": "oh/ashtabula-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Ashtabula",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/lucas-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Lucas",
+   "as_printed": "7.75%"
+  },
+  {
+   "place": "oh/athens-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Athens",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/madison-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Madison",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/auglaize-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Auglaize",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/mahoning-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Mahoning",
+   "as_printed": "7.50%"
+  },
+  {
+   "place": "oh/belmont-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Belmont",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/marion-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Marion",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/brown-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Brown",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/medina-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Medina",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/butler-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Butler",
+   "as_printed": "6.50%"
+  },
+  {
+   "place": "oh/meigs-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Meigs",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/carroll-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Carroll",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/mercer-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Mercer",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/champaign-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Champaign",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/miami-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Miami",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/clark-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Clark",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/monroe-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Monroe",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/clermont-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Clermont",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/montgomery-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Montgomery",
+   "as_printed": "7.50%"
+  },
+  {
+   "place": "oh/clinton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Clinton",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/morgan-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Morgan",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/columbiana-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Columbiana",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/morrow-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Morrow",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/coshocton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Coshocton",
+   "as_printed": "7.75%"
+  },
+  {
+   "place": "oh/muskingum-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Muskingum",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/crawford-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Crawford",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/noble-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Noble",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/cuyahoga-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Cuyahoga",
+   "as_printed": "8.00%"
+  },
+  {
+   "place": "oh/ottawa-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Ottawa",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/darke-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Darke",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/paulding-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Paulding",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/defiance-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Defiance",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/perry-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Perry",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/delaware-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Delaware",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/pickaway-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Pickaway",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/erie-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Erie",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/pike-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Pike",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/fairfield-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Fairfield",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/portage-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Portage",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/fayette-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Fayette",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/preble-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Preble",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/franklin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Franklin",
+   "as_printed": "8.00%"
+  },
+  {
+   "place": "oh/putnam-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Putnam",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/fulton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Fulton",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/richland-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Richland",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/gallia-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Gallia",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/ross-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Ross",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/geauga-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Geauga",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/sandusky-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Sandusky",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/greene-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Greene",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/scioto-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Scioto",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/guernsey-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Guernsey",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/seneca-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Seneca",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/hamilton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Hamilton",
+   "as_printed": "7.80%"
+  },
+  {
+   "place": "oh/shelby-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Shelby",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/hancock-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Hancock",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/stark-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Stark",
+   "as_printed": "6.50%"
+  },
+  {
+   "place": "oh/hardin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Hardin",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/summit-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Summit",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/harrison-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Harrison",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/trumbull-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Trumbull",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/henry-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Henry",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/tuscarawas-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Tuscarawas",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/highland-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Highland",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/union-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Union",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/hocking-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Hocking",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/van-wert-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Van Wert",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/holmes-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Holmes",
+   "as_printed": "7.00%"
+  },
+  {
+   "place": "oh/vinton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Vinton",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/huron-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Huron",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/warren-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Warren",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/jackson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Jackson",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/washington-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Washington",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/wayne-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Wayne",
+   "as_printed": "6.50%"
+  },
+  {
+   "place": "oh/knox-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Knox",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/williams-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Williams",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/lake-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Lake",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/wood-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Wood",
+   "as_printed": "6.75%"
+  },
+  {
+   "place": "oh/lawrence-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Lawrence",
+   "as_printed": "7.25%"
+  },
+  {
+   "place": "oh/wyandot-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "rates-2026-10",
+   "page": 3,
+   "near": "Wyandot",
+   "as_printed": "7.25%"
+  }
+ ]
+}

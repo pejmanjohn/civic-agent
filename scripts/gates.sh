@@ -9,8 +9,8 @@ python3 -I records/test_records.py
 # These don't depend on each other, so they run side by side.
 logs=$(mktemp -d)
 trap 'rm -rf "$logs"' EXIT
-python3 -m unittest discover -s engine/tests > "$logs/engine tests" 2>&1 & tests=$!
-python3 -m unittest discover -s .github/ci > "$logs/comment and publishing tests" 2>&1 & ci=$!
+python3 scripts/side_by_side.py engine/tests 4 > "$logs/engine tests" 2>&1 & tests=$!
+python3 scripts/side_by_side.py .github/ci 5 > "$logs/comment and publishing tests" 2>&1 & ci=$!
 python3 civic check > "$logs/every source" 2>&1 & sources=$!
 types=""     # A fast build of the website doesn't look at types, and GitHub does. Without its packages there is nothing to run.
 if test -d site/node_modules; then (cd site && npx --no-install astro check) > "$logs/types of the website" 2>&1 & types=$!; fi

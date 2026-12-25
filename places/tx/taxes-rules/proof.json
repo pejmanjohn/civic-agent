@@ -1,0 +1,202 @@
+{
+ "documents": [
+  {
+   "id": "exemptions",
+   "url": "https://comptroller.texas.gov/taxes/property-tax/exemptions/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "valuing-property",
+   "url": "https://comptroller.texas.gov/taxes/property-tax/valuing-property.php",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "96-1425",
+   "url": "https://comptroller.texas.gov/taxes/property-tax/docs/96-1425.pdf",
+   "sha256": "f2993605ac362c63cffa257e2d2a377592d5acbc864cc7f858816d0128b23135"
+  },
+  {
+   "id": "index",
+   "url": "https://comptroller.texas.gov/taxes/property-tax/protests/index.php",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales",
+   "url": "https://comptroller.texas.gov/taxes/sales/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "exemptions",
+   "as_printed": "if your home is appraised at $300,000 and you qualify for a $140,000 exemption"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "exemptions",
+   "as_printed": "you will pay school taxes on the home as if it was worth only $160,000"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "valuing-property",
+   "as_printed": "may not increase more than 10 percent per year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "valuing-property",
+   "as_printed": "the market value of all new improvements to the property"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "valuing-property",
+   "as_printed": "expires on Jan. 1 of the tax year following the year the property owner no longer qualifies"
+  },
+  {
+   "entry": "yearly-rise-other",
+   "doc": "valuing-property",
+   "as_printed": "20 percent of the property's appraised value for the preceding year"
+  },
+  {
+   "entry": "yearly-rise-other",
+   "doc": "valuing-property",
+   "as_printed": "The circuit breaker limitation expires Dec. 31, 2026"
+  },
+  {
+   "entry": "yearly-rise-other",
+   "doc": "valuing-property",
+   "as_printed": "2026 $5,320,000"
+  },
+  {
+   "entry": "own-home",
+   "doc": "exemptions",
+   "as_printed": "requires school districts to provide a $140,000 exemption on a residence homestead"
+  },
+  {
+   "entry": "own-home",
+   "doc": "exemptions",
+   "as_printed": "up to 20 percent of a property's appraised value"
+  },
+  {
+   "entry": "over-65",
+   "doc": "exemptions",
+   "as_printed": "requires school districts to provide an additional $60,000 residence homestead exemption"
+  },
+  {
+   "entry": "over-65",
+   "doc": "exemptions",
+   "as_printed": "For persons age 65 or older or disabled"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "96-1425",
+   "page": 20,
+   "as_printed": "cannot increase as long as he or she owns and"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "96-1425",
+   "page": 20,
+   "as_printed": "A county, city or junior college district may freeze or limit"
+  },
+  {
+   "entry": "disability",
+   "doc": "exemptions",
+   "as_printed": "requires school districts to provide an additional $60,000 residence homestead exemption"
+  },
+  {
+   "entry": "disability",
+   "doc": "exemptions",
+   "as_printed": "For persons age 65 or older or disabled"
+  },
+  {
+   "entry": "veterans",
+   "doc": "96-1425",
+   "page": 19,
+   "as_printed": "A disabled veteran awarded 100 percent disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "96-1425",
+   "page": 19,
+   "as_printed": "rating of 100 percent disabled or of individual"
+  },
+  {
+   "entry": "veterans",
+   "doc": "96-1425",
+   "page": 19,
+   "as_printed": "to a total residence homestead exemption if the"
+  },
+  {
+   "entry": "veterans-partial",
+   "doc": "96-1425",
+   "page": 18,
+   "as_printed": "$12,000 70% and over"
+  },
+  {
+   "entry": "veterans-partial",
+   "doc": "96-1425",
+   "page": 18,
+   "as_printed": "is age 65 or older and has a disability"
+  },
+  {
+   "entry": "veterans-partial",
+   "doc": "96-1425",
+   "page": 18,
+   "as_printed": "The filing deadline for partial disabled veteran exemptions"
+  },
+  {
+   "entry": "appeal",
+   "doc": "index",
+   "as_printed": "The usual protest filing deadline is May 15 or 30 days after the appraisal district mails the property owner the notice"
+  },
+  {
+   "entry": "state-part",
+   "doc": "exemptions",
+   "as_printed": "There is no state property tax"
+  },
+  {
+   "entry": "state-part",
+   "doc": "exemptions",
+   "as_printed": "Property tax in Texas is locally assessed and locally administered"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales",
+   "as_printed": "Texas imposes a 6.25 percent state sales and use tax on all retail sales"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales",
+   "as_printed": "up to 2 percent sales and use tax for a maximum combined rate of 8.25 percent"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "valuing-property",
+   "as_printed": "The circuit breaker limitation expires Dec. 31, 2026"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "valuing-property",
+   "as_printed": "may not increase more than 10 percent per year"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "96-1425",
+   "page": 46,
+   "as_printed": "may defer or postpone paying any property taxes"
+  },
+  {
+   "entry": "over-65-delay",
+   "doc": "96-1425",
+   "page": 46,
+   "as_printed": "of 5 percent per year"
+  },
+  {
+   "entry": "yearly-rise-delay",
+   "doc": "96-1425",
+   "page": 46,
+   "as_printed": "taxes based on 105 percent of the home"
+  }
+ ]
+}

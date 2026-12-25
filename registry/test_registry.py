@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 import runpy
 import unittest
 from collections import Counter
@@ -12,7 +13,7 @@ build = runpy.run_path(str(ROOT / "build.py"))
 
 def read(path, delimiter=","):
     with path.open(encoding="utf8", newline="") as f:
-        return list(csv.DictReader(f, delimiter=delimiter))
+        return list(csv.DictReader(f, delimiter=delimiter, restval=""))
 
 
 class Registry(unittest.TestCase):
@@ -21,6 +22,20 @@ class Registry(unittest.TestCase):
         cls.files = {p.stem: read(p) for p in ROOT.glob("*.csv") if p.name != "changes.csv"}
         cls.rows = [r for rows in cls.files.values() for r in rows]
         cls.ids = {r["id"]: r for r in cls.rows}
+
+    def test_every_meeting_system_belongs_to_a_place_and_says_yes_or_no(self):
+        with (ROOT / "systems.tsv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        known = {row["id"] for rows_ in self.files.values() for row in rows_}
+        self.assertEqual([r["place"] for r in rows if r["place"] not in known], [])
+        self.assertEqual({r["may_read"] for r in rows} - {"yes", "no", "ask", "unknown"}, set())
+        self.assertEqual([r["place"] for r in rows if not r["how"] or not r["page"].startswith("https://") or not r["checked"]], [])
+        self.assertEqual([r["place"] for r in rows if r["system"] == "legistar" and r["may_read"] == "yes" and not re.fullmatch(r"\d+:[^|]+(\|\d+:[^|]+)*", r["bodies"])], [])
+        twice = [k for k, n in Counter((r["place"], r["system"]) for r in rows).items() if n > 1]
+        self.assertEqual(twice, [])
+        for system in ("legistar", "agendacenter"):      # Two places on one council would each show the other's votes.
+            pages = [r["page"] for r in rows if r["system"] == system]
+            self.assertEqual(len(pages), len(set(pages)), system)
 
     def test_wanted_statewide_files(self):
         records = {p.stem for p in (ROOT.parent / "records").glob("*.json")} - {"questions", "topics", "first"}
@@ -32,7 +47,7 @@ class Registry(unittest.TestCase):
                 self.assertIn(r["record"], records)
                 self.assertTrue(r["title"] and r["publisher"] and r["url"].startswith("https://"), r["source"])
                 self.assertTrue(set(r["covers"].split("|")) <= {"city", "town", "county", "school", "district", "state"}, r["source"])
-                self.assertIn(r["access"], {"open", "asks not to", "refused", "sign-in"})
+                self.assertIn(r["access"], {"open", "asks not to", "refused", "sign-in", "none"})
                 self.assertRegex(r["places"], r"^\d*$")
                 self.assertNotRegex(",".join(r.values()), r"AKIA|ASIA|X-Amz-|Signature=", "a signed link expires, so point to its page")
 
@@ -83,7 +98,90 @@ class Registry(unittest.TestCase):
         self.assertEqual(len(expected), 312)
         for k, value in expected.items():
             self.assertEqual(counts[k], value, k)
-        self.assertEqual(sum(r["active"] == "N" and bool(r["census_id"]) for r in self.rows), 419)
+        self.assertEqual(sum(r["active"] == "N" and bool(r["census_id"]) for r in self.rows), 421)
+
+    def test_every_place_is_on_the_map(self):
+        """A city, town or county has a position in its own state, or stands in positions.tsv with the reason it has none. The build holds
+        each one against the real outline of the state. Here is only the box around it."""
+        boxes = {r["state"]: [float(r[k]) for k in ("west", "south", "east", "north")] for r in read(ROOT / "evidence/state-boxes.tsv", "\t")}
+        moved = {r["census_id"]: r["position"] for r in read(ROOT / "evidence/positions.tsv", "\t")}
+        for r in self.rows:
+            if r["kind"] not in ("city", "town", "county"):
+                continue
+            if not r["lat"]:
+                self.assertRegex(moved.get(r["census_id"], ""), "^no position: .", r["id"])
+                continue
+            west, south, east, north = boxes[r["id"].split("/")[0]]
+            lon = float(r["lon"])
+            self.assertTrue(west <= (lon - 360 if lon > east else lon) <= east and south <= float(r["lat"]) <= north, r["id"])
+
+    def test_a_joined_city_is_whole(self):
+        """The Census Bureau maps a city that joined with its county as a "balance", without the towns inside it. Its number and its
+        residents here are the whole city's, as in the other national lists."""
+        joined = [r for r in read(ROOT / "evidence/positions.tsv", "\t") if "without the towns" in r["position"]]
+        rows = {r["census_id"]: r for r in self.rows if r["census_id"]}
+        self.assertEqual({rows[r["census_id"]]["id"]: rows[r["census_id"]]["geoid"] for r in joined},
+                         {"ct/milford": "0947500", "ga/athens": "1303436", "ga/augusta": "1304200", "in/indianapolis": "1836000", "ks/greeley-county": "2028410",
+                          "ky/louisville": "2148003", "mt/butte-silver-bow": "3011390", "tn/nashville": "4752004"})
+        self.assertEqual((self.ids["in/indianapolis"]["population"], self.ids["la/terrebonne"]["population"]), ("908776", "104115"))
+
+    def test_a_county_that_a_city_runs(self):
+        """It has no row, so the city answers to its name. The two national records that add up counties know the same ones."""
+        rows = read(ROOT / "evidence/joined-counties.tsv", "\t")
+        for r in rows:
+            self.assertEqual(self.ids[r["place"]]["kind"], "city")
+            self.assertNotIn(r["geoid"], {x["geoid"] for x in self.files[r["place"][:2]] if x["kind"] == "county"})
+        ours = {(r["geoid"], r["place"]) for r in rows}
+        for source in ("about-federal-money", "elections-run"):
+            theirs = set(re.findall(r'"(\d{5})": "([a-z/-]+)"', (ROOT.parent / "places/us" / source / "extract.py").read_text(encoding="utf8")))
+            # Alaska's boroughs, D.C., and two that have the county's name themselves.
+            self.assertEqual({p for p in theirs - ours if p[1][:2] not in ("ak", "ny", "dc")}, {("13307", "ga/webster-county"), ("20071", "ks/greeley-county")}, source)
+            self.assertEqual(ours - theirs, {("15003", "hi/honolulu")}, source)
+
+    def test_named_places(self):
+        """Bethesda and the Las Vegas Strip have no government of their own. Each says who runs its ground, and none is a place here."""
+        rows = read(ROOT / "evidence/named-places.tsv", "\t")
+        self.assertEqual(len(rows), 12849)
+        self.assertEqual(len({r["geoid"] for r in rows}), len(rows))
+        boxes = {r["state"]: [float(r[k]) for k in ("west", "south", "east", "north")] for r in read(ROOT / "evidence/state-boxes.tsv", "\t")}
+        bare = runpy.run_path(str(ROOT / "named_places.py"))["bare"]
+        ours, numbers = {}, set()
+        for r in self.rows:
+            if r["active"] != "N" and r["kind"] in ("city", "town"):
+                ours.setdefault((r["id"][:2], bare(r["name"])), set()).add(r["id"])
+                numbers.add(r["geoid"])
+        for r in rows:
+            says = f"{r['name']}, {r['state']}"
+            self.assertNotIn(r["geoid"], numbers, says)
+            self.assertEqual(r["geoid"][:2], self.ids[r["state"]]["geoid"], says)
+            self.assertEqual(r["name"], r["name"].strip(), says)
+            self.assertNotRegex(r["name"], r" (CDP|comunidad|zona urbana)$")
+            for column, kinds in (("county", ("county", "city")), ("town", ("town",)), ("same_name", ("city", "town"))):
+                for id in filter(None, r[column].split("|")):
+                    self.assertIn(self.ids[id]["kind"], kinds, says)
+                    self.assertEqual((self.ids[id]["active"], id[:2]), ("Y", r["state"]), says)
+            # Alaska's unorganized borough has neither. Connecticut, Rhode Island and most of Massachusetts have only towns.
+            self.assertTrue(r["county"] or r["town"] or r["state"] == "ak", says)
+            self.assertTrue(r["town"] or r["state"] not in ("ct", "me", "ma", "nh", "ri", "vt"), says)
+            # A city or town of that name comes first, so the finder has to know.
+            self.assertEqual(set(filter(None, r["same_name"].split("|"))), ours.get((r["state"], bare(r["name"])), set()), says)
+            west, south, east, north = boxes[r["state"]]
+            lon = float(r["lon"])
+            self.assertTrue(west <= (lon - 360 if lon > east else lon) <= east and south <= float(r["lat"]) <= north, says)
+        self.assertLess(sum(not r["residents"] for r in rows), 60)
+        self.assertTrue(all(r["residents"].isdigit() for r in rows if r["residents"]))
+        known = {(r["name"], r["state"]): r for r in rows}
+        for name, state, county, town in (("Bethesda", "md", "md/montgomery-county", ""), ("Paradise", "nv", "nv/clark-county", ""), ("The Woodlands", "tx", "tx/montgomery-county|tx/harris-county", ""),
+                                          ("Levittown", "ny", "ny/nassau-county", "ny/hempstead-town"), ("Storrs", "ct", "", "ct/mansfield-town"), ("Pearl City", "hi", "hi/honolulu", "")):
+            self.assertEqual((known[name, state]["county"], known[name, state]["town"]), (county, town), name)
+        self.assertEqual(known["Paradise", "ca"]["same_name"], "ca/paradise")
+
+    def test_a_place_that_ended(self):
+        for r in read(ROOT / "changes.csv"):
+            if r["action"] in ("merge", "end"):
+                self.assertEqual(self.ids[r["id"]]["active"], "N", r["id"])
+            if r["successor"]:
+                self.assertEqual(self.ids[r["successor"]]["active"], "Y", r["id"])
 
     def test_coverage(self):
         for r in self.rows:
@@ -147,7 +245,7 @@ class Registry(unittest.TestCase):
         self.assertEqual(self.ids["dc"]["geoid"], "11")
         self.assertEqual(self.ids["dc"]["kind"], "state")
         self.assertFalse(any(x["kind"] == "school" for x in self.files["hi"]))
-        self.assertFalse(self.ids["ct/pomfret-town"]["geoid"])
+        self.assertEqual(self.ids["ct/pomfret-town"]["geoid"], "0915061030")
         self.assertEqual(self.ids["ct/west-hartford-town"]["geoid"][:5], "09110")
         self.assertEqual(self.ids["ma/concord-town"]["kind"], "town")
         self.assertEqual(self.ids["mi/ann-arbor-township"]["name"], "Ann Arbor Charter Township")
@@ -165,6 +263,26 @@ class Registry(unittest.TestCase):
         self.assertEqual(schools["228096"], "hi")
         self.assertEqual(schools["109543"], "ny/new-york")
         self.assertEqual(schools["160328"], "md/baltimore")
+
+    def test_every_open_school_district_is_here_or_says_why_not(self):
+        """Held against the newest list of the National Center for Education Statistics, which build.py writes out. Blytheville and three
+        more in Arkansas were once missing, because the Census Bureau files a district that a state took over under the state."""
+        ours = {r["nces_id"]: r["id"] for r in self.rows if r["nces_id"]}
+        listed = read(ROOT / "evidence/open-districts.tsv", "\t")
+        self.assertGreater(len(listed), 13_000)
+        reasons = {"run by its city", "run by its county", "run by its town", "shares one board with the district beside it",
+                   "no area on the Census Bureau's school map", "the only one, run by the state or territory", "runs no school"}
+        for r in listed:
+            if r["why_not_here"]:
+                self.assertIn(r["why_not_here"], reasons, r)
+                self.assertNotIn(r["nces_id"], ours, r)
+            else:
+                self.assertIn(r["nces_id"], ours)
+        for lea, place in {"0503320": "ar/schools/blytheville", "0507680": "ar/schools/helena-west-helena", "0509360": "ar/schools/lee-county",
+                           "0509510": "ar/schools/marvell", "3402640": "nj/schools/camden-city", "4400900": "ri/schools/providence"}.items():
+            self.assertEqual(ours[lea], place)
+        # A district that its county or town runs is on that government's page, whatever the federal list calls it.
+        self.assertFalse({"tn/schools/anderson-county", "me/schools/richmond", "ma/schools/warwick"} & self.ids.keys())
 
     def test_newcomer_cannot_take_an_address(self):
         before = [{"id": "wa/schools/seattle", "census_id": "183396"}]

@@ -1,0 +1,14 @@
+{
+  "id": "tax-rates",
+  "title": "Is my property tax rate high?",
+  "asks": "What property tax rate does each city, county and school district in {place} charge?",
+  "opens": "Which places like mine charge more, and which charge less?",
+  "measure": "taxes/rate",
+  "each": "state",
+  "pieces": [
+    "il/taxes", "in/taxes", "nj/taxes", "tx/taxes", "wa/taxes-property", "ak/taxes",
+    "ct/taxes", "fl/taxes", "ga/taxes", "hi/taxes", "ky/taxes", "ma/taxes",
+    "nc/taxes", "nd/taxes", "ne/taxes", "or/taxes", "sd/taxes-schools", "tn/taxes",
+    "vt/taxes", "wi/taxes"
+  ]
+}

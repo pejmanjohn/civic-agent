@@ -1,0 +1,174 @@
+{
+ "documents": [
+  {
+   "id": "273",
+   "url": "https://www.revisor.mn.gov/statutes/cite/273.13",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "290a",
+   "url": "https://www.revisor.mn.gov/statutes/cite/290A.04",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "273-2",
+   "url": "https://www.revisor.mn.gov/statutes/cite/273.124",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "m1pr-inst-26",
+   "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1pr-inst-26.pdf",
+   "sha256": "cdc23b7e5d1f169dc947d536492226da59ae89f86b3ab370676422021a3f4e65"
+  },
+  {
+   "id": "property-tax-deferral-senior-citizen",
+   "url": "https://www.revenue.state.mn.us/property-tax-deferral-senior-citizens",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "274",
+   "url": "https://www.revisor.mn.gov/statutes/cite/274.01",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "278",
+   "url": "https://www.revisor.mn.gov/statutes/cite/278.01",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "275",
+   "url": "https://www.revisor.mn.gov/statutes/cite/275.025",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "local-sales-and-use-tax-rate-guide-2",
+   "url": "https://www.revenue.state.mn.us/sites/default/files/2026-08/local-sales-and-use-tax-rate-guide-2026-q4.pdf",
+   "sha256": "539b76c2803a32246fb265f23729ea9151e9ae988ec52697aa5d8e3bf42cabc8"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "273",
+   "as_printed": "The first $500,000 of market value of class 1a property has a net classification rate of one percent of its market value"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "273",
+   "as_printed": "that exceeds $500,000 has a classification rate of 1.25 percent"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "273",
+   "as_printed": "For a homestead valued at $517,200 or more, there is no valuation exclusion"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "290a",
+   "as_printed": "increase more than 12 percent over the property taxes payable in the prior year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "290a",
+   "as_printed": "equal to 60 percent of the amount of the increase over the greater of 12 percent"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "290a",
+   "as_printed": "The maximum refund allowed under this subdivision is $1,000"
+  },
+  {
+   "entry": "own-home",
+   "doc": "273",
+   "as_printed": "For a homestead valued at $95,000 or less, the exclusion is 40 percent of market value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "273",
+   "as_printed": "the exclusion is $38,000 minus nine percent of the valuation over $95,000"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "273-2",
+   "as_printed": "must file a homestead application with the county assessor to initially obtain homestead classification"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "273-2",
+   "as_printed": "If a homestead application has not been filed with the county by December 31, the assessor shall classify the property as nonhomestead"
+  },
+  {
+   "entry": "own-home-refund",
+   "doc": "m1pr-inst-26",
+   "page": 2,
+   "as_printed": "Your total household income must be less than $147,110"
+  },
+  {
+   "entry": "own-home-refund",
+   "doc": "m1pr-inst-26",
+   "page": 2,
+   "as_printed": "You must have owned and occupied your home on January 2, 2027"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-deferral-senior-citizen",
+   "as_printed": "Your total household income is $96,000 or less"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-deferral-senior-citizen",
+   "as_printed": "The property tax you pay will be 3% of your total household income"
+  },
+  {
+   "entry": "over-65",
+   "doc": "property-tax-deferral-senior-citizen",
+   "as_printed": "Apply by November 1 to defer your property taxes the following year"
+  },
+  {
+   "entry": "disability",
+   "doc": "273",
+   "as_printed": "The first $50,000 market value of class 1b property has a net classification rate of 0.45 percent of its market value"
+  },
+  {
+   "entry": "disability",
+   "doc": "273",
+   "as_printed": "any person who is permanently and totally disabled"
+  },
+  {
+   "entry": "veterans",
+   "doc": "273",
+   "as_printed": "For a disability rating of 70 percent or more, $150,000 of market value is excluded"
+  },
+  {
+   "entry": "veterans",
+   "doc": "273",
+   "as_printed": "for a total (100 percent) and permanent disability, $300,000 of market value is excluded"
+  },
+  {
+   "entry": "veterans",
+   "doc": "273",
+   "as_printed": "must apply to the assessor by December 31 of the first assessment year"
+  },
+  {
+   "entry": "appeal",
+   "doc": "274",
+   "as_printed": "the meetings must be held between April 1 and May 31 each year"
+  },
+  {
+   "entry": "appeal-court",
+   "doc": "278",
+   "as_printed": "on or before April 30 of the year in which the tax becomes payable"
+  },
+  {
+   "entry": "state-part",
+   "doc": "275",
+   "as_printed": "The state general levy is levied against commercial-industrial property and seasonal residential recreational property"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "local-sales-and-use-tax-rate-guide-2",
+   "page": 21,
+   "as_printed": "St. Paul 1.00%2 1.50% 0.50% 6.875% 9.875%"
+  }
+ ]
+}

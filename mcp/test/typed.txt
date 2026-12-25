@@ -1,0 +1,221 @@
+# 200 questions as people type them, written before any answer was seen. test/typed.mjs prints what the box says to each.
+# taxes
+why is my property tax going up in austin
+how much are property taxes in cherry hill nj
+property tax omaha
+what do people pay in proprety tax in plano texas
+does scranton have high property taxes
+highest property taxes in illinois
+which county in ohio has the lowest property tax
+property tax rate houston
+how much tax does mesa az collect
+whats the sales tax in chattanooga
+is there a city income tax in cincinnati
+when are property taxes due in cook county
+senior discount property tax georgia cobb county
+taxes in vermont
+does tennessee have income tax
+where do my taxes go in worcester
+why are taxes so high in new jersey
+property tax bozeman montana
+# crime and police
+is crime going up in memphis
+is it safe to live in gary indiana
+crime rate st louis
+how bad is crime in oakland
+murders in new orleans this year
+car thefts denver
+how many cops does phoenix have
+police budget minneapolis
+does lubbock spend a lot on police
+how much do we spend on police in savannah
+what does the sheriff cost in maricopa county
+police response time san jose
+who is the police chief in tulsa
+did crime go down in detroit
+is property crime up in portland oregon
+safest city in texas
+most dangerous city in alabama
+break ins in spokane
+crime in marfa tx
+police killings albuquerque
+arrests in fresno county
+# schools
+how much does philly spend per student
+class size in clark county nevada schools
+how many kids in houston schools
+are schools in mobile getting better
+teacher pay in tampa
+how much do teachers make in des moines
+best schools in raleigh
+graduation rate milwaukee public schools
+reading scores in mississippi
+are math scores going up in texas
+who pays for schools in denver
+is buffalo losing students
+how many teachers does omaha public schools have
+school spending per kid in boise
+does my kids school have enough teachers in fresno
+school board members in tucson
+seattle schools budget
+how many students in springdale arkansas schools
+first day of school in charlotte
+# water
+is the water safe in flint
+can you drink the tap water in jackson mississippi
+water quality newark nj
+is there lead in the water in chicago
+my water bill is so high in atlanta
+does santa fe have clean water
+pfas in wilmington nc water
+water violations in lubbock
+# money
+how much debt does chicago have
+is hartford broke
+what does nashville spend its money on
+where does the money go in el paso
+budget of fort collins
+total spending of king county wa
+how much does boston spend on parks
+library budget salt lake city
+how much does pittsburgh spend on roads
+fire department cost in tacoma
+how much money does dallas have
+is my town wasting money lowell ma
+how much does los angeles spend on homeless
+how much does new york city spend per person
+did san diego spend more this year
+what did columbus spend in 2023
+how much federal money does huntsville get
+does wichita pay for a bus system
+jail cost harris county
+health department spending allegheny county
+who gets paid the most by the city of miami
+contracts city of san antonio
+# work and pay
+how many people work for the city of buffalo
+city employees sacramento
+how much does the mayor of houston make
+unemployment in youngstown
+average salary in boise
+jobs in elkhart indiana
+are people losing jobs in detroit
+average pay in montana
+minimum wage in ohio
+how much do cops make in baltimore
+# people and homes
+population of bozeman
+how many people live in monowi nebraska
+is austin still growing
+which city in florida is growing the fastest
+is my town shrinking youngstown ohio
+biggest city in montana
+how old are people in the villages florida
+rent in denver
+how much is rent in ann arbor
+average rent san antonio
+is it cheaper to rent in dallas or houston
+home prices in boise
+how much is a house in cleveland
+median income mckinney tx
+how rich is scarsdale ny
+poorest county in kentucky
+poverty in detroit
+kids in poverty new mexico
+how many people own their home in peoria
+commute time atlanta
+how many people have no health insurance in texas
+how many immigrants live in miami
+who has internet in rural mississippi
+college graduates in madison
+cost of living in boise
+how many people moved to tampa
+homeless in seattle
+how many homeless people in portland
+# voting and who is in charge
+who is my congressman in boise
+who represents toledo in congress
+who are the senators from arizona
+who is the mayor of tulsa
+who is on the city council in reno
+when is the next city council meeting in raleigh
+what did the city council vote on in oakland
+where do i vote in milwaukee
+how do i register to vote in ohio
+how many people voted in cook county
+voter turnout in maricopa county
+how many registered voters in orange county ca
+do people vote by mail in denver
+who won the mayor race in jersey city
+is there an election coming up in wichita
+how did our senators vote on the big beautiful bill ohio
+did texas vote for trump
+# compare
+which is safer boise or spokane
+does denver or seattle spend more on police
+who has more debt chicago or houston
+raleigh vs durham taxes
+how does eugene compare to salem on police
+is omaha police spending normal
+is 5000 a year a lot for property tax in ohio
+which state spends the most on schools
+which state has the most debt
+which state has the lowest unemployment
+which cities in michigan are losing people
+top 5 cities in texas for police spending
+# small places and hard names
+police in haines alaska
+butte montana crime
+how big is hot springs arkansas
+truth or consequences nm water
+whats up with taxes in lake placid ny
+moscow idaho population
+paris texas police budget
+cairo illinois population
+is athens ga safe
+washington pa population
+kansas city schools spending
+st pete crime
+winston salem debt
+la crime
+nyc rent
+philly debt
+dc crime
+puerto rico population
+navajo nation budget
+guam population
+boonton nj population
+hell michigan
+greenwich ct income
+lake oswego property tax
+east st louis crime
+# spelling and odd forms
+polise spending cincinatti
+popluation of albequerque
+unemploymnet in pittsburg
+crime rate in indianopolis
+rent in minneaplis
+how much dose tuscon spend on parks
+WHAT IS THE POPULATION OF TOPEKA
+tulsa???
+police
+taxes
+43215
+my town
+hello
+what can you tell me about lincoln nebraska
+is it a good place to live knoxville
+how do i report a pothole in columbus
+trash pickup day in tempe
+building permit plano
+is weed legal in boise
+speed cameras in chicago
+car accidents in charlotte
+overdose deaths in dayton
+air quality in fresno
+911 response boston
+how do i get a birth certificate in dallas
+what time does the library open in provo
+who owns 123 main street akron
+my neighbor didnt pay his taxes in akron
+should i vote for the school levy in dayton

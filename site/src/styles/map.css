@@ -1,0 +1,24 @@
+/* One state up close: on the home page, on a state's page and on a county's. The same drawing, the same names. */
+.close1 { position: absolute; inset: 0; width: 100%; height: 100%; }
+.close1 path { vector-effect: non-scaling-stroke; } .close1 .near { fill: #13281d; stroke: #24402f; stroke-width: 1; } .close1 .co path { fill: #1b3728; stroke: #33513f; stroke-width: 1; } .close1 .co { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; } .close1 .edge { fill: none; stroke: #9db9a7; stroke-width: 1.5; pointer-events: none; } .close1 .dots { fill: none; stroke: #ffe29a; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+@media (hover: hover) { .stage:not(.at-town) .close1 .co:hover path { fill: #2b4c3b; } }
+.stepped .close1 .co path { fill: #162d21; } /* Around a press no county is the one that is meant. */
+.stepped.around .close1 .co path { fill: #1f3f2e; stroke: #41644f; } .stepped .close1 .co.on path { fill: #254a37; stroke: #9db9a7; } .stepped .close1 .edge { stroke: #587563; } .stepped .close1 .dots { stroke-width: 7; }
+/* Ohio's 1,300 townships would lie over the state like a carpet. They come one step closer. */
+.stage:not(.stepped) .dots.small { display: none; } .stepped .close1 .dots.small { stroke-width: 5; }
+.tags { position: absolute; inset: 0; pointer-events: none; }
+.nm { position: absolute; width: 0; height: 0; pointer-events: auto; color: var(--slab-ink); font: 700 14px/19px var(--text); white-space: nowrap; text-decoration: none; --on: #1b3728; text-shadow: 0 0 2px var(--on), 0 0 3px var(--on), 0 0 4px var(--on), 0 0 5px var(--on), 0 0 6px var(--on); }
+.nm::before { content: ""; position: absolute; left: -5.5px; top: -5.5px; width: 11px; height: 11px; border-radius: 50%; background: #ffe29a; box-shadow: 0 0 0 5px rgb(255 226 154 / .25); } .nm span { position: absolute; } .nm.at-r span { left: 10px; top: -9.5px; } .nm.at-l span { right: 10px; top: -9.5px; } .nm.at-a span { bottom: 10px; left: 0; transform: translateX(-50%); } .nm.at-b span { top: 10px; left: 0; transform: translateX(-50%); }
+.nm:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; } .nm:focus-visible { outline: none; } .nm:focus-visible span { outline: 3px solid var(--lamp); outline-offset: 3px; }
+/* The towns of the county next door can be pressed too, and stand back. */
+.nm.next-door { font-weight: 500; color: var(--slab-ink-2); --on: #162d21; } .nm.next-door::before { width: 7px; height: 7px; left: -3.5px; top: -3.5px; box-shadow: none; }
+.nm.mark { font-style: normal; pointer-events: none; }
+.ring { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border: 2.5px solid var(--slab-ink); border-radius: 50%; pointer-events: none; } .ring[hidden] { display: none; }
+/* Beside and above, or beside and below. */
+.nm:is(.at-ra, .at-rb) span { left: 6px; } .nm:is(.at-la, .at-lb) span { right: 6px; } .nm:is(.at-ra, .at-la) span { bottom: 2px; } .nm:is(.at-rb, .at-lb) span { top: 2px; }
+@container stage (min-width: 560px) { .nm { font-size: 16px; line-height: 22px; } .nm.at-r span { left: 12px; top: -11px; } .nm.at-l span { right: 12px; top: -11px; } .nm.at-a span { bottom: 12px; } .nm.at-b span { top: 12px; } .nm:is(.at-ra, .at-rb) span { left: 8px; } .nm:is(.at-la, .at-lb) span { right: 8px; } .close1 .dots { stroke-width: 4.4; } .stepped .close1 .dots { stroke-width: 9; } }
+.stage { container: stage / inline-size; }
+.back1 { z-index: 3; left: 0; top: 0; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px 0 var(--gut); border: 0; border-radius: 0; background: none; color: var(--slab-ink); font: 600 16px/1 var(--text); text-decoration: none; text-shadow: 0 0 4px var(--slab), 0 0 6px var(--slab); cursor: pointer; } .back1[hidden] { display: none; } .stepped .back1 { background: #13281d; } .back1::before { content: ""; width: 9px; height: 9px; border: solid; border-width: 0 0 2.5px 2.5px; transform: rotate(45deg); } .back1:hover { background: none; color: var(--slab-ink); text-decoration: underline; text-underline-offset: .25em; }
+.stage .maptip { white-space: normal; width: max-content; max-width: min(290px, calc(100vw - 24px)); } .stage .maptip b:only-child { font-size: 17px; }
+/* The same on the page of a state or a county, where it stands by itself. */
+.state-map { background: var(--slab); color: var(--slab-ink); --ink-2: var(--slab-ink-2); } .state-map .stage { position: relative; overflow: hidden; width: min(100%, calc(76svh * var(--shape, 1.16))); margin-inline: auto; } .state-map .back1 { position: absolute; padding-left: 16px; } .state-map .how1 { font-size: 15.5px; line-height: 1.4; color: var(--slab-ink-2); padding: 8px 16px 14px; min-height: 46px; } .state-map .how1 a { color: var(--slab-ink); font-weight: 700; margin-left: 8px; } .state-map .crop { width: 100%; }

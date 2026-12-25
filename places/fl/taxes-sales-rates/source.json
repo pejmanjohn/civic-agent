@@ -1,0 +1,37 @@
+{
+  "title": "Sales tax rates in Florida",
+  "publisher": "Florida Department of Revenue",
+  "url": "https://floridarevenue.com/taxes/taxesfees/Pages/discretionary.aspx",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The state's 6% and what each county adds to it, for the last three months of 2026 and from January 2027. The two together are the total. It is the same in every town of a county.",
+  "leaves_out": "Citrus and Collier counties, which add nothing, so the total there is 6%. The county's part stops after the first $5,000 of one big purchase. Hotel rooms, mobile homes and electricity.",
+  "headline": {
+    "asks": "What does Miami-Dade County add to Florida's sales tax?",
+    "answers": "1%, on top of the state's 6%."
+  },
+  "updates": "Every November, for the next year",
+  "next": "2027-11-15",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "fl/taxes-rules says what the state's law allows. This folder has the rate of each city and county.",
+  "measures": {
+    "added_all_county": {
+      "record": "taxes",
+      "label": "Sales tax the county adds",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "What the county adds to the state's 6%, everywhere in the county. Together they are the total. The county's part stops after the first $5,000 of one big purchase."
+    },
+    "state_rate": {
+      "record": "taxes",
+      "label": "The state's sales tax",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "The general rate for the whole state, before the county's part. Mobile homes, electricity and some machines have other rates."
+    }
+  }
+}

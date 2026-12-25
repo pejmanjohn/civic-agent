@@ -18,7 +18,7 @@ Open <http://127.0.0.1:8797/>. The MCP endpoint is `http://127.0.0.1:8797/mcp`. 
 
 - Build the database, checked answers and site data first. The loader reads the actual payee paths in `../build/site/payments` and checks each payee against the publishing policy. A missing privacy label or unpublished name stops the import. For an isolated synthetic dataset, use `npm run fixture`.
 - Build the data with [the engine](../docs/build.md). The loader discovers two-letter database names in `../build`. For a change to one database, including its checked answers, use `node scripts/load.mjs --local wa` or `node scripts/load.mjs --local us`. Set `MCP_BUILD` to read another build folder and `MCP_LOCAL_STATE` for a separate local directory when loading and serving. Set `SITE_DIR` to that build’s site output.
-- Stop the dev server before loading. Both commands replace the local D1 tables. If a load stops partway through, repeat it before starting the Worker.
+- Stop the dev server before loading. A load writes only the rows that differ from what the local D1 holds, so the second one is quick. If a load stops partway through, repeat it before starting the Worker.
 - [Vite](vite.config.ts) serves `../site/dist` when it contains an index page. Otherwise it uses [a local placeholder](placeholder/index.html). The placeholder has no place cards. Build the site after every data change and restart the Worker. [Route rules](src/routes.ts) link each figure to its place, school, district, state, vendor or source page.
 - `npm run dev` uses `cf dev` on loopback. `npm run build` runs `cf build` and writes local output under `.cloudflare/output/`. Neither publishes anything.
 
@@ -30,14 +30,23 @@ Read a place card from `GET /<place>.json` (for example `/id/boise.json`) with i
 | --- | --- |
 | `GET /next?for=<place>` or `/next/<id>` | Gives one thing to add or read, holds it for 15 minutes and offers another. `&begun=<id>` with its token says that work began: then it is held for 90 minutes and shows on the map. `./civic new` and `./civic read` send it. `&kind=check` gives a record to read. `&token=` returns the same thing. `&drop=<id>` with its token lets it go. A name that fits two places returns `which` and holds nothing. |
 | `POST /send` | A link to an official page, from somebody with no account. See below. |
-| `GET /live.json` | The file a workflow writes to the `live` branch, joined with the holds that somebody has begun. Kept for a minute. If GitHub is silent, it uses the last good copy. |
+| `GET /live.json` | The file a workflow writes to the `live` branch, joined with the holds that somebody has begun. Kept for a minute. If GitHub is silent, it uses the last good copy. `?place=or/eugene` adds `given`: what people sent for that place, with no account. |
 | `POST /address` | Everybody who decides something at a street address. See below. |
 | `GET /who/<town>` | The same for a town, to pass on. |
-| `GET /next?keep=1` | For an agent that takes one thing after another. `&token=` with the same token gives the next one, `&drop=<id>` lets one go first, and `&kind=check` gives only records to read. |
+| `GET /next?keep=1` | For an agent that takes one thing after another. `&token=` with the same token gives the next one, `&skipped=<id>` or `&drop=<id>` lets one go first, and `&kind=check` gives only records to read. |
+| `&failed=<id>&word=<word>` | It didn’t work out. The word is `closed`, `gone`, `unreadable`, `unsure`, `unproven`, `time` or `other`. Nothing else is kept. |
+| `&stop=1&open=<id>,<id>` | Lets go of what isn’t finished. What was sent stays theirs until GitHub shows it. |
+| `&look=1` | For somebody who only looks. Nothing is held, written or counted against their two holds a minute, and `token` is empty. What has a page we know comes first, the place’s own before its neighbors’. When the place has none, `note` says what is missing and gives its website, or says that nothing is missing. `then` has the address that gives exactly the same thing and holds it. |
+| `&minutes=10`, `&about=schools` | Only what fits the time somebody has, and what they care about: `schools`, `taxes`, `police`, `council`, `elections` or `money`. `for=schools in oregon` does both. |
+| `GET /served.json?month=2027-01` | In how many answers each record was cited. Counts under 5 are left out. |
 
-[engine/wanted.py](../engine/wanted.py) writes the lists at the end of the build. [vite.config.ts](vite.config.ts) puts them beside the pages. [src/next.ts](src/next.ts) looks in this order: a checked statewide file, the place's own missing squares, the governments that serve it, something to read in the state, the rest of the state's list, and the country's list. One SQL statement picks and holds, so two people at once never get the same thing while another is free.
+[engine/wanted.py](../engine/wanted.py) writes the lists at the end of the build. [vite.config.ts](vite.config.ts) puts them beside the pages. [src/next.ts](src/next.ts) looks in this order: the place’s council, when its papers are on a system we read, a checked statewide file, the place's own missing squares, the governments that serve it, something to read in the state, the rest of the state's list, and the country's list. One SQL statement picks and holds, so two people at once never get the same thing while another is free.
 
-**An agent that keeps going** gets, in this order: a record that waits for a reader, when more than ten wait; the statewide files that light the most places; a published record whose next one is due; the first missing records of the places most people live in; and pages nobody has found. It can have five things out at once. Each one that comes back as a pull request or a read lets it have one more, up to twenty. With no room left it gets `wait`, in seconds, and nothing to take. [test/keep.test.mjs](test/keep.test.mjs) runs 200 of them through 50 things each.
+**An agent that keeps going** gets things in the order of [registry/order.json](../registry/order.json), and so does somebody with no place in mind. Move a line there to change it. The lists are in `/wanted/keep/index.json`. When none has anything free, it hears so and stops. It can have five things out at once. Each one that comes back as a pull request or a read lets it have one more, up to twenty. With no room left it gets `wait`, in seconds, and nothing to take.
+
+**What fails is remembered** in `tried`, for 90 days: the id, a random name for the loop, the hour, one word, and which version of the line it had. Everybody else waits a day, and that loop never gets it again. After two failures with the same word it isn’t a file to add any more. It is a question for the next agent, in our own words ([src/tried.ts](src/tried.ts)), and the answer is a better line in [registry/wanted](../registry/wanted). After four, nobody gets it for a week, or until that line changes. The next agent always hears what went wrong. But what agents say can hold back or turn at most 20 things, and one more for every four pull requests that came in a week, because one person can say it as often as they like.
+
+[test/keep.test.mjs](test/keep.test.mjs) lets 200 agents empty the list. `node test/day.mjs day 1000 24` plays a thousand of them on one day, and `node test/day.mjs month` plays one person after a month with nobody. Both need `./civic build`.
 
 Link previews, crawlers, pages read ahead and `HEAD` get nothing and hold nothing. One address gets two new holds a minute. After that it still gets an answer, with `token` and `held_until` empty. Without `LIVE`, `/next` still answers and holds nothing.
 
@@ -55,24 +64,46 @@ Every answer is JSON with `ok` and `say`. `say` is ready to show as it is, as te
 
 ```json
 {"ok": true, "place": {"id": "or/eugene", "name": "Eugene, Oregon"}, "record": "budget", "waiting": 1,
- "say": "Thank you. The next agent that takes Eugene’s budget opens your link."}
+ "say": "Thank you. Eugene’s page says now that somebody sent it (https://civic.sh/or/eugene). The next agent that takes Eugene’s budget opens it."}
 ```
 
 | `ok` | Status | `why` | When, and what else comes with it |
 | --- | --- | --- | --- |
 | true | 200 | | Kept, or kept before. `waiting` counts the links nobody has opened yet for this place. |
-| true | 200 | | `known: true`: we have that page. `enough: true`: three wait for this record already. Neither keeps the link. |
+| true | 200 | | `known: true`: we have that page. `enough: true`: three wait for this record already. Neither keeps the link. `settled: true`: the federal list says that this .gov name is the place’s, so its page shows it already. |
 | false | 422 | `official` | We can’t tell whose site it is. `github` is the form with the three fields filled in. |
 | false | 422 | `address`, `secure`, `forwards`, `long` | It isn’t a web address, starts with http://, sends people on to another page, or is too long. |
 | false | 409 | `here`, `opened` | We have the record, and `page` is where. Or an agent opened that link, and it wasn’t the record. |
-| false | 429 | `often`, `full` | Two links a minute from one address, and 1,000 a day from everybody. `github` still works. |
+| false | 429 | `often`, `full` | Two links a minute from one address, 20 a day for one place, and 10,000 a day from everybody. `github` still works. |
 | false | 400, 404, 415 | `address`, `place`, `record` | Something is missing or unknown. |
 | false | 422 | `record` | Lists of payments can hold private names. |
 | false | 403, 503 | `origin`, `down` | It came from another website. Or it couldn’t be kept just now. |
 
-Show how many links wait with `links_waiting` in `/live.json`, by place id. The site never shows a link that somebody sent.
+**A town’s own website** goes the same way, with `"record": "website"`, when we know none for the place, or when ours is wrong. We know none for about 23,000. `"on"` can name the page of the county or the state that links to it.
 
-[src/links.ts](src/links.ts) keeps the place, the record, the link and the day, and nothing about who sent it. It never opens a link. It takes the place’s own website, its county’s and its state’s, any `.gov`, `.edu` for a school, and a document host such as Legistar when the place’s own name is in the address. [engine/wanted.py](../engine/wanted.py) makes the list of those hosts from the addresses in our own records. `/next` offers the first link that came in, after pages that agents found, as `"known": "sent"`. `&wrong=<id>` with the token of whoever holds the record throws it out for good, and `./civic next --wrong-page <id>` sends that. A link that nobody opens goes after 90 days.
+1. **At once.** The federal list of .gov names ([registry/websites/gov.csv](../registry/websites/gov.csv)) says who holds each. When it gives this name to this place, and we know no website, the page shows it. Nobody opens anything.
+2. **Otherwise it waits, and only the front page is kept.** `GET /send/websites.json` gives the oldest 200 to our own program, and `?after=` the next. [addresses.yml](../.github/workflows/addresses.yml) opens them on GitHub and holds no token. It looks for the place’s name, its state, its offices and its ZIP code. Anybody can buy a name and write all of that on a page, so somebody official has to vouch for it: an official domain, a link on the website of the county or the state, or the EPA, whose list says where the town’s own water system gets its mail ([registry/websites/water.csv](../registry/websites/water.csv)). A page on a website that we don’t know waits for the same check, so `/send` keeps its front page as the website, too. One yes from the person is enough.
+3. **`live.json` says what became of it,** and the page shows it from then on, without a publish. An address that isn’t proven is never written there, only a fingerprint of it. It goes after a week.
+
+Our own list wins over the federal one. The owner takes a website off its page with `hold id/boise/website` ([docs/owner.md](../docs/owner.md)).
+
+**The page of the place shows that it arrived.** It asks `/live.json?place=<id>`. Each line of `given` has the `record`, `since`, and a `state`: `waiting`, `shown` or `unsure`. Only `shown` has the address. `needs: "website"` is on a page that waits until we know whose website it is on. When that website came with the page, both have the same `since`, and the page of the place speaks of one address, because the person sent one. The words are in [site/src/country/coming.ts](../site/src/country/coming.ts). No page and no answer says when the program comes by, because GitHub’s clock keeps no time.
+
+**How much one person can fill.** One address can send 2,880 links a day, and a day has room for 10,000. A place takes 20. So one address that never stops can fill 144 places for that day, and shuts none of the others. Only two rows count: one for the place and one for everybody.
+
+**What a thousand people a day cost: nothing extra.** Counted by a local D1 on December 25, 2026, with 30 days of a thousand people a day in its tables: 60,000 rows of what they asked for, 75,000 links and 2,500 holds. Everybody here is the first of their minute at their location, which is the dearest case.
+
+| One person | Rows read | Rows written |
+| --- | ---: | ---: |
+| Looks twice (`/next?look=1`) | 40,872 | 0 |
+| Sends a page, and one on a website that we don’t know | 56 | 21 |
+| Opens the town’s page twice (`/live.json?place=`) | 1,176 | 0 |
+| A thousand of them every day, in a month | 1.3 billion | 0.6 million |
+| [Included in the plan](https://developers.cloudflare.com/d1/platform/pricing/) | 25 billion | 50 million |
+
+What grows with everybody is added up once an hour, and never once a minute in each location: what people asked for took 60,000 rows each time.
+
+[src/links.ts](src/links.ts) keeps the place, the record, the link, the day and the minute, and nothing about who sent it. It never opens a link. It takes the place’s own website, its county’s and its state’s, any `.gov`, `.edu` for a school, and a document host such as Legistar when the place’s own name is in the address. [engine/wanted.py](../engine/wanted.py) makes the list of those hosts from the addresses in our own records. `/next` offers the first link that came in, after pages that agents found, as `"known": "sent"`. `&wrong=<id>` with the token of whoever holds the record throws it out for good, and `./civic next --wrong-page <id>` sends that. A link that nobody opens goes after 90 days.
 
 ## Who decides at an address
 
@@ -129,11 +160,13 @@ The [Cloudflare stateless handler](https://developers.cloudflare.com/agents/mode
 
 Try `find_data` with `{"query":"Portland police"}`. Check the chosen place and alternatives. Ask which government the caller meant before using any of the numbers. Give a state or a full id such as `or/portland` on the next request. Without a place, the server asks which government you mean. A Washington-specific checked answer, agency, checkbook or state reference can supply context. Any assumption comes first.
 
+**Taxes.** Ask `find_data` “I'm 66 and own a home in Ravenswood, West Virginia, do I get a break on property tax” or “what is the sales tax in Kansas City, Missouri”. [src/taxes.ts](src/taxes.ts) tells what the question is about, takes the rules of the state from `<state>/taxes-rules` and the rate of the place from `<state>/taxes-sales-rates`, and answers with the section of law, the day it was read and who to ask. [src/straight.ts](src/straight.ts) asks it first, so `find_data`, `/answer`, `compare`, `search` and an address such as `/oh/ask/home-tax-seniors` or `/wa/seattle/ask/sales-tax` all say the same. For a state whose law nobody has read yet, [src/unheld.ts](src/unheld.ts) says so. A state's rules hold in every town, so they answer for a town we don't know by name. An amount whose year has passed says so. A rate that is already decided for the next quarter comes with its date. [docs/tax-rules.md](../docs/tax-rules.md) says how the folders are written. A question about money collected, a levy or a vote goes on as before. `place` with `record: "taxes"` lists the state's rules beside the town's own numbers.
+
 **What a question means** is worked out once, in [src/straight.ts](src/straight.ts), and `find_data`, `compare`, `get_figures`, `search` and the place's page all give that one number. [src/wording.ts](src/wording.ts) puts the question into one set of words, so that kids, children and pupils are students, and cops are police. [src/asks.ts](src/asks.ts) lists the subjects, how people ask for each, and the sentence it gets. [src/book.ts](src/book.ts) reads everything about one place and picks the year to trust by the rules of [engine/facts.py](../engine/facts.py), which writes the pages. The reply says it in fields, too: `meaning` has the place, the measure, the category, the year asked for and the year given, what it is counted for, and `covers`, which is “in all” or names the part, such as “only police, for each resident”. A year that was asked for and isn't here is said first.
 
 When we don't hold something, that comes first, then who has it. [src/unheld.ts](src/unheld.ts) lists what only sounds like a record here: a ballot drop box isn't a count of ballots, and a pothole isn't road spending. A word that is left over makes a question narrower than what we hold, so “police overtime” never gets the whole police budget as its answer. That number is under `closest`, by its own name. A name that is also an ordinary word, such as Agenda, Kansas, is a place only when the sentence uses it as one ([src/ordinary.ts](src/ordinary.ts)). [src/guard.ts](src/guard.ts) sends danger to 911 and 988, and keeps ballots, private people and single homes out of the records.
 
-To add a subject, add it to `asks.ts`, and add its five ways of asking to [test/wordings.mjs](test/wordings.mjs). `npm test` checks the words. `npm run test:meaning` checks the numbers.
+To add a subject, add it to `asks.ts`, and add its five ways of asking to [test/wordings.mjs](test/wordings.mjs). `npm test` checks the words. `npm run test:meaning` checks the numbers. `npm run test:addresses` opens about 900 answers at their addresses and follows every link they offer. `npm run test:taxes` asks 60 homeowners' questions, at least one for each state.
 
 **The question box.** `POST /answer` with `{"q":"how much do the cops cost in Tulsa"}` gives the same answer as `find_data`, in the shape that the home page draws ([src/answer.ts](src/answer.ts)). Add `"place":"ok/tulsa"` on a place's page, for a question that names none, and `"typing":true` while somebody is still typing. Then nothing slow runs. `GET /answer?q=` does the same. It runs no AI.
 
@@ -142,14 +175,33 @@ To add a subject, add it to `asks.ts`, and add its five ways of asking to [test/
 | `kind` | `answer`, `choose` (which place?), `missing`, `place` (only a place) or `urgent` |
 | `question` | Always our question. Nothing that somebody typed is in a reply, an address, a count or a log. |
 | `say`, `line`, `cannot` | The answer with `**` around its number, one line of context, and what the record can't say |
-| `instead` | Said first when the number is counted for a district or a county |
+| `word` | “Down.”, “Durham.” or “More than most.”, only when the numbers have earned it. It is never repeated in `say`. |
+| `instead` | Said first when the answer isn't quite what was asked: a year we don't have, or a number counted for a district or a county |
 | `more` | What to ask next, best first. Each has an answer. `say` is there except for comparisons. |
 | `choose` | Places it could be. It also comes with an `answer`, when the largest of several was taken. |
-| `missing` | `who` has it and at which `url`, a `note`, and the line that adds it in `ask`. Without a `record`, nobody should add it. |
+| `missing` | `question` is the thing itself as a heading, such as “The rules for taxing homes in Polk County”. `who` has it (“The City of Utica”, never empty when we know the place), a `note`, and the line that adds it in `ask`. There is a `url` only when somebody opened that page, with what it holds in `page` and how many places it would light in `lights` and `of`. Without one, `find` has the words for a web search. Without a `record`, nobody should add it. |
 | `near` | With `missing`: the closest thing we do hold, under its own question |
 | `draw`, `source`, `as_of`, `place`, `link`, `picture` | What to draw, where it comes from, and its own address |
 
-Each answer has an address made only of a place and a subject: `/ok/tulsa/ask/crime`, `/ok/tulsa/ask/police-over-time`, `/ok/tulsa/ask/police-compared`, `/nj/ask/tax-bill/most-counties`, `/nc/raleigh/ask/roads/nc/durham`. With `.json` it is the same answer, kept for a day. A made-up place or subject is 404. A subject we don't hold, such as `/ok/tulsa/ask/sales-tax`, opens and says who has it. `/answer` counts toward the 120 requests a minute, and lists and comparisons also toward the 30 that `rank` and `compare` share.
+**The people who are elected** have lists of their own, so [members-answer.ts](src/members-answer.ts) comes before the subjects. It cuts what [congress.ts](src/congress.ts) and [legislature.ts](src/legislature.ts) know to a word and a sentence: “How did Ted Cruz vote on the One Big Beautiful Bill Act? Yes.” Who sits in a state's legislature is at `/id/boise/ask/legislature`. For a state without a list, that address says who knows. How a town voted is an election result, and never the number of people who voted.
+
+**What we don't have.** [who.ts](src/who.ts) names whoever really has it. A word for a part that is inside a number, such as gravel roads or a one-bedroom, gets the whole number and hears that first (`parts` in `asks.ts`). A comparison that wouldn't be fair is `missing` too, with the number itself as the closest thing. When a place has a file of its own, [own-file.ts](src/own-file.ts) looks there before the box says no: Seattle's murders, or how Amherst voted. It takes only the kind of record that was asked for, with a word of the question in its own name, because something near isn't an answer. `npm run test:readers` holds what ten readers asked.
+
+**A council's answer** comes from the same place as `find_data`'s, and has two slots more. `word` is said first and large: "December 29.", "Passed.", or the name of the mayor or chair. `council` is what to draw:
+
+| `council.as` | What is in it |
+| --- | --- |
+| `meeting` | `body`, `date`, `time`, `room`, `agenda` ("out" or "not yet"), `items`, `url` of the agenda. "In 3 days" is worked out in the browser, from `date` |
+| `vote` | `title`, `date`, `what`, `yes`, `no`, `sides` with the names on each side, `url`. The names of those who said yes are there only when somebody said no |
+| `people` | `rows` with `name`, `seat` and `until`, and `url` |
+
+`say` stands alone without `word`, and `line` has at most 150 characters. Addresses: `/ca/fresno/ask/minutes`, `/ask/council`, `/ask/council/member-3661`, `/ask/council/mayor`, `/ask/decisions`, `/ask/decisions/item-500394`. The same addresses with `council:` in front are ids for `search` and `fetch`. A council that isn't here gives `kind: "missing"`, and `missing.note` says when a program could bring it in.
+
+**What the owner hides** goes through one place, `without()` in [src/hide.ts](src/hide.ts): every page, table and answer leaves the Worker there. It looks once a minute, behind an answer that goes out. Files that skip the Worker, such as share pictures, therefore never quote a council's title.
+
+**When there is a word.** The page prints it across the screen, so [sure.ts](../site/src/country/sure.ts) decides. A count such as crimes is up or down when the first and the last year differ by three times what chance does and by a twentieth, and no step between goes the other way by half as much as the whole change. Under 100 a year, or after a jump of half in one year, there is no word, and the answer says why. The pages follow the same rule from [engine/sure.py](../engine/sure.py). `npm test` runs both on 6,000 lists, so they can't drift apart, and `npm run test:words` looks at 8,000 places for a word that contradicts its own sentence.
+
+Each answer has an address made only of a place and a subject: `/ok/tulsa/ask/crime`, `/ok/tulsa/ask/police-over-time`, `/ok/tulsa/ask/police-compared`, `/nj/ask/tax-bill/most-counties`, `/nc/raleigh/ask/roads/nc/durham`. Each opens as a page, with `.json` as the same answer for a program, and at `/card/<address>.png` as the picture that its link shows in a message. [answer-page.ts](src/answer-page.ts) makes all three from one answer and keeps each for a day, or until the next publish. A copy that is kept doesn't count against anybody's limit. A made-up place or subject is 404. A subject we don't hold, such as `/ok/tulsa/ask/sales-tax`, opens and says who has it. Search engines are asked to leave that page out. `/answer` counts toward the 120 requests a minute, and lists and comparisons also toward the 30 that `rank` and `compare` share.
 
 **Congress.** Ask `find_data` “who represents Medora, Illinois in the U.S. House” or “did Medora, Illinois’s representative vote for the One Big Beautiful Bill Act”. [src/congress.ts](src/congress.ts) joins three national sources: the land each place has in each House district, who holds each seat, and how every member voted. That covers the recorded votes of this Congress that decided something: bills, nominees, war powers, impeachments and amendments. What is still missing comes from `leaves_out` in the source, so the answer changes when somebody adds it. A question about 2023 hears that the votes start in January 2025. “How has my representative voted lately” gives the ten newest and how many votes they missed. A name has to match in full, so the SAVE Act never brings back the Save Our Seas Act. Other words, such as “tariffs” or “the shutdown”, are looked up in official titles and in the Library of Congress’s summaries. It uses today’s date, so on January 3, 2027, it switches to the new districts and stops naming members whose terms ended, until the new list is loaded. A name that fits towns in several states gets a question back. A bill we don’t hold gets `not_held`, never a guess.
 
@@ -252,12 +304,14 @@ The test runner loads an isolated fixture and starts seven servers from loopback
 | `npm run test:real` | Source values and five timed client calls per example |
 | `npm run test:answers` | Check every finished question against the loaded search and fetch results |
 | `npm run test:everyday` | Ask questions the way people do and check which page comes first |
+| `npm run test:taxes` | [60 questions](test/taxes.tsv) about home taxes and sales tax, one or more for each state, each with facts from a reader who didn't see our answers |
 | `npm run test:expanded` | Check comparison refusals, national pairs and unrounded calculations against Python |
 | `npm run test:questions` | Ten questions through the MCP SDK with checked follow-up calls |
 | `npm run test:links -- /path/to/build` | Verify every distinct local page against its built HTML, payee search strings and the 404 response. Start the server with `SITE_DIR=/path/to/build npm run dev`. |
 | `npm run test:regression` | Payment grouping, SQL warnings, comparison notes and school figures |
 | `npm run test:rank` | Five rankings checked against SQLite, reporting breaks, likely errors and a vendor spelling hint |
 | `npm run test:meaning` | 169 questions, each said five ways: one place, measure, category, period and number from `find_data`, `/answer` and its address, `compare`, `get_figures`, `rank` and the place's page, and 72 that have to get a plain no. Set `MCP_LOCAL_STATE` to the loaded state and `SITE_DIR` to the site build. `PART=1/4` runs a quarter. |
+| `npm run test:words` | Every answer with a direction at 8,000 places: the word never says the opposite of its sentence. Set the same variables as for `test:meaning`. `PART=1/4` runs a quarter. |
 | `npm run test:same` | The number a question gets against the one on the page, at every seventh place, or at each with `EVERY=1`. Set `MCP_BUILD` to the folder with `us.db`. |
 | `npm run test:peers` | The places that `compare` stands beside 475 others, against the ones on their pages. Set `MCP_BUILD` to the folder with `us.db`. |
 | `npm run test:analysis` | [40 fixed questions and SQL statements](test/analysis.tsv) checked against the built database. Waits across quota windows. |
@@ -290,8 +344,37 @@ These are estimates, not bills. A visitor opens four pages, keeps one open for a
 
 Scripts, fonts, pictures, maps and downloads skip the Worker (`runWorkerFirst` in [cloudflare.config.ts](cloudflare.config.ts)). Before that, a visitor made about 28 Worker requests. Pages still go through it, because it fills in places and sends http to https. A place page is kept for a day in each location, and `/live.json` for a minute.
 
-## Database versions
+## What a publish writes
 
-[The loader](scripts/load.mjs) uses two D1 bindings each for Washington and the United States. Other states share one binding between lookups and analysis. The national import excludes cards, coverage, links, local sources, local measures and local entries. Local records come from the state databases. The site supplies coverage and sources in 64 card files per state under `/cards`, and neighbors under `/near`. It replays the checked answers, validates payee privacy, checks counts and payment cents, and rebuilds indexes and the national figures view. Use `node scripts/load.mjs --hash us` to print the first twelve hexadecimal characters of the import digest. This command uses local files only.
+Cloudflare bills D1 by rows written: 50 million a month are in the plan, and each million more costs $1. A row counts once for its table and once for each index. A row read costs a thousandth of that. So a publish reads freely and writes only what differs.
 
-The [publisher](scripts/publish.mjs) supplies `CIVIC_LIVE=1`, `CIVIC_LIVE_DB` with the id of `civic-live`, and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. The remote loader accepts only the matching `civic-<code>-<digest>-lookups` or `civic-<code>-<digest>-rankings` database. Each batch records its step in the same transaction so an interrupted import can resume. Never change one of these databases in place.
+1. **A file for each database.** [The loader](scripts/load.mjs) writes `build/d1/<code>.db`, a SQLite file that holds the database as if it were filled from nothing. The national file excludes cards, coverage, links, local sources, local measures and local entries. Local records come from the state files. The loader replays the checked answers, validates payee privacy, checks counts and payment cents, and builds indexes and the national figures view.
+2. **Fingerprints.** [sync.mjs](scripts/sync.mjs) cuts every table into parts of about 1,000 rows and keeps one fingerprint for each part in `civic_parts`, in the file and in the database. `civic_release` holds one fingerprint of the whole database. Run `node scripts/load.mjs --file us /tmp/us.db` to write a file and print that fingerprint. This uses local files only.
+3. **Only the difference.** The publisher compares fingerprints, reads the rows of each part that differs, and writes the rows that are new, changed or gone. Then it reads those parts back and checks them against the file. A part says it is right only in the request that makes it so. A publish that stops is repeated, and goes on with the parts that are left.
+4. **Two databases take turns.** The site reads one database for each state. A publish never changes that one. It changes the other, checks it, and moves the site to it with the new Worker version. Washington and the country each have two pairs, one for lookups and one for rankings and SQL, so that a slow ranking can't hold up a lookup.
+5. **Nothing changed, nothing written.** A database whose fingerprint matches is left alone, and the site keeps reading it.
+6. **A table that mostly changed is made again.** Taking a row out and putting another in counts both. When that would cost more than filling a table of 10,000 rows or more from nothing, the publisher fills it from nothing.
+
+Measured on December 24, 2026, with the row counter of the local D1, which matched Cloudflare's own count to the row on a trial database:
+
+| Publish | Rows written before | Rows written now |
+| --- | --- | --- |
+| Nothing changed | 0 | 0 |
+| One town's budget, 151 figures | 21,000 in a small state, 20 million in Washington | about 1,000 |
+| One number corrected | all of that database | 5 to 20 |
+| A statewide file, 58,000 figures for 5,796 places | 1 to 20 million | about 320,000 |
+| A new column in a national table of 93,000 rows | 31.8 million | about 370,000 for each copy |
+
+Each figure of a state is five rows, because the table has four indexes. The other database of the pair gets the same change at the next publish that touches that state, so a change is written twice in all.
+
+**The guard.** Before it writes, the publisher says how many rows the publish needs and how many the account has written this month, from `cf d1 insights databases`, the numbers Cloudflare bills by. If the two together pass 50 million, it writes nothing and prints a word. Only the owner can let that one publish through: by starting the Publish workflow by hand with that word as `allow`, or with `CIVIC_ALLOW` on their own computer. The word fits one build and no other. A month starts on the day the Cloudflare bill renews, the 6th, which is `BILLING_DAY` in [publish.mjs](scripts/publish.mjs). `cf accounts subscriptions get` shows it.
+
+**Going back.** `node scripts/publish.mjs --rollback <version>` moves the site back to an earlier Worker version and the databases it read. It first checks that each of them still holds what that version read, from the fingerprints in the version's `RELEASE` binding. The release before the current one is always whole. An older one may have been written over. Then publish the commit you want: it costs only the difference. Don't use Rollback in the Cloudflare dashboard while a publish runs, or for anything older than the release before.
+
+**Numbers that stay.** National tables refer to places, sources, measures, categories, periods and editions by numbers that the build hands out in the order it meets them. One new national source in the middle of that order would give every later one another number, and 20 million rows would differ where a few thousand changed. So before it compares, the publisher reads the numbers the site's database has ([numbers.mjs](scripts/numbers.mjs)). When the new file would number something another way, the loader writes the file again with `CIVIC_KEYS`: what is there keeps its number, and what is new gets the next one after the highest. It then counts the rows under each name in the build and in the file, and stops when they differ. Between the builds of two branches this took the difference from 20.9 million rows to 11,390.
+
+**What it stores.** Two sets of two copies of the national and the Washington database are about 5.8 GB at Cloudflare, and the other states 0.7 GB. That is 6.4 GB where the plan includes 5, so about $1.10 a month. Before, with every release kept, it was 18.3 GB. Two changes would bring it under 5 GB, and neither is made yet: the sentences for place pages (`facts`, 310 MB in each national copy) as files beside the pages, like the cards, and one index fewer on Washington's figures (110 MB in each copy).
+
+**Check it.** `node test/week.mjs <build> <empty folder>` plays a week of publishes against the local D1 and compares every database, row by row, with one filled from nothing: a first publish, a town's budget, a statewide file, a corrected number, a removed record, a new shape, a stop in the middle and a rollback. `npm test` runs [sync.test.mjs](test/sync.test.mjs), which makes 60 random changes with small parts and stops publishes at random, and [publish.test.mjs](test/publish.test.mjs), which plays the publisher against a pretend Cloudflare. After a data build, `node scripts/publish.mjs --plan` writes the files and says what the next publish would write and cost, by database and table. After `--prepare`, `--audit` reads every row the site reads and compares it with the files of the build. Neither writes anything at Cloudflare.
+
+The [publisher](scripts/publish.mjs) supplies `CIVIC_LIVE=1`, `CIVIC_LIVE_DB` with the id of `civic-live`, `CIVIC_RELEASE` with each database's fingerprint, and `CIVIC_DATABASES`, a JSON object keyed by code with `lookups` and `queries` ids. It only writes to databases named `civic-<code>-<number>` or, from before December 25, 2026, `civic-<code>-<digest>-lookups` and `-rankings`, and never to one the live Worker reads. At the end it lists the databases that neither this release nor the one before uses, with their size. Storage past 5 GB costs $0.75 a GB each month, so delete those.

@@ -10,7 +10,7 @@
   "next": "2027-05-31",
   "beside": "School accounts only. See us/spending-governments for all government services.",
   "covers": "School finances in 2013-14, 2018-19 and 2023-24. Census state tables and the federal district survey cover the states and DC. Puerto Rico comes from the National Public Education Financial Survey. Dollars do not account for inflation.",
-  "leaves_out": "No Puerto Rico debt balance or systems without matching IDs. Estimated means the publisher filled in at least one part. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high.",
+  "leaves_out": "No Puerto Rico debt balance or systems without matching IDs. Estimated means Census filled in more than half. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high.",
   "measures": {
     "federal": {
       "record": "spending",
@@ -91,6 +91,14 @@
       "unit": "usd",
       "basis": "filed_actual",
       "definition": "Puerto Rico's spending on facilities and land, excluding equipment. This includes more than construction.",
+      "topic": "schools"
+    },
+    "estimated_share": {
+      "record": "spending",
+      "label": "Share Census estimated",
+      "unit": "percent",
+      "basis": "context",
+      "definition": "Percent of the named amount that the Census Bureau filled in itself, from its own mark on each part. Above 50% means most was estimated. 100% where it filled in the number of students.",
       "topic": "schools"
     }
   },

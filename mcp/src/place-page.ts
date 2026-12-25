@@ -2,9 +2,11 @@ import { gunzipSync } from "node:zlib";
 import { Buffer } from "node:buffer";
 import { bucket } from "./buckets.ts";
 import { resolve } from "./lookup.ts";
+import { publicBase } from "./config.ts";
 import { pages } from "./routes.ts";
 import { cardFor } from "./cards.ts";
 import { machineCard } from "./machine.ts";
+import { fill } from "./template.ts";
 import { view, type Near } from "../../site/src/country/view";
 import { slots, nameOnly } from "../../site/src/country/slots";
 
@@ -46,59 +48,13 @@ async function pageSlots(db: D1Database, assets: Fetcher, url: URL, id: string) 
 }
 
 function render(template: Response, id: string, name: string, content?: ReturnType<typeof slots>) {
-  const fields: Record<string, string> =
-    content ?? nameOnly(id, name, names(id.split("/")[0])[id.split("/")[0]] ?? "");
-  const { title, description } = fields,
-    url = pages.government(id);
-  const html = new HTMLRewriter()
-    .on('body[class="night"]', {
-      element(e) {
-        if (!fields.ground) e.removeAttribute("class");
-      },
-    })
-    .on("title", {
-      element(e) {
-        e.setInnerContent(title + " | civic.sh");
-      },
-    })
-    .on('meta[name="robots"][content="noindex"]', {
-      element(e) {
-        e.replace('<link rel="canonical" href="' + escape(url) + '">', { html: true });
-      },
-    })
-    .on('link[rel="canonical"]', {
-      element(e) {
-        e.setAttribute("href", url);
-      },
-    })
-    .on("[data-place]", {
-      element(e) {
-        const field = e.getAttribute("data-place")!;
-        if (field === "squares-section" && !fields.squares) e.remove();
-        if (!Object.hasOwn(fields, field)) return;
-        if (!fields[field]) e.remove();
-        else e.setInnerContent(fields[field], { html: true });
-      },
-    });
-  for (const [selector, value] of [
-    ['meta[property="og:title"],meta[name="twitter:title"]', title],
-    [
-      'meta[property="og:description"],meta[name="description"],meta[name="twitter:description"]',
-      description,
-    ],
-    ['meta[property="og:url"]', url],
-    ['meta[property="og:image"]', new URL("/card/" + id + ".png", url).href],
-    ['meta[property="og:image:alt"]', description],
-  ])
-    html.on(selector, {
-      element(e) {
-        e.setAttribute("content", value);
-      },
-    });
-  const headers = new Headers(template.headers);
-  for (const key of ["etag", "last-modified", "content-length", "content-encoding"]) headers.delete(key);
-  headers.set("Cache-Control", content ? day : "no-store");
-  return html.transform(new Response(template.body, { headers, status: content ? 200 : 503 }));
+  const [state] = id.split("/");
+  return fill(template, content ?? nameOnly(id, name, names(state)[state] ?? ""), {
+    url: pages.government(id),
+    picture: publicBase + "/card/" + id + ".png",
+    status: content ? 200 : 503,
+    cache: content ? day : "no-store",
+  });
 }
 
 function names(id: string): Record<string, string> {

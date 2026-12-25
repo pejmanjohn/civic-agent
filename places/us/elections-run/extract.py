@@ -169,8 +169,9 @@ class Places:
             ids = [self.by_geoid[code[:7]]] if code[:7] != KANSAS_CITY else []
             return ids + [self.county(CITY_OFFICES[code[:7]])], "city office"
         if code[5:] == "00000":
-            found = self.county(code[:5])
-            return ([found], "code") if found else ([], "")
+            found, own = self.county(code[:5]), self.by_geoid.get(code[:5])
+            # Brooklyn's voters are New York City's, and Kings County's too.
+            return ([found, own] if own and own != found else [found], "code") if found else ([], "")
         town = (fips, code[5:])
         found = self.towns.get(town) or self.city_of_town.get(town) or self.by_geoid.get(fips + code[5:])
         if found and bare(name) == bare(found.split("/")[1].replace("-", " ")):

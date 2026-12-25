@@ -1,0 +1,63 @@
+name: Councils
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: councils
+  cancel-in-progress: false
+
+jobs:
+  # Asks each council's meeting system what is new, with no AI. It opens pages of many cities, so it holds no right to write.
+  # A city that is down, or says something odd, keeps yesterday's records.
+  ask:
+    name: Ask every council's meeting system
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          python3 -I .github/ci/councils.py ask | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: councils
+          path: councils.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  save:
+    name: Check and save what is new
+    needs: ask
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: councils
+          path: ${{ runner.temp }}/councils
+      - run: |
+          set -o pipefail
+          python3 -I .github/ci/councils.py save "$RUNNER_TEMP/councils/councils.json" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # It starts no publish. Each publish still fills whole databases again, which costs money: 7 million rows for the states with a council, and
+      # Washington's twice because of Seattle. What is new goes live with the next publish. When a publish writes only what changed, start one here.
+      # Red only for a mistake of ours, and after everything else is out. A city that is down shows on "Today".
+      - run: python3 -I .github/ci/councils.py failed "$RUNNER_TEMP/councils/councils.json"

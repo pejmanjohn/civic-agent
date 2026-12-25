@@ -101,8 +101,8 @@ def districts():
     for i, row in rows:
         pid, lea = row["B"], row.get("J", "")
         if pid in PARENTS and re.fullmatch(r"\d{7}", lea):
-            assert lea not in PLACES
-            PLACES[lea] = PARENTS[pid]
+            # A district that a state has taken over is on the Bureau's list under the state, and has an address of its own here.
+            PARENTS[pid] = PLACES.setdefault(lea, PARENTS[pid])
         if pid in pids or pid in PARENTS:
             yield i, row, PARENTS.get(pid) or (pids[pid], "")
 
@@ -132,6 +132,8 @@ def save(source, figures, totals, checks, replay=None, moved=()):
     for place, measure, category, _, period, value, status, _, doc in figures:
         assert (place, measure, category, period) != previous
         previous = (place, measure, category, period)
+        if measure == "estimated_share":    # Its category is the name of an amount, not of a school system.
+            continue
         system = category or SINGLE.get(place)
         if system:
             key = place, category

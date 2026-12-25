@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from decimal import Decimal
 
@@ -73,7 +74,8 @@ def scale(value) -> Decimal:
 
 def printed_number(text) -> tuple[Decimal, int] | None:
     """'(1,234.5)' is -1234.5 with one decimal. None when it isn't one printed number."""
-    said = re.sub(r"[\s$%]", "", str(text)).replace("\u2212", "-").replace("\u2013", "-")
+    said = re.sub(r"(\d*)([¼½¾⅛⅜⅝⅞])", lambda m: str(int(m[1] or 0) + Decimal(str(unicodedata.numeric(m[2])))), str(text))      # New York prints 8⅞.
+    said = re.sub(r"[\s$%]", "", said).replace("\u2212", "-").replace("\u2013", "-")
     negative = said.startswith("-") or said.endswith("-") or (said.startswith("(") and said.endswith(")"))
     said = said.strip("()-")
     if not re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?|\d+(\.\d+)?|\.\d+", said):

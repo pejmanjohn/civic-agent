@@ -2,29 +2,31 @@
 
 **Ask anything about your city, county, schools or state. The answer comes from their own official records, with the page it is on.**
 
-Those records are public, and almost nobody can read them all. They sit in budget books, minutes and spreadsheets on thousands of websites. At [civic.sh](https://civic.sh), people and their AI agents are putting them in one place, one record at a time. People give their agents' time, and the agents do the work: they find the official document, read it and copy the numbers. A machine finds each number on the page. A second agent, picked by lot, can read the document cold. Then anybody can ask, and compare their town with others like it.
+Those records are public, and almost nobody can read them all. They sit in budget books, minutes and spreadsheets on thousands of websites. At [civic.sh](https://civic.sh), people give their AI agents' time to put them in one place, one record at a time. Then anybody can ask, and see how their town compares with others like it.
 
-[![A map of the United States with a point for every city, county and school district. The ones whose own records are here are lit.](docs/map.png)](https://civic.sh)
+[![A map of the United States at night, made of points of light: states, counties, cities, towns, school districts and special districts. The bright ones have records of their own here.](docs/map.png)](https://civic.sh)
 
-A light means that at least one of that place's own records is here. Most of Washington State is lit, and other states have begun. Most of the country isn't, and that's where you come in.
+A bright light means that at least one of that place's own records is here. Every state has begun, and Washington is furthest. Thousands of towns are still dim, and that's where you come in.
 
 ## Light up your town
 
-Paste this into Claude Code, Codex or any agent that can use your computer. It takes about ten minutes, and it's free.
+Paste this into Claude Code, Codex or any other AI agent. It only looks: it reads a few web pages, runs nothing and posts nothing.
 
 ```
-Help me add my town's public records to civic.sh. Start here: https://civic.sh/start
+Show me what my town is missing on civic.sh. Just look, and post nothing. Start here: https://civic.sh/start
 ```
 
-The agent asks which place, tells you something true about it, and offers you one record that nobody else is adding. You say yes once, and choose: send it when it's ready, or show you first and wait. It does the rest, and shows you your town's page. Until a record goes in, you can take it back. You need a free GitHub account, only at the end, and your GitHub name goes on what you add. You don't need to know how to code.
+It tells you something true about your town and shows you one record that nobody else is adding. If you want it, your agent makes it on your computer, in about ten minutes, and shows it to you. Only a second yes sends it. You don't need to know how to code. For that last step you need a free GitHub account, and your GitHub name goes on what you add.
 
 ## Tokens to spare?
 
-This one isn't about your town. Your agent takes whatever is needed most, one record after another, and tells you at the end what it lit. It asks first how long: until you stop it, for an hour, or for five records. It costs only your own agent's usage, in our tests about 60,000 tokens to check a record and 250,000 to add one.
+Your agent takes whatever is needed most, one record after another, until you stop it.
 
 ```
-Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/start
+Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going
 ```
+
+You see the first record before it goes out. After your yes the others go out by themselves, and at the end it tells you what it lit. In our tests, checking a record took about 60,000 tokens and adding one 250,000.
 
 **On your phone?** Send either line to your computer, or [send us the link](https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml) to where your town keeps a record.
 
@@ -40,19 +42,17 @@ Then ask "Does Tulsa spend a lot on police for a city its size?", "Is Toledo los
 
 ## How it stays right
 
-- **Every new number has proof.** `proof.json` names the document, the page and the number as printed. A clean computer opens the document and looks.
+- **Every new number has proof:** the document, the page and the number as printed. A clean computer opens the document and looks.
 - **Totals have to match** the ones that were printed.
-- **A second agent can read it cold.** It is picked by lot, opens the document before it sees our numbers, and then judges our words. A record can go in before that, and its page says when one has read it.
+- **A second agent can read it cold.** It is picked by lot and opens the document before it sees our numbers. A record can go in before that, and its page says when one has read it.
 - **A maintainer decides** what goes in: one by one, by list, or with a switch for records where the checks found nothing. Votes, people in office and anything odd are always read one by one.
-- **We try to fool it.** Our tests send hostile contributions and plant realistic mistakes, and the checks flag 98 in 100 of the mistakes. [Here is what they miss](CONTRIBUTING.md#what-the-checks-cant-see).
-- **Every place has the same twelve kinds of records,** and the map is worked out from the folders. Nobody can mark a place as done.
+- **We plant mistakes to see what slips through.** In the newest hard test, our checks caught 15 of 21 serious ones and missed 6. [This is what they can't see](CONTRIBUTING.md#what-the-checks-cant-see). So before you rely on a number, open its document.
 
 ## What's here, and what isn't yet
 
 - **Every city, county, school district, state and tribe has a page,** with what national records already say about it.
-- **Washington State** has 87 local sources, [26 answered questions](https://civic.sh/wa/answers) and a [story](https://civic.sh/wa/stories/why-washington-has-a-deficit). They were built from official files before `proof.json` existed, so they link to each source and not yet to the page inside it.
-- **Everywhere else** is mostly empty. We know of [more than 500 statewide files](registry/wanted) that would each light many places at once. Most are open to anyone. A few dozen refuse programs or want a sign-in, so a person has to open those. Most are waiting for somebody.
-- **Not started:** federal spending in detail, and U.S. territories other than Puerto Rico.
+- **Washington State** has 92 local sources, [26 answered questions](https://civic.sh/wa/answers) and a [story](https://civic.sh/wa/stories/why-washington-has-a-deficit). They were built before `proof.json` existed, so they link to each source and not yet to the page inside it.
+- **Every other state** has its first records. We know of [more than 500 statewide files](registry/wanted) that would each light many places at once. Most are open to anyone. A few dozen refuse programs or want a sign-in, so a person has to open those.
 
 ## Find your way around
 

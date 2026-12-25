@@ -1,0 +1,121 @@
+{
+ "documents": [
+  {
+   "id": "drinks-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/philadelphia-beverage-tax-pbt/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "wage-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/sales-use-hotel-occupancy-tax/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "real-estate-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/real-estate-tax/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/get-the-homestead-exemption/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "senior-freeze-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/tax-freeze/low-income-senior-citizen-real-estate-tax-freeze/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "longtime-owners-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/get-real-estate-tax-relief/apply-for-the-longtime-owner-occupants-program-loop/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "home-sale-page",
+   "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/realty-transfer-tax/",
+   "changes": "The city's site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "drinks",
+   "doc": "drinks-page",
+   "as_printed": "1.5 cents per ounce of sweetened beverage distributed"
+  },
+  {
+   "entry": "drinks",
+   "doc": "drinks-page",
+   "as_printed": "Examples include soda (regular and diet)"
+  },
+  {
+   "entry": "wage",
+   "doc": "wage-page",
+   "as_printed": "3.735% for residents of Philadelphia, or 3.425% for non-residents"
+  },
+  {
+   "entry": "sales",
+   "doc": "sales-page",
+   "as_printed": "2% (City) + 6% (Commonwealth) = 8% (Total)"
+  },
+  {
+   "entry": "real-estate",
+   "doc": "real-estate-page",
+   "as_printed": "0.6159% (City) + 0.7839 (School District) = 1.3998% (total)"
+  },
+  {
+   "entry": "real-estate",
+   "doc": "real-estate-page",
+   "as_printed": "Payments are due and payable on March 31"
+  },
+  {
+   "entry": "homestead",
+   "doc": "homestead-page",
+   "as_printed": "the property’s assessed value is reduced by $100,000"
+  },
+  {
+   "entry": "homestead",
+   "doc": "homestead-page",
+   "as_printed": "most homeowners save up to $1,399 a year on their Real Estate Tax bill"
+  },
+  {
+   "entry": "senior-freeze",
+   "doc": "senior-freeze-page",
+   "as_printed": "A person aged 65 years or older"
+  },
+  {
+   "entry": "senior-freeze",
+   "doc": "senior-freeze-page",
+   "as_printed": "The deadline to apply is September 30 of each year"
+  },
+  {
+   "entry": "longtime-owners",
+   "doc": "longtime-owners-page",
+   "as_printed": "Have been living in your home for at least 10 years"
+  },
+  {
+   "entry": "longtime-owners",
+   "doc": "longtime-owners-page",
+   "as_printed": "Applications due by September 30, 2027"
+  },
+  {
+   "entry": "longtime-owners",
+   "doc": "longtime-owners-page",
+   "as_printed": "1 $103,050 $128,850"
+  },
+  {
+   "entry": "home-sale",
+   "doc": "home-sale-page",
+   "as_printed": "3.578% (City) + 1% (Commonwealth) = 4.578% (total)"
+  },
+  {
+   "entry": "home-sale",
+   "doc": "home-sale-page",
+   "as_printed": "The tax is usually split evenly between the buyer and the seller"
+  }
+ ]
+}

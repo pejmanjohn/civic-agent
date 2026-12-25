@@ -1,0 +1,34 @@
+---
+/* A place in Washington, where the state's own records say much more than the national ones. It opens like every other
+   place. All the rest, with its charts, is behind one line: "More about Seattle". */
+import type { MoneyBar as Bar } from '../../charts/index.ts';
+import { councilOf } from '../../country/council.ts';
+import { card, db } from '../../country/db.ts';
+import { near } from '../../country/near.ts';
+import { documents, rows } from '../../country/rows.ts';
+import { headline, row, send, slots } from '../../country/slots.ts';
+import { source } from '../../country/sources.ts';
+import type { Card } from '../../country/types.ts';
+import { view } from '../../country/view.ts';
+import { esc, lead } from '../../country/words.ts';
+import { own } from '../../lib/own.ts';
+import type { Part } from '../../lib/text.ts';
+import MoneyBar from '../MoneyBar.astro';
+import PlacePage from './PlacePage.astro';
+interface Props { id: string; name: string; title: string; description: string; question: string; answer: Part[] | string; /** What it does, when that says more than how it compares. */ about?: string; from: string; /** "2024". */ when: string; bar?: Bar }
+const { id, name, title, description, question, answer, about, from, when, bar } = Astro.props;
+/* The State Auditor knows a few districts that aren't in the national list. */
+const mine: Card = card(id) ?? { id, name, kind: 'district', state: 'wa', county: '', population: null, website: '', squares: {}, leads: [], lit: 1 };
+const v = { ...(await view(db, id, near('wa'), mine)), council: councilOf(id)?.facts }, parts = slots(v, near('wa')), { meta } = source(from), text = typeof answer === 'string' ? answer : answer.map((p) => (p.n ? `**${p.text}**` : p.text)).join('');
+const [heavy, rest] = lead(text.replace(/, not counting utilities\./, '. Utilities aren’t in it.'), 1), first = { question, answer: heavy, against: about ?? rest.replaceAll('**', ''), from: `${esc(meta.publisher)}, ${esc(when)}. <a href="${esc(meta.url ?? '')}">Official page</a>` };
+/* The national count of what it spends is another number for the same thing. It stands further down, with why it differs. */
+const all = await own(rows(v, 'spending')), three = all.slice(0, 3);
+---
+<PlacePage id={id} title={title} description={description} image={`/card/${id}.png`}
+  parts={{ ...parts, ...(!parts.receipt && { headline: headline(first), against: esc(first.against), from: first.from, send: send(first, id, name), chart: '', ground: 'lamplit' }), asks: three.length ? `<h2>Ask about ${esc(name)}</h2><ul class="rows3">${three.map(row).join('')}</ul>` : '' }}>
+  <section slot="deep" class="deep1"><details class="fold"><summary>More about {name}</summary>
+    {bar && <MoneyBar bar={bar} />}
+    <div class="wrap"><ul class="rows3" set:html={[...documents(v), ...all.slice(3)].map(row).join('')} /></div>
+    <slot />
+  </details></section>
+</PlacePage>

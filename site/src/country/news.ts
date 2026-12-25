@@ -53,7 +53,7 @@ export function chartOf(s: Source): Chart | undefined {
   if (!last) return undefined;
   const { label } = m, dated = (y: string) => (label.includes(y) ? label : `${label}, ${y}`);
   if (line.length > 2) return {
-    kind: 'columns', unit, noun: 'Year', title: h.category ? `${split(h.category)[0]}, year by year` : `${label}, year by year`, note: `${h.category ? `${label}. ` : ''}${rate ? 'Dollars for each $100 of property value.' : ''}`.trim(),
+    kind: 'columns', unit, noun: 'Year', title: h.category ? `${split(h.category)[0]}, year by year` : rate ? `${label} for each $100 of value` : `${label}, year by year`, note: `${h.category ? `${label}. ` : ''}${rate ? 'Dollars for each $100 of property value.' : ''}`.trim(),
     series: [{ name: label, points: line.map((f) => ({ label: yearOf(f.period, s.meta.year_ends), value: Number(f.value), highlight: f.period === last })) }],
   };
   const all = mine.filter((f) => f.period === last && f.category && Number(f.value) > 0).sort((a, b) => Number(b.value) - Number(a.value));
@@ -67,6 +67,8 @@ const drawn = (c: Chart) => `<div class="plot" data-chart="${c.kind}" role="grou
 
 /** The picture, as finished HTML. A vote is drawn with everyone's name. A small one stands beside two others. */
 export function picture(s: Source, small = false): string {
+  /* These records name only those who didn't vote yes, so the grid would leave most of the council out. council.ts draws them. */
+  if (s.meta.adapter) return '';
   const h = headlineOf(s), e = h?.entry ? s.entries.find((x) => x.id === h.entry) : undefined;
   if (e) return grid([{ ...e, id: e.id, date: e.date, title: e.title, text: e.text }], { small: true });
   const c = chartOf(s);
@@ -95,10 +97,10 @@ export const dressed = (held: Partial<Record<RecordId, Held>>) => Object.fromEnt
   return [r, { ...h, by: github(s?.meta.added_by), cover: existsSync(join(import.meta.dirname, '../../public', cover)) || existsSync(join('public', cover)) ? cover : undefined }];
 })) as Partial<Record<RecordId, Held>>;
 
-/** The records in a place's own folders that say the one thing to know, the place's best first. */
+/** The records in a place's own folders that say the one thing to know, the place's best first. When a council meets next isn't one of them, because it is over by the time somebody reads it. */
 export function newsOf(place: string, small = false): News[] {
   return folders(place).filter((id) => id.slice(0, id.lastIndexOf('/')) === place).flatMap((id) => {
-    const s = find(id)!, h = headlineOf(s);
+    const s = find(id)!, h = s.meta.adapter ? undefined : headlineOf(s);
     return h && rows('SELECT 1 FROM sources WHERE id = ?', id).length ? [{ question: curl(h.question), answer: blue(curl(h.answer)), href: `/${id}`, title: called(s.meta.title), printed: printed(s), picture: picture(s, small) }] : [];
   });
 }

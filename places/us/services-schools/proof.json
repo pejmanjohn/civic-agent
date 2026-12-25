@@ -304,17 +304,6 @@
       "as_printed": "548"
     },
     {
-      "place": "tx",
-      "category": "Shepherd Ind School District 904",
-      "measure": "students",
-      "period": "2015-16",
-      "doc": "lea16",
-      "file": ".csv",
-      "row": "4840020",
-      "column": "MEMBER",
-      "as_printed": "1921"
-    },
-    {
       "place": "wa/schools/seattle",
       "category": "",
       "measure": "students",
@@ -425,17 +414,6 @@
       "as_printed": "36.85"
     },
     {
-      "place": "tx",
-      "category": "Shepherd Ind School District 904",
-      "measure": "teachers",
-      "period": "2015-16",
-      "doc": "staff16",
-      "file": ".csv",
-      "row": "4840020",
-      "column": "TOTTCH",
-      "as_printed": "133.3"
-    },
-    {
       "place": "wa/schools/seattle",
       "category": "",
       "measure": "teachers",
@@ -445,6 +423,39 @@
       "row": "5307710",
       "column": "TOTTCH",
       "as_printed": "3042.56"
+    },
+    {
+      "place": "ak/anchorage",
+      "category": "",
+      "measure": "schools",
+      "period": "2015-16",
+      "doc": "districts16.zip",
+      "file": ".csv",
+      "row": "0200180",
+      "column": "SCH",
+      "as_printed": "98"
+    },
+    {
+      "place": "md/prince-georges-county",
+      "category": "Prince Georges County Schools",
+      "measure": "schools",
+      "period": "2015-16",
+      "doc": "districts16.zip",
+      "file": ".csv",
+      "row": "2400510",
+      "column": "SCH",
+      "as_printed": "214"
+    },
+    {
+      "place": "wa/schools/seattle",
+      "category": "",
+      "measure": "schools",
+      "period": "2015-16",
+      "doc": "districts16.zip",
+      "file": ".csv",
+      "row": "5307710",
+      "column": "SCH",
+      "as_printed": "107"
     },
     {
       "place": "hi",
@@ -535,6 +546,17 @@
       "as_printed": "18.10"
     },
     {
+      "place": "tx/schools/houston",
+      "category": "",
+      "measure": "schools",
+      "period": "2020-21",
+      "doc": "districts21.zip",
+      "file": ".csv",
+      "row": "4823640",
+      "column": "OPERATIONAL_SCHOOLS",
+      "as_printed": "276"
+    },
+    {
       "place": "hi",
       "category": "",
       "measure": "students",
@@ -621,6 +643,39 @@
       "row": "0900030 | Teachers",
       "column": "STAFF_COUNT",
       "as_printed": "25.80"
+    },
+    {
+      "place": "ak/anchorage",
+      "category": "",
+      "measure": "schools",
+      "period": "2025-26",
+      "doc": "districts26.zip",
+      "file": ".csv",
+      "row": "0200180",
+      "column": "OPERATIONAL_SCHOOLS",
+      "as_printed": "92"
+    },
+    {
+      "place": "md/prince-georges-county",
+      "category": "Prince Georges County Schools",
+      "measure": "schools",
+      "period": "2025-26",
+      "doc": "districts26.zip",
+      "file": ".csv",
+      "row": "2400510",
+      "column": "OPERATIONAL_SCHOOLS",
+      "as_printed": "198"
+    },
+    {
+      "place": "wa/schools/seattle",
+      "category": "",
+      "measure": "schools",
+      "period": "2025-26",
+      "doc": "districts26.zip",
+      "file": ".csv",
+      "row": "5307710",
+      "column": "OPERATIONAL_SCHOOLS",
+      "as_printed": "108"
     }
   ]
 }

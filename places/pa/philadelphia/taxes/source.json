@@ -1,0 +1,18 @@
+{
+  "title": "Taxes people pay in Philadelphia",
+  "publisher": "City of Philadelphia, Department of Revenue",
+  "url": "https://www.phila.gov/services/payments-assistance-taxes/taxes/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Eight taxes and tax breaks of the city, with the rates on its own pages on December 24, 2026: pay, property, sales, sweetened drinks, selling a home, and help for homeowners.",
+  "leaves_out": "Taxes only businesses pay, on parking, on liquor and on tickets. What each tax raises. This isn't tax advice. The Department of Revenue answers questions at phila.gov/revenue.",
+  "headline": {
+    "asks": "Does Philadelphia still have a soda tax?",
+    "answers": "Yes. It is 1.5 cents for each ounce of sweetened drink, and the distributor pays it."
+  },
+  "updates": "The wage tax each July, the others when the city council changes them",
+  "next": "2027-07-01",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

@@ -54,15 +54,73 @@ class Next(Case):
         self.web = {}
         self.answer = b"<html>an error page</html>"
 
+    def test_the_address_of_a_file_gives_that_file(self):
+        """A person pastes the address that a page printed. It was answered with "No place here is called that"."""
+        self.silent()
+        row = dict.fromkeys(wanted.FIELDS, "") | {"source": "id/taxes-who-gets-it", "record": "taxes", "title": "Who gets the property tax", "access": "open", "format": "xlsx", "places": "198", "url": "https://tax.idaho.gov/"}
+        with mock.patch.object(wanted, "rows", lambda state: (row,) if state == "id" else ()):
+            said = self.next("id/taxes-who-gets-it")
+        self.assertIn("Yours to take: id/taxes-who-gets-it", said)
+        self.assertNotIn("by chance", said)
+        self.assertIn("for=id/taxes-who-gets-it", self.asked[0])
+
     def test_it_says_something_true_and_offers_two(self):
         said = self.next("eugene, oregon")
-        order = ["Eugene spent $1,100", "Yours to take: or/eugene/budget", 'It would answer "How much did Eugene approve for next year?"', "42 people looked for this", "A machine found this page",
+        order = ["Eugene spent $1,100", "Yours to take: or/eugene/budget", "It would answer: How much did Eugene approve for next year?", "42 people looked for this", "A machine found this page",
                  "https://www.eugene-or.gov/budget", "Nobody else has it. It is held for you until ", "and for 90 minutes once you run ./civic new.", "Or, bigger: or/taxes", "One file, 276 places.",
                  "or/audits, picked up 12 minutes ago", "./civic new or/eugene/budget", "./civic next --drop"]
         spots = [said.index(words) for words in order]
         self.assertEqual(spots, sorted(spots))
         self.assertNotIn("2 people looked", said.replace("42 people looked", ""))
         self.assertEqual(self.asked, ["for=or/eugene"])
+
+    def test_a_look_says_what_would_be_posted_and_asks(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(cli.main(["look", "eugene, oregon", "--for", "10m"]), 0)
+        said = out.getvalue()
+        for words in ("Eugene spent $1,100", "Yours to take: or/eugene/budget", "https://www.eugene-or.gov/budget", "Nothing was posted, and looking needs no GitHub account.", "places/or/eugene/budget/",
+                      "Shall I make it?", "ten minutes of my work", "./civic new or/eugene/budget", "./civic next --drop"):
+            self.assertIn(words, said)
+        self.assertNotIn("Next: open", said)
+        self.assertEqual(self.asked, ["for=or/eugene&minutes=10"])
+        self.asked.clear()
+        with redirect_stdout(io.StringIO()):            # The page at /start looked first, without this program.
+            cli.main(["look", "eugene, oregon", "--token", "k3v9k3v9"])
+        self.assertEqual(self.asked[-1], "for=or/eugene&token=k3v9k3v9")
+        self.web, self.answer = {}, json.dumps({"take": {**GIVEN["take"], "id": "or/portland/budget", "kind": "check", "why": "Are its numbers what the document says?"}}).encode()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(cli.main(["look", "oregon", "--for", "10m"]), 0)
+        for words in ("Yours to check: or/portland/budget", "Nothing was posted", "One comment on GitHub", "Shall I read it?", "skills/check-a-source/SKILL.md with or/portland/budget. No: ./civic next --drop"):
+            self.assertIn(words, out.getvalue())
+
+    def test_what_somebody_cares_about_goes_out_in_their_own_words(self):
+        for words, sent in (("schools in oregon", "for=schools%20in%20oregon"), ("police", "for=police"), ("the council in boise", "for=the%20council%20in%20boise")):
+            with self.subTest(words=words):
+                self.asked.clear()
+                self.next(words)
+                self.assertEqual(self.asked[-1], sent)
+        self.asked.clear()
+        self.next("eugene, oregon", "--for", "10m")
+        self.assertEqual(self.asked[-1], "for=or/eugene&minutes=10")
+        self.assertEqual([hand.cares(w) for w in ("eugene, oregon", "oregon", "money creek, illinois", "police", "taxes in riverton")], [False, False, False, True, True])
+
+    def test_what_somebody_cares_about_without_civic_sh(self):
+        self.silent()
+        said = self.next("taxes in oregon")
+        self.assertIn("civic.sh didn't answer, so this comes from your own copy", said)
+        self.assertRegex(said, r"Yours to take: or/taxes")
+
+    def test_a_key_that_isnt_a_column(self):
+        known = {"id": "mn/spending-jobs", "table": 'sheet="Employee Data" header_row=1; one row is a city in one year', "number": "", "totals": "none", "like": "", "tried": []}
+        said = "\n".join(hand.row_says("mn/spending-jobs", {**known, "key": 'same as places/mn/spending-cities; the column is "GovEntityID"'}))
+        self.assertIn('Its places: the same codes as in places/mn/spending-cities/, which ./civic match knows. the column is "GovEntityID"', said)
+        self.assertIn("  ./civic match mn/spending-jobs <the file>", said)
+        self.assertNotIn("Careful", said)
+        said = "\n".join(hand.row_says("mn/budget", {**known, "key": "none"}))
+        self.assertIn("Its places: only the state itself", said)
+        self.assertNotIn("./civic match", said)
 
     def test_the_same_person_gets_the_same_thing_back(self):
         self.next("or/eugene")
@@ -189,6 +247,23 @@ class Next(Case):
             self.assertIn("CIVIC_OFFLINE is set, so this comes from your own copy", self.next("oregon"))
             self.assertEqual(len(self.asked), before)
         self.assertNotIn("token", hand.held())
+
+    def test_a_council_that_a_program_can_read_needs_no_guide(self):
+        """Two fresh agents each did a city in one to three minutes with this. So every step stands here, and the calendar comes first."""
+        os.environ["CIVIC_OFFLINE"] = "1"
+        from engine import councils
+        system = {"system": "legistar", "client": "eugene", "bodies": "1:City Council", "seats": "8", "may_read": "yes", "how": "", "page": "https://eugene.legistar.com/Calendar.aspx"}
+        with mock.patch.object(councils, "adapter", lambda place: system if place == "or/eugene" else None):
+            for asked, record in (("council meetings for eugene, oregon", "meetings"), ("council votes for eugene, oregon", "laws"), ("eugene, oregon", "meetings")):
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    cli.main(["next", asked])
+                said = out.getvalue()
+                self.assertIn(f"Yours to take: or/eugene/{record}", said, asked)
+                self.assertIn(f"2. ./civic new or/eugene/{record}", said)
+                self.assertIn("you need no skill file", said)
+                self.assertNotIn("open the official page", said)
+                self.assertEqual(said.count("Shall I send it when it's ready"), 1)
 
     def test_people_who_ask_at_the_same_moment_get_different_things(self):
         self.silent()

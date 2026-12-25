@@ -4,7 +4,11 @@ import sys
 if sys.version_info < (3, 9):
     sys.exit("civic needs Python 3.9 or newer. This is Python %d.%d." % sys.version_info[:2])
 
-from engine.cli import main
+from engine import fence
 
 if __name__ == "__main__":
-    sys.exit(main())
+    code = fence.start(sys.argv[1:])
+    if code is None:
+        from engine.cli import main
+        code = main()
+    sys.exit(code)

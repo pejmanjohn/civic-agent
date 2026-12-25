@@ -1,0 +1,2378 @@
+[
+  {
+    "place": "ak/adak",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 163 people here."
+  },
+  {
+    "place": "ak/adak",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 160 people here."
+  },
+  {
+    "place": "ak/adak",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 158 people here."
+  },
+  {
+    "place": "ak/adak",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 154 people here."
+  },
+  {
+    "place": "ak/adak",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 169 people here."
+  },
+  {
+    "place": "al/brent",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,894 people here."
+  },
+  {
+    "place": "al/brent",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,837 people here."
+  },
+  {
+    "place": "al/brent",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,807 people here."
+  },
+  {
+    "place": "al/brent",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,659 people here."
+  },
+  {
+    "place": "al/woodland",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 221 people here."
+  },
+  {
+    "place": "al/woodland",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 221 people here."
+  },
+  {
+    "place": "al/woodland",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 222 people here."
+  },
+  {
+    "place": "al/woodland",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 227 people here."
+  },
+  {
+    "place": "al/woodland",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 225 people here."
+  },
+  {
+    "place": "ar/greenland",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,214 people here."
+  },
+  {
+    "place": "ar/greenland",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,215 people here."
+  },
+  {
+    "place": "ar/greenland",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,207 people here."
+  },
+  {
+    "place": "ar/greenland",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,220 people here."
+  },
+  {
+    "place": "ar/greenland",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 1,240 people here."
+  },
+  {
+    "place": "ca/industry",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 257 people here."
+  },
+  {
+    "place": "ca/industry",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 256 people here."
+  },
+  {
+    "place": "ca/ione",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 5,171 people here."
+  },
+  {
+    "place": "ca/ione",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 5,234 people here."
+  },
+  {
+    "place": "ca/ione",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 5,364 people here."
+  },
+  {
+    "place": "ca/ione",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 5,431 people here."
+  },
+  {
+    "place": "ct/mansfield-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 25,853 people here."
+  },
+  {
+    "place": "ct/mansfield-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 31,946 people here."
+  },
+  {
+    "place": "ga/aldora",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 0 people here."
+  },
+  {
+    "place": "ga/aldora",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 0 people here."
+  },
+  {
+    "place": "ga/aldora",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 0 people here."
+  },
+  {
+    "place": "ga/doraville",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 10,616 people here."
+  },
+  {
+    "place": "ga/doraville",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 10,912 people here."
+  },
+  {
+    "place": "ga/doraville",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 10,888 people here."
+  },
+  {
+    "place": "ga/doraville",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 10,780 people here."
+  },
+  {
+    "place": "ga/doraville",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 12,436 people here."
+  },
+  {
+    "place": "ga/gillsville",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 301 people here."
+  },
+  {
+    "place": "ga/gillsville",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 304 people here."
+  },
+  {
+    "place": "ga/gillsville",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 308 people here."
+  },
+  {
+    "place": "ga/gillsville",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 314 people here."
+  },
+  {
+    "place": "ga/jonesboro",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,225 people here."
+  },
+  {
+    "place": "ga/jonesboro",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,619 people here."
+  },
+  {
+    "place": "ga/jonesboro",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,462 people here."
+  },
+  {
+    "place": "ga/locust-grove",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 9,156 people here."
+  },
+  {
+    "place": "il/bannockburn",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,014 people here."
+  },
+  {
+    "place": "il/bannockburn",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,015 people here."
+  },
+  {
+    "place": "il/bannockburn",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,011 people here."
+  },
+  {
+    "place": "il/bannockburn",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,005 people here."
+  },
+  {
+    "place": "il/broadwell-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 3,078 people here."
+  },
+  {
+    "place": "il/christy-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 3,091 people here."
+  },
+  {
+    "place": "il/christy-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 3,076 people here."
+  },
+  {
+    "place": "il/christy-township",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 3,069 people here."
+  },
+  {
+    "place": "il/emmet-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,239 people here."
+  },
+  {
+    "place": "il/emmet-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,227 people here."
+  },
+  {
+    "place": "il/emmet-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,228 people here."
+  },
+  {
+    "place": "il/emmet-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,231 people here."
+  },
+  {
+    "place": "il/emmet-township",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 1,224 people here."
+  },
+  {
+    "place": "il/sheridan",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,423 people here."
+  },
+  {
+    "place": "il/sumner",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,605 people here."
+  },
+  {
+    "place": "il/sumner",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,596 people here."
+  },
+  {
+    "place": "il/sumner",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 2,596 people here."
+  },
+  {
+    "place": "in/deer-creek-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,725 people here."
+  },
+  {
+    "place": "in/deer-creek-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,713 people here."
+  },
+  {
+    "place": "in/deer-creek-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 4,690 people here."
+  },
+  {
+    "place": "in/deer-creek-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 4,701 people here."
+  },
+  {
+    "place": "in/sheridan",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 3,102 people here."
+  },
+  {
+    "place": "in/sheridan",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 3,105 people here."
+  },
+  {
+    "place": "in/sheridan",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 3,258 people here."
+  },
+  {
+    "place": "in/sheridan",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 3,361 people here."
+  },
+  {
+    "place": "in/sheridan",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 3,487 people here."
+  },
+  {
+    "place": "ks/buckeye-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 421 people here."
+  },
+  {
+    "place": "ks/buckeye-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 421 people here."
+  },
+  {
+    "place": "ks/buckeye-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 421 people here."
+  },
+  {
+    "place": "ks/buckeye-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 421 people here."
+  },
+  {
+    "place": "ks/eldorado-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 836 people here."
+  },
+  {
+    "place": "ks/eldorado-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 838 people here."
+  },
+  {
+    "place": "ks/eldorado-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 839 people here."
+  },
+  {
+    "place": "ks/eldorado-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 842 people here."
+  },
+  {
+    "place": "ks/freedom-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 97 people here."
+  },
+  {
+    "place": "ks/freedom-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 97 people here."
+  },
+  {
+    "place": "ks/freedom-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 98 people here."
+  },
+  {
+    "place": "ks/freedom-township-ellis-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 97 people here."
+  },
+  {
+    "place": "ks/herzog-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 825 people here."
+  },
+  {
+    "place": "ks/herzog-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 823 people here."
+  },
+  {
+    "place": "ks/herzog-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 825 people here."
+  },
+  {
+    "place": "ks/herzog-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 823 people here."
+  },
+  {
+    "place": "ks/ogallah-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 162 people here."
+  },
+  {
+    "place": "ks/ogallah-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 161 people here."
+  },
+  {
+    "place": "ks/ogallah-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 159 people here."
+  },
+  {
+    "place": "ks/ogallah-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 160 people here."
+  },
+  {
+    "place": "ks/ogallah-township",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 165 people here."
+  },
+  {
+    "place": "ky/evarts",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 861 people here."
+  },
+  {
+    "place": "ky/evarts",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 847 people here."
+  },
+  {
+    "place": "ky/evarts",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 834 people here."
+  },
+  {
+    "place": "ky/evarts",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 827 people here."
+  },
+  {
+    "place": "ky/meadowview-estates",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 179 people here."
+  },
+  {
+    "place": "ky/meadowview-estates",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 178 people here."
+  },
+  {
+    "place": "ky/meadowview-estates",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 178 people here."
+  },
+  {
+    "place": "ky/wheelwright",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 488 people here."
+  },
+  {
+    "place": "ky/wheelwright",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 472 people here."
+  },
+  {
+    "place": "la/urania",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 699 people here."
+  },
+  {
+    "place": "la/urania",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 695 people here."
+  },
+  {
+    "place": "la/urania",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 689 people here."
+  },
+  {
+    "place": "la/urania",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 695 people here."
+  },
+  {
+    "place": "md/kensington",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,109 people here."
+  },
+  {
+    "place": "md/kensington",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,099 people here."
+  },
+  {
+    "place": "md/kensington",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,108 people here."
+  },
+  {
+    "place": "mi/bethany-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,766 people here."
+  },
+  {
+    "place": "mi/bethany-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,761 people here."
+  },
+  {
+    "place": "mi/bethany-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,749 people here."
+  },
+  {
+    "place": "mi/bethany-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,750 people here."
+  },
+  {
+    "place": "mi/pentland-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,563 people here."
+  },
+  {
+    "place": "mi/pentland-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,564 people here."
+  },
+  {
+    "place": "mi/pentland-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,564 people here."
+  },
+  {
+    "place": "mn/haven-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,608 people here."
+  },
+  {
+    "place": "mn/haven-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,636 people here."
+  },
+  {
+    "place": "mn/haven-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,647 people here."
+  },
+  {
+    "place": "mn/stacy",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,710 people here."
+  },
+  {
+    "place": "mn/stacy",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,719 people here."
+  },
+  {
+    "place": "mn/stacy",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,703 people here."
+  },
+  {
+    "place": "mn/stacy",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,700 people here."
+  },
+  {
+    "place": "mo/flint-hill",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 810 people here."
+  },
+  {
+    "place": "mo/flint-hill",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 826 people here."
+  },
+  {
+    "place": "mo/flint-hill",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 836 people here."
+  },
+  {
+    "place": "mo/flint-hill",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 846 people here."
+  },
+  {
+    "place": "mo/rich-hill-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,075 people here."
+  },
+  {
+    "place": "mo/rich-hill-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,098 people here."
+  },
+  {
+    "place": "ms/doddsville",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 69 people here."
+  },
+  {
+    "place": "ms/doddsville",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 67 people here."
+  },
+  {
+    "place": "ms/doddsville",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 68 people here."
+  },
+  {
+    "place": "ms/doddsville",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 67 people here."
+  },
+  {
+    "place": "ms/doddsville",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 66 people here."
+  },
+  {
+    "place": "nc/crossnore",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 144 people here."
+  },
+  {
+    "place": "nc/crossnore",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 145 people here."
+  },
+  {
+    "place": "nc/crossnore",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 145 people here."
+  },
+  {
+    "place": "nc/crossnore",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 146 people here."
+  },
+  {
+    "place": "nc/crossnore",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 151 people here."
+  },
+  {
+    "place": "nc/eureka",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 210 people here."
+  },
+  {
+    "place": "nc/eureka",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 210 people here."
+  },
+  {
+    "place": "nc/eureka",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 210 people here."
+  },
+  {
+    "place": "nc/eureka",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 215 people here."
+  },
+  {
+    "place": "nc/polkton",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,474 people here."
+  },
+  {
+    "place": "nc/polkton",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 2,698 people here."
+  },
+  {
+    "place": "nc/vandemere",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 244 people here."
+  },
+  {
+    "place": "nc/vandemere",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 246 people here."
+  },
+  {
+    "place": "nc/vandemere",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 247 people here."
+  },
+  {
+    "place": "nc/vandemere",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 251 people here."
+  },
+  {
+    "place": "nd/ball-hill-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 69 people here."
+  },
+  {
+    "place": "nd/ball-hill-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 68 people here."
+  },
+  {
+    "place": "nd/ball-hill-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 68 people here."
+  },
+  {
+    "place": "nd/ball-hill-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 66 people here."
+  },
+  {
+    "place": "nd/bohnsack-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 74 people here."
+  },
+  {
+    "place": "nd/bohnsack-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 74 people here."
+  },
+  {
+    "place": "nd/bohnsack-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 73 people here."
+  },
+  {
+    "place": "nd/bohnsack-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 73 people here."
+  },
+  {
+    "place": "nd/dry-fork-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 46 people here."
+  },
+  {
+    "place": "nd/dry-fork-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 43 people here."
+  },
+  {
+    "place": "nd/dry-fork-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 42 people here."
+  },
+  {
+    "place": "nd/greenfield-township-traill-county",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 97 people here."
+  },
+  {
+    "place": "nd/greenfield-township-traill-county",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 95 people here."
+  },
+  {
+    "place": "nd/greenfield-township-traill-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 96 people here."
+  },
+  {
+    "place": "nd/greenfield-township-traill-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 96 people here."
+  },
+  {
+    "place": "nd/hope-township-ramsey-county",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 161 people here."
+  },
+  {
+    "place": "nd/hope-township-ramsey-county",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 161 people here."
+  },
+  {
+    "place": "nd/hope-township-ramsey-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 166 people here."
+  },
+  {
+    "place": "nd/hope-township-ramsey-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 164 people here."
+  },
+  {
+    "place": "nd/van-meter-township",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 113 people here."
+  },
+  {
+    "place": "nd/van-meter-township",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 112 people here."
+  },
+  {
+    "place": "nd/van-meter-township",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 112 people here."
+  },
+  {
+    "place": "nd/van-meter-township",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 113 people here."
+  },
+  {
+    "place": "ny/collins-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 6,094 people here."
+  },
+  {
+    "place": "ny/dannemora",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 3,547 people here."
+  },
+  {
+    "place": "ny/dannemora",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,769 people here."
+  },
+  {
+    "place": "ny/dannemora-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,290 people here."
+  },
+  {
+    "place": "ny/florence-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,284 people here."
+  },
+  {
+    "place": "ny/florence-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,281 people here."
+  },
+  {
+    "place": "ny/florence-town",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,279 people here."
+  },
+  {
+    "place": "ny/florence-town",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,279 people here."
+  },
+  {
+    "place": "ny/galway",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 162 people here."
+  },
+  {
+    "place": "ny/galway",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 162 people here."
+  },
+  {
+    "place": "ny/galway",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 161 people here."
+  },
+  {
+    "place": "ny/galway",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 159 people here."
+  },
+  {
+    "place": "ny/galway",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 157 people here."
+  },
+  {
+    "place": "ny/morrisville",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,328 people here."
+  },
+  {
+    "place": "ny/romulus-town",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,331 people here."
+  },
+  {
+    "place": "oh/brown-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,601 people here."
+  },
+  {
+    "place": "oh/brown-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,609 people here."
+  },
+  {
+    "place": "oh/brown-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,621 people here."
+  },
+  {
+    "place": "oh/brown-township-miami-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,629 people here."
+  },
+  {
+    "place": "oh/goshen-township-auglaize-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 666 people here."
+  },
+  {
+    "place": "oh/goshen-township-auglaize-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 759 people here."
+  },
+  {
+    "place": "oh/jacksonburg",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 521 people here."
+  },
+  {
+    "place": "oh/jacksonburg",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 520 people here."
+  },
+  {
+    "place": "oh/jacksonburg",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 680 people here."
+  },
+  {
+    "place": "oh/jefferson-township-knox-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,292 people here."
+  },
+  {
+    "place": "oh/jefferson-township-knox-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,592 people here."
+  },
+  {
+    "place": "oh/south-bloomfield",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,427 people here."
+  },
+  {
+    "place": "oh/south-bloomfield",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,660 people here."
+  },
+  {
+    "place": "oh/van-buren",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 513 people here."
+  },
+  {
+    "place": "oh/van-buren",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 570 people here."
+  },
+  {
+    "place": "ok/fair-oaks",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 74 people here."
+  },
+  {
+    "place": "ok/fair-oaks",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 77 people here."
+  },
+  {
+    "place": "ok/fair-oaks",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 79 people here."
+  },
+  {
+    "place": "ok/lookeba",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 74 people here."
+  },
+  {
+    "place": "ok/lookeba",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 72 people here."
+  },
+  {
+    "place": "ok/lookeba",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 73 people here."
+  },
+  {
+    "place": "pa/decatur-township-clearfield-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,928 people here."
+  },
+  {
+    "place": "sc/edgefield",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,323 people here."
+  },
+  {
+    "place": "sc/edgefield",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,364 people here."
+  },
+  {
+    "place": "sc/edgefield",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,418 people here."
+  },
+  {
+    "place": "sc/ridgeville",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,629 people here."
+  },
+  {
+    "place": "sc/trenton",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 207 people here."
+  },
+  {
+    "place": "sc/trenton",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 208 people here."
+  },
+  {
+    "place": "sd/piedmont",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 1,002 people here."
+  },
+  {
+    "place": "tn/charleston",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 666 people here."
+  },
+  {
+    "place": "tn/charleston",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 674 people here."
+  },
+  {
+    "place": "tn/charleston",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 675 people here."
+  },
+  {
+    "place": "tn/crump",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,595 people here."
+  },
+  {
+    "place": "tn/crump",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,598 people here."
+  },
+  {
+    "place": "tn/crump",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,612 people here."
+  },
+  {
+    "place": "tx/dorchester",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 61 people here."
+  },
+  {
+    "place": "tx/dorchester",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 61 people here."
+  },
+  {
+    "place": "tx/dorchester",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 62 people here."
+  },
+  {
+    "place": "tx/garza-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 6,262 people here."
+  },
+  {
+    "place": "tx/hawkins",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 1,412 people here."
+  },
+  {
+    "place": "tx/hebron",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 233 people here."
+  },
+  {
+    "place": "tx/hebron",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 233 people here."
+  },
+  {
+    "place": "tx/hebron",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 232 people here."
+  },
+  {
+    "place": "tx/hutchins",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 5,628 people here."
+  },
+  {
+    "place": "tx/hutchins",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 5,602 people here."
+  },
+  {
+    "place": "tx/hutchins",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 5,614 people here."
+  },
+  {
+    "place": "tx/hutchins",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 6,149 people here."
+  },
+  {
+    "place": "tx/petronila",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 84 people here."
+  },
+  {
+    "place": "tx/petronila",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 85 people here."
+  },
+  {
+    "place": "tx/petronila",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 84 people here."
+  },
+  {
+    "place": "tx/petronila",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 86 people here."
+  },
+  {
+    "place": "tx/petronila",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 85 people here."
+  },
+  {
+    "place": "tx/post",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 5,237 people here."
+  },
+  {
+    "place": "tx/rocky-mound",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 80 people here."
+  },
+  {
+    "place": "tx/rocky-mound",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 80 people here."
+  },
+  {
+    "place": "tx/rocky-mound",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 83 people here."
+  },
+  {
+    "place": "tx/rocky-mound",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 85 people here."
+  },
+  {
+    "place": "tx/vinton",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,731 people here."
+  },
+  {
+    "place": "tx/vinton",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,744 people here."
+  },
+  {
+    "place": "tx/vinton",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,780 people here."
+  },
+  {
+    "place": "tx/vinton",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,813 people here."
+  },
+  {
+    "place": "ut/garden-city",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 629 people here."
+  },
+  {
+    "place": "ut/koosharem",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 241 people here."
+  },
+  {
+    "place": "ut/koosharem",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 246 people here."
+  },
+  {
+    "place": "ut/koosharem",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 251 people here."
+  },
+  {
+    "place": "vt/essex-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 22,077 people here."
+  },
+  {
+    "place": "vt/essex-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 22,346 people here."
+  },
+  {
+    "place": "vt/essex-town",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 22,408 people here."
+  },
+  {
+    "place": "wa/nespelem",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 438 people here."
+  },
+  {
+    "place": "wa/springdale",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 272 people here."
+  },
+  {
+    "place": "wi/blackwell-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 144 people here."
+  },
+  {
+    "place": "wi/blackwell-town",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 142 people here."
+  },
+  {
+    "place": "wi/bloomfield",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,790 people here."
+  },
+  {
+    "place": "wi/bloomfield",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,808 people here."
+  },
+  {
+    "place": "wi/bloomfield",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 4,821 people here."
+  },
+  {
+    "place": "wi/bloomfield",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 4,847 people here."
+  },
+  {
+    "place": "wi/bloomfield",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 4,766 people here."
+  },
+  {
+    "place": "wi/bloomfield-town-walworth-county",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,767 people here."
+  },
+  {
+    "place": "wi/bloomfield-town-walworth-county",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,779 people here."
+  },
+  {
+    "place": "wi/bloomfield-town-walworth-county",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,781 people here."
+  },
+  {
+    "place": "wi/bloomfield-town-walworth-county",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,792 people here."
+  },
+  {
+    "place": "wi/bloomfield-town-walworth-county",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 1,793 people here."
+  },
+  {
+    "place": "wi/chester-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 891 people here."
+  },
+  {
+    "place": "wi/chester-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 888 people here."
+  },
+  {
+    "place": "wi/chester-town",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 886 people here."
+  },
+  {
+    "place": "wi/curtiss",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 380 people here."
+  },
+  {
+    "place": "wi/curtiss",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 470 people here."
+  },
+  {
+    "place": "wi/curtiss",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 466 people here."
+  },
+  {
+    "place": "wi/greenbush-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,904 people here."
+  },
+  {
+    "place": "wi/greenbush-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,770 people here."
+  },
+  {
+    "place": "wi/greenbush-town",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,458 people here."
+  },
+  {
+    "place": "wi/greenville",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 9,994 people here."
+  },
+  {
+    "place": "wi/greenville",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 10,139 people here."
+  },
+  {
+    "place": "wi/greenville",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 10,259 people here."
+  },
+  {
+    "place": "wi/lisbon-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,748 people here."
+  },
+  {
+    "place": "wi/lisbon-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,749 people here."
+  },
+  {
+    "place": "wi/lisbon-town",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,753 people here."
+  },
+  {
+    "place": "wi/mitchell-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,914 people here."
+  },
+  {
+    "place": "wi/mitchell-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,898 people here."
+  },
+  {
+    "place": "wi/mitchell-town",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,409 people here."
+  },
+  {
+    "place": "wi/mitchell-town",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 1,835 people here."
+  },
+  {
+    "place": "wi/new-lisbon",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,754 people here."
+  },
+  {
+    "place": "wi/new-lisbon",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,688 people here."
+  },
+  {
+    "place": "wi/new-lisbon",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 1,722 people here."
+  },
+  {
+    "place": "wi/wrightstown-town",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,580 people here."
+  },
+  {
+    "place": "wi/wrightstown-town",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,609 people here."
+  },
+  {
+    "place": "wi/wrightstown-town",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 2,620 people here."
+  },
+  {
+    "place": "wi/wrightstown-town",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 2,637 people here."
+  },
+  {
+    "place": "wi/wrightstown-town",
+    "measure": "population",
+    "category": "",
+    "period": "2024",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2024 list, with the borders of that time, had 2,639 people here."
+  },
+  {
+    "place": "wv/athens",
+    "measure": "population",
+    "category": "",
+    "period": "2020",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 962 people here."
+  },
+  {
+    "place": "wv/athens",
+    "measure": "population",
+    "category": "",
+    "period": "2021",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 954 people here."
+  },
+  {
+    "place": "wv/athens",
+    "measure": "population",
+    "category": "",
+    "period": "2022",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2022 list, with the borders of that time, had 945 people here."
+  },
+  {
+    "place": "wv/athens",
+    "measure": "population",
+    "category": "",
+    "period": "2023",
+    "kind": "restated",
+    "note": "The Census Bureau counts this year inside today's borders. Its 2023 list, with the borders of that time, had 942 people here."
+  }
+]

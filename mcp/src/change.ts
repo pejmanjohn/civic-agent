@@ -85,7 +85,7 @@ const show = (v: number, unit: Track["unit"]) =>
 const label = (period: string) => period.replace("FY", "");
 
 export const asksChange = (question: string) =>
-  /\b(?:going (?:up|down)|gone (?:up|down)|ris(?:e|es|ing|en)|rose|fall(?:s|ing|en)?|fell|drop(?:s|ped|ping)?|increas\w*|decreas\w*|grow\w*|grew|shr[iau]nk\w*|chang\w*|used to|(?:more|less|fewer|higher|lower)\b.*\bthan (?:before|last year|(?:it|they|we) (?:was|were|did)|(?:in )?(?:19|20)\d\d|\w+ years ago)|(?:more or (?:less|fewer))|(?:gain|los)ing (?:\w+ )?(?:people|students|kids|pupils|children|residents)|fewer (?:students|kids|pupils|children|people)|since (?:19|20)\d\d|trend\w*|getting (?:better|worse|bigger|smaller)|(?:last|past) (?:couple|few|\w+) (?:of )?years|over (?:the years|time))\b/i.test(
+  /\b(?:going (?:up|down)|gone (?:up|down)|ris(?:e|es|ing|en)|rose|fall(?:s|ing|en)?|fell|drop(?:s|ped|ping)?|increas\w*|decreas\w*|grow\w*|grew|shr[iau]nk\w*|chang\w*|used to|(?:more|less|fewer|higher|lower)\b.*\bthan (?:before|last year|(?:it|they|we) (?:was|were|did)|(?:in )?(?:19|20)\d\d|\w+ years ago)|(?:more or (?:less|fewer))|(?:are|is) (?:more|fewer) (?:people|students|kids|crimes?)\b|(?:gain|los)ing (?:\w+ )?(?:people|students|kids|pupils|children|residents)|fewer (?:students|kids|pupils|children|people)|since (?:19|20)\d\d|trend\w*|getting (?:better|worse|bigger|smaller)|(?:last|past) (?:couple|few|\w+) (?:of )?years|over (?:the years|time))\b/i.test(
     question,
   );
 

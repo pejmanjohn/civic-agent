@@ -52,7 +52,7 @@ BUSINESS = re.compile(
 SOLO = re.compile(r"\b(?:P L L C|PLLC|P S|PS|PC|P C|LAW|COUNSELING|THERAPY|DENTAL|DENTISTRY|CHIROPRACTIC)\b")
 
 # Somebody in public office may be named beside the office.
-OFFICE = (r"(?:Mayor|Vice Mayor|Council ?(?:member|man|woman|or|president)|Alder(?:man|woman|person)|Commissioner|"
+OFFICE = (r"(?:Mayor|Vice Mayor|Council ?(?:[Mm]ember|man|woman|or|president)|Alder(?:man|woman|person)|Commissioner|"
           r"Supervisor|Trustee|Director|Governor|Lieutenant Governor|Senator|Sen\.|Representative|Rep\.|"
           r"Assembly ?(?:member|man|woman)|Delegate|Judge|Justice|Sheriff|Chief|Clerk|Auditor|Treasurer|Assessor|"
           r"Attorney General|Prosecutor|Prosecuting Attorney|District Attorney|City Attorney|Superintendent|"
@@ -182,7 +182,7 @@ def text_problem(text: str, cleared=frozenset(), officials: bool = False) -> str
     text = re.sub(r"\b(?!LLC\b)[A-Z]{2,}\b", lambda m: m[0].title(), text)
     for match in FULL_NAME.finditer(text):
         whole = text[match.start():match.end(3)]
-        if match[1].upper() not in GIVEN or match[3].upper() not in SURNAMES or any(whole in c for c in cleared):
+        if match[1].upper() not in GIVEN or match[3].upper() not in SURNAMES or any(whole in _plain(c) for c in cleared):
             continue
         before, after = text[:match.start()], text[match.end(3):]
         if re.search(OFFICE + r",? $", before) or re.match(r",? (?:the |acting |interim |as )*" + OFFICE, after, re.I):

@@ -1,7 +1,9 @@
 import { compareAnything, type Asked, type Extra } from "./compare.ts";
 import type { Databases } from "./data";
+import { withMeaning } from "./find.ts";
+import { ownFigure } from "./own-file.ts";
 import { straight, subjectOf, holding, tell, type Straight } from "./straight.ts";
-import { normalize } from "./lookup.ts";
+import { locate, normalize } from "./lookup.ts";
 import { subjects } from "./subjects.ts";
 import { plainly } from "./wording.ts";
 
@@ -14,6 +16,25 @@ export async function changeAnything(env: Databases, asked: Asked, extra?: Extra
     ? subjectOf(plainly(asked.question, words), names.map(normalize), asked.kind ?? "city")
     : undefined;
   const topic = meant?.topic;
+  // What the law says has no middle to stand beside. Each place that was named gets its own answer.
+  if (topic?.law) {
+    const all = await Promise.all(
+      names.map(async (name) => {
+        const [p] = (await locate(env.DB_us, name)).places;
+        const { b } = p ? await holding(env, p.id, topic) : { b: undefined };
+        return b && tell(b, topic, "level");
+      }),
+    );
+    const [first, ...rest] = all.filter((t) => !!t);
+    if (first)
+      return {
+        summary: [first, ...rest]
+          .map((t) => [t.question, t.say.replaceAll("**", ""), t.line].filter(Boolean).join(" "))
+          .join(" "),
+        meaning: first.is,
+        ...(rest.length && { others: rest.map((t) => t.is) }),
+      };
+  }
   const only = topic?.subject ? subjects.filter((s) => s.id === topic.subject) : undefined;
   // Something narrower than we hold has no number to set beside others.
   const narrow = meant?.no || meant?.leftover.length;
@@ -25,6 +46,12 @@ export async function changeAnything(env: Databases, asked: Asked, extra?: Extra
   if (!place || !topic || narrow) return result;
   const { b } = await holding(env, place, topic);
   const own = b && tell(b, topic, "level");
+  if (!own && b) {
+    // Only the place's own file has it, so there is nothing to stand beside.
+    const theirs = await ownFigure(env, b, { id: topic.id, record: topic.record });
+    const { summary, meaning } = theirs ? withMeaning(theirs.found) : {};
+    return meaning ? { ...result, summary: `${summary} ${result.summary}`, meaning } : result;
+  }
   if (!own?.is.measure_id) return result;
   const [first] =
     (result.compared as { source?: { measure_id: string; period: string } }[] | undefined) ?? [];
@@ -33,7 +60,7 @@ export async function changeAnything(env: Databases, asked: Asked, extra?: Extra
     ...result,
     summary: same
       ? result.summary
-      : `${own.question} ${own.say.replaceAll("**", "")} ${first ? "Beside others: " : ""}${result.summary}`,
+      : `${own.question} ${[own.instead, own.word, own.say.replaceAll("**", "")].filter(Boolean).join(" ")} ${first ? "Beside others: " : ""}${result.summary}`,
     meaning: own.is,
     ...(!same &&
       first && {

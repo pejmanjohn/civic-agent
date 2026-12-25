@@ -1,0 +1,19 @@
+{
+  "title": "Who sits on Kansas City's council",
+  "publisher": "City of Kansas City",
+  "url": "https://kansascity.legistar.com/Calendar.aspx",
+  "records": [
+    "officials"
+  ],
+  "covers": "Everyone the Council lists as a member today, with the term.",
+  "leaves_out": "Other elected offices. How each person was chosen. The list may be a few days behind after an election.",
+  "headline": {
+    "asks": "Who represents me on Kansas City's council?",
+    "answers": "It has 13 members. 13 of their terms end in 2027."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "Council"
+}

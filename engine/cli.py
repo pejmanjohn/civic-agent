@@ -19,6 +19,14 @@ def _length(text) -> int:
     return seconds
 
 
+# Without this, somebody who is signed in would be told to sign in, because GitHub can't be asked either.
+SHUT_IN = ("Codex ran this in its sandbox, where nothing reaches the network and Git can't be written to. Run the same line again, and ask for it to run outside the sandbox. "
+           "Downloads need that, too.")
+
+
+CARE = ("schools", "taxes", "police", "council", "elections", "money")
+
+
 def _some(text) -> int:
     if not text.isdigit() or not int(text):
         raise argparse.ArgumentTypeError(f'"{text}" isn\'t a number of records. Say 5')
@@ -29,8 +37,8 @@ def parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="civic", formatter_class=argparse.RawDescriptionHelpFormatter,
         description="Find, add and check official records for any city, county, school district or state in the United States.",
-        epilog="Start with: ./civic next \"your town\"\n\nnext and show ask civic.sh, and show asks GitHub's public list, with no sign-in. open and links ask GitHub.\n"
-               "check --online, report and send open the official documents. Only send makes anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
+        epilog="Start with: ./civic look \"your town\"\n\nlook, next and show ask civic.sh, and show asks GitHub's public list, with no sign-in. open and links ask GitHub.\n"
+               "check --online, report and send open the official documents. Only send --yes, read --send and next --keep-going make anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
     sub = parser.add_subparsers(dest="command", metavar="command")
 
     def add(command, run, help, *places, **more):
@@ -46,19 +54,26 @@ def parser() -> argparse.ArgumentParser:
     add("ready", ready, "is this computer set up, and how to fix it if not", send={**yes, "help": "also what you need to send your work to GitHub"})
     came = {"default": "", "help": "from https://civic.sh/next, so that it stays held for you while you work"}
     add("next", next_, "one record for you to add, held while you work. With no place, what is needed most anywhere",
-        ("text", {"nargs": "*", "help": "a place, or anywhere"}), check={**yes, "help": "somebody else's record to read instead"},
+        ("text", {"nargs": "*", "help": "a place, or what they care about, such as: schools in oregon"}), check={**yes, "help": "somebody else's record to read instead"},
         drop={**yes, "help": "let go of what is held for you"}, wrong_page={"default": "", "metavar": "RECORD", "help": "the page a neighbor sent isn't the record, so nobody gets it again"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
         keep_going={**yes, "help": "one thing after another, whatever is needed most, until you stop it"}, yes={**yes, "help": "they said yes to sending each one as it is ready"},
         job={"default": "", "metavar": "ANSWER", "help": "do they work for a city, county, school district or state, for a campaign, or for a company that sells to one"},
-        **{"for": {"dest": "lasts", "type": _length, "default": 0, "metavar": "1h", "help": "stop by itself after this long, such as 1h or 90m"}},
+        about={"default": "", "choices": CARE, "help": "only what is about this"},
+        **{"for": {"dest": "lasts", "type": _length, "default": 0, "metavar": "10m", "help": "how long they have, such as 10m or 1h. With --keep-going it stops by itself after that"}},
         records={"type": _some, "default": 0, "metavar": "5", "help": "stop by itself after this many"},
+        dont_wait={**yes, "help": "with --keep-going: they won't be there to see the first record, so it goes out like the others"},
         no_name={**yes, "help": "keep their GitHub name off civic.sh"}, at_once={"type": int, "default": 0, "metavar": "3", "help": "how many can be open at the same time"},
         failed={"nargs": 2, "metavar": ("RECORD", "WHY"), "help": "write down that it can't be done"}, skip={"nargs": 2, "metavar": ("RECORD", "WHY"), "help": "write down that there is nothing to do for it now"},
         stop={**yes, "help": "stop, and say what was lit"})
+    add("look", look, "what you could add for a place, and what would be posted. Posts nothing, and needs no GitHub account", ("text", {"nargs": "+", "help": "a place, or what they care about, such as: schools in oregon"}),
+        about={"default": "", "choices": CARE, "help": "only what is about this"}, token={"default": "", "help": "from https://civic.sh/next, to see the record it held for you"},
+        **{"for": {"dest": "lasts", "type": _length, "default": 0, "metavar": "10m", "help": "how long they have, such as 10m or 1h"}})
     add("find", find, "which place is meant", ("text", {"nargs": "+"}), json=yes)
     add("show", show, "what a place has, what is missing, who is working on it, what would help most. Add a record to see only that one, such as: show riverton payments", ("text", {"nargs": "+"}), json=yes)
     add("new", new, "start a folder with the questions to answer", one,
         numbers={**yes, "help": "also figures.csv and proof.json"}, entries={**yes, "help": "also entries.csv and proof.json"}, token=came)
+    add("row", row, "one line of registry/wanted: where a state's file is and how to read it. Shows it, writes the columns you give, and checks it", ("name", {"help": "such as mn/spending-jobs"}),
+        ("columns", {"nargs": "*", "metavar": "column=words", "help": "such as totals=none"}), online={**yes, "help": "also open its page and its file"}, json=yes, token=came)
     add("match", match, "which place each row of an official table is about. Puts what is sure into proof.json, and says what isn't", one, ("file", {"nargs": "?", "default": "", "help": "the table on this computer. With none, the one in proof.json"}),
         id={"default": "", "metavar": "COLUMN", "help": "the publisher's number for a place, or its name when there is no number. Two columns: \"County + Code\""}, name={"dest": "called", "default": "", "metavar": "COLUMN", "help": "the place's name"},
         county={"default": "", "metavar": "COLUMN", "help": "the county it is in"}, type={"default": "", "metavar": "COLUMN", "help": "what kind of place it is"},
@@ -70,7 +85,8 @@ def parser() -> argparse.ArgumentParser:
         online={**yes, "help": "also open the official documents and look for each number"},
         changed={**yes, "help": "only what this branch changes, and nothing outside one folder"}, json=yes)
     add("report", report, "your figures beside the document, for the pull request", one, json=yes, offline={**yes, "help": "don't open the documents"})
-    add("send", send, "send one finished folder to GitHub. Run it again any time: it goes on from where it stopped", one,
+    add("send", send, "what would be posted on GitHub, for the person to see. With --yes it goes out. Run it again any time: it goes on from where it stopped", one,
+        yes={**yes, "help": "they have seen it and said yes, or said before that it goes out when it is ready"},
         job={"default": "", "metavar": "ANSWER", "help": "do they work for the place, for a campaign, or for a company that sells to it"},
         no_name={**yes, "help": "keep their GitHub name off civic.sh"}, agent={"default": "", "metavar": "NAME", "help": "which agent helped"},
         second_look={**yes, "help": "somebody sent this record first: post how the two compare"}, also={**yes, "help": "somebody sent it first: send yours too"},
@@ -85,6 +101,8 @@ def parser() -> argparse.ArgumentParser:
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
     add("links", links, "links people sent, checked and ready to add", write={**yes, "help": "make a folder for each good one"})
+    add("councils", councils_, "bring councils up to date from their city's own meeting system. With no place, every one on the site", ("places", {"nargs": "*", "help": "such as wi/milwaukee"}),
+        whole={**yes, "help": "read the last months again, not only what changed"})
     add("build", None, "assemble the databases and the site's data")
     return parser
 
@@ -101,8 +119,14 @@ def main(argv: list[str] | None = None) -> int:
     if not args.command:
         parser().print_help()
         return 0
+    shut_in = os.environ.get("CODEX_SANDBOX_NETWORK_DISABLED") and SHUT_IN
+    if shut_in and (args.command in ("look", "next", "send", "read", "open", "links") or getattr(args, "online", False)):
+        return _stop(shut_in)
+    from engine import source
     try:
         return args.run(args) or 0
+    except source.SourceError as error:
+        return _stop(f"{error}" + f"\n{shut_in}" * bool(shut_in))
     except KeyboardInterrupt:
         return 130
     except BrokenPipeError:
@@ -110,12 +134,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
 
+def councils_(args) -> int:
+    from engine import councils
+    days = councils.run(args.places or councils.ours(), whole=args.whole)
+    print("\n".join(councils.says(days)))
+    return 1 if days and all(d.stopped for d in days) else 0
+
+
 def _in_a_copy() -> bool:
-    """A copy made for one record starts from the newest main, which this clone's own origin/main may not have."""
-    from engine import next as hand, source
+    """A copy made for one record has that record as it was on the newest main, which this clone's own origin/main may not have."""
+    from engine import next as hand, session, source
     if source.PLACES.parent.parent.name != hand.COPIES:
         return False
-    os.environ.setdefault("CIVIC_BASE", "refs/civic/main")
+    os.environ.setdefault("CIVIC_BASE", session.came_from(source.PLACES.parent.name))
     return True
 
 
@@ -182,7 +213,8 @@ def show(args):
 def _named(text):
     """(place, record) from "boise", "id/boise laws", "id/boise/laws" or "council votes for Boise, Idaho"."""
     from engine import records
-    asked = {records.load(r).get("ask", "").lower(): r for r in records.NAMES if r != "about"} | {r: r for r in records.NAMES if r != "about"}
+    asked = {records.load(r).get("ask", "").lower(): r for r in records.NAMES if r != "about"} | {r: r for r in records.NAMES if r != "about"} \
+        | {"council meetings": "meetings", "the council calendar": "meetings", "council members": "officials", "the council": "officials"}
     what, _, where = text.partition(" for ")
     if where and what.strip().lower() in asked:
         return where.strip(), asked[what.strip().lower()]
@@ -207,23 +239,54 @@ def next_(args):
     if args.drop or args.wrong_page:
         print(hand.wrong_page(args.wrong_page) if args.wrong_page else hand.drop())
         return 0
-    words, place = " ".join(args.text), None
-    words, record = _named(words)
-    if words.strip().lower() in ("anywhere", "any"):
-        place = ""
-    elif words:
-        found = _place([words], "next")
-        if found is None:
-            return 2
-        place = found.id
     if args.keep_going:
-        if words:
-            return _stop(f"--keep-going takes whatever is needed most, anywhere. For one place: ./civic next {words}")
-        said, code = session.go(args.yes, args.job, not args.no_name, args.at_once, args.lasts, args.records)
+        if args.text:
+            return _stop(f"--keep-going takes whatever is needed most, anywhere. For one place: ./civic next {' '.join(args.text)}")
+        said, code = session.go(args.yes, args.job, not args.no_name, args.at_once, args.lasts, args.records, not args.dont_wait)
         print(said)
         return code
-    said, given = hand.hand_out(place, "check" if args.check else "", args.token, record)
+    meant = _meant(args.text, "next")
+    if meant is None:
+        return 2
+    said, given = hand.hand_out(meant[0], "check" if args.check else "", args.token, meant[1], round(args.lasts / 60), args.about)
     print(said)
+    return 0 if given else 1
+
+
+def _meant(text, command):
+    """The place and the record that somebody's words are about. The place is None when they said nothing, and all of it when it takes their choice."""
+    from engine import next as hand, wanted
+    row = wanted.named(" ".join(text))
+    if row:            # The address of a file, as a blank receipt prints it: vt/taxes-who-gets-it.
+        return row["source"], ""
+    words, record = _named(" ".join(text))
+    if words.strip().lower() in ("anywhere", "any"):
+        return "", record
+    if words and hand.cares(" ".join(text)):
+        return " ".join(" ".join(text).split())[:120], ""            # In their own words. civic.sh works out what they mean.
+    if not words:
+        return None, record
+    found = _place([words], command)
+    return (found.id, record) if found else None
+
+
+def _held() -> str:
+    """Does the operating system hold this program to its folder? True or not, the person hears it."""
+    by = os.environ.get("CIVIC_HELD")
+    if by:
+        return (f"{by} holds this program to its own folder. It can't read or change their other files, and it never sees a password. Only posting runs outside that, after their yes. "
+                "The two files that see to it are civic and engine/fence.py.")
+    return "Nothing holds this program to its own folder on this computer" + (". With bubblewrap installed, Linux does." if sys.platform == "linux" else ", so their agent's questions are what protects their files.")
+
+
+def look(args):
+    from engine import next as hand
+    meant = _meant(args.text, "look")
+    if meant is None:
+        return 2
+    said, given = hand.hand_out(meant[0], token=args.token, record=meant[1], minutes=round(args.lasts / 60), about=args.about, look=True)
+    print(said)
+    print("\n" + _held())
     return 0 if given else 1
 
 
@@ -246,6 +309,26 @@ def new(args):
         return 0
     except start.Refused as error:
         return _stop(str(error))
+
+
+def row(args):
+    from engine import rows
+    given = dict(part.partition("=")[::2] for part in args.columns)
+    if any("=" not in part for part in args.columns):
+        return _stop(f"Write each column as column=words, such as: ./civic row {args.name} totals=none")
+    try:
+        if args.token:
+            from engine import next as hand
+            hand.begin(args.name, args.token)
+        if args.json:
+            found = rows.as_data(args.name, opened=args.online)
+            print(json.dumps(found, ensure_ascii=False))
+            return 0 if found["ok"] else 1
+        said, code = rows.run(args.name, given, args.online)
+    except rows.Refused as error:
+        return _stop(str(error))
+    print(said)
+    return code
 
 
 def match(args):
@@ -324,6 +407,15 @@ def _findings(findings):
 
 
 def _say(results, online, full):
+    _findings_of(results, online, full)
+    for r in results if full else ():
+        if r.id.endswith("/taxes-who-gets-it") and r.source and not r.fixes:
+            from engine import receipts
+            print(receipts.preview(r.source.folder) + "\n")
+    _next_step(results, online, full)
+
+
+def _findings_of(results, online, full):
     for r in results:
         if not (r.findings or full):
             continue
@@ -338,6 +430,9 @@ def _say(results, online, full):
         if r.looks:
             print("\nWORTH A LOOK. These don't stop you. A reviewer will see them.")
             _findings(r.looks)
+
+
+def _next_step(results, online, full):
     bad = sum(bool(r.fixes) for r in results)
     if len(results) > 1:
         print(f"{len(results)} sources, {sum(r.figures for r in results):,} figures. " + (f"{bad} have something to fix." if bad else "Nothing to fix."))
@@ -348,6 +443,11 @@ def _say(results, online, full):
         elif not results[0].figures and results[0].source and not results[0].source.entries:
             print(f"A link is enough. Next: ./civic send {name}")
         elif online:
+            from engine import send as out
+            command = out.by_itself(results[0].source.folder) if results[0].source else []
+            if command:            # Only said, never run here. This may be a stranger's folder.
+                print(f"If you wrote this extract.py: GitHub runs it by itself, in an empty folder, and ./civic send tries that first. To try it now: python3 {' '.join(command)}\n"
+                      "Never run one that somebody else wrote.")
             print(f"Next: ./civic preview {name.rpartition('/')[0]}")
         else:
             print(f"Next: ./civic check --online {name}")
@@ -375,7 +475,7 @@ def report(args):
 
 
 def send(args):
-    from engine import check as rules, online, send as out, session, source
+    from engine import check as rules, match as matcher, new as start, online, send as out, session, source
     if args.withdraw:
         name = args.name.replace("places/", "").strip("/")
         try:
@@ -387,9 +487,12 @@ def send(args):
     if _open_elsewhere(args.name):
         return 2
     folders, missing = _folders([args.name])
+    if missing and out.lists(args.name.strip()):            # What somebody found out about a file on the list. It has no folder.
+        return _send_line(args)
     if missing or len(folders) != 1:
         return _stop(f"There is no source at places/{args.name}/. Start one with: ./civic new {args.name}" if missing else
                      "Send one at a time: " + ", ".join(str(f.relative_to(rules.source.PLACES)) for f in folders[:6]))
+    start.keep_line(folders[0])
     result, seen = rules.check(folders[0], rules.survey()), None
     if not result.fixes:
         seen = online.kept(result) or online.check(result)
@@ -398,8 +501,16 @@ def send(args):
         print("Nothing has been sent.")
         return 1
     try:
-        run = session.mine(result.id)      # In a session they said yes, and what their work is, at the start.
-        done = out.send(result, seen, args.job or (run.job if run else ""), args.agent, not args.no_name and (run is None or run.named), args.second_look, args.also, args.replace, bool(run))
+        by_hand = matcher.by_hand(folders[0], result.source.proof, rules.published_proof(folders[0]))
+        if by_hand:
+            return _stop(f"{by_hand}\nNothing has been sent.")
+        out.try_script(folders[0])
+        run = session.mine(result.id)      # In a session they said at the start what their work is, and that each one goes out once they have seen the first.
+        if run and not (args.yes or session.agreed(run)):
+            session.ready(result.id)
+            print(f"{result.id} is ready, and nothing has been sent. It is the first one, so the person sees it before it goes out. That is all for this one.")
+            return 0
+        done = out.send(result, seen, args.job or (run.job if run else ""), args.agent, not args.no_name and (run is None or run.named), args.second_look, args.also, args.replace, bool(run), bool(run) or args.yes)
         print(done.says)
         if run:
             session.sent(result.id, done, session.places_in(source.PLACES.parent, result.id))
@@ -409,15 +520,34 @@ def send(args):
         return _stop(str(why))
 
 
+def _send_line(args):
+    from engine import send as out, session
+    id = args.name.strip()
+    try:
+        run = session.mine(id)
+        if run and not (args.yes or session.agreed(run)):
+            session.ready(id)
+            print(f"{id} is ready, and nothing has been sent. It is the first one, so the person sees it before it goes out. That is all for this one.")
+            return 0
+        done = out.send_line(id, args.agent, not args.no_name and (run is None or run.named), bool(run) or args.yes)
+    except out.Stop as why:
+        return _stop(str(why))
+    print(done.says)
+    if run:
+        session.sent(id, done, set())
+        print("That is all for this one.")
+    return 0
+
+
 def read(args):
-    from engine import next as hand, read as reading, source
+    from engine import next as hand, read as reading, rowread, source
     try:
         print(reading.find(args.find, args.doc) if args.find else reading.page(args.page, args.doc) if args.page else reading.answer() if args.answer else
               reading.send() if args.send else reading.begin(args.name, args.draw))
         if args.name and not (args.find or args.page or args.answer or args.send):
             hand.begin(args.name, args.token)
         return 0
-    except (reading.Refused, source.SourceError) as error:
+    except (reading.Refused, rowread.Refused, source.SourceError) as error:
         return _stop(str(error))
 
 
@@ -452,7 +582,7 @@ def preview(args):
     print(f"Wrote {path}")
     mine = page.newest(place)
     print(f"Next: ./civic send {mine}. If they asked to see it first, wait for their word." if mine else f"Next: ./civic show {place.id}")
-    if not args.quiet and not _in_a_copy():        # A loop would leave one window for each record behind.
+    if not args.quiet and not _in_a_copy() and not os.environ.get("CIVIC_HELD"):            # engine/fence.py opens it from outside.        # A loop would leave one window for each record behind.
         import webbrowser
         webbrowser.open(path.as_uri())
     return 0

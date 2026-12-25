@@ -2,26 +2,31 @@ import { z } from "zod";
 import type { Databases } from "./data.ts";
 import { database } from "./data.ts";
 import { comparison, lookup, compare, getFigures, UserError } from "./figures.ts";
-import { parishOf, wholeParish, whyNot } from "./parish.ts";
+import { parishOf, policeCount, servesOthers, wholeParish, whyNot } from "./parish.ts";
 import { pages } from "./routes.ts";
 import { nearest } from "./suggestions.ts";
 import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
 import { nationalSQL, changeWarning } from "./place.ts";
 import { untested } from "./water.ts";
+import { heldYears } from "./years.ts";
+import { sameBorders } from "./borders.ts";
 
 /** A change in how the whole country is counted is noted once, on the United States. Its other notes are about its own total. */
 export const everywhere =
   "(n.place=p.pk OR n.place=(SELECT pk FROM places WHERE id='us') AND n.kind='series_break')";
 
-// Use the July 1 count nearest the middle of the reporting year, as in engine/facts.py.
+// Use the July 1 count nearest the middle of the reporting year, as in engine/national.py.
 export function populationSQL(through: string, measure = "") {
   const year = "(CAST(substr(" + through + ",1,4) AS INTEGER)-(substr(" + through + ",6,2)<'06'))";
   const parishes = Object.keys(wholeParish).filter((id) => parishOf(id, measure));
   const own = parishes.length ? ` AND p.id NOT IN (${parishes.map((id) => `'${id}'`).join()})` : "";
+  const police = policeCount.test(measure)
+    ? ` AND NOT EXISTS (SELECT 1 FROM notes c WHERE c.place=p.pk AND c.measure=(SELECT pk FROM measures WHERE id='${measure}') AND c.kind='context' AND ${servesOthers("c.note")})`
+    : "";
   return `(SELECT json_object('value',n.value,'period',n.period,'status',n.status,'distance',min(abs(cast(n.period as integer)-${year})))
     FROM figures n WHERE n.place=p.pk AND n.measure=(SELECT pk FROM measures WHERE id='us/about-population/population')
-    AND n.category=''${own} AND n.period BETWEEN CAST(${year}-2 AS TEXT) AND CAST(${year}+2 AS TEXT)
-    HAVING count(*)>0)`;
+    AND n.category=''${own}${police} AND n.period BETWEEN CAST(${year}-2 AS TEXT) AND CAST(${year}+2 AS TEXT)
+    HAVING count(*)>0 AND ${sameBorders("n.place", "n.period")})`;
 }
 
 export function checkResident(unit: string, id: string) {
@@ -44,6 +49,19 @@ export async function figure(env: Databases, k: Lookup) {
     .bind(k.government_id, k.measure_id, k.category, k.period, k.period_type ?? null, k.period_type ?? null)
     .all();
   if (rows.results.length !== 1) {
+    // The number is here for other years: say which ones, not only the first and the last.
+    const { results: held } = await env.DB_us.prepare(
+      `SELECT f.period,f.period_type,f.value,f.status FROM figures f WHERE f.place=(SELECT pk FROM places WHERE id=?)
+      AND f.measure=(SELECT pk FROM measures WHERE id=?) AND f.category=? AND (? IS NULL OR f.period_type=?) ORDER BY f.through`,
+    )
+      .bind(k.government_id, k.measure_id, k.category, k.period_type ?? null, k.period_type ?? null)
+      .all<{ period: string; period_type: string; value: number; status: string }>();
+    if (held.length && !held.some((f) => f.period === k.period))
+      throw new UserError(
+        `We don't have ${k.period} here. We have ${heldYears(held.map((f) => f.period))}. The newest: ` +
+          JSON.stringify(held.slice(-5)) +
+          (held.length > 1 ? ". For the change between two of these years, use compare." : ""),
+      );
     const options = await env.DB_us.prepare(
       `SELECT m.id measure_id,f.category,f.period_type,min(f.period) first,max(f.period) latest
       FROM figures f JOIN measures m ON m.pk=f.measure WHERE f.place=(SELECT pk FROM places WHERE id=?) AND instr(m.id,'/margin_')=0
@@ -72,7 +90,12 @@ export async function figure(env: Databases, k: Lookup) {
     const count = JSON.parse(row?.count ?? "null");
     const parish = parishOf(k.government_id, k.measure_id);
     if (parish) throw new UserError(`${whyNot("This city", parish)} Omit per.`);
-    if (!count?.value) throw new UserError("No matching population within two years. Omit per.");
+    if (!count?.value)
+      throw new UserError(
+        policeCount.test(k.measure_id)
+          ? "Its police serve a different area than the place itself, or we have no count of its residents for that year. Omit per."
+          : "No matching population within two years, or the place's borders have changed since. Omit per.",
+      );
     const per_resident = Number(point.value) / count.value;
     perResident = {
       per: "resident",

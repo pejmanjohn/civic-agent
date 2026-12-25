@@ -1,0 +1,121 @@
+{
+ "documents": [
+  {
+   "id": "law-statutescend2945110",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.45.110&secEnd=29.45.110",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-statutescend2945090",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.45.090&secEnd=29.45.090",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-statutescend2945050",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.45.050&secEnd=29.45.050",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-statutescend2945030",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.45.030&secEnd=29.45.030",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-statutescend2945190",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=29.45.190&secEnd=29.45.190",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-statutescend4356020",
+   "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=43.56.010&secEnd=43.56.020",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-202420alaska20taxable20report",
+   "url": "https://www.commerce.alaska.gov/web/Portals/4/pub/OSA/2024%20Alaska%20Taxable%20Report.pdf",
+   "sha256": "ae1b00ce5ce5e6c3c3cb7446d69cf524fefc4dfac17bba17523b8000ff31e81f"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-statutescend2945110",
+   "as_printed": "shall assess property at its full and true value as of January 1 of the assessment year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "law-statutescend2945090",
+   "as_printed": "in excess of three percent of the assessed value of property in the municipality"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-statutescend2945050",
+   "as_printed": "by ordinance ratified by the voters at an election"
+  },
+  {
+   "entry": "own-home",
+   "doc": "law-statutescend2945050",
+   "as_printed": "may not exceed the assessed value of $75,000 for any one residence"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-statutescend2945030",
+   "as_printed": "65 years of age or older"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-statutescend2945030",
+   "as_printed": "from taxation on the first $150,000 of the assessed value of the real property"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-statutescend2945030",
+   "as_printed": "except upon written application for the exemption"
+  },
+  {
+   "entry": "over-65-widowed",
+   "doc": "law-statutescend2945030",
+   "as_printed": "at least 60 years of age and the widow or widower of a person who qualified for an exemption"
+  },
+  {
+   "entry": "disability",
+   "doc": "law-statutescend2945030",
+   "as_printed": "(1) 65 years of age or older; (2) a disabled veteran; or (3) at least 60 years of age and the widow or widower"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-statutescend2945030",
+   "as_printed": "whose disability has been rated as 50 percent or more"
+  },
+  {
+   "entry": "veterans",
+   "doc": "law-statutescend2945030",
+   "as_printed": "from taxation on the first $150,000 of the assessed value of the real property"
+  },
+  {
+   "entry": "appeal",
+   "doc": "law-statutescend2945190",
+   "as_printed": "within 30 days after the date of mailing of notice of assessment, submit to the assessor a written appeal"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-statutescend4356020",
+   "as_printed": "An annual tax of 20 mills is levied each tax year"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-statutescend4356020",
+   "as_printed": "explore for or produce oil or gas"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-202420alaska20taxable20report",
+   "as_printed": "authorizes the levy of sales and use taxes at the municipal level"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "law-202420alaska20taxable20report",
+   "as_printed": "there are no limits on the rate of levy for sales or use taxes"
+  }
+ ]
+}

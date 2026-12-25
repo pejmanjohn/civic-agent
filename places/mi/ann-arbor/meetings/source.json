@@ -1,0 +1,19 @@
+{
+  "title": "Ann Arbor's next meetings, and the last ones",
+  "publisher": "City of Ann Arbor",
+  "url": "https://a2gov.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the city's calendar for the next 60 days, and past meetings of the City Council.",
+  "leaves_out": "Meetings the city keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When does Ann Arbor's council meet next?",
+    "answers": "Monday, January 4 at 7 pm. The agenda is out."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "City Council"
+}

@@ -198,7 +198,8 @@ def run(job):
         folder = root / "places" / name
         shutil.copytree(original, folder)
         for other in others:
-            if others[other]["same_as"] and not other.startswith("us/"):
+            # The check reads neighbors that share a measure, and those of its own state that hold the same kind of number.
+            if not other.startswith("us/") and (others[other]["same_as"] or other.split("/")[0] == name.split("/")[0]):
                 shutil.copytree(source.PLACES / other, root / "places" / other)
         (root / "cache/documents").mkdir(parents=True)
         proof = json.loads((folder / "proof.json").read_text())

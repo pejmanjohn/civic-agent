@@ -1,103 +1,53 @@
 ---
-/* What this is for, what we hold ourselves to, who checks it, and how to say it is wrong. The first half says what docs/vision.md says. */
-import { correctionUrl, licenseUrl, linkUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
+/* What this is for, who is behind it, how often it is wrong, and how to say so. The rest is closed. */
+import { correctionUrl, licenseUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
+import Fold from '../components/Fold.astro';
 import QA from '../components/QA.astro';
-import { litHeadline } from '../country/lit.ts';
-import { HOW, TAKES } from '../country/words.ts';
-import { answers, load } from '../data.ts';
+import { worst } from '../country/tested.ts';
+import { load } from '../data.ts';
 import Page from '../layouts/Page.astro';
 import { words } from '../lib/format.ts';
 
 const privacy = load<{ vendor_privacy: { removed: number } }>('manifest.json').vendor_privacy;
 const rules: [string, string][] = [
-  ['From the record.', 'Every number comes from the office that made it, or the body that collects it by law. Never from memory, a news story or a guess.'],
+  ['From official documents.', 'Every number comes from the office that made it, or the body that collects it by law. Never from memory, a news story or a guess.'],
   ['With its proof.', 'Every number links to the document it came from. New ones also say where in it to look.'],
-  ['With its gaps.', 'Every page says what is missing and what a number leaves out. A record that is missing stays missing until somebody adds it.'],
+  ['With its gaps.', 'Every page says what is missing and what a number leaves out. When the documents run out, we say so. A document can show that a tax went up and that crime went down. It can’t show that one caused the other.'],
   ['Without taking sides.', 'We say what was decided, what was spent and what changed. We don’t say who is to blame or how to vote.'],
-  ['Without private people.', 'Officials are named for what they do in office. Nobody else is.'],
-  ['Open to everyone.', 'The site is free, with no sign-in and no ads. The code and the data are here to copy.'],
+  ['Without private people.', `Officials are named for what they do in office. Nobody else is. In Washington, ${words(privacy.removed, 'count')} names of people the state paid are hidden, because they could belong to a private person or we couldn’t tell. Their payments still count in the totals. So some real companies are hidden too. If yours is one, suggest a correction.`],
+  ['Open to everyone.', 'The site is free, with no sign-in and no ads. It runs no AI while you read, so everyone sees the same page. The code and the data are here to copy.'],
 ];
 ---
-<Page title={`About ${site.name}`} path="/about" description="Ask what your city, county, school district or state decided and what it cost, and get a straight answer from the record. How it works, and how to report a mistake.">
-  <div class="wrap top"><QA as="h1" size="big" question="What is this for?" answer="A straight answer about your government, from the record." /></div>
-  <div class="wrap stories">
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">Can’t I look it up already?</span> <span class="a">Mostly, no.</span></h2>
-      <div>
-        <p class="dek">Your state, your county, your city, your school district and your water district all keep public records. They are scattered over thousands of websites, in long PDFs, meeting videos and spreadsheets that don’t line up. A reporter with a month can find an answer. Someone deciding how to vote on Tuesday can’t.</p>
-        <p class="dek">Putting it all in one place used to be too much work for anyone. Now an AI agent can read a 300-page budget in minutes. What it can’t do is know which town you care about, notice what looks wrong to someone who lives there, or be believed without proof.</p>
-      </div>
+<Page title={`About ${site.name}`} path="/about" description="Ask what your city, county, school district or state decided and what it cost, and get a straight answer from official documents. Who is behind it, and how to report a mistake." fix={false}>
+  <div class="wrap page four">
+    <QA as="h1" size="l" question="What is this for?" answer="A straight answer about your town." />
+    <p class="dek">Towns publish what they decide and spend in long PDFs, on thousands of websites. Here people’s AI agents put it in one place, so anybody can ask.</p>
+    <section aria-labelledby="who">
+      {/* The name and the line come from the owner, in site.config.ts. Until then nobody is named. Say only what we know. */}
+      <h2 class="qa m" id="who"><span class="q">Who is behind it?</span> <span class="a">{site.signed.name || 'One person started it and directs it'}.</span></h2>
+      <p class="dek">{site.signed.line && `${site.signed.line} `}No agency, city or school district runs it, pays for it or reviews what it says.</p>
     </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">So how does it work?</span> <span class="a">We are building it together.</span></h2>
-      <div>
-        <p class="dek">Every place has a page with <a href="/records">twelve records</a> under three questions. Who decided? What did it cost? What came of it? Anyone can add one, for any place, with their own agent. The numbers come from the official document. {HOW} Then anyone can read it, and any AI can use it.</p>
-        <p class="dek">Every place is also a light on <a href="/">the map</a>. {litHeadline()}</p>
-        <p class="links"><a class="btn" href="/build">Light up your town</a> <span class="note">{TAKES}</span></p>
-      </div>
+    <section aria-labelledby="wrong">
+      <h2 class="qa m" id="wrong"><span class="q">How often is it wrong?</span> <span class="a">{worst.map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</span></h2>
+      <p class="dek">Most of those mistakes were planted, to test us. AI did most of the work here, and no accountant has reviewed it. Before you rely on a number, open its document. <a href="/accuracy">What we do about it</a></p>
     </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">What do we hold ourselves to?</span> <span class="a">Six things.</span></h2>
-      <ol class="rows steps">{rules.map(([a, b]) => <li><b>{a}</b> {b}</li>)}</ol>
+    <section aria-labelledby="mistake">
+      <h2 class="qa m" id="mistake"><span class="q">Did you find a mistake?</span> <span class="a">Tell us.</span></h2>
+      <p class="dek" id="private"><b>Is it somebody’s name?</b> We show who the state pays only when it is clearly an organization, so foster parents and caregivers aren’t listed. If you see a private person here, <a href={privateUrl}>tell us in private</a>. Say which page, and leave out the name. It takes a free GitHub account.</p>
+      <p class="dek"><b>Is it a number?</b> Press “Suggest a correction” at the foot of that page. Say which one is wrong and what the document says. It takes the same account, and what you send is public. <a href={correctionUrl('/about')}>Open the form</a></p>
     </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">What can’t it do?</span> <span class="a">Go past the record.</span></h2>
-      <p class="dek">Some questions have no public record, and some records are sealed, late or wrong. A record can show that a tax went up and that crime went down. It can’t show that one caused the other. When the record runs out, we say so.</p>
-    </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">Who is behind it?</span> <span class="a">{site.signed.name || 'An open project, built by the people who add to it'}.</span></h2>
-      <div>
-        {site.signed.line && <p class="dek">{site.signed.line}</p>}
-        <p class="dek">This is an independent, open project. No agency, city or school district runs it, pays for it or reviews what it says. We do not take a side on what anyone should spend.</p>
-      </div>
-    </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">Did AI make this?</span> <span class="a">Mostly, yes. It can be wrong.</span></h2>
-      <div>
-        <p class="dek">AI models did most of the work of collecting the records, writing the code, designing the pages and drafting the answers. A person directs the project. Different AI models then checked Washington’s {words(answers().length, 'count')} written answers against the official records. They found mistakes, and we fixed the ones they found.</p>
-        <p class="dek">No accountant or outside auditor has reviewed the site. If you plan to rely on a number, open its source first.</p>
-        <p class="dek">The site itself runs no AI. Nothing is made up while you read, and everyone sees the same page. You can also <a href="/ask">connect the records to your own AI</a>.</p>
-      </div>
-    </section>
-    <section class="story s12 split">
-      <h2 class="qa m"><span class="q">What about private people?</span> <span class="a">We do not show their names.</span></h2>
-      <div>
-        <p class="dek">Payment records can include people such as foster parents and caregivers. We show a name only when it is clearly an organization. In Washington, {words(privacy.removed, 'count')} names are hidden because they could belong to a person, or because we could not tell. Their payments still count in the totals.</p>
-        <p class="dek">So some real companies are hidden too. If yours is one and you want it listed, <a href="#mistake">suggest a correction</a>. If you see a private person’s name, <a href="#private">tell us in private</a> and we will take it down.</p>
-      </div>
-    </section>
-    <section class="story s12 split" id="mistake">
-      <h2 class="qa m"><span class="q">Did we get something wrong?</span> <span class="a">Tell us, or fix it yourself.</span></h2>
-      <div>
-        <ol class="rows ways">
-          <li><b>Suggest a correction.</b> Use the link near the bottom of any page. It opens a short form that already points to the page you were on. Say which number or sentence is wrong, and what the document says. <a href={correctionUrl('/about')}>Open the form</a></li>
-          <li><b>Suggest a question.</b> Tell us what you wanted to know and could not find. <a href={questionUrl}>Open the form</a></li>
-          <li><b>Point to a record.</b> Know where your town keeps its budget? Send the link. <a href={linkUrl()}>Open the form</a></li>
-          <li><b>Make the change yourself.</b> Everything behind the site is in one public place. <a href={site.repo}>See the code</a></li>
-        </ol>
-        <p class="dek">You need a GitHub account for these. It is free. What you send there is public, and so is the name on your account.</p>
-        <p class="dek">When we fix a number, the page of its source says what it was, what it is now, and when we changed it. If the official record itself is wrong, only the agency that published it can correct it.</p>
-      </div>
-    </section>
-    <section class="story s12 split" id="reuse">
-      <h2 class="qa m"><span class="q">Can I use this?</span> <span class="a">Yes. Copy it, quote it, build on it.</span></h2>
-      <div>
-        <p class="dek">You may reuse the words and charts anywhere, even to make money. Say they came from {site.name}, link to the page, and say so if you changed them. That is a <a href={licenseUrl('CC-BY-4.0.txt')}>Creative Commons license</a>.</p>
-        <p class="dek">Our copies of the numbers come with <a href={licenseUrl('CC0-1.0.txt')}>no conditions</a>. The code is <a href={`${site.repo}/blob/main/LICENSE`}>free to use</a> too. The original records belong to the public.</p>
-      </div>
-    </section>
-    <section class="story s12 split" id="private">
-      <h2 class="qa m"><span class="q">Is a private person’s name on this site?</span> <span class="a">Tell us in private.</span></h2>
-      <div>
-        <p class="dek">Please do not use the correction form for this. That form is public, so it would show the name to even more people. This one can be read only by the people who run the project.</p>
-        <p class="dek">Give the page’s address and the section or row. If the address contains the name, describe the page instead. Leave out the name, screenshots and personal details. The form was made for security problems, so some of its boxes will not fit. Leave those empty. You need a GitHub account for this too.</p>
-        <p class="links"><a class="btn" href={privateUrl}>Tell us in private</a></p>
-      </div>
-    </section>
+    <div class="folds">
+      <Fold title="What we hold ourselves to" held="Proof, gaps, no sides, private names, free to copy"><ol class="rows rules">{rules.map(([a, b]) => <li><b>{a}</b> {b}</li>)}</ol>
+        <h3 id="reuse">Use it anywhere</h3>
+        <p>You may reuse the words and charts anywhere. Say they came from {site.name}, link to the page, and say so if you changed them. That is a <a href={licenseUrl('CC-BY-4.0.txt')}>Creative Commons license</a>.</p>
+        <p>Our copies of the numbers come with <a href={licenseUrl('CC0-1.0.txt')}>no conditions</a>. The code is <a href={`${site.repo}/blob/main/LICENSE`}>free to use</a> too. The original documents belong to the public.</p>
+      </Fold>
+    </div>
+    <ul class="also"><li><a href={questionUrl}>Suggest a question</a></li><li><a href={site.repo}>The code</a></li><li><a href="/us">Documents about the whole country</a></li></ul>
   </div>
 </Page>
 <style>
-  .top { padding-block: clamp(26px, 3.2vw, 46px) 0; } .top :global(.qa) { max-width: 18em; }
-  .steps, .ways { font-size: 18px; line-height: 1.5; } .steps li, .ways li { max-width: 42em; } .steps li:first-child, .ways li:first-child { border-top: 0; padding-top: 0; } .ways { margin-bottom: 20px; }
-  @media (max-width: 960px) { .steps, .ways { font-size: 19px; } }
+  .page { padding-block: clamp(22px, 3.2vw, 46px) var(--gap); } .page > :global(.qa) { max-width: 18em; } .dek { margin-top: 12px; } section { margin-top: clamp(30px, 3.6vw, 54px); scroll-margin-top: 20px; }
+  .folds { margin-top: clamp(34px, 4vw, 60px); } .folds p { max-width: 44em; } .folds h3 { margin: 24px 0 6px; font-size: 18px; } .folds p + p { margin-top: 12px; } .rules { border-bottom: 0; } .rules li { max-width: 44em; } .rules li:first-child { border-top: 0; padding-top: 0; }
+  .also { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 16px; font-weight: 600; } .also a { display: block; padding-block: 8px; }
 </style>

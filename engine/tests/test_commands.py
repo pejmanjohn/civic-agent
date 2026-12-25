@@ -59,6 +59,19 @@ class Commands(Case):
         self.assertEqual(code, expect, out.getvalue() + err.getvalue())
         return out.getvalue() + err.getvalue()
 
+    def test_in_a_sandbox_without_a_network(self):
+        """Codex runs commands in one unless it asks. Somebody who was signed in was told to sign in."""
+        with mock.patch.dict(os.environ, {"CODEX_SANDBOX_NETWORK_DISABLED": "1"}):
+            for words in (["next", "--keep-going"], ["next", "boise"], ["send", "id/boise/budget"], ["check", "--online", "id/boise/budget"], ["read", "id/boise/budget"]):
+                said = self.run_civic(*words, expect=2)
+                self.assertIn("outside the sandbox", said)
+                self.assertNotIn("sign", said.lower())
+            self.assertNotIn("sandbox", self.run_civic("find", "boise"))
+            with mock.patch.object(source, "folders", side_effect=source.SourceError(Path("places/us/x/source.json"), 9, "the large file for this source could not be fetched")):
+                said = self.run_civic("check", expect=2)
+            self.assertIn("could not be fetched", said)
+            self.assertIn("outside the sandbox", said)
+
     def test_show_fits_on_a_screen_and_starts_with_the_state_file(self):
         row = dict.fromkeys(wanted.FIELDS, "") | {"source": "id/spending", "record": "spending", "title": "What every city spends", "publisher": "State Controller",
                                                   "url": "https://sco.idaho.gov/", "covers": "city|county", "places": "200", "years": "2025", "format": "xlsx", "access": "open", "notes": "Use the first sheet."}
@@ -213,7 +226,7 @@ class Commands(Case):
         self.assertIn("nothing was missing", self.run_civic("new", "id/boise/budget", "--numbers"))
         said = self.run_civic("new", "id/boise/budget", "--numbers")
         self.assertIn("budget/total: Approved spending", said)
-        self.assertIn('add "same_as"', said)
+        self.assertIn('say so with "same_as"', said)
         measure = json.loads((self.places / "id/boise/budget/source.json").read_text())["measures"]["name_it"]
         self.assertNotIn("same_as", measure)
         self.assertTrue(all(measure[k].startswith("?") for k in ("label", "unit", "basis", "definition")))

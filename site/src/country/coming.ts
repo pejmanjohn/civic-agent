@@ -1,10 +1,10 @@
 /* What a place's page says while one of its records is on its way, step by step, from /live.json.
    No page and no database here, so the words can be read and tried on their own. */
-import type { Live, Step } from './live.ts';
+import type { Given, Live, Step } from './live.ts';
 
 /** `in` is merged, and the site isn't published with it yet. `here` is published, and this copy of the page is older. */
 export type Stage = Step | 'in' | 'here';
-export interface Coming { record: string; stage: Stage; title: string; says: string; /** On its own square. */ short: string }
+export interface Coming { record: string; stage: Stage; title: string; says: string }
 
 /** What a record is called after a place's name, and whether it is many things. */
 const CALLED: Record<string, [name: string, many: boolean]> = {
@@ -12,7 +12,7 @@ const CALLED: Record<string, [name: string, many: boolean]> = {
   budget: ['budget', false], spending: ['spending', false], taxes: ['taxes', true], payments: ['payments', true],
   services: ['service records', true], results: ['results', true], audits: ['audits', true], lawsuits: ['claims and lawsuits', true],
 };
-export const calledAfter = (record: string) => CALLED[record]?.[0];
+export const RECORDS = Object.keys(CALLED);
 
 const HOUR = 36e5, LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 export function ago(since: string, now = Date.now()): string {
@@ -20,17 +20,41 @@ export function ago(since: string, now = Date.now()): string {
   return m < 60 ? many(m, 'minute') : h < 48 ? many(h, 'hour') : many(Math.round(m / 1440), 'day');
 }
 
+/** "The Town of Naples’s", "Marfa’s", "Yellow Springs’" */
+const whose = (name: string) => `${name.replace(/^(?=(?:Town|Village|City) of )/, 'The ')}${name.endsWith('s') ? '’' : '’s'}`;
+const WEEK = 7 * 24 * HOUR;
+/** What a page says of the addresses that people gave for its place. `fresh` stands at its top, for whoever comes to see if it arrived, and the rest beside the line to paste. No time is
+    promised, because nobody knows when the program gets to it. An address stands here only when it is the place's own. */
+export function gave(given: Given[], name: string, now = Date.now()): { fresh: boolean; says: string; website?: string }[] {
+  const said: { fresh: boolean; says: string; website?: string }[] = [], owner = whose(name), its = owner.replace(/^The/, 'the');
+  const fresh = (g: Given) => now - Date.parse(g.since) < WEEK, page = (g: Given, whose: string) => (g.record === 'website' ? `${whose} own website` : `a page for ${whose} ${CALLED[g.record]?.[0] ?? 'records'}`);
+  const list = (all: Given[]) => all.map((g, i) => `${i ? (i < all.length - 1 ? ', ' : all.length > 2 ? ', and ' : ' and ') : ''}${page(g, i ? 'its' : its)}`).join('');
+  const site = given.find((g) => g.record === 'website'), pages = given.filter((g) => g.needs);
+  /* Whoever sent one page sent one thing. The website that it is on is only a part of what happens next. */
+  const part = site?.state === 'waiting' && pages.some((g) => g.since === site.since);
+  if (site?.state === 'shown' && site.website) said.push({ fresh: fresh(site), says: `${owner} own website is here now, thanks to somebody who sent an address. ${site.by === 'list' ? 'The federal list of .gov names says that it is theirs' : 'A program could tell that it is theirs'}:`, website: site.website });
+  if (site?.state === 'unsure' && fresh(site) && pages.length !== 1) said.push({ fresh: true, says: `Somebody sent an address for ${its} own website. We couldn’t confirm that it is ${its} own, so it isn’t shown.` });
+  for (const now of [true, false]) {
+    const wait = given.filter((g) => g.state === 'waiting' && fresh(g) === now && !(part && g === site)), [g] = wait;
+    if (wait.length === 1 && g.record === 'website') said.push({ fresh: now, says: `Somebody sent the address of ${its} own website ${ago(g.since)}. A program checks it before it is shown here.` });
+    else if (wait.length === 1 && g.needs && site?.state === 'unsure') said.push({ fresh: now, says: `Somebody sent ${page(g, its)}. We couldn’t confirm that the website it is on is ${its} own, so nothing from it is shown.` });
+    else if (wait.length === 1) said.push({ fresh: now, says: `Somebody sent ${page(g, its)} ${ago(g.since)}. ${g.needs && site?.state !== 'shown' ? `A program looks first if the website it is on is ${its} own.` : 'An agent opens it before anything from it is shown here.'}` });
+    if (wait.length > 1) said.push({ fresh: now, says: `People sent ${['two', 'three', 'four', 'five'][wait.length - 2] ?? wait.length} addresses, the last one ${ago(g.since)}: ${list(wait)}. Each is checked before anything is shown here.` });
+  }
+  return said;
+}
+
 function words(name: string, record: string, stage: Stage, since: string, by: string | null | undefined, lit: boolean, now: number): Coming {
-  const [what, many] = CALLED[record] ?? ['new record', false], owner = `${name.replace(/^(?=(?:Town|Village|City) of )/, 'The ')}${name.endsWith('s') ? '’' : '’s'}`;
+  const [what, many] = CALLED[record] ?? ['new record', false], owner = whose(name);
   const one = !many || lit, [are, their, them, they] = one ? ['is', 'its', 'it', 'It'] : ['are', 'their', 'them', 'They'], thing = lit ? `An update to ${owner.replace(/^The/, 'the')} ${what}` : `${owner} ${what}`;
   const when = ago(since, now), sent = `Sent ${when}${by && LOGIN.test(by) ? ` by @${by}` : ''}.`, coming = `${thing} ${are} on ${their} way in.`;
   const said: Record<Stage, Omit<Coming, 'record' | 'stage'>> = {
-    held: { title: `${thing} ${are} being added right now.`, says: `An agent began ${when}. When it is done, a machine checks ${them} against the official page.`, short: `Being added, ${when}` },
-    sent: { title: coming, says: `${sent} A machine is checking ${them} against the official page.`, short: `Sent ${when}` },
-    checked: { title: coming, says: `${sent} A second agent reads ${them} next.`, short: 'Waiting for a reader' },
-    ready: { title: coming, says: `${sent} The checks are done, and ${they.toLowerCase()} ${one ? 'goes' : 'go'} in next.`, short: 'Going in next' },
-    in: { title: `${thing} ${are} in.`, says: `${they} ${one ? 'shows' : 'show'} here with the next update.`, short: 'In. Shows here soon' },
-    here: { title: `${thing} ${are} here.`, says: `Load this page again to see ${them}.`, short: 'Load the page again' },
+    held: { title: `${thing} ${are} being added right now.`, says: `An agent began ${when}. When it is done, a machine checks ${them} against the official page.` },
+    sent: { title: coming, says: `${sent} A machine is checking ${them} against the official page.` },
+    checked: { title: coming, says: `${sent} A machine found every number in the document.` },
+    ready: { title: coming, says: `${sent} The checks are done, and ${they.toLowerCase()} ${one ? 'goes' : 'go'} in next.` },
+    in: { title: `${thing} ${are} in.`, says: `${they} ${one ? 'shows' : 'show'} here with the next update.` },
+    here: { title: `${thing} ${are} here.`, says: `Load this page again to see ${them}.` },
   };
   return { record, stage, ...said[stage] };
 }

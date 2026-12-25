@@ -1,0 +1,2972 @@
+{
+ "documents": [
+  {
+   "id": "chart-2026-q4",
+   "url": "https://dor.georgia.gov/document/document/general-rate-chart-effective-october-1-2026-through-december-31-2026/download",
+   "sha256": "c3f2d09531c3e458735bf5dfded8125c3700c9e8035ada594ceb096dba7f5a35"
+  },
+  {
+   "id": "chart-2027-q1",
+   "url": "https://dor.georgia.gov/document/document/general-rate-chart-effective-january-1-2027-through-march-31-2027/download",
+   "sha256": "6bf32a7c33d6d5d32db83cebaae0c7c7c90ad4159f60808db1c12db78d8233d0"
+  }
+ ],
+ "checks": [
+  {
+   "place": "ga/appling-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "001 Appling",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/fayette-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "056 Fayette",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/peach-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "111 Peach",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/atkinson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "002 Atkinson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/floyd-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "057 Floyd",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/pickens-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "112 Pickens",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/bacon-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "003 Bacon",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/forsyth-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "058 Forsyth",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/pierce-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "113 Pierce",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/baker-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "004 Baker",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/franklin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "059 Franklin",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/pike-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "114 Pike",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/baldwin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "005 Baldwin",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/fulton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "060 Fulton*",
+   "as_printed": "7.75"
+  },
+  {
+   "place": "ga/polk-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "115 Polk",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/banks-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "006 Banks",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/atlanta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "060A Fulton (Atlanta)",
+   "as_printed": "8.9"
+  },
+  {
+   "place": "ga/pulaski-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "116 Pulaski",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/barrow-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "007 Barrow",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/gilmer-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "061 Gilmer",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/putnam-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "117 Putnam",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/bartow-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "008 Bartow",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/glascock-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "062 Glascock",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/georgetown-and-quitman-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "118 Quitman",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/ben-hill-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "009 Ben Hill",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/glynn-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "063 Glynn",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/rabun-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "119 Rabun",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/berrien-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "010 Berrien",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/gordon-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "064 Gordon",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/randolph-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "120 Randolph",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/macon-bibb",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "011 Bibb",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/grady-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "065 Grady",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/augusta",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "121 Richmond",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/bleckley-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "012 Bleckley",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/greene-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "066 Greene",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/rockdale-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "122 Rockdale",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/brantley-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "013 Brantley",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/gwinnett-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "067 Gwinnett",
+   "as_printed": "6"
+  },
+  {
+   "place": "ga/schley-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "123 Schley",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/brooks-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "014 Brooks",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/habersham-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "068 Habersham",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/screven-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "124 Screven",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/bryan-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "015 Bryan",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/hall-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "069 Hall",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/seminole-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "125 Seminole",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/bulloch-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "016 Bulloch",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/hancock-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "070 Hancock",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/spalding-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "126 Spalding",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/burke-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "017 Burke",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/haralson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "071 Haralson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/stephens-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "127 Stephens",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/butts-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "018 Butts",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/harris-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "072 Harris",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/stewart-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "128 Stewart",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/calhoun-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "019 Calhoun",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/hart-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "073 Hart",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/sumter-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "129 Sumter",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/camden-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "020 Camden",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/heard-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "074 Heard",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/talbot-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "130 Talbot",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/candler-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "021 Candler",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/henry-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "075 Henry",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/taliaferro-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "131 Taliaferro",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/carroll-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "022 Carroll",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/houston-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "076 Houston",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/tattnall-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "132 Tattnall",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/catoosa-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "023 Catoosa",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/irwin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "077 Irwin",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/taylor-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "133 Taylor",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/charlton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "024 Charlton",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/jackson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "078 Jackson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/telfair-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "134 Telfair",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/chatham-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "025 Chatham",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/jasper-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "079 Jasper",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/terrell-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "135 Terrell",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/cusseta-chattahoochee-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "026 Chattahoochee",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/jeff-davis-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "080 Jeff Davis",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/thomas-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "136 Thomas",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/chattooga-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "027 Chattooga",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/jefferson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "081 Jefferson",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/tift-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "137 Tift",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/cherokee-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "028 Cherokee",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/jenkins-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "082 Jenkins",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/toombs-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "138 Toombs",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/athens",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "029 Clarke",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/johnson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "083 Johnson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/towns-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "139 Towns",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/clay-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "030 Clay",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/jones-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "084 Jones",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/treutlen-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "140 Treutlen",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/clayton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "031 Clayton (Not Clg Prk)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lamar-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "085 Lamar",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/troup-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "141 Troup",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/clinch-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "032 Clinch",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lanier-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "086 Lanier",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/turner-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "142 Turner",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/cobb-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "033 Cobb",
+   "as_printed": "6"
+  },
+  {
+   "place": "ga/laurens-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "087 Laurens",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/twiggs-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "143 Twiggs",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/coffee-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "034 Coffee",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lee-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "088 Lee",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/union-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "144 Union",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/colquitt-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "035 Colquitt",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/liberty-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "089 Liberty",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/upson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "145 Upson",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/columbia-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "036 Columbia",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lincoln-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "090 Lincoln",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/walker-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "146 Walker",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/cook-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "037 Cook",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/long-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "091 Long",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/walton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "147 Walton",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/coweta-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "038 Coweta",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lowndes-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "092 Lowndes",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/ware-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "148 Ware",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/crawford-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "039 Crawford",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lumpkin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "093 Lumpkin",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/warren-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "149 Warren",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/crisp-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "040 Crisp",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/macon-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "094 Macon",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/washington-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "150 Washington",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/dade-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "041 Dade",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/madison-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "095 Madison",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/wayne-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "151 Wayne",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/dawson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "042 Dawson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/marion-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "096 Marion",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/webster-county",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "152 Webster",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/decatur-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "043 Decatur",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/mcduffie-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "097 McDuffie",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/wheeler-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "153 Wheeler",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/dekalb-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "044 Dekalb (Not Atlanta)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/mcintosh-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "098 McIntosh",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/white-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "154 White",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/meriwether-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "099 Meriwether",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/whitfield-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "155 Whitfield",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/dodge-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "045 Dodge",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/miller-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "100 Miller",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/wilcox-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "156 Wilcox",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/dooly-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "046 Dooly",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/mitchell-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "101 Mitchell",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/wilkes-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "157 Wilkes",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/dougherty-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "047 Dougherty",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/monroe-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "102 Monroe",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/wilkinson-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "158 Wilkinson",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/douglas-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "048 Douglas",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/montgomery-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "103 Montgomery",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/worth-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "159 Worth",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/early-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "049 Early",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/morgan-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "104 Morgan",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/hapeville",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "800 Fulton (Hapeville)",
+   "as_printed": "8.75"
+  },
+  {
+   "place": "ga/echols-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "050 Echols",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/murray-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "105 Murray",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/college-park",
+   "measure": "total",
+   "category": "In Fulton County",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "801 Fulton (College Prk)",
+   "as_printed": "8.75"
+  },
+  {
+   "place": "ga/effingham-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "051 Effingham",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/columbus",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "106 Muscogee",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/east-point",
+   "measure": "total",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "802 Fulton (East Point)",
+   "as_printed": "8.75"
+  },
+  {
+   "place": "ga/elbert-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "052 Elbert",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/newton-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "107 Newton",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/emanuel-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "053 Emanuel",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/oconee-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "108 Oconee",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/college-park",
+   "measure": "total",
+   "category": "In Clayton County",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "804 Clayton (College Prk)",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/evans-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "054 Evans",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/oglethorpe-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "109 Oglethorpe",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/fannin-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "055 Fannin",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/paulding-county",
+   "measure": "total_all_county",
+   "period": "2026-Q4",
+   "doc": "chart-2026-q4",
+   "page": 1,
+   "near": "110 Paulding",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/appling-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "001 Appling",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/fayette-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "056 Fayette",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/peach-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "111 Peach",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/atkinson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "002 Atkinson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/floyd-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "057 Floyd",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/pickens-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "112 Pickens",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/bacon-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "003 Bacon",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/forsyth-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "058 Forsyth",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/pierce-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "113 Pierce",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/baker-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "004 Baker",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/franklin-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "059 Franklin",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/pike-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "114 Pike",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/baldwin-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "005 Baldwin",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/fulton-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "060 Fulton*",
+   "as_printed": "7.75"
+  },
+  {
+   "place": "ga/polk-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "115 Polk",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/banks-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "006 Banks",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/atlanta",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "060A Fulton (Atlanta)",
+   "as_printed": "8.9"
+  },
+  {
+   "place": "ga/pulaski-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "116 Pulaski",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/barrow-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "007 Barrow",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/gilmer-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "061 Gilmer",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/putnam-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "117 Putnam",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/bartow-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "008 Bartow",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/glascock-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "062 Glascock",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/georgetown-and-quitman-county",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "118 Quitman",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/ben-hill-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "009 Ben Hill",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/glynn-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "063 Glynn",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/rabun-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "119 Rabun",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/berrien-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "010 Berrien",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/gordon-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "064 Gordon",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/randolph-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "120 Randolph",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/macon-bibb",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "011 Bibb",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/grady-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "065 Grady",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/augusta",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "121 Richmond",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/bleckley-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "012 Bleckley",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/greene-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "066 Greene",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/rockdale-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "122 Rockdale",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/brantley-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "013 Brantley",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/gwinnett-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "067 Gwinnett",
+   "as_printed": "6"
+  },
+  {
+   "place": "ga/schley-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "123 Schley",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/brooks-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "014 Brooks",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/habersham-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "068 Habersham",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/screven-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "124 Screven",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/bryan-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "015 Bryan",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/hall-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "069 Hall",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/seminole-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "125 Seminole",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/bulloch-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "016 Bulloch",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/hancock-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "070 Hancock",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/spalding-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "126 Spalding",
+   "as_printed": "6"
+  },
+  {
+   "place": "ga/burke-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "017 Burke",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/haralson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "071 Haralson",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/stephens-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "127 Stephens",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/butts-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "018 Butts",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/harris-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "072 Harris",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/stewart-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "128 Stewart",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/calhoun-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "019 Calhoun",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/hart-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "073 Hart",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/sumter-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "129 Sumter",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/camden-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "020 Camden",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/heard-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "074 Heard",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/talbot-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "130 Talbot",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/candler-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "021 Candler",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/henry-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "075 Henry",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/taliaferro-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "131 Taliaferro",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/carroll-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "022 Carroll",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/houston-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "076 Houston",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/tattnall-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "132 Tattnall",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/catoosa-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "023 Catoosa",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/irwin-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "077 Irwin",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/taylor-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "133 Taylor",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/charlton-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "024 Charlton",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/jackson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "078 Jackson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/telfair-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "134 Telfair",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/chatham-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "025 Chatham",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/jasper-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "079 Jasper",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/terrell-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "135 Terrell",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/cusseta-chattahoochee-county",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "026 Chattahoochee",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/jeff-davis-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "080 Jeff Davis",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/thomas-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "136 Thomas",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/chattooga-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "027 Chattooga",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/jefferson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "081 Jefferson",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/tift-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "137 Tift",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/cherokee-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "028 Cherokee",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/jenkins-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "082 Jenkins",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/toombs-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "138 Toombs",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/athens",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "029 Clarke",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/johnson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "083 Johnson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/towns-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "139 Towns",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/clay-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "030 Clay",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/jones-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "084 Jones",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/treutlen-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "140 Treutlen",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/clayton-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "031 Clayton (Not Clg Prk)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lamar-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "085 Lamar",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/troup-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "141 Troup",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/clinch-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "032 Clinch",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lanier-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "086 Lanier",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/turner-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "142 Turner",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/cobb-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "033 Cobb",
+   "as_printed": "6"
+  },
+  {
+   "place": "ga/laurens-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "087 Laurens",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/twiggs-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "143 Twiggs",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/coffee-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "034 Coffee",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lee-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "088 Lee",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/union-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "144 Union",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/colquitt-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "035 Colquitt",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/liberty-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "089 Liberty",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/upson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "145 Upson",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/columbia-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "036 Columbia",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lincoln-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "090 Lincoln",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/walker-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "146 Walker",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/cook-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "037 Cook",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/long-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "091 Long",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/walton-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "147 Walton",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/coweta-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "038 Coweta",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lowndes-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "092 Lowndes",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/ware-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "148 Ware",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/crawford-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "039 Crawford",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/lumpkin-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "093 Lumpkin",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/warren-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "149 Warren",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/crisp-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "040 Crisp",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/macon-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "094 Macon",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/washington-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "150 Washington",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/dade-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "041 Dade",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/madison-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "095 Madison",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/wayne-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "151 Wayne",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/dawson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "042 Dawson",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/marion-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "096 Marion",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/webster-county",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "152 Webster",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/decatur-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "043 Decatur",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/mcduffie-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "097 McDuffie",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/wheeler-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "153 Wheeler",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/dekalb-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "044 Dekalb (Not Atlanta)",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/mcintosh-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "098 McIntosh",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/white-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "154 White",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/meriwether-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "099 Meriwether",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/whitfield-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "155 Whitfield",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/dodge-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "045 Dodge",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/miller-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "100 Miller",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/wilcox-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "156 Wilcox",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/dooly-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "046 Dooly",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/mitchell-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "101 Mitchell",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/wilkes-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "157 Wilkes",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/dougherty-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "047 Dougherty",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/monroe-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "102 Monroe",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/wilkinson-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "158 Wilkinson",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/douglas-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "048 Douglas",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/montgomery-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "103 Montgomery",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/worth-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "159 Worth",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/early-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "049 Early",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/morgan-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "104 Morgan",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/hapeville",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "800 Fulton (Hapeville)",
+   "as_printed": "8.75"
+  },
+  {
+   "place": "ga/echols-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "050 Echols",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/murray-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "105 Murray",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/college-park",
+   "measure": "total",
+   "category": "In Fulton County",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "801 Fulton (College Prk)",
+   "as_printed": "8.75"
+  },
+  {
+   "place": "ga/effingham-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "051 Effingham",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/columbus",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "106 Muscogee",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/east-point",
+   "measure": "total",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "802 Fulton (East Point)",
+   "as_printed": "8.75"
+  },
+  {
+   "place": "ga/elbert-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "052 Elbert",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/newton-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "107 Newton",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/emanuel-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "053 Emanuel",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/oconee-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "108 Oconee",
+   "as_printed": "8"
+  },
+  {
+   "place": "ga/college-park",
+   "measure": "total",
+   "category": "In Clayton County",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "804 Clayton (College Prk)",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/evans-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "054 Evans",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/oglethorpe-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "109 Oglethorpe",
+   "as_printed": "9"
+  },
+  {
+   "place": "ga/fannin-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "055 Fannin",
+   "as_printed": "7"
+  },
+  {
+   "place": "ga/paulding-county",
+   "measure": "total_all_county",
+   "period": "2027-Q1",
+   "doc": "chart-2027-q1",
+   "page": 1,
+   "near": "110 Paulding",
+   "as_printed": "7"
+  }
+ ]
+}

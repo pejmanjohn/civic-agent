@@ -63,6 +63,7 @@ Other broken rules were about how to run a system, such as how to treat the wate
 
 - Every number about water systems comes from the EPA's record of {systems} systems that serve homes all year, as of September 2026. A broken rule is what the EPA calls a health-based violation. We count those in effect at any time from October 2021 through September 2026, even if they began years earlier. New York City's has been open since 2017. {broke_count} systems have at least one, and {open_count} have one that the EPA lists as unresolved.
 - A missed test is what the EPA calls a monitoring or reporting violation, when it is about a test of the water. The test wasn't done, or the result wasn't sent on time. The record doesn't say which of the two.
+- Other violations are mostly about telling people: a yearly report, a notice to customers or a report to the state that was late or never sent. They aren't broken health rules, so they aren't in the shares above. We list them for each city.
 - We sorted the systems by kind of rule ourselves, from the code on each violation. A list of pipes that is late, unfinished or not public has a code of its own.
 - When a violation is marked archived, the EPA doesn't say whether the problem was fixed. We don't count those as open, so the real number still open could be higher.
 - One problem can be entered many times. Some limits are a yearly average that is checked every three months, and each time it's over counts again. So we count systems, not violations.
@@ -80,7 +81,6 @@ Other broken rules were about how to run a system, such as how to treat the wate
 - Private wells, and systems that only sell water to other systems.
 - Water systems on tribal land. The EPA lists 745 of them, and 256 broke a health rule in the same five years.
 - Schools, offices and campgrounds with a water system of their own.
-- Late yearly reports and late notices to customers. The EPA records them too, but not as broken health rules.
 
 ## Sources
 

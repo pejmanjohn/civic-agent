@@ -1,0 +1,11 @@
+{
+  "id": "local-spending",
+  "title": "What does my city spend its money on?",
+  "asks": "What did cities and counties in {place} spend, and on what?",
+  "opens": "Do places like mine spend more on police, parks or roads?",
+  "each": "state",
+  "pieces": [
+    "mi/spending", "mn/spending-cities", "ri/spending", "wa/spending-cities-and-counties", "wi/spending", "ca/spending",
+    "ct/spending", "fl/spending", "la/spending", "ma/spending", "tn/spending-cities", "va/spending"
+  ]
+}

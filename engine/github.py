@@ -11,6 +11,7 @@ from pathlib import Path
 
 from engine import download
 
+ROBOT = 41898282          # The account that GitHub gives to our own workflows.
 REPO = os.environ.get("CIVIC_REPO", "pejmanjohn/civic-agent")
 # The second is the same file before the website adds who has picked something up.
 LIVE = ("https://civic.sh/live.json", f"https://raw.githubusercontent.com/{REPO}/live/live.json")

@@ -18,7 +18,7 @@ from contextlib import closing, contextmanager
 from itertools import groupby
 from pathlib import Path
 
-from engine import check, facts, legislature, records, registry, source, wanted
+from engine import check, council, councils, facts, legislature, receipts, records, registry, source, wanted
 from engine.older.payments import PUBLIC, payment_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +55,10 @@ CREATE TABLE entries (
   url TEXT NOT NULL, doc TEXT NOT NULL, location TEXT NOT NULL, PRIMARY KEY (source_id, id)
 ) WITHOUT ROWID;
 CREATE INDEX entries_by_place ON entries (government_id, record, date DESC);
+CREATE TABLE votes (
+  source_id TEXT NOT NULL, entry TEXT NOT NULL, government_id TEXT NOT NULL, seat TEXT NOT NULL, member TEXT NOT NULL, name TEXT NOT NULL, vote TEXT NOT NULL,
+  PRIMARY KEY (government_id, entry, member)) WITHOUT ROWID;
+CREATE INDEX votes_by_member ON votes (government_id, member);
 CREATE TABLE agencies (id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL);
 CREATE TABLE vendors (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, total REAL NOT NULL);
 CREATE TABLE payment_kinds (id INTEGER PRIMARY KEY, category TEXT NOT NULL, subcategory TEXT NOT NULL, UNIQUE (category, subcategory));
@@ -135,6 +139,8 @@ def insert_source(db, item, state):
     db.executemany("INSERT INTO figures VALUES (?,?,?,?,?,?,?,?)", figures())
     db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", (
         (item.id, row["id"], row["place"], *(row[k] for k in source.ENTRY_FIELDS[2:])) for row in item.entries))
+    db.executemany("INSERT INTO votes VALUES (?,?,?,?,?,?,?)", (
+        (item.id, r["entry"], r["place"], r["seat"], r["member"], r["name"], r["vote"]) for r in council.votes(item.folder)))
     notes = item.notes
     if item.id == "wa/results-crime":
         # The published series breaks exceed the reader's 5 MB JSON limit. Only this snapshot is exempt.
@@ -240,7 +246,8 @@ def directory(db):
         with file.open(encoding="utf-8") as stream:
             db.executemany("INSERT INTO leads VALUES (?,?,?,?,?,?)", (
                 (ids[r["place"]], r["record"], r["topic"], r["title"], r["url"], r["updated"])
-                for r in csv.DictReader(stream)))
+                for r in csv.DictReader(stream) if not councils.shut(r["url"])))
+    db.executemany("INSERT INTO leads VALUES (?,?,?,?,?,?)", ((ids[r["place"]], r["record"], r["topic"], r["title"], r["url"], r["updated"]) for r in councils.leads() if r["place"] in ids))
     return places, ids
 
 
@@ -397,11 +404,15 @@ def cards(db, places, heads):
                     _, period, question, answer, sid = heads[i, record]
                     square["say"] = dict((dict(question=question, answer=answer) if isinstance(answer, str) else
                                           dict(question=f"{question}, {spoken(period)}", answer=printed(*answer))), source=sid)
+        if p.id in registry.RUN_BY:
+            for record, square in squares.items():
+                squares[record] = {**dict(own="none", first_period="", last_period="", sources=[], national=False), **square, "elsewhere": registry.RUN_BY[p.id]}
         lit = sum(s.get("own") == "loaded" for s in squares.values())
         sits = seats.of(p, i) if p.active else None
         yield p.id, encode(dict(id=p.id, name=p.name, kind=p.kind, state=p.state, county="|".join(p.counties),
                                 population=p.population, website=p.website, squares=squares, about=facts_square, sources=list(used.values()),
-                                leads=leads.get(i, []), notes=notes.get(i, []), lit=lit, **({"facts": [sits]} if sits else {})))
+                                leads=leads.get(i, []), notes=notes.get(i, []), lit=lit, **({"easy": easy} if (easy := councils.easy(p.id, squares)) else {}),
+                                **({"facts": [sits]} if sits else {})))
 
 
 def spoken(period):
@@ -462,6 +473,7 @@ def us_db(folders, release):
         db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, heads))
         write_cards(db)
         facts.write(db)
+        receipts.write(db, folders)
 
 
 def add_national(db, state):

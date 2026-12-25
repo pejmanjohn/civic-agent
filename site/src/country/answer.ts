@@ -1,0 +1,204 @@
+/* One answer, from GET /answer and at its own address. The shape the Worker sends, and the same answer as finished
+   HTML. The home page draws it in the browser and the Worker puts it in the template at /_answer, so an answer looks the
+   same in both. No Node, no Astro and no database here. */
+import { councilHtml, type CouncilDraw } from './council-votes.ts';
+import { oneBox } from './onebox.ts';
+import { slip, type Slip } from './receipt.ts';
+import { sendThis } from './send.ts';
+import { COUNTRY, esc as escaped, marked as markedUp } from './words.ts';
+
+export interface Row { id?: string; name: string; value: number; /** The number as people read it: "$318". */ says: string; here?: true; middle?: true }
+export interface Drawing { as: 'years' | 'places' | 'parts'; what: string; rows: Row[] }
+export interface More { question: string; say?: string; link: string }
+export interface Answer {
+  kind: 'answer' | 'choose' | 'missing' | 'place' | 'urgent';
+  /** Always our words, never what somebody typed. */
+  question: string;
+  /** "Yes.", "No.", "About the same." or "It goes up and down.", only when the numbers have earned it. See sure.ts. */
+  word?: string;
+  /** The answer by itself, about 14 words, with ** around the number that matters. Without the word. */
+  say: string;
+  line?: string;
+  /** Said before the answer when it isn't quite what was asked: "The records don’t say why." */
+  instead?: string;
+  cannot?: string;
+  /** Nobody counted this here. The Census Bureau worked it out from places like it. */
+  soft?: true;
+  draw?: Drawing;
+  /** The receipt, when the question is where property tax goes. The page prints it, and `say` says whose it is. */
+  slip?: Slip;
+  /** What a council answers with: a day, a vote or names. */
+  council?: CouncilDraw;
+  more: More[];
+  place?: { id: string; name: string; state: string; link: string };
+  source?: { name: string; url: string; page: string };
+  as_of?: string;
+  choose?: { id: string; name: string; say?: string; link: string }[];
+  /** What we don't hold. Without a record, nobody should add it, and there is no line to paste. */
+  missing?: {
+    record: string;
+    /** Whoever really keeps it, so that "Ask …" is right: "The Florida Department of Revenue". */
+    who: string; url: string;
+    /** What that page is, when we know more than the front door: "Property tax rate and tax of every city". */
+    page?: string;
+    /** What is true about it everywhere: "State law sets the rules, and the county works out each bill." */
+    note?: string;
+    /** A program can bring it in, in minutes. Then `note` says that, and it is the heading over the line to paste. */
+    easy?: true;
+    ask: string;
+    /** The one official file that would answer it for many places at once, and for how many of what. */
+    lights?: number; of?: string;
+    /** Without a page to open: the words that find it in a web search. */
+    find?: string;
+  };
+  /** With `missing`: the closest thing we do know, whole. */
+  near?: Pick<Answer, 'question' | 'word' | 'say' | 'line' | 'source' | 'as_of'> & { link: string };
+  link?: string;
+  picture?: string;
+}
+
+/** The server writes a plain apostrophe. People read a curved one. */
+const curved = (s: string) => s.replace(/(?<=\w)'(?=\w|\s|$)/g, '’'), esc = (s: string) => escaped(curved(s)), marked = (s: string) => markedUp(curved(s));
+const web = (url: string) => (/^https?:\/\//.test(url) ? esc(url) : '#'), plain = (s: string) => s.replaceAll('**', '');
+const own = (path: string) => (/^\/(?!\/)/.test(path) ? esc(path) : '#');
+const host = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+/* What the sign says when we don't have it. It has to be about us and never about the place: under "Will schools close?",
+   a sign that said "Not yet." was read as the answer. "Yet" is only for what somebody can add. */
+const dark = (m: Answer['missing']) => (m?.ask ? 'We don’t have it yet.' : 'We don’t have it.');
+export const HELP = 'Help us get the answer';
+/** "We don’t have the days for trash pickup in Toledo." says what the sign and the heading say, so it isn't said twice. */
+const more = (say: string) => (/^\W*(?:not yet|we don[’']t have)\b/i.test(say) ? '' : say);
+/** What goes across the screen, and the sentence under it. A word that the numbers have earned, or else the number. When
+    we don't have it, the words are a sign that isn't lit. */
+export function verdict(a: Pick<Answer, 'word' | 'say'> & Partial<Pick<Answer, 'kind' | 'missing' | 'place'>>): { big: string; rest: string; off?: true } {
+  /* "Who won the super bowl?" No town has it, so there is nothing we don't have yet. */
+  if (a.kind === 'missing' && !a.place && !a.missing?.who && !a.missing?.ask) return { big: '', rest: a.say };
+  if (a.kind === 'missing') return { big: dark(a.missing), rest: a.missing?.ask ? `${HELP}.` : more(a.say), off: true };
+  if (a.word) return { big: a.word, rest: a.say };
+  /* Only a number that the sentence begins with. "Tulsa is split between 3 districts" is not answered by a 3, and a name in
+     the same marks is no number. */
+  const [, number, after] = /^(\*\*(?=[^*]*\d)[^*]{1,13}\*\*)\s+(.+)$/s.exec(a.say) ?? [];
+  return number ? { big: number, rest: after } : { big: '', rest: a.say };
+}
+/** A long word stands on two lines, so that it stays as large as a short one: "About / the same." */
+export function twoLines(big: string): string[] {
+  const words = big.split(' ');
+  if (big.length < 10 || words.length < 2) return [big];
+  const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+  return cuts.toSorted((x, y) => Math.max(...x.map((l) => l.length)) - Math.max(...y.map((l) => l.length)))[0];
+}
+const size = (text: string) => { const n = plain(text).length; return n < 48 ? 'short' : n < 92 ? '' : 'long'; };
+
+/** A short number stays on one line with its unit: "25 cents", "27% fewer". */
+const unbroken = (s: string) => s.replace(/\*\*([^*]{1,13})\*\*/g, (_, n: string) => `**${n.replaceAll(' ', '\u00a0')}**`);
+/** What gets passed on: the answer, and what it stands beside, because that is what people write when they send one. */
+export const passed = (a: Answer) => [a.question, a.instead, a.word, plain(a.say), a.line && a.line.length <= 150 ? plain(a.line) : ''].filter(Boolean).join(' ');
+/** Our own page of the record. */
+const ours = (page: string) => page.replace(/^https:\/\/civic\.sh(?=\/)/, '');
+/** What an answer can't say: the first sentence stands on the page when it is short, because "It isn’t the size of a class"
+    is no use to somebody who has read it as one. The rest is one tap away. */
+function warns({ cannot = '' }: Answer): [string, string] {
+  const [first = '', ...rest] = plain(cannot).split(/(?<=[.!?])\s+(?=[A-Z])/);
+  return first.split(' ').length <= 14 ? [first, rest.join(' ')] : ['', plain(cannot)];
+}
+/** Who counted it stands on the page. The official page and all we have from it are one tap away. */
+function how(a: Answer): string {
+  const s = a.source, page = s && ours(s.page), [, more] = warns(a), worked = a.slip?.receipt.how;
+  if (!s && !more) return '';
+  return `<details class="ans-how"><summary>How we know${s ? `: ${esc(s.name)}${a.as_of ? `, ${esc(a.as_of)}` : ''}` : ''}</summary>${s ? `<p><a href="${web(s.url)}">The official page</a>${/^\/(?!\/)/.test(page!) ? ` and <a href="${own(page!)}">everything we have from it</a>` : ''}</p>` : ''}${worked ? `<p>${esc(worked)}</p>` : ''}${more && `<p>${esc(more)}</p>`}</details>`;
+}
+function told(a: Answer): string {
+  const { big, rest, off } = verdict(a), set = twoLines(plain(big)), hot = big.startsWith('**');
+  const under = off && a.missing?.ask ? '' : rest;
+  return `<p class="ans-say ${size(rest)}">${big ? `<span class="ans-big${/[gjpqy]/.test(set.at(-1)!) ? ' deep' : ''}${off ? ' off' : ''}" style="--c:${Math.max(...set.map((l) => l.length))}">${set.map((l) => (hot ? `<span class="n">${esc(l)}</span>` : esc(l))).join('<br />')}</span> ` : ''}${under && `<span class="ans-rest">${marked(unbroken(under))}</span>`}</p>`;
+}
+/** A picture that is the answer: the receipt of a property tax bill. It stands beside the words on a wide screen and under them
+    on a phone. */
+const art = (a: Answer): string => (a.slip ? slip(a.slip) : '');
+/** Whoever has it, in one line: the page itself where we know it, or a search for exactly that. */
+function keeps(a: Answer): string {
+  const m = a.missing;
+  if (!m?.who) return '';
+  const who = m.who.replace(/^The /, 'the '), words = m.find;
+  const at = m.url ? `: <a href="${web(m.url)}">${esc(m.page ?? host(m.url))}</a>` : words ? `, or <a href="https://duckduckgo.com/?q=${encodeURIComponent(words)}">search the web for it</a>.` : '.';
+  return `<p class="ans-who">${m.ask ? `Until then, ask ${esc(who)}` : `Ask ${esc(who)}`}${at}</p>`;
+}
+/** The closest thing we do know, whole, and the way on from here. It is the one light on the page. */
+function closest({ near: n }: Answer): string {
+  return n ? `<aside class="ans-near lamplit"><p class="ans-h">What we do know</p><a class="ans-near-say" href="${own(n.link)}" data-ask aria-label="${esc(n.question)}">${n.word ? `${esc(n.word)} ` : ''}${marked(n.say)}</a></aside>` : '';
+}
+/** One light for each place that one file would answer for, all of them off but the reader's. They come on when somebody
+    takes the line. A pattern draws them, so 5,000 weigh as much as fifty. */
+function field(n: number): string {
+  const across = Math.max(12, Math.ceil(Math.sqrt(n * 3.4))), rows = Math.ceil(n / across), full = Math.floor(n / across), left = n % across;
+  const all = `M0 0H${across * 10}V${full * 10}H0Z${left ? `M0 ${full * 10}H${left * 10}v10H0Z` : ''}`, x = Math.floor(across * 0.42) * 10 + 5, y = Math.max(0, Math.floor((full - 1) / 2)) * 10 + 5, dots = (id: string) => `<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3" /></pattern>`;
+  return `<svg class="ans-field" viewBox="0 0 ${across * 10} ${rows * 10}" aria-hidden="true" style="--x:${((x / (across * 10)) * 100).toFixed(1)}%;--y:${((y / (rows * 10)) * 100).toFixed(1)}%"><defs>${dots('dots-off')}${dots('dots-on')}</defs><path d="${all}" fill="url(#dots-off)" /><path class="on" d="${all}" fill="url(#dots-on)" /><circle class="me" cx="${x}" cy="${y}" r="3.6" /><circle class="ring" cx="${x}" cy="${y}" r="9" /></svg>`;
+}
+/** The one job of the page for what we don't have: the line for exactly this, and one tap away the way to help without an agent. */
+function add(a: Answer): string {
+  const { record = '', ask = '', lights = 0, of = '' } = a.missing ?? {};
+  if (!record || !ask) return '';
+  const many = lights > 1 && of, [soon, ...how] = a.missing?.easy ? (a.missing.note ?? '').split(/(?<=\.) /) : [];
+  return `<section class="ans-add"><h3>${soon ? esc(soon.replace(/\.$/, '')) : HELP}${many ? ` for <span class="lights">${lights.toLocaleString('en-US')}</span> ${esc(of)}` : ''}.</h3>${how.length ? `<p class="soon-how">${esc(how.join(' '))}</p>` : ''}${many ? field(lights) : ''}${oneBox({ id: 'line-ask', tab: 'This answer', line: ask })}
+${a.place && !soon ? `<details class="no-agent"><summary>No AI agent?</summary><p><b>You asked, and that counts.</b> Agents add what people ask for most. If you know the page that has it, paste its address here. You need no account.</p><form class="ans-link" action="/send"><input type="hidden" name="place" value="${esc(a.place.id)}" /><input type="hidden" name="record" value="${esc(record)}" /><input name="link" type="text" inputmode="url" required placeholder="https://" aria-label="The address of the page" /><button>Send</button></form></details>` : ''}</section>`;
+}
+
+/** The question, with its place as something to change. Without a script it leads to the place. */
+function asked(a: Answer): string {
+  const q = esc(a.question), name = a.place && esc(a.place.name);
+  if (!name || !a.link?.includes('/ask/') || !q.includes(name) || (a.kind === 'missing' && !a.choose?.length)) return q;
+  /* "Cleveland’s" is one word, and the mark that says it can be changed comes after it. */
+  const at = q.indexOf(name), end = at + name.length + (/^’s?/.exec(q.slice(at + name.length))?.[0].length ?? 0);
+  return `${q.slice(0, at)}<a class="ans-place" href="${own(a.place!.link)}" data-change="${own(a.link)}" title="Change the place">${q.slice(at, end).replace(/\S+$/, '<span>$&</span>')}</a>${q.slice(end)}`;
+}
+/** The places a question could be about. A tap asks the same words again for that one, so nobody has to type them twice. */
+export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class="ans-which">${choose.slice(0, 7).map((c) => `<li><a href="${own(c.link)}" data-at="${esc(c.id)}">${esc(c.name)}${c.say ? `<small>${esc(plain(c.say))}</small>` : ''}</a></li>`).join('')}</ul>` : '');
+/** The question, the answer and what to do with it. `whole` is its own page. */
+export function answerHtml(a: Answer, { whole = false } = {}): string {
+  const missing = a.kind === 'missing', level = whole ? 'h1' : 'h2';
+  const which = a.kind === 'choose' ? choices(a) : '';
+  /* Several places have this name, and this is the one it took. The name in the question changes it. */
+  /* On its own page the drawing stands beside it, so a line that only says the drawing's numbers again goes. */
+  const drawn = whole ? a.draw?.rows.map((r) => r.says) : undefined, said = !!drawn && !!a.line && a.line.length < 60 && (a.line.match(/\$?\d[\d,.]*\d|\d/g) ?? []).every((n) => drawn.includes(n));
+  const line = missing || said ? '' : a.line, where = a.choose?.length && a.place ? `This is ${a.place.name}, ${a.place.state}. ` : '';
+  const [warning] = warns(a), does = a.kind === 'answer' ? `${warning && `<p class="ans-warn">${esc(warning)}</p>`}${how(a)}${a.link && own(a.link) !== '#' ? sendThis({ link: a.link, title: a.place?.name ?? 'civic.sh', text: curved(passed(a)) }) : ''}` : '';
+  return `<div class="ans" data-kind="${a.kind}">${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${asked(a)}</${level}>${told(a)}
+<div class="ans-side">${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}${add(a)}<div class="ans-else">${keeps(a)}</div>` : ''}</div>`;
+}
+
+/** The next questions: three at most, once on a page, at the end. After what we don't have, none, because the closest thing we
+    do know is the way on. Without one, a single question. Those in `seen` come last, so nobody gets the same ones every time. */
+export function nextHtml(a: Answer, seen = new Set<string>()): string {
+  if (!a.more.length || a.kind === 'urgent' || a.near) return '';
+  const all = a.more.filter((m) => m.link !== a.link && m.question !== a.question), fresh = [...all.filter((m) => !seen.has(m.link)), ...all.filter((m) => seen.has(m.link))];
+  return `<nav class="ans-next night" aria-label="Ask next"><p class="ans-h">Ask next</p><ul>${fresh.slice(0, a.kind === 'missing' ? 1 : 3).map((m) => `<li><a href="${own(m.link)}" data-ask>${esc(m.question)}</a></li>`).join('')}</ul></nav>`;
+}
+
+/** The place among places like it, the years, or the parts, as bars that start at zero. */
+export function drawHtml(a: Answer): string {
+  if (a.council) return councilHtml(a.council);
+  const d = a.draw;
+  if (!d || d.rows.length < 2) return '';
+  const most = Math.max(...d.rows.map((r) => r.value)), share = (r: Row) => `${((Math.max(0, r.value) / most) * 100).toFixed(1)}%`;
+  /* Seven columns have no room for "$454 million" each, so the word stands over them once. */
+  const unit = d.as === 'years' && d.rows.length > 4 ? ['million', 'billion', 'thousand'].find((u) => d.rows.every((r) => r.says.endsWith(` ${u}`))) : undefined;
+  const head = `<p class="ans-what">${esc(d.what)}${unit ? `, in ${unit}s` : ''}</p>`;
+  if (d.as === 'years') return `${head}<ol class="ans-years" style="--n:${d.rows.length}">${d.rows.map((r, i) => `<li${i === d.rows.length - 1 ? ' class="here"' : ''}><b>${esc(unit ? r.says.slice(0, -unit.length - 1) : r.says)}</b><i style="height:${share(r)}"></i><span>${esc(r.name)}</span></li>`).join('')}</ol>`;
+  return `${head}<ul class="ans-bars">${d.rows.map((r, i) => `<li class="${r.here || (d.as === 'parts' && !i) ? 'here' : r.middle ? 'middle' : ''}"><span>${esc(r.name)}</span><i style="width:${share(r)}"></i><b>${esc(r.says)}</b></li>`).join('')}</ul>`;
+}
+
+/** The parts of /_answer, one for each data-place in it. `ground` is the class of the body. An empty part goes away. */
+export type AnswerSlots = Record<'title' | 'description' | 'ground' | 'trail' | 'answer' | 'draw' | 'nexts', string>;
+export function answerSlots(a: Answer): AnswerSlots {
+  const p = a.place;
+  return {
+    title: [a.question, a.word].filter(Boolean).join(' '),
+    description: [a.kind === 'missing' ? `${dark(a.missing)} ${a.missing?.ask ? `${HELP}.` : plain(more(a.say))}`.trim() : plain(a.say), a.line && plain(a.line)].filter(Boolean).join(' '),
+    ground: a.kind === 'answer' ? 'lamplit' : 'night',
+    trail: p ? `<ol><li>${COUNTRY}</li>${p.id.includes('/') ? `<li><a href="/${esc(p.id.split('/')[0])}">${esc(p.state)}</a></li>` : ''}<li class="here"><a href="${own(p.link)}">${esc(p.name)}</a></li></ol>` : '<ol><li class="here"><a href="/us/answers">United States</a></li></ol>',
+    answer: answerHtml(a, { whole: true }),
+    draw: drawHtml(a),
+    nexts: nextHtml(a),
+  };
+}

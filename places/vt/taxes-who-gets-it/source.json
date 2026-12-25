@@ -1,0 +1,28 @@
+{
+  "title": "Who gets the property tax in every Vermont town",
+  "publisher": "Vermont Department of Taxes",
+  "url": "https://tax.vermont.gov/data-and-statistics/pvr-annual-report-data/2025",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The tax rates on homes in Vermont's 237 towns, 10 cities and 2 of its villages for 2025: the state's school tax, and what the town itself charges.",
+  "leaves_out": "The lower school tax that about two thirds of homeowners pay by income. Second homes, rentals and businesses, which have another school rate. Taxes that only a village or fire district inside a town charges: $0.49 for each $100 in Bellows Falls, and $1.22 in Swanton's village, in place of the town's taxes for roads, police and fire. Places where nobody has a town government, and the parts of Shaftsbury and Barton that the state lists apart.",
+  "updates": "every January",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Who gets the property tax on a home in Burlington?",
+    "answers": "Mostly the schools. Their tax is 1.53% of a home's value, and city hall's is 0.86%."
+  },
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate on homes in this place, by who gets it",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Dollars for each $100 of a home's value. A town's part includes its own taxes for roads, police, fire or sewers that all homes outside a village pay. In North Bennington and Wells River, the town around the village has its own line. Compare only shares, because towns value homes differently."
+    }
+  }
+}

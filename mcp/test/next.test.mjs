@@ -12,14 +12,21 @@ async function next(path, ip = `10.1.${(address >> 8) & 255}.${address++ & 255}`
   return { status: response.status, headers: response.headers, ...(await response.json()) };
 }
 const item =
-  "id place record kind title why lights people where file format known notes asked score held_until token"
-    .split(" ")
-    .sort();
+  "id place record kind title why lights people where file format known notes asked score minutes held_until token".split(
+    " ",
+  );
+/** What an item has when there is something to say. */
+const sometimes = "topic key table number totals like rev row set tried pull next".split(" ");
 
 test("one place gets one record, held for 15 minutes, and the same token gets it again", async () => {
   const got = await next("/next?for=eugene,+oregon");
   assert.deepEqual(got.place, { id: "or/eugene", name: "Eugene", state: "Oregon" });
-  assert.deepEqual(Object.keys(got.take).sort(), item);
+  assert.deepEqual(
+    Object.keys(got.take)
+      .filter((k) => !sometimes.includes(k))
+      .sort(),
+    [...item].sort(),
+  );
   assert.match(got.say, /Eugene/);
   assert.equal(got.headers.get("cache-control"), "no-store");
   assert.equal(got.headers.get("x-robots-tag"), "noindex");

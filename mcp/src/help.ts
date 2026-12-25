@@ -1,3 +1,4 @@
+import { ANY, promptFor } from "../../site/src/country/words.ts";
 import { cardFor } from "./cards.ts";
 import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
@@ -9,18 +10,18 @@ import { aboutLists, askFor, listed, nameOf } from "./wanted.ts";
 export type Visit = {
   ctx: ExecutionContext;
   address: string;
-  /** Says if this address may still run something that reads many places. */
-  analysis?: () => Promise<boolean>;
+  /** Says if this address may still run something that reads many places. Without an answer, nothing like that runs. */
+  analysis: () => Promise<boolean>;
   /** Counts an error that isn't the caller's, and lets the rest of the answer go on. */
   failed?: (error: unknown) => void;
 };
 
-export const askLine = (id: string, name: string, record?: string) => help(id, name, record);
-function help(id: string, name: string, record?: string) {
-  const ask = record ? askFor(record) : "";
-  const line = id === "us" ? "add my town’s public records" : ask ? `add ${ask} for ${name}` : "add " + name;
+export const askLine = (id: string, name: string, record?: string, words?: string) =>
+  help(id, name, record, words);
+function help(id: string, name: string, record?: string, words?: string) {
+  const ask = words ?? (record ? askFor(record) : "");
   return {
-    paste: `Help me ${line} to civic.sh. Start here: ${publicBase}/start`,
+    paste: id === "us" ? ANY : promptFor(name, ask),
     keep_going: `Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: ${publicBase}/start`,
     next: `${publicBase}/next/${id}${record && record !== "payments" ? "/" + record : ""}`,
     send: `${publicBase}/send?place=${id}&record=${record ?? "RECORD"}&link=OFFICIAL_ADDRESS`,
@@ -77,7 +78,7 @@ async function holder(env: Databases, place: Spot, record: string, page: string,
   const county = record === "elections" && (await biggest(env.DB_us, place.county));
   // In New England the towns count the votes.
   if (county && ["city", "town", "school"].includes(place.kind) && !newEngland.has(place.state)) {
-    if (county.website) return `${county.name} certifies the results: ${county.website}.`;
+    return `${county.name} certifies the results${county.website ? `: ${county.website}` : ""}.`;
   }
   const site = place.website && !/directo/i.test(place.website) ? place.website : "";
   const own = site ? `Its own site is ${site}.` : "";
@@ -97,14 +98,23 @@ async function holder(env: Databases, place: Spot, record: string, page: string,
   if (page) return `A machine found this page, and nobody has opened it yet: ${page}. ${own}`.trim();
   if (record === "audits" && place.id !== place.state)
     return `Places that spend a lot of federal money file their audit with the Federal Audit Clearinghouse: https://www.fac.gov. ${own}`.trim();
-  return (own || "We don’t know its official site either.") + board;
+  return (own || "We don’t have a working address for its site.") + board;
 }
+/** Whoever has a record. `url` is empty when no address of theirs is known to open. Then a page offers a search for exactly them. */
 export type Keeper = { name: string; url: string; say: string };
+const unknown = (name: string, say = "") => ({
+  name,
+  url: "",
+  say: `${say}We don’t have a working address for its site.`,
+});
 /** One record holds several things, and a state keeps each at its own address. Its crime counts don't have its test scores. */
 const schoolish = /school|student|test|graduat|score|report card|education/i;
 const crimes = /crime|offen[sc]e|police/i;
 const homeTax = /property|levy|levies|mill|assess/i;
 const only: Record<string, RegExp> = {
+  // The list of a legislature's members doesn't have the governor, and no state's file has every mayor.
+  governor: /governor|statewide/i,
+  council: /mayor|council|local officials/i,
   reading: schoolish,
   math: schoolish,
   graduation: schoolish,
@@ -112,6 +122,14 @@ const only: Record<string, RegExp> = {
   "property-crime": crimes,
   murder: crimes,
   theft: crimes,
+  homeless: /homeless|shelter/i,
+  staff: /staff|employee|payroll|salar|pay\b/i,
+  pay: /staff|employee|payroll|salar|pay\b/i,
+  "police-conduct": /use of force|complaint|response time/i,
+  teachers: schoolish,
+  students: schoolish,
+  "class-size": schoolish,
+  "teacher-pay": /salar|teacher pay/i,
   traffic: /crash|traffic/i,
   drugs: /death|overdose|health/i,
   water: /water/i,
@@ -121,7 +139,15 @@ const only: Record<string, RegExp> = {
   "tax-rate": homeTax,
   "property-tax": homeTax,
   "property-tax-why": homeTax,
-  "home-tax-rules": homeTax,
+  // A file of tax rates doesn’t say who gets a homestead exemption.
+  "home-tax-rules": /exempt|homestead|relief/i,
+};
+/** Whether a state's file has what somebody asked for. Results and services hold many things, so an address counts there only
+    when we know that it has this one. */
+export const fits = {
+  school: schoolish,
+  holds: (about: string, record: string, title: string) =>
+    only[about] ? only[about].test(title) : !["results", "services"].includes(record),
 };
 /** Who really has what we don't, with an official address when we know one. `about` is the subject somebody asked for. */
 export async function keeper(
@@ -135,11 +161,12 @@ export async function keeper(
     county: string;
     website: string;
   },
-  who: "place" | "county" | "state" | { name: string; url: string },
+  who: "place" | "county" | "state" | { name: string; does?: string; url: string },
   record?: string,
   about = "",
 ): Promise<Keeper | undefined> {
-  if (typeof who === "object") return { ...who, say: `${who.name}: ${who.url}.` };
+  if (typeof who === "object")
+    return { name: who.name, url: who.url, say: `${who.name}${who.does ? " " + who.does : ""}: ${who.url}.` };
   if (record && place.id !== place.state) {
     const [list, { covers }] = await Promise.all([listed(env.ASSETS, place.state), aboutLists(env.ASSETS)]);
     const wide = list.find(
@@ -148,7 +175,7 @@ export async function keeper(
         i.kind !== "check" &&
         i.where &&
         covers[i.id]?.includes(place.kind) &&
-        (!only[about] || only[about].test(i.title)),
+        fits.holds(about, record, i.title),
     );
     if (wide)
       return {
@@ -159,21 +186,26 @@ export async function keeper(
   }
   if (who === "state") {
     const state = await spot(env.DB_us, place.state);
-    return state?.website
+    if (!state) return;
+    return state.website
       ? { name: state.name, url: state.website, say: `Ask the state. Its site is ${state.website}.` }
-      : undefined;
+      : unknown(state.name, "Ask the state. ");
   }
   if (who === "county" && place.kind !== "county" && place.county) {
     const county = await biggest(env.DB_us, place.county);
-    if (county?.website)
-      return {
-        name: county.name,
-        url: county.website,
-        say: `${county.name} has it. Its site is ${county.website}.`,
-      };
+    // Without an address it is still the county's. The city's own site would be the wrong door.
+    if (county)
+      return county.website
+        ? {
+            name: county.name,
+            url: county.website,
+            say: `${county.name} has it. Its site is ${county.website}.`,
+          }
+        : unknown(county.name, `${county.name} has it. `);
   }
   if (place.website && !/directo/i.test(place.website))
     return { name: place.name, url: place.website, say: `Its own site is ${place.website}.` };
+  return unknown(place.name);
 }
 /** A city in two counties is mostly in the one with more people. */
 const biggest = (db: D1Database, counties: string) =>
@@ -183,7 +215,7 @@ const biggest = (db: D1Database, counties: string) =>
     )
     .bind(JSON.stringify(counties.split("|")))
     .first<{ name: string; website: string }>();
-const newEngland = new Set(["ct", "ma", "me", "nh", "ri", "vt"]);
+export const newEngland = new Set(["ct", "ma", "me", "nh", "ri", "vt"]);
 
 /** What a question is about, when that is narrower than a record. */
 export type Gap = "congress" | "home tax" | "sales tax" | "mayor";
@@ -214,7 +246,9 @@ export async function notHere(env: Databases, { ctx, address }: Visit, miss: Mis
   const add =
     miss.record === "payments"
       ? "Lists of payments can hold private names, so only maintainers add them."
-      : "Anyone can add it. The line to paste is in help.";
+      : item?.easy
+        ? "A program can bring it in from the place’s own meeting system, in minutes. An agent only has to start it. The line to paste is in help."
+        : "Anyone can add it. The line to paste is in help.";
   return {
     say: `${what} ${titled(place)}. ${await holder(env, place, miss.record, page, link, about)} ${add}`,
     look_for: item?.notes,

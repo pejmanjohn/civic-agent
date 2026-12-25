@@ -18,6 +18,10 @@ export const corrected = (c: Record<string, string>) => {
 };
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** A search for exactly one office, where no address of it is known to open. The same one as on an answer's page. */
+export const search = (words: string) => `https://duckduckgo.com/?q=${encodeURIComponent(words)}`;
+/** The way up to the country, in the header of every page. A phone has room for the short name. */
+export const COUNTRY = '<a href="/"><span class="long">United States</span><span class="brief">U.S.</span></a>';
 /** Text with a number between ** marks, as HTML. */
 export const marked = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="n">$1</span>');
 export const its = (name: string) => name + (name.endsWith('s') ? '’' : '’s');
@@ -66,19 +70,24 @@ export function noun({ id, kind, name }: Who, does = ''): string {
 /** "Portland, Oregon". A state is only its own name. */
 export const full = ({ kind, name }: Who, stateName: string) => (['state', 'country', 'tribe'].includes(kind) || !stateName ? name : `${name}, ${stateName}`);
 
-/** The line to give an agent, exactly as the README has it. With `what`, it asks for one record. */
-export const promptFor = (place: string, what = '') => `Help me add ${what && `${what} for `}${place} to civic.sh. Start here: https://civic.sh/start`;
-/** The line everywhere but on a place's own page. The agent asks which town. */
-export const ANY = 'Help me add my town\'s public records to civic.sh. Start here: https://civic.sh/start';
-/** How a number gets here, said the same way everywhere. */
-export const HOW = "An agent finds the official document and copies it. A machine opens the document and finds each number in it. A second agent, picked by lot, can then read the document without seeing our copy, and the page says when one has.";
+/** The line to give an agent. It only looks, runs nothing and posts nothing, and it asks before anything more: of nine new
+    readers all would paste it, and none would paste "Help me add …". With `what`, the look begins with one document. */
+export const promptFor = (place: string, what = '') => `Show me what ${place} is missing on civic.sh${what && `, starting with ${what}`}. Just look, and post nothing. Start here: https://civic.sh/start`;
+/** The line everywhere but on a place's own page, exactly as the README has it. The agent asks which town. */
+export const ANY = promptFor('my town');
 /** The line for anybody with tokens to spare. Their agent takes one thing after another. */
-export const KEEP = 'Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/start';
+export const KEEP = 'Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going';
 /** What it takes, beside every "Light up your town". */
-export const TAKES = 'One pasted line, about ten minutes, free.';
+export const TAKES = 'One pasted line. It takes a minute or two, and posts nothing.';
+/** Under the line. docs/start.md has to keep this true: the first look runs no program and needs no account. */
+export const LOOKS = 'Paste it into Claude Code or Codex. A look takes a minute or two, runs nothing on your computer and posts nothing.';
+/** Under a line that asks to add something at once. Only a look may promise that it runs nothing. It names no time, because
+    the heading above it can say five minutes. */
+export const ADDS = 'Paste it into Claude Code or Codex. You see it before anything is sent.';
 export const AGENT = 'An AI agent is a program like Claude Code or Codex that can read websites and work with files for you.';
-/** Beside every copy of KEEP, before anybody copies it. The choices and the measured tokens are the ones in ASK, engine/session.py. */
-export const HOW_LONG = 'It asks you once how long: until you stop it, an hour, or five records.';
+/** Beside every copy of KEEP, before anybody copies it. docs/keep-going.md has to say the same: one yes counts for all that
+    follow. The measured tokens below are the ones in ASK, engine/session.py. */
+export const HOW_LONG = 'You choose how long and see the first record, and after your yes it posts each next one by itself, under your GitHub name.';
 export const COSTS_ONE = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests one record took about 250,000.';
 export const COSTS = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests that was about 250,000 to add a record and 60,000 to check one.';
 

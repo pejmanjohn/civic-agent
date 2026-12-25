@@ -5,13 +5,14 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from functools import lru_cache
 from html.parser import HTMLParser
@@ -20,8 +21,8 @@ from threading import Lock
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
-from engine import documents, download, entries, proof, records, registry, source
-from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number
+from engine import check as rules, council, councils, documents, download, entries, headline, proof, records, registry, source
+from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number, published_entries, published_votes
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
@@ -49,6 +50,8 @@ def check(result: Result) -> dict:
         return evidence
     file = source.shown(s.folder / "proof.json")
     say = _Sayer(result, file, s.folder / "proof.json")
+    if councils.made(s):
+        return _system(s, result, say, evidence)
     finals = {(k[0], k[1], k[2], k[4]): v[2] for k, v in result.values.items()}
     docs = {str(d.get("id")): d for d in s.proof.get("documents") or [] if isinstance(d, dict) and not download.address_problem(d.get("url"))}
     with tempfile.TemporaryDirectory() as folder:
@@ -56,7 +59,10 @@ def check(result: Result) -> dict:
             hosts = _hosts_of(registry.place(s.place))
             opened = dict(zip(docs, pool.map(_gently(docs.values(), lambda d: _open(d, Path(folder), hosts)), docs.values())))
         paths = {}
+        bare = {}
         for name, (path, level, says, do) in opened.items():
+            if level and says.startswith("There is no fingerprint"):
+                level, bare[name] = "", (f"{name}: {says}", do)      # Said below, unless the document's own words stand for it.
             evidence["documents"][name] = says or "Opened. The fingerprint matches."
             evidence["opened"] += path is not None
             if level:
@@ -86,7 +92,9 @@ def check(result: Result) -> dict:
         tables, slack, missed = {}, {}, {}
         for spec in _replays(s.proof):
             if spec.get("doc") in paths:
-                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say, missed)
+                table = missed.setdefault(tuple(str(spec.get(k, "")) for k in ("doc", "file", "sheet", "id_column")), ([], set()))
+                table[0].append({})
+                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say, *table)
                 if held is not None:
                     # Each table is compared by itself and keeps its own rounding, so a second one can't replace or loosen the first.
                     name = str(spec["doc"]) if str(spec["doc"]) not in tables else f"{spec['doc']}, table {len(tables) + 1}"
@@ -101,9 +109,15 @@ def check(result: Result) -> dict:
                 say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
                     "Add the rest to replay.")
         _unproven(result, evidence, say)
+        counted = {w.doc for w in result.wants} | {str(r.get("doc")) for r in _replays(s.proof)} | {k[4] for k in result.values.values()}
+        stood = {}
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
-            _entries(s, paths, say, evidence["entries"])
+            quoted, stood = _printed_words(s, paths, say, evidence["entries"])
+            _entries(s, paths, say, evidence["entries"], quoted)
             _votes(s, paths, say, evidence["entries"])
+        for name, (says, do) in bare.items():
+            if not stood.get(name) or name in counted:
+                say("look", "live", f'"{name}"', says, do)
         _linked(s, docs, Path(folder), evidence)
     say.close()
     result.findings.sort(key=lambda f: f.level != "fix")
@@ -112,9 +126,29 @@ def check(result: Result) -> dict:
     return evidence
 
 
+def _system(s, result, say, evidence):
+    """A council that a program keeps up to date. Its system is asked again, and has to say the same as the folder."""
+    rows, file = len(s.entries), source.shown(s.folder / "entries.csv")
+    try:
+        again = councils.reread(s.folder, date.today(), published_entries(s.folder), published_votes(s.folder))
+    except council.Stopped as error:
+        again = councils.Again(0, [], rows)
+        say("look", "unread", None, f"The city's meeting system couldn't be asked again: {error}.", "Try later.", file)
+    evidence["opened"] += again.compared > 0
+    evidence["entries"].update(read=rows, looked=again.compared, found=again.compared - len(again.wrong))
+    for what in again.wrong:
+        say("fix", "votes", None, f"The city's system says something else. {what}.", f"Don't change these rows by hand. Run ./civic councils {s.place} --whole", file)
+    if again.unread:
+        say("look", "unread", None, f"{again.unread:,} new or changed rows weren't compared with the city's system, so only the folder speaks for them.", "Look at them on the city's page.", file)
+    if again.retitled:
+        say("look", "title", None, f"{len(again.retitled)} titles are in somebody's own words: {', '.join(again.retitled[:8])}.", "Read each beside the city's title. It may not say more than the city does.", file)
+    say.close()
+    return evidence
+
+
 class _Sayer:
     def __init__(self, result, file, path):
-        self.result, self.file, self.path, self.count = result, file, path, {}
+        self.result, self.file, self.path, self.count, self.told = result, file, path, {}, set()
 
     def __call__(self, level, rule, line, says, do, file=None):
         self.count.setdefault((level, rule), []).append(None)
@@ -178,7 +212,9 @@ def _open(doc, folder, hosts=()):
     if got.sha256 == wanted:
         kept.parent.mkdir(parents=True, exist_ok=True)
         came.write_text(got.url)
-        os.replace(got.path, kept)
+        beside = kept.with_name(f"{kept.name}.{os.getpid()}")            # What was downloaded can be on another disk. Inside the fence on Linux it always is.
+        shutil.copyfile(got.path, beside)
+        os.replace(beside, kept)
         return kept, level, away, do
     found = _archived(doc, folder, wanted, hosts)
     if found:
@@ -292,6 +328,7 @@ def _kind(want, words, s, say):
 
 
 def _loose(value):
+    value = re.sub(r"[\s*†‡]+$", "", str(value))      # The mark of a footnote.
     found = proof.printed_number(value)
     if found:
         return found[0]
@@ -658,7 +695,10 @@ def _say_misnamed(matched, by_hand, say):
         if by_hand:
             say("look", "replay-names", '"replay"', 'No column of the official file names the governments in "places", so nothing shows that the list is right.', "Say in \"covers\" how you matched them.")
         return
-    for rule, rows, says in (("replay-names", found[0], "matched to a government whose name isn't in the row"), ("replay-spelled", found[1], "spelled another way than here")):
+    # Every block of "replay" reads the same names again, one for each year or measure, so each pair is said once.
+    fresh = [[r for r in rows if r[:2] not in say.told] for rows in found]
+    say.told.update(r[:2] for rows in found for r in rows)
+    for rule, rows, says in (("replay-names", fresh[0], "matched to a government whose name isn't in the row"), ("replay-spelled", fresh[1], "spelled another way than here")):
         if rows:
             say("look", rule, '"replay"', f"{len(rows):,} row{'s are' if len(rows) != 1 else ' is'} {says}, such as "
                 + ", ".join(f'"{cell}" to {place}' + f", and that names {names}" * bool(names) for cell, place, names in rows[:3]) + ".", "Look at each of these.")
@@ -675,7 +715,7 @@ def _plain(name):
     return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
 
 
-def _replay(spec, path, folder, result, say, missed):
+def _replay(spec, path, folder, result, say, missed, found):
     """What the official table says, by place, measure, category and period, or None when it can't be read."""
     s = result.source
     line = '"replay"'
@@ -702,7 +742,7 @@ def _replay(spec, path, folder, result, say, missed):
                 if missing:
                     raise documents.NotThere(f"The official file has no column called {', '.join(missing)}. It has: {', '.join(sorted(k for k in row if k)[:12])}")
             rows += 1
-            sort = str(row[sorts]).strip() if sorts else ""
+            sort = str(row.get(sorts, "")).strip() if sorts else ""
             if named is not None and sort not in named:
                 continue
             said = joined(row, spec["id_column"])
@@ -711,11 +751,13 @@ def _replay(spec, path, folder, result, say, missed):
             place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
             label = _squeeze(" ".join(v for k, v in row.items() if k and str(v).strip() != said and re.search("[A-Za-z]", str(v))))
             labels.setdefault(label, {})[said] = place
+            if place:
+                found.add(said)
             if place not in (None, "us"):
                 matched.append((registry.place(place), row))
             period = spec.get("period") or str(spec.get("period_as", "{}")).replace("{}", str(row.get(spec.get("period_column", ""), "")).strip())
             if not place:
-                _missed(missed, period, said, row, {target.partition("/")[0]: _loose(row.get(column, "")) for target, column in columns.items() if "/" not in target and not sorts}, times)
+                _missed(missed[-1], period, said, row, {target.partition("/")[0]: _loose(row.get(column, "")) for target, column in columns.items() if "/" not in target and not sorts}, times, spec["id_column"])
                 continue
             for target, column in columns.items():
                 value = _loose(row.get(column, ""))
@@ -723,9 +765,13 @@ def _replay(spec, path, folder, result, say, missed):
                     continue
                 measure, _, category = target.partition("/")
                 key = (place, measure, named[sort] if named is not None else sort if sorts else category, period)
+                # A share such as 0.0725 is multiplied by 100. A cell that prints 7.25% already is a percent.
+                value *= 1 if times == 100 and "%" in row.get(column, "") else times
+                if theirs.get(key) == value and not spec.get("adds"):
+                    continue      # A city in two counties can stand there twice, with one rate.
                 if key in theirs and not spec.get("adds"):
                     raise documents.NotThere(f"The official file has two rows for {place}, {period}. Say which with \"where\", or \"adds\": true to add them up")
-                theirs[key] = theirs.get(key, Decimal(0)) + value * times
+                theirs[key] = theirs.get(key, Decimal(0)) + value
     except documents.NotThere as error:
         say("fix", "replay", line, f"{error}.", 'Correct "replay" in proof.json.')
         return
@@ -763,19 +809,91 @@ def shown_name(text, most=80) -> str:
     return "(a name that reads like an order)" if gives_orders(plain) else plain
 
 
-def _missed(missed, period, said, row, values, times):
-    """Remember a name that no place here has, with its own numbers."""
-    names = [" ".join(str(v).split()) for k, v in row.items() if k and re.search("[A-Za-z]{3}", str(v))]
-    name = said if re.search("[A-Za-z]{3}", said) else max(names, key=len, default=said)
+def _stem(column) -> str:
+    """What a column is about, without the words for a name or a number."""
+    words = [w for w in re.findall("[a-z]+", re.sub("(?<=[a-z])(?=[A-Z])", " ", str(column)).lower()) if w not in ("name", "code", "id", "no", "number", "num", "nbr", "cd", "of", "the")]
+    return re.sub("^name|(?:name|code|id|num|nbr|cd)$", "", "".join(words))
+
+
+def _same_thing(a, b) -> bool:
+    """DISTNAME is about the same as DISTRICT, and CNTYNAME as COUNTY."""
+    short, long = sorted((a, b), key=len)
+    bare, whole = (re.sub("[aeiou]", "", s) for s in (short, long))
+    return len(short) > 2 and long.startswith(short) or len(bare) > 2 and whole.startswith(bare)
+
+
+@lru_cache(maxsize=256)
+def _name_column(id_column, texts):
+    """The column with the name of what this number stands for: DISTNAME beside DISTRICT, and never CNTYNAME. "" when nothing says which."""
+    own, named = _stem(id_column), [c for c in texts if "name" in c.lower()]
+    alike = [c for c in named if _same_thing(own, _stem(c))]
+    plain = [c for c in named if not _stem(c)]
+    for found in (alike, plain, named if not own else [], texts if not named else []):
+        if found:
+            return found[0] if len(found) == 1 else ""
+    return ""
+
+
+def _missed(missed, period, said, row, values, times, id_column=""):
+    """Remember a name that no place here has, with its own numbers. A wrong name would be worse than none, so without a sure one it is only the file's own number."""
+    texts = {k: " ".join(str(v).split()) for k, v in row.items() if k and k != id_column and re.search("[A-Za-z]{3}", str(v))}
+    names = list(texts.values())
+    name = said if re.search("[A-Za-z]{3}", said) else texts.get(_name_column(id_column, tuple(texts)), said)
     held = missed.setdefault(period, {}).setdefault(said, [shown_name(name), {}, any(map(ADDED_UP.search, [said, *names]))])
     for measure, value in values.items():
         if value is not None and value.is_finite():
             held[1][measure] = held[1].get(measure, Decimal(0)) + value * times
 
 
-def _say_missing(missed, tables, result, say):
+A_LOT = Decimal("0.05")          # Of the file's money. Less than that is named, and more has to stand in the record for its reader.
+
+
+def _says_so(text, amount, share) -> bool:
+    """Does "leaves_out" say how much is missing, as an amount or as a part of the whole? "321 districts with $3.9 billion" does."""
+    for m in headline.NUMBER.finditer(text):
+        number = Decimal(m[2].replace(",", "")) * {"thousand": 10**3, "million": 10**6, "billion": 10**9, "trillion": 10**12}.get((m[3] or "").lower(), 1)
+        if (m[4] or "").strip().lower() in ("%", "percent"):
+            if abs(number - share * 100) <= 2:
+                return True
+        elif abs(number - amount) <= amount * A_LOT:
+            return True
+    return False
+
+
+MISSED = {"city": "cities and villages", "town": "towns and townships", "county": "counties", "school": "school districts"}
+
+
+def _without(held, state):
+    """The kinds of places that a record is about, because it has most of them, and the ones it lacks when they are many: the largest first."""
+    here = [p for p in registry.places(state).values() if p.active] if "/" not in state and state != "us" else []
+    for kind, every in sorted(Counter(p.kind for p in here if p.kind in MISSED).items()):
+        lacking = sorted((p for p in here if p.kind == kind and p.id not in held), key=lambda p: (-(p.population or 0), p.id))
+        if 2 * A_LOT * every <= len(lacking) < every / 2:
+            yield kind, every, lacking
+
+
+def _part(share) -> str:
+    return "less than 1%" if 0 < share < Decimal("0.01") else f"{share:.0%}"
+
+
+def _together(read) -> dict:
+    """The names that no place here has, by period. One block may read the counties of a table and the next one its cities, so a name is only missing when no block of that table found it, and it counts once."""
+    missed = {}
+    for blocks, found in read.values():
+        for period, names in (item for block in blocks for item in block.items()):
+            for said, (name, values, adds_up) in names.items():
+                if said not in found:
+                    held = missed.setdefault(period, {}).setdefault(said, [name, {}, adds_up])
+                    held[1].update({m: max(v, held[1].get(m, v)) for m, v in values.items()})
+    return missed
+
+
+def _say_missing(read, tables, result, say):
     """How much isn't here, and the largest of it by name. "Such as some lighting districts" hides a fire department with a billion dollars."""
-    s, known = result.source, {k[3] for held in tables.values() for k in held}
+    s, missed, ours = result.source, _together(read), {}
+    for key, value in (item for table in tables.values() for item in table.items()):
+        ours[key] = max(value, ours.get(key, value))
+    known = {k[3] for k in ours}
     if not any(missed.values()):
         return
     period = max((p for p, names in missed.items() if names), key=lambda p: (p in known, p))
@@ -784,18 +902,38 @@ def _say_missing(missed, tables, result, say):
         return
     measure = next((m for m, about in s.measures.items() if about.get("unit") not in records.CANNOT_ADD and any(m in held[1] for held in names.values())), None)
     says = f"{len(names):,} name{'s' * (len(names) != 1)} in the official file match{'es' * (len(names) == 1)} no place here" + f" for {shown_name(period, 20)}" * (len(missed) > 1)
+    # What is on the site already was judged by the rules of its day.
+    level, less = "look" if s.id.startswith("us/") or rules.is_published(s.folder) else "fix", str(s.meta.get("leaves_out") or "")
     if measure is None:
-        say("look", "replay-unknown", '"replay"', f"{says}, such as \"{sorted(held[0] for held in names.values())[0][:60]}\".", 'Match them in "places", or say in "leaves_out" what is missing.')
+        there = {k[0] for k in ours if k[3] == period}
+        if all(about.get("unit") in records.CANNOT_ADD for about in s.measures.values()):
+            # A list of tax rates has codes for shopping districts and other states. What counts is which towns here have no rate.
+            say("look", "replay-unknown", '"replay"', f"{says}, such as \"{sorted(held[0] for held in names.values())[0][:60]}\".", "Look whether a town is among them.")
+            for kind, every, lacking in _without(there, s.place):
+                if not _says_so(less, Decimal(len(lacking)), Decimal(len(lacking)) / every):
+                    say(level, "replay-without", '"replay"', f"{len(lacking):,} of {every:,} {MISSED[kind]} here aren't in it. The largest is {lacking[0].name}. \"leaves_out\" doesn't say how many.",
+                        f'Match them, or say in "leaves_out" why they are missing and how many: "{len(lacking):,} {MISSED[kind]}".')
+            return
+        share = Decimal(len(names)) / (len(names) + len(there))
+        lots = share >= 2 * A_LOT and not _says_so(less, Decimal(len(names)), share)
+        say(level if lots else "look", "replay-unknown", '"replay"', f"{says}, {share:.0%} of them all, such as \"{sorted(held[0] for held in names.values())[0][:60]}\"." + ' "leaves_out" doesn\'t say how many.' * lots,
+            f'Match the ones that most people live in. Say in "leaves_out" how many are left, such as "{len(names):,} names we couldn\'t match".')
         return
     about = s.measures[measure]
     show = lambda value: _big(float(value), about.get("unit", ""))
     largest, held = max(names.items(), key=lambda item: item[1][1].get(measure, Decimal(0)))
     most = held[1].get(measure, Decimal(0))
-    say("look", "replay-unknown", '"replay"', f"{says}. Together: {show(sum(h[1].get(measure, Decimal(0)) for h in names.values()))}, {str(about.get('label', measure)).rstrip('.')}. "
-        f"The largest: \"{held[0][:80]}\", {show(most)}.", 'Match it, or name it in "leaves_out" with its number. Small names hide a big one.')
+    gone = sum(h[1].get(measure, Decimal(0)) for h in names.values())
+    totals = [v for k, v in ours.items() if k[1] == measure and not k[2] and k[3] == period]
+    there = sum(totals)
+    share = gone / (gone + there) if gone + there > 0 else Decimal(0)
+    lots = share >= A_LOT and not _says_so(less, gone, share)
+    say(level if lots else "look", "replay-unknown", '"replay"', f"{says}. Together: {show(gone)}, {str(about.get('label', measure)).rstrip('.')}. That is {_part(share)} of what the file has"
+        + ', and "leaves_out" doesn\'t say so' * lots + f". The largest: \"{held[0][:80]}\", {show(most)}.",
+        f'Match the largest first. What you can\'t match, say in "leaves_out" with its sum: "{len(names):,} names we couldn\'t match, with {show(gone)}, {share:.0%} of the whole. The largest is …"' if lots else
+        'Match it, or name it in "leaves_out" with its number. Small names hide a big one.')
     answers = str((s.meta.get("headline") or {}).get("answers") or "")
-    ours = max((v for table in tables.values() for k, v in table.items() if k[1] == measure and not k[2] and k[3] == period), default=Decimal(0))
-    if most > ours > 0 and FIRST_IS.search(answers):
+    if most > max(totals, default=0) > 0 and FIRST_IS.search(answers):
         say("look", "headline-first", '"replay"', f"The headline says who comes first, and \"{held[0][:80]}\" has more, {show(most)}. It isn't in this record.", "Say in the headline what the order leaves out, or choose another headline.")
 
 
@@ -859,9 +997,9 @@ def _same(ours, theirs, rate, times):
 
 # Dated items
 
-def _entries(s, paths, say, seen):
+def _entries(s, paths, say, seen, quoted=()):
     """Look for each item's names and numbers on the page it points to."""
-    unread = set()
+    unread, quoted = set(), dict(quoted)
     for row in s.entries:
         path = paths.get(row["doc"])
         if not path or path in unread:
@@ -879,7 +1017,36 @@ def _entries(s, paths, say, seen):
         if row["record"] == "officials":
             _seat(row, text, say, seen)
         else:
-            _item(row, text, path, say, seen)
+            _item(row, text, path, say, seen, quoted.get(row["id"], ""))
+
+
+def _printed_words(s, paths, say, seen):
+    """The document's own words about an item. When a law changes, they are gone from its page. Returns the words that were found, by item,
+    when they are in the item's own document, and for each document whether all of its words were."""
+    file, home = s.folder / "proof.json", {row["id"]: row["doc"] for row in s.entries}
+    quoted, stood = defaultdict(str), {}
+    for item in s.proof.get("words") or []:
+        doc, entry, said = str(item.get("doc")), item.get("entry"), str(item.get("as_printed") or "")
+        line, path = source.line_of(file, json.dumps(said, ensure_ascii=False)[1:40]), paths.get(doc)
+        found = False
+        try:
+            if not path:
+                raise documents.CannotRead("The document didn't open")
+            found = bool(said) and _has(said, _whole(_entry_text(path, item.get("page"))))
+        except documents.CannotRead as error:
+            say("look", "unread", line, f"{CANT_READ}. {error}, so the words that \"{entry}\" rests on weren't looked for.", SECOND_AGENT)
+        except documents.NotThere:
+            path = path or True
+        stood[doc] = stood.get(doc, True) and found
+        if path:
+            seen["looked"] += 1
+            seen["found"] += found
+        if found and home.get(entry) == doc:
+            quoted[entry] += f" {said}"
+        elif path and not found:
+            say("fix", "words", line, f"{doc} no longer says \"{said[:120]}\", which \"{entry}\" rests on.",
+                "Read the page again. If the rule changed, change the entry and its words. If only the wording did, copy the new words.")
+    return quoted, stood
 
 
 def _entry_text(path, number):
@@ -911,7 +1078,7 @@ def _seat(row, text, say, seen):
         say("fix", "entry", row.line, f"{row['doc']} doesn't have \"{row['text']}\" in it.", "Copy the name as the document prints it.", row.file)
 
 
-def _item(row, text, path, say, seen):
+def _item(row, text, path, say, seen, quoted=""):
     number = entries.page(row["where"])
     spot = f"page {number} of {row['doc']}" if number else row["doc"]
     vote = entries.vote(row["text"])
@@ -920,10 +1087,13 @@ def _item(row, text, path, say, seen):
     names = [(side, name) for side, listed in (vote.names if vote else {}).items() for name in listed]
     start, end = _tally(vote, names, text) if vote else (0, 0)
     around = _squeeze(text[max(0, start - 600):end + 1500] if end else text)
-    whole = _whole(text)
+    whole = _whole(text) + (f" {_squeeze(quoted)}" if quoted else "")
     missing = [name for _, name in names if not _has(name, around)]
-    asked = [*entries.bills(row["title"]), *entries.numbers(row["text"])]
-    gone = [words for words in asked if not _has(words, whole)]
+    sums, odd = entries.worked_out(row["text"]) if row["record"] == "taxes" else (set(), [])
+    if odd:
+        say("look", "sum", row.line, f"The example says \"{odd[0]}\", and that doesn't follow from a percent or an amount in the same rule.", "Work it out again, or say the rule it comes from.", row.file)
+    asked = [*entries.bills(row["title"]), *(n for n in entries.numbers(row["text"]) if n not in sums)]
+    gone = [words for words in asked if not (_has(words, whole) or quoted and _has(entries.spelled(words), whole))]
     if vote and not end:
         gone.insert(0, f"{vote.yes} to {vote.no}")
     seen["looked"] += len(names) + len(asked) + bool(vote)
@@ -947,7 +1117,7 @@ def _item(row, text, path, say, seen):
     if gone:
         level = "fix" if vote and not end and entries.TALLY.search(text) and not missing and names else "look"
         say(level, "entry", row.line, f"Looked on {spot} for {', '.join(gone)}, and didn't find {'it' if len(gone) == 1 else 'them'}.", "Read it again. If the document says it another way, say how in the pull request.", row.file)
-    if not vote and not asked:
+    if not vote and not asked and not quoted:
         seen["looked"] += 1
         found = any(w and _has(w, whole) for w in (row["id"], row["title"]))
         seen["found"] += found

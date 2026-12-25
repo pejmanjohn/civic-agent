@@ -35,7 +35,7 @@ const { a, story } = Astro.props, home = `/wa/answers/${a.slug}`, path = `/wa/st
       </div>
       <div class="stage" id="stage">
         {story.slides.map((s, i) => (
-          <section class="slide" id={`${i + 1}`} data-ground={s.ground} data-from={s.from} data-head={fill(s.head, a.figures)} aria-label={`Slide ${i + 1} of ${count}`}>
+          <section class="slide" data-telling id={`${i + 1}`} data-ground={s.ground} data-from={s.from} data-head={fill(s.head, a.figures)} aria-label={`Slide ${i + 1} of ${count}`}>
             <Fragment set:html={drawSlide(a, story, i, 'play')} />
             <p class="sr words">{slideWords(a, story, i)}</p>
           </section>

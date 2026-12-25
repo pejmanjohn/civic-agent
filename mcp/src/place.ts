@@ -26,6 +26,8 @@ import { localPeers } from "./local-peers.ts";
 import { asksChange, overTime } from "./change.ts";
 import { notHere, wantedHere, type Visit, type Gap } from "./help.ts";
 import { aboutCongress, congress, represented } from "./congress.ts";
+import { councilRecord, placeInCouncil } from "./council.ts";
+import { itemOn, taxQuestion, taxRules } from "./taxes.ts";
 import { both, inLegislature, legislature } from "./legislature.ts";
 
 const records = [
@@ -570,6 +572,19 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       ? inLegislature(env, chosen).catch(() => undefined)
       : undefined,
   ]);
+  // What the state's law says about homes holds in every town of it.
+  const law =
+    input.record === "taxes" && !input.text
+      ? await taxRules(
+          env,
+          { ...chosen, county: report.place.county },
+          report.place.state_name ?? chosen.name,
+          {
+            about: ["value-taxed", "yearly-rise", "own-home", "over-65", "appeal", "sales-tax"],
+            sales: true,
+          },
+        ).catch(() => undefined)
+      : undefined;
   const missed =
     !inState &&
     empty(report, input.record) &&
@@ -599,6 +614,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     alternatives,
     ...items,
     ...(inCongress && { congress: inCongress }),
+    ...(law && { tax_rules: { rates: law.rates, rules: law.rules, page: law.page, read_on: law.read_on } }),
     ...(inState && { state_legislature: inState }),
   };
 }
@@ -847,7 +863,10 @@ export async function searched(env: Databases, query: string, visit: Visit) {
 export async function findAnswers(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
-  const legislators = await legislature(env, query);
+  // "Who represents me on the county commission" isn't about a legislature. Neither is "I live in the house", nor "does the state take part".
+  const sits = !!councilRecord(query);
+  const taxes = taxQuestion(query);
+  const legislators = sits || taxes ? undefined : await legislature(env, query);
   if (legislators && "not_held" in legislators) {
     const state = legislators.place.id.split("/")[0];
     const missed = await notHere(env, visit, { place: state, record: "officials" }).catch(() => undefined);
@@ -859,7 +878,7 @@ export async function findAnswers(env: Databases, query: string, visit: Visit) {
     };
   }
   if (legislators) return legislators;
-  const members = await congress(env.DB_us, query);
+  const members = sits || taxes ? undefined : await congress(env.DB_us, query);
   if (members) return both(env, query, members);
   const found = await findRecords(env, query, visit);
   const told = "told" in found ? found.told : undefined;
@@ -902,7 +921,7 @@ async function compared(
   if (list && !answered && (!place || place.kind === "state" || place.id === "us")) {
     const state = place?.kind === "state" ? place.id : undefined;
     // Over the limit the plain answer still comes.
-    if (visit.analysis && !(await visit.analysis())) return;
+    if (!(await visit.analysis())) return;
     const ranking = await which(env, list.subject, { ...list, state }).catch((error) => {
       if (error instanceof UserError) return { say: error.message, places: [] };
       throw error;
@@ -930,7 +949,7 @@ async function compared(
       : [place];
   if (said.length !== 1) return;
   const chosen = await one(env.DB_us, said[0].id);
-  if (!chosen || (visit.analysis && !(await visit.analysis()))) return;
+  if (!chosen || !(await visit.analysis())) return;
   const { runs } = found as { runs?: { city: string; say: string } };
   if (runs) chosen.city = runs.city;
   const asked = runs ? query.replace(new RegExp(runs.city, "gi"), " ") : query;
@@ -957,7 +976,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
   const db = env.DB_us;
   const farm = /\bfarm bill\b/i.test(query);
   // "The US House" isn't the country.
-  const asked = query.replace(/\b(?:the )?u\.? ?s\.? (?=house|senat|congress|rep)/gi, "");
+  const asked = placeInCouncil(query.replace(/\b(?:the )?u\.? ?s\.? (?=house|senat|congress|rep)/gi, ""));
   const { places: matches, missing, correction, terms = [], pair, sure, runs } = await locate(db, asked);
   if (pair && !(pair[0].id === "wa" && /\b(?:tax|shortfall|deficit)/i.test(query)))
     return paired(env, query, pair);
@@ -1005,7 +1024,9 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
   const code = id.split("/")[0];
   const state = env[`DB_${code}`];
   const record =
-    topics.find(([, pattern]) => pattern.test(query.toLowerCase()))?.[0] ?? inferredRecord(query);
+    councilRecord(query) ??
+    topics.find(([, pattern]) => pattern.test(query.toLowerCase()))?.[0] ??
+    inferredRecord(query);
   const [report, local, items] = await Promise.all([
     readPlace(env, id, query, record),
     code === "wa"
@@ -1104,6 +1125,13 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
   const others = matches.filter((m) => m.id !== id);
   // People who say Omaha mean the one in Nebraska, not the one with 900 people. It still says which one this is.
   const alternatives = sure && other ? [] : others;
+  // A city's own taxes are dated items with a sentence each.
+  const item =
+    record === "taxes" && !alternatives.length
+      ? await itemOn(env, chosen, query).catch(() => undefined)
+      : undefined;
+  const itself = item && `${chosen.name}, ${item.title}: ${item.text}`;
+  if (itself) for (const key of ["figures", "next", "pages"] as const) delete result[key];
   // A question that could mean two places says nothing about what either one is missing.
   // A record can hold plenty about a place and still not what was asked.
   const gap = gapIn(query);
@@ -1120,6 +1148,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
   // The number itself, when nothing says it in a sentence yet.
   const number =
     other &&
+    !itself &&
     !["laws", "meetings", "officials", "lawsuits"].includes(record ?? "") &&
     !alternatives.length &&
     !aboutTax &&
@@ -1268,7 +1297,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
         : (ambiguity ??
           (nearby
             ? text + " The nearest record covers " + report.place.state_name + " in " + nearby.period + "."
-            : [runs?.say, missed?.say ?? told ?? text].filter(Boolean).join(" "))));
+            : [runs?.say, itself ?? missed?.say ?? told ?? text].filter(Boolean).join(" "))));
   const note = result.figures?.[0]?.measure_id.endsWith("/school_ballot_passed")
     ? "A result of 100 means passed, 0 means failed. Check the status and yes vote needed."
     : result.figures?.[0]?.measure_id.includes("/results-crime/")

@@ -2,7 +2,7 @@
    on police, where most of its money goes, a typical tax bill, each beside places like it. The first one opens the page
    and stands on its share picture. No Node, no Astro and no database here, because the Worker runs this too. */
 import type { Card, Fact, Kind } from './types.ts';
-import { esc, inWords, month, noun, sentences, upper } from './words.ts';
+import { inWords, month, noun, sentences, upper } from './words.ts';
 
 export interface Num {
   id: string;
@@ -38,8 +38,6 @@ const PEERS = /The middle among (.+?) was (\$[\d,.]*\d(?: (?:million|billion))?)
 const one = (many: string) => many.replace(/\bcities\b/, 'city').replace(/\b(town|township|district|village)s\b/, '$1').replace(/\bcounties\b/, 'county');
 const peers = (f: Fact): Num['other'] => { const m = PEERS.exec(f.say); return m && !/far from places like it/.test(f.say) ? { name: m[1].replace(' of similar size', ' its size'), says: m[2], means: `That is the middle ${one(m[1])}.` } : undefined; };
 const whole = (f: Fact): Num['other'] => { const m = WHOLE.exec(f.say); return m ? { name: `All of ${m[1]}`, says: m[2], means: '' } : undefined; };
-/** The count of every town's money comes once in five years, so its numbers are old and still the newest. */
-export const five = (kind: string) => `The Census Bureau counts every ${/county|district/.test(kind) ? kind : 'town'}’s money once in five years, and this is its newest count.`;
 /** "2021", or "the year ending June 2022", from the day the books closed. */
 const books = (f: Fact) => (/^\d{4}-12-31$/.test(f.through) ? f.through.slice(0, 4) : `the year ending ${month(f.through)}`);
 
@@ -95,14 +93,17 @@ export function numbers(card: Card, facts: Fact[], does = ''): Num[] {
 export function best(all: Num[]): Num | undefined {
   const now = all.filter((n) => n.through >= FRESH), by = (id: string) => now.find((n) => n.id === id), far = (id: string, least: number) => { const n = by(id); return n?.other && Math.abs(gap(n)) >= least ? n : undefined; };
   const water = by('water'), most = by('biggest'), grew = by('students');
-  const twice = far('spending', 0.45);
-  return (water && /still open/.test(water.unit) && !/^What was wrong: a list of lead pipes[^;]*$/.test(water.note) ? water : undefined) ?? (grew && value(grew.big) >= 8 && /%/.test(grew.big) ? grew : undefined) ?? far('police', 0.2) ?? twice ?? (most && Number(/^\d+/.exec(most.unit)?.[0]) >= 40 ? most : undefined) ?? far('tax-bill', 0.15) ?? far('per-student', 0.12) ?? far('spending', 0.2) ?? most ?? by('tax-bill') ?? now.find((n) => n.id !== 'staff' || value(n.big) >= 5);
+  /* "Running the city" could be anything. */
+  const twice = far('spending', 0.45), vague = /^Running the/.test(most?.label ?? '');
+  return (water && /still open/.test(water.unit) && !/^What was wrong: a list of lead pipes[^;]*$/.test(water.note) ? water : undefined) ?? (grew && value(grew.big) >= 8 && /%/.test(grew.big) ? grew : undefined) ?? far('police', 0.2) ?? twice ?? (most && !vague && Number(/^\d+/.exec(most.unit)?.[0]) >= 40 ? most : undefined) ?? far('tax-bill', 0.15) ?? far('per-student', 0.12) ?? far('spending', 0.2) ?? (vague ? undefined : most) ?? by('tax-bill') ?? now.find((n) => n.id !== 'staff' || value(n.big) >= 5);
 }
-/** "$109 for each resident. Places like it spend $51." The number is between ** marks. */
-export function told(n: Num): string {
-  const against = !n.other ? '' : / its size$/.test(n.other.name) ? ` ${n.other.name.replace(/^U\.S\. (.)/, (_, c: string) => c.toUpperCase())} spend ${n.other.says}.` : ` For ${n.other.name.replace(/^All/, 'all')} it is ${n.other.says}.`;
-  return n.answer ?? `**${upper(n.big)}**${n.unit && ` ${n.unit}`}.${against}`;
-}
+/** "Places its size in Indiana", from "Indiana places its size", which people read as what Indiana spends. */
+export const alike = (name: string): string => { const [, where, what] = /^(.+?) ([a-z].* its size)$/.exec(name) ?? []; return where ? `${upper(what)}${where === 'U.S.' ? '' : ` in ${where}`}` : name; };
+/** "Places its size in Indiana spend $51.", or nothing when there is nothing fair to hold it against. */
+export const against = ({ other }: Num): string => (!other ? '' : / its size$/.test(other.name) ? `${alike(other.name)} spend ${other.says}.` : `For ${other.name.replace(/^All/, 'all')} it is ${other.says}.`);
+/** "$109 for each resident." The number is between ** marks. */
+export const answered = (n: Num): string => n.answer ?? `**${upper(n.big)}**${n.unit && ` ${n.unit}`}.`;
+export const told = (n: Num): string => (n.answer ? n.answer : [answered(n), against(n)].filter(Boolean).join(' '));
 /** "in 2021", "at the end of June 2024", or ", fall 2025", to go on after a number. */
 export const since = (when: string) => (/^\d{4}$|^the year/.test(when) ? ` in ${when}` : /^the end/.test(when) ? ` at ${when}` : when && `, ${when}`);
 const inYear = (when: string) => (/^\d{4} to \d{4}$/.test(when) ? `, owners told a survey from ${when}` : /^(?:\d{4}-\d\d|fall \d{4}|[A-Z][a-z]+ \d{4})$/.test(when) ? ` in ${when}` : since(when));
@@ -112,10 +113,3 @@ export function dated(n: Num): string {
   if (n.id === 'students' && n.note) return `${told(n)} ${n.note.replace(/^It has (.+)\.$/, `It had $1${inYear(n.when)}.`)}`.replaceAll('**', '');
   return told({ ...n, unit: `${n.unit}${inYear(n.when)}`, answer: n.answer?.replace(/\.$/, `${inYear(n.when)}.`) }).replaceAll('**', '').replace(/ {2,}/g, ' ').replaceAll(' ,', ',');
 }
-
-/** A number with its bars: this place, and what it is held against. */
-export function shown(n: Num, name: string): string {
-  const [a, b] = [value(n.big), n.other ? value(n.other.says) : 0], most = Math.max(a, b), bar = (who: string, says: string, v: number, own: boolean) => `<li${own ? ' class="here"' : ''}><span class="who">${esc(who)}</span><i style="width:${((v / most) * 100).toFixed(1)}%"></i><b>${esc(says)}</b></li>`;
-  return `<div class="num"><h3>${esc(n.label)}</h3><p class="big-n"><b>${esc(upper(n.big))}</b>${n.unit && ` ${esc(n.unit)}`}</p>${n.other ? `<ul class="against">${bar(name, n.big, a, true)}${bar(n.other.name, n.other.says, b, false)}</ul>` : ''}<p class="note">${esc(upper(n.when))}.${n.note && ` ${esc(n.note)}`}</p></div>`;
-}
-

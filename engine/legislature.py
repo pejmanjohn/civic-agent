@@ -88,7 +88,7 @@ class Seats:
             self.asked[state] = (retrieved, url, sid)
             if since <= retrieved < until:
                 office, _, rest = title.partition(". ")
-                self.held[state, *parse(id)].append(dict(name=name, seat=office.partition(", ")[2].rstrip("."), party=rest.partition(". ")[0].rstrip("."), until=until))
+                self.held[(state, *parse(id))].append(dict(name=name, seat=office.partition(", ")[2].rstrip("."), party=rest.partition(". ")[0].rstrip("."), until=until))
         for place, measure, category, value, through, period in db.execute(
                 """SELECT f.place,m.id,f.category,f.value,f.through,f.period FROM figures f JOIN measures m ON m.pk=f.measure
                    WHERE m.id IN (?,?) ORDER BY f.place,f.period,f.value DESC""", tuple(f"{LAND}/{half}" for half in HALVES)):

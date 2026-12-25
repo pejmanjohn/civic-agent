@@ -1,0 +1,29 @@
+{
+  "title": "Sales tax rates in Ohio",
+  "publisher": "Ohio Department of Taxation",
+  "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use",
+  "records": [
+    "taxes"
+  ],
+  "covers": "The total sales tax in all 88 counties, in force from October 2026: the state's 5.75% and what the county and its transit agency add. It is the same in nearly every town of a county.",
+  "leaves_out": "Parts of Columbus, Dublin, Reynoldsburg and Westerville that lie outside Franklin County, which pay 1 point more than their county, and Rossford in Wood County at 7.25%.",
+  "headline": {
+    "asks": "What is the sales tax in Cuyahoga County?",
+    "answers": "8.00%, state and local together, in the last three months of 2026."
+  },
+  "updates": "Every three months, when a county changes its rate",
+  "next": "2027-01-15",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "oh/taxes-rules says what the state's law allows. This folder has the rate of each city and county.",
+  "measures": {
+    "total_all_county": {
+      "record": "taxes",
+      "label": "Sales tax in total, whole county",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "State and local tax added up, on most things you buy in a shop. It is the same in every town of the county, unless a town has a rate of its own here."
+    }
+  }
+}

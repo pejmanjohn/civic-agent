@@ -79,6 +79,47 @@ def facts(place_id: str) -> tuple[Fact, ...]:
     return tuple(fact for _, fact in newest.values())
 
 
+def _counted():
+    return _counts(source.PLACES)
+
+
+@lru_cache(maxsize=2)
+def _counts(places):
+    """{place: {year: residents}} from the Census Bureau's July counts, and the (place, year) pairs it counted inside later borders."""
+    folder = places / "us" / "about-population"
+    held = {}
+    if not (folder / "figures.csv.gz").is_file():       # A small copy of the folders. Then the count in registry/ is all there is.
+        return held, set()
+    for line in gzip.decompress((folder / "figures.csv.gz").read_bytes()).decode().splitlines()[1:]:
+        place, measure, category, _, period, value = line.split(",")[:6]
+        if measure == "population" and not category:
+            held.setdefault(place, {})[int(period)] = int(value)
+    return held, {(n["place"], int(n["period"])) for n in source.read(folder, figures=False).notes if n["kind"] == "restated"}
+
+
+def middle_year(through: str) -> int:
+    """The July nearest the middle of the year that ended then."""
+    return int(through[:4]) - (int(through[5:7] or 12) < 6)
+
+
+def closest_count(years, through: str, redrawn=()):
+    """The year whose count of residents goes with money of a year that ended then, or None when no count does. A count more than
+    two years away is of other people, and one made inside later borders is of another town: Stacy, Minnesota had 1,700 people in 2023, and its borders of today had 4,348."""
+    middle = middle_year(through)
+    best = min(years, key=lambda y: abs(y - middle), default=None)
+    return None if best is None or abs(best - middle) > 2 or best in redrawn else best
+
+
+def residents(place, through: str) -> int | None:
+    """Who lived there in the year that ended then. Nobody divides money by people without asking here."""
+    held, redrawn = _counted()
+    years = held.get(place.id)
+    if not years:
+        return place.population if str(place.population_year)[:4].isdigit() and abs(int(str(place.population_year)[:4]) - middle_year(through)) <= 2 else None
+    best = closest_count(years, through, {y for p, y in redrawn if p == place.id})
+    return best and years[best]
+
+
 def spending(place) -> Fact | None:
     """What the Census Bureau says this government spent in total."""
     if place.kind == "school":

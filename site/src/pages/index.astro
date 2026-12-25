@@ -1,39 +1,16 @@
 ---
-/* The home page. The first screen, the reader's own state, two lines to paste, how a record gets here, the comparisons,
-   who added what, a finished example and the address for an AI. The lines come early, because nobody in a test of ten
-   scrolled as far as they were before. The words began in strategy/home-story.md. */
-import { mcpUrl } from '../../site.config.ts';
-import Compare from '../components/home/Compare.astro';
-import Finished from '../components/home/Finished.astro';
+/* The home page: a box that is already open on an answer, the map, two lines to paste and what came in last. At most four
+   screens on a phone. Whatever else there is to say has a page of its own. */
 import First from '../components/home/First.astro';
 import Help from '../components/home/Help.astro';
-import Story from '../components/home/Story.astro';
 import Top from '../components/home/Top.astro';
-import Who from '../components/home/Who.astro';
-import YourState from '../components/home/YourState.astro';
-import QA from '../components/QA.astro';
 import Page from '../layouts/Page.astro';
 ---
-<Page bare path="/" description="Ask anything about your city, county, schools or state. The answer comes from their own official records, with the page it is on." image="/share/home.png" imageAlt="A map of the United States at night, with a point for each state, county, city, town, school district and special district." fix={false}>
+<Page bare path="/" description="Ask anything about your city, county, schools or state. The answer comes from official records, with the page it is on." image="/share/home.png" imageAlt="A map of the United States at night, with a point for each state, county, city, town, school district and special district." fix={false}>
   <Top />
   <main id="main" tabindex="-1">
-  <First />
-  <YourState />
-  <Help />
-  <Story />
-  <Compare />
-  <Who />
-  <Finished />
-
-  <section class="slab" id="ask"><div class="wrap slab-in">
-    <div>
-      <QA size="l" question="Want to ask your own question?" answer="Give these records to the AI you already use." />
-      <p class="dek" style="margin-top:18px">This site has no chat box and runs no AI. Add this address to Claude, ChatGPT or your own agent, and it can look things up for you, with sources. It is free. There is no key and no sign-in.</p>
-      <div class="addr" style="max-width:520px"><span id="mcp" tabindex="0">{mcpUrl}</span><button type="button" data-copy="#mcp" aria-label="Copy the address"><span data-words>Copy</span></button></div>
-      <p class="links"><a class="more" href="/ask">How to add it</a></p>
-    </div>
-    <div class="try" style="margin-top:0"><p><b>Then ask something like this</b></p><ul>{['What did Spokane spend on police last year, after inflation?', 'What is known about my town, and what is missing?', 'Which school districts with at least 5,000 students spend the most per student?'].map((q) => <li><span>{q}</span><button type="button" data-copy={q} aria-label={`Copy the question: ${q}`}><span data-words>Copy</span></button></li>)}</ul></div>
-  </div></section>
+    <First />
+    <Help />
   </main>
 </Page>
 <script>import '../scripts/home/first.ts';</script>

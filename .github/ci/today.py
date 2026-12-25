@@ -18,6 +18,7 @@ import branch
 import keep
 import ledger
 import live
+import sites
 import standing
 from engine import registry, source
 from ledger import stamp, when
@@ -26,6 +27,7 @@ from report import api, literal, pages, table
 MARK = "<!-- civic-today -->"
 LISTS = re.compile(r"<!-- civic-lists (\{[^<>]*\}) -->")
 WEEKLY = ".github/workflows/weekly.yml"
+MONTHLY = ".github/workflows/monthly.yml"
 CORRECTED = {"figures.csv", "figures.csv.gz", "proof.json", "corrections.csv"}
 MOST = 100                 # One batch takes a few minutes to merge.
 QUIET = timedelta(days=3)
@@ -69,6 +71,8 @@ def sort(pulls, book, day):
 def batch(p, facts, ready, doubles, states, day):
     touched = {f.rpartition("/")[2] for f in p.files}
     correction = not p.new and "corrections.csv" in touched and touched <= CORRECTED and 0 < facts["changes"] <= 10
+    if facts["kind"] == "row":
+        return ("B", "") if ready and not facts["warnings"] else ("judge", "A line of the list with something to look at.")
     if facts["kind"] == "entries" or p.record in ("officials", "meetings"):
         return "judge", "It names people in office."
     if p.record == "payments":
@@ -79,6 +83,9 @@ def batch(p, facts, ready, doubles, states, day):
         return "judge", "Two were sent for the same record."
     if p.place.state not in states:
         return "judge", f"The first record from {registry.place(p.place.state).name}."
+    # What a program couldn't settle, an agent has answered by now. Its places and its script are the ones that are in already, so a large one goes on the list, too.
+    if facts.get("renewal") and ready and not facts["warnings"] and not facts["changes"] and not near_election(day):
+        return "B", ""
     if facts["places"] >= 1000:
         return "judge", f"It covers {facts['places']:,} places."
     if near_election(day) and facts["kind"] != "link":
@@ -108,8 +115,10 @@ def order(items, book, at):
 # The words
 
 def line(p, why):
-    what = f"{live.named(p.place)}, {p.record}" if p.source else "Shared files"
+    what = f"The list, {p.source}" if p.line and p.source else f"{live.named(p.place)}, {p.record}" if p.source else "Shared files"
     facts, said = p.facts, []
+    if facts.get("renewal"):
+        said.append("brought up to date by a program")
     if facts.get("figures"):
         said.append(f"{facts['figures']:,} figure{'s' * (facts['figures'] != 1)}")
     if facts.get("places", 0) > 1:
@@ -191,7 +200,7 @@ def write(found, book, live_file, history, weekly, before, at, wrong=None, old="
     lines += doubted(book, at) + auto.says(book, wrong or [], at)
     calm = len(lines)
     titles = {"A": ("link", "Each opens, and each is on the publisher's own official website."),
-              "B": ("record", "Found on the page by a machine. Read again by a second agent, picked by lot. Nothing was flagged."),
+              "B": ("record", "Found on the page by a machine. Read again by a second agent, picked by lot, unless a program brought it up to date and had no question left. Nothing was flagged."),
               "C": ("correction", "Found on the page by a machine. Read again by a second agent, picked by lot.")}
     for letter, (word, says) in titles.items():
         items = order(found[letter], book, at)[:MOST]
@@ -213,7 +222,7 @@ def write(found, book, live_file, history, weekly, before, at, wrong=None, old="
         if long:
             lines += [f"Waiting for a second agent more than three days: {', '.join(f'#{p.number}' for p in sorted(long, key=lambda p: p.sent)[:20])}", ""]
     lines += yesterday(live_file, history, at.date()) + published(book, weekly, at)
-    lines += [f"<sub>Written {at:%B} {at.day}, {at:%H:%M} UTC, and again when something happens. What you can write here: `merge A`, `hold id/boise/budget`, `release id/boise/budget`, `auto on`, `auto off`. Only your comments do anything.</sub>"]
+    lines += [f"<sub>Written {at:%B} {at.day}, {at:%H:%M} UTC, and again when something happens. What you can write here: `merge A`, `hold id/boise/budget`, `release id/boise/budget`, `hide wi/milwaukee/laws item-500394`, `auto on`, `auto off`. Only your comments do anything.</sub>"]
     head = f"{MARK}\n<!-- civic-lists {json.dumps(lists, separators=(',', ':'))} -->\n"
     body = "\n".join(lines)
     return head + (body if len(head) + len(body) < 65_000 else body[:64_000 - len(head)] + "\n\nThis is too long for one issue. Merge what is listed, and the rest follows.")
@@ -246,29 +255,86 @@ def our_runs(path):
     return sorted(runs, key=lambda r: r["created_at"], reverse=True)
 
 
-def last_week():
-    """What the newest weekly run left behind, or None."""
-    for run in our_runs(WEEKLY):
+def left(path, name, shape):
+    """The one small file that the newest good run of a workflow left behind, or None."""
+    for run in our_runs(path):
         if run["conclusion"] != "success":
             continue
-        for item in api(f"actions/runs/{run['id']}/artifacts?name=weekly")["artifacts"]:
+        for item in api(f"actions/runs/{run['id']}/artifacts?name={name}")["artifacts"]:
             if not item["expired"] and item["size_in_bytes"] < 5_000_000:
                 with zipfile.ZipFile(io.BytesIO(api(f"actions/artifacts/{item['id']}/zip", binary=True))) as archive:
-                    if archive.getinfo("weekly.json").file_size < 20_000_000:
-                        return shaped(json.loads(archive.read("weekly.json")))
+                    if archive.getinfo(f"{name}.json").file_size < 20_000_000:
+                        return shape(json.loads(archive.read(f"{name}.json")))
     return None
+
+
+def last_week():
+    return left(WEEKLY, "weekly", shaped)
+
+
+def last_month():
+    return left(MONTHLY, "websites", websites)
+
+
+def websites(found):
+    """The monthly file, or a ValueError. Every address in it has to be one of ours, because the job that wrote it had visited strangers."""
+    good = type(found) is dict and set(found) == {"at", "looked", "first", "new", "dead"} and re.fullmatch(r"\d{4}-\d\d-\d\dT[\d:]{8}Z", str(found["at"])) and type(found["looked"]) is int
+    good = good and type(found["dead"]) is dict and type(found["new"]) is list and all(type(i) is str and i in found["dead"] for i in found["new"])
+    for place, said in found["dead"].items() if good else ():
+        good = good and type(said) is dict and set(said) == {"site", "what"} and said["what"] in DEAD and registry.place(place) is not None
+    if not good:
+        raise ValueError("The monthly file has another shape.")
+    return found
+
+
+DEAD = ("There is no website by that name.", "The name is for sale.", "Nothing answers.")
+
+
+def monthly_lines(found):
+    """Official websites that stopped opening. One that somebody has put right since then is gone from the list."""
+    if not found:
+        return []
+    still = {i: said for i, said in found["dead"].items() if registry.place(i).website == said["site"]}
+    new = sorted((i for i in still if i in found["new"]), key=lambda i: -(registry.place(i).population or 0))
+    if not still:
+        return []
+    how = "don't open" if found["first"] else "stopped opening"
+    return [f"<details><summary>{len(new):,} official website{'s' * (len(new) != 1)} {how}, of {found['looked']:,} we opened on {found['at'][:10]}.</summary>", "",
+            f"The largest come first. {len(still):,} in all don't open. To take them out, so that a page offers a search and never a dead link, download `websites` from the run and write "
+            "`python3 -I registry/websites.py take websites.json`.", "",
+            table((), [[literal(i, 120), literal(still[i]["site"], 200), still[i]["what"]] for i in new[:40]]), "</details>"]
 
 
 def shaped(found):
     """The weekly file, or a ValueError. It was made from other people's websites."""
     kinds = {"changed": bool, "shut": bool, "gone": int, "looked": int, "due": str, "at": str, "new": list, "links": (list, type(None))}
-    good = type(found) is dict and set(found) == {"at", "sources"} and type(found["at"]) is str and type(found["sources"]) is dict
+    good = type(found) is dict and set(found) - {"lines"} == {"at", "sources"} and type(found["at"]) is str and type(found["sources"]) is dict
+    for id, said in (found.get("lines") or {}).items() if good else ():
+        good = good and bool(re.fullmatch(standing.WANTED, id)) and type(said) is dict and set(said) == {"seen", "misses"} and bool(re.fullmatch("(?:[0-9a-f]{64})?", str(said["seen"]))) and type(said["misses"]) is int
     for name, said in found["sources"].items() if good else ():
         good = good and bool(re.fullmatch(r"[a-z0-9-]+(/[a-z0-9-]+){1,4}", name)) and type(said) is dict and all(k in kinds and isinstance(v, kinds[k]) for k, v in said.items())
         good = good and all(type(text) is str and len(text) < 100 for key in ("new", "links") for text in said.get(key) or [])
     if not good:
         raise ValueError("The weekly file has another shape.")
     return found
+
+
+def councils(at):
+    """What the daily run for councils left about itself: only what the owner should know. One city that is down for a day is nobody's news."""
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            branch.files(branch.fetch("councils", folder), ["asked.json"])
+            asked = json.loads((Path(folder) / "asked.json").read_text(encoding="utf-8"))
+            came, answered = when(asked["at"]), {place: day for place, day in asked["answered"].items() if re.fullmatch(r"[a-z]{2}(/[a-z0-9-]+){1,3}", place) and date.fromisoformat(day)}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):              # Not there yet, or not what it should be.
+            return []
+    said, silent = [], sorted(place for place, day in answered.items() if day < (at - timedelta(days=3)).date().isoformat())
+    if came < at - timedelta(days=2):
+        said.append(f"The daily run for councils last came on {came:%B} {came.day}. Under **Actions > Councils**, the newest run says why.")
+    elif silent:
+        said.append(f"{len(silent)} council{'s' * (len(silent) != 1)} haven't answered for three days, so their pages show what we had: {', '.join(f'[{p}](https://civic.sh/{p})' for p in silent[:8])}"
+                    + (f" and {len(silent) - 8} more." if len(silent) > 8 else "."))
+    return ["", *said] if said else []
 
 
 def main(at=None, gone=()):
@@ -290,7 +356,11 @@ def main(at=None, gone=()):
         weekly = last_week()
     except (subprocess.CalledProcessError, ValueError, KeyError, zipfile.BadZipFile):
         weekly = None
-    body = write(sort(pulls, book, at.date()), book, live_file, history, weekly_lines(weekly), lists_in(issue["body"]), at, auto.wrong(book, weekly), notes["at"])
+    try:
+        monthly = last_month()
+    except (subprocess.CalledProcessError, ValueError, KeyError, zipfile.BadZipFile):
+        monthly = None
+    body = write(sort(pulls, book, at.date()), book, live_file, history, [*weekly_lines(weekly), *monthly_lines(monthly), *councils(at), *sites.lines(live_file)], lists_in(issue["body"]), at, auto.wrong(book, weekly), notes["at"])
     api(f"issues/{issue['number']}", "PATCH", {"body": body})
 
 

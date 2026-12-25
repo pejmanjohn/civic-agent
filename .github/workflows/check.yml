@@ -5,12 +5,21 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
+  # GitHub starts nothing for a pull request that a workflow opens, so weekly.yml starts this by name for the records it brought up to date.
+  workflow_dispatch:
+    inputs:
+      number:
+        description: The pull request
+        required: true
+      sha:
+        description: Its newest commit
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.event_name }}-${{ github.event.number }}
+  group: check-${{ github.event_name }}-${{ github.event.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

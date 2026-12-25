@@ -1,0 +1,501 @@
+place,measure,category,period_type,period,value,status,through,doc
+vt/addison-town,rate,City or town,tax_year,2025,0.4911,final,,rates-2025
+vt/addison-town,rate,Schools,tax_year,2025,1.8916,final,,rates-2025
+vt/albany-town,rate,City or town,tax_year,2025,0.7709,final,,rates-2025
+vt/albany-town,rate,Schools,tax_year,2025,1.4052,final,,rates-2025
+vt/alburgh-town,rate,City or town,tax_year,2025,0.7213,final,,rates-2025
+vt/alburgh-town,rate,Schools,tax_year,2025,1.7310,final,,rates-2025
+vt/andover-town,rate,City or town,tax_year,2025,0.3600,final,,rates-2025
+vt/andover-town,rate,Schools,tax_year,2025,1.0357,final,,rates-2025
+vt/arlington-town,rate,City or town,tax_year,2025,0.4606,final,,rates-2025
+vt/arlington-town,rate,Schools,tax_year,2025,1.6221,final,,rates-2025
+vt/athens-town,rate,City or town,tax_year,2025,1.6000,final,,rates-2025
+vt/athens-town,rate,Schools,tax_year,2025,1.4966,final,,rates-2025
+vt/bakersfield-town,rate,City or town,tax_year,2025,0.7588,final,,rates-2025
+vt/bakersfield-town,rate,Schools,tax_year,2025,1.4363,final,,rates-2025
+vt/baltimore-town,rate,City or town,tax_year,2025,0.4321,final,,rates-2025
+vt/baltimore-town,rate,Schools,tax_year,2025,1.2812,final,,rates-2025
+vt/barnard-town,rate,City or town,tax_year,2025,0.5011,final,,rates-2025
+vt/barnard-town,rate,Schools,tax_year,2025,1.5399,final,,rates-2025
+vt/barnet-town,rate,City or town,tax_year,2025,0.6905,final,,rates-2025
+vt/barnet-town,rate,Schools,tax_year,2025,1.8100,final,,rates-2025
+vt/barre,rate,City or town,tax_year,2025,2.2551,final,,rates-2025
+vt/barre,rate,Schools,tax_year,2025,1.3933,final,,rates-2025
+vt/barre-town,rate,City or town,tax_year,2025,0.8496,final,,rates-2025
+vt/barre-town,rate,Schools,tax_year,2025,1.1999,final,,rates-2025
+vt/barton-town,rate,City or town,tax_year,2025,0.9867,final,,rates-2025
+vt/barton-town,rate,Schools,tax_year,2025,1.7681,final,,rates-2025
+vt/belvidere-town,rate,City or town,tax_year,2025,0.4072,final,,rates-2025
+vt/belvidere-town,rate,Schools,tax_year,2025,1.4701,final,,rates-2025
+vt/bennington-town,rate,City or town,tax_year,2025,1.5309,final,,rates-2025
+vt/bennington-town,rate,Schools,tax_year,2025,1.5068,final,,rates-2025
+vt/benson-town,rate,City or town,tax_year,2025,0.9706,final,,rates-2025
+vt/benson-town,rate,Schools,tax_year,2025,1.5161,final,,rates-2025
+vt/berkshire-town,rate,City or town,tax_year,2025,0.7017,final,,rates-2025
+vt/berkshire-town,rate,Schools,tax_year,2025,1.4717,final,,rates-2025
+vt/berlin-town,rate,City or town,tax_year,2025,0.7474,final,,rates-2025
+vt/berlin-town,rate,Schools,tax_year,2025,1.9079,final,,rates-2025
+vt/bethel-town,rate,City or town,tax_year,2025,0.8235,final,,rates-2025
+vt/bethel-town,rate,Schools,tax_year,2025,0.9423,final,,rates-2025
+vt/bloomfield-town,rate,City or town,tax_year,2025,0.3078,final,,rates-2025
+vt/bloomfield-town,rate,Schools,tax_year,2025,1.1123,final,,rates-2025
+vt/bolton-town,rate,City or town,tax_year,2025,0.6737,final,,rates-2025
+vt/bolton-town,rate,Schools,tax_year,2025,1.2242,final,,rates-2025
+vt/bradford-town,rate,City or town,tax_year,2025,1.2657,final,,rates-2025
+vt/bradford-town,rate,Schools,tax_year,2025,1.7515,final,,rates-2025
+vt/braintree-town,rate,City or town,tax_year,2025,1.0032,final,,rates-2025
+vt/braintree-town,rate,Schools,tax_year,2025,1.9253,final,,rates-2025
+vt/brandon-town,rate,City or town,tax_year,2025,1.0017,final,,rates-2025
+vt/brandon-town,rate,Schools,tax_year,2025,1.6824,final,,rates-2025
+vt/brattleboro-town,rate,City or town,tax_year,2025,1.5835,final,,rates-2025
+vt/brattleboro-town,rate,Schools,tax_year,2025,1.8991,final,,rates-2025
+vt/bridgewater-town,rate,City or town,tax_year,2025,0.4962,final,,rates-2025
+vt/bridgewater-town,rate,Schools,tax_year,2025,1.4148,final,,rates-2025
+vt/bridport-town,rate,City or town,tax_year,2025,0.4752,final,,rates-2025
+vt/bridport-town,rate,Schools,tax_year,2025,1.0800,final,,rates-2025
+vt/brighton-town,rate,City or town,tax_year,2025,0.7200,final,,rates-2025
+vt/brighton-town,rate,Schools,tax_year,2025,1.0038,final,,rates-2025
+vt/bristol-town,rate,City or town,tax_year,2025,0.9195,final,,rates-2025
+vt/bristol-town,rate,Schools,tax_year,2025,1.8984,final,,rates-2025
+vt/brookfield-town,rate,City or town,tax_year,2025,0.6641,final,,rates-2025
+vt/brookfield-town,rate,Schools,tax_year,2025,1.5722,final,,rates-2025
+vt/brookline-town,rate,City or town,tax_year,2025,0.3508,final,,rates-2025
+vt/brookline-town,rate,Schools,tax_year,2025,1.1086,final,,rates-2025
+vt/brownington-town,rate,City or town,tax_year,2025,0.8863,final,,rates-2025
+vt/brownington-town,rate,Schools,tax_year,2025,1.5876,final,,rates-2025
+vt/brunswick-town,rate,City or town,tax_year,2025,0.0700,final,,rates-2025
+vt/brunswick-town,rate,Schools,tax_year,2025,1.2133,final,,rates-2025
+vt/burke-town,rate,City or town,tax_year,2025,0.7199,final,,rates-2025
+vt/burke-town,rate,Schools,tax_year,2025,1.2670,final,,rates-2025
+vt/burlington,rate,City or town,tax_year,2025,0.8561,final,,rates-2025
+vt/burlington,rate,Schools,tax_year,2025,1.5264,final,,rates-2025
+vt/cabot-town,rate,City or town,tax_year,2025,0.5658,final,,rates-2025
+vt/cabot-town,rate,Schools,tax_year,2025,1.2611,final,,rates-2025
+vt/calais-town,rate,City or town,tax_year,2025,0.8985,final,,rates-2025
+vt/calais-town,rate,Schools,tax_year,2025,2.0510,final,,rates-2025
+vt/cambridge-town,rate,City or town,tax_year,2025,0.5937,final,,rates-2025
+vt/cambridge-town,rate,Schools,tax_year,2025,1.7780,final,,rates-2025
+vt/canaan-town,rate,City or town,tax_year,2025,0.8898,final,,rates-2025
+vt/canaan-town,rate,Schools,tax_year,2025,1.6809,final,,rates-2025
+vt/castleton-town,rate,City or town,tax_year,2025,0.3834,final,,rates-2025
+vt/castleton-town,rate,Schools,tax_year,2025,0.9589,final,,rates-2025
+vt/cavendish-town,rate,City or town,tax_year,2025,0.7698,final,,rates-2025
+vt/cavendish-town,rate,Schools,tax_year,2025,1.9797,final,,rates-2025
+vt/charleston-town,rate,City or town,tax_year,2025,0.7307,final,,rates-2025
+vt/charleston-town,rate,Schools,tax_year,2025,1.5714,final,,rates-2025
+vt/charlotte-town,rate,City or town,tax_year,2025,0.1892,final,,rates-2025
+vt/charlotte-town,rate,Schools,tax_year,2025,1.2572,final,,rates-2025
+vt/chelsea-town,rate,City or town,tax_year,2025,0.8964,final,,rates-2025
+vt/chelsea-town,rate,Schools,tax_year,2025,1.8357,final,,rates-2025
+vt/chester-town,rate,City or town,tax_year,2025,1.0473,final,,rates-2025
+vt/chester-town,rate,Schools,tax_year,2025,1.8621,final,,rates-2025
+vt/chittenden-town,rate,City or town,tax_year,2025,0.6024,final,,rates-2025
+vt/chittenden-town,rate,Schools,tax_year,2025,1.8260,final,,rates-2025
+vt/clarendon-town,rate,City or town,tax_year,2025,0.5465,final,,rates-2025
+vt/clarendon-town,rate,Schools,tax_year,2025,1.6698,final,,rates-2025
+vt/colchester-town,rate,City or town,tax_year,2025,0.6745,final,,rates-2025
+vt/colchester-town,rate,Schools,tax_year,2025,1.8634,final,,rates-2025
+vt/concord-town,rate,City or town,tax_year,2025,0.8820,final,,rates-2025
+vt/concord-town,rate,Schools,tax_year,2025,1.1939,final,,rates-2025
+vt/corinth-town,rate,City or town,tax_year,2025,0.7567,final,,rates-2025
+vt/corinth-town,rate,Schools,tax_year,2025,1.3102,final,,rates-2025
+vt/cornwall-town,rate,City or town,tax_year,2025,0.2608,final,,rates-2025
+vt/cornwall-town,rate,Schools,tax_year,2025,1.0639,final,,rates-2025
+vt/coventry-town,rate,City or town,tax_year,2025,0.0049,final,,rates-2025
+vt/coventry-town,rate,Schools,tax_year,2025,1.6396,final,,rates-2025
+vt/craftsbury-town,rate,City or town,tax_year,2025,0.7420,final,,rates-2025
+vt/craftsbury-town,rate,Schools,tax_year,2025,2.0529,final,,rates-2025
+vt/danby-town,rate,City or town,tax_year,2025,0.4588,final,,rates-2025
+vt/danby-town,rate,Schools,tax_year,2025,1.0032,final,,rates-2025
+vt/danville-town,rate,City or town,tax_year,2025,0.6515,final,,rates-2025
+vt/danville-town,rate,Schools,tax_year,2025,1.7369,final,,rates-2025
+vt/derby-town,rate,City or town,tax_year,2025,0.4985,final,,rates-2025
+vt/derby-town,rate,Schools,tax_year,2025,1.4881,final,,rates-2025
+vt/dorset-town,rate,City or town,tax_year,2025,0.2211,final,,rates-2025
+vt/dorset-town,rate,Schools,tax_year,2025,0.9239,final,,rates-2025
+vt/dover-town,rate,City or town,tax_year,2025,0.5343,final,,rates-2025
+vt/dover-town,rate,Schools,tax_year,2025,2.1692,final,,rates-2025
+vt/dummerston-town,rate,City or town,tax_year,2025,0.4760,final,,rates-2025
+vt/dummerston-town,rate,Schools,tax_year,2025,1.8932,final,,rates-2025
+vt/duxbury-town,rate,City or town,tax_year,2025,0.8222,final,,rates-2025
+vt/duxbury-town,rate,Schools,tax_year,2025,1.9250,final,,rates-2025
+vt/east-haven-town,rate,City or town,tax_year,2025,1.0336,final,,rates-2025
+vt/east-haven-town,rate,Schools,tax_year,2025,1.6300,final,,rates-2025
+vt/east-montpelier-town,rate,City or town,tax_year,2025,0.8110,final,,rates-2025
+vt/east-montpelier-town,rate,Schools,tax_year,2025,2.0872,final,,rates-2025
+vt/eden-town,rate,City or town,tax_year,2025,0.7108,final,,rates-2025
+vt/eden-town,rate,Schools,tax_year,2025,1.7458,final,,rates-2025
+vt/elmore-town,rate,City or town,tax_year,2025,0.3100,final,,rates-2025
+vt/elmore-town,rate,Schools,tax_year,2025,0.9626,final,,rates-2025
+vt/enosburgh-town,rate,City or town,tax_year,2025,1.1435,final,,rates-2025
+vt/enosburgh-town,rate,Schools,tax_year,2025,1.4225,final,,rates-2025
+vt/essex-junction,rate,City or town,tax_year,2025,1.0202,final,,rates-2025
+vt/essex-junction,rate,Schools,tax_year,2025,2.0194,final,,rates-2025
+vt/essex-town,rate,City or town,tax_year,2025,0.7919,final,,rates-2025
+vt/essex-town,rate,Schools,tax_year,2025,2.0229,final,,rates-2025
+vt/fair-haven-town,rate,City or town,tax_year,2025,1.3752,final,,rates-2025
+vt/fair-haven-town,rate,Schools,tax_year,2025,1.2289,final,,rates-2025
+vt/fairfax-town,rate,City or town,tax_year,2025,0.5789,final,,rates-2025
+vt/fairfax-town,rate,Schools,tax_year,2025,1.2837,final,,rates-2025
+vt/fairfield-town,rate,City or town,tax_year,2025,0.4679,final,,rates-2025
+vt/fairfield-town,rate,Schools,tax_year,2025,1.2390,final,,rates-2025
+vt/fairlee-town,rate,City or town,tax_year,2025,0.5733,final,,rates-2025
+vt/fairlee-town,rate,Schools,tax_year,2025,1.2489,final,,rates-2025
+vt/fayston-town,rate,City or town,tax_year,2025,0.4103,final,,rates-2025
+vt/fayston-town,rate,Schools,tax_year,2025,2.2471,final,,rates-2025
+vt/ferrisburgh-town,rate,City or town,tax_year,2025,0.4149,final,,rates-2025
+vt/ferrisburgh-town,rate,Schools,tax_year,2025,2.0139,final,,rates-2025
+vt/fletcher-town,rate,City or town,tax_year,2025,0.6164,final,,rates-2025
+vt/fletcher-town,rate,Schools,tax_year,2025,1.0874,final,,rates-2025
+vt/franklin-town,rate,City or town,tax_year,2025,0.5620,final,,rates-2025
+vt/franklin-town,rate,Schools,tax_year,2025,1.5730,final,,rates-2025
+vt/georgia-town,rate,City or town,tax_year,2025,0.4412,final,,rates-2025
+vt/georgia-town,rate,Schools,tax_year,2025,1.7917,final,,rates-2025
+vt/glover-town,rate,City or town,tax_year,2025,0.8012,final,,rates-2025
+vt/glover-town,rate,Schools,tax_year,2025,1.5585,final,,rates-2025
+vt/goshen-town,rate,City or town,tax_year,2025,0.5064,final,,rates-2025
+vt/goshen-town,rate,Schools,tax_year,2025,1.0019,final,,rates-2025
+vt/grafton-town,rate,City or town,tax_year,2025,0.8924,final,,rates-2025
+vt/grafton-town,rate,Schools,tax_year,2025,1.5198,final,,rates-2025
+vt/granby-town,rate,City or town,tax_year,2025,0.7002,final,,rates-2025
+vt/granby-town,rate,Schools,tax_year,2025,1.6615,final,,rates-2025
+vt/grand-isle-town,rate,City or town,tax_year,2025,0.4067,final,,rates-2025
+vt/grand-isle-town,rate,Schools,tax_year,2025,1.9138,final,,rates-2025
+vt/granville-town,rate,City or town,tax_year,2025,0.6644,final,,rates-2025
+vt/granville-town,rate,Schools,tax_year,2025,1.6908,final,,rates-2025
+vt/greensboro-town,rate,City or town,tax_year,2025,0.7964,final,,rates-2025
+vt/greensboro-town,rate,Schools,tax_year,2025,2.0210,final,,rates-2025
+vt/groton-town,rate,City or town,tax_year,2025,0.7561,final,,rates-2025
+vt/groton-town,rate,Schools,tax_year,2025,1.7496,final,,rates-2025
+vt/guildhall-town,rate,City or town,tax_year,2025,0.5858,final,,rates-2025
+vt/guildhall-town,rate,Schools,tax_year,2025,1.2528,final,,rates-2025
+vt/guilford-town,rate,City or town,tax_year,2025,0.5750,final,,rates-2025
+vt/guilford-town,rate,Schools,tax_year,2025,1.4713,final,,rates-2025
+vt/halifax-town,rate,City or town,tax_year,2025,1.5119,final,,rates-2025
+vt/halifax-town,rate,Schools,tax_year,2025,1.5129,final,,rates-2025
+vt/hancock-town,rate,City or town,tax_year,2025,0.8826,final,,rates-2025
+vt/hancock-town,rate,Schools,tax_year,2025,1.6824,final,,rates-2025
+vt/hardwick-town,rate,City or town,tax_year,2025,1.0100,final,,rates-2025
+vt/hardwick-town,rate,Schools,tax_year,2025,1.2463,final,,rates-2025
+vt/hartford-town,rate,City or town,tax_year,2025,0.6546,final,,rates-2025
+vt/hartford-town,rate,Schools,tax_year,2025,1.2590,final,,rates-2025
+vt/hartland-town,rate,City or town,tax_year,2025,0.7040,final,,rates-2025
+vt/hartland-town,rate,Schools,tax_year,2025,2.4324,final,,rates-2025
+vt/highgate-town,rate,City or town,tax_year,2025,0.5378,final,,rates-2025
+vt/highgate-town,rate,Schools,tax_year,2025,1.4017,final,,rates-2025
+vt/hinesburg-town,rate,City or town,tax_year,2025,0.3661,final,,rates-2025
+vt/hinesburg-town,rate,Schools,tax_year,2025,1.0207,final,,rates-2025
+vt/holland-town,rate,City or town,tax_year,2025,1.0635,final,,rates-2025
+vt/holland-town,rate,Schools,tax_year,2025,1.6439,final,,rates-2025
+vt/hubbardton-town,rate,City or town,tax_year,2025,1.0328,final,,rates-2025
+vt/hubbardton-town,rate,Schools,tax_year,2025,1.6145,final,,rates-2025
+vt/huntington-town,rate,City or town,tax_year,2025,0.5153,final,,rates-2025
+vt/huntington-town,rate,Schools,tax_year,2025,1.0007,final,,rates-2025
+vt/hyde-park-town,rate,City or town,tax_year,2025,1.0393,final,,rates-2025
+vt/hyde-park-town,rate,Schools,tax_year,2025,1.9172,final,,rates-2025
+vt/ira-town,rate,City or town,tax_year,2025,0.6257,final,,rates-2025
+vt/ira-town,rate,Schools,tax_year,2025,1.1724,final,,rates-2025
+vt/irasburg-town,rate,City or town,tax_year,2025,0.3970,final,,rates-2025
+vt/irasburg-town,rate,Schools,tax_year,2025,1.0120,final,,rates-2025
+vt/isle-la-motte-town,rate,City or town,tax_year,2025,0.4942,final,,rates-2025
+vt/isle-la-motte-town,rate,Schools,tax_year,2025,1.9952,final,,rates-2025
+vt/jamaica-town,rate,City or town,tax_year,2025,0.5690,final,,rates-2025
+vt/jamaica-town,rate,Schools,tax_year,2025,2.3827,final,,rates-2025
+vt/jay-town,rate,City or town,tax_year,2025,0.4374,final,,rates-2025
+vt/jay-town,rate,Schools,tax_year,2025,1.8294,final,,rates-2025
+vt/jericho-town,rate,City or town,tax_year,2025,0.6309,final,,rates-2025
+vt/jericho-town,rate,Schools,tax_year,2025,1.6992,final,,rates-2025
+vt/johnson-town,rate,City or town,tax_year,2025,0.9502,final,,rates-2025
+vt/johnson-town,rate,Schools,tax_year,2025,1.6211,final,,rates-2025
+vt/killington-town,rate,City or town,tax_year,2025,0.6714,final,,rates-2025
+vt/killington-town,rate,Schools,tax_year,2025,3.3006,final,,rates-2025
+vt/kirby-town,rate,City or town,tax_year,2025,0.4686,final,,rates-2025
+vt/kirby-town,rate,Schools,tax_year,2025,1.1620,final,,rates-2025
+vt/landgrove-town,rate,City or town,tax_year,2025,0.3140,final,,rates-2025
+vt/landgrove-town,rate,Schools,tax_year,2025,1.3612,final,,rates-2025
+vt/leicester-town,rate,City or town,tax_year,2025,0.3474,final,,rates-2025
+vt/leicester-town,rate,Schools,tax_year,2025,1.9262,final,,rates-2025
+vt/lemington-town,rate,City or town,tax_year,2025,0.4838,final,,rates-2025
+vt/lemington-town,rate,Schools,tax_year,2025,1.6651,final,,rates-2025
+vt/lincoln-town,rate,City or town,tax_year,2025,0.5041,final,,rates-2025
+vt/lincoln-town,rate,Schools,tax_year,2025,1.0519,final,,rates-2025
+vt/londonderry-town,rate,City or town,tax_year,2025,0.6548,final,,rates-2025
+vt/londonderry-town,rate,Schools,tax_year,2025,1.6532,final,,rates-2025
+vt/lowell-town,rate,City or town,tax_year,2025,0.1841,final,,rates-2025
+vt/lowell-town,rate,Schools,tax_year,2025,0.9810,final,,rates-2025
+vt/ludlow-town,rate,City or town,tax_year,2025,0.3278,final,,rates-2025
+vt/ludlow-town,rate,Schools,tax_year,2025,1.9835,final,,rates-2025
+vt/lunenburg-town,rate,City or town,tax_year,2025,0.7271,final,,rates-2025
+vt/lunenburg-town,rate,Schools,tax_year,2025,1.1424,final,,rates-2025
+vt/lyndon-town,rate,City or town,tax_year,2025,0.9800,final,,rates-2025
+vt/lyndon-town,rate,Schools,tax_year,2025,1.7456,final,,rates-2025
+vt/maidstone-town,rate,City or town,tax_year,2025,0.2203,final,,rates-2025
+vt/maidstone-town,rate,Schools,tax_year,2025,1.1451,final,,rates-2025
+vt/manchester-town,rate,City or town,tax_year,2025,0.3063,final,,rates-2025
+vt/manchester-town,rate,Schools,tax_year,2025,1.0832,final,,rates-2025
+vt/marlboro-town,rate,City or town,tax_year,2025,1.2626,final,,rates-2025
+vt/marlboro-town,rate,Schools,tax_year,2025,1.8890,final,,rates-2025
+vt/marshfield-town,rate,City or town,tax_year,2025,0.7469,final,,rates-2025
+vt/marshfield-town,rate,Schools,tax_year,2025,1.5658,final,,rates-2025
+vt/mendon-town,rate,City or town,tax_year,2025,0.5177,final,,rates-2025
+vt/mendon-town,rate,Schools,tax_year,2025,1.5510,final,,rates-2025
+vt/middlebury-town,rate,City or town,tax_year,2025,0.9299,final,,rates-2025
+vt/middlebury-town,rate,Schools,tax_year,2025,1.6412,final,,rates-2025
+vt/middlesex-town,rate,City or town,tax_year,2025,0.7972,final,,rates-2025
+vt/middlesex-town,rate,Schools,tax_year,2025,1.9679,final,,rates-2025
+vt/middletown-springs-town,rate,City or town,tax_year,2025,0.9820,final,,rates-2025
+vt/middletown-springs-town,rate,Schools,tax_year,2025,1.5421,final,,rates-2025
+vt/milton-town,rate,City or town,tax_year,2025,0.5119,final,,rates-2025
+vt/milton-town,rate,Schools,tax_year,2025,1.2462,final,,rates-2025
+vt/monkton-town,rate,City or town,tax_year,2025,0.3881,final,,rates-2025
+vt/monkton-town,rate,Schools,tax_year,2025,1.1275,final,,rates-2025
+vt/montgomery-town,rate,City or town,tax_year,2025,0.6134,final,,rates-2025
+vt/montgomery-town,rate,Schools,tax_year,2025,1.5442,final,,rates-2025
+vt/montpelier,rate,City or town,tax_year,2025,1.0688,final,,rates-2025
+vt/montpelier,rate,Schools,tax_year,2025,1.2609,final,,rates-2025
+vt/moretown-town,rate,City or town,tax_year,2025,0.4600,final,,rates-2025
+vt/moretown-town,rate,Schools,tax_year,2025,1.1867,final,,rates-2025
+vt/morgan-town,rate,City or town,tax_year,2025,0.2358,final,,rates-2025
+vt/morgan-town,rate,Schools,tax_year,2025,0.7805,final,,rates-2025
+vt/morristown-town,rate,City or town,tax_year,2025,0.7413,final,,rates-2025
+vt/morristown-town,rate,Schools,tax_year,2025,1.0506,final,,rates-2025
+vt/mount-holly-town,rate,City or town,tax_year,2025,0.4823,final,,rates-2025
+vt/mount-holly-town,rate,Schools,tax_year,2025,2.0028,final,,rates-2025
+vt/mount-tabor-town,rate,City or town,tax_year,2025,0.6000,final,,rates-2025
+vt/mount-tabor-town,rate,Schools,tax_year,2025,1.3535,final,,rates-2025
+vt/new-haven-town,rate,City or town,tax_year,2025,0.4368,final,,rates-2025
+vt/new-haven-town,rate,Schools,tax_year,2025,1.8234,final,,rates-2025
+vt/newark-town,rate,City or town,tax_year,2025,0.7261,final,,rates-2025
+vt/newark-town,rate,Schools,tax_year,2025,1.6021,final,,rates-2025
+vt/newbury-town,rate,City or town,tax_year,2025,0.7357,final,,rates-2025
+vt/newbury-town,rate,Schools,tax_year,2025,1.6866,final,,rates-2025
+vt/newfane-town,rate,City or town,tax_year,2025,0.7669,final,,rates-2025
+vt/newfane-town,rate,Schools,tax_year,2025,2.1120,final,,rates-2025
+vt/newport,rate,City or town,tax_year,2025,1.7495,final,,rates-2025
+vt/newport,rate,Schools,tax_year,2025,1.7753,final,,rates-2025
+vt/newport-town,rate,City or town,tax_year,2025,0.6464,final,,rates-2025
+vt/newport-town,rate,Schools,tax_year,2025,1.5216,final,,rates-2025
+vt/north-bennington,rate,City or town,tax_year,2025,1.0941,final,,rates-2025
+vt/north-bennington,rate,Schools,tax_year,2025,1.4691,final,,rates-2025
+vt/north-bennington,rate,Town around the village,tax_year,2025,1.0007,final,,rates-2025
+vt/north-hero-town,rate,City or town,tax_year,2025,0.3937,final,,rates-2025
+vt/north-hero-town,rate,Schools,tax_year,2025,1.9789,final,,rates-2025
+vt/northfield-town,rate,City or town,tax_year,2025,1.3347,final,,rates-2025
+vt/northfield-town,rate,Schools,tax_year,2025,1.8779,final,,rates-2025
+vt/norton-town,rate,City or town,tax_year,2025,0.5314,final,,rates-2025
+vt/norton-town,rate,Schools,tax_year,2025,1.3989,final,,rates-2025
+vt/norwich-town,rate,City or town,tax_year,2025,0.5066,final,,rates-2025
+vt/norwich-town,rate,Schools,tax_year,2025,1.4095,final,,rates-2025
+vt/orange-town,rate,City or town,tax_year,2025,0.8490,final,,rates-2025
+vt/orange-town,rate,Schools,tax_year,2025,1.3401,final,,rates-2025
+vt/orwell-town,rate,City or town,tax_year,2025,0.4423,final,,rates-2025
+vt/orwell-town,rate,Schools,tax_year,2025,0.9320,final,,rates-2025
+vt/panton-town,rate,City or town,tax_year,2025,0.5355,final,,rates-2025
+vt/panton-town,rate,Schools,tax_year,2025,1.1922,final,,rates-2025
+vt/pawlet-town,rate,City or town,tax_year,2025,0.7318,final,,rates-2025
+vt/pawlet-town,rate,Schools,tax_year,2025,1.6429,final,,rates-2025
+vt/peacham-town,rate,City or town,tax_year,2025,1.1340,final,,rates-2025
+vt/peacham-town,rate,Schools,tax_year,2025,1.9342,final,,rates-2025
+vt/peru-town,rate,City or town,tax_year,2025,0.2496,final,,rates-2025
+vt/peru-town,rate,Schools,tax_year,2025,1.7491,final,,rates-2025
+vt/pittsfield-town,rate,City or town,tax_year,2025,0.4155,final,,rates-2025
+vt/pittsfield-town,rate,Schools,tax_year,2025,1.0607,final,,rates-2025
+vt/pittsford-town,rate,City or town,tax_year,2025,0.6824,final,,rates-2025
+vt/pittsford-town,rate,Schools,tax_year,2025,1.8048,final,,rates-2025
+vt/plainfield-town,rate,City or town,tax_year,2025,0.6018,final,,rates-2025
+vt/plainfield-town,rate,Schools,tax_year,2025,0.9868,final,,rates-2025
+vt/plymouth-town,rate,City or town,tax_year,2025,0.6598,final,,rates-2025
+vt/plymouth-town,rate,Schools,tax_year,2025,3.1044,final,,rates-2025
+vt/pomfret-town,rate,City or town,tax_year,2025,0.3981,final,,rates-2025
+vt/pomfret-town,rate,Schools,tax_year,2025,1.6511,final,,rates-2025
+vt/poultney-town,rate,City or town,tax_year,2025,0.9333,final,,rates-2025
+vt/poultney-town,rate,Schools,tax_year,2025,1.3521,final,,rates-2025
+vt/pownal-town,rate,City or town,tax_year,2025,0.7433,final,,rates-2025
+vt/pownal-town,rate,Schools,tax_year,2025,1.3945,final,,rates-2025
+vt/proctor-town,rate,City or town,tax_year,2025,1.2047,final,,rates-2025
+vt/proctor-town,rate,Schools,tax_year,2025,1.2736,final,,rates-2025
+vt/putney-town,rate,City or town,tax_year,2025,0.6803,final,,rates-2025
+vt/putney-town,rate,Schools,tax_year,2025,1.3401,final,,rates-2025
+vt/randolph-town,rate,City or town,tax_year,2025,0.6842,final,,rates-2025
+vt/randolph-town,rate,Schools,tax_year,2025,1.2841,final,,rates-2025
+vt/reading-town,rate,City or town,tax_year,2025,0.4089,final,,rates-2025
+vt/reading-town,rate,Schools,tax_year,2025,1.5494,final,,rates-2025
+vt/readsboro-town,rate,City or town,tax_year,2025,1.1717,final,,rates-2025
+vt/readsboro-town,rate,Schools,tax_year,2025,1.5808,final,,rates-2025
+vt/richford-town,rate,City or town,tax_year,2025,0.8103,final,,rates-2025
+vt/richford-town,rate,Schools,tax_year,2025,0.9640,final,,rates-2025
+vt/richmond-town,rate,City or town,tax_year,2025,0.5447,final,,rates-2025
+vt/richmond-town,rate,Schools,tax_year,2025,1.1903,final,,rates-2025
+vt/ripton-town,rate,City or town,tax_year,2025,0.4568,final,,rates-2025
+vt/ripton-town,rate,Schools,tax_year,2025,0.9868,final,,rates-2025
+vt/rochester-town,rate,City or town,tax_year,2025,0.8072,final,,rates-2025
+vt/rochester-town,rate,Schools,tax_year,2025,1.8235,final,,rates-2025
+vt/rockingham-town,rate,City or town,tax_year,2025,0.8295,final,,rates-2025
+vt/rockingham-town,rate,Schools,tax_year,2025,1.0485,final,,rates-2025
+vt/roxbury-town,rate,City or town,tax_year,2025,0.9001,final,,rates-2025
+vt/roxbury-town,rate,Schools,tax_year,2025,1.2950,final,,rates-2025
+vt/royalton-town,rate,City or town,tax_year,2025,1.1719,final,,rates-2025
+vt/royalton-town,rate,Schools,tax_year,2025,1.4353,final,,rates-2025
+vt/rupert-town,rate,City or town,tax_year,2025,0.6865,final,,rates-2025
+vt/rupert-town,rate,Schools,tax_year,2025,1.7071,final,,rates-2025
+vt/rutland,rate,City or town,tax_year,2025,2.1535,final,,rates-2025
+vt/rutland,rate,Schools,tax_year,2025,1.6058,final,,rates-2025
+vt/rutland-town,rate,City or town,tax_year,2025,0.2736,final,,rates-2025
+vt/rutland-town,rate,Schools,tax_year,2025,1.3760,final,,rates-2025
+vt/ryegate-town,rate,City or town,tax_year,2025,0.8467,final,,rates-2025
+vt/ryegate-town,rate,Schools,tax_year,2025,1.5203,final,,rates-2025
+vt/salisbury-town,rate,City or town,tax_year,2025,0.2430,final,,rates-2025
+vt/salisbury-town,rate,Schools,tax_year,2025,1.1912,final,,rates-2025
+vt/sandgate-town,rate,City or town,tax_year,2025,0.7194,final,,rates-2025
+vt/sandgate-town,rate,Schools,tax_year,2025,1.0234,final,,rates-2025
+vt/searsburg-town,rate,City or town,tax_year,2025,0.2000,final,,rates-2025
+vt/searsburg-town,rate,Schools,tax_year,2025,1.1641,final,,rates-2025
+vt/shaftsbury-town,rate,City or town,tax_year,2025,0.6002,final,,rates-2025
+vt/shaftsbury-town,rate,Schools,tax_year,2025,1.3607,final,,rates-2025
+vt/sharon-town,rate,City or town,tax_year,2025,0.8938,final,,rates-2025
+vt/sharon-town,rate,Schools,tax_year,2025,1.6095,final,,rates-2025
+vt/sheffield-town,rate,City or town,tax_year,2025,0.4980,final,,rates-2025
+vt/sheffield-town,rate,Schools,tax_year,2025,1.6578,final,,rates-2025
+vt/shelburne-town,rate,City or town,tax_year,2025,0.5491,final,,rates-2025
+vt/shelburne-town,rate,Schools,tax_year,2025,1.8777,final,,rates-2025
+vt/sheldon-town,rate,City or town,tax_year,2025,0.5414,final,,rates-2025
+vt/sheldon-town,rate,Schools,tax_year,2025,1.4170,final,,rates-2025
+vt/shoreham-town,rate,City or town,tax_year,2025,0.4603,final,,rates-2025
+vt/shoreham-town,rate,Schools,tax_year,2025,1.0863,final,,rates-2025
+vt/shrewsbury-town,rate,City or town,tax_year,2025,0.7918,final,,rates-2025
+vt/shrewsbury-town,rate,Schools,tax_year,2025,1.6764,final,,rates-2025
+vt/south-burlington,rate,City or town,tax_year,2025,0.5392,final,,rates-2025
+vt/south-burlington,rate,Schools,tax_year,2025,1.5713,final,,rates-2025
+vt/south-hero-town,rate,City or town,tax_year,2025,0.5119,final,,rates-2025
+vt/south-hero-town,rate,Schools,tax_year,2025,2.1839,final,,rates-2025
+vt/springfield-town,rate,City or town,tax_year,2025,2.0181,final,,rates-2025
+vt/springfield-town,rate,Schools,tax_year,2025,1.5339,final,,rates-2025
+vt/st-albans,rate,City or town,tax_year,2025,0.7347,final,,rates-2025
+vt/st-albans,rate,Schools,tax_year,2025,1.2435,final,,rates-2025
+vt/st-albans-town,rate,City or town,tax_year,2025,0.5831,final,,rates-2025
+vt/st-albans-town,rate,Schools,tax_year,2025,1.8502,final,,rates-2025
+vt/st-george-town,rate,City or town,tax_year,2025,0.3324,final,,rates-2025
+vt/st-george-town,rate,Schools,tax_year,2025,1.8018,final,,rates-2025
+vt/st-johnsbury-town,rate,City or town,tax_year,2025,0.7463,final,,rates-2025
+vt/st-johnsbury-town,rate,Schools,tax_year,2025,1.0631,final,,rates-2025
+vt/stamford-town,rate,City or town,tax_year,2025,0.5558,final,,rates-2025
+vt/stamford-town,rate,Schools,tax_year,2025,0.9666,final,,rates-2025
+vt/stannard-town,rate,City or town,tax_year,2025,0.6800,final,,rates-2025
+vt/stannard-town,rate,Schools,tax_year,2025,1.1097,final,,rates-2025
+vt/starksboro-town,rate,City or town,tax_year,2025,0.4582,final,,rates-2025
+vt/starksboro-town,rate,Schools,tax_year,2025,1.0985,final,,rates-2025
+vt/stockbridge-town,rate,City or town,tax_year,2025,0.8306,final,,rates-2025
+vt/stockbridge-town,rate,Schools,tax_year,2025,1.8679,final,,rates-2025
+vt/stowe-town,rate,City or town,tax_year,2025,0.2297,final,,rates-2025
+vt/stowe-town,rate,Schools,tax_year,2025,1.1428,final,,rates-2025
+vt/strafford-town,rate,City or town,tax_year,2025,0.9725,final,,rates-2025
+vt/strafford-town,rate,Schools,tax_year,2025,1.6322,final,,rates-2025
+vt/stratton-town,rate,City or town,tax_year,2025,0.1089,final,,rates-2025
+vt/stratton-town,rate,Schools,tax_year,2025,0.9223,final,,rates-2025
+vt/sudbury-town,rate,City or town,tax_year,2025,0.3420,final,,rates-2025
+vt/sudbury-town,rate,Schools,tax_year,2025,1.5866,final,,rates-2025
+vt/sunderland-town,rate,City or town,tax_year,2025,0.5278,final,,rates-2025
+vt/sunderland-town,rate,Schools,tax_year,2025,1.6495,final,,rates-2025
+vt/sutton-town,rate,City or town,tax_year,2025,0.6802,final,,rates-2025
+vt/sutton-town,rate,Schools,tax_year,2025,1.4996,final,,rates-2025
+vt/swanton-town,rate,City or town,tax_year,2025,0.5613,final,,rates-2025
+vt/swanton-town,rate,Schools,tax_year,2025,1.4679,final,,rates-2025
+vt/thetford-town,rate,City or town,tax_year,2025,0.9561,final,,rates-2025
+vt/thetford-town,rate,Schools,tax_year,2025,2.2684,final,,rates-2025
+vt/tinmouth-town,rate,City or town,tax_year,2025,0.5394,final,,rates-2025
+vt/tinmouth-town,rate,Schools,tax_year,2025,1.1435,final,,rates-2025
+vt/topsham-town,rate,City or town,tax_year,2025,0.8374,final,,rates-2025
+vt/topsham-town,rate,Schools,tax_year,2025,1.3682,final,,rates-2025
+vt/townshend-town,rate,City or town,tax_year,2025,0.8298,final,,rates-2025
+vt/townshend-town,rate,Schools,tax_year,2025,2.0299,final,,rates-2025
+vt/troy-town,rate,City or town,tax_year,2025,0.6420,final,,rates-2025
+vt/troy-town,rate,Schools,tax_year,2025,1.0329,final,,rates-2025
+vt/tunbridge-town,rate,City or town,tax_year,2025,1.0599,final,,rates-2025
+vt/tunbridge-town,rate,Schools,tax_year,2025,1.6661,final,,rates-2025
+vt/underhill-town,rate,City or town,tax_year,2025,0.5995,final,,rates-2025
+vt/underhill-town,rate,Schools,tax_year,2025,1.3130,final,,rates-2025
+vt/vergennes,rate,City or town,tax_year,2025,0.6457,final,,rates-2025
+vt/vergennes,rate,Schools,tax_year,2025,1.1046,final,,rates-2025
+vt/vernon-town,rate,City or town,tax_year,2025,0.7502,final,,rates-2025
+vt/vernon-town,rate,Schools,tax_year,2025,1.4146,final,,rates-2025
+vt/vershire-town,rate,City or town,tax_year,2025,0.8701,final,,rates-2025
+vt/vershire-town,rate,Schools,tax_year,2025,1.2695,final,,rates-2025
+vt/victory-town,rate,City or town,tax_year,2025,0.1592,final,,rates-2025
+vt/victory-town,rate,Schools,tax_year,2025,1.8129,final,,rates-2025
+vt/waitsfield-town,rate,City or town,tax_year,2025,0.5837,final,,rates-2025
+vt/waitsfield-town,rate,Schools,tax_year,2025,2.1484,final,,rates-2025
+vt/walden-town,rate,City or town,tax_year,2025,0.6228,final,,rates-2025
+vt/walden-town,rate,Schools,tax_year,2025,1.6074,final,,rates-2025
+vt/wallingford-town,rate,City or town,tax_year,2025,0.4069,final,,rates-2025
+vt/wallingford-town,rate,Schools,tax_year,2025,1.6996,final,,rates-2025
+vt/waltham-town,rate,City or town,tax_year,2025,0.3111,final,,rates-2025
+vt/waltham-town,rate,Schools,tax_year,2025,1.1436,final,,rates-2025
+vt/wardsboro-town,rate,City or town,tax_year,2025,0.6564,final,,rates-2025
+vt/wardsboro-town,rate,Schools,tax_year,2025,1.4663,final,,rates-2025
+vt/warren-town,rate,City or town,tax_year,2025,0.4516,final,,rates-2025
+vt/warren-town,rate,Schools,tax_year,2025,2.3482,final,,rates-2025
+vt/washington-town,rate,City or town,tax_year,2025,1.0248,final,,rates-2025
+vt/washington-town,rate,Schools,tax_year,2025,1.4208,final,,rates-2025
+vt/waterbury-town,rate,City or town,tax_year,2025,0.5596,final,,rates-2025
+vt/waterbury-town,rate,Schools,tax_year,2025,2.1744,final,,rates-2025
+vt/waterford-town,rate,City or town,tax_year,2025,0.3821,final,,rates-2025
+vt/waterford-town,rate,Schools,tax_year,2025,1.1812,final,,rates-2025
+vt/waterville-town,rate,City or town,tax_year,2025,0.5047,final,,rates-2025
+vt/waterville-town,rate,Schools,tax_year,2025,1.2502,final,,rates-2025
+vt/weathersfield-town,rate,City or town,tax_year,2025,0.7788,final,,rates-2025
+vt/weathersfield-town,rate,Schools,tax_year,2025,1.9807,final,,rates-2025
+vt/wells-river,rate,City or town,tax_year,2025,0.9270,final,,rates-2025
+vt/wells-river,rate,Schools,tax_year,2025,1.6389,final,,rates-2025
+vt/wells-river,rate,Town around the village,tax_year,2025,0.4530,final,,rates-2025
+vt/wells-town,rate,City or town,tax_year,2025,0.4244,final,,rates-2025
+vt/wells-town,rate,Schools,tax_year,2025,1.1279,final,,rates-2025
+vt/west-fairlee-town,rate,City or town,tax_year,2025,1.3678,final,,rates-2025
+vt/west-fairlee-town,rate,Schools,tax_year,2025,1.7096,final,,rates-2025
+vt/west-haven-town,rate,City or town,tax_year,2025,1.1147,final,,rates-2025
+vt/west-haven-town,rate,Schools,tax_year,2025,1.2877,final,,rates-2025
+vt/west-rutland-town,rate,City or town,tax_year,2025,0.9767,final,,rates-2025
+vt/west-rutland-town,rate,Schools,tax_year,2025,1.2912,final,,rates-2025
+vt/west-windsor-town,rate,City or town,tax_year,2025,0.4567,final,,rates-2025
+vt/west-windsor-town,rate,Schools,tax_year,2025,1.1486,final,,rates-2025
+vt/westfield-town,rate,City or town,tax_year,2025,0.9596,final,,rates-2025
+vt/westfield-town,rate,Schools,tax_year,2025,1.9171,final,,rates-2025
+vt/westford-town,rate,City or town,tax_year,2025,0.4389,final,,rates-2025
+vt/westford-town,rate,Schools,tax_year,2025,1.0038,final,,rates-2025
+vt/westminster-town,rate,City or town,tax_year,2025,0.9525,final,,rates-2025
+vt/westminster-town,rate,Schools,tax_year,2025,1.7479,final,,rates-2025
+vt/westmore-town,rate,City or town,tax_year,2025,0.5596,final,,rates-2025
+vt/westmore-town,rate,Schools,tax_year,2025,1.6466,final,,rates-2025
+vt/weston-town,rate,City or town,tax_year,2025,0.4407,final,,rates-2025
+vt/weston-town,rate,Schools,tax_year,2025,0.9739,final,,rates-2025
+vt/weybridge-town,rate,City or town,tax_year,2025,0.3329,final,,rates-2025
+vt/weybridge-town,rate,Schools,tax_year,2025,1.1196,final,,rates-2025
+vt/wheelock-town,rate,City or town,tax_year,2025,1.0777,final,,rates-2025
+vt/wheelock-town,rate,Schools,tax_year,2025,1.7554,final,,rates-2025
+vt/whiting-town,rate,City or town,tax_year,2025,0.8090,final,,rates-2025
+vt/whiting-town,rate,Schools,tax_year,2025,1.5658,final,,rates-2025
+vt/whitingham-town,rate,City or town,tax_year,2025,0.6033,final,,rates-2025
+vt/whitingham-town,rate,Schools,tax_year,2025,1.1001,final,,rates-2025
+vt/williamstown-town,rate,City or town,tax_year,2025,0.6716,final,,rates-2025
+vt/williamstown-town,rate,Schools,tax_year,2025,1.5744,final,,rates-2025
+vt/williston-town,rate,City or town,tax_year,2025,0.3965,final,,rates-2025
+vt/williston-town,rate,Schools,tax_year,2025,1.8632,final,,rates-2025
+vt/wilmington-town,rate,City or town,tax_year,2025,0.5414,final,,rates-2025
+vt/wilmington-town,rate,Schools,tax_year,2025,1.3136,final,,rates-2025
+vt/windham-town,rate,City or town,tax_year,2025,0.5365,final,,rates-2025
+vt/windham-town,rate,Schools,tax_year,2025,1.2208,final,,rates-2025
+vt/windsor-town,rate,City or town,tax_year,2025,1.3691,final,,rates-2025
+vt/windsor-town,rate,Schools,tax_year,2025,1.2038,final,,rates-2025
+vt/winhall-town,rate,City or town,tax_year,2025,0.6724,final,,rates-2025
+vt/winhall-town,rate,Schools,tax_year,2025,1.8370,final,,rates-2025
+vt/winooski,rate,City or town,tax_year,2025,0.7845,final,,rates-2025
+vt/winooski,rate,Schools,tax_year,2025,1.2403,final,,rates-2025
+vt/wolcott-town,rate,City or town,tax_year,2025,0.8796,final,,rates-2025
+vt/wolcott-town,rate,Schools,tax_year,2025,1.6753,final,,rates-2025
+vt/woodbury-town,rate,City or town,tax_year,2025,0.7860,final,,rates-2025
+vt/woodbury-town,rate,Schools,tax_year,2025,2.0230,final,,rates-2025
+vt/woodford-town,rate,City or town,tax_year,2025,0.2148,final,,rates-2025
+vt/woodford-town,rate,Schools,tax_year,2025,1.3323,final,,rates-2025
+vt/woodstock-town,rate,City or town,tax_year,2025,0.7656,final,,rates-2025
+vt/woodstock-town,rate,Schools,tax_year,2025,2.6670,final,,rates-2025
+vt/worcester-town,rate,City or town,tax_year,2025,0.6092,final,,rates-2025
+vt/worcester-town,rate,Schools,tax_year,2025,1.2483,final,,rates-2025

@@ -39,7 +39,7 @@ jobs:
     name: Open every document again
     needs: before
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 120
     permissions:
       contents: read
     steps:
@@ -61,3 +61,60 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 15
+
+  # Looks for each publisher's next file and runs the script that its record's author left, in a closed container. It holds no token either.
+  # If this or the next job fails, the run still counts as good, because "Today" reads what the job above found.
+  renew:
+    name: Bring records up to date
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - run: python3 -I .github/ci/renew.py find "$RUNNER_TEMP/renewals.json" "$RUNNER_TEMP/newer.json"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: ${{ !cancelled() }}
+        with:
+          name: renewals
+          path: ${{ runner.temp }}/renewals.json
+          overwrite: true
+          retention-days: 1
+      # For the list: the files that are out and that the program couldn't bring in.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: ${{ !cancelled() }}
+        with:
+          name: newer
+          path: ${{ runner.temp }}/newer.json
+          overwrite: true
+          retention-days: 15
+
+  # Takes that file the way it takes a stranger's, and opens one pull request for each record.
+  open:
+    name: Open a pull request for each
+    needs: renew
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: renewals
+          path: ${{ runner.temp }}
+      - run: python3 -I .github/ci/renew.py open "$RUNNER_TEMP/renewals.json"
+        env:
+          GH_TOKEN: ${{ github.token }}

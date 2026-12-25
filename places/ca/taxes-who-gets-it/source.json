@@ -1,0 +1,37 @@
+{
+  "title": "Who gets the property tax in each California county",
+  "publisher": "California State Controller",
+  "url": "https://bythenumbers.sco.ca.gov/",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Who gets the basic 1% property tax and the voter-approved debt, in 40 of 58 counties, on 2024-25 bills. Los Angeles (2026-27) and Sacramento (2025-26, only the 1%) are as the county itself prints them.",
+  "leaves_out": "18 counties. Orange, Kern, Contra Costa and Placer count the school fund's payments to cities as the schools' on their own pages. In seven, development areas get over 15%. In seven, the files don't settle who got the money. Taxes on each parcel, and fees.",
+  "updates": "every spring",
+  "next": "2027-05-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "ca/taxes-voter-approved has only what voters added to the 1% tax, by year, for each body. This one divides the whole tax of a county, with the 1% in it.",
+  "headline": {
+    "asks": "Who gets the property tax in San Francisco?",
+    "answers": "Mostly city hall, which is also the county. It got $3.1 billion on the 2024-25 bills. Schools got $391 million."
+  },
+  "measures": {
+    "levied": {
+      "record": "taxes",
+      "label": "Property tax charged in this place, by who gets it",
+      "unit": "usd",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "The 1% tax and voter-approved debt on all property. Many county pages show an earlier step: they count money as the schools' that is then paid to cities and the county."
+    },
+    "part": {
+      "record": "taxes",
+      "label": "Share of property tax, by who gets it",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Percent of the basic 1% tax in the county, as the county prints it. Voter-approved debt, such as school bonds, comes on top."
+    }
+  }
+}

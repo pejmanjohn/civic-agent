@@ -1,0 +1,163 @@
+# Which place somebody means. question <tab> the place they were on, if any <tab> the place they mean.
+# "-" is no place that we know. "a+" is the largest of several, and the reply has to say which and offer the others.
+# A word becomes a town
+is there a marathon in Tulsa this spring		ok/tulsa
+pothole on my block 80204 who fixes it		co/denver
+is the Kapaa pool still closed for repairs		-
+when is the parade in Dayton Ohio		oh/dayton
+who do i call to post a lost dog in Boise		id/boise
+is there a golf course in Topeka run by the city		ks/topeka
+can i park a boat in my driveway in Tampa		fl/tampa
+is the beach open for swimming in Racine		wi/racine
+where is the closest library branch in Fresno		ca/fresno
+how do i get a price for a building permit in Tacoma		wa/tacoma
+does the trail along the river in Boise close at dark		id/boise
+is there a bell in the tower at Savannah city hall		ga/savannah
+why is there black smoke over Akron		oh/akron
+where can i drop off orange cones i found in Omaha		ne/omaha
+does Lincoln Nebraska have a dog license		ne/lincoln
+is there a union for city workers in Spokane		wa/spokane
+is the road to the reservoir in Bend open		or/bend
+where can i get a tire recycled in El Paso		tx/el-paso
+do i need a permit to burn brush in Tulsa		ok/tulsa
+is weed legal in Reno		nv/reno
+are golf carts legal on the street in Mesa		az/mesa
+how do i report a wasps nest in a park in Austin		tx/austin
+does the city of Knoxville sell compost or mulch		tn/knoxville
+is the clay court at the park in Wichita free		ks/wichita
+where do i take old paint in Rochester New York		ny/rochester
+is there a summer job for teens in Baltimore		md/baltimore
+how long is the wait for a passport in Provo		ut/provo
+can you see the eclipse from Buffalo		ny/buffalo
+is the senior center in Billings open on sunday		mt/billings
+who cleans the bay near Mobile Alabama		al/mobile
+is there a fire ban in Flagstaff today		az/flagstaff
+does the bus go to the airport in Des Moines		ia/des-moines
+who plows the alley behind my house in Milwaukee		wi/milwaukee
+is there an ice rink in Madison Wisconsin		wi/madison
+does Eugene have a curfew for minors		or/eugene
+why does the water taste like metal in Lubbock		tx/lubbock
+where is the food bank in Yakima		wa/yakima
+is there a splash pad for kids in Mesa AZ		az/mesa
+who do i tell about a broken street light in Lansing		mi/lansing
+how do i rent the pavilion at the park in Duluth		mn/duluth
+are fireworks allowed in Reno on new years		nv/reno
+is the post office in Laramie open today		wy/laramie
+can i keep a pig in my yard in Macon		ga/macon-bibb
+is there a place to charge my car in Asheville		nc/asheville
+where can i vote early in Norman		ok/norman
+does the golden retriever rescue in Toledo take cats		oh/toledo
+is there a clean needle exchange in Portland Maine		me/portland
+# Nothing that names a place
+is there a marathon this spring		-
+who fixes potholes		-
+can i park here overnight		-
+where do i pay a parking ticket		-
+what day is trash pickup		-
+is the pool open on sunday		-
+who do i call about a dead deer		-
+do i need a permit for a fence		-
+is there an energy rebate for new windows		-
+how do i get a birth certificate		-
+where can i get a flu shot		-
+who is in charge of the street lights		-
+why is my water brown		-
+when does the farmers market open		-
+is the bridge still out		-
+# A ZIP code
+when is trash day 80204		co/denver
+trash pickup 83702		id/boise
+is there a pool near 78704		tx/austin
+who picks up leaves in 97330		or/corvallis
+snow plow my street 04240 please		me/lewiston
+bulk pickup 60614		il/chicago
+stray cats everywhere in 33130 help		fl/miami
+noise complaint 10001		ny/new-york
+where do i vote 73069		ok/norman
+street sweeping schedule 90026		ca/los-angeles
+who fixes sidewalks 98901		wa/yakima
+# A state as people write it
+Is there overnight parking by the green in Lexington Mass?		ma/lexington
+Does the pool in Albany OR have lap swim on weekends?		or/albany
+trash day Portland ME		me/portland
+library hours in Ontario Calif		ca/ontario
+leaf pickup Columbus Ga.		ga/columbus
+dog license Kansas City Kan		ks/kansas-city
+bus routes Springfield Ill		il/springfield
+is the dump open in Vancouver Wash		wa/vancouver
+parking ticket Lancaster Penn		pa/lancaster
+yard sale permit Jackson Tenn		tn/jackson
+city hall phone number Wilson N.C.		nc/wilson
+where to recycle in Salem in Oregon		or/salem
+water bill Jackson Miss		ms/jackson
+snow emergency Rochester Minn		mn/rochester
+fishing license La Crosse Wis		wi/la-crosse
+ice rink Aurora Colo		co/aurora
+beach pass Milford Conn		ct/milford
+pool hours Hollywood Fla		fl/hollywood
+burn permit Tyler Tex		tx/tyler
+animal control Norman Okla		ok/norman
+zoning Henderson Nev		nv/henderson
+trash pickup Newark DE		de/newark
+is there a curfew in Lafayette IN		in/lafayette
+street sweeping Moscow ID		id/moscow
+recycling in Bangor ME		me/bangor
+who runs the airport in Charleston W.Va.		wv/charleston
+where is the DMV in Florence S.C.		sc/florence
+bus pass for seniors Columbia MO		mo/columbia
+report a pothole in Concord, NH		nh/concord
+is there a leash law in Aurora, IL		il/aurora
+skate park Medford OR		or/medford
+tennis courts in Burlington, VT		vt/burlington
+trash day in Portland, Oregon		or/portland
+farmers market Bloomington Indiana		in/bloomington
+# The place they were on
+when does Auburn pick up leaves	me/auburn	me/auburn
+is there a farmers market in Springfield	or/springfield	or/springfield
+snow plowing in Portland	me/portland	me/portland
+what about crime in Columbus	ga/columbus	ga/columbus
+who do i call about a dead deer	oh/toledo	oh/toledo
+when is trash day	ks/topeka	ks/topeka
+is there a marathon this spring	ok/tulsa	ok/tulsa
+and what about Dayton	oh/toledo	oh/dayton
+is the pool open in Boise	or/bend	id/boise
+where do i get a dog license in Aurora	il/aurora	il/aurora
+who plows the streets in Rochester	mn/rochester	mn/rochester
+police spending in Lexington	ma/lexington	ma/lexington
+# Us, me and them
+nobody told us about the road closure in Yakima		wa/yakima
+can someone help us with a tree on our house in Tulsa		ok/tulsa
+they never let us know when the water is off in Akron		oh/akron
+does the city owe us money for a sewer backup in Dayton Ohio		oh/dayton
+who can tell us when school starts	oh/toledo	oh/toledo
+# The same name in several states, and nothing to go by
+trash day in Springfield		mo/springfield+
+is there a pool in Auburn		wa/auburn+
+dog park in Lancaster		ca/lancaster+
+library hours in Concord		ca/concord+
+bus schedule Columbia		sc/columbia+
+is there a skate park in Jackson		ms/jackson+
+# Spelled wrong
+trash pickup in Albequerque		nm/albuquerque
+dog park in Cinncinati		oh/cincinnati
+where do i pay a ticket in Tuscon		az/tucson
+snow plows in Pittsburg PA		pa/pittsburgh
+bus pass in Philadelpia		pa/philadelphia
+is there a zoo in Sacremento		ca/sacramento
+recycling in Chatanooga		tn/chattanooga
+library in Minneaplis		mn/minneapolis
+# Names that are also words, and mean the town
+property tax in Mobile		al/mobile
+crime in Orange California		ca/orange
+police budget in Reading PA		pa/reading
+trash pickup in Enterprise Alabama		al/enterprise
+who is the mayor of Surprise Arizona		az/surprise
+taxes in Hope Arkansas		ar/hope
+water in Weed California		ca/weed
+schools in Normal Illinois		il/schools/mclean-county
+how many people live in Independence Missouri		mo/independence
+rent in Bend		or/bend
+crime in Marathon Florida		fl/marathon
+is Buckeye growing		az/buckeye
+Bemidji curling club		mn/bemidji
+tell me about Macon Georgia		ga/macon-bibb

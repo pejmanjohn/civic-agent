@@ -84,7 +84,7 @@ class Day:
     def __init__(self, records, reads, apart=False, seed=1):
         self.apart, self.random, self.at, self.took = apart, random.Random(seed), datetime(2026, 12, 26, 8, tzinfo=timezone.utc), 0
         self.start, self.events, self.count, self.free, self.line = self.at, [], 0, RUNNERS, []
-        self.hub, self.files, self.where = Limited(self), {"live": {}, "ledger": {}}, {}
+        self.hub, self.files, self.where = Limited(self), {"live": {}, "ledger": {}, "councils": {}}, {}
         self.keeping = self.waiting = self.publishing = self.publish_waits = False
         self.letting = False
         self.promise, self.folder = self.at, tempfile.TemporaryDirectory()
@@ -317,8 +317,8 @@ class Day:
                 mock.patch.multiple(source, PLACES=places, folders=lambda under="": [places / "wa/nowhere/budget"]), mock.patch.multiple(read, published=went_in, secrets=lot),
                 mock.patch.object(read.proposed, "tree", trees), mock.patch.object(read.reading, "mark", lambda folder: "b" * 16), mock.patch.multiple(live, tally=lambda some: {"wa": 1}, fixed=lambda some, at: []),
                 mock.patch.object(keep.download, "fetch", side_effect=keep.download.CouldNotOpen("nobody asks the real website")),
-                mock.patch.object(published, "message", lambda sent, people: "On the map"), mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_ID="77", BUSY=self.folder.name + "/busy"),
-                mock.patch("builtins.print"), *(mock.patch.object(m, "api", self.hub.api) for m in (report, keep, today, auto)), *(mock.patch("merge." + n, v) for n, v in (("api", self.hub.api), ("time", clock)))]
+                mock.patch.multiple(published, message=lambda sent, people: "On the map", ON=True), mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_ID="77", BUSY=self.folder.name + "/busy"),
+                mock.patch("builtins.print"), *(mock.patch.object(m, "api", self.hub.api) for m in pretend.askers()), mock.patch("merge.time", clock)]
 
     def play(self, hours=36):
         patches = self.patches()

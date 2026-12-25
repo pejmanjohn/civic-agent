@@ -4,7 +4,8 @@ reads/<source>.jsonl   every read of a record, in full. The build uses these
 draws/<day>.jsonl      what was handed out that day, and what was answered that day in short
 orders.jsonl           the owner's `hold`, `release`, `auto on` and `auto off`, and when the machine turned itself off
 auto.jsonl             what went in by itself
-on.jsonl               each time the site was published"""
+on.jsonl               each time the site was published
+months.jsonl           the months for which everybody was told what their records answered"""
 import json
 import os
 import sys
@@ -18,7 +19,7 @@ import branch
 NAME = "ledger"
 LOUD = 16                  # The hour of the day, by the clock in Greenwich, when a problem may send a mail.
 WINDOW = 31                # Days. Nobody's turn depends on anything older.
-BOOKS = ("orders", "auto", "on")
+BOOKS = ("orders", "auto", "on", "months")
 
 
 def now():
@@ -90,6 +91,14 @@ def held(book):
     """The records the owner is holding back now. The last word on each one counts."""
     last = {o["source"]: o["held"] for o in book["orders"] if "source" in o}
     return sorted(source for source, down in last.items() if down)
+
+
+def hidden(book):
+    """The single lines the owner took off the site, such as {"wi/milwaukee/laws": ["item-500394"]}. The last word on each one counts."""
+    last, found = {(o["line_of"], o["line"]): o["hidden"] for o in book["orders"] if "line_of" in o}, {}
+    for name, line in sorted(n for n, away in last.items() if away):
+        found.setdefault(name, []).append(line)
+    return found
 
 
 def switch(book):

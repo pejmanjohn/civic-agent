@@ -1,0 +1,102 @@
+---
+/* What stands after the last sentence of an answer: send it, how we know, and what to read next. On a phone it takes
+   one screen. Everything somebody may want to check is in "How we know", closed until they ask for it. */
+import { answerText, asked, quickParts, related } from '../answers.ts';
+import { editUrl, site } from '../../site.config.ts';
+import { sendThis } from '../country/send.ts';
+import { answerPath, source, type Answer } from '../data.ts';
+import { dateWords } from '../lib/format.ts';
+import { chartSources, type Section } from '../lib/layout.ts';
+import { fill, plain, rich } from '../lib/text.ts';
+import { drawSlide } from '../stories/draw.ts';
+import '../styles/stories.css';
+import Fold from './Fold.astro';
+interface Props { a: Answer; path: string; /** The parts of the page that list what is behind them, with the address of each list. */ parts: { section: Section; at: string }[] }
+const { a, path, parts } = Astro.props, { story } = a;
+
+const numbers = [...new Set([...Object.values(a.charts).flatMap(chartSources), ...Object.values(a.places ?? {}).flatMap((p) => p.chart.source_ids ?? []), ...Object.values(a.figures).map((f) => f.source_id)])].map(source);
+/* A document that supports one part is listed there. The rest are listed here. */
+const general = a.outside.filter((o) => !parts.some((p) => p.section.outside.includes(o))), documents = new Set(a.outside.map((o) => o.url)).size;
+const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
+const held = [many(numbers.length, 'set of official numbers', 'sets of official numbers'), ...(documents ? [many(documents, 'document', 'documents')] : [])].join(', ');
+const from = numbers.map((s) => `${s.title}, data through ${dateWords(s.data_through)}`).join('; ');
+const quote = `${a.question} ${answerText(a)} ${numbers.length > 1 ? 'Sources' : 'Source'}: ${from}. Worked out by ${site.name}: ${site.address}${path}`;
+const slides = story && `/wa/stories/${a.slug}`, shown = story ? [...new Set([0, story.picture, story.slides.length - 1])] : [];
+const say = (t: string) => rich(fill(t, a.figures)), said = `${a.question} ${plain(quickParts(a))}`;
+---
+<div class="wrap end">
+  <div class="inner">
+    <section class="row send" aria-labelledby="send-h">
+      <h2 class="qa m" id="send-h">Know somebody who asks this too?</h2>
+      <div>
+        {story && <a class="three" href={slides} aria-label={`See this answer in ${story.slides.length} slides`}>{shown.map((i) => <span set:html={drawSlide(a, story, i, 'still')} />)}</a>}
+        <Fragment set:html={sendThis({ link: slides ?? path, title: 'civic.sh', text: said, label: story ? `Send them the ${story.slides.length} slides` : 'Send it to them' })} />
+        {story && <a class="see" href={slides}>See them first</a>}
+      </div>
+    </section>
+
+    <Fold id="how-we-know" title="How we know" held={held}>
+      <div class="in">
+        {a.how_we_know && <section class="row"><h3>How we worked it out</h3><div>{a.how_we_know.map((t) => <p set:html={say(t)} />)}</div></section>}
+        {a.not_found && <section class="row"><h3>What we could not find out</h3><ul class="rows">{a.not_found.map((t) => <li set:html={say(t)} />)}</ul></section>}
+        <section class="row"><h3>What it leaves out</h3><ul class="rows">{a.leaves_out.map((t) => <li set:html={say(t)} />)}</ul></section>
+        <section class="row"><h3>Where the numbers come from</h3>
+          <ul class="rows outside">{numbers.map((s) => <li><a href={s.url}>{s.title}</a><span class="note">{s.publisher}. Data through {dateWords(s.data_through)}. We copied it on {dateWords(s.retrieved_at)}. <a href={`/${s.id}`}>What it covers</a></span></li>)}</ul></section>
+        {parts.length > 0 && <section class="row parts"><h3>The documents behind each part</h3><ul>{parts.map((p) => <li><a href={`#${p.at}`}>{p.section.contents}</a></li>)}</ul></section>}
+        {general.length > 0 && <section class="row"><h3>Other documents we used</h3>
+          <ul class="rows outside">{general.map((o) => <li><span set:html={rich(o.claim)} /><span class="note"><a href={o.url}>{o.title}</a></span></li>)}</ul></section>}
+        <section class="row"><h3>Quote this answer</h3><div><blockquote class="cite" id="quote">{quote}</blockquote><button class="btn" type="button" data-copy="#quote">Copy</button></div></section>
+        <p class="note also">Your own AI agent can use the same numbers. <a href="/ask">How to connect it</a>. For maintainers: <a href={editUrl(a.slug)}>edit the words</a>.</p>
+      </div>
+    </Fold>
+
+    <nav class="row onward" aria-labelledby="next-h">
+      <h2 id="next-h">Read next</h2>
+      <ul class="rows">{related(a).map((b) => <li><a href={answerPath(b.slug)}>{asked(b)}</a></li>)}</ul>
+    </nav>
+  </div>
+</div>
+<style>
+  .end { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: var(--col); padding-bottom: clamp(20px, 3vw, 44px); }
+  .inner { grid-column: 2; min-width: 0; border-top: 5px solid var(--ink); }
+  .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px var(--col); align-items: start; }
+  .row > * { min-width: 0; }
+  .send { padding-block: 22px 34px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 390px; margin-bottom: 16px; }
+  .three span { overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+  .three:hover, .three:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .three :global(svg) { display: block; width: 100%; }
+  .send :global(.send-this) { display: inline-block; margin-right: 18px; } .send :global(.btn) { font-size: 16px; padding: 11px 18px; } .send :global(.copied-words) { max-width: 40em; }
+  .see { display: inline-block; padding-block: 12px; }
+
+  .in { display: grid; gap: 36px; }
+  .in h3 { font-size: 17px; line-height: 1.35; text-wrap: balance; }
+  .in p, .in li { max-width: 40em; }
+  .in p + p { margin-top: 12px; }
+  .in .cite { margin: 0; max-width: 40em; }
+  .in .also { max-width: none; }
+  .in .rows { border-bottom: 0; }
+  .in .rows > li:first-child { border-top: 0; padding-top: 0; }
+  .in .rows .note { display: block; margin-top: 2px; }
+  .parts ul { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: -8px; }
+  .parts a { display: block; padding-block: 8px; }
+
+  .onward { padding-top: 22px; }
+  .onward h2 { font-size: 17px; padding-top: 1px; }
+  .onward .rows { border-bottom: 0; }
+  .onward li { padding: 0; }
+  .onward li:first-child { border-top: 0; }
+  .onward a { display: block; padding-block: 11px; font-weight: 500; font-size: 17px; line-height: 1.35; }
+  .onward li:first-child a { padding-top: 0; }
+
+  @media (max-width: 1100px) { .end { grid-template-columns: minmax(0, 1fr); } .inner { grid-column: 1; } }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .send { padding-block: 16px 26px; }
+    .three { max-width: none; }
+    .in .row { gap: 10px; }
+    .onward { gap: 6px; padding-top: 20px; }
+    .onward li:first-child a { padding-top: 6px; }
+  }
+  @media print { .end { display: block; } .send, .onward, .parts, .also { display: none; } }
+</style>

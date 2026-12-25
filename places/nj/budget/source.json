@@ -6,7 +6,7 @@
     "budget"
   ],
   "covers": "What New Jersey's cities and towns budgeted for 2022 to 2026, their property tax for town purposes, full-time staff and net debt. Spending by type is for 2026. Towns report these themselves.",
-  "leaves_out": "Money actually spent. School and county budgets. Towns with no filing for a year, such as Newark, Jersey City, Paterson and Trenton in 2026. Zeros. The state has not audited these, and some look odd.",
+  "leaves_out": "Money actually spent. School and county budgets. Towns with no filing for a year, such as Newark, Jersey City, Paterson and Trenton in 2026. Zeros. Numbers that the state's own file contradicts, such as one town's budget under another's name.",
   "updates": "every year",
   "retrieved": "2026-12-24",
   "license": "public record",

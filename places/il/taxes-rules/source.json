@@ -1,0 +1,19 @@
+{
+  "title": "Tax rules for homeowners in Illinois",
+  "publisher": "Illinois Department of Revenue",
+  "url": "https://tax.illinois.gov/localgovernments/property/taxrelief.html",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your county’s chief assessment office takes the applications.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in Illinois?",
+    "answers": "A third of your home’s value is taxed."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-01-15",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "beside": "This folder has the rules, not the numbers of each place. il/taxes has what was billed or the rates. il/taxes-sales-rates has the sales tax of each city and county."
+}

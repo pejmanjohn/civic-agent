@@ -5,12 +5,13 @@ import json
 import os
 import random
 import re
+import shlex
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from engine import download, records, registry, show, site, source, wanted
+from engine import councils, download, records, registry, show, site, source, wanted
 
 EASE = {"csv": 1, "xlsx": 1, "xls": .3, "api": 1, "pdf": .5, "html": .5}      # Anything else has to be clicked through.
 BEST = 5
@@ -22,16 +23,35 @@ def notebook() -> Path:
     """Where this clone keeps what only it needs, shared with the copies that --keep-going makes inside it. The folder tells Git to ignore it."""
     root = source.PLACES.parent
     folder = root.parents[1] if root.parent.name == COPIES and root.parents[1].name == ".civic" else root / ".civic"
-    folder.mkdir(exist_ok=True)
-    (folder / ".gitignore").write_text("*\n", encoding="utf-8")
+    if not (folder / ".gitignore").is_file():
+        folder.mkdir(exist_ok=True)
+        (folder / ".gitignore").write_text("*\n", encoding="utf-8")
     return folder
+
+
+def desk() -> Path:
+    """The part of the notebook that a command can write inside its fence. engine/fence.py makes the rule."""
+    folder = notebook() / "desk"
+    folder.mkdir(exist_ok=True)
+    return folder
+
+
+def write(path: Path, text: str) -> None:
+    """Never through a link. Something inside the fence could have put one there a moment ago."""
+    with open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o644), "w", encoding="utf-8") as file:
+        file.write(text)
+
+
+def read(path: Path) -> str:
+    with open(os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)), encoding="utf-8") as file:
+        return file.read()
 
 
 def ask(path: str, seconds: int = 10, **query) -> dict | None:
     """What civic.sh answers, or None when it can't be reached or CIVIC_OFFLINE is set."""
     if os.environ.get("CIVIC_OFFLINE"):
         return None
-    given = {k: v for k, v in query.items() if v}
+    given = {k: v for k, v in query.items() if v or k == "open"}            # "open" says something when it is empty: nothing is.
     url = f"{site.HOME}/{path}" + ("?" + urlencode(given, quote_via=quote, safe="/") if given else "")
     try:
         with tempfile.TemporaryDirectory() as folder:
@@ -88,14 +108,71 @@ def ago(text) -> str:
 def held() -> dict:
     """{"for", "kind", "record", "id", "token", "until"}. Only "for" is left once the record is sent or let go."""
     try:
-        found = json.loads((notebook() / "hold.json").read_text(encoding="utf-8"))
+        found = json.loads(read(desk() / "hold.json"))
     except (OSError, ValueError):
         return {}
     return found if isinstance(found, dict) else {}
 
 
 def _keep(**hold):
-    (notebook() / "hold.json").write_text(json.dumps(hold, indent=1) + "\n", encoding="utf-8")
+    write(desk() / "hold.json", json.dumps(hold, indent=1) + "\n")
+
+
+ROW = ("key", "table", "number", "totals", "like")
+PAIR = re.compile(r'\s*(?:(id|name|county|type|sheet|file|where)="([^"]{1,120})"|(kind|header_row)=([a-z0-9]+))')
+FLAGS = {"file": "inside", "header_row": "header-row"}
+
+
+def about_row(take: dict, answer: dict = {}) -> dict:
+    """What civic.sh says about a file beside its title, with the two lines that stand over the whole answer: a note, and the set it belongs to."""
+    kept = {k: take[k] for k in ("id", "format", "row", *ROW, "tried", "minutes", "set") if take.get(k)}
+    return {**kept, **{k: answer[k] for k in ("note", "set_line") if isinstance(answer.get(k), str) and answer[k]}}
+
+
+def row(name: str) -> dict:
+    """What is known about the official file behind this record, and who tried it. `id` is its line in registry/wanted, or "" for a town's own record.
+    The list in this copy came with main, and civic.sh adds what happened since."""
+    from engine import online, session
+    place, given = name.rpartition("/")[0], held()
+    ours = lambda id: bool(id) and (name == id or name.startswith(id + "-"))
+    item = next((i.row for i in session.load().open.values() if ours(i.id)), None) or (given.get("row") if ours(given.get("id")) else None) or {}
+    here = next((r for r in wanted.rows(place) if ours(r["source"])), {}) if "/" not in place else {}
+    said = {k: " ".join(str(item.get(k) or here.get(k) or "").split())[:300] for k in ROW}
+    if not here and not any(said.values()):
+        return {}
+    tried = item.get("tried") if isinstance(item.get("tried"), list) else []
+    return {"id": here.get("source") or (item["id"] if item.get("format") else ""), **{k: "" if online.gives_orders(v) else v for k, v in said.items()}, "tried": [t for t in tried if isinstance(t, dict)]}
+
+
+def _pairs(text) -> tuple[dict, str]:
+    """What a program can use of a line such as 'id="Code" name="Town"; codes repeat', and the rest of it, which is for people."""
+    found, at, m = {}, 0, PAIR.match(text)
+    while m:
+        found[m[1] or m[3]], at = m[2] or m[4], m.end()
+        m = PAIR.match(text, at)
+    return found, text[at:].strip(" ;")
+
+
+def row_says(name: str, row: dict) -> list[str]:
+    """For whoever starts on it: what earlier agents found out about the file, and the line that matches its places."""
+    from engine import session
+    (key, careful), (table, rows) = _pairs(row["key"]), _pairs(row["table"])
+    same, alone = re.match(r"same as places/([a-z0-9/-]+)[; ]*(.*)", careful), careful.lower() == "none"
+    whose = "only the state itself" if alone else f"the same codes as in places/{same[1]}/, which ./civic match knows. {same[2]}".strip() if same else ""
+    lines = [f"  {title}: {said}" for title, said in (("Its rows", rows), ("Its places", whose), ("The number", row["number"]), ("Totals", "it prints none" if row["totals"].lower() == "none" else row["totals"]),
+                                                      ("Careful", "" if whose else careful)) if said]
+    like = re.sub(r"^places/|/$", "", row["like"].partition(",")[0].strip())
+    if source.SOURCE_NAME.fullmatch(like.rpartition("/")[2]) and (source.PLACES / like / "source.json").is_file():
+        lines.append(f"  A finished one like it: places/{like}/")
+    for t in row["tried"][:3]:
+        times = t.get("times") if type(t.get("times")) is int else 1
+        lines += [f"  Given up {'once' if times == 1 else f'{times} times'} before: {session.WHY[t['word']]}"] if t.get("word") in session.WHY else []
+    if key.get("id") and key.get("name"):
+        said = [f"--{FLAGS.get(k, k)} {shlex.quote(v)}" for k, v in {**key, **table}.items()]
+        lines += ["", "Save the file outside the project. Then this finds which place each row is about:", f"  ./civic match {name} <the file> {' '.join(said)}"]
+    elif not alone:
+        lines += ["", "Save the file outside the project. Then this shows its columns, and finds which place each row is about:", f"  ./civic match {name} <the file>"]
+    return ["", "What is known about the file:", *lines] if lines else []
 
 
 def done_with(id: str) -> None:
@@ -147,44 +224,97 @@ def _until(text) -> str:
 
 # What to say
 
-def hand_out(place: str | None = None, kind: str = "", token: str = "", record: str = "") -> tuple[str, bool]:
-    """What to print, and whether something was handed over. `place` is an id, "" for anywhere, None for the same as before. `record` is the one they named."""
+# What people care about, and the record this copy can offer for it. civic.sh knows more than this.
+CARES = {"school": "results", "tax": "taxes", "police": "results", "crime": "results", "council": "laws", "vote": "laws", "election": "elections", "money": "budget", "budget": "budget", "spending": "spending"}
+
+
+def cares(words: str) -> bool:
+    """Is this what somebody cares about, such as "schools in oregon" or "police", and not only the name of a place?"""
+    first = re.sub(r"s$|es$", "", registry.slug(words).split("-")[0]) if words else ""
+    return first in CARES and (" in " in words or " " not in words.strip()) or not registry.find(words) and " in " in words
+
+
+def hand_out(place: str | None = None, kind: str = "", token: str = "", record: str = "", minutes: int = 0, about: str = "", look: bool = False) -> tuple[str, bool]:
+    """What to print, and whether something was handed over. `place` is an id, or somebody's own words, "" for anywhere, None for the same as before.
+    `record` is the one they named, and `minutes` how long they have."""
     before = held()
     place, record = (before.get("for", ""), before.get("record", "")) if place is None else (place, record)
     same = (place, kind, record) == (before.get("for", ""), before.get("kind", ""), before.get("record", ""))
     if before.get("id") and not same:
         ask("next", drop=before["id"], token=before.get("token"))
-    given = ask("next", **{"for": place, "record": record, "kind": kind, "token": token or (before.get("token") if same else "")})
+    given = ask("next", **{"for": place, "record": record, "kind": kind, "token": token or (before.get("token") if same else ""), "minutes": minutes, "about": about})
     choices = _places((given or {}).get("which"))
     if choices:
         return "\n".join(["More than one place has that name. Ask which one, then run the line beside it.", ""]
-                         + [f"  ./civic next {p.id}    {p.name}, {registry.place(p.state).name}" for p in choices]), False
+                         + [f"  ./civic {'look' if look else 'next'} {p.id}    {p.name}, {registry.place(p.state).name}" for p in choices]), False
     take = _item((given or {}).get("take"))
     if take:
-        _keep(**{"for": place, "kind": kind, "record": record, "id": take["id"], "token": take.get("token"), "until": take.get("held_until")})
-        return "\n".join(_lines(given)), True
+        _keep(**{"for": place, "kind": kind, "record": record, "id": take["id"], "token": take.get("token"), "until": take.get("held_until"),
+                 "row": about_row(take)})
+        return "\n".join(_lines(given, look)), True
     if kind == "check":
         return ("Nothing is waiting for a second reader right now." if given else f"{_silent()} so there is no list of what is waiting.") + " Try: ./civic open", False
-    given_here = _from_here(registry.place(place) if place else None, record)
+    row = wanted.named(place) if place else None
+    said = place if place and not row and not registry.place(place) else ""
+    if said:            # In this copy only the place and the subject can be told apart.
+        what, _, where = said.rpartition(" in ")
+        found = registry.find(where)
+        place = found[0].id if found else ""
+        record = next((r for word, r in CARES.items() if word in (what or said).lower()), "")
+    given_here = {"take": _file(row, None)} if row else _from_here(registry.place(place) if place else None, record)
     _keep(**{"for": place})
     if not given_here:
         return f"Every square we would suggest here is taken. To see them all: ./civic show {place}".strip(), False
     why = "Nothing on civic.sh's list is free here," if given else _silent()
-    return "\n".join([*_lines(given_here), "",
-                      f"{why} so this comes from your own copy, by chance from the best few. Nothing is held for you. If somebody else sends it first, ./civic send will tell you."]), True
+    return "\n".join([*_lines(given_here, look), "",
+                      f"{why} so this comes from your own copy{', by chance from the best few' * (not row)}. Nothing is held for you. If somebody else sends it first, ./civic send will tell you."]), True
 
 
 def _silent():
     return "CIVIC_OFFLINE is set," if os.environ.get("CIVIC_OFFLINE") else "civic.sh didn't answer,"
 
 
-def _lines(given) -> list[str]:
+def _would_be(take) -> list[str]:
+    """For somebody who only looks: what would be posted if they said yes, and what to ask them."""
+    place, _, record = take["id"].rpartition("/")
+    done, quick = _finished(place, record), councils.fills(place, record)
+    long = {True: "fifteen" if record == "laws" else "five"}.get(quick, "ten")
+    return ["", "Nothing was posted, and looking needs no GitHub account. This is what would be, once they have seen it finished and said yes:",
+            f"  One public page on GitHub, with their user name there and the folder places/{take['id']}/: what was found, where each number is printed, and what is left out.",
+            *([f"  A finished one: {done[0]}{site.HOME}/{done[1].rpartition('/')[0]}, from places/{done[1]}/"] if done else []), "",
+            "Next:",
+            ("1. Open the page above. Tell them in two sentences what is there and what it would answer" if take.get("where") else "1. Tell them what it would answer") + ", and show them the finished one." * bool(done) + "." * (not done),
+            f'2. Ask: "Shall I make it? That is about {long} minutes of my work, and it stays on this computer. You see it, and then you say if it goes out."',
+            f"3. Yes: ./civic new {take['id']}. " + ("A program does this one: it reads the place's own meeting system, now and every day from then on. You look for no document, and need no skill file." if quick else "Then skills/add-a-place/SKILL.md from step 3 on.") + " No: ./civic next --drop"]
+
+
+def _finished(place, record) -> tuple[str, str] | None:
+    """A record of the same kind that is in already, from the same state if there is one, with the question it answers."""
+    near = sorted(source.PLACES.glob(f"{place[:2]}/*/{record}/source.json")) or sorted(source.PLACES.glob(f"*/*/{record}/source.json")) or sorted(source.PLACES.glob(f"*/{record}*/source.json"))
+    for path in near[:40]:
+        id = path.parent.relative_to(source.PLACES).as_posix()
+        try:
+            headline = json.loads(path.read_text(encoding="utf-8")).get("headline") or {}
+        except (OSError, ValueError, AttributeError):
+            continue
+        if headline.get("asks") and headline.get("answers") and id.rpartition("/")[0] != place and registry.place(id.rpartition("/")[0]):
+            return f"\"{headline['asks']}\" \"{headline['answers']}\" ", id
+    return None
+
+
+def _lines(given, look=False) -> list[str]:
     take, other = given["take"], _item(given.get("or"))
-    lines = [given["say"], ""] if given.get("say") else []
+    lines = [line for line in (given.get("note"), given.get("say"), given.get("set_line")) if isinstance(line, str) and line]
+    lines += [""] * bool(lines)
     if take.get("kind") == "check":
         pull = f", pull request {take['pull']}" if take.get("pull") else ""
-        lines += [f"Yours to check: {take['id']}{pull}", *_about(take), _hold(take), "",
-                  f"Next: follow skills/check-a-source/SKILL.md with {'pull request ' + str(take['pull']) if take.get('pull') else take['id']}"]
+        how = f"follow skills/check-a-source/SKILL.md with {'pull request ' + str(take['pull']) if take.get('pull') else take['id']}"
+        lines += [f"Yours to check: {take['id']}{pull}", *_about(take), _hold(take), "", *([
+            "Nothing was posted, and looking needs no GitHub account. Somebody else added this record, and it waits for a second reader. This is what would be posted, once they have seen it and said yes:",
+            "  One comment on GitHub, with their user name there: what the document says, and if the record says the same.", "",
+            "Next:", "1. Tell them which record it is, and what it answers.",
+            '2. Ask: "Shall I read it? That is a few minutes of my work, and it stays on this computer. You see what I found, and then you say if it goes out."',
+            f"3. Yes: {how}. No: ./civic next --drop"] if look else [f"Next: {how}"])]
         return [line for line in lines if line is not None]
     lines += [f"Yours to take: {take['id']}", *_about(take), _hold(take)]
     if other:
@@ -193,11 +323,28 @@ def _lines(given) -> list[str]:
     busy = [f"{b.get('id')}, {'sent' if b.get('state') == 'sent' else 'picked up'} {ago(b.get('since'))}" for b in (given.get("busy") or [])[:3] if _item(b)]
     if busy:
         lines.append("Taken by others near here: " + ". ".join(busy) + ".")
+    if look and not take.get("row"):
+        return [line for line in lines if line is not None] + _would_be(take)
     first = "find" if take.get("kind") == "link" and take.get("known") == "none" else "open"
-    lines += ["", f"Next: {first} the official page, then ./civic new {take['id']}"]
+    lines += ["", *([f"Next: ./civic row {take['id']} shows what is missing in our list. Find it out, and write it there."] if take.get("row") else _by_program(take["id"]) or [f"Next: {first} the official page, then ./civic new {take['id']}"])]
     if take.get("token"):
         lines.append("Changed your mind? ./civic next --drop")
     return [line for line in lines if line is not None]
+
+
+def _by_program(name: str) -> list[str]:
+    """What is left for an agent when the city's own meeting system says it all. This is every step, so no guide has to be read."""
+    place_id, _, record = name.rpartition("/")
+    if not councils.fills(place_id, record):
+        return []
+    place = registry.place(place_id)
+    whose, board = place.name + ("'" if place.name.endswith("s") else "'s"), "board" if place.kind == "county" else "council"
+    what = {"meetings": f"{whose} {board} meetings on civic.sh, the coming ones and the last ones,", "officials": f"the members of {whose} {board} on civic.sh", "laws": f"the votes of {whose} {board} on civic.sh, with who said no,"}[record]
+    return [f"A program does this one. It reads {whose} own meeting system now, and every day from then on. You look for no document, and you need no skill file.", "",
+            "1. Ask them once, and wait for the answer:",
+            f"   \"I can put {what} in about {'fifteen' if record == 'laws' else 'five'} minutes. It goes out under your GitHub name. Shall I send it when it's ready, or show you first?",
+            "   And do you work for the city or county, for a campaign, or for a company that sells to it? Any answer is fine. The reviewer will see it.\"",
+            f"2. ./civic new {name}", "   It says what it made, checks it, and gives you the last line to run."]
 
 
 def _count(value) -> int:
@@ -211,11 +358,10 @@ def _hold(take) -> str | None:
 
 def _about(item) -> list[str]:
     title, why = str(item.get("title") or "").rstrip(" ."), str(item.get("why") or "")
-    first = [title + "."] * bool(title) + [f'It would answer "{why}"' if why.endswith("?") else why] * bool(why)
-    lines = ["  " + " ".join(first)] if first else []
-    more = []
+    lines = [f"  {title}"] * bool(title) + [f"  It would answer: {why}" if why.endswith("?") else f"  {why}"] * bool(why)
+    more, minutes = [], _count(item.get("minutes"))
     if _count(item.get("lights")) > 1:
-        more.append(f"One file, {_count(item['lights']):,} places.")
+        more.append(f"One file, {_count(item['lights']):,} places" + f", about {minutes} minutes" * bool(minutes) + ".")
     if _count(item.get("asked")) >= ENOUGH_ASKED:
         more.append(f"{_count(item['asked']):,} people looked for this in the last 30 days.")
     if item.get("kind") == "link":
@@ -226,7 +372,7 @@ def _about(item) -> list[str]:
         more.append("A machine found this page, and nobody has opened it yet.")
     lines += ["  " + " ".join(more)] * bool(more)
     notes = str(item.get("notes") or "").split(" A neighbor sent this page")[0]          # Said above, in our own words.
-    return lines + [f"  {line}" for line in (item.get("where"), item.get("file"), notes) if line]
+    return lines + [f"  {name}{line}" for name, line in (("Page: ", item.get("where")), ("File: ", item.get("file")), ("", notes)) if line]
 
 
 # Without civic.sh
@@ -262,6 +408,9 @@ def _missing(place) -> list[str]:
 
 def _own(place, record="") -> list[dict]:
     missing = _missing(place)
+    easy = [r for r in councils.EASIEST if r in missing and record in ("", r) and councils.fills(place.id, r)][:1]
+    if easy:
+        return [{"id": f"{place.id}/{easy[0]}", "kind": "load", "why": {"meetings": f"When does the {'board' if place.kind == 'county' else 'council'} of {place.name} meet next?"}.get(easy[0]) or records.questions(easy[0], place.name)[0], "notes": "", "score": 1}]
     starts = [s for s in records.first(place.kind, show.does(place)) if s["record"] in missing and record in ("", s["record"])][:3]
     if record in missing and not starts:
         starts = [{"record": record, "asks": records.questions(record, place.name)[0], "look": records.load(record).get("where_to_look", "")}]

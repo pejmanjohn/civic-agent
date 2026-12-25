@@ -1,0 +1,62 @@
+name: Open every official website again
+on:
+  schedule:
+    - cron: "23 6 3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: monthly
+  cancel-in-progress: false
+
+jobs:
+  before:
+    name: What last month found
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/ci/monthly.py "$RUNNER_TEMP/websites.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: before
+          path: ${{ runner.temp }}/websites.json
+          overwrite: true
+          retention-days: 1
+
+  # Visits thousands of websites, one page each, so it holds no token.
+  review:
+    name: Open each website once
+    needs: before
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: before
+          path: ${{ runner.temp }}
+      - run: python3 -I registry/websites.py month "$RUNNER_TEMP/websites.json"
+      # "Today" picks this up. It holds our own addresses of places, and which of them don't open. The next round, a month later, compares with it.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: websites
+          path: ${{ runner.temp }}/websites.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 40

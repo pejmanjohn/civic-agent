@@ -1,8 +1,9 @@
 import type { Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
 import { keeping } from "./kept.ts";
-import { parishOf } from "./parish.ts";
+import { parishOf, served } from "./parish.ts";
 import type { Kind } from "./subjects.ts";
+import type { Laws, Plan } from "./taxes.ts";
 import type { Period } from "./wording.ts";
 
 /* Everything the records say about one place, read once, so that an answer, the next questions and every tool get the same
@@ -97,6 +98,10 @@ export class Book {
   /** The year somebody asked for, and whether an answer had to do without it. */
   asked?: Period;
   missed = false;
+  /** What the state's law says about taxes here. Only a question about that reads it. */
+  laws?: Laws;
+  /** The property tax that a school district put to its voters. */
+  plan?: Plan;
   readonly rows: Rows;
   readonly home: Rows | undefined;
   readonly country: Rows;
@@ -105,6 +110,8 @@ export class Book {
   readonly local: Rows | undefined;
   /** The name a county keeps its schools under, as in "Wake County Schools". */
   readonly system: string;
+  /** The name of the one school system that a county or a city runs. Nobody has to say it: New York City's schools are its own. */
+  readonly schools: string;
   constructor(
     rows: Rows,
     home: Rows | undefined,
@@ -112,6 +119,7 @@ export class Book {
     sources: Map<string, Source>,
     local: Rows | undefined = undefined,
     system = "",
+    schools = system,
   ) {
     this.rows = rows;
     this.home = home;
@@ -119,6 +127,13 @@ export class Book {
     this.sources = sources;
     this.local = local;
     this.system = system;
+    this.schools = system || schools;
+  }
+  /** The place itself, without the name its schools are kept under. */
+  itself() {
+    const b = new Book(this.rows, this.home, this.country, this.sources, this.local);
+    b.asked = this.asked;
+    return b;
   }
   get place() {
     return this.rows.place;
@@ -132,7 +147,7 @@ export class Book {
   get name() {
     // "Crime in United States" is nobody's sentence.
     const the = ["us", "dc"].includes(this.id) ? "the " : "";
-    return this.system || the + called(this.rows.place.name);
+    return this.system.replace(/ School$/, " Schools") || the + called(this.rows.place.name);
   }
   /** Says if a number comes from the state's own file. */
   isLocal(measure: string, category = "") {
@@ -142,8 +157,8 @@ export class Book {
   all(measure: string, category = "", of?: Rows): Figure[] {
     const from = of ?? (this.isLocal(measure, category) ? this.local! : this.rows);
     const kept =
-      (this.system && from === this.rows && !category && measure.includes("-schools/")
-        ? from.figures.get(key(measure, this.system))
+      (this.schools && from === this.rows && !category && measure.includes("-schools/")
+        ? from.figures.get(key(measure, this.schools))
         : undefined) ??
       from.figures.get(key(measure, category)) ??
       [];
@@ -210,11 +225,20 @@ export class Book {
     const year = +end.slice(0, 4) - Number(+end.slice(5, 7) < 6);
     if (!list.length) return this.place.population >= 50 ? this.place.population : undefined;
     const best = [...list].sort((a, b) => Math.abs(+a.period - year) - Math.abs(+b.period - year))[0];
-    return best && Math.abs(+best.period - year) <= 2 && best.value >= 50 ? best.value : undefined;
+    // Counted inside borders that came later, so they aren't the people this money was for. See borders.ts.
+    const moved = this.rows.notes.some((n) => n.measure === people && n.kind === "restated" && n.period === best?.period);
+    return !moved && best && Math.abs(+best.period - year) <= 2 && best.value >= 50 ? best.value : undefined;
   }
   /** The parish that a city's money is spent on, when the city governs all of it. */
   parish(f: Figure) {
     return parishOf(this.id, f.measure);
+  }
+  /** The people its police serve and what the source says of them, when they aren't the city's own. */
+  policed(f: Figure) {
+    return this.rows.notes
+      .filter((n) => n.kind === "context" && n.measure === f.measure.replace(/^us\//, "") && n.period === f.period)
+      .map((n) => served(n.note))
+      .find(Boolean);
   }
   /** The newest count of residents, and the one its change starts from. `far` says that the change is too big, or came too much
       in one year, to be only people who came or left. The rules of `lived` and `jumped` in engine/facts.py. */
@@ -356,7 +380,7 @@ const figuresSQL = `SELECT substr(m.id,4) k,m.id measure,m.unit,c.category,d.per
   JOIN measures m ON m.pk=o.measure JOIN categories c ON c.pk=o.category JOIN periods d ON d.pk=o.period JOIN editions e ON e.pk=o.edition
   WHERE o.place=(SELECT pk FROM places WHERE id=?) ORDER BY o.measure,c.category,d.period`;
 const notesSQL = `SELECT substr(m.id,4) measure,n.category,n.period,n.kind,n.note FROM notes n JOIN measures m ON m.pk=n.measure
-  WHERE n.place=(SELECT pk FROM places WHERE id=?) AND (n.kind<>'context' OR m.id='us/spending-governments/debt')`;
+  WHERE n.place=(SELECT pk FROM places WHERE id=?) AND (n.kind<>'context' OR m.id='us/spending-governments/debt' OR m.id LIKE 'us/results-crime/police_%')`;
 const factsSQL = "SELECT json FROM facts WHERE place=(SELECT pk FROM places WHERE id=?)";
 
 function sorted(rows: (Figure & { k: string })[]) {
@@ -438,7 +462,8 @@ const sourcesOf = (db: D1Database, state: string) =>
     return new Map(results.map((s) => [s.id, s]));
   });
 
-/** `city` is who somebody asked about, when the county runs its schools and keeps them under several names. */
+/** `city` is who somebody asked about, when the county runs its schools and keeps them under several names, or "*" for the
+    largest of them. Without it, the book is about the place itself. */
 export async function open(env: Databases, id: string, city = "", asked?: Period): Promise<Book | undefined> {
   const db = env.DB_us;
   const state = id.split("/")[0];
@@ -475,7 +500,9 @@ export async function open(env: Databases, id: string, city = "", asked?: Period
     country,
     its ? new Map([...sources, ...its]) : sources,
     theirs,
-    city && system && /schools$/i.test(system.name) ? system.name : "",
+    // "New York City School District" and "Guilford County School" are how the file writes them.
+    city && system && /\bschools?(?: district)?$/i.test(system.name) ? system.name : "",
+    systems.length === 1 ? system?.name : "",
   );
   book.asked = asked;
   return book;

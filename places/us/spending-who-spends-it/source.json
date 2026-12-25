@@ -1,0 +1,27 @@
+{
+  "title": "Who spends the money in every county",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/data/datasets/2022/econ/local/public-use-datasets.html",
+  "records": ["spending"],
+  "covers": "What the county, its cities, towns, school districts and special districts each spent there, in budget years that ended from July 2021 to June 2022. Money passed from one to another is counted once, where it is spent. It adds up to the Census Bureau's own totals for the country.",
+  "leaves_out": "The state and federal governments. A special district is counted in its main county, also when it serves several. Places outside every county government, such as Connecticut, are on their state's row. The Census Bureau filled in some amounts, and we say how much.",
+  "beside": "The figures of us/spending-governments, added up by county. That one has each body by itself, and leaves out about 5,000 special districts with no closing date on file.",
+  "updates": "Every five years for all bodies",
+  "next": "2029-08-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "measures": {
+    "spent": {
+      "record": "spending", "label": "Spent in this county, by who spent it", "unit": "usd", "basis": "filed_actual", "topic": "general",
+      "definition": "Pay, supplies, buildings, interest and help for people. It includes public hospitals and water or power companies, which customers pay for. Add the parts to get the total."
+    },
+    "bodies": {
+      "record": "spending", "label": "Local bodies that spent money in this county", "unit": "count", "basis": "count", "topic": "general",
+      "definition": "The county, cities, towns, school districts and special districts with spending on file. One that crosses a county line counts in each county."
+    },
+    "filled_in": {
+      "record": "spending", "label": "Share of the spending that the Census Bureau filled in", "unit": "percent", "basis": "context", "topic": "general",
+      "definition": "Some bodies don't answer, and the Bureau works out a number from their past or from others like them."
+    }
+  }
+}

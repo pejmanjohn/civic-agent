@@ -1,7 +1,8 @@
+import { sameBorders } from "./borders.ts";
 import type { Databases } from "./data.ts";
 import { UserError } from "./errors.ts";
 import { locate, normalize } from "./lookup.ts";
-import { parishOf, whyNot } from "./parish.ts";
+import { parishOf, servesOthers, whyNot } from "./parish.ts";
 import { pages } from "./routes.ts";
 import {
   extras,
@@ -90,7 +91,10 @@ async function load(
         JOIN measures m ON m.id=json_extract(w.value,'$.measure') JOIN categories c ON c.category=json_extract(w.value,'$.category')
         JOIN periods d ON d.period=json_extract(w.value,'$.period'))
       SELECT chosen.pk,json_group_object(want.key,json_array(o.value,CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure
-        AND n.category IN ('',want.name) AND n.period=want.year AND n.kind='likely_error') THEN 'likely_error' ELSE e.status END,e.through,want.unit,want.kind)) got FROM chosen CROSS JOIN want
+        AND n.category IN ('',want.name) AND n.period=want.year AND n.kind='likely_error') THEN 'likely_error' WHEN want.measure=(SELECT pk FROM measures WHERE id='us/${folk}')
+        AND NOT ${sameBorders("o.place", "want.year")} THEN 'restated'
+        WHEN want.key LIKE 'results-crime/police_%' AND EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.category='' AND n.period=want.year
+        AND n.kind='context' AND ${servesOthers("n.note")}) THEN 'others' ELSE e.status END,e.through,want.unit,want.kind)) got FROM chosen CROSS JOIN want
       CROSS JOIN observations o ON o.place=chosen.pk AND o.measure=want.measure AND o.category=want.category AND o.period=want.period
       JOIN editions e ON e.pk=o.edition GROUP BY chosen.pk`,
     )
@@ -169,6 +173,10 @@ const doubted: Why = {
   why: "The number its source printed is probably a mistake. The note beside it says why.",
   few: "whose number is probably a mistake",
 };
+const redrawn: Why = {
+  why: "Its borders have changed since then. The Census Bureau counts residents inside today’s borders, so the money of that year can’t be divided by them.",
+  few: "whose borders have changed since then",
+};
 function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined, place: One, beside?: Home) {
   if (!got) return;
   const mine = Object.fromEntries(Object.entries(s.series(year)).map(([k, one]) => [k, got[slot(one)]]));
@@ -180,6 +188,8 @@ function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined,
     .find((x) => x);
   if (people && ended && +ended.slice(0, 4) - Number(+ended.slice(5, 7) < 6) < +people[1][2])
     mine[people[0]] = got[slot(before(people[1]))] ?? mine[people[0]];
+  const divided = Object.entries(s.series(year)).find(([, one]) => s.id !== "growth" && one[0] === folk);
+  if (divided && mine[divided[0]]?.status === "restated") return redrawn;
   const shown = year.startsWith("FY") ? year.slice(2) : year;
   const [part] = Object.values(s.series(year));
   const parish = people && s.id !== "debt" ? parishOf(place.id, part[0]) : undefined;
@@ -315,6 +325,17 @@ const show = (list: Point[], most: number, s: Subject) =>
 const line = (s: Subject, p: One, value: number, year: string, name = p.name) =>
   `${s.when(year)}, ${name} ${s.did(value, p.kind, p.state)}.`;
 
+/** Crimes are counted, so a rate moves by chance alone, and the more so the smaller the place. Two rates for every 1,000
+    people are apart when that isn't enough to explain them. */
+const counted = new Set(["violent-crime", "property-crime"]);
+const byChance = (s: Subject, a: number, sizeA: number, b: number, sizeB = Infinity) => {
+  if (!counted.has(s.id)) return false;
+  const [m, e] = [(a * sizeA) / 1000, (b * sizeA) / 1000];
+  const spread = m + e * (sizeB === Infinity ? 0 : sizeA / sizeB);
+  return Math.abs(m - e) <= 2 * Math.sqrt(Math.max(1, spread));
+};
+/** Under a twentieth apart isn't more or less, whatever the order is. */
+const alike = (a: number, b: number) => Math.abs(a - b) <= 0.05 * Math.max(Math.abs(a), Math.abs(b));
 const steps: [number, string][] = [
   [0.9, "far above most"],
   [0.6, "above most"],
@@ -342,7 +363,17 @@ function standing(
   const below = sorted.filter((v) => v < mine).length;
   const above = sorted.filter((v) => v > mine).length;
   const share = below / n;
-  const verdict = steps.find(([from]) => share > from || (from === 0.9 && share >= 0.9))![1];
+  const margin =
+    got["margin|" + s.id]?.value ??
+    (s.margin && !s.margin.includes("|") ? got[slot([s.margin, "", year])]?.value : undefined);
+  // "More than most" has to be more than the survey, or chance, can be off by.
+  const unclear =
+    (s.id !== "growth" && s.id !== "students" && alike(mine, middle)) ||
+    byChance(s, mine, place.size, middle) ||
+    (!!margin && Math.abs(mine - middle) <= margin);
+  const verdict = unclear
+    ? "near the middle"
+    : steps.find(([from]) => share > from || (from === 0.9 && share >= 0.9))![1];
   const higher = below >= above;
   const than = s.than?.(mine, higher) ?? s.more[higher ? 0 : 1];
   const of = beside.who.startsWith("the ") ? beside.who : `${count(n)} ${beside.who}`;
@@ -352,9 +383,6 @@ function standing(
       : (higher ? below : above) === n
         ? `That is ${than} than ${beside.who.startsWith("the ") ? "all of " + beside.who : `all ${count(n)} ${beside.who}`}.`
         : `That is ${than} than ${count(higher ? below : above)} of ${of}.`;
-  const margin =
-    got["margin|" + s.id]?.value ??
-    (s.margin && !s.margin.includes("|") ? got[slot([s.margin, "", year])]?.value : undefined);
   const careful = [
     typeof s.careful === "function" ? s.careful(place.kind) : s.careful,
     s.strange?.(mine, middle) &&
@@ -441,7 +469,19 @@ function apart(place: One, got: Record<string, Row>): Why | undefined {
   };
 }
 
-type Missing = { what: string; why: string; add?: string };
+type Missing = {
+  what: string;
+  why: string;
+  add?: string;
+  /** Too large for a group of its own: its number, and the largest others. */
+  alone?: {
+    did: string;
+    when: string;
+    value: number;
+    few: string;
+    others: { id: string; name: string; value: number }[];
+  };
+};
 
 /** "How do Norfolk's schools compare" is about the schools that Norfolk runs, not about Norfolk's police. */
 const kindAsked = (question: string, place: One): Kind =>
@@ -561,6 +601,15 @@ async function standings(db: D1Database, home: One, list: Subject[], wants: Want
         (biggest.length
           ? ` The largest others: ${biggest.map((p) => `${titled(p)} ${s.short(p.value)}`).join("; ")}.`
           : ""),
+      ...(biggest.length && {
+        alone: {
+          did: s.did(mine, home.kind as Kind, home.state),
+          when: s.when(years[0]),
+          value: mine,
+          few: `Too few ${called(home, "")} are close to its size to say if that is a lot.`,
+          others: biggest.map((p) => ({ id: p.id, name: titled(p), value: p.value })),
+        },
+      }),
     });
     return [];
   });
@@ -733,7 +782,12 @@ export async function together(env: Databases, places: One[], question: string, 
         if (typeof value === "number") continue;
         cannot.push({
           what: `${s.name[0].toUpperCase()}${s.name.slice(1)} in ${titled(p)}`,
-          why: isWhy(value) ? value.why : "No national record has this number.",
+          // With two places, "this one" could be either.
+          why: isWhy(value)
+            ? value.why
+                .replace("most of this number", `most of the number for ${titled(p)}`)
+                .replace("places like this one, not this one", `places like ${p.name}, not ${p.name}`)
+            : `No national record has this number for ${titled(p)}.`,
           add: s.record,
         });
       }
@@ -745,11 +799,14 @@ export async function together(env: Databases, places: One[], question: string, 
     const margins = points.map((p) => values.get(p.pk)?.["margin|" + s.id]?.value ?? 0);
     const close =
       points.length === 2 &&
-      margins.some(Boolean) &&
-      Math.abs(points[0].value - points[1].value) <= Math.hypot(...margins);
+      ((margins.some(Boolean) && Math.abs(points[0].value - points[1].value) <= Math.hypot(...margins)) ||
+        byChance(s, points[0].value, points[0].size, points[1].value, points[1].size));
     const careful = [
       typeof s.careful === "function" ? s.careful(most.kind) : s.careful,
-      close && "The survey can't tell these two apart.",
+      close &&
+        (counted.has(s.id)
+          ? "These two are so close that chance alone can explain it."
+          : "The survey can't tell these two apart."),
       filled.length &&
         `The Census Bureau filled in most of the number for ${filled.map(titled).join(" and ")} itself, so treat it as an estimate.`,
       shared.size > 1 && "These are different kinds of place, and they don't do the same jobs.",
@@ -763,6 +820,7 @@ export async function together(env: Databases, places: One[], question: string, 
         ].join(" "),
         when: `${s.when(year)}.`,
         filled: filled.map((p) => ({ id: p.id, name: titled(p) })),
+        close: close || (points.length === 2 && alike(points[0].value, points[1].value)),
         each:
           s
             .did(most.value, most.kind, most.state)

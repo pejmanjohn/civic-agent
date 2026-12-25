@@ -28,7 +28,7 @@ SOURCE = {
     "records": ["about"],
     "beside": "The annual estimates give a July 1 population alongside the five-year survey in about-people-and-homes.",
     "covers": "July 1 estimates for 2010 and each year since 2020. The 2026 release covers the U.S., states, D.C. and Puerto Rico. The 2025 release covers counties, cities, towns, townships and Puerto Rico's municipalities.",
-    "leaves_out": "These are estimates. The Bureau revises earlier years. Boundaries can change between releases. Areas overlap, so adding local figures can count people twice. No school districts or places without matching Census codes. The U.S. total excludes Puerto Rico.",
+    "leaves_out": "These are estimates. The Bureau revises earlier years. Every year is counted inside today's borders. A note says where an older list had over a quarter more or fewer. Areas overlap, so adding them counts people twice. No school districts, or places without a Census code. The U.S. total excludes Puerto Rico.",
     "updates": "Yearly, starting in December for states and in the spring for local areas",
     "next": "2027-03-31", "retrieved": "2026-12-24", "data_through": "2026-07-01",
     "license": "public domain",
@@ -115,6 +115,32 @@ def figures(doc, row, lookup):
             yield place, year, row[f"POPESTIMATE{year}"]
 
 
+# What the Bureau published at the time, inside the borders of that year. Its newest file counts every year inside today's borders.
+THEN = {year: f"2020-{year}/cities/totals/sub-est{year}.csv" for year in (2022, 2023, 2024)}
+
+
+def redrawn(cache, data, lookup):
+    """A note for each year in which a place had over a quarter more or fewer people at the time than inside its borders of today.
+    Money of such a year isn't divided by residents: Stacy, Minnesota spent for 1,700 people in 2023, and its land of today had 4,348."""
+    notes = []
+    for edition, filename in THEN.items():
+        path = cache / f"sub{edition % 100}.csv"
+        if not path.exists():
+            with urlopen(Request(BASE + filename, headers={"User-Agent": "civic-data-client/1.0"}), timeout=180) as response:
+                path.write_bytes(response.read())
+        with io.StringIO(path.read_bytes().removeprefix(b"\xef\xbb\xbf").decode("latin1"), newline="") as f:
+            for row in csv.DictReader(f):
+                level, state = row["SUMLEV"], row["STATE"]
+                place = (lookup.get(("county", state + row["COUNTY"])) if level == "050" else lookup.get(key("town", state + row["COUNTY"] + row["COUSUB"])) if level == "061"
+                         else lookup.get(("city", state + row["PLACE" if level == "162" else "CONCIT"])) if level in ("162", "170") else None)
+                for year in range(2020 if edition == 2022 else edition, edition + 1) if place else ():
+                    then, now = int(row[f"POPESTIMATE{year}"]), data[place].get(year, 0)
+                    if max(then, now) >= 50 and max(then, now) > 1.25 * min(then, now):
+                        notes.append(dict(place=place, measure="population", category="", period=str(year), kind="restated",
+                                          note=f"The Census Bureau counts this year inside today's borders. Its {edition} list, with the borders of that time, had {then:,} people here."))
+    return sorted(notes, key=lambda n: (n["place"], n["period"]))
+
+
 def proof_item(item, data, anchors, total=False):
     doc, row, column, place, year, value = item
     if data[place][year] != value:
@@ -166,9 +192,13 @@ def main(cache):
     proof = dict(documents=documents, totals=[proof_item(x, data, anchors, True) for x in TOTALS],
                  checks=[proof_item(x, data, anchors) for x in CHECKS],
                  replay=dict(doc="pop26", id_column="STATE", matches="geoid", times=1,
-                             period="2026", columns={"population": "POPESTIMATE2026"}))
+                             # The regions and divisions carry the country's code, 00. Only the country and the states are read.
+                             category_column="SUMLEV", categories={"010": "", "040": ""},
+                             period="2026", columns={"population": "POPESTIMATE2026"}, places={"00": "us"}))
     for name, obj in (("source", SOURCE), ("proof", proof)):
         (HERE / (name + ".json")).write_text(json.dumps(obj, indent=2) + "\n")
+    notes = redrawn(cache, data, lookup)
+    (HERE / "notes.json").write_text(json.dumps(notes, indent=2) + "\n")
     with (HERE / "figures.csv.gz").open("wb") as raw, gzip.GzipFile(
         filename="", fileobj=raw, mode="wb", mtime=0, compresslevel=6
     ) as gz, io.TextIOWrapper(gz, encoding="utf-8", newline="") as out:
@@ -176,7 +206,7 @@ def main(cache):
         for place, series in sorted(data.items()):
             for year, value in sorted(series.items()):
                 out.write(f"{place},population,,calendar_year,{year},{value},estimated,{year}-07-01,{origins[place, year]}\n")
-    print(len(data), "places,", sum(map(len, data.values())), "estimates")
+    print(len(data), "places,", sum(map(len, data.values())), "estimates,", len({n["place"] for n in notes}), "places with other borders at the time")
 
 
 if __name__ == "__main__":

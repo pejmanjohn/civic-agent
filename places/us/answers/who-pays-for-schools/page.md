@@ -60,7 +60,7 @@ New York's state government pays {ny_state}, and its schools spend the most, {ny
 
 - Charter schools that a district doesn't run, and private schools.
 - What Texas districts send back. Some have to give the state part of their local taxes, which it shares with other districts. We count that money as local where it was raised.
-- 18 Georgia districts whose local money the Census Bureau had to estimate. In Texas, Arkansas and South Carolina it estimated a small part of the state's money, for teachers' benefits.
+- 14 Georgia districts. The Census Bureau estimated most of their local money. It also estimated part of the local money of 4 more, which we count, and a small part of the state's money in Texas, Arkansas and South Carolina, for teachers' benefits.
 - Who really bears a tax in the end, such as renters or customers of a shop that pays property tax.
 
 ## Sources
@@ -110,6 +110,7 @@ New York's state government pays {ny_state}, and its schools spend the most, {ny
 - $2.06 billion
 - $1.30 billion
 - $2.30 billion
-- 18 Georgia
+- 14 Georgia
+- 4 more
 - 2022-23
 - nearly 90%

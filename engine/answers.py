@@ -61,6 +61,7 @@ CHARTS = {
     "dots": "Every place on one scale, a few of them named",
     "steps": "How one number becomes another, piece by piece",
     "shares": "Parts of one whole",
+    "slip": "A property tax receipt, for a page's 'your place' block",
     "pace": "Money over time against prices and population. The house chart",
     "grew": "Which parts grew, ranked, and whether each beat prices",
     "multiples": "Many places on one scale",
@@ -72,7 +73,7 @@ CHARTS = {
     "tally": "One dot for each thing counted, two counts side by side at the same size",
 }
 UNITS = {"usd", "usd_per_person", "usd_per_student", "usd_per_1000_av", "percent", "count", "times", "index"}
-ONE_PLACE = {"bars", "columns", "lines", "versus"}  # charts that need only the reader's own place
+ONE_PLACE = {"bars", "columns", "lines", "versus", "slip"}  # charts that need only the reader's own place
 IN_A_FILE = 400  # places in one file for the "your place" box
 FEW = 1000  # places of one kind that a page can name one by one
 HEADLINE = 20  # words in heavy type on a page about the country. When everything is heavy, nothing is the answer

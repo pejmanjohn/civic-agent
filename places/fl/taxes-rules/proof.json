@@ -1,0 +1,238 @@
+{
+ "documents": [
+  {
+   "id": "pt112",
+   "url": "https://floridarevenue.com/property/Documents/pt112.pdf",
+   "sha256": "6b9c59860fb771935a391a5f79ef8cc8ae38358a19faf63388ca34d5499df6e7",
+   "official": "The Florida Department of Revenue's own site. The state's economists link to it.",
+   "official_url": "https://edr.state.fl.us/Content/local-government/data/county-municipal/index.cfm"
+  },
+  {
+   "id": "saveourhomes",
+   "url": "https://www.floridarevenue.com/property/Documents/SaveOurHomes.pdf",
+   "sha256": "f139676c50876b05b1693581bd4480b1efd246371d1a5dc984ab930b4ab02a64",
+   "official": "The Florida Department of Revenue's own site. The state's economists link to it.",
+   "official_url": "https://edr.state.fl.us/Content/local-government/data/county-municipal/index.cfm"
+  },
+  {
+   "id": "pto-bul-26-21",
+   "url": "https://floridarevenue.com/property/Documents/PTO_BUL_26-21.pdf",
+   "sha256": "3160c32a9c7bb4fc68ff01b915d4cdd29a3f27eaf336375567ba185fb5d59bf1",
+   "official": "The Florida Department of Revenue's own site. The state's economists link to it.",
+   "official_url": "https://edr.state.fl.us/Content/local-government/data/county-municipal/index.cfm"
+  },
+  {
+   "id": "196",
+   "url": "https://www.flsenate.gov/Laws/Statutes/2026/196.031",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "cpi-homestead-exemption",
+   "url": "https://floridarevenue.com/property/Documents/cpi_homestead_exemption.pdf",
+   "sha256": "b55e7993ff02074e2ea846eb469abaa282a34fcba2472c5bf4358df77ce9549a",
+   "official": "The Florida Department of Revenue's own site. The state's economists link to it.",
+   "official_url": "https://edr.state.fl.us/Content/local-government/data/county-municipal/index.cfm"
+  },
+  {
+   "id": "additionalhomesteadexemptions",
+   "url": "https://floridarevenue.com/property/Documents/AdditionalHomesteadExemptions.pdf",
+   "sha256": "40fdc23893949ec06a25509260e0f298daebaf475ab57cb07e50a2d7e4b1f4e5",
+   "official": "The Florida Department of Revenue's own site. The state's economists link to it.",
+   "official_url": "https://edr.state.fl.us/Content/local-government/data/county-municipal/index.cfm"
+  },
+  {
+   "id": "196-2",
+   "url": "https://www.flsenate.gov/Laws/Statutes/2026/196.202",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "196-3",
+   "url": "https://www.flsenate.gov/Laws/Statutes/2026/196.081",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "196-4",
+   "url": "https://www.flsenate.gov/Laws/Statutes/2026/196.24",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "194",
+   "url": "https://www.flsenate.gov/Laws/Statutes/2026/194.011",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "article7",
+   "url": "https://www.flsenate.gov/Laws/Constitution/Article7",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "gt800019",
+   "url": "https://floridarevenue.com/Forms_library/gt800019.pdf",
+   "sha256": "414881be5a89c8ea716e49434b00397f29a1f6ece41e85e7e6601635ba950e0a",
+   "official": "The Florida Department of Revenue's own site. The state's economists link to it.",
+   "official_url": "https://edr.state.fl.us/Content/local-government/data/county-municipal/index.cfm"
+  },
+  {
+   "id": "dr15dss-27",
+   "url": "https://floridarevenue.com/Forms_library/current/dr15dss_27.pdf",
+   "sha256": "084ec72281e0522d911007fd37a1474d13aede5f5e429f8065f6bab7b887d353",
+   "official": "The Florida Department of Revenue's own site. The state's economists link to it.",
+   "official_url": "https://edr.state.fl.us/Content/local-government/data/county-municipal/index.cfm"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "pt112",
+   "as_printed": "the property appraiser assesses it at just value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "saveourhomes",
+   "as_printed": "Save Our Homes Annual Increase"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "saveourhomes",
+   "as_printed": "2026 2.7% 2.7%"
+  },
+  {
+   "entry": "yearly-rise-other",
+   "doc": "pto-bul-26-21",
+   "as_printed": "Reduces the annual cap on assessment increases for non-homestead properties from 10% to 5%"
+  },
+  {
+   "entry": "own-home",
+   "doc": "196",
+   "as_printed": "an additional exemption of up to $25,000 on the assessed valuation greater than $50,000 for all levies other than school district levies"
+  },
+  {
+   "entry": "own-home",
+   "doc": "196",
+   "as_printed": "A person who, on January 1, has the legal title or beneficial title in equity to real property"
+  },
+  {
+   "entry": "own-home-amount",
+   "doc": "cpi-homestead-exemption",
+   "as_printed": "2026 2.7% $26,411"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "pto-bul-26-21",
+   "as_printed": "exempting assessed value up to $150,000 in 2027 and up to $250,000 in 2028"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "pto-bul-26-21",
+   "as_printed": "individuals who are not Florida residents as of December 31, 2026"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "pto-bul-26-21",
+   "as_printed": "with eligibility for the increased exemption beginning with the fifth year of exemption"
+  },
+  {
+   "entry": "over-65",
+   "doc": "additionalhomesteadexemptions",
+   "page": 1,
+   "as_printed": "An exemption not exceeding $50,000 to any person"
+  },
+  {
+   "entry": "over-65",
+   "doc": "additionalhomesteadexemptions",
+   "page": 1,
+   "as_printed": "is 65 or older, and whose household income does not exceed the household income limitation"
+  },
+  {
+   "entry": "over-65",
+   "doc": "additionalhomesteadexemptions",
+   "page": 1,
+   "as_printed": "Some counties or city governments have adopted local ordinances"
+  },
+  {
+   "entry": "over-65-long-time",
+   "doc": "additionalhomesteadexemptions",
+   "page": 1,
+   "as_printed": "with a just value less than $250,000"
+  },
+  {
+   "entry": "over-65-long-time",
+   "doc": "additionalhomesteadexemptions",
+   "page": 1,
+   "as_printed": "permanent residence on the property for at least 25 years"
+  },
+  {
+   "entry": "disability",
+   "doc": "196-2",
+   "as_printed": "Property to the value of $5,000 of every widow, widower, blind person, or totally and permanently disabled person"
+  },
+  {
+   "entry": "veterans",
+   "doc": "196-3",
+   "as_printed": "certifying that the veteran is totally and permanently disabled is exempt from taxation"
+  },
+  {
+   "entry": "veterans",
+   "doc": "196-3",
+   "as_printed": "if the veteran is a permanent resident of this state on January 1 of the tax year for which exemption is being claimed"
+  },
+  {
+   "entry": "veterans-partial",
+   "doc": "196-4",
+   "as_printed": "disabled to a degree of 10 percent or more by misfortune or while serving during a period of wartime service"
+  },
+  {
+   "entry": "veterans-partial",
+   "doc": "196-4",
+   "as_printed": "Property to the value of $5,000 of such a person is exempt from taxation"
+  },
+  {
+   "entry": "appeal",
+   "doc": "194",
+   "as_printed": "on or before the 25th day following the mailing of notice by the property appraiser"
+  },
+  {
+   "entry": "state-part",
+   "doc": "article7",
+   "as_printed": "No state ad valorem taxes shall be levied upon real estate or tangible personal property"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "gt800019",
+   "as_printed": "in addition to Florida’s general sales tax of 6 percent"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "gt800019",
+   "as_printed": "A few counties do not impose the surtax"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "dr15dss-27",
+   "page": 1,
+   "as_printed": "Collier None"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "dr15dss-27",
+   "page": 1,
+   "as_printed": "Hamilton 2%"
+  },
+  {
+   "entry": "sales-tax-range",
+   "doc": "dr15dss-27",
+   "page": 1,
+   "as_printed": "Gadsden 2%"
+  },
+  {
+   "entry": "yearly-rise-other",
+   "doc": "pto-bul-26-21",
+   "as_printed": "was approved by Florida voters in the November 3, 2026, general election"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "pto-bul-26-21",
+   "as_printed": "was approved by Florida voters in the November 3, 2026, general election"
+  }
+ ]
+}

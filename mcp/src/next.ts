@@ -1,14 +1,55 @@
+import { isAbout, parted, subjectOf, type Subject } from "./about.ts";
 import { cardFor } from "./cards.ts";
 import { publicBase, repository } from "./config.ts";
 import type { Databases } from "./data.ts";
 import { ask, asked, early, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
 import { locate, normalize } from "./lookup.ts";
 import { withNeighbors, wrongPage } from "./links.ts";
-import { bare, isReading, key, letGo, mineOf, nextInLine, room, type Hold } from "./keep.ts";
-import { aboutLists, boost, listed, nameOf, own, whose, work, type Government, type Item } from "./wanted.ts";
+import {
+  bare,
+  isReading,
+  key,
+  letAllGo,
+  giveBack,
+  letGo,
+  mineOf,
+  needed,
+  nextInLine,
+  order,
+  room,
+  unheld,
+  type Hold,
+  type Offer,
+} from "./keep.ts";
+import { measured } from "./minutes.ts";
+import { failed, notYet, resting, turn, wordOf } from "./tried.ts";
+import {
+  aboutLists,
+  boost,
+  calls,
+  confirm,
+  listed,
+  nameOf,
+  own,
+  published,
+  whose,
+  work,
+  type Government,
+  type Item,
+} from "./wanted.ts";
 
 export type Spot = Government & { stateName: string | null; home: string | null; facts: string | null };
 type Waiting = Pick<Now, "id" | "place" | "name" | "record" | "since" | "pull"> & { step: string };
+/** What somebody asked for. */
+type Want = {
+  place?: Spot;
+  record?: string;
+  id?: string;
+  about?: Subject;
+  /** What they have. In a loop, what is left. */
+  minutes?: number;
+  reading: boolean;
+};
 
 const columns = "p.id,p.name,p.kind,p.state,p.county,p.population,p.population_year,p.website,p.function";
 const RECORD =
@@ -75,11 +116,12 @@ function withAsked(list: Item[], wanted: Item[]) {
 async function serving(env: Databases, place: Government) {
   const counties = place.kind === "county" ? [place.id] : place.county.split("|").filter(Boolean);
   if (!counties.length) return [];
+  // The + keeps SQLite from starting with every school in the country. A test in look.test.mjs holds it to that.
   const { results } = await env.DB_us.prepare(
     `SELECT ${columns} FROM places p WHERE p.active=1 AND p.id<>?1 AND p.pk IN (
       WITH here AS (SELECT pk FROM places WHERE id IN (SELECT value FROM json_each(?2)))
       SELECT pk FROM here UNION SELECT place FROM counties WHERE county IN (SELECT pk FROM here))
-      AND (p.kind IN ('county','school','district') OR (?3 AND p.kind='city')) ORDER BY p.population DESC,p.name`,
+      AND (+p.kind IN ('county','school','district') OR (?3 AND +p.kind='city')) ORDER BY p.population DESC,p.name`,
   )
     .bind(place.id, JSON.stringify(counties), place.kind === "county" || place.kind === "school" ? 1 : 0)
     .all<Government>();
@@ -131,13 +173,17 @@ const toRead = (n: Waiting): Item => ({
   notes: "",
   asked: 0,
   score: 0,
+  minutes: 5,
   pull: n.pull,
 });
 
 /** The checked files that would fill a square here. For a state, all of its own. */
 export async function statewide(env: Databases, place: Spot, list: Item[], mine: Item[]) {
   const { covers } = await aboutLists(env.ASSETS);
-  if (place.id === place.state) return list.filter((i) => i.kind !== "check" && covers[i.id]);
+  // A state's own files, first those that a question waits for, the question nearest to its answer first.
+  const waits = (i: Item) => (i.set && !i.row ? i.set.of - i.set.have : 1000);
+  if (place.id === place.state)
+    return list.filter((i) => i.kind !== "check" && covers[i.id]).sort((a, b) => waits(a) - waits(b));
   if (work(place) === "Colleges") return [];
   const lacks = new Set(mine.map((i) => i.record));
   const found = list.filter(
@@ -148,51 +194,87 @@ export async function statewide(env: Databases, place: Spot, list: Item[], mine:
   return place.kind === "school" ? found.sort((a, b) => covers[a.id].length - covers[b.id].length) : found;
 }
 
-/** Where to look for something to take, nearest first. Each ring is in order of use. */
+/** Where to look for something to take, nearest first. Each ring is in order of use. The last one is the whole country, by
+    the lines of registry/order.json. `lacks` is everything the place itself is missing, whether it fits or not. */
 export async function rings(
   env: Databases,
   ctx: ExecutionContext,
-  place: Spot | undefined,
-  reading: boolean,
-): Promise<Item[][]> {
-  const [said, country, wanted] = await Promise.all([
-    file(env, ctx),
-    listed(env.ASSETS, "us"),
-    sought(env, ctx),
-  ]);
+  want: Want,
+): Promise<{ around: Offer[][]; lacks: Item[] }> {
+  const { place, about, minutes, reading } = want;
+  const [said, wanted, took] = await Promise.all([file(env, ctx), sought(env, ctx), measured(env, ctx)]);
   const waiting = said.now.filter((n) => n.step === "checked" && n.record !== "payments").map(toRead);
-  const inState = (i: Item) => i.place.split("/")[0] === place?.state;
-  const reads = (list: Item[]) => list.filter((i) => i.kind === "check" && !i.pull);
-  const adds = (list: Item[]) => list.filter((i) => i.kind !== "check");
-  if (!place) {
-    if (reading) return [waiting, reads(country)];
-    // The country's list holds 400 things. On a busy day somebody with no place in mind gets one from any state.
-    const states = [...new Set(country.map((i) => i.place.split("/")[0]))];
-    const any = states[Math.floor(Math.random() * states.length)];
-    return [adds(withAsked(country, wanted)), waiting, any ? adds(await listed(env.ASSETS, any)) : []];
-  }
+  const { lists, counted, all } = await needed(env, ctx, said, waiting, wanted);
+  const everywhere = order.flatMap((line) => (line === "reads" ? [] : lists[line]));
+  const near = place ? await around(env, ctx, place, reading, waiting, wanted) : [];
+  const lacks = reading ? [] : near.slice(0, ownRings).flat();
+  const rows = [
+    ...near.map((ring) => counted(ring.flatMap((i) => turn(i, all) ?? []))),
+    reading ? lists.again : everywhere,
+  ];
+  const answered = new Set(said.rows.map((r) => r.id));
+  // An item made later has no words yet. It is a town's record, or a council.
+  const fits = (i: Offer) =>
+    !((i as Item).row && answered.has(i.id)) &&
+    (!minutes || ((i as Item).minutes ?? (i.kind === "confirm" ? 3 : 10)) <= minutes) &&
+    (!about || (i.title === undefined ? about === "council" && i.kind === "confirm" : isAbout(about)(i)));
+  const timed = (i: Offer): Offer =>
+    i.title === undefined || !took[i.format] || i.row ? i : { ...i, minutes: took[i.format] };
+  const fitting = rows.map((ring) => ring.map(timed).filter(fits));
+  if (!minutes || minutes >= short) return { around: fitting, lacks };
+  // With a few minutes, what is done in a few minutes comes first: a council on a system we read, then a read, then the rest.
+  const quick = (i: Offer) => ["confirm", "check"].indexOf(i.kind);
+  const [last, ...rest] = fitting.toReversed();
+  const first = rest.flat().filter((i) => quick(i) >= 0);
+  const second = [...last].sort((a, b) => Number(quick(a) < 0) - Number(quick(b) < 0));
+  return { around: [first.sort((a, b) => quick(a) - quick(b)), ...rest.toReversed(), second], lacks };
+}
+/** Less than this is a short visit. */
+const short = 15;
+/** The first rings of `around` are about the place itself. The others are about whoever serves it, and its state. */
+const ownRings = 3;
+
+/** What is near one place: its council, the state's files that fill a square of it, its own squares, those of whoever serves it, and its state. */
+async function around(
+  env: Databases,
+  ctx: ExecutionContext,
+  place: Spot,
+  reading: boolean,
+  waiting: Item[],
+  wanted: Item[],
+): Promise<Item[][]> {
+  const inState = (i: Item) => i.place.split("/")[0] === place.state;
   const list = await listed(env.ASSETS, place.state);
-  const near = [...waiting.filter(inState), ...reads(list)];
-  if (reading) return [near, waiting, reads(country)];
-  const [mine, around] = await Promise.all([
+  const near = [...waiting.filter(inState), ...list.filter((i) => i.kind === "check" && !i.pull)];
+  if (reading) return [near];
+  const [mine, serve, about, index] = await Promise.all([
     missing(env, place, place.home),
     serving(env, place).catch(() => []),
+    aboutLists(env.ASSETS),
+    published(env.ASSETS, "/wanted/keep/index.json", { finds: [] as Item[] }),
   ]);
   const files = await statewide(env, place, list, mine);
   // A page an agent found comes first, then one a neighbor sent, then what nobody has a page for.
-  const sent = await withNeighbors(env, mine);
-  const order = (i: Item) => ["opened", "found", "sent", "none"].indexOf(i.known);
-  const own = sent.some((i) => i.known === "sent") ? [...sent].sort((a, b) => order(a) - order(b)) : mine;
+  const sent = await withNeighbors(env, ctx, mine);
+  const known = (i: Item) => ["opened", "found", "sent", "none"].indexOf(i.known);
+  const own = sent.some((i) => i.known === "sent") ? [...sent].sort((a, b) => known(a) - known(b)) : mine;
   const times = new Map(wanted.map((i) => [i.id, i.asked]));
   const count = (items: Item[]) =>
     items.map((i) => (times.has(i.id) ? { ...i, asked: times.get(i.id)! } : i));
+  const council = mine.some((i) => i.record === "laws") && about.confirm[place.id];
   return [
+    council ? [confirm(place, council)] : [],
     count(files),
     count(own).sort((a, b) => b.asked - a.asked),
-    count(across(around)),
+    count(across(serve)),
     near,
-    adds(withAsked(list, wanted.filter(inState))),
-    adds(withAsked(country, wanted)),
+    [
+      ...withAsked(
+        list.filter((i) => i.kind !== "check"),
+        wanted.filter(inState),
+      ),
+      ...index.finds.filter(inState),
+    ],
   ];
 }
 
@@ -238,17 +320,78 @@ export const onlyLooks = ({ method, headers }: Pick<Request, "method" | "headers
   // "ChatGPT-User/1.0; +https://openai.com/bot" is somebody's agent. The address in it says nothing.
   looker.test((headers.get("user-agent") ?? "").replace(/\+?https?:\S+/g, " "));
 
-/** Hands the first free thing to one person. One statement picks and writes, so two people at once can't get the same. */
-async function claim(env: Databases, token: string, keys: string[]) {
+/** The first free thing. What didn't work out for somebody yesterday rests, except for a person who asks for exactly that. */
+const pick = (came: number) => `FROM json_each(?1) c
+  WHERE ${unheld("?2")} AND (c.value=?3 OR c.value NOT IN (${resting(came)})) ORDER BY c.key LIMIT 1`;
+/** Hands it to one person. One statement picks and writes, so two people at once can't get the same. */
+async function claim(env: Databases, token: string, keys: string[], came: number, named = "") {
   const now = Date.now();
   const [taken, others] = await env.LIVE.batch<Hold>([
     env.LIVE.prepare(
-      `INSERT INTO holds(token,id,at) SELECT ?1,c.value,?2 FROM json_each(?3) c
-      WHERE c.value NOT IN (SELECT id FROM holds WHERE at>?4) ORDER BY c.key LIMIT 1 RETURNING id,at`,
-    ).bind(token, now - early, JSON.stringify(keys), now - held),
+      `INSERT INTO holds(token,id,at) SELECT ?4,c.value,?5 ${pick(came)} RETURNING id,at`,
+    ).bind(JSON.stringify(keys), now - held, named, token, now - early),
     env.LIVE.prepare(out).bind(now - held, token),
   ]);
   return { mine: taken.results.at(0), others: others.results };
+}
+/** What `claim` would give, for somebody who only looks. It writes nothing, so everybody else can still have it. */
+const wouldGet = (env: Databases, keys: string[], came: number, named = "") =>
+  env.LIVE.prepare(`SELECT c.value id ${pick(came)}`)
+    .bind(JSON.stringify(keys), Date.now() - held, named)
+    .first<{ id: string }>();
+
+/** There is something to show: a page that we know and that lets programs in. */
+const hasPage = (i: Item) => !!i.where && i.known !== "none" && i.kind !== "link" && i.kind !== "check";
+/** For somebody who only looks: what the place itself is missing, then its state, then the country, and records to read last. In
+    each, a page that somebody has opened comes before one that a machine found. Without a page, only the place's own is worth
+    showing. The open pull request for something has the same id as the gap that it fills, so this goes by the key. */
+function toShow(items: Item[], lacks: Item[], state = "") {
+  const own = new Set(lacks.map(key));
+  const rank = (i: Item) => {
+    if (i.kind === "check") return 8;
+    const page = !hasPage(i) ? 2 : i.known === "opened" ? 0 : 1;
+    if (own.has(key(i))) return page;
+    return page === 2 ? 7 : (i.place.split("/")[0] === state ? 3 : 5) + page;
+  };
+  return [...items].sort((a, b) => rank(a) - rank(b));
+}
+/** What somebody who looks hears when there is no page to show for the place they named. */
+async function lacking(
+  env: Databases,
+  place: Spot,
+  take: Item,
+  items: Item[],
+  lacks: Item[],
+  busy: (i: Item) => boolean,
+) {
+  if (!lacks.length) {
+    // New York City runs all of the Bronx, so what there is stands on the city's page.
+    const { squares } = await cardFor(env.ASSETS, place.id);
+    const others = [...new Set(Object.values(squares).flatMap((s) => (s as { elsewhere?: string }).elsewhere || []))];
+    const runs = others.length === 1 ? await spot(env.DB_us, others[0]) : undefined;
+    const why = runs
+      ? `, because ${runs.name} runs it: ${publicBase}/${runs.id}`
+      : `. What is here: ${publicBase}/${place.id}`;
+    return `Nothing is missing for ${place.name}${why}. This is the nearest thing that is missing.`;
+  }
+  if (!lacks.some((i) => key(i) === key(take)))
+    return lacks.every(busy)
+      ? `Somebody is adding everything that is missing for ${place.name} already, so this is the nearest thing that is free.`
+      : undefined;
+  if (take.known !== "none") return;
+  const names = items
+    .filter((i) => i.known === "none" && lacks.some((l) => key(l) === key(i)))
+    .slice(0, 3)
+    .map((i) => calls(i.record, place.kind));
+  const what = names.length > 1 ? names.slice(0, -1).join(", ") + " or " + names.at(-1) : names[0];
+  const them = names.length > 1 ? "them" : "it";
+  // Without a page of its own, an item has the place's website.
+  const site = take.where;
+  const start = `Nobody has added ${whose(place.name)} ${what} yet, and we know `;
+  // Some of our addresses came in capitals.
+  return site
+    ? `${start}no page for ${them}, so start at its own website: ${URL.canParse(site) ? new URL(site).href : site}`
+    : `${start}neither a page for ${them} nor its own website.`;
 }
 
 function random() {
@@ -272,6 +415,8 @@ function then(item: Item, token: string | null) {
   // The command says that work began, with the token that came with it.
   const mine = token ? ` --token ${token}` : "";
   if (item.kind === "check") return "Clone the project and run: ./civic read " + item.id + mine;
+  if (item.row)
+    return `Clone the project and look. Then write what you found into its line of ${item.row}: ./civic row ${item.id}${mine}`;
   if (item.kind === "update")
     return `Clone the project and bring places/${item.id} up to date, as skills/add-a-place/SKILL.md says.`;
   const start = "clone the project and run: ./civic new " + item.id + mine;
@@ -279,6 +424,27 @@ function then(item: Item, token: string | null) {
   return item.known === "none"
     ? "Find the official page. Then: " + start
     : "A person has to open the page and save the file. Then: " + start;
+}
+
+/** A look holds nothing. This address gives exactly the same thing, and holds it. */
+const sayYes = (item: Item) =>
+  `Nothing is held yet. If they say yes, open ${publicBase}/next/${item.id}${item.kind === "check" ? "?kind=check" : ""} and do what “then” says there. That holds it for them.`;
+
+const plural: Record<string, string> = { state: "states", city: "cities" };
+/** The question this one belongs to, in words that somebody can say. `name` is the state or the city it is about. */
+function setLine({ set, kind, row }: Item, name: string) {
+  if (!set) return;
+  const { title, have, unread, coming = 0, of, each } = set;
+  const there = have + unread;
+  const start = `“${title}” We need ${of} ${plural[each] ?? "lists"} to answer that. `;
+  const is = (n: number) => `${n} ${n === 1 ? "is" : "are"}`;
+  const come = coming ? `${there ? ` and ${coming}` : `. ${is(coming)}`} on the way` : "";
+  const are = (there ? is(there) + " in" : "None is in yet") + come;
+  if (kind === "check")
+    return `${start}${are}, and this is ${unread > 1 ? `one of ${unread} that nobody has` : "the only one that nobody has"} read again.`;
+  if (row) return `${start}${are}, and ${name} waits for somebody to find its file.`;
+  const mine = there + coming + 1;
+  return `${start}${are}, and ${name} ${mine === 1 ? "is the first" : mine === of ? "is the last" : `makes ${mine}`}.`;
 }
 
 const answer = (data: unknown, status = 200, more: Record<string, string> = {}) =>
@@ -310,12 +476,12 @@ async function meant(db: D1Database, said: string, path: boolean) {
   return { places, missing };
 }
 
-/** Two places can share a name and a state. Then the county tells them apart. */
+/** Two places can share a name and a state. Then the county tells them apart. It starts with the few ids, and `counties` has no index by place. */
 async function which(db: D1Database, ids: string[]) {
   const { results } = await db
     .prepare(
-      `SELECT p.id,p.name,p.state,s.name stateName,(SELECT group_concat(c.name,' and ') FROM counties x JOIN places c ON c.pk=x.county WHERE x.place=p.pk) counties
-      FROM places p LEFT JOIN places s ON s.id=p.state JOIN json_each(?) j ON j.value=p.id ORDER BY j.key LIMIT 8`,
+      `SELECT p.id,p.name,p.state,s.name stateName,(SELECT group_concat(c.name,' and ') FROM places c WHERE c.id IN (SELECT value FROM json_each('["'||replace(p.county,'|','","')||'"]'))) counties
+      FROM json_each(?) j JOIN places p ON p.id=j.value LEFT JOIN places s ON s.id=p.state ORDER BY j.key LIMIT 8`,
     )
     .bind(JSON.stringify(ids))
     .all<{ id: string; name: string; state: string; stateName: string | null; counties: string | null }>();
@@ -363,16 +529,42 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     return token
       ? wrongPage(env, token, wrong.slice(0, 200), Date.now() - held)
       : answer({ error: "Send the token that came with it, too." }, 400);
-  if (query.has("keep")) return keepGoing(env, ctx, address, token, drop, query.get("kind") === "check");
-  if (drop !== null) {
+  if (query.has("stop"))
+    return token
+      ? answer({ stopped: await letAllGo(env, token, query.get("open")?.split(",").slice(0, 50)) })
+      : answer({ error: "Send the token that came with it, too." }, 400);
+  const fail = query.get("failed")?.slice(0, 200);
+  const skip = query.get("skipped")?.slice(0, 200);
+  const look = query.has("look");
+  // Somebody who looks at what an agent that keeps going would get isn't one yet.
+  const keep = query.has("keep") && !look;
+  const tell = fail ?? skip;
+  if (token && tell) {
+    const { lists } = await needed(env, ctx, await file(env, ctx), [], []);
+    const item = Object.values(lists)
+      .flat()
+      .find((i) => i.id === tell) as Item | undefined;
+    // Skipping is no failure. Only a newer one that isn't out yet rests, or everybody would look for it in turn. Where our
+    // weekly job has seen a newer one, nobody can say that there is none.
+    const dated = item?.kind === "update" && !lists.due.some((i) => i.id === tell);
+    const word = fail ? wordOf(query.get("word")) : dated ? notYet : undefined;
+    if (word) await failed(env, { token, id: tell, word, row: item?.rev ?? "", address });
+  }
+  const over = tell ?? drop;
+  if (keep && token && over) {
+    if (!tell) await giveBack(env, token, over);
+    await letGo(env, token, over);
+  }
+  if (!keep && over !== null) {
     if (!token) return answer({ error: "Send the token that came with it, too." }, 400);
     const { meta } = await env.LIVE.prepare("DELETE FROM holds WHERE token=? AND id IN (?,?,?)")
-      .bind(token, drop, "check:" + drop, "again:" + drop)
+      .bind(token, over, "check:" + over, "again:" + over)
       .run();
-    return answer({ dropped: meta.changes ? drop : null });
+    return answer({ [fail ? "failed" : "dropped"]: meta.changes ? over : null });
   }
 
-  const before = token
+  // A loop says each time what it wants. Somebody else gets the same thing again.
+  const before = token && !keep
     ? await env.LIVE.prepare(
         "SELECT id,at FROM holds WHERE token=?1 OR (token>?1||'.' AND token<?1||'/') ORDER BY at DESC LIMIT 1",
       )
@@ -381,14 +573,20 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
         .catch(() => null)
     : null;
   const reading = before && !said ? isReading(before.id) : query.get("kind") === "check";
-  const anywhere = !said || ANYWHERE.test(said);
+  const time = Number(query.get("minutes"));
+  const minutes = time > 0 && time < 100_000 ? time : undefined;
+  // "schools in oregon" is a subject and a place, and "police" is a subject anywhere.
+  const parts = said && !RECORD.test(said) && !ID.test(said) ? parted(said) : undefined;
+  const about = subjectOf(query.get("about")) ?? parts?.about;
+  const where = parts ? parts.place : said;
+  const anywhere = !where || ANYWHERE.test(where);
   const looked = anywhere
     ? {
         place: before
           ? ((await spot(env.DB_us, bare(before.id).replace(/\/[^/]*$/, ""))) ?? undefined)
           : undefined,
       }
-    : await meant(env.DB_us, said, !!path);
+    : await meant(env.DB_us, where, !!path);
   if (!anywhere && !looked.place) {
     const near =
       "places" in looked && looked.places?.length
@@ -410,17 +608,31 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   }
   const named = "id" in looked ? looked : undefined;
   let place = looked.place;
-  const [around, { now: pulls }] = await Promise.all([rings(env, ctx, place, reading), file(env, ctx)]);
+  // Somebody who names one record gets that one, however long it takes.
+  const want: Want = { place, about, minutes: named ? undefined : minutes, reading };
+  let note: string | undefined;
+  let { around, lacks } = await rings(env, ctx, want);
+  if (about && !around.flat().length) {
+    note = `Nothing about ${inSentence(about)} is needed ${place ? "here " : ""}right now, so this is what is needed most.`;
+    ({ around, lacks } = await rings(env, ctx, { ...want, about: undefined }));
+  }
+  if (keep) return keepGoing(env, ctx, address, token, around.flat(), want, note);
+  const { now: pulls, counts } = await file(env, ctx);
 
   const all = new Map<string, { item: Item; ring: number }>();
+  // What has to be made first is for agents that keep going. A town's own records are here already.
   around.forEach((ring, n) =>
-    ring.forEach((item) => all.has(key(item)) || all.set(key(item), { item, ring: n })),
+    ring.forEach(
+      (item) =>
+        item.title === undefined || all.has(key(item)) || all.set(key(item), { item, ring: n }),
+    ),
   );
   if (named?.record && place && all.has(place.id + "/" + named.record))
     ctx.waitUntil(ask(env, address, { place: place.id, record: named.record }));
 
-  const free = [...all.values()].map((x) => x.item).filter((i) => i.kind === "check" || !sent(pulls, i));
-  const first = free.filter((i) => key(i) === before?.id || i.id === named?.id);
+  const offered = [...all.values()].map((x) => x.item).filter((i) => i.kind === "check" || !sent(pulls, i));
+  const items = look && !reading ? toShow(offered, lacks, place?.state) : offered;
+  const first = items.filter((i) => key(i) === before?.id || i.id === named?.id);
   let take: Item | undefined;
   let hold: { held_until: string; token: string } | { held_until: null; token: null } = {
     held_until: null,
@@ -431,13 +643,17 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     take = all.get(before.id)!.item;
     hold = { held_until: stamp(before.at + held), token: token! };
     others = await claimed(env, token!);
+  } else if (look) {
+    const keys = [...first, ...items.filter((i) => !first.includes(i))].map(key);
+    const got = await wouldGet(env, keys, counts.sent_7d, named?.id).catch(() => null);
+    take = got ? all.get(got.id)!.item : items[0];
+    others = await claimed(env, "");
   } else {
     const fresh = random();
     const may = (await env.HOLDS.limit({ key: address })).success;
+    const keys = [...first, ...items.filter((i) => !first.includes(i))].map(key);
     const got = may
-      ? await claim(env, fresh, [...first, ...free.filter((i) => !first.includes(i))].map(key)).catch(
-          () => undefined,
-        )
+      ? await claim(env, fresh, keys, counts.sent_7d, named?.id).catch(() => undefined)
       : undefined;
     others = got?.others ?? (await claimed(env, ""));
     if (got?.mine) {
@@ -446,23 +662,41 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     }
   }
   const busyIds = new Set(others.map((h) => h.id));
-  const left = free.filter((i) => !busyIds.has(key(i)) && i !== take);
+  const left = items.filter((i) => !busyIds.has(key(i)) && i !== take);
   // Nothing is held here for somebody who asks often, or when every last thing is taken. They still get an answer.
-  take ??= left[Math.floor(Math.random() * Math.min(5, left.length))] ?? free[0];
-  if (!take) return answer({ error: "Nothing is left to hand out here right now. Try another place." }, 404);
+  take ??= left[Math.floor(Math.random() * Math.min(5, left.length))] ?? items[0];
+  if (!take)
+    return anywhere
+      ? answer({ take: null, wait: 86400, say: nothing(false, minutes) })
+      : answer({ error: "Nothing is left to hand out here right now. Try another place." }, 404);
   place ??= (await spot(env.DB_us, take.place)) ?? undefined;
   const ring = all.get(key(take))!.ring;
   // The country's list is the last thing to offer somebody who named a place.
   const offers = left.filter((i) => i !== take).map((item) => ({ item, ring: all.get(key(item))!.ring }));
   const close = place && !anywhere ? offers.filter((o) => o.ring < around.length - 1) : offers;
-  const nearby = around.slice(0, place && !anywhere ? 3 : 1).flat();
-  const [mine, other] = await withNeighbors(env, [
-    take,
-    (close.find((o) => o.ring !== ring) ?? close[0] ?? offers[0])?.item,
-  ]);
+  const nearby = around.slice(0, place && !anywhere ? 4 : 1).flat();
+  // Somebody who named a town can get a file about its state.
+  const whom = !take.set
+    ? ""
+    : take.place === place?.id
+      ? place.name
+      : take.place === place?.state
+        ? place.stateName
+        : (await spot(env.DB_us, take.place))?.name;
+  const second =
+    (look && !reading && (left.find((i) => hasPage(i) && i.where !== take.where) ?? left.find(hasPage))) ||
+    (close.find((o) => o.ring !== ring) ?? close[0] ?? offers[0])?.item;
+  const [mine, other] = await withNeighbors(env, ctx, [take, second]);
+  if (look && place && !anywhere && !reading) {
+    const busy = (i: Item) => busyIds.has(key(i)) || !!sent(pulls, i);
+    const shown = named ? [mine] : [mine, ...left];
+    note = [note, await lacking(env, place, mine, shown, lacks, busy)].filter(Boolean).join(" ") || undefined;
+  }
   return answer({
     place: place && { id: place.id, name: place.name, state: place.stateName ?? "" },
     say: place && sentence(place),
+    note,
+    set_line: setLine(mine, whom ?? ""),
     take: { ...mine, ...hold },
     or: other,
     busy: nearby
@@ -476,8 +710,21 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
             : [];
       })
       .slice(0, 5),
-    then: then(take, hold.token),
+    then: look && !hold.token ? sayYes(take) : then(take, hold.token),
   });
+}
+
+const inSentence = (about: Subject) =>
+  ({ police: "the police", council: "councils" })[about as string] ?? about;
+
+/** What somebody hears when there is nothing for them. A town nearly always has gaps, so that is the way on. */
+function nothing(taken: boolean, minutes?: number, place?: Spot) {
+  const start = minutes
+    ? "Nothing that fits into the time you have is needed right now."
+    : taken
+      ? "Everything on the list is taken right now."
+      : "Nothing is needed right now.";
+  return start + " Thank you." + (place ? "" : " Your own town may still have gaps. Ask for it by name.");
 }
 
 /** The next thing for an agent that keeps going. Its token stays the same all the way. */
@@ -486,34 +733,49 @@ async function keepGoing(
   ctx: ExecutionContext,
   address: string,
   token: string | undefined,
-  drop: string | null,
-  reading: boolean,
+  offers: Offer[],
+  { reading, minutes, place }: Want,
+  note?: string,
 ) {
   const said = await file(env, ctx);
-  if (token && drop) await letGo(env, token, drop);
   const mine = token ? await mineOf(env, token) : [];
   if (!mine.length && !(await env.HOLDS.limit({ key: address })).success)
-    return answer({ take: null, wait: 60, say: "Two loops can start each minute from one address." });
+    return answer({
+      take: null,
+      wait: 60,
+      say: "Two agents can start each minute from one address. Ask again in a minute.",
+    });
   const loop = mine.length ? token! : random();
   const space = room(mine, said);
   if (space.free < 1)
     return answer({
       take: null,
       wait: 300,
-      say: "What you took hasn't come back yet. Send one or let one go, and ask again.",
+      say: "We can’t see on GitHub yet what you sent. That takes a few minutes, and nothing is wrong. Ask again then.",
     });
-  const waiting = said.now.filter((n) => n.step === "checked" && n.record !== "payments").map(toRead);
-  const found = await nextInLine(env, loop, said, mine, space.atMost, waiting, reading, async (id) => {
-    const place = await spot(env.DB_us, id.slice(0, id.lastIndexOf("/")));
-    return place ? (await missing(env, place, place.home)).find((i) => i.id === id) : undefined;
+  // A page that turns programs away needs a person, and nobody is watching a loop.
+  const alone = offers.filter((i) => i.kind !== "link" || !!i.row);
+  const { item, got, active } = await nextInLine(env, loop, said, mine, space.atMost, alone, async (offer) => {
+    const its = await spot(env.DB_us, offer.id.slice(0, offer.id.lastIndexOf("/")));
+    if (!its) return;
+    const all = await missing(env, its, its.home);
+    const found = all.find((i) => i.id === offer.id || (offer.kind === "confirm" && i.record === "laws"));
+    const page = offer.kind === "confirm" && (await aboutLists(env.ASSETS)).confirm[its.id];
+    return found && page ? confirm(its, page) : found;
   });
-  if (!found) return answer({ take: null, wait: 3600, say: "Nothing is left that nobody has right now." });
-  const [take] = await withNeighbors(env, [found.item]);
-  const place = await spot(env.DB_us, take.place);
+  if (!item || !got) {
+    if (reading) return answer({ take: null, wait: 0, reads: 0, say: "Nothing waits for a reader right now." });
+    // Nobody waits for the others to finish: whoever sends a record reads one, too.
+    return answer({ take: null, wait: 86400, say: nothing(active > 0, minutes, place) });
+  }
+  const [take] = await withNeighbors(env, ctx, [item]);
+  const home = await spot(env.DB_us, take.place);
   return answer({
-    place: place && { id: place.id, name: place.name, state: place.stateName ?? "" },
-    say: place && sentence(place),
-    take: { ...take, held_until: stamp(found.got.at + held), token: loop },
+    place: home && { id: home.id, name: home.name, state: home.stateName ?? "" },
+    say: home && sentence(home),
+    note,
+    set_line: setLine(take, home?.name ?? ""),
+    take: { ...take, held_until: stamp(got.at + held), token: loop },
     busy: [],
     then: then(take, loop),
   });

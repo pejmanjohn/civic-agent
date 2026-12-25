@@ -1,2 +1,5 @@
-# The page for agents. A person sees plain text.
+# The pages for agents. A person sees plain text.
 /start /start.md 200
+/keep-going /keep-going.md 200
+# The list of the twelve kinds of document is a part of Help.
+/records /build#kinds 301

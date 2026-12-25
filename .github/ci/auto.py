@@ -10,7 +10,9 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import branch
 import ledger
 import live
+import published
 from engine import source
+from engine.github import ROBOT
 from ledger import stamp, when
 from report import api
 
@@ -59,7 +61,10 @@ def candidates(pulls, book, at):
     letters = ledger.switch(book)["auto"]
     found = today.sort(pulls, book, at.date())
     # A script is somebody's code. It runs without any secret here, but next year somebody runs it on their own computer.
-    fine = lambda p: when(p.pushed) <= at - QUIET and not p.facts["script"] and (p.facts["kind"] == "link" or any(r["known"] and r["words_count"] for r in p.reads))
+    # A renewal changes no script: it ran the one that is in main and was read when it went in. When the program settled everything, nobody has to read it.
+    # One for a thousand places or more waits for the owner's `merge B`.
+    renewed = lambda p: p.facts.get("renewal") and p.author_id == ROBOT and p.facts["script"] == 2
+    fine = lambda p: when(p.pushed) <= at - QUIET and p.facts["places"] < 1000 and (not p.facts["script"] or renewed(p)) and (p.facts["kind"] == "link" or renewed(p) and p.facts["renewal"] == 1 or any(r["known"] and r["words_count"] for r in p.reads))
     return [(p, letter) for letter in letters for p, _ in today.order(found[letter], book, at) if fine(p)]
 
 
@@ -140,7 +145,7 @@ def main(at=None, patient=True):
         if p.source in ledger.held(book):
             continue
         try:
-            merge.one(p, letter, now, "by itself. " + ("Read again by a second agent, picked by lot." if p.reads else "The page opened."))
+            merge.one(p, letter, now, "by itself. " + ("Read again by a second agent, picked by lot." if p.reads else "A program brought it up to date with the script its author left." if p.facts.get("renewal") else "The page opened."))
         except merge.Skip as why:
             print(f"#{p.number}: {why}")
             wait = min(300, wait * 2) if why.busy else wait
@@ -150,7 +155,7 @@ def main(at=None, patient=True):
         done.append(p.number)
         time.sleep(wait)
     if done:
-        api("actions/workflows/publish.yml/dispatches", "POST", {"ref": "main"})
+        published.start()
     return today.main(ledger.now(), gone=done)
 
 

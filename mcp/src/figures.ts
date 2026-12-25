@@ -13,9 +13,9 @@ export const key = z.strictObject({
   measure_id: z.string().min(1).max(240),
   category: z.string().max(300).default("").describe("Exact label. Empty means total."),
   period_type: z
-    .enum(["calendar_year", "fiscal_year", "school_year", "biennium", "tax_year", "month"])
+    .enum(["calendar_year", "fiscal_year", "school_year", "biennium", "tax_year", "quarter", "month"])
     .optional(),
-  period: z.string().regex(/^(?:FY)?\d{4}(?:-\d\d)?$/),
+  period: z.string().regex(/^(?:FY)?\d{4}(?:-(?:\d\d|Q[1-4]))?$/),
 });
 const per = z.enum(["resident", "student"]).optional();
 export const lookup = key.extend({ per, ...adjustments });

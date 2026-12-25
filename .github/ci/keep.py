@@ -1,6 +1,7 @@
 """The one job that writes. Checks and reads leave small files. This collects them, asks GitHub only about what changed since the last time, writes the ledger
 and live.json, and answers everybody. What GitHub's limits don't allow now waits in keeper.json for the next run, and the most urgent goes first:
 agents that wait for an answer, then authors who have something to fix, then the rest."""
+import calendar
 import io
 import json
 import os
@@ -22,13 +23,18 @@ import live
 import published
 import read
 import report
+import sites
 import standing
-from engine import download
+import weekly
+from engine import download, registry, source
+from engine.github import ROBOT
 from ledger import stamp, when
 from report import api
 
 NOTES = "keeper.json"
-FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
+FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "rows": [], "renewed": [], "used": {}, "weekly": {}, "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
+LINE_IS_IN = "**`{0}` in the list is better now.** The next agent that takes it starts from what you found out. Thank you."
+USED = "https://civic.sh/served.json"
 FILES = 100                        # Small files opened in one run. The rest wait for the next.
 AN_HOUR, A_RUN = 380, 60           # GitHub allows 500 comments an hour and 80 a minute. The rest is for merges.
 FULL_ROOM = 2000                   # GitHub closes an issue to comments at 2,500.
@@ -75,8 +81,16 @@ def bring(state, book_folder, at):
             state["wipe"].append({"id": p.id, "labels": sorted(p.labels & OURS)})
         if p.open:
             state["pulls"][p.number] = p
-            if not held and p.source:
+            if not held and (p.source or p.line):
                 count(p.sent, "sent")
+        elif p.merged and p.line:
+            count(p.merged, "merged")
+            if p.source and p.source not in {r["id"] for r in state["rows"]}:              # We knew which line it was before it went in.
+                state["rows"].append({"id": p.source, "merged": p.merged})
+                state["replies"].append({"subjectId": p.id, "body": LINE_IS_IN.format(p.source), "last": True})
+        elif p.merged and p.source and p.author_id == ROBOT:
+            count(p.merged, "merged")
+            state["renewed"].append({"source": p.source, "merged": p.merged})              # Its first author hears of it, on their own pull request.
         elif p.merged and p.source and p.number not in {o["number"] for o in state["owed"]} and p.id not in state["marks"] and published.TOLD not in p.labels:
             merged.append(p)
             count(p.merged, "merged")
@@ -86,7 +100,7 @@ def bring(state, book_folder, at):
             if p.new and p.author_id and live.TEST not in p.labels and p.author_id not in state["people"]:
                 state["people"].append(p.author_id)
     state["days"] = dict(sorted(state["days"].items())[-9:])
-    state["owed"] = [o for o in state["owed"] if when(o["merged"]) > at - timedelta(days=30)]
+    state["owed"], state["rows"] = ([o for o in some if when(o["merged"]) > at - timedelta(days=30)] for some in (state["owed"], state["rows"]))
     return merged
 
 
@@ -155,16 +169,19 @@ def opened(number, name):
 
 def believed(run, p, label):
     """Is a report our own? GitHub takes a pull_request_target run from main, so nobody else can have written its report. A pull_request run uses the workflow in the
-    pull request, so its report counts only when that commit changes one source folder and nothing else. A report that says no is believed from anybody."""
-    return run["event"] == "pull_request_target" or run["head_sha"] == p.sha and (bool(p.source) or label == report.LABELS[1])
+    pull request, so its report counts only when that commit changes one source folder and nothing else. A report that says no is believed from anybody.
+    A run that was started by name can only come from the owner or from our own weekly job, for the pull requests that job opens."""
+    if run["event"] == "workflow_dispatch" and p.author_id != ROBOT:
+        return False
+    return run["event"] == "pull_request_target" or run["head_sha"] == p.sha and (bool(p.source) or p.line or label == report.LABELS[1])
 
 
 def reports(state, book_folder, at, files):
     """Take in what the checks said. A check that ended without a report is only looked for when somebody has waited ten minutes."""
-    late = [p for p in state["pulls"].values() if p.source and not p.result and when(p.pushed) < at - timedelta(minutes=10)]
+    late = [p for p in state["pulls"].values() if (p.source or p.line) and not p.result and when(p.pushed) < at - timedelta(minutes=10)]
     if not files and not late:
         return
-    runs = runs_of("check.yml", ("pull_request_target", "pull_request"), {run for run, _ in files})
+    runs = runs_of("check.yml", ("pull_request_target", "pull_request", "workflow_dispatch"), {run for run, _ in files})
     silent = [r for r in runs.values() if r["conclusion"] in ("failure", "timed_out", "startup_failure")] if late else []
     for id, number in ours_first(state, files, runs, at):
         run = runs[id]
@@ -186,6 +203,8 @@ def reports(state, book_folder, at, files):
         if not believed(run, p, label) or p.sure and not sure:
             continue
         facts = {"sha": doc["sha"], "source": doc["sources"][0]["source"], **doc["sources"][0]["facts"]} if success and len(doc["sources"]) == 1 else {}
+        if p.line and facts.get("kind") == "row" and facts["source"][:2] == p.files[0][-6:-4] and source.SOURCE_NAME.fullmatch(facts["source"].partition("/")[2]):
+            p = replace(p, source=facts["source"])
         p = replace(p, doc=number, sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
         if p.facts:
             p = replace(p, reads=standing.of(ledger.reads_of(book_folder, p.source), facts["tree"]))
@@ -346,9 +365,73 @@ def thanks(state, book, at):
     return on
 
 
+def tell_authors(state, room=25):
+    """Somebody's record has a new year, and they did nothing for it. One comment on the pull request they sent."""
+    now, state["renewed"] = state["renewed"][:room], state["renewed"][room:]
+    theirs = graph.sent([one["source"] for one in now])
+    for name in dict.fromkeys(one["source"] for one in now):
+        if name in theirs and theirs[name]["login"] != os.environ.get("GITHUB_REPOSITORY_OWNER"):
+            state["replies"].append({"subjectId": theirs[name]["id"], "last": True, "body": f"**{published.named(registry.place(name.rpartition('/')[0]))} has newer numbers now,** and nobody had to do anything. A program found the "
+                                     f"publisher's next file and ran the script you left with this record.\n\n`{name}`"})
+
+
+def used(state, book, at, lines):
+    """In the first days of a month, everybody hears once what their records answered in the last one: on the newest pull request they sent, and nowhere else."""
+    month = f"{at.replace(day=1) - timedelta(days=1):%Y-%m}"
+    if at.day < 2 or month in {told["month"] for told in book["months"]}:
+        return
+    held = state["used"] if state["used"].get("month") == month else {"month": month, "looked": "", "left": None, "theirs": {}}
+    state["used"] = held
+    if held["left"] is None:
+        if held["looked"] > stamp(at - timedelta(hours=6)):
+            return
+        held["looked"] = stamp(at)
+        with tempfile.TemporaryDirectory() as folder:
+            said = json.loads(download.fetch(f"{USED}?month={month}", Path(folder), limit=2_000_000, seconds=10).path.read_text(encoding="utf-8"))
+        if said["month"] != month:
+            raise ValueError("Another month.")
+        # A count under 5 could point to one person, so nobody hears it.
+        held["left"] = {name: n for name, n in said["served"].items() if graph.SOURCE.fullmatch(f"places/{name}") and type(n) is int and n >= 5}
+    some = list(held["left"])[:100]
+    theirs = graph.sent(some)
+    for name in some:
+        n, one = held["left"].pop(name), theirs.get(name)
+        if one and one["login"] != os.environ.get("GITHUB_REPOSITORY_OWNER"):
+            mine = held["theirs"].setdefault(str(one["author_id"]), {"id": one["id"], "number": one["number"], "records": {}})
+            mine["records"][name] = n
+            if one["number"] > mine["number"]:
+                mine.update(id=one["id"], number=one["number"])
+    if not held["left"]:              # Written down first. Hearing nothing once is better than hearing it twice.
+        lines["months.jsonl"].append({"month": month, "at": stamp(at), "people": len(held["theirs"])})
+        state["replies"] += [{"subjectId": mine["id"], "body": answered(mine["records"], month), "last": True} for mine in held["theirs"].values()]
+        state["used"] = {}
+
+
+def answered(records, month):
+    """What somebody hears once a month about what they added."""
+    best, when_ = sorted(records.items(), key=lambda r: (-r[1], r[0])), f"{calendar.month_name[int(month[5:])]} {month[:4]}"
+    if len(best) == 1:
+        return f"**Your record was used in {best[0][1]:,} answers in {when_}.** https://civic.sh/{best[0][0]}"
+    return "\n".join([f"**Your {len(best):,} records were used in answers in {when_}.** The most used:", "", *(f"- {n:,} answers: https://civic.sh/{name}" for name, n in best[:10])])
+
+
+def from_the_weekly_job(state, at):
+    """What the weekly job saw of the list and of files that are newer than ours. It is one small file, and it is asked for at most every six hours."""
+    if state["weekly"].get("looked", "") > stamp(at - timedelta(hours=6)):
+        return
+    found = {"looked": stamp(at)}
+    lines = weekly.lines_left()
+    if lines is not None:
+        found |= {"gone": sorted(id for id, said in lines.items() if said["misses"] >= 2), "seen": {id: said["seen"] for id, said in sorted(lines.items()) if said["seen"]}}
+    stuck = weekly.renewals_left()
+    if stuck is not None:
+        found["newer"] = stuck
+    state["weekly"] = {**{k: v for k, v in state["weekly"].items() if k in ("gone", "seen", "newer")}, **found}
+
+
 def ours(p):
     """Do we speak on it? The owner's own changes to the code need no comment and no label from us. Somebody else's do, because they have to hear what to change."""
-    return bool(p.source) or p.author != os.environ.get("GITHUB_REPOSITORY_OWNER") and p.result == report.LABELS[1]
+    return bool(p.source) or p.line or p.author != os.environ.get("GITHUB_REPOSITORY_OWNER") and p.result == report.LABELS[1]
 
 
 def comments(state):
@@ -463,10 +546,20 @@ def main(at=None):
                 do()
             except REFUSED as error:
                 print("GitHub's limit for this hour is used up. The rest waits.", str(getattr(error, "output", b"") or b"")[:200])
+        for do in (lambda: used(state, book, at, lines), lambda: tell_authors(state), lambda: from_the_weekly_job(state, at)):
+            try:
+                do()
+            except (*REFUSED, ValueError, KeyError, TypeError, AttributeError, zipfile.BadZipFile, download.DownloadError) as error:
+                print(f"Something that isn't urgent has to wait: {type(error).__name__}.")
         if lines:
             # Before the answers, so nobody is told about a draw that isn't written down.
             branch.add(ledger.NAME, "Records were handed out and read", lambda folder: [ledger.write(folder, file, *some) for file, some in lines.items()])
         on = thanks(state, book, at)
+        sent = False
+        try:
+            sent = sites.collect(state, book, at, opened)
+        except REFUSED as error:
+            print("The websites that people sent have to wait.", str(getattr(error, "output", b"") or b"")[:200])
         speak(state, at)
         state["at"], state["seen"] = stamp(at), state["seen"][-5000:]
         live.write(notes_folder, at, state, merged, book, on)
@@ -478,7 +571,7 @@ def main(at=None):
         print(f"{len(state['pulls'])} open, {len(merged)} went in, {checked} reports, {len(day) - read_again} handed out to read, {read_again} read again, "
               f"{sum(w == stamp(at) for w in state['wrote'])} comments written, {len(state['replies']) + len(comments(state))} still to write, {len(state['owed'])} not on the site yet, "
               f"{graph.left['points']} points left this hour.")
-        if "BUSY" in os.environ and (merged or lines or checked or stamp(at) in state["wrote"] or any(p.pushed == stamp(at) for p in state["pulls"].values())):
+        if "BUSY" in os.environ and (merged or lines or checked or sent or stamp(at) in state["wrote"] or any(p.pushed == stamp(at) for p in state["pulls"].values())):
             Path(os.environ["BUSY"]).touch()             # stay.py looks again soon.
         return branch.save("live", notes_folder, "What is happening now", alone=True)
 

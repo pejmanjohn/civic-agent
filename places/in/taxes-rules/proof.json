@@ -1,0 +1,212 @@
+{
+ "documents": [
+  {
+   "id": "citizens-guide-to-property-tax",
+   "url": "https://www.in.gov/dlgf/understanding-your-tax-bill/citizens-guide-to-property-tax/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "in.gov is the State of Indiana's own site. This page is in the folder of the state agency that made it.",
+   "official_url": "https://www.in.gov/dlgf/"
+  },
+  {
+   "id": "tax-bill-101",
+   "url": "https://www.in.gov/dlgf/understanding-your-tax-bill/tax-bill-101/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "in.gov is the State of Indiana's own site. This page is in the folder of the state agency that made it.",
+   "official_url": "https://www.in.gov/dlgf/"
+  },
+  {
+   "id": "260527-cockerill-memo-legislation-af",
+   "url": "https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Exemptions.pdf",
+   "sha256": "494d5291746fa535dfb3188a8669bc3038983ba91926a432c356485ae7598316",
+   "official": "in.gov is the State of Indiana's own site. This page is in the folder of the state agency that made it.",
+   "official_url": "https://www.in.gov/dlgf/"
+  },
+  {
+   "id": "250618-faq-webinar-legislative-updat",
+   "url": "https://www.in.gov/dlgf/files/2025-presentations/250618-FAQ-Webinar-Legislative-Update.pdf",
+   "sha256": "a944d88f3f0901cb9faf64ffcf8a603e4479687d045eb28dea901f481f553a1b",
+   "official": "in.gov is the State of Indiana's own site. This page is in the folder of the state agency that made it.",
+   "official_url": "https://www.in.gov/dlgf/"
+  },
+  {
+   "id": "260519-lucas-culy-presentation-deduc",
+   "url": "https://www.in.gov/dlgf/files/2026-presentations/260519-Lucas-Culy-Presentation-Deductions-and-Credits.pdf",
+   "sha256": "da5ade270a09c9ad793f99be30cbcb3dcdbaebd565d1068b4823c37f31482d8a",
+   "official": "in.gov is the State of Indiana's own site. This page is in the folder of the state agency that made it.",
+   "official_url": "https://www.in.gov/dlgf/"
+  },
+  {
+   "id": "over-age-65",
+   "url": "https://www.hamiltoncounty.in.gov/374/Over-Age-65",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "in.gov is the State of Indiana's own site. This page is in the folder of the state agency that made it.",
+   "official_url": "https://www.in.gov/dlgf/"
+  },
+  {
+   "id": "county-tax-information",
+   "url": "https://www.in.gov/dor/i-am-a/business-corp/county-tax-information/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts.",
+   "official": "in.gov is the State of Indiana's own site. This page is in the folder of the state agency that made it.",
+   "official_url": "https://www.in.gov/dlgf/"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "citizens-guide-to-property-tax",
+   "as_printed": "each year real property sales data is used to determine if the value of properties in your area should change to match the market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "tax-bill-101",
+   "as_printed": "homestead taxes are capped at 1 percent of gross assessed value, other residential and agricultural land property at 2 percent"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "tax-bill-101",
+   "as_printed": "those charges are exempt from the cap"
+  },
+  {
+   "entry": "own-home",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 2,
+   "as_printed": "for the 2026 assessment date, $40,000"
+  },
+  {
+   "entry": "own-home",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 2,
+   "as_printed": "46%, for taxes due and payable in 2027"
+  },
+  {
+   "entry": "own-home",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 2,
+   "as_printed": "within sixty (60) days of becoming ineligible"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "250618-faq-webinar-legislative-updat",
+   "page": 7,
+   "as_printed": "ten percent (0.1) of the property tax liability for the homestead for the calendar year, or $300"
+  },
+  {
+   "entry": "over-65",
+   "doc": "260519-lucas-culy-presentation-deduc",
+   "page": 49,
+   "as_printed": "65 years of age or older by December 31 before the year the credit is claimed"
+  },
+  {
+   "entry": "over-65",
+   "doc": "260519-lucas-culy-presentation-deduc",
+   "page": 49,
+   "as_printed": "If filing single: $60,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "260519-lucas-culy-presentation-deduc",
+   "page": 49,
+   "as_printed": "If married filing jointly: $70,000"
+  },
+  {
+   "entry": "over-65-cap",
+   "doc": "over-age-65",
+   "as_printed": "from increasing by more than 2% over the previous year's tax liability"
+  },
+  {
+   "entry": "over-65-cap",
+   "doc": "over-age-65",
+   "as_printed": "may not exceed $61,680, and a married couple's AGI may not exceed $71,960"
+  },
+  {
+   "entry": "over-65-cap",
+   "doc": "over-age-65",
+   "as_printed": "would need to apply by January 15, 2027"
+  },
+  {
+   "entry": "disability",
+   "doc": "260519-lucas-culy-presentation-deduc",
+   "page": 43,
+   "as_printed": "credit of $125 against local property taxes imposed on real property"
+  },
+  {
+   "entry": "disability",
+   "doc": "260519-lucas-culy-presentation-deduc",
+   "page": 43,
+   "as_printed": "on or before January 15 of the year the property taxes are due and payable"
+  },
+  {
+   "entry": "veterans",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 4,
+   "as_printed": "the deduction is now available only to veterans who have a total disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 4,
+   "as_printed": "the deduction amount has been increased to 100% of the assessed value of the real property"
+  },
+  {
+   "entry": "veterans-credit",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 4,
+   "as_printed": "a new $350 property tax credit"
+  },
+  {
+   "entry": "veterans-credit",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 4,
+   "as_printed": "a new $250 property tax credit"
+  },
+  {
+   "entry": "veterans-credit",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 4,
+   "as_printed": "had a disability of at least 10%"
+  },
+  {
+   "entry": "appeal",
+   "doc": "citizens-guide-to-property-tax",
+   "as_printed": "by June 15 of the year that you receive a Form 11"
+  },
+  {
+   "entry": "appeal",
+   "doc": "citizens-guide-to-property-tax",
+   "as_printed": "does not require taxpayers to submit an appraisal"
+  },
+  {
+   "entry": "state-part",
+   "doc": "citizens-guide-to-property-tax",
+   "as_printed": "Property taxes are a primary source of funding for local government units"
+  },
+  {
+   "entry": "state-part",
+   "doc": "citizens-guide-to-property-tax",
+   "as_printed": "administered and collected by local government officials"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "county-tax-information",
+   "as_printed": "The sales tax for the entire State of Indiana is 7%"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 2,
+   "as_printed": "for the 2027 assessment date, $30,000"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 2,
+   "as_printed": "52%, for taxes due and payable in 2028"
+  },
+  {
+   "entry": "coming-over-65",
+   "doc": "260527-cockerill-memo-legislation-af",
+   "page": 2,
+   "as_printed": "66.7%, for taxes due and payable in 2031"
+  }
+ ]
+}

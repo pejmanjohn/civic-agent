@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -23,10 +24,31 @@ import keep
 import ledger
 import merge
 import proposed
+import published
 import read
 import report
 import stay
 import today
+
+REAL = report.api
+
+
+def askers():
+    """Every module that asks GitHub. They are found and not listed, because one that nobody had listed asked the real GitHub from a test, a thousand times."""
+    return [m for m in list(sys.modules.values()) if getattr(m, "api", None) is REAL]
+
+
+class Nobody:
+    """Stands where `gh` would be started. A test that gets here fails, and nothing takes this for a GitHub that is tired."""
+    def __getattr__(self, name):
+        return getattr(subprocess, name)
+
+    def run(self, command, *args, **more):
+        raise AssertionError(f"A test asked the real GitHub: {' '.join(command[:6])}")
+    check_output = Popen = run
+
+
+report.subprocess = graph.subprocess = Nobody()
 
 OWNER = {"login": "owner", "id": 1, "type": "User"}
 BOT = {"login": "github-actions[bot]", "id": 41898282, "type": "Bot"}
@@ -55,6 +77,7 @@ class GitHub:
         self.remote, self.at = home / "remote.git", START
         self.pulls, self.issues, self.comments, self.runs, self.zips = {}, {}, {}, {}, {}
         self.users, self.dispatched, self.writes, self.next = {}, [], [], 1000
+        self.may_not_open = False
         self.names, self.rest, self.graph, self.said = {}, 0, 0, []          # What was spent: requests, points, and comments with their time.
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.remote)], check=True)
         for setting in ("uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"):
@@ -161,6 +184,10 @@ class GitHub:
         if parts == ["labels"]:
             self.names[data["name"]] = f"LA_{len(self.names)}"
             return None
+        if parts == ["pulls"]:
+            return self._open(data) if method == "POST" else [p for p in sorted(self.pulls.values(), key=lambda p: -p["number"]) if p["head"]["ref"] == query["head"].partition(":")[2]]
+        if parts[0] == "pulls" and method == "PATCH":
+            return self.pulls[int(parts[1])].update(data)
         if parts[0] == "pulls":
             pr = self.pulls.get(int(parts[1])) or refuse(404, "Not Found")
             return self._merge(pr, data) if parts[2:] == ["merge"] else json.loads(json.dumps(pr))
@@ -170,6 +197,8 @@ class GitHub:
             return self._issue(parts, method, data, first)
         if parts[:2] == ["actions", "workflows"]:
             if parts[3] == "dispatches":
+                if parts[2] == "check.yml":
+                    self._pushed(int(data["inputs"]["number"]))
                 return self.dispatched.append(parts[2])
             found = [r for r in reversed(self.runs.values()) if r["path"].endswith("/" + parts[2]) and query.get("event") in (None, r["event"])
                      and query.get("status") in (None, r["status"], r["conclusion"])]
@@ -195,6 +224,23 @@ class GitHub:
         if len(parts) == 2:
             return self.issues[int(parts[1])].update(data)
         return self._comment(int(parts[1]), data["body"], BOT)
+
+    def _open(self, data):
+        """A workflow opens a pull request, when the owner allows it."""
+        if self.may_not_open:
+            refuse(403, "GitHub Actions is not permitted to create or approve pull requests.")
+        number = 1 + max([*self.issues, *self.pulls], default=0)
+        self.pull(number, {}, BOT, title=data["title"], body=data["body"], author_association="CONTRIBUTOR", update=True)
+        self.pulls[number]["head"].update(ref=data["head"], repo={"id": 77})
+        self._pushed(number)
+        return self.pulls[number]
+
+    def _pushed(self, number):
+        """What GitHub does when the branch of a pull request moves."""
+        p, at = self.pulls[number], self.now
+        sha = git(self.remote, "rev-parse", f"refs/heads/{p['head']['ref']}")
+        git(self.remote, "update-ref", f"refs/pull/{number}/head", sha)
+        p["head"]["sha"], p["updated_at"], p["changed"] = sha, at, git(self.remote, "diff", "--name-only", f"main...{sha}").split()
 
     def _merge(self, pr, data):
         if data["sha"] != pr["head"]["sha"]:
@@ -225,6 +271,10 @@ class GitHub:
         if query is graph.AUTHORS:
             wrote = [p for p in self.pulls.values() if p["merged"] and any(f.startswith(values["path"] + "/") for f in p["changed"])]
             return {"repository": {"ref": {"target": {"history": {"nodes": [{"associatedPullRequests": {"nodes": [{"author": {"databaseId": p["user"]["id"]}}]}} for p in wrote]}}}}}
+        if ": history(" in query:
+            wrote = lambda path: sorted((p for p in self.pulls.values() if p["merged"] and any(f.startswith(path + "/") for f in p["changed"])), key=lambda p: p["merged_at"], reverse=True)
+            node = lambda p: {"id": p["node_id"], "number": p["number"], "author": {"login": p["user"]["login"], **({"databaseId": p["user"]["id"]} if p["user"]["type"] == "User" else {})}}
+            return {"repository": {"ref": {"target": {key: {"nodes": [{"associatedPullRequests": {"nodes": [node(p)]}} for p in wrote(path)]} for key, path in re.findall(r'(s\d+): history\(first: 20, path: "([^"]+)"', query)}}}}
         if "pullRequest(number:" in query:
             found = {n: self.pulls.get(int(n)) for n in re.findall(r"p(\d+): pullRequest", query)}
             return {"repository": {f"p{n}": p and {"state": "MERGED" if p["merged"] else p["state"].upper(), "isDraft": p["draft"], "headRefOid": p["head"]["sha"], "baseRefName": "main"} for n, p in found.items()}}
@@ -237,7 +287,7 @@ class GitHub:
         found.sort(key=lambda p: p[key], reverse=values["order"]["direction"] == "DESC")
         first = int(values["after"] or 0)
         return {"rateLimit": {"remaining": 900, "cost": 2}, "repository": {"pullRequests": {
-            "pageInfo": {"hasNextPage": len(found) > first + 50, "endCursor": str(first + 50)}, "nodes": [self._node(p, state(p), values["talk"]) for p in found[first:first + 50]]}}}
+            "pageInfo": {"hasNextPage": len(found) > first + 50, "endCursor": str(first + 50)}, "nodes": [self._node(p, state(p), values["talk"], query) for p in found[first:first + 50]]}}}
 
     def _say(self, kind, given):
         if kind == "addComment":
@@ -253,9 +303,13 @@ class GitHub:
         pr["updated_at"] = self.now
         return {"clientMutationId": None}
 
-    def _node(self, p, state, talk):
+    def _node(self, p, state, talk, query):
+        user = p["user"]
+        author = {"__typename": user["type"], "login": user["login"].removesuffix("[bot]")}
+        if f"... on {user['type']} {{ databaseId }}" in query[:query.index("labels(")]:              # GitHub gives a number only for the kinds that were asked for.
+            author["databaseId"] = user["id"]
         node = {"id": p["node_id"], "number": p["number"], "state": state, "isDraft": p["draft"], "createdAt": p["created_at"], "updatedAt": p["updated_at"], "mergedAt": p["merged_at"], "headRefOid": p["head"]["sha"],
-                "body": p.get("body", ""), "mergeCommit": {"oid": p["merge_commit_sha"]} if p["merged"] else None, "author": {"__typename": "User", "login": p["user"]["login"], "databaseId": p["user"]["id"]},
+                "body": p.get("body", ""), "mergeCommit": {"oid": p["merge_commit_sha"]} if p["merged"] else None, "author": author,
                 "labels": {"nodes": p["labels"]},
                 "files": {"totalCount": len(p["changed"]), "nodes": [{"path": f, "changeType": "MODIFIED" if p.get("update") else "ADDED"} for f in p["changed"][:20]]}}
         if talk:
@@ -275,8 +329,8 @@ class World(sample.Case):
         patch = mock.patch.dict(os.environ, GITHUB_REPOSITORY="somebody/records", GITHUB_REPOSITORY_ID="77")
         patch.start()
         self.addCleanup(patch.stop)
-        for target, values in [(m, {"api": self.hub.api}) for m in (report, keep, merge, today, auto, clock)] + [
-                (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (stay, {"remote": lambda: str(self.hub.remote)}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
+        for target, values in [(m, {"api": self.hub.api}) for m in askers()] + [
+                (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (stay, {"remote": lambda: str(self.hub.remote)}), (published, {"ON": True}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
                 (ledger, {"now": lambda: self.hub.at})]:
             patch = mock.patch.multiple(target, **values)
             patch.start()
@@ -323,7 +377,8 @@ class World(sample.Case):
         """The check, which leaves its report. Returns what it said when it refused."""
         self.sync()
         pr = self.hub.pulls[number]
-        (self.home / "event.json").write_text(json.dumps({"number": number, "pull_request": pr}))
+        ours = pr["user"] is BOT              # Then our weekly job started the check by name.
+        (self.home / "event.json").write_text(json.dumps({"inputs": {"number": str(number), "sha": pr["head"]["sha"]}} if ours else {"number": number, "pull_request": pr}))
         said = ""
         with mock.patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(self.home / "event.json"), "CIVIC_BASE": "HEAD"}):
             try:
@@ -331,7 +386,7 @@ class World(sample.Case):
                 contribution.main()
             except SystemExit as error:
                 said = str(error)
-        self.hub.run(report.CHECK, "pull_request_target", pr["head"]["sha"], conclusion or ("failure" if said else "success"), ("report", {"report.json": (self.home / "report.json").read_text()}))
+        self.hub.run(report.CHECK, "workflow_dispatch" if ours else "pull_request_target", pr["head"]["sha"], conclusion or ("failure" if said else "success"), ("report", {"report.json": (self.home / "report.json").read_text()}))
         return said
 
     def keep(self):
@@ -398,8 +453,13 @@ class World(sample.Case):
         return self.keep()
 
     def drawn(self, thread, user=READER, words="/read"):
-        self.commented(self.hub.says(thread, words, user))
-        return self.book()["draws"][-1]
+        # One draw in ten goes to any record at all. The tests want the other nine, or one of them fails by chance.
+        with mock.patch.object(read.secrets, "randbelow", return_value=1):
+            self.commented(self.hub.says(thread, words, user))
+        draws = self.book()["draws"]
+        if not draws:
+            raise AssertionError(f"Nobody was given anything to read. It said: {self.hub.last(thread)}")
+        return draws[-1]
 
     def answer(self, draw, rows=None, words=None, **more):
         """An honest answer to a draw for the Boise budget, unless the test changes it."""

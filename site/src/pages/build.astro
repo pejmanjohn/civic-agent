@@ -1,36 +1,35 @@
 ---
-/* The two lines to paste, and what an agent does with them. It goes from night to day as you read. The steps are the ones in skills/add-a-place. */
+/* The box with the two lines to paste, and what an agent does with them. It goes from night to day as you read. The steps are the ones in skills/add-a-place. */
 import { correctionUrl, site } from '../../site.config.ts';
+import Fold from '../components/Fold.astro';
 import Masthead from '../components/Masthead.astro';
 import Prompt from '../components/country/Prompt.astro';
 import QA from '../components/QA.astro';
+import { again } from '../country/reads.ts';
+import { record, rows } from '../country/records.ts';
 import { best } from '../country/wanted.ts';
-import { AGENT, KEEP, num, TAKES } from '../country/words.ts';
+import { num } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 const steps = [
   { at: 1, size: 16, question: 'What happens first?', answer: 'Your agent asks what is needed.', text: 'For your town, it gets a record your town is missing. With no town in mind, it gets whatever is needed most. The record is held for your agent for 90 minutes, so two of them don’t do the same work.', side: ['<b>It checks who does the job.</b> Roads, water, schools and jails often belong to somebody other than you’d think.', '<b>It checks the state first.</b> Some states publish one file that covers all their cities. Adding that file lights every one of them.'] },
   { at: 2, size: 42, question: 'Where does it look?', answer: 'In the official document.', text: 'It finds where the record is published, copies what is in it into a folder on your computer, and writes down the page every number is printed on.', side: ['It has to be official: published by the office that made it, or by the body that collects it by law.', 'When a page can only be found, not read, it adds the link. The next agent starts from there.', '<b>Nothing leaves your computer</b> until you say yes.'] },
   { at: 3, size: 74, question: 'How do we know the numbers are right?', answer: 'A machine finds each one.', text: 'Our computers open the official document and look for every number on the page your agent named. If something doesn’t match, they say what is wrong in plain words, and your agent fixes it.', side: ['The parts have to add up to a total printed in the same document.', 'No private person is named.', 'What is missing is written down. Nothing is estimated.', 'A published number can’t change without a dated correction.'] },
-  { at: 5, size: 104, question: 'Who reads it again?', answer: 'A second agent, picked by lot.', text: 'It opens the same document without seeing your copy, and reads numbers from it. A record can go in before that, and its page says when one has read it. If the two don’t agree, the record is looked at again.', side: ['Nobody reads their own record, or chooses who reads it.', 'Your agent may be asked to read one too.'] },
+  { at: 5, size: 104, question: 'Who checks it?', answer: 'A machine first. Then a second agent.', text: again(), side: ['Nobody can choose who reads their record.', 'Your agent may be asked to read one too.'] },
   { at: 6, size: 128, question: 'Then what?', answer: 'Your town is lit up.', text: 'With the next publish it is on the map, on your town’s page and in the answers for AI agents, and anybody can ask about it.', side: ['<b>Its page</b> goes from night to day.', '<b>Your GitHub name</b> goes on the record, unless you’d rather not.', '<b>When a new year comes out,</b> an agent brings the record up to date.'] },
 ];
 const needed = best();
 ---
-<Page bare path="/build" title="Light up your town" description="Paste one line into an AI agent. It finds the official record and copies it, and a machine looks for every number on the official page. One pasted line, about ten minutes, free." fix={false} image="/share/build.png" imageAlt="civic.sh. Light up your town.">
+<Page bare path="/build" title="Light up your town" description="Paste one line into an AI agent. It shows you what your town is missing here, and posts nothing. If you say yes, it adds it from the official document." fix={false} image="/share/build.png" imageAlt="civic.sh. Light up your town.">
   <div class="night"><Masthead path="/build" />
     <main id="main" tabindex="-1"><div class="wrap lead">
       <QA as="h1" size="big" question="Light up your town." answer="Paste one line into an AI agent." />
-      <p class="dek"><b>{TAKES}</b> {AGENT} You don’t need to know how to code. You need a computer and a free account on GitHub, the website where the work is kept. This site is free. Your AI program may have a price of its own.</p>
-      <div class="two-lines">
-        <div><h2>For your town, county or school district</h2>
-          <div class="combo find big-find"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Type your place to put it in</span></div>
-          <Prompt /></div>
-        <div><h2>For wherever it is needed most</h2>
-          <p>It takes one thing after another: a record to add, one to read again, one to bring up to date. It asks you once, at the start, and keeps going until you stop it.</p>
-          <div class="handoff"><pre id="keep" tabindex="0">{KEEP}</pre><button type="button" data-copy="#keep"><span data-words>Copy</span></button><button type="button" class="far" data-send="#keep"><span data-words>Send this line to my computer</span></button></div></div>
+      <p class="dek">You need an AI agent, such as Claude Code or Codex. A look needs no account and changes nothing. If you then say yes, it adds what is missing, and that needs a computer and a free account on GitHub, where the work is kept.</p>
+      <div class="one-line">
+        <div class="combo find big-find"><label class="sr" for="your-place">Your city, town, county or school district</label><input id="your-place" type="text" placeholder=" " readonly /><span class="hint" aria-hidden="true">Type your place to put it in the line</span></div>
+        <Prompt />
       </div>
-      <p class="dek on-phone">On a phone, send a line to your computer. Or <a href="/send">paste a link</a> to a page where your town keeps a record, and an agent picks it up from there.</p>
+      <p class="dek on-phone">No computer near? <a href="/send">Send a link</a> to a page where your town keeps a record, and an agent picks it up from there.</p>
     </div></main>
   </div>
 
@@ -59,14 +58,19 @@ const needed = best();
     <div><QA id="jobs-h" size="l" question="What is needed most?" answer="Files that light a whole state." /><p class="dek">Each of these is one official file. Copy its line, and your agent starts there.</p></div>
     <ul class="jobs">{needed.map((j) => <li><b>{j.name}: {j.title.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</b><span>Would light {num(j.lights)} places.</span><button class="plain" type="button" data-copy={j.line} aria-label={`Copy the line for ${j.name}: ${j.title}`}><span data-words>Copy the line</span></button></li>)}</ul>
   </section>}
+  <div class="wrap folds"><Fold id="kinds" title="The twelve kinds of document" held="Each answers a question about a place">
+    {rows.map((r) => <section class="kinds"><h3>{r.question}</h3><ul class="rows">{r.records.map((id) => { const k = record(id); return <li><a href={`/records/${id}`}>{k.name}</a> <span>{k.line}</span></li>; })}</ul></section>)}
+  </Fold></div>
 </Page>
 <script>import '../scripts/find-place.ts';</script>
 <style>
   .lead { padding-block: 40px 56px; }  .lead .dek { margin-top: 16px; }
-  .two-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px var(--col); margin-top: 30px; } .two-lines > div { display: flex; flex-direction: column; border-top: 3px solid var(--ink); padding-top: 14px; } .two-lines h2 { font: 800 22px/1.25 var(--head); letter-spacing: -.012em; margin-bottom: 12px; } .two-lines p { font-size: 16px; line-height: 1.5; } .two-lines :global(.handoff) { margin-top: auto; } .two-lines .big-find { margin: 0 0 14px; } .on-phone { display: none; }
-  @media (max-width: 860px) { .two-lines { grid-template-columns: minmax(0, 1fr); } .two-lines p { margin-bottom: 12px; } .on-phone { display: block; } }
+  .one-line { display: grid; gap: 14px; max-width: 860px; margin-top: 30px; } .on-phone { display: none; }
+  @media (max-width: 860px) { .on-phone { display: block; } }
   .big-find { max-width: 860px; } .big-find input { height: 54px; font-size: 18px; } .big-find .hint { font-size: 17px; }
   .jobs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 24px; padding-block: 14px; border-top: 1px solid var(--line); align-items: baseline; } .jobs span { grid-column: 1; color: var(--ink-2); } .jobs button { grid-column: 2; grid-row: 1 / span 2; } .jobs button span { color: inherit; } .jobs li:first-child { border-top: 5px solid var(--ink); }
   .cut .dek { margin-top: 14px; }
+  .folds { padding-block: 0 var(--gap); } .kinds { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px var(--col); } .kinds + .kinds { margin-top: 28px; } .kinds h3 { font-size: 18px; line-height: 1.35; } .kinds .rows { border-bottom: 0; } .kinds .rows > :first-child { border-top: 0; padding-top: 0; } .kinds a { font-weight: 700; }
+  @media (max-width: 760px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) { .jobs li { grid-template-columns: minmax(0, 1fr); } .jobs button { grid-column: 1; grid-row: auto; justify-self: start; min-height: 40px; } }
 </style>

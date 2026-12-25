@@ -1,0 +1,41 @@
+/* A council: its calendar, its votes and its members. Loaded only on pages that have one. */
+.council .part { font: 800 clamp(21px, 1.75vw, 27px)/1.15 var(--head); letter-spacing: -.012em; border-top: 5px solid var(--ink); padding-top: 12px; }
+.council .qa.long { font-size: clamp(19px, 1.4vw, 22px); line-height: 1.22; } .council .qa + .dek { margin-top: 14px; }
+.council .fold > summary { cursor: pointer; font-weight: 700; padding: 13px 0; text-decoration: underline; text-underline-offset: .2em; } .council .fold > summary:hover { text-decoration-thickness: 3px; }
+
+/* The site keeps "2026-03" on one line with a span of its own, which no list here may style. */
+.council .nb { display: inline; font: inherit; color: inherit; }
+.qa .after { font-weight: 400; }
+
+/* ---------- a vote, one mark for each member ---------- */
+.tally-row { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 16px; } .tally-row .side { display: grid; gap: 7px; align-content: start; min-width: 0; } .tally-row .ms { display: flex; flex-wrap: wrap; gap: 6px; } .tally-row .lbl { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.tally-row i, .how i { display: inline-block; flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: 2.5px solid var(--ink); } .tally-row .v-yes, .how .v-yes { background: var(--ink); } .tally-row .v-abstained, .tally-row .v-recused, .how .v-abstained, .how .v-recused { border-style: dotted; } .tally-row .v-absent, .how .v-absent { border: 0; border-radius: 0; background: linear-gradient(var(--mid) 0 0) center / 14px 3px no-repeat; }
+.tally-row.many { gap: 12px 20px; } .tally-row.many .ms { gap: 5px; } .tally-row.many i { width: 14px; height: 14px; border-width: 2px; } .tally-row.many .v-absent { background-size: 11px 2.5px; }
+.against-it { margin-top: 13px; font-size: 17px; line-height: 1.45; } .foot-it { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 28px; margin-top: 4px; font-size: 16px; line-height: 1.45; } .foot-it summary { cursor: pointer; padding: 9px 0; text-decoration: underline; text-underline-offset: .2em; width: fit-content; } .foot-it details[open] { flex-basis: 100%; } .foot-it p { padding-bottom: 6px; } .foot-it a { padding: 9px 0; }
+
+/* ---------- the calendar ---------- */
+.calendar { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px var(--col); align-items: start; } .calendar > div { min-width: 0; }
+.cal { margin-top: 20px; } .calendar .part + .cal { margin-top: 12px; } .fold .cal { margin-top: 0; }
+.cal li { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 0 18px; padding: 13px 0 14px; border-top: 1px solid var(--line); } .cal li:last-child { border-bottom: 1px solid var(--line); }
+.cal .when { font-size: 15px; line-height: 1.25; color: var(--ink-2); } .cal .when span { display: block; } .cal .when span:last-child { font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.cal :is(h3, h4) { margin: 0; font: 500 17px/1.3 var(--text); overflow-wrap: anywhere; } .cal .own h3 { font: 800 21px/1.2 var(--head); letter-spacing: -.012em; } .cal a { text-decoration: none; } .cal a::after { content: ""; position: absolute; inset: 0; } .cal li:hover a { text-decoration: underline; text-underline-offset: .18em; } .cal a:focus-visible { outline: none; } .cal li:has(a:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.cal div > p { margin-top: 3px; font-size: 15px; line-height: 1.42; color: var(--ink-2); overflow-wrap: anywhere; } .cal b { color: var(--ink); } .cal .off :is(h3, h4), .cal .off .when span:last-child { text-decoration: line-through; text-decoration-thickness: 1.5px; font-weight: 500; }
+.cal.gone li { align-items: center; } .cal.gone .when span { display: inline; } .cal.gone .when span:last-child { display: block; } .cal.gone h4 { font-size: 16.5px; }
+
+/* ---------- what it decided ---------- */
+.splits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--col); margin-top: 24px; } .fold .splits { margin-top: 0; } .council > .fold { border-top: 1px solid var(--ink-2); } .council > .fold:last-of-type { border-bottom: 1px solid var(--ink-2); }
+.splits h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); text-underline-offset: .16em; } .splits > li { border-top: 1px solid var(--ink-2); padding: 14px 0 20px; } .splits .when { font-size: 15px; color: var(--ink-2); margin-bottom: 5px; }
+div.quiet { margin-top: 20px; } .quiet .on { font: 600 15px/1.4 var(--text); color: var(--ink-2); margin: 18px 0 2px; } .quiet summary + .on, div.quiet > .on:first-child { margin-top: 4px; } .quiet li, .ahead li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.42; overflow-wrap: anywhere; } .quiet .came { display: block; font-size: 15px; color: var(--ink-2); margin-top: 2px; } .council :is(.quiet, .ahead) li a { text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.undecided { margin: 6px 0 12px; font-size: 16px; line-height: 1.45; } .undecided b { font-weight: 700; } .ahead :is(ul, .fold, .links) + .undecided { margin-top: 28px; } .ahead li { position: relative; padding-left: 26px; } .ahead li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 12px; height: 12px; border: 2px dashed var(--ink-2); box-sizing: border-box; }
+.ahead .links { margin-top: 10px; } .apart { margin-top: 26px; }
+
+/* ---------- who is on it ---------- */
+.members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--col); align-items: start; margin-top: 22px; } .fold .members { margin-top: 0; }
+.members > li { border-top: 1px solid var(--ink-2); min-width: 0; } .members > li > div, .members summary { display: grid; gap: 2px; padding: 13px 30px 14px 0; position: relative; } .members b { font: 800 20px/1.2 var(--head); letter-spacing: -.012em; overflow-wrap: anywhere; } .members span { font-size: 15px; line-height: 1.35; color: var(--ink-2); }
+.members summary { cursor: pointer; list-style: none; } .members summary::-webkit-details-marker { display: none; } .members summary::after { content: "+"; position: absolute; right: 6px; top: 11px; font-size: 22px; line-height: 1; font-weight: 600; } .members details[open] summary::after { content: "\2212"; } .members summary:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.how { padding-bottom: 14px; } .how li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 12px; padding: 9px 0; border-top: 1px solid var(--line); } .how i { width: 16px; height: 16px; border-width: 2px; margin-top: 3px; } .how .v-absent { background-size: 11px 2.5px; } .how li > span { color: var(--ink); font-size: 15px; line-height: 1.42; overflow-wrap: anywhere; } .how b { font: 700 15.5px/1.42 var(--text); letter-spacing: 0; } .how .note { font-size: 15px; } .members > li > details > .note { padding-bottom: 14px; }
+
+@media (max-width: 1100px) { .members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .calendar, .splits { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .members { grid-template-columns: minmax(0, 1fr); } .cal li { grid-template-columns: 76px minmax(0, 1fr); gap: 0 10px; } }
+@media (max-width: 480px) { .tally-row { gap: 14px 18px; } .tally-row.mid .ms { gap: 4px; } .tally-row.mid i { width: 17px; height: 17px; border-width: 2.5px; } }

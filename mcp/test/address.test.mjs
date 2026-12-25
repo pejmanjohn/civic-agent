@@ -449,7 +449,8 @@ test("on January 3, 2027, the new district is the only one", async () => {
     configFile: false,
     logLevel: "silent",
     appType: "custom",
-    server: { middlewareMode: true, watch: null, hmr: false },
+    // Its socket has one port for the whole computer, and an open one keeps a failed test from ending.
+    server: { middlewareMode: true, watch: null, hmr: false, ws: false },
   });
   const file = new DatabaseSync(".local/us.db", { readOnly: true });
   const bound = (sql, values = []) => {

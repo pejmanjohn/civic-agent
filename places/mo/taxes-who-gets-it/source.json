@@ -1,0 +1,28 @@
+{
+  "title": "Who gets the property tax on a home in St. Louis, Springfield and towns near them and Kansas City",
+  "publisher": "City of St. Louis, Greene County and Clay County, Missouri",
+  "url": "https://auditor.mo.gov/AuditReport/ViewReport?report=2024107",
+  "records": [
+    "taxes"
+  ],
+  "covers": "2024 property tax rates on homes in 20 towns: St. Louis, 8 in Greene County and 11 in Clay County, such as Springfield, Liberty and Gladstone. It is for the tax area with the most homes. The State Auditor lists the same rates.",
+  "leaves_out": "All other towns. The State Auditor lists every body's rate, but not which bodies charge in which town. St. Louis County's and Jackson County's websites, with Kansas City, refuse our program. Kearney and Excelsior Springs, where more than one mix fits.",
+  "updates": "every fall",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Who gets the most from a homeowner's property tax in St. Louis?",
+    "answers": "The schools. Their rate is 5.00% of taxable value. The city's own is 2.19%."
+  },
+  "measures": {
+    "rate": {
+      "record": "taxes",
+      "label": "Property tax rate on a home, by who gets it",
+      "unit": "percent",
+      "basis": "levy",
+      "topic": "general",
+      "definition": "Dollars for each $100 of taxable value, 19% of a home's worth. The county's line has its boards for health, seniors and people with disabilities. Libraries and fire are special districts."
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+ "documents": [
+  {
+   "id": "law-chapter2revised10152025final",
+   "url": "https://stc.mo.gov/wp-content/uploads/sites/5/2025/10/Chapter-2-Revised-10-15-2025-Final.pdf",
+   "sha256": "30821fd0da4c204faedde056a970e3da6b018f47a3c966367c13989b00494476"
+  },
+  {
+   "id": "sb0003t",
+   "url": "https://documents.house.mo.gov/billtracking/bills253/sumpdf/SB0003T.pdf",
+   "sha256": "a258e1ede0ca85dad121cf78d8cc4610a3e458137bb7a7ef95841471f53bff6a"
+  },
+  {
+   "id": "year-changes",
+   "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sb0756t",
+   "url": "https://documents.house.mo.gov/billtracking/bills241/sumpdf/SB0756T.pdf",
+   "sha256": "c1e1a2758739c53312a2cd179ec486c06d52c02a9fddd207540a7b3cc916c654"
+  },
+  {
+   "id": "property-tax-credit",
+   "url": "https://dor.mo.gov/taxation/individual/tax-types/property-tax-credit/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "currentmissouriconstitution",
+   "url": "https://www.sos.mo.gov/CMSImages/Publications/CurrentMissouriConstitution.pdf",
+   "sha256": "474609e310cd7792f799e898f01bb2f263cbe19ae5f2b69404046d7e30e3f52b"
+  },
+  {
+   "id": "onesection-ection-137-385",
+   "url": "https://revisor.mo.gov/main/OneSection.aspx?section=137.385",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales-use",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "october2026",
+   "url": "https://dor.mo.gov/pdf/rates/2026/october2026.pdf",
+   "sha256": "8cac0af908d02433a984f873a636ea4ab38327596eb8b5654440a8f5527bd7c3"
+  },
+  {
+   "id": "hb0594t",
+   "url": "https://documents.house.mo.gov/billtracking/bills251/sumpdf/HB0594T.pdf",
+   "sha256": "fb35d97d1fe969c78e79efbbc394afb98976116f989c15879122820cf21efd3a"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "law-chapter2revised10152025final",
+   "page": 4,
+   "as_printed": "Residential real property is assessed at 19% of its market value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "sb0003t",
+   "page": 3,
+   "as_printed": "may be increased by no more than 5% per year or the percent increase in the Consumer Price Index, whichever is greater"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "sb0003t",
+   "page": 3,
+   "as_printed": "will not be increased above the liability incurred during the initial credit year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "sb0003t",
+   "page": 3,
+   "as_printed": "requires certain counties to place on the ballot"
+  },
+  {
+   "entry": "own-home",
+   "doc": "sb0003t",
+   "page": 3,
+   "as_printed": "a question of whether to grant a property tax credit to eligible taxpayers residing in such county"
+  },
+  {
+   "entry": "over-65",
+   "doc": "year-changes",
+   "as_printed": "Be 65 years of age or older by December 31, 2026"
+  },
+  {
+   "entry": "over-65",
+   "doc": "year-changes",
+   "as_printed": "$42,200 or less"
+  },
+  {
+   "entry": "over-65",
+   "doc": "year-changes",
+   "as_printed": "For tax year 2026, the maximum Property Tax Credit is: $1,550"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "sb0756t",
+   "page": 1,
+   "as_printed": "This bill instead requires that the senior be 62 years or older"
+  },
+  {
+   "entry": "over-65-freeze",
+   "doc": "sb0756t",
+   "page": 1,
+   "as_printed": "New construction or improvements to an eligible taxpayer's homestead will increase the tax liability"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-credit",
+   "as_printed": "gives credit to certain senior citizens and disabled individuals"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-tax-credit",
+   "as_printed": "2026 $1,055 $1,550"
+  },
+  {
+   "entry": "veterans",
+   "doc": "currentmissouriconstitution",
+   "page": 144,
+   "as_printed": "who is a former prisoner of war, as defined by law, and who has a total service-connected disability"
+  },
+  {
+   "entry": "veterans-credit",
+   "doc": "year-changes",
+   "as_printed": "Be a 100% service-disabled veteran"
+  },
+  {
+   "entry": "veterans-credit",
+   "doc": "year-changes",
+   "as_printed": "$42,200 or less"
+  },
+  {
+   "entry": "appeal",
+   "doc": "onesection-ection-137-385",
+   "as_printed": "Such appeal shall be lodged with the county clerk as secretary of the board of equalization before the second Monday in July"
+  },
+  {
+   "entry": "state-part",
+   "doc": "currentmissouriconstitution",
+   "page": 54,
+   "as_printed": "nor more than three cents on the one hundred dollars valuation of all taxable property"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use",
+   "as_printed": "The state sales tax rate is 4.225%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-use",
+   "as_printed": "Cities, counties and certain districts may also impose local sales taxes as well"
+  },
+  {
+   "entry": "sales-tax-highest",
+   "doc": "october2026",
+   "as_printed": "ST ANN 63956-189-002 13.2380%"
+  },
+  {
+   "entry": "sales-tax-highest",
+   "doc": "october2026",
+   "as_printed": "BATES COUNTY 00000-013-000 5.2250%"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "hb0594t",
+   "page": 2,
+   "as_printed": "Beginning January 1, 2027, the property tax credit totals will be annually adjusted for inflation"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "hb0594t",
+   "page": 2,
+   "as_printed": "this bill increases such amounts to $1,055 and $1,550, respectively"
+  }
+ ]
+}

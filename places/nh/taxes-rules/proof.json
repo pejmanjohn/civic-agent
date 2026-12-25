@@ -1,0 +1,196 @@
+{
+ "documents": [
+  {
+   "id": "75-8-a",
+   "url": "https://gc.nh.gov/rsa/html/V/75/75-8-a.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "32-5-b",
+   "url": "https://gc.nh.gov/rsa/html/III/32/32-5-b.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "198-57",
+   "url": "https://gc.nh.gov/rsa/html/XV/198/198-57.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "72-39-b",
+   "url": "https://gc.nh.gov/rsa/html/V/72/72-39-b.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "72-33",
+   "url": "https://gc.nh.gov/rsa/html/V/72/72-33.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "72-38-a",
+   "url": "https://gc.nh.gov/rsa/html/V/72/72-38-a.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "72-37-b",
+   "url": "https://gc.nh.gov/rsa/html/V/72/72-37-b.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "72-28",
+   "url": "https://gc.nh.gov/rsa/html/V/72/72-28.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "72-35",
+   "url": "https://gc.nh.gov/rsa/html/V/72/72-35.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "76-16",
+   "url": "https://gc.nh.gov/rsa/html/V/76/76-16.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "76-3",
+   "url": "https://gc.nh.gov/rsa/html/V/76/76-3.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "78-d-1",
+   "url": "https://gc.nh.gov/rsa/html/V/78-D/78-D-1.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "32-5-i",
+   "url": "https://gc.nh.gov/rsa/html/III/32/32-5-i.htm",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "75-8-a",
+   "as_printed": "so that the assessments are at full and true value at least as often as every fifth year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "32-5-b",
+   "as_printed": "The estimated amount of local taxes to be raised for the fiscal year shall not exceed the local taxes raised for the prior year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "198-57",
+   "as_printed": "$37,000 or less if a single person"
+  },
+  {
+   "entry": "own-home",
+   "doc": "198-57",
+   "as_printed": "$47,000 or less if a married person or head of a New Hampshire household"
+  },
+  {
+   "entry": "own-home",
+   "doc": "198-57",
+   "as_printed": "Resided in such homestead on April 1 of the year for which the claim is made"
+  },
+  {
+   "entry": "over-65",
+   "doc": "72-39-b",
+   "as_printed": "to a person 65 years of age up to 75 years, to a person 75 years of age up to 80 years, and to a person 80 years of age or older"
+  },
+  {
+   "entry": "over-65",
+   "doc": "72-39-b",
+   "as_printed": "Under no circumstances shall the amounts of the exemption for any age category be less than $5,000"
+  },
+  {
+   "entry": "over-65-apply",
+   "doc": "72-33",
+   "as_printed": "by April 15 preceding the setting of the tax rate, a permanent application therefor"
+  },
+  {
+   "entry": "over-65-apply",
+   "doc": "72-33",
+   "as_printed": "that the applicant was duly qualified upon April 1 of the year"
+  },
+  {
+   "entry": "over-65-deferral",
+   "doc": "72-38-a",
+   "as_printed": "Has owned the homestead for at least 5 consecutive years if the person qualifies as an elderly applicant"
+  },
+  {
+   "entry": "over-65-deferral",
+   "doc": "72-38-a",
+   "as_printed": "plus annual interest at 5 percent"
+  },
+  {
+   "entry": "disability",
+   "doc": "72-37-b",
+   "as_printed": "any person who is eligible under Title II or Title XVI of the federal Social Security Act for benefits to the disabled shall receive a yearly exemption in an amount to be chosen by the town or city"
+  },
+  {
+   "entry": "veterans",
+   "doc": "72-28",
+   "as_printed": "The standard veterans' tax credit shall be $50"
+  },
+  {
+   "entry": "veterans",
+   "doc": "72-28",
+   "as_printed": "shall be an amount from $51 up to $750"
+  },
+  {
+   "entry": "veterans",
+   "doc": "72-28",
+   "as_printed": "served not less than 90 days on active service in the armed forces"
+  },
+  {
+   "entry": "veterans-disabled",
+   "doc": "72-35",
+   "as_printed": "shall receive a standard yearly tax credit in the amount of $700 of property taxes"
+  },
+  {
+   "entry": "veterans-disabled",
+   "doc": "72-35",
+   "as_printed": "shall be an amount from $701 up to $5,000"
+  },
+  {
+   "entry": "appeal",
+   "doc": "76-16",
+   "as_printed": "may, by March 1, following the date of notice of tax under RSA 76:1-a, and not afterwards, apply in writing"
+  },
+  {
+   "entry": "state-part",
+   "doc": "76-3",
+   "as_printed": "shall set the education tax rate at a level sufficient to generate revenue of $363,000,000"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "78-d-1",
+   "as_printed": "The state of New Hampshire does not impose a sales tax on customers making purchases of goods and services in New Hampshire"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "72-28",
+   "as_printed": "Paragraph II effective April 1, 2027"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "72-28",
+   "as_printed": "shall be an amount from $51 up to $1,000"
+  },
+  {
+   "entry": "coming-value-taxed",
+   "doc": "32-5-i",
+   "as_printed": "the local property tax levy may not grow beyond the prior year's amount, adjusted for inflation and new construction"
+  },
+  {
+   "entry": "coming-value-taxed",
+   "doc": "32-5-i",
+   "as_printed": "shall apply beginning with the fiscal year 2028 school district total budget"
+  },
+  {
+   "entry": "coming-value-taxed",
+   "doc": "32-5-i",
+   "as_printed": "every town and ward in a city shall conduct a vote on a local tax cap question for their school district"
+  }
+ ]
+}

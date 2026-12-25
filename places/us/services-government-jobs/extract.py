@@ -81,6 +81,13 @@ def places():
     return result
 
 
+def starts():
+    """The day each school district started, for those since 2014. The Bureau can keep an old district's number for the new one it
+    merged into, and what the old one did isn't the new one's."""
+    with (REGISTRY / "evidence" / "district-starts.tsv").open(encoding="utf-8", newline="") as f:
+        return {r["place"]: r["started"] for r in csv.DictReader(f, delimiter="\t")}
+
+
 def save(file, data):
     (HERE / file).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -95,7 +102,7 @@ def add(parts, metric, category, value, estimated):
 
 
 def export():
-    ids = places()
+    ids, started = places(), starts()
     proof = dict(documents=[], totals=[], checks=[])
     folder = CACHE / "figures"
     folder.mkdir(parents=True, exist_ok=True)
@@ -117,6 +124,10 @@ def export():
                         not c and m in SHARES and a[1] and a[3] for (m, c), a in parts.items()
                     )
                     continue
+                if through < started.get(place, ""):
+                    counts["older than the district"] += 1
+                    counts["older than the district rows"] += len(parts)
+                    continue
                 if not parts:
                     continue
                 counts["places"] += 1
@@ -129,7 +140,8 @@ def export():
                     writers[state].writerow(HEADER)
                 writer = writers[state]
                 for (metric, cat), (value, total, imputed, flag) in sorted(parts.items()):
-                    status = "estimated" if flag else "final"
+                    # Only when Census filled in more than half of it. The share says how much it filled in of the others.
+                    status = "estimated" if flag and (not total or imputed * 2 > total) else "final"
                     doc = document(metric, year)
                     writer.writerow([place, metric, cat, PERIOD, prefix(year), value, status, through, doc])
                     counts["rows"] += 1
@@ -187,7 +199,7 @@ SOURCE = dict(
     url="https://www.census.gov/programs-surveys/apes/data.html",
     records=["services", "spending"],
     covers="Employees and pay for March 2015, 2017, 2022 and 2025. The pay period includes March 12. Two jobs can count twice. Census checks statewide figures. It gives no local error range and has not reviewed these local sums or trends. Reporting errors can affect comparisons.",
-    leaves_out="Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated figures include values Census filled in. A final figure can have no flag. Contractors and unpaid volunteers stay out.",
+    leaves_out="Census asks most small governments only in years ending in 2 and 7. The 2022 file leaves out many governments with no employees. Missing does not mean zero. Estimated means Census filled in more than half. Contractors and unpaid volunteers stay out.",
     beside="See spending-governments for a year's spending and services-schools for school staffing. These March counts cover the whole government.",
     retrieved="2026-12-24",
     updates="Every year, usually the following year.",

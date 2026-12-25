@@ -1,0 +1,140 @@
+{
+ "documents": [
+  {
+   "id": "real-property-assessment-information",
+   "url": "https://dat.maryland.gov/property-assessments/real-property-assessment-information",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-tax-credit",
+   "url": "https://dat.maryland.gov/housing-affordability/tax-credits/homestead-tax-credit",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homeowners-property-tax-credit",
+   "url": "https://dat.maryland.gov/housing-affordability/tax-credits/homeowners-property-tax-credit",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "handbook-volume-3-mds-revenue-struct",
+   "url": "https://dls.maryland.gov/pubs/prod/RecurRpt/Handbook_Volume_3_MDs_Revenue_Structure.pdf",
+   "sha256": "7efee16149334b0b13fd0f06a7ac5512d84b8baad0edb40c1da132b074b696ff"
+  },
+  {
+   "id": "property-exemptions",
+   "url": "https://dat.maryland.gov/property-assessments/property-exemptions",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "appeal-your-assessment",
+   "url": "https://dat.maryland.gov/property-assessments/real-property-assessment-information/appeal-your-assessment",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "real-property-assessment-information",
+   "as_printed": "spread (phased-in) equally over the three-year period between reassessments"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "real-property-assessment-information",
+   "as_printed": "1st year, $110,000; 2nd year, $120,000; and 3rd year, $130,000"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "homestead-tax-credit",
+   "as_printed": "is required to limit taxable assessment increases to 10% or less each year"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "homestead-tax-credit",
+   "as_printed": "only needs to be filed once"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-tax-credit",
+   "as_printed": "requires all homeowners to submit a one-time application to establish eligibility for the credit"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-tax-credit",
+   "as_printed": "The property was not transferred to new ownership"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-tax-credit",
+   "as_printed": "any assessment increase exceeding 10%"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "homeowners-property-tax-credit",
+   "as_printed": "Your combined gross household income cannot exceed $60,000"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "homeowners-property-tax-credit",
+   "as_printed": "must be less than $200,000"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "homeowners-property-tax-credit",
+   "as_printed": "Only the taxes resulting from the first $300,000 of assessed valuation"
+  },
+  {
+   "entry": "own-home-credit",
+   "doc": "homeowners-property-tax-credit",
+   "as_printed": "The deadline to apply is October 1st of each year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "handbook-volume-3-mds-revenue-struct",
+   "page": 108,
+   "as_printed": "Tax credits that may be authorized by local governments, against local property taxes only"
+  },
+  {
+   "entry": "over-65",
+   "doc": "handbook-volume-3-mds-revenue-struct",
+   "page": 108,
+   "as_printed": "dwellings for elderly individuals, veterans"
+  },
+  {
+   "entry": "disability",
+   "doc": "property-exemptions",
+   "as_printed": "an exemption in the amount of $40,000 of the property's assessed value"
+  },
+  {
+   "entry": "veterans",
+   "doc": "property-exemptions",
+   "as_printed": "100% service-connected, permanently, and totally disabling"
+  },
+  {
+   "entry": "veterans",
+   "doc": "property-exemptions",
+   "as_printed": "The exemption is for the disabled veteran's dwelling, which must be their principal residence"
+  },
+  {
+   "entry": "appeal",
+   "doc": "appeal-your-assessment",
+   "as_printed": "within 45 days of the date of the notice"
+  },
+  {
+   "entry": "appeal",
+   "doc": "appeal-your-assessment",
+   "as_printed": "by the first working day following January 1, for the two years your property is not valued"
+  },
+  {
+   "entry": "state-part",
+   "doc": "handbook-volume-3-mds-revenue-struct",
+   "page": 101,
+   "as_printed": "The State property tax rate for fiscal 2027 is 11.2 cents per $100 of assessable property"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "handbook-volume-3-mds-revenue-struct",
+   "page": 56,
+   "as_printed": "Maryland 6.0% No"
+  }
+ ]
+}

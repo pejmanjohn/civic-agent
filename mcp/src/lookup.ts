@@ -1,6 +1,8 @@
+import { alsoCalled } from "./also.ts";
 import { ordinary } from "./ordinary.ts";
 import { starting } from "./like.ts";
 import { vocabulary } from "./vocabulary.ts";
+import { asksAbout } from "./wording.ts";
 import { zipAreas, zipIn } from "./zips.ts";
 export type Place = { id: string; name: string; kind: string; county?: string };
 type Match = Place & { term: string; population: number };
@@ -19,6 +21,10 @@ export function normalize(text: string) {
 export function names(id: string, name: string, kind: string) {
   const terms = new Set([normalize(name)]);
   if (kind === "city") terms.add(normalize(name).replace(/ (?:city|town|village)$/, ""));
+  // Village of Minnetonka Beach, and City of Creede. Branch and Pines would be found in other questions.
+  const short = normalize(name).replace(/^(?:city|town|village) of (?:the )?/, "");
+  if (kind === "city" && !ordinary.has(short)) terms.add(short);
+  for (const other of alsoCalled(id)) terms.add(normalize(other));
   // San Buenaventura (Ventura) has two names, and so has Haines Borough.
   const [, outer, inner] = /^(.+) \((.+)\)$/.exec(name) ?? [];
   if (inner && ["city", "town"].includes(kind)) for (const n of [outer, inner]) terms.add(normalize(n));
@@ -36,7 +42,7 @@ export function names(id: string, name: string, kind: string) {
       }
   if (kind === "school") {
     const base = normalize(name).replace(
-      / (?:public |unified |independent |community |elementary |high |central )*schools?\b.*$/,
+      / (?:public |unified |independent |community |elementary |high |central |union free )*schools?\b.*$/,
       "",
     );
     terms.add(base);
@@ -96,7 +102,7 @@ function phrases(query: string, browse: boolean) {
       (!unlikely.has(w) ||
         text.toLowerCase().includes(", " + w) ||
         (suffix && (w !== "in" || codes.has(w))) ||
-        (w === "la" && (codes.has(w) || words[i - 1] === "in")));
+        (w === "la" && (codes.has(w) || words[i - 1] === "in" || i === 0)));
     const qualified =
       words[i - 1] === "in" || /^(city|town|county)$/.test(words[i + 1]) || codes.has(words[i + 1]);
     if (
@@ -135,15 +141,31 @@ export type Resolution = {
   sure?: boolean;
   /** Who runs the schools of the city somebody named, when it isn't the city's own district. */
   runs?: { city: string; say: string };
+  /** The city whose schools somebody asked about, when we can't tell which district they mean. */
+  city?: string;
 };
 
+/** Cities that became one with their county or parish. The school district kept the old name, and no file says so. */
+export const SCHOOLS_OF: Record<string, string> = {
+  "fl/jacksonville": "fl/schools/duval-county",
+  "ga/athens": "ga/schools/clarke-county",
+  "ga/augusta": "ga/schools/richmond-county",
+  "ga/columbus": "ga/schools/muscogee-county",
+  "ga/macon-bibb": "ga/schools/bibb-county",
+  "ky/lexington": "ky/schools/fayette-county",
+  "ky/louisville": "ky/schools/jefferson-county",
+  "la/baton-rouge": "la/schools/east-baton-rouge-parish",
+  "la/lafayette": "la/schools/lafayette-parish",
+  "la/new-orleans": "la/schools/orleans-parish",
+  "la/terrebonne": "la/schools/terrebonne-parish",
+};
 const runsSchools = new Set("ak ct hi ma md me nc nh ri tn va vt".split(" "));
 const directions = new Set(
   "north south west east upper lower greater big little mount lake port fort new san saint st".split(" "),
 );
 /** What a school district's name has after the place it serves. */
 const tail =
-  /^(?:(?:joint|unified|independent|consolidated|city|public|community|usd|isd|cusd|r|\w?\d+\w?|[ivx]+)(?: |$))+(?:school.*)?$/;
+  /^(?:(?:joint|unified|independent|consolidated|city|municipal|metropolitan|public|community|usd|isd|cusd|r|\w?\d+\w?|[ivx]+)(?: |$))+(?:(?:school|district).*)?$/;
 const isName = (w: string) => /^[a-z]+$/.test(w) && !weak.has(w) && !vocabulary.has(w) && !common.has(w);
 function partialName(query: string, term: string) {
   const [before, after] = (" " + normalize(query) + " ").split(" " + term + " ");
@@ -164,8 +186,8 @@ function partialName(query: string, term: string) {
 function pairOfPlaces(query: string, rows: Match[], school: boolean): [Match, Match] | undefined {
   const text = " " + normalize(query) + " ";
   const between = / from .* to /.test(text)
-    ? / (?:or|and|vs|versus|than|compared to|compared with|to) /g
-    : / (?:or|and|vs|versus|than|compared to|compared with) /g;
+    ? / (?:or|and|vs|versus|than|compared? to|compared? with|to) /g
+    : / (?:or|and|vs|versus|than|compared? to|compared? with) /g;
   for (const sep of text.matchAll(between)) {
     const [left, right] = [text.slice(0, sep.index + 1), text.slice(sep.index + sep[0].length - 1)];
     if (rows.some((r) => (" " + r.term + " ").includes(sep[0]))) continue;
@@ -295,6 +317,8 @@ async function districtsOf(
 ): Promise<Resolution | undefined> {
   // "Miami schools" is a name too. The city in it is Miami.
   const best = { ...first, term: first.term.replace(/ (?:public )?(?:schools?|school district)$/, "") };
+  // Philly's schools are kept under Philadelphia's name.
+  if (first.kind === "city" && !normalize(first.name).includes(best.term)) best.term = normalize(first.name);
   // Davis Joint Unified and Kansas City 33 are what people call the Davis schools and the Kansas City schools.
   const { results: longer } = await db
     .prepare(
@@ -305,18 +329,31 @@ async function districtsOf(
     .all<Match>();
   const named = [
     ...pool.filter((p) => p.kind === "school" && [best.term, first.term].includes(p.term)),
-    ...longer.filter((p) => tail.test(p.term.slice(best.term.length + 1))),
+    ...longer.filter((p) => {
+      const rest = p.term.slice(best.term.length + 1);
+      // Denver is its own county, and its schools are Denver County's.
+      const alone = pool.some(
+        (c) =>
+          c.kind === "city" && c.term === best.term && !c.county && c.id.split("/")[0] === p.id.split("/")[0],
+      );
+      return tail.test(rest) || (alone && /^county(?: (?:public )?school.*)?$/.test(rest));
+    }),
   ]
     .filter((p, i, a) => a.findIndex((o) => o.id === p.id) === i)
     .sort((a, b) => b.population - a.population);
   const places = named.filter((p) => p.population * 100 > named[0].population).slice(0, 6);
   const city = pool
-    .filter((p) => ["city", "town"].includes(p.kind) && p.term === best.term)
+    .filter((p) => ["city", "town"].includes(p.kind) && (p.term === best.term || p.id === first.id))
     .sort((a, b) => b.population - a.population)[0];
   const home = city?.id.split("/")[0];
   if (
     city?.population >= 25_000 &&
-    !named.some((p) => p.id.startsWith(home + "/") && p.population * 3 > city.population)
+    !named.some(
+      (p) =>
+        p.id.startsWith(home + "/") &&
+        // Billings runs its own, and nobody counts the people in it.
+        (p.population * 3 > city.population || (!p.population && p.term === best.term)),
+    )
   ) {
     // Las Vegas goes to Clark County's schools, Charlotte's are the county's own, and Richmond runs its schools itself.
     const system = await db
@@ -356,10 +393,28 @@ async function districtsOf(
         }),
       };
     }
+    const known = SCHOOLS_OF[city.id];
+    const district =
+      known &&
+      (await db
+        .prepare(
+          columns
+            .replace("n.term,", "'' term,")
+            .replace("name_index n JOIN places p ON p.id=n.id", "places p") + "p.id=?",
+        )
+        .bind(known)
+        .first<Match>());
+    if (district)
+      return {
+        places: [short(district)],
+        sure: true,
+        runs: { city: best.term, say: `The schools in ${city.name} are part of ${district.name}.` },
+      };
     if (city.population >= 100_000)
       return {
         places: places.slice(0, 4).map(short),
         missing: `We don’t know which school district you mean in ${city.name}. Give the district’s name and its state.`,
+        city: city.id,
       };
   }
   if (places.some((p) => p.term !== best.term) && places[0].population >= best.population / 20)
@@ -416,7 +471,9 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
   // "What is on the agenda" isn't about Agenda, Kansas. A name that is also an ordinary word is a place only when the
   // sentence uses it as one: after "in" or "of", before its state, with a capital letter, or as the first word.
   const used = (p: Match) => {
-    if (p.kind === "state" || p.kind === "country" || !ordinary.has(p.term) || browse) return 2;
+    // "How old is the average person in Maine" isn't about Old Town.
+    const plain = ordinary.has(p.term) || asksAbout(p.term);
+    if (p.kind === "state" || p.kind === "country" || !plain || browse) return 2;
     // Congress is a village in Ohio, and nobody means it without its state.
     const known = p.term === "congress";
     let best = 0;
@@ -443,6 +500,13 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
         /[A-Z]/.test(query) &&
         new RegExp(`(?:[a-z,] )${p.term[0].toUpperCase()}${p.term.slice(1)}\\b`).test(query);
       // "Chandler or Gilbert" are two places.
+      // "Close or combine any schools" isn't about Combine, Texas.
+      const verb = /^(?:any|the|a|an|all|some|my|our|your|their|its|these|those|more)$/.test(next);
+      // "Mesa public schools" is a name.
+      const schools =
+        /^(?:unified|isd)$/.test(next) ||
+        `${next} ${after}` === "public schools" ||
+        (next === "schools" && !/^(?:to|and|or|will|can|not|they)$/.test(back));
       const beside =
         /^(?:or|and|vs|versus)$/.test(next) &&
         possible.some(
@@ -450,9 +514,14 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
         );
       const cue =
         beside ||
-        /^(?:in|of|for|at|near|from|to|around|outside|does|did|is|are|was|has|have|and|or|vs|versus|than|with|like)$/.test(
-          back,
-        );
+        schools ||
+        /^(?:in|of|for|at|near|from|to|around|outside)$/.test(back) ||
+        (/^(?:and|or|vs|versus|than|with|like)$/.test(back) && !verb) ||
+        // "Does Mobile spend" names a city, and "does early voting start" doesn't.
+        (/^(?:does|did|is|are|was|has|have)$/.test(back) &&
+          /^(?:spend|spends|owe|owes|have|has|pay|pays|collect|get|gets|growing|shrinking|losing|safe|broke|in|a|an|the|more|less|still)$/.test(
+            next,
+          ));
       best = Math.max(
         best,
         state || (capital && !known) ? 3 : known ? 0 : cue ? 2 : !back || p.population >= 50_000 ? 1 : 0,
@@ -503,7 +572,7 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
     .filter(
       (p) =>
         !unlikely.has(p.term) ||
-        (p.term === "la" && (/\bLA\b/.test(query) || text.includes(" in la "))) ||
+        (p.term === "la" && (/\bLA\b/.test(query) || / in la |^ la /.test(text))) ||
         possible.some(
           (other) =>
             other.term.length > 2 &&
@@ -604,6 +673,8 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
     !weak.has(beforeState) &&
     !common.has(beforeState) &&
     !vocabulary.has(beforeState) &&
+    // "Poverty New Mexico" and "rural Mississippi" name no town.
+    !asksAbout(beforeState) &&
     !rows.some((r) => r.id === state?.id && r.term.endsWith(beforeState));
   const requested =
     /\btown of\b|\btownship\b|\btwp\b|\btown [a-z]+ county\b/i.test(query) && !/\bmy town of\b/i.test(query)
@@ -625,8 +696,13 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
       missing: "No matching " + requested + " here. Check the name or the county.",
     };
   }
+  // Santa Fe's clean water is the city's, though a water authority has the same words in its name.
+  const plainly =
+    !/\b(?:districts?|authority|port|agency|board|commission|control|fire|sheriff|parish)\b/.test(text) &&
+    rows.some((r) => ["city", "town", "county"].includes(r.kind) && used(r) > 1 && r.population >= 1000);
   if (
     !requested &&
+    !plainly &&
     !rows.some((r) => (r.kind === "district" || r.kind === "school") && r.term.includes(" "))
   ) {
     const district = await districtNames(db, text, state?.id);
@@ -671,7 +747,17 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
   const namedUnit = text.match(
     /\b([a-z]{3,}) (?:township|county|parish|village|city|school district)\b/,
   )?.[1];
-  if (namedUnit && isName(namedUnit) && !rows.some((r) => r.term.split(" ").includes(namedUnit)))
+  // "The safest city in Texas" isn't called Safest.
+  const kindOnly = new RegExp(
+    `\\b${namedUnit} (?:township|county|parish|village|city|school district) (?:in|of|for)\\b`,
+  );
+  if (
+    namedUnit &&
+    isName(namedUnit) &&
+    !asksAbout(namedUnit) &&
+    !kindOnly.test(text) &&
+    !rows.some((r) => r.term.split(" ").includes(namedUnit))
+  )
     return { places: [], missing: "Nothing matches that full name. Give its official name and state." };
   const bad =
     !!state &&
@@ -745,6 +831,12 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
       n += 30;
     else if (r.kind === "state")
       n += typed ? -12 : /\bstate\b/i.test(query) || r.term === "washington" ? 12 : 3;
+    // "Which city in Florida" is about the state, and not about a town called Florida.
+    if (
+      r.kind === "state" &&
+      new RegExp(` (?:city|town|village|county|place|district) in ${r.term} `).test(text)
+    )
+      n += 40;
     if (r.kind === "country" || r.id === "dc") n += 10;
     if (ambiguousLA && r.term === "la") n += 5;
     return n;
@@ -796,10 +888,11 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
   const twins =
     ["city", "town"].includes(best.kind) && !/\b(?:township|twp|town|village|borough|city) of\b/i.test(query)
       ? (
+          // The + keeps SQLite from starting with every town of the state.
           await db
             .prepare(
               columns +
-                "n.term IN (SELECT value FROM json_each(?)) AND p.state=? AND p.kind IN ('city','town') AND p.id<>? ORDER BY p.population DESC LIMIT 3",
+                "n.term IN (SELECT value FROM json_each(?)) AND +p.state=? AND +p.kind IN ('city','town') AND p.id<>? ORDER BY +p.population DESC LIMIT 3",
             )
             .bind(
               JSON.stringify(

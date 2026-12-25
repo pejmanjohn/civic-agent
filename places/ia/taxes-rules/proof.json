@@ -1,0 +1,198 @@
+{
+ "documents": [
+  {
+   "id": "download-inline",
+   "url": "https://revenue.iowa.gov/media/102/download?inline",
+   "sha256": "4d463675846ddd4c9fb3e9b71bfdf4d0698fdd1221fede2ed156f73b041c221d"
+  },
+  {
+   "id": "iowa-property-tax-overview",
+   "url": "https://revenue.iowa.gov/taxes/tax-guidance/property-tax/iowa-property-tax-overview",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-tax-credit-and-exemption",
+   "url": "https://revenue.iowa.gov/taxes/tax-guidance/property-tax/homestead-tax-credit-and-exemption",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "425-2",
+   "url": "https://www.legis.iowa.gov/docs/code/425.2.pdf",
+   "sha256": "1fc62912681ad7320ce9ff9cdf1783ca0f516a8739a449a63a62de75318717f6"
+  },
+  {
+   "id": "download-inline-2",
+   "url": "https://revenue.iowa.gov/media/2648/download?inline=",
+   "sha256": "bbc04bd1a31df19508ee1a8a5d782a5f1860b3ea45e117bcb12d58ac59c628ac"
+  },
+  {
+   "id": "425-1",
+   "url": "https://www.legis.iowa.gov/docs/code/425.1.pdf",
+   "sha256": "cbacdcb9187003062f3d729da0e5c1ffe175c433b6ee3163f44486c3c9364263"
+  },
+  {
+   "id": "426a-11",
+   "url": "https://www.legis.iowa.gov/docs/code/426A.11.pdf",
+   "sha256": "6c5d670b14aa22e8e53e1dfbb80af670c97c13e15312b27b2f26c0e5377c29ea"
+  },
+  {
+   "id": "441-37",
+   "url": "https://www.legis.iowa.gov/docs/code/441.37.pdf",
+   "sha256": "398162eeec5405bcc63c8ce165cbdccdd0ddf0b398716174dca136c6bb66de9c"
+  },
+  {
+   "id": "iowa-taxfee-descriptions-and-rates",
+   "url": "https://revenue.iowa.gov/taxes/tax-guidance/general/iowa-taxfee-descriptions-and-rates",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "425-1a",
+   "url": "https://www.legis.iowa.gov/docs/code/425.1A.pdf",
+   "sha256": "4532fb8266618130f0628b9964ec515bae837c77ac63f5910076832be66f1001"
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "download-inline",
+   "page": 1,
+   "as_printed": "45.6926% to the value of residential realty outside and within incorporated cities and towns"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "iowa-property-tax-overview",
+   "as_printed": "restrict the growth in aggregate taxable value across the state to 3%"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "iowa-property-tax-overview",
+   "as_printed": "It is not a limitation to an individual growth in assessed value"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-tax-credit-and-exemption",
+   "as_printed": "exemption in the amount of 10% of the taxable value of the homestead"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-tax-credit-and-exemption",
+   "as_printed": "The minimum amount of the exemption is $5,500 in taxable value. The maximum amount of the exemption is $20,000"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "425-2",
+   "page": 1,
+   "as_printed": "The claim shall be filed not later than July 1 of the year"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "425-2",
+   "page": 1,
+   "as_printed": "for at least six months in each of those calendar years"
+  },
+  {
+   "entry": "own-home-apply",
+   "doc": "425-2",
+   "page": 1,
+   "as_printed": "the buyer or transferee who wishes to qualify shall refile"
+  },
+  {
+   "entry": "over-65",
+   "doc": "homestead-tax-credit-and-exemption",
+   "as_printed": "65 years of age or older on or before January 1 of the assessment year are eligible for an additional homestead tax exemption for $6,500 of taxable value"
+  },
+  {
+   "entry": "over-65-credit",
+   "doc": "download-inline-2",
+   "page": 2,
+   "as_printed": "Total household income less than $26,895 and age 65 or older as of December 31, 2025"
+  },
+  {
+   "entry": "over-65-credit",
+   "doc": "download-inline-2",
+   "page": 2,
+   "as_printed": "before June 1, 2026"
+  },
+  {
+   "entry": "disability",
+   "doc": "download-inline-2",
+   "page": 2,
+   "as_printed": "Total household income less than $26,895"
+  },
+  {
+   "entry": "disability",
+   "doc": "download-inline-2",
+   "page": 2,
+   "as_printed": "before June 1, 2026"
+  },
+  {
+   "entry": "veterans",
+   "doc": "425-1",
+   "page": 1,
+   "as_printed": "with a permanent service-connected disability rating of one hundred percent"
+  },
+  {
+   "entry": "veterans",
+   "doc": "425-1",
+   "page": 1,
+   "as_printed": "shall be the entire amount of tax levied on the homestead"
+  },
+  {
+   "entry": "veterans",
+   "doc": "425-1",
+   "page": 1,
+   "as_printed": "shall not exceed one-half acre"
+  },
+  {
+   "entry": "veterans-other",
+   "doc": "426a-11",
+   "page": 1,
+   "as_printed": "not to exceed four thousand dollars in taxable value for the assessment years beginning on or after January 1, 2023"
+  },
+  {
+   "entry": "veterans-other",
+   "doc": "426a-11",
+   "page": 1,
+   "as_printed": "who served for a minimum aggregate of eighteen months"
+  },
+  {
+   "entry": "appeal",
+   "doc": "441-37",
+   "page": 1,
+   "as_printed": "on or after April 2, to and including April 30, of the year of the assessment"
+  },
+  {
+   "entry": "state-part",
+   "doc": "iowa-property-tax-overview",
+   "as_printed": "Primary recipients of property taxes levied include: K-12 Schools Cities Counties Hospitals"
+  },
+  {
+   "entry": "state-part",
+   "doc": "iowa-property-tax-overview",
+   "as_printed": "The county treasurer then allocates the collected tax dollars to each authority"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "iowa-taxfee-descriptions-and-rates",
+   "as_printed": "Tax Rate: 1% in jurisdictions that have authorized local option sales tax"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "425-1a",
+   "page": 1,
+   "as_printed": "beginning January 1, 2027, and for each subsequent assessment year, the maximum exemption amount under paragraph “a” shall be multiplied by the cumulative adjustment factor"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "425-1a",
+   "page": 1,
+   "as_printed": "not less than an exemption of five thousand five hundred dollars"
+  },
+  {
+   "entry": "coming-yearly-rise",
+   "doc": "425-1a",
+   "page": 1,
+   "as_printed": "not to exceed an exemption of twenty thousand dollars"
+  }
+ ]
+}

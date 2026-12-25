@@ -11,7 +11,7 @@
   "beside": "The five-year survey describes residents and housing. The annual July 1 estimate is in about-population.",
   "data_through": "2020 to 2024",
   "license": "public domain",
-  "covers": "American Community Survey and Puerto Rico Community Survey estimates for 2020 through 2024. The Bureau fills in some missing answers. School figures cover all residents of the district at the time. Some districts have closed or changed boundaries. Even a zero can have a wide margin of error.",
+  "covers": "Census survey estimates for 2020 to 2024, with Puerto Rico. The property tax bill also has the survey of 2015 to 2019, inside the borders of that time. The Bureau fills in some missing answers. School figures cover all residents of a district at the time. Even a zero can have a wide margin of error.",
   "leaves_out": "Add and subtract the margin of error for a 90% confidence range. We omit shares with margins over 10 percentage points. We skip other estimates and group sizes with margins over half the value. Census gives no margin for totals fixed to other records. Calculated margins are approximate.",
   "measures": {
     "population": {
@@ -77,7 +77,7 @@
       "label": "Typical yearly property tax bill",
       "unit": "usd",
       "basis": "context",
-      "definition": "The middle bill on homes owners live in, as they told the survey. It is the whole bill, for schools, city, county and others, not one city's rate. No number at $10,000 or more: see property_tax_limit.",
+      "definition": "The middle bill on homes owners live in, as they told the survey. It is the whole bill, for schools, city, county and others, not one city's rate. In dollars of the survey's last year. No number at $10,000 or more: see property_tax_limit.",
       "topic": "housing"
     },
     "homeownership": {
@@ -198,8 +198,8 @@
   },
   "files": {
     "name": "figures.csv.gz",
-    "size": 10602740,
-    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/about-people-and-homes-2.csv.gz",
-    "sha256": "bd09e3dd1af4e11bb377988cdf0e0e6029de3539f894950817b8762b2f6e01c7"
+    "size": 11435211,
+    "url": "https://github.com/pejmanjohn/civic-agent/releases/download/data-2026-12-24/about-people-and-homes-4.csv.gz",
+    "sha256": "bf943325e97ee303c3c1f1a196c44741aed96c0b507579d109df9f04f9e1b2e3"
   }
 }

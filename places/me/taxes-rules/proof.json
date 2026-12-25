@@ -1,0 +1,196 @@
+{
+ "documents": [
+  {
+   "id": "title36sec327",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec327.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec5219-kk",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec5219-KK.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec683",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec683.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec6251",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec6251.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec654-a",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec654-A.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec653",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec653.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec841",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec841.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec1602",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec1602.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec1811",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec1811.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title36sec683-a",
+   "url": "https://legislature.maine.gov/statutes/36/title36sec683-A.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "title36sec327",
+   "as_printed": "a 70% minimum assessment ratio by 1979 and thereafter"
+  },
+  {
+   "entry": "value-taxed",
+   "doc": "title36sec327",
+   "as_printed": "should not have an assessment ratio at an amount greater than 110% of its just value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "title36sec5219-kk",
+   "as_printed": "exceeds 4% of the resident individual's income"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "title36sec5219-kk",
+   "as_printed": "the credit may not exceed $1,500 for resident individuals under 65 years of age"
+  },
+  {
+   "entry": "own-home",
+   "doc": "title36sec683",
+   "as_printed": "the just value of $10,000 of the homestead of a permanent resident of this State"
+  },
+  {
+   "entry": "own-home",
+   "doc": "title36sec683",
+   "as_printed": "$15,000 of the just value of the homestead for property tax years beginning on or after April 1, 2020"
+  },
+  {
+   "entry": "own-home",
+   "doc": "title36sec683",
+   "as_printed": "for the preceding 12 months"
+  },
+  {
+   "entry": "over-65",
+   "doc": "title36sec5219-kk",
+   "as_printed": "exceeds 4% of the resident individual's income"
+  },
+  {
+   "entry": "over-65",
+   "doc": "title36sec5219-kk",
+   "as_printed": "for resident individuals 65 years of age and older, the credit may not exceed $2,000"
+  },
+  {
+   "entry": "over-65-deferral",
+   "doc": "title36sec6251",
+   "as_printed": "65 years of age or older or is unable to be employed by reason of disability"
+  },
+  {
+   "entry": "over-65-deferral",
+   "doc": "title36sec6251",
+   "as_printed": "income of less than $80,000 for the calendar year"
+  },
+  {
+   "entry": "over-65-deferral",
+   "doc": "title36sec6251",
+   "as_printed": "less than $100,000"
+  },
+  {
+   "entry": "disability",
+   "doc": "title36sec654-a",
+   "as_printed": "The residential real estate up to the just value of $4,000"
+  },
+  {
+   "entry": "disability",
+   "doc": "title36sec654-a",
+   "as_printed": "who are legally blind as determined by a properly licensed Doctor of Medicine"
+  },
+  {
+   "entry": "veterans",
+   "doc": "title36sec653",
+   "as_printed": "The estates up to the just value of $6,000"
+  },
+  {
+   "entry": "veterans",
+   "doc": "title36sec653",
+   "as_printed": "when they have reached the age of 62 years"
+  },
+  {
+   "entry": "veterans",
+   "doc": "title36sec653",
+   "as_printed": "The estates up to the just value of $50,000"
+  },
+  {
+   "entry": "appeal",
+   "doc": "title36sec841",
+   "as_printed": "upon written application filed within 185 days from commitment"
+  },
+  {
+   "entry": "state-part",
+   "doc": "title36sec1602",
+   "as_printed": "Unorganized Territory Educational and Services Tax, shall be levied each year"
+  },
+  {
+   "entry": "state-part",
+   "doc": "title36sec1602",
+   "as_printed": "The State Tax Assessor shall determine the amount of tax due from each taxpayer"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "title36sec1811",
+   "as_printed": "For sales occurring on or after October 1, 2019, the rate of tax is 5.5% on the value of all tangible personal property and taxable services"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "title36sec1811",
+   "as_printed": "Eight percent on the value of prepared food"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "title36sec683-a",
+   "as_printed": "beginning on or after April 1, 2027, up to $25,000 of the just value of a homestead"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "title36sec683-a",
+   "as_printed": "additional exemption of up to $5,000 of just value"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "title36sec683-a",
+   "as_printed": "rating of 60%, the homestead is eligible for an additional exemption of up to $10,000"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "title36sec683-a",
+   "as_printed": "rating of 100%, the homestead is eligible for an additional exemption of up to $50,000"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "title36sec683-a",
+   "as_printed": "$5,000 of just value if the veteran is under 62 years of age"
+  },
+  {
+   "entry": "coming-veterans",
+   "doc": "title36sec683-a",
+   "as_printed": "$6,000 of just value if the veteran is 62 years of age or older"
+  }
+ ]
+}

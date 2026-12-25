@@ -1,6 +1,8 @@
 import { z } from "zod";
 import type { Databases } from "./data.ts";
-import { oldLinks, waitingFor } from "./links.ts";
+import { given, oldLinks } from "./links.ts";
+import { oldServed } from "./served.ts";
+import { forget } from "./tried.ts";
 
 /** Something is held for 90 minutes from when work begins. Until then it is only held for 15, because anybody can open
     /next, and a crawler or a joker shouldn't keep a record from the person who would add it. */
@@ -53,14 +55,32 @@ const shape = z.object({
       lat: at,
       lon: at,
       pull: z.number().int().positive(),
+      /** The line of registry/wanted it came from, when its folder has another name. */
+      wanted: id.optional().catch(undefined),
     }),
   ),
-  new: some(z.looseObject({ id, name: words })),
+  new: some(z.looseObject({ id, name: words, wanted: id.optional().catch(undefined) })),
   fixed: some(z.looseObject({ id, name: words })),
+  /** Lines of registry/wanted that somebody made better lately. They aren't among the new records, or the file that a line
+      leads to would look as if it were in. */
+  rows: some(z.object({ id, merged: words })),
   readers_wanted: count,
+  /** Lines the owner took off the site. A source and the ids in it. See hide.ts. */
+  hidden: z.record(id, z.array(z.string().max(120)).max(200)).catch({}).optional(),
+  /** What our program said of the websites that people sent. `website` is empty when it couldn't tell whose it is. Then only `print` says which one it was, because a stranger chose the name. */
+  websites: some(
+    z.object({
+      place: id.or(z.string().regex(/^[a-z]{2}$/)),
+      print: z.string().regex(/^[0-9a-f]{16}$/),
+      website: z.union([z.literal(""), z.string().regex(/^https?:\/\/[a-z0-9.-]{4,120}\/$/)]),
+      at: words,
+    }),
+  ),
+  /** Places whose website the owner holds back, whoever said that it is theirs. */
+  websites_held: some(z.string().max(120)),
 });
 export type Written = z.infer<typeof shape>;
-export type Now = Omit<Written["now"][number], "step" | "pull"> & {
+export type Now = Omit<Written["now"][number], "step" | "pull" | "wanted"> & {
   step: "held" | Written["now"][number]["step"];
   pull: number | null;
 };
@@ -71,12 +91,16 @@ const nothing: Written = {
   now: [],
   new: [],
   fixed: [],
+  websites: [],
+  websites_held: [],
+  rows: [],
   readers_wanted: 0,
 };
 
 async function kept(env: Databases) {
   const row = await env.LIVE.prepare("SELECT json FROM kept WHERE name='live'").first<{ json: string }>();
-  return row ? (JSON.parse(row.json) as Written) : nothing;
+  // One that an older Worker kept doesn't have everything.
+  return row ? { ...nothing, ...(JSON.parse(row.json) as Partial<Written>) } : nothing;
 }
 
 /** What the workflow wrote, or the last good copy when GitHub is silent, or an empty one when there has never been any. */
@@ -119,9 +143,21 @@ export async function minute<T>(ctx: ExecutionContext, name: string, make: () =>
 export const file = (env: Databases, ctx: ExecutionContext) => minute(ctx, "file", () => fromWorkflow(env));
 
 export type Asked = { id: string; place: string; name: string; record: string; times: number };
-/** What enough people looked for in the last 30 days and didn't find. */
+/** What enough people looked for in the last 30 days and didn't find. Counting reads every row of those days, and every page of a
+    place asks for this. So somebody counts once an hour for everybody, and not once a minute in each location. */
 export const asked = (env: Databases, ctx: ExecutionContext) =>
   minute(ctx, "asked", async (): Promise<Asked[]> => {
+    const before = await env.LIVE.prepare("SELECT json FROM kept WHERE name='asked' AND at>?")
+      .bind(stamp(Date.now() - 3600_000))
+      .first<{ json: string }>();
+    if (before) return JSON.parse(before.json) as Asked[];
+    const made = await addUp(env);
+    await env.LIVE.prepare("INSERT INTO kept VALUES('asked',?1,?2) ON CONFLICT(name) DO UPDATE SET json=?1,at=?2")
+      .bind(JSON.stringify(made), stamp(Date.now()))
+      .run();
+    return made;
+  }).catch((): Asked[] => []);
+async function addUp(env: Databases): Promise<Asked[]> {
     const { results } = await env.LIVE.prepare(
       "SELECT place,record,sum(times) times FROM asked WHERE day>? GROUP BY place,record HAVING sum(times)>=? ORDER BY times DESC,place,record LIMIT 200",
     )
@@ -145,7 +181,7 @@ export const asked = (env: Databases, ctx: ExecutionContext) =>
           ]
         : [];
     });
-  }).catch((): Asked[] => []);
+}
 
 /** Names and points come from our own list of governments. */
 async function spots(db: D1Database, ids: string[]) {
@@ -163,33 +199,34 @@ async function spots(db: D1Database, ids: string[]) {
 
 const parent = (id: string) => id.slice(0, id.lastIndexOf("/"));
 const recordOf = (id: string) => id.slice(id.lastIndexOf("/") + 1).split("-")[0];
-/** The open pull request for the same thing. A state can have two files for one record, so there the folder has to match. */
-export const sent = <T extends { id: string; place: string; record: string }>(
+/** The open pull request for the same thing. A state can have two files for one record, so there the folder has to match, or
+    say which line of the list it came from. */
+export const sent = <T extends { id: string; place: string; record: string; wanted?: string }>(
   now: T[],
   { id }: { id: string },
 ) =>
   now.find(
-    (n) => n.id === id || (n.place.includes("/") && n.place === parent(id) && n.record === recordOf(id)),
+    (n) =>
+      n.id === id || n.wanted === id || (n.place.includes("/") && n.place === parent(id) && n.record === recordOf(id)),
   );
 
 /** What somebody began went in after they began it. The hold runs its 90 minutes, and nobody is adding it any more. */
 export const wentIn = (added: Written["new"], hold: { id: string; at: number }) =>
   added.some((n) => {
     const merged = (n.steps as { merged?: string | null } | undefined)?.merged;
-    return n.id === hold.id && !!merged && Date.parse(merged) >= hold.at;
+    return (n.id === hold.id || n.wanted === hold.id) && !!merged && Date.parse(merged) >= hold.at;
   });
 
 async function join(env: Databases, ctx: ExecutionContext) {
   const [said, wanted, rows] = await Promise.all([
     file(env, ctx),
     asked(env, ctx),
-    env.LIVE.batch<{ id: string; at: number; times: number; place: string; n: number }>([
+    env.LIVE.batch<{ id: string; at: number; times: number }>([
       env.LIVE.prepare(
         // Opening an address isn't work. Only what somebody has begun shows on the map.
         "SELECT h.id,min(b.at) at FROM holds h JOIN begun b ON b.token=h.token WHERE h.at>? GROUP BY h.id ORDER BY at DESC LIMIT 200",
       ).bind(Date.now() - held),
       env.LIVE.prepare("SELECT coalesce(sum(times),0) times FROM started WHERE day>?").bind(ago(7)),
-      waitingFor(env.LIVE),
     ]).catch(() => undefined),
   ]);
   // Somebody reading a record isn't adding it.
@@ -226,15 +263,18 @@ async function join(env: Databases, ctx: ExecutionContext) {
     fixed: said.fixed,
     readers_wanted: said.readers_wanted,
     asked: wanted,
-    // How many links people sent that nobody has opened. Never the links.
-    links_waiting: Object.fromEntries((rows?.[2].results ?? []).map((r) => [r.place, r.n])),
   };
 }
 
-export async function liveJson(env: Databases, ctx: ExecutionContext) {
-  return Response.json(await minute(ctx, "live", () => join(env, ctx)), {
-    headers: { "Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*" },
-  });
+/** With `?place=`, also what people gave for that one place. It is a few rows by their key, so every page can ask. */
+export async function liveJson(env: Databases, ctx: ExecutionContext, place: string) {
+  const everybody = await minute(ctx, "live", () => join(env, ctx));
+  if (!/^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/.test(place))
+    return Response.json(everybody, { headers: { "Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*" } });
+  return Response.json(
+    { ...everybody, given: await given(env, ctx, place).catch(() => []) },
+    { headers: { "Cache-Control": "public, max-age=15", "Access-Control-Allow-Origin": "*" } },
+  );
 }
 
 export type Miss = { place: string; record: string };
@@ -263,7 +303,10 @@ export async function tidy(db: D1Database) {
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM looked_up WHERE day<?").bind(ago(31)),
-    oldLinks(db),
+    ...oldLinks(db),
+    db.prepare("DELETE FROM tally WHERE day<?").bind(ago(1)),
+    forget(db),
+    oldServed(db),
     db.prepare("DELETE FROM trouble WHERE day<?").bind(ago(31)),
   ]);
 }

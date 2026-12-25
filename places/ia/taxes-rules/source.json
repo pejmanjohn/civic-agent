@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in Iowa",
+  "publisher": "Iowa Department of Revenue",
+  "url": "https://revenue.iowa.gov/taxes/tax-guidance/property-tax/homestead-tax-credit-and-exemption",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your county or city assessor takes the application for the homestead and veterans’ breaks.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in Iowa?",
+    "answers": "A little under half of your home’s value is taxed."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-02-01",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

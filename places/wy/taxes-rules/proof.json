@@ -1,0 +1,156 @@
+{
+ "documents": [
+  {
+   "id": "residential",
+   "url": "https://wyo-prop-div.wyo.gov/residential",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "title39",
+   "url": "https://wyoleg.gov/statutes/compress/title39.pdf",
+   "sha256": "f5d0b10433ddd2e7b135e3f53a87496f0bd705dcd1981807a70478a6ce338ede"
+  },
+  {
+   "id": "tax-relief",
+   "url": "https://wyo-prop-div.wyo.gov/tax-relief",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "excise-tax-faqs",
+   "url": "https://excise-tax-div.wyo.gov/general-administrative/excise-tax-faqs",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "sales-use-tax-rate-charts",
+   "url": "https://excise-tax-div.wyo.gov/sales-use-tax-rate-charts",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "residential",
+   "as_printed": "Residential assessment rate = 9.5%"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "title39",
+   "page": 29,
+   "as_printed": "in excess of the prior year assessed value less any exemption authorized under this paragraph in the prior year, plus four percent (4%)"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "title39",
+   "page": 29,
+   "as_printed": "The owner acquired the property during the prior calendar year"
+  },
+  {
+   "entry": "own-home",
+   "doc": "title39",
+   "page": 33,
+   "as_printed": "twenty-five percent (25%) of the fair market value of a single family residential structure"
+  },
+  {
+   "entry": "own-home",
+   "doc": "title39",
+   "page": 33,
+   "as_printed": "first one million dollars ($1,000,000.00)"
+  },
+  {
+   "entry": "own-home",
+   "doc": "title39",
+   "page": 33,
+   "as_printed": "not less than eight (8) months of the year"
+  },
+  {
+   "entry": "over-65",
+   "doc": "title39",
+   "page": 31,
+   "as_printed": "fifty percent (50%) of the fair market value of the residential real property"
+  },
+  {
+   "entry": "over-65",
+   "doc": "title39",
+   "page": 31,
+   "as_printed": "first three million dollars ($3,000,000.00)"
+  },
+  {
+   "entry": "over-65",
+   "doc": "title39",
+   "page": 31,
+   "as_printed": "for twenty-five (25) years or more"
+  },
+  {
+   "entry": "over-65",
+   "doc": "title39",
+   "page": 31,
+   "as_printed": "not later than March 1 each year"
+  },
+  {
+   "entry": "disability",
+   "doc": "tax-relief",
+   "as_printed": "household income less than the greater of 145% of the county or state median household income"
+  },
+  {
+   "entry": "disability",
+   "doc": "tax-relief",
+   "as_printed": "75% of the property tax bill, whichever is less"
+  },
+  {
+   "entry": "disability",
+   "doc": "tax-relief",
+   "as_printed": "resident of Wyoming for past 5 years"
+  },
+  {
+   "entry": "veterans",
+   "doc": "tax-relief",
+   "as_printed": "$6000 in assessed value against real"
+  },
+  {
+   "entry": "veterans",
+   "doc": "tax-relief",
+   "as_printed": "Fourth Monday in May for property tax exemption"
+  },
+  {
+   "entry": "veterans",
+   "doc": "tax-relief",
+   "as_printed": "must have lived in the state for three years"
+  },
+  {
+   "entry": "veterans",
+   "doc": "tax-relief",
+   "as_printed": "Honorably discharged veterans of WWI, WWII, Korea, Vietnam"
+  },
+  {
+   "entry": "appeal",
+   "doc": "residential",
+   "as_printed": "no later than 30 days from the date of the Assessment Notice"
+  },
+  {
+   "entry": "appeal",
+   "doc": "residential",
+   "as_printed": "must address the issue of market value, not the tax rate"
+  },
+  {
+   "entry": "state-part",
+   "doc": "title39",
+   "page": 57,
+   "as_printed": "Not to exceed twelve (12) mills for school purposes as certified by the board"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "excise-tax-faqs",
+   "as_printed": "It varies by county, but generally between 4-8%"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "excise-tax-faqs",
+   "as_printed": "the mandatory statewide 4% rate and any voter-approved pennies"
+  },
+  {
+   "entry": "sales-tax-look-up",
+   "doc": "sales-use-tax-rate-charts",
+   "as_printed": "the most recently dated rate chart reflects the rates currently in effect"
+  }
+ ]
+}

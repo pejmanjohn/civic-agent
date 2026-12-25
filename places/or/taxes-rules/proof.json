@@ -1,0 +1,103 @@
+{
+ "documents": [
+  {
+   "id": "ors308",
+   "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors308.html",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "personal-property",
+   "url": "https://www.oregon.gov/dor/programs/property/pages/personal-property.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "pub-or-ptd-490-015",
+   "url": "https://www.oregon.gov/dor/forms/FormsPubs/pub-or-ptd_490-015.pdf",
+   "sha256": "bf2b2e150282f05a324f3772eebac45ff30edf0cd0e3391382f393774a3538ca"
+  },
+  {
+   "id": "veteran-spouse-exemption-310-676",
+   "url": "https://www.oregon.gov/DOR/forms/FormsPubs/veteran-spouse-exemption_310-676.pdf",
+   "sha256": "da544af23a059f17c35801a5bd3479dd3e52fb9b461e51a939c8dafe6c10055d"
+  },
+  {
+   "id": "how-to-appeal-your-property-value-30",
+   "url": "https://www.oregon.gov/dor/forms/formspubs/how-to-appeal-your-property-value_303-668.pdf",
+   "sha256": "b3bea0492bc2c4bda4b172ac416f8ebcd84e98f0773085c51f6c22d3206496cf"
+  },
+  {
+   "id": "sales-tax",
+   "url": "https://www.oregon.gov/dor/programs/businesses/Pages/Sales-tax.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "ors308",
+   "as_printed": "the assessed value of property to which this section applies equals the lesser of"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "personal-property",
+   "as_printed": "MAV can't increase by more than 3 percent each year unless there are changes to the property"
+  },
+  {
+   "entry": "own-home",
+   "doc": "personal-property",
+   "as_printed": "The Oregon Constitution limits the rate of growth of property value subject to taxation"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-or-ptd-490-015",
+   "as_printed": "62 years old or older"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-or-ptd-490-015",
+   "as_printed": "exceed the annual limit $70,000"
+  },
+  {
+   "entry": "over-65",
+   "doc": "pub-or-ptd-490-015",
+   "as_printed": "The accrued interest (6 percent annually)"
+  },
+  {
+   "entry": "disability",
+   "doc": "pub-or-ptd-490-015",
+   "as_printed": "exceed the annual limit $70,000"
+  },
+  {
+   "entry": "disability",
+   "doc": "pub-or-ptd-490-015",
+   "as_printed": "ceive federal Social Security Disability"
+  },
+  {
+   "entry": "veterans",
+   "doc": "veteran-spouse-exemption-310-676",
+   "page": 1,
+   "as_printed": "entitled to exempt $27,092 or $32,512 of your home"
+  },
+  {
+   "entry": "veterans",
+   "doc": "veteran-spouse-exemption-310-676",
+   "page": 1,
+   "as_printed": "abilities of 40 percent or more"
+  },
+  {
+   "entry": "appeal",
+   "doc": "how-to-appeal-your-property-value-30",
+   "as_printed": "statements are mailed and December 31"
+  },
+  {
+   "entry": "state-part",
+   "doc": "personal-property",
+   "as_printed": "one of the most important sources of revenue for more than 1,200 local taxing districts in Oregon"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "sales-tax",
+   "as_printed": "Oregon doesn't have a general sales or use/transaction tax"
+  }
+ ]
+}

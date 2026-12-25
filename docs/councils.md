@@ -1,0 +1,65 @@
+# Councils, every day
+
+Who sits on the council, what is on the next agenda, what was decided, and who voted no. A program reads it from the city's own meeting system once a day. No AI is involved.
+
+```sh
+./civic next "council meetings for columbus, ohio"   # says if a program can do it, and prints every step
+./civic new oh/columbus/meetings       # makes the folder and checks it. Also officials and laws
+./civic councils                       # what the daily job runs: every council on the site
+```
+
+| File | What it does |
+| --- | --- |
+| [registry/systems.tsv](../registry/systems.tsv) | Which system each place uses, how we know, and whether a program may read it |
+| [engine/legistar.py](../engine/legistar.py) | Asks Legistar's public service |
+| [engine/agendacenter.py](../engine/agendacenter.py) | Reads the agenda page on a city's own CivicPlus site: dates, boards and links |
+| [engine/council.py](../engine/council.py) | The same rows from either one, and every rule for what is left out |
+| [engine/motion.py](../engine/motion.py) | Reads what a vote was on, from the clerk's own words |
+| [engine/plain.py](../engine/plain.py) | Shortens the city's title |
+| [engine/councils.py](../engine/councils.py) | The daily run |
+| [.github/workflows/councils.yml](../.github/workflows/councils.yml) | Runs it on GitHub's free computers. The job that asks the cities can't write. The other one checks what came, writes the branch `councils`, which has no history. It starts no publish, because each one still costs money. What is new goes live with the next one |
+| [mcp/src/council.ts](../mcp/src/council.ts), [council-answer.ts](../mcp/src/council-answer.ts) | The answers, for `find_data`, `search`, the question box and the page of an address |
+| [mcp/src/hide.ts](../mcp/src/hide.ts) | Takes a line off everywhere at once |
+
+## What is in, and what isn't
+
+- **Votes count when the city marks its minutes final.** Legistar's service also gives out draft votes and hidden agendas. The city's own page doesn't show them, so we don't either.
+- **A vote is on a motion, not on the item.** "Motion to table the ordinance. The motion carried" means the ordinance was put off, and some clerks still file it under "Approve". So the clerk's sentence comes first (`EventItemActionText`) and the name of the action second. Only a motion to approve the item itself lets us say it passed or failed. Everything else says what the motion did: "Put off to January 11", "A try to put it off failed", "Sent to a committee".
+- **When we can't tell, we quote.** `A motion "to give staff until spring" passed, 4 to 1.` That is about 3 votes in 100. When the quote could name a private person, the vote says so little that nothing can be wrong: "A motion about it passed. The city's page has its words."
+- **Votes stand in the order of the minutes** (`EventItemMinutesSequence`), never by their numbers. The last vote on the item itself is its result. An earlier one says what came of it: "It passed later in the meeting."
+- **"The agenda is out" needs an agenda.** A city can mark one final weeks before anybody can open it. So without a file, we look at the city's own page of the meeting.
+- When a result looks wrong, fix `engine/motion.py` and add the clerk's sentence to [its test](../engine/tests/test_motion.py). Never fix one row by hand.
+- **A vote that somebody opposed is news.** It gets every member's vote. What passed with nobody against is one line. Licenses, honors, claims and lists passed together are only counted.
+- **One "no" against a whole list** is one line on the meeting, not forty split votes.
+- **Private people's names stay out.** Where people stand (appointments, claims, zoning, licenses, appeals, property, jobs, honors, resignations), two capitals in a row that we can't place are enough to say less: "An appeal", "A license or permit". Everywhere else it takes a run that looks like a person. A label has to be right, so a title that fits none is only "A resolution. The city's page has its title". We know companies, streets, places and people in office, and the words in [plain_words.txt](../engine/plain_words.txt) and [plain_capitals.txt](../engine/plain_capitals.txt). A word that is somebody's name never goes into those two. The clerk's sentences are never printed whole for the same reason. The members' own names are public, and only the ones in the record's `members.csv` count as members.
+- **`./civic check` refuses such a title,** also in a folder that somebody made by hand. It gives the entry's id and a plain title to use, and it never repeats the title, because everybody can read what a check says on GitHub.
+- **What could still get through:** a last name alone in a place we didn't think of, a name in small letters, and a person whose first and last name are both ordinary words. A company named after somebody stays, because it is a company.
+- **When a name gets through,** the page's "Say it's wrong" sends the address of that line, and [docs/owner.md](owner.md) has the one line that takes it off in two minutes. A title that we already have passes today's rule for names again each day, whoever wrote it.
+- **A link has to be on the council's own meeting site.** A row that leads anywhere else stays out.
+- **We never ask for addresses, phones or email.** The service has them for members, and some are homes. A city can keep a member's district in a free field (`OfficeRecordExtraText`). We take a district from it and nothing else.
+- **We link to the city's pages and never open its files.** Legistar's own service and pages let programs in. The websites that hold its attachments (`legistar1.com`, `legistar2.granicus.com`) say no in their robots.txt.
+
+## Adding one is the easiest good deed
+
+A program can read about 1,700 more councils. Each of those pages says so, with the one line to paste. An agent asks one question and runs two commands. On December 24, 2026, two fresh agents did Napa and Citrus Heights, drawn by lot, in 3 minutes and 1 minute, with about 54,000 tokens each. Most of those are what an agent loads before it begins. Votes take longer, about 15 minutes and 110,000 tokens, because somebody has to read their titles.
+
+## Why no second agent reads each day's change
+
+A person's record is read again because a person or an agent can misread a page. Here nothing is read by judgment. These things protect it instead:
+
+1. The program was read and has [tests](../engine/tests/test_councils.py) for what goes wrong in real councils.
+2. The word for a vote decides, never the code beside it. Some cities file "Absent" as a no. A word we don't know leaves the vote out.
+3. Whoever votes has to be on the city's list of members. There can't be more votes than seats, or too few to decide anything.
+4. The count has to fit the result. A motion can't pass with more no than yes. The clerk's words have to fit it too: "The motion failed", filed as passed, is left out, and the meeting says so.
+5. When more than one vote in five fails these, that city stops for the day, and the others go on. Its records stay as they were, and the run says why. A city that writes its motions in a way we can't read stops the same way, until somebody has read them and taught `engine/motion.py`.
+6. If the shape of an answer changes, or half the members disappear, the city stops too.
+7. `./civic check` reads every changed folder before it is saved, and takes back one that fails.
+8. `check --online` asks the city's system again and compares a meeting with ours, vote by vote. One question gives all the votes of one member, so a few dozen questions stand for hundreds. Split votes, one vote of each meeting and whatever differs are asked for by themselves.
+
+## Being a good guest
+
+All Legistar cities share one service, so there is one line for all of them: one question, then a second's wait. We learned that the hard way. Thirteen cities read side by side got everybody refused for a few minutes. After three refusals in a row, the run asks nothing more that day. An AgendaCenter site is asked for its rules and for one page a day, with the wait it asks for. The program calls itself `civic-data-client/1.0`.
+
+## When a title could be better
+
+Change only the `title` column in `laws/entries.csv`, and send it like any other fix. Say what the city's title says and no more. The daily run keeps your title, as long as it holds no name that we can't place.

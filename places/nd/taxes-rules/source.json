@@ -1,0 +1,18 @@
+{
+  "title": "Tax rules for homeowners in North Dakota",
+  "publisher": "North Dakota Office of State Tax Commissioner",
+  "url": "https://www.tax.nd.gov/prc",
+  "records": [
+    "taxes"
+  ],
+  "covers": "What state law says for tax year 2026: how much of a home's value is taxed, how fast that can rise, the breaks for living in your home, at 65, with a disability and for veterans, how to appeal, and the sales tax.",
+  "leaves_out": "Your own bill and rate. Breaks that only one county or city gives. Farms and businesses. This isn't tax advice. Your city assessor or county director of tax equalization takes the forms for age 65, disability and veterans.",
+  "headline": {
+    "asks": "How much of a home's value is taxed in North Dakota?",
+    "answers": "Tax is worked out on 4.5% of your home’s market value."
+  },
+  "updates": "When a law changes, and each year when the amounts do",
+  "next": "2027-05-15",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

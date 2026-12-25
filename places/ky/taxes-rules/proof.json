@@ -1,0 +1,107 @@
+{
+ "documents": [
+  {
+   "id": "default",
+   "url": "https://revenue.ky.gov/Property/Residential-Farm-Commercial-Property/Pages/default.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "propertytaxrates",
+   "url": "https://revenue.ky.gov/Property/Pages/PropertyTaxRates.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "homestead-exemption",
+   "url": "https://revenue.ky.gov/Property/Residential-Farm-Commercial-Property/Pages/Homestead-Exemption.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-dorsets20252026homesteadexempti",
+   "url": "https://revenue.ky.gov/News/Pages/DOR-Sets-2025-2026-Homestead-Exemption.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  },
+  {
+   "id": "law-202620interest20tax20rate20table",
+   "url": "https://revenue.ky.gov/Property/Documents/2026%20Interest%20Tax%20Rate%20Table.pdf",
+   "sha256": "cd8501e913663c053778f7ceb608d2e7771cd56fb6fdb98def72ed121fa4189f"
+  },
+  {
+   "id": "default-2",
+   "url": "https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx",
+   "changes": "The site builds this page on each visit. The words quoted from it are what counts."
+  }
+ ],
+ "words": [
+  {
+   "entry": "value-taxed",
+   "doc": "default",
+   "as_printed": "required by Kentucky’s Constitution to assess all real property at its estimated fair cash value"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "propertytaxrates",
+   "as_printed": "exceeds the previous year's assessment totals by more than 4%"
+  },
+  {
+   "entry": "yearly-rise",
+   "doc": "propertytaxrates",
+   "as_printed": "adoption of a rate that will produce more than 4% additional revenue"
+  },
+  {
+   "entry": "own-home",
+   "doc": "homestead-exemption",
+   "as_printed": "least 65 years of age or who have been classified as totally disabled"
+  },
+  {
+   "entry": "over-65",
+   "doc": "law-dorsets20252026homesteadexempti",
+   "as_printed": "set the maximum homestead exemption at $49,100 for the 2025 and 2026 tax periods"
+  },
+  {
+   "entry": "disability",
+   "doc": "law-dorsets20252026homesteadexempti",
+   "as_printed": "set the maximum homestead exemption at $49,100 for the 2025 and 2026 tax periods"
+  },
+  {
+   "entry": "veterans",
+   "doc": "homestead-exemption",
+   "as_printed": "They are a veteran of the United States Armed Forces and have a service connected disability"
+  },
+  {
+   "entry": "appeal",
+   "doc": "default",
+   "as_printed": "begin on the first Monday in May and runs Monday through Saturday for two weeks"
+  },
+  {
+   "entry": "appeal",
+   "doc": "default",
+   "as_printed": "no later than one workday following the close of the tax roll inspection period"
+  },
+  {
+   "entry": "state-part",
+   "doc": "law-202620interest20tax20rate20table",
+   "page": 1,
+   "as_printed": "2026 7% 10.30 45.00 23.01"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "default-2",
+   "as_printed": "imposed at the rate of 6 percent of gross receipts or purchase price"
+  },
+  {
+   "entry": "sales-tax",
+   "doc": "default-2",
+   "as_printed": "There are no local sales and use taxes in Kentucky"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "homestead-exemption",
+   "as_printed": "The value of the homestead exemption for the 2027-2028 assessment years is $52,500"
+  },
+  {
+   "entry": "coming-own-home",
+   "doc": "homestead-exemption",
+   "as_printed": "taxable assessment of $147,500"
+  }
+ ]
+}

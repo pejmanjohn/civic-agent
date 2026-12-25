@@ -208,6 +208,11 @@ const offense = (what: "violent" | "property", asks: RegExp): Subject => ({
         why: `The FBI’s file has no full year from the police of ${name} for ${year}, and we don’t know why.`,
         few: "with no full year in the FBI’s file",
       };
+    if (police.status === "others")
+      return {
+        why: `The police of ${name} serve a different area than ${name} itself, so we don’t divide what they count by its residents.`,
+        few: "whose police serve a different area",
+      };
     return people?.value ? (police.value / people.value) * 1000 : undefined;
   },
   did: (v) => `had ${number(v)} ${what} crimes reported for every 1,000 people`,

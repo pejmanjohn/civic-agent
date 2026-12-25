@@ -1,15 +1,11 @@
 ---
 /* "See something wrong?" The form opens with the address of this page filled in. Page puts this above the
    footer. A page that has a better spot for it, beside its sources, passes fix={false} to Page. */
-import { correctionUrl, editUrl } from '../../site.config.ts';
-interface Props {
-  path: string;
-  /** An answer's name. Adds a link to change its words. */
-  slug?: string;
-}
-const { path, slug } = Astro.props;
+import { correctionUrl } from '../../site.config.ts';
+interface Props { path: string }
+const { path } = Astro.props;
 ---
-<p class="fix">See something wrong? <a href={correctionUrl(path)}>Suggest a correction</a>.<a class="how" href="/about#mistake">How this works</a>{slug && <> <a class="how" href={editUrl(slug)}>For maintainers: edit the words</a></>}</p>
+<p class="fix">See something wrong? <a href={correctionUrl(path)}>Suggest a correction</a>.<a class="how" href="/about#mistake">How this works</a></p>
 <style>
   .fix { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
   .fix a { color: var(--ink); font-weight: 600; }

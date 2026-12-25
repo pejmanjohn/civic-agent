@@ -1,0 +1,101 @@
+{
+ "documents": [
+  {
+   "id": "maricopa-levy",
+   "url": "https://www.maricopa.gov/DocumentCenter/View/97038/Tax-Levy-2024-PDF",
+   "sha256": "52c215bd4df0f67f6a761c80cb444b4be85c4cd7ae290faf0538a2ec286b0e2b"
+  },
+  {
+   "id": "maricopa-rate",
+   "url": "https://www.maricopa.gov/DocumentCenter/View/97265/Tax-Rate-2024-PDF",
+   "sha256": "7f4096e60bcc9f9b697bf261edfa18559b7d55ce48268d86c6c89cf3e5246b48"
+  },
+  {
+   "id": "pima-shares",
+   "url": "https://web.archive.org/web/20250306174115id_/https://www.pima.gov/629/Sources-of-Funds-Uses-of-Tax-Dollars",
+   "sha256": "b83cbb9a9dd75da4b7e366345a42d6b0e58ddf8e8f2870387ebb26c1c96fe9f5",
+   "official": "The Internet Archive's copy of Pima County's own page, from March 2025. The page now shows a later year.",
+   "official_url": "https://www.pima.gov/sources-of-funds-uses-of-tax-dollars"
+  }
+ ],
+ "totals": [
+  {
+   "doc": "pima-shares",
+   "row": "Total",
+   "column": "Dollars Levied",
+   "as_printed": "1,537,764,785",
+   "says": "All property tax in Pima County",
+   "adds_up": {
+    "place": "az/pima-county",
+    "measure": "levied",
+    "period": "2024",
+    "category": "*"
+   }
+  },
+  {
+   "doc": "pima-shares",
+   "row": "School Districts",
+   "column": "Dollars Levied",
+   "as_printed": "613,023,825",
+   "says": "All school districts in Pima County",
+   "adds_up": {
+    "place": "az/pima-county",
+    "measure": "levied",
+    "period": "2024",
+    "category": "Schools"
+   }
+  }
+ ],
+ "checks": [
+  {
+   "doc": "pima-shares",
+   "row": "Pima College",
+   "column": "Dollars Levied",
+   "as_printed": "141,019,025",
+   "place": "az/pima-county",
+   "measure": "levied",
+   "period": "2024",
+   "category": "Community college"
+  },
+  {
+   "doc": "pima-shares",
+   "row": "Cities and Towns",
+   "column": "Dollars Levied",
+   "as_printed": "47,061,276",
+   "place": "az/pima-county",
+   "measure": "levied",
+   "period": "2024",
+   "category": "City or town"
+  },
+  {
+   "place": "az/gilbert",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "maricopa-levy",
+   "page": 2,
+   "near": "Gilbert, Town of",
+   "as_printed": "0.9800"
+  },
+  {
+   "place": "az/mesa",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "maricopa-levy",
+   "page": 2,
+   "near": "Mesa, City of",
+   "as_printed": "0.8582"
+  },
+  {
+   "place": "az/gila-bend",
+   "measure": "rate",
+   "category": "City or town",
+   "period": "2024",
+   "doc": "maricopa-levy",
+   "page": 2,
+   "near": "Gila Bend, Town of",
+   "as_printed": "0.6559"
+  }
+ ]
+}
