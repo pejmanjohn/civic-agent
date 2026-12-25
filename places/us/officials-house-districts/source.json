@@ -5,7 +5,7 @@
   "records": [
     "officials"
   ],
-  "covers": "The U.S. House districts of every city, town, county and school district, and how much of its land each has. For the Congress that ends January 3, 2027, and the next one. Nine states drew new districts: AL, CA, FL, LA, NC, OH, TN, TX and UT.",
+  "covers": "The U.S. House districts of every city, town, county and school district, and how much of its land each has, from January 2023 to January 2029. Nine states drew new districts for the Congress that starts January 3, 2027: AL, CA, FL, LA, NC, OH, TN, TX and UT.",
   "leaves_out": "How many people live in each part. Land isn't people. Borders are from 2020, so cities formed or grown since then are missing or smaller here. High school districts that overlap elementary ones. Fire, water and other special districts. Tribal lands.",
   "updates": "before each new Congress",
   "next": "2028-10-01",
@@ -22,7 +22,7 @@
       "label": "Square meters of land in each U.S. House district",
       "unit": "count",
       "basis": "count",
-      "definition": "This place's land in the district. 2025-27 is the 119th Congress, until January 3, 2027. 2027-29 is the 120th, from that day. Divide by the place's sum for the share.",
+      "definition": "This place's land in the district. 2023-25 is the 118th Congress, 2025-27 the 119th and 2027-29 the 120th. Each starts and ends on January 3. Divide by the place's sum for the share.",
       "topic": "general"
     }
   }

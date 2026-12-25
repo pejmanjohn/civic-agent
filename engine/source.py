@@ -22,7 +22,9 @@ RECORDS = ("officials", "meetings", "laws", "elections", "budget", "spending", "
 SOURCE_NAME = re.compile(r"(%s)(-[a-z0-9]+)*" % "|".join(RECORDS + ("about",)))
 FIGURE_FIELDS = ("place", "measure", "category", "period_type", "period", "value", "status", "through", "doc")
 ENTRY_FIELDS = ("id", "place", "record", "date", "until", "title", "text", "status", "url", "doc", "where")
-VOTE_FIELDS = ("entry", "member", "name", "place", "seat", "vote")
+VOTE_FIELDS = ("entry", "vote", "members")
+WORD_FIELDS = ("bill", "period", "parts", "words")
+MEMBER_FIELDS = ("member", "name", "place", "seat", "period")
 CORRECTION_FIELDS = ("place", "measure", "category", "period_type", "period", "was", "now", "doc", "where",
                      "reason", "date")
 OPTIONAL = {"through", "doc", "until", "text"}
@@ -185,8 +187,18 @@ def rows(folder: Path, meta: dict | None = None) -> Iterator[Row]:
 
 
 def votes(folder: Path) -> list[Row]:
-    """How each member voted on the entries of this folder, from votes.csv or votes.csv.gz."""
+    """Who voted which way on the entries of this folder, from votes.csv or votes.csv.gz. One line for each side."""
     return [row for name in ("votes.csv", "votes.csv.gz") for row in _table(Path(folder) / name, VOTE_FIELDS)]
+
+
+def words(folder: Path) -> list[Row]:
+    """What the official summary of each bill is about, from words.csv.gz, so that a question can find it."""
+    return _table(Path(folder) / "words.csv.gz", WORD_FIELDS)
+
+
+def members(folder: Path) -> list[Row]:
+    """The people those votes name by number, from members.csv."""
+    return _table(Path(folder) / "members.csv", MEMBER_FIELDS)
 
 
 def parse(data: bytes, name: str) -> Iterator[Row]:

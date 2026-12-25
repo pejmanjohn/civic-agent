@@ -208,8 +208,10 @@ CREATE TABLE notes (place INTEGER, measure INTEGER, category TEXT, period TEXT, 
 CREATE TABLE entries (source INTEGER, id TEXT, place INTEGER, record TEXT, date TEXT, until TEXT, title TEXT,
   text TEXT, status TEXT, url TEXT, doc TEXT, location TEXT, PRIMARY KEY(source,id)) WITHOUT ROWID;
 CREATE INDEX by_place ON entries(place,record,date);
-CREATE TABLE votes (source INTEGER, entry TEXT, place INTEGER, seat TEXT, member TEXT, name TEXT, vote TEXT,
-  PRIMARY KEY(source,entry,place,seat,member)) WITHOUT ROWID;
+CREATE TABLE votes (source INTEGER, entry TEXT, vote TEXT, members TEXT, PRIMARY KEY(source,entry,vote)) WITHOUT ROWID;
+CREATE TABLE members (source INTEGER, member TEXT, period TEXT, name TEXT, place INTEGER, seat TEXT,
+  PRIMARY KEY(source,member,period)) WITHOUT ROWID;
+CREATE TABLE words (source INTEGER, bill TEXT, period TEXT, parts TEXT, words TEXT, PRIMARY KEY(source,bill,period)) WITHOUT ROWID;
 CREATE TABLE cards (id TEXT PRIMARY KEY, json TEXT) WITHOUT ROWID;
 """
 
@@ -323,8 +325,10 @@ def catalog(db, item, ids, heads):
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
     if national:
-        db.executemany("INSERT INTO votes VALUES (?,?,?,?,?,?,?)", (
-            (key, r["entry"], ids[r["place"]], r["seat"], r["member"], r["name"], r["vote"]) for r in source.votes(item.folder)))
+        db.executemany("INSERT INTO votes VALUES (?,?,?,?)", ((key, r["entry"], r["vote"], r["members"]) for r in source.votes(item.folder)))
+        db.executemany("INSERT INTO members VALUES (?,?,?,?,?,?)", (
+            (key, r["member"], r["period"], r["name"], ids[r["place"]], r["seat"]) for r in source.members(item.folder)))
+        db.executemany("INSERT INTO words VALUES (?,?,?,?,?)", ((key, r["bill"], r["period"], r["parts"], r["words"]) for r in source.words(item.folder)))
     for record in m["records"]:
         db.execute("INSERT INTO links VALUES (?,?,?,?,?)",
                    (owner, record, key, m.get("none", ""), m.get("see", "")))

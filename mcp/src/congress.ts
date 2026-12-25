@@ -4,6 +4,7 @@ import { locate, normalize, type Place } from "./lookup.ts";
 
 const SEATS = "us/officials-congress",
   LAWS = "us/laws-congress",
+  EARLIER = "us/laws-congress-before",
   LAND = "us/officials-house-districts/land";
 const LOOK_UP = {
   house_member: "https://www.house.gov/representatives/find-your-representative",
@@ -22,9 +23,19 @@ type Seat = {
   numbers: string[];
 };
 type Part = { district: string; seat: string; land: number; share: string; redrawn?: boolean };
-type Vote = { entry: string; seat: string; member: string; name: string; vote: string };
 type Entry = { id: string; date: string; title: string; text: string; url: string };
-type Bill = { bill: string; name: string; law?: Entry; votes: Entry[] };
+/** Somebody's seat in one Congress. The votes name people by number. */
+type Term = { member: string; period: string; name: string; seat: string };
+type Chamber = "House" | "Senate";
+/** Something people voted on in one Congress: a bill or resolution, a person for an office, or an amendment. */
+type Matter = {
+  kind: "bill" | "person" | "amendment";
+  bill: string;
+  name: string;
+  period: string;
+  law?: Entry;
+  votes: Entry[];
+};
 
 const months = "January February March April May June July August September October November December".split(
   " ",
@@ -32,9 +43,10 @@ const months = "January February March April May June July August September Octo
 const day = (iso: string) => `${months[+iso.slice(5, 7) - 1]} ${+iso.slice(8)}, ${iso.slice(0, 4)}`;
 const list = (items: string[]) =>
   items.length < 3 ? items.join(" and ") : items.slice(0, -1).join(", ") + " and " + items.at(-1);
+const AT_LARGE = "At large";
 function nth(category: string) {
   const n = Number(/\d+$/.exec(category)?.[0]);
-  if (!n) return "whole state";
+  if (!n) return AT_LARGE;
   const end = [11, 12, 13].includes(n % 100) ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
   return n + end + " District";
 }
@@ -51,7 +63,8 @@ const SENATE = /\bsenat(?:e|ors?)\b|\bsen\./i;
 const HOUSE =
   /\brepresentatives?\b|\breps?\b|\bcongress ?(?:man|men|woman|women|person|people)\b|\bcongress(?:ional)? (?:member|district|rep)|\bmembers? of (?:the )?(?:congress|house)\b|\bu\.? ?s\.? house\b|\bhouse (?:of rep|members?|districts?|seats?|votes?)|\bdelegate\b|\bresident commissioner\b|\b(?:in|by) the house\b/i;
 const WHO = /\bcongress\b|\bwho(?:'s| is| are)? represent/i;
-const VOTED = /\b(?:vote[ds]?|voting|for or against|roll call)\b/i;
+const VOTED =
+  /\b(?:vote[ds]?|voting|for or against|roll call|(?:house|senate|congress) (?:ever )?pass(?:ed)?|pass(?:ed)? (?:in )?(?:the )?(?:u\.?s\.? )?(?:house|senate|congress))\b/i;
 /** Words for Congress itself. Some are also places: Congress, Ohio. */
 const ITSELF =
   /\b(?:(?:in|to|of|for|by) )?(?:the )?(?:u\.? ?s\.? |united states )?(?:house of representatives|congressional districts?|congress ?(?:man|men|woman|women|person|people|members?)|congress|representatives?|house(?: members?| districts?| seats?)?|reps?|senators?|senate|delegate|resident commissioner)\b/gi;
@@ -60,77 +73,251 @@ const ITSELF =
 export const aboutCongress = (query: string) =>
   !ELSEWHERE.test(query) && (SENATE.test(query) || HOUSE.test(query) || WHO.test(query));
 
-/* Bills */
+/* What was voted on */
 
-const PLAIN = new Set(
-  "act acts a an and the of to for in on at by with from that this other purposes bill law laws one or it its us u s our no not vote voted votes voting did do does how who what when my their both".split(
-    " ",
-  ),
-);
+const IDLE =
+  "a an and the of to for in on at by with from that this these those other it its us u s our we i you no not yes nay yea aye vote voted votes voting did do does how who what when where why which my their them they he she his her both all any was were is are be been has have had about against favor support supported oppose opposed back backed pass passed passing passage approve approved approving confirm confirmed confirming confirmation nominee nominees nomination nominated lately recently recent latest last newest now ago week month year session far so ever often many times much miss missed misses missing skip skipped attendance live lives living here record records show tell me please act acts bill bills law laws legislation resolution measure decision roll call or and then one";
+const idle = new Set(IDLE.split(" "));
+const stem = (w: string) =>
+  w.length < 5
+    ? w
+    : w
+        .replace(/ies$/, "y")
+        .replace(/(ss|sh|ch|x)es$/, "$1")
+        .replace(/([^s])s$/, "$1");
 const terms = (text: string) => [
   ...new Set(
     normalize(text)
       .split(" ")
-      .filter((w) => !PLAIN.has(w) && !/^(?:19|20)\d\d$/.test(w)),
+      .filter((w) => w && !idle.has(w) && !/^(?:19|20)\d\d$/.test(w))
+      .map(stem),
   ),
 ];
-const NUMBERED = /\b(h\.? ?j\.? ?res|s\.? ?j\.? ?res|h\.? ?r|s)\b\.? ?(\d{1,5})\b/i;
+/** "tariff" is in "tariffs", and "impeachment" and "impeaching" start alike. */
+function alike(a: string, b: string) {
+  if (a === b) return true;
+  let n = 0;
+  while (n < a.length && a[n] === b[n]) n++;
+  return n >= Math.max(5, Math.min(a.length, b.length) - 2);
+}
+const has = (words: string[], w: string) => words.some((x) => alike(x, w));
 
-/** Every bill we hold, with its law and its votes, newest first. */
-export function bills(entries: Entry[]): Bill[] {
-  const held = new Map<string, Bill>();
+/** A Congress starts on January 3 of an odd year. */
+function periodOf(iso: string) {
+  const y = +iso.slice(0, 4);
+  const from = y % 2 ? (iso.slice(5) < "01-03" ? y - 2 : y) : y - 1;
+  return `${from}-${String(from + 2).slice(2)}`;
+}
+const BILL = /\b((?:H\.R|S|H\.J\.Res|S\.J\.Res|H\.Con\.Res|S\.Con\.Res|H\.Res|S\.Res)\. \d+)\b/;
+const MANNER =
+  /, with more changes|,? by adopting H\.Res\. \d+|, without a vote on it| to a committee, instead of voting on it| over the President's veto| worked out by both chambers| out of committee| can't get a fast vote/g;
+
+/** Everything we hold a vote on, newest first. */
+export function matters(entries: Entry[]): Matter[] {
+  const held = new Map<string, Matter>();
   for (const e of entries) {
-    const [, bill, name] = /((?:H\.R\.|S\.|H\.J\.Res\.|S\.J\.Res\.) \d+), (.+)$/.exec(e.title) ?? [];
-    if (!bill) continue;
-    const b = held.get(bill) ?? { bill, name, votes: [] };
-    if (/^\d/.test(e.id)) Object.assign(b, { law: e, name });
-    else b.votes.push(e);
-    held.set(bill, b);
+    const said = e.title.replace(/^[\w ]+: /, "");
+    const period = periodOf(e.date);
+    const person = /^Confirm (.+)$/.exec(said);
+    const change =
+      /^(?:Adopt|Set aside|Waive a budget rule so) (the .+? amendment) to (.+?)(?: could be adopted)?, (.+)$/.exec(
+        said,
+      );
+    if (person || change) {
+      held.set(e.id, {
+        kind: person ? "person" : "amendment",
+        bill: change?.[2] ?? "",
+        name: person?.[1] ?? `${change![1]} to ${change![2]}, ${change![3]}`,
+        period,
+        votes: [e],
+      });
+      continue;
+    }
+    const plain = said.replace(MANNER, "");
+    const bill = BILL.exec(plain)?.[1] ?? "";
+    const name = bill ? plain.slice(plain.indexOf(bill) + bill.length).replace(/^, /, "") : plain;
+    const key = bill ? bill + period : e.id;
+    const m: Matter = held.get(key) ?? { kind: "bill", bill, name, period, votes: [] };
+    if (/^\d/.test(e.id)) Object.assign(m, { law: e, name });
+    else m.votes.push(e);
+    held.set(key, m);
   }
   return [...held.values()];
 }
 
-/** The bill a question names, or the ones it may mean. A name counts when most of its telling words are there. */
-export function findBill(all: Bill[], query: string): { bill?: Bill; close: Bill[]; words: string[] } {
-  const [, kind, number] = NUMBERED.exec(query) ?? [];
-  const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (number) {
-    const bill = all.find((b) => plain(b.bill) === plain(kind + number));
-    return { bill, close: [], words: [] };
-  }
-  const law = /\b119-\d{1,3}\b/.exec(query)?.[0];
-  if (law) return { bill: all.find((b) => b.law?.id === law), close: [], words: [law] };
-  const names = all.map((b) =>
-    [b.name, ...b.votes.map((v) => v.title.split(b.bill + ", ").at(-1)!)]
-      .flatMap((n) => n.split(/, (?:the|a bill) /))
-      .map(terms)
-      .filter((t) => t.length),
-  );
-  const times = new Map<string, number>();
-  for (const n of names) for (const t of new Set(n.flat())) times.set(t, (times.get(t) ?? 0) + 1);
-  const weight = (t: string) => Math.log(1 + all.length / (times.get(t) ?? all.length));
-  const asked = new Set(terms(query));
-  const text = ` ${normalize(query)} `;
-  const scored = all
-    .map((bill, i) => {
-      let best = { bill, score: 0, words: [] as string[] };
-      for (const name of names[i]) {
-        const hit = name.filter((t) => asked.has(t));
-        const sum = (ts: string[]) => ts.reduce((n, t) => n + weight(t), 0);
-        // One word is a name only when the question calls it one: "the GENIUS Act".
-        if (hit.length === 1 && !new RegExp(` ${hit[0]} (?:\\w+ )?(?:act|law|bill)\\b`).test(text)) continue;
-        const score = sum(hit) / sum(name);
-        if (score > best.score) best = { bill, score, words: hit };
-      }
-      return best;
-    })
-    .filter((b) => b.score > 0.2)
-    .sort((a, b) => b.score - a.score || b.words.length - a.words.length);
-  const [first, second] = scored;
-  if (first?.score >= 0.6 && !(second?.score === first.score && second.words.length === first.words.length))
-    return { bill: first.bill, close: [], words: first.words };
-  return { close: scored.slice(0, 5).map((b) => b.bill), words: first?.words ?? [] };
+const titles = new WeakMap<Matter, string[]>();
+/** The words of a matter's title, worked out once. */
+function titleOf(m: Matter) {
+  const held = titles.get(m) ?? terms(names(m).join(" "));
+  titles.set(m, held);
+  return held;
 }
+/** The names of a matter, apart: "GENIUS Act", and "Guiding and Establishing National Innovation for ... Act". */
+const names = (m: Matter) => [
+  ...new Set(
+    [m.name, ...m.votes.map((v) => v.title.slice(v.title.indexOf(m.bill) + m.bill.length))].flatMap((n) =>
+      n.replace(MANNER, "").split(/, (?=the |a bill |a resolution |to |making |which )/),
+    ),
+  ),
+];
+const NUMBERED =
+  /\b(h\.? ?j\.? ?res|s\.? ?j\.? ?res|h\.? ?con\.? ?res|s\.? ?con\.? ?res|h\.? ?res|s\.? ?res|h\.? ?r|s)\b\.? ?(\d{1,5})\b/i;
+const squeeze = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const LATELY =
+  /\b(?:lately|recently|these days|this (?:week|month|year)|(?:last|past|latest|newest|recent) (?:\w+ )?(?:votes?|weeks?|months?|days?)|miss(?:ed|es|ing)?|attendance)\b/i;
+/** The words after "voted for", or the whole question when nothing comes after them. */
+function subject(query: string) {
+  const cut =
+    /^.*\b(?:vote[ds]?|voting)\b(?: (?:yes|no|yea|nay))?(?: (?:for|against|on|to|in favor of|about))?/is.exec(
+      query,
+    );
+  const after = cut ? query.slice(cut[0].length) : "";
+  return LATELY.test(query) ? "" : terms(after).length ? after : query.replace(ITSELF, " ");
+}
+/** Nothing follows "voted", so the place is still among the words. */
+const unsure = (query: string) => !terms(query.replace(/^.*\b(?:vote[ds]?|voting)\b/is, "")).length;
+
+/** `titled` are the hits whose own title has the words. The others only have them in the official summary. */
+type Found = {
+  hits: Matter[];
+  words: string[];
+  how: "exact" | "topic";
+  asked: string;
+  titled?: Set<Matter>;
+  alone?: string[];
+  /** The name in the question belongs to a part of this bill. */
+  part?: string;
+};
+/** What a question is about. A name has to match in full: the SAVE Act isn't the Save Our Seas Act. Any other words have
+    to be in the official title, or in the official summary's own words. */
+export async function find(
+  all: Matter[],
+  query: string,
+  look: {
+    summaries: (words: string[]) => Promise<Map<string, string[]>>;
+    parts: (name: string[]) => Promise<Map<string, string>>;
+  },
+): Promise<Found> {
+  const years: string[] = query.match(/\b20\d\d\b/g) ?? [];
+  const inYear = (ms: Matter[]) => {
+    const those = ms.filter((m) => m.votes.some((v) => years.includes(v.date.slice(0, 4))));
+    return those.length ? those : ms;
+  };
+  const [, kind, number] = NUMBERED.exec(query) ?? [];
+  if (number) {
+    const same = inYear(all.filter((m) => m.kind === "bill" && squeeze(m.bill) === squeeze(kind + number)));
+    return { hits: same.slice(0, 1), words: [], how: "exact", asked: kind + " " + number };
+  }
+  const law = /\b1\d\d-\d{1,3}\b/.exec(query)?.[0];
+  if (law) return { hits: all.filter((m) => m.law?.id === law), words: [law], how: "exact", asked: law };
+  const about = subject(query);
+  const words = terms(about);
+  if (!words.length) return { hits: [], words, how: "topic", asked: "" };
+  // The House elects its Speaker by calling out a name, so there is no yes or no to look up.
+  if (words.length === 1 && words[0] === "speaker") return { hits: [], words, how: "exact", asked: SPEAKER };
+  const called = /([\p{L}\d.'’ -]+?) (act|law|bill)\b/iu.exec(about);
+  if (called) {
+    const name = terms(called[1]);
+    const whole = all.filter((m) => m.kind === "bill" && names(m).some((n) => same(terms(n), name)));
+    const part = all.filter(
+      (m) =>
+        name.length > 1 &&
+        m.kind === "bill" &&
+        names(m).some((n) => name.every((w) => terms(n).includes(w)) && name.length * 3 >= terms(n).length),
+    );
+    const hits = inYear(whole.length ? whole : part);
+    if (hits.length)
+      return {
+        hits: hits.length > 1 && whole.length ? hits.slice(0, 1) : hits.slice(0, 3),
+        words: name,
+        how: "exact",
+        asked: called[1].trim(),
+      };
+    const inside = name.length ? await look.parts(name) : new Map<string, string>();
+    const whose = inYear(all.filter((m) => m.kind === "bill" && inside.has(m.bill + m.period)));
+    if (whose.length)
+      return {
+        hits: whose.slice(0, 3),
+        words: name,
+        how: "exact",
+        asked: called[1].trim() + " Act",
+        part: inside.get(whose[0].bill + whose[0].period),
+      };
+    if (/act/i.test(called[2]))
+      return { hits: [], words: name, how: "exact", asked: `${called[1].trim()} Act` };
+  }
+  const people = all.filter((m) => {
+    if (m.kind !== "person") return false;
+    const who = terms(m.name.split(",")[0]).filter((w) => w !== "jr" && w !== "iii" && w !== "ii");
+    const more = [...who, ...terms(m.name)];
+    return (
+      words.includes(who.at(-1)!) &&
+      words.every((w) => has(more, w) || who.some((x) => x.slice(0, 3) === w.slice(0, 3)))
+    );
+  });
+  const told = await look.summaries(words);
+  const fits = (some: string[], inTitle = false) =>
+    all.filter((m) => {
+      if (m.kind === "person") return false;
+      const title = titleOf(m);
+      const summary = m.kind === "bill" && !inTitle ? (told.get(m.bill + m.period) ?? []) : [];
+      return some.every((w) => has(title, w) || has(summary, w));
+    });
+  let used = words;
+  let topic = fits(words);
+  // "troops" isn't in the resolutions on Iran. With three words or more, one may be missing. With two, never: "Ukraine aid"
+  // would bring back the No Aid for Ghost Students Act.
+  if (!topic.length && !people.length && words.length > 2) {
+    const looser = words
+      .map((w) => words.filter((x) => x !== w))
+      .map((some) => ({ some, hits: fits(some) }))
+      .filter((x) => x.hits.length && x.hits.length <= 20)
+      .sort((a, b) => a.hits.length - b.hits.length)[0];
+    if (looser) [used, topic] = [looser.some, looser.hits];
+  }
+  // Amendments come only when nothing bigger fits, or when somebody asks for one.
+  const big = topic.filter((m) => m.kind === "bill");
+  let kept = /\bamendment/i.test(query) ? topic : big.length ? big : topic;
+  if (people.length && /\bconfirm|\bnomin/i.test(query)) kept = [];
+  const titled = new Set(fits(used, true));
+  if (kept.length > 12 && kept.some((m) => titled.has(m))) kept = kept.filter((m) => titled.has(m));
+  const spoken = (some: string[]) => [
+    ...new Set(
+      normalize(about)
+        .split(" ")
+        .filter((w) => some.includes(stem(w))),
+    ),
+  ];
+  const alone =
+    kept.length || people.length
+      ? []
+      : words.flatMap((w) => {
+          const n = fits([w]).length;
+          return n && n <= 40 ? [`“${spoken([w])[0]}” alone fits ${n} vote${n === 1 ? "" : "s"}`] : [];
+        });
+  return {
+    hits: inYear([...people, ...kept]),
+    words,
+    how: people.length && !kept.length ? "exact" : "topic",
+    asked: spoken(used).join(" "),
+    titled,
+    alone,
+  };
+}
+/** The other chamber's own measures that say nearly the same. The House's resolutions name the War Powers Resolution, and
+    the Senate's say "direct the removal of United States Armed Forces from hostilities". */
+function kin(all: Matter[], hits: Matter[], chamber: Chamber) {
+  const told = hits.filter((h) => h.kind === "bill" && !/\bAct\b/.test(h.name)).map((h) => terms(h.name));
+  return all.filter((m) => {
+    if (m.kind !== "bill" || /\bAct\b/.test(m.name) || !m.votes.some((v) => chamberOf(v) === chamber))
+      return false;
+    const mine = terms(m.name);
+    return told.some(
+      (t) => mine.filter((w) => has(t, w)).length >= Math.max(6, 0.45 * Math.min(t.length, mine.length)),
+    );
+  });
+}
+const same = (a: string[], b: string[]) => a.length === b.length && a.every((w) => b.includes(w));
 
 /* What the records hold */
 
@@ -204,7 +391,7 @@ async function located(db: D1Database, place: Place) {
 
 async function members(db: D1Database, place: Place, today: string) {
   const state = place.id.split("/")[0];
-  const [seats, { maps, by }, info] = await Promise.all([
+  const [seats, { maps, by }, info, terms] = await Promise.all([
     entriesOf(db, SEATS, " AND place=(SELECT pk FROM places WHERE id=?)", state).then((r) => r.map(seat)),
     place.kind === "state" ? Promise.resolve({ maps: [], by: undefined }) : located(db, place),
     db
@@ -213,6 +400,13 @@ async function members(db: D1Database, place: Place, today: string) {
       )
       .bind(SEATS, state)
       .first<{ as_of: string; state: string }>(),
+    db
+      .prepare(
+        "SELECT DISTINCT member,period,name,seat FROM members WHERE source IN (SELECT pk FROM sources WHERE id IN (?,?)) AND place=(SELECT pk FROM places WHERE id=?)",
+      )
+      .bind(LAWS, EARLIER, state)
+      .all<Term>()
+      .then((r) => r.results),
   ]);
   const serving = seats.filter((s) => s.since <= today && today < s.until);
   const at = (when: string) => maps.find((m) => m.from <= when && when < m.until);
@@ -222,17 +416,31 @@ async function members(db: D1Database, place: Place, today: string) {
       ? seats
           .filter((s) => s.id.startsWith("house-"))
           .map((s) => ({
-            district: s === one ? "at large" : "Congressional District " + Number(s.id.slice(-2)),
+            district: s === one ? AT_LARGE : "Congressional District " + Number(s.id.slice(-2)),
             seat: s.id,
             land: 0,
             share: "",
           }))
-      : (at(today)?.parts ?? (one ? [{ district: "at large", seat: one.id, land: 1, share: "100%" }] : []));
-  return { state, stateName: info!.state, asOf: info!.as_of, serving, maps, by, at, now };
+      : (at(today)?.parts ?? (one ? [{ district: AT_LARGE, seat: one.id, land: 1, share: "100%" }] : []));
+  const senators = serving.filter((s) => s.id.startsWith("senate-"));
+  const everywhere = place.kind === "state";
+  return {
+    state,
+    stateName: info!.state,
+    asOf: info!.as_of,
+    serving,
+    senators,
+    terms,
+    everywhere,
+    maps,
+    by,
+    at,
+    now,
+  };
 }
 type Members = Awaited<ReturnType<typeof members>>;
 
-const same = (a: Part[], b: Part[]) =>
+const unmoved = (a: Part[], b: Part[]) =>
   a.length === b.length && a.every((p, i) => p.district === b[i].district && p.land === b[i].land);
 
 /* The answers */
@@ -240,7 +448,7 @@ const same = (a: Part[], b: Part[]) =>
 function describe(place: Place, m: Members, today: string) {
   const name = place.name + (place.id === m.state ? "" : ", " + m.stateName);
   const holder = (p: Part) => m.serving.find((s) => s.id === p.seat);
-  const senators = m.serving.filter((s) => s.id.startsWith("senate-"));
+  const { senators } = m;
   const split = m.now.length > 1;
   const map = m.at(today);
   const next = m.maps.find((x) => x.from > today);
@@ -294,7 +502,7 @@ function describe(place: Place, m: Members, today: string) {
     );
   if (redrawn)
     lines.push(
-      next && map && same(next.parts, map.parts)
+      next && map && unmoved(next.parts, map.parts)
         ? `${m.stateName} drew new districts for the next Congress. ${place.name} stays in ${list(next.parts.map((p) => "the " + nth(p.district)))}.`
         : `${m.stateName} drew new districts. From ${day(next!.from)}, ${place.name} is in ${next!.parts.length === 1 ? "" : `${next!.parts.length} districts: `}${list(next!.parts.map((p) => "the " + nth(p.district) + (next!.parts.length === 1 ? "" : ` (${p.share} of its land)`)))}. The November 2026 election was for those districts.`,
     );
@@ -325,57 +533,88 @@ function describe(place: Place, m: Members, today: string) {
   };
 }
 
-type Said = { name: string; seat: string; share_of_land?: string; vote: string; note?: string };
-const chair = (id: string) => (id.startsWith("senate-") ? "Senate" : nth("District " + Number(id.slice(-2))));
+type Said = { name: string; seat?: string; share_of_land?: string; vote: string; note?: string };
+type Roll = Map<string, string>;
+const sat = (seat: string) => (seat === "Senate" || nth(seat) === AT_LARGE ? undefined : nth(seat));
+const since = (s: Seat) => /since (\d{4})/.exec(s.title)?.[1] ?? s.since.slice(0, 4);
 
-/** One vote, by the people who represent the place now, or by whoever held the seat that day. */
-function cast(entry: Entry, rows: Vote[], m: Members, chamber: "House" | "Senate"): Said[] {
-  const mine = rows.filter((r) => r.entry === entry.id);
-  const serves = (r: Vote) => m.serving.some((s) => s.numbers.includes(r.member));
-  const now: { id: string; share?: string; holder?: Seat }[] =
-    chamber === "Senate"
-      ? m.serving.filter((s) => s.id.startsWith("senate-")).map((s) => ({ id: s.id, holder: s }))
-      : (m.at(entry.date)?.parts ?? m.now).map((p) => ({
-          id: p.seat,
-          share: p.share === "100%" ? "" : p.share,
-          holder: m.serving.find((s) => s.id === p.seat),
-        }));
-  // Senators who sat that day and don't now, one for each new one.
-  const left = mine.filter((r) => r.seat === "Senate" && !serves(r));
-  return now.map(({ id, share, holder: s }) => {
-    const seat = { seat: chair(id), ...(share && { share_of_land: share }) };
-    const own = s && mine.find((r) => s.numbers.includes(r.member));
-    if (own) return { name: s.name, ...seat, vote: own.vote };
-    const held =
-      chamber === "Senate"
-        ? left.shift()
-        : mine.find((r) => r.seat !== "Senate" && seatId(m.state, r.seat) === id);
-    if (held)
-      return {
-        name: held.name,
-        ...seat,
-        vote: held.vote,
-        note: !s
-          ? "Held the seat then."
-          : vacant(s)
-            ? `Held the seat then. It has been empty since ${day(s.since)}.`
-            : `Held the seat then. ${s.name} took office on ${day(s.since)}.`,
-      };
-    if (!s || vacant(s))
-      return {
-        name: "Empty seat",
-        ...seat,
-        vote: "nobody",
-        ...(s && { note: `Empty since ${day(s.since)}.` }),
-      };
-    const note =
-      s.since > entry.date
-        ? `Took office on ${day(s.since)}, after this vote. The seat was empty then.`
-        : chamber === "House" && !m.serving.some((x) => x.id.startsWith("senate-"))
-          ? "Delegates and the Resident Commissioner can't vote when the House passes a bill."
-          : "The official list for this vote doesn't have this name.";
-    return { name: s.name, ...seat, vote: "not on the list", note };
+/** One vote, by whoever held the seats of this place that day, and by the people who hold them now. */
+function cast(entry: Entry, roll: Roll, m: Members, chamber: Chamber): Said[] {
+  const voted = m.terms.filter(
+    (t) =>
+      t.period === periodOf(entry.date) &&
+      roll.has(t.member) &&
+      (t.seat === "Senate") === (chamber === "Senate"),
+  );
+  const holder = (t: Term) => m.serving.find((s) => s.numbers.includes(t.member));
+  const now =
+    chamber === "Senate" ? m.senators : m.now.flatMap((p) => m.serving.find((s) => s.id === p.seat) ?? []);
+  const away = now.filter((s) => !vacant(s) && !voted.some((t) => s.numbers.includes(t.member)));
+  const theirs = (t: Term) => ({
+    name: holder(t)?.name ?? t.name,
+    ...(sat(t.seat) && { seat: sat(t.seat) }),
+    vote: roll.get(t.member)!,
   });
+  if (chamber === "Senate") {
+    const waiting = [...away];
+    return voted.map((t) => {
+      if (holder(t)) return theirs(t);
+      const next = waiting.shift();
+      return {
+        ...theirs(t),
+        note: `Was a senator then.${next ? ` ${next.name} has been one since ${since(next)}.` : ""}`,
+      };
+    });
+  }
+  const seats = m.everywhere
+    ? voted.map((t) => ({ district: t.seat, share: "" }))
+    : (m.at(entry.date)?.parts ??
+      (voted.length && voted.every((t) => nth(t.seat) === AT_LARGE)
+        ? [{ district: voted[0].seat, share: "" }]
+        : []));
+  const said: Said[] = seats.flatMap((p) => {
+    const land = p.share && p.share !== "100%" ? { share_of_land: p.share } : {};
+    const t = voted.find((v) => v.seat === p.district);
+    const id = seatId(m.state, p.district);
+    const current =
+      m.now.some((n) => n.seat === id) || m.everywhere ? m.serving.find((s) => s.id === id) : undefined;
+    if (!t) {
+      const why = !current
+        ? "Nobody from this district is on the official list for this vote."
+        : vacant(current)
+          ? `Empty since ${day(current.since)}.`
+          : current.since > entry.date
+            ? `Took office on ${day(current.since)}, after this vote. The seat was empty then.`
+            : "The official list for this vote doesn't have this name.";
+      return [
+        {
+          name: !current || vacant(current) ? "Empty seat" : current.name,
+          ...(sat(p.district) && { seat: sat(p.district) }),
+          ...land,
+          vote: "not on the list",
+          note: why,
+        },
+      ];
+    }
+    const s = holder(t);
+    const elsewhere = current && voted.some((v) => current.numbers.includes(v.member));
+    const note =
+      s && now.includes(s)
+        ? ""
+        : !current || current === s || elsewhere
+          ? "Held the seat then."
+          : vacant(current)
+            ? `Held the seat then. It has been empty since ${day(current.since)}.`
+            : `Held the seat then. ${current.name} ${current.since > "2025-01-03" ? `took office on ${day(current.since)}` : `has been in the House since ${since(current)}`}.`;
+    return [{ ...theirs(t), ...land, ...(note && { note }) }];
+  });
+  // Somebody who represents this place now and had another district that day.
+  for (const t of voted) {
+    const s = holder(t);
+    if (s && now.includes(s) && !seats.some((p) => p.district === t.seat))
+      said.push({ ...theirs(t), note: "Had that district then, and represents this place now." });
+  }
+  return said;
 }
 
 const WORD: Record<string, string> = {
@@ -384,163 +623,10 @@ const WORD: Record<string, string> = {
   present: "voted present",
   absent: "didn't vote",
 };
-const speak = (s: Said, whose = "") =>
-  `${s.name}${s.seat === "Senate" ? "" : ` (${s.seat}${s.share_of_land ? `, ${s.share_of_land}${whose}` : ""})`} ${WORD[s.vote] ?? "isn't on the list"}.${s.note ? ` ${s.note}` : ""}`;
-
-async function rollCalls(db: D1Database, votes: Entry[], state: string) {
-  if (!votes.length) return [];
-  const { results } = await db
-    .prepare(
-      `SELECT entry,seat,member,name,vote FROM votes WHERE source=(SELECT pk FROM sources WHERE id=?)
-      AND entry IN (SELECT value FROM json_each(?)) AND place=(SELECT pk FROM places WHERE id=?)`,
-    )
-    .bind(LAWS, JSON.stringify(votes.map((v) => v.id)), state)
-    .all<Vote>();
-  return results;
-}
-
-const chamberOf = (e: Entry) => (e.id.startsWith("house-") ? "House" : "Senate");
-const wanted = (query: string): ("House" | "Senate")[] => {
-  const senate = SENATE.test(query),
-    house = HOUSE.test(query);
-  return senate === house ? ["House", "Senate"] : senate ? ["Senate"] : ["House"];
+const speak = (s: Said, whose = "") => {
+  const where = [s.seat, s.share_of_land && s.share_of_land + whose].filter(Boolean).join(", ");
+  return `${s.name}${where ? ` (${where})` : ""} ${WORD[s.vote] ?? "isn't on the list"}.${s.note ? ` ${s.note}` : ""}`;
 };
-const everyday = (name: string) => {
-  const said = name.split(/, (?:the|a bill|which would) /)[0];
-  return /\bAct\b/.test(said) ? "the " + said : said;
-};
-const became = (law: Entry) => `It became Public Law ${law.id} on ${day(law.date)}.`;
-const what = (e: Entry) => {
-  const did = e.title.replace(/^\w+: /, "");
-  return /^Accept/.test(did)
-    ? `The vote was to accept ${/the \w+'s changes/.exec(did)?.[0] ?? "the final version"}.`
-    : "";
-};
-
-const HOLDS = "They hold every law since January 2025 and the ten newest votes on bills in each chamber.";
-/** The question didn't name one bill we hold. */
-function unnamed(query: string, close: Bill[]) {
-  if (close.length)
-    return {
-      summary: `The records here have no bill by exactly that name. The closest: ${close.map((b) => `${b.bill}, ${b.name}`).join(". ")}. ${HOLDS} Don't guess a vote from a party.`,
-      bills: close.map((b) => ({ bill: b.bill, name: b.name })),
-      votes: [],
-    };
-  if (/\b(?:act|bill|law|resolution|amendment)\b/i.test(query) || NUMBERED.test(query))
-    return {
-      summary: `The records here don't have a vote on that bill. ${HOLDS} Use the official lists of votes in look_up. Don't guess a vote from a party.`,
-      not_held: true,
-      votes: [],
-    };
-}
-
-const newest = (votes: Entry[], most: number) =>
-  [...votes]
-    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id, "en", { numeric: true }))
-    .slice(0, most);
-const about = (bill: Bill) => ({
-  bill: bill.bill,
-  name: bill.name,
-  ...(bill.law && { law: "Public Law " + bill.law.id, url: bill.law.url }),
-});
-const shown = (e: Entry) => ({
-  chamber: chamberOf(e),
-  date: e.date,
-  question: e.title.replace(/^\w+: /, ""),
-  result: e.text,
-  url: e.url,
-});
-
-async function votesOn(
-  db: D1Database,
-  query: string,
-  m: Members,
-  found: ReturnType<typeof findBill>,
-  all: Bill[],
-  name: string,
-) {
-  const { bill, close } = found;
-  const unsure = bill ? undefined : unnamed(query, close);
-  if (unsure) return unsure;
-  const chambers = wanted(query);
-  const entries = newest(
-    (bill ? bill.votes : all.flatMap((b) => b.votes)).filter((v) => chambers.includes(chamberOf(v))),
-    6,
-  );
-  const rows = await rollCalls(db, entries, m.state);
-  const votes = entries.map((e) => ({ ...shown(e), members: cast(e, rows, m, chamberOf(e)) }));
-  if (!bill)
-    return {
-      summary: `The newest votes on bills, by the people who represent ${name}, are in votes.`,
-      votes: votes.map((v) => ({ ...v, members: v.members.slice(0, 12) })),
-    };
-  const lines: string[] = [];
-  let silent = false;
-  for (const chamber of chambers) {
-    const mine = entries
-      .map((e, i) => ({ e, said: votes[i].members }))
-      .filter(({ e }) => chamberOf(e) === chamber);
-    const [last, ...earlier] = mine;
-    if (!last) {
-      silent = true;
-      lines.push(
-        `The ${chamber} took no recorded vote on ${everyday(bill.name)} (${bill.bill}), so nobody can look up how a member of the ${chamber} voted.`,
-      );
-      continue;
-    }
-    lines.push(
-      `${chamber} vote on ${everyday(bill.name)} (${bill.bill}), ${day(last.e.date)}: ` +
-        (last.said.length > 6
-          ? `${tally(last.said)}. Each one is in votes.`
-          : last.said.map((s, i) => speak(s, i ? "" : ` of ${name}'s land`)).join(" ")),
-      what(last.e),
-    );
-    for (const { e, said } of earlier)
-      lines.push(
-        `On an earlier ${chamber} vote, ${day(e.date)}: ${said.length > 6 ? tally(said) : said.map((s) => `${s.name} ${WORD[s.vote] ?? "isn't on the list"}`).join(", ")}.`,
-      );
-  }
-  if (bill.law) lines.push(silent ? bill.law.text : became(bill.law));
-  return { summary: lines.filter(Boolean).join(" "), bill: about(bill), votes };
-}
-
-/** How one person voted, in either chamber, by their official numbers. */
-async function votesOf(
-  db: D1Database,
-  query: string,
-  s: Seat,
-  found: ReturnType<typeof findBill>,
-  all: Bill[],
-) {
-  const { bill, close } = found;
-  const unsure = bill ? undefined : unnamed(query, close);
-  if (unsure) return unsure;
-  const entries = newest(bill ? bill.votes : all.flatMap((b) => b.votes), bill ? 6 : 20);
-  const rows = (await rollCalls(db, entries, s.id.split("-")[1])).filter((r) => s.numbers.includes(r.member));
-  const votes = entries.flatMap((e) => {
-    const row = rows.find((r) => r.entry === e.id);
-    return row ? [{ ...shown(e), vote: row.vote }] : [];
-  });
-  if (!bill)
-    return { summary: `The newest votes on bills by ${s.name} are in votes.`, votes: votes.slice(0, 8) };
-  const [last, ...earlier] = votes;
-  const none = bill.votes.length
-    ? `${s.name} isn't on the official list of any recorded vote that passed ${everyday(bill.name)} (${bill.bill}). This term in the ${s.id.startsWith("house-") ? "House" : "Senate"} began on ${day(s.since)}.`
-    : `Nobody's vote on ${everyday(bill.name)} (${bill.bill}) was recorded.`;
-  return {
-    summary: [
-      last
-        ? `${s.name} ${WORD[last.vote]} on ${everyday(bill.name)} (${bill.bill}) in the ${last.chamber} on ${day(last.date)}.`
-        : none,
-      ...earlier.map((v) => `On an earlier vote in the ${v.chamber}, ${day(v.date)}: ${WORD[v.vote]}.`),
-      bill.law ? (last ? became(bill.law) : bill.law.text) : "",
-    ]
-      .filter(Boolean)
-      .join(" "),
-    bill: about(bill),
-    votes,
-  };
-}
 const tally = (said: Said[]) =>
   list(
     Object.entries(WORD)
@@ -548,6 +634,430 @@ const tally = (said: Said[]) =>
       .filter(([n]) => n)
       .map(([n, word]) => `${n} ${word}`),
   );
+
+/** A big state's fifty names fit in a reply for one vote. For a list of votes it gets the counts. */
+const compact = <T extends { members: Said[] }>(votes: T[], full = 0) =>
+  votes.map(({ members, ...v }, i) =>
+    members.length > 12 && i >= full ? { ...v, counts: tally(members) } : { ...v, members },
+  );
+
+async function rollCalls(db: D1Database, votes: Entry[]) {
+  const held = new Map<string, Roll>();
+  if (!votes.length) return held;
+  const { results } = await db
+    .prepare(
+      "SELECT entry,vote,members FROM votes WHERE source IN (SELECT pk FROM sources WHERE id IN (?,?)) AND entry IN (SELECT value FROM json_each(?))",
+    )
+    .bind(LAWS, EARLIER, JSON.stringify(votes.map((v) => v.id)))
+    .all<{ entry: string; vote: string; members: string }>();
+  for (const { entry, vote, members } of results) {
+    const roll = held.get(entry) ?? new Map<string, string>();
+    for (const member of members.split(" ")) roll.set(member, vote);
+    held.set(entry, roll);
+  }
+  return held;
+}
+/** The list of matters is read without its texts. This adds them for the few that are shown. */
+async function told(db: D1Database, votes: Entry[]) {
+  const { results } = await db
+    .prepare(
+      "SELECT id,text FROM entries WHERE source IN (SELECT pk FROM sources WHERE id IN (?,?)) AND id IN (SELECT value FROM json_each(?))",
+    )
+    .bind(LAWS, EARLIER, JSON.stringify(votes.map((v) => v.id)))
+    .all<{ id: string; text: string }>();
+  const texts = new Map(results.map((r) => [r.id, r.text]));
+  return (e: Entry) => ({ ...e, text: texts.get(e.id) ?? "" });
+}
+
+const chamberOf = (e: Entry): Chamber => (e.id.startsWith("house-") ? "House" : "Senate");
+const wanted = (query: string): Chamber[] => {
+  const senate = SENATE.test(query),
+    house = HOUSE.test(query);
+  return senate === house ? ["House", "Senate"] : senate ? ["Senate"] : ["House"];
+};
+/** What a yes vote was for, when it wasn't simply to pass it. A yes to set aside an impeachment is a vote against it. */
+const DOING: [RegExp, string][] = [
+  [/^Set aside/, "setting aside, and so ending, "],
+  [/^Send .* to a committee/, "sending to a committee, and so ending, "],
+  [/^Rule that/, "refusing a fast vote, and so ending, "],
+  [/^Take .* out of committee/, "bringing out of committee "],
+  [/^Start work/, "starting work on "],
+  [/^End debate/, "ending debate on "],
+  [/^Keep/, "keeping part of "],
+  [/^Waive a budget rule/, "waiving a budget rule for "],
+  [/over the President's veto/, "passing, over the President's veto, "],
+];
+const on = (e: Entry, m: Matter) => (DOING.find(([test]) => test.test(asked(e)))?.[1] ?? "") + everyday(m);
+const everyday = (m: Matter) => {
+  if (m.kind === "person") return "confirming " + m.name;
+  const short = names(m)[0].replace(/^, /, "");
+  const name = /\bAct\b/.test(short)
+    ? "the " + short
+    : /^(?:a|an|the|which) /.test(m.name)
+      ? m.name.replace(/^which would cancel/, "a resolution to cancel")
+      : /^[A-Z]/.test(m.name)
+        ? m.name
+        : "the resolution " + m.name;
+  return m.kind === "amendment" ? m.name : m.bill ? `${name} (${m.bill})` : name;
+};
+/** "passed", "failed", "was confirmed" */
+const came = (text: string) =>
+  ({
+    Passed: "passed",
+    Failed: "failed",
+    Confirmed: "was confirmed",
+    Rejected: "was rejected",
+    Adopted: "was adopted",
+    Agreed: "was agreed to",
+  })[/^\w+/.exec(text)?.[0] ?? ""] ?? "was decided";
+const newest = (votes: Entry[]) =>
+  [...votes].sort(
+    (a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id, "en", { numeric: true }),
+  );
+const asked = (e: Entry) => e.title.replace(/^\w+: /, "");
+const shown = (e: Entry) => ({
+  chamber: chamberOf(e),
+  date: e.date,
+  question: asked(e),
+  result: e.text,
+  url: e.url,
+});
+const matter = (m: Matter) => ({
+  ...(m.bill && { bill: m.bill }),
+  name: m.name,
+  ...(m.law && { law: "Public Law " + m.law.id, url: m.law.url }),
+});
+/** The part of an entry that a reader needs beside the vote: how it came out, and what kind of vote it was. */
+const outcome = (e: Entry) =>
+  e.text
+    .replace(/ (?:\d+ did not vote|Nobody is listed as absent|\d+ voted present)\./g, "")
+    .replace(/It needed two thirds\. (?=.*passed)/, "")
+    .trim();
+const HOLDS =
+  "They hold every vote of this Congress that decided something, and the votes on passing bills from 2019 to 2024.";
+const SPEAKER = "the election of the Speaker";
+const notHeld = ({ how, asked: what, alone = [] }: Found) => ({
+  summary: `${
+    what === SPEAKER
+      ? "The House elects its Speaker by calling out a name, so there is no yes or no to show here. The vote of January 3, 2025, is roll call 2 of that year: https://clerk.house.gov/Votes/20252."
+      : how === "exact"
+        ? `No vote here is on something called “${what}”.`
+        : `Nothing voted on here has “${what}” in its official title or summary. It may go by another name.${alone.length ? ` Here ${list(alone)}. Ask again with that word if it fits the question.` : " The bill's number would settle it."}`
+  } ${HOLDS.replace("They hold", "The records hold")} Use the official lists of votes in look_up. Don't guess a vote from a party, and don't offer a bill with a similar name.`,
+  not_held: true,
+  votes: [],
+});
+
+async function votesOn(db: D1Database, query: string, m: Members, found: Found, all: Matter[], name: string) {
+  const chambers = wanted(query);
+  if (
+    found.how === "topic" &&
+    chambers.length === 1 &&
+    !found.hits.some((h) => h.votes.some((v) => chamberOf(v) === chambers[0]))
+  )
+    found = { ...found, hits: [...found.hits, ...kin(all, found.hits, chambers[0])] };
+  const mine = found.hits.map((hit) => ({
+    hit,
+    votes: newest(hit.votes.filter((v) => chambers.includes(chamberOf(v)))),
+  }));
+  const some = mine.filter((p) => p.votes.length);
+  const many = some.length > 1;
+  const most = many ? 10 : 6;
+  const picked = (some.length ? some : mine.slice(0, 1)).sort(
+    (a, b) =>
+      Number(found.titled?.has(b.hit) ?? 0) - Number(found.titled?.has(a.hit) ?? 0) ||
+      (b.votes[0]?.date ?? "").localeCompare(a.votes[0]?.date ?? ""),
+  );
+  if (!picked.length)
+    return {
+      ...notHeld(found),
+      summary: `The ${chambers.join(" and the ")} took no recorded vote here on “${found.asked}”. ${HOLDS}`,
+    };
+  const kept = picked.flatMap((p) => (many ? p.votes.slice(0, chambers.length) : p.votes)).slice(0, most);
+  const [text, rolls] = await Promise.all([
+    told(db, [...kept, ...picked.flatMap((p) => p.hit.law ?? [])]),
+    rollCalls(db, kept),
+  ]);
+  const votes = kept.map((e) => ({
+    ...shown(text(e)),
+    members: cast(e, rolls.get(e.id) ?? new Map(), m, chamberOf(e)),
+  }));
+  const speaks = m.serving.find((s) => s.id === `house-${m.state}-00`);
+  const lines: string[] = [];
+  if (chambers.includes("House") && !m.senators.length && speaks) {
+    lines.push(
+      `${speaks.name} speaks for ${m.state === "dc" ? "the " : ""}${m.stateName} in the U.S. House and can't vote when it passes a bill, only on amendments, so there is no vote of theirs on this.`,
+    );
+    for (const v of votes) v.members = [];
+  } else if (many) {
+    const left = picked.length - new Set(kept.map((e) => picked.find((p) => p.votes.includes(e)))).size;
+    const mixed =
+      found.titled &&
+      picked.some((p) => found.titled!.has(p.hit)) &&
+      picked.some((p) => !found.titled!.has(p.hit));
+    lines.push(
+      `${picked.length} votes here are about “${found.asked}”. The newest first${mixed ? ", those with the words in their title before those with them in the official summary" : ""}${left ? `. ${left} more are left out` : ""}.`,
+    );
+    votes.forEach((v, i) => {
+      const hit = picked.find((p) => p.votes.includes(kept[i]))!.hit;
+      lines.push(
+        `${v.chamber}, ${day(v.date)}, ${on(kept[i], hit)}: ${v.members.length > 6 ? tally(v.members) : v.members.map((s) => `${s.name} ${WORD[s.vote] ?? "isn't on the list"}`).join(", ") || "nobody on the list"}.`,
+      );
+    });
+  } else {
+    const [{ hit }] = picked;
+    let silent = false;
+    if (found.part)
+      lines.push(`The ${found.part} is a part of ${everyday(hit)}, and nobody voted on it by itself.`);
+    else if (found.how === "topic" && hit.kind !== "person")
+      lines.push(`One vote here is about “${found.asked}”.`);
+    for (const chamber of chambers) {
+      const [last, ...earlier] = votes.filter((v) => v.chamber === chamber);
+      if (!last) {
+        if (hit.kind !== "bill") continue;
+        silent = true;
+        lines.push(
+          `The ${chamber} took no recorded vote that decided ${everyday(hit)}${hit.law ? `, so nobody can look up how a member of the ${chamber} voted` : ""}.`,
+        );
+        continue;
+      }
+      const people = last.members;
+      lines.push(
+        `${chamber} vote on ${on(kept[votes.indexOf(last)], hit)}, ${day(last.date)}: ` +
+          (!people.length
+            ? `none of the people who represent ${name} now was in the ${chamber} that day.`
+            : people.length > 6
+              ? `${tally(people)}. Each one is in votes.`
+              : people.map((s, i) => speak(s, i ? "" : ` of ${name}'s land`)).join(" ")),
+        /^Accept/.test(last.question)
+          ? `The vote was to accept ${/the \w+'s changes/.exec(last.question)?.[0] ?? "the final version"}.`
+          : "",
+        outcome({ ...kept[0], text: last.result }),
+      );
+      for (const v of earlier)
+        lines.push(
+          `On an earlier ${chamber} vote, ${day(v.date)}: ${v.members.length > 6 ? tally(v.members) : v.members.map((s) => `${s.name} ${WORD[s.vote] ?? "isn't on the list"}`).join(", ")}.`,
+        );
+    }
+    if (hit.law && silent) lines.push(text(hit.law).text);
+  }
+  const unmapped =
+    chambers.includes("House") &&
+    !m.everywhere &&
+    kept.some((e) => chamberOf(e) === "House" && !m.at(e.date)) &&
+    !lines[0]?.includes("speaks for");
+  if (unmapped && m.maps.length)
+    lines.push(
+      `The records here don't say which district this place was in before 2023${votes.some((v) => v.members.length) ? ", so this gives the votes of the people who represent it now" : ""}.`,
+    );
+  return {
+    summary: lines.filter(Boolean).join(" "),
+    ...(many
+      ? { matters: picked.slice(0, most).map((p) => matter(p.hit)) }
+      : { bill: matter(picked[0].hit) }),
+    votes: compact(votes, many ? 0 : 1),
+  };
+}
+
+const COUNTS = "Only votes that decided something are counted, not votes on procedure.";
+/** How many of this Congress's votes somebody missed, out of those that list them. */
+async function missed(db: D1Database, s: Seat) {
+  const { results } = await db
+    .prepare(
+      `SELECT v.vote,count(*) n FROM votes v WHERE v.source=(SELECT pk FROM sources WHERE id=?) AND (${s.numbers.map(() => "instr(v.members,?)>0").join(" OR ")}) GROUP BY v.vote`,
+    )
+    .bind(LAWS, ...s.numbers)
+    .all<{ vote: string; n: number }>();
+  const n = (vote?: string) => results.filter((r) => !vote || r.vote === vote).reduce((a, r) => a + r.n, 0);
+  return { name: s.name, missed: n("absent"), of: n() };
+}
+const attended = (a: { name: string; missed: number; of: number }) =>
+  `${a.name} missed ${a.missed} of ${a.of} votes`;
+
+/** The newest votes that decided something. */
+const recent = (all: Matter[], chambers: Chamber[]) =>
+  chambers.flatMap((c) =>
+    newest(
+      all
+        .filter((x) => x.kind !== "amendment")
+        .flatMap((x) => x.votes)
+        .filter((v) => chamberOf(v) === c),
+    ).slice(0, chambers.length > 1 ? 5 : 10),
+  );
+
+const MISSED = /\bmiss(?:ed|es|ing)?\b|\battendance\b|\bskip/i;
+/** The newest votes that any of these people missed. */
+async function absences(db: D1Database, people: Seat[], all: Matter[]) {
+  const numbers = people.flatMap((s) => s.numbers).slice(0, 24);
+  const { results } = await db
+    .prepare(
+      `SELECT entry FROM votes WHERE source=(SELECT pk FROM sources WHERE id=?) AND vote='absent' AND (${numbers.map(() => "instr(members,?)>0").join(" OR ")})`,
+    )
+    .bind(LAWS, ...numbers)
+    .all<{ entry: string }>();
+  const ids = new Set(results.map((r) => r.entry));
+  return newest(all.flatMap((x) => x.votes).filter((v) => ids.has(v.id))).slice(0, 10);
+}
+
+async function lately(db: D1Database, query: string, m: Members, all: Matter[], name: string) {
+  const chambers = wanted(query);
+  const speaks = !m.senators.length && m.serving.find((s) => s.id === `house-${m.state}-00`);
+  if (speaks) {
+    // Delegates vote on amendments, and only there.
+    const changes = newest(
+      all
+        .filter((x) => x.kind === "amendment")
+        .flatMap((x) => x.votes)
+        .filter((v) => chamberOf(v) === "House"),
+    ).slice(0, 10);
+    const [text, rolls] = await Promise.all([told(db, changes), rollCalls(db, changes)]);
+    const votes = changes.flatMap((e) => {
+      const vote = speaks.numbers.map((n) => rolls.get(e.id)?.get(n)).find(Boolean);
+      return vote ? [{ ...shown(text(e)), members: [{ name: speaks.name, vote }] }] : [];
+    });
+    return {
+      summary:
+        `${speaks.name} speaks for ${m.state === "dc" ? "the " : ""}${m.stateName} in the U.S. House and can't vote when it passes a bill, only on amendments. ${votes.length ? `The newest of those: ${votes.map((v) => `${day(v.date)}, ${v.question.replace(/^(?:Adopt|Set aside) /, "").replace(/, .*/, "")}: ${WORD[v.members[0].vote].replace("voted ", "")}`).join(". ")}.` : ""}`.trim(),
+      votes,
+    };
+  }
+  const now = chambers
+    .flatMap((c) =>
+      c === "Senate" ? m.senators : m.now.flatMap((p) => m.serving.find((s) => s.id === p.seat) ?? []),
+    )
+    .filter((s) => !vacant(s));
+  if (!now.length) {
+    const empty = m.now.flatMap((p) => m.serving.find((s) => s.id === p.seat && vacant(s)) ?? [])[0];
+    return {
+      summary: empty
+        ? `Nobody represents ${name} in the U.S. House now, so nobody has voted for it lately. The seat has been empty since ${day(empty.since)}.`
+        : `The records here don't have the people who represent ${name} now, so they can't say how they voted.`,
+      votes: [],
+    };
+  }
+  const missing = MISSED.test(query);
+  const kept = missing ? await absences(db, now, all) : recent(all, chambers);
+  const [text, rolls, away] = await Promise.all([
+    told(db, kept),
+    rollCalls(db, kept),
+    m.everywhere && now.length > 4 ? [] : Promise.all(now.slice(0, 12).map((s) => missed(db, s))),
+  ]);
+  const votes = kept.map((e) => ({
+    ...shown(text(e)),
+    members: cast(e, rolls.get(e.id) ?? new Map(), m, chamberOf(e)),
+  }));
+  const byEntry = new Map(all.flatMap((x) => x.votes.map((v) => [v.id, x] as const)));
+  const counted = away.length ? `Since January 2025, ${list(away.map(attended))}. ${COUNTS}` : "";
+  return {
+    summary: [
+      missing ? counted : "",
+      missing
+        ? kept.length
+          ? "The newest ones they missed:"
+          : ""
+        : `The newest votes that decided something, with those of the people who represent ${name}.`,
+      ...votes.map(
+        (v, i) =>
+          `${day(v.date)}, ${v.chamber}, ${on(kept[i], byEntry.get(kept[i].id)!)}: ${v.members.length > 6 ? tally(v.members) : v.members.map((s) => `${s.name} ${WORD[s.vote]?.replace("voted ", "") ?? "not on the list"}`).join(", ")}. It ${came(v.result)}.`,
+      ),
+      missing ? "" : counted,
+    ]
+      .filter(Boolean)
+      .join(" "),
+    votes: compact(votes),
+    ...(away.length && { missed: away, missed_counts: COUNTS }),
+  };
+}
+
+/** How one person voted, in either chamber, by their official numbers. */
+async function votesOf(db: D1Database, s: Seat, found: Found, all: Matter[], missing: boolean) {
+  const about = found.hits.length > 0;
+  if (!about && found.words.length) return notHeld(found);
+  const pool = about
+    ? newest(found.hits.flatMap((h) => h.votes)).slice(0, 40)
+    : missing
+      ? await absences(db, [s], all)
+      : recent(all, [s.id.startsWith("house-") ? "House" : "Senate"]);
+  const [rolls, text, away] = await Promise.all([
+    rollCalls(db, pool),
+    told(db, pool),
+    about ? undefined : missed(db, s),
+  ]);
+  const byEntry = new Map(all.flatMap((x) => x.votes.map((v) => [v.id, x] as const)));
+  const votes = pool
+    .flatMap((e) => {
+      const vote = s.numbers.map((n) => rolls.get(e.id)?.get(n)).find(Boolean);
+      return vote ? [{ ...shown(text(e)), vote, on: on(e, byEntry.get(e.id)!) }] : [];
+    })
+    .slice(0, 10);
+  const first = found.hits[0];
+  if (!votes.length && away)
+    return { summary: `Since January 2025, ${attended(away)}. ${COUNTS}`, votes: [], missed: away };
+  if (!votes.length)
+    return {
+      summary: first?.votes.length
+        ? `${s.name} isn't on the official list of any recorded vote on ${everyday(first)}. This term in the ${s.id.startsWith("house-") ? "House" : "Senate"} began on ${day(s.since)}.`
+        : `Nobody's vote on ${first ? everyday(first) : "that"} was recorded.`,
+      votes: [],
+    };
+  const lines = votes.map(
+    (v, i) =>
+      `${i && about && found.hits.length === 1 ? "On an earlier vote" : s.name} ${i && about && found.hits.length === 1 ? `in the ${v.chamber}, ${day(v.date)}: ${WORD[v.vote]}` : `${WORD[v.vote]} on ${v.on} in the ${v.chamber} on ${day(v.date)}`}.`,
+  );
+  if (about && found.hits.length === 1) lines.splice(1, 0, outcome({ ...pool[0], text: votes[0].result }));
+  if (away) lines[missing ? "unshift" : "push"](`Since January 2025, ${attended(away)}. ${COUNTS}`);
+  return { summary: lines.join(" "), votes: votes.map(({ on, ...v }) => v), ...(away && { missed: away }) };
+}
+
+/** When no place is named: how it came out, and who was on the smaller side when that is a short list. */
+async function results(db: D1Database, found: Found, query: string) {
+  const one = [
+    /\bsenat/i.test(query) && "Senate",
+    /\bhouse\b|\brepresentatives?\b/i.test(query) && "House",
+  ].filter(Boolean);
+  const silent = one.length === 1 && !found.hits.some((h) => h.votes.some((v) => chamberOf(v) === one[0]));
+  const kept = newest(found.hits.flatMap((h) => h.votes)).slice(0, 8);
+  const laws = found.hits.length === 1 && found.hits[0].law ? [found.hits[0].law] : [];
+  const [text, rolls, people] = await Promise.all([
+    told(db, [...kept, ...laws]),
+    rollCalls(db, kept),
+    db
+      .prepare(
+        "SELECT DISTINCT m.member,m.period,m.name,p.id place FROM members m JOIN places p ON p.pk=m.place WHERE m.source IN (SELECT pk FROM sources WHERE id IN (?,?))",
+      )
+      .bind(LAWS, EARLIER)
+      .all<{ member: string; period: string; name: string; place: string }>()
+      .then(
+        (r) => new Map(r.results.map((p) => [p.member + p.period, `${p.name} (${p.place.toUpperCase()})`])),
+      ),
+  ]);
+  const byEntry = new Map(found.hits.flatMap((x) => x.votes.map((v) => [v.id, x] as const)));
+  const votes = kept.map((e) => {
+    const roll = [...(rolls.get(e.id) ?? [])];
+    const side = (vote: string) =>
+      roll.filter(([, v]) => v === vote).map(([n]) => people.get(n + periodOf(e.date)) ?? n);
+    const few = (["yes", "no"] as const).filter((v) => side(v).length && side(v).length <= 25);
+    return { ...shown(text(e)), ...Object.fromEntries(few.map((v) => [`voted_${v}`, side(v)])) };
+  });
+  return {
+    summary: [
+      silent ? `The ${one[0]} took no recorded vote that decided ${everyday(found.hits[0])}.` : "",
+      ...votes.map((v, i) => {
+        const sides = v as { voted_yes?: string[]; voted_no?: string[] };
+        const small = (["yes", "no"] as const).flatMap((w) =>
+          (sides[`voted_${w}`]?.length ?? 99) <= 6 ? [` Voting ${w}: ${list(sides[`voted_${w}`]!)}.`] : [],
+        );
+        return `${v.chamber}, ${day(v.date)}, ${on(kept[i], byEntry.get(kept[i].id)!)}: ${outcome({ ...kept[i], text: v.result })}${small.join("")}`;
+      }),
+      ...laws.map((l) => text(l).text),
+      "Name a place to see how the people who represent it voted.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    ...(found.hits.length === 1 && { bill: matter(found.hits[0]) }),
+    votes,
+  };
+}
 
 /** A member somebody asks about by name. Two with the same last name both come back. */
 function named(seats: Seat[], query: string) {
@@ -592,55 +1102,122 @@ export async function represented(
 /** The whole answer, or nothing when the question isn't about Congress. */
 export async function congress(db: D1Database, query: string, today = new Date().toISOString().slice(0, 10)) {
   const voting = VOTED.test(query) && !ELSEWHERE.test(query);
-  if (!voting && !aboutCongress(query)) return;
-  const all = voting ? bills(await entriesOf(db, LAWS)) : [];
-  const found = findBill(all, query);
-  if (!found.bill && !aboutCongress(query)) return;
-  // "Laken Riley Act" holds the name of a county, and "Save" is a town.
-  const rest = found.bill
-    ? found.words.reduce((q, w) => q.replace(new RegExp(`\\b${w}\\b`, "gi"), " "), query)
-    : query;
+  const about = aboutCongress(query);
+  if (!voting && !about) return;
+  const everybody =
+    /\bwho\b.*\bvote[ds]?\b|\b(?:did|has|have) (?:the |congress)/i.test(query) && !/\bmy\b/i.test(query);
+  const all = voting
+    ? matters(
+        (
+          await db
+            .prepare(
+              "SELECT id,date,title,url FROM entries WHERE source IN (SELECT pk FROM sources WHERE id IN (?,?)) ORDER BY date DESC,id DESC",
+            )
+            .bind(LAWS, EARLIER)
+            .all<Entry>()
+        ).results,
+      )
+    : [];
+  const summaries = async (words: string[]) => {
+    const { results } = await db
+      .prepare(
+        `SELECT bill,period,words FROM words WHERE ${words.map(() => "instr(' '||words,?)>0").join(" OR ")}`,
+      )
+      .bind(...words.map((w) => " " + w.slice(0, 7)))
+      .all<{ bill: string; period: string; words: string }>();
+    return new Map(results.map((r) => [r.bill + r.period, r.words.split(" ")]));
+  };
+  /** Acts with this name that stand inside a bigger bill. */
+  const parts = async (name: string[]) => {
+    const longest = [...name].sort((a, b) => b.length - a.length)[0];
+    const { results } = await db
+      .prepare("SELECT bill,period,parts FROM words WHERE instr(lower(parts),?)>0")
+      .bind(longest)
+      .all<{ bill: string; period: string; parts: string }>();
+    return new Map(
+      results.flatMap((r) => {
+        const part = r.parts.split("; ").find((x) => same(terms(x), name));
+        return part ? [[r.bill + r.period, part] as const] : [];
+      }),
+    );
+  };
+  const look = (q: string) => find(all, q, { summaries, parts });
+  const nothing: Found = { hits: [], words: [], how: "topic", asked: "" };
+  let found = unsure(query) && !NUMBERED.test(query) ? nothing : await look(query);
+  // "on the debt ceiling in Burlington, Vermont": the place isn't part of what they voted on.
+  if (voting && !found.hits.length && found.how === "topic" && found.words.length) {
+    const cut = query.replace(/ (?:in|for|from|of) (?!.*\b(?:in|for|from|of) )[^?]*\??$/i, "");
+    const shorter = unsure(cut) ? nothing : await look(cut);
+    if (shorter.hits.length) found = shorter;
+  }
   const seats = (await entriesOf(db, SEATS)).map(seat).filter((s) => s.since <= today && today < s.until);
+  if (!about && !(found.hits.length && (found.how === "exact" || everybody)) && !named(seats, query).length)
+    return;
+  // "Laken Riley Act" holds the name of a county, and Iran is a town in Texas.
+  let rest = found.words.reduce(
+    (q, w) => (found.hits.length ? q.replace(new RegExp(`\\b${w}\\w*`, "gi"), " ") : q),
+    query.replace(NUMBERED, " "),
+  );
   const people = named(seats, rest);
   if (people.length && people.length < 5 && voting) {
-    const answers = await Promise.all(people.map((s) => votesOf(db, query, s, found, all)));
+    const unnamed = people.reduce(
+      (q, s) => s.name.split(" ").reduce((x, w) => x.replace(new RegExp(`\\b${w}\\b`, "gi"), " "), q),
+      query,
+    );
+    const theirs = found.hits.length || (unsure(query) && LATELY.test(query)) ? found : await look(unnamed);
+    if (!theirs.hits.length && theirs.words.length)
+      return { ...notHeld(theirs), record: "laws", look_up: LOOK_UP };
+    const answers = await Promise.all(people.map((s) => votesOf(db, s, theirs, all, MISSED.test(query))));
+    const state = (s: Seat) => s.id.split("-")[1];
     return {
       summary: answers
-        .map((a, i) => (people[1] ? `${people[i].id.split("-")[1].toUpperCase()}: ` : "") + a.summary)
+        .map((a, i) => (people[1] ? `${state(people[i]).toUpperCase()}: ` : "") + a.summary)
         .join(" "),
       record: "laws",
       answers: answers.map(({ summary, ...a }, i) => ({
-        member: {
-          name: people[i].name,
-          about: people[i].title,
-          state: people[i].id.split("-")[1],
-          url: people[i].url,
-        },
+        member: { name: people[i].name, about: people[i].title, state: state(people[i]), url: people[i].url },
         ...a,
       })),
       sources: sources(true),
       look_up: LOOK_UP,
     };
   }
-  const { places, missing, correction } = await locate(
-    db,
-    rest.replace(ITSELF, " ").replace(VOTED, " ").replace(/\s+/g, " ").trim() || rest,
-  );
+  rest =
+    rest
+      .replace(/['’]s\b/g, "")
+      .replace(ITSELF, " ")
+      .replace(VOTED, " ")
+      .replace(/\b(?:lately|recently|last|week|month|year|20\d\d)\b/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim() || query;
+  let spot = await locate(db, rest);
+  // "Delawares senators"
+  if (!spot.places.length) spot = await locate(db, rest.replace(/\b(\w{4,})s\b/g, "$1"));
+  const { places, missing, correction } = spot;
   const [place, ...others] = places;
-  if (!place || place.id === "us") {
-    if (voting && found.bill)
+  if (voting && !found.hits.length && !LATELY.test(query) && place && place.id !== "us") {
+    const words = [place.name, ...normalize(place.id.replaceAll("/", " ")).split(" ")];
+    const state = await db
+      .prepare("SELECT name FROM places WHERE id=?")
+      .bind(place.id.split("/")[0])
+      .first<{ name: string }>();
+    const bare = [...words, ...(state?.name.split(" ") ?? [])]
+      .flatMap((w) => w.split(" "))
+      .reduce((q, w) => q.replace(new RegExp(`\\b${w}(?:'?s)?\\b`, "gi"), " "), query);
+    found = await look(bare);
+  }
+  if (!place || place.id === "us" || correction) {
+    if (voting && found.hits.length && (everybody || !place || place.id === "us"))
       return {
-        summary:
-          `${found.bill.bill}, ${found.bill.name}. ${found.bill.law?.text ?? ""} ${found.bill.votes.map((v) => `${v.title.replace(/, .*/, "")}, ${day(v.date)}: ${v.text}`).join(" ")} Name a place to see how the people who represent it voted.`.replace(
-            / +/g,
-            " ",
-          ),
-        votes: found.bill.votes.map(({ date, title, text, url }) => ({ date, title, text, url })),
+        ...(await results(db, found, query)),
+        record: "laws",
         sources: sources(true),
         look_up: LOOK_UP,
       };
-    const unsure = voting && unnamed(query, found.close);
-    if (unsure) return { ...unsure, look_up: LOOK_UP };
+    if (voting && found.words.length && !found.hits.length && !missing && !place)
+      return { ...notHeld(found), look_up: LOOK_UP };
+  }
+  if (!place || place.id === "us") {
     if (!missing) return;
     return {
       summary: missing,
@@ -660,13 +1237,21 @@ export async function congress(db: D1Database, query: string, today = new Date()
   if (!["city", "town", "county", "school", "state"].includes(place.kind)) return;
   const m = await members(db, place, today);
   const who = describe(place, m, today);
-  const said = voting ? await votesOn(db, query, m, found, all, place.name) : undefined;
-  const { summary, ...current } = who;
+  const said = !voting
+    ? undefined
+    : found.hits.length
+      ? await votesOn(db, query, m, found, all, place.name)
+      : found.words.length
+        ? notHeld(found)
+        : await lately(db, query, m, all, place.name);
+  const { summary, ...rest_of } = who;
+  // A big state has fifty people in the House, and their votes are the answer here.
+  const current = said && m.everywhere ? {} : rest_of;
   const assumed =
     far.length && place.kind !== "state"
       ? `This is ${place.name}, ${m.stateName}. Say if you mean another ${place.name}. `
       : "";
-  const split = m.now.length > 1 && place.kind !== "state" && wanted(query).includes("House");
+  const split = m.now.length > 1 && !m.everywhere && wanted(query).includes("House");
   return {
     summary:
       assumed +

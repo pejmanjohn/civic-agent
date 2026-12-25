@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 import unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -15,6 +16,7 @@ from decimal import Decimal
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from threading import Lock
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
@@ -52,7 +54,7 @@ def check(result: Result) -> dict:
     with tempfile.TemporaryDirectory() as folder:
         with ThreadPoolExecutor(4) as pool:
             hosts = _hosts_of(registry.place(s.place))
-            opened = dict(zip(docs, pool.map(lambda d: _open(d, Path(folder), hosts), docs.values())))
+            opened = dict(zip(docs, pool.map(_gently(docs.values(), lambda d: _open(d, Path(folder), hosts)), docs.values())))
         paths = {}
         for name, (path, level, says, do) in opened.items():
             evidence["documents"][name] = says or "Opened. The fingerprint matches."
@@ -124,6 +126,30 @@ class _Sayer:
         for said in self.count.values():
             if len(said) > 8:
                 said[0].says += f" ({len(said) - 8:,} more like this.)"
+
+
+MANY = 100
+
+
+def _gently(docs, open_one, pause=1.0):
+    """The House and the Senate turn everybody at an address away for a while after a few hundred quick requests. A folder
+    with that many documents on one website asks for them one at a time, and stops asking at the first refusal."""
+    gates = {host: Lock() for host, n in Counter(_host(d["url"]) for d in docs).items() if n > MANY}
+    refused = set()
+
+    def opened(doc):
+        host, kept = _host(doc["url"]), source.kept_document(doc)
+        if host not in gates or kept and kept.is_file():
+            return open_one(doc)
+        with gates[host]:
+            if host in refused:
+                return None, "look", f"{COULD_NOT}. {host} asked us to stop for now", "Run this again in an hour. What was opened is kept."
+            time.sleep(pause)
+            found = open_one(doc)
+            if found[0] is None and re.search(r"error (?:403|429)", found[2]):
+                refused.add(host)
+            return found
+    return opened
 
 
 def _open(doc, folder, hosts=()):
@@ -862,14 +888,15 @@ def _item(row, text, path, say, seen):
 
 
 MEMBER = re.compile(r"[A-Z]\d{6}|S\d{3}")      # The numbers the House and the Senate use for people.
-CAST = {"yea": "yes", "aye": "yes", "yes": "yes", "nay": "no", "no": "no", "present": "present", "not voting": "absent"}
+CAST = {"yea": "yes", "aye": "yes", "yes": "yes", "nay": "no", "no": "no", "present": "present", "not voting": "absent", "guilty": "yes", "not guilty": "no",
+        "present, giving live pair": "present"}
 
 
 def _votes(s, paths, say, seen):
     """Read every member's vote again in the official list, by their number."""
     held = {}
     for row in source.votes(s.folder):
-        held.setdefault(row["entry"], {})[row["member"]] = row["vote"]
+        held.setdefault(row["entry"], {}).update(dict.fromkeys(row["members"].split(), row["vote"]))
     for entry in s.entries:
         ours, path = held.get(entry["id"]), paths.get(entry["doc"])
         if not ours or not path:

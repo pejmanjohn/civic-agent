@@ -169,7 +169,7 @@ function* copy(from, tables) {
       if (national) {
         if (table === "sources") row.pk = sourceKeys.get(row.pk);
         if (table === "measures") row.pk = measureKeys.get(row.pk);
-        if (["measures", "entries", "votes"].includes(table)) row.source = sourceKeys.get(row.source);
+        if (["measures", "entries", "votes", "members", "words"].includes(table)) row.source = sourceKeys.get(row.source);
         if (table === "observations" || table === "notes") row.measure = measureKeys.get(row.measure);
       }
       const tuple = "(" + Object.values(row).map(literal).join(",") + ")";
