@@ -1,0 +1,16 @@
+{
+  "title": "Who sits on the Council of the District of Columbia",
+  "headline": {
+    "asks": "Who represents me on D.C.'s Council?",
+    "answers": "One member for your ward, out of 8, and everyone shares the chairman and 4 at-large members. Look up your address to see yours."
+  },
+  "publisher": "Council of the District of Columbia",
+  "url": "https://dccouncil.gov/councilmembers/",
+  "records": ["officials"],
+  "covers": "Everyone on the Council on December 24, 2026, with party, ward and term. The Council does the work of a state legislature. People elected in November 2026 start on January 2, 2027.",
+  "leaves_out": "People elected in November 2026, until they start. People who sat before. Committees. How each member votes. The party of the newest at-large member, whose page doesn't list one. D.C.'s delegate to Congress and its shadow senators and representative.",
+  "updates": "when a seat changes hands",
+  "next": "2027-01-02",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

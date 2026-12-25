@@ -1,0 +1,16 @@
+{
+  "title": "Who sits in Connecticut's legislature",
+  "headline": {
+    "asks": "Who represents me in Connecticut's legislature?",
+    "answers": "One senator from 36 districts and one representative from 151. Look up your address to see yours."
+  },
+  "publisher": "Connecticut General Assembly",
+  "url": "https://www.cga.ct.gov/asp/menu/hlist.asp",
+  "records": ["officials"],
+  "covers": "Everyone in office in the Connecticut Senate and House on December 24, 2026, with party and district. People elected in November 2026 start on January 6, 2027.",
+  "leaves_out": "People elected in November 2026, until they start. People who sat before. Committees. How each member votes. Home addresses and phone numbers, which the state's open data file prints.",
+  "updates": "when a seat changes hands",
+  "next": "2027-01-06",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

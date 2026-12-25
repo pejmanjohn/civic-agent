@@ -1,0 +1,6 @@
+{
+  "documents": [
+    {"id": "senate", "url": "https://www.senate.ca.gov/senators", "changes": "when a seat changes hands"},
+    {"id": "assembly", "url": "https://www.assembly.ca.gov/assemblymembers", "changes": "when a seat changes hands"}
+  ]
+}

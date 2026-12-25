@@ -166,8 +166,8 @@ test("the people who sit in the legislature for this address, and the seat nobod
   assert.deepEqual(
     body.people.map((p) => [p.name, p.about]),
     [
-      ["Di Upper", "District 6. Until January 3, 2099."],
-      ["Ed Lower", "District 6, Position 1. Until January 3, 2099."],
+      ["Di Upper", "State Senator, District 6. Until January 3, 2099."],
+      ["Ed Lower", "State Representative, District 6, Position 1. Until January 3, 2099."],
     ],
   );
   assert.match(body.lines[0], /^State Senate and House: \*\*District 6\*\*\.$/);

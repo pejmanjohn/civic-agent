@@ -1,0 +1,16 @@
+{
+  "title": "Who sits in Colorado's legislature",
+  "headline": {
+    "asks": "Who represents me in Colorado's legislature?",
+    "answers": "One senator from 35 districts and one representative from 65. Look up your address to see yours."
+  },
+  "publisher": "Colorado General Assembly",
+  "url": "https://leg.colorado.gov/legislators",
+  "records": ["officials"],
+  "covers": "Everyone in office in the Colorado Senate and House on December 24, 2026, with party and district. People elected in November 2026 start on January 11, 2027.",
+  "leaves_out": "People elected in November 2026, until they start. People who sat before. Committees. How each member votes. The day the newest representative, from House District 32, took office, which no official page says.",
+  "updates": "when a seat changes hands",
+  "next": "2027-01-11",
+  "retrieved": "2026-12-24",
+  "license": "public record"
+}

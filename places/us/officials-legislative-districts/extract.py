@@ -83,6 +83,8 @@ def added(code, *maps):
 
 def main():
     known, other = HOUSE["registry"]()
+    # The Bureau's table has D.C. as a county. Its wards elect the Council, which does a legislature's work.
+    known["counties-119", "11001"] = other["counties-119"]["11001"] = "dc"
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(fetch, [*DOCS.values(), *HELP.values()]))
     with ProcessPoolExecutor(4) as pool:

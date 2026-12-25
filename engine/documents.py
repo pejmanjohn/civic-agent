@@ -170,6 +170,8 @@ def text(path: Path) -> str:
     raw = path.read_bytes()[:BIGGEST_TEXT].decode("utf-8", "replace")
     if what == "html":
         raw = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>|<!--.*?-->", " ", raw)
+        # Words nobody sees, such as the key a table is sorted by: "AbeytiaAnna".
+        raw = re.sub(r"(?is)<(\w+)\b[^>]*\bdisplay:\s*none\b[^>]*>[^<]*</\1>", " ", raw)
         raw = re.sub(r"(?i)</t[dh]>", "   ", raw)
         raw = re.sub(r"[ \t\r\n]+(?=<)", " ", raw)
         raw = re.sub(r"(?i)<(br|/p|/div|/tr|/li|/h\d|/table)\b[^>]*>", "\n", raw)

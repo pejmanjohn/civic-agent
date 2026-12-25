@@ -22,6 +22,8 @@ export type Seat = {
   half: Half;
   /** The Census number of its district. Blank for a seat that a whole state or several districts share. */
   district: string;
+  /** "State Representative" */
+  office: string;
   /** "District 14, Seat A" */
   seat: string;
   name: string;
@@ -34,11 +36,13 @@ type Row = { id: string; date: string; until: string; title: string; text: strin
 
 /** `upper-16014`, `lower-16014-a`, `lower-50A-1-smith`, `upper-72-at-large-smith`: the format is in docs/legislatures.md. */
 export function seat(e: Row): Seat {
-  const [office, party = ""] = e.title.split(". ");
+  const [first, party = ""] = e.title.split(". "),
+    [office, ...where] = first.replace(/\.$/, "").split(", ");
   return {
     half: e.id.startsWith("upper") ? "upper" : "lower",
     district: e.id[8] === "-" ? "" : e.id.slice(6, 11),
-    seat: office.split(", ").slice(1).join(", ").replace(/\.$/, ""),
+    office,
+    seat: where.join(", "),
     name: e.text,
     party: e.text === "Vacant" ? "" : party.replace(/\.$/, ""),
     since: e.date,
@@ -252,7 +256,7 @@ function whole(k: Known, today: string, halves: readonly Half[]) {
         ? `The ${c.name} has ${c.seats} seats. It is the only chamber, and its members are elected without a party label.`
         : `The ${c.name} has ${c.seats} seats${seats.length ? `: ${list(said)}` : ""}.`,
       c.seats <= 15 && seats.length
-        ? `They are ${list(seats.filter((s) => !vacant(s)).map((s) => `${s.name} (${s.seat})`))}.`
+        ? `They are ${list(seats.filter((s) => !vacant(s)).map((s) => `${s.name} (${/^Chair/.test(s.office) ? "chair" : s.seat})`))}.`
         : "",
     );
   }

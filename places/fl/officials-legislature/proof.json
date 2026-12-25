@@ -1,0 +1,6 @@
+{
+  "documents": [
+    {"id": "senate", "url": "https://www.flsenate.gov/Senators", "changes": "when a seat changes hands"},
+    {"id": "house", "url": "https://www.flhouse.gov/representatives", "changes": "when a seat changes hands"}
+  ]
+}

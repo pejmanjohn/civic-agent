@@ -1,0 +1,6 @@
+{
+  "documents": [
+    {"id": "senate", "url": "https://legis.delaware.gov/Chambers/Senate/SenateDistrict", "changes": "when a seat changes hands"},
+    {"id": "house", "url": "https://legis.delaware.gov/Chambers/House/District", "changes": "when a seat changes hands"}
+  ]
+}

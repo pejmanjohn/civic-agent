@@ -1,0 +1,7 @@
+{
+  "documents": [
+    {"id": "certified", "url": "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf", "sha256": "d256dc456d30698722642dbfcaf6acf819528eb4bbd7d54982453bf850579c79"},
+    {"id": "precincts", "url": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip", "sha256": "fd67927fa84cafb03f5994faf5977a6508b2eba4f6a089c187d68fe2dfdb8288"},
+    {"id": "recount", "url": "https://www.sos.alabama.gov/sites/default/files/election-2026/State%20Certification%20of%20Senate%20District%2010%20Recount%20Results.pdf", "sha256": "80dcbbaa0bb7d94c51d6c5f56314d6911f98e7ce90368696d32ff02804f1b7fa"}
+  ]
+}

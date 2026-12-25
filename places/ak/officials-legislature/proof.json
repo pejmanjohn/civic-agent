@@ -1,0 +1,6 @@
+{
+  "documents": [
+    {"id": "senate", "url": "https://akleg.gov/senate.php", "changes": "when a seat changes hands"},
+    {"id": "house", "url": "https://akleg.gov/house.php", "changes": "when a seat changes hands"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "documents": [
+    {"id": "senate", "url": "https://www.cga.ct.gov/asp/menu/slist.asp", "changes": "when a seat changes hands"},
+    {"id": "house", "url": "https://www.cga.ct.gov/asp/menu/hlist.asp", "changes": "when a seat changes hands"}
+  ]
+}

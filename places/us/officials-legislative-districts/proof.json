@@ -350,6 +350,7 @@
     "upper": "AREALAND_PART"
    },
    "places": {
+    "11001": "dc",
     "13059": "ga/athens",
     "13245": "ga/schools/polk-county",
     "20071": "ks/greeley-county",

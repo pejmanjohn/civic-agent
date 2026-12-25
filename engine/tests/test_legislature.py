@@ -1,9 +1,11 @@
 """Who sits in a state's legislature: the check of a roster, and the sentence for each place."""
 import sqlite3
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
-from engine import build, legislature
+from engine import build, documents, legislature, online
 from engine.source import Row
 
 TWO = {"id": {"upper": {"name": "Idaho Senate", "seats": 2}, "lower": {"name": "Idaho House", "seats": 4}}}
@@ -11,7 +13,7 @@ THERE = {"upper": frozenset({"16001", "16002"}), "lower": frozenset({"16001", "1
 
 
 def seat(id, name="Ana Lee", title="State Senator, District 1. Republican.", since="2025-01-01", until="2027-01-01", status="done"):
-    row = Row(dict(id=id, place="id", record="officials", date=since, until=until, title=title, text=name, status=status, url="https://example.gov", doc="roster", where="row"))
+    row = Row(dict(id=id, place="id", record="officials", date=since, until=until, title=title, text=name, status=status, url="https://example.gov", doc="roster", where=""))
     row.file, row.line = "entries.csv", 2
     return row
 
@@ -46,6 +48,27 @@ class Roster(unittest.TestCase):
     def test_a_district_with_a_dash_in_its_number(self):
         self.assertEqual(legislature.parse("lower-50A-1-smith"), ("lower", "50A-1"))
         self.assertEqual(legislature.parse("upper-72-at-large-smith"), ("upper", ""))
+
+
+class OnThePage(unittest.TestCase):
+    """What check --online finds in a roster that is a web page."""
+
+    def finds(self, page, **row):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "roster.html"
+            path.write_text("<!doctype html><html><body>" + page)
+            said, seen = [], {"looked": 0, "found": 0}
+            online._seat(seat("lower-16001-a", **row), documents.text(path), lambda *a: said.append(a), seen)
+        return not said
+
+    def test_a_hidden_sort_key_is_not_part_of_the_name(self):
+        row = "<td><span style='display:none'>LeeAna</span><a>Ana Lee</a></td>"
+        self.assertTrue(self.finds(row))
+        self.assertFalse(self.finds("<td><span style='display: none'>Ana Lee</span>Bo Diaz</td>"))
+
+    def test_a_page_that_says_somebody_resigned(self):
+        self.assertTrue(self.finds("<td>District 21</td><td>Resigned on 11/28/26</td>", name="Vacant"))
+        self.assertFalse(self.finds("<td>District 21</td><td>Ana Lee</td>", name="Vacant"))
 
 
 class Sentence(unittest.TestCase):

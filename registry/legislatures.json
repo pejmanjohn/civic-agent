@@ -9,6 +9,16 @@
    "seats": 40
   }
  },
+ "al": {
+  "upper": {
+   "name": "Alabama Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Alabama House of Representatives",
+   "seats": 105
+  }
+ },
  "ar": {
   "upper": {
    "name": "Arkansas Senate",
@@ -105,6 +115,26 @@
    "seats": 100
   }
  },
+ "la": {
+  "upper": {
+   "name": "Louisiana State Senate",
+   "seats": 39
+  },
+  "lower": {
+   "name": "Louisiana House of Representatives",
+   "seats": 105
+  }
+ },
+ "ma": {
+  "upper": {
+   "name": "Massachusetts Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Massachusetts House of Representatives",
+   "seats": 160
+  }
+ },
  "md": {
   "upper": {
    "name": "Maryland Senate",
@@ -115,6 +145,16 @@
    "seats": 141
   }
  },
+ "me": {
+  "upper": {
+   "name": "Maine Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Maine House of Representatives",
+   "seats": 151
+  }
+ },
  "ms": {
   "upper": {
    "name": "Mississippi State Senate",
@@ -123,6 +163,16 @@
   "lower": {
    "name": "Mississippi House of Representatives",
    "seats": 122
+  }
+ },
+ "mt": {
+  "upper": {
+   "name": "Montana Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Montana House of Representatives",
+   "seats": 100
   }
  },
  "nc": {
@@ -185,6 +235,36 @@
    "seats": 42
   }
  },
+ "oh": {
+  "upper": {
+   "name": "Ohio Senate",
+   "seats": 33
+  },
+  "lower": {
+   "name": "Ohio House of Representatives",
+   "seats": 99
+  }
+ },
+ "or": {
+  "upper": {
+   "name": "Oregon State Senate",
+   "seats": 30
+  },
+  "lower": {
+   "name": "Oregon House of Representatives",
+   "seats": 60
+  }
+ },
+ "pa": {
+  "upper": {
+   "name": "Pennsylvania State Senate",
+   "seats": 50
+  },
+  "lower": {
+   "name": "Pennsylvania House of Representatives",
+   "seats": 203
+  }
+ },
  "sc": {
   "upper": {
    "name": "South Carolina Senate",
@@ -205,6 +285,16 @@
    "seats": 70
   }
  },
+ "ut": {
+  "upper": {
+   "name": "Utah State Senate",
+   "seats": 29
+  },
+  "lower": {
+   "name": "Utah House of Representatives",
+   "seats": 75
+  }
+ },
  "va": {
   "upper": {
    "name": "Senate of Virginia",
@@ -215,6 +305,16 @@
    "seats": 100
   }
  },
+ "vt": {
+  "upper": {
+   "name": "Vermont Senate",
+   "seats": 30
+  },
+  "lower": {
+   "name": "Vermont House of Representatives",
+   "seats": 150
+  }
+ },
  "wa": {
   "upper": {
    "name": "Washington State Senate",
@@ -223,6 +323,16 @@
   "lower": {
    "name": "Washington House of Representatives",
    "seats": 98
+  }
+ },
+ "wi": {
+  "upper": {
+   "name": "Wisconsin State Senate",
+   "seats": 33
+  },
+  "lower": {
+   "name": "Wisconsin State Assembly",
+   "seats": 99
   }
  },
  "wy": {

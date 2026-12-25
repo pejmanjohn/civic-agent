@@ -321,7 +321,7 @@ const districtsAt = (m: Match): In =>
   );
 /** Until that day the people elected on the older lines sit, and only the older set of districts says who they are. */
 const OLDER_LINES: Record<string, string> = { mi: "2027-01-01", mn: "2027-01-05" };
-const member = (s: Seat): Person => ({ name: s.name, about: `${s.seat}. Until ${day(s.until)}.`, url: s.url });
+const member = (s: Seat): Person => ({ name: s.name, about: `${s.office}, ${s.seat}. Until ${day(s.until)}.`, url: s.url });
 
 function legislature(state: Row, now: string, r: Roster | undefined, at: In | undefined, next?: In): Body {
   const url = (finders as Record<string, string>)[state.id],
