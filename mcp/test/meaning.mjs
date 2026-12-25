@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { changeAnything, findData } from "../src/find.ts";
 import { figure } from "../src/national.ts";
 import { rank } from "../src/rank.ts";
+import { answerAt, answerTo } from "../src/answer.ts";
 import { databases, limiter, visit } from "./d1.mjs";
 import { otherPlaces, others, wordings } from "./wordings.mjs";
 
@@ -33,7 +34,8 @@ const bones = (is) => [
   is.value,
 ];
 const near = (a, b) => a === b || Math.abs(a - b) <= 0.006 * Math.max(1, Math.abs(b));
-const count = { questions: 0, ways: 0, compared: 0, figures: 0, ranked: 0, pages: 0 };
+const allow = async () => true;
+const count = { questions: 0, ways: 0, boxed: 0, addresses: 0, compared: 0, figures: 0, ranked: 0, pages: 0 };
 
 /** The number that the place's own page prints for a subject. Washington's pages are built from its own files. */
 const factOf = { teachers: "class-size" };
@@ -77,6 +79,14 @@ for (const { topic, asks, says, places } of wordings)
       if (!first) first = { is, found, way };
       else if (JSON.stringify(bones(is)) !== JSON.stringify(bones(first.is)))
         off("another meaning", way, name, bones(is), "not", bones(first.is));
+      // The question box says the same thing under the same question.
+      const box = await answerTo(env, { q: query }, allow).catch((error) => ({ say: String(error.stack) }));
+      count.boxed++;
+      if (
+        is.value !== undefined &&
+        (box.question !== found.question || !found.summary.includes(box.say.replaceAll("**", "")))
+      )
+        off("the box differs", way, name, box.question ?? "", box.say, found.summary.slice(0, 160));
       // A part has to be called a part.
       if (is.category && !/^(?:only|everybody|all jobs)/.test(is.covers))
         off("a part without its name", way, name, is.covers);
@@ -92,6 +102,12 @@ for (const { topic, asks, says, places } of wordings)
     }
     if (!first || first.is.value === undefined) continue;
     const { is, found, way } = first;
+    // Its address opens as the same answer.
+    const box = await answerTo(env, { q: way.replace("{p}", name) }, allow);
+    const again = box.link && (await answerAt(env, box.link, allow));
+    count.addresses++;
+    if (!again || again.say !== box.say || again.question !== box.question || again.link !== box.link)
+      off("its address differs", way, name, box.link ?? "", again?.say ?? "nothing there", box.say);
     const dollars = is.per === "resident" && is.unit === "usd";
     if (found.next) {
       count.figures++;
@@ -142,6 +158,8 @@ for (const [way, id] of others)
     }));
     if (!/^We don’t (?:have|know)/.test(found.summary))
       off("should say no", way, id, place.name, found.summary.slice(0, 200));
+    const box = await answerTo(env, { q: way.replace("{p}", place.name) }, allow);
+    if (box.kind !== "missing") off("the box should say no", way, id, place.name, box.kind, box.say);
     if (found.meaning?.value !== undefined)
       off("gives a number that wasn’t asked for", way, place.name, found.meaning);
   }

@@ -1041,7 +1041,7 @@ const crew = (
     return {
       question: officers
         ? `How many police officers does ${b.name} have?`
-        : `How many ${ask} does ${b.name} have?`,
+        : `How many people work in ${whose(b.name)} ${ask}?`,
       say: officers
         ? `**${count(f.value)}** full-time officers in ${at}.`
         : `**${count(f.value)}** people worked in ${what} in ${at}.`,
@@ -1846,7 +1846,7 @@ export const topics: Topic[] = [
     "police-staff",
     "Police",
     /\bpolice officers\b|\bhow many (?:police|officers|sheriffs?|deputies)\b|\bnumber of (?:police|officers)\b|\bpolice staff\b/,
-    "people in its police",
+    "police",
     "its police",
     {
       with: "police officers officer staff number have sheriff deputies force does",
@@ -1858,7 +1858,7 @@ export const topics: Topic[] = [
     "fire-staff",
     "Fire",
     /\bhow many fire\b|\bfire staff\b|\bnumber of fire\b/,
-    "people in its fire department",
+    "fire department",
     "its fire department",
     {
       with: "fire staff number have department people",
@@ -1997,7 +1997,11 @@ export const topics: Topic[] = [
     (v) => `${v} of them.`,
     share,
     "of people live in poverty",
-    { with: "poverty poor people live living line below rate", next: ["income", "rent", "child-poverty"] },
+    {
+      which: ["has more poverty", "have the most poverty", "have the least poverty"],
+      with: "poverty poor people live living line below rate",
+      next: ["income", "rent", "child-poverty"],
+    },
   ),
   weeklyPay,
   home(
@@ -2009,7 +2013,7 @@ export const topics: Topic[] = [
     usd,
     "a year for the middle household",
     {
-      which: ["has more poverty", "have the most poverty", "have the least poverty"],
+      which: ["has higher incomes", "have the highest incomes", "have the lowest incomes"],
       with: "income incomes earn earns earning people make household households median middle rich richer richest wealthy wealth affluent salary family families money",
       not: /\b(?:mayor|council|superintendent|teachers?|police|tax\w*|minimum|chief)\b/,
       next: ["rent", "poverty", "unemployment"],

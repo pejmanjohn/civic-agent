@@ -16,6 +16,7 @@ import { trouble } from "./trouble.ts";
 import { localPeers } from "./local-peers.ts";
 import { database, type Databases } from "./data.ts";
 import { dictionary, query, queryInput } from "./sql.ts";
+import { answer, answerJson, isAnswer } from "./answer.ts";
 import { clientLimit } from "./limits.ts";
 import { rank, ranking } from "./rank.ts";
 import { next } from "./next.ts";
@@ -28,6 +29,14 @@ import { published } from "./wanted.ts";
 import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations.ts";
 
 type Env = InferEnv<typeof config.worker>;
+declare const __BUILD__: string;
+
+/** The limit for setting places beside each other, which reads as much as a rank does. One request asks once. */
+function analysisOf(env: Env, key: string, connector: boolean) {
+  let allowed: Promise<boolean> | undefined;
+  const ask = async () => (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
+  return () => (allowed ??= ask());
+}
 
 async function attempt(
   work: () => Promise<unknown>,
@@ -86,11 +95,7 @@ const compareInput = z.strictObject({
 });
 
 function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext) {
-  // Setting places beside each other reads as much as a rank does, so they share a limit.
-  // A question asks once, however many parts of the answer need it.
-  let allowed: Promise<boolean> | undefined;
-  const ask = async () => (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
-  const analysis = () => (allowed ??= ask());
+  const analysis = analysisOf(env, key, connector);
   const visit = { ctx, address: key, analysis };
   const run = (tool: string, input: unknown, work: () => Promise<unknown>, structured = false) =>
     attempt(work, structured, (error) => ctx.waitUntil(trouble(data.LIVE, tool, error, input)));
@@ -331,12 +336,28 @@ async function handle(
   const sending = url.pathname === "/send" && request.method === "POST";
   // So has the page to type a street address on.
   const looking = url.pathname === "/address" && request.method === "POST";
-  if (!find && !handsOut && !sending && !looking && !["/mcp", "/mcp/"].includes(url.pathname))
+  // The question box, and the same answers at addresses of their own.
+  const asking = url.pathname === "/answer";
+  const told = request.method === "GET" && url.pathname.endsWith(".json") && isAnswer(url.pathname);
+  if (
+    !find &&
+    !handsOut &&
+    !sending &&
+    !looking &&
+    !asking &&
+    !told &&
+    !["/mcp", "/mcp/"].includes(url.pathname)
+  )
     return site(request, env.ASSETS, (env as unknown as Databases).DB_us, ctx);
   const { key, connector } = clientLimit(request.headers);
   if (!(await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success)
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
   if (handsOut) return next(request, data, ctx, key);
+  if (told) return answerJson(request, data, ctx, analysisOf(env, key, connector), __BUILD__);
+  if (asking) {
+    const body = request.method === "POST" && request.body ? await atMost(request.body, 2048) : undefined;
+    return answer(request, data, ctx, { key, analysis: analysisOf(env, key, connector) }, body);
+  }
   if (sending) return send(request, data, key, request.body ? await atMost(request.body, 4096) : undefined);
   if (looking)
     return address(

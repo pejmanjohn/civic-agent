@@ -151,7 +151,7 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   // A place's own file can hold something narrower, a later year, or a thing that no national record has.
   const own = settled(before, s.topic);
   const its = own && !own.measure_id.startsWith("us/");
-  if (s.kind === "missing" && s.missing!.maybe && its) return withMeaning(before);
+  if (s.kind === "missing" && s.maybe && its) return withMeaning(before);
   if (own && s.kind === "missing" && (s.leftover?.length ? s.missing!.id === "narrower" : its && s.topic)) {
     const wide =
       s.leftover?.length && s.missing!.near ? await closest(env, s.book!.id, s.missing!.near) : undefined;
@@ -201,7 +201,7 @@ export async function findData(env: Databases, query: string, visit: Visit) {
 }
 
 const titleOf = (b: Book) =>
-  b.kind === "state" ? `${b.name} (the state)` : `${b.name}, ${b.place.stateName}`;
+  b.kind === "state" && b.id !== "dc" ? `${b.name} (the state)` : `${b.name}, ${b.place.stateName}`;
 /** Two districts called Big Sandy are both in Texas, so each gets its county. */
 const countiesOf = (b: Book) =>
   b.place.county

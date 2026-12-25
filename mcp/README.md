@@ -133,6 +133,22 @@ When we don't hold something, that comes first, then who has it. [src/unheld.ts]
 
 To add a subject, add it to `asks.ts`, and add its five ways of asking to [test/wordings.mjs](test/wordings.mjs). `npm test` checks the words. `npm run test:meaning` checks the numbers.
 
+**The question box.** `POST /answer` with `{"q":"how much do the cops cost in Tulsa"}` gives the same answer as `find_data`, in the shape that the home page draws ([src/answer.ts](src/answer.ts)). Add `"place":"ok/tulsa"` on a place's page, for a question that names none, and `"typing":true` while somebody is still typing. Then nothing slow runs. `GET /answer?q=` does the same. It runs no AI.
+
+| Slot | What it holds |
+| --- | --- |
+| `kind` | `answer`, `choose` (which place?), `missing`, `place` (only a place) or `urgent` |
+| `question` | Always our question. Nothing that somebody typed is in a reply, an address, a count or a log. |
+| `say`, `line`, `cannot` | The answer with `**` around its number, one line of context, and what the record can't say |
+| `instead` | Said first when the number is counted for a district or a county |
+| `more` | What to ask next, best first. Each has an answer. `say` is there except for comparisons. |
+| `choose` | Places it could be. It also comes with an `answer`, when the largest of several was taken. |
+| `missing` | `who` has it and at which `url`, a `note`, and the line that adds it in `ask`. Without a `record`, nobody should add it. |
+| `near` | With `missing`: the closest thing we do hold, under its own question |
+| `draw`, `source`, `as_of`, `place`, `link`, `picture` | What to draw, where it comes from, and its own address |
+
+Each answer has an address made only of a place and a subject: `/ok/tulsa/ask/crime`, `/ok/tulsa/ask/police-over-time`, `/ok/tulsa/ask/police-compared`, `/nj/ask/tax-bill/most-counties`, `/nc/raleigh/ask/roads/nc/durham`. With `.json` it is the same answer, kept for a day. A made-up place or subject is 404. A subject we don't hold, such as `/ok/tulsa/ask/sales-tax`, opens and says who has it. `/answer` counts toward the 120 requests a minute, and lists and comparisons also toward the 30 that `rank` and `compare` share.
+
 **Congress.** Ask `find_data` “who represents Medora, Illinois in the U.S. House” or “did Medora, Illinois’s representative vote for the One Big Beautiful Bill Act”. [src/congress.ts](src/congress.ts) joins three national sources: the land each place has in each House district, who holds each seat, and how every member voted on every law of this Congress. It uses today’s date, so on January 3, 2027, it switches to the new districts and stops naming members whose terms ended, until the new list is loaded. A name that fits towns in several states gets a question back. A bill we don’t hold gets `not_held`, never a guess.
 
 **By address.** `place` with `{"address":"129 N 2nd St, Yakima, WA"}` and nothing else gives everybody who decides something there, with today's House member and the new district. The model has to ask the person first, because the address goes to the Census Bureau. `check` means that the Bureau has a slightly different address.
@@ -239,7 +255,7 @@ The test runner loads an isolated fixture and starts seven servers from loopback
 | `npm run test:links -- /path/to/build` | Verify every distinct local page against its built HTML, payee search strings and the 404 response. Start the server with `SITE_DIR=/path/to/build npm run dev`. |
 | `npm run test:regression` | Payment grouping, SQL warnings, comparison notes and school figures |
 | `npm run test:rank` | Five rankings checked against SQLite, reporting breaks, likely errors and a vendor spelling hint |
-| `npm run test:meaning` | 169 questions, each said five ways: one place, measure, category, period and number from `find_data`, `compare`, `get_figures`, `rank` and the place's page, and 72 that have to get a plain no. Set `MCP_LOCAL_STATE` to the loaded state and `SITE_DIR` to the site build. `PART=1/4` runs a quarter. |
+| `npm run test:meaning` | 169 questions, each said five ways: one place, measure, category, period and number from `find_data`, `/answer` and its address, `compare`, `get_figures`, `rank` and the place's page, and 72 that have to get a plain no. Set `MCP_LOCAL_STATE` to the loaded state and `SITE_DIR` to the site build. `PART=1/4` runs a quarter. |
 | `npm run test:same` | The number a question gets against the one on the page, at every seventh place, or at each with `EVERY=1`. Set `MCP_BUILD` to the folder with `us.db`. |
 | `npm run test:peers` | The places that `compare` stands beside 475 others, against the ones on their pages. Set `MCP_BUILD` to the folder with `us.db`. |
 | `npm run test:analysis` | [40 fixed questions and SQL statements](test/analysis.tsv) checked against the built database. Waits across quota windows. |

@@ -68,6 +68,8 @@ export type Straight = {
   located?: Resolution;
   plain?: Plain;
   leftover?: string[];
+  /** The place's own file may have it. */
+  maybe?: true;
 };
 
 /* Which subject */
@@ -662,7 +664,16 @@ export async function straight(
     // Washington and a few lit places do hold some of these, in files of their own.
     const own = no && (await lit(env, b, no));
     if (own === "entries") return;
-    const what = no?.what ?? narrower;
+    if (no)
+      return {
+        ...(await notHeld(env, b, no, text)),
+        others,
+        topic,
+        located: found,
+        plain,
+        leftover: rest(text, undefined),
+        ...(own && { maybe: true as const }),
+      };
     return {
       kind: "missing",
       book: b,
@@ -670,31 +681,60 @@ export async function straight(
       topic,
       located: found,
       plain,
-      leftover: no ? rest(text, undefined) : leftover,
+      leftover,
       missing: {
-        ...(own && { maybe: true as const }),
-        id: no?.id ?? "narrower",
-        what,
-        say:
-          no?.id === "council" && b.kind === "county" && /\bmayor\b/.test(text)
-            ? "Most counties are led by an elected board, not a mayor."
-            : no?.say,
-        record: no?.record ?? "",
-        near: no ? no.near : topic!.id,
-        keeper: await keeper(env, b.place, no?.who ?? "place", no?.record, no?.id),
+        id: "narrower",
+        what: narrower,
+        record: "",
+        near: topic!.id,
+        keeper: await keeper(env, b.place, "place"),
       },
     };
   }
   if (!topic) return leftover.length ? undefined : { kind: "place", located: found, plain, others };
 
-  const aspect = aspectOf(query, plain, topic);
-  const { b, runs } = await holding(env, sure.id, topic, found.runs?.city, plain.period);
+  const told = await forPlace(env, sure.id, topic, aspectOf(query, plain, topic), {
+    city: found.runs?.city,
+    plain,
+    analysis: asked.analysis,
+  });
+  return told && { ...told, runs: found.runs?.say ?? told.runs, others, located: found, plain };
+}
+
+/** One of the things we don't hold, for one place. */
+export async function notHeld(env: Databases, b: Book, no: Unheld, text = ""): Promise<Straight> {
+  return {
+    kind: "missing",
+    book: b,
+    missing: {
+      id: no.id,
+      what: no.what,
+      say:
+        no.id === "council" && b.kind === "county" && /\bmayor\b/.test(text)
+          ? "Most counties are led by an elected board, not a mayor."
+          : no.say,
+      record: no.record ?? "",
+      near: no.near,
+      keeper: await keeper(env, b.place, no.who, no.record, no.id),
+    },
+  };
+}
+
+/** One subject for one place. A typed question and an address both end here, so they can't differ. */
+export async function forPlace(
+  env: Databases,
+  id: string,
+  topic: Topic,
+  aspect: Aspect,
+  { city, plain, analysis }: { city?: string; plain?: Plain; analysis?: () => Promise<boolean> } = {},
+): Promise<Straight | undefined> {
+  const { b, runs } = await holding(env, id, topic, city, plain?.period);
   if (!b) return;
   const told =
-    aspect === "compared" && (!asked.analysis || (await asked.analysis()))
+    aspect === "compared" && (!analysis || (await analysis()))
       ? ((await beside(env, b, topic)) ?? tell(b, topic, "level", plain))
       : tell(b, topic, aspect === "compared" ? "level" : aspect, plain);
-  const base = { book: b, topic, aspect, others, located: found, plain, runs: found.runs?.say ?? runs };
+  const base = { book: b, topic, aspect, runs };
   if (!told) {
     return {
       ...base,
