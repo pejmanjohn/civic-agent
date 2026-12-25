@@ -19,6 +19,7 @@ from xml.etree import ElementTree
 BIGGEST_INSIDE = 1_500_000_000
 BIGGEST_TEXT = 60_000_000
 MOST_ROWS = 5_000_000
+BIGGEST_KEPT = 50_000_000              # Packed. A larger workbook is read again each time, or it would fill the memory.
 
 
 class CannotRead(Exception):
@@ -190,7 +191,7 @@ def cell(path: Path, sheet: str, name: str) -> tuple[str, list[str], list[str]]:
         raise NotThere(f"\"{name}\" isn't a cell, such as B12")
     column, row = match[1], int(match[2])
     above = []
-    for number, cells in _sheet(path, sheet):
+    for number, cells in _rows(path, sheet):
         if number == row:
             if column not in cells:
                 raise NotThere(f"The cell {name} on {sheet} is empty")
@@ -263,6 +264,22 @@ def _sheet(path, name):
             yield int(row.get("r") or count), cells
 
 
+@lru_cache(maxsize=2)
+def _kept(path, name):
+    """A whole sheet in little memory: for each row its number, its columns, and its values as one text."""
+    shapes = {}
+    return [(number, shapes.setdefault(tuple(cells), tuple(cells)), "\0".join(cells.values())) for number, cells in _sheet(path, name)]
+
+
+def _rows(path, name):
+    """The same rows as _sheet, and quick from the second time on. A proof asks for one cell after another, and opening a large sheet takes seconds."""
+    if path.stat().st_size > BIGGEST_KEPT:
+        yield from _sheet(path, name)
+    else:
+        for number, columns, values in _kept(path, name):
+            yield number, dict(zip(columns, values.split("\0")))
+
+
 def _letters(index):
     said = ""
     index += 1
@@ -278,7 +295,7 @@ def table(path: Path, spec: dict) -> Iterator[dict[str, str]]:
     header = int(spec.get("header_row") or 1)
     if what == "xlsx":
         names = {}
-        for number, cells in islice(_sheet(path, spec.get("sheet") or ""), MOST_ROWS):
+        for number, cells in islice(_rows(path, spec.get("sheet") or ""), MOST_ROWS):
             if number == header:
                 names = {k: " ".join(v.split()) for k, v in cells.items()}
             elif names and number > header:

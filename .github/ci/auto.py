@@ -93,12 +93,27 @@ def turn_off(book, bad, at):
                  + "\n\nThey are on your lists again. When you have looked, `auto on` starts it again and counts from zero.")
 
 
-def main(at=None):
+def ripen(book, before, at):
+    """Nothing may go in yet. When something may within the hour, wait for it, because nothing else might wake us then. False when there is no such thing, or
+    when the owner wrote an order."""
+    import keep
+    until = min((when(p.pushed) + QUIET for p, _ in candidates(list(keep.newest()["pulls"].values()), book, at + QUIET)), default=at)
+    tip = branch.tip(ledger.NAME)
+    while ledger.now() < until:
+        time.sleep(60)
+        if branch.tip(ledger.NAME) != tip:
+            tip, book = branch.tip(ledger.NAME), ledger.newest(ledger.now())
+            if orders(book) > before:
+                return False
+    return until > at
+
+
+def main(at=None, patient=True):
     import keep
     import merge
     import today
     at = at or ledger.now()
-    tip, book, began = branch.tip(ledger.NAME), ledger.newest(at), time.monotonic()
+    book = ledger.newest(at)
     if not ledger.switch(book)["auto"]:
         return None
     try:
@@ -111,6 +126,9 @@ def main(at=None):
         return today.main(at)
     before = orders(book)
     ready = candidates(list(keep.newest()["pulls"].values()), book, at)[:MOST]
+    if not ready and patient and ripen(book, before, at):
+        return main(patient=False)
+    tip, began = branch.tip(ledger.NAME), time.monotonic()
     now, wait, done = merge.look([p for p, _ in ready]), FAST if len(ready) > TIME // CALM else CALM, []
     for p, letter in ready:
         if time.monotonic() - began > TIME:

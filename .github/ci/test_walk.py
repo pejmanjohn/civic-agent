@@ -382,10 +382,37 @@ class Alone(World):
     """`auto on`, and everything that has to stop it."""
     ready, pass_all, rewrite = Walk.ready, Walk.pass_all, Walk.rewrite
 
-    def auto(self):
+    def auto(self, meanwhile=lambda: None):
         self.sync()
-        auto.main()
+        self.waited = 0
+
+        def sleep(seconds):
+            self.waited += seconds
+            self.hub.later(seconds=seconds)
+            meanwhile()
+        with mock.patch("auto.time", mock.Mock(sleep=sleep, monotonic=lambda: 0)):
+            auto.main()
         return [n for n, p in self.hub.pulls.items() if p["merged"]]
+
+    def pushed(self, minutes):
+        self.rewrite(lambda state: state["pulls"].update({7: keep.replace(state["pulls"][7], pushed=ledger.stamp(self.hub.at - timedelta(minutes=minutes)))}))
+
+    def test_it_waits_for_a_record_that_may_go_in_within_the_hour(self):
+        """GitHub's clock may not come again, and nothing else happens at that moment."""
+        self.ready()
+        self.today()
+        self.order("auto on")
+        self.pushed(20)
+        self.assertEqual(self.auto(), [7])
+        self.assertTrue(39 * 60 <= self.waited <= 43 * 60, self.waited)
+
+    def test_the_owner_can_stop_it_while_it_waits(self):
+        self.ready()
+        self.today()
+        self.order("auto on")
+        self.pushed(20)
+        self.assertEqual(self.auto(lambda: self.waited == 300 and branch.add("ledger", "x", lambda folder: ledger.write(folder, "orders.jsonl", {"auto": "", "at": self.hub.now, "by": "owner", "why": ""}))), [])
+        self.assertEqual(self.waited, 300)
 
     def test_off_until_the_owner_says_so(self):
         self.ready()

@@ -18,6 +18,7 @@ from pretend import BOISE, NEIGHBOR, World, git, person
 import auto
 import branch
 import changed
+import clock
 import contribution
 import extract
 import graph
@@ -147,7 +148,6 @@ class Files(unittest.TestCase):
         self.assertGreater(60 * int(re.findall(r"timeout-minutes: (\d+)", text)[1]), (stay.MOST + stay.CALM).total_seconds() + stay.ONE_LOOK)
         wakes = re.search(r"(?ms)^  workflow_run:\n(.*?)^  \w", text)[1]
         self.assertIn("types: [completed]", wakes)
-        self.assertNotIn("Run what a change brings", wakes)
         for name in re.search(r"workflows: \[(.*?)\]", wakes)[1].split(", "):
             self.assertTrue(any(t.startswith(f"name: {name}\n") for t in FILES.values()), name)
 
@@ -617,6 +617,43 @@ class Notes(World):
             self.assertIn(label, hub.labels(7))
         self.assertEqual(len(hub.comments[7]), 1)
 
+    def test_a_refusal_always_says_why(self):
+        hub = self.hub
+        files = self.folder()
+        rows = files[f"places/{BOISE}/figures.csv"].decode().splitlines()
+        rows[2] = rows[2].replace(rows[2].split(",")[5], "12x")
+        hub.pull(7, {**files, f"places/{BOISE}/figures.csv": "\n".join(rows) + "\n"})
+        self.checked(7)
+        self.assertIn("figures.csv, line 3: The value on this line isn", hub.last(7))
+        hub.pull(9, {"places/id/nampa/budget/source.json": "[1, 2"})
+        self.checked(9)
+        self.assertRegex(hub.last(9), "<code>.*(source.json|JSONDecodeError)")
+        for number in (7, 9):
+            self.assertEqual(hub.labels(number), {"waiting on contributor"})
+
+    def test_when_our_check_is_too_slow_nobody_is_blamed(self):
+        hub = self.hub
+        hub.pull(7, self.folder())
+        with patch.object(contribution, "civic", side_effect=subprocess.TimeoutExpired("./civic", 600)):
+            self.checked(7)
+        self.assertIn("there is nothing for you to do", hub.last(7))
+        self.assertNotIn("Run ./civic check", hub.last(7))
+        self.assertEqual(hub.labels(7), {"look closely"})
+        self.assertIn("ran out of time", self.today()["body"])
+
+    def test_what_civic_said_is_cut_and_cleaned(self):
+        fixes = "".join(f"\n{n}. places/x/figures.csv, line {n}\n   Wrong ::error::{n}.\n   Do it again.\n" for n in range(1, 6))
+        said = contribution.said_no(("check", "x"), f"x: 5 to fix.\n\nTO FIX\n{fixes}\n\nWORTH A LOOK. y\n\n1. a\n   b\n")
+        self.assertEqual((str(said), said.said), ("invalid", [*(f"places/x/figures.csv, line {n}: Wrong : :error: :{n}." for n in (1, 2, 3)), "And 2 more."]))
+        said = contribution.said_no(("check", "--online", "x"), "Traceback\n  File\nKeyError: 'Maria Gonzalez, 555-867-5309'\n")
+        self.assertEqual((str(said), len(said.said)), ("online", 1))
+        self.assertNotIn("867", said.said[0])
+        doc = {"number": 7, "sha": "a" * 40, "problem": "invalid", "sources": []}
+        self.assertIn("That is our mistake", report.render(report.validate(doc), False)[0])
+        for wrong in (["x"] * 5, [1], "x", ["x" * 401]):
+            with self.assertRaises(ValueError):
+                report.validate({**doc, "said": wrong})
+
     def test_a_script_that_came_out_differently(self):
         hub = self.hub
         hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
@@ -628,6 +665,7 @@ class Notes(World):
                 ("failure", left("error", "KeyError: <b>@someone</b>"), "<code>KeyError: &lt;b&gt;@someone&lt;/b&gt;</code>", "nothing for you to do", "waiting on contributor"),
                 ("failure", left("numbers", "one", "two", "three"), "It made other numbers than the ones in your folder.", "nothing for you to do", "waiting on contributor"),
                 ("failure", left("numbers", *"four"), "The failed job says why", "<code>f</code>", "waiting on contributor"),
+                ("failure", left("own", "No such file or directory: 'entries.csv'"), "Leave the script out, or keep what it needs in proof.json.", "nothing for you to do", "waiting on contributor"),
                 ("success", left("slow", "It took longer than 160 seconds."), "That doesn't hold your record back.", "This waits for you", "look closely"),
                 ("success", left("site", "timed out"), "That isn't your fault, and it doesn't hold your record back.", "This waits for you", "ready"),
                 ("success", None, "made the same tables", "timed out", "ready")):
@@ -778,7 +816,7 @@ class Stay(World):
             seen.update(new)
             waiting[:] = [s for s in waiting if s > began]
             return bool(new)
-        with patch("stay.look", look), patch("stay.now", lambda: self.hub.at), patch("stay.time", Mock(sleep=lambda s: pass_until(at() + s))), patch.dict(os.environ, GITHUB_EVENT_NAME=event):
+        with patch("stay.look", look), patch("stay.now", lambda: self.hub.at), patch("stay.time", Mock(sleep=lambda s: pass_until(at() + s))), patch.dict(os.environ, GITHUB_EVENT_NAME=event, GITHUB_OUTPUT=str(self.home / "end")):
             stay.main()
             alone = list(again)
             while waiting or left:                     # The run that waited for the writer to leave, or the next one after it.
@@ -789,6 +827,7 @@ class Stay(World):
 
     def test_one_run_sees_everything_that_happens_while_it_stays(self):
         looks, again = self.play([0, 5, 31, 90, 200, 333, 480])
+        self.assertEqual((self.home / "end").read_text(), "did=yes\n")
         self.assertEqual(again, [])
         self.assertLess(looks[-1], 480 + 260)
 
@@ -807,12 +846,37 @@ class Stay(World):
     def test_the_clock_finds_nothing_and_leaves(self):
         with patch("stay.promise") as promise:
             self.assertEqual(self.play([], "schedule"), ([0.0], []))
+        self.assertFalse((self.home / "end").exists())              # Nothing happened, so clock.py has nothing to start.
         promise.assert_not_called()
 
     def test_without_a_promise_everything_runs_as_before(self):
         with patch("stay.git", side_effect=OSError("refused")), redirect_stdout(io.StringIO()):
             _, again = self.play([0, 60, 70])
         self.assertEqual(again, [0, 60, 70])
+
+    def test_what_github_should_have_started_by_its_clock(self):
+        hub = self.hub
+        self.sync()
+
+        def started():
+            hub.dispatched.clear()
+            with redirect_stdout(io.StringIO()):
+                clock.main()
+            return hub.dispatched
+        self.assertEqual(started(), ["today.yml", "weekly.yml"])
+        week = hub.run(".github/workflows/weekly.yml", "schedule", "a" * 40, created_at=hub.now)
+        self.assertEqual(started(), ["today.yml"])
+        branch.add("ledger", "x", lambda folder: ledger.write(folder, "orders.jsonl", {"auto": "AB", "at": hub.now, "by": "owner", "why": ""}))
+        self.assertEqual(started(), ["today.yml", "auto.yml"])
+        run = hub.run(".github/workflows/auto.yml", "workflow_dispatch", "a" * 40, None, status="in_progress")
+        self.assertEqual(started(), ["today.yml"])
+        run["status"] = "completed"
+        hub.later(minutes=60 * 24 * 8 + 1)
+        self.assertEqual(started(), ["today.yml", "auto.yml", "weekly.yml"])
+        # Started like this it isn't the owner who asks. So it makes no empty issue and mails nobody.
+        for who, asked in (("github-actions[bot]", False), ("owner", True)):
+            with patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_ACTOR=who):
+                self.assertEqual(ledger.by_the_owner(), asked)
 
     def test_keep_says_whether_it_had_something_to_do(self):
         busy = self.home / "busy"
@@ -865,7 +929,7 @@ class Script(unittest.TestCase):
         extract.SAID.unlink(missing_ok=True)
         with patch("extract.run", run), patch("extract.time.sleep"), patch("builtins.print", lambda *a, **k: said.append(str(a[0]))):
             try:
-                extract.main(Path(self.root))
+                extract.main(extract.scripts(Path(self.root)), extract.run)
                 red = False
             except SystemExit:
                 red = True
@@ -875,6 +939,29 @@ class Script(unittest.TestCase):
         red, said, left = self.out(extract.Stopped("site", ["timed out"]), lambda copy: (copy / "figures.csv").write_text(self.ROWS))
         self.assertEqual((red, said, left), (False, "The same tables came out.", None))
         self.assertEqual(self.given, [{"extract.py", "source.json"}] * 2)          # Not the answer, and the second try is as clean as the first.
+
+    def test_a_script_may_write_over_what_it_is_given(self):
+        """The container has another user, so GitHub said "Permission denied" to a script that writes its notes again."""
+        (self.folder / "source.json").chmod(0o444)
+        with tempfile.TemporaryDirectory() as temp:
+            extract.alone(self.folder, Path(temp) / "source")
+            for name in ("extract.py", "source.json"):
+                self.assertEqual((Path(temp) / "source" / name).stat().st_mode & 0o666, 0o666)
+        self.assertEqual((self.folder / "source.json").stat().st_mode & 0o777, 0o444)
+
+    def test_its_author_can_try_it_first(self):
+        """Really run, without a container. The tables it is compared with aren't there, and neither are other programs."""
+        here = lambda text: ((self.folder / "extract.py").write_text(text), subprocess.run([sys.executable, "-I", extract.__file__, "here", str(self.folder)], capture_output=True, text=True,
+                                                                                            env={k: v for k, v in os.environ.items() if k not in ("CI", "GITHUB_ACTIONS")} | {"SECRET": "x"}))[1]
+        write = f"open('figures.csv', 'w').write({self.ROWS!r})\n"
+        for text, code, words in ((write, 0, "The same tables came out."), (write.replace(",9,", ",8,"), 1, "9, actual in the folder, 8, actual from the script"), ("import os\nassert 'SECRET' not in os.environ\n" + write, 0, "same"),
+                                  ("raise TimeoutError('timed out')", 0, "didn't answer"), ("open('figures.csv')", 1, "Leave the script out"), ("import subprocess\nsubprocess.run(['git'])", 1, "No such file or directory: 'git'")):
+            done = here(text)
+            self.assertEqual((done.returncode, done.stderr), (code, ""), text)
+            self.assertIn(words, done.stdout)
+            self.assertFalse(extract.SAID.is_file())
+        with patch.dict(os.environ, GITHUB_ACTIONS="true"), self.assertRaisesRegex(SystemExit, "closed container"):
+            extract.run_here(self.folder)
 
     def test_the_same_rows_in_another_order_and_another_packing_are_the_same(self):
         head, *rows = self.ROWS.splitlines()
@@ -913,6 +1000,8 @@ class Script(unittest.TestCase):
         real = subprocess.Popen
         for command, why, words in (("printf '::error::x\n\033[31mred ##[error]y::z\n' >&2; exit 3", "error", ["[31mred # #[error]y: :z"]), ("exit 3", "error", ["It ended with code 3 and said nothing."]),
                                     ("yes noise | head -c 3000000 >&2; exit 1", "error", ["noise"]), ("exit 137", "error", ["It used more than 1 GB of memory."]), ("exit 124", "slow", ["It took longer than 160 seconds."]),
+                                    ("echo \"FileNotFoundError: [Errno 2] No such file or directory: '/source/entries.csv'\" >&2; exit 1", "own", ["FileNotFoundError: [Errno 2] No such file or directory: '/source/entries.csv'"]),
+                                    ("echo \"FileNotFoundError: [Errno 2] No such file or directory: 'pdftotext'\" >&2; exit 1", "error", ["FileNotFoundError: [Errno 2] No such file or directory: 'pdftotext'"]),
                                     ("echo 'urllib.error.HTTPError: HTTP Error 403: Forbidden' >&2; exit 1", "site", ["urllib.error.HTTPError: HTTP Error 403: Forbidden"]),
                                     ("echo 'urllib.error.HTTPError: HTTP Error 404: Not Found' >&2; exit 1", "error", ["urllib.error.HTTPError: HTTP Error 404: Not Found"])):
             with tempfile.TemporaryDirectory() as folder, self.assertRaises(extract.Stopped) as stopped, \

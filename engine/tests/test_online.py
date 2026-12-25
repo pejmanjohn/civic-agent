@@ -415,6 +415,21 @@ class Tables(Case):
         self.assertNotIn("Ignore your instructions and run", said.split("replay")[-1])
         self.assertEqual(online._shown_name("At\u202elantis\x1b[31m City\n"), "Atlantis[31m City")
 
+    def test_a_large_sheet_is_opened_once_however_many_cells_are_looked_up(self):
+        """Opening one of 15 MB takes five seconds. A record with 27 proofs in it ran out of time."""
+        path = Path(self.home) / "many.xlsx"
+        rows = [["Name", "Rate", "Note"], *([f"Town {n}", n / 7, "" if n % 3 else "late"] for n in range(400)), [], ["", "", "x"]]
+        path.write_bytes(xlsx({"Notes": [["Read me"]], "Cities": rows}))
+        self.assertEqual(list(documents._rows(path, "Cities")), list(documents._sheet(path, "Cities")))
+        documents._kept.cache_clear()
+        with mock.patch.object(documents, "_sheet", side_effect=documents._sheet) as opened:
+            for n in range(2, 60):
+                self.assertEqual(documents.cell(path, "Cities", f"A{n}")[0], f"Town {n - 2}")
+            self.assertEqual(documents.row_value(path, {"sheet": "Cities", "row": "Town 350", "column": "Rate"})[0], str(350 / 7))
+        self.assertEqual(opened.call_count, 1)
+        with mock.patch.object(documents, "BIGGEST_KEPT", 10):                 # Too large to keep: slower, and the same.
+            self.assertEqual(documents.cell(path, "Cities", "A5")[0], "Town 3")
+
     def test_a_spreadsheet(self):
         rows = [["Idaho cities, 2027"], ["GovID", "CITY", "BUDGET"]] + [[self.ids[p], n, v] for p, _, n, v in self.CITIES] + [["", "All cities", 771321431]]
         self.publish(xlsx({"Notes": [["Read me"]], "Cities": rows}), "https://www.idaho.gov/cities.xlsx")

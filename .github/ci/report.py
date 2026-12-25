@@ -28,6 +28,7 @@ FIX = {
     "host": "The publisher address resembles a government site but differs from it. Check the spelling in source.json.",
     "invalid": "Run ./civic check on the folder. Fix the rows it names before pushing again.",
     "online": "Run ./civic check --online on the folder. Compare the document, its fingerprint and the printed numbers.",
+    "slow": "Our check of this record ran out of time. That is about our computer and not about your numbers, so there is nothing for you to do. Whoever looks after this will see it.",
     "tables": "Include the figures or entries produced by extract.py.",
     "large": "Split this change into smaller reviews.",
     "conflict": "Somebody else changed the same lines since you started. Bring your branch up to date with main, then push again.",
@@ -56,7 +57,9 @@ def validate(doc):
         if not condition:
             raise ValueError("Invalid contribution report.")
 
-    require(type(doc) is dict and set(doc) == {"number", "sha", "problem", "sources"})
+    require(type(doc) is dict and set(doc) - {"said"} == {"number", "sha", "problem", "sources"})
+    said = doc.get("said", [])
+    require(type(said) is list and len(said) <= 4 and all(type(s) is str and len(s) <= 400 for s in said))
     require(type(doc["number"]) is int and doc["number"] > 0)
     require(isinstance(doc["sha"], str) and re.fullmatch("[0-9a-f]{40}", doc["sha"]))
     require(isinstance(doc["problem"], str) and (not doc["problem"] or doc["problem"] in FIX))
@@ -128,15 +131,16 @@ RAN = {"none": "It hasn't run. Read it first. If it looks harmless, press **Appr
        "site": "The publisher's site didn't answer GitHub's computers. That isn't your fault, and it doesn't hold your record back.",
        "slow": "It didn't finish in time on GitHub's computers. That doesn't hold your record back.",
        "numbers": "It made other numbers than the ones in your folder. Here are the first of them.",
+       "own": "It reads the table that it has to make, so it can't run by itself. Leave the script out, or keep what it needs in proof.json.",
        "error": "It stopped before it was done. This is its last line.",
        "failure": "It didn't make the same tables, or it stopped. The failed job says why."}
-TO_FIX = ("numbers", "error", "failure")
+TO_FIX = ("numbers", "own", "error", "failure")
 
 
 def outcome(doc):
     """What the script's own job left: (one of RAN, up to three lines), or a ValueError. The lines are a stranger's words."""
     lines = doc.get("lines") if type(doc) is dict and set(doc) == {"why", "lines"} else None
-    if type(lines) is not list or len(lines) > 3 or not all(type(s) is str and len(s) <= 200 for s in lines) or doc["why"] not in ("site", "slow", "numbers", "error"):
+    if type(lines) is not list or len(lines) > 3 or not all(type(s) is str and len(s) <= 200 for s in lines) or doc["why"] not in ("site", "slow", "numbers", "own", "error"):
         raise ValueError("Invalid result of a script.")
     return doc["why"], tuple(lines)
 
@@ -148,7 +152,8 @@ def script(ran, lines=()):
 def render(doc, success, ran="none", said=()):
     lines = [MARK]
     if doc["problem"]:
-        return MARK + "\n" + FIX[doc["problem"]], LABELS[1]
+        said = doc.get("said") or ["It gave no reason. That is our mistake and not yours. If it passes on your computer, say so here."] * (doc["problem"] in ("invalid", "online"))
+        return MARK + "\n" + FIX[doc["problem"]] + ("\n\n" + table((), [[literal(s)] for s in said]) if said else ""), LABELS[2 if doc["problem"] == "slow" else 1]
     if not doc["sources"]:
         return MARK + "\nShared files changed. Check the test results and read the diff.", LABELS[2 if success else 1]
     caution, stopped = len(doc["sources"]) > 1, False

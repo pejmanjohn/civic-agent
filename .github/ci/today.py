@@ -55,7 +55,7 @@ def sort(pulls, book, day):
         elif p.source in down:
             found["judge"].append((p, f"You are holding it. To let it go on: \x60release {p.source}\x60"))
         elif not p.facts:
-            found["judge"].append((p, "Its report is too long to show here."))
+            found["judge"].append((p, "Its check ran out of time, or its report is too long to show here."))
         elif want & {"two numbers", "disputed"}:
             found["judge"].append((p, "The document has two different numbers." if "two numbers" in want else "The second agent found something else in the document, or a label that misleads."))
         elif "waiting for a reader" in want:
@@ -277,8 +277,7 @@ def main(at=None, gone=()):
     pulls = [p for p in notes["pulls"].values() if p.number not in gone]
     book = ledger.newest(at, days=91)
     # GitHub mails the owner about a new issue, so the first one is made when it has something on it, or when the owner asks for it under Actions.
-    asked = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-    issue = own_issue(MARK, "Today", make=asked or any(p.source for p in pulls) or bool(doubted(book, at)))
+    issue = own_issue(MARK, "Today", make=ledger.by_the_owner() or any(p.source for p in pulls) or bool(doubted(book, at)))
     if issue is None:
         return
     try:

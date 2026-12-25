@@ -4,11 +4,13 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 from engine import check, online, privacy, read, registry, send, source
+from extract import clean
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
 import proposed
@@ -19,8 +21,16 @@ TABLES = ("figures.csv", "entries.csv", "figures.csv.gz")
 FILES = {"source.json", "proof.json", "notes.json", "corrections.csv", "extract.py", *TABLES}
 
 
+MINUTES = 12               # For everything ./civic does here. The job ends after 15, and then nobody would get an answer.
+began = time.monotonic()
+
+
 class Refusal(Exception):
-    pass
+    """Which sentence of report.FIX the author gets, and what ./civic said, in up to four lines."""
+
+    def __init__(self, problem, said=()):
+        super().__init__(problem)
+        self.said = [clean(line, 400) if not privacy.text_problem(line) else "One line is left out here, because it may name a private person." for line in said]
 
 
 def trusted(pr):
@@ -87,11 +97,18 @@ def stage(names, folders):
             raise Refusal("size")
 
 
+def said_no(args, text):
+    """./civic wants something fixed. Take the first three things it names, or its last line when it stopped before that."""
+    fixes = re.findall(r"(?m)^\d+\. (.+)\n   (.+)$", text.partition("\nTO FIX\n")[2].partition("\nWORTH A LOOK")[0])
+    lines = [f"{where}: {says}" for where, says in fixes[:3]] or [line for line in text.splitlines() if line.strip()][-1:]
+    return Refusal("online" if "--online" in args else "invalid", lines + [f"And {len(fixes) - 3} more."] * (len(fixes) > 3))
+
+
 def civic(*args):
     result = subprocess.run(["./civic", *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            timeout=180, encoding="utf-8", errors="replace")
+                            timeout=max(1, began + MINUTES * 60 - time.monotonic()), encoding="utf-8", errors="replace")
     if result.returncode:
-        raise Refusal("online" if "--online" in args else "invalid")
+        raise said_no(args, result.stdout)
     return result.stdout
 
 
@@ -151,7 +168,7 @@ def card(folder):
     civic("check", "--online", name)
     data = json.loads(civic("report", "--json", name))
     if not data["ok"] or data["source"] != name:
-        raise Refusal("invalid")
+        raise Refusal("invalid", ["./civic report says that something has to be fixed first."])
     found, notes = doubts(folder, data, host, official)
     samples = [[row["measure"][:300], row["value"], (row["line"] or f"Not opened. It is in {row['doc']}, {row['where']}.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
@@ -204,18 +221,25 @@ def review(event, names, result):
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     result = {"number": event["number"], "sha": event["pull_request"]["head"]["sha"], "problem": "", "sources": []}
+    refusal = None
     try:
         review(event, proposed.names(PROPOSED), result)
         if len(json.dumps(result)) > LIMIT or len(result["sources"]) > 20:
             raise Refusal("large")
         validate(result)
     except Refusal as error:
-        result.update(problem=str(error), sources=[])
-    except (ValueError, KeyError, TypeError, OSError, subprocess.TimeoutExpired, source.SourceError):
-        result.update(problem="invalid", sources=[])
+        refusal = error
+    except subprocess.TimeoutExpired:
+        refusal = Refusal("slow")
+    except source.SourceError as error:
+        refusal = Refusal("invalid", [str(error)])
+    except (ValueError, KeyError, TypeError, AttributeError, OSError) as error:
+        refusal = Refusal("invalid", [f"{type(error).__name__}: {error}"])
+    if refusal:
+        result.update(problem=str(refusal), said=refusal.said, sources=[])
     Path("../report.json").write_text(json.dumps(result))
-    if result["problem"]:
-        raise SystemExit(FIX[result["problem"]])
+    if refusal:
+        raise SystemExit("\n".join([FIX[result["problem"]], *("  | " + line for line in refusal.said)]))
 
 
 if __name__ == "__main__":

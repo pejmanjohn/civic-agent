@@ -16,6 +16,7 @@ from engine import cli, download, read as reading, source
 from engine.tests.test_read import BOOK, ROWS, TOTALS, number
 import auto
 import branch
+import clock
 import contribution
 import graph
 import keep
@@ -274,7 +275,7 @@ class World(sample.Case):
         patch = mock.patch.dict(os.environ, GITHUB_REPOSITORY="somebody/records", GITHUB_REPOSITORY_ID="77")
         patch.start()
         self.addCleanup(patch.stop)
-        for target, values in [(m, {"api": self.hub.api}) for m in (report, keep, merge, today, auto)] + [
+        for target, values in [(m, {"api": self.hub.api}) for m in (report, keep, merge, today, auto, clock)] + [
                 (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (stay, {"remote": lambda: str(self.hub.remote)}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
                 (ledger, {"now": lambda: self.hub.at})]:
             patch = mock.patch.multiple(target, **values)
@@ -308,7 +309,7 @@ class World(sample.Case):
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             failed = cli.main(list(args))
         if failed:
-            raise contribution.Refusal("online" if "--online" in args else "invalid")
+            raise contribution.said_no(args, out.getvalue())
         return out.getvalue()
 
     def folder(self, name=BOISE, **files):
