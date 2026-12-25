@@ -180,7 +180,7 @@ def reports(state, book_folder, at, files):
         if not p or p.sha != doc["sha"]:
             continue
         success = run["conclusion"] == "success"
-        _, label = report.about(doc, success, p.ran)
+        _, label = report.about(doc, success, p.ran, p.lines)
         # The newest report counts, because a new title or a second try can change it. While both events are on, the one from main wins.
         sure = run["event"] == "pull_request_target"
         if not believed(run, p, label) or p.sure and not sure:
@@ -196,18 +196,33 @@ def reports(state, book_folder, at, files):
 
 
 def scripts(state):
-    """What became of the extract.py files that still have to run. GitHub holds one back until the owner approves, when its author is new here."""
+    """What became of the extract.py files that still have to run. GitHub holds one back until the owner approves, when its author is new here.
+    A script that didn't simply make the same tables left a small file that says what happened."""
     open_ones = {p.sha: p for p in state["pulls"].values() if p.facts.get("script") == 1 and p.ran != "success"}
     if not open_ones:
         return
-    for run in reversed(api("actions/workflows/code.yml/runs?event=pull_request&per_page=100")["workflow_runs"]):
-        p = open_ones.get(run["head_sha"])                   # The oldest first, so the newest try is the one that counts.
-        if p:
-            ran = ("none" if run["conclusion"] in ("action_required", "cancelled", "skipped") else "running" if run["status"] != "completed" else
-                   "success" if run["conclusion"] == "success" else "failure")
-            clear = not p.facts["warnings"] and not p.facts["changes"]
-            result = report.LABELS[1] if ran == "failure" else report.LABELS[0] if ran == "success" and clear else report.LABELS[2]
-            state["pulls"][p.number] = replace(p, ran=ran, result=result)
+    left = {a["workflow_run"]["id"]: a for a in reversed(api("actions/artifacts?name=script&per_page=100")["artifacts"]) if not a["expired"] and a["size_in_bytes"] < 10_000}
+    newest = {run["head_sha"]: run for run in reversed(api("actions/workflows/code.yml/runs?event=pull_request&per_page=100")["workflow_runs"])}
+    for sha, p in open_ones.items():
+        run = newest.get(sha)
+        if not run:
+            continue
+        ran, lines, file = "success" if run["conclusion"] == "success" else "failure", (), left.get(run["id"])
+        if run["status"] != "completed":
+            ran = "running"
+        elif run["conclusion"] in ("action_required", "cancelled", "skipped"):
+            ran = "none"
+        elif file and file["created_at"] >= run["run_started_at"]:              # An older one is from the try before.
+            if file["id"] == p.tried:
+                continue
+            try:
+                ran, lines = report.outcome(opened(file["id"], "script.json"))
+            except (ValueError, KeyError, zipfile.BadZipFile):
+                pass
+            p = replace(p, tried=file["id"])
+        clear = not p.facts["warnings"] and not p.facts["changes"]
+        result = report.LABELS[1] if ran in report.TO_FIX else report.LABELS[0] if ran in ("success", "site") and clear else report.LABELS[2]
+        state["pulls"][p.number] = replace(p, ran=ran, lines=lines, result=result)
 
 
 def readings(state, book, book_folder, at, lines, files):
@@ -338,11 +353,11 @@ def comments(state):
 def body(p):
     """The whole comment for a pull request. GitHub keeps the report for three days, and extract.py may be let go on later than that."""
     try:
-        return report.about(opened(p.doc, "report.json") if p.doc else None, p.result != report.LABELS[1] or p.ran == "failure", p.ran)[0]
+        return report.about(opened(p.doc, "report.json") if p.doc else None, p.result != report.LABELS[1] or p.ran in report.TO_FIX, p.ran, p.lines)[0]
     except (ValueError, KeyError, zipfile.BadZipFile):
         facts = "<!-- civic-facts " + json.dumps(p.facts) + " -->\n" if p.facts else ""
         return (f"{report.MARK}\n{facts}The checks of commit {p.sha[:7]} came out as **{p.result}**. The full report isn't kept any more. Push again for a new one.\n\n"
-                + (report.script(p.ran) if p.facts.get("script") == 1 else ""))
+                + (report.script(p.ran, p.lines) if p.facts.get("script") == 1 else ""))
 
 
 def speak(state, at):

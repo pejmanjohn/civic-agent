@@ -64,13 +64,9 @@ class Workflows(unittest.TestCase):
             with self.assertRaisesRegex(contribution.Refusal, "files"):
                 contribution.stage([str(folder / "source.json")], [folder])
 
-    def test_isolated_inputs_and_digest(self):
+    def test_a_script_gets_its_own_folder_and_nothing_else(self):
         with tempfile.TemporaryDirectory() as root:
             source = Path(root)
-            (source / "figures.csv").write_text("10")
-            before = extract.digest([source])
-            (source / "figures.csv").write_text("100")
-            self.assertNotEqual(extract.digest([source]), before)
             with patch.dict(os.environ, {"GH_TOKEN": "never-pass"}), patch("extract.subprocess.Popen") as run:
                 run.return_value.wait.return_value, run.return_value.communicate.return_value = 0, (b"", None)
                 extract.run(source)

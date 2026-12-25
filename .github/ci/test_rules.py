@@ -1,5 +1,7 @@
 """The rules that keep strangers, mistakes and bills out: what the workflow files may do, who reads what, what goes on which list."""
+import gzip
 import json
+import os
 import re
 import subprocess
 import sys
@@ -50,7 +52,7 @@ class Files(unittest.TestCase):
             kept = re.findall(r"(?s)actions/upload-artifact@.*?path: (\S+).*?retention-days: (\d+)", text)
             self.assertEqual(text.count("upload-artifact@"), len(kept), f"{name}: every stored file says how long it stays.")
             for path, days in kept:
-                self.assertRegex(path, r"^(report|read|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
+                self.assertRegex(path, r"^(report|read|script|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
                 self.assertLessEqual(int(days), 15)
 
     def test_every_script_starts_the_way_its_workflow_starts_it(self):
@@ -573,6 +575,43 @@ class Notes(World):
             self.assertIn(label, hub.labels(7))
         self.assertEqual(len(hub.comments[7]), 1)
 
+    def test_a_script_that_came_out_differently(self):
+        hub = self.hub
+        hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
+        sha = hub.pulls[7]["head"]["sha"]
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card]})}))
+        left = lambda why, *lines: ("script", {"script.json": json.dumps({"why": why, "lines": lines})})
+        for conclusion, file, words, never, label in (
+                ("failure", left("error", "KeyError: <b>@someone</b>"), "<code>KeyError: &lt;b&gt;@someone&lt;/b&gt;</code>", "nothing for you to do", "waiting on contributor"),
+                ("failure", left("numbers", "one", "two", "three"), "It made other numbers than the ones in your folder.", "nothing for you to do", "waiting on contributor"),
+                ("failure", left("numbers", *"four"), "The failed job says why", "<code>f</code>", "waiting on contributor"),
+                ("success", left("slow", "It took longer than 160 seconds."), "That doesn't hold your record back.", "This waits for you", "look closely"),
+                ("success", left("site", "timed out"), "That isn't your fault, and it doesn't hold your record back.", "This waits for you", "ready"),
+                ("success", None, "made the same tables", "timed out", "ready")):
+            hub.later(minutes=5)
+            hub.run(report.CODE, "pull_request", sha, conclusion, file)
+            self.keep()
+            self.assertIn(words, hub.last(7))
+            self.assertNotIn(never, hub.last(7))
+            self.assertEqual(hub.labels(7) & set(report.LABELS), {label})
+        self.assertEqual(len(hub.comments[7]), 1)
+
+    def test_a_second_try_that_works_replaces_what_the_first_one_left(self):
+        hub = self.hub
+        hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
+        sha = hub.pulls[7]["head"]["sha"]
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card]})}))
+        run = hub.run(report.CODE, "pull_request", sha, "failure", ("script", {"script.json": json.dumps({"why": "error", "lines": ["KeyError"]})}))
+        self.keep()
+        self.assertIn("KeyError", hub.last(7))
+        hub.later(minutes=5)
+        run.update(conclusion="success", run_attempt=2, run_started_at=hub.now)
+        self.keep()
+        self.assertIn("made the same tables", hub.last(7))
+        self.assertNotIn("KeyError", hub.last(7))
+
     def test_a_report_that_github_threw_away(self):
         """The owner lets extract.py go on after four days. GitHub keeps the report for three."""
         hub = self.hub
@@ -654,43 +693,84 @@ class Weekly(World):
 
 
 class Script(unittest.TestCase):
-    def test_it_runs_alone_and_its_tables_are_compared(self):
-        with tempfile.TemporaryDirectory() as root:
-            git(root, "init", "-q")
-            git(root, "commit", "-qm", "main", "--allow-empty")
-            folder = Path(root) / f"places/{BOISE}"
-            folder.mkdir(parents=True)
-            (folder / "extract.py").write_text("print()")
-            (folder / "source.json").write_text("{}")
-            (folder / "figures.csv").write_text("10")
-            git(root, "add", "-A")
-            git(root, "commit", "-qm", "work")
-            given = []
+    ROWS = "place,measure,category,period_type,period,value,status,through,doc\n1,taxes,,calendar,2025,10,actual,,a\n1,taxes,,calendar,2024,9,actual,,a\n"
 
-            def run(copy, made="10"):
-                given.append({p.name for p in copy.iterdir()})
-                if len(given) == 1:
-                    raise extract.Stopped("The website didn't answer.")
-                (copy / "figures.csv").write_text(made)
-            with patch("extract.run", run), patch("builtins.print"), patch("extract.time.sleep"):
-                extract.main(Path(root))
-            self.assertEqual(given, [{"extract.py", "source.json"}] * 2)          # Not the answer, and the second try is as clean as the first.
-            with patch("extract.run", lambda copy: run(copy, "11")), self.assertRaisesRegex(SystemExit, "exact files it creates"):
-                extract.main(Path(root))
-            said = []
-            with patch("extract.run", side_effect=extract.Stopped("no")), patch("extract.time.sleep"), patch("builtins.print", lambda *a, **k: said.append(str(a[0]))), self.assertRaisesRegex(SystemExit, "stopped twice"):
-                extract.main(Path(root))
-            self.assertEqual(said, ["no", "no"])
+    def setUp(self):
+        self.root = self.enterContext(tempfile.TemporaryDirectory())
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.enterContext(tempfile.TemporaryDirectory()))
+        git(self.root, "init", "-q")
+        git(self.root, "commit", "-qm", "main", "--allow-empty")
+        folder = Path(self.root) / f"places/{BOISE}"
+        folder.mkdir(parents=True)
+        (folder / "extract.py").write_text("print()")
+        (folder / "source.json").write_text("{}")
+        (folder / "figures.csv").write_text(self.ROWS)
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-qm", "work")
+        self.given = []
+
+    def enterContext(self, manager):                  # Python 3.11 has this one.
+        value = manager.__enter__()
+        self.addCleanup(manager.__exit__, None, None, None)
+        return value
+
+    def out(self, *made):
+        """What the job says and leaves when the script makes these files, one after another. An exception is a script that stops."""
+        left, said = list(made), []
+
+        def run(copy):
+            self.given.append({p.name for p in copy.iterdir()})
+            make = left.pop(0)
+            if isinstance(make, Exception):
+                raise make
+            make(copy)
+        extract.SAID.unlink(missing_ok=True)
+        with patch("extract.run", run), patch("extract.time.sleep"), patch("builtins.print", lambda *a, **k: said.append(str(a[0]))):
+            try:
+                extract.main(Path(self.root))
+                red = False
+            except SystemExit:
+                red = True
+        return red, "\n".join(said), json.loads(extract.SAID.read_text()) if extract.SAID.is_file() else None
+
+    def test_it_runs_alone_and_a_second_time_when_it_stops(self):
+        red, said, left = self.out(extract.Stopped("site", ["timed out"]), lambda copy: (copy / "figures.csv").write_text(self.ROWS))
+        self.assertEqual((red, said, left), (False, "The same tables came out.", None))
+        self.assertEqual(self.given, [{"extract.py", "source.json"}] * 2)          # Not the answer, and the second try is as clean as the first.
+
+    def test_the_same_rows_in_another_order_and_another_packing_are_the_same(self):
+        head, *rows = self.ROWS.splitlines()
+        mixed = "\r\n".join([head, *reversed(rows)]) + "\r\n"
+        self.assertEqual(self.out(lambda copy: (copy / "figures.csv.gz").write_bytes(gzip.compress(mixed.encode())))[0], False)
+
+    def test_other_numbers_come_with_three_of_them(self):
+        red, _, left = self.out(lambda copy: (copy / "figures.csv").write_text(self.ROWS.replace(",9,", ",8,") + "".join(f"{n},taxes,,calendar,2025,1,actual,,a\n" for n in range(2, 9))))
+        self.assertTrue(red)
+        self.assertEqual(left["why"], "numbers")
+        self.assertEqual(left["lines"][0], "1, taxes, calendar, 2024: 9, actual in the folder, 8, actual from the script.")
+        self.assertEqual(left["lines"][1:], [f"{n}, taxes, calendar, 2025: from the script, and not in the folder." for n in (2, 3)])
+        self.assertEqual(self.out(lambda copy: None)[2]["lines"], ["figures.csv is in the folder, and the script doesn't make it."])
+        self.assertEqual(self.out(lambda copy: (copy / "figures.csv").symlink_to("/etc/passwd"))[2], {"why": "error", "lines": ["A table cannot be a link."]})
+
+    def test_a_website_that_stays_away_is_nobodys_fault(self):
+        red, said, left = self.out(*[extract.Stopped("site", ["URLError: timed out"])] * 2)
+        self.assertFalse(red)
+        self.assertIn("isn't the author's fault", said)
+        self.assertEqual(left, {"why": "site", "lines": ["URLError: timed out"]})
+        self.assertTrue(self.out(*[extract.Stopped("error", ["KeyError: 1"])] * 2)[0])
 
     def test_what_a_script_says_is_only_ever_a_quote(self):
         """The container is replaced by a shell here. What counts is what is made of its words."""
         real = subprocess.Popen
-        for command, words in (("printf '::error::x\\n\\033[31mred\\n' >&2; exit 3", ["It ended with code 3.", "  | ::error::x", "  |  [31mred"]), ("yes noise | head -c 3000000 >&2; exit 137", ["It used more than 1 GB of memory."] + ["  | noise"] * 8),
-                               ("exit 124", ["It took longer than 160 seconds."])):
-            with tempfile.TemporaryDirectory() as folder, self.assertRaises(extract.Stopped) as why, \
+        for command, why, words in (("printf '::error::x\n\033[31mred ##[error]y\n' >&2; exit 3", "error", [": :error: :x", "[31mred # #[error]y"]), ("exit 3", "error", ["It ended with code 3 and said nothing."]),
+                                    ("yes noise | head -c 3000000 >&2; exit 1", "error", ["noise"] * 3), ("exit 137", "error", ["It used more than 1 GB of memory."]), ("exit 124", "slow", ["It took longer than 160 seconds."]),
+                                    ("echo 'urllib.error.HTTPError: HTTP Error 403: Forbidden' >&2; exit 1", "site", ["urllib.error.HTTPError: HTTP Error 403: Forbidden"]),
+                                    ("echo 'urllib.error.HTTPError: HTTP Error 404: Not Found' >&2; exit 1", "error", ["urllib.error.HTTPError: HTTP Error 404: Not Found"])):
+            with tempfile.TemporaryDirectory() as folder, self.assertRaises(extract.Stopped) as stopped, \
                     patch("extract.subprocess.Popen", lambda args, **more: real(["sh", "-c", command] if args[0] == "docker" else args, **more)):
                 extract.run(Path(folder))
-            self.assertEqual(str(why.exception).splitlines(), words)
+            self.assertEqual((stopped.exception.why, stopped.exception.lines), (why, words))
 
 
 if __name__ == "__main__":

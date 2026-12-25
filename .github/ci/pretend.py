@@ -131,7 +131,7 @@ class GitHub:
     def run(self, path, event, sha, conclusion="success", files=None, status="completed", **more):
         id = self.id()
         self.runs[id] = {"id": id, "run_attempt": 1, "path": path, "event": event, "head_sha": sha, "conclusion": conclusion, "status": status, "head_branch": "add/$(curl nowhere)",
-                         "head_repository": {"id": NEIGHBOR["id"], "owner": {"login": NEIGHBOR["login"]}}, "at": self.now, **more}
+                         "head_repository": {"id": NEIGHBOR["id"], "owner": {"login": NEIGHBOR["login"]}}, "at": self.now, "run_started_at": self.now, **more}
         if files:
             packed = io.BytesIO()
             with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED) as archive:

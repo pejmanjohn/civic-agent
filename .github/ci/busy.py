@@ -152,7 +152,6 @@ class Day:
         self.hub.issues[number] = {"number": number, "node_id": f"PR_{number}", "state": "open", "user": who, "body": "", "pull_request": {}}
         first_bad = fresh and self.random.random() < AGAIN
         self.asked[f"PR_{number}"] = self.at
-        self.wake()
         self.job(CHECK, self.check, number, name, sha, first_bad)
         if first_bad:
             self.soon(20 * 60, self.send, number, name, who)

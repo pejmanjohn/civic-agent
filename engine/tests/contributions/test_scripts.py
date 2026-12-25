@@ -26,11 +26,11 @@ class InTheContainer(PullRequest):
         self.inside = Path(tempfile.mkdtemp(dir=self.home)) / "0000"      # Docker Desktop loses a folder that comes back under the same name.
         folder = self.proposed / "places/id/boise/budget"
         extract.alone(folder, self.inside)
-        code = f"import sys; sys.path.insert(0, {str(ROOT / '.github/ci')!r}); import extract; from pathlib import Path; f = Path({str(self.inside)!r}); extract.run(f); print(extract.digest([f]))"
+        code = f"import sys; sys.path.insert(0, {str(ROOT / '.github/ci')!r}); import extract; from pathlib import Path; f = Path({str(self.inside)!r}); extract.run(f); print(extract.other(f, Path({str(folder)!r})))"
         done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=200,
                               env={**os.environ, "GH_TOKEN": "a-made-up-token", "CLOUDFLARE_API_TOKEN": "a-made-up-token"})
         self.made = self.inside / "figures.csv"
-        return done.returncode == 0 and done.stdout.strip() == extract.digest([folder]), done.stderr
+        return done.returncode == 0 and done.stdout.strip() == "[]", done.stderr
 
     def test_a_script_that_lists_the_variables_it_sees(self):
         same, _ = self.script("import os\nopen('figures.csv', 'w').write(' '.join(sorted(os.environ)))\n")
