@@ -19,7 +19,6 @@ line = lambda place="id/boise", host="cityofboise.org", state="proven", website=
 class Websites(World):
     def setUp(self):
         super().setUp()
-        self.enterContext(mock.patch.object(sites, "api", self.hub.api))
         self.hub.push({sites.FLOW: "name: x\n"})
         self.hub.pull(7, self.folder())
 

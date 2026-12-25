@@ -11,7 +11,7 @@ from datetime import date
 from pathlib import Path
 from unittest import mock
 
-from engine import agendacenter, check, council, councils, legistar, plain, report, source
+from engine import agendacenter, check, council, councils, legistar, plain, privacy, report, source
 
 TODAY = date(2026, 12, 24)
 PEOPLE = {1: "Ana Lopez", 2: "Ben Hart", 3: "Cy Moss", 4: "Dee Park", 5: "Eli Stone"}
@@ -331,8 +331,20 @@ class Votes(City):
         self.assertIn("No vote was split.", self.rows("meetings")[0]["text"], "Everybody said no. That isn't a split.")
 
     def test_rooms(self):
-        for printed, ours in (("Room 301-A and Microsoft Teams", "Room 301-A"), ("Members of the public, who are residents", ""), ("Item", ""), ("City Hall, 1 Main St or via Zoom 555-123-4567", "City Hall, 1 Main St")):
-            self.assertEqual(council.room(printed), ours)
+        for printed, ours in (("Room 301-A and Microsoft Teams", "Room 301-A"), ("Members of the public, who are residents", ""), ("Item", ""), ("City Hall, 1 Main St or via Zoom 555-123-4567", "City Hall, 1 Main St"),
+                              ("Council Chambers, Online and Via Phone", "Council Chambers"), ("Hybrid - Virtual Via Zoom & Room 207", "Room 207"), ("Room 112 and online via Zoom", "Room 112"), ("Online Via Teams", ""), ("Via Virtual Meeting", ""),
+                              ("In Person Only - 2402 Lakeridge Way SW", "2402 Lakeridge Way SW"), ("In Person and/or Electronic City Hall, Council Chambers", "City Hall, Council Chambers"),
+                              ("210 Martin Luther King, Jr. Blvd. Room 201 (City-County Building)", "210 Martin Luther King, Jr. Blvd. Room 201 (City-County Building)"), ("Town Hall Council Chambers- Hybrid Format", "Town Hall Council Chambers"),
+                              ("The home of Mary Johnson, 12 Oak St", ""), ("Zoom 123 456 7890 passcode 9911", ""), ("Teams ID 555 666 77", ""), ("Webex meeting password budget26", ""), ("Zoom.us/j/12345678901", ""),
+                              ("City Hall Room 4, access code 7788", "City Hall Room 4"), ("City Hall, 1 Main St, 5551234567", "City Hall, 1 Main St")):
+            self.assertEqual(council.room(printed), ours, printed)
+            self.assertIsNone(privacy.text_problem(f"6 pm, {ours}. The council voted 3 times."), "What we write has to get through our own check.")
+        for said in ("210 Martin Luther King, Jr. Blvd., the home of Mary Johnson", "Paid to Robert Johnson, Jr.", "Paid to Mary Johnson, Sr., for the boulevard", "Sued by Robert Johnson, Jr. on Main Street", "Robert Johnson, Jr. Main Street", "Claim of Robert Johnson, Jr. City paid $50,000.", "Martin Luther King, Jr. Blvd. Robert Johnson", "Paid to Cesar Chavez", "Sued by Edward Byrne"):          # Only the street itself is nobody.
+            self.assertTrue(privacy.text_problem(said), said)
+        started = timeit.default_timer()
+        for long in ("and/or " * 20000 + "x", "City Hall " + "and/or " * 20000 + "x", "City Hall" + " ,-" * 20000 + "x"):
+            council.room(long)
+        self.assertLess(timeit.default_timer() - started, 1, "A long line from a city can't hold the program up.")
 
     def test_a_council_with_a_president_has_its_mayor_elsewhere(self):
         self.seats[0], self.seats[1] = seat(1, "Ana Lopez", title="Council President"), seat(2, "Ben Hart", title="Mayor")
@@ -906,14 +918,14 @@ class Folders(City):
         self.assertEqual(councils.reread(path.parent, TODAY, {}, set()).wrong, [])
         path.write_text(good.replace("One vote was split", "9 votes were split"))
         self.assertEqual(len(councils.reread(path.parent, TODAY, {}, set()).wrong), 1)
-        with mock.patch.object(councils, "MEETINGS", 0):        # Too many meetings to count again: said, and nothing else may be added.
+        with mock.patch.object(councils, "MEETINGS", 0), mock.patch.object(councils, "MOST_MEETINGS", 0):        # Too many meetings to count again: said, and nothing else may be added.
             self.assertEqual((councils.reread(path.parent, TODAY, {}, set()).wrong, councils.reread(path.parent, TODAY, {}, set()).unread), ([], 1))
             for claim in ("One vote was split. The mayor lost.", "One vote was split. The council voted 2 times."):
                 path.write_text(good.replace("One vote was split.", claim))
                 self.assertEqual(len(councils.reread(path.parent, TODAY, {}, set()).wrong), 1, claim)
         path.write_text(good.replace("The council voted 1 time. One vote was split.", "The minutes aren't final yet."))
         self.assertEqual(len(councils.reread(path.parent, TODAY, {}, set()).wrong), 1, "It can't get out of being counted.")
-        with mock.patch.object(councils, "MEETINGS", 0):
+        with mock.patch.object(councils, "MEETINGS", 0), mock.patch.object(councils, "MOST_MEETINGS", 0):
             self.assertEqual(len(councils.reread(path.parent, TODAY, {}, set()).wrong), 1)
 
     def test_words_hidden_in_a_list_of_names_are_read_like_any_others(self):

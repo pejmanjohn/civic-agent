@@ -48,6 +48,12 @@ class EveryReceipt(unittest.TestCase):
             if hall and hall["cents"] > 1 and len(f["receipt"]["lines"]) > 1:
                 self.assertRegex(f["receipt"]["foot"], rf"^{hall['name']} (got|gets? about) {hall['cents']} cents of every dollar\.$", id)
 
+    def test_the_first_sentence_ends_where_the_fact_says(self):
+        for id, f in self.facts.items():
+            first, rest = f["say"][:f["lead"]], f["say"][f["lead"]:]
+            self.assertTrue(first.endswith(".") and (not rest or rest.startswith(" ")), (id, first, rest))
+            self.assertIn(f["receipt"]["year"], first, id)
+
     def test_a_city_stands_on_the_row_where_most_of_it_is(self):
         """A corner of Waukegan lies in Libertyville Township. Its slip once had that corner's schools and its bill of $13,623."""
         s = self.splits["il/waukegan"]

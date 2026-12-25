@@ -15,6 +15,10 @@ from urllib.request import Request, urlopen
 HERE = Path(__file__).resolve().parent
 LAUS = "https://downloadt.bls.gov/pub/time.series/la/"
 PAY = "https://data.bls.gov/cew/data/api/{}/{}/industry/10.csv"
+# The site's robots.txt says no to every program. The Bureau's own page for programmers invites them to these addresses, and that counts
+# more: see "robots.txt" in docs/format.md.
+INVITED = dict(official="The Bureau's page for programmers gives this address as its example and says how to change the year, the quarter and the code.",
+               official_url="https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm")
 FILES = ("la.data.0.CurrentU15-19", "la.data.0.CurrentU20-24", "la.data.0.CurrentU25-29")
 MEASURES = {"03": "unemployment_rate", "06": "labor_force"}
 FIELDS = "place measure category period_type period value status through doc".split()
@@ -32,7 +36,7 @@ def get(cache, name, url, doc, documents):
         temp.replace(path)
     with path.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
-    documents.append(dict(id=doc, url=url, sha256=digest))
+    documents.append(dict(id=doc, url=url, sha256=digest, **(INVITED if url.startswith(PAY.split("{")[0]) else {})))
     return path
 
 

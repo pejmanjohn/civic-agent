@@ -1,6 +1,6 @@
 import { compareAnything, type Asked, type Extra } from "./compare.ts";
 import type { Databases } from "./data";
-import { withMeaning } from "./find.ts";
+import { withMeaning, ofState } from "./find.ts";
 import { ownFigure } from "./own-file.ts";
 import { straight, subjectOf, holding, tell, type Straight } from "./straight.ts";
 import { locate, normalize } from "./lookup.ts";
@@ -46,6 +46,9 @@ export async function changeAnything(env: Databases, asked: Asked, extra?: Extra
   if (!place || !topic || narrow) return result;
   const { b } = await holding(env, place, topic);
   const own = b && tell(b, topic, "level");
+  // Where the national file has nothing, or a hole, the state's own file can have it. find_data says the same number.
+  const state = b && (!own || own.lacks) ? await ofState(env, asked.question ?? "", b, topic) : undefined;
+  if (state) return { ...result, ...state, summary: `${state.summary} ${result.summary}` };
   if (!own && b) {
     // Only the place's own file has it, so there is nothing to stand beside.
     const theirs = await ownFigure(env, b, { id: topic.id, record: topic.record });

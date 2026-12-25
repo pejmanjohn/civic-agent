@@ -9,7 +9,7 @@ import type { Databases } from "./data";
 import { normalize } from "./lookup.ts";
 import { askLine, notHere, type Visit } from "./help.ts";
 import { ask } from "./live.ts";
-import { ownFigure } from "./own-file.ts";
+import { ownFigure, stateFigure } from "./own-file.ts";
 import { searched } from "./place.ts";
 import { immediate } from "./questions.ts";
 import { reads } from "./reads.ts";
@@ -124,6 +124,20 @@ export function withMeaning(before: Loose): Loose {
   return { ...before, ...(exact && { summary: closest }), meaning };
 }
 
+/** The number that only a state's own file has, under the subject's own name and not the file's. compare says it, too. */
+export async function ofState(
+  env: Databases,
+  query: string,
+  b: Book,
+  missing: { id: string; record: string },
+) {
+  const got = await stateFigure(env, query, b, missing);
+  if (!got) return;
+  const { subject, ...found } = got;
+  const said = withMeaning(found) as Loose & { summary: string; meaning?: Is };
+  return said.meaning ? { ...said, meaning: { ...said.meaning, subject } } : said;
+}
+
 /** The closest thing is worth saying when it shares a word with the question. The city's whole budget says nothing about
     mobile homes. */
 function useful(before: Loose, query: string) {
@@ -199,6 +213,8 @@ export async function findData(env: Databases, query: string, visit: Visit) {
     entries?.some((e) => e.record === "laws" && !e.source_id.startsWith("us/"))
   )
     return withMeaning(before);
+  const state = s.kind === "missing" && s.book ? await ofState(env, query, s.book, s.missing!) : undefined;
+  if (state) return { ...around(before, s, undefined), ...state };
   if (s.kind === "missing" && s.book && !s.told) {
     const theirs = await ownFigure(env, s.book, s.missing!);
     if (theirs) return { ...withMeaning(theirs.found), question: theirs.question };
@@ -221,7 +237,8 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   if (s.kind !== "answer" || !s.told) return withMeaning(before);
   const { told } = s;
   const { is } = told;
-  if (s.others?.length) return each(env, s, before);
+  // Bethesda is the one in Maryland, and its answer begins with who runs it.
+  if (s.others?.length && !s.located?.places[0]?.area) return each(env, s, before);
   const place = before.place as { id?: string } | undefined;
   const several = told.aspect === "list" || told.aspect === "pair";
   // "Which cities my size spend less?" asks for the others, and the comparison names them.
@@ -356,7 +373,7 @@ async function missing(env: Databases, s: Straight, before: Loose, visit: Visit)
   const what = words ? `anything on “${words}” for` : m.what;
   return {
     summary: [
-      s.told ? said(s.told, s.runs) : `We don’t have ${what} ${title}.`,
+      s.told ? said(s.told, s.runs) : [s.runs, `We don’t have ${what} ${title}.`].filter(Boolean).join(" "),
       m.say,
       m.keeper?.say ?? (b && "We don’t have a working address for its site."),
       m.record === "payments"

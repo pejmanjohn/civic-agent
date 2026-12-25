@@ -52,7 +52,7 @@ function bodies(all: Other[]): string {
 const SOME = 4;
 /** Who else decides things here: a sentence or two, with the way to each. On a county's page the map names its towns, and the closed list has everybody in it. */
 function here(v: View): string {
-  const { card, others, counties, schools, taught } = v, site = card.website ? ` <a data-website="known" href="${web(card.website)}" rel="nofollow">${esc(its(card.name))} own website</a>` : card.population || card.kind === 'school' ? ` <a data-website href="${esc(search(`${full(card, v.stateName)} official website`))}" rel="nofollow">Search the web for ${esc(its(card.name))} own website</a>` : '';
+  const { card, others, counties, schools, taught } = v, sought = esc(search(`${full(card, v.stateName)} official website`)), site = card.website ? ` <a data-website="known" data-search="${sought}" href="${web(card.website)}" rel="nofollow">${esc(its(card.name))} ${card.website_unsure ? '' : 'own '}website</a>` : card.population || card.kind === 'school' ? ` <a data-website href="${sought}" rel="nofollow">Search the web for ${esc(its(card.name))} own website</a>` : '';
   if (card.kind === 'tribe') return site && `<h2>Who decides here</h2><p>${site}</p>`;
   if (card.kind === 'county') {
     return `<h2>What is in ${esc(card.name)}</h2>${site && `<p>${site.trim()}</p>`}<div class="state-map" data-state="${card.state}" data-name="${esc(v.stateName)}" data-county="${esc(card.id.slice(card.id.indexOf('/') + 1))}"><div class="stage" style="aspect-ratio:1.16"></div></div>${others.length ? `<details class="fold"><summary>${others.length === 1 ? 'The one town, school or district in it' : `All ${num(others.length)} towns, schools and districts`}</summary>${bodies(others)}</details>` : ''}`;
@@ -121,7 +121,7 @@ function byFact(v: View, f: Fact): Lead {
   const told = { question: f.question, answer: heavy.replace(f.short, `**${f.short}**`), from: `${esc(f.by)}, ${/^\w+ \d{4}$/.test(when) && f.rule === 'runs' ? `year ending ${when}` : esc(when)}.${page(f.url)}` };
   /* Without this, people take what a city sells for what it wastes. */
   const few = /Fewer than 1 in 5 (.+?) of similar size/.exec(f.say)?.[1], own = / on (electricity or gas|water and sewers|hospitals|schools)\b/.exec(f.say)?.[1];
-  if (f.rule === 'runs' && few) return { ...told, against: own ? `It has its own ${own === 'electricity or gas' ? 'service for that' : own}. Few ${few} its size do.` : `Few ${few} its size spend even a tenth on that.` };
+  if (f.rule === 'runs' && few) return { ...told, against: own ? `It has its own ${own === 'electricity or gas' ? 'service' : own}. Few ${few} its size do.` : `Few ${few} its size spend even a tenth on that.` };
   return { ...told, against: all && middle ? `${alike(`${all} its size`)} ${middle}.` : rest || f.beside || '' };
 }
 /** What the place's own newest document says, when it asks a question and answers it with a number. A label and an amount never open a page. */
@@ -216,7 +216,7 @@ function withThe(name: string, parts: Slots): Slots {
 }
 
 /* What a search engine and a message show. Whole sentences, with the year of every number, and only what the page has. */
-const ABOUT: Record<string, string> = { biggest: 'spending', spending: 'spending', 'per-student': 'spending', police: 'police', 'tax-bill': 'property tax', water: 'drinking water', students: 'students', teachers: 'teachers', debt: 'debt' };
+const ABOUT: Record<string, string> = { biggest: 'spending', spending: 'spending', 'per-student': 'spending', police: 'police', 'tax-bill': 'property tax', 'property-tax': 'property tax', water: 'drinking water', students: 'students', teachers: 'teachers', debt: 'debt' };
 /** Up to three things the page tells, its own records first. */
 function topics(v: View): string[] {
   const own = order.filter((r) => v.held[r]).map((r) => (r === 'taxes' ? 'taxes' : thing(r)));

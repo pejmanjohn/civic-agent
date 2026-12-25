@@ -15,7 +15,7 @@ OPENS = {
     "tx/marfa": "Marfa has 11.8% fewer people than in 2020. That is a bigger loss than in 9 of 10 Texas cities of similar size. The middle one grew 1.8%.",
     "ny/new-york": "The water system that serves New York City has 1 health violation that the EPA still lists as open: treated water kept in an open reservoir.",
     "id/boise": "Boise owed 3 months of its income in the year ending September 2023. That is less than in 9 of 10 U.S. cities of similar size. The middle one owed 10 months.",
-    "ak/bethel": "Bethel spent $766 for each resident on police in the year ending June 2024. That is more than in 9 of 10 U.S. cities of similar size. The middle one spent $310.",
+    "ak/bethel": "Bethel spent $766 for each resident on police in the year ending June 2024. That is more than in 9 of 10 U.S. cities of similar size. The middle one spent $313.",
     "fl/medley": "1,075 people lived in Medley in 2025, 16 more than in 2020.",
     "pa/centralia": "4 people lived in Centralia, a borough in Columbia County, in 2025.",
     "nd/adams-township": "36 people lived in Adams Township, Walsh County, in 2025.",
@@ -199,6 +199,33 @@ class OpeningTest(unittest.TestCase):
         self.assertTrue(self.made.standing(self.made.by_id["nv/las-vegas"], "police")["strange"])
         self.assertIn("We don't know why yet.", facts.Facts.beside(8211, (400, "Florida cities of similar size", 30)))
         self.assertNotIn("why", facts.Facts.beside(391, (415, "U.S. cities of similar size", 34)))
+
+    def test_a_page_never_names_two_middles(self):
+        """The line about police and the opening stand on the same places."""
+        both = 0
+        for place in ("ak/bethel", "or/eugene", "id/boise", "tx/fort-worth", "ky/anchorage", "pa/new-sewickley-township"):
+            p = self.made.by_id[place]
+            s = self.made.standing(p, "police")
+            middle, of, among = self.made.made.similar(p, "Police", self.made.year(p["pk"]))
+            self.assertEqual((middle, of, among), (s["middle"], s["of"].removeprefix("of "), s["among"]), place)
+            both += 1
+        self.assertEqual(both, 6)
+
+    def test_a_contract_with_the_sheriff_is_not_what_policing_costs(self):
+        have, _, _ = self.made.made.column("Police", "FY2022")
+        self.assertGreaterEqual(min(have.values()), facts.LEAST_FOR_POLICE)
+        line = next(f["say"] for f in self.made.made.of(self.made.made.by_id["wi/rib-mountain"]) if f["id"] == "police")
+        self.assertRegex(line, r"or \$17 for each resident\. We don't know why it is so low\.$")
+
+    def test_a_year_that_does_not_fit_the_one_before_stands_beside_nobody(self):
+        """In 2024 Cuyahoga County's file lacks most of its property tax."""
+        made = self.made.made
+        pk = made.by_id["oh/cuyahoga-county"]["pk"]
+        self.assertEqual(made.unfit[pk, "FY2024"], "FY2022")
+        self.assertNotIn(pk, made.column("", "FY2024")[0])
+        self.assertIn(pk, made.column("", "FY2022")[0])
+        marked = self.made.db.execute("SELECT count(*) FROM notes WHERE kind='jumps'").fetchone()[0]
+        self.assertIn(marked, (0, len(made.unfit)))  # 0 is a build from before the mark
 
     def test_california_is_counted_from_2020(self):
         """Its districts lost their charter schools to another line of the file, not to anything a reader would call a loss."""

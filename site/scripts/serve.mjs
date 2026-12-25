@@ -22,7 +22,9 @@ const moved = new Map((existsSync(join(root, '_redirects')) ? readFileSync(join(
 const file = (p) => existsSync(p) && statSync(p).isFile();
 
 const FROM = process.env.FROM, place = /^\/(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/;
-const text = async (path) => (FROM ? (await fetch(FROM + path)).text() : readFileSync(join(root, path.includes('.') ? path : `${path}.html`), 'utf8'));
+/* The development server closes a connection now and then while it is still in use here. */
+const fetched = (path) => fetch(FROM + path).catch(() => fetch(FROM + path));
+const text = async (path) => (FROM ? (await fetched(path)).text() : readFileSync(join(root, path.includes('.') ? path : `${path}.html`), 'utf8'));
 
 createServer((req, res) => answer(req, res).catch((error) => { console.error(req.url, error); res.writeHead(500).end(String(error)); }))
   .listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));
@@ -34,8 +36,8 @@ async function answer(req, res) {
   const asked = /^(?:\/card)?(\/[a-z]{2}(?:\/[a-z0-9-]+){0,2}\/ask\/[a-z0-9/-]+?)(\.json|\.png)?$/.exec(url.pathname);
   if (answers.ready && !process.env.SILENT && (url.pathname === '/answer' || asked)) {
     const a = await (asked ? answers.at(asked[1]) : answers.to(req.method === 'POST' ? await new Response(req).text() : JSON.stringify(Object.fromEntries(url.searchParams))));
-    if (a && asked && asked[2] === '.png') { res.writeHead(200, { 'content-type': 'image/png' }).end(await answerPicture(a)); return; }
-    if (a && asked && !asked[2]) { res.writeHead(200, { 'content-type': types['.html'] }).end(answerPage({ link: asked[1], ...a }, await text('/_answer'))); return; }
+    if (a && asked && asked[2] === '.png') { const png = await answerPicture(a); res.writeHead(200, { 'content-type': 'image/png' }).end(png); return; }
+    if (a && asked && !asked[2]) { const html = answerPage({ link: asked[1], ...a }, await text('/_answer')); res.writeHead(200, { 'content-type': types['.html'] }).end(html); return; }
     if (a || !asked || asked[2]) { res.writeHead(a ? 200 : asked ? 404 : 400, { 'content-type': 'application/json' }).end(JSON.stringify(a ?? { error: 'No such answer.' })); return; }
   }
   /* The Worker answers with the state Cloudflare attached to the request. STATE= tries another one, or none. */

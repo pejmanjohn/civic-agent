@@ -1,0 +1,152 @@
+[
+  {
+    "id": "spending-and-pay",
+    "one": {
+      "measure": "us/spending-governments/spending",
+      "same_as": "spending/total",
+      "category": "",
+      "says": "The Census Bureau's other count doesn't fit this: {other} of pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one count is off, and we don't know which."
+    },
+    "other": {
+      "measure": "us/services-government-jobs/payroll",
+      "same_as": "spending/payroll",
+      "category": "",
+      "least": 5000,
+      "says": "The Census Bureau's other count doesn't fit this: {one} of spending {one_when}, and a year of pay at this rate is {other_a_year}. Spending includes pay, so at least one count is off, and we don't know which.",
+      "also": ["us/services-government-jobs/employees", "us/services-government-jobs/full_time", "us/services-government-jobs/fte"]
+    },
+    "unit": "usd",
+    "when": "the closest March",
+    "at_least": 10,
+    "mark": "contradicts",
+    "page": "Two counts by the Census Bureau don't fit together here. One says {who} spent {one} {one_when}. The other has {other} of pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one of them is off, and we don't know which.",
+    "short": "by one of two counts that don't fit together",
+    "because": "The Bureau's manual defines spending as including pay, chapter 5, and pay is the gross pay of one March, chapter 12. March has 31 days and leaves out benefits. One March isn't like the next, and pay rises between the two counts, so only spending below ten such months, 85% of a year, is marked. Pay below $5,000 is about one full-time person, whose odd month would decide.",
+    "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf"
+  },
+  {
+    "id": "purpose-and-pay",
+    "one": {
+      "measure": "us/spending-governments/spending",
+      "same_as": "spending/total",
+      "like": {"record": "spending", "basis": "filed_actual", "unit": "usd"},
+      "category": "*",
+      "says": "The Census Bureau's other count doesn't fit this: {other} of pay for {what} in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one count is off, and we don't know which."
+    },
+    "other": {
+      "measure": "us/services-government-jobs/payroll",
+      "same_as": "spending/payroll",
+      "category": "*",
+      "least": 5000,
+      "says": "The Census Bureau's other count doesn't fit this: {one} of spending on {what} {one_when}, and a year of pay at this rate is {other_a_year}. Spending includes pay, so at least one count is off, and we don't know which."
+    },
+    "unit": "usd",
+    "when": "the closest March",
+    "at_least": 10,
+    "mark": "contradicts",
+    "page": "Two counts by the Census Bureau don't fit together here. One says {who} spent {one} on {service} {one_when}. The other has {other} of {what} pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one of them is off, and we don't know which.",
+    "short": "by one of two counts that don't fit together",
+    "because": "The same rule for police, fire and every other purpose. The manual defines each the same way for spending and for jobs. Neither count is always the wrong one: for 36 of these pairs a state's own file has the spending too, and it fit the pay 19 times.",
+    "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf"
+  },
+  {
+    "id": "interest-above-debt",
+    "one": {
+      "measure": "us/spending-governments/spending",
+      "same_as": "spending/total",
+      "category": "Interest on debt",
+      "least": 10000,
+      "says": "This doesn't fit the debt at the end of that year, {other}. The interest is {share} that. Most of the debt may have been paid back that year, the two may not count the same loans, or one of them is off. We don't know which."
+    },
+    "other": {
+      "measure": "us/spending-governments/debt",
+      "same_as": "taxes/debt",
+      "category": "",
+      "least": 10000,
+      "says": "The interest paid that year doesn't fit this: {one}, which is {share} the debt. Most of the debt may have been paid back that year, the two may not count the same loans, or one of them is off. We don't know which."
+    },
+    "unit": "usd",
+    "when": "the same period",
+    "at_most": 0.2,
+    "mark": "contradicts",
+    "page": "{who} owed {other} at the end of {other_end}, by the Census Bureau's count. The interest it paid that year doesn't fit that: {one}, which is {share} the debt. Most of the debt may have been paid back that year, the two may not count the same loans, or one of them is off. We don't know which.",
+    "short": "by a count that the interest doesn't fit",
+    "because": "Seven in ten places pay 2% to 5% of what they owe. Debt is counted on the last day and interest over the year, so a place that pays off a loan can go above a fifth. Since 2022 the Bureau leaves out debt issued for others, and its manual counts the interest on it.",
+    "source": "https://www2.census.gov/programs-surveys/state/technical-documentation/complete-technical-documentation/statetechdoc2022.pdf"
+  },
+  {
+    "id": "interest-below-debt",
+    "one": {
+      "measure": "us/spending-governments/spending",
+      "same_as": "spending/total",
+      "category": "Interest on debt",
+      "least": 1,
+      "says": "This doesn't fit the debt at the end of that year, {other}. The interest is {share} that. The count before had {before} of debt. The interest and the debt may not count the same loans, or one of them is off. We don't know which."
+    },
+    "other": {
+      "measure": "us/spending-governments/debt",
+      "same_as": "taxes/debt",
+      "category": "",
+      "least": 1000000,
+      "says": "The interest paid that year doesn't fit this: {one}, which is {share} the debt. The count before had {before} of debt. The interest and the debt may not count the same loans, or one of them is off. We don't know which."
+    },
+    "unit": "usd",
+    "when": "the same period",
+    "at_least": 0.002,
+    "unless_new": {"under": 0.5, "measure": "us/spending-governments/revenue", "category": "", "at_most": 3},
+    "mark": "contradicts",
+    "page": "{who} owed {other} at the end of {other_end}, by the Census Bureau's count. The interest it paid that year doesn't fit that: {one}, which is {share} the debt. The count before had {before} of debt. The interest and the debt may not count the same loans, or one of them is off. We don't know which.",
+    "short": "by a count that the interest doesn't fit",
+    "because": "A new loan costs little in its first year, so nothing is marked where the count before had less than half of the debt. That can't explain more than three years of income: Billings, Missouri took in $955,000 and has $2.5 billion of debt in the count of 2022. A 0 can be a line that was left empty, so it says nothing.",
+    "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf"
+  },
+  {
+    "id": "registered-above-residents",
+    "one": {
+      "measure": "us/elections-run/registered",
+      "category": "",
+      "says": "That is more than the {other} people who lived here in July {year}, by the Census Bureau's estimate. A voter list isn't a count of residents. It can still hold people who may no longer vote here, because taking a name off can take up to two election cycles, says the U.S. Election Assistance Commission. Source: {source}"
+    },
+    "other": {
+      "measure": "us/about-population/population",
+      "same_as": "about/population",
+      "category": ""
+    },
+    "unit": "people",
+    "when": "the same period",
+    "at_most": 1,
+    "leave_out": {
+      "la/baton-rouge": "Its election numbers are of all of East Baton Rouge Parish.",
+      "la/lafayette": "Its election numbers are of all of Lafayette Parish."
+    },
+    "mark": "contradicts",
+    "because": "Both can be right, and residents aren't marked. Without the sentence the pair is easily read as fraud. The report says it on PDF pages 150 and 152, and on 149 that inactive voters are in most totals. It names no students, so we don't either.",
+    "source": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf"
+  },
+  {
+    "id": "residents-and-survey",
+    "one": {
+      "measure": "us/about-population/population",
+      "same_as": "about/population",
+      "category": "",
+      "says": "The Census Bureau's five-year survey found about {other} people here from {survey_start} to {survey_end}, give or take {margin}. This number is farther away than that. For how many people live in a place, the Bureau recommends its yearly estimate. Source: {source}"
+    },
+    "other": {
+      "measure": "us/about-people-and-homes/population",
+      "category": "",
+      "least": 1000,
+      "says": "The Census Bureau's yearly estimate for July {year}, the middle of these five years, is {one}. That is farther away than this survey's own margin of {margin}. For how many people live in a place, the Bureau recommends that one. Source: {source}"
+    },
+    "unit": "people",
+    "when": "the five years around it",
+    "at_least": 0.8,
+    "at_most": 1.25,
+    "beyond": {
+      "measure": "us/about-people-and-homes/margin_people",
+      "category": "Residents in the five-year survey"
+    },
+    "mark": "context",
+    "because": "The survey asks some homes, so a gap inside its margin says nothing. This is a note and not a mark: neither number leaves a comparison.",
+    "source": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html"
+  }
+]

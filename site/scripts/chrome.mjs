@@ -34,12 +34,16 @@ export async function chrome() {
         run,
         /** Anything else Chrome can do, such as a finger on the glass. */
         ask,
+        /** What Chrome tells about this tab, such as each request it sends. */
+        hear: (each) => heard.add((m) => { if (m.sessionId === sessionId) each(m); }),
         resize: (to) => ask('Emulation.setDeviceMetricsOverride', to),
         async open(url) {
           const loaded = new Promise((done) => { const h = (m) => { if (m.sessionId === sessionId && m.method === 'Page.loadEventFired') { heard.delete(h); done(); } }; heard.add(h); });
           const { errorText } = await ask('Page.navigate', { url });
           if (errorText) throw new Error(`${url}: ${errorText}`);
-          await Promise.race([loaded, new Promise((done) => setTimeout(done, 15000))]);
+          let late;
+          await Promise.race([loaded, new Promise((done) => { late = setTimeout(done, 15000); })]);
+          clearTimeout(late);
           await run(`document.fonts.ready.then(() => new Promise((done) => { let was = -1, same = 0; const look = () => { const now = document.documentElement.scrollHeight; same = now === was ? same + 1 : 0; was = now; if (same >= 4) done(); else setTimeout(look, 100); }; look(); setTimeout(done, 4000); }))`);
         },
         /** What the screen shows. */
@@ -47,7 +51,7 @@ export async function chrome() {
         close: () => send('Target.closeTarget', { targetId }),
       };
     },
-    /* It can be gone before it answers. */
-    async close() { send('Browser.close').catch(() => {}); const late = setTimeout(() => child.kill('SIGKILL'), 2000); await gone; clearTimeout(late); socket.close(); rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); },
+    /* It can be gone before it answers. A helper of its own can stay behind and hold on to what we listen to. */
+    async close() { send('Browser.close').catch(() => {}); const late = setTimeout(() => child.kill('SIGKILL'), 2000); await gone; clearTimeout(late); child.stderr.destroy(); socket.close(); rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); },
   };
 }

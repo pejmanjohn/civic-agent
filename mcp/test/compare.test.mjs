@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
+import { subjects } from "../src/subjects.ts";
 import { connect } from "./client.mjs";
 
 // An address, and so a quota, of its own.
@@ -10,12 +11,12 @@ const us = new DatabaseSync(".local/us.db", { readOnly: true });
 /** Police spending for each resident, worked out here from the same made-up numbers, for cities a page would compare. */
 const police = us
   .prepare(
-    `SELECT p.id,p.state,p.population size,f.value/p.population each,s.value share FROM places p
+    `SELECT p.id,p.state,p.function,p.population size,f.value/p.population each,s.value share FROM places p
     JOIN figures f ON f.place=p.pk AND f.measure=3 AND f.category='Police' AND f.period='FY2022'
     JOIN figures s ON s.place=p.pk AND s.measure=8 AND s.category='Spending' WHERE p.kind='city' AND p.active=1`,
   )
   .all()
-  .filter((p) => p.share <= 50 && p.each >= 25);
+  .filter((p) => p.share <= 50 && p.each >= 25 && p.id !== "ks/topeka");
 const like = (id, state) => {
   const me = police.find((p) => p.id === id);
   return police.filter(
@@ -55,16 +56,56 @@ test("one call says where a place stands among places like it", async () => {
 });
 test("the state's own places come first when thirty of them have the number", async () => {
   // Under four hundred in all, so that none is cut off for being too far from its size.
-  const { id, each } = police.find((p) => {
-    if (p.state !== "tx" || p.size < 2500) return false;
-    const n = like(p.id, "tx").length;
-    return n >= 30 && n < 200;
-  });
-  const { compared } = await call("compare", { place: id, question: "police" });
-  const peers = like(id, "tx");
-  assert.deepEqual(
-    [compared[0].beside.who, compared[0].beside.how_many, compared[0].beside.below],
-    ["Texas cities of similar size", peers.length, peers.filter((p) => p.each < each).length],
+  // In Texas the list has cities, and towns and villages that no city would call its like.
+  for (const [does, who] of [
+    ["City", "Texas cities of similar size"],
+    ["Town", "Texas places of similar size"],
+  ]) {
+    const { id, each } = police.find((p) => {
+      if (p.state !== "tx" || p.size < 2500 || p.function !== does) return false;
+      const n = like(p.id, "tx").length;
+      return n >= 30 && n < 200;
+    });
+    const { compared } = await call("compare", { place: id, question: "police" });
+    const peers = like(id, "tx");
+    assert.deepEqual(
+      [compared[0].beside.who, compared[0].beside.how_many, compared[0].beside.below],
+      [who, peers.length, peers.filter((p) => p.each < each).length],
+    );
+  }
+});
+test("a year whose file doesn't fit the one before is neither compared nor ranked", async () => {
+  const { compared, cannot } = await call("compare", { place: "Topeka, Kansas", question: "police" });
+  assert.deepEqual(compared, []);
+  assert.match(cannot[0].why, /file for that year and the one before it don’t fit together here/);
+  const police = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
+  const top = await call("rank", { ...police, kind: "city", state: "ks", per: "resident", limit: 50 });
+  assert.equal(top.excluded.jumps, 1);
+  assert.ok(top.rows.length > 5 && !top.rows.some((r) => r.government_id === "ks/topeka"));
+  assert.match(top.warnings.join(" "), /leaves out 1 place whose file for that year doesn't fit/);
+});
+test("a number that something else explains stands beside nobody", () => {
+  const of = (id, got, whose = {}) =>
+    subjects
+      .find((s) => s.id === id)
+      .value(Object.fromEntries(Object.entries(got).map(([k, value]) => [k, { value }])), {
+        name: "Here",
+        year: "2024",
+        ...whose,
+      });
+  const people = (...years) =>
+    Object.fromEntries(years.map((v, i) => [["then", "in2021", "in2022", "in2023", "in2024", "now"][i], v]));
+  assert.equal(of("growth", people(10000, 10100, 10200, 10300, 10400, 10500)).toFixed(3), "5.000");
+  // A border that moved in 2023, and a college town that looked half empty in July 2020.
+  for (const moved of [
+    people(10000, 10100, 10200, 13000, 13100, 13200),
+    people(10000, 11000, 11050, 11100, 11150, 11200),
+  ])
+    assert.match(of("growth", moved).why, /changed a lot in a single year/);
+  assert.equal(of("per-student", { each: 15000 }, { people: 900, does: "" }), 15000);
+  assert.match(
+    of("per-student", { each: 15000 }, { people: 900, does: "Special Or Vocational Education" }).why,
+    /mostly teaches students of other districts/,
   );
 });
 test("which ones spend less, how many, and who is closest", async () => {
@@ -83,7 +124,10 @@ test("what can't be compared is said, with the reason", async () => {
     await why("or/eugene", "How do we compare?"),
     /Its whole budget \| Eugene pays for electricity or gas \(\d+ cents of every dollar\)/,
   );
-  assert.match(await why("ak/sitka", "police"), /file says \$0 on police for Sitka in 2022, and we don’t know why/);
+  assert.match(
+    await why("ak/sitka", "police"),
+    /file says \$0 on police for Sitka in 2022, and we don’t know why/,
+  );
   const guessed = us
     .prepare(
       "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%50=1 AND pk%10<>0 AND population>5000 LIMIT 1",

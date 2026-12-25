@@ -49,6 +49,15 @@ else if (args[0] === "d1" && (args[1] === "query" || args[1] === "raw")) {
   db.close();
 } else if (said.startsWith("deploy")) {
   const { env } = JSON.parse(readFileSync(file));
+  // The databases come first: at this moment each one the new server will read has to hold this release, whole.
+  const release = JSON.parse(env.RELEASE.text);
+  for (const [name, b] of Object.entries(env)) {
+    if (b.type !== "d1" || name === "LIVE") continue;
+    const db = new DatabaseSync(b.id + ".sqlite", { readOnly: true });
+    const marks = db.prepare("SELECT digest FROM civic_release").all().map((r) => r.digest);
+    db.close();
+    if (!marks.includes(release[name.slice(-2)])) throw Error(name + " went to a server before it was whole");
+  }
   if (env.LIVE.id !== process.env.CIVIC_LIVE_DB) throw Error("LIVE differs");
   if (env.RELEASE.text !== process.env.CIVIC_RELEASE) throw Error("RELEASE differs");
   state.live = randomUUID();
@@ -76,8 +85,11 @@ function account(t) {
   t.after(() => rmSync(root, { recursive: true }));
   const mcp = join(root, "mcp");
   for (const folder of ["mcp/scripts", "site/dist", "build"]) mkdirSync(join(root, folder), { recursive: true });
-  for (const file of ["publish.mjs", "local.ts", "sync.mjs", "numbers.mjs"]) cpSync("scripts/" + file, join(mcp, "scripts", file));
+  for (const file of ["publish.mjs", "local.ts", "sync.mjs", "numbers.mjs", "reads.mjs"]) cpSync("scripts/" + file, join(mcp, "scripts", file));
   writeFileSync(join(mcp, "scripts/load.mjs"), load);
+  // The server's code, as far as the publisher looks at it: which tables it reads.
+  mkdirSync(join(mcp, "src"));
+  writeFileSync(join(mcp, "src/index.ts"), 'export const sql = "SELECT said FROM rows WHERE id=?";');
   writeFileSync(join(mcp, "mock.mjs"), fetched);
   writeFileSync(join(root, "site/dist/index.html"), "");
   for (const code of ["us", "wa", "id"]) writeFileSync(join(root, "build", code + ".db"), "");
@@ -271,4 +283,40 @@ test("a database from before fingerprints is taken over without filling it again
   assert.notEqual(bound("DB_wa"), kept);
   assert.equal(held(kept)[0][1], "wa row 1");
   assert.equal(held(bound("DB_wa"))[0][1], "changed");
+});
+
+test("a database that lacks a table the server reads, or lost rows of one, never gets a server", async (t) => {
+  const { mcp, run, read, content, publish, bound, held } = account(t);
+  // Enough rows for several parts, each with a fingerprint of its own.
+  content.id = Array.from({ length: 5000 }, (_, i) => [i + 1, "id row " + (i + 1)]);
+  await publish();
+  content.id[0][1] = "changed";
+  await publish();
+  const live = read().live,
+    spare = read().db.find((d) => d.name === "civic-id-1").uuid;
+  assert.notEqual(bound("DB_id"), spare);
+  const deploys = () => read().db.length && readFileSync(join(mcp, "state.json"), "utf8").match(/"live":"[^"]+"/)[0];
+
+  // The server learned to read a table that the data build doesn't make yet.
+  writeFileSync(join(mcp, "src/schools.ts"), "const sql = `SELECT district FROM town_schools WHERE town=?`;");
+  content.id[1][1] = "changed too";
+  const refused = await publish().catch((error) => error);
+  assert.match(refused.stderr, /^Not published\. The server reads the table town_schools, and no database of this build has it\./);
+  assert.equal(read().live, live);
+  assert.equal(held(spare)[1][1], "id row 2", "nothing was written");
+  rmSync(join(mcp, "src/schools.ts"));
+
+  // Somebody took rows out of the database that the next publish writes into, far from the row that changes.
+  // The fingerprints still say all is well there, so nothing would put them back.
+  const db = new DatabaseSync(join(mcp, spare + ".sqlite"));
+  db.exec("DELETE FROM rows WHERE id>4900");
+  db.close();
+  const short = await publish().catch((error) => error);
+  assert.match(short.stderr, /Nothing was switched, because rows has 4900 rows in the database and 5000 in the build/);
+  assert.equal(deploys(), `"live":"${live}"`, "the site still reads the other one");
+
+  // The next publish reads every row of that table and puts it right.
+  await publish();
+  assert.equal(bound("DB_id"), spare);
+  assert.deepEqual(held(spare), content.id);
 });

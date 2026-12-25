@@ -26,18 +26,39 @@ class Fact:
     through: str = ""
 
 
-def rows_for(folder, place_id: str, meta: dict | None = None) -> list[dict]:
-    """Only the lines about one place, without parsing the others. Quick even in a large file."""
-    state = place_id.split("/")[0]
+def _held(folder, state: str, meta: dict | None):
+    """The files with this state's figures, unpacked. A large one that isn't on this computer is left out."""
     files = source.figure_files(folder)
     by_state = [f for f in files if f.parent.name == "figures"]
-    found = []
     held = []
     for path in [f for f in by_state if f.name.split(".")[0] == state] if by_state else files:
         held.append(gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes())
     if (meta or {}).get("files"):
         held.append(source.cached_state(folder, meta["files"], state) or b"")
-    for data in held:
+    return held
+
+
+def of_places(measure: str, places, fetch=False):
+    """Every row of one national measure, such as us/elections-run/registered, for some places. A large file that isn't on this
+    computer is fetched only when `fetch` says so, and otherwise there is nothing."""
+    where, name = measure.rsplit("/", 1)
+    folder = source.PLACES / where
+    if not (folder / "source.json").is_file():
+        return
+    meta, start = source.read(folder, figures=False).meta, tuple(f"{place},{name},".encode() for place in places)
+    if fetch and meta.get("files"):
+        source.keep_large(folder, meta["files"])
+    for state in sorted({place.split("/")[0] for place in places}):
+        for data in _held(folder, state, meta):
+            head, *lines = data.split(b"\n")
+            if head.lstrip(b"\xef\xbb\xbf").startswith(b"place,measure,"):
+                yield from source.parse(b"\n".join([head, *(line for line in lines if line.startswith(start))]), source.shown(folder))
+
+
+def rows_for(folder, place_id: str, meta: dict | None = None) -> list[dict]:
+    """Only the lines about one place, without parsing the others. Quick even in a large file."""
+    found = []
+    for data in _held(folder, place_id.split("/")[0], meta):
         head = data.split(b"\n", 1)[0].lstrip(b"\xef\xbb\xbf")
         if head.startswith(b"place,"):
             lines = re.findall(rb"(?m)^" + re.escape(place_id.encode()) + rb",.*$", data)
@@ -100,6 +121,16 @@ def _counts(places):
 def middle_year(through: str) -> int:
     """The July nearest the middle of the year that ended then."""
     return int(through[:4]) - (int(through[5:7] or 12) < 6)
+
+
+# March pay is for 31 days.
+MARCHES_IN_A_YEAR = 365 / 31
+
+
+def closest_march(year: str, months) -> str:
+    """The March of the jobs count to hold a year of spending, such as FY2024, against: its own, or the closest within a year."""
+    near = min(months, key=lambda m: (abs(int(m[:4]) - int(year[2:6])), m), default="")
+    return near if near and abs(int(near[:4]) - int(year[2:6])) <= 1 else ""
 
 
 def closest_count(years, through: str, redrawn=()):

@@ -11,17 +11,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The form on GitHub brings pages, too. This reads the issues whose website nobody can place, and passes the addresses on as data. It opens no website.
+  asked:
+    name: What the form brought
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/ci/linked.py asked "$RUNNER_TEMP/pages.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: pages
+          path: ${{ runner.temp }}/pages.json
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 1
+
   # Somebody's agent sent a town's own website to civic.sh, with no account. This opens it and says if it is the town's. A stranger chose the
   # address, so the job holds no token and leaves one small file for keep.yml. It starts no publish.
   open:
     name: Open what waits
-    if: github.ref == 'refs/heads/main'
+    needs: asked
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:
-      found: ${{ steps.open.outputs.found }}
+      found: ${{ steps.open.outputs.found || steps.linked.outputs.found }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -29,8 +55,16 @@ jobs:
           persist-credentials: false
       - id: open
         run: python3 -I .github/ci/addresses.py addresses.json
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        continue-on-error: true
+        with:
+          name: pages
+          path: ${{ runner.temp }}
+      # Opens the place's own front page, and never the address that somebody sent.
+      - id: linked
+        run: python3 -I .github/ci/linked.py look "$RUNNER_TEMP/pages.json" addresses.json
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        if: steps.open.outputs.found == 'yes'
+        if: steps.open.outputs.found == 'yes' || steps.linked.outputs.found == 'yes'
         with:
           name: addresses
           path: addresses.json

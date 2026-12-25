@@ -100,6 +100,18 @@ def check(folder: Path, others: dict | None = None, today: date | None = None) -
     return _Checker(Path(folder), others, today or date.today()).run()
 
 
+def pairs(result: Result, fetch=False):
+    """(line, what, what to do) for each number that can't stand beside an official one for the same place. registry/pairs.json has the
+    pairs. Two of the national files are large. `fetch` gets one that isn't on this computer, and without it nothing is held against that one."""
+    from engine import contradict
+    noted = {(n.get("place"), n.get("measure"), n.get("category", ""), n.get("period")) for n in result.source.notes if isinstance(n, dict)}
+    said = {f.line for f in result.findings if f.rule == "pairs"}
+    for number, place, category, period, sentence in contradict.against(result.id, result.source.measures, result.values, fetch):
+        if number.line not in said and (place, number.measure, category, period) not in noted:
+            yield (number.line, f"{place}, {category or 'total'}, {period}: {sentence}",
+                   "Look at the document again. If it is right, say in notes.json what this number counts.")
+
+
 class _Checker:
     def __init__(self, folder, others, today):
         self.folder, self.others, self.today = folder, others, today
@@ -131,6 +143,7 @@ class _Checker:
             self._proof()
             self._changes()
             self._beside()
+            self._years()
             if not done.fixes and (not self.trusted or self.older and done.changes):
                 self._loads()
         except source.SourceError as error:
@@ -156,6 +169,17 @@ class _Checker:
 
     def in_source(self, text):
         return self.json, source.line_of(self.folder / "source.json", text)
+
+    def _years(self):
+        """Some questions take several years in a row. A record with fewer is welcome, and the one who made it should know what it doesn't answer yet."""
+        from engine import sets
+        if not source.figure_files(self.folder):
+            return
+        for one in sets.waiting_for(self.meta.get("wanted") or self.source.id):
+            held = sets.years(self.source.id)
+            if not sets.in_a_row(held, one.periods):
+                self.look("years", self.json, None, f"“{one.title}” takes {one.periods} years in a row of the same number, and this has {', '.join(map(str, sorted(held))) or 'none'}.",
+                          f"Add the other year from the same page, if you can. The list has its address: ./civic row {self.meta.get('wanted') or self.source.id}")
 
     def _loads(self):
         """One folder the build can't load stops the site for everyone, so load it here first."""
@@ -499,6 +523,8 @@ class _Checker:
             self._shared_rates(keep)
             self._gaps(keep)
             self._per_person(totals, parts)
+            for line, says, do in pairs(self.result):
+                self.look("pairs", file, line, says, do)
             if self.result.figures and not self.meta.get("year_ends") and any(t == "fiscal_year" for t, _ in periods):
                 if not any("fiscal_year" == k[3] and self._has_through for k in keep):
                     self.look("year-ends", *self.in_source('"measures"'), "Nothing says when the fiscal year ends.",
@@ -1425,7 +1451,10 @@ def survey() -> dict[str, dict]:
             s = source.read(folder, figures=False)
         except source.SourceError:
             continue
-        docs = _read_for_numbers(s)
+        try:
+            docs = _read_for_numbers(s)
+        except source.SourceError:            # Its large file can't be fetched now. That is no reason to stop somebody else's record.
+            docs = [d for d in (s.proof or {}).get("documents") or [] if isinstance(d, dict)]
         found[s.id] = {
             "place": s.place, "record": s.record, "beside": str(s.meta.get("beside") or ""), "link": s.meta.get("url") if not docs else None,
             "documents": _marks(docs),
@@ -1624,7 +1653,9 @@ def many(folders: list[Path], processes: int = 4) -> list[Result]:
     if len(folders) < 4 or processes < 2:
         return [_light(check(f, others)) for f in folders]
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(processes, initializer=_share, initargs=(others,)) as pool:
+    from multiprocessing import get_context
+    # "spawn" on every computer. From Python 3.14 on, Linux would talk to its helpers through a Unix socket, and engine/fence.py lets none open.
+    with ProcessPoolExecutor(processes, get_context("spawn"), _share, (others,)) as pool:
         done = dict(zip(ordered, pool.map(_one, ordered)))
     return [done[f] for f in folders]
 

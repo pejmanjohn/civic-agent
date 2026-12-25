@@ -111,10 +111,11 @@ def released(folder):
 
 
 def civic(*args):
-    result = subprocess.run(["./civic", *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    """What it prints. Warnings are kept apart, because one of them would spoil the JSON."""
+    result = subprocess.run(["./civic", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             timeout=max(1, began + MINUTES * 60 - time.monotonic()), encoding="utf-8", errors="replace")
     if result.returncode:
-        raise said_no(args, result.stdout)
+        raise said_no(args, result.stdout + result.stderr)
     return result.stdout
 
 
@@ -225,14 +226,15 @@ def line(name):
     if not source.SOURCE_NAME.fullmatch(id.partition("/")[2]):
         raise Refusal("row", ["The id has to be a state and a record, such as mn/spending-jobs."])
     official, warnings = check._hosts_of(registry.place(id[:2])), []
-    for what, url in (("page", row["url"]), ("file", row["file"])):
+    more = row["also"].split()
+    for what, url in (("page", row["url"]), ("file", row["file"]), *(("other file", a) for a in more)):
         host = check._host(url) if url else ""
         if host and check._lookalike(host, official):
             raise Refusal("host")
         if host and not check._is_official(host, official):
             warnings.append(f"Its {what} is on {host}. No machine can say that this belongs to the state. Every agent that takes the line will open it.")
     host = check._host(row["url"]) or ""
-    return {"source": id, "adds": data["title"][:500], "publisher": row["publisher"][:500], "url": row["url"][:500], "official": [["file", row["file"][:500], ""]] if row["file"] else [],
+    return {"source": id, "adds": data["title"][:500], "publisher": row["publisher"][:500], "url": row["url"][:500], "official": [["file", a[:500], ""] for a in (row["file"], *more) if a][:SHOWN["official"]],
             "changes": [], "warnings": [w[:500] for w in warnings], "noted": [s[:300] for s in data["seen"][:SHOWN["noted"]]], "questions": [], "totals": [], "samples": [], "checked": "The page and the file were opened.",
             "words": [[k, v[:600]] for k, v in data["columns"].items() if v and k not in ("source", "url", "file", "publisher")][:SHOWN["words"]],
             "facts": standing.line(len(warnings), rowread.tree(row)[:16], rowread.tree(row), host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")}

@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { cardFile } from "../src/cards.ts";
 import { calls } from "../src/wanted.ts";
+import { send } from "../src/links.ts";
 import { url } from "./client.mjs";
 import { liveDb } from "./live-db.mjs";
 import { back, minute, world } from "./world.mjs";
@@ -192,7 +194,7 @@ test("a look asks for a few places by their id, and never walks through all of t
   const from = new DatabaseSync(".local/us.db", { readOnly: true });
   for (const { sql } of from.prepare("SELECT sql FROM sqlite_schema WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY type='index'").all())
     empty.exec(sql.replace(/^CREATE (TABLE|INDEX) /, "CREATE $1 IF NOT EXISTS "));
-  empty.exec("CREATE INDEX IF NOT EXISTS by_size ON places(kind,active,population); CREATE TABLE IF NOT EXISTS name_index(term TEXT,id TEXT,PRIMARY KEY(term,id)) WITHOUT ROWID");
+  empty.exec("CREATE INDEX IF NOT EXISTS by_size ON places(kind,active,population); CREATE TABLE IF NOT EXISTS name_index(term TEXT,id TEXT,PRIMARY KEY(term,id)) WITHOUT ROWID; CREATE TABLE IF NOT EXISTS areas(term TEXT,id TEXT,name TEXT,people INTEGER,whole INTEGER,PRIMARY KEY(term,id)) WITHOUT ROWID");
   const asked = new Set();
   const { prepare } = w.env.DB_us;
   w.env.DB_us.prepare = (sql) => (asked.add(sql), prepare(sql));
@@ -202,4 +204,101 @@ test("a look asks for a few places by their id, and never walks through all of t
     const plan = empty.prepare("EXPLAIN QUERY PLAN " + sql).all().map((r) => r.detail);
     assert.deepEqual(plan.filter((step) => /by_size|by_state|^SCAN (?!.*(?:VIRTUAL|CONSTANT|SUBQUERY))/.test(step)), [], sql);
   }
+});
+
+test("a page from a neighbor is only handed out while something speaks for it, and the owner's hold works at once", async (t) => {
+  t.after(back);
+  const w = world();
+  let more = {};
+  const { fetch } = globalThis;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ ...(await (await fetch()).json()), ...more }) });
+  const gets = async (id, live) => {
+    more = live;
+    w.at += 2 * minute;
+    w.live.exec("DELETE FROM holds");
+    return (await w.openAt(id)).take?.where;
+  };
+  const add = (place, url) => w.live.prepare("INSERT INTO links VALUES(?,'budget',?,'2026-12-25',0)").run(place, url);
+  const said = (website) => [{ place: "tx/marfa", print: "0".repeat(16), website, at: "2026-12-25T00:00:00Z" }];
+  // We know Marfa's website only because a program could tell that it is theirs.
+  add("tx/marfa", "https://www.cityofmarfa.example.org/budget");
+  assert.equal(await gets("tx/marfa/budget", { websites: said("https://www.cityofmarfa.example.org/") }), "https://www.cityofmarfa.example.org/budget");
+  assert.doesNotMatch(String(await gets("tx/marfa/budget", { websites: said(""), websites_held: ["tx/marfa"] })), /cityofmarfa/);
+  assert.equal(await gets("tx/marfa/budget", { websites: said("https://www.cityofmarfa.example.org/") }), "https://www.cityofmarfa.example.org/budget", "And the owner can let it go again.");
+  // A page on a strange website, which the front page of Eugene's own links to. The next one that is fine takes its place.
+  const strange = "https://eugene-budget.example.org/2027";
+  const print = createHash("sha256").update("or/eugene " + strange).digest("hex").slice(0, 16);
+  add("or/eugene", strange);
+  add("or/eugene", "https://www.oregon.gov/eugene-budget");
+  assert.equal(await gets("or/eugene/budget", { pages_proven: [print] }), strange);
+  assert.equal(await gets("or/eugene/budget", {}), "https://www.oregon.gov/eugene-budget");
+  // Whoever has the second one says that it is wrong. The first one, which they never saw, isn't thrown out for it.
+  w.live.exec("DELETE FROM holds");
+  const { take } = await w.openAt("or/eugene/budget");
+  assert.equal(take.where, "https://www.oregon.gov/eugene-budget");
+  assert.equal((await w.next(`wrong=${take.id}&token=${take.token}&why=closed`)).wrong, "or/eugene/budget");
+  assert.equal((await w.next(`wrong=${take.id}&token=${take.token}`)).wrong, null, "They have no other page now.");
+  assert.deepEqual(w.live.prepare("SELECT url FROM links WHERE place='or/eugene' AND gone=0").all().map((r) => r.url), [strange]);
+  w.live.exec("UPDATE links SET gone=0");
+  // GitHub is silent. What it said before still holds, but a proof that nobody can see is none.
+  assert.equal(await gets("or/eugene/budget", { pages_proven: [print] }), strange);
+  globalThis.fetch = async () => ({ ok: false });
+  assert.equal(await gets("or/eugene/budget", {}), "https://www.oregon.gov/eugene-budget");
+  assert.equal(rows(w, "links"), 3, "And nothing is lost, because it speaks again.");
+});
+
+test("an address that somebody else has by now is nobody's website: not to start at, not to send, and not as the county's", async (t) => {
+  t.after(back);
+  const w = world();
+  w.env.LINKS = { limit: async () => ({ success: true }) };
+  const { fetch } = globalThis;
+  let more = {};
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ ...(await (await fetch()).json()), ...more }) });
+  const row = (id) => w.env.DB_us.prepare("SELECT website,county FROM places WHERE id=?").bind(id).first();
+  const town = "id/ammon", { website, county } = await row(town), above = (await row(county)).website;
+  const host = (site) => new URL(site).hostname.replace(/^www\./, "");
+  const post = async (record, link, on) => {
+    w.at += 2 * minute;
+    const body = new TextEncoder().encode(JSON.stringify({ place: town, record, link, ...(on && { on }) }));
+    return (await send(new Request("https://civic.sh/send", { method: "POST", headers: { "content-type": "application/json" } }), w.env, w.ctx, "10.0.0.9", body)).json();
+  };
+  const starts = async () => {
+    w.at += 2 * minute;
+    w.live.exec("DELETE FROM holds");
+    return (await w.openAt(town + "/audits")).take?.where;
+  };
+  assert.equal((await post("website", website)).known, true);
+  assert.equal(host(await starts()), host(website));
+  assert.equal((await post("audits", `https://www.${host(website)}/audits`)).ok, true);
+  assert.equal((await post("budget", `https://www.${host(above)}/budget-of-the-town`)).ok, true, "A county can keep it.");
+
+  // What a machine of ours found there once goes, too, on its own address and on the county's.
+  const list = w.file("/wanted/id.json"), found = { id: town + "/meetings", place: town, record: "meetings", kind: "load", title: "x", why: "x", lights: 1, people: 9, format: "", known: "found", notes: "", asked: 0, score: 9e9 };
+  t.after(() => list.splice(list.findIndex((i) => i.title === "x"), 1));
+  list.push({ ...found, where: `https://www.${host(above)}/meetings`, file: "" });
+  const meetings = async () => { w.at += 2 * minute; w.live.exec("DELETE FROM holds"); return (await w.openAt(town + "/meetings")).take; };
+  assert.equal(host((await meetings()).where), host(above));
+  more = { websites_lost: [county] };
+  assert.deepEqual([(await meetings()).where, (await meetings()).known], ["", "none"]);
+  Object.assign(list.at(-1), { where: "https://www.idaho.gov/meetings", file: `https://files.${host(above)}/2026.csv` });
+  assert.deepEqual([(await meetings()).where, (await meetings()).file], ["", ""]);
+  more = { websites_lost: [town, county] };
+  assert.equal(String(await starts()).includes(host(website)), false, "The page there isn't handed out, and the address is no place to start.");
+  const again = await post("website", `https://${host(website)}/`);
+  assert.deepEqual([again.ok, again.why], [false, "official"]);
+  assert.match(again.say, /^Somebody else has \S+ now\. It isn’t official any more\./);
+  for (const link of [`https://www.${host(website)}/budget`, `https://pay.${host(website)}/bill`, `https://www.${host(above)}/audits`]) assert.equal((await post("spending", link)).why, "official", link);
+  // Old links to it still stand, so nobody proves another address with a page there.
+  for (const on of [`https://www.${host(above)}/cities`, ` https://www.${host(above)}/cities`, `HTTPS://${host(above).toUpperCase()}/cities`]) {
+    const { why, say } = await post("website", "https://www.ammon-is-here.org/", on);
+    assert.deepEqual([why, /^The page that links to it is on an address that somebody else has now\./.test(say)], ["official", true], on);
+  }
+  // The right one can come, and then it counts, though our own list still has the lost one.
+  assert.equal((await post("website", "https://www.ammon-is-here.org/")).ok, true);
+  more = { ...more, websites: [{ place: town, print: "0".repeat(16), website: "https://www.ammon-is-here.org/", at: "2026-12-25T00:00:00Z" }] };
+  assert.equal((await post("audits", "https://www.ammon-is-here.org/audits")).ok, true);
+  assert.equal(await starts(), "https://www.ammon-is-here.org/audits");
+  // Our program can't be made to bring the lost one back.
+  more = { ...more, websites: [{ ...more.websites[0], website: website.replace(/^http:/, "https:").replace(/\/?$/, "/") }] };
+  assert.equal((await post("audits", `https://www.${host(website)}/audits`)).why, "official");
 });

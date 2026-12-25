@@ -6,7 +6,7 @@ import { todayIn, zoneOf, type Facts, type Next } from './council-words.ts';
 import { card } from './db.ts';
 import { find, web, type Source } from './sources.ts';
 import type { Card, Held, RecordId } from './types.ts';
-import { called, day, esc, inWords, its, list, noun } from './words.ts';
+import { called, closed, day, esc, inWords, its, list, noun } from './words.ts';
 export { asked, meant, plainly, result, SAYS, SIDES, tally, voters, type Decision, type Side };
 
 export interface Meeting extends Next { id: string; body: string; /** The council's own, not a board's or a commission's. */ own: boolean; state: 'planned' | 'done' | 'cancelled'; /** "A special meeting", when the city says so. */ sort: string; votes?: number; split?: number; /** The city didn't write down how everybody voted, so there can be more split votes than we know of. */ unsure?: boolean; /** A list passed together, when somebody was against it. */ list?: { items: number; yes: number; no: number }; /** What to say about it when it is over. */ after: string }
@@ -44,7 +44,7 @@ const COUNT = /^([^.]+?), (\d+) to (\d+)\./, NAMES = /\b(?:No|Abstained|Recused|
 export function decision(e: Record<string, string>, votes: Map<string, Record<string, string>[]>): Decision {
   const [whole, what, yes, no] = COUNT.exec(e.text) ?? [], tail = whole ? e.text.slice(whole.length) : '', names = tail.search(NAMES), over = /More voted yes, .+$/.exec(tail)?.[0] ?? '';
   return {
-    id: e.id, at: `meeting-${/^meeting (\d+)/.exec(e.where)?.[1] ?? ''}`, date: e.date, title: curl(e.title), url: web(e.url), text: curl(e.text), what: what ?? e.text, count: whole ? [Number(yes), Number(no)] : undefined, more: `${(names < 0 ? tail : tail.slice(0, names)).replace(over, '').trim()} ${over}`.trim(),
+    id: e.id, at: `meeting-${/^meeting (\d+)/.exec(e.where)?.[1] ?? ''}`, date: e.date, title: curl(closed(e.title)), url: web(e.url), text: curl(e.text), what: what ?? e.text, count: whole ? [Number(yes), Number(no)] : undefined, more: `${(names < 0 ? tail : tail.slice(0, names)).replace(over, '').trim()} ${over}`.trim(),
     votes: (votes.get(e.id) ?? []).filter((v) => (SIDES as string[]).includes(v.vote)).map((v) => ({ member: v.member, name: curl(v.name), side: v.vote as Side })),
   };
 }
@@ -53,7 +53,7 @@ export function decision(e: Record<string, string>, votes: Map<string, Record<st
 const curl = (s: string) => s.replace(/(\w)'/g, '$1’');
 /** A vote on the way to the one that counts. On the same day it stands after those that decided something. */
 /* A vote on a motion about the thing. The vote on the thing itself comes before it on the page. */
-const STEP = /before the final vote|^(?:A (?:motion|try)|The city wrote|Put off|Sent to|Taken off|Received|Put on file|One (?:part|appointment))\b|vote on it again/;
+const STEP = /before the final vote|^(?:A (?:motion|try|vote)|The city wrote|Put off|Sent to|Taken off|Received|Put on file|One (?:part|appointment))\b|vote on it again/;
 const newest = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date), clock = (at: string) => { const [, h, m = '0', half] = /^(\d+)(?::(\d+))? ([ap])/.exec(at) ?? []; return h ? (Number(h) % 12) * 60 + Number(m) + (half === 'p' ? 720 : 0) : 0; };
 const GROUP: [RegExp, string][] = [[/council/i, 'council'], [/assembly/i, 'assembly'], [/board/i, 'board'], [/commission(?!er)/i, 'commission'], [/court/i, 'court']];
 

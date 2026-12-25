@@ -54,6 +54,12 @@ const spelled =
     " ",
   );
 const known = new Set(spelled);
+/** Words of their own, one or two letters from one of those. A computer isn't a commute, and policies aren't police. */
+const right = new Set(
+  "burglars chime climb collages colleague collector collects commune communes compress compute computed computer computes connected corrected decrees departments destruct distinct distract distracts distrust draining drifting drilling dripping ejection elective electron elevation employed employer employers endorsement erection eviction evictions excesses execution exertion expressed freighters glowing gradation grading grooming grossing grouping hospitable inherent instance insurable interact intercept interest interests internal internist interpret intersect issuance librarian librarians literary media meridian offered offices packs pairs parts perks policies policy polite properly prosperity reads reception recitation regiments registers representation residence residences residency sending sever sewed shedding shrieking skewer sledding sounding speaking speeding spelling spinning sponging spreading springing sprinkling sprinting standing strident striking stringing suspending tales tapes taxed taxis teaches thatcher trackers transmit transmits uninjured uninspired vibrations violators violence violet vocations voter votes vowed wader wager waiter waiver walker waste waster".split(
+    " ",
+  ),
+);
 /** Says if a word belongs to a question and not to a place. */
 export const asksAbout = (word: string) =>
   known.has(word) ||
@@ -74,7 +80,14 @@ function apart(a: string, b: string) {
 }
 /** "polise" and "popluation", as they are written. `names` holds the words of the place, which stay as they are. */
 export function spell(word: string, names: Set<string>) {
-  if (word.length < 5 || known.has(word) || names.has(word) || filler.has(word) || !/^[a-z]+$/.test(word))
+  if (
+    word.length < 5 ||
+    known.has(word) ||
+    right.has(word) ||
+    names.has(word) ||
+    filler.has(word) ||
+    !/^[a-z]+$/.test(word)
+  )
     return word;
   let best = word;
   let far = word.length >= 8 ? 2 : 1;
@@ -106,6 +119,8 @@ export type Plain = {
   inflation?: true;
   /** What it asks about the state's tax law or the sales tax. Read from the question as it was put. */
   law?: Asked;
+  /** Somebody added a reason of their own. */
+  guess?: true;
 };
 export type Period = { said: string; year: string; school?: true };
 
@@ -121,12 +136,12 @@ export function periodOf(query: string, now = new Date()): Period | undefined {
     };
   // "Since 2020" starts a change, and says nothing about which year to give.
   const year = said.match(
-    /\b(?:fy|fiscal(?: year)?|in|for|during|of|year|school year)?\s*'?((?:19[89]|20[0-4])\d)\b/,
+    /\b(?:fy|fiscal(?: year)?|in|for|during|of|year|school year)?\s*'?((?:1[89]\d|20[0-4])\d)\b/,
   );
   if (
     year &&
     !new RegExp(`\\b(?:since|from|after|before|until|than in|between)\\s+(?:fy\\s*)?${year[1]}`).test(said) &&
-    (said.match(/\b(?:19[89]|20[0-4])\d\b/g) ?? []).length === 1
+    (said.match(/\b(?:1[89]\d|20[0-4])\d\b/g) ?? []).length === 1
   )
     return { said: year[1], year: year[1] };
   if (
@@ -147,7 +162,7 @@ export function plainly(query: string, names: Set<string> = new Set()): Plain {
   const bare = normalize(
     query.replace(/(\w)['’](?:s|re|ve|ll|d|t)\b/gi, (m, a) => (/n['’]t/i.test(m) ? m : a)),
   )
-    .replace(/\b(?:fy)?(?:19|20)\d\d(?: \d\d)?\b/g, " ")
+    .replace(/\b(?:fy)?(?:18|19|20)\d\d(?: \d\d)?\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   const text = reworded(` ${bare

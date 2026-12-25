@@ -103,6 +103,28 @@ export const wordings = [
     places: some(cities, 0, 5, 6, 7, 12),
   },
   {
+    topic: "money-in",
+    says: [
+      "where does {p} get its money",
+      "Where does the money for {p} come from?",
+      "how much money does {p} take in",
+      "{p} revenue",
+      "sources of revenue in {p}",
+    ],
+    places: some(cities, 0, 1, 2, 5, 9, 13),
+  },
+  {
+    topic: "interest",
+    says: [
+      "how much interest does {p} pay on its debt",
+      "interest on debt in {p}",
+      "What does {p} pay in interest on its bonds?",
+      "{p} debt interest",
+      "how much interest is {p} paying on loans",
+    ],
+    places: some(cities, 0, 1, 3, 5, 9, 12),
+  },
+  {
     topic: "debt",
     says: [
       "How much does {p} owe?",
@@ -136,6 +158,28 @@ export const wordings = [
     places: some(cities, 0, 2, 6, 12),
   },
   {
+    topic: "receipt",
+    says: [
+      "Where does my property tax go in {p}?",
+      "who gets my property tax in {p}",
+      "what does my property tax pay for in {p}",
+      "where do property taxes go {p}",
+      "property tax breakdown {p}",
+    ],
+    places: some(cities, 0, 2, 6),
+  },
+  {
+    topic: "receipt",
+    says: [
+      "how much of my property tax goes to schools in {p}",
+      "where does the money from property tax go {p}",
+      "who gets the property tax money in {p}",
+      "what are property taxes used for in {p}",
+      "where does my house tax go {p}",
+    ],
+    places: some(cities, 5, 7),
+  },
+  {
     topic: "property-tax-why",
     says: [
       "Why is my property tax going up in {p}?",
@@ -145,6 +189,61 @@ export const wordings = [
       "why did my tax bill jump {p}",
     ],
     places: some(cities, 0, 2, 6, 7),
+  },
+  {
+    topic: "property-tax-why",
+    says: [
+      "my taxes went up {p}",
+      "taxes keep rising in {p}",
+      "property taxes went up {p}",
+      "why is my tax bill higher than last year {p}",
+      "is property tax going up in {p}",
+    ],
+    places: some(cities, 1, 8),
+  },
+  {
+    topic: "property-tax-why",
+    says: [
+      "why did my escrow go up {p}",
+      "escrow shortage because of property tax {p}",
+      "my mortgage payment went up because of taxes {p}",
+      "my escrow doubled {p}",
+      "why is my escrow so high {p}",
+    ],
+    places: some(cities, 3, 6),
+  },
+  {
+    topic: "property-tax-why",
+    says: [
+      "why did my assessment go up {p}",
+      "my assessed value went up why {p}",
+      "why did the school levy go up in {p}",
+      "why is my school tax going up {p}",
+      "is the property tax rate going up in {p}",
+    ],
+    places: some(cities, 5, 7),
+  },
+  {
+    topic: "property-tax-why",
+    says: [
+      "propery tax increase {p}",
+      "why are my proprety taxes going up so much {p}",
+      "property tax hike {p}",
+      "how come my property tax doubled {p}",
+      "whats making property taxes rise in {p}",
+    ],
+    places: some(cities, 0, 11),
+  },
+  {
+    topic: "property-tax-why",
+    says: [
+      "did the county raise property taxes {p}",
+      "county raised my taxes {p}",
+      "why are they raising my taxes {p}",
+      "who is responsible for my property tax increase {p}",
+      "real estate taxes went up {p}",
+    ],
+    places: some(cities, 4, 13),
   },
   {
     topic: "murder",
@@ -184,9 +283,7 @@ export const wordings = [
       "burglary in {p}",
       "how many break ins were reported in {p}",
     ],
-    places: list(
-      "North Little Rock, Arkansas=ar/north-little-rock|Eugene, Oregon=or/eugene",
-    ),
+    places: list("North Little Rock, Arkansas=ar/north-little-rock|Eugene, Oregon=or/eugene"),
   },
   {
     topic: "schools",
@@ -481,11 +578,19 @@ export const others = [
   ["who is the mayor of {p}", "council"],
   ["when are property taxes due in {p}", "tax-dates"],
   ["how much is my water bill in {p}", "utility-bill"],
-  ["how many shootings in {p}", "murder"],
+  ["how many shootings in {p}", "shootings"],
   ["did the school levy pass in {p}", "results"],
   ["how many people moved to {p}", "moved"],
   ["car crashes in {p}", "traffic"],
   ["how do i get a building permit in {p}", "permits"],
+  // Another tax or another bill that went up.
+  ["why did income tax go up {p}", "income-tax"],
+  ["why is gas tax going up {p}", "one-tax"],
+  ["hotel tax increase {p}", "one-tax"],
+  ["why are cigarette taxes so high in {p}", "one-tax"],
+  ["why did my water bill go up {p}", "utility-bill"],
+  ["why did my electric bill go up {p}", "utility-bill"],
+  ["car registration went up {p}", "licenses"],
 ];
 export const otherPlaces = list(
   "Tulsa, Oklahoma=ok/tulsa|Boise=id/boise|Butte, Montana=mt/butte-silver-bow|Buffalo, New York=ny/buffalo",

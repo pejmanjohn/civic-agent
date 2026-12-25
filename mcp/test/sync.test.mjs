@@ -96,7 +96,7 @@ function write(w, { figures = shape.first, index = "CREATE INDEX by_measure ON f
     CREATE TABLE sources(id TEXT PRIMARY KEY, title TEXT NOT NULL);
     CREATE TABLE measures(id TEXT PRIMARY KEY, source_id TEXT NOT NULL REFERENCES sources(id));
     ${figures}; ${index};
-    CREATE TABLE places(pk INTEGER PRIMARY KEY, id TEXT UNIQUE, name TEXT);
+    CREATE TABLE towns(pk INTEGER PRIMARY KEY, id TEXT UNIQUE, name TEXT);
     CREATE TABLE leads(title TEXT);
     CREATE TABLE long(id TEXT PRIMARY KEY, body TEXT) WITHOUT ROWID;
     CREATE VIEW totals AS SELECT measure_id, sum(value) AS total FROM figures GROUP BY measure_id; ${extra}`);
@@ -109,7 +109,8 @@ function write(w, { figures = shape.first, index = "CREATE INDEX by_measure ON f
     "figures",
     [...w.figures].map(([key, value]) => [...key.split("|"), value, ...(figures === shape.wider ? ["final"] : [])]),
   );
-  put("places", w.places.map((id, i) => [i + 1, id, id.toUpperCase()]));
+  // Numbered in order, so one more in the middle moves all that follow. A national table that did that would be refused.
+  put("towns", w.places.map((id, i) => [i + 1, id, id.toUpperCase()]));
   put("leads", w.leads.map((title) => [title]));
   put("long", [...w.long]);
   db.exec("COMMIT");
@@ -161,7 +162,7 @@ test("a database that follows a week of changes is the one filled from nothing",
 
   const fresh = await mf.getD1Database("B");
   await apply(await plan(path, local(fresh)), local(fresh));
-  for (const table of ["sources", "measures", "figures", "places", "leads", "long", "civic_parts", "civic_release"])
+  for (const table of ["sources", "measures", "figures", "towns", "leads", "long", "civic_parts", "civic_release"])
     assert.deepEqual(
       await d1.prepare(`SELECT * FROM ${table}`).raw(),
       await fresh.prepare(`SELECT * FROM ${table}`).raw(),
@@ -223,10 +224,10 @@ test("a new shape rewrites only the tables it touches, and what points into them
   await same(path, d1);
 
   // Somebody changed a row by hand. The fingerprints still say all is well, and a full reading finds it.
-  await d1.prepare("UPDATE places SET name='wrong' WHERE pk=7").run();
+  await d1.prepare("UPDATE towns SET name='wrong' WHERE pk=7").run();
   assert.equal((await plan(path, target)).same, true);
   steps = await plan(path, target, { trust: false });
-  assert.deepEqual(steps.tables.filter((t) => t.touched).map((t) => t.t.table), ["places"]);
+  assert.deepEqual(steps.tables.filter((t) => t.touched).map((t) => t.t.table), ["towns"]);
   await apply(steps, target);
   await same(path, d1);
   steps = await plan(path, target, { trust: false });
@@ -286,7 +287,9 @@ test("a build that numbers the national data another way keeps the numbers the s
   db.close();
 
   const moved = load("moved.db");
-  assert.ok((await plan(moved, { read: reader(site) })).written >= figures, "left alone, every figure would be written again");
+  // Left alone, every figure would be written again. So such a file is refused, before anything is written.
+  assert.ok(figures > 100_000);
+  await assert.rejects(plan(moved, { read: reader(site) }), /^Error: Nothing was written, because \d+ categories have another number in this file than in the database the site reads/);
 
   const keys = join(folder, "keys.json");
   writeFileSync(keys, JSON.stringify(await numbersOf(reader(site))));

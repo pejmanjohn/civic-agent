@@ -26,14 +26,12 @@ from __future__ import annotations
 import json
 import sqlite3
 import sys
-from bisect import bisect_left
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from engine.facts import BY, CHANGES, MERGED, PLURAL, RECOUNTED, Facts, count, first_count, lower, many, money, named, own_noun, upper, when
+from engine.facts import BY, CHANGES, FEW, MERGED, RECOUNTED, VOCATIONAL, Facts, called, count, first_count, lower, many, money, named, own_noun, upper, when
 from engine.registry import RUN_BY
 
-TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
 MONEY = "us/spending-governments/"
 PEOPLE, STUDENTS, PER_STUDENT = "us/about-population/population", "us/services-schools/students", "us/spending-schools/current"
 WATER = "us/results-drinking-water/"
@@ -95,17 +93,6 @@ def moved(change, grew, shrank, digits=1):
     return "stayed about the same" if float(size[:-1]) == 0 else f"{grew if change > 0 else shrank} {size.replace('.0%', '%')}"
 
 
-def called(kind, state="", number=2):
-    """What people there call it. New York, Wisconsin and New England have towns. Elsewhere they are townships."""
-    if kind == "town" and state not in TOWNS:
-        one, many = "township", "townships" if state else "towns and townships"
-    elif kind == "district":
-        one, many = "special district", "special districts"
-    else:
-        one, many = "school district" if kind == "school" else kind, PLURAL[kind]
-    return one if number == 1 else many
-
-
 def one_of(name, kind, state, same, county):
     """`same` counts this place too. 0 means the Census Bureau doesn't list it, so there is no number to be one of."""
     if same < 2:
@@ -125,13 +112,13 @@ class Openings:
         self.sources = {i: (publisher, url) for i, publisher, url in db.execute("SELECT id,publisher,url FROM sources WHERE id LIKE 'us/%'")}
         self.people = {year: self._column(PEOPLE, year) for year in ("2020", "2022", "2025")}
         self.spent, self.income, self.owed = ({y: self._column(MONEY + m, y) for y in COUNTS} for m in ("spending", "revenue", "debt"))
-        self.interest = {y: self._column(MONEY + "spending", y, "Interest on debt") for y in COUNTS}
         self.closed = {(pk, y): through for m in ("debt", "revenue", "spending") for y in COUNTS for pk, through in db.execute(
             "SELECT place,through FROM figures WHERE measure=? AND category='' AND period=?", (self.measures.get(MONEY + m), y))}
         self.filled_in = {what: {y: self._column(MONEY + "estimated_share", y, what) for y in COUNTS} for what in ("Spending", "Money in", "Debt")}
         self.run = {y: {c: self._column(MONEY + "spending", y, c) for c in RUNS} for y in COUNTS}
         self.students = {year: self._column(STUDENTS, year) for year in ("2015-16", "2020-21", "2025-26")}
-        self.each_student = self._column(PER_STUDENT, "2023-24", reported=True)
+        # The mark for a part that the Census Bureau filled in can mean very little of it, so such a district stands among the others.
+        self.each_student, self.reported = (self._column(PER_STUDENT, "2023-24", reported=r) for r in (False, True))
         self.open_violations = self._by_category(WATER + "still_open")
         self.water_serves = self._by_category(WATER + "people_served")
         self.wrong_with_water = defaultdict(list)
@@ -146,17 +133,12 @@ class Openings:
                 self.held[county][p["kind"]] += 1
                 if p["kind"] == "city":
                     self.cities[county].add(own_noun("city", p["function"], p["id"]))
-        self.ranked = defaultdict(list)
-        for p in self.places.values():
-            if self.size(p):
-                for state in (p["state"], ""):
-                    self.ranked[p["kind"], state].append((self.size(p), p["pk"]))
-        for held in self.ranked.values():
-            held.sort()
         # Each number by the count it is from, so that nobody is held against another year.
         self.values = {(key, y): {pk: v for pk, p in self.places.items() if p["kind"] in kinds for v in [getattr(self, "_" + key)(pk, y)] if v is not None}
-                       for key, kinds in KINDS.items() for y in (COUNTS if key in ("police", "debt") else ("",))}
+                       for key, kinds in KINDS.items() if key != "police" for y in (COUNTS if key == "debt" else ("",))}
         self.share = {y: {pk: r for pk, p in self.places.items() if p["kind"] in ("city", "town", "county") for r in [self._runs(pk, y)] if r} for y in COUNTS}
+
+        self.small, self.torn_debt = {}, {y: self.made.torn("", y, MONEY + "debt") for y in COUNTS}
 
     def year(self, pk):
         """The newest count that holds together for this place. A page never opens with an older one."""
@@ -164,7 +146,7 @@ class Openings:
 
     def _column(self, measure, period, category="", reported=False):
         key = (self.measures.get(measure), category, period)
-        wrong = {pk for pk, in self.db.execute("SELECT place FROM notes WHERE measure=? AND category=? AND period=? AND kind='likely_error'", key)}
+        wrong = {pk for pk, in self.db.execute("SELECT place FROM notes WHERE measure=? AND category=? AND period=? AND kind IN ('likely_error','contradicts')", key)}
         rows = self.db.execute("SELECT place,value,status FROM figures WHERE measure=? AND category=? AND period=?", key)
         return {pk: value for pk, value, status in rows if pk not in wrong and not (reported and status == "estimated")}
 
@@ -178,9 +160,6 @@ class Openings:
         """The government reported most of this total itself."""
         return self.filled_in[what][year].get(pk, 0) <= 50
 
-    def size(self, p):
-        return self.students["2025-26"].get(p["pk"]) if p["kind"] == "school" else p["population"]
-
     # What can open a page, each with its floor. None is below it.
 
     def _people(self, pk, _=""):
@@ -189,15 +168,12 @@ class Openings:
             return None
         return 100 * (now[2] / then[2] - 1)
 
-    def _police(self, pk, year):
-        return self.made._per_resident(MONEY + "spending", "Police", year)(self.made.places[pk]) if self.people["2022"].get(pk, 0) >= 1000 else None
-
     def _debt(self, pk, year):
-        """Months of income it would take to pay back what the place owes. Nothing when the interest it paid says the debt is another number."""
-        income, owed, interest = self.income[year].get(pk, 0), self.owed[year].get(pk, 0), self.interest[year].get(pk, 0)
-        if income < 1e6 or owed <= 0 or self.people["2022"].get(pk, 0) < 2500 or not (self.sound(pk, "Debt", year) and self.sound(pk, "Money in", year)):
+        """Months of income it would take to pay back what the place owes. `_column` leaves out a debt that the interest doesn't fit."""
+        income, owed = self.income[year].get(pk, 0), self.owed[year].get(pk, 0)
+        if income < 1e6 or owed <= 0 or (pk, year) in self.made.unfit or not (self.sound(pk, "Debt", year) and self.sound(pk, "Money in", year)):
             return None
-        return None if interest > 0.2 * owed or owed > 3 * income and interest < 0.002 * owed else 12 * owed / income
+        return 12 * owed / income
 
     def _governments(self, pk, _=""):
         return self.bodies(pk) if pk in self.held and (self.places[pk]["population"] or 0) >= 1000 else None
@@ -216,7 +192,7 @@ class Openings:
 
     def _per_student(self, pk, _=""):
         """A center for vocational classes counts few students of its own, because most are enrolled at home."""
-        return self.each_student.get(pk) if self.students["2025-26"].get(pk, 0) >= 300 and self.places[pk]["function"] != "Special Or Vocational Education" else None
+        return self.each_student.get(pk) if self.places[pk]["function"] != VOCATIONAL else None
 
     def _runs(self, pk, year):
         """The largest thing this place spends on that many others don't, as a share of its spending. A share of nearly
@@ -229,43 +205,38 @@ class Openings:
 
     # The places to compare with
 
-    def peers(self, p, have, recounted=False):
-        """The values of places like this one, and what to call them. Same kind and half to twice the size, at most 200
-        on each side: the state's when 30 of them have the number, otherwise the country's. For one of the 60 largest,
-        the 30 closest in size, if none is under a quarter of it. Otherwise nothing: New York City has no peers.
-        A change that starts in another year in some states (`recounted`) is compared only where it starts in the same one."""
-        if not self.size(p):
-            return None, None
-        if recounted:
-            have = {pk: v for pk, v in have.items() if first_count(self.places[pk]["state"]) == first_count(p["state"])}
-        for state in (p["state"],) if recounted and p["state"] in RECOUNTED else (p["state"], ""):
-            held = self.ranked[p["kind"], state]
-            low, high, middle = (bisect_left(held, (self.size(p) * x, 0)) for x in (0.5, 2, 1))
-            found = [have[pk] for _, pk in held[max(low, middle - 200):min(high, middle + 200)] if pk != p["pk"] and pk in have]
-            if len(found) >= 30:
-                return found, f"{self.by_id[p['state']]['name'] if state else 'U.S.'} {self.like(p, state)} of similar size"
-        held = self.ranked[p["kind"], ""]
-        if recounted and p["state"] in RECOUNTED or bisect_left(held, (self.size(p), 0)) < len(held) - 60:
-            return None, None
-        held = [(size, pk) for size, pk in held[-90:] if pk in have and pk != p["pk"]]
-        start = max(0, min(bisect_left(held, (self.size(p), 0)) - 15, len(held) - 30))
-        found = held[start:start + 30]
-        if len(found) == 30 and found[0][0] >= self.size(p) / 4:
-            return [have[pk] for _, pk in found], f"of the 30 U.S. {self.like(p)} closest in size"
-        return None, None
+    def few(self, year):
+        """The places with few people in the middle of the year their books closed."""
+        if year not in self.small:
+            held = {pk for m in ("debt", "revenue", "spending") for pk, y in self.closed if y == year}
+            self.small[year] = {pk for pk in held if pk in self.places and (self.made.people(self.made.places[pk], self.closed[pk, year]) or 0) < FEW}
+        return self.small[year]
 
-    @staticmethod
-    def like(p, state=""):
-        """The Census Bureau's cities are also villages, boroughs and towns. A village is held against places, not cities."""
-        return "places" if p["kind"] == "city" and own_noun("city", p["function"], p["id"]) != "city" else called(p["kind"], state)
+    def peers(self, p, key, year):
+        """The rule is in facts.py. A change that starts in another year in some states is compared only where it starts in the same one."""
+        have, few, hidden, only = self.values.get((key, year), {}), (), (), None
+        if key == "police":
+            have, few, hidden = self.made.column("Police", year)
+        elif key == "debt":
+            few, hidden = self.few(year), self.torn_debt[year]
+        elif key == "per_student":
+            few = self.made.few_students
+        elif key == "students":
+            only = lambda state: first_count(state) == first_count(p["state"])
+        return self.made.peers(p, have, few, hidden, only)
+
+    def quiet(self, pk, key):
+        """A place too small for its own number to open a page, or whose number is partly the Census Bureau's own."""
+        return (self.people["2022"].get(pk, 0) < {"police": 1000, "debt": 2500}.get(key, 0)
+                or key == "per_student" and (pk not in self.reported or pk in self.made.few_students))
 
     def standing(self, p, key):
         year = self.year(p["pk"]) if key in ("police", "debt") else ""
-        have = self.values.get((key, year), {})
-        mine = have.get(p["pk"])
-        found, said = self.peers(p, have, key == "students") if mine is not None else (None, None)
+        mine = (self.made.column("Police", year)[0] if key == "police" else self.values.get((key, year), {})).get(p["pk"])
+        found, said = self.peers(p, key, year) if mine is not None and not self.quiet(p["pk"], key) else (None, None)
         if not found:
             return None
+        said = f"of {said}" if said.startswith("the ") else said
         middle = sorted(found)[len(found) // 2]
         strange = abs(mine) > CHANGES[key] if key in CHANGES else key != "governments" and middle > 0 and not middle / 4 <= mine <= middle * 4
         return dict(key=key, year=year, mine=mine, middle=middle, below=sum(v < mine for v in found) / len(found), above=sum(v > mine for v in found) / len(found),
@@ -293,7 +264,8 @@ class Openings:
         year = self.year(pk) if kind in ("city", "town", "county") else None
         share, what = self.share.get(year, {}).get(pk, (0, None))
         if what:
-            found, said = self.peers(p, {q: self.run[year][what].get(q, 0) / self.spent[year][q] for q in self.share[year]})
+            found, said = self.made.peers(p, {q: self.run[year][what].get(q, 0) / self.spent[year][q] for q in self.share[year]}, hidden=self.made.column("", year)[2])
+            said = f"of {said}" if said and said.startswith("the ") else said
             if found and sum(v >= 0.10 for v in found) / len(found) < 0.2:
                 return "runs", dict(mine=share, what=what, of=said, year=year)
         far = [s for key, kinds in KINDS.items() if kind in kinds for s in [self.standing(p, key)] if s and self.news(s)]

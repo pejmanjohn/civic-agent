@@ -1,8 +1,13 @@
 import { inYear, type Book, type Figure } from "./book.ts";
+import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
-import { ENOUGH, jumpIn, wayOfCounts, wayOfPeople, type Way } from "../../site/src/country/sure.ts";
+import type { Slip } from "../../site/src/country/receipt.ts";
+import type { Rise } from "../../site/src/country/rise.ts";
+import { ENOUGH, jumpIn, recordOf, wayOfCounts, wayOfPeople, type Way } from "../../site/src/country/sure.ts";
 import { extras } from "./subjects.ts";
 import { taxTopics } from "./taxes.ts";
+import { taxWhy as taxUp } from "./tax-up.ts";
+import { receiptTopic } from "./receipt-answer.ts";
 
 /* What somebody can ask about a place, as a short list of questions in our words. Each has an address of its own, such as
    /ok/tulsa/ask/crime. `tell` answers from one Book. Nothing a person typed is ever in here. */
@@ -45,6 +50,10 @@ export type Said = {
   at?: string;
   /** Where it was read, when that isn't the file of its number. */
   source?: { name: string; url: string; page: string };
+  /** Why a bill goes up: the rows and what to look for at home. The page draws it in the place of `line`. */
+  rise?: Rise;
+  /** Where property tax goes, as the receipt that opens the page of a place. */
+  slip?: Slip;
 };
 type Tell = (b: Book) => Said | undefined;
 export type Topic = {
@@ -67,6 +76,9 @@ export type Topic = {
   up?: "county" | "schools";
   /** Words for a part that is inside the number and can't be taken out of it, and what to say first then. */
   parts?: [RegExp, string][];
+  /** With these words the question is clear, and whatever else somebody adds is their own guess: "is it the new event center?"
+      The answer says first that we can't say. */
+  surely?: RegExp;
   next?: string[];
   /** The plain question is about up or down, and the size of it is asked for with "how much". */
   overFirst?: true;
@@ -213,15 +225,30 @@ const years = (what: string, list: Figure[], says: (v: number) => string): Draw 
   what: what[0].toUpperCase() + what.slice(1),
   rows: list.slice(-12).map((f) => ({ name: plainYear(f), value: f.value, says: says(f.value) })),
 });
+/** "police, roads and housing" */
+const inWords = (names: string[]) =>
+  names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.at(-1) : names[0];
+/** Spending that the Bureau's count of jobs contradicts. Nobody says which of the two is off, so it isn't divided or compared.
+    The note comes from registry/pairs.json. */
+const against = (b: Book, question: string, f: Figure, note: string, what = ""): Said => ({
+  question,
+  say: `The Census Bureau’s count of spending says **${money(f.value)}**${what && ` on ${what}`}, ${when(f)}.`,
+  line: note.replace("The Census Bureau’s other count", "Its count of jobs"),
+  as_of: bare(when(f)),
+  f,
+  covers: `${what ? `only ${what}, in ` : ""}one of two counts that contradict each other`,
+  big: money(f.value),
+  tells: `spent${what && ` on ${what}`}, by a count that another one contradicts`,
+});
 const small = (a: number, b: number) =>
   Math.max(a, b) < 50 && "These are small numbers, so a few more or fewer change them a lot.";
 const join = (...parts: (string | false | undefined | 0)[]) => parts.filter(Boolean).join(" ") || undefined;
 /** The word for a way, or none. The rule for when there is one is in sure.ts, and the page prints it across the screen. */
-const wordOf = (way: Way, up: string, down: string) =>
+const wordOf = (way: Exclude<Way, "lowest" | "highest">, up: string, down: string) =>
   ({ up, down, same: "About the same.", mixed: "It goes up and down.", "": undefined })[way];
 /** Money over the years, in the last year's dollars. It is written down and not a matter of chance, so the rule for people
     holds. A sum that is half again as large in one step is a project, a loan or a new way of counting. */
-function wayOfMoney(b: Book, t: { list: Figure[]; last: Figure }): Way {
+function wayOfMoney(b: Book, t: { list: Figure[]; last: Figure }) {
   const real = t.list.map((f) => f.value * (b.worth(f.period, t.last.period) ?? 1));
   return jumpIn(real) > 0 ? "" : wayOfPeople(real);
 }
@@ -269,6 +296,8 @@ function service(
       if ("hole" in got) return hole(b, question(b), `${name} spending`, got.hole, "spending");
       const { f } = got;
       if (tooOld(b, f)) return dated(b, question(b), "it costs", f, "spending");
+      const other = b.contradicted(f);
+      if (other) return against(b, question(b), f, other, name);
       const people = b.residents(f);
       const each = people ? f.value / people : undefined;
       if (got.soft)
@@ -306,8 +335,10 @@ function service(
 function spentOver(b: Book, category: string, what: string, question: string): Said | undefined {
   const measure = money_ + "spending";
   const local = b.isLocal(measure, category);
+  const doubted = b.all(measure, category).findLast((f) => b.contradicted(f));
   const list = b
     .all(measure, category)
+    .filter((f) => !b.contradicted(f))
     .filter((f) =>
       local
         ? !["partial", "provisional"].includes(f.status)
@@ -316,7 +347,11 @@ function spentOver(b: Book, category: string, what: string, question: string): S
   const cut = b.since(measure, category).from;
   const t = trend(b, { list: list.filter((f) => f.period >= cut), what, says: money, usd: true });
   const newest = list.at(-1);
-  if (!newest) return;
+  if (!newest) return doubted && against(b, question, doubted, b.contradicted(doubted)!);
+  const later =
+    doubted &&
+    doubted.period > newest.period &&
+    `The count for ${doubted.period.replace("FY", "")} isn’t here, because the Census Bureau’s count of jobs contradicts it.`;
   if (t) {
     const real = t.real ?? t.change;
     const way = wayOfMoney(b, t);
@@ -333,6 +368,7 @@ function spentOver(b: Book, category: string, what: string, question: string): S
           : t.real !== undefined && `It was ${money(t.last.value)}, and ${money(t.first.value)} before.`,
         way === "mixed" && between(t.list, money),
         !way && leapt,
+        later,
       ),
       cannot:
         !local && list.some((f) => f.period < cut)
@@ -350,7 +386,7 @@ function spentOver(b: Book, category: string, what: string, question: string): S
   return {
     question,
     say: `These records can’t say. It was **${money(newest.value)}** ${when(newest)}.`,
-    line: `It was ${money(old.value)} ${when(old)}, and it was counted another way in between.`,
+    line: join(`It was ${money(old.value)} ${when(old)}, and it was counted another way in between.`, later),
     as_of: bare(when(newest)),
     f: newest,
     big: money(newest.value),
@@ -377,6 +413,8 @@ const spending: Topic = {
     if ("hole" in got) return hole(b, question, "total spending", got.hole, "spending");
     const { f } = got;
     if (tooOld(b, f)) return dated(b, question, "it spends", f, "spending");
+    const other = b.contradicted(f);
+    if (other) return against(b, question, f, other);
     const people = b.kind !== "school" && b.kind !== "district" ? b.residents(f) : undefined;
     const each = people && f.value / people;
     if (got.soft) return unsure(b, question, each ? `${usd(each)} for each resident` : money(f.value), f);
@@ -404,6 +442,69 @@ const spending: Topic = {
     };
   },
   over: (b) => spentOver(b, "", "total spending", `Is ${b.name} spending more or less than before?`),
+};
+
+const income: Record<string, string> = {
+  "Property tax": "property tax",
+  "Sales tax": "sales taxes",
+  "Income tax": "income tax",
+  "Fees and charges": "fees and charges",
+  "From the state": "the state",
+  "From the federal government": "the federal government",
+};
+/** What a place takes in, and from whom. */
+const moneyIn: Topic = {
+  id: "money-in",
+  record: "taxes",
+  words:
+    /\bwhere\b.*\b(?:money|revenue|budget|funding)\b.*\b(?:comes?|coming) from\b|\bwhere\b.*\b(?:gets?|getting)\b.*\bmoney\b|\bmoney\b.*\b(?:takes?|taking|took|brings?) in\b|\b(?:takes?|taking|took|brings?) in\b.*\bmoney\b|\brevenues?\b|\bsources? of (?:its |their |the )?(?:money|funding|budget)\b|\bwho funds\b/,
+  not: /\b(?:schools?|students?|teachers?|property tax|sales tax|income tax)\b/,
+  with: "where money comes come coming from take takes in bring brings source sources revenue total fund funds funded funding get gets",
+  next: ["biggest", "property-tax", "spending"],
+  tell(b) {
+    if (b.kind === "school") return;
+    const question = `Where does ${spends(b)} get its money?`;
+    const got = b.money("revenue");
+    if (!got) return;
+    if ("hole" in got) return hole(b, question, "money coming in", got.hole, "taxes");
+    const { f } = got;
+    if (tooOld(b, f)) return dated(b, question, "it takes in", f, "taxes");
+    const people = b.kind === "district" ? undefined : b.residents(f);
+    const each = people && f.value / people;
+    if (got.soft)
+      return unsure(b, question, each ? `${usd(each)} for each resident` : money(f.value), f, "taxes");
+    const parts = Object.entries(income)
+      .flatMap(([category, name]) => {
+        const x = b.at(money_ + "revenue", f.period, category, b.rows);
+        return x && x.value > 0 ? [{ name, value: x.value }] : [];
+      })
+      .sort((x, y) => y.value - x.value);
+    const [top, next] = parts;
+    const share = (v: number) => percent((100 * v) / f.value);
+    return {
+      question,
+      say: top
+        ? `**${share(top.value)}** came from ${top.name}, ${when(f)}${next ? `, and ${share(next.value)} from ${next.name}` : ""}.`
+        : `**${money(f.value)}** came in, ${when(f)}.`,
+      line: join(
+        top && `It took in ${money(f.value)} in all${each ? `, or ${usd(each)} for each resident` : ""}.`,
+        [top, next].some((x) => x?.name === "fees and charges") &&
+          "Fees and charges can be water, power and trash bills, tickets and permits.",
+        b.parish(f) && `That is for all of ${b.parish(f)}, which it also governs.`,
+      ),
+      ...(parts.length > 1 && {
+        draw: {
+          as: "parts" as const,
+          what: "Where its money comes from",
+          rows: parts.slice(0, 6).map((x) => ({ name: cap(x.name), value: x.value, says: money(x.value) })),
+        },
+      }),
+      as_of: bare(when(f)),
+      f,
+      big: top ? share(top.value) : money(f.value),
+      tells: top ? `of its money comes from ${top.name}` : `came in ${when(f)}`,
+    };
+  },
 };
 
 /** What was bought to last: buildings, equipment and land. */
@@ -450,9 +551,9 @@ const biggest: Topic = {
   words:
     /\bspending (?:the )?most\b|\bmost(?: of)?(?: its| the| our| my)? (?:money|spending|budget)\b|\b(?:biggest|largest|top) (?:bill|spending|part|share|item)s?\b|\bwhere (?:does|do|is|did)\b.*\b(?:money|taxes|dollars|spending|budget)\b.*\bgo(?:es|ing)?\b|\bwhat (?:does|do|are|is)\b.*\bspending (?:its |the |our |my )?(?:money )?on\b|\bmoney (?:goes?|spending on)\b/,
   not: /\bstates?\b.*\bmost\b|\bshare of (?:its|their) (?:people|residents|population)\b/,
-  with: "priorities money tax taxes dollars",
+  with: "priorities money tax taxes dollars gets get",
   read: { us: "what-cities-spend-most-on" },
-  next: ["spending", "police", "debt"],
+  next: ["money-in", "spending", "police"],
   tell(b) {
     const m = money_ + "spending";
     const got = b.money("spending");
@@ -460,18 +561,34 @@ const biggest: Topic = {
     // The parts come from one file, so the whole has to be from the same one.
     const all = b.isLocal(m) ? b.all(m, "", b.rows).find((f) => f.period === b.edition()) : got.f;
     if (!all || b.guessed(all.period, "Spending")) return;
+    if (b.contradicted(all)) return;
+    const doubted: string[] = [];
     const lines = [...b.rows.figures]
       .filter(([k]) => k.startsWith(m + "|") && !k.endsWith("|"))
       .flatMap(([k, list]) => {
         const category = k.split("|")[1];
         const f = list.find((x) => x.period === all.period);
-        return f && f.value > 0 && category !== "Other services"
-          ? [{ name: parts[category] ?? category.toLowerCase(), f }]
-          : [];
+        const name = parts[category] ?? category.toLowerCase();
+        if (f && b.contradicted(f)) {
+          doubted.push(name);
+          return [];
+        }
+        return f && f.value > 0 && category !== "Other services" ? [{ name, f }] : [];
       })
       .sort((a, b) => b.f.value - a.f.value);
     const [top, next] = lines;
     if (!top) return;
+    const left = doubted.length > 0 && inWords(doubted);
+    // `biggest` in engine/facts.py decides if a number in doubt could be one of the largest. Then it names nothing.
+    if (left && !b.fact("biggest"))
+      return {
+        question: `What does ${spends(b)} spend the most on?`,
+        say: `These records can’t say.`,
+        line: `Two counts contradict each other on ${left}, so nobody can say how large that part is.`,
+        as_of: bare(when(all)),
+        f: all,
+        covers: "only what the two counts agree on",
+      };
     const share = (100 * top.f.value) / all.value;
     return {
       question: `What does ${spends(b)} spend the most on?`,
@@ -483,6 +600,8 @@ const biggest: Topic = {
       line: join(
         `That is ${money(top.f.value)}.`,
         next && `Next ${/s$/.test(next.name) ? "come" : "comes"} ${next.name}, with ${money(next.f.value)}.`,
+        left &&
+          `The number for ${left} isn’t in this list, because another count contradicts it.`,
       ),
       draw: {
         as: "parts",
@@ -517,6 +636,21 @@ const debt: Topic = {
         line: "Some places that owe money leave that line out, so ask the place itself.",
       };
     const { f } = got;
+    const other = b.contradicted(f);
+    const end = /^\d{4}-\d\d/.test(f.through)
+      ? `${months[+f.through.slice(5, 7) - 1]} ${f.through.slice(0, 4)}`
+      : f.period.replace("FY", "");
+    if (other)
+      return {
+        question,
+        say: `The Census Bureau’s count says **${money(f.value)}** at the end of ${end}.`,
+        line: other,
+        as_of: end,
+        f,
+        covers: "a debt that the interest paid on it doesn’t fit",
+        big: money(f.value),
+        tells: `owed at the end of ${end}, by a count that the interest doesn’t fit`,
+      };
     if (got.soft) return unsure(b, question, money(f.value), f, "audits");
     const people = b.kind !== "school" && b.kind !== "district" ? b.residents(f) : undefined;
     const income = b.at(money_ + "revenue", f.period, "", b.rows);
@@ -524,9 +658,6 @@ const debt: Topic = {
       income && income.value > 1e6 && income.status !== "estimated" && !b.guessed(f.period, "Money in")
         ? Math.round((12 * f.value) / income.value)
         : undefined;
-    const end = /^\d{4}-\d\d/.test(f.through)
-      ? `${months[+f.through.slice(5, 7) - 1]} ${f.through.slice(0, 4)}`
-      : f.period.replace("FY", "");
     return {
       question,
       say: `**${money(f.value)}** at the end of ${end}.`,
@@ -551,7 +682,7 @@ const debt: Topic = {
   over(b) {
     const list = b
       .all(money_ + "debt")
-      .filter((f) => f.status !== "estimated" && !b.guessed(f.period, "Debt"));
+      .filter((f) => f.status !== "estimated" && !b.guessed(f.period, "Debt") && !b.contradicted(f));
     const t = trend(b, { list, what: "debt at the end of the year", says: money, usd: true });
     if (!t) return;
     const real = t.real ?? t.change;
@@ -619,9 +750,9 @@ const taxBill: Topic = {
       question: `What does a typical homeowner in ${b.name} pay in property tax?`,
       say: `**${cap(says)}** a year, for a typical homeowner.`,
       line: join(
-        all && `For all of ${b.home!.place.name} it is ${usd(all.value)}.`,
-        `That is the whole bill, for schools, county, city and others. Owners told ${survey}.`,
-        !f && "The survey gives no closer number.",
+        all && `Across ${b.home!.place.name} it is ${usd(all.value)}.`,
+        "That is the whole bill, for schools, county, city and others, as homeowners told the Census Bureau.",
+        !f && "The Census Bureau gives no closer number.",
       ),
       cannot: "It can’t say what one home pays, or why a bill went up.",
       as_of: "2020 to 2024",
@@ -715,44 +846,28 @@ const propertyTax: Topic = {
     };
   },
 };
-/** "Why is my property tax going up?" has no answer here, and three numbers that help. */
+/** "Why is my property tax going up?" The words for it are here, and the answer is in tax-up.ts. */
 const taxWhy: Topic = {
-  id: "property-tax-why",
+  ...taxUp,
   parts: [rental],
-  record: "taxes",
-  words:
-    /\bwhy\b.*\b(?:tax|taxes|bill)\b|\b(?:tax|taxes|tax bills?)\b.*\b(?:going up|go up|goes up|went up|gone up|ris\w+|rose|raised|increas\w*|jump\w*|so high|too high|higher|expensive|doubled?)\b|\bwho raised\b.*\btax/,
-  not: /\b(?:sales|income tax|gas)\b/,
-  with: "bill bills homeowner home house property tax taxes high higher expensive jump jumped so much raise raised increase paying pay double doubled",
-  read: { wa: "who-raised-my-property-tax" },
-  next: ["tax-bill", "property-tax", "biggest"],
-  tell(b) {
-    const bill = taxBill.tell(b);
-    const t = collected(b);
-    if (!bill && !t) return;
-    return {
-      question: `Why is property tax going up in ${b.name}?`,
-      instead: "The records don’t say why.",
-      say: bill
-        ? bill.say
-            .replace("for a typical homeowner", "is what a typical homeowner pays")
-            .replace(" a year,", " a year")
-        : `**${money(t!.last.value)}** is what it ${takes(b)}ed ${when(t!.last)}.`,
-      line: join(
-        // Few states tax homes themselves, so theirs says nothing about a bill.
-        t &&
-          b.kind !== "state" &&
-          `The ${noun(b)} itself ${takes(b)}ed ${money(t.last.value)} ${when(t.last)}, and ${money(t.first.value)} ${when(t.first)}.`,
-        "A bill also has parts for schools, the county and others, and it follows what the home is worth.",
-      ),
-      cannot: "The county’s assessor can say what changed on one home.",
-      draw: t?.draw,
-      as_of: bill?.as_of ?? bare(when(t!.last)),
-      f: bill?.f ?? t!.last,
-      big: bill?.big ?? money(t!.last.value),
-      tells: bill?.tells ?? "in property tax",
-    };
-  },
+  surely:
+    /\bwhy\b.{0,60}?\b(?:property|real estate|house|home|school) tax(?:es)?\b.{0,40}?\b(?:go(?:es|ing)? up|went up|gone up|so high|jump\w*|increas\w*|higher|doubled?|ris\w+|rose)\b/,
+  /* A bill, a levy, an assessment or the money a bank keeps for it: people name whichever letter came. */
+  words: new RegExp(
+    [
+      /\bwhy\b.*\b(?:tax|taxes|tax bill|bill)\b/,
+      /\b(?:tax|taxes|tax bills?|lev(?:y|ies)|assessments?|assessed values?)\b.*\b(?:going up|go up|goes up|went up|gone up|ris\w+|rose|raised|increas\w*|jump\w*|hikes?|so high|too high|higher|expensive|doubled?)\b/,
+      /\bwho raised\b.*\btax/,
+      /\braised (?:my|our|the)\b.*\btax/,
+      /\bdid\b.*\braise\b.*\btax/,
+      /\bescrow\b/,
+      /\bmortgage payments?\b.*\btax/,
+    ]
+      .map((r) => r.source)
+      .join("|"),
+  ),
+  not: /\b(?:sales|income|gas|payroll|social security|medicare)\b/,
+  with: "bill bills homeowner homeowners home house property real estate tax taxes high higher expensive jump jumped so much raise raised raising increase paying pay double doubled hike hikes levy levies school schools county assessment assessments assessed value escrow shortage mortgage payment because come making responsible keep half percent",
 };
 /** What Washington writes for each $1,000 of a home. Other states keep theirs in a file of their own. */
 const taxRate: Topic = {
@@ -926,7 +1041,7 @@ const people: Topic = {
         say: `**${count(t.last.value)}** people in ${t.last.period}, and ${count(from.value)} in ${from.period}.`,
         line: lived.big
           ? border
-          : "Most of the change came in one year, so it can also be a border that moved or a corrected count.",
+          : "The count changed a lot in a single year, so it can also be a border that moved or a corrected count.",
         draw: t.draw,
         as_of: `${month} ${t.last.period}`,
         f: t.last,
@@ -990,7 +1105,8 @@ function offense(
   const measure = (b: Book) => `${crime}${force(b)}_${what}`;
   const area = (b: Book) =>
     ["sheriff", "county_police"].includes(force(b)) && "Cities with their own police aren’t in it.";
-  const list = (b: Book) => b.all(measure(b), only).filter((f) => f.period >= "2022" && f.status !== "partial");
+  const list = (b: Book) =>
+    b.all(measure(b), only).filter((f) => f.period >= "2022" && f.status !== "partial");
   /** The FBI's yearly tables leave a few departments out, and its file of monthly reports has them. */
   const monthly = (f: Figure) =>
     f.status === "provisional" &&
@@ -1026,10 +1142,13 @@ function offense(
       const each = f.value >= 20 && !only ? rate(b, f) : undefined;
       const police = b.policed(f);
       const before = only ? b.at(measure(b), String(+f.period - 1), only) : undefined;
-      const all = b.home && b.forState(`${crime}estimated_${what}`, f.period);
+      // The state counts other things as violent than the FBI does.
+      const all = b.isLocal(measure(b)) ? undefined : b.forState(`${crime}estimated_${what}`, f.period);
       const allPeople = b.home && b.forState(crime + "crime_population", f.period);
       return {
-        question: only ? `How many ${name} were there in ${b.name}?` : `How much ${plain} is there in ${b.name}?`,
+        question: only
+          ? `How many ${name} were there in ${b.name}?`
+          : `How much ${plain} is there in ${b.name}?`,
         say: each
           ? `**${number(each)}** ${name} for every 1,000 people, reported in ${f.period}.`
           : `**${many(f.value, name.replace(/s$/, ""), name)}** reported in ${f.period}.`,
@@ -1063,18 +1182,20 @@ function offense(
       const others = b.policed(t.last);
       const which = t.change > 0 ? "more" : "fewer";
       const by = counts[force(b)];
-      const same = way !== "up" && way !== "down";
+      const record = way === "lowest" || way === "highest";
+      const turned = record || way === "up" || way === "down";
+      const newest = many(t.last.value, name.replace(/s$/, ""), name);
       return {
-        question: `Is ${plain} going up or down in ${b.name}?`,
-        word: wordOf(way, "Up.", "Down."),
-        say: same
-          ? `${way ? by + " " : ""}**${many(t.last.value, name.replace(/s$/, ""), name).replace(/ .*/, "")}** ${t.last.value === 1 ? name.replace(/s$/, "") : name} in ${t.last.period}, and ${count(t.first.value)} in ${t.first.period}.`
-          : `${by} **${percent(Math.abs(t.change))}** ${which} ${name} in ${t.last.period} than in ${t.first.period}.`,
+        question: `${plain.endsWith("s") ? "Are" : "Is"} ${plain} going up or down in ${b.name}?`,
+        word: record ? recordOf(way, counted.length) : wordOf(way, "Up.", "Down."),
+        say: turned
+          ? `${by} **${percent(Math.abs(t.change))}** ${which} ${name} in ${t.last.period} than in ${t.first.period}.`
+          : `${way ? by + " " : ""}**${count(t.last.value)}** ${newest.replace(/^\S+ /, "")} in ${t.last.period}, and ${count(t.first.value)} in ${t.first.period}.`,
         line: join(
-          !same && `${count(t.last.value)} ${name}, from ${count(t.first.value)}.`,
+          turned && `${count(t.last.value)} ${name}, from ${count(t.first.value)}.`,
           at > 0 &&
             `The count went from ${count(counted[at - 1])} in ${t.list[at - 1].period} to ${count(counted[at])} in ${t.list[at].period}. ${force(b) === "estimated" ? "A change this big in one year can be a new way of counting." : "Police departments change how they count, and the FBI’s file doesn’t say if this one did."}`,
-          way === "mixed" && between(t.list, count),
+          (record || way === "mixed") && between(t.list, count),
           few && "With so few, chance alone moves the number from one year to the next.",
           !few &&
             at < 0 &&
@@ -1091,10 +1212,12 @@ function offense(
         as_of: t.last.period,
         f: t.last,
         covers: `only ${name}`,
-        big: same ? "The same" : percent(Math.abs(t.change)),
-        tells: same
-          ? `${name} in ${t.last.period} as in ${t.first.period}`
-          : `${which} ${name} in ${t.last.period} than in ${t.first.period}`,
+        big: turned ? percent(Math.abs(t.change)) : way === "same" ? "About as many" : count(t.last.value),
+        tells: turned
+          ? `${which} ${name} in ${t.last.period} than in ${t.first.period}`
+          : way === "same"
+            ? `${name} in ${t.last.period} as in ${t.first.period}`
+            : `${newest.replace(/^\S+ /, "")} in ${t.last.period}, and ${count(t.first.value)} in ${t.first.period}`,
       };
     },
   };
@@ -1261,7 +1384,10 @@ const pay: Topic = {
     return {
       question: `What does ${b.name} pay the people who work for it?`,
       say: `**${money(f.value)}** in one month, ${month(f.period)}, for ${many(all.value, "job")}.`,
-      line: `The record adds up full-time and part-time jobs of every kind, so it can’t say what one ${b.kind === "school" ? "teacher" : "job"} pays.`,
+      line: join(
+        `The record adds up full-time and part-time jobs of every kind, so it can’t say what one ${b.kind === "school" ? "teacher" : "job"} pays.`,
+        b.contradicted(f),
+      ),
       as_of: month(f.period),
       f,
       covers: "all jobs together, in one month",
@@ -1271,6 +1397,32 @@ const pay: Topic = {
     };
   },
 };
+/** What the police or the fire department pays out in a month, for everybody in it. */
+const crewPay = (id: string, category: string, words: RegExp, ask: string, next: string[]): Topic => ({
+  id,
+  record: "services",
+  words: new RegExp(
+    `\\b(?:how much|what)\\b.*(?:${words.source}).*\\b(?:make|makes|earn|earns|paid|pay)\\b|(?:${words.source})(?: \\w+)? \\b(?:pay|salar(?:y|ies)|wages?)\\b|\\b(?:pay|salar(?:y|ies)|wages?) (?:of|for) (?:the )?(?:${words.source})`,
+  ),
+  not: /\b(?:property|tax\w*|spending|chief|fines?|tickets?)\b/,
+  with: "police officers officer sheriff deputies fire staff department starting average pay paid salary salaries wage wages earn earns make makes",
+  next,
+  tell(b) {
+    const f = b.last(jobs + "payroll", category);
+    const all = f && b.at(jobs + "employees", f.period, category);
+    if (!f?.value || !all?.value) return;
+    return {
+      question: `What does ${b.name} pay its ${ask}?`,
+      say: `**${money(f.value)}** in one month, ${month(f.period)}, for ${many(all.value, "job")}.`,
+      line: "The record adds up full-time and part-time jobs of every kind, so it can’t say what one job pays.",
+      as_of: month(f.period),
+      f,
+      covers: `all jobs in its ${ask} together, in one month`,
+      big: money(f.value),
+      tells: `in pay in ${month(f.period)}, for ${many(all.value, "job")}`,
+    };
+  },
+});
 const work = "about-jobs/";
 const unemployment: Topic = {
   id: "unemployment",
@@ -1422,13 +1574,23 @@ const registered: Topic = {
     const f = b.last(elections + "registered");
     if (!f) return;
     const active = b.at(elections + "registered_active", f.period);
+    // More than live there is no sign of anything by itself, so the sentence stands with it and names who says so.
+    const [more, report] = b.contradicted(f)?.split(" Source: ") ?? [];
     return {
       question: `How many people are registered to vote in ${b.name}?`,
       say: `**${count(f.value)}** in November ${f.period}.`,
       line: join(
         active && active.value < f.value && `${count(active.value)} of them were listed as active.`,
+        more?.replace(/^That is/, "The whole list is"),
         "The local election office has today’s number.",
       ),
+      ...(report && {
+        source: {
+          name: "U.S. Election Assistance Commission",
+          url: report,
+          page: publicBase + "/us/elections-run",
+        },
+      }),
       as_of: "November " + f.period,
       f,
       big: count(f.value),
@@ -1591,7 +1753,12 @@ const water: Topic = {
       .map((k) => b.last(drink + "other_violations", k.split("|")[1])!)
       .filter((f) => f?.value)
       .sort((x, y) => y.value - x.value)
-      .map((f) => f.category[0].toLowerCase() + f.category.slice(1) + (others > f.value ? ` (${count(f.value)})` : ""));
+      .map(
+        (f) =>
+          f.category[0].toLowerCase() +
+          f.category.slice(1) +
+          (others > f.value ? ` (${count(f.value)})` : ""),
+      );
     return {
       question: `Has ${whose(b.name)} drinking water broken health rules?`,
       // People ask if it is safe, and no record can say that. So that comes first.
@@ -2108,6 +2275,7 @@ const homeless: Topic = {
 
 const share = (v: number) => percent(v);
 export const topics: Topic[] = [
+  receiptTopic,
   taxWhy,
   taxRate,
   congress,
@@ -2137,6 +2305,12 @@ export const topics: Topic[] = [
       next: ["fire", "staff", "police"],
     },
   ),
+  crewPay("police-pay", "Police", /\bpolice(?: officers)?\b|\bsheriffs?\b|\bdeputies\b/, "police", [
+    "police-staff",
+    "police",
+    "pay",
+  ]),
+  crewPay("fire-pay", "Fire", /\bfire\b/, "fire department", ["fire-staff", "fire", "pay"]),
   pay,
   service(
     "water-spending",
@@ -2242,6 +2416,18 @@ export const topics: Topic[] = [
   taxBill,
   propertyTax,
   stateTaxes,
+  moneyIn,
+  service(
+    "interest",
+    "Interest on debt",
+    "interest on its debt",
+    /\binterest\b.*\b(?:debts?|bonds?|loans?|borrow\w*|owes?)\b|\b(?:debts?|bonds?|loans?|borrow\w*|owes?)\b.*\binterest\b/,
+    {
+      not: /\binterest rates?\b/,
+      with: "interest debt debts bond bonds loan loans borrowed borrowing owe owes pay paid paying",
+      next: ["debt", "spending", "biggest"],
+    },
+  ),
   debt,
   districts,
   federal,
@@ -2454,6 +2640,7 @@ export const topicOf = new Map([...topics, ...taxTopics].map((t) => [t.id, t]));
 /** What a subject is called in a heading when we don't have it, and no table in subjects.ts names it. */
 export const called: Record<string, string> = {
   "property-tax-why": "the property tax rate",
+  receipt: "who gets the property tax",
   "tax-rate": "the property tax rate",
   congress: "the members of Congress",
   registered: "the number of registered voters",
@@ -2461,6 +2648,8 @@ export const called: Record<string, string> = {
   "police-staff": "the size of the police department",
   "fire-staff": "the size of the fire department",
   pay: "the pay of public workers",
+  "police-pay": "the pay of the police",
+  "fire-pay": "the pay of the fire department",
   water: "tests of the drinking water",
   building: "building projects",
   teachers: "the number of teachers",
@@ -2468,6 +2657,7 @@ export const called: Record<string, string> = {
   "child-poverty": "child poverty",
   transit: "spending on buses and trains",
   biggest: "what the money goes to",
+  "money-in": "where the money comes from",
   governments: "the number of local governments",
   "federal-money": "federal money",
   "weekly-pay": "weekly pay",
@@ -2476,6 +2666,12 @@ export const called: Record<string, string> = {
   people: "the number of people",
   students: "the number of students",
   graduation: "the graduation rate",
+  murder: "the number of murders",
+  robbery: "the number of robberies",
+  assault: "the number of serious assaults",
+  burglary: "the number of burglaries",
+  "vehicle-theft": "the number of vehicle thefts",
+  schools: "the number of schools",
 };
 export const first: Record<string, string[]> = {
   city: [

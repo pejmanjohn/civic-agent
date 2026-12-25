@@ -1,6 +1,7 @@
 import { spawn, execFile, execFileSync } from "node:child_process";
-import { constants, cpSync, rmSync } from "node:fs";
+import { constants, cpSync, readdirSync, rmSync } from "node:fs";
 import { once } from "node:events";
+import { availableParallelism } from "node:os";
 import { promisify } from "node:util";
 
 import { setTimeout as delay } from "node:timers/promises";
@@ -23,7 +24,10 @@ const groups = [
     "test/sql.test.mjs",
     "test/publish.test.mjs",
     "test/years.test.mjs",
+    "test/hide.test.mjs",
+    "test/people.test.mjs",
     "test/sync.test.mjs",
+    "test/numbers.test.mjs",
   ],
   [
     "test/figures.test.mjs",
@@ -32,6 +36,10 @@ const groups = [
     "test/neighbors.test.mjs",
     // Not in the next group, which already asks close to what one visitor may ask in a minute.
     "test/taxes.test.mjs",
+    "test/tax-up.test.mjs",
+    "test/my-bill.test.mjs",
+    "test/evidence.test.mjs",
+    "test/state-numbers.test.mjs",
   ],
   [
     "test/grammar.test.mjs",
@@ -48,6 +56,7 @@ const groups = [
     "test/keep.test.mjs",
     "test/fit.test.mjs",
     "test/look.test.mjs",
+    "test/top.test.mjs",
   ],
   ["test/next.test.mjs"],
   // Fifth, because it finds its pretend GitHub by counting from here.
@@ -61,6 +70,9 @@ const groups = [
   const state = ".local/test-state-" + i;
   const env = {
     ...process.env,
+    // Without this the local server asks Cloudflare where this computer stands, and that state decides which Springfield
+    // somebody means. GitHub's computers stand in several. Now every visitor of the tests is in Texas.
+    CLOUDFLARE_CF_FETCH_ENABLED: "false",
     MCP_LOCAL_STATE: state,
     TEST_URL: `http://127.0.0.1:${port}/mcp`,
     // This stands in for GitHub. The test that needs it answers there.
@@ -69,6 +81,12 @@ const groups = [
   };
   return { files, port, state, env, log: "" };
 });
+
+// A test file that nobody runs protects nobody.
+const lost = readdirSync("test").filter(
+  (f) => f.endsWith(".test.mjs") && !groups.some((g) => g.files.includes("test/" + f)),
+);
+if (lost.length) throw new Error("In no group of test/run.mjs: " + lost.join(", "));
 
 async function start(group) {
   rmSync(group.state, { recursive: true, force: true });
@@ -81,7 +99,7 @@ async function start(group) {
   group.server.stderr.on("data", (chunk) => {
     group.log = (group.log + chunk).slice(-40_000);
   });
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 1500; i++) {            // Up to five minutes. When it stops, we hear it at once.
     if (group.server.exitCode !== null) throw new Error("cf dev stopped. " + group.log);
     const up = await fetch(new URL("/", group.env.TEST_URL)).then(
       (r) => r.ok,
@@ -104,30 +122,48 @@ async function check(group) {
   // What the Worker itself said when something broke, so that a test that fails once can be explained afterward.
   const said = group.log.split("\n").filter((line) => /error/i.test(line));
   if (run.child.exitCode) throw new Error("Failed: " + files.join(" ") + "\nThe Worker said:\n" + said.slice(-30).join("\n"));
-  // Side by side, because on a busy computer 125 in a row can take longer than the minute they are counted in.
+  // One address gets 120 a minute. The minute can end halfway, and a slow computer needs long for 120, so it goes on until one is turned away.
   let statuses = [];
-  for (let i = 0; i < 13 && !statuses.includes(429); i++)
-    statuses = await Promise.all(Array.from({ length: 10 }, () => fetch(env.TEST_URL).then((r) => r.status)));
+  for (let i = 0; i < 60 && !statuses.includes(429); i++)
+    statuses = await Promise.all(Array.from({ length: 25 }, () => fetch(env.TEST_URL).then((r) => r.status)));
   assert.ok(statuses.includes(429));
 }
 
-try {
-  await Promise.all(groups.map(start));
-  const done = await Promise.allSettled(groups.map(check));
-  const failed = done.flatMap((d) => (d.status === "rejected" ? [d.reason.message] : []));
-  if (failed.length) throw new Error(failed.join("\n"));
-  console.log("Verified per-client rate limit");
-} finally {
-  for (const { server, state } of groups) {
-    if (server && server.exitCode === null) {
-      const gone = once(server, "exit");
-      try {
-        process.kill(-server.pid, "SIGTERM");
-        await gone;
-      } catch {
-        // It stopped by itself.
-      }
+async function stop(group) {
+  const { server, state } = group;
+  group.server = undefined;
+  if (server && server.exitCode === null) {
+    const gone = once(server, "exit");
+    try {
+      process.kill(-server.pid, "SIGTERM");
+      await gone;
+    } catch {
+      // It stopped by itself.
     }
-    rmSync(state, { recursive: true, force: true });
   }
+  rmSync(state, { recursive: true, force: true });
 }
+
+// A question gets four seconds. On GitHub's four processors, all groups at once made one take longer, so there it's two groups at a time.
+const atOnce = Math.max(2, Math.floor(Number(process.env.MCP_TEST_CPUS || availableParallelism()) / 2));
+const failed = [];
+const waiting = groups.values();
+try {
+  await Promise.all(
+    Array.from({ length: atOnce }, async () => {
+      for (const group of waiting) {
+        try {
+          await start(group);
+          await check(group);
+        } catch (error) {
+          failed.push(error.message);
+        }
+        await stop(group);
+      }
+    }),
+  );
+} finally {
+  await Promise.all(groups.map(stop));
+}
+if (failed.length) throw new Error(failed.join("\n"));
+console.log(`Verified per-client rate limit, ${groups.length} groups, ${atOnce} at a time`);

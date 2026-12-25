@@ -85,7 +85,7 @@ const show = (v: number, unit: Track["unit"]) =>
 const label = (period: string) => period.replace("FY", "");
 
 export const asksChange = (question: string) =>
-  /\b(?:going (?:up|down)|gone (?:up|down)|ris(?:e|es|ing|en)|rose|fall(?:s|ing|en)?|fell|drop(?:s|ped|ping)?|increas\w*|decreas\w*|grow\w*|grew|shr[iau]nk\w*|chang\w*|used to|(?:more|less|fewer|higher|lower)\b.*\bthan (?:before|last year|(?:it|they|we) (?:was|were|did)|(?:in )?(?:19|20)\d\d|\w+ years ago)|(?:more or (?:less|fewer))|(?:are|is) (?:more|fewer) (?:people|students|kids|crimes?)\b|(?:gain|los)ing (?:\w+ )?(?:people|students|kids|pupils|children|residents)|fewer (?:students|kids|pupils|children|people)|since (?:19|20)\d\d|trend\w*|getting (?:better|worse|bigger|smaller)|(?:last|past) (?:couple|few|\w+) (?:of )?years|over (?:the years|time))\b/i.test(
+  /\b(?:go(?:es|ing|ne)? (?:up|down)|went (?:up|down)|ris(?:e|es|ing|en)|rose|fall(?:s|ing|en)?|fell|drop(?:s|ped|ping)?|increas\w*|decreas\w*|grow\w*|grew|shr[iau]nk\w*|chang\w*|used to|(?:more|less|fewer|higher|lower)\b.*\bthan (?:before|last year|(?:it|they|we) (?:was|were|did)|(?:in )?(?:19|20)\d\d|\w+ years ago)|(?:more|less|fewer|higher|lower)(?: \w+){0,3} this year|(?:more or (?:less|fewer))|(?:are|is) (?:more|fewer) (?:people|students|kids|crimes?)\b|(?:gain|los)ing (?:\w+ )?(?:people|students|kids|pupils|children|residents)|fewer (?:students|kids|pupils|children|people)|since (?:19|20)\d\d|trend\w*|getting (?:better|worse|bigger|smaller)|(?:last|past) (?:couple|few|\w+) (?:of )?years|over (?:the years|time))\b/i.test(
     question,
   );
 
@@ -119,7 +119,8 @@ export async function overTime(env: Databases, place: One, question: string) {
     ).bind(place.pk, id, category),
     env.DB_us.prepare(
       `SELECT n.period,n.kind,n.note FROM notes n WHERE (n.place=?1 OR n.place=(SELECT pk FROM places WHERE id='us') AND n.kind='series_break')
-        AND n.measure=(SELECT pk FROM measures WHERE id=?2) AND n.category=?3 AND n.kind IN ('series_break','likely_error','partial')`,
+        AND (n.measure=(SELECT pk FROM measures WHERE id=?2) AND n.category=?3 AND n.kind IN ('series_break','likely_error','partial','contradicts')
+          OR n.kind='jumps' AND ?2 LIKE 'us/spending-governments/%')`,
     ).bind(place.pk, id, category),
   ]);
   const doubted = new Set(notes.results.filter((n) => n.kind !== "series_break").map((n) => n.period));

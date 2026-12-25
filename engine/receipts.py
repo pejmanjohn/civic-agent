@@ -394,7 +394,7 @@ class Receipts:
         others = f" {others[0].upper()}{others[1:]}." if others else ""
         say = f"{slip['foot'][:-1]} of the property tax in {where}{by_rates if guess else f' in {year}'}{', and it runs the schools too' if 'schools' in lines[0]['who'] else ''}." if len(lines) == 1 else f"{slip['foot'][:-1]}{' of' if hall['amount'] else ' of the'} property tax {'charged in' if slip['of'] == 'county' else 'in'} {where}{by_rates if guess else f' in {year}'}.{others}"
         cent = f"{hall['cents']} cent{'' if hall['cents'] == 1 else 's'}"
-        return dict(id="receipt", record="taxes", question=f"Where does property tax go in {where}?", say=say, short=cent,
+        return dict(id="receipt", record="taxes", question=f"Where does property tax go in {where}?", say=say, lead=len(say) - len(others), short=cent,
                     label=f"of every property tax dollar went to {hall['name'][0].lower() + hall['name'][1:] if hall.get('hall') else hall['name']}, {slip['year']}",
                     source=slip.pop("source"), by=slip["by"], url=slip["url"], through=f"{number(slip['year'])}-12-31", topic="housing", receipt=slip)
 

@@ -53,13 +53,19 @@ test("one chamber, for a town that is split", async () => {
 
 test("both positions of a House district, and the empty one", async () => {
   const r = await find("Who represents Spokane in the Washington House?");
-  assert.match(r.summary, /District 3, with 90% of its land: Bo Lower and Cy Lower\. District 6, with 10%: Ed Lower and an empty seat\./);
+  assert.match(
+    r.summary,
+    /District 3, with 90% of its land: Bo Lower and Cy Lower\. District 6, with 10%: Ed Lower and an empty seat\./,
+  );
   assert.doesNotMatch(r.summary, /Upper/);
 });
 
 test("a term that is over, and nobody here to follow", async () => {
   const r = await find("who is the state senator for Walla Walla");
-  assert.match(r.summary, /^Walla Walla is in District 16 of the Washington State Senate\. New members started on December 1, 2026/);
+  assert.match(
+    r.summary,
+    /^Walla Walla is in District 16 of the Washington State Senate\. New members started on December 1, 2026/,
+  );
   assert.doesNotMatch(JSON.stringify(r), /Old Upper/);
 });
 
@@ -74,16 +80,25 @@ test("a chamber that is only partly up to date doesn't count its parties", async
 
 test("until the new members start, people sit for the older lines", async () => {
   const r = await find("state senator for Bellevue, WA");
-  assert.match(r.summary, /^Ana Upper represents Bellevue in the Washington State Senate, for District 3\. Washington drew new districts\. They start on January 1, 2099/);
+  assert.match(
+    r.summary,
+    /^Ana Upper represents Bellevue in the Washington State Senate, for District 3\. Washington drew new districts\. They start on January 1, 2099/,
+  );
 });
 
 test("a whole state, one district, and a member by name", async () => {
   const parties = await find("which party controls the Washington State House?");
-  assert.match(parties.summary, /^The Washington House of Representatives has 98 seats: 3 Republicans, 1 Democrat and 1 empty\./);
+  assert.match(
+    parties.summary,
+    /^The Washington House of Representatives has 98 seats: 3 Republicans, 1 Democrat and 1 empty\./,
+  );
   const district = await find("who represents district 6 in the Washington state senate");
   assert.match(district.summary, /^District 6 of the Washington State Senate: Di Upper\./);
   const person = await find("Is Ed Lower a state representative in Washington?");
-  assert.match(person.summary, /^Ed Lower sits in the Washington House of Representatives for District 6, Position 1\. Republican\./);
+  assert.match(
+    person.summary,
+    /^Ed Lower sits in the Washington House of Representatives for District 6, Position 1\. Republican\./,
+  );
 });
 
 test("a state whose roster isn't here gets the state's own finder, and no names", async () => {
@@ -98,7 +113,10 @@ test("no place, and a vote we don't hold", async () => {
   const r = await find("who is my state senator?");
   assert.ok(r.clarify);
   const vote = await find("how did Spokane's state senators vote on the budget");
-  assert.match(vote.summary, /^The records here don’t have votes in the Washington legislature yet\. Don’t guess/);
+  assert.match(
+    vote.summary,
+    /^The records here don’t have votes in the Washington legislature yet\. Don’t guess/,
+  );
 });
 
 test("who represents a town: Congress first, then the state", async () => {

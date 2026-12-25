@@ -752,6 +752,9 @@ def _show(item) -> str:
     elif item.kind == "update":
         lines = [f"BRING UP TO DATE {item.id}", *about, "", f"Work in: {there}", "Look on its official page for a newer edition, and add the new year to the folder that is there, as in " + ("docs/table.md." if table else "skills/add-a-place/SKILL.md, steps 3 to 6."),
                  f'Not out yet? ./civic next --skip {item.id} "not out yet"']
+        years = item.row.get("years")
+        if isinstance(years, list) and years and all(type(y) is int for y in years):          # Not a newer one: the year that a question lacks, from the file above.
+            lines[-2:] = [f"1. cd {there} && ./civic new {item.id} --numbers", f"2. Stay in that folder. The file above has {' and '.join(map(str, years))}. Add it to the record that is there, as in docs/table.md."]
     elif item.row.get("row"):
         lines = [f"FIND {item.id}", *about, "", f"1. cd {there} && ./civic row {item.id}", "2. Stay in that folder. It shows what our list says about this file, and what is missing. Find that out, and write it with the same command. There is no record to add."]
     elif item.kind == "confirm":

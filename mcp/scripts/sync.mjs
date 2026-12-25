@@ -9,6 +9,7 @@ import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 import { tooFast } from "./local.ts";
+import { anew, numbersOf } from "./numbers.mjs";
 
 // A change to how parts are cut or hashed needs a new number, so that no older fingerprint is trusted.
 const FORMAT = 1;
@@ -238,9 +239,11 @@ async function theirRows(target, t, w) {
  * Reads what the target holds and works out what to write. Nothing is written here.
  * `trust: false` reads every row and believes no fingerprint. `whole: true` only asks whether the target
  * holds all of it already, and stops reading at the first row that differs: then `differs` is set.
- * `refill` names tables to make again from nothing.
+ * `refill` names tables to make again from nothing. `numbers` are the numbers the database the site reads gives
+ * its places and the like, when that isn't the target: a file that would number them anew is refused here,
+ * before anything is written, whoever calls and whatever the target.
  */
-export async function plan(path, target, { trust = true, whole = false, refill = [] } = {}) {
+export async function plan(path, target, { trust = true, whole = false, refill = [], numbers } = {}) {
   const db = new DatabaseSync(path, { readOnly: true });
   const steps = { digest: digestOf(path), same: false, marks: false, written: 0, read: 0, older: [], drops: [], creates: [], tables: [], after: [], db };
   const want = objects(db),
@@ -250,6 +253,12 @@ export async function plan(path, target, { trust = true, whole = false, refill =
   const has = (table) => have.some((h) => h.type === "table" && h.name === table);
   const said = has("civic_release") ? (await target.read("SELECT digest FROM civic_release")).flat() : [];
   if (trust && said.includes(steps.digest)) return db.close(), { ...steps, same: true };
+  const numbered = have.some((h) => h.type === "table" && /pk INTEGER PRIMARY KEY/.test(h.sql));
+  const refused = anew(db, numbers ?? (numbered ? await numbersOf(target.read) : {}));
+  if (refused) {
+    db.close();
+    throw new Error(refused);
+  }
 
   // Fingerprints kept in an older shape are thrown away, and every row is read once.
   const older = have.some((h) => h.name === "civic_parts" && h.sql !== PARTS.replace(" IF NOT EXISTS", ""));
@@ -336,7 +345,7 @@ export async function plan(path, target, { trust = true, whole = false, refill =
       stop ||= (whole && w.written > 0) || (rows >= REFILL && cost > rows * t.trees);
     });
     if (stop && whole) return differs();
-    if (stop) return db.close(), plan(path, target, { trust, refill: [...refill, t.table] });
+    if (stop) return db.close(), plan(path, target, { trust, numbers, refill: [...refill, t.table] });
     // Read in full and found right, with its fingerprints: there is nothing to write for it.
     const work = windows.filter((w) => empty || w.put.length || w.drop.length || !w.parts.every(right));
     const redo = new Set(work.flatMap((w) => w.parts.map((p) => p.start))),
@@ -419,6 +428,18 @@ export async function apply(steps, target) {
   const mine = db.prepare(SCHEMA);
   mine.setReturnArrays(true);
   if (schema(await target.read(SCHEMA)) !== schema(mine.all())) throw new Error("The tables do not match the file.");
+  // Fingerprints say what was written. This counts what is there, in one request: a table that lost rows some
+  // other way would keep its fingerprints, and the server would read it as whole.
+  const tables = shapes(db).map((t) => t.table);
+  const [theirs = []] = tables.length ? await target.read(`SELECT ${tables.map((t) => `(SELECT count(*) FROM ${name(t)})`).join(",")}`) : [];
+  for (const [i, table] of tables.entries()) {
+    const rows = db.prepare(`SELECT count(*) n FROM ${name(table)}`).get().n;
+    if (theirs[i] === rows) continue;
+    await send([`DELETE FROM civic_parts WHERE tbl=${literal(table)}`]);
+    throw new Error(
+      `Nothing was switched, because ${table} has ${theirs[i]} rows in the database and ${rows} in the build: its fingerprints are thrown away, so the next publish reads every row of it and puts it right.`,
+    );
+  }
   await send([`INSERT INTO civic_release VALUES (${literal(steps.digest)})`]);
   db.close();
   return written;

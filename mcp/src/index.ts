@@ -7,6 +7,7 @@ import { displayName, publicBase } from "./config.ts";
 import { UserError, comparison, lookup } from "./figures.ts";
 import { search } from "./search.ts";
 import { place, placeInput } from "./place.ts";
+import { brief } from "./brief.ts";
 import { changeAnything, findData } from "./find.ts";
 import { resolve } from "./lookup.ts";
 import { zipAreas, zipIn } from "./zips.ts";
@@ -137,7 +138,7 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
           findData(data, query, {
             ...visit,
             failed: (error) => ctx.waitUntil(trouble(data.LIVE, "find_data", error, query)),
-          }),
+          }).then(brief),
         ),
       ),
   );
@@ -252,12 +253,12 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
     {
       title: "Fetch an answer or figure",
       description:
-        "Retrieve an answer with sources and caveats, or a figure. Pass the exact id from search or find_data.answer.id. A long answer returns body_ids, outside_ids or notes_ids instead of body, outside or notes. Fetch each in order for the full text, the outside sources and the side notes.",
+        "Retrieve an answer with sources and caveats, or a figure. Pass an id from search or the exact answer.id or answer_page from find_data. A long answer returns body_ids, outside_ids or notes_ids instead of body, outside or notes. Fetch each in order for the full text, the outside sources and the side notes.",
       annotations,
       inputSchema: documentInput,
       outputSchema: documentOutput,
     },
-    ({ id }) => run("fetch", id, () => fetchFigure(data, id), true),
+    ({ id }) => run("fetch", id, () => fetchFigure(data, id, analysis), true),
   );
   const uri = "data://wa/dictionary";
   mcp.registerResource(
@@ -292,10 +293,11 @@ const allowed = [publicHost, "localhost", "127.0.0.1"];
 const connectorOrigins = ["https://claude.ai", "https://chatgpt.com"];
 
 /** The state a visitor is in, as Cloudflare guesses it, so a page can open with their own. Nothing is kept. */
-function where({ cf }: Request<unknown, IncomingRequestCfProperties>) {
-  const state = cf?.country === "PR" ? "PR" : cf?.country === "US" ? cf.regionCode : undefined;
+const stateOf = ({ cf }: Request<unknown, IncomingRequestCfProperties>) =>
+  (cf?.country === "PR" ? "PR" : cf?.country === "US" ? cf.regionCode : undefined)?.toLowerCase();
+function where(request: Request<unknown, IncomingRequestCfProperties>) {
   return Response.json(
-    { state: state?.toLowerCase() ?? "" },
+    { state: stateOf(request) ?? "" },
     { headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } },
   );
 }
@@ -376,7 +378,14 @@ async function handle(
   if (handsOut) return next(request, data, ctx, key);
   if (asking) {
     const body = request.method === "POST" && request.body ? await atMost(request.body, 2048) : undefined;
-    const said = await answer(request, data, ctx, { key, analysis: analysisOf(env, key, connector) }, body);
+    const said = await answer(
+      request,
+      data,
+      ctx,
+      { key, analysis: analysisOf(env, key, connector) },
+      body,
+      stateOf(request),
+    );
     if (said.ok && said.body && !onlyLooks(request))
       ctx.waitUntil(
         said
@@ -387,7 +396,8 @@ async function handle(
     return said;
   }
   if (url.pathname === "/send/websites.json") return sentWebsites(data, url.searchParams.get("after") ?? "");
-  if (sending) return send(request, data, ctx, key, request.body ? await atMost(request.body, 4096) : undefined);
+  if (sending)
+    return send(request, data, ctx, key, request.body ? await atMost(request.body, 4096) : undefined);
   if (looking)
     return address(
       request,
@@ -404,7 +414,14 @@ async function handle(
       const { places, ...area } = await zipAreas(data.DB_us, zip);
       return Response.json({ places: places.slice(0, 12), zip: area });
     }
-    return Response.json({ places: await resolve(data.DB_us, parsed.data.query, true) });
+    const near = url.searchParams.get("state") ?? "";
+    const places = await resolve(data.DB_us, parsed.data.query, true);
+    // The ones in the reader's own state come first.
+    if (/^[a-z]{2}$/.test(near))
+      places.sort((a, b) => Number(b.id.startsWith(near + "/")) - Number(a.id.startsWith(near + "/")));
+    return Response.json({
+      places: places.map(({ area, ...p }) => (area ? { ...p, name: `${area.name} (${p.name})` } : p)),
+    });
   }
   const browser = request.headers.get("origin");
   if (

@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from engine import download, motion, plain, privacy, registry, source
+from engine import download, motion, notes, plain, privacy, registry, source
 
 RECORDS = ("officials", "meetings", "laws")
 BACK, AHEAD, AGAIN = 60, 60, 45        # Days: on the first run, to look ahead, and to look back each day.
@@ -106,6 +106,11 @@ class Item:
     number: str = ""        # Its number on the agenda.
     name: str = ""          # A short name some cities give the matter, beside the title.
     votes: list[tuple[int, str, str]] = field(default_factory=list)
+    written: tuple[notes.Vote, ...] = ()        # The votes in the clerk's note about it. The note itself is never kept.
+    noted: notes.Vote | None = None             # Set when this line is one of those votes, and not one on the city's list. See settled().
+    nth: int = 0                                # Which of them, when it came before the item's own vote.
+    on_list: bool = False                       # Its votes are those on a whole list, by the service's own numbers.
+    differs: str = ""                           # What the other of the two says, when the list and the note count one vote in two ways.
 
 
 @dataclass
@@ -115,6 +120,7 @@ class Council:
     items: list[Item]
     asked: int = 0
     since: str = ""         # The first day that was asked about.
+    motions: tuple[int, int] = (0, 0)       # In all past meetings of the answer, also those that we hold: how many motions, and how many of them we can't read.
     by_member: set[int] = field(default_factory=set)        # Items whose votes were gathered member by member. See legistar._votes().
 
 
@@ -299,6 +305,8 @@ def outcome(item: Item, public: frozenset[str] = frozenset()) -> tuple[bool | No
         return passed, f'A motion "{words}" {"passed" if passed else "failed"}'
     if words:
         return passed, f'The city wrote "{words}"' if passed else f'A motion the city wrote down as "{words}" failed'
+    if item.noted:
+        return passed, "A vote about it" if passed is None else f"A motion about it {'passed' if passed else 'failed'}"
     return passed, f"A motion about it {'passed' if passed else 'failed'}. The city's page has its words"
 
 
@@ -322,6 +330,45 @@ def count(item: Item) -> tuple[dict[str, list], list[str]]:
         else:
             strange.append(word)
     return found, strange
+
+
+def settled(items: list[Item]) -> list[Item]:
+    """Every vote once, from the city's list of votes and from the clerks' notes. A vote that only a note has becomes a line of its own.
+    Where the two count one vote in two ways, neither is taken silently: the line says what the other one says. Of an item passed on a list, the city's list has the vote on the whole of it, so there the note is right about the item."""
+    out, items = [], list(items)
+    for n, (above, item) in enumerate(zip(items, items[1:]), 1):          # Deltona writes "carried by the following vote:" under the item, and the vote itself on a line without a name.
+        if (item.written and item.meeting == above.meeting and not (item.title.strip() or item.matter or item.flag or above.written or above.flag) and re.search(r"\bby the following (?:\w+ ){0,3}vote\W*$", above.words, re.I)
+                and (went := ENDED.findall(above.words))):
+            last = replace(item.written[-1], own=True, passed=went[-1].lower() not in ("defeated", "failed", "lost", "died"))
+            items[n - 1], items[n] = replace(above, written=(*item.written[:-1], last)), replace(item, written=())
+    for item in items:
+        votes = [v for v in item.written if not v.voice]
+        if not votes:
+            out.append(item)
+            continue
+        last, before = votes[-1], votes[:-1]
+        found, _ = count(item)
+        yes, no, passed = len(found["yes"]), len(found["no"]), item.flag.startswith("pass")
+        listed = bool(item.flag and yes + no)
+        mine = last.read and (last.passed in (None, passed) and (last.yes, last.no) == (yes, no) and not (last.change and motion.act(item.action) in motion.ON_THE_ITEM)
+                              or last.turned and last.passed is not passed and (last.no, last.yes) == (yes, no))
+        if listed and mine:
+            own = item
+        elif listed and item.on_list and not last.change:         # An item that was pulled off the list keeps its mark, and has votes of its own there.
+            went = "" if last.passed in (None, passed) else "it passed, " if passed else "it failed, "
+            own = replace(item, noted=last, flag=_flag(last), differs=f"The city's list of votes says {went}{yes} to {no}.")
+        elif listed and last.own:
+            own = replace(item, differs=f"The clerk's notes say {last.yes} to {last.no}." if last.read else "The clerk's notes count it another way.")
+        elif item.flag and not (last.own and last.passed in (None, passed)):         # The list has a result of its own, and this is a vote on something else.
+            own, before = item, votes
+        else:
+            own = replace(item, noted=last, flag=_flag(last), **({} if last.own else {"action": "", "words": ""}))
+        out += [replace(item, noted=v, flag=_flag(v), action="", words="", nth=n) for n, v in enumerate(before, 1)] + [own]
+    return out
+
+
+def _flag(vote: notes.Vote) -> str:
+    return "pass" if vote.passed else "fail" if vote.passed is False else "not said"
 
 
 def procedural(item: Item) -> bool:
@@ -464,11 +511,25 @@ def clock(printed: str) -> str:
     return f"{int(found[1])}{':' + found[2] if found[2] and found[2] != '00' else ''} {found[3].lower()}m" if found else ""
 
 
+HOW = r"(?:in[- ]person|hybrid(?: (?:format|meeting))?|virtual(?:ly)?|online|remote(?:ly)?|electronic|only|zoom|webex|(?:microsoft )?teams|and|or|via|by|on|at)"          # How to be there, and not where.
+FIRST_HOW, LAST_HOW = re.compile(rf"\W*\b{HOW}\b[\s,;:&/–-]*", re.I), re.compile(rf"[\s,;:&(/–-]*\b{HOW}[\s,;:&(/–-]*$", re.I)
+CALL_IN = re.compile(r"https?:|www\.|\.(?:us|com|gov|org|net)\b|zoom|webex|teams|dial|phone|call[- ]in|pass(?:code|word)|\bpwd\b|\bpin\b|access code|(?:meeting|webinar|conference) id|\bid\b\W*\d|\(?\d{3}\)?[-. ]?\d{3,4}[-. ]?\d{4}|\*|"
+                     r"\bor (?:join|via|by)\b|virtual|live ?stream|\bnotice\b", re.I)          # Nobody's way into a call is a room.
+A_ROOM = re.compile(r"\b(?:room|rm|hall|chambers?|cent(?:er|re)|building|bldg|floor|suite|library|school|courthouse|auditorium|street|st|avenue|ave|road|rd|blvd|boulevard|way|drive|dr)\b", re.I)
+
+
 def room(printed: str) -> str:
-    text = re.split(r"(?i)https?:|www\.|zoom|webex|teams|dial|phone|call[- ]in|passcode|meeting id|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}|\*|\bor (?:join|via|by)\b|virtual|live ?stream|\bnotice\b", printed)[0]
-    text = text.strip(" ,;-(")
-    text = re.sub(r",? (?:and|or|&|/|via|on)$", "", re.sub(r",? (?:and|or|&) (?:microsoft|google|online|remote\w*|hybrid)\b.*$", "", text, flags=re.I))
-    text = re.sub(r"[\s,;(/-]*(?:\b(?:hybrid(?: (?:format|meeting))?|remote(?:ly)?|online)\b)?[\s,;(/-]*$", "", text, flags=re.I)
+    text, platform = printed[:400], False
+    while text and (how := FIRST_HOW.match(text)):
+        platform |= bool(CALL_IN.search(how[0]))
+        text = text[how.end():]
+    text = CALL_IN.split(text, maxsplit=1)[0].strip(" ,;-(")
+    if platform and not A_ROOM.search(text):          # "Zoom 123 456" is no place.
+        return ""
+    text = re.sub(r",? (?:and|or|&) (?:microsoft|google|online|remote\w*|hybrid)\b.*$", "", text, flags=re.I)
+    while text and (how := LAST_HOW.search(text)):
+        text = text[:how.start()]
+    text = text.rstrip(" ,;:&(/–-\n\t")
     if re.match(r"(?:item|members? of the public|meeting|agenda|the public|see |please|cancel|tb[ad])\b", text, re.I):
         return ""
     text = text if len(text) <= 110 else text[:110].rsplit(",", 1)[0]
@@ -555,16 +616,19 @@ def rows(place, council: Council, body: str, doc: str, today: date, seats: int =
                       status="done", url=f"{doc}", doc="members", where=f"person {m.id}") for m in sorted(now.values(), key=lambda m: (_order(f"{m.seat} {m.where}".strip()), m.name.split()[-1]))]
     decided, laws, votes, unread = defaultdict(Counter), [], [], 0
     council.items.sort(key=lambda i: (i.date, i.meeting, i.order, i.id))
-    above = _above(council.items, public, place.name)
+    items = settled(council.items)
+    above = _above(items, public, place.name)
     when = {m.id: m for m in council.meetings}
     checked = 0
-    lists, ends = Counter(_against(item) for item in council.items), _ends(council.items)
-    for item in council.items:
+    lists, ends = Counter(_against(item) for item in items), _ends(items)
+    for item in items:
         meeting = when[item.meeting]
         if TESTS.search(item.title[:80]) or not item.title.strip() and not (item.flag and meeting.read):
             out["a test or an empty row"] += bool(item.flag)
             continue
-        row = dict(id=f"item-{item.id}", place=place.id, record="laws", date=item.date, until="", url=item.url, doc="items", where=f"meeting {item.meeting}, item {item.id}, line {item.order}")
+        row = dict(id=f"item-{item.id}", place=place.id, record="laws", date=item.date, until="", url=item.url, doc="items", where=f"meeting {item.meeting}, item {item.id}, line {item.order}" + (", clerk's notes" if item.noted else ""))
+        if item.nth:
+            row["id"] += f"-{item.nth}"
         if not meeting.read:
             if item.matter and not procedural(item) and not everyday(item) and decided[meeting.id]["agenda"] < MOST_AGENDA:
                 title, _ = said(item, public, place.name)
@@ -574,11 +638,14 @@ def rows(place, council: Council, body: str, doc: str, today: date, seats: int =
                 decided[meeting.id]["other"] += 1
             continue
         if not item.flag:
-            decided[meeting.id]["named"] += motion.act(item.action) in (*motion.ON_THE_ITEM, "deny") and bool(motion.DID.search(item.action)) or bool(re.search(r"\bfailed\b", item.action, re.I))
+            decided[meeting.id]["named"] += motion.act(item.action) in (*motion.ON_THE_ITEM, "deny") and bool(motion.DID.search(item.action)) or bool(re.search(r"\bfailed\b", item.action, re.I)) or any(v.voice for v in item.written)
             continue
         found, strange = count(item)
         yes, no = len(found["yes"]), len(found["no"])
-        then = in_office(council.members, item.date)
+        then, whole = in_office(council.members, item.date), True
+        if item.noted:          # Only names that are in the list of members on that day. A side with any other name in it is left without its names.
+            found, strange = defaultdict(list, {side: [(m, then[m].name) for m in ids] for side, ids in item.noted.sides.items() if set(ids) <= then.keys()}), []
+            yes, no, whole = item.noted.yes, item.noted.no, item.noted.whole and len(found) == len(item.noted.sides)
         if then:        # In Oklahoma County a commissioner's deputy may vote in their place. The county lists them, so the vote counts, under the deputy's own title.
             voted = {m for side in ("yes", "no", "abstained", "recused") for m, _ in found[side]}
             found["absent"] = [(m, name) for m, name in found["absent"] if m in then or m not in known]
@@ -587,48 +654,55 @@ def rows(place, council: Council, body: str, doc: str, today: date, seats: int =
         passed, says = outcome(item, public)
         checked += 1
         unread += motion.strange(item.words)
-        problem = ("a result that we don't know" if passed is None else "a result that the clerk's own words deny" if contradicted(item, yes + no) else "a word for a vote that we don't know" if strange else "somebody who wasn't in office" if then and any(m not in then for side in ("yes", "no", "abstained", "recused") for m, _ in found[side])
+        problem = ("a vote in the clerk's notes that we can't read" if item.noted and not item.noted.read else "a result that we don't know" if passed is None and not item.noted else "a result that the clerk's own words deny" if not item.noted and contradicted(item, yes + no) else "a word for a vote that we don't know" if strange else "somebody who wasn't in office" if then and any(m not in then for side in ("yes", "no", "abstained", "recused") for m, _ in found[side])
                    else "too few votes to decide anything" if then and 0 < yes + no and yes + no + len(found["abstained"]) + len(found["recused"]) < len(then) / 2 else "more votes than seats" if then and yes + no > len(then) else "the count and the result don't fit" if passed and no > yes
                    else "the city's own count differs" if (t := re.fullmatch(r"\s*(\d+)\s*[-:to ]+\s*(\d+)\s*", item.tally)) and yes + no and (int(t[1]), int(t[2])) != (yes, no) else "")
         if problem:
             out[problem] += 1
             decided[meeting.id]["odd"] += 1
+            decided[meeting.id]["notes"] += bool(item.noted)
             continue
         split = no > 0 or passed is False
         counted = "split" if yes and no else "all" if yes + no else "unlisted"
         together = no and _listed(item) and lists[_against(item)] >= A_LIST
         decided[meeting.id]["listed" if together else counted] += 1
+        decided[meeting.id]["notes"] += bool(item.noted)
         if together:
             decided[meeting.id]["list"] = f"{yes} to {no}"
         about_the_meeting = procedural(item) or not item.title.strip() or moved(item).kind == "meeting"
-        if together or not split and (about_the_meeting or everyday(item)) or not yes + no and about_the_meeting:
+        if together or not split and (about_the_meeting or everyday(item) and not item.nth) or not yes + no and about_the_meeting:
             continue
-        title, hidden = said(item, public, place.name) if item.title.strip() else (f"A vote with no name of its own, after \"{above[item.id]}\"" if above.get(item.id) else "A vote that the city's list gives no name", False)
+        title, hidden = said(item, public, place.name) if item.title.strip() else (f'{NAMELESS}{above[item.id]}"' if above.get(item.id) else "A vote that the city's list gives no name", False)
         out["a name left out of a title"] += hidden
         names = {m: p.name for m, p in then.items()}
         if yes + no:
             text = f"{says}, {yes} to {no}." if "." not in says else f"{says.replace('. ', f', {yes} to {no}. ', 1)}."
-            text += " " + sides(found, names, 298 - len(text) - (60 if not passed and yes > no else 0))
+            told_ = "" if not item.noted else "This vote is from the clerk's notes. " if passed is not None else "This vote is from the clerk's notes, and they don't say what it decided. "
+            told_ += f"{item.differs} " if item.differs else ""
+            if no and not found["no"]:
+                told_ += "They don't let us say who voted no. "
+            text += " " + told_ + sides(found, names, 298 - len(text) - len(told_) - (60 if passed is False and yes > no else 0))
         elif found["voice"]:
             text = f"{says}. It was a voice vote, so nobody's vote was written down."
         else:
             text = f"{says}. The city's record doesn't say how each member voted."
-        if not passed and yes > no:
+        if passed is False and yes > no:
             text += " More voted yes, and the city's record says it failed."
-        later = "" if moved(item).kind in ("change", "part") else ends.get((item.meeting, item.url), {}).get(item.id, "")
+        later = "" if moved(item).kind in ("change", "part") else ends.get((item.meeting, item.url), {}).get((item.id, item.nth), "")
         if later and len(text) + len(later) < 296:         # "A try to put it off failed" isn't the end of it.
             head, count_, tail = re.match(r"(.*?(?:, \d+ to \d+\.|\.))( ?)(.*)$", text, re.S).groups()
             text = SOON.sub(later, text) if SOON.search(text) and "first vote" not in later else f"{head} {later} {tail}"
         laws.append({**row, "title": title, "text": text.strip(), "status": "done"})
-        if split and yes + no:
+        if split and yes + no and whole:
             votes += [dict(entry=row["id"], member=str(m), name=then[m].name if m in then else n, place=place.id, seat=seat(then.get(m) or Member(m, n, n, "", item.date, item.date), body), vote=side)
                       for side in ("yes", "no", "abstained", "recused", "absent") for m, n in found[side]]
     _number(laws)
     wrong = sum(v for k, v in out.items() if k not in ("a test or an empty row", "a name left out of a title", "no list of members", "a list of members that misses people who vote", "a list with more members than seats"))
     if checked >= 10 and wrong > checked / 5:
         raise Stopped(f"{wrong} of {checked} votes don't add up: " + ", ".join(f"{v} with {k}" for k, v in out.most_common(3)))
-    if unread >= 3 and unread > checked / 5:         # A new city can write its motions in a way of its own. Then somebody has to read them first.
-        raise Stopped(f"we can't read what {unread} of {checked} motions were about")
+    every, unread = council.motions if council.motions[0] else (checked, unread)
+    if unread >= 3 and unread > every / 5:         # A new city can write its motions in a way of its own. Then somebody has to read them first.
+        raise Stopped(f"we can't read what {unread} of {every} motions were about")
     meetings = [_meeting(place, m, decided[m.id], day, doc) for m in council.meetings if (m.council and not (m.date < day and _off(m)) or m.date > day) and not TESTS.search(f"{m.body} {m.note}")]
     return Rows(officials, meetings, laws, votes, out)
 
@@ -639,7 +713,7 @@ THEN = {**dict.fromkeys(("pass", "changed", "final"), "It passed later in the me
         "shelve": "It was put on file later in the meeting, without passing."}
 
 
-def _ends(items: list[Item]) -> dict[tuple, dict[int, str]]:
+def _ends(items: list[Item]) -> dict[tuple, dict[tuple[int, int], str]]:
     """What became of each matter in the same meeting, for the votes on it that came before. The last vote on the item itself is its result."""
     found, same = {}, defaultdict(list)
     for item in items:
@@ -651,7 +725,7 @@ def _ends(items: list[Item]) -> dict[tuple, dict[int, str]]:
         for n, item in enumerate(reversed(votes)):
             kind, passed = moved(item).kind, item.flag.startswith("pass")
             if kind in motion.ON_THE_ITEM or passed and kind in THEN:
-                found[key] = {v.id: THEN[kind] if passed else "It failed later in the meeting." for v in votes[:len(votes) - 1 - n]}
+                found[key] = {(v.id, v.nth): THEN[kind] if passed else "It failed later in the meeting." for v in votes[:len(votes) - 1 - n]}
                 break
     return found
 
@@ -680,7 +754,7 @@ def _number(laws):
 
 
 def _listed(item):
-    return bool(item.consent or re.search(r"consent", f"{item.action} {item.kind}", re.I))
+    return not item.noted and bool(item.consent or re.search(r"consent", f"{item.action} {item.kind}", re.I))
 
 
 def _against(item):
@@ -726,6 +800,8 @@ def _meeting(place, m: Meeting, decided: Counter, today: str, calendar: str) -> 
             text = text.replace("No vote was split.", "None that we can read was split.") + f" {'One vote is' if decided['odd'] == 1 else str(decided['odd']) + ' votes are'} left out here, because the city's own record of {'it' if decided['odd'] == 1 else 'them'} doesn't add up."
         if more := decided["unlisted"] + decided["named"]:
             text += f" {more} more thing{'s were' if more != 1 else ' was'} decided without a count of {'their' if more != 1 else 'its'} own."
+        if noted := decided.get("notes"):
+            text += (" That vote is" if total == 1 else " All of these votes are") + " from the clerk's notes." if noted == total else f" {'One of these votes is' if noted == 1 else f'{noted} of these votes are'} from the clerk's notes."
     elif m.read and m.date < today and not m.held:
         text += "The city's online list is final, and it shows no votes."
     elif m.date >= today:
@@ -764,7 +840,31 @@ def without_members(text: str, folder: Path) -> str:
     return re.sub(r"\b(?:Yes|No|Abstained|Recused|Absent|Away): [^.]*", lambda m: re.sub(rf"(?<![\w-])(?:{either(last)})(?![\w-])", "a member", m[0]), text)
 
 
+NAMELESS = 'A vote with no name of its own, after "'
 NOT_SHOWN = "A line that isn't shown"        # What the owner hides reads like this. See .github/ci/held.py.
+
+
+def of_item(id: str) -> str:
+    """The city's item behind a line: "item-12-1" is another vote on "item-12"."""
+    return re.sub(r"^(item-\d+)-\d+$", r"\1", id)
+
+
+def goes_with(rows: list[dict], ids) -> set[str]:
+    """Every line that goes when the owner hides these. All votes on one item have its title, and a vote without a name is called after the item above it.
+    The place in the meeting says which one that is, because on the next day the words may be gone already. While they are there, they say it too. In doubt a line goes: when it stands on the same line of the minutes, or when nobody knows the line."""
+    items, above = {of_item(id) for id in ids}, {}
+    gone = {r["id"] for r in rows if of_item(r["id"]) in items}
+    words = {" ".join(COUNTED_AS.sub("", r["title"]).split()[:4]) for r in rows if r["id"] in gone and r["title"] and r["title"] != NOT_SHOWN and not r["title"].startswith(NAMELESS)}
+    lines = {_line(r) for r in rows if r["id"] in gone}
+    number = lambda r: [int(n) for n in re.findall(r"\d+", r["id"])]
+    for r in sorted(rows, key=lambda r: (_line(r), number(r))):         # The order of rows().
+        meeting, line = _line(r)
+        nameless = r["title"].startswith(NAMELESS)
+        if not nameless and (r["title"] != NOT_SHOWN or r["id"] in gone):
+            above[meeting] = r["id"]
+        elif above.get(meeting) in gone or nameless and ((meeting, line) in lines or not line and any(m == meeting for m, _ in lines) or any(r["title"][len(NAMELESS):].startswith(w) for w in words)):          # A line without its title may be such a vote, hidden before. It never stands for a new item.
+            gone.add(r["id"])
+    return gone
 
 
 def _ours(text: str, here: str) -> str:
@@ -854,7 +954,7 @@ LAST = re.compile(r"The final vote was on [A-Z][a-z]+ \d+, \d{4}\.")
 def finals(council: Council) -> dict[str, str]:
     """The last day on which each matter finally passed, as far as these meetings go."""
     final = {}
-    for item in council.items:
+    for item in settled(council.items):
         if item.matter and item.flag.startswith("pass") and moved(item).kind in FINAL:
             final[item.url] = max(item.date, final.get(item.url, ""))
     return final
@@ -941,6 +1041,19 @@ def publisher_is_town(place) -> bool:
 
 
 UNREAD = re.compile(r"left out here, because|because the city's own record of it doesn't add up")
+NOT_READ = re.compile(r" Votes that we can't read, because the city's own record of them doesn't add up: [^.]*\.")
+
+
+def not_read(place, hand: str) -> str:
+    """For source.json: on which days a vote stands that we can't read, and how many. It comes from the lines of the meetings, so it is right on a day when nothing was read again. A day that somebody has explained by hand isn't told twice."""
+    found = []
+    for r in load(source.PLACES / place.id / "meetings", "entries.csv", source.ENTRY_FIELDS):
+        day = f"{told(r['date']).partition(', ')[2]}, {r['date'][:4]}"
+        if UNREAD.search(r["text"]) and day not in hand:
+            some = re.search(r"(One|\d+) votes? (?:is|are) left out here", r["text"]) or re.search(r"voted (\d+) times?", r["text"])
+            found.append(f"{'one' if some[1] in ('One', '1') else some[1]} on {day}")
+    more = f", and more on {len(found) - 4} other day{'s' * (len(found) > 5)}" if len(found) > 4 else ""
+    return f" Votes that we can't read, because the city's own record of them doesn't add up: {', '.join(found[:4])}{more}." if found else ""
 DAILY = ("covers", "headline", "updates", "retrieved")       # What about() writes that can be different tomorrow. The rest of source.json was settled when it went in.
 
 
@@ -981,6 +1094,7 @@ def about(place, record: str, system: dict, body: str, kept: list[dict], today: 
         split, said_ = max(evening, key=lambda v: (bool(ITSELF.match(v[0]["text"])), _line(v[0]))) if votes else (None, None)
         if split:
             subject = plain.brief(COUNTED_AS.sub("", split["title"]))
+            subject = subject.replace('"', "") if subject.count('"') % 2 else subject          # Cut inside a quote.
             # A newer meeting with a vote that we left out may have had a split one. Then this isn't "the last".
             unsure = any(r["date"] >= split["date"] and UNREAD.search(r["text"]) for r in load(source.PLACES / place.id / "meetings", "entries.csv", source.ENTRY_FIELDS))
             headline = {"asks": f"What is the last split vote of {whose}'s {group} that we can read?" if unsure else f"What did {whose}'s {group} split on last?", "answers": f"{subject}. {said_[1]}, {said_[2]} to {said_[3]}."}
@@ -1016,17 +1130,20 @@ def write(place, system: dict, body: str, council: Council, found: Rows, today: 
             mine = {v["entry"] for v in found.votes}
             cast = [v for v in votes(folder) if v["entry"] in ids and v["entry"] not in mine] + [v for v in found.votes if v["entry"] in ids]
             files |= vote_files(cast)
-        meta = about(place, record, system, body, kept, today)
+        meta, hand = about(place, record, system, body, kept, today), ""
         voters = {v["name"] for v in cast} if record == "laws" else set()
+        if record == "laws" and any(r["status"] == "done" and (c := re.match(r".+?, (\d+) to (\d+)\.", r["text"])) and int(c[1]) and int(c[2]) and r["id"] not in {v["entry"] for v in cast} for r in kept):
+            meta["covers"] = meta["covers"].replace("with each member's vote.", "with each member's vote where the city's record has it.")
         away = sorted({n for r in kept if record == "laws" for people in re.findall(r" (?:No|Abstained|Recused|Absent): (.+?)\.(?= [A-Z]\w+:| More|$)", r["text"]) for n in people.split(", ")
                        if n not in voters and privacy.text_problem(n)})
         if away:        # Their names are in no line of votes.csv, because nobody opposed those votes.
             meta["not_private"] = {n: "On the city's own list of council members" for n in away}
         if before:
             meta = {**meta, **{k: before[k] for k in ("title", "added_by", "beside", "publisher") if k in before}}
-            if before.get("leaves_out", "").startswith(meta["leaves_out"]):         # What somebody added to it stays.
-                meta["leaves_out"] = before["leaves_out"]
+            said = NOT_READ.sub("", before.get("leaves_out", ""))
+            hand = said[len(meta["leaves_out"]):] if said.startswith(meta["leaves_out"]) else ""         # What somebody added to it stays.
             meta |= {"not_private": {**before.get("not_private", {}), **meta.get("not_private", {})}} if before.get("not_private") or away else {}
+        meta["leaves_out"] += (not_read(place, hand) if record == "laws" else "") + hand
         same = before and all((folder / n).is_file() and (folder / n).read_text(encoding="utf-8") == t for n, t in files.items()) and {**meta, "retrieved": ""} == {**before, "retrieved": ""}
         if same:
             continue

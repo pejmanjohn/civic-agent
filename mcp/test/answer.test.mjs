@@ -158,15 +158,92 @@ test("what isn't here is a plain no, with who has it and the line that adds it",
   assert.equal(a.say, "We don’t have the approved budget of Marfa.");
   assert.equal(a.missing.who, "The City of Marfa");
   assert.equal(a.missing.record, "budget");
-  assert.match(a.missing.ask, /^Show me what Marfa, Texas is missing on civic\.sh, starting with the budget\. Just look/);
+  assert.match(
+    a.missing.ask,
+    /^Show me what Marfa, Texas is missing on civic\.sh, starting with the budget\. Just look/,
+  );
   // Lists of payments can hold private names, so nobody is asked to add them.
   const paid = await ask("list of vendor payments in Marfa, Texas");
   assert.deepEqual([paid.kind, paid.missing.record, paid.missing.ask], ["missing", "", ""]);
   // Narrower than anything here: the whole is offered by its own name, and not as the answer.
   const part = await ask("Bend, Oregon police overtime spending");
   assert.equal(part.kind, "missing");
-  assert.equal(part.question, "Your question about Bend");
+  assert.equal(part.question, "That’s one for Bend itself");
   assert.equal(part.near.question, "How much does Bend spend on police?");
+});
+test("a no names whoever has it, and has nothing under it that nobody asked for", async () => {
+  // A thing with no name of its own here: the city's own website, which the page can search.
+  for (const q of [
+    "who do i call about a dead deer in Bend, Oregon",
+    "skate rental at the ice rink in Bend, Oregon",
+    "is the tennis court lit at night in Bend, Oregon",
+    "how old is city hall in Bend, Oregon",
+    "how much does it cost to adopt a dog in Bend, Oregon",
+    "my internet is out in Bend, Oregon",
+    "is the library open sunday in Bend, Oregon",
+    "what do most people do for work in Bend, Oregon",
+  ]) {
+    const a = await ask(q);
+    assert.deepEqual(
+      [a.kind, a.question, a.near, a.more],
+      ["missing", "That’s one for Bend itself", undefined, []],
+      q,
+    );
+    assert.deepEqual(
+      [a.missing.who, a.missing.page, a.missing.site],
+      ["The City of Bend", "Bend’s own website", "ci.bend.or.us"],
+      q,
+    );
+  }
+  // Its subject was asked, so the closest thing shows, with its own question.
+  const night = await ask("crime by the river at night in Bend, Oregon");
+  assert.match(night.near.question, /violent crime/);
+  const levy = await ask("did the levy pass in Bend, Oregon");
+  assert.equal(levy.near, undefined);
+});
+test("local laws and single schools have a door of their own", async () => {
+  for (const q of [
+    "can i keep chickens in Bend, Oregon",
+    "overnight parking in Bend, Oregon",
+    "did Bend, Oregon ban fireworks",
+  ]) {
+    const a = await ask(q);
+    assert.deepEqual(
+      [a.question, a.say, a.near],
+      ["Local laws in Bend", "We don’t have Bend’s laws.", undefined],
+      q,
+    );
+    assert.equal(a.missing.find, "Bend Oregon code of ordinances");
+  }
+  assert.match((await ask("rent control in Bend, Oregon")).near.question, /rent/);
+  const best = await ask("best schools in Bend, Oregon");
+  assert.equal(best.say, "We have school districts, not single schools.");
+  assert.equal(best.missing.page, "Look up any public school");
+  assert.match(
+    (await ask("how many kids go to Mountain View High School in Bend, Oregon")).instead,
+    /^We have the whole district, not one school\./,
+  );
+});
+test("Spanish gets one honest sentence in Spanish, and the same door", async () => {
+  const a = await ask("donde pago la multa de estacionamiento en Bend, Oregon");
+  assert.deepEqual([a.kind, a.lang, a.missing.site, a.more], ["missing", "es", "ci.bend.or.us", []]);
+  assert.match(a.question, /solo entendemos inglés/);
+  // Two words of Spanish in a name aren't a question in Spanish.
+  assert.equal((await ask("crime in El Paso, Texas")).lang, undefined);
+});
+test("a year that isn't here is said, with the years that are", async () => {
+  assert.match(
+    (await ask("population of Bend, Oregon in 1988, for a school project")).instead,
+    /^We don’t have 1988\./,
+  );
+  assert.match((await ask("population of Bend, Oregon in 1850")).instead, /^We don’t have 1850\./);
+});
+test("which town or village a home is in is a question for the page with addresses", async () => {
+  for (const q of [
+    "which school district am i in, Bend Oregon",
+    "does my house pay village taxes or town taxes",
+  ])
+    assert.equal((await ask(q)).link, "/address", q);
 });
 test("danger and private people are answered before any record is read", async () => {
   assert.deepEqual((await ask("someone is breaking into my house")).say, "Call 911 now.");
@@ -229,4 +306,21 @@ test("what isn't a question is refused, and one address can't ask without end", 
       (r) => r.status === 429,
     );
   assert.ok(refused);
+});
+test("the place somebody picks settles it, and the same words go on", async () => {
+  const q = "crime in Springfield";
+  const first = await ask(q);
+  assert.equal(first.kind, "choose");
+  for (const { id } of first.choose.slice(0, 3)) {
+    const a = await ask(q, { place: id });
+    assert.notEqual(a.kind, "choose", id);
+    assert.equal(a.place.id, id);
+  }
+});
+test("a name without a government opens whoever runs the ground there, and says so first", async () => {
+  const a = await ask("crime in Bethesda, Maryland");
+  assert.equal(a.place.id, "md/montgomery-county");
+  assert.match(a.instead, /^Bethesda has no city government\. Montgomery County runs it\./);
+  // A city of that name in the same state comes first.
+  assert.equal((await ask("police in Paradise, California")).place.id, "ca/paradise");
 });

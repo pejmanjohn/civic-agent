@@ -1,3 +1,5 @@
+import type { Receipt } from "../../site/src/country/receipt.ts";
+import type { RiseFact } from "../../site/src/country/rise.ts";
 import type { Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
 import { keeping } from "./kept.ts";
@@ -33,6 +35,10 @@ export type Fact = {
   url: string;
   through: string;
   beside?: string;
+  rise?: RiseFact;
+  receipt?: Receipt;
+  /** So many letters of `say` are the first sentence of a receipt. */
+  lead?: number;
 };
 export type Office = {
   pk: number;
@@ -46,6 +52,8 @@ export type Office = {
   function: string;
   population: number;
 };
+/** `add` is true when one of the two years is here already, and `years` are those that aren't. */
+export type MissingFile = { id: string; publisher: string; years: number[]; add: boolean };
 type Note = { measure: string; category: string; period: string; kind: string; note: string };
 type Rows = { place: Office; figures: Map<string, Figure[]>; notes: Note[]; facts: Fact[] };
 export type Source = { id: string; publisher: string; title: string; url: string };
@@ -100,6 +108,10 @@ export class Book {
   missed = false;
   /** What the state's law says about taxes here. Only a question about that reads it. */
   laws?: Laws;
+  /** The one file that would say what happened to the tax rate here. From build/site/sets.json. */
+  file?: MissingFile;
+  /** Whether its county has a receipt, when a town has none. Only the question about that asks. */
+  county?: boolean;
   /** The property tax that a school district put to its voters. */
   plan?: Plan;
   readonly rows: Rows;
@@ -110,6 +122,9 @@ export class Book {
   readonly local: Rows | undefined;
   /** The name a county keeps its schools under, as in "Wake County Schools". */
   readonly system: string;
+  /** False for a district that shares its county's file with a larger one, as Hickory's does with Catawba County's. An address
+      such as /nc/catawba-county/ask/students opens the larger one, so this one has none. */
+  readonly main: boolean;
   /** The name of the one school system that a county or a city runs. Nobody has to say it: New York City's schools are its own. */
   readonly schools: string;
   constructor(
@@ -120,6 +135,7 @@ export class Book {
     local: Rows | undefined = undefined,
     system = "",
     schools = system,
+    main = true,
   ) {
     this.rows = rows;
     this.home = home;
@@ -127,6 +143,7 @@ export class Book {
     this.sources = sources;
     this.local = local;
     this.system = system;
+    this.main = main;
     this.schools = system || schools;
   }
   /** The place itself, without the name its schools are kept under. */
@@ -166,11 +183,16 @@ export class Book {
     return bad.size ? kept.filter((f) => !bad.has(f.period)) : kept;
   }
   private doubts(measure: string, category: string, of: Rows) {
+    // A year that is doubted in one of a department's two counts is out of both, as on the place's page.
+    const crimes = /^(results-crime\/\w+_)(?:violent|property)$/.exec(measure)?.[1];
+    const doubted = crimes ? [crimes + "violent", crimes + "property"] : [measure];
     return new Set(
       of.notes
         .filter(
           (n) =>
-            n.kind === "likely_error" && n.measure === measure && (n.category === category || !n.category),
+            n.kind === "likely_error" &&
+            doubted.includes(n.measure) &&
+            (n.category === category || !n.category),
         )
         .map((n) => n.period),
     );
@@ -226,12 +248,27 @@ export class Book {
     if (!list.length) return this.place.population >= 50 ? this.place.population : undefined;
     const best = [...list].sort((a, b) => Math.abs(+a.period - year) - Math.abs(+b.period - year))[0];
     // Counted inside borders that came later, so they aren't the people this money was for. See borders.ts.
-    const moved = this.rows.notes.some((n) => n.measure === people && n.kind === "restated" && n.period === best?.period);
+    const moved = this.rows.notes.some(
+      (n) => n.measure === people && n.kind === "restated" && n.period === best?.period,
+    );
     return !moved && best && Math.abs(+best.period - year) <= 2 && best.value >= 50 ? best.value : undefined;
   }
   /** The parish that a city's money is spent on, when the city governs all of it. */
   parish(f: Figure) {
     return parishOf(this.id, f.measure);
+  }
+  /** What another official number says against this one. Then it is told with that sentence, and never compared.
+      registry/pairs.json has the pairs, and engine/contradict.py puts the note there. */
+  contradicted(f: Figure) {
+    return this.rows.notes
+      .find(
+        (n) =>
+          n.kind === "contradicts" &&
+          "us/" + n.measure === f.measure &&
+          n.category === f.category &&
+          n.period === f.period,
+      )
+      ?.note.replaceAll("'", "’");
   }
   /** The people its police serve and what the source says of them, when they aren't the city's own. */
   policed(f: Figure) {
@@ -449,6 +486,17 @@ async function local(
   return { place, figures: held, notes: said, facts: [] };
 }
 
+/** Washington's police also report to the state, which calls more kinds of crime violent and can count one crime twice. The
+    pages and the comparisons have the FBI's counts, so the answers do too, unless the state's are newer or the only ones. */
+function countedByFbi(national: Rows, state: Rows) {
+  for (const who of ["police", "sheriff"]) {
+    const pair = ["violent", "property"].map((what) => key(`results-crime/${who}_${what}`));
+    const newest = (from: Rows) =>
+      pair.map((k) => from.figures.get(k)?.at(-1)?.period ?? "").reduce((a, b) => (a < b ? a : b));
+    if (newest(national) >= newest(state)) for (const k of pair) state.figures.delete(k);
+  }
+}
+
 // The states and the country are beside almost every answer. An isolate serves one release, so it can keep them.
 const wideRows = keeping<Rows | undefined>();
 const keep = (db: D1Database, id: string) => wideRows(id, () => rows(db, id));
@@ -485,6 +533,7 @@ export async function open(env: Databases, id: string, city = "", asked?: Period
         sourcesOf(file, state).catch(() => undefined),
       ])
     : [];
+  if (theirs) countedByFbi(mine, theirs);
   const systems = [...mine.figures]
     .filter(([k]) => k.startsWith("services-schools/students|") && !k.endsWith("|"))
     .map(([k, list]) => ({ name: k.split("|")[1], size: list.at(-1)!.value }))
@@ -503,6 +552,7 @@ export async function open(env: Databases, id: string, city = "", asked?: Period
     // "New York City School District" and "Guilford County School" are how the file writes them.
     city && system && /\bschools?(?: district)?$/i.test(system.name) ? system.name : "",
     systems.length === 1 ? system?.name : "",
+    !system || system === systems[0],
   );
   book.asked = asked;
   return book;

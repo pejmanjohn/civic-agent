@@ -152,9 +152,19 @@ class FenceTest(unittest.TestCase):
             self.assertEqual(said.returncode, 0, said.stderr)
             meta = {"title": "Ammon's audits", "publisher": "City of Ammon", "url": "https://www.ci.ammon.id.us/audits", "records": ["audits"], "covers": "Only a link.", "leaves_out": "Every number.", "retrieved": "2026-12-25"}
             (clone / "places/id/ammon/audits/source.json").write_text(json.dumps(meta))
-            for args in (("check", "id/ammon/audits"), ("preview", "id/ammon", "--quiet"), ("show", "id/ammon"), ("find", "ammon"), ("ready",)):
+            table = self.home / "rates.csv"
+            table.write_text("City,County,Rate\nAmmon,Bonneville,0.0041\nBoise City,Ada,0.0052\n")
+            self.assertEqual(run("new", "id/taxes-test", "--numbers").returncode, 0)
+            # Every command that somebody meets before they post, with one record and with all of them. One that is new belongs in here, too.
+            for args in (("check", "id/ammon/audits"), ("check",), ("check", "--changed"), ("preview", "id/ammon", "--quiet"), ("show", "id/ammon"), ("find", "ammon"), ("ready",), ("next", "ammon, idaho"), ("next", "--drop"),
+                         ("match", "id/taxes-test", str(table), "--id", "City", "--name", "City", "--kind", "city"), ("row", "il/taxes-values"), ("fingerprint", "civic"), ("report", "--offline", "id/ammon/audits"),
+                         ("read", "--answer"), ("open",), ("links",), ("councils", "ak/sitka")):
                 said = run(*args)
                 self.assertNotIn("Traceback", said.stderr, args)
+                self.assertNotIn("holds this program to its own folder, ", said.stderr, args)
+                self.assertTrue(said.stdout or said.stderr, args)
+            self.assertIn("2 are sure", run("match", "id/taxes-test", str(table), "--id", "City", "--name", "City", "--kind", "city").stdout)
+            shutil.rmtree(clone / "places/id/taxes-test")
             gone = {**env, "CIVIC_OFFLINE": ""}
             said = subprocess.run([sys.executable, "-c", "import sys; sys.argv = ['civic', 'send', 'id/ammon/audits']; from unittest import mock; from engine import online, cli; "
                                    "online.check = lambda *a, **k: {}; sys.exit(cli.main())"], cwd=clone, env={**gone, "CIVIC_HELD": "x", "PYTHONPATH": str(clone)}, capture_output=True, text=True, timeout=100)
@@ -163,6 +173,26 @@ class FenceTest(unittest.TestCase):
 
 
 class OutsideTest(unittest.TestCase):
+    def test_a_refusal_is_a_plain_sentence(self):
+        """./civic check once stopped every Mac with forty lines of Python, because the fence refused something that nobody had tried inside it."""
+        import contextlib
+        import io
+        from unittest import mock
+        from engine import cli
+        def said(error, **env):
+            with mock.patch.dict(os.environ, env), mock.patch.object(cli, "find", side_effect=error), contextlib.redirect_stderr(io.StringIO()) as out:
+                code = cli.main(["find", "ammon"])
+            return code, out.getvalue()
+        code, words = said(PermissionError(1, "Operation not permitted"), CIVIC_HELD="macOS")
+        self.assertEqual(code, 2)
+        self.assertIn("refused something that ./civic find needs. You did nothing wrong, and nothing was posted.", words)
+        self.assertRegex(words, r"Say this: \./civic find, macOS, Python 3\.\d+\.\d+, cli\.py:\d+ main")
+        code, words = said(PermissionError(13, "Permission denied", "/Users/you/taxes.pdf"), CIVIC_HELD="macOS")
+        self.assertIn("it can't open /Users/you/taxes.pdf", words)
+        self.assertNotIn("our mistake", words)
+        with self.assertRaises(PermissionError):            # Outside the fence it is something else, and hiding it would help nobody.
+            said(PermissionError(1, "Operation not permitted"), CIVIC_HELD="")
+
     def test_only_what_needs_the_sign_in_runs_outside(self):
         """A new command is inside until somebody writes it down as one that posts."""
         from engine import fence

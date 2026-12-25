@@ -1,18 +1,27 @@
 // The number a question gets has to be the one on the place's own page. Needs the built us.db, and takes half a minute.
 // PART=2/4 checks the second quarter, so that four can run beside each other. EVERY=1 checks every place.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { open } from "../src/book.ts";
 import { topicOf } from "../src/asks.ts";
 
-const db = new DatabaseSync((process.env.MCP_BUILD ?? "../build") + "/us.db", { readOnly: true });
-const kept = new Map();
-const prepare = (sql, args = []) => {
-  const statement = () => kept.get(sql) ?? kept.set(sql, db.prepare(sql)).get(sql);
-  const all = async () => ({ results: statement().all(...args) });
-  return { bind: (...a) => prepare(sql, a), all, first: async () => (await all()).results[0] ?? null };
+const build = process.env.MCP_BUILD ?? "../build";
+const held = (db) => {
+  const kept = new Map();
+  const prepare = (sql, args = []) => {
+    const statement = () => kept.get(sql) ?? kept.set(sql, db.prepare(sql)).get(sql);
+    const all = async () => ({ results: statement().all(...args) });
+    return { bind: (...a) => prepare(sql, a), all, first: async () => (await all()).results[0] ?? null };
+  };
+  return { prepare, batch: (list) => Promise.all(list.map((s) => s.all())) };
 };
-const env = { DB_us: { prepare, batch: (list) => Promise.all(list.map((s) => s.all())) } };
+const db = new DatabaseSync(build + "/us.db", { readOnly: true });
+const env = { DB_us: held(db) };
+// Washington's own file has crimes, too, and counts them in another way.
+const both = existsSync(build + "/wa.db")
+  ? { ...env, DB_wa: held(new DatabaseSync(build + "/wa.db", { readOnly: true })) }
+  : env;
 // What each fact on a page is called here, and where the same number stands in our sentence.
 const same = {
   police: "police",
@@ -37,6 +46,8 @@ const ways = [
   [/went down /, "Down."],
   [/about as many/, "About the same."],
   [/goes up and down/, "It goes up and down."],
+  [/was the lowest in (\w+) years/, "The lowest in $1 years."],
+  [/was the highest in (\w+) years/, "The highest in $1 years."],
 ];
 const every = Number(process.env.EVERY ?? 7);
 const [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
@@ -54,9 +65,20 @@ for (const id of ids) {
   const b = await open(env, id);
   for (const fact of b.rows.facts) {
     if (fact.id === "crime") {
-      const over = topicOf.get("crime").over(b);
-      const page = ways.find(([said]) => said.test(fact.say))?.[1];
-      checked++;
+      const here = id.startsWith("wa/") ? await open(both, id) : b;
+      const now = topicOf.get("crime").tell(here).f;
+      const [, reported, year] =
+        /(?:reported|heard about) ([\d,]+|no) violent crimes?\b.*? in (\d{4})\./.exec(fact.say);
+      // The state's count stands in where the FBI has none as new.
+      if (
+        now.period <= year &&
+        `${now.value} ${now.period}` !== `${reported === "no" ? 0 : reported.replace(/,/g, "")} ${year}`
+      )
+        (off["crime, the count"] ??= []).push([id, fact.say, now.value, now.period]);
+      const over = now.period === year && topicOf.get("crime").over(here);
+      const [said, word] = ways.find(([said]) => said.test(fact.say)) ?? [];
+      const page = said && word.replace("$1", said.exec(fact.say)[1]);
+      checked += 2;
       if (over && over.word !== page)
         (off["crime, the word"] ??= []).push([id, page ?? "none", fact.say, over.word, over.say]);
     }

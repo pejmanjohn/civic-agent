@@ -137,7 +137,7 @@ test("a place's first fact is the one its page opens with", async () => {
   assert.equal(facts[0].id, "opening");
   assert.deepEqual([facts[0].add, facts[0].unknown], ["budget", "What the change means for its budget."]);
   const next = await (
-    await fetch(new URL("/next/or/bend", url), { headers: { "CF-Connecting-IP": "10.4.1.1" } })
+    await fetch(new URL("/next/or/bend?look=1", url), { headers: { "CF-Connecting-IP": "10.4.1.1" } })
   ).json();
   assert.equal(next.say, facts[0].say);
 });

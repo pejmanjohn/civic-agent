@@ -4,9 +4,9 @@ import csv
 import json
 import sqlite3
 import unittest
-from collections import defaultdict
+from collections import Counter, defaultdict
 
-from engine import answers, national, registry, source
+from engine import answers, contradict, national, registry, source
 from engine.registry import RUN_BY
 
 VALUE = """SELECT f.value,f.status FROM figures f JOIN places p ON p.pk=f.place JOIN measures m ON m.pk=f.measure
@@ -28,6 +28,11 @@ class NationalNumbersTest(unittest.TestCase):
 
     def bad(self, sql):
         self.assertEqual(self.db.execute(sql).fetchall()[:5], [])
+
+    def test_the_largest_part_is_not_named_when_one_in_doubt_could_be_larger(self):
+        # What is left over in Grant Township paid $93,000 a year, and fire, its second part, cost $56,000. In San Bernardino it is $26 million beside $80.8 million.
+        self.assertEqual(self.say("mi/grant-township-cheboygan-county", "biggest"), "")
+        self.assertIn("went to police: $118 million", self.say("ca/san-bernardino", "biggest"))
 
     def test_estimated_means_that_census_filled_in_more_than_half(self):
         """Big Sandy, Texas: 3.8% filled in. A server once said that was most of it."""
@@ -108,6 +113,46 @@ class NationalNumbersTest(unittest.TestCase):
         # Only the bill, its margin and its limit have the older survey.
         self.bad("""SELECT DISTINCT m.id,f.category FROM figures f JOIN measures m ON m.pk=f.measure WHERE m.id LIKE 'us/about-people-and-homes/%' AND f.period='2019'
             AND m.id NOT LIKE '%/property_tax' AND m.id NOT LIKE '%/property_tax_limit' AND f.category<>'Typical yearly property tax bill' LIMIT 5""")
+
+    def test_two_counts_that_contradict_each_other_lead_nowhere(self):
+        """Louisville's page opened with $133 for each resident on police. A year of police pay there comes to more than all of that spending."""
+        found = Counter()
+        pairs = []
+        for pair in contradict.find(self.db):
+            found[pair.rule["id"]] += 1
+            pairs += [pair] if pair.rule["other"]["measure"] == contradict.JOBS + "payroll" else []
+        marked = lambda measure, kind=contradict.MARK: self.db.execute("SELECT count(*) FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.kind=?", (measure, kind)).fetchone()[0]
+        interest = found["interest-above-debt"] + found["interest-below-debt"]
+        self.assertEqual([marked(contradict.SPENT), marked(contradict.JOBS + "payroll"), marked("us/spending-governments/debt")], [len(pairs) + interest, len(pairs), interest])
+        self.assertEqual([marked("us/elections-run/registered"), marked("us/about-population/population")], [found["registered-above-residents"], 0])
+        self.assertEqual(marked("us/about-people-and-homes/population", "context"), found["residents-and-survey"])
+        self.assertGreater(min(len(pairs) / 20000, interest / 1000, found["registered-above-residents"] / 100, found["residents-and-survey"] / 500), 1)
+        for place, fact in (("ky/louisville", "police"), ("ca/alameda-county", "police")):
+            say = self.say(place, fact)
+            self.assertTrue(say.startswith("Two counts by the Census Bureau don't fit together here. One says "), say)
+            self.assertIn("we don't know which", say)
+            self.assertNotIn("for each resident", say)
+        # A page that shows only the number has to know it, too.
+        held, = self.db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id='ky/louisville'").fetchone()
+        self.assertEqual([f["id"] for f in json.loads(held) if f.get("apart")], ["police"])
+        # No marked number is divided by residents, set beside others or opens a page.
+        apart = {(p.place, p.category, p.period) for p in pairs}
+        facts_ = ((pk, f) for pk, held in self.db.execute("SELECT place,json FROM facts") for f in json.loads(held))
+        year = {(pk, through): period for pk, period, through in self.db.execute("""SELECT f.place,f.period,f.through FROM figures f JOIN measures m ON m.pk=f.measure
+            WHERE m.id=? AND f.category IN ('','Police')""", (contradict.SPENT,))}
+        wrong = [(pk, f["say"]) for pk, f in facts_ if f.get("source") == "us/spending-governments" and (f["id"] in ("spending", "police") or f.get("rule") == "police")
+                 and (pk, "" if f["id"] == "spending" else "Police", year.get((pk, f["through"]))) in apart and ("for each resident" in f["say"] or "similar size" in f["say"])]
+        self.assertEqual(wrong[:3], [])
+
+    def test_a_debt_that_its_own_interest_does_not_fit_is_told_as_that(self):
+        """Orange County's schools in Florida paid $224 million of interest in the count, and $33 million two years before."""
+        say = self.say("fl/schools/orange-county", "debt")
+        self.assertTrue(say.startswith("Orange County School District owed $900 million at the end of June 2024, by the Census Bureau's count. The interest it paid that year doesn't fit that: $224 million, which is 25% of the debt."), say)
+        ends = {(pk, through): period for pk, period, through in self.db.execute("SELECT f.place,f.period,f.through FROM figures f JOIN measures m ON m.pk=f.measure WHERE m.id='us/spending-governments/debt' AND f.category=''")}
+        marked = set(self.db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id='us/spending-governments/debt' AND n.kind='contradicts'"))
+        told = [(pk, f) for pk, held in self.db.execute("SELECT place,json FROM facts") for f in json.loads(held) if f["id"] == "debt"]
+        self.assertEqual([(pk, f["say"]) for pk, f in told if ((pk, ends[pk, f["through"]]) in marked) != bool(f.get("apart"))][:3], [])
+        self.assertFalse([f["say"] for _, f in told if f.get("apart") and "for each resident" in f["say"]])
 
     def test_schools_stand_beside_students(self):
         self.assertEqual(self.value("md/prince-georges-county", "services-schools/schools", "2025-26", "Prince Georges County Schools")[0], 198)

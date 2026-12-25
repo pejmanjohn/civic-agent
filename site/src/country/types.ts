@@ -10,7 +10,7 @@ export type Kind = 'country' | 'state' | 'county' | 'city' | 'town' | 'school' |
 export interface Square { own?: 'loaded' | 'link' | 'none'; first_period?: string; last_period?: string; sources?: string[]; national?: boolean; elsewhere?: string; /** Its newest number or entry, and the source it is from. */ say?: Said & { source?: string } }
 export interface Lead { record: string; title: string; url: string }
 export interface Card {
-  id: string; name: string; kind: Kind; state: string; county: string; population: number | null; website: string;
+  id: string; name: string; kind: Kind; state: string; county: string; population: number | null; website: string; /** No program could tell whose this website is, so the page doesn't say that it is theirs. */ website_unsure?: boolean;
   /** Only the squares that apply to this kind of government. */
   squares: Partial<Record<RecordId, Square>>;
   /** The sources behind its lit squares. National ones are left out. */
@@ -40,6 +40,8 @@ export interface Fact {
   bars?: { id: string; name: string; value: number; through: string }[];
   /** Only the facts called receipt and who-spends have it: the slips that open the page. */
   receipt?: Receipt;
+  /** Another official number doesn't fit this one. It is told only with the sentence that says so. See registry/pairs.json. */
+  apart?: true;
 }
 
 /** What is in a record that is here, and where it leads. */

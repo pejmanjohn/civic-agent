@@ -9,6 +9,8 @@ import table from "../../registry/order.json" with { type: "json" };
 
 /** What engine/wanted.py writes for agents that keep going, each list in its own order. */
 type Index = {
+  /** Of the question that the owner put before all others. */
+  first: Item[];
   sets: Item[];
   files: Item[];
   /** A newer one is out, and our weekly job couldn't bring it in alone. */
@@ -21,10 +23,10 @@ type Index = {
   /** Published, and never read again. */
   reads: Item[];
 };
-const none: Index = { sets: [], files: [], due: [], dated: [], finds: [], confirms: [], reads: [] };
+const none: Index = { first: [], sets: [], files: [], due: [], dated: [], finds: [], confirms: [], reads: [] };
 /** Something to hand out. One with no title is made when somebody gets it. */
 export type Offer = Item | { id: string; kind: "load" | "confirm"; title?: undefined };
-type Line = "reads" | "due" | "sets" | "files" | "confirms" | "finds" | "asked" | "again";
+type Line = "reads" | "first" | "due" | "sets" | "files" | "confirms" | "finds" | "asked" | "again";
 export type Lists = Record<Line, Offer[]>;
 export const order = table.map((line) => line.take as Line);
 export type Hold = { id: string; at: number; begun?: number | null };
@@ -136,13 +138,13 @@ export async function needed(
   sought: Item[],
 ): Promise<{ lists: Lists; counted: (items: Item[]) => Item[]; all: Tries }> {
   const index = await published(env.ASSETS, "/wanted/keep/index.json", none);
-  const revs = new Map([...index.sets, ...index.files, ...index.finds].map((i) => [i.id, i.rev]));
+  const revs = new Map([...index.first, ...index.sets, ...index.files, ...index.finds].map((i) => [i.id, i.rev]));
   const [all, times, links] = await Promise.all([
     tries(env, ctx, said.counts.sent_7d, revs),
     used(env, ctx),
     neighborly(env),
   ]);
-  const ready = [...index.sets, ...index.files];
+  const ready = [...index.first, ...index.sets, ...index.files].filter((i) => i.kind !== "update");
   const turned = (items: Item[]) => items.flatMap((i) => turn(i, all) ?? []);
   const adds = (items: Item[]) => turned(items).filter((i) => !i.row);
   // Pieces that went in since the lists were written, and if somebody had read them.
@@ -153,8 +155,10 @@ export async function needed(
     }),
   );
   const grown = new Map<string, { have: number; unread: number; coming: number }>();
-  for (const { id, set } of index.sets) {
-    const now = since.has(id) ? (since.get(id) ? "have" : "unread") : sent(said.now, { id }) && "coming";
+  for (const { id, set, kind } of [...index.first, ...index.sets]) {
+    // A record that needs another year was new once, and that isn't the year it needs.
+    const came = kind !== "update" && since.has(id);
+    const now = came ? (since.get(id) ? "have" : "unread") : sent(said.now, { id }) && "coming";
     if (!set || !now) continue;
     const more = grown.get(set.id) ?? { have: 0, unread: 0, coming: 0 };
     more[now]++;
@@ -172,6 +176,7 @@ export async function needed(
     });
   const lists: Lists = {
     reads: waiting,
+    first: counted(turned(index.first)),
     due: turned(index.due),
     sets: counted(adds(index.sets)),
     files: [...adds(index.files), ...turned(index.dated.filter((i) => i.next <= today()))],
@@ -211,7 +216,11 @@ export async function nextInLine(
   // A loop never reads what it added itself, also when its folder got another name than the line it came from.
   const own = new Set(said.now.flatMap((n) => (n.wanted && had.has(n.wanted) ? [n.id] : [])));
   const fresh = (i: Offer) =>
-    !had.has(key(i)) && !had.has(i.id) && !own.has(i.id) && (i.kind === "check" || !(on.has(i.id) || sent(said.now, i)));
+    !had.has(key(i)) &&
+    !had.has(i.id) &&
+    !own.has(i.id) &&
+    // What went in lately is a new record. One that needs another year still needs it.
+    (i.kind === "check" || !((i.kind !== "update" && on.has(i.id)) || sent(said.now, i)));
   const free = new Map<string, Offer>();
   for (const i of offers) if (!free.has(key(i)) && fresh(i)) free.set(key(i), i);
   for (;;) {

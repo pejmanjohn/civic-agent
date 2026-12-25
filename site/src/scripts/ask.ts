@@ -35,7 +35,9 @@ const ELSE: Item = { label: 'We don’t have exactly that. See where to look', s
 export function lines(reply: Answer): Item[] {
   const p = reply.place, first = <T>(all: T[] | undefined, most: number, head: string, make: (x: T, head?: string) => Item) => (all ?? []).slice(0, most).map((x, i) => make(x, i ? undefined : head));
   if ((reply.kind === 'answer' || reply.kind === 'missing') && reply.link) return [question({ question: reply.question, link: reply.link }), ...first(reply.more, 2, p ? `Also about ${p.name}` : 'Also', question), ...first(reply.choose, 2, 'The same question in', (c, head) => ({ label: c.name, href: c.link, sub: '', head, place: c.id }))];
-  if (reply.kind === 'place' && p) return [spot(p, 'Its page'), ...first(reply.more, 3, `Ask about ${p.name}`, question), ...first(reply.choose, 3, 'Other places', (c, head) => spot(c, c.say ?? '', head))];
+  if (reply.kind === 'place' && p) return [spot(p, 'Its page', reply.instead), ...first(reply.more, 3, `Ask about ${p.name}`, question), ...first(reply.choose, 3, 'Other places', (c, head) => spot(c, c.say ?? '', head))];
+  /* "Which school district am I in?" needs an address. Picking the line says so, and then there is the page for it. */
+  if (reply.kind === 'place' && reply.link === '/address') return [{ label: reply.question, sub: '', enter: true }];
   return reply.kind !== 'urgent' && reply.choose?.length ? reply.choose.map((c) => ({ ...spot(c, c.say ?? ''), place: c.id })) : [reply.kind === 'missing' ? ELSE : { label: reply.say.replaceAll('**', ''), sub: '' }];
 }
 /** Whether words can only be a name: short, and nothing that a question begins with or ends in. */
@@ -66,8 +68,8 @@ export function askbox(input: HTMLInputElement, { place, more, open, show, go, w
         if (!where && !some.length) input.value = '';
         wait((id) => send(words, id), where || some.length ? typing : 'Where? Type your town', /^[a-z]{2}$/.test(reply.place?.id ?? '') ? reply.place!.id : '');
         if (where) where(reply); else if (some.length) list.offer(some);
-      } else if (reply.kind === 'place' && reply.link === '/address') hand(words);
-      else if (reply.kind === 'place' && reply.place && isName(words)) go({ label: reply.place.name, sub: '', href: reply.place.link });
+      /* "Bethesda has no city government. Montgomery County runs it." Whoever typed Bethesda reads that first. */
+      } else if (reply.kind === 'place' && reply.place && !reply.instead && isName(words)) go({ label: reply.place.name, sub: '', href: reply.place.link });
       else show(reply);
     }, (error: Error) => show({ kind: 'choose', ...(error.message === '429' ? { question: 'That was a lot of questions.', say: 'Try again in a minute.' } : { question: 'That didn’t load.', say: 'Check your connection, and ask again.' }), more: [] })).finally(() => busy(false));
   }

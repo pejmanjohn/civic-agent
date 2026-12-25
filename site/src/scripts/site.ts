@@ -1,4 +1,5 @@
 /* On every page: chart values, search, copy buttons and the theme switch. */
+import './my-bill.ts';
 import { askbox } from './ask.ts';
 import type { Item } from './find.ts';
 import { wireCharts } from './wire.ts';

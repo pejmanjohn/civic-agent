@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { topics } from "../src/asks.ts";
+import { HOLDS } from "../../site/src/country/holds.ts";
 import { jumpIn, wayOfCounts } from "../../site/src/country/sure.ts";
 import { alsoCalled, joinedCounties } from "../src/also.ts";
 import { guard } from "../src/guard.ts";
@@ -29,6 +30,18 @@ test("five ways to ask one thing are one subject, with no word left over", () =>
       assert.deepEqual(leftover, [], way);
     }
   }
+});
+test("a guess at the reason is no narrower question, and stays a guess", () => {
+  for (const way of [
+    "why did my property taxes go up $700 in {p}, is it all the new houses",
+    "why did my property tax go up $310 in {p} is it the new event center",
+    "why did my property tax go up in {p} when half my block moved away? are we paying for the ones who left",
+  ]) {
+    const { topic, no, leftover, guess } = heard(way);
+    assert.deepEqual([topic?.id, no, leftover, guess], ["property-tax-why", undefined, [], true], way);
+  }
+  assert.equal(heard("why did my property tax go up this year in {p}").guess, false);
+  assert.notEqual(heard("why did sales tax go up in {p}, is it the new stadium").topic?.id, "property-tax-why");
 });
 test("what only sounds like something we hold is a plain no", () => {
   for (const [way, id] of others) assert.equal(heard(way).no?.id, id, way);
@@ -93,7 +106,8 @@ test("a read that never ends holds up nobody else", async () => {
   assert.equal(await keep("or", async () => "here"), "here");
 });
 test("a place named after a park isn't asked about its parks", () => {
-  const asks = (query, ...names) => subjectOf(plainly(query, new Set(names.flatMap((n) => n.split(" ")))), names, "city");
+  const asks = (query, ...names) =>
+    subjectOf(plainly(query, new Set(names.flatMap((n) => n.split(" ")))), names, "city");
   const crime = asks("How much crime is there in Overland Park, Kansas?", "overland park", "kansas");
   assert.deepEqual([crime.topic.id, crime.leftover], ["crime", []]);
   assert.equal(asks("parks spending in Overland Park, Kansas", "overland park", "kansas").topic.id, "parks");
@@ -104,7 +118,16 @@ test("a city answers to the name of the county it runs", () => {
   assert.deepEqual(Object.fromEntries(rows.map((r) => r.split("\t").slice(1).reverse())), joinedCounties);
   const ended = readFileSync("../registry/changes.csv", "utf8").trim().split("\n").slice(1);
   for (const [, action, id, successor] of ended.map((r) => r.split(",")))
-    if (action === "merge") assert.ok(alsoCalled(successor).some((n) => id.endsWith(normalize(n).replaceAll(" ", "-"))), id);
+    if (action === "merge") {
+      const row = readFileSync(`../registry/${id.slice(0, 2)}.csv`, "utf8")
+        .split("\n")
+        .find((r) => r.startsWith(id + ","));
+      const name = row
+        .slice(id.length + 1)
+        .split(",school,")[0]
+        .split(",city,")[0];
+      assert.ok(alsoCalled(successor).includes(name), id);
+    }
 });
 test("the pages and the answers know the same cities that govern a whole parish", () => {
   const [, list] = /WHOLE_PARISH = \{(.*?)\}/s.exec(readFileSync("../engine/facts.py", "utf8"));
@@ -120,6 +143,8 @@ test("a list is headed by the question it answers", () => {
     "property-tax": /property tax/,
     taxes: /taxes/,
     debt: /owe/,
+    interest: /interest on its debt|interest/,
+    "money-in": /get its money|money comes from/,
     people: /growing|losing/,
     staff: /people working/,
     voted: /turnout/,
@@ -198,6 +223,30 @@ test("the pages and the answers call the same counts up, down, the same or neith
     assert.deepEqual(pages[i], ours, list.join());
     seen.add(ours[0]);
   }
-  assert.deepEqual([...seen].sort(), ["", "down", "mixed", "same", "up"]);
+  assert.deepEqual([...seen].sort(), ["", "down", "highest", "lowest", "mixed", "same", "up"]);
   assert.deepEqual(lists.slice(0, 6).map(wayOfCounts), ["mixed", "", "", "down", "down", "mixed"]);
+  // Chicago, the same upside down, and two whose last year is the lowest by no more than chance or a twentieth.
+  assert.deepEqual(
+    [
+      [14321, 15948, 14245, 11417],
+      [11417, 9900, 11300, 14321],
+      [900, 700, 860, 600],
+      [60000, 48000, 56000, 46500],
+    ].map(wayOfCounts),
+    ["lowest", "highest", "mixed", "mixed"],
+  );
+});
+test("every sentence that the page suggests opens its own subject", () => {
+  for (const h of HOLDS) {
+    const asks = h.asks.replace("{}", "");
+    const { topic } = subjectOf(plainly(asks, new Set()), [], "city");
+    const { leftover } = subjectOf(plainly(asks, new Set()), [], "city");
+    // "Is property tax going up?" gets the answer to why, which says if it is.
+    assert.equal(
+      topic?.id,
+      h.id === "property-tax-over-time" ? "property-tax-why" : h.id.replace(/-over-time$/, ""),
+      asks,
+    );
+    assert.deepEqual(leftover, [], asks);
+  }
 });

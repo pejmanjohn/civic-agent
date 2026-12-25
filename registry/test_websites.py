@@ -43,6 +43,11 @@ class LookTest(unittest.TestCase):
         self.assertEqual(self.look({home: (403, b"")}), websites.REFUSED)
         self.assertEqual(self.look({home: (200, b"<title>Just a moment...</title>")}), websites.REFUSED)
         self.assertEqual(self.look({home: (200, b'<script>window.onload=function(){window.location.href="/lander"}</script>')}), websites.FOR_SALE)
+        self.assertEqual(self.look({home: (200, b"<title>RTP SLOT: Link Situs Slot Gacor 2027</title>")}), websites.TAKEN)
+        bought, given = "https://riverton-gov.us", "https://ci.riverton.wy.us"
+        self.assertEqual(self.look({bought: (200, b"<title>Situs Slot Gacor</title>")}, bought), websites.TAKEN)
+        self.assertEqual(self.look({given: (200, b"<title>Online betting: what the council decided</title>")}, given), websites.OPENS)
+        self.assertEqual(self.look({home: (200, b"<title>City of Deadwood, home of historic casinos</title>")}), websites.OPENS)
         self.assertEqual(self.look({rules: websites.NO_NAME}), websites.NO_NAME)
         self.assertEqual(self.look({rules: websites.NO_NAME}, known=True), websites.NO_ANSWER)
         self.assertEqual(self.look({rules: websites.NO_ANSWER, "http://riverton.example/robots.txt": websites.NO_ANSWER}), websites.NO_ANSWER)

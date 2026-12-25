@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { answerAt } from "./answer.ts";
+import { publicBase } from "./config.ts";
 import { key, UserError } from "./figures.ts";
 import { findData } from "./find.ts";
 import { findAnswers, readPlace } from "./place.ts";
@@ -161,14 +163,21 @@ export async function searchFigures(db: Databases, query: string, visit: Visit) 
 const parts = ["body", "outside", "notes"] as const;
 type Part = (typeof parts)[number];
 
-export async function fetchFigure(db: Databases, id: string) {
+export async function fetchFigure(db: Databases, id: string, analysis: () => Promise<boolean>) {
+  if (id.startsWith(publicBase + "/")) {
+    const page = await answerAt(db, id.slice(publicBase.length), analysis);
+    if (page === "busy") throw new UserError("Analysis rate limit reached. Retry in one minute.");
+    if (!page) throw new UserError("Unknown answer page. Use answer_page from find_data or an id from search.");
+    const { more, draw, picture, near, ...answer } = page;
+    return { id, title: page.question, url: id, text: JSON.stringify(answer) };
+  }
   if (id.startsWith("congress:")) {
     const said = await congress(db.DB_us, id.slice(9));
     if (!said) throw new UserError("Unknown answer. Use the exact id from search.");
     return {
       id,
       title: "Congress: " + id.slice(9),
-      url: said.look_up.house_member,
+      url: ("votes" in said && said.votes?.[0]?.url) || said.look_up.house_member,
       text: JSON.stringify(said),
     };
   }
@@ -221,7 +230,7 @@ export async function fetchFigure(db: Databases, id: string) {
     k = key.parse(JSON.parse(id));
   } catch {
     throw new UserError(
-      "Use the exact id returned by search, not a page URL or source id. For a source, query SELECT * FROM sources WHERE id='wa/budget-operating'. For a school, use find_data with its name.",
+      "Use the exact id returned by search, or answer.id or answer_page from find_data.",
     );
   }
   const f = await figure(db, k);

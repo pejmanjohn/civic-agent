@@ -31,7 +31,7 @@ You are probably here because a person asked you to add their town. Run `./civic
 - estimate, fill a gap, or pick one of two totals when the document doesn't explain why they differ. Off by one in the last digit is rounding, and that is fine
 - name a private person, or add a `payments` record. Those lists hold private people's names, so maintainers add them. Offer to send the link instead
 - say why something happened, who is to blame, or how to vote, or write for or against a candidate or a ballot measure
-- get around a login, a CAPTCHA, a `robots.txt` that says no, or a site that refuses automated access
+- get around a login, a CAPTCHA, a `robots.txt` that says no, or a site that refuses automated access. Only the publisher's own written invitation to that exact address counts more than a `robots.txt`: see [docs/format.md](docs/format.md)
 - change a check, a workflow, shared code, or another place's folder so that your work passes
 - hide that an agent did the work, or answer for the person
 

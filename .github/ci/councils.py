@@ -66,6 +66,7 @@ def hide():
         if folder not in ours:
             continue
         rows = councils.council.load(ours[folder], "entries.csv", source.ENTRY_FIELDS)
+        ids = councils.council.goes_with(rows, ids)
         words = [r["title"] for r in rows if r["id"] in ids and r["title"] != councils.council.NOT_SHOWN]
         if not words:
             continue

@@ -19,7 +19,7 @@ body:
     id: record
     attributes:
       label: Record
-      options: [officials, meetings, laws, elections, budget, spending, taxes, payments, services, results, audits, lawsuits, about]
+      options: [officials, meetings, laws, elections, budget, spending, taxes, payments, services, results, audits, lawsuits]
     validations:
       required: true
   - type: input
@@ -30,3 +30,10 @@ body:
       placeholder: "https://"
     validations:
       required: true
+  - type: checkboxes
+    id: name
+    attributes:
+      label: Your name
+      description: The town's page on civic.sh says that somebody sent this.
+      options:
+        - label: Show my GitHub name there

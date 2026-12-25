@@ -1,8 +1,9 @@
-/* What the box does with words before it sends any: which questions it offers, and that no street ever leaves the page. And
-   what the line to paste promises.
+/* What the box does with words before it sends any: which questions it offers, and that no street ever leaves the page. That
+   no link in an answer holds a word somebody typed. And what the line to paste promises.
    npm run check:typed. Needs nothing built. */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { answerHtml, nextHtml } from '../src/country/answer.ts';
 import { holds, HOLDS } from '../src/country/holds.ts';
 import { oneBox } from '../src/country/onebox.ts';
 import { streetAddress, withoutStreet } from '../src/country/typed.ts';
@@ -32,11 +33,33 @@ if (!goes) bad.push(`"Whatever is needed most" sends an agent to /${page}, and t
 else for (const [must, why] of [[/You see the first record before it goes out/, 'that people see the first record'], [/each next one is posted without asking you again/, 'that one yes counts for all that follow'], [/your GitHub user name/, 'whose name is on it']]) if (!must.test(goes)) bad.push(`The box and docs/${page}.md disagree on ${why}`);
 if (new Set(HOLDS.map((h) => h.id)).size !== HOLDS.length) bad.push('A subject is on the list twice');
 /* Every subject has to be something we answer, for towns of every size. Without the packages in mcp/ this is left out. */
-const { at, ready } = await import('./answers.mjs');
+const { at, to, ready } = await import('./answers.mjs');
 if (ready) {
   const towns = ['oh/columbus', 'ca/fresno', 'ga/macon-bibb', 'tx/amarillo', 'pa/scranton', 'wa/yakima', 'mt/billings', 'ny/utica', 'or/bend', 'nc/hickory', 'fl/lakeland', 'me/bangor'];
   for (const h of HOLDS) { const got = (await Promise.all(towns.map((t) => at(`/${t}/ask/${h.id}`).catch(() => undefined)))).filter((a) => a?.kind === 'answer').length; if (got < 8) bad.push(`${h.id}: only ${got} of ${towns.length} towns have an answer, so the box may not offer it`); }
 }
+/* We never pass on what somebody typed. So no link in an answer, and no address the server sends, may hold a word of theirs.
+   Each question here has words that are not ours: "hot tub", where our name for it is "permits, zoning and inspections". */
+const links = (a) => [...`${answerHtml(a)}${answerHtml(a, { whole: true })}${nextHtml(a)}`.matchAll(/\s(?:href|src|action|value|data-[\w-]+)="([^"]*)"/g), ...JSON.stringify(a).matchAll(/"(?:url|site|find|link|picture|page|id)":"([^"]*)"/g)].map((m) => { try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch { return m[1]; } });
+const passedOn = (a, theirs) => links(a).filter((l) => theirs.some((w) => l.toLowerCase().includes(w)));
+if (ready) {
+  const asked = [['do i need a permit for a hot tub in bend oregon', 'or/bend', ['hot', 'tub']], ['can i keep chickens in my backyard in hickory nc', 'nc/hickory', ['chicken', 'backyard']], ['did they pass the camping ban in boise idaho', 'id/boise', ['camping']], ['what are the library hours in omaha', 'ne/omaha', ['library', 'hours']],
+    ['is lincoln elementary in mesa az a good school', 'az/mesa', ['lincoln']], ['is my daughters school closing in mesa az', 'az/mesa', ['daughter']], ['when do they empty my green bin in tampa fl', 'fl/tampa', ['green', 'empty', 'bin']], ['my husband lost his job can we get medicaid in ohio', 'oh', ['husband', 'lost']], ['cuando es el dia de basura en toledo ohio', 'oh/toledo', ['basura']],
+    ['did my neighbor pay the water bill in springfield', undefined, ['neighbor']], ['is there rent control in pueblo co for my mother', 'co/pueblo', ['mother']], ['is crime going up near the old mill in toledo ohio', 'oh/toledo', ['mill']]];
+  let searches = 0;
+  for (const [q, place, theirs] of asked) for (const body of [{ q }, { q, typing: true }, ...(place ? [{ q, place }] : [])]) {
+    const a = await to(JSON.stringify(body)), out = passedOn(a, theirs);
+    if (out.length) bad.push(`"${q}": their own words are in a link: ${out[0]}`);
+    if (links(a).some((l) => l.startsWith('https://duckduckgo.com/')) && !/with DuckDuckGo<\/a>/.test(answerHtml(a))) bad.push(`"${q}": a search doesn't say where it goes`);
+    searches += links(a).some((l) => l.startsWith('https://duckduckgo.com/'));
+    /* The check itself: the same answer with their words let into the search has to be caught. */
+    if (a.missing?.who && !a.lang && !passedOn({ ...a, missing: { ...a.missing, find: q } }, theirs).some((l) => l.startsWith('https://duckduckgo.com/'))) bad.push(`"${q}": the check for their words in a link sees nothing`);
+  }
+  /* On its own page the drawing says the numbers, so a line that only says them again is left out. */
+  const crime = await at('/oh/toledo/ask/crime');
+  if (!crime.line || !crime.draw || answerHtml(crime, { whole: true }).includes('class="ans-line"') || !answerHtml(crime).includes('class="ans-line"')) bad.push('The numbers of the drawing stand beside it a second time, or are gone where there is no drawing');
+  if (searches < 8) bad.push(`Only ${searches} of these answers have a search, so the check for their words says little`);
+}
 for (const b of bad) console.error(b);
-console.log(bad.length ? `${bad.length} wrong` : `The box offers what it should, sends no street, and all ${HOLDS.length} subjects are answered${ready ? '' : ' (not opened: npm ci in mcp/ first)'}`);
+console.log(bad.length ? `${bad.length} wrong` : `The box offers what it should, sends no street, puts no typed word in a link, and all ${HOLDS.length} subjects are answered${ready ? '' : ' (not opened: npm ci in mcp/ first)'}`);
 process.exit(bad.length ? 1 : 0);

@@ -17,7 +17,7 @@ measures = {
     "current": ("Day-to-day spending per student", "Operating costs divided by fall enrollment. Leaves out construction, equipment and debt payments. A few students can make this amount unusually high."),
     "instruction": ("Teaching costs per student", "Classroom instruction divided by fall enrollment. Includes pay, benefits and supplies. Part of day-to-day spending."),
     "construction": ("School construction spending", "Construction and major improvements during the year. This can change sharply when a project starts or ends."),
-    "debt": ("School debt at year end", "Long-term and short-term debt still owed at the end of the school system's financial year."),
+    "debt": ("School debt at year end", "Debt still owed at the end of the school system's financial year. For a state it is long-term and short-term debt. For one district it is only long-term debt, because the Census Bureau's district table leaves short-term notes out."),
     "pr_current": ("Day-to-day spending per student", "Puerto Rico's current spending from the national state survey divided by fall enrollment. Its accounting differs from the Census state tables."),
     "pr_instruction": ("Teaching costs per student", "Puerto Rico's instructional expenses from the national state survey divided by fall enrollment."),
     "pr_facilities": ("School buildings and land", "Puerto Rico's spending on facilities and land, excluding equipment. This includes more than construction."),

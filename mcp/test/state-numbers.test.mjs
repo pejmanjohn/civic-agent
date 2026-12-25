@@ -1,0 +1,163 @@
+/* What only a state's own file has, told as an answer. The two small files here are made up. */
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { test } from "node:test";
+import { open } from "../src/book.ts";
+import { fromState, stateFigure } from "../src/own-file.ts";
+import { databases } from "./d1.mjs";
+
+function file(state, measures, figures, notes = []) {
+  const db = new DatabaseSync(":memory:");
+  db.exec(`CREATE TABLE sources(id TEXT,publisher TEXT,url TEXT); CREATE TABLE measures(id TEXT,label TEXT,unit TEXT,definition TEXT,source_id TEXT);
+    CREATE TABLE figures(government_id TEXT,measure_id TEXT,category TEXT,period_type TEXT,period TEXT,value REAL,status TEXT);
+    CREATE TABLE notes(government_id TEXT,measure_id TEXT,category TEXT,period TEXT,kind TEXT,note TEXT)`);
+  db.prepare("INSERT INTO sources VALUES(?,?,?)").run(state, "The state", "https://example.org");
+  for (const m of measures) db.prepare("INSERT INTO measures VALUES(?,?,?,?,?)").run(...m, state);
+  for (const f of figures)
+    db.prepare("INSERT INTO figures VALUES(?,?,?,'fiscal_year',?,?,'final')").run(...f);
+  for (const n of notes) db.prepare("INSERT INTO notes VALUES(?,?,?,?,?,'')").run(...n);
+  const prepare = (sql, args = []) => {
+    const all = async () => ({ results: db.prepare(sql).all(...args) });
+    return {
+      bind: (...a) => prepare(sql, a),
+      all,
+      first: async (c) => (await all()).results[0]?.[c] ?? null,
+    };
+  };
+  return { prepare };
+}
+const districts = { oh: "oh/schools/columbus-city", tx: "tx/schools/dallas", il: "il/schools/peoria" };
+const oh = file(
+  "oh/spending-schools",
+  [
+    [
+      "oh/spending-schools/teacher_pay",
+      "Average classroom teacher salary",
+      "usd",
+      "Average salary, without benefits. " + "Long. ".repeat(60),
+    ],
+  ],
+  [
+    [districts.oh, "oh/spending-schools/teacher_pay", "", "FY2024", 70000],
+    [districts.oh, "oh/spending-schools/teacher_pay", "", "FY2025", 72000],
+    [districts.oh, "oh/spending-schools/teacher_pay", "", "FY2026", 9],
+  ],
+  [[districts.oh, "oh/spending-schools/teacher_pay", "", "FY2026", "likely_error"]],
+);
+const vote = (id, what, name, period, value) => [id, "tx/elections/" + what, name, period, value];
+const tx = file(
+  "tx/elections",
+  [
+    ...["approved", "turned_down", "votes_for", "votes_against"].map((m) => [
+      "tx/elections/" + m,
+      m,
+      "usd",
+      "",
+    ]),
+    [
+      "tx/results-districts/score",
+      "State rating score for the school district",
+      "index",
+      "The state's rating out of 100.",
+    ],
+  ],
+  [
+    vote("tx/dallas", "approved", "Proposition 1: Old Road", "1998-01", 5e6),
+    vote("tx/dallas", "turned_down", "Proposition A: Stadium.", "2099-11", 9e6),
+    vote("tx/dallas", "votes_for", "Proposition A: Stadium.", "2099-11", 400),
+    vote("tx/dallas", "votes_against", "Proposition A: Stadium.", "2099-11", 1600),
+    vote("tx/houston", "approved", "Proposition 1: Fire Station", "1998-01", 5e6),
+    [districts.tx, "tx/results-districts/score", "", "2025-26", 85],
+  ],
+);
+const il = file(
+  "il/spending-schools",
+  [["il/spending-schools/left_over", "Surplus or shortfall", "usd", "Money in minus money spent."]],
+  [[districts.il, "il/spending-schools/left_over", "", "FY2025", -5400000]],
+);
+const env = { ...databases(), DB_oh: oh, DB_tx: tx, DB_il: il };
+const ask = async (id, missing, typed) =>
+  fromState(env, typed, await open(env, id), { id: missing, record: "" });
+
+test("a number that only the state has is told with what it counts, and a doubted year stays out", async () => {
+  const a = await ask(districts.oh, "teacher-pay");
+  assert.equal(a.question, "Average classroom teacher salary in Columbus City School District");
+  assert.equal(a.say, "**$72,000** in 2025, and $70,000 in 2024.");
+  assert.match(a.line, /^Average salary, without benefits\. Long\./);
+  assert.ok(a.line.length <= 200);
+  assert.equal(a.link, `/${districts.oh}/ask/teacher-pay`);
+  assert.equal(await ask("oh/schools/akron-city", "teacher-pay"), undefined);
+  assert.equal(await ask(districts.tx, "teacher-pay"), undefined);
+});
+test("a deficit is a yes or a no", async () => {
+  const a = await ask(districts.il, "school-deficit");
+  assert.deepEqual([a.word, a.say], ["Yes.", "They took in **$5.4 million** less than they spent, in 2025."]);
+});
+test("a vote on borrowing says when it was, and an old one says so", async () => {
+  const no = await ask("tx/dallas", "bond-vote");
+  assert.deepEqual(
+    [no.word, no.say, no.line],
+    [
+      "No.",
+      "They turned down up to **$9 million**, in November 2099.",
+      "It was for: Stadium. 400 voted for it and 1,600 against.",
+    ],
+  );
+  const old = await ask("tx/houston", "bond-vote");
+  assert.deepEqual([old.word, old.instead], [undefined, "We have no vote on borrowing after January 1998."]);
+});
+test("how good the schools are is the state's rating, and reading stays reading", async () => {
+  const good = await ask(districts.tx, "reading", "how good are the schools in dallas isd");
+  assert.deepEqual(
+    [good.question, good.say],
+    ["How does the state rate Dallas Independent School District?", "**85** out of 100 in 2025-26."],
+  );
+  assert.equal(good.link, `/${districts.tx}/ask/school-score`);
+  assert.equal(await ask(districts.tx, "reading", "can kids read in dallas isd"), undefined);
+  assert.equal(
+    (await ask(districts.tx, "narrower", "what grade did the state give dallas isd")).say,
+    good.say,
+  );
+  assert.equal(await ask(districts.tx, "narrower", "bond rating of dallas isd"), undefined);
+});
+test("what a town charges is found in any state's file of taxes, and never what everybody charges in it", async () => {
+  const levy = (state, what) => [`${state}/${what}/levy`, "Property tax levied", "usd", "What it charges."];
+  const files = {
+    DB_id: file("id/taxes", [levy("id", "taxes")], [["id/boise", "id/taxes/levy", "", "FY2026", 5e6]]),
+    // New Jersey's counts the county, the schools and the town together.
+    DB_nj: file(
+      "nj/budget",
+      [levy("nj", "taxes"), levy("nj", "budget")],
+      [
+        ["nj/newark", "nj/taxes/levy", "", "FY2026", 9e8],
+        ["nj/hoboken", "nj/taxes/levy", "", "FY2026", 9e8],
+        ["nj/hoboken", "nj/budget/levy", "", "FY2026", 7e7],
+      ],
+    ),
+  };
+  const say = async (id) =>
+    (
+      await fromState({ ...env, ...files }, undefined, await open(env, id), {
+        id: "property-tax",
+        record: "taxes",
+      })
+    )?.say;
+  assert.equal(await say("id/boise"), "**$5 million** in 2026.");
+  assert.equal(await say("nj/hoboken"), "**$70 million** in 2026.");
+  assert.equal(await say("nj/newark"), undefined);
+});
+test("an agent gets the key that finds the number again", async () => {
+  const f = await stateFigure(env, "teacher pay", await open(env, districts.oh), {
+    id: "teacher-pay",
+    record: "",
+  });
+  assert.deepEqual(f.next.arguments, {
+    government_id: districts.oh,
+    measure_id: "oh/spending-schools/teacher_pay",
+    category: "",
+    period_type: "fiscal_year",
+    period: "FY2025",
+  });
+  assert.equal(f.reported[0].value, 72000);
+  assert.doesNotMatch(f.summary, /\*\*/);
+});

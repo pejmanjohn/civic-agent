@@ -1,9 +1,9 @@
 # Which place somebody means. question <tab> the place they were on, if any <tab> the place they mean.
-# "-" is no place that we know. "a+" is the largest of several, and the reply has to say which and offer the others.
+# "-" is no place that we know. "a+" is one of several, and nothing says which. The box has to ask, with that one among the choices.
 # A word becomes a town
 is there a marathon in Tulsa this spring		ok/tulsa
 pothole on my block 80204 who fixes it		co/denver
-is the Kapaa pool still closed for repairs		-
+is the Kapaa pool still closed for repairs		hi/kauai-county
 when is the parade in Dayton Ohio		oh/dayton
 who do i call to post a lost dog in Boise		id/boise
 is there a golf course in Topeka run by the city		ks/topeka
@@ -64,6 +64,11 @@ who is in charge of the street lights		-
 why is my water brown		-
 when does the farmers market open		-
 is the bridge still out		-
+# Few people live in the only one we know, and many mean another that is in no list
+my mom lives in Sun City and needs a ride to dialysis		az/maricopa-county
+is there a farmers market in Bethesda		md/montgomery-county
+is there a farmers market in Bethesda Ohio		oh/bethesda
+trash day in Waldorf		md/charles-county
 # A ZIP code
 when is trash day 80204		co/denver
 trash pickup 83702		id/boise
@@ -77,7 +82,7 @@ where do i vote 73069		ok/norman
 street sweeping schedule 90026		ca/los-angeles
 who fixes sidewalks 98901		wa/yakima
 # A state as people write it
-Is there overnight parking by the green in Lexington Mass?		ma/lexington
+Is there overnight parking by the green in Lexington Mass?		ma/lexington-town
 Does the pool in Albany OR have lap swim on weekends?		or/albany
 trash day Portland ME		me/portland
 library hours in Ontario Calif		ca/ontario
@@ -123,13 +128,13 @@ and what about Dayton	oh/toledo	oh/dayton
 is the pool open in Boise	or/bend	id/boise
 where do i get a dog license in Aurora	il/aurora	il/aurora
 who plows the streets in Rochester	mn/rochester	mn/rochester
-police spending in Lexington	ma/lexington	ma/lexington
+police spending in Lexington	ma/lexington-town	ma/lexington-town
 # Us, me and them
 nobody told us about the road closure in Yakima		wa/yakima
 can someone help us with a tree on our house in Tulsa		ok/tulsa
 they never let us know when the water is off in Akron		oh/akron
 does the city owe us money for a sewer backup in Dayton Ohio		oh/dayton
-who can tell us when school starts	oh/toledo	oh/toledo
+who can tell us when school starts	oh/toledo	oh/schools/toledo-city
 # The same name in several states, and nothing to go by
 trash day in Springfield		mo/springfield+
 is there a pool in Auburn		wa/auburn+
@@ -161,3 +166,121 @@ crime in Marathon Florida		fl/marathon
 is Buckeye growing		az/buckeye
 Bemidji curling club		mn/bemidji
 tell me about Macon Georgia		ga/macon-bibb
+# The state they are in: question, "state:me" and the place
+snow plowing in Portland	state:me	me/portland
+trash day in Springfield	state:il	il/springfield
+is there a pool in Auburn	state:ny	ny/auburn
+who plows the streets in Rochester	state:mn	mn/rochester
+bus schedule Columbia	state:mo	mo/columbia
+is there a skate park in Jackson	state:tn	tn/jackson
+crime in Portland Oregon	state:me	or/portland
+what does Boston spend on police	state:ny	ma/boston
+when is trash day	state:me	-
+crime in Columbus	state:ga	ga/columbus
+# The place they were on comes before the state they are in
+trash day in Springfield	or/bend	or/springfield
+# Nothing that a town has an answer to
+who won the super bowl	oh/toledo	-
+hello	oh/toledo	-
+tell me a joke		-
+# Not about one person
+my sister's house flooded, who inspects it in Biloxi		ms/biloxi
+email address of the county clerk in Yakima WA		wa/yakima
+# Schools, by the name of their city
+are mesa schools any good		az/schools/mesa
+class size in clark county nevada schools		nv/schools/clark-county
+how old are people in the villages florida		fl/sumter-county
+washington pa population		pa/washington
+trash day boise id		id/boise
+boise id taxes		id/boise
+is tulsa ok with chickens in the yard		ok/tulsa
+library budget salt lake city		ut/salt-lake-city
+# The name of one school isn't a place, and a district inside a county's isn't the county's
+Is Lincoln Elementary in Mesa a good school?		az/schools/mesa
+is washington high school in Boise any good		id/schools/boise-city
+when does roosevelt middle school start in Eugene		or/schools/eugene-school-district-4j
+is there a bus to jefferson elementary school in Yakima		wa/schools/yakima
+does Kennedy High in Tulsa have a pool		ok/schools/tulsa
+how is central high school doing in Omaha		ne/schools/omaha
+is lincoln elementary closed today		-
+is crime high in Tulsa		ok/tulsa
+how many high schools are in Boise		id/schools/boise-city
+nobody told us about the land		-
+is the pool open in North High Shoals GA		ga/north-high-shoals
+trash day in Central High Oklahoma		ok/central-high
+how many people live in Utqiagvik, AK		ak/utqiagvik
+# A name without a government opens whoever runs the ground there
+crime in Silver Spring		md/montgomery-county
+how much does Levittown New York spend on police		ny/hempstead-town
+Levittown PA trash day		pa/bristol-township
+schools in Bethesda		md/montgomery-county
+is the pool open in Reston VA		va/fairfax-county
+crime in Arlington Virginia		va/arlington-county
+crime in Arlington		va/arlington-county+
+trash day in Columbia		md/howard-county+
+Storrs CT taxes		ct/mansfield-town
+crime in Paradise California		ca/paradise
+crime in Paradise Nevada		nv/clark-county
+taxes in Kailua Hawaii		hi/honolulu+
+is spring here yet		-
+is there a bus on christmas day		-
+free enterprise in Boise		id/boise
+is there a pool in Bethesda	oh/belmont-county	oh/bethesda
+Did the federal government stop paying its share of Medicaid?		-
+chandler or gilbert which has more crime		az/chandler
+how many people work for the federal government in Boise		id/boise
+# Short for north and south, and other short names
+n las vegas trash		nv/north-las-vegas
+so. san francisco parking		ca/south-san-francisco
+s portland trash		me/south-portland
+e st louis il crime		il/east-st-louis
+w hartford ct parking		ct/west-hartford-town
+jax beach parking		fl/jacksonville-beach
+sf street cleaning		ca/san-francisco
+kc mo trash pickup		mo/kansas-city
+washington dc rats		dc
+dc trash		dc
+crime in LA		ca/los-angeles+
+l.a. street sweeping		ca/los-angeles
+la jolla beach parking		ca/san-diego
+Lafayette LA crime		la/lafayette
+2000 sf house		-
+# A person or a street
+my husband houston lost his wallet		-
+charlotte is 5 can she start kindergarten		-
+the light at lincoln and washington is broken		-
+someone hit my car on jackson street		-
+i live at the corner of madison and state who fixes the light		-
+Boise street cleaning		id/boise
+# A state right after a name in small letters, and misspelled names
+troy mi water shut off		mi/troy
+state college pa parking		pa/state-college
+Cincinatti Ohio police		oh/cincinnati
+Tuledo Ohio taxes		oh/toledo
+colombus ohio pool		oh/columbus
+hollywood ca parking		ca
+Washington state ferry schedule		wa
+Hell Michigan		-
+# Two places in one sentence, a place abroad, and a brand
+We just moved to Raleigh from Ohio, how do I get trash cans		nc/raleigh
+we moved from Denver to Boise how do i switch my car plates		id/boise
+im in Omaha visiting from Chicago where can i park my rv		ne/omaha
+born in Detroit need a birth certificate living in Phoenix		mi/detroit+
+got a ticket in El Paso but i live in Las Cruces		tx/el-paso+
+Denver boot on my car in Aurora CO		co/aurora
+Vancouver BC ferry		-
+Vancouver WA bus		wa/vancouver
+birmingham england		-
+Buffalo wings near me		-
+Boston Market hours		-
+Mc Allen texas trash		tx/mcallen
+queens library		ny/queens-county
+orange nj trash		nj/orange-city-township
+is the splash pad on at Riverside park in Moline		il/moline+
+tyler never showed up to fix my meter		-
+hill country tx burn ban		-
+Friendship park closed		-
+Nowhereville Nevada mayor		-
+Fireworks Ohio		oh
+Northern Nevada water		nv
+Lynwood WA red light camera tickets		wa/lynnwood

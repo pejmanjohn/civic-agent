@@ -6,7 +6,7 @@ import { back, day, minute, world } from "./world.mjs";
 
 const build = process.env.MCP_BUILD ?? "../build";
 const [what = "day", many = "1000", hours = "24"] = process.argv.slice(2);
-const w = world({ assets: build + "/site", us: build + "/us.db" });
+const w = world({ assets: build + "/site", us: build + "/us.db", first: true });
 let seed = 20261226;
 const draw = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
 const pick = (list) => list[Math.floor(draw() * list.length)];

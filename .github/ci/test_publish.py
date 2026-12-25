@@ -61,6 +61,11 @@ elif args == ["deploy", "--prebuilt", "--no-provision"]:
     env = json.loads(config.read_text())["env"]
     assert {b["id"] for b in env.values() if b["type"] == "d1"} == {id for pair in pairs.values() for id in pair.values()}
     assert env["RELEASE"]["value"] == os.environ["CIVIC_RELEASE"]
+    # The databases come first: each one the new server will read holds this release already.
+    for name, b in env.items():
+        if b["type"] == "d1":
+            marks = [row[0] for row in sqlite3.connect(b["id"] + ".sqlite").execute("SELECT digest FROM civic_release")]
+            assert json.loads(os.environ["CIVIC_RELEASE"])[name[-2:]] in marks, name
     data["live"] = str(uuid.uuid4())
     data["versions"][data["live"]] = [{"name": name, "type": "plain_text" if b["type"] == "text" else b["type"], "id": b.get("id"), "text": b.get("value")} for name, b in env.items()]
 else:
@@ -101,8 +106,10 @@ class Release(unittest.TestCase):
         self.mcp = root / "mcp"
         scripts = self.mcp / "scripts"
         scripts.mkdir(parents=True)
-        for file in ("publish.mjs", "local.ts", "sync.mjs", "numbers.mjs"):
+        for file in ("publish.mjs", "local.ts", "sync.mjs", "numbers.mjs", "reads.mjs"):
             shutil.copy(f"mcp/scripts/{file}", scripts)
+        (self.mcp / "src").mkdir()
+        (self.mcp / "src/index.ts").write_text('export const sql = "SELECT said FROM lines WHERE n=?";')
         (scripts / "load.mjs").write_text(LOADER)
         (self.mcp / "mock.mjs").write_text(MOCK)
         (root / "site/dist").mkdir(parents=True)

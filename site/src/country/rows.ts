@@ -72,9 +72,15 @@ const undated = (when: string) => upper(when.replace(/^the (?=year|end)/, ''));
 export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Row[] {
   const { card, facts, does } = v, nums = numbers(card, facts, does), first = FIRST[card.kind === 'town' ? 'city' : card.kind] ?? [], at = (id: string) => (first.indexOf(id) + 1 || 90) + ((facts.find((f) => f.id === id)?.through ?? '') < '2020' ? 50 : 0);
   return facts.flatMap((f): Row[] => {
-    if (f.id === 'opening' || f.id === 'receipt' || f.id === 'who-spends' || f.id === 'governments' || f.id === but || (DATES.has(f.id) && f.through < LAST)) return [];
+    if (f.id === 'opening' || f.id === 'receipt' || f.id === 'who-spends' || f.id === 'tax-up' || f.id === 'governments' || f.id === but || (DATES.has(f.id) && f.through < LAST)) return [];
     const n = nums.find((x) => x.id === f.id), href = ANSWERED.has(f.id) ? linkTo(card.id, CALLED[f.id] ?? f.id) : /^https:/.test(f.url) ? f.url : `/${f.source}`;
     if (n && f.id !== 'water') return [{ id: f.id, question: n.question, answer: told(n).replace('** or ', '**, or '), when: undated(n.when), href }];
+    /* Two numbers that don't fit together: the row says so before the number. */
+    if (f.apart) {
+      const [question, why] = f.id === 'debt' ? [`What does ${card.kind === 'state' ? itself(card.name) : card.name} owe?`, 'The interest it paid doesn’t fit the count of its debt, which says']
+        : [f.id === 'police' ? `What does ${card.name} spend on ${card.kind === 'county' ? 'its sheriff and police' : 'police'}?` : `What does ${card.name} spend in a year?`, 'Two counts don’t fit together, and one says'];
+      return [{ id: f.id, question, answer: `We can’t say. ${why} **${f.short}**.`, when: year(f.through), href }];
+    }
     /* numbers.ts leaves out what is too small to mean anything. */
     if (f.id === 'police') return [];
     const [question, answer] = MAKE[f.id]?.(f, card.id === 'dc' ? `the ${card.name}` : card.name) ?? [f.question, undefined];

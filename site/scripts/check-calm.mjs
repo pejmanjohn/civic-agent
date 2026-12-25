@@ -15,11 +15,11 @@ const here = import.meta.dirname, file = join(here, 'calm.json'), book = JSON.pa
 const args = process.argv.slice(2), lower = args.includes('--lower'), asked = args.filter((a) => a.startsWith('/')), TABS = 6, shots = process.env.SHOTS;
 /* A figure on a page can grow by a digit. A page that is over its limit may not grow by more than that. */
 const SLACK = 1.03;
-const COLUMNS = ['screens', 'words', 'heads', 'taps', 'first', 'first_heads', 'first_taps', 'header', 'number_at', 'big_words', 'sizes', 'colors', 'bands', 'twice', 'lines', 'copies', 'folds', 'before', 'after'];
-const SAYS = { first: '1st words', first_heads: '1st heads', first_taps: '1st taps', header: 'header %', number_at: 'number at', big_words: 'big words', twice: 'said twice', lines: 'to paste' };
+const COLUMNS = ['screens', 'words', 'heads', 'taps', 'first', 'first_heads', 'first_taps', 'header', 'number_at', 'answer_at', 'big_words', 'sizes', 'colors', 'bands', 'twice', 'lines', 'copies', 'folds', 'before', 'after'];
+const SAYS = { first: '1st words', first_heads: '1st heads', first_taps: '1st taps', header: 'header %', number_at: 'number at', answer_at: 'answer at', big_words: 'big words', twice: 'said twice', lines: 'to paste' };
 /** A place that isn't on the list is a place, and so on. A page for what we don't have ("missing") has one job, the line to
     paste, so that stands on its first screen. */
-const kindOf = (path) => Object.keys(book.pages).find((k) => book.pages[k].includes(path)) ?? (/\/ask\/./.test(path) ? 'answer' : /\/answers\/.|\/stories\/./.test(path) ? 'story' : /^\/(?:[a-z]{2}|tribes)(?:\/(?:schools|districts)\/[^/]+|\/[^/]+)?$/.test(path) ? 'place' : 'other');
+const kindOf = (path) => Object.keys(book.pages).find((k) => book.pages[k].includes(path)) ?? (/\/ask\/property-tax-why$/.test(path) ? 'bill' : /\/ask\/./.test(path) ? 'answer' : /\/answers\/.|\/stories\/./.test(path) ? 'story' : /^\/(?:[a-z]{2}|tribes)(?:\/(?:schools|districts)\/[^/]+|\/[^/]+)?$/.test(path) ? 'place' : 'other');
 const pages = asked.length ? asked.map((path) => ({ kind: kindOf(path), path })) : Object.entries(book.pages).flatMap(([kind, all]) => all.map((path) => ({ kind, path })));
 
 const free = () => new Promise((done) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => done(port)); }); });
@@ -55,7 +55,8 @@ const rows = pages.filter((p) => found.has(p.path)).map(({ kind, path }) => {
     if (limit === undefined || now[c] <= limit) { if (was[c] !== undefined) better.push(`${path} ${c}`); return String(now[c]); }
     if (was[c] === undefined || now[c] > was[c] * SLACK) over.push(`${path}: ${c} is ${now[c]}. ${was[c] === undefined ? `The limit is ${limit}` : `It was ${was[c]}, and may only go down to ${limit}`}`);
     else if (now[c] < was[c]) better.push(`${path} ${c}`);
-    left[c] = Math.min(now[c], was[c] ?? Infinity);
+    /* What is over a limit for the first time isn't written down here. Somebody has to, with the reason. */
+    if (was[c] !== undefined) left[c] = Math.min(now[c], was[c]);
     return `${now[c]}*`;
   });
   if (kind === 'place' && now.largest.length > 1) { const n = new Set(now.largest).size; if (n > 1) cells.push(`${n} numbers are the largest: ${[...new Set(now.largest)].slice(0, 3).join(' | ')}`); }
@@ -67,9 +68,10 @@ for (const r of [head, ...rows]) console.log(r.map((c, i) => (i < 2 ? c.padEnd(w
 console.log(`\n${found.size} pages in ${Math.round((performance.now() - started) / 1000)} seconds. A star is over the limit for its kind.`);
 if (lower) {
   const part = (name, all) => ` "${name}": {\n${Object.entries(all).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ').replace(/([[{]) | ([\]}])/g, '$1$2')}`).join(',\n')}\n }`;
-  writeFileSync(file, `{\n${part('limits', book.limits)},\n${part('pages', book.pages)},\n${part('still', still)}\n}\n`);
+  writeFileSync(file, `{\n${part('limits', book.limits)},\n${part('why', book.why)},\n${part('pages', book.pages)},\n${part('still', still)}\n}\n`);
   console.log(`Wrote what is left to do for ${Object.keys(still).length} pages`);
-  process.exit(broken.length ? 1 : 0);
+  if (broken.length || over.length) { console.error([...broken, ...over].join('\n')); process.exit(1); }
+  process.exit(0);
 }
 if (better.length) console.log(`${better.length} got better. npm run check:calm -- --lower writes that down.`);
 if (broken.length || over.length) { console.error([...broken, ...over].join('\n')); process.exit(1); }

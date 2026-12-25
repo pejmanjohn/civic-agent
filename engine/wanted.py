@@ -22,7 +22,7 @@ from engine import check as rules, councils, github, legislature, records, regis
 
 FOLDER = registry.FOLDER / "wanted"
 FIELDS = ("source", "record", "topic", "title", "publisher", "url", "file", "covers", "places", "years", "format", "access", "notes",
-          "key", "table", "number", "totals", "like", "sets")
+          "key", "table", "number", "totals", "like", "sets", "also")
 HOW = ("key", "table", "number", "totals", "like")          # What the next agent would otherwise have to find out. engine/rows.py checks them.
 EASY = {"csv": 0, "xlsx": 0, "xls": 0, "api": 1, "html": 2, "portal": 3, "pdf": 3}
 
@@ -120,7 +120,7 @@ def add(item: dict, **more) -> dict:
 
 def mark(row: dict) -> str:
     """Changes when somebody makes the row better, and then what went wrong before no longer counts against it."""
-    return hashlib.sha256("\0".join(row[k] for k in ("url", "file", "access", "notes", *HOW)).encode()).hexdigest()[:8]
+    return hashlib.sha256("\0".join(row[k] for k in ("url", "file", "access", "notes", *HOW, "also")).encode()).hexdigest()[:8]
 
 
 def whose(name: str) -> str:
@@ -212,7 +212,7 @@ def statewide(state: str, lit: Lit, asked: dict, pieces=(), live=None) -> list[d
                     "where": row["url"], "file": row["file"], "format": row["format"], "known": known, "asked": times,
                     "notes": row["notes"] + (f" Copy places/id/{legislature.NAME}, as docs/legislatures.md says." if row["source"].endswith("/" + legislature.NAME) else ""),
                     "score": score(people, known, row["format"], 1 if state in lit.states else 3, times, share)},
-                   topic=row["topic"], minutes=sets.MINUTES["load"], rev=mark(row), **{k: row[k] for k in HOW})
+                   topic=row["topic"], minutes=sets.MINUTES["load"], rev=mark(row), **{k: row[k] for k in (*HOW, "also")})
         what = "gone" if row["source"] in gone else "file" if not row["file"] or row["format"] == "portal" else "old" if row["format"] == "xls" else ""
         found.append(look(item, what) if what and row["access"] == "open" else item)
     return found
@@ -252,7 +252,7 @@ def unlisted(state: str, waits: dict) -> list[dict]:
             found.append(add({"id": f"{state}/{record}" + f"-{topic}" * bool(topic), "place": state, "record": record, "kind": "link", "title": f"Where {home.name} publishes {words}",
                               "why": "Our list has no line for it yet.", "lights": 0, "people": home.population or 0, "where": registry.own_site(home), "file": "", "format": "", "known": "none",
                               "notes": "Find the official page and its file, and write the first line about it. If the state keeps none, write that down, with the page that says so.",
-                              "asked": 0, "score": score(home.population, "none")}, topic=topic or "general", minutes=sets.MINUTES["link"], row=f"registry/wanted/{state}.csv", set=set_id in waits and waits[set_id].short()))
+                              "asked": 0, "score": score(home.population, "none")}, topic=topic or "general", minutes=sets.MINUTES["link"], row=f"registry/wanted/{state}.csv", set=set_id in waits and waits[set_id].says()))
     return found
 
 
@@ -353,11 +353,28 @@ def due(lit: Lit, newer=None) -> list[dict]:
 
 
 def in_set(item: dict, progress) -> dict:
-    """The same item with the question it belongs to. A state's file is asked that question about its own state."""
+    """The same item with the question it belongs to. A state's file is asked that question about its own state, and says first how many years it takes."""
     if progress is None or item["kind"] == "check":
         return item
     asks = {} if item["kind"] == "link" or "/" in item["place"] else {"why": progress.set.asks.replace("{place}", registry.place(item["place"]).name)}
-    return {**item, **asks, "set": progress.short()}
+    needs = progress.needs(item["id"]) if item["kind"] != "link" else ""
+    notes = item["notes"] if item["notes"].startswith(needs) else f"{needs} {item['notes']}".strip()
+    # Several years in one go are several files. An agent that had never seen Florida's took nine minutes for three.
+    longer = {"minutes": sets.MINUTES["years"]} if needs and item["kind"] == "load" else {}
+    return {**item, **asks, **longer, "notes": notes, "set": progress.says()}
+
+
+def longer(id: str, progress, lit: Lit) -> dict:
+    """A record that is there and holds too few years for a question. Its files are those of the years to add."""
+    line, folder, years = progress.lines.get(id) or dict.fromkeys(FIELDS, ""), progress.inside[id], progress.short[id]
+    s = source.read(source.PLACES / folder, figures=False)
+    home, every = registry.place(s.place), [a for a in (line["file"], *line["also"].split()) if a]
+    files = [a for a in every if any(str(y) in a for y in years)] or every or [""]
+    lights = next((n for sid, *_, n, _ in lit.sources if sid == folder), 0) or int(line["places"] or 0)
+    return add({"id": folder, "place": s.place, "record": s.record, "kind": "update", "title": f"Add {' and '.join(map(str, years))}: {s.meta['title']}", "why": "", "lights": lights,
+                "people": home.population or 0, "where": s.meta["url"], "file": files[0], "format": line["format"], "known": "opened", "notes": line["notes"], "asked": 0,
+                "score": score(home.population, "opened", line["format"])},
+               topic=line["topic"] or "general", minutes=sets.MINUTES["update"], rev=mark(line), years=years, also=" ".join(files[1:]), **{k: line[k] for k in HOW})
 
 
 def piece(id: str, lit: Lit) -> dict | None:
@@ -375,22 +392,28 @@ def loop(lit: Lit, files: list[dict], progress: list[sets.Progress], missing=(),
     """What an agent that takes one thing after another is handed. registry/order.json says which list comes first."""
     ready = {i["id"]: i for i in files if i["kind"] == "load" and i["known"] == "opened" and "/" not in i["place"]}
     wide = lambda i: (-(i["lights"] or 1), -i["score"], i["id"])
-    near, taken = sorted(progress, key=lambda p: (len(p.set.pieces) - len(p.done), p.set.id)), set()
-    ordered = []
+    extended, top = {i["id"]: i for i in files if i["kind"] == "update"}, sets.first()
+    near, taken = sorted(progress, key=lambda p: (p.set.id != top, len(p.set.pieces) - len(p.done), p.set.id)), set()
+    ordered, before_all = [], []
     for p in near:
-        found = [in_set(i, p) for id in p.left if id not in taken for i in [ready.get(id) or piece(id, lit)] if i]
+        found = [in_set(i, p) for id in p.left if id not in taken for i in [extended.get(p.inside.get(id)) or ready.get(id) or piece(id, lit)] if i]
         taken |= {i["id"] for i in found}
-        ordered += sorted(found, key=wide)
+        # Of one question the piece for the most people comes first.
+        found.sort(key=lambda i: (-(registry.place(i["place"]).population or 0), i["id"]))
+        if p.set.id == top:
+            before_all = found + [in_set(i, p) for i in files if i.get("row") and i["id"] in p.left]
+        else:
+            ordered += found
     finds = sorted([*(i for i in files if i.get("row")), *missing], key=lambda i: ("set" not in i, -i["people"], i["id"]))          # What a set waits for is found first.
-    unread = {folder: p.short() for p in reversed(near) for folder in p.unread}
+    unread = {folder: p.says() for p in reversed(near) for folder in p.unread}
     updates = due(lit, newer)
-    return {"sets": ordered, "files": sorted((i for i in ready.values() if i["id"] not in taken), key=wide), "finds": finds,
+    return {"first": before_all, "sets": ordered, "files": sorted((i for i in ready.values() if i["id"] not in taken), key=wide), "finds": finds,
             # A date alone isn't a reason to come before a question that is almost answered.
             "due": [i for i in updates if not i["next"]], "dated": [i for i in updates if i["next"]],
             "confirms": [p.id for p in sorted((p for p in map(registry.place, sets.confirmable()) if p and p.active), key=lambda p: (-(p.population or 0), p.id)) if (p.id, "laws") not in lit.filled],
             # A set grows with every record in it that somebody reads.
             "reads": sorted((add(i, set=unread.get(i["id"])) for i in files if i["kind"] == "check" and not i["pull"]),
-                            key=lambda i: (i["set"]["of"] - i["set"]["have"] if "set" in i else 1000, -i["people"], i["id"]))[:BEST]}
+                            key=lambda i: (i.get("set", {}).get("id") != top, i["set"]["of"] - i["set"]["have"] if "set" in i else 1000, -i["people"], i["id"]))[:BEST]}
 
 
 def _live(path) -> dict:
@@ -432,19 +455,21 @@ def write(build: Path, ledger=None, live=None) -> None:
     encode = lambda found: json.dumps(found, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     listed, ledger = [r for state in registry.states() for r in rows(state)], Path(ledger) if ledger else None
     made = {id: done for state in registry.states() for id, done in closed(state, said.get("seen") or {}).items()}
-    progress = [sets.Progress(s, made, ledger) for s in sets.load(listed)]
+    lines = {r["source"]: r for r in listed}
+    progress = [sets.Progress(s, made, ledger, lines) for s in sets.load(listed)]
     pieces = {}
-    for p in sorted(progress, key=lambda p: len(p.done) - len(p.set.pieces)):          # In two sets, the one nearest to done is said.
+    for p in sorted(progress, key=lambda p: (p.set.id == sets.first(), len(p.done) - len(p.set.pieces))):          # In two sets, the one nearest to done is said, or the one on top.
         pieces |= {id: p for id in p.set.pieces}
-    count, files, missing, listed_ids = 0, [], [], {r["source"] for r in listed}
+    count, files, missing = 0, [], []
     for state in registry.states():
         if state != "us":
-            found = [in_set(i, pieces.get(i["id"])) for i in items(state, lit, ledger, said, pieces)]
+            short = [longer(id, p, lit) for id, p in pieces.items() if id in p.short and p.inside[id].partition("/")[0] == state]
+            found = [in_set(i, pieces.get(i["id"])) for i in [*short, *items(state, lit, ledger, said, pieces)]]
             missing += unlisted(state, {p.set.id: p for p in progress}) if state != "tribes" else []
             (folder / f"{state}.json").write_text(encode(found), encoding="utf-8")
             count += len(found)
             best += found[:BEST]
-            files += [i for i in found if i["id"] in listed_ids or i["kind"] == "check"]
+            files += [i for i in found if i["id"] in lines or i["kind"] in ("check", "update")]
     # What POST /send needs to tell a place's own website from anybody's. engine/check.py keeps the same rule.
     (folder / "hosts.json").write_text(encode({"shared": sorted(rules.shared_hosts()), "documents": document_hosts()}), encoding="utf-8")
     (folder / "about.json").write_text(encode({"covers": {r["source"]: r["covers"].split("|") for r in listed}, "formats": {r["source"]: r["format"] for r in listed}, "lit": sorted(lit.states),
@@ -455,6 +480,6 @@ def write(build: Path, ledger=None, live=None) -> None:
     shutil.rmtree(folder / "keep", ignore_errors=True)
     (folder / "keep").mkdir()
     (folder / "keep" / "index.json").write_text(encode(index), encoding="utf-8")
-    offered = {i["id"] for i in index["sets"]}
+    offered = {i["id"] for i in index["first"] + index["sets"]}
     (build / "site" / "sets.json").write_text(encode([p.site(offered) for p in progress if p.set.pieces]), encoding="utf-8")
     print(f"Wrote {count:,} wanted records. For agents that keep going: " + ", ".join(f"{len(found):,} {name}" for name, found in index.items()), flush=True)

@@ -194,12 +194,34 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
 - A source with only rates or percents has no totals. Give ten single figures instead.
 - A spreadsheet uses `sheet` and `cell`. Add `near`, the name of the row, so a person can find it too. A CSV or an API answer uses `row` (text found in that row) and `column`.
 - `official` is needed when the address isn't on a `.gov`, a state's own domain or the website `./civic show` prints for the place: say how you know. `official_url` holds the government's own page that links to it.
+- **When a site's `robots.txt` says no, it decides, with one exception.** If the publisher invites programs in writing, on its own page, to that exact address, the invitation counts more: a `robots.txt` speaks to search engines about the whole site. Name the page in `official_url` and what it says in `official`. The Bureau of Labor Statistics does this for its [pay files](https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm). A site that turns the program away has still said no, whatever its pages say.
 - `approved_by` is needed when a document still looks like a proposal but was adopted: say when, and by whom. `approved_url` can hold the address of the ordinance or the minutes.
 - **Rounding is not a disagreement.** A sum may be off by one in the last printed place for each number in it. `check` allows that and no more.
 - `file` names one file inside a ZIP.
 - An address that gives a new answer each time, such as an API, uses `changes` instead of `sha256`: say how often.
 
 **A big table** (over 200 figures) says in `replay` how to read the whole official file, and the checker compares every number. Then two printed totals aren't needed, and `checks` needs ten single figures instead of five. [table.md](table.md) has every key of `replay`.
+
+## Two years of rates
+
+`<state>/taxes` answers "Why is my property tax going up?" for every town in a state, by itself, as soon as it holds **two years in a row**. A bill is the home's taxed value times the rate, less what is taken off, so the rate is the part we can know. One row for each body and year, and `place` is the body that charges.
+
+| `measure` | unit | |
+|---|---|---|
+| `rate` | `percent`, or `usd_per_1000_av` | This body's own rate, all its funds added, **as it stands on a bill** |
+| `whole_rate` | the same | One rate for everybody together, when the file prints it so. `place` is the town |
+| `levy` | `usd` | What the body charges all owners together, when the file has it |
+| `value` | `usd` | The taxable value it is charged on, when the file has it |
+
+- `category` is empty for the total. Under `whole_rate` the parts are called `Schools`, `City or town`, `County` and `Special districts`.
+- `period` is the year the state gives the tax, the same way in both years.
+- **Leave out a rate worked out on market value** ("equalized", "effective"). An owner looks for it on the bill in vain. Take `levy` then.
+- When homes have a rate of their own, take that one.
+- Where the town charges the whole tax, schools and all, as in Massachusetts, its rate is a `whole_rate`.
+- Where a county charges another rate inside a town, the county's row has the rate outside of it. Give that town a `whole_rate`: its own and the county's rate inside it, added up, with the two parts beside it.
+- A rate of zero is a row with 0. A body that isn't in the file has no row.
+
+Two years in a state's `taxes-who-gets-it` do the same, with everybody's part. [in/taxes](../places/in/taxes) is an example of the first, and [engine/rise.py](../engine/rise.py) reads both.
 
 ## taxes-who-gets-it
 
@@ -269,7 +291,7 @@ It also refuses:
 - An `archived` address that isn't web.archive.org's copy of the same website.
 - A folder the site can't load, such as one that lists a record twice.
 
-It warns, and shows the reviewer: a number four times the year before, a tax rate 1.7 times, two neighbors with the same rate to the last digit, a name the file lists twice, spending per person far from similar places, a website that isn't a government's, places that nothing checks, a number nobody can see on the page, and a description that doesn't fit the figures.
+It warns, and shows the reviewer: a number four times the year before, a tax rate 1.7 times, two neighbors with the same rate to the last digit, a name the file lists twice, spending per person far from similar places, a website that isn't a government's, places that nothing checks, a number nobody can see on the page, a description that doesn't fit the figures, and a number that can't stand beside an official one for the same place, such as less spending on police than the Census Bureau's count of police pay. [registry/pairs.json](../registry/pairs.json) lists those pairs.
 
 ## What earns "look closely"
 
@@ -278,6 +300,7 @@ A pull request gets that label when a machine has a doubt it can't settle, or wh
 You can settle most doubts yourself:
 
 - A number that jumps: give both years in `checks`, or say why it moved in `notes.json`.
+- A number that doesn't fit an official one: look at the document again. If it is right, say in `notes.json` what it counts, such as "Only the first six months."
 - A document on another website: put the government's own page that links to it in `official_url`.
 - Places that nothing checks: add `replay`.
 - `extract.py`: read only the documents' own websites, with Python's ordinary modules.

@@ -98,7 +98,7 @@ class Registry(unittest.TestCase):
         self.assertEqual(len(expected), 312)
         for k, value in expected.items():
             self.assertEqual(counts[k], value, k)
-        self.assertEqual(sum(r["active"] == "N" and bool(r["census_id"]) for r in self.rows), 421)
+        self.assertEqual(sum(r["active"] == "N" and bool(r["census_id"]) for r in self.rows), 437)
 
     def test_every_place_is_on_the_map(self):
         """A city, town or county has a position in its own state, or stands in positions.tsv with the reason it has none. The build holds

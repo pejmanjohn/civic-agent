@@ -1,9 +1,9 @@
-import { ANY, promptFor } from "../../site/src/country/words.ts";
 import { cardFor } from "./cards.ts";
 import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
 import { ask, enough, asked, type Miss } from "./live.ts";
 import { missing, open, spot, statewide, titled, type Spot } from "./next.ts";
+import { ANY, KEEP, promptFor } from "../../site/src/country/words.ts";
 import { aboutLists, askFor, listed, nameOf } from "./wanted.ts";
 
 /** The request a tool is answering. The address only meets Cloudflare's limiter. */
@@ -21,8 +21,9 @@ export const askLine = (id: string, name: string, record?: string, words?: strin
 function help(id: string, name: string, record?: string, words?: string) {
   const ask = words ?? (record ? askFor(record) : "");
   return {
+    // The site prints the same line. It only looks, and it posts nothing.
     paste: id === "us" ? ANY : promptFor(name, ask),
-    keep_going: `Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: ${publicBase}/start`,
+    keep_going: KEEP,
     next: `${publicBase}/next/${id}${record && record !== "payments" ? "/" + record : ""}`,
     send: `${publicBase}/send?place=${id}&record=${record ?? "RECORD"}&link=OFFICIAL_ADDRESS`,
   };
@@ -121,7 +122,12 @@ const only: Record<string, RegExp> = {
   crime: crimes,
   "property-crime": crimes,
   murder: crimes,
-  theft: crimes,
+  robbery: crimes,
+  assault: crimes,
+  burglary: crimes,
+  "vehicle-theft": crimes,
+  shootings: crimes,
+  "one-crime": crimes,
   homeless: /homeless|shelter/i,
   staff: /staff|employee|payroll|salar|pay\b/i,
   pay: /staff|employee|payroll|salar|pay\b/i,
@@ -139,6 +145,7 @@ const only: Record<string, RegExp> = {
   "tax-rate": homeTax,
   "property-tax": homeTax,
   "property-tax-why": homeTax,
+  receipt: homeTax,
   // A file of tax rates doesn’t say who gets a homestead exemption.
   "home-tax-rules": /exempt|homestead|relief/i,
 };

@@ -24,15 +24,22 @@ const written = {
   at: "2026-12-24T18:00:00Z",
   counts: { lit: 6205, states: 7, sources: 110, people: 9, sent_7d: 3, merged_7d: 2, hours_to_merge: 20.5 },
   now: [
-    pull("or/eugene/budget-2027", "sent", 12),
-    pull("or/salem/budget", "checked", 13),
+    pull("or/eugene/budget-2027", "sent", 12, { by: "octocat" }),
+    pull("or/salem/budget", "checked", 13, { by: "Call 555-0100 now" }),
     { id: "../../etc/passwd", step: "sent" },
     pull("or/bend/budget", "stolen", 14),
   ],
   new: [{ id: "id/boise/budget", name: "Boise, Idaho", lights: 1, steps: {}, by: "a-person" }],
   fixed: [],
   readers_wanted: 14,
-  websites_held: ["md/aberdeen", 7],
+  links: [
+    { place: "or/condon", record: "budget", since: "2026-12-24T18:00:00Z", by: "octocat" },
+    { place: "or/condon", record: "audits", since: "2026-12-24T17:00:00Z", by: "Call 555-0100 now", needs: "website" },
+    { place: "or/condon", record: "https://evil.example/", since: "2026-12-24T17:00:00Z", by: null },
+  ],
+  pages_proven: [print("or/spray", "https://spray-budget.example.org/2027"), "no print"],
+  websites_lost: ["or/adrian"],
+  websites_held: ["md/aberdeen", "mn/ada", 7],
   websites: [
     { place: "id/riggins", print: print("id/riggins", "www.riggins-is-mine.org"), website: "", at: "2026-12-24T18:00:00Z" },
     { place: "or/mitchell", print: print("or/mitchell", "mitchell.example"), website: "https://www.mitchelloregon.us/", at: "2026-12-24T18:00:00Z" },
@@ -55,6 +62,8 @@ const get = async (path, ip = "10.9.0.1") =>
   }));
 
 const { call } = await connect();
+const send = (body, ip) =>
+  fetch(new URL("/send", url), { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip }, body: JSON.stringify(body) }).then((r) => r.json());
 test("live.json joins the workflow's file with holds, and outlives GitHub", async () => {
   const db = liveDb();
   const today = new Date().toISOString().slice(0, 10);
@@ -93,6 +102,16 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
       [small.take.id, "held"],
     ].sort(),
   );
+  // The GitHub name of somebody who lets it be shown, and never words that only stand where a name should.
+  const by = (all) => ["or/eugene/budget-2027", "or/salem/budget"].map((id) => all.now.find((n) => n.id === id).by);
+  assert.deepEqual(by(live), ["octocat", null]);
+  const condon = async () => (await get("/live.json?place=or/condon")).given;
+  assert.deepEqual(await condon(), [
+    { record: "budget", since: "2026-12-24T18:00:00Z", state: "waiting", with: "github", who: "octocat" },
+    { record: "audits", since: "2026-12-24T17:00:00Z", state: "waiting", with: "github", needs: "website" },
+  ]);
+  assert.equal("links" in live, false, "Only the page of the place says it.");
+  assert.deepEqual([(await get("/live.json?place=or/adrian")).website_lost, (await get("/live.json?place=or/condon")).website_lost, "website_lost" in live], [true, undefined, false]);
   const bend = live.now.find((n) => n.id === "or/bend/budget");
   assert.deepEqual(
     [bend.name, bend.place, bend.record, bend.pull],
@@ -117,6 +136,24 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
     "sent",
   );
 
+  const given = async (place) => (await get("/live.json?place=" + place)).given;
+  // The town's own front page links to one page on a strange website. That one is taken, and no other there.
+  const strange = (place, link, ip) => send({ place, record: "budget", link: "https://spray-budget.example.org/" + link }, ip);
+  assert.deepEqual([(await strange("or/spray", "2027", "10.9.1.21")).ok, (await strange("or/spray", "2026", "10.9.1.22")).why], [true, "official"]);
+  assert.equal((await strange("or/eugene", "2027", "10.9.1.23")).why, "official", "Proven for one place, and for no other.");
+  assert.deepEqual((await given("or/spray")).map((g) => [g.record, g.state, g.needs]), [["budget", "waiting", undefined]]);
+  // One that was proven before and isn't any more: no agent gets it, and nothing says that an agent opened it.
+  const lapsed = "https://spray-audits.example.org/2026";
+  db.prepare("INSERT INTO links VALUES('or/spray','audits',?,'2026-12-25',0)").run(lapsed);
+  db.prepare("INSERT INTO given VALUES('or/spray','audits',1,'')").run();
+  const audits = () => send({ place: "or/spray", record: "audits", link: lapsed }, "10.9.1.24");
+  assert.deepEqual([(await audits()).why, (await audits()).why], ["official", "official"]);
+  assert.equal(db.prepare("SELECT count(*) n FROM links WHERE place='or/spray' AND record='audits'").get().n, 0);
+  assert.deepEqual((await given("or/spray")).map((g) => g.record), ["budget"], "The proven one stays.");
+  // The issue was closed, so nothing speaks for the page any more, and the page of the place doesn't promise that an agent comes.
+  db.prepare("INSERT INTO links VALUES('or/spray','taxes','https://spray-taxes.example.org/','2026-12-25',0)").run();
+  db.prepare("INSERT INTO given VALUES('or/spray','taxes',60000,'')").run();
+  assert.deepEqual((await given("or/spray")).map((g) => g.record), ["budget"]);
   answer = () => "";
   await delay(61000);
   const later = await get("/live.json");
@@ -125,6 +162,14 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   assert.ok(later.now.some((n) => n.id === "or/salem/budget"));
   assert.equal(live.new[0].by, "a-person");
   assert.equal(later.new[0].by, null);
+  // No name is kept in our database.
+  assert.deepEqual(by(later), [null, null]);
+  assert.deepEqual((await condon()).map((g) => g.who), [undefined, undefined]);
+  // Nobody can see now what spoke for the page on the strange website, so no agent gets it and no page promises that one comes.
+  assert.deepEqual(await given("or/spray"), []);
+  // The writer brings the page from the form through /send. The record has one line, and the one that can have a name speaks.
+  assert.equal((await fetch(new URL("/send", url), { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "10.9.1.8" }, body: JSON.stringify({ place: "or/condon", record: "budget", link: "https://www.oregon.gov/condon/budget" }) })).ok, true);
+  assert.deepEqual((await condon()).map((g) => [g.record, g.with]), [["budget", "github"], ["audits", "github"]]);
   db.close();
 });
 test("what a program said of a website reaches the page, and the name of one it couldn't place never does", async () => {
@@ -133,12 +178,18 @@ test("what a program said of a website reaches the page, and the name of one it 
   assert.deepEqual(await given("id/riggins"), [{ record: "website", since: "2026-12-24T18:00:00Z", state: "unsure" }]);
   assert.deepEqual(await given("or/mitchell"), [{ record: "website", since: "2026-12-24T18:00:00Z", state: "shown", website: "https://www.mitchelloregon.us/", by: "program" }]);
   assert.deepEqual(await given("or/fossil"), [], "Only a front page is ever shown.");
-  const send = (body, ip) =>
-    fetch(new URL("/send", url), { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip }, body: JSON.stringify(body) }).then((r) => r.json());
   // The same one again: a program has looked at it. Another one waits, and that is what the page says then.
   db.prepare("INSERT INTO links VALUES('id/riggins','website','https://www.riggins-is-mine.org/','2026-12-24',0)").run();
   assert.equal((await send({ place: "id/riggins", record: "website", link: "https://www.riggins-is-mine.org/" }, "10.9.1.1")).why, "opened");
   assert.equal((await given("id/riggins"))[0].state, "unsure");
+  // Mn/ada had a website that the owner holds back since. A page that only it spoke for waits again, and the page of the place says so. One on a .gov doesn't.
+  for (const [record, link] of [["budget", "https://www.not-really-ada.org/budget"], ["audits", "https://www.not-really-ada.org/audits"], ["audits", "https://www.osa.mn.gov/ada"]]) {
+    db.prepare("INSERT INTO links VALUES('mn/ada',?,?,'2026-12-25',0)").run(record, link);
+    db.prepare("INSERT OR IGNORE INTO given VALUES('mn/ada',?,60000,'')").run(record);
+  }
+  assert.deepEqual((await given("mn/ada")).map((g) => [g.record, g.needs]).sort(), [["audits", undefined], ["budget", "website"]]);
+  assert.equal((await send({ place: "mn/ada", record: "budget", link: "https://www.not-really-ada.org/budget" }, "10.9.1.25")).needs, "website");
+  assert.equal(db.prepare("SELECT gone FROM links WHERE place='mn/ada' AND record='budget'").get().gone, 2);
   // The owner's word wins over the federal list, too.
   const held = await send({ place: "md/aberdeen", record: "website", link: "https://www.aberdeenmd.gov/" }, "10.9.1.7");
   assert.deepEqual([held.ok, held.settled], [true, undefined]);

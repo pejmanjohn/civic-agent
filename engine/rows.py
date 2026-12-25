@@ -22,10 +22,14 @@ ACCESS = ("open", "asks not to", "refused", "sign-in", "none")
 READS = {"xlsx": {"xlsx"}, "csv": {"text"}, "api": {"json", "text", "xml"}, "pdf": {"pdf"}, "html": {"html"}, "xls": {"old office"}}
 SHORTEST = 13            # Lines from before the columns about reading the file.
 KINDS = ("city", "town", "county", "school", "district", "state")
-LONG = {"title": 120, "publisher": 120, "notes": 300, "key": 300, "table": 300, "number": 300, "totals": 300}
+LONG = {"title": 120, "publisher": 120, "notes": 300, "key": 300, "table": 300, "number": 300, "totals": 300, "also": 300}
 FORMS = {"key": 'Write the columns that name the place: id="District ID" name="District Name" county="County". Or: same as places/mn/spending-cities. Or none, when the file is about the state alone. Words for people go after a semicolon.',
          "table": 'Write where the table is: sheet="Table 28 Data" header_row=4. Say what one row is after a semicolon.', "totals": "Write none, or where the file prints its totals.",
-         "like": "Name a finished folder to copy, such as places/il/taxes."}
+         "like": "Name a finished folder to copy, such as places/il/taxes.", "also": "Write only addresses, with a space between them: the same file of the year before, or what else the job takes."}
+
+
+# Agents read these addresses, and some put them in a command. So nothing that a command line acts on, but for the & and ? of a query, and a $ only where a query's word starts, as in ?$limit=5.
+PLAIN = re.compile(r"(?:[A-Za-z0-9._~/%+=&?:,@#-]|(?<=[?&])\$(?=[a-z])){1,400}")
 
 
 class Refused(Exception):
@@ -74,13 +78,15 @@ def _wrong(row: dict) -> list[tuple[str, str]]:
     for name in ("title", "publisher", "url"):
         if not row[name]:
             say(name, f"{name} is empty.")
-    for name in ("url", "file"):
-        problem = row[name] and download.address_problem(row[name])
+    for name, address in (("url", row["url"]), ("file", row["file"]), *(("also", a) for a in row["also"].split())):
+        problem = address and download.address_problem(address)
         if problem:
-            say(name, f"{name} {problem}.")
-        if re.search(r"AKIA|ASIA|X-Amz-|Signature=", row[name]):
+            say(name, f"{name} {problem}. {FORMS.get(name, '')}".strip())
+        elif address and not PLAIN.fullmatch(address):
+            say(name, f"{name} has letters in it that an address doesn't need, or is over 400 long. Write them the way a browser does, such as %20 for a space and %28 for a bracket.")
+        if re.search(r"AKIA|ASIA|X-Amz-|Signature=", address):
             say(name, f"{name} is a signed link, which stops working. Point to its page.")
-        if _orders(row[name]):
+        if _orders(address):
             say(name, f"{name} has words in it that read like an order.")
     if not set(row["covers"].split("|")) <= set(KINDS):
         say("covers", "covers has to be one or more of " + ", ".join(KINDS) + ", with | between them.")
@@ -132,7 +138,7 @@ def _why(error, row) -> str:
     """What went wrong with a download or a file, without the website that ours sent us on to, or anything else of its own that reads like an order."""
     text = re.sub(r"\b[a-z][a-z0-9+.-]*:\S+", "its address", str(error), flags=re.I)
     if isinstance(error, download.DownloadError):
-        ours = {check._host(row[k]) for k in ("url", "file")} | {(urlsplit(row[k]).hostname or "") for k in ("url", "file")}
+        ours = {host for a in (row["url"], row["file"], *row["also"].split()) for host in (check._host(a), urlsplit(a).hostname or "")}
         text = re.sub(r"\b(?:[\w-]+\.)+[\w-]+", lambda m: m[0] if m[0] in ours else "another website", text, flags=re.I)
     return online.shown_name(text, 200)
 
@@ -146,14 +152,22 @@ def look(row: dict) -> tuple[list[str], list[str]]:
             seen.append(f"The page opens: {row['url']}")
         except download.DownloadError as error:
             (seen if row["access"] in ("refused", "asks not to") else wrong).append(f"The page doesn't open for a program: {_why(error, row)}")
-        host = check._host(row["file"] or row["url"]) or ""
-        if not check._is_official(host, check._hosts_of(registry.place(row["source"][:2]))):
-            seen.append(f"No machine can say that {host} belongs to the state. Does the state's own site link to it?")
-        if row["file"] and row["access"] == "open":
+        ours = check._hosts_of(registry.place(row["source"][:2]))
+        for host in dict.fromkeys(check._host(a) or "" for a in (row["file"] or row["url"], *row["also"].split())):
+            if check._lookalike(host, ours):
+                wrong.append(f"{host} looks like the state's own site, and isn't.")
+            elif not check._is_official(host, ours):
+                seen.append(f"No machine can say that {host} belongs to the state. Does the state's own site link to it?")
+        for n, address in enumerate([row["file"], *row["also"].split()] if row["file"] and row["access"] == "open" else ()):
+            into, said, lacks = Path(folder) / str(n), [], []
+            into.mkdir()
             try:
-                _open_file(row, Path(folder), seen, wrong)
+                _open_file({**row, "file": address}, into, said, lacks)
             except (download.DownloadError, documents.CannotRead, documents.NotThere, KeyError) as error:
-                wrong.append(f"The file: {_why(error, row)}")
+                (said if n and not isinstance(error, download.DownloadError) else wrong).append(f"{f'Address {n} in also' if n else 'The file'}: {_why(error, row)}")
+            # Another year can have another layout. Whoever takes the file has to know it, and it is no mistake in the line.
+            seen += [s if s.startswith("Address ") else f"Address {n} in also: {s}" for s in said + lacks] if n else said
+            wrong += [] if n else lacks
     return seen, wrong
 
 
@@ -231,6 +245,8 @@ def change(id: str, given: dict[str, str]) -> dict:
     path = _path(id)
     text = path.read_text(encoding="utf-8")
     fields, lines = _lines(text)
+    if unknown := [name for name in given if name not in fields]:
+        raise Refused(f"The first line of registry/wanted/{path.name} has no column {', '.join(unknown)}. Add it there, at the end, and run this again.")
     row = _row(fields, lines[id]) if id in lines else {**dict.fromkeys(wanted.FIELDS, ""), "source": id, "record": ID.fullmatch(id)[2], "topic": "general", "access": "open"}
     row.update({k: " ".join(v.split()) for k, v in given.items()})
     out = io.StringIO()

@@ -1,7 +1,8 @@
 import { execFile, execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { liveName, liveTables, paired, tooFast } from "./local.ts";
-import { assign, numbered, numbersOf } from "./numbers.mjs";
+import { anew, assign, numbered, numbersOf } from "./numbers.mjs";
+import { lacking } from "./reads.mjs";
 import { apply, plan, remote } from "./sync.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -84,6 +85,22 @@ async function prepare() {
   writeFileSync("../build/bindings.json", JSON.stringify(placeholders));
 }
 
+// A server that reads a table which no database of its release has goes on without it, and nobody hears of it.
+// The tables come from the server's own SQL. Returns why this build may not be published, or nothing.
+function unserved() {
+  const source = readdirSync("src").filter(f => f.endsWith(".ts")).map(f => readFileSync("src/" + f, "utf8")).join("\n");
+  const held = states().flatMap(code => {
+    const db = new DatabaseSync(file(code), { readOnly: true });
+    try {
+      return db.prepare("SELECT name FROM sqlite_schema WHERE type IN ('table','view')").all().map(row => row.name);
+    } finally {
+      db.close();
+    }
+  });
+  const name = lacking(source, held, liveTables.map(sql => sql.match(/^CREATE TABLE IF NOT EXISTS (\w+)/)?.[1]));
+  if (name) return `The server reads the table ${name}, and no database of this build has it. Build the data and the server from the same commit.`;
+}
+
 const bindings = version => version.bindings ?? version.resources?.bindings ?? [];
 const d1 = version => bindings(version).filter(b => b.type === "d1" && b.name !== "LIVE");
 // The fingerprint of each database a Worker version was built to read, by state. Versions from before have none.
@@ -153,7 +170,7 @@ async function used() {
  * Finds what each database has to become and what that writes. Nothing is written here. A database the
  * site reads is never changed: the other one of the pair is, and the site moves to it afterward.
  */
-async function plans(codes, release, old, all, make = true) {
+async function plans(codes, release, old, all, numbers, make = true) {
   const bound = d1(old), said = told(old);
   const live = new Set(bound.map(b => b.id)), taken = new Set(), list = [];
   for (const code of codes)
@@ -162,7 +179,9 @@ async function plans(codes, release, old, all, make = true) {
       // The live version names the fingerprint it reads. When that is this one, there is nothing to ask the database.
       // Otherwise it is read only until the first row that differs, so that visitors don't wait behind the publisher.
       // And one request at a time, where a publish otherwise sends four.
-      const steps = now && (said[code] === release[code] ? { same: true, written: 0 } : await plan(file(code), { ...remote(now, env), width: 1 }, { whole: true }));
+      // The national data is held to the numbers the site reads, also where it goes into another database.
+      const held = code === "us" ? { numbers } : {};
+      const steps = now && (said[code] === release[code] ? { same: true, written: 0 } : await plan(file(code), { ...remote(now, env), width: 1 }, { whole: true, ...held }));
       // A database from before fingerprints that holds exactly this already only gets its fingerprints.
       if (steps?.same || steps?.marks) {
         list.push({ code, key, id: now, steps, kept: true });
@@ -173,7 +192,7 @@ async function plans(codes, release, old, all, make = true) {
         .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
       if (!spare && !make) {
         // Only asked what it would cost: a database that isn't there yet gets every row.
-        list.push({ code, key, name: "a new database", steps: await plan(file(code), { read: async () => [] }) });
+        list.push({ code, key, name: "a new database", steps: await plan(file(code), { read: async () => [] }, held) });
         continue;
       }
       const names = new Set(all.map(d => d.name));
@@ -181,7 +200,7 @@ async function plans(codes, release, old, all, make = true) {
       if (!ours(code).test(made.name) || !uuid.test(made.uuid) || live.has(made.uuid)) throw Error("Unexpected database identity.");
       if (!spare) all.push(made);
       taken.add(made.uuid);
-      list.push({ code, key, id: made.uuid, name: made.name, steps: await plan(file(code), remote(made.uuid, env)) });
+      list.push({ code, key, id: made.uuid, name: made.name, steps: await plan(file(code), remote(made.uuid, env), held) });
     }
   return list;
 }
@@ -207,31 +226,40 @@ async function audit() {
 }
 
 /**
- * National figures carry numbers that the build hands out in order, so one new source in the middle would
- * give millions of rows another number. This reads the numbers the site's database has, and when the new
- * file would differ, writes the file again with those numbers kept. Returns its fingerprint.
+ * National figures carry numbers that the build hands out in order, so one new place in the middle would give
+ * millions of rows another number. This reads the numbers the site's database has, and when the new file
+ * would differ, writes the file again with those numbers kept. Nobody has to ask for it. Returns the numbers,
+ * which every plan for the national data is held to before it may write.
  */
-async function keepNumbers(live, fingerprint) {
-  const target = remote(live, env), tables = Object.keys(numbered).map(t => `'${t}'`).join(",");
-  const whole = `SELECT count(*) FROM sqlite_schema WHERE type='table' AND name IN (${tables})`;
+async function keepNumbers(live, release) {
+  const held = await numbersOf(remote(live, env).read);
   const db = new DatabaseSync(file("us"), { readOnly: true });
   try {
-    if (db.prepare(whole).get()["count(*)"] !== 6 || (await target.read(whole))[0][0] !== 6) return fingerprint;
-    const held = await numbersOf(sql => target.read(sql));
     const same = Object.entries(numbered).every(([table, what]) => {
+      if (!held[table]) return true;
       const rows = db.prepare(`SELECT pk,${what} AS what FROM ${table} ORDER BY pk`).all();
       const given = assign(rows, held[table]);
       return rows.every(row => given.get(row.pk) === row.pk);
     });
-    if (same) return fingerprint;
-    writeFileSync("../build/d1/keys.json", JSON.stringify(held));
+    if (same) return held;
   } finally {
     db.close();
   }
+  writeFileSync("../build/d1/keys.json", JSON.stringify(held));
   console.log("The build numbered the national data another way. Writing its file again with the numbers the site has.");
   const { stdout } = await promisify(execFile)(process.execPath, ["scripts/load.mjs", "--file", "us", file("us")], { env: { ...clean, CIVIC_KEYS: "../build/d1/keys.json" } });
   if (!/^[a-f0-9]{16}$/.test(stdout.trim())) throw Error("Invalid fingerprint for us.");
-  return stdout.trim();
+  release.us = stdout.trim();
+  writeFileSync("../build/release.json", JSON.stringify(release));
+  // The loader is another program. If it didn't keep them, stop here, where nothing has been asked of the others yet.
+  const kept = new DatabaseSync(file("us"), { readOnly: true });
+  try {
+    const refused = anew(kept, held);
+    if (refused) throw Error(refused);
+  } finally {
+    kept.close();
+  }
+  return held;
 }
 
 // The owner's word for one publish. On their own computer it is CIVIC_ALLOW. In the workflow it counts only
@@ -263,9 +291,11 @@ async function afford(list, release) {
 async function preview() {
   const old = await cf("workers", "versions", "get", await deployment(), "--worker", worker);
   const release = JSON.parse(await files());
+  const lacks = unserved();
+  if (lacks) throw Error(lacks);
   const national = d1(old).find(b => b.name === "DB_us")?.id;
-  if (national && told(old).us !== release.us) release.us = await keepNumbers(national, release.us);
-  const list = await plans(states(), release, old, await cf("d1", "list"), false);
+  const numbers = national && told(old).us !== release.us ? await keepNumbers(national, release) : undefined;
+  const list = await plans(states(), release, old, await cf("d1", "list"), numbers, false);
   const say = n => n.toLocaleString("en-US");
   for (const p of list.filter(p => p.steps.written)) {
     const tables = p.steps.tables.map(({ t, windows }) => [t.table, windows.reduce((n, w) => n + w.written, 0)])
@@ -336,10 +366,12 @@ async function publish() {
     throw Error("Could not read which databases the site uses now. Nothing was written.");
   const all = await cf("d1", "list");
   const release = JSON.parse(readFileSync("../build/release.json"));
+  const lacks = unserved();
+  if (lacks) throw Error("Not published. " + lacks);
   const national = d1(old).find(b => b.name === "DB_us")?.id;
-  if (national && told(old).us !== release.us) release.us = await keepNumbers(national, release.us);
+  const numbers = national && told(old).us !== release.us ? await keepNumbers(national, release) : undefined;
   if (others.RELEASE) others.RELEASE[others.RELEASE.value === undefined ? "text" : "value"] = JSON.stringify(release);
-  const list = await plans(codes, release, old, all);
+  const list = await plans(codes, release, old, all, numbers);
   const refused = await afford(list, release);
   if (refused) throw Error("Not published. " + refused);
   if (await deployment() !== previous) throw Error("Another release went live. Rebuild from main.");

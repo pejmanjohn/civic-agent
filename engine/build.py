@@ -18,7 +18,7 @@ from contextlib import closing, contextmanager
 from itertools import groupby
 from pathlib import Path
 
-from engine import check, council, councils, facts, legislature, receipts, records, registry, source, wanted
+from engine import check, contradict, council, councils, facts, legislature, receipts, records, registry, rise, source, wanted
 from engine.older.payments import PUBLIC, payment_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -470,10 +470,12 @@ def us_db(folders, release):
                 print(f"Skipped {source.source_id(folder)}: {error}", file=sys.stderr)
             db.execute("RELEASE publication")
         db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
+        contradict.write(db)
         db.executemany("INSERT INTO cards VALUES (?,?)", cards(db, places, heads))
         write_cards(db)
         facts.write(db)
         receipts.write(db, folders)
+        rise.write(db, folders)
 
 
 def add_national(db, state):

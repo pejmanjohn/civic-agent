@@ -15,7 +15,7 @@ let correct = 0,
 for (const line of cases) {
   const [query, id, target, category = "", period] = line.split("\t");
   let r = await call("find_data", { query });
-  const clarified = !r.place && r.clarify && !r.alternatives.length;
+  const clarified = !r.place && r.clarify && !r.alternatives?.length;
   if (clarified) r = await call("find_data", { query: "Washington State: " + query });
   const next = r.next;
   const k = next?.arguments ?? r.figures?.[0];

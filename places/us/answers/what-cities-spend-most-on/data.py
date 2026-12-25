@@ -29,6 +29,12 @@ PAY = {"Police", "Schools", "Fire", "Health and hospitals", "Jails and courts", 
 SHARED_POLICE = 151_464_415
 
 
+# Spending that the Census Bureau's own count of pay contradicts. It still says that a place paid for the service, and nobody is
+# compared by it. See engine/contradict.py.
+APART = """EXISTS (SELECT 1 FROM notes n JOIN measures m ON m.pk = n.measure WHERE m.id = 'us/spending-governments/spending'
+            AND n.kind = 'contradicts' AND n.place = s.pk AND n.category = x.category AND n.period = x.period)"""
+
+
 def bills(kinds="'city'", year="2022", leave_out=LOOSE):
     """Every service each place paid for, biggest first, where most of the total was reported and not filled in."""
     return f"""
@@ -40,7 +46,7 @@ def bills(kinds="'city'", year="2022", leave_out=LOOSE):
           AND NOT EXISTS (SELECT 1 FROM f e WHERE e.pk = t.pk AND e.measure = 'spending-governments/estimated_share'
                           AND e.category = 'Spending' AND e.period = 'FY{year}' AND e.value > 50)
     ), paid AS MATERIALIZED (
-        SELECT s.pk, s.id, s.kind, s.state, s.total, s.residents, x.category AS service, x.value
+        SELECT s.pk, s.id, s.kind, s.state, s.total, s.residents, x.category AS service, x.value, {APART} AS apart
         FROM spent s JOIN f x ON x.pk = s.pk AND x.measure = 'spending-governments/spending' AND x.period = 'FY{year}'
         WHERE x.category <> '' AND x.value > 0
     ), bills AS (
@@ -60,20 +66,20 @@ FEWEST = 10
 EACH = bills("'city', 'town', 'county'").replace("WITH", "WITH RECURSIVE", 1) + f""",
     steps(step) AS (SELECT -100 UNION ALL SELECT step + 1 FROM steps WHERE step < 100),
     each AS MATERIALIZED (
-        SELECT pk, id, kind, service, residents, total, value, value / residents AS each, place,
+        SELECT pk, id, kind, service, residents, total, value, value / residents AS each, place, apart,
                ROW_NUMBER() OVER (PARTITION BY kind, service ORDER BY residents, pk) AS line
         FROM bills
     ), near AS (
         SELECT a.pk, a.service, b.each, ROW_NUMBER() OVER (PARTITION BY a.pk, a.service ORDER BY b.each) AS n, COUNT(*) OVER (PARTITION BY a.pk, a.service) AS peers
         FROM each a JOIN steps JOIN each b ON b.kind = a.kind AND b.service = a.service AND b.line = a.line + steps.step
-        WHERE (a.place <= 5 OR a.service = 'Police') AND steps.step <> 0 AND b.residents BETWEEN a.residents / 2 AND a.residents * 2
+        WHERE (a.place <= 5 OR a.service = 'Police') AND NOT a.apart AND NOT b.apart AND steps.step <> 0 AND b.residents BETWEEN a.residents / 2 AND a.residents * 2
     ), peer AS MATERIALIZED (SELECT pk, service, each FROM near WHERE n = (peers + 1) / 2 AND peers >= {FEWEST})"""
 # The five biggest bills of each place.
 FIVE = EACH + " SELECT e.id, e.service, e.each, peer.each AS typical FROM each e LEFT JOIN peer ON peer.pk = e.pk AND peer.service = e.service WHERE e.place <= 5 ORDER BY e.id, e.place"
 PLACES = EACH + f""",
-    police AS (SELECT e.pk, e.each, peer.each AS peer FROM each e LEFT JOIN peer ON peer.pk = e.pk AND peer.service = 'Police' WHERE e.service = 'Police' AND e.kind <> 'county')
+    police AS (SELECT e.pk, e.each, e.apart, peer.each AS peer FROM each e LEFT JOIN peer ON peer.pk = e.pk AND peer.service = 'Police' WHERE e.service = 'Police' AND e.kind <> 'county')
     SELECT one.id, one.kind, one.service, one.value AS top, one.each AS top_each, mine.each AS top_typical, 100 * one.value / one.total AS share,
-           police.each AS police, police.peer AS peer,
+           police.each AS police, police.peer AS peer, one.apart, police.apart AS police_apart,
            CASE one.id WHEN 'nv/las-vegas' THEN police.each * one.residents + {SHARED_POLICE} END AS shared,
            CASE one.id WHEN 'nv/las-vegas' THEN police.each + {SHARED_POLICE} / one.residents END AS shared_each,
            two.each AS second, three.each AS third, four.each AS fourth, five.each AS fifth,
@@ -118,6 +124,8 @@ def say_place(row, charted):
         return (f"{{place}} spent the most on **police** {lower(when(row['closed']))}: {{shared_each}} for each resident, or {{shared}} in all. "
                 "Most of that went to a department it shares with the county, so the count doesn't list it as police. Roads came next, at {top_each}.")
     words = [f"{when(row['closed'])}, {{place}} spent the most on **{name(row['service'], kind)}**: {{top_each}} for each resident, or {{top}} in all."]
+    if row["apart"]:
+        words.append("The Census Bureau's own count of pay doesn't fit that number, so we don't compare it.")
     if row["top_typical"]:
         near = abs(row["top_each"] / row["top_typical"] - 1) < 0.02
         words.append(("That is about the same as" if near else "That is less than" if row["top_typical"] > row["top_each"] else "That is more than") + f" a typical {kind} its size, which spent {{top_typical}}.")
@@ -134,7 +142,7 @@ def say_place(row, charted):
         rest = [f"{name(row[f'{n}_service'], kind)} ({{{n}}})" for n in ("second", "third", "fourth", "fifth") if row[f"{n}_service"]]
         if rest:
             words.append("Next came " + (rest[0] if len(rest) == 1 else ", ".join(rest[:-1]) + " and " + rest[-1]) + ".")
-        if not row["top_typical"]:
+        if not row["top_typical"] and not row["apart"]:
             words.append(f"Too few {MANY.get(kind, 'counties')} are near its size to say what is typical.")
     if kind != "county" and not row["police"]:
         words.append("It reported no police bill, so somebody else may do the policing.")
@@ -179,7 +187,7 @@ def build(db):
         return money(bills(leave_out=leave_out) + f" SELECT 100.0 * SUM(service = '{service}') / COUNT(*) FROM bills WHERE place = 1", "percent")
 
     def each(service, share=0.5):
-        return bills() + middle(f"SELECT value / residents AS value FROM paid WHERE service = '{service}'", share)
+        return bills() + middle(f"SELECT value / residents AS value FROM paid WHERE service = '{service}' AND NOT apart", share)
 
     def pay_for(service):
         return bills() + f" SELECT 100.0 * COUNT(*) / (SELECT COUNT(*) FROM spent) FROM paid WHERE service = '{service}'"
@@ -210,6 +218,7 @@ def build(db):
         "police_high": money(each("Police", 0.9), "usd_per_person"),
         "vegas": money(vegas.format(" / r.value"), "usd_per_person"),
         "vegas_full": money(vegas.format(f" / r.value + {SHARED_POLICE} / r.value"), "usd_per_person"),
+        "police_apart": money(bills() + " SELECT 100.0 * SUM(apart) / COUNT(*) FROM paid WHERE service = 'Police'", "percent"),
         "no_police": money(bills() + " SELECT 100.0 - 100.0 * COUNT(*) / (SELECT COUNT(*) FROM spent) FROM paid WHERE service = 'Police'", "percent"),
         "schools": money(pay_for("Schools"), "percent"),
         "moved": money(later.format("100.0 * SUM(a.service <> b.service) / COUNT(*)"), "percent", "2022 to 2024"),
@@ -232,7 +241,7 @@ def build(db):
     sizes = db.rows(bills() + """, sized AS (
             SELECT value / residents AS each, CASE WHEN residents < 2500 THEN '1,000 to 2,499 people' WHEN residents < 10000 THEN '2,500 to 9,999'
                    WHEN residents < 50000 THEN '10,000 to 49,999' WHEN residents < 250000 THEN '50,000 to 249,999' ELSE '250,000 or more' END AS size, residents
-            FROM paid WHERE service = 'Police'
+            FROM paid WHERE service = 'Police' AND NOT apart
         ), lined AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY size ORDER BY each) AS n, COUNT(*) OVER (PARTITION BY size) AS cities, MIN(residents) OVER (PARTITION BY size) AS smallest FROM sized)
         SELECT size, each FROM lined WHERE n = (cities + 1) / 2 ORDER BY smallest""")
     pays = {r["service"]: r["pct"] for r in db.rows(bills() + " SELECT service, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM spent) AS pct FROM paid GROUP BY service")}
@@ -243,7 +252,7 @@ def build(db):
                        note="Cities of 1,000 people or more in the 2022 count."),
         "sizes": Chart("bars", "Police spending for each resident in a typical city, by size of city", "usd_per_person",
                        [Series("A typical city", [Point(r["size"], r["each"]) for r in sizes])], [MONEY, PEOPLE],
-                       note="The 2022 count. Cities that reported no police bill are left out.", ref={"value": figures["police_each"].value, "label": "Typical, all sizes"}),
+                       note="The 2022 count. Leaves out cities that reported no police bill, or one that the bureau's count of pay contradicts.", ref={"value": figures["police_each"].value, "label": "Typical, all sizes"}),
         "jobs": Chart("bars", "Share of cities that spend anything on each service", "percent",
                       [Series("Share of cities", [Point("City hall" if job == HALL else name(job).capitalize(), pays[job], highlight=job == "Schools")
                                                   for job in jobs])], [MONEY, PEOPLE], note="Cities of 1,000 people or more in the 2022 count."),

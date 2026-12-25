@@ -20,11 +20,14 @@ def state_db(code):
     return sqlite3.connect(f"file:{BUILD}/{code}.db?mode=ro", uri=True)
 
 
-def ask(question, number):
-    body = dict(jsonrpc="2.0", id=number, method="tools/call",
-                params=dict(name="find_data", arguments={"query": question}))
+def call(tool, number, **arguments):
+    body = dict(jsonrpc="2.0", id=number, method="tools/call", params=dict(name=tool, arguments=arguments))
+    # Each tool comes from an address of its own, so that two calls for a question stay under what one visitor may ask.
+    address = os.environ.get("TEST_ADDRESS")
+    if address and tool == "place":
+        address = address.rpartition(".")[0] + ".250"
     headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
-               "User-Agent": "civic-data-client/1.0", "MCP-Protocol-Version": "2025-06-18", **({"CF-Connecting-IP": os.environ["TEST_ADDRESS"]} if os.environ.get("TEST_ADDRESS") else {})}
+               "User-Agent": "civic-data-client/1.0", "MCP-Protocol-Version": "2025-06-18", **({"CF-Connecting-IP": address} if address else {})}
     req = urllib.request.Request(url, json.dumps(body).encode(), headers)
     with urllib.request.urlopen(req, timeout=8) as response:
         text = response.read().decode()
@@ -38,11 +41,21 @@ def ask(question, number):
     return json.loads(raw)
 
 
-def check(row, data):
+def matches(pk, figures):
+    for f in figures:
+        match = db.execute("""SELECT f.value,s.url,f.status,f.through FROM figures f
+             JOIN measures m ON m.pk=f.measure JOIN sources s ON s.pk=m.source
+             WHERE f.place=? AND m.id=? AND f.category=? AND f.period_type=? AND f.period=?""",
+             (pk, f["measure_id"], f["category"], f["period_type"], f["period"])).fetchone()
+        assert (f["value"], f["url"], f["status"], f["through"]) == match, "national evidence"
+
+
+def check(row, data, number):
+    """The first reply has the place and the figure. What else we hold for the place, and what we don't, is in `place`."""
     expected = row["place"].split("|")
     place = data["place"]["id"]
     if len(expected) > 1:
-        choices = {place, *(p["id"] for p in data["alternatives"])}
+        choices = {place, *(p["id"] for p in data.get("alternatives", []))}
         assert set(expected) <= choices and data.get("clarify"), f"ambiguous: {choices}"
     else:
         assert place == expected[0], f"expected {expected[0]}, got {place}"
@@ -66,6 +79,8 @@ def check(row, data):
         assert tuple(report[k] for k in fields) == original[:len(fields)], "local evidence"
     pk, card = db.execute("SELECT p.pk,c.json FROM places p JOIN cards c ON c.id=p.id WHERE p.id=?", (place,)).fetchone()
     card = json.loads(card)
+    matches(pk, data.get("national", []))
+    data = call("place", number, place=place)
     assert data["place"]["website"] == card["website"], "website"
     record = row["record"]
     square = card["about"] if record == "about" else card["squares"][record]
@@ -88,12 +103,7 @@ def check(row, data):
             assert data["facts"], "missing checked national facts"
         elif db.execute("SELECT 1 FROM figures WHERE place=? AND category='' LIMIT 1", (pk,)).fetchone():
             assert data["national"], "no national evidence"
-    for f in data["national"]:
-        match = db.execute("""SELECT f.value,s.url,f.status,f.through FROM figures f
-             JOIN measures m ON m.pk=f.measure JOIN sources s ON s.pk=m.source
-             WHERE f.place=? AND m.id=? AND f.category=? AND f.period_type=? AND f.period=?""",
-             (pk, f["measure_id"], f["category"], f["period_type"], f["period"])).fetchone()
-        assert (f["value"], f["url"], f["status"], f["through"]) == match, "national evidence"
+    matches(pk, data["national"])
     assert all(item["status"] == "found by machine, not checked" for item in data["leads"])
 
 
@@ -109,11 +119,13 @@ if __name__ == "__main__":
         assert len(subset) == {"landscape": 100, "outside": 40}[group]
         passed = matched = 0
         for i, row in enumerate(subset, 1):
+            if not os.environ.get("TEST_ADDRESS") and i % 50 == 0:
+                time.sleep(61)
             q = (row["context"] + ": " if row["context"] else "") + row["question"]
             try:
-                data = ask(q, i)
+                data = call("find_data", i, query=q)
                 matched += data.get("record") == row["record"]
-                check(row, data)
+                check(row, data, i)
                 passed += 1
             except Exception as error:
                 print(i, q, str(error)[:150], flush=True)

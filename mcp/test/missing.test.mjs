@@ -152,11 +152,24 @@ test("the Worker and the build make the same item for a place", async () => {
 });
 test("a county's record isn't sent to its city, and no dead address is given", async () => {
   // Bexar County's address was dead, and San Antonio's opens.
-  const found = await call("find_data", { query: "Who won the election for county judge in San Antonio, Texas?" });
+  const found = await call("find_data", {
+    query: "Who won the election for county judge in San Antonio, Texas?",
+  });
   assert.doesNotMatch(JSON.stringify(found), /co\.bexar\.tx\.us/);
   const { keeper } = await import("../src/help.ts");
-  const row = (website) => ({ LIVE: {}, DB_us: { prepare: () => ({ bind: () => ({ first: async () => ({ name: "Bexar County", website }) }) }) } });
-  const city = { id: "tx/san-antonio", name: "San Antonio", kind: "city", state: "tx", stateName: "Texas", county: "tx/bexar-county", website: "https://www.sa.gov/" };
+  const row = (website) => ({
+    LIVE: {},
+    DB_us: { prepare: () => ({ bind: () => ({ first: async () => ({ name: "Bexar County", website }) }) }) },
+  });
+  const city = {
+    id: "tx/san-antonio",
+    name: "San Antonio",
+    kind: "city",
+    state: "tx",
+    stateName: "Texas",
+    county: "tx/bexar-county",
+    website: "https://www.sa.gov/",
+  };
   assert.deepEqual(await keeper(row(""), city, "county"), {
     name: "Bexar County",
     url: "",

@@ -420,7 +420,7 @@ def run_by_cities(raw, county, data):
     """The counties that a city's government runs. They have no row, so the city answers to the county's name too. It is the largest
     city of a county with no government of its own, when its government is called more than a city or it has over nine tenths of the land."""
     city, joined = gaz(raw, "place"), whole(raw)
-    held, here, largest = {x["census_id"]: x for x in data if x["census_id"]}, {x["geoid"] for x in data if x["kind"] == "county"}, {}
+    held, here, largest = {x["census_id"]: x for x in data if x.get("census_id")}, {x["geoid"] for x in data if x["kind"] == "county"}, {}
     for x in sheet(raw / "units26.zip", 1):
         code, r = x["FIPS_STATE"] + x["FIPS_COUNTY"], held.get(x["CENSUS_ID_PID6"], {})
         if r.get("kind") == "city" and code in county and code not in here:

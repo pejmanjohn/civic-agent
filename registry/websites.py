@@ -45,9 +45,9 @@ CHECKED = ROOT / "websites" / "checked.csv"
 FIELDS = "place was what_happened website proof checked".split()
 AGENT, HOPS, MOST, PAUSE = download.AGENT, 6, 400_000, 1.5
 CONNECT, READ, EACH = 12, 20, 120
-# What a visit can end in. The last three are dead, or as good as dead once they are asked again.
-OPENS, REFUSED, STAY_OUT, SILENT, ERROR, GONE, NO_ANSWER, NO_NAME, FOR_SALE = "opens refused stay-out silent error gone no-answer no-name for-sale".split()
-DEAD = {NO_NAME, FOR_SALE}
+# What a visit can end in. The last four are dead, or as good as dead once they are asked again.
+OPENS, REFUSED, STAY_OUT, SILENT, ERROR, GONE, NO_ANSWER, NO_NAME, FOR_SALE, TAKEN = "opens refused stay-out silent error gone no-answer no-name for-sale taken".split()
+DEAD = {NO_NAME, FOR_SALE, TAKEN}
 
 
 class Trouble(Exception):
@@ -166,6 +166,14 @@ SALE = re.compile(r"(?:this |the )?domain(?: name)?(?: \S{1,80})? (?:is|may be|c
                   r"this domain has expired|domain has been registered|make an offer on this domain|/lander[\"']|parkingcrew|bodis\.com|related searches", re.I)
 SELLERS = re.compile(r"(?:^|\.)(?:hugedomains|afternic|sedo|dan|bodis|parkingcrew|undeveloped|domainmarket|buydomains|atom|squadhelp)\.com$|^ww\d+\.|forsale\.godaddy")
 BETS = re.compile(r"\b(?:slot gacor|situs|judi|togel|casino|betting|sportsbook|poker online|viagra|cialis|porn|xxx|escort)\b", re.I)
+# Somebody else bought a town's old name. Only the title counts, because the page of a town can write about a casino in it.
+OTHERS = re.compile(r"\b(?:slots? gacor|gacor|slots? online|online slots?|slot ?\d{2,4}|(?:login|link|rtp|demo|depo|situs|main) slot|slot (?:login|qris|resmi|koi)|situs|judi|\w{0,20}(?:togel|toto)|toto (?:hk|macau|slot)|sbobet|ufabet|1win|"
+                    r"baccarat|maxwin|daftar|terpercaya|resmi|terkini|r\u0259smi|sabung ayam|live draw|keluaran|pengeluaran|(?:online|crypto|live|new|\w+) casino (?:online|greece|canada|australia|login|bonus|guide|sites?|\w+ \u2014)|(?:online|crypto) casinos?|casinos? (?:online|sites?)|"
+                    r"(?:sports|crypto|online) betting|betting (?:sites?|tips|platform)|sportsbooks?|bookmakers?|phone sex|sex videos?|escorts?|porn)\b|\u0e2a\u0e25\u0e47\u0e2d\u0e15", re.I)
+# What a seller's page or an empty one is called.
+UNUSED = re.compile(r"\bdomain (?:is )?(?:for sale|expired|suspended|parked|marketplace|acquisition)|\b(?:suspended|expired|premium|parked|brand new|new|neue) domain\b|\.(?:com|net|org|us|info) (?:is )?for sale|bid on the domain|domain names?\b.*\bmarketplace|marketplace\b.*\bdomain", re.I)
+# Anybody can buy a name that ends in .us. One under its state, such as ci.salem.or.us, is given to a government.
+OFFICIAL = re.compile(r"\.(?:gov|edu|mil)$|\.[a-z]{2}\.us$")
 OFFICES = re.compile(r"\b(city|town|village|borough|township|county|parish) (?:council|hall|clerk|manager|administrator|commission(?:ers)?|board|attorney|treasurer|court)\b|"
                      r"\b(board of (?:education|trustees|commissioners|supervisors|selectmen|directors)|school board|superintendent|select ?board|public works|police department|building permit|"
                      r"agendas?(?: (?:and|&) minutes)?|ordinances?|bids|rfps?|utility billing|enrollment|lunch menus?|bell schedule|assessor|sheriff|recorder|planning (?:and|&) zoning)\b", re.I)
@@ -315,7 +323,8 @@ def look(url):
     if status >= 400:
         return dict(state=ERROR, **about)
     said = reads(got)
-    return dict(state=FOR_SALE if seller or said["sale"] else OPENS, **about, **said)
+    others = OTHERS.search(said["title"]) and not OFFICIAL.search(urlsplit(got["url"]).hostname or "")
+    return dict(state=TAKEN if others else FOR_SALE if seller or said["sale"] or UNUSED.search(said["title"]) else OPENS, **about, **said)
 
 
 def answers(out):
@@ -389,7 +398,7 @@ def whose(place, found, vouched=""):
     offices when the town's own water system gets its mail there ("mail"), because a local internet provider can have the town's name, too."""
     host = (urlsplit(found["url"]).hostname or "").lower().removeprefix("www.")
     if found["state"] != OPENS:
-        return "", {REFUSED: "it refuses programs", STAY_OUT: "it asks programs to stay out", FOR_SALE: "the name is for sale"}.get(found["state"], "it doesn't open")
+        return "", {REFUSED: "it refuses programs", STAY_OUT: "it asks programs to stay out", FOR_SALE: "the name is for sale", TAKEN: "somebody else has the name now"}.get(found["state"], "it doesn't open")
     if not found.get("safe", True):
         return "", "its certificate is wrong"
     said = [found["title"], *found["heads"], *found["meta"], *found["logos"]]
@@ -645,7 +654,7 @@ def seen_lately(url, days=200):
         return None
 
 
-WHAT = {NO_NAME: "There is no website by that name.", FOR_SALE: "The name is for sale.", NO_ANSWER: "Nothing answers."}
+WHAT = {NO_NAME: "There is no website by that name.", FOR_SALE: "The name is for sale.", NO_ANSWER: "Nothing answers.", TAKEN: "Somebody else has the name now, for bets or worse."}
 
 
 def month(path, sites=None, wait=1800, seconds=100 * 60, workers=200):

@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import sys
+import traceback
 from pathlib import Path
 
 
@@ -55,7 +56,8 @@ def parser() -> argparse.ArgumentParser:
     came = {"default": "", "help": "from https://civic.sh/next, so that it stays held for you while you work"}
     add("next", next_, "one record for you to add, held while you work. With no place, what is needed most anywhere",
         ("text", {"nargs": "*", "help": "a place, or what they care about, such as: schools in oregon"}), check={**yes, "help": "somebody else's record to read instead"},
-        drop={**yes, "help": "let go of what is held for you"}, wrong_page={"default": "", "metavar": "RECORD", "help": "the page a neighbor sent isn't the record, so nobody gets it again"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
+        drop={**yes, "help": "let go of what is held for you"}, wrong_page={"default": "", "metavar": "RECORD", "help": "the page a neighbor sent isn't the record, so nobody gets it again"},
+        why={"default": "", "metavar": "WORD", "choices": ("", "closed", "gone", "unreadable", "unsure", "unproven", "time", "other"), "help": "with --wrong-page, what is wrong with it: closed, gone, unreadable, unsure, unproven, time or other"}, token={"default": "", "help": "from https://civic.sh/next, to keep what it held for you"},
         keep_going={**yes, "help": "one thing after another, whatever is needed most, until you stop it"}, yes={**yes, "help": "they said yes to sending each one as it is ready"},
         job={"default": "", "metavar": "ANSWER", "help": "do they work for a city, county, school district or state, for a campaign, or for a company that sells to one"},
         about={"default": "", "choices": CARE, "help": "only what is about this"},
@@ -78,7 +80,7 @@ def parser() -> argparse.ArgumentParser:
         id={"default": "", "metavar": "COLUMN", "help": "the publisher's number for a place, or its name when there is no number. Two columns: \"County + Code\""}, name={"dest": "called", "default": "", "metavar": "COLUMN", "help": "the place's name"},
         county={"default": "", "metavar": "COLUMN", "help": "the county it is in"}, type={"default": "", "metavar": "COLUMN", "help": "what kind of place it is"},
         kind={"action": "append", "default": [], "choices": ("county", "city", "town", "school", "district"), "help": "what the whole table is about, when nothing in it says so. A village is a city, and a special district a district"},
-        sheet={"default": "", "help": "of a spreadsheet"}, header_row={"type": int, "default": 0, "metavar": "4", "help": "the row with the columns' names"},
+        sheet={"default": "", "help": "of a spreadsheet, or each: every sheet with these columns"}, header_row={"type": int, "default": 0, "metavar": "4", "help": "the row with the columns' names"},
         where={"action": "append", "default": [], "metavar": "COLUMN=VALUE", "help": "only the rows that say this"}, inside={"default": "", "metavar": "NAME", "help": "the file inside a ZIP"},
         doc={"default": "", "help": "the document's id in proof.json"})
     add("check", check, "everything a machine can check. With no name, every source", ("names", {"nargs": "*", "help": "such as id/boise/budget"}),
@@ -132,10 +134,30 @@ def main(argv: list[str] | None = None) -> int:
     except BrokenPipeError:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         return 0
+    except PermissionError as error:
+        if not os.environ.get("CIVIC_HELD"):
+            raise
+        return _stop(_refused(error, args.command))
+
+
+def _refused(error, command) -> str:
+    """The fence said no. A person can do something about a file, and nothing about the rest."""
+    system = os.environ["CIVIC_HELD"]
+    if error.filename:
+        return (f"{system} holds this program to its own folder, so it can't open {error.filename}. Nothing was posted.\n"
+                f"Is that your file? Name it in the command, or copy it into the project's folder. If you named it already, look if {system} lets your terminal open it.")
+    from engine.github import REPO
+    ours = Path(__file__).parent
+    step = [s for s in traceback.extract_tb(error.__traceback__) if Path(s.filename).parent == ours][-1]            # The last line of our own, and not one deep in Python.
+    return (f"{system} holds this program to its own folder, and refused something that ./civic {command} needs. You did nothing wrong, and nothing was posted.\n"
+            f"It is our mistake. Please tell us: https://github.com/{REPO}/issues/new?template=question.yml\n"
+            f"Say this: ./civic {command}, {system}, Python {sys.version.split()[0]}, {Path(step.filename).name}:{step.lineno} {step.name}")
 
 
 def councils_(args) -> int:
     from engine import councils
+    if os.environ.get("CIVIC_OFFLINE"):
+        return _stop("This reads the cities' own meeting systems, and CIVIC_OFFLINE is set. Nobody was asked.")
     days = councils.run(args.places or councils.ours(), whole=args.whole)
     print("\n".join(councils.says(days)))
     return 1 if days and all(d.stopped for d in days) else 0
@@ -237,7 +259,7 @@ def next_(args):
             print("Written down. That is all for this one.")
             return 0
     if args.drop or args.wrong_page:
-        print(hand.wrong_page(args.wrong_page) if args.wrong_page else hand.drop())
+        print(hand.wrong_page(args.wrong_page, args.why) if args.wrong_page else hand.drop())
         return 0
     if args.keep_going:
         if args.text:

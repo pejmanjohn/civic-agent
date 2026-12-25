@@ -117,6 +117,41 @@ class Day(pretend.City):
         self.day()
         self.assertIn("ike lanes", self.git("grep", "-h", "item-90", job.NAME))
 
+    def test_hiding_one_vote_hides_every_vote_on_that_item(self):
+        """The clerk's notes can have more votes on an item. They have its title, and so does a vote without a name after it."""
+        council = job.councils.council
+        named = [("item-90", "Settle with Dana Whitfield (vote 2 of 2 that day)", 5), ("item-90-1", "Settle with Dana Whitfield (vote 1 of 2 that day)", 5), ("item-91", council.NAMELESS + 'Settle with D. Whitfield"', 6),
+                 ("item-92", council.NAMELESS + 'Settle with D. Whitfield"', 7), ("item-9", "Repair a road", 8), ("item-93", council.NAMELESS + 'Repair a road"', 9), ("item-901", "Repair a bridge", 4)]
+        rows = [dict(id=id, title=title, where=f"meeting {m}, {council.of_item(id).replace('-', ' ')}, line {line}") for m in (1, 2) for id, title, line in (named if m == 1 else [("item-95", council.NAMELESS + 'Plant a tree"', 6)])]
+        for again in (rows, [{**r, "title": council.NOT_SHOWN} if r["id"].startswith("item-90") else r for r in rows]):          # On the next day the title itself is gone already.
+            for one in ("item-90", "item-90-1"):
+                self.assertEqual(council.goes_with(again, [one]), {"item-90", "item-90-1", "item-91", "item-92"})
+        self.assertEqual(council.goes_with(rows, ["item-9"]), {"item-9", "item-93"})
+        # The third day: what went with it is hidden too by now, and a new vote stands under it.
+        later = [{**r, "title": council.NOT_SHOWN} if r["id"] in ("item-90", "item-90-1", "item-91") else r for r in rows]
+        self.assertEqual(council.goes_with(later, ["item-90"]), {"item-90", "item-90-1", "item-91", "item-92"})
+        # Two on one line of the minutes, and a record that has no lines: in doubt it goes.
+        for where in ("meeting 1, item {}, line 5", "meeting 1, item {}"):
+            two = [dict(id="item-89", title=council.NAMELESS + 'Something else"', where=where.format(89)), dict(id="item-90", title=council.NOT_SHOWN, where=where.format(90))]
+            self.assertEqual(council.goes_with(two, ["item-90"]), {"item-89", "item-90"}, where)
+
+    def test_what_goes_with_a_hidden_line_leaves_no_words_at_all(self):
+        """Both steps, one after the other, as on a day with a publish."""
+        council, title = job.councils.council, "Settle with Dana Whitfield"
+        row = lambda id, title, line: dict(id=id, place="ct/ledyard-town", record="laws", date="2026-12-01", until="", title=title, text="A motion about it passed, 4 to 1. No: Ben Hart.", status="done", url="https://riverton.legistar.com/x", doc="items", where=f"meeting 1, {council.of_item(id).replace('-', ' ')}, line {line}")
+        rows = [row("item-90", title, 5), row("item-90-1", title, 5), row("item-91", f'{council.NAMELESS}{title}"', 6), row("item-92", f'{council.NAMELESS}{title}"', 7), row("item-93", "Repair a road", 8)]
+        first = [{**r, "title": council.NOT_SHOWN} if r["id"] in council.goes_with(rows, ["item-90"]) else r for r in rows]
+        folder = self.places / "ct/ledyard-town/laws"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "source.json").write_text('{"adapter": "legistar"}')
+        (folder / "entries.csv").write_text(council.table(first, council.source.ENTRY_FIELDS))
+        seen = self.places / "held.json"
+        seen.write_text('{"hidden": {"ct/ledyard-town/laws": ["item-90"]}}')
+        with mock.patch.object(held, "SEEN", seen), mock.patch("builtins.print"):
+            held.lines()
+        kept = council.load(folder, "entries.csv", council.source.ENTRY_FIELDS)
+        self.assertEqual([(r["title"], bool(r["text"])) for r in kept], [(council.NOT_SHOWN, False)] * 4 + [("Repair a road", True)])
+
     def test_a_hidden_line_reads_the_same_everywhere(self):
         self.assertEqual(job.councils.council.NOT_SHOWN, held.NOT_SHOWN)
         steps = (Path(__file__).parents[1] / "workflows/publish.yml").read_text()

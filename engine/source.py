@@ -105,12 +105,12 @@ def read(folder: Path, figures: bool = True) -> Source:
     )
 
 
-TEXT, WORDS, NUMBER, BLOCK = "text in quotes", "a list of words in quotes", "text or a number", "a { } block"
+TEXT, WORDS, NUMBER, BLOCK, YES = "text in quotes", "a list of words in quotes", "text or a number", "a { } block", "true or false, without quotes"
 MARK = "the 64 letters and numbers that ./civic fingerprint prints"
 _PLACE_IN_FILE = {**dict.fromkeys(("doc", "measure", "category", "period", "period_type", "place", "kind", "near", "says", "sheet", "file"), TEXT),
                   **dict.fromkeys(("page", "times", "as_printed", "cell", "row", "column"), NUMBER)}
 _REPLAY = {**dict.fromkeys(("doc", "id_column", "matches", "period", "period_as", "period_column", "category_column", "sheet", "file", "kind"), TEXT),
-           "categories": {"*": TEXT}, "times": NUMBER, "header_row": NUMBER, "columns": {"*": TEXT}, "where": {"*": NUMBER}, "places": {"*": TEXT}, "fixed": BLOCK}
+           "categories": {"*": TEXT}, "times": NUMBER, "adds": YES, "header_row": NUMBER, "columns": {"*": TEXT}, "where": {"*": NUMBER}, "places": {"*": TEXT}, "fixed": BLOCK}
 SHAPES = {
     "source.json": {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",
@@ -151,6 +151,8 @@ def _shape(path, data, shape, name=""):
         good, want = isinstance(data, list) and all(isinstance(d, str) for d in data), WORDS
     elif shape == BLOCK:
         good, want = isinstance(data, dict), BLOCK
+    elif shape == YES:
+        good, want = isinstance(data, bool), YES
     elif shape == MARK:      # Empty, or still the question from ./civic new, is said more kindly later.
         good, want = isinstance(data, str) and (data[:1] in ("", "?") or bool(HEX.fullmatch(data))), MARK
     else:
@@ -246,7 +248,8 @@ def cached_state(folder: Path, files: dict, state: str) -> bytes | None:
     return None
 
 
-def _cached_rows(folder, files, limit):
+def keep_large(folder: Path, files: dict) -> Path:
+    """The large file of a national source, fetched once if it isn't on this computer yet."""
     where = shown(folder / "source.json")
     line = line_of(folder / "source.json", '"files"')
     if not isinstance(files, dict) or not re.fullmatch(r"[0-9a-fA-F]{64}", str(files.get("sha256", ""))):
@@ -264,6 +267,11 @@ def _cached_rows(folder, files, limit):
             download.keep(files["url"], files["sha256"], path)
         except (KeyError, download.DownloadError) as error:
             raise SourceError(where, line, f"the large file for this source could not be fetched. {error}") from None
+    return path
+
+
+def _cached_rows(folder, files, limit):
+    where, path = shown(folder / "source.json"), keep_large(folder, files)
     with path.open("rb") as raw:
         start = raw.read(4)
     if start[:2] == b"PK":

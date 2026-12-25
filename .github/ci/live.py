@@ -1,5 +1,5 @@
 """What is happening right now, for civic.sh/live.json. Every word in it comes from the registry and the published folders, never from a pull request.
-The one thing taken from there is the GitHub name of who sent it, unless they left it off."""
+The one thing taken from there is the GitHub name of who sent it, unless they left it off. For a page sent with the form, it is there only when they ticked the box."""
 import csv
 import io
 import re
@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import ledger
+import links
 import sites
 import standing
 from engine import proof, records, registry, show, source
@@ -156,6 +157,8 @@ def build(at, before, history, state, merged, book, on):
         "now": being_added(pulls, at), "new": new, "fixed": fixed(folders, at),
         # What became of the official websites that people sent. The page shows a proven one from this minute on.
         **sites.shown(state, book),
+        # The pages that people sent with the form on GitHub, and which of those on another website civic.sh/send may take.
+        **links.shown(state, down),
         "readers_wanted": sum(bool(standing.labels(p) & {"waiting for a reader", "disputed"}) for p in pulls if not p.draft),
         # Past this many, GitHub gets slow for everybody. Then agents are better given something to read.
         "full": len(state["pulls"]) >= FULL, "room": state["room"].get("number"),

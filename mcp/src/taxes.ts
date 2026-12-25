@@ -168,7 +168,19 @@ export async function planOf(env: Databases, id: string): Promise<Plan | undefin
 /** Asks what a district is going to raise, and not what it raised. */
 export const asksPlan = (query: string) =>
   /\b(?:tax\w*|lev(?:y|ies))\b/i.test(query) &&
-  /\b(?:this|next) (?:school )?year\b|\b(?:going|go|goes) up\b|\b(?:rais|increas|plan|propos)\w*/i.test(query);
+  /\b(?:this|next) (?:school )?year\b|\b(?:going|go|goes) up\b|\b(?:rais|increas|plan|propos)\w*/i.test(
+    query,
+  );
+
+/** "Does Tennessee have income tax" isn't about its break on property tax for people with a low income. When a question names one tax,
+    an item has to name it, too. */
+export function oneTax(query: string) {
+  const [, kind] =
+    /\b(income|sales|gas|fuel|hotel|lodging|cigarette|tobacco|estate|capital gains|payroll|business|vehicle) tax/i.exec(
+      query,
+    ) ?? [];
+  return kind ? new RegExp(`\\b${kind} tax`, "i") : undefined;
+}
 
 const small = new Set(
   "a an and are at by did do does for from get has have how i if in is it its much my of on or rid still that the their there this to tax taxes city rate was we what when where which who why will with you your".split(
@@ -193,13 +205,17 @@ export async function itemOn(env: Databases, place: { id: string; name: string }
     )
     .bind(place.id, place.id + "/taxes")
     .all<Record<"id" | "title" | "text" | "url" | "date" | "source" | "publisher", string>>();
+  const about = oneTax(query);
   const names = telling(place.name);
   const asked = [...telling(query)].filter((w) => !names.has(w));
   const score = (r: (typeof results)[number]) => {
     const [title, text] = [telling(r.title), telling(r.text)];
     return asked.reduce((n, w) => n + 2 * Number(title.has(w)) + Number(text.has(w)), 0);
   };
-  const [best] = results.map((r) => ({ ...r, score: score(r) })).sort((a, b) => b.score - a.score);
+  const [best] = results
+    .filter((r) => !about || about.test(r.title + " " + r.text))
+    .map((r) => ({ ...r, score: score(r) }))
+    .sort((a, b) => b.score - a.score);
   return best?.score > 1 ? best : undefined;
 }
 
@@ -314,7 +330,9 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
   const read = chosen[0]?.retrieved ?? found[0].retrieved;
   // The answer by itself: the rate, or the rule in a few words. The question box shows it, and every tool starts with it.
   const short = rate || (/[.!?]$/.test(chosen[0].title) ? chosen[0].title : chosen[0].title + ".");
-  const say = [short, lead + law, asked.sales ? "" : advice, `Read on ${day(read)}.`].filter(Boolean).join(" ");
+  const say = [short, lead + law, asked.sales ? "" : advice, `Read on ${day(read)}.`]
+    .filter(Boolean)
+    .join(" ");
   return {
     id: `taxes:${place.id}:${asked.about.join("+")}`,
     say,
@@ -330,7 +348,7 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
       .filter(Boolean)
       .join(" "),
     advice: asked.sales ? undefined : advice,
-    as_of: (found[0] ? found[0].period : (chosen[0].until || today)).slice(0, 4),
+    as_of: (found[0] ? found[0].period : chosen[0].until || today).slice(0, 4),
     rules: [...chosen, ...coming].map((r) => ({
       title: r.title,
       text: r.text,
@@ -424,7 +442,9 @@ const plan: Topic = {
     const p = b.plan;
     if (!p) return;
     const dollars = (v: number) => "$" + v.toLocaleString("en-US", { maximumFractionDigits: 0 });
-    const way = p.change ? `**${percent(Math.abs(p.change))}** ${p.change > 0 ? "more" : "less"} than` : "**The same** as";
+    const way = p.change
+      ? `**${percent(Math.abs(p.change))}** ${p.change > 0 ? "more" : "less"} than`
+      : "**The same** as";
     return {
       question: `How much property tax does ${b.name} plan to raise for ${p.period}?`,
       say: `${way} the year before: ${dollars(p.value)}${p.before ? `, ${p.change < 0 ? "down" : "up"} from ${dollars(p.before)}` : ""}.`,
@@ -452,54 +472,48 @@ export const taxTopics: Topic[] = [
     (x) => `What are the rules for taxing a home in ${x}?`,
     ["home-tax-rise", "home-tax-own", "home-tax-seniors", "tax-bill"],
   ),
-  topic(
-    "home-tax-share",
-    ["value-taxed"],
-    (x) => `How much of a home’s value is taxed in ${x}?`,
-    ["home-tax-rise", "home-tax-own", "tax-bill"],
-  ),
-  topic(
+  topic("home-tax-share", ["value-taxed"], (x) => `How much of a home’s value is taxed in ${x}?`, [
     "home-tax-rise",
-    ["yearly-rise"],
-    (x) => `How fast can the tax on a home go up in ${x}?`,
-    ["home-tax-appeal", "home-tax-own", "tax-bill"],
-  ),
-  topic(
     "home-tax-own",
-    ["own-home"],
-    (x) => `Is there a tax break for living in your own home in ${x}?`,
-    ["home-tax-seniors", "home-tax-veterans", "tax-bill"],
-  ),
-  topic(
+    "tax-bill",
+  ]),
+  topic("home-tax-rise", ["yearly-rise"], (x) => `How fast can the tax on a home go up in ${x}?`, [
+    "home-tax-appeal",
+    "home-tax-own",
+    "tax-bill",
+  ]),
+  topic("home-tax-own", ["own-home"], (x) => `Is there a tax break for living in your own home in ${x}?`, [
     "home-tax-seniors",
-    ["over-65"],
-    (x) => `Do older people get a break on property tax in ${x}?`,
-    ["home-tax-own", "home-tax-disability", "tax-bill"],
-  ),
+    "home-tax-veterans",
+    "tax-bill",
+  ]),
+  topic("home-tax-seniors", ["over-65"], (x) => `Do older people get a break on property tax in ${x}?`, [
+    "home-tax-own",
+    "home-tax-disability",
+    "tax-bill",
+  ]),
   topic(
     "home-tax-disability",
     ["disability"],
     (x) => `Is there a break on property tax with a disability in ${x}?`,
     ["home-tax-seniors", "home-tax-veterans", "tax-bill"],
   ),
-  topic(
-    "home-tax-veterans",
-    ["veterans"],
-    (x) => `Do veterans get a break on property tax in ${x}?`,
-    ["home-tax-disability", "home-tax-own", "tax-bill"],
-  ),
+  topic("home-tax-veterans", ["veterans"], (x) => `Do veterans get a break on property tax in ${x}?`, [
+    "home-tax-disability",
+    "home-tax-own",
+    "tax-bill",
+  ]),
   topic(
     "home-tax-appeal",
     ["appeal"],
     (x) => `Who decides what a home is worth in ${x}, and how do you appeal?`,
     ["home-tax-share", "home-tax-rise", "tax-bill"],
   ),
-  topic(
-    "home-tax-state",
-    ["state-part"],
-    (x) => `Does the state take a part of the property tax in ${x}?`,
-    ["home-tax-share", "tax-bill", "property-tax"],
-  ),
+  topic("home-tax-state", ["state-part"], (x) => `Does the state take a part of the property tax in ${x}?`, [
+    "home-tax-share",
+    "tax-bill",
+    "property-tax",
+  ]),
 ];
 /** The subject that a question is mostly about. */
 export const topicFor = ({ about }: Asked): Topic =>

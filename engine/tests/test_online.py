@@ -368,6 +368,21 @@ class Tables(Case):
             self.passes(self.online())
             self.assertEqual(self.evidence["replayed"], 3)
 
+    def test_two_columns_that_make_one_number(self):
+        """A county's rate stands in two columns, operating and debt. docs/table.md says how to add them up."""
+        lines = [["GovID", "A", "B"]] + [[self.ids[p], str(v - 5), "5"] for p, _, _, v in self.CITIES]
+        self.publish("\n".join(",".join(line) for line in lines).encode(), "https://www.idaho.gov/cities.csv")
+        self.proof["totals"], self.proof["checks"] = [], []
+        self.proof["replay"].update(columns={"approved/a": "A", "approved/b": "B"}, adds=True, categories={"": ""})
+        said = self.says(self.online())
+        self.assertNotRegex(said, "field|figures.csv says|two rows")
+        self.assertEqual(self.evidence["replayed"], 3)
+        del self.proof["replay"]["adds"]
+        self.assertIn("two rows for id/boise", self.says(self.online()))
+        self.proof["replay"]["adds"] = "yes"
+        with self.assertRaisesRegex(source.SourceError, "true or false"):
+            source.read(self.write())
+
     def test_the_same_row_twice_is_no_conflict_and_another_number_is(self):
         """Illinois lists Round Lake Beach twice, digit for digit, and all 1,275 cities failed for it."""
         row = f"{self.ids['id/boise']},Boise,347821431".encode()

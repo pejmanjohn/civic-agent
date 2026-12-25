@@ -17,6 +17,7 @@ import auto
 import branch
 import keep
 import ledger
+import links
 import live
 import sites
 import standing
@@ -287,7 +288,8 @@ def websites(found):
     return found
 
 
-DEAD = ("There is no website by that name.", "The name is for sale.", "Nothing answers.")
+# Every reason that registry/websites.py gives. A file with another one is refused.
+DEAD = ("There is no website by that name.", "The name is for sale.", "Nothing answers.", "Somebody else has the name now, for bets or worse.")
 
 
 def monthly_lines(found):
@@ -349,7 +351,7 @@ def main(at=None, gone=()):
     pulls = [p for p in notes["pulls"].values() if p.number not in gone]
     book = ledger.newest(at, days=91)
     # GitHub mails the owner about a new issue, so the first one is made when it has something on it, or when the owner asks for it under Actions.
-    issue = own_issue(MARK, "Today", make=ledger.by_the_owner() or any(p.source for p in pulls) or bool(doubted(book, at)))
+    issue = own_issue(MARK, "Today", make=ledger.by_the_owner() or any(p.source for p in pulls) or bool(links.waiting(notes)) or bool(doubted(book, at)))
     if issue is None:
         return
     try:
@@ -360,7 +362,7 @@ def main(at=None, gone=()):
         monthly = last_month()
     except (subprocess.CalledProcessError, ValueError, KeyError, zipfile.BadZipFile):
         monthly = None
-    body = write(sort(pulls, book, at.date()), book, live_file, history, [*weekly_lines(weekly), *monthly_lines(monthly), *councils(at), *sites.lines(live_file)], lists_in(issue["body"]), at, auto.wrong(book, weekly), notes["at"])
+    body = write(sort(pulls, book, at.date()), book, live_file, history, [*weekly_lines(weekly), *monthly_lines(monthly), *councils(at), *sites.lines(live_file), *links.line(notes, at)], lists_in(issue["body"]), at, auto.wrong(book, weekly), notes["at"])
     api(f"issues/{issue['number']}", "PATCH", {"body": body})
 
 

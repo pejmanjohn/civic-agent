@@ -47,8 +47,10 @@ function national(path) {
   return db;
 }
 const parent = (id) => id.slice(0, id.lastIndexOf("/"));
-/** One pretend civic.sh, with its own clock, its own GitHub and its own database. `assets` has the lists the build wrote. */
-export function world({ assets = ".local/assets", us = ".local/us.db", reads = 40 } = {}) {
+const firsts = new Map();
+/** One pretend civic.sh, with its own clock, its own GitHub and its own database. `assets` has the lists the build wrote.
+    The question that comes before all others is left out, because it would hide what most tests are about. `first` puts it in. */
+export function world({ assets = ".local/assets", us = ".local/us.db", reads = 40, first = false } = {}) {
   const live = new DatabaseSync(":memory:");
   for (const sql of liveTables) live.exec(sql);
   const w = {
@@ -77,6 +79,8 @@ export function world({ assets = ".local/assets", us = ".local/us.db", reads = 4
     limited: new Map(),
   };
   w.index = w.file("/wanted/keep/index.json");
+  if (!firsts.has(w.index)) firsts.set(w.index, [...w.index.first]);
+  w.index.first.splice(0, Infinity, ...(first ? firsts.get(w.index) : []));
   w.env = {
     LIVE: d1(live),
     DB_us: d1(national(us)),

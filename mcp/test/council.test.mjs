@@ -21,6 +21,7 @@ const wrap = (raw) => ({
     });
     return bound([]);
   },
+  batch: (all) => Promise.all(all.map((s) => s.all())),
 });
 const insert = (db, table, rows) => {
   for (const r of rows) db.prepare(`INSERT INTO ${table} VALUES(${r.map(() => "?").join(",")})`).run(...r);
@@ -28,7 +29,7 @@ const insert = (db, table, rows) => {
 
 const country = new DatabaseSync(":memory:");
 country.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,state TEXT,county TEXT,population INTEGER,active INTEGER);
-CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE measures(pk INTEGER,id TEXT);
+CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE areas(term TEXT,id TEXT,name TEXT,people INTEGER,whole INTEGER);CREATE TABLE measures(pk INTEGER,id TEXT);
 CREATE TABLE figures(place INTEGER,measure INTEGER,category TEXT)`);
 const places = [
   ["wi", "Wisconsin", "state", 5900000],
@@ -750,7 +751,11 @@ test("the box gives the same answers with a picture to draw, each at an address 
   const split = await ask("What did the Walla Walla city council split on?");
   assert.match(split.say, /^[A-Z][^*]+\. Passed, \*\*6 to 1\*\*\.$/);
   assert.equal(split.word, undefined);
-  assert.match(split.line, /No: Mara Quill\.$/);
+  assert.match(
+    split.line,
+    /No: Mara Quill\. This vote is from the clerk.s notes\. The city.s list of votes says it failed, 3 to 4\.$/,
+    "the link leads to a list that says the opposite",
+  );
   assert.equal(split.council.named, true);
   const people = await ask("Who is on the Walla Walla city council?");
   assert.deepEqual([people.word, people.council.rows.length], ["Ona Reyes.", 2]);
@@ -764,7 +769,9 @@ test("the box gives the same answers with a picture to draw, each at an address 
   assert.match(none.missing.ask, /^Show me what Tulsa, Oklahoma is missing on civic\.sh, starting with .+\. Just look/);
 });
 test("search and fetch know the council, and so does the page of the town", async () => {
-  const { results } = await call("search", { query: "How did the Walla Walla city council vote on the pool?" });
+  const { results } = await call("search", {
+    query: "How did the Walla Walla city council vote on the pool?",
+  });
   assert.equal(results[0].id, "council:/wa/walla-walla/ask/decisions/item-1");
   assert.match(results[0].answer, /^Passed\. Walla Walla’s council voted 6 to 1\./);
   const whole = await call("fetch", { id: results[0].id });

@@ -4,6 +4,7 @@ import { UserError } from "./errors.ts";
 import { locate, normalize } from "./lookup.ts";
 import { parishOf, servesOthers, whyNot } from "./parish.ts";
 import { pages } from "./routes.ts";
+import { noun as ownNoun } from "../../site/src/country/words.ts";
 import {
   extras,
   isWhy,
@@ -31,6 +32,8 @@ export type One = {
   size: number;
   lat: number | null;
   lon: number | null;
+  /** What its state calls it, such as "Village". */
+  function?: string;
   /** A city, town or county that runs the schools itself, beside every school system with as many students. */
   system?: boolean;
   /** The name the school system has inside its county, as in "Wake County Schools". Most have none of their own. */
@@ -43,7 +46,7 @@ type Values = Map<number, Record<string, Row>>;
 const kinds = new Set<string>(["state", "county", "city", "town", "school"]);
 const territories = "'dc','pr','gu','vi','as','mp'";
 const students: Series = ["services-schools/students", "", "2025-26"];
-// Where a town is called a town. Elsewhere it is a township. The same list as TOWNS in engine/opening.py.
+// Where a town is called a town. Elsewhere it is a township. The same list as TOWNS in engine/facts.py.
 const towns = new Set(["ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"]);
 const plural: Record<Kind, string> = {
   state: "states",
@@ -60,6 +63,9 @@ const called = (p: { kind: Kind; system?: boolean }, state: string) =>
         ? "townships"
         : "towns and townships"
       : plural[p.kind];
+/** Who it stands beside. The Census Bureau's cities are also villages and boroughs, and a village stands beside places. */
+const like = (p: One, state: string) =>
+  p.kind === "city" && !p.system && ownNoun(p, p.function) !== "city" ? "places" : called(p, state);
 const noun: Record<Kind, string> = {
   state: "state",
   county: "county",
@@ -91,7 +97,11 @@ async function load(
         JOIN measures m ON m.id=json_extract(w.value,'$.measure') JOIN categories c ON c.category=json_extract(w.value,'$.category')
         JOIN periods d ON d.period=json_extract(w.value,'$.period'))
       SELECT chosen.pk,json_group_object(want.key,json_array(o.value,CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure
-        AND n.category IN ('',want.name) AND n.period=want.year AND n.kind='likely_error') THEN 'likely_error' WHEN want.measure=(SELECT pk FROM measures WHERE id='us/${folk}')
+        AND n.category IN ('',want.name) AND n.period=want.year AND n.kind='likely_error') THEN 'likely_error'
+        WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.category=want.name AND n.period=want.year AND n.kind='contradicts') THEN 'contradicts'
+        WHEN want.key LIKE 'spending-governments/%' AND EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=(SELECT pk FROM measures
+          WHERE id='us/spending-governments/spending') AND n.category='' AND n.period=want.year AND n.kind='jumps') THEN 'jumps'
+        WHEN want.measure=(SELECT pk FROM measures WHERE id='us/${folk}')
         AND NOT ${sameBorders("o.place", "want.year")} THEN 'restated'
         WHEN want.key LIKE 'results-crime/police_%' AND EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.category='' AND n.period=want.year
         AND n.kind='context' AND ${servesOthers("n.note")}) THEN 'others' ELSE e.status END,e.through,want.unit,want.kind)) got FROM chosen CROSS JOIN want
@@ -173,6 +183,20 @@ const doubted: Why = {
   why: "The number its source printed is probably a mistake. The note beside it says why.",
   few: "whose number is probably a mistake",
 };
+/** Two official numbers that can't both be right, from registry/pairs.json. */
+const contradicted: Why = {
+  why: "The Census Bureau’s two counts contradict each other here: a year of pay for the people who do this comes to more than the spending. We don’t know which is off, so we don’t compare it.",
+  few: "where the Census Bureau’s two counts contradict each other",
+};
+/** See `jumps` in engine/facts.py. */
+const jumps: Why = {
+  why: "The Census Bureau’s file for that year and the one before it don’t fit together here, so we don’t compare it.",
+  few: "whose file for that year doesn’t fit the one before it",
+};
+const unfitDebt: Why = {
+  why: "The interest it paid doesn’t fit the count of its debt. We don’t know which of the two is off, so we don’t compare it.",
+  few: "whose debt doesn’t fit the interest they paid",
+};
 const redrawn: Why = {
   why: "Its borders have changed since then. The Census Bureau counts residents inside today’s borders, so the money of that year can’t be divided by them.",
   few: "whose borders have changed since then",
@@ -181,6 +205,11 @@ function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined,
   if (!got) return;
   const mine = Object.fromEntries(Object.entries(s.series(year)).map(([k, one]) => [k, got[slot(one)]]));
   if (Object.values(mine).some((row) => row?.status === "likely_error")) return doubted;
+  if (Object.values(mine).some((row) => row?.status === "jumps")) return jumps;
+  // The total beside one purpose only says if that purpose has a hole, so it doesn't count there.
+  const [main] = Object.keys(s.series(year));
+  if (Object.entries(mine).some(([k, row]) => row?.status === "contradicts" && (k === main || k !== "total")))
+    return s.id === "debt" ? unfitDebt : contradicted;
   // The people of the July nearest the middle of the year, as on the place's page and in get_figures.
   const people = year.startsWith("FY") && Object.entries(s.series(year)).find(([, one]) => one[0] === folk);
   const ended = Object.entries(s.series(year))
@@ -197,12 +226,19 @@ function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined,
     return { why: whyNot(place.name, parish), few: "whose money is a whole parish’s" };
   return s.value(
     mine,
-    { kind: place.kind, people: place.size, state: place.state, name: place.name, year: shown },
+    {
+      kind: place.kind,
+      people: place.size,
+      state: place.state,
+      name: place.name,
+      year: shown,
+      does: place.function ?? "",
+    },
     beside,
   );
 }
 
-const fields = "p.pk,p.id,p.name,p.kind,p.state,p.lat,p.lon";
+const fields = "p.pk,p.id,p.name,p.kind,p.state,p.lat,p.lon,p.function";
 const named = "(SELECT name FROM places WHERE id=p.state) stateName";
 /** Places by residents, or by students for school systems, as a table with `size`. */
 const byStudents = (p: One) => p.kind === "school" || !!p.system;
@@ -214,7 +250,7 @@ const sized = (bySchool: boolean) =>
     : `SELECT ${fields},p.population size FROM places p WHERE p.active=1 AND p.population>0`;
 
 /** Places like this one, nearest in size first on each side: the same kind, half to twice the size, at most 200 on each
-    side. First the state's, then the country's. The rule of `peers` in engine/opening.py. */
+    side. First the state's, then the country's. The rule of `peers` in engine/facts.py. */
 export async function around(db: D1Database, place: One, state: string): Promise<One[]> {
   const from = `SELECT * FROM (${sized(byStudents(place))}) WHERE (?4 OR kind=?1) AND (?2='' OR state=?2)`;
   const { results } = await db
@@ -266,6 +302,8 @@ function fair(s: Subject, year: string, list: One[], values: Values, beside?: On
     points,
     guesses,
     past,
+    /** With those that two counts contradict. They are out, and that never sends a place to a wider group. */
+    held: points.length + (left.get(contradicted.few!) ?? 0) + (left.get(unfitDebt.few!) ?? 0),
     leftOut: words.length ? "Left out: " + words.join(", and ") + "." : undefined,
   };
 }
@@ -283,13 +321,14 @@ function choose(
   const similar = " of similar size";
   if (groups.state.points.length >= enough)
     return {
-      who: `${place.stateName} ${called(place, place.state)}${similar}`,
+      who: `${place.stateName} ${like(place, place.state)}${similar}`,
       list: groups.state.points,
       leftOut: groups.state.leftOut,
     };
+  if (groups.state.held >= enough) return;
   if (groups.country && groups.country.points.length >= enough)
     return {
-      who: `U.S. ${called(place, "")}${similar}`,
+      who: `U.S. ${like(place, "")}${similar}`,
       list: groups.country.points,
       leftOut: groups.country.leftOut,
     };
@@ -307,7 +346,7 @@ function choose(
   const list = held.slice(start, start + enough);
   if (list.length === enough && list[0].size >= place.size / 4)
     return {
-      who: `the 30 U.S. ${called(place, "")} closest in size`,
+      who: `the 30 U.S. ${like(place, "")} closest in size`,
       list,
       leftOut: groups.top.held.leftOut,
     };
@@ -547,7 +586,11 @@ async function standings(db: D1Database, home: One, list: Subject[], wants: Want
   // The years this place has a fair number of its own for.
   const open = list.flatMap((s) => {
     const mine = s.years.map((y) => ({ y, value: valueOf(s, y, got, home) }));
-    const years = mine.flatMap((m) => (typeof m.value === "number" ? [m.y] : []));
+    // The newest one that would do for the others, too, as on its page.
+    const same = (y: string) => typeof valueOf(s, y, got, home, home) === "number";
+    const years = mine
+      .flatMap((m) => (typeof m.value === "number" ? [m.y] : []))
+      .sort((a, b) => Number(same(b)) - Number(same(a)));
     if (years.length) return [{ s, years }];
     const at = mine.find((m) => isWhy(m.value));
     const why = at && (at.value as Why);
@@ -559,22 +602,25 @@ async function standings(db: D1Database, home: One, list: Subject[], wants: Want
     });
     return [];
   });
+  // One number for a place: its newest, beside whoever has one for that year. An older one only when nobody stands beside that.
   const inState = open.map(({ s, years }) => ({
     s,
     years,
-    here: years
+    here: (isState ? years : years.slice(0, 1))
       .map((y) => ({ y, held: fair(s, y, near, first, home) }))
       .find((a) => a.held.points.length >= (isState ? 10 : enough)),
   }));
   // Too few in the state have the number. Then the country's, and for one of the largest the thirty closest.
   const short = isState
     ? []
-    : inState.filter((h) => !h.here && !(h.s.id === "students" && recounted(home.state))).map((h) => h.s);
+    : inState.filter((h) => !h.here && !(h.s.id === "students" && recounted(home.state)));
   const wide = short.length ? await around(db, home, "") : [];
-  const second: Values = short.length ? await load(db, series(short), inList, [pks(wide)]) : new Map();
-  const tooFew = short.filter(
-    (s) => !s.years.some((y) => fair(s, y, wide, second, home).points.length >= enough),
-  );
+  const second: Values = short.length
+    ? await load(db, series(short.map((h) => h.s)), inList, [pks(wide)])
+    : new Map();
+  const tooFew = short
+    .filter(({ s, years }) => fair(s, years[0], wide, second, home).points.length < enough)
+    .map((h) => h.s);
   const top = tooFew.length ? await largest(db, home) : [];
   const third: Values = tooFew.length ? await load(db, series(tooFew), inList, [pks(top)]) : new Map();
 
@@ -590,6 +636,11 @@ async function standings(db: D1Database, home: One, list: Subject[], wants: Want
       if (group) return [standing(home, s, y, valueOf(s, y, got, home) as number, group, wants, got, full)];
     }
     const mine = valueOf(s, years[0], got, home) as number;
+    // Not too few, and nobody can say. In New Jersey many towns have two counts that can't both be true.
+    const torn = !isState && fair(s, years[0], near, first, home).held >= enough;
+    const few = torn
+      ? `For too many ${like(home, home.state)} of its size, ${s.id === "debt" ? "the debt doesn’t fit the interest they paid" : "the Census Bureau’s two counts contradict each other"}. So we can’t say if that is a lot.`
+      : `Too few ${called(home, "")} are close to its size to say if that is a lot.`;
     const biggest = fair(s, years[0], top, third, home)
       .points.filter((p) => p.pk !== home.pk)
       .sort((a, b) => b.size - a.size)
@@ -597,19 +648,20 @@ async function standings(db: D1Database, home: One, list: Subject[], wants: Want
     cannot.push({
       what: title(s),
       why:
-        `${line(s, home, mine, years[0])} Too few ${called(home, "")} are close to its size to say if that is a lot.` +
-        (biggest.length
+        `${line(s, home, mine, years[0])} ${few}` +
+        (biggest.length && !torn
           ? ` The largest others: ${biggest.map((p) => `${titled(p)} ${s.short(p.value)}`).join("; ")}.`
           : ""),
-      ...(biggest.length && {
-        alone: {
-          did: s.did(mine, home.kind as Kind, home.state),
-          when: s.when(years[0]),
-          value: mine,
-          few: `Too few ${called(home, "")} are close to its size to say if that is a lot.`,
-          others: biggest.map((p) => ({ id: p.id, name: titled(p), value: p.value })),
-        },
-      }),
+      ...(biggest.length &&
+        !torn && {
+          alone: {
+            did: s.did(mine, home.kind as Kind, home.state),
+            when: s.when(years[0]),
+            value: mine,
+            few,
+            others: biggest.map((p) => ({ id: p.id, name: titled(p), value: p.value })),
+          },
+        }),
     });
     return [];
   });
@@ -778,7 +830,10 @@ export async function together(env: Databases, places: One[], question: string, 
       s.years.find((y) => places.every((p) => at(p, y) !== undefined));
     if (!year) {
       for (const p of places) {
-        const value = valueOf(s, s.years[0], values.get(p.pk), p);
+        const mine = s.years.map((y) => valueOf(s, y, values.get(p.pk), p));
+        if (typeof mine[0] === "number") continue;
+        // The newest year can have no number and no reason, and the one before it a reason.
+        const value = mine.find(isWhy) ?? mine[0];
         if (typeof value === "number") continue;
         cannot.push({
           what: `${s.name[0].toUpperCase()}${s.name.slice(1)} in ${titled(p)}`,
@@ -794,7 +849,9 @@ export async function together(env: Databases, places: One[], question: string, 
       return [];
     }
     const points = places.map((p) => ({ ...p, value: at(p, year)! })).sort((a, b) => b.value - a.value);
-    const filled = places.filter((p) => isWhy(valueOf(s, year, values.get(p.pk), p)));
+    const why = (p: One) => valueOf(s, year, values.get(p.pk), p);
+    const filled = places.filter((p) => isWhy(why(p)) && s.id !== "growth");
+    const moved = places.filter((p) => isWhy(why(p)) && s.id === "growth");
     const [most, ...rest] = points;
     const margins = points.map((p) => values.get(p.pk)?.["margin|" + s.id]?.value ?? 0);
     const close =
@@ -809,6 +866,8 @@ export async function together(env: Databases, places: One[], question: string, 
           : "The survey can't tell these two apart."),
       filled.length &&
         `The Census Bureau filled in most of the number for ${filled.map(titled).join(" and ")} itself, so treat it as an estimate.`,
+      moved.length &&
+        `In ${moved.map(titled).join(" and ")}, the count changed a lot in a single year, as can happen when a border moves.`,
       shared.size > 1 && "These are different kinds of place, and they don't do the same jobs.",
     ].filter((x): x is string => !!x);
     return [
@@ -1005,7 +1064,14 @@ const mine =
 
 /** "Which big Texas cities spend the most on police?" as something to look up. */
 export function whichOnes(question: string): (Omit<Which, "state"> & { subject: Subject }) | undefined {
-  const said = question.toLowerCase().replaceAll("’", "'");
+  const said = question
+    .toLowerCase()
+    .replaceAll("’", "'")
+    // "Which big city spends the most" asks for all of them, like "which big cities".
+    .replace(
+      /\b(which|what) ((?:big|large|small|major) )?(city|county|town)\b/g,
+      (_, w, big, kind) => `${w} ${big ?? ""}${kind.replace(/y$/, "ie")}s`,
+    );
   if (mine.test(said) || !/\b(?:which|what|where|top|list|rank|name)\b/.test(said)) return;
   const kind = manyOf.find(([, words]) => words.test(said))?.[0];
   if (!kind || !(most.test(said) || fewest.test(said))) return;
