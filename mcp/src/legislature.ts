@@ -51,8 +51,8 @@ export function seat(e: Row): Seat {
   };
 }
 
-export type Roster = { state: string; asOf: string; url: string; serving: Seat[]; ended: string };
-/** Everybody in office on that day. `ended` is when a term ran out that nobody here has followed. */
+export type Roster = { state: string; asOf: string; url: string; serving: Seat[]; over: Seat[] };
+/** Everybody in office on that day. `over` holds the terms that ran out since, where our records don't have who came next. */
 export async function roster(env: Databases, state: string, today = now()): Promise<Roster | undefined> {
   const db = env[`DB_${state}`],
     source = state + "/officials-legislature";
@@ -70,10 +70,14 @@ export async function roster(env: Databases, state: string, today = now()): Prom
       .first<{ retrieved: string; url: string }>(),
   ]);
   if (!results.length || !about) return;
-  const seats = results.map(seat),
-    serving = seats.filter((s) => s.since <= today && today < s.until);
-  const ended = serving.length < seats.length ? seats.map((s) => s.until).filter((d) => d <= today) : [];
-  return { state, asOf: about.retrieved, url: about.url, serving, ended: ended.sort().at(-1) ?? "" };
+  const seats = results.map(seat);
+  return {
+    state,
+    asOf: about.retrieved,
+    url: about.url,
+    serving: seats.filter((s) => s.since <= today && today < s.until),
+    over: seats.filter((s) => s.until <= today),
+  };
 }
 
 export type Part = { district: string; share: string };
@@ -139,6 +143,8 @@ const person = (s: Seat, of?: string) => ({
 type Person = Partial<ReturnType<typeof person>>;
 
 const MOST = 24;
+/** "George Brown Jr." at the end of a sentence has one period. */
+const joined = (lines: string[]) => lines.filter(Boolean).join(" ").replace(/\b([JS]r)\.\.(?=\s|$)/g, "$1.");
 type Known = { r: Roster; in: Parts; by?: string; stateName: string };
 
 /** One chamber, in a sentence: who sits there for this place. */
@@ -165,22 +171,22 @@ function sentence(place: Place, k: Known, half: Half) {
   return `${place.name} is split between ${held.length} districts of the ${c.name}. ${shown.join(". ")}.${held.length > most ? ` The other ${held.length - most} have less of its land.` : ""}`;
 }
 
-/** Terms that end soon, or that ended with nobody here to follow. */
-function terms(r: Roster, seats: Seat[], today: string) {
-  const ends = [...new Set(seats.filter((s) => !vacant(s)).map((s) => s.until))].sort();
+/** Terms that end soon, and terms that are over with nobody here to follow. `asked` says which seats it is about. */
+function terms(r: Roster, seats: Seat[], today: string, asked: (s: Seat) => boolean) {
+  const ends = [...new Set(seats.filter((s) => !vacant(s)).map((s) => s.until))].sort(),
+    over = r.over.filter(asked).map((s) => s.until);
   const lines = [`That is as of ${day(r.asOf)}.`];
-  if (r.ended && !seats.length)
-    return [
-      `New members started on ${day(r.ended)}, and the records here don’t have them yet. The state’s own list does: ${r.url}.`,
-    ];
-  if (!ends.length) return lines;
-  const soon = Date.parse(ends[0]) - Date.parse(today) < 90 * 86_400_000;
+  const late = over.length
+    ? `New members started on ${day(over.sort().at(-1)!)}, and the records here don’t have ${ends.length ? "all of them" : "them"} yet. The state’s own list does: ${r.url}.`
+    : "";
+  if (!ends.length) return late ? [late] : lines;
   lines.push(
     ends.length > 1
       ? `Their terms end on ${list(ends.map(day))}.`
       : `${seats.length > 1 ? "Those terms end" : "That term ends"} on ${day(ends[0])}.`,
   );
-  if (soon)
+  if (late) lines.push(late);
+  else if (Date.parse(ends[0]) - Date.parse(today) < 90 * 86_400_000)
     lines.push(
       `Whoever won the last election starts on ${day(ends[0])}. The names here change when the state’s own list does.`,
     );
@@ -208,7 +214,10 @@ function describe(place: Place, k: Known, today: string, halves: readonly Half[]
       "Some New Hampshire towns also share a House seat with their neighbors. The state’s own list has it.",
     );
   return {
-    summary: [...lines, ...terms(k.r, mine, today)].join(" "),
+    summary: joined([
+      ...lines,
+      ...terms(k.r, mine, today, (s) => halves.includes(s.half) && k.in[s.half].some((p) => p.district === s.district)),
+    ]),
     chambers: halves.flatMap((half) => {
       const c = chamber(k.r.state, half),
         people = k.in[half].flatMap((p): Person[] => {
@@ -243,7 +252,8 @@ function whole(k: Known, today: string, halves: readonly Half[]) {
   const lines: string[] = [];
   for (const half of halves) {
     const c = chamber(k.r.state, half),
-      seats = k.r.serving.filter((s) => s.half === half);
+      // Half a chamber says nothing about the parties in it.
+      seats = k.r.over.some((s) => s.half === half) ? [] : k.r.serving.filter((s) => s.half === half);
     if (!c) continue;
     const times = new Map<string, number>();
     for (const s of seats)
@@ -261,7 +271,10 @@ function whole(k: Known, today: string, halves: readonly Half[]) {
     );
   }
   return {
-    summary: [...lines.filter(Boolean), ...terms(k.r, k.r.serving, today)].join(" "),
+    summary: joined([
+      ...lines,
+      ...terms(k.r, k.r.serving.filter((s) => halves.includes(s.half)), today, (s) => halves.includes(s.half)),
+    ]),
     chambers: halves.flatMap((half) => {
       const c = chamber(k.r.state, half),
         seats = k.r.serving.filter((s) => s.half === half);
@@ -386,7 +399,7 @@ export async function legislature(env: Databases, query: string, today = now()) 
     };
   const one = asksOne(k.r, query, asked);
   const said = one
-    ? { summary: [one.say, ...terms(k.r, one.seats, today)].join(" "), members: one.seats.map((s) => person(s)) }
+    ? { summary: joined([one.say, ...terms(k.r, one.seats, today, () => false)]), members: one.seats.map((s) => person(s)) }
     : place.kind === "state"
       ? whole(k, today, asked)
       : describe(place, k, today, asked);

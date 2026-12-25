@@ -63,6 +63,15 @@ test("a term that is over, and nobody here to follow", async () => {
   assert.doesNotMatch(JSON.stringify(r), /Old Upper/);
 });
 
+test("a chamber that is only partly up to date doesn't count its parties", async () => {
+  const r = await find("how many Republicans are in the Washington State Senate?");
+  assert.match(
+    r.summary,
+    /^The Washington State Senate has 49 seats\. .*New members started on December 1, 2026, and the records here don’t have all of them yet\./,
+  );
+  assert.doesNotMatch(r.summary, /Republican/);
+});
+
 test("until the new members start, people sit for the older lines", async () => {
   const r = await find("state senator for Bellevue, WA");
   assert.match(r.summary, /^Ana Upper represents Bellevue in the Washington State Senate, for District 3\./);

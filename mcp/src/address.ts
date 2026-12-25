@@ -299,7 +299,7 @@ async function runs(db: D1Database, own: Row[], state: Row) {
 const seatName = (name: string) =>
   name
     .replace(
-      /^(?:State |Legislative )?(?:\((?:Senate|House)\) |Senate |House |Legislative |Assembly )?(?=District)/,
+      /^(?:State |Legislative )?(?:\((?:Senate|House)\) |Senate |House |Legislative |Assembly |Representative |Delegate )?(?=District)/,
       "",
     )
     .replace(/ State House District$/, "")
@@ -343,7 +343,9 @@ function legislature(state: Row, now: string, r: Roster | undefined, at: In | un
     ends && Date.parse(ends) - Date.parse(now) < 90 * 86_400_000
       ? `Whoever won the last election starts on ${day(ends)}. The names here change when the state’s own list does.`
       : "",
-    at && r?.ended && !seats.length ? "New members have started, and their names aren’t in our records yet." : "",
+    at && r?.over.some((s) => at[s.half]?.code === s.district)
+      ? "New members have started, and not all of their names are in our records yet."
+      : "",
     at && state.id === "nh" ? "Some towns share a second House seat with their neighbors. The state’s own list has both." : "",
     at && r && state.id === "pr" ? "All of Puerto Rico elects more members, who aren’t listed here." : "",
   ].filter(Boolean);
