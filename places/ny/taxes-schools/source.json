@@ -5,8 +5,8 @@
   "records": [
     "taxes"
   ],
-  "covers": "School property tax levy and rate for each district, and for its part in each city or town. The state's tables labelled 2024, 2025 and 2026 are for the school years 2023-24, 2024-25 and 2025-26. Library levy is shown apart.",
-  "leaves_out": "New York City, which counts school taxes with city taxes. Rockland Central, a new merged district with no page here yet. Districts with no rows in the table. State aid and your own bill.",
+  "covers": "School property tax levy and rate for 675 districts, and for its part in each city or town. The state's tables labelled 2024, 2025 and 2026 are for the school years 2023-24, 2024-25 and 2025-26. Library levy is shown apart.",
+  "leaves_out": "New York City, which counts school taxes with city taxes. Three high school districts in Nassau County that have no row in the table: Sewanhaka, Bellmore-Merrick and Valley Stream. Rockland Central, a new district with no page here yet. Livingston Manor and Roscoe have no rows after 2024-25. State aid and your own bill.",
   "updates": "Once a year",
   "retrieved": "2026-12-24",
   "license": "public record",
@@ -35,6 +35,6 @@
   },
   "headline": {
     "asks": "How much do school districts raise in property taxes?",
-    "answers": "In the 2025-26 school year it ranged from $168,210 in South Mountain-Hickory Common School District to $277 million in Yonkers."
+    "answers": "Outside New York City, from $168,210 in South Mountain-Hickory Common School District to $277 million in Yonkers, for the 2025-26 school year."
   }
 }

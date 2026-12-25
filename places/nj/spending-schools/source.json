@@ -6,7 +6,7 @@
     "spending"
   ],
   "covers": "515 school districts: 2024-25 spending, 2025-26 and 2026-27 budgets, cost per student from 2023-24, and fall 2024 students. Years end June 30. Matched by state district number using the federal school list (NCES).",
-  "leaves_out": "Lakewood and charter schools, which aren't in the state's files. 79 names not matched here, with $5.6 billion budgeted for 2026-27, such as Camden, Trenton, Edison, Union City and county vocational districts. Zero costs per student. Pay lists, income, and students part time or sent elsewhere.",
+  "leaves_out": "Lakewood and charter schools, which aren't in the state's files. 79 names not matched here, with $5.6 billion budgeted for 2026-27, such as Camden, Trenton, Edison, Union City and county vocational districts. Zero costs per student. Pay lists, income, and students part time or sent elsewhere. Upper Freehold's cost per student for 2024-25: the state prints $28,635, and its own parts add up to $17,898.",
   "updates": "every year, after school budgets are approved",
   "next": "2027-09-30",
   "retrieved": "2026-12-24",
@@ -53,5 +53,9 @@
       "definition": "Regular and special education students on roll full time on October 15, with those who live here and go to charter schools. Not counted: part-time (shared) students and those sent to other districts.",
       "topic": "schools"
     }
+  },
+  "headline": {
+    "asks": "What does Newark plan to spend on its schools?",
+    "answers": "$1.85 billion in the year ending June 2027, up from $1.78 billion. That includes money it passes on to charter schools."
   }
 }

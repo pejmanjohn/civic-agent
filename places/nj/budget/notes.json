@@ -389,7 +389,7 @@
   "category": "",
   "period": "FY2026",
   "kind": "as_filed",
-  "note": "This is much lower than the year before. It is what the state's file shows for this town."
+  "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
  },
  {
   "place": "nj/ventnor-city",
@@ -454,5 +454,21 @@
   "period": "FY2026",
   "kind": "as_filed",
   "note": "This is much higher than the year before. It is what the state's file shows for this town."
+ },
+ {
+  "place": "nj/upper-pittsgrove-township",
+  "measure": "debt",
+  "category": "",
+  "period": "FY2022",
+  "kind": "as_filed",
+  "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
+ },
+ {
+  "place": "nj/upper-pittsgrove-township",
+  "measure": "debt",
+  "category": "",
+  "period": "FY2023",
+  "kind": "as_filed",
+  "note": "The state's file has $100 here, and $3,240,100 for 2024. It doesn't say what the $100 is."
  }
 ]

@@ -33,7 +33,7 @@ DISPUTED = {("050120", "2025-26")}
 
 
 def download(name):
-    request = urllib.request.Request(DOCS[name]["url"], headers={"User-Agent": "Mozilla/5.0"})
+    request = urllib.request.Request(DOCS[name]["url"], headers={"User-Agent": "civic-data-client/1.0"})
     with urllib.request.urlopen(request, timeout=120) as answer:
         data = answer.read()
     if hashlib.sha256(data).hexdigest() != DOCS[name]["sha256"]:

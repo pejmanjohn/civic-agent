@@ -16,7 +16,7 @@ REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 
 
 def workbook(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "civic-data-client/1.0"})
     with urllib.request.urlopen(request, timeout=120) as answer:
         z = zipfile.ZipFile(io.BytesIO(answer.read()))
     shared = ["".join(t.text or "" for t in s.iter(NS + "t")) for s in ET.fromstring(z.read("xl/sharedStrings.xml")).findall(NS + "si")]

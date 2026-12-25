@@ -63,7 +63,7 @@ def main():
                         continue
                     measure, category, places = wanted[row["FIELD_NAME"]]
                     value = number(row["FIELD_DATA"])
-                    if value is None:
+                    if value is None or row["MUNICODE"] not in places:
                         continue
                     year, month = int(row["FY"]), int(row["FiscalEndMonth"])
                     through = f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]:02d}"
@@ -72,6 +72,7 @@ def main():
                         raise SystemExit(f"Two rows for {key}")
                     rows[key] = (value, through, doc["id"])
 
+    drop_stand_ins(rows)
     text = io.StringIO()
     out = csv.writer(text, lineterminator="\n")
     out.writerow(FIELDS)
@@ -85,6 +86,17 @@ def main():
     print(len(rows), "figures,", len({k[0] for k in rows}), "places")
 
 
+def drop_stand_ins(rows):
+    """Police and fire lines that don't say what was spent. Some reports have $1 or one cent there. Others have zero, because one
+    department does both jobs and its money is on a line of its own."""
+    for place, measure, category, period in sorted(rows):
+        value = rows[place, measure, category, period][0]
+        joint = rows.get((place, "police_fire_joint", "", period), (0,))[0] > 10
+        if measure in ("police", "fire") and (0 < value <= 10 or value == 0 and joint) or measure == "police_fire_joint" and value <= 10:
+            print("left out:", place, measure, period, value)
+            del rows[place, measure, category, period]
+
+
 def write_notes(rows):
     """Numbers that look wrong or odd, and are what was filed."""
     notes = []
@@ -94,6 +106,15 @@ def write_notes(rows):
 
     names = {"spending": "Spending", "revenue": "Money taken in", "wages": "Wages"}
     for (place, measure, category, period), (value, _, _) in sorted(rows.items()):
+        joint = rows.get((place, "police_fire_joint", "", period))
+        if measure in ("police", "fire") and value > 10 and joint:
+            note(place, measure, period, f"This may not be all of it. The report also has ${joint[0]:,.0f} on the line for a combined police and fire department.")
+            continue
+        safety = rows.get((place, "spending", "Public safety", period), (0,))[0]
+        rest = safety - value - rows.get((place, "fire", "", period), (0,))[0]
+        if measure == "police" and value == 0 and rest > 250_000:
+            note(place, measure, period, f"The police line is zero. The same report has ${rest:,.0f} of public safety costs that are not on the police or fire line.")
+            continue
         if not category and measure in ("police", "fire") and period == "FY2025":
             before = rows.get((place, measure, "", "FY2024"))
             if before and max(value, before[0]) > 10_000_000 and (value > 2 * before[0] or value * 2 < before[0]):
