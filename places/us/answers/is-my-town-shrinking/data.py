@@ -19,7 +19,6 @@ TOWNS = f"""
     ), towns AS (SELECT * FROM t WHERE y2020 > 0 AND y2025 > 0)
 """
 COUNTRY = "SELECT value FROM f WHERE id = 'us' AND measure = 'about-population/population' AND period = ?"
-GREW = f"SELECT ({COUNTRY}) - ({COUNTRY})"
 
 SIZES = [("Under 1,000 people", 0, 1_000), ("1,000 to 9,999", 1_000, 10_000),
          ("10,000 to 99,999", 10_000, 100_000), ("100,000 or more", 100_000, 10**9)]
@@ -69,15 +68,6 @@ def towns(db: Database):
         "texas": db.figure(share("y2025 < y2020", "state = 'tx'"), period=TOWN_YEARS, **percent),
         "illinois_loss": db.figure("SELECT 100.0 * (1 - b.value / a.value) FROM f a JOIN f b ON b.pk = a.pk AND b.measure = a.measure AND b.period = '2025' "
                                    "WHERE a.id = 'il' AND a.measure = 'about-population/population' AND a.period = '2020'", period=TOWN_YEARS, **percent),
-        "big_2021": db.figure(share("y2021 < y2020", big), period="year to July 2021", **percent),
-        "big_2024": db.figure(share("y2024 < y2023", big), period="year to July 2024", **percent),
-        "new_york_lost": db.figure(TOWNS + "SELECT y2020 - y2022 FROM towns WHERE id = 'ny/new-york'", period="July 2020 to July 2022", **count),
-        "new_york_back": db.figure(TOWNS + "SELECT y2024 - y2022 FROM towns WHERE id = 'ny/new-york'", period="July 2022 to July 2024", **count),
-        "newest": db.figure(GREW, "2026", "2025", period="year to July 2026", **count),
-        "peak": db.figure(f"SELECT (({COUNTRY}) - ({COUNTRY})) / 1e6", "2024", "2023", unit="index", period="year to July 2024", source_id=SOURCE, status="estimated"),
-        "states_down": db.figure("SELECT COUNT(*) FROM f a JOIN f b ON b.pk = a.pk AND b.measure = a.measure AND b.period = '2026' WHERE a.kind = 'state' "
-                                 "AND a.id NOT IN ('pr', 'dc') AND a.measure = 'about-population/population' AND a.period = '2025' AND b.value < a.value",
-                                 period="year to July 2026", **count),
         "puerto_rico": db.figure(f"WITH m AS (SELECT {POP.format(2020)} AS y2020, {POP.format(2025)} AS y2025 FROM places p WHERE p.active = 1 AND p.kind = 'city' AND p.state = 'pr') "
                                  "SELECT SUM(y2025 < y2020) FROM m", period=TOWN_YEARS, **count),
         "puerto_rico_all": db.figure("SELECT COUNT(*) FROM places WHERE active = 1 AND kind = 'city' AND state = 'pr'", period="2025", **count),
@@ -90,14 +80,6 @@ def charts(db: Database) -> dict[str, Chart]:
              for i, (name, low, high) in enumerate(SIZES)]
     states = db.rows(TOWNS + "SELECT s.name, towns.state, 100.0 * SUM(y2025 < y2020) / COUNT(*) AS share, COUNT(*) AS n FROM towns "
                      f"JOIN places s ON s.id = towns.state GROUP BY towns.state HAVING COUNT(*) >= {FEWEST} ORDER BY share")
-    years = [str(y) for y in range(2021, 2026)]
-
-    def by_year(name, among):
-        return Series(name, [Point(y, db.value(share(f"y{y} < y{int(y) - 1}", among))) for y in years])
-
-    growth = db.rows("SELECT a.period AS year, a.value - b.value AS added FROM f a JOIN f b ON b.pk = a.pk AND b.measure = a.measure "
-                     "AND CAST(b.period AS INT) = CAST(a.period AS INT) - 1 WHERE a.id = 'us' AND a.measure = 'about-population/population' "
-                     "AND CAST(a.period AS INT) > 2020 ORDER BY a.period")
     return {
         "main": Chart("shares", "How much each city and town changed from 2020 to 2025", "percent",
                       [Series("Share of cities and towns", [Point(name, parts[f"p{i}"], highlight=i < 3) for i, (name, _) in enumerate(PARTS)])], [SOURCE],
@@ -108,13 +90,6 @@ def charts(db: Database) -> dict[str, Chart]:
                         [Series("Got smaller", [Point(r["name"], r["share"], named=r["name"] in NAMED, highlight=r["state"] == "il",
                                                       more=[f"{r['n']:,} cities and towns"]) for r in states])], [SOURCE],
                         noun="State", zero=True, note="Hawaii and D.C. are left out. Each has one local government of this kind or none."),
-        "years": Chart("lines", "Share of places that got smaller each year, July to July", "percent",
-                       [by_year("Cities of 100,000 or more", "y2020 >= 100000"), by_year("Places under 1,000", "y2020 < 1000")], [SOURCE],
-                       lead="Cities of 100,000 or more", noun="Year to July", zero=True,
-                       note="A place can get smaller one year and bigger the next, so these don't add up to the share for all five years."),
-        "growth": Chart("columns", "People the country added each year, July to July", "count",
-                        [Series("People added", [Point(r["year"], r["added"], highlight=r["year"] == "2026") for r in growth])], [SOURCE],
-                        noun="Year to July"),
     }
 
 
@@ -199,12 +174,9 @@ def said_in_words(db: Database) -> None:
     """The page says these without a number, so stop the build if one is no longer true."""
     past_half = db.value(share("y2020 < y2010", "y2010 > 0")) > 50
     one_in_ten = round(db.value(share("y2025 < 0.95 * y2020", "y2025 < y2020"))) == 10
-    five_states = db.value("SELECT COUNT(*) FROM f a JOIN f b ON b.pk = a.pk AND b.measure = a.measure AND b.period = '2025' WHERE a.kind = 'state' "
-                           "AND a.id NOT IN ('pr', 'dc') AND a.measure = 'about-population/population' AND a.period = '2024' AND b.value < a.value") == 5
     texas_first = db.rows("SELECT a.id FROM f a JOIN f b ON b.pk = a.pk AND b.measure = a.measure AND b.period = '2025' WHERE a.kind = 'state' "
                           "AND a.measure = 'about-population/population' AND a.period = '2020' ORDER BY b.value - a.value DESC LIMIT 1")[0]["id"] == "tx"
-    growth = db.value(GREW, "2026", "2025") == 536_225 - 28_344  # births less deaths, and moves, as the Census Bureau prints them
-    if not (past_half and one_in_ten and five_states and texas_first and growth):
+    if not (past_half and one_in_ten and texas_first):
         raise ValueError("a sentence with no number in it is out of date. See said_in_words()")
 
 
