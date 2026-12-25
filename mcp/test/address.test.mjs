@@ -23,7 +23,7 @@ const ohio = (matchedAddress, school, now, next) => ({
   },
 });
 const worthington = area("3904513", "Worthington City School District", "E");
-const school = ohio("1499 HARD RD, COLUMBUS, OH, 43235", worthington, "3903", "3915");
+const school = ohio("100 EXAMPLE RD, COLUMBUS, OH, 43235", worthington, "3903", "3915");
 const missouri = {
   matchedAddress: "414 E 12TH ST, KANSAS CITY, MO, 64106",
   geographies: {
@@ -33,7 +33,7 @@ const missouri = {
   },
 };
 const known = {
-  "1499 hard rd": () => [school],
+  "100 example rd": () => [school],
   "90 w broad st": () => [
     ohio(
       "90 W BROAD ST, COLUMBUS, OH, 43215",
@@ -142,7 +142,7 @@ const look = async (address, more) => (await post(address, more)).json();
 const of = (r, kind) => r.bodies.find((b) => b.kind === kind);
 
 test("an address gives its places, from the closest to the farthest", async () => {
-  const r = await look("1499 Hard Rd, Columbus, OH 43235");
+  const r = await look("100 Example Rd, Columbus, OH 43235");
   assert.equal(r.ok, true, JSON.stringify(r));
   assert.deepEqual(
     r.bodies.map((b) => b.kind),
@@ -156,7 +156,7 @@ test("an address gives its places, from the closest to the farthest", async () =
     of(r, "legislature").lines[0],
     /State Senate: \*\*District 16\*\*\. State House: \*\*District 8\*\*/,
   );
-  assert.equal(r.read_as, "1499 HARD RD, COLUMBUS, OH, 43235");
+  assert.equal(r.read_as, "100 EXAMPLE RD, COLUMBUS, OH, 43235");
   assert.equal(r.check, undefined);
   assert.equal(r.largest, undefined, "nothing here has a number to compare");
 });
@@ -174,7 +174,7 @@ test("the people who sit in the legislature for this address, and the seat nobod
   assert.match(body.lines[1], /^The seat for District 6, Position 2 has been empty since October 3, 2026\.$/);
   assert.match(body.see.says, /^Check it/);
   // A state whose list isn't here still sends people to the state's own site.
-  const ohio = of(await look("1499 Hard Rd, Columbus, OH 43235"), "legislature");
+  const ohio = of(await look("100 Example Rd, Columbus, OH 43235"), "legislature");
   assert.equal(ohio.people, undefined);
   assert.match(ohio.see.says, /^See who holds these seats/);
 });
@@ -190,7 +190,7 @@ test("a town's page names the members only when everybody there has the same one
 test("a state that drew new districts gets today's, and the new one with its day", async () => {
   if (new Date().toISOString() > "2027-01-03") return;
   const before = heard.length;
-  const house = of(await look("1499 Hard Rd, Columbus, OH 43235"), "house").lines.join(" ");
+  const house = of(await look("100 Example Rd, Columbus, OH 43235"), "house").lines.join(" ");
   assert.match(house, /^3rd District\./);
   assert.match(house, /From January 3, 2027: \*\*the 15th District\*\*\. Ohio drew new districts/);
   assert.deepEqual(
@@ -211,7 +211,7 @@ test("when the older districts don't come, no district is named", async () => {
     heard.at(-1).body.get("vintage") === "Current_Current"
       ? r.writeHead(200).end(JSON.stringify({ result: { addressMatches: [school] } }))
       : r.writeHead(500).end();
-  const house = of(await look("1499 Hard Rd, Columbus, OH 43235"), "house");
+  const house = of(await look("100 Example Rd, Columbus, OH 43235"), "house");
   broken = undefined;
   assert.match(house.lines[0], /don’t say which district/);
   assert.match(house.see.url, /house\.gov/);
@@ -245,7 +245,7 @@ test("no address, a post office box, one the Bureau doesn't have, and a silent B
     (r) => r.destroy(),
   ]) {
     broken = how;
-    const down = await post("1499 Hard Rd, Columbus, OH 43235");
+    const down = await post("100 Example Rd, Columbus, OH 43235");
     assert.equal(down.status, 503);
     const said = await down.json();
     assert.deepEqual([said.why, said.town.id], ["down", "oh/columbus"]);
@@ -254,7 +254,7 @@ test("no address, a post office box, one the Bureau doesn't have, and a silent B
 });
 
 test("the Bureau gets the address in a body, and nothing about who asked", async () => {
-  await look("1499 Hard Rd, Columbus, OH 43235", {
+  await look("100 Example Rd, Columbus, OH 43235", {
     ip: "203.0.113.77",
     Cookie: "a=b",
     "User-Agent": "Somebody's phone",
@@ -269,20 +269,20 @@ test("the Bureau gets the address in a body, and nothing about who asked", async
 });
 
 test("nothing keeps the address: no cache, no database, no log, no link", async () => {
-  const typed = "1499 Hard Rd, Columbus, OH 43235",
+  const typed = "100 Example Rd, Columbus, OH 43235",
     first = await post(typed, { accept: "text/html" });
   assert.equal(first.headers.get("cache-control"), "no-store");
   const page = await first.text();
-  assert.equal(page.match(/hard rd/gi).length, 1, "once, as the Bureau reads it");
+  assert.equal(page.match(/example rd/gi).length, 1, "once, as the Bureau reads it");
   assert.match(
     page,
-    /<details class="read"><summary>[^<]*<\/summary>1499 HARD RD/,
+    /<details class="read"><summary>[^<]*<\/summary>100 EXAMPLE RD/,
     "and closed, because people send a picture of the screen",
   );
   assert.doesNotMatch(page.match(/(?:href|value|data-\w+)="[^"]*"/g).join(" "), /hard|43235/i);
   const r = await look(typed);
   assert.equal(r.link, "/who/oh/columbus/schools/worthington-city");
-  assert.doesNotMatch(JSON.stringify({ ...r, read_as: "" }), /hard rd|43235/i);
+  assert.doesNotMatch(JSON.stringify({ ...r, read_as: "" }), /example rd|43235/i);
   const before = heard.length;
   await look(typed);
   assert.ok(heard.length > before, "asked again, because the answer wasn't kept");
@@ -293,7 +293,7 @@ test("nothing keeps the address: no cache, no database, no log, no link", async 
     .all())
     assert.doesNotMatch(
       JSON.stringify(db.prepare(`SELECT * FROM "${name}"`).all()),
-      /hard rd|1499|43235/i,
+      /example rd|100 example|43235/i,
       name,
     );
   const files = (folder) =>
@@ -301,19 +301,19 @@ test("nothing keeps the address: no cache, no database, no log, no link", async 
       .filter((f) => f.isFile() && !/d1/.test(f.parentPath))
       .map((f) => join(f.parentPath, f.name));
   for (const file of files(process.env.MCP_LOCAL_STATE))
-    assert.doesNotMatch(readFileSync(file, "latin1"), /1499 hard/i, file);
+    assert.doesNotMatch(readFileSync(file, "latin1"), /100 example/i, file);
 });
 
 test("an address can't be put in a link, and another website can't ask with somebody's browser", async () => {
   const before = heard.length;
   for (const path of [
-    "/address?address=1499+Hard+Rd,+Columbus,+OH",
-    "/who/oh/1499-hard-rd",
+    "/address?address=100+Example+Rd,+Columbus,+OH",
+    "/who/oh/100-example-rd",
     "/who/oh/columbus/schools/nowhere",
     "/who/oh/columbus/schools/toledo-city",
   ]) {
     const page = await fetch(new URL(path, url));
-    assert.doesNotMatch(await page.text(), /1499 HARD/);
+    assert.doesNotMatch(await page.text(), /100 EXAMPLE/);
   }
   for (const headers of [
     { Origin: "https://example.org" },
@@ -321,9 +321,9 @@ test("an address can't be put in a link, and another website can't ask with some
     { "Sec-Fetch-Site": "cross-site" },
     { "Sec-Fetch-Site": "same-site" },
   ])
-    assert.equal((await post("1499 Hard Rd, Columbus, OH", headers)).status, 403);
-  assert.equal((await post("x", { "Content-Type": "text/plain" }, "1499 Hard Rd, Columbus, OH")).status, 422);
-  assert.equal((await post("1499 Hard Rd, Columbus, OH " + "x".repeat(3000))).status, 422);
+    assert.equal((await post("100 Example Rd, Columbus, OH", headers)).status, 403);
+  assert.equal((await post("x", { "Content-Type": "text/plain" }, "100 Example Rd, Columbus, OH")).status, 422);
+  assert.equal((await post("100 Example Rd, Columbus, OH " + "x".repeat(3000))).status, 422);
   assert.equal(heard.length, before);
 });
 
@@ -337,7 +337,7 @@ test("what comes back is text, not a page of somebody else's", async () => {
 test("five a minute for one visitor, and a day has an end", async () => {
   const said = await Promise.all(
     Array.from({ length: 12 }, () =>
-      post("1499 Hard Rd, Columbus, OH", { ip: "10.21.0.1" }).then((r) => r.status),
+      post("100 Example Rd, Columbus, OH", { ip: "10.21.0.1" }).then((r) => r.status),
     ),
   );
   assert.equal(said.filter((s) => s === 200).length, 5, said.join());
@@ -347,7 +347,7 @@ test("five a minute for one visitor, and a day has an end", async () => {
     was = db.prepare("SELECT times FROM looked_up WHERE day=?").get(day).times;
   db.prepare("UPDATE looked_up SET times=50000 WHERE day=?").run(day);
   const before = heard.length,
-    full = await look("1499 Hard Rd, Columbus, OH");
+    full = await look("100 Example Rd, Columbus, OH");
   db.prepare("UPDATE looked_up SET times=? WHERE day=?").run(was, day);
   assert.deepEqual([full.why, full.town.id], ["full", "oh/columbus"]);
   assert.equal(heard.length, before);
@@ -403,10 +403,10 @@ test("the place tool takes an address, and says what to ask first", async () => 
   const { client, call } = await connect();
   const tool = (await client.listTools()).tools.find((t) => t.name === "place");
   assert.match(tool.description, /Ask the person before you send it/);
-  const said = await call("place", { address: "1499 Hard Rd, Columbus, OH 43235" });
+  const said = await call("place", { address: "100 Example Rd, Columbus, OH 43235" });
   assert.match(said.summary, /At least 7 parts of government/);
   assert.equal(said.page, "https://civic.sh/who/oh/columbus/schools/worthington-city");
-  await call("place", { address: "1499 Hard Rd, Columbus, OH", place: "oh/columbus" }, /address alone/);
+  await call("place", { address: "100 Example Rd, Columbus, OH", place: "oh/columbus" }, /address alone/);
   await call("place", {}, /Give place/);
   assert.match(
     (await call("place", { address: "12345 New Rd, Columbus, OH" })).summary,
@@ -481,11 +481,11 @@ test("on January 3, 2027, the new district is the only one", async () => {
         .find((b) => b.kind === "house")
         .lines.join(" ");
     assert.match(
-      await on("1499 Hard Rd, Columbus, OH", "2027-01-02"),
+      await on("100 Example Rd, Columbus, OH", "2027-01-02"),
       /^3rd District\..*From January 3, 2027: \*\*the 15th District/,
     );
     const before = heard.length,
-      after = await on("1499 Hard Rd, Columbus, OH", "2027-01-03");
+      after = await on("100 Example Rd, Columbus, OH", "2027-01-03");
     assert.match(after, /^15th District\. A new Congress has started/);
     assert.doesNotMatch(after, /3rd District|From January/);
     assert.equal(heard.length, before + 1, "and nobody asks for the old map any more");
