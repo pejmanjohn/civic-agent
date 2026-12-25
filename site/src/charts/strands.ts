@@ -77,7 +77,7 @@ export function strandChart(chart: Chart): string {
     const cap = t.key === 's' ? 92 : 170;
     return Math.max(...all.flatMap((s) => [...split(s.series.name, t.size, cap), s.moved, s.note].map((w, i, l) => (i > l.length - 3 ? measure(w, t.size - 1, false) : measure(w, t.size)))));
   });
-  const xy = (s: Strand) => s.series.points.map((p) => `${(x(p.label) * 1000).toFixed(1)},${((1 - scale.at(p.value)) * 1000).toFixed(1)}`).join('L');
+  const xy = (s: Strand) => s.series.points.map((p) => `${Math.round(x(p.label) * 1000)},${((1 - scale.at(p.value)) * 1000).toFixed(1)}`).join('L');
   const paths = all.map((s, i) => `<g class="${cls(s.look, s.mine && 'mine')}" data-m="${i}">${s.look === 'quiet' ? '' : `<path class="halo" d="M${xy(s)}"/>`}<path class="ln" d="M${xy(s)}"/><path class="hit" d="M${xy(s)}"/></g>`);
   /* The end of every line answers to a finger or an arrow key. wire.ts lights up its line with it. */
   const ends = all.map((s, i) => ({ s, i })).sort((a, b) => b.s.last - a.s.last).map(({ s, i }) => {
