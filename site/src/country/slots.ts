@@ -84,7 +84,7 @@ function against(f: Fact, then: string, name: string): [then: string, other: str
 
 /** The first sentence is the answer, with its number in blue. Whatever follows is plain text. */
 export function said(f: Fact, name = ''): string {
-  const cut = /[.!?](?=\s+[A-Z0-9])/.exec(f.say), end = cut ? cut.index + 1 : f.say.length, first = f.say.slice(0, end);
+  const cut = /(?<!\b[A-Z])[.!?](?=\s+[A-Z0-9])/.exec(f.say), end = cut ? cut.index + 1 : f.say.length, first = f.say.slice(0, end);
   const [then, other] = against(f, f.say.slice(end).trim(), name);
   return `<div><p class="qa s"><span class="q">${esc(f.question)}</span> <span class="a">${esc(first).replace(esc(f.short), (x) => `<span class="n">${x}</span>`)}</span></p>${other}${then ? `<p class="then">${esc(then)}</p>` : ''}<p class="note"><a href="${web(f.url)}">${esc(f.by)}</a></p></div>`;
 }
