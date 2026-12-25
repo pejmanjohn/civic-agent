@@ -1,0 +1,37 @@
+{
+  "title": "What local governments in Texas owe in bonds",
+  "publisher": "Texas Bond Review Board",
+  "url": "https://data.texas.gov/See-Category-Tile/Debt-Outstanding-By-Issuance-Local-By-Year/3qmf-seku",
+  "records": [
+    "taxes"
+  ],
+  "covers": "Bonds and similar long-term debt still unpaid each August 31, 2016 to 2025, for 3,390 cities, counties, school, college and special districts. Each government's bonds are added up. Matched to our list by name and county.",
+  "leaves_out": "193 governments with no sure match here, such as DFW Airport and big-county hospital districts. Short-term notes, bank loans the state doesn't review, and debt for private companies. Debt of \"defined areas\" listed as separate governments. In 11 districts, such as Porter MUD, it is counted in.",
+  "updates": "Every winter, within four months after August 31",
+  "next": "2026-12-31",
+  "retrieved": "2026-12-24",
+  "license": "Public domain",
+  "year_ends": "08-31",
+  "measures": {
+    "owed": {
+      "record": "taxes",
+      "label": "Bonds still to be repaid",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "The amount borrowed and not yet repaid on August 31, without future interest. For 2025, the state hasn't yet taken off debt that governments already set money aside to pay.",
+      "topic": "general"
+    },
+    "interest": {
+      "record": "taxes",
+      "label": "Future interest on those bonds",
+      "unit": "usd",
+      "basis": "forecast",
+      "definition": "All the interest still to be paid until the last bond is repaid. It comes on top of the amount borrowed.",
+      "topic": "general"
+    }
+  },
+  "headline": {
+    "asks": "Which local governments in Texas owe the most in bonds?",
+    "answers": "Houston owed $15.4 billion in August 2025. San Antonio owed $14.4 billion. Most of both is backed by fees and other income."
+  }
+}
