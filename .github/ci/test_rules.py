@@ -565,6 +565,33 @@ class Notes(World):
             self.assertIn(label, hub.labels(7))
         self.assertEqual(len(hub.comments[7]), 1)
 
+    def test_a_report_that_github_threw_away(self):
+        """The owner lets extract.py go on after four days. GitHub keeps the report for three."""
+        hub = self.hub
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        for number, name, doc in ((7, BOISE, {"problem": "", "sources": [card]}), (9, "id/nampa/budget", {"problem": "invalid", "sources": []})):
+            hub.pull(number, {f"places/{name}/extract.py": "print()"})
+            sha = hub.pulls[number]["head"]["sha"]
+            if number == 7:
+                hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, **doc})}))
+                self.keep()
+                old = min(hub.zips)
+                hub.later(minutes=60 * 24 * 4)
+                hub.run(report.CODE, "pull_request", sha, "failure")
+        hub.run(report.CHECK, "pull_request_target", sha, "failure", ("report", {"report.json": json.dumps({"number": 9, "sha": sha, **doc})}))
+        real = hub.api
+
+        def api(path, *more, **kept):
+            if path == f"actions/artifacts/{old}/zip":
+                raise subprocess.CalledProcessError(1, "gh", output=b'{"message": "Artifact has expired", "status": "410"}')
+            return real(path, *more, **kept)
+        with patch.object(keep, "api", api):
+            self.keep()
+        self.assertIn("The full report isn't kept any more", hub.last(7))
+        self.assertIn("didn't make the same tables", hub.last(7))
+        self.assertEqual(hub.labels(7), {"waiting on contributor"})
+        self.assertIn("Run ./civic check", hub.last(9))
+
     def test_one_broken_folder_does_not_stop_the_rest(self):
         self.hub.push({f"places/{BOISE}/source.json": "three", "places/id/nampa/budget/source.json": json.dumps(self.meta), "places/id/nampa/budget/figures.csv": "nonsense"})
         self.assertEqual(self.keep()["counts"]["sources"], 2)
