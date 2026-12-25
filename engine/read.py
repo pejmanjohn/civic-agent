@@ -1144,8 +1144,13 @@ def _ask(q, s, papers) -> list[str]:
     spot = papers.locate(r) if q.doc else None
     who = "" if r["place"] == s.place or not place else f" for {place.name}"
     find = f"find \"{spot[1]}\"" if spot else f"find what we call \"{_clean(r['category'] or label, 100)}\""
-    return [f"In {name or 'the official document'}, {find}{who}, {period}. The number we want is \"{label}\".",
+    return [f"In {name or 'the official document'}, {find}{who}, {period}. The number we want is \"{label}\"{_part(r, spot)}.",
             ("" if q.doc else "The document's address? ") + "Which page of the file? The first words of the row? The number printed?"]
+
+
+def _part(row, spot):
+    """Which column of a workbook, when the number is one part of what the label names. A reader took the whole tax rate for its debt part."""
+    return f", the part under \"{_clean(spot[2], 80)}\"" if row["category"] and spot and len(spot) > 2 and spot[2] else ""
 
 
 def _letter(path, spec):
@@ -1250,7 +1255,8 @@ def _numbers(held, given, s):
             lines += ["", f"LOOK INSIDE {', '.join(inside)}. In \"inside\": the two or three biggest \"lines\" each name holds, with the page, and whether a neighbor who read only the name would have \"expected\" them, yes or no. Not in the document? \"not there\"."
                       + " Pages with that total or heading: " * any(headed.values()) + "; ".join(f"{n} on {', '.join(map(str, p))}" for n, p in headed.items() if p) + "." * any(headed.values())]
         if compare:
-            lines += ["", f"COMPARE {', '.join(compare)} with the document's words under them. In \"compare\": what do those words say that ours leave out or turn around? \"nothing\", \"small: what\", or \"no: what a neighbor would get wrong\"."]
+            lines += ["", f"COMPARE {', '.join(compare)} with the document's words under them. In \"compare\": what do those words say that ours leave out or turn around?",
+                      "It is \"no: what a neighbor would get wrong\" when ours don't tell what the rule was before a vote changed it, that something goes on as it did, or a bigger reason than the one we give. Else \"nothing\", or \"small: what\"."]
         lines += ["", f"NOW JUDGE. First {first} to {first + len(settle) - 1}, in \"settle\". Would a neighbor who read only our words know this?" if settle else "NOW JUDGE.",
                   *(["- They would: copy the words of ours that say it, one unbroken piece. The same subject isn't enough. If the words give no number or year from a count and still tell them, write \"yes: \" first.",
                      "- They wouldn't, and they'd get something wrong: \"no: what they'd get wrong\". It goes to the author. Most real mistakes are found here.",
@@ -1286,7 +1292,7 @@ def _differs(q, seen, papers):
         return f"You read {seen['as_printed']}. The record has another count or name here. Is it the same vote or office?"
     spot = papers.locate(q.row)
     where = f" The machine sees the number it means on {_where(spot)}." if spot else ""
-    return f"You read {seen['as_printed']}{', which is under another heading' if seen.get('slipped') else ''}. The record has another number.{where} Is yours for {_period(q.row)}, and for \"{_clean(papers.s.measures.get(q.row['measure'], {}).get('label', q.row['measure']), 100)}\"?"
+    return f"You read {seen['as_printed']}{', which is under another heading' if seen.get('slipped') else ''}. The record has another number.{where} Is yours for {_period(q.row)}, and for \"{_clean(papers.s.measures.get(q.row['measure'], {}).get('label', q.row['measure']), 100)}\"{_part(q.row, spot)}?"
 
 
 def _beside(q, seen, papers):

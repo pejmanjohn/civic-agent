@@ -384,6 +384,18 @@ class Tables(Reading):
         doubt = self.judged(self.source, q, near="Clarksville", as_printed="0.682358", is_it="no")
         self.assertEqual((doubt["matches"], doubt["ours_there"]), (False, False))
 
+    def test_a_part_of_a_rate_is_asked_for_by_its_own_column(self):
+        url = "https://comptroller.texas.gov/marfa.xlsx"
+        self.publish(xlsx({"Detail": [["Name", "OPERATIONS RATE", "DEBT RATE", "TOTAL"], ["Abilene", 0.17716, 0.37928, 0.55644]]}), url)
+        self.rows = [["tx/abilene", "rate", c, "tax_year", "2025", v, "final", "", "rates"] for c, v in (("", "0.55644"), ("Debt payments", "0.37928"))]
+        self.proof["replay"] = []
+        s = self.load("tx/abilene/taxes")
+        with read.tempfile.TemporaryDirectory() as folder:
+            papers = read.Papers(s, folder)
+            whole, part = (" ".join(read._ask(read.Question("row", "rates", r), s, papers)) for r in s.figures)
+        self.assertIn('"Property tax rate", the part under "DEBT RATE".', part)
+        self.assertIn('"Property tax rate".', whole)
+
     def test_several_tables_in_one_document_are_not_mixed_up(self):
         """Round 2 asked for the number under an empty name, because it took the first table of the document."""
         url = "https://comptroller.texas.gov/two.xlsx"
