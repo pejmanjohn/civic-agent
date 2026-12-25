@@ -27,20 +27,6 @@ MONEY = "FROM f WHERE measure = 'spending-governments/spending' AND category = '
 
 HARRIS, FAIRFAX = "tx/harris-county", "va/fairfax-county"
 
-WATER = ("Water Supply Utility", "Sewerage", "Sewerage and Water Supply", "Drainage", "Irrigation", "Flood Control",
-         "Natural Resources and Water Supply", "Reclamation")
-JOBS = {
-    "Water, sewers, drainage and floods": WATER,
-    "Fire protection": ("Local Fire Protection", "Fire Protection and Water Supply"),
-    "Several jobs at once": ("Other Multi-Function Districts",),
-    "Housing and development": ("Housing and Community Development",),
-    "Soil conservation": ("Soil and Water Conservation",),
-    "Cemeteries": ("Cemeteries",),
-    "Libraries": ("Libraries",),
-    "Hospitals and health": ("Hospitals", "Health"),
-    "Parks": ("Parks and Recreation",),
-    "Roads": ("Highways", "Toll Highways"),
-}
 WORDS = {
     "Local Fire Protection": "fire protection", "Water Supply Utility": "water", "Drainage": "drainage", "Sewerage": "sewers",
     "Sewerage and Water Supply": "water and sewers", "Housing and Community Development": "housing", "Cemeteries": "cemeteries",
@@ -50,17 +36,6 @@ WORDS = {
 }
 # New York, Wisconsin and New England call them towns. Everywhere else they are townships.
 TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
-BIGGEST = {
-    "nc/districts/charlotte-mecklenburg-hospital-authority": ("Charlotte's public hospital system", "North Carolina"),
-    "ca/districts/los-angeles-county-metro-transit-authority": ("Los Angeles County's transit agency", "California"),
-    "ny/districts/new-york-and-new-jersey-port-authority": ("Port Authority of New York and New Jersey", ""),
-    "ca/districts/inland-empire-health-plan": ("Inland Empire Health Plan", "a health plan in California"),
-    "ca/districts/san-francisco-bay-area-rapid-transit-district": ("BART, the San Francisco Bay Area's trains", "California"),
-}
-
-
-def names(functions):
-    return "(" + ",".join(f"'{name}'" for name in functions) + ")"
 
 
 def some(count, column, one, many):
@@ -111,21 +86,11 @@ def build(db):
         "typical_county": count(f"WITH c AS ({COUNTIES}) SELECT n FROM c ORDER BY n LIMIT 1 OFFSET (SELECT count(*) / 2 FROM c)"),
         "total": count(f"SELECT count(*) FROM places WHERE {COUNTED}"),
         "districts": count(kind("district")),
-        "schools": count(kind("school")),
         "dormant": count(f"SELECT count(*) FROM places WHERE {ON_LIST} AND active = 0"),
-        "water": count(f"SELECT count(*) FROM places WHERE census_id <> '' AND kind = 'district' AND function IN {names(WATER)}"),
-        "dakota": count(f"SELECT people_each FROM ({STATES}) WHERE id = 'nd'"),
-        "dakota_all": count(f"SELECT n FROM ({STATES}) WHERE id = 'nd'"),
-        "hawaii": count(f"SELECT people_each FROM ({STATES}) WHERE id = 'hi'"),
-        "dakota_towns": count("SELECT count(*) FROM places WHERE census_id <> '' AND kind = 'town' AND state = 'nd' AND active = 1"),
-        "town_states": count("SELECT count(DISTINCT state) FROM places WHERE census_id <> '' AND kind = 'town'"),
         "spent": money(f"SELECT sum(value) {districts}"),
         "spent_each": money(f"SELECT sum(value) / (SELECT value FROM f WHERE id = 'us' AND measure = 'about-population/population' "
                             f"AND category = '' AND period = '2022') {districts}", "usd_per_person"),
-        "cents": db.figure(f"SELECT 100.0 * sum(value) / (SELECT sum(value) {MONEY.format('city')}) {districts}", unit="count", period=SPENT,
-                           source_id=SOURCE, status="estimated"),
         "reported": count(f"SELECT count(*) {districts}"),
-        "typical": money(f"SELECT value {districts} ORDER BY value LIMIT 1 OFFSET (SELECT count(*) / 2 {districts})"),
         "large": count(f"SELECT count(*) {districts} AND value >= 100000000"),
         "large_share": money(f"SELECT 100.0 * sum(CASE WHEN value >= 100000000 THEN value END) / sum(value) {districts}", "percent"),
         "filled": money(f"SELECT 100.0 * sum(CASE WHEN status = 'estimated' THEN value END) / sum(value) {districts}", "percent"),
@@ -137,10 +102,6 @@ def build(db):
     kinds = [("Special districts", "district", True), ("Cities, villages and boroughs", "city", False), ("Townships and towns", "town", False),
              ("School and college districts", "school", False), ("Counties", "county", False)]
     number = lambda k: db.value(f"SELECT count(*) FROM places WHERE census_id <> '' AND (kind = '{k}' OR '{k}' = 'city' AND id = 'dc')")
-    job = lambda functions: db.value(f"SELECT count(*) FROM places WHERE census_id <> '' AND kind = 'district' AND function IN {names(functions)}")
-    biggest = db.rows(f"SELECT id, value {districts} ORDER BY value DESC LIMIT {len(BIGGEST)}")
-    if [r["id"] for r in biggest] != list(BIGGEST):
-        raise ValueError("the five special districts that spent the most have changed")
 
     charts = {
         "two": Chart("versus", "What makes up the count", "count",
@@ -148,12 +109,6 @@ def build(db):
                      note="Every local government that covers any part of the county. You live under a few of them."),
         "kinds": Chart("bars", "Local governments in the United States", "count",
                        [Series("Governments", [Point(label, number(k), highlight=hot) for label, k, hot in kinds])], [SOURCE]),
-        "jobs": Chart("bars", "What special districts do", "count",
-                      [Series("Special districts", sorted((Point(label, job(f), highlight=f is WATER) for label, f in JOBS.items()), key=lambda p: -p.value))], [SOURCE],
-                      note="The ten most common jobs."),
-        "biggest": Chart("bars", "The five special districts that spent the most", "usd",
-                         [Series("Spent", [Point(BIGGEST[r["id"]][0], r["value"], sub=BIGGEST[r["id"]][1]) for r in biggest])], [SOURCE],
-                         note="The Census Bureau estimated part of the health plan's figure."),
     }
 
     on_list = dict(unit="count", period=LISTED, source_id=SOURCE)
