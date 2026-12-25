@@ -1,7 +1,11 @@
 ---
 /* Any chart, with everything the design asks for under it: the note, the source, what it leaves
    out, and the numbers as a table. */
+import '../charts/national.css';
 import { chartHtml, chartTable, describe, tableHtml, type Chart } from '../charts/index.ts';
+import { groundOf } from '../charts/dotmap-files.ts';
+import { pack } from '../charts/own.ts';
+import OwnState from '../charts/OwnState.astro';
 import { load, source } from '../data.ts';
 import type { Shapes } from '../charts/index.ts';
 import Pace from './Pace.astro';
@@ -19,10 +23,12 @@ interface Props {
 }
 const { title = true, leavesOut, id, small = false } = Astro.props, chart: Chart = small ? { ...Astro.props.chart, compact: true } : Astro.props.chart;
 const from = [...new Set([...(chart.source_ids ?? []), ...(chart.result?.source_ids ?? [])])].map(source);
-const shapes = chart.kind === 'map' ? load<Shapes>('map.json') : undefined;
+const shapes = chart.kind === 'map' ? load<Shapes>('map.json') : chart.kind === 'dotmap' ? await groundOf(chart) : undefined;
 ---
 <figure class:list={['fig', small && 'small']} id={id}>
   <figcaption class:list={[!title && 'sr']}><Fragment set:html={rich(chart.title)} /></figcaption>
+  <OwnState chart={chart} />
+  {chart.kind === 'strands' && <script type="application/json" data-strands set:html={JSON.stringify(pack(chart)).replaceAll('<', '\\u003c')} />}
   {chart.kind === 'pace' ? <Pace chart={chart} /> : <div class="plot" data-chart={chart.kind} role="group" aria-label={describe(chart)} set:html={chartHtml(chart, shapes)} />}
   <slot name="under" />
   <div class="src">

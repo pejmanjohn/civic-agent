@@ -14,7 +14,14 @@ test("what isn't here is said in two sentences that an agent can go on from", as
   const found = await call("find_data", { query: "What is the approved budget of Marfa, Texas?" });
   assert.match(found.summary, say);
   assert.equal(found.not_here, "budget");
-  assert.equal(found.help.paste, "Help me add Marfa, Texas to civic.sh. Start here: https://civic.sh/start");
+  assert.equal(
+    found.help.paste,
+    "Help me add budget for Marfa, Texas to civic.sh. Start here: https://civic.sh/start",
+  );
+  assert.match(
+    found.help.keep_going,
+    /^Help build civic\.sh\. Take whatever is needed most, and keep going until I stop you\./,
+  );
   assert.match(found.help.send, /^https:\/\/civic\.sh\/send\?place=tx\/marfa&record=budget&link=/);
   const place = await call("place", { place: "tx/marfa", record: "budget" });
   assert.match(place.summary, say);
@@ -54,7 +61,7 @@ test("a question we can't answer counts the place, the record and the day, once 
   await delay(300);
   const db = liveDb();
   const asked = db.prepare("SELECT * FROM asked").all();
-  const audits = asked.filter((a) => a.record === "audits" && a.place !== "or/eugene");
+  const audits = asked.filter((a) => a.record === "audits" && !a.place.startsWith("or/"));
   assert.deepEqual(
     audits.map((a) => a.place),
     ["id/boise"],
@@ -73,34 +80,36 @@ test("live.json is valid when the workflow has never written anything", async ()
   assert.equal(live.counts.lit, 0);
   assert.deepEqual([live.new, live.fixed], [[], []]);
 });
-test("old rows go and a reading's count stays", async () => {
+test("old rows go, and a loop remembers what it had for a month", async () => {
   const db = liveDb();
-  const now = Date.now();
-  db.prepare("INSERT INTO holds VALUES('old00000','id/boise/laws',?),('new00000','id/boise/laws',?)").run(
-    now - 25 * 3600000,
-    now,
-  );
-  for (const [day, times] of [
-    ["2026-01-01", 2],
-    ["2026-01-02", 3],
-    ["", 1],
+  const hour = 3600000;
+  const hold = db.prepare("INSERT INTO holds VALUES(?,'id/boise/laws',?)");
+  for (const [token, hours] of [
+    ["old00000", 25],
+    ["new00000", 1],
+    ["loop.00000", 25 * 24],
+    ["loop.gone0000", 31 * 24],
   ])
-    db.prepare("INSERT INTO readings VALUES('id/boise/budget','x',?,'7',?)").run(day, times);
+    hold.run(token, Date.now() - hours * hour);
   db.prepare("INSERT INTO asked VALUES('id/boise','laws','2026-01-01',9)").run();
   for (let i = 0; i < 2; i++)
     assert.equal((await fetch(new URL("/cdn-cgi/local/scheduled", url))).status, 200);
+  const left = db.prepare("SELECT token FROM holds WHERE token LIKE '%0000' ORDER BY token").all();
   assert.deepEqual(
-    db
-      .prepare("SELECT token FROM holds WHERE token LIKE '%00000'")
-      .all()
-      .map((r) => r.token),
-    ["new00000"],
+    left.map((r) => r.token),
+    ["loop.00000", "new00000"],
   );
-  assert.deepEqual(db.prepare("SELECT day,times FROM readings WHERE figure='x'").all().map(Object.values), [
-    ["", 6],
-  ]);
   assert.equal(db.prepare("SELECT count(*) n FROM asked WHERE day='2026-01-01'").get().n, 0);
   db.close();
+});
+test("nobody is asked to look a number up, so there is no address for it", async () => {
+  const post = {
+    method: "POST",
+    body: "{}",
+    headers: { "Content-Type": "application/json", Origin: url.origin },
+  };
+  for (const init of [{}, post])
+    assert.ok([404, 405].includes((await fetch(new URL("/read", url), init)).status));
 });
 test("the Worker and the build make the same item for a place", async () => {
   const words = JSON.parse(

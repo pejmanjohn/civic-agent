@@ -7,6 +7,7 @@ import { stateSearch, type Result } from "./search";
 import { pages } from "./routes";
 import { UserError } from "./errors";
 import type { Databases } from "./data";
+import { countryAnswer } from "./country";
 import { notHere, wantedHere, type Visit } from "./help";
 
 const records = [
@@ -31,7 +32,7 @@ export const placeInput = z.strictObject({
     .trim()
     .min(1)
     .max(240)
-    .describe("Place id such as tx/marfa, or a government name with state."),
+    .describe("Place id such as tx/marfa, or a city, county, school district or state by name."),
   record: z.enum(records).optional(),
   date: date.describe("First date, inclusive. Use the same until for one day."),
   until: date,
@@ -59,6 +60,10 @@ type Fact = {
   through: string;
   url: string;
   by: string;
+  /** Only the opening has these: how places like it did, what it leaves open, and the record that would say. */
+  beside?: string;
+  unknown?: string;
+  add?: string;
 };
 export type Card = Omit<import("../../site/src/country/types").Card, "sources" | "leads"> & {
   county: string;
@@ -180,7 +185,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
       .bind(id)
       .first<{ pk: number; population_year: string; facts: string | null; stateName: string }>(),
   ]);
-  if (!row) throw new UserError("Unknown government. Give a place name and state or an exact place id.");
+  if (!row) throw new UserError("Unknown place. Give its name and state, or its exact id.");
   const { pk, population_year } = row;
   const terms = new Set(words(query).filter((w) => !words(card.name).includes(w)));
   const score = (text: string, type: string) =>
@@ -199,7 +204,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
       query,
     );
   const facts = (JSON.parse(row.facts ?? "[]") as Fact[])
-    .map(({ id, record, topic, question, say, through, source, by, url, label }) => ({
+    .map(({ id, record, topic, question, say, through, source, by, url, label, beside, unknown, add }) => ({
       id,
       record,
       topic,
@@ -210,6 +215,9 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
       by,
       url,
       label,
+      beside,
+      unknown,
+      add,
     }))
     .filter((f) => !filter || !record || f.record === record)
     .filter((f) => !year || f.say.includes(year.replace("FY", "")))
@@ -293,7 +301,17 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     local.filter(([, s]) => s.elsewhere).map(([k, s]) => [k, s.elsewhere]),
   );
   const { name, kind, website, state, county, population, about, lit } = card;
-  const notes = (card.notes ?? [])
+  const changed = national.length
+    ? (
+        await db
+          .prepare(
+            `SELECT m.id measure,n.category,n.period,n.kind,n.note FROM notes n JOIN measures m ON m.pk=n.measure
+        WHERE n.place=(SELECT pk FROM places WHERE id='us') AND n.kind='series_break'`,
+          )
+          .all<SourceNote>()
+      ).results
+    : [];
+  const notes = [...(card.notes ?? []), ...(id === "us" ? [] : changed)]
     .filter(
       (n) =>
         national.some(
@@ -431,7 +449,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
   const found = await locate(db, input.place, true);
   const [chosen, ...alternatives] = found.places;
   if (!chosen || found.missing)
-    throw new UserError(found.missing ?? "No matching government. Try a shorter name and state.");
+    throw new UserError(found.missing ?? "No matching place. Try a shorter name and its state.");
   const local = env[`DB_${chosen.id.split("/")[0]}`];
   const [report, items, available, needs] = await Promise.all([
     readPlace(env, chosen.id, input.text, input.record, true),
@@ -586,9 +604,24 @@ function inferredRecord(query: string) {
   return records.find((r) => r === record);
 }
 
+/** What a question finds: the records of the place it names, and the page about the country that answers it. */
 export async function findData(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
+  const found = await findRecords(env, query, visit);
+  const place = "place" in found ? found.place : undefined;
+  const country = await countryAnswer(env.ASSETS, query, place).catch(() => undefined);
+  if (!country) return found;
+  if ("answer" in found && found.answer) return { ...found, country_answer: country };
+  if (place && !("clarify" in found)) {
+    const { not_here, help, ...rest } = found as typeof found & { not_here?: string; help?: unknown };
+    return { ...rest, summary: country.here ?? found.summary, answer: country };
+  }
+  // "Is my town shrinking?" has an answer before anybody says which town.
+  return { ...found, summary: country.answer + " " + found.summary, answer: country };
+}
+
+async function findRecords(env: Databases, query: string, visit: Visit) {
   const db = env.DB_us;
   const farm = /\bfarm bill\b/i.test(query);
   const { places: matches, missing, correction, terms = [], pair } = await locate(db, query);
@@ -616,9 +649,9 @@ export async function findData(env: Databases, query: string, visit: Visit) {
     probe?.payments ||
     probe?.next?.name === "query";
   if (!other && /\b(?:[a-z]{2}|tribes)\/[a-z0-9-]+/i.test(query))
-    throw new UserError("Unknown government id. Try a place name and state.");
+    throw new UserError("Unknown place id. Try a name and state.");
   if (missing || (!other && !stateOnly && !named)) {
-    const summary = missing ?? "Which government do you mean? Give its name and state.";
+    const summary = missing ?? "Which place do you mean? Give its name and state.";
     return {
       summary,
       clarify: summary,
@@ -863,7 +896,7 @@ export async function findData(env: Databases, query: string, visit: Visit) {
       broader_area: { note: "Statewide violent crime is a different measure and area.", ...nearby },
     }),
     ...((alternatives.length || correction) && {
-      clarify: "Confirm the government before using these figures.",
+      clarify: "Confirm the place before using these figures.",
     }),
   };
 }

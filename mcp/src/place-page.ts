@@ -9,6 +9,7 @@ import { view, type Near } from "../../site/src/country/view";
 import { slots, nameOnly } from "../../site/src/country/slots";
 
 declare const __PLACE_NAMES__: string[];
+declare const __BUILD__: string;
 declare const __INDEX_PAGES__: Record<string, string>;
 
 const escape = (s: string) =>
@@ -101,7 +102,8 @@ function render(template: Response, id: string, name: string, content?: ReturnTy
 function names(id: string): Record<string, string> {
   return JSON.parse(gunzipSync(Buffer.from(__PLACE_NAMES__[bucket(id)], "base64")).toString());
 }
-const day = "public, max-age=86400";
+// A browser asks again after five minutes. Our own copy lasts a day, or until the next publish.
+const day = "public, max-age=300, s-maxage=86400";
 function json(data: unknown, status = 200) {
   return Response.json(data, {
     status,
@@ -135,7 +137,8 @@ export async function site(request: Request, assets: Fetcher, db: D1Database, ct
   if (request.method !== "GET" || !/^\/(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}\/?$/.test(path))
     return assets.fetch(request);
   const id = path.slice(1).replace(/\/$/, "");
-  const key = new Request(new URL("/" + id + (machine ? ".json" : ""), url.origin));
+  // A page names the style files it was built with, and a publish replaces those files.
+  const key = new Request(new URL("/_kept/" + __BUILD__ + "/" + id + (machine ? ".json" : ""), url.origin));
   const cached = await caches.default.match(key);
   if (cached) return cached;
   const original = await assets.fetch(request);
@@ -146,7 +149,7 @@ export async function site(request: Request, assets: Fetcher, db: D1Database, ct
     const prefix = id.split("/").at(-1)!.replaceAll("-", " ");
     const matches =
       (await available(resolve(db, prefix.slice(0, Math.max(2, prefix.length - 2)), true))) ?? [];
-    if (machine) return json({ error: "Unknown government.", suggestions: matches.slice(0, 4) }, 404);
+    if (machine) return json({ error: "Unknown place.", suggestions: matches.slice(0, 4) }, 404);
     if (!matches.length) return original;
     const message = "<p>Did you mean " + matches.slice(0, 4).map(anchor).join(", ") + "?</p>";
     return new HTMLRewriter()

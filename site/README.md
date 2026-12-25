@@ -148,6 +148,9 @@ Three things work the same on every chart over time:
 | `scatter` | Two measures for every place | `x` on each point, `x: { label, unit, log }` on the chart, `named` |
 | `map` | Counties shaded by value. Labels are county names | `breaks` (worked out if left out), `named`, `highlight` |
 | `versus` | Two places side by side | Two series with the same labels. `unit` on a point |
+| `strands` | Every state over time, a few picked out, and the reader's own | `picked` (one to three names, blue), `place` on each series (`oh`), `note` on a last point that should be doubted. The reader changes their state above the chart |
+| `dotmap` | One dot for each place in the country, in two colors | `dots` by state (`[latitude, longitude, 0 or 1]`), `sides` (0 is the first, and blue), one point for each state with its share. `at` on the rows of the place block puts a ring on the town a reader picks |
+| `tally` | One mark for each thing counted, two counts side by side | Two series with the same labels, whole numbers. The first part is blue |
 
 ### Words on a chart
 

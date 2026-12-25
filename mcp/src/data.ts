@@ -5,7 +5,6 @@ export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Databas
   LIVE: D1Database;
   LIVE_FILE: string;
   HOLDS: RateLimit;
-  READINGS: RateLimit;
   ASKS: RateLimit;
 };
 
