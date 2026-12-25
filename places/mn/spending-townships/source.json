@@ -1,0 +1,36 @@
+{
+  "title": "What Minnesota townships took in and spent",
+  "publisher": "Minnesota Office of the State Auditor",
+  "url": "https://www.osa.state.mn.us/reports-data-analysis/reports/local-government-finances-report/",
+  "records": [
+    "spending"
+  ],
+  "covers": "What each of 1,655 townships reported taking in and spending in 2023, from January to December. We matched towns by name and county, reading \"Saint\" as \"St.\" and ignoring spaces. The Auditor could not verify or review 14 of them, and each has a note.",
+  "leaves_out": "118 towns that did not report. Baldwin, Lent, Oakport and Winnebago (Faribault County), which we could not match for certain. Town-run water, sewer and other services paid for by fees. What was spent on roads, fire or town offices, which the Auditor's report lists.",
+  "updates": "every year",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "12-31",
+  "measures": {
+    "took_in": {
+      "record": "spending",
+      "label": "Money the township took in",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Taxes, state and federal grants, fees and other income. Leaves out borrowed money, transfers between funds, and water, sewer and other services run on fees.",
+      "topic": "general"
+    },
+    "spent": {
+      "record": "spending",
+      "label": "Money the township spent",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Day-to-day costs, construction, equipment, land and debt payments. Leaves out transfers between funds, and water, sewer and other services run on fees.",
+      "topic": "general"
+    }
+  },
+  "headline": {
+    "asks": "Which Minnesota township spent the most?",
+    "answers": "White Bear Township, in Ramsey County. It spent about $10.9 million in 2023, not counting its water and sewer services."
+  }
+}

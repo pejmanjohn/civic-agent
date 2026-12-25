@@ -1,0 +1,52 @@
+{
+  "title": "Budgets of New Jersey's cities and towns",
+  "publisher": "New Jersey Department of Community Affairs, Division of Local Government Services",
+  "url": "https://www.nj.gov/dca/dlgs/programs/mc_budgets.shtml",
+  "records": [
+    "budget"
+  ],
+  "covers": "What New Jersey's cities and towns budgeted for 2022 to 2026, their property tax for town purposes, full-time staff and net debt. Spending by type is for 2026. Towns report these themselves.",
+  "leaves_out": "Money actually spent. School and county budgets. Towns with no filing for a year, such as Newark, Jersey City, Paterson and Trenton in 2026. Zeros. The state has not audited these, and some look odd.",
+  "updates": "every year",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "headline": {
+    "asks": "Which New Jersey town budgeted the most for 2026?",
+    "answers": "Elizabeth, at $387 million. Newark, Jersey City and Trenton have no 2026 budget in this file."
+  },
+  "measures": {
+    "approved": {
+      "record": "budget",
+      "label": "Budgeted spending",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Total appropriations for the budget year. The state says this includes utility funds such as water and sewer. Planned, not spent.",
+      "same_as": "budget/total",
+      "topic": "general"
+    },
+    "levy": {
+      "record": "budget",
+      "label": "Property tax for town purposes",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "The budgeted local tax for municipal purposes. Not a household's bill. Leaves out school, county, library and open space taxes.",
+      "topic": "general"
+    },
+    "staff": {
+      "record": "budget",
+      "label": "Full-time employees",
+      "unit": "people",
+      "basis": "count",
+      "definition": "Total full-time employees listed with the personnel costs in the town's budget summary.",
+      "topic": "general"
+    },
+    "debt": {
+      "record": "budget",
+      "label": "Net debt",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Debt less the deductions the state allows, as reported with that year's budget. Gross debt is larger.",
+      "topic": "general"
+    }
+  }
+}

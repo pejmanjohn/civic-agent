@@ -1,0 +1,37 @@
+{
+  "title": "What Wisconsin's counties, cities, villages and towns took in and spent",
+  "publisher": "Wisconsin Department of Revenue",
+  "url": "https://www.revenue.wi.gov/Pages/Report/county-municipal-revenues-expenditures.aspx",
+  "records": [
+    "spending"
+  ],
+  "covers": "Money taken in and spent in 2024, by kind, for each county, city, village and town, with totals for 2023. Unaudited reports the local governments filed with the state.",
+  "leaves_out": "Utilities and others run like businesses, borrowing, transfers, school districts. Lines at zero. The towns of Harrison (Calumet) and Williamstown. 2023 for Waldo and Stettin, listed twice.",
+  "updates": "every year, around January",
+  "next": "2027-02-28",
+  "retrieved": "2026-12-24",
+  "license": "public record",
+  "year_ends": "12-31",
+  "measures": {
+    "spent": {
+      "record": "spending",
+      "label": "Money spent",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Day-to-day costs, building and debt payments. Not transfers between funds, or utilities and others run like businesses.",
+      "topic": "general"
+    },
+    "took_in": {
+      "record": "spending",
+      "label": "Money taken in",
+      "unit": "usd",
+      "basis": "filed_actual",
+      "definition": "Taxes, aid, fees and other income. Not borrowed money, transfers between funds, or utilities and others run like businesses.",
+      "topic": "general"
+    }
+  },
+  "headline": {
+    "asks": "Which local government in Wisconsin spent the most in 2024?",
+    "answers": "The City of Milwaukee, $1.44 billion, just ahead of Milwaukee County, $1.41 billion. That leaves out airports, utilities and others run like businesses."
+  }
+}

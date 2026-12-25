@@ -1,0 +1,26 @@
+[
+ {
+  "place": "tx/districts/brazoria-county-mud-40",
+  "measure": "approved",
+  "category": "Proposition C: Roads, Refunding",
+  "period": "2018-11",
+  "kind": "as_filed",
+  "note": "The state's table marks this as carried and lists votes for as 1 and votes against as 1. The two don't agree. Both are shown as listed."
+ },
+ {
+  "place": "tx/districts/harris-county-mud-540",
+  "measure": "approved",
+  "category": "Proposition B: Parks and Recreation and Refunding",
+  "period": "2019-11",
+  "kind": "as_filed",
+  "note": "The state's table marks this as carried and lists votes for as 2 and votes against as 2. The two don't agree. Both are shown as listed."
+ },
+ {
+  "place": "tx/schools/fort-stockton",
+  "measure": "approved",
+  "category": "Proposition C: Stadium Improvements",
+  "period": "2025-11",
+  "kind": "as_filed",
+  "note": "The state's table marks this as carried and lists votes for as 733 and votes against as 741. The two don't agree. Both are shown as listed."
+ }
+]
