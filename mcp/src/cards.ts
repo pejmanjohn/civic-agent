@@ -12,6 +12,6 @@ export async function cardFor(assets: Fetcher, id: string) {
   const response = await assets.fetch("http://localhost" + cardFile(id));
   if (!response.ok) throw new UserError("The place directory is unavailable. Try again later.");
   const card = (await response.json<Record<string, Card>>())[id];
-  if (!card) throw new UserError("Unknown government. Give a place name and state or an exact place id.");
+  if (!card) throw new UserError("Unknown place. Give its name and state, or its exact id.");
   return card;
 }

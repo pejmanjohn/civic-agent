@@ -50,6 +50,7 @@ test("a record asked for by name is the one handed out, and says who has it when
   const first = await next("/next/tx/marfa/budget");
   assert.equal(first.take.id, "tx/marfa/budget");
   assert.equal(first.take.title, "Marfa’s budget");
+  assert.equal((await next("/next?for=id/boise&record=laws")).take.id, "id/boise/laws");
   const second = await next("/next/tx/marfa/budget");
   assert.notEqual(second.take.id, "tx/marfa/budget");
   assert.ok(second.busy.some((b) => b.id === "tx/marfa/budget"));
