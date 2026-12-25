@@ -1,0 +1,394 @@
+[
+ {
+  "place": "nj/atlantic-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/atlantic-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/bergen-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/bergen-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/burlington-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/burlington-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/camden-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/camden-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/cape-may-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/cape-may-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/cumberland-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/cumberland-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/essex-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/essex-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/gloucester-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/gloucester-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/hudson-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/hudson-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/hunterdon-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/hunterdon-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/mercer-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/mercer-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/middlesex-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/middlesex-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/monmouth-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/monmouth-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/morris-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/morris-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/ocean-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/ocean-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/passaic-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/passaic-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/salem-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/salem-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/somerset-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/somerset-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/sussex-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/sussex-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/union-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/union-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/warren-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/warren-county",
+  "measure": "county_offenses",
+  "category": "",
+  "period": "2023",
+  "kind": "moved",
+  "note": "This county total has no State Police rows. Totals for 2021 and before had them, so don't compare across that change."
+ },
+ {
+  "place": "nj/lakewood-township",
+  "measure": "police_offenses",
+  "category": "",
+  "period": "2021",
+  "kind": "as_filed",
+  "note": "Less than half of both the year before and the year after. It is what the State Police file shows."
+ },
+ {
+  "place": "nj/montville-township",
+  "measure": "police_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "as_filed",
+  "note": "Less than half of both the year before and the year after. It is what the State Police file shows."
+ },
+ {
+  "place": "nj/toms-river-township",
+  "measure": "police_offenses",
+  "category": "",
+  "period": "2021",
+  "kind": "as_filed",
+  "note": "Less than half of both the year before and the year after. It is what the State Police file shows."
+ },
+ {
+  "place": "nj/jersey-city",
+  "measure": "police_offenses",
+  "category": "Burglary",
+  "period": "2021",
+  "kind": "as_filed",
+  "note": "The 2021 count here is far below the years around it. It is what the State Police file shows."
+ },
+ {
+  "place": "nj/lakewood-township",
+  "measure": "police_offenses",
+  "category": "Theft (Larceny)",
+  "period": "2021",
+  "kind": "as_filed",
+  "note": "The 2021 count here is far below the years around it. It is what the State Police file shows."
+ },
+ {
+  "place": "nj/lakewood-township",
+  "measure": "police_offenses",
+  "category": "Theft (Larceny)",
+  "period": "2022",
+  "kind": "as_filed",
+  "note": "The 2021 count here is far below the years around it. It is what the State Police file shows."
+ },
+ {
+  "place": "nj/toms-river-township",
+  "measure": "police_offenses",
+  "category": "",
+  "period": "2022",
+  "kind": "as_filed",
+  "note": "The 2021 count here is far below the years around it. It is what the State Police file shows."
+ }
+]

@@ -1,0 +1,106 @@
+[
+ {
+  "place": "mn/belview",
+  "measure": "bonds",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/belview",
+  "measure": "other_debt",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/belview",
+  "measure": "revenue_accrual",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/belview",
+  "measure": "spending_accrual",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/clearbrook",
+  "measure": "bonds",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/clearbrook",
+  "measure": "other_debt",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/clearbrook",
+  "measure": "revenue_cash",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/clearbrook",
+  "measure": "spending_cash",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/kasson",
+  "measure": "bonds",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/kasson",
+  "measure": "other_debt",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/kasson",
+  "measure": "revenue_accrual",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/kasson",
+  "measure": "spending_accrual",
+  "category": "",
+  "period": "2023",
+  "kind": "other",
+  "note": "The State Auditor says this city's data could not be fully verified."
+ },
+ {
+  "place": "mn/st-stephen",
+  "measure": "other_debt",
+  "category": "",
+  "period": "2023",
+  "kind": "as_filed",
+  "note": "Below zero in the State Auditor's data and report, and kept as printed."
+ }
+]

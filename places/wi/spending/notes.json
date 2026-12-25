@@ -1,0 +1,146 @@
+[
+ {
+  "place": "wi/janesville",
+  "measure": "took_in",
+  "category": "Special charges on property",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/iron-ridge",
+  "measure": "took_in",
+  "category": "Special charges on property",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/modena-town",
+  "measure": "took_in",
+  "category": "Licenses and permits",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/pacific-town",
+  "measure": "took_in",
+  "category": "Property taxes",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/berlin-town-green-lake-county",
+  "measure": "took_in",
+  "category": "Property taxes",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/unity-town-trempealeau-county",
+  "measure": "took_in",
+  "category": "Licenses and permits",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/adams-county",
+  "measure": "spent",
+  "category": "Road upkeep",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/door-county",
+  "measure": "spent",
+  "category": "Road upkeep",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/dunn-county",
+  "measure": "spent",
+  "category": "Road upkeep",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/green-county",
+  "measure": "spent",
+  "category": "Road upkeep",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/green-lake-county",
+  "measure": "spent",
+  "category": "Road upkeep",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/langlade-county",
+  "measure": "spent",
+  "category": "Road upkeep",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/manitowoc-county",
+  "measure": "spent",
+  "category": "Road upkeep",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/oconto-county",
+  "measure": "spent",
+  "category": "Road building",
+  "period": "2024",
+  "kind": "as_filed",
+  "note": "Below zero in the state's file. It is shown as printed."
+ },
+ {
+  "place": "wi/clay-banks-town",
+  "measure": "spent",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "Most of it, $2.2 million, is filed as refunds, gifts and other."
+ },
+ {
+  "place": "wi/jackson-town-burnett-county",
+  "measure": "spent",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "Fire, $2.7 million, and road upkeep, $2.1 million, are the largest lines."
+ },
+ {
+  "place": "wi/park-falls",
+  "measure": "spent",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "Parks and recreation, $8.8 million, and debt payments, $4.9 million, are the largest lines."
+ },
+ {
+  "place": "wi/true-town",
+  "measure": "spent",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "The 2024 workbook prints this town's name as 1. It is matched by its code, 54-040."
+ }
+]

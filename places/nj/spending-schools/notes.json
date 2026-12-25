@@ -1,0 +1,42 @@
+[
+ {
+  "place": "nj/schools/hillsdale-borough",
+  "measure": "budget",
+  "category": "Debt payments",
+  "period": "FY2027",
+  "kind": "as_filed",
+  "note": "Very different from the year before. This is what the state's file says for both years. It does not say why."
+ },
+ {
+  "place": "nj/schools/kearny-town",
+  "measure": "budget",
+  "category": "Debt payments",
+  "period": "FY2027",
+  "kind": "as_filed",
+  "note": "Very different from the year before. This is what the state's file says for both years. It does not say why."
+ },
+ {
+  "place": "nj/schools/little-falls-township",
+  "measure": "budget",
+  "category": "Debt payments",
+  "period": "FY2027",
+  "kind": "as_filed",
+  "note": "Very different from the year before. This is what the state's file says for both years. It does not say why."
+ },
+ {
+  "place": "nj/schools/manasquan-borough",
+  "measure": "budget",
+  "category": "Grants and other set-aside money (special revenue funds)",
+  "period": "FY2027",
+  "kind": "as_filed",
+  "note": "Very different from the year before. This is what the state's file says for both years. It does not say why."
+ },
+ {
+  "place": "nj/schools/stafford-township",
+  "measure": "budget",
+  "category": "Debt payments",
+  "period": "FY2027",
+  "kind": "as_filed",
+  "note": "Very different from the year before. This is what the state's file says for both years. It does not say why."
+ }
+]
