@@ -171,6 +171,7 @@ db.executemany("INSERT INTO observations VALUES(?,?,?,?,?,?)", made)
 for category in ("", "Police"):
     db.execute("INSERT INTO notes VALUES(?,3,?,'FY2022','series_break','From 2022 the Census Bureau counts payments into its own pension fund as spending.')", (ids["us"], category))
 db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','partial','Only about the total for the country.')", (ids["us"],))
+db.execute("INSERT INTO notes VALUES(?,3,'','FY2022','likely_error','Probably too high. The city''s own audit says less.')", (ids["wi/appleton"],))
 db.execute("CREATE INDEX ranking ON observations(measure,period,category,value,place)")
 for key, day, status in [("a", "2024-06-02", "done"), ("b", "2024-06-03", "cancelled")]:
     db.execute("INSERT INTO entries VALUES(1,?,?,'meetings',?,'','Budget hearing','<b>Notice</b>',?,'https://example.org','agenda','page 1')",

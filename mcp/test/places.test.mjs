@@ -44,6 +44,15 @@ test("a national comparison shows different year ends and rankings exclude estim
   await call("compare", { items: [items[0], { ...items[1], measure_id: "wa/other" }] }, /no shared measure/);
   assert.match(rank.warnings.join(" "), /different dates/);
 });
+test("a figure its source says is probably wrong is in no ranking and no comparison", async () => {
+  const debt = { measure_id: "us/spending-governments/spending", period: "FY2022" };
+  const rank = await call("rank", { ...debt, kind: "city", limit: 50 });
+  assert.equal(rank.excluded.likely_error, 1);
+  assert.ok(rank.rows.length && !rank.rows.some((r) => r.government_id === "wi/appleton"));
+  assert.match(rank.warnings.join(" "), /leaves out 1 figures that are probably wrong/);
+  const pair = ["wi/appleton", "or/bend"].map((government_id) => ({ ...debt, government_id }));
+  await call("compare", { items: pair }, /cannot be compared.*Probably too high/);
+});
 test("canonical ids in questions take precedence and missing ones give an error", async () => {
   const data = await call("find_data", { query: "tx/marfa budget shortfall" });
   assert.equal(data.place.id, "tx/marfa");
