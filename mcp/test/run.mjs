@@ -30,6 +30,7 @@ const groups = [
     "test/country.test.mjs",
     "test/compare.test.mjs",
     "test/congress.test.mjs",
+    "test/legislature.test.mjs",
     "test/share.test.mjs",
     // Not beside next.test.mjs, which empties the holds that a loop needs.
     "test/keep.test.mjs",

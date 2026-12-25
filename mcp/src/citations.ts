@@ -2,6 +2,7 @@ import { z } from "zod";
 import { key, UserError } from "./figures";
 import { findAnswers, readPlace } from "./place";
 import { congress } from "./congress";
+import { legislature } from "./legislature";
 import { figure } from "./national";
 import { countryDocument } from "./country";
 import type { Databases } from "./data";
@@ -47,17 +48,23 @@ const cite = (a: Cited) => ({
 
 export async function searchFigures(db: Databases, query: string, visit: Visit) {
   const data = await findAnswers(db, query, visit);
-  if ("look_up" in data)
+  if ("look_up" in data) {
+    const { look_up } = data;
+    const [kind, title, page] =
+      "state_legislators" in look_up
+        ? ["legislature:", "State legislature: ", look_up.state_legislators || "https://civic.sh"]
+        : ["congress:", "Congress: ", look_up.house_member];
     return {
       results: [
         {
-          id: "congress:" + query,
-          title: "Congress: " + query,
+          id: kind + query,
+          title: title + query,
           answer: data.summary,
-          url: ("votes" in data && data.votes?.[0]?.url) || data.look_up.house_member,
+          url: ("votes" in data && data.votes?.[0]?.url) || page,
         },
       ],
     };
+  }
   const answers = [
     ...("answer" in data && data.answer ? [data.answer] : []),
     ...("country_answer" in data ? [data.country_answer] : []),
@@ -119,6 +126,16 @@ export async function fetchFigure(db: Databases, id: string) {
       id,
       title: "Congress: " + id.slice(9),
       url: said.look_up.house_member,
+      text: JSON.stringify(said),
+    };
+  }
+  if (id.startsWith("legislature:")) {
+    const said = await legislature(db, id.slice(12));
+    if (!said) throw new UserError("Unknown answer. Use the exact id from search.");
+    return {
+      id,
+      title: "State legislature: " + id.slice(12),
+      url: said.look_up.state_legislators || "https://civic.sh",
       text: JSON.stringify(said),
     };
   }

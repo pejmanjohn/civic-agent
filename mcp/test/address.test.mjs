@@ -88,6 +88,18 @@ known["401 fort rd"] = () => [
     },
   },
 ];
+known["808 w spokane falls blvd"] = () => [
+  {
+    matchedAddress: "808 W SPOKANE FALLS BLVD, SPOKANE, WA, 99201",
+    geographies: {
+      States: area("53", "Washington"),
+      Counties: area("53063", "Spokane County"),
+      "Incorporated Places": area("5367000", "Spokane city"),
+      "2026 State Legislative Districts - Upper": area("53006", "Legislative (Senate) District 6", "N"),
+      "2026 State Legislative Districts - Lower": area("53006", "Legislative (House) District 6", "N"),
+    },
+  },
+];
 known["111 s cherokee ave"] = () => [
   {
     matchedAddress: "111 S CHEROKEE AVE, TAHLEQUAH, OK, 74464",
@@ -147,6 +159,32 @@ test("an address gives its places, from the closest to the farthest", async () =
   assert.equal(r.read_as, "1499 HARD RD, COLUMBUS, OH, 43235");
   assert.equal(r.check, undefined);
   assert.equal(r.largest, undefined, "nothing here has a number to compare");
+});
+
+test("the people who sit in the legislature for this address, and the seat nobody holds", async () => {
+  const body = of(await look("808 W Spokane Falls Blvd, Spokane, WA 99201"), "legislature");
+  assert.deepEqual(
+    body.people.map((p) => [p.name, p.about]),
+    [
+      ["Di Upper", "District 6. Until January 3, 2099."],
+      ["Ed Lower", "District 6, Position 1. Until January 3, 2099."],
+    ],
+  );
+  assert.match(body.lines[0], /^State Senate and House: \*\*District 6\*\*\.$/);
+  assert.match(body.lines[1], /^The seat for District 6, Position 2 has been empty since October 3, 2026\.$/);
+  assert.match(body.see.says, /^Check it/);
+  // A state whose list isn't here still sends people to the state's own site.
+  const ohio = of(await look("1499 Hard Rd, Columbus, OH 43235"), "legislature");
+  assert.equal(ohio.people, undefined);
+  assert.match(ohio.see.says, /^See who holds these seats/);
+});
+
+test("a town's page names the members only when everybody there has the same ones", async () => {
+  const page = async (town) => (await fetch(new URL("/who/" + town, url))).text();
+  assert.match(await page("wa/bellevue"), /Ana Upper/);
+  const split = await page("wa/spokane");
+  assert.doesNotMatch(split, /Ana Upper/);
+  assert.match(split, /Which district it is depends on the address/);
 });
 
 test("a state that drew new districts gets today's, and the new one with its day", async () => {

@@ -16,6 +16,7 @@ import { localPeers } from "./local-peers";
 import { asksChange, overTime } from "./change";
 import { notHere, wantedHere, type Visit, type Gap } from "./help";
 import { aboutCongress, congress, represented } from "./congress";
+import { both, inLegislature, legislature } from "./legislature";
 
 const records = [
   "officials",
@@ -236,7 +237,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     /capital|spen[dt]|revenue|income|street|road|highway|hospital|construction|rent|average|avg|crime|shooting|murder|homicide|fees|jail|insurance|poverty|mortgage|rent burden|rent and|housing|broadband|birth|abroad|commute|transit|trip to work|instruction|margin|uninsured|homeowners/i.test(
       query,
     );
-  const facts = (JSON.parse(row.facts ?? "[]") as Fact[])
+  const facts = [...(JSON.parse(row.facts ?? "[]") as Fact[]), ...((card.facts ?? []) as Fact[])]
     .map(({ id, record, topic, question, say, through, source, by, url, label, beside, unknown, add }) => ({
       id,
       record,
@@ -547,7 +548,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
   if (!chosen || found.missing)
     throw new UserError(found.missing ?? "No matching place. Try a shorter name and its state.");
   const local = env[`DB_${chosen.id.split("/")[0]}`];
-  const [report, items, available, needs, inCongress] = await Promise.all([
+  const [report, items, available, needs, inCongress, inState] = await Promise.all([
     readPlace(env, chosen.id, input.text, input.record, true),
     entries(env, chosen.id, input),
     input.record && local && chosen.id !== "us"
@@ -555,8 +556,12 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       : undefined,
     wantedHere(env, visit, chosen.id).catch(() => undefined),
     input.record === "officials" && !input.text ? represented(db, chosen) : undefined,
+    input.record === "officials" && !input.text
+      ? inLegislature(env, chosen).catch(() => undefined)
+      : undefined,
   ]);
   const missed =
+    !inState &&
     empty(report, input.record) &&
     !items.entries.length &&
     !available?.figures?.length &&
@@ -568,8 +573,8 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       ? missed.say
       : input.text && !items.entries.length
         ? "No matching entries for this text in " + chosen.name + "."
-        : inCongress && !items.entries.length
-          ? inCongress.summary
+        : inState || (inCongress && !items.entries.length)
+          ? [inCongress?.summary, inState?.summary].filter(Boolean).join(" In the state’s own legislature: ")
           : headline(
               report,
               input.record,
@@ -584,6 +589,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     alternatives,
     ...items,
     ...(inCongress && { congress: inCongress }),
+    ...(inState && { state_legislature: inState }),
   };
 }
 
@@ -831,8 +837,10 @@ export async function findData(env: Databases, query: string, visit: Visit) {
 export async function findAnswers(env: Databases, query: string, visit: Visit) {
   const notice = immediate(query);
   if (notice) return { summary: notice };
+  const legislators = await legislature(env, query);
+  if (legislators) return legislators;
   const members = await congress(env.DB_us, query);
-  if (members) return members;
+  if (members) return both(env, query, members);
   const found = await findRecords(env, query, visit);
   const told = "told" in found ? found.told : undefined;
   if ("told" in found) delete found.told;

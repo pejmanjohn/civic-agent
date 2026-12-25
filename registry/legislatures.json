@@ -1,0 +1,128 @@
+{
+ "ak": {
+  "upper": {
+   "name": "Alaska Senate",
+   "seats": 20
+  },
+  "lower": {
+   "name": "Alaska House of Representatives",
+   "seats": 40
+  }
+ },
+ "ca": {
+  "upper": {
+   "name": "California State Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "California State Assembly",
+   "seats": 80
+  }
+ },
+ "dc": {
+  "upper": {
+   "name": "Council of the District of Columbia",
+   "seats": 13
+  }
+ },
+ "de": {
+  "upper": {
+   "name": "Delaware Senate",
+   "seats": 21
+  },
+  "lower": {
+   "name": "Delaware House of Representatives",
+   "seats": 41
+  }
+ },
+ "fl": {
+  "upper": {
+   "name": "Florida Senate",
+   "seats": 40
+  },
+  "lower": {
+   "name": "Florida House of Representatives",
+   "seats": 120
+  }
+ },
+ "id": {
+  "upper": {
+   "name": "Idaho Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "Idaho House of Representatives",
+   "seats": 70
+  }
+ },
+ "ky": {
+  "upper": {
+   "name": "Kentucky Senate",
+   "seats": 38
+  },
+  "lower": {
+   "name": "Kentucky House of Representatives",
+   "seats": 100
+  }
+ },
+ "nh": {
+  "upper": {
+   "name": "New Hampshire Senate",
+   "seats": 24
+  },
+  "lower": {
+   "name": "New Hampshire House of Representatives",
+   "seats": 400
+  }
+ },
+ "nm": {
+  "upper": {
+   "name": "New Mexico Senate",
+   "seats": 42
+  },
+  "lower": {
+   "name": "New Mexico House of Representatives",
+   "seats": 70
+  }
+ },
+ "nv": {
+  "upper": {
+   "name": "Nevada Senate",
+   "seats": 21
+  },
+  "lower": {
+   "name": "Nevada Assembly",
+   "seats": 42
+  }
+ },
+ "sc": {
+  "upper": {
+   "name": "South Carolina Senate",
+   "seats": 46
+  },
+  "lower": {
+   "name": "South Carolina House of Representatives",
+   "seats": 124
+  }
+ },
+ "sd": {
+  "upper": {
+   "name": "South Dakota Senate",
+   "seats": 35
+  },
+  "lower": {
+   "name": "South Dakota House of Representatives",
+   "seats": 70
+  }
+ },
+ "wa": {
+  "upper": {
+   "name": "Washington State Senate",
+   "seats": 49
+  },
+  "lower": {
+   "name": "Washington House of Representatives",
+   "seats": 98
+  }
+ }
+}

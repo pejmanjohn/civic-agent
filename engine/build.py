@@ -18,7 +18,7 @@ from contextlib import closing, contextmanager
 from itertools import groupby
 from pathlib import Path
 
-from engine import check, facts, records, registry, source, wanted
+from engine import check, facts, legislature, records, registry, source, wanted
 from engine.older.payments import PUBLIC, payment_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -365,6 +365,7 @@ def cards(db, places, heads):
                          FROM coverage c JOIN sources s ON s.pk=c.source ORDER BY c.place,c.record,c.source""")
     groups = groupby(rows, lambda r: r[0])
     current, group = next(groups, (None, ()))
+    seats = legislature.Seats(db)
     for i, p in enumerate(places, 1):
         squares = {r: {} for r in records.applies(p)}
         facts_square, used = {}, {}
@@ -393,9 +394,10 @@ def cards(db, places, heads):
                     square["say"] = dict((dict(question=question, answer=answer) if isinstance(answer, str) else
                                           dict(question=f"{question}, {spoken(period)}", answer=printed(*answer))), source=sid)
         lit = sum(s.get("own") == "loaded" for s in squares.values())
+        sits = seats.of(p, i) if p.active else None
         yield p.id, encode(dict(id=p.id, name=p.name, kind=p.kind, state=p.state, county="|".join(p.counties),
                                 population=p.population, website=p.website, squares=squares, about=facts_square, sources=list(used.values()),
-                                leads=leads.get(i, []), notes=notes.get(i, []), lit=lit))
+                                leads=leads.get(i, []), notes=notes.get(i, []), lit=lit, **({"facts": [sits]} if sits else {})))
 
 
 def spoken(period):

@@ -5,6 +5,7 @@ import { deflateSync } from "node:zlib";
 import { LOOK_UP, day, members, nth, seatId, vacant } from "./congress.ts";
 import type { Databases } from "./data";
 import finders from "./finders.json";
+import { holding, located, roster, whereIs, type Half, type Roster, type Seat } from "./legislature.ts";
 import { today } from "./live.ts";
 import { locate } from "./lookup.ts";
 import { published } from "./wanted.ts";
@@ -306,32 +307,70 @@ const seatName = (name: string) =>
     .replace(/^District (?=[A-Z][a-z])/, "")
     .replace(/\b0+(?=\d)/, "");
 
-function legislature(state: Row, m?: Match): Body {
-  const upper = m && layer(m, /State Legislative Districts - Upper$/)[0]?.NAME;
-  const lower = m && layer(m, /State Legislative Districts - Lower$/)[0]?.NAME;
-  const url = (finders as Record<string, string>)[state.id];
+const HALVES = ["upper", "lower"] as const;
+/** One district in each chamber, with the Census number and what to call it. */
+type In = Partial<Record<Half, { code: string; name: string }>>;
+const LEVEL = { upper: /State Legislative Districts - Upper$/, lower: /State Legislative Districts - Lower$/ };
+const districtsAt = (m: Match): In =>
+  Object.fromEntries(
+    HALVES.flatMap((half) =>
+      layer(m, LEVEL[half])
+        .slice(0, 1)
+        .map((a) => [half, { code: a.GEOID, name: seatName(a.NAME) }]),
+    ),
+  );
+/** Until that day the people elected on the older lines sit, and only the older set of districts says who they are. */
+const OLDER_LINES: Record<string, string> = { mi: "2027-01-01", mn: "2027-01-05" };
+const member = (s: Seat): Person => ({ name: s.name, about: `${s.seat}. Until ${day(s.until)}.`, url: s.url });
+
+function legislature(state: Row, now: string, r: Roster | undefined, at: In | undefined, next?: In): Body {
+  const url = (finders as Record<string, string>)[state.id],
+    called_ = (half: Half) => (half === "upper" ? (state.id === "ne" ? "Its only house" : "State Senate") : `State ${ASSEMBLY.has(state.id) ? "Assembly" : "House"}`);
+  const seats = HALVES.flatMap((half) => (r && at?.[half] ? holding(r, half, at[half].code) : []));
+  const people = seats.filter((s) => !vacant(s)).map(member),
+    ends = [...new Set(seats.map((s) => s.until))].sort()[0];
+  const says = (d: In) =>
+    d.upper && d.lower && d.upper.name === d.lower.name
+      ? `State Senate and ${ASSEMBLY.has(state.id) ? "Assembly" : "House"}: **${d.upper.name}**.`
+      : HALVES.flatMap((half) => (d[half] ? [`${called_(half)}: **${d[half].name}**.`] : [])).join(" ");
   const lines = [
-    upper && lower && seatName(upper) === seatName(lower)
-      ? `State Senate and ${/Assembly/.test(lower) ? "Assembly" : "House"}: **${seatName(upper)}**.`
-      : [
-          upper &&
-            `${lower || state.id !== "ne" ? "State Senate" : "Its only house"}: **${seatName(upper)}**.`,
-          lower && `State ${/Assembly/.test(lower) ? "Assembly" : "House"}: **${seatName(lower)}**.`,
-        ]
-          .filter(Boolean)
-          .join(" "),
-    m ? "" : "Which district it is depends on the address.",
-    m && state.id === "nh"
-      ? "Some towns share a second House seat with their neighbors. The state’s own list has both."
+    at ? says(at) : "Which district it is depends on the address.",
+    ...seats
+      .filter(vacant)
+      .map((s) => `The seat for ${s.seat} ${s.since ? `has been empty since ${day(s.since)}` : "is empty"}.`),
+    at && next && says(at) !== says(next) ? `From ${day(OLDER_LINES[state.id])}: ${says(next)}` : "",
+    // Terms that end within three months. Whoever won in November starts then.
+    ends && Date.parse(ends) - Date.parse(now) < 90 * 86_400_000
+      ? `Whoever won the last election starts on ${day(ends)}. The names here change when the state’s own list does.`
       : "",
+    at && r?.ended && !seats.length ? "New members have started, and their names aren’t in our records yet." : "",
+    at && state.id === "nh" ? "Some towns share a second House seat with their neighbors. The state’s own list has both." : "",
+    at && r && state.id === "pr" ? "All of Puerto Rico elects more members, who aren’t listed here." : "",
   ].filter(Boolean);
   return {
     kind: "legislature",
     name: `The ${called(state.name)} legislature`,
     what: "State laws",
+    ...(people.length && { people }),
     lines,
-    ...(url && { see: { says: "See who holds these seats, on the state’s own site", url } }),
+    ...(url && {
+      see: { says: people.length ? "Check it on the state’s own site" : "See who holds these seats, on the state’s own site", url },
+    }),
   };
+}
+const ASSEMBLY = new Set(["ca", "ny", "nv", "nj", "wi"]);
+/** The people of one ward and the ones everybody elects. D.C.'s Council does a legislature's work. */
+const council = (r: Roster | undefined, ward: string): Person[] =>
+  (r ? [...holding(r, "upper", ward), ...holding(r, "upper", "")] : []).filter((s) => !vacant(s)).map(member);
+/** The districts of a town, when every address in it has the same ones. */
+async function sameForAll(db: D1Database, town: Row, now: string, r?: Roster): Promise<In | undefined> {
+  const { in: found } = await located(db, town, now);
+  if (!found.upper.length || found.upper.length > 1 || found.lower.length > 1) return;
+  return Object.fromEntries(
+    HALVES.flatMap((half) =>
+      found[half].map(({ district }) => [half, { code: district, name: whereIs(r ? holding(r, half, district) : [], district) }]),
+    ),
+  );
 }
 
 function theState(state: Row): Body {
@@ -590,8 +629,9 @@ async function at(
   ).results;
   if (!state) throw new Silent();
   const before = now < NEXT.from,
-    older = NEVER_USED.has(state.id) || (before && REDRAWN.has(state.id));
-  const [{ results: own }, earlier, seats, towns] = await Promise.all([
+    older = NEVER_USED.has(state.id) || (before && REDRAWN.has(state.id)),
+    olderLines = now < (OLDER_LINES[state.id] ?? "");
+  const [{ results: own }, earlier, seats, towns, sits] = await Promise.all([
     db
       .prepare(
         `SELECT ${COLUMNS} WHERE p.state=? AND p.kind IN ('city','town','county','school') AND p.active=1 AND p.kind||':'||p.geoid IN (SELECT value FROM json_each(?))`,
@@ -599,7 +639,7 @@ async function at(
       .bind(state.id, JSON.stringify(keys(m)))
       .all<Row>(),
     // Without the older districts we say nothing about the district, which is better than the wrong one.
-    older
+    older || olderLines
       ? bureau(env, address, EARLIER, signal).then(
           (all) => all.find((o) => o.matchedAddress === m.matchedAddress),
           () => undefined,
@@ -607,6 +647,7 @@ async function at(
       : undefined,
     members(db, { id: state.id, name: state.name, kind: "state" }, now),
     served(env, state.id),
+    roster(env, state.id, now).catch(() => undefined),
   ]);
   const order = ["city", "town", "county", "school"];
   const near = own.toSorted(
@@ -652,8 +693,12 @@ async function at(
     );
   for (const b of bodies) b.lines = b.lines.filter(Boolean);
 
-  const ward = state.id === "dc" && layer(m, /State Legislative Districts - Upper$/)[0]?.NAME;
-  if (ward) last.lines.unshift(`On its council, this address is in **${ward}**.`);
+  const here = districtsAt(m);
+  if (state.id === "dc" && here.upper) {
+    last.lines.unshift(`On its council, this address is in **${here.upper.name}**.`);
+    const people = council(sits, here.upper.code);
+    if (people.length) last.people = people;
+  }
   const newer = NEVER_USED.has(state.id) ? undefined : district(m, NEXT.congress),
     old = district(earlier, NEXT.congress - 1);
   const current = older ? old : newer,
@@ -675,7 +720,7 @@ async function at(
     bodies: [
       ...(nation ? [nation] : []),
       ...bodies.map(plain),
-      ...(state.id === "dc" ? [last] : [legislature(state, m), last]),
+      ...(state.id === "dc" ? [last] : [legislature(state, now, sits, olderLines ? earlier && districtsAt(earlier) : here, here), last]),
       ...congress(seats, state, line(current), before ? line(after) : undefined, now),
     ],
     largest: most,
@@ -717,7 +762,7 @@ export async function around(
   if (!town || !state || !(alone || ["city", "town", "county"].includes(town.kind))) return;
   const serves = town.kind === "county" || alone ? [] : ((await served(env, code))[tail(id)] ?? []);
   if (picked.some((s) => !serves.includes(s))) return;
-  const [{ results: near }, seats, inside] = await Promise.all([
+  const [{ results: near }, seats, inside, [sits, same_]] = await Promise.all([
     db
       .prepare(
         `SELECT ${COLUMNS} WHERE p.active=1 AND p.id IN (SELECT value FROM json_each(?)) ORDER BY p.name`,
@@ -740,6 +785,9 @@ export async function around(
           .all<Row>()
           .then((r) => r.results)
       : [],
+    roster(env, code, now)
+      .catch(() => undefined)
+      .then(async (r) => [r, r && (await sameForAll(db, town, now, r))] as const),
   ]);
   const counties = near.filter((p) => p.kind === "county"),
     listed = near.filter((p) => p.kind === "school"),
@@ -787,7 +835,7 @@ export async function around(
     place: { id, name: called(town.name), state: state.name, what: local(town).what },
     bodies: [
       ...bodies.map(plain),
-      ...(id === "dc" ? [last] : [legislature(state), last]),
+      ...(id === "dc" ? [last] : [legislature(state, now, sits, same_), last]),
       ...congress(
         seats,
         state,

@@ -90,6 +90,19 @@ db.execute("INSERT INTO vendors VALUES (4,?,0)", (LABEL,))
 db.execute("INSERT INTO payment_rows VALUES (2025,1,1,4,0,2)")
 add("wa","state_payments_vendor",9,"FY2025","fiscal_year",LABEL)
 db.execute("INSERT INTO notes VALUES ('wa','state_payments_vendor',?,'FY2025','context',?)", (LABEL,LABEL))
+# A made-up legislature that never changes: two House positions in each district, an empty seat, and one term that is over.
+db.execute("INSERT INTO sources VALUES ('wa/officials-legislature','Who sits here','Legislature','https://example.org/roster','2026-12-24','','Members','','')")
+for key, until, title, name in [
+    ("upper-53003", "2099-01-03", "State Senator, District 3. Democrat. In the Senate since 2025.", "Ana Upper"),
+    ("lower-53003-1", "2099-01-03", "State Representative, District 3, Position 1. Democrat.", "Bo Lower"),
+    ("lower-53003-2", "2099-01-03", "State Representative, District 3, Position 2. Republican.", "Cy Lower"),
+    ("upper-53006", "2099-01-03", "State Senator, District 6. Republican.", "Di Upper"),
+    ("lower-53006-1", "2099-01-03", "State Representative, District 6, Position 1. Republican.", "Ed Lower"),
+    ("lower-53006-2", "2099-01-03", "State Representative, District 6, Position 2. Empty since October 3, 2026.", "Vacant"),
+    ("upper-53016", "2026-12-01", "State Senator, District 16. Republican.", "Old Upper"),
+    ("lower-53016-1", "2099-01-03", "State Representative, District 16, Position 1. Republican.", "Flo Lower")]:
+    db.execute("INSERT INTO entries VALUES ('wa/officials-legislature',?,'wa','officials',?,?,?,?,'done','https://example.org/member','roster','row')",
+               (key, "2026-10-03" if name == "Vacant" else "2025-01-13", until, title, name))
 db.commit()
 db.close()
 folder = path.parent / "answers"
@@ -209,6 +222,15 @@ db.execute("INSERT INTO periods VALUES(20,'biennium','2025-27')")
 db.execute("INSERT INTO editions VALUES(60,'final','2099-01-03','places-119')")
 db.executemany("INSERT INTO observations VALUES(?,20,?,20,?,60)", [(ids["il/medora"], 20, 980516), (ids["il/medora"], 21, 3953)])
 db.execute("INSERT INTO coverage VALUES(?,'officials',22,'none','2025-27','2025-27',1,'')", (ids["il/medora"],))
+# State legislative districts. Spokane is split, and Walla Walla has one. In Bellevue people still sit for the older lines.
+db.execute("INSERT INTO sources(pk,id,place,title,url,publisher,retrieved) VALUES(23,'us/officials-legislative-districts',?,'Fixture','https://example.org','Census','2026-12-24')", (ids["us"],))
+db.executemany("INSERT INTO measures(pk,id,source,record,label,basis,unit) VALUES(?,?,23,'officials','Square meters of land','count','count')",
+               [(23, "us/officials-legislative-districts/upper"), (24, "us/officials-legislative-districts/lower")])
+db.executemany("INSERT INTO categories VALUES(?,?)", [(23, "53003"), (24, "53006"), (25, "53016")])
+db.execute("INSERT INTO periods VALUES(23,'calendar_year','2026')")
+db.executemany("INSERT INTO editions VALUES(?,'final',?,'places')", [(63, ""), (64, "2099-01-01")])
+for place, category, land, edition in [("wa/spokane", 23, 900, 63), ("wa/spokane", 24, 100, 63), ("wa/walla-walla", 25, 10, 63), ("wa/bellevue", 24, 7, 63), ("wa/bellevue", 23, 7, 64)]:
+    db.executemany("INSERT INTO observations VALUES(?,?,?,23,?,?)", [(ids[place], measure, category, land, edition) for measure in (23, 24)])
 members = [("house-il-13", "Nikki Budzinski", "B001315", 13, "no"), ("house-il-15", "Mary E. Miller", "M001211", 15, "yes")]
 for seat, name, number, district, vote in members:
     db.execute("INSERT INTO entries VALUES(20,?,?,'officials','2025-01-03','2099-01-03','U.S. Representative',?,'done','https://example.org','house',?)", (seat, ids["il"], name, number))
