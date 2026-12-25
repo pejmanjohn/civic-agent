@@ -1,6 +1,7 @@
 /* The twelve records of a place. A missing one opens in place, under its own row. If somebody is already adding one,
    /live.json says so, and if it doesn't answer, the page stays as it is. */
 import type { Live } from '../country/live.ts';
+import { sendLink, tell } from './send-link.ts';
 
 const all = [...document.querySelectorAll<HTMLButtonElement>('button.leaf')], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const panel = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls')!)!, isOpen = (b: HTMLButtonElement) => b.getAttribute('aria-expanded') === 'true';
@@ -27,6 +28,19 @@ document.querySelectorAll<HTMLElement>('[data-open]').forEach((a) => a.addEventL
   b.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
   b.focus({ preventScroll: true });
 }));
+
+/* A link is sent from where it is typed. Without a script, or when nobody answers, the form opens /send. */
+for (const form of document.querySelectorAll<HTMLFormElement>('form.post')) form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const say = form.parentElement!.querySelector<HTMLElement>('[role="status"]')!, button = form.querySelector('button')!;
+  button.disabled = true;
+  say.textContent = 'Sending';
+  const said = await sendLink(new FormData(form)).catch(() => undefined);
+  button.disabled = false;
+  if (!said) { form.submit(); return; }
+  tell(say, said);
+  if (said.ok) form.querySelector<HTMLInputElement>('[name="link"]')!.value = '';
+});
 
 /* An address such as /or/eugene#budget goes to that record: it opens when it is missing, and is pointed at when it is here. */
 function arrive() {

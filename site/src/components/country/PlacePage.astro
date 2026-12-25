@@ -19,13 +19,16 @@ const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.
     <div class="around">{has('around') && <div data-place={mark('around')} set:html={p?.around ?? ''} />}</div>
   </div></div>
 
+  {has('numbers') && <section class="wrap cut" data-place={mark('numbers')} set:html={p?.numbers ?? ''} />}
+  {has('rest') && <section class="field"><div class="wrap" data-place={mark('rest')} set:html={p?.rest ?? ''} /></section>}
+
   {has('squares') && <section class="night twelve-band" id="twelve" data-place={p ? undefined : 'squares-section'}><div class="wrap">
     <div class="asking" data-place={mark('asking')} set:html={p?.asking ?? ''} />
     <div class="twelve" data-place={mark('squares')} set:html={p?.squares ?? ''} />
     <div class="credit" data-place={mark('credit')} set:html={p?.credit ?? ''} />
+    {has('examples') && <div class="one-more" data-place={mark('examples')} set:html={p?.examples ?? ''} />}
   </div></section>}
 
-  {has('examples') && <section class="wrap cut" data-place={mark('examples')} set:html={p?.examples ?? ''} />}
   {has('compare') && <section class="wrap cut barsec" data-place={mark('compare')} set:html={p?.compare ?? ''} />}
   {has('national') && <section class="field"><div class="wrap" data-place={mark('national')} set:html={p?.national ?? ''} /></section>}
   {has('leads') && <section class="wrap cut seek" data-place={mark('leads')} set:html={p?.leads ?? ''} />}
