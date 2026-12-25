@@ -25,7 +25,7 @@ TABLES = {doc.split("-")[0]: (doc, *rest) for doc, rest in HOUSE["TABLES"].items
 CHAMBERS = {"upper": "sldu", "lower": "sldl"}
 CHANGED = {("26", "upper"), ("27", "upper"), ("27", "lower"), ("28", "upper"), ("28", "lower")}
 # Until this day the people elected on the 2024 lines sit. Mississippi voted on its new lines in November 2025.
-OLD_UNTIL = {"26": "2027-01-01", "27": "2027-01-05", "28": "2026-01-06"}
+OLD_UNTIL = {"26": "2027-01-01", "27": "2027-01-04", "28": "2026-01-06"}
 DOCS = {f"{chamber}-{places}": f"{REL}cd-sld/tab20_{file}202420_{table}_natl.txt" for chamber, file in CHAMBERS.items() for places, (_, table, _, _) in TABLES.items()}
 BLOCKS = {(chamber, year): f"{RDO}{folder}/{file}{year % 100}.zip" for chamber, file in CHAMBERS.items()
           for year, folder in ((2024, "2025/2024-state-legislative-bef"), (2026, "2027/2026-state-legislative-bef"))}
