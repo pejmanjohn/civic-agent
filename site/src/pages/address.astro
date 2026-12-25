@@ -1,0 +1,19 @@
+---
+/* /address: who decides things at your front door. The form posts to the same address, and the Worker answers with
+   /_who filled in. It works without a script, and what somebody types is never in an address of ours. */
+import { form } from '../country/over.ts';
+import '../styles/over.css';
+import Page from '../layouts/Page.astro';
+---
+<Page title="Who decides things at your front door?" path="/address" description="Type an address. See your city, county, school district, state seats and members of Congress in one list, with what each one spends." fix={false}>
+  <section class="door"><div class="wrap">
+    <h1 class="qa"><span class="q">Who decides things</span> <span class="a">at your front door?</span></h1>
+    <p class="dek">Your city, your county, your school district, your state and Congress, in one list. With what each one spends, and who holds the seat.</p>
+    <Fragment set:html={form()} />
+  </div></section>
+  <section class="wrap over-first">
+    <h2 class="qa m"><span class="q">Want to see one first?</span> <span class="a">Try city hall’s address.</span></h2>
+    <form method="post" action="/address" class="pick">{['129 N 2nd St, Yakima, WA 98901', '90 W Broad St, Columbus, OH 43215', '41 S Main St, Hanover, NH 03755'].map((a) => <button name="address" value={a}>{a}</button>)}</form>
+  </section>
+</Page>
+<script>import '../scripts/over.ts';</script>

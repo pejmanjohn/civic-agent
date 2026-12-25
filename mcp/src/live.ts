@@ -253,6 +253,7 @@ export async function tidy(db: D1Database) {
     db.prepare("DELETE FROM begun WHERE token NOT IN (SELECT token FROM holds)"),
     db.prepare("DELETE FROM started WHERE day<?").bind(ago(31)),
     db.prepare("DELETE FROM asked WHERE day<?").bind(ago(31)),
+    db.prepare("DELETE FROM looked_up WHERE day<?").bind(ago(31)),
     oldLinks(db),
     db.prepare("DELETE FROM trouble WHERE day<?").bind(ago(31)),
   ]);

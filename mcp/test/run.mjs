@@ -36,6 +36,8 @@ const groups = [
   ["test/next.test.mjs"],
   // Fifth, because it finds its pretend GitHub by counting from here.
   ["test/live.test.mjs"],
+  // Sixth, because it finds its pretend Census Bureau the same way.
+  ["test/address.test.mjs"],
   // Not beside next.test.mjs, which plays 950 people. On a small computer an answer here would run out of its four seconds.
   ["test/first-reply.test.mjs"],
 ].map((files, i) => {
@@ -47,6 +49,7 @@ const groups = [
     TEST_URL: `http://127.0.0.1:${port}/mcp`,
     // This stands in for GitHub. The test that needs it answers there.
     ...(files.includes("test/live.test.mjs") && { LIVE_FILE: `http://127.0.0.1:${first + 50}/live.json` }),
+    ...(files.includes("test/address.test.mjs") && { BUREAU: `http://127.0.0.1:${first + 60}/geocoder` }),
   };
   return { files, port, state, env, log: "" };
 });
