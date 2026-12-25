@@ -795,24 +795,35 @@ class _Checker:
             self.fix("seats", source.shown(self.folder / "entries.csv"), line, says, do)
 
     def _votes(self):
-        """votes.csv has one line for each member, and the lines add up to the count in the entry."""
-        said = {row["id"]: entries.vote(row["text"]) for row in self.source.entries}
-        held = defaultdict(dict)
+        """votes.csv has one line for each side of a vote, and the sides add up to the count in the entry."""
+        said = {row["id"]: (row["date"], entries.vote(row["text"])) for row in self.source.entries}
+        known, held = set(), defaultdict(dict)
+        for row in source.members(self.folder):
+            at, place, year = (row.file, row.line), registry.place(row["place"]), records.period_year("biennium", row["period"])
+            if not (row["member"] and row["name"] and row["seat"] and place and place.kind == "state" and year):
+                self.fix("votes", *at, "This line needs the member's official number, name, state, seat and term, such as 2025-27.", "Copy them from the official list.")
+            elif (row["member"], year) in known:
+                self.fix("votes", *at, f"{row['name']} is here twice for {row['period']}.", "Keep one line for each member and term.")
+            known.add((row["member"], year))
         for row in source.votes(self.folder):
-            at, place = (row.file, row.line), registry.place(row["place"])
-            if not said.get(row["entry"]):
+            at, (day, count), sides = (row.file, row.line), said.get(row["entry"], ("", None)), held[row["entry"]]
+            if not count:
                 self.fix("votes", *at, f'"{row["entry"][:40]}" isn\'t an entry here with a count of votes.', "Use the id of a vote in entries.csv.")
-            elif row["vote"] not in ("yes", "no", "present", "absent"):
+                continue
+            if row["vote"] not in ("yes", "no", "present", "absent"):
                 self.fix("votes", *at, f'"{row["vote"][:20]}" isn\'t a vote.', "Use yes, no, present or absent.")
-            elif not (row["member"] and row["name"] and row["seat"] and place and place.kind == "state"):
-                self.fix("votes", *at, "This line needs the member's official number, name, state and seat.", "Copy them from the official list.")
-            elif row["member"] in held[row["entry"]]:
-                self.fix("votes", *at, f"{row['name']} is on this vote twice.", "Keep one line for each member.")
-            held[row["entry"]][row["member"]] = row["vote"]
-        for name, votes in held.items():
-            vote, counted = said.get(name), Counter(votes.values())
-            if vote and (vote.yes, vote.no) != (counted["yes"], counted["no"]):
-                self.fix("votes", source.shown(self.folder / "votes.csv"), None, f"{name} says {vote.yes} yes to {vote.no} no, and the lines add up to "
+            year = int(day[:4])      # A Congress starts on January 3 of an odd year.
+            term = year - 1 if year % 2 == 0 else year - 2 if day[5:] < "01-03" else year
+            for member in row["members"].split():
+                if member in sides:
+                    self.fix("votes", *at, f"{member} is on the vote {row['entry']} twice.", "Put each member on one side.")
+                elif (member, term) not in known:
+                    self.fix("votes", *at, f"{member} voted on {row['entry']} and isn't in members.csv for that term.", "Add the member's line.")
+                sides[member] = row["vote"]
+        for name, sides in held.items():
+            count, counted = said.get(name, ("", None))[1], Counter(sides.values())
+            if count and (count.yes, count.no) != (counted["yes"], counted["no"]):
+                self.fix("votes", source.shown(self.folder / "votes.csv"), None, f"{name} says {count.yes} yes to {count.no} no, and the lines add up to "
                          f"{counted['yes']} to {counted['no']}.", "Read the official list again.")
 
     def _council(self):

@@ -7,7 +7,9 @@ places/id/riverton/budget/        civic.sh/id/riverton/budget
   source.json       always
   figures.csv       numbers
   entries.csv       dated items that are not numbers
-  votes.csv         how each member voted, when the list is too long for an entry. Only in places/us/ so far
+  votes.csv         who voted which way, when the list is too long for an entry. Only in places/us/ so far
+  members.csv       the people votes.csv names by number
+  words.csv.gz      what each bill's official summary is about, so that a question can find it
   proof.json        always, when there are figures or entries
   corrections.csv   published numbers that were fixed
   notes.json        warnings about single figures
@@ -138,14 +140,20 @@ seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",
 
 `id` is the publisher's own number if there is one. If not, use the meeting's number and the item, such as `130-8c`. It stays the same when the date or title changes. For a vote, `text` starts with the count, then the names on each side if the document lists them. `status` is `planned`, `done` or `cancelled`. For an official, `title` is the office and district, `text` is the name, and `date` and `until` are the term. Name only people in public office. For a state's legislature, copy `places/id/officials-legislature`: each id is `upper-` or `lower-`, the Census number of the district and the seat, such as `lower-16014-a`, and each `title` is the office, the district and the party. [legislatures.md](legislatures.md) says what to watch for.
 
-## votes.csv
+## votes.csv, members.csv and words.csv.gz
 
 ```
-entry,member,name,place,seat,vote
-house-2025-190,B001315,Nikki Budzinski,il,Congressional District 13,no
+entry,vote,members                                         votes.csv, or votes.csv.gz
+house-2025-190,no,A000148 A000370 A000371 B001315
+
+member,name,place,seat,period                              members.csv
+B001315,Nikki Budzinski,il,Congressional District 13,2025-27
+
+bill,period,parts,words                                    words.csv.gz
+H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm continuing shutdown
 ```
 
-One line for each member on a vote in `entries.csv`, when there are too many for its `text`. `entry` is the id there. `member` is the number the official list gives the person, so a changed name, two people with one name or a move to the other chamber can't mix them up. `place` is the state and `seat` is what they held that day. `vote` is `yes`, `no`, `present` or `absent`. The lines have to add up to the count in the entry, and `check --online` reads each one again in the official list.
+`votes.csv` has one line for each side of a vote in `entries.csv`: `yes`, `no`, `present` or `absent`, and the official numbers of the members on it. A number can't be mixed up when somebody changes their name, shares it or moves to the other chamber. The sides have to add up to the count in the entry's `text`, and `check --online` reads each member again in the official list. `members.csv` says who has that number and which seat they held in that term. `words.csv.gz` holds the names of the acts inside a bill, and the telling words of its official summary, the most telling first. A question about "the shutdown" finds bills that way, because no title says it. Nobody types these words. A script takes them from the summary.
 
 ## proof.json
 

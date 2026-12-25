@@ -236,7 +236,8 @@ for place, category, period, land, edition in [
 members = [("house-il-13", "Nikki Budzinski", "B001315", 13, "no"), ("house-il-15", "Mary E. Miller", "M001211", 15, "yes")]
 for seat, name, number, district, vote in members:
     db.execute("INSERT INTO entries VALUES(20,?,?,'officials','2025-01-03','2099-01-03','U.S. Representative',?,'done','https://example.org','house',?)", (seat, ids["il"], name, number))
-    db.execute("INSERT INTO votes VALUES(21,'house-2025-190',?,?,?,?,?)", (ids["il"], f"Congressional District {district}", number, name, vote))
+    db.execute("INSERT INTO votes VALUES(21,'house-2025-190',?,?)", (vote, number))
+    db.execute("INSERT INTO members VALUES(21,?,'2025-27',?,?,?)", (number, name, ids["il"], f"Congressional District {district}"))
 for key, day, title, text, url in [
     ("119-21", "2025-07-04", "Became law: H.R. 1, One Big Beautiful Bill Act", "Signed by the President on July 4, 2025.", "https://www.congress.gov/1"),
     ("house-2025-190", "2025-07-03", "House: Accept the Senate's changes to H.R. 1, One Big Beautiful Bill Act", "Passed, 218 yes to 214 no.", "https://clerk.house.gov/Votes/2025190")]:

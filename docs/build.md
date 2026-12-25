@@ -27,7 +27,9 @@ Integer keys are local to a single build. JSON columns contain UTF-8 text. Searc
 | leads | place INTEGER, record, topic, title, url, updated |
 | facts | place INTEGER PRIMARY KEY, json. Sentences from national records for places with facts to show. |
 | entries | source INTEGER, id, place INTEGER, record, date, until, title, text, status, url, doc, location |
-| votes | source INTEGER, entry (an id in entries), place INTEGER (the state), seat, member (the official number), name, vote (yes, no, present, absent). National publications only. |
+| votes | source INTEGER, entry (an id in entries), vote (yes, no, present, absent), members (their official numbers, with a space between). National publications only. |
+| members | source INTEGER, member (the official number), period, name, place INTEGER (the state), seat |
+| words | source INTEGER, bill, period, parts (acts inside it with a name of their own), words (from the official summary, the most telling first) |
 | cards | id TEXT PRIMARY KEY, json |
 
 The figures view joins observations to categories, periods and editions by their integer keys. Copy the view when copying the database.

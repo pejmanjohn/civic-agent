@@ -236,7 +236,7 @@ class Facts:
             self.seats[id] = name
         self.as_of = (self.db.execute("SELECT retrieved FROM sources WHERE id=?", (CONGRESS,)).fetchone() or [""])[0]
         for place, category, period, value, through in self.db.execute("""SELECT f.place,f.category,f.period,f.value,f.through FROM figures f
-                JOIN measures m ON m.pk=f.measure WHERE m.id=? ORDER BY f.period,f.value DESC""", (HOUSE,)):
+                JOIN measures m ON m.pk=f.measure WHERE m.id=? AND f.through>? ORDER BY f.period,f.value DESC""", (HOUSE, self.as_of)):
             self.districts[place][period, through].append((category, value))
         for place, held in self.districts.items():
             now, *later = held.values()
