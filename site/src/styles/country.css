@@ -168,7 +168,7 @@ body.night .leaf:not(.on) { min-height: 0; padding: 11px 14px; grid-template: no
 .pin::before { content: ""; position: absolute; left: -18px; top: 50%; width: 15px; height: 15px; margin: -10px 0 0 -10px; border: 2.5px solid var(--slab-ink); border-radius: 50%; background: var(--slab); } .pin.on::before { border-color: var(--lamp); background: var(--lamp); } .pin.flip::before { left: auto; right: -18px; margin: -10px -10px 0 0; }
 .pin.up { transform: translate(18px, calc(-100% + 9px)); } .pin.up::before { top: calc(100% - 9px); } .pin.down { transform: translate(18px, -9px); } .pin.down::before { top: 9px; }
 .pin.up.flip { transform: translate(calc(-100% - 18px), calc(-100% + 9px)); } .pin.down.flip { transform: translate(calc(-100% - 18px), -9px); }
-.around .shot { padding: 34px var(--gut) 34px 0; } .around .shot .fig { margin: 0; } .spot-map .pin { max-width: 46%; } .spot-map { position: relative; overflow: clip; float: right; width: min(38%, 460px); margin: 0 0 24px var(--col); }
+.around .shot { padding: 34px var(--gut) 34px 0; } .around .shot .fig { margin: 0; } .spot-map .pin { max-width: 46%; } .cut:has(> .spot-map, > div > .spot-map) { display: flow-root; } .spot-map { position: relative; overflow: clip; float: right; width: min(38%, 460px); margin: 0 0 24px var(--col); } .spot-map:only-child { float: none; margin: 0; }
 /* A place with no numbers has nothing beside its headline. */
 @media (min-width: 961px) { .dark-in:not(:has(.around > *)) { grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); } }
 @media (max-width: 960px) { .around .shot { padding: 0 var(--gut) 30px; } .spot-map { float: none; width: 100%; margin: 0 0 24px; } .dark-in { grid-template-columns: minmax(0, 1fr); } .dark-in > :first-child { padding-right: 0; padding-bottom: 26px; } .around { margin-inline: calc(-1 * var(--gut)); } .pin b { font-size: 18px; } }
@@ -201,6 +201,11 @@ body.night .leaf:not(.on) { min-height: 0; padding: 11px 14px; grid-template: no
 @media (max-width: 760px) { .votes:not(.small) table, .votes:not(.small) thead, .votes:not(.small) tbody { display: block; } .votes:not(.small) tr { display: grid; grid-template-columns: repeat(var(--who), minmax(0, 1fr)); } .votes:not(.small) tbody th { grid-column: 1 / -1; padding: 14px 0 4px; } .votes:not(.small) thead tr { align-items: end; } .votes:not(.small) thead th:first-child { display: none; } .votes:not(.small) tbody tr > td, .votes:not(.small) tbody tr:first-child > td { width: auto; padding: 8px 0 14px; border-top: 0; } .votes i { width: 14px; height: 14px; } }
 .cut { padding-block: var(--gap); } :is(.cut, .dark-top, .field .wrap, .asking, .cut [data-place]) > .qa + .dek { margin-top: 14px; } .cut + .cut { border-top: 1px solid var(--line); }
 .notice { background: var(--lift); padding: 16px 20px; margin-top: 20px; font-weight: 600; }
+/* A record on its way, before anything else on the page. Its square blinks, and stays on once it is in. */
+.coming { display: grid; gap: 10px; padding: 14px 16px 15px; margin-bottom: 24px; background: #1c3d30; color: var(--ink); font-size: 16px; line-height: 1.42; } .coming p + p { margin-top: 8px; } .coming b { font-weight: 700; }
+.coming .m { display: grid; grid-auto-flow: column; grid-auto-columns: 13px; gap: 4px; } .coming i { height: 18px; border: 1.5px solid #6f9483; } .coming .on { background: #ffd97a; border-color: #ffd97a; } .coming .blink { border-color: #ffd97a; animation: blink 1.5s ease-in-out infinite; } @keyframes blink { 50% { background: #ffd97a; } }
+.pin.soon::before { border-color: var(--lamp); animation: blink 1.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .coming .blink, .pin.soon::before { animation: none; background: linear-gradient(#ffd97a 0 0) bottom / 100% 50% no-repeat; } }
 
 /* ---------- one state ---------- */
 .state-map .night { position: relative; } .state-map svg { display: block; width: 100%; height: auto; }

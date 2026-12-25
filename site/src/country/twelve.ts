@@ -94,19 +94,20 @@ export function twelve(v: Place, held: Partial<Record<RecordId, Held>>, files: P
 }
 /** The record that would answer what the opening of the page can't tell, or the first good one to begin with. */
 export const wanted = (v: Pick<View, 'card' | 'does' | 'facts'>): RecordId | undefined => { const add = v.facts.find((f) => f.id === 'opening')?.add as RecordId | undefined; return add && v.card.squares[add] && v.card.squares[add]!.own !== 'loaded' ? add : nextOne(v); };
-/** The first good one to begin with for this kind of place that nobody has added. */
-export function nextOne({ card, does }: Pick<View, 'card' | 'does'>): RecordId | undefined {
-  const gone = kinds(card).filter((r) => card.squares[r]!.own !== 'loaded' && !card.squares[r]!.elsewhere);
-  return firstFor(card.kind, does).find((f) => gone.includes(f.record))?.record ?? gone.find((r) => r !== 'payments');
+/** Those that nobody has added, the good ones to begin with for this kind of place first. The people who run civic.sh add payments. */
+function begin({ card, does }: Pick<View, 'card' | 'does'>): RecordId[] {
+  const gone = kinds(card).filter((r) => r !== 'payments' && card.squares[r]!.own !== 'loaded' && !card.squares[r]!.elsewhere);
+  return [...new Set([...firstFor(card.kind, does).map((f) => f.record).filter((r) => gone.includes(r)), ...gone])];
 }
+export const nextOne = (v: Pick<View, 'card' | 'does'>): RecordId | undefined => begin(v)[0];
 export function heading(v: Pick<View, 'card' | 'does' | 'facts' | 'stateName'>, name = v.card.name): string {
   const n = kinds(v.card).length, some = lit(v.card).length, what = noun(v.card, v.does), r = nextOne(v);
   if (some) return `<h2 class="qa l"><span class="q">What is here about ${esc(name)}?</span> <span class="a">${count(v.card)}</span></h2>${some === n ? '' : `<p class="dek">${v.card.kind === 'tribe' ? 'A tribe can publish' : `Every ${esc(what)} has`} these ${inWords(n)} kinds of record. Pick a dark one to see what it would answer, and how to light it.</p>`}`;
   const start = `<h2 class="qa l"><span class="q">What isn’t here yet?</span> <span class="a">${esc(its(name))} own records.</span></h2><p class="dek">They would say what was decided, what it cost and what came of it, this year and not in an old survey. ${v.card.kind === 'tribe' ? 'A tribe decides what to publish.' : 'They are public.'}</p>`;
   if (!r) return start;
   const t = thing(r), its1 = r === 'budget' ? 'its budget' : `its ${t}`;
-  return `${start}<div class="start"><div><h3>Start with ${esc(its1)}</h3><p>Paste this line into an AI agent, such as Claude Code or Codex. About ten minutes, free.</p><div class="handoff"><pre id="line-first" tabindex="0">${esc(promptFor(full(v.card, v.stateName), record(r).ask ?? t))}</pre><button type="button" data-copy="#line-first"><span data-words>Copy</span></button></div></div>
-<div><h3>No AI agent? Send the page</h3><p>Paste the address of the page with ${esc(its1)}, and we add what is in it. You need no account. ${v.card.website && host(v.card.website) ? `It is often on <a href="${web(v.card.website)}" rel="nofollow">${esc(host(v.card.website))}</a>.` : 'Its clerk can tell you where it is.'}</p><form class="post" action="/send"><input type="hidden" name="place" value="${esc(v.card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Address of the page with ${its(v.card.name)} ${t}`)}" placeholder="https://"><button>Send</button></form><p class="cost" role="status"></p></div></div>
+  return `${start}<div class="start" data-order="${begin(v).join(' ')}"><div><h3>Start with <span data-its>${esc(its1)}</span></h3><p>Paste this line into an AI agent, such as Claude Code or Codex. About ten minutes, free.</p><div class="handoff"><pre id="line-first" tabindex="0">${esc(promptFor(full(v.card, v.stateName), record(r).ask ?? t))}</pre><button type="button" data-copy="#line-first"><span data-words>Copy</span></button></div></div>
+<div><h3>No AI agent? Send the page</h3><p>Paste the address of the page with <span data-its>${esc(its1)}</span>, and we add what is in it. You need no account. ${v.card.website && host(v.card.website) ? `It is often on <a href="${web(v.card.website)}" rel="nofollow">${esc(host(v.card.website))}</a>.` : 'Its clerk can tell you where it is.'}</p><form class="post" action="/send"><input type="hidden" name="place" value="${esc(v.card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Address of the page with ${its(v.card.name)} ${t}`)}" placeholder="https://"><button>Send</button></form><p class="cost" role="status"></p></div></div>
 <h3 class="or">Or any of these</h3>`;
 }
 

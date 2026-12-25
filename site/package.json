@@ -21,6 +21,7 @@
     "check:layout": "scripts/check-layout.sh",
     "check:clash": "scripts/check-clash.sh",
     "check:pickers": "scripts/check-pickers.sh",
+    "check:coming": "node scripts/check-coming.mjs",
     "check:paths": "scripts/check-paths.sh"
   },
   "dependencies": {
