@@ -4,7 +4,7 @@
 import { order, record } from './records.ts';
 import { heading, marks, nextOne, twelve } from './twelve.ts';
 import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
-import { called, esc, full, its, lead, marked, month, noun, num, TAKES } from './words.ts';
+import { called, esc, full, inWords, its, lead, list, marked, month, noun, num, TAKES } from './words.ts';
 import { within, type Near, type Peers } from './view.ts';
 
 export const REPO = 'https://github.com/pejmanjohn/civic-agent';
@@ -50,12 +50,14 @@ const GROUPS: [name: string, fits: (p: Other) => boolean][] = [
   ['Everything else', () => true],
 ];
 const FEW = 8;
-export function others(all: Other[], county: string): string {
+/** A city in several counties is listed under the one its center is in, and says so. */
+const spans = (v: View) => (v.counties.length < 2 || v.card.kind === 'county' ? '' : ` ${esc(v.card.name)} is in ${inWords(v.counties.length)} counties: ${esc(list(v.counties.map((c) => c.name.replace(/ (County|Parish)$/, ''))))}. These are in ${esc(v.counties[0].name)}, where its center is.`);
+export function others(all: Other[], county: string, more = ''): string {
   if (!all.length) return '';
   const left = new Set(all), groups = GROUPS.map(([name, fits]) => { const mine = [...left].filter(fits); mine.forEach((p) => left.delete(p)); return { name, mine }; }).filter((g) => g.mine.length);
   const item = (p: Other) => `<li>${link(p.id, p.name)}</li>`;
   return `<h2 class="qa l"><span class="q">Who else decides things here?</span> <span class="a"><span class="n">${all.length.toLocaleString('en-US')}</span> ${all.length === 1 ? 'other' : 'others'} in ${esc(county)}.</span></h2>
-<p class="dek">Roads, water, schools and jails often belong to somebody else. If a record is not here, one of these may have it.</p>
+<p class="dek">Roads, water, schools and jails often belong to somebody else. If a record is not here, one of these may have it.${more}</p>
 <div class="bodies">${groups.map((g) => `<section><h3>${esc(g.name)}</h3><ul>${g.mine.slice(0, FEW).map(item).join('')}</ul>${g.mine.length > FEW ? `<details><summary>${g.mine.length - FEW} more</summary><ul>${g.mine.slice(FEW).map(item).join('')}</ul></details>` : ''}</section>`).join('')}</div>`;
 }
 
@@ -148,7 +150,7 @@ export function slots(v: View, near: Near): Slots {
     headline: headline(v), lede: lede(v), around: shot || around, acts: acts(v),
     compare: bars(v), asking: heading(v), squares: twelve(v, v.held, near.files),
     examples: lit ? '' : (near.examples ?? '').replaceAll('{place}', esc(card.name)),
-    national: national(v), leads: leads(card), other: `${shot && around ? `<div class="spot-map">${around}</div>` : ''}${others(v.others, county)}`,
+    national: national(v), leads: leads(card), other: `${shot && around ? `<div class="spot-map">${around}</div>` : ''}${others(v.others, county, spans(v))}`,
   };
 }
 

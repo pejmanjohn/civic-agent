@@ -1,10 +1,14 @@
 /* The pictures people see when an address is pasted into a message: the country at night, a state, or a place. */
 import sharp from 'sharp';
-import { dots, states } from '../country/db.ts';
+import { dots, rows, states } from '../country/db.ts';
+import { cone } from '../country/geo.ts';
 import { LIGHT, litHeadline } from '../country/lit.ts';
-import { draw, FRAME, lights, nightFile, statePath } from '../country/map.ts';
+import { draw, FRAME, lights, nightFile, spot, statePath } from '../country/map.ts';
 import { mapOf } from '../country/near.ts';
-import { inWords, list, num, upper } from '../country/words.ts';
+import { newsOf } from '../country/news.ts';
+import { order, thing } from '../country/records.ts';
+import type { Card } from '../country/types.ts';
+import { inWords, lead, list, num, upper } from '../country/words.ts';
 import { balance, besley, franklin, shape, wide as wideOf } from './lettering.ts';
 
 const W = 1200, H = 630, EDGE = 56, NIGHT = '#10231a', INK = '#e4eedf', QUIET = '#aac0b0', LAMP = '#ffe29a';
@@ -53,4 +57,15 @@ export async function statePicture(id: string): Promise<Buffer> {
   const inner = nightFile(m).replace(/^<svg [^>]*>/, `<svg x="${W - wide - 24}" y="${(H - tall) / 2}" width="${wide}" height="${tall}" viewBox="0 0 ${m.width} ${m.height}">`);
   const count = shape(s.lit ? `${num(s.lit)} of ${num(s.all)} places ${s.lit === 1 ? 'is' : 'are'} on` : `${num(s.all)} ${s.all === 1 ? 'place' : 'places'}, none on yet`, EDGE, H - 52, { font: franklin[500], size: 25, color: QUIET });
   return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/>${inner}${name}${lines(s.name + '.', s.lit * 4 >= s.all * 3 ? 'The lights are on.' : m.few.length && m.few.length < 4 ? `${upper(inWords(m.few.length))} ${m.few.length === 1 ? 'light is' : 'lights are'} on: ${list(m.few.map((f) => f.name))}.` : s.lit ? 'Some lights are on.' : 'Light up your town.', 150, W - wide - EDGE - 60, 330, 84)}${count}`);
+}
+
+/** A place with a record of its own: its news, and its light on the state's map. The neighbors can post it too. */
+export async function placePicture(id: string): Promise<Buffer> {
+  const d = dots().find((x) => x.id === id)!, s = states().find((x) => x.id === d.state)!, m = mapOf(d.state), high = 600, wide = Math.min(600, (high * m.width) / m.height), tall = (wide * m.height) / m.width, left = W - wide - 24, top = (H - tall) / 2, p = spot(d), k = wide / m.width;
+  const inner = nightFile(m).replace(/^<svg [^>]*>/, `<svg x="${left}" y="${top}" width="${wide}" height="${tall}" viewBox="0 0 ${m.width} ${m.height}">`), [x, y] = p ? cone(m.cone)(...p) : [0, 0], cx = left + x * k, cy = top + y * k;
+  const ring = p ? `<circle cx="${cx}" cy="${cy}" r="30" fill="${LAMP}" opacity=".22"/><circle cx="${cx}" cy="${cy}" r="9" fill="${LAMP}"/><circle cx="${cx}" cy="${cy}" r="21" fill="none" stroke="${LAMP}" stroke-width="2.5"/>` : '';
+  const [n] = newsOf(id), [row] = rows<{ json: string }>('SELECT json FROM cards WHERE id = ?', id), card = JSON.parse(row.json) as Card, here = order.filter((r) => card.squares[r]?.own === 'loaded');
+  const under = `${d.name}, ${s.name}. ${upper(list(here.map(thing)))} from the official record.`, says = n ? lines(n.question, lead(n.answer)[0].replaceAll('**', ''), 146, W - wide - EDGE - 70, 370, 66) : lines(`${d.name}, ${s.name}`, 'is on.', 146, W - wide - EDGE - 70, 370, 66);
+  const small = balance([{ text: under, style: { font: franklin[500], size: 23, color: QUIET } }], W - wide - EDGE - 60).map((line, i) => { let at = EDGE; return line.map((w) => { at += w.space; const out = shape(w.text, at, H - 74 + i * 30, w.style); at += w.width; return out; }).join(''); }).join('');
+  return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/>${inner}${ring}${name}${says}${small}`);
 }

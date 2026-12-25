@@ -4,6 +4,7 @@
   "order": 8,
   "name": "Who gets paid",
   "line": "Contracts, bids and payments to companies and groups.",
+  "ask": "payments",
   "question": "Which organizations received public money?",
   "opens": [
     "Which companies did {place} pay most?",

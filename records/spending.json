@@ -4,6 +4,7 @@
   "order": 6,
   "name": "Spending and pay",
   "line": "What they took in and spent, grants, audited accounts, pay scales and union contracts.",
+  "ask": "spending",
   "question": "What came in and what did it pay for?",
   "opens": [
     "What did {place} spend on police?",

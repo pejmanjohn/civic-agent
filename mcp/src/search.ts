@@ -464,7 +464,7 @@ export async function stateSearch(db: D1Database, query: string, place?: Gov): P
   if (!g)
     return {
       ...result,
-      coverage: answer ? undefined : scope + " Include the government or school district name.",
+      coverage: answer ? undefined : scope + " Include the name of the place or school district.",
       unmatched: answer ? [] : names,
     };
   result.governments = [g, ...locations.slice(1, 4).map((x) => x.item)];
@@ -548,7 +548,7 @@ export async function stateSearch(db: D1Database, query: string, place?: Gov): P
     result.unmatched = names.filter((t, i) => !locations[0]?.scores[terms.indexOf(t)]);
     result.coverage = [
       ...messages,
-      "No matching figure for this period and subject. Try another period or search the government alone.",
+      "No matching figure for this period and subject. Try another period or search the place alone.",
     ].join(" ");
     return result;
   }
@@ -575,9 +575,7 @@ export async function stateSearch(db: D1Database, query: string, place?: Gov): P
   );
   if (wanted === "homeless_operations" && has("state", "county")) {
     result.unmatched.push(has("county") ? "county" : "state");
-    messages.push(
-      "Project costs include public and private funding. The location does not identify which government paid.",
-    );
+    messages.push("Project costs include public and private funding. The location does not say who paid.");
   }
   if (
     wanted === "crime_nibrs" &&

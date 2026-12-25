@@ -361,12 +361,12 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
   )
     return {
       places: [],
-      missing: "No matching district or sheriff’s office. The county is a different government.",
+      missing: "No matching district or sheriff’s office. The county is separate.",
     };
   if (requested && !(local.length ? local : rows).some((p) => p.kind === requested)) {
     return {
       places: [],
-      missing: "No matching " + requested + " government here. Check the jurisdiction or county.",
+      missing: "No matching " + requested + " here. Check the name or the county.",
     };
   }
   if (
@@ -391,14 +391,14 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
       .all<Match>();
     return {
       places: results.map(short),
-      missing: "I could not match the full government name. Which government and state do you mean?",
+      missing: "I could not match the full name. Which place and state do you mean?",
     };
   }
   const namedUnit = text.match(
     /\b([a-z]{3,}) (?:township|county|parish|village|city|school district)\b/,
   )?.[1];
   if (namedUnit && isName(namedUnit) && !rows.some((r) => r.term.split(" ").includes(namedUnit)))
-    return { places: [], missing: "No government matches that full name. Give its official name and state." };
+    return { places: [], missing: "Nothing matches that full name. Give its official name and state." };
   const bad =
     !!state &&
     !comparing &&
@@ -425,13 +425,13 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
         terms: [best.word],
         ...(sure
           ? { correction: best.word }
-          : { missing: "Several names are close. Which government did you mean?" }),
+          : { missing: "Several names are close. Which place did you mean?" }),
       };
     }
     if (bad)
       return {
         places: [],
-        missing: "No matching government in " + state!.name + ". Check the spelling or give its county.",
+        missing: "No matching place in " + state!.name + ". Check the spelling or give its county.",
       };
     if (browse && input.length >= 2) {
       const prefix = normalize(input);
@@ -464,7 +464,7 @@ export async function locate(db: D1Database, query: string, browse = false): Pro
   if (!browse && partialName(query, best.term) && !state)
     return {
       places: pool.slice(0, 4).map(short),
-      missing: "Only part of the place name matched. Which government and state do you mean?",
+      missing: "Only part of the place name matched. Which place and state do you mean?",
     };
   return {
     terms: [best.term, ...(state ? [state.term] : [])],

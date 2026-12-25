@@ -129,7 +129,7 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
         : "county";
     const names = candidates.map((g) => g[field]).filter(Boolean);
     throw new UserError(
-      `No governments match. For ${field} try ${nearest(field === "detail" ? district_type! : (county ?? ""), names).join(", ")}.`,
+      `No places match. For ${field} try ${nearest(field === "detail" ? district_type! : (county ?? ""), names).join(", ")}.`,
     );
   }
   const ids = new Set(selected.map((g) => g.id));
@@ -391,7 +391,7 @@ async function nationalRank(db: D1Database, input: Input) {
     input.min_population !== undefined
   )
     throw new UserError(
-      "Choose one period and government type. National rankings allow per: resident, without local filters.",
+      "Choose one period and one kind of place. National rankings allow per: resident, without local filters.",
     );
   const source = await db
     .prepare(
@@ -456,7 +456,7 @@ async function nationalRank(db: D1Database, input: Input) {
   if (excluded.estimated) warnings.push("The ranking leaves out estimated figures.");
   if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
     warnings.push("Reporting years end on different dates.");
-  if (!included.length) warnings.push("No eligible figures for this period, category and government type.");
+  if (!included.length) warnings.push("No eligible figures for this period, category and kind of place.");
   const { pk, ...details } = source;
   return {
     measure_id,

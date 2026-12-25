@@ -17,7 +17,7 @@ export type Item = {
   id: string;
   place: string;
   record: string;
-  kind: "load" | "link" | "check";
+  kind: "load" | "link" | "check" | "update";
   title: string;
   why: string;
   lights: number;
@@ -56,6 +56,9 @@ const names: Record<string, string> = {
   about: about.name,
 };
 export const nameOf = (record: string) => (names[record] ?? record).toLowerCase();
+/** What a person would call it: council votes, tax rates. Empty until records/<record>.json has its `ask`. */
+export const askFor = (record: string) =>
+  ([...files, lawsuits] as { id: string; ask?: string }[]).find((r) => r.id === record)?.ask ?? "";
 type Start = { record: string; asks: string; look: string };
 
 // The same words as DOES in engine/show.py.
@@ -64,7 +67,8 @@ export const does: Record<string, string> = {
   fire: "Fire",
   librar: "Libraries",
   transit: "Transit",
-  park: "Parks",
+  parks: "Parks",
+  "park and": "Parks",
   "water supply": "Water",
   "water/sewer": "Water",
   sewer: "Sewers",
@@ -72,7 +76,8 @@ export const does: Record<string, string> = {
   health: "Health",
   housing: "Housing",
   port: "Ports",
-  air: "Airports",
+  airport: "Airports",
+  "air transport": "Airports",
   electric: "Power",
   correction: "Jails",
   police: "Police",
