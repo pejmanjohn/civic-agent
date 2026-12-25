@@ -171,6 +171,8 @@ class Files(unittest.TestCase):
         self.assertEqual(need(".github/ci/read.py"), {"ci"})
         self.assertEqual(need("places/wa/stories/x/data.json"), {"pages"})
         self.assertEqual(need("places/id/boise/budget/source.json"), set())
+        self.assertEqual(need("docs/format.md"), set())
+        self.assertEqual(need("docs/format.md", "places/id/boise/budget/source.json"), {"pages"}, "contribution.py leaves these records to that job")
         self.assertNotIn("extract", need("places/id/boise/budget/extract.py", "engine/check.py"))
 
 

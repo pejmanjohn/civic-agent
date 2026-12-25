@@ -204,6 +204,10 @@ def facts(card, names):
 def review(event, names, result):
     pr = event["pull_request"]
     folders, shared = scope(pr, names)
+    # Only a maintainer gets this far with shared files. Their records may need the new code, and this job runs the old one.
+    # "Data, answers and website" in code.yml builds every record with the code the pull request brings, and main requires it too.
+    if shared:
+        return
     held = {f: json.loads((f / "source.json").read_text(encoding="utf-8")).get("added_by") for f in folders if (f / "source.json").is_file()}
     stage(names, folders)
     if not trusted(pr):
