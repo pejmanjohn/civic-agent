@@ -27,22 +27,24 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 
 ## The country
 
-**Every government is a light.** A place is on when it has at least one loaded record of its own. National figures never turn a light on.
+**Every light is a place to look up.** A place is on when it has at least one loaded record of its own. National figures never turn a light on. In words people see, a city, county or school district is never "a government".
+
+**A page leads with the place's news, not with a count of ourselves.** First the news and one picture, then the twelve records, then who added them, then the rest. No page asks a person to check anything.
 
 | | |
 |---|---|
 | Night page | A place with nothing of its own. The body has the class `night` |
 | Day page | A place with records |
-| Lamp yellow (`--lamp`) | A light that is on, or a square that is filled. Nothing else is this color |
-| A square | One of the twelve records in `records/`. Filled, it holds its newest number, its newest entry, or an answer. Empty, it asks a question |
+| Lamp yellow (`--lamp`) | A light that is on, a record that is here, or the one button that adds a record. Nothing else is this color |
+| The twelve records | `twelve.ts`. One that is here is lit and holds its number. A missing one opens in place: what it would answer, where it usually is, the line that asks for exactly that one, and a box for a link |
 
 **Which pages are built and which are drawn on request**
 
 | Address | Made by |
 |---|---|
-| `/` `/us` `/tribes` `/build` `/records/…` `/about` `/ask` | Built |
+| `/` `/us` `/tribes` `/build` `/send` `/records/…` `/about` `/accuracy` `/ask` | Built |
 | `/<state>`, all 56 | `src/pages/[state].astro`, built |
-| `/wa/…` | Built. Cities, counties, schools and districts have pages of their own, with the squares in `Squares.astro` |
+| `/wa/…` | Built. Cities, counties, schools and districts have pages of their own, with the twelve in `Squares.astro` |
 | A place with its own folder in `places/` | `src/pages/[state]/[...place].astro`, built |
 | A source, at the address of its folder | `src/pages/[...source].astro`, and `src/pages/wa/[...source].astro` for Washington |
 | Every other place, about 90,000 | The Worker fills `/_place` when somebody opens it, with `view()` and `slots()` from `src/country/` |
@@ -54,8 +56,13 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 | File | |
 |---|---|
 | `db.ts` | Reads `us.db` while building. Not for the Worker |
-| `map.ts` `geo.ts` | Draw the points of the country and one upright map per state. The first few lights in a state are drawn larger, so one new place can be seen |
-| `near.ts` | For each place, the nearest one with records and what it can say. Written to `/near/<state>.json` |
+| `map.ts` `geo.ts` | Draw the points of the country and one upright map per state. While fewer than ten are on in a state, each is drawn large and named. A district without an address is put near a town of its county |
+| `near.ts` | What the pages of a state's places need beside the database: the map, where the lights stop at a state line, how places compare, the state's best files, who added what, and three examples. Written to `/near/<state>.json` |
+| `news.ts` | For a place with a folder of its own: the `headline` of its record, the figure or vote it is about, one picture, and the page it is printed on |
+| `votes.ts` | Who voted how, read out of an entry's words, and the grid every vote record has |
+| `twelve.ts` | The twelve records, and the people behind them. Runs in both |
+| `credits.ts` `reads.ts` | Who added and who read each record, from `added_by` and from the `ledger` branch. Set `CIVIC_LEDGER` to its folder |
+| `wanted.ts` | What is needed most, from `build/site/wanted/` |
 | `view.ts` | Everything one page needs. Runs in the build and in the Worker |
 | `slots.ts` | The parts of a place's page as HTML. Runs in both |
 | `lit.ts` | The second line over the map, worked out from what is on |
@@ -67,7 +74,7 @@ The build stops with a list of what to fix when `src/answers.ts` names a figure,
 **Things that must stay true**
 
 - "The lights stop at the river" is only said when they do: a lit place within 25 miles across the line, and none on this side within 60.
-- A lit square never shows the question of an empty one.
+- A record that is here never shows the question of a missing one.
 - A place that isn't on the registry's map gets no pin. A special district's point sits somewhere in its county, and the home page says so.
 - Style names in `country.css` are global, and Washington's older pages use short names too. `npm run check:clash` asks a browser whether any of them lands on an older page.
 - Astro ignores `set:html` inside a spread. Write it out.
