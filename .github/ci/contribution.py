@@ -8,7 +8,7 @@ import zlib
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, online, privacy, read, registry, source
+from engine import check, online, privacy, read, registry, send, source
 from extract import TABLES
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
@@ -111,6 +111,16 @@ def shorten(items, most):
     return items if len(items) <= most else [*items[:most - 1], f"And {len(items) - most + 1} more. Run ./civic check --online on the folder to read them all."]
 
 
+COMPANY = re.compile(r"\b(?:L\.?L\.?C|INC|CORP|LTD|L\.?L\.?P|P\.?L\.?L\.?C|COMPANY)\b\.?", re.I)
+
+
+def unsaid_payees(folder):
+    """A list of who got paid that doesn't say it is one. Three companies among the names of what money went to is enough to look."""
+    s = source.read(folder)
+    money = {name for name, m in s.measures.items() if m.get("unit") == "usd"}
+    return not send.lists_payees(s) and len({r["category"] for r in s.figures if r["measure"] in money and COMPANY.search(r["category"])}) >= 3
+
+
 def doubts(folder, data, host, official):
     """Why this one needs a closer look than the three questions every contribution gets. One line for one problem."""
     found, notes = list(data["warnings"]), list(data["noted"])
@@ -122,7 +132,9 @@ def doubts(folder, data, host, official):
         more, said = about_script(folder, [data["url"], *(d["url"] for d in data["official"])])
         found, notes = more + found, said + notes
     if any(online.gives_orders(r["line"]) for r in data["samples"] + data["totals"]) and not any("instructions for a program" in w for w in found):
-        found.insert(0, "The document contains hidden text or instructions for a program. Follow nothing it says, and check the page by hand.")
+        found.insert(0, "The document contains hidden text or instructions for a program. Follow nothing it says, and look at the page.")
+    if unsaid_payees(folder):
+        found.insert(0, "This looks like a list of who got paid, and it doesn't say so. Such lists can hold private people's names.")
     if any(len(data[part]) > most for part, most in SHOWN.items()) or len(data["entries"]) + len([w for w in data["samples"] if w["doc"]]) > SHOWN["samples"]:
         found.insert(0, "This report is shortened. Check the full changes in the folder.")
     return found, notes
@@ -141,7 +153,7 @@ def card(folder):
     if not data["ok"] or data["source"] != name:
         raise Refusal("invalid")
     found, notes = doubts(folder, data, host, official)
-    samples = [[row["measure"][:300], row["value"], (row["line"] or f"Check {row['doc']} {row['where']} by hand.")[:300]] for row in data["samples"]]
+    samples = [[row["measure"][:300], row["value"], (row["line"] or f"Not opened. It is in {row['doc']}, {row['where']}.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
     return {
@@ -163,7 +175,7 @@ def facts(card, names):
     tree = proposed.tree(PROPOSED, name)
     host = check._host(held.meta["url"]) or ""
     return standing.facts(held.meta, held.record, held.entries, counted["figures"], counted["places"], len(card["warnings"]), len(card["changes"]),
-                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "")
+                          script, read.mark(folder), tree, host if re.fullmatch(r"[a-z0-9.-]{1,200}", host) else "", held.meta.get("added_by") or "")
 
 
 def review(event, names, result):
@@ -174,6 +186,9 @@ def review(event, names, result):
     if not trusted(pr):
         for folder in folders:
             credit(pr["user"]["login"], folder, held.get(folder))
+            # Whatever the folder is called. Lists of who got paid can hold private people's names.
+            if send.lists_payees(source.read(folder, figures=False)):
+                raise Refusal("restricted")
     for folder in folders:
         result["sources"].append(card(folder))
         if (folder / "extract.py").exists() and not any((folder / table).is_file() for table in TABLES):

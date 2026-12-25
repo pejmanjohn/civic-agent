@@ -1,4 +1,5 @@
-"""The two branches that workflows write: `live`, replaced each time, and `ledger`, only ever added to. Git isn't counted against the 1,000 requests an hour."""
+"""The two branches that workflows write: `live`, replaced each time, and `ledger`, only ever added to. Git isn't counted against the 1,000 requests an hour,
+but GitHub asks for no more than 6 pushes a minute, so one job writes and it pushes once for everything it did."""
 import base64
 import os
 import random
@@ -27,24 +28,47 @@ def git(folder, *args, ok=(0,), token=False):
     return done
 
 
+def tip(name):
+    """The newest commit of a branch, or "" when it isn't there yet."""
+    return git(".", "ls-remote", remote(), f"refs/heads/{name}", token=True).stdout.decode().partition("\t")[0]
+
+
 def fetch(name, folder):
-    """The newest files of a branch. An empty folder when the branch isn't there yet."""
+    """The newest commit of a branch, with none of its files written out yet. See files()."""
     git(folder, "init", "-q", "-b", name)
-    if git(folder, "ls-remote", "--exit-code", "--heads", remote(), name, ok=(0, 2), token=True).returncode == 0:
-        git(folder, "fetch", "-q", "--depth=1", "--no-tags", remote(), f"refs/heads/{name}", token=True)
-        git(folder, "reset", "-q", "--hard", "FETCH_HEAD")
+    git(folder, "remote", "add", "origin", remote())
+    if tip(name):
+        git(folder, "fetch", "-q", "--depth=1", "--no-tags", "--filter=blob:none", "origin", f"+refs/heads/{name}:refs/remotes/origin/{name}", token=True)
+        git(folder, "update-ref", "HEAD", f"refs/remotes/origin/{name}")
+        git(folder, "read-tree", "HEAD")
+    return Path(folder)
+
+
+def listed(folder):
+    """The names of all its files."""
+    return git(folder, "ls-files", "-z").stdout.decode().split("\0")[:-1]
+
+
+def files(folder, names):
+    """Write these files out, and get them from GitHub in one go. The ones that aren't there are left out."""
+    there = set(listed(folder))
+    wanted = [n for n in dict.fromkeys(names) if n in there and not (Path(folder) / n).exists()]
+    for n in range(0, len(wanted), 500):
+        git(folder, "checkout", "-q", "HEAD", "--", *wanted[n:n + 500], token=True)
     return Path(folder)
 
 
 def save(name, folder, message, alone=False):
-    """Push what is in the folder. False when somebody else pushed first. alone=True keeps no history."""
-    git(folder, "add", "-A")
+    """Push the files that were written out. False when somebody else pushed first. alone=True keeps no history, and only what is in the folder."""
+    if alone:
+        git(folder, "read-tree", "--empty")
+    git(folder, "add", "-f", "--ignore-removal", ".")
     if alone:
         tree = git(folder, "write-tree").stdout.decode().strip()
         commit = git(folder, "commit-tree", tree, "-m", message).stdout.decode().strip()
         git(folder, "push", "-q", "--force", remote(), f"{commit}:refs/heads/{name}", token=True)
         return True
-    if git(folder, "diff", "--cached", "--quiet", ok=(0, 1)).returncode == 0:
+    if git(folder, "rev-parse", "-q", "--verify", "HEAD", ok=(0, 1)).returncode == 0 and git(folder, "diff", "--cached", "--quiet", ok=(0, 1)).returncode == 0:
         return True
     git(folder, "commit", "-q", "-m", message)
     return git(folder, "push", "-q", remote(), f"HEAD:refs/heads/{name}", ok=(0, 1), token=True).returncode == 0

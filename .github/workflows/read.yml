@@ -5,30 +5,12 @@ on:
 
 permissions: {}
 
-# There is no concurrency group, because GitHub drops all but one run that waits in it, and each of these is somebody's work.
+# Looks at every comment, and opens documents when one holds an answer. It has no token to write with and leaves one small file for keep.yml.
+# There is no concurrency group, because GitHub drops all but one run that waits in it.
 jobs:
-  hear:
-    name: Look at the comment
+  read:
+    name: Compare an answer with the document
     if: github.event.comment.user.type == 'User' && github.event.issue.state == 'open'
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    permissions:
-      contents: read
-    outputs:
-      kind: ${{ steps.hear.outputs.kind }}
-      judge: ${{ steps.hear.outputs.judge }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: main
-          persist-credentials: false
-      - id: hear
-        run: python3 -I .github/ci/read.py hear
-
-  judge:
-    name: Look for the numbers in the document
-    needs: hear
-    if: needs.hear.outputs.judge == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -42,40 +24,17 @@ jobs:
           path: trusted
           ref: main
           persist-credentials: false
-      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-      - run: python3 -I .github/ci/read.py judge
+      - id: look
+        run: python3 -I .github/ci/read.py look
+      - if: steps.look.outputs.answer == 'yes'
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - if: steps.look.outputs.answer == 'yes'
+        run: python3 -I .github/ci/read.py judge
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: ${{ !cancelled() && hashFiles('read.json') != '' }}
         with:
-          name: verdict
-          path: verdict.json
+          name: read
+          path: read.json
           if-no-files-found: error
           overwrite: true
           retention-days: 1
-
-  write:
-    name: Write it down and answer
-    needs: [hear, judge]
-    if: ${{ !cancelled() && needs.hear.outputs.kind != '' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
-    defaults:
-      run:
-        working-directory: trusted
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          path: trusted
-          ref: main
-          persist-credentials: false
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
-        if: needs.judge.result == 'success'
-        with:
-          name: verdict
-      - run: python3 -I .github/ci/read.py write
-        env:
-          CIVIC_OFFLINE: "1"
-          GH_TOKEN: ${{ github.token }}
