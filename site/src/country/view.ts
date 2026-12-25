@@ -24,8 +24,8 @@ export interface Near {
   hands?: Record<string, Hands>;
   /** Files from the state that hold one record for many places at once. */
   files?: Partial<Record<RecordId, StateFile>>;
-  /** Three things people can already look up, as finished HTML. {place} stands for the name. */
-  examples?: string;
+  /** One thing people of a small town, and of a larger place, can already look up, as finished HTML. */
+  examples?: { small: string; large: string };
 }
 
 /** Counties where the state line runs down a river, so "the lights stop at the river" is true. */

@@ -18,7 +18,8 @@ export function count(card: Pick<Card, 'squares'>, verb = true): string {
 /** Twelve small marks under the headline of a page, which lead to the records themselves. */
 export function marks(card: Pick<Card, 'squares'>): string {
   const on = new Set(lit(card)), all = kinds(card);
-  return `<a class="marks" href="#twelve"><span class="m" aria-hidden="true">${all.map((r) => `<i${on.has(r) ? ' class="on"' : ''}></i>`).join('')}</span><span>${on.size ? `<b>${count(card, false)}</b> See what isn’t here yet` : `Its own ${inWords(all.length)} records aren’t here yet. <b>See what they would add</b>`}</span></a>`;
+  if (!on.size) return `<a class="more" href="#twelve">See what its own records would add</a>`;
+  return `<a class="marks" href="#twelve"><span class="m" aria-hidden="true">${all.map((r) => `<i${on.has(r) ? ' class="on"' : ''}></i>`).join('')}</span><span><b>${count(card, false)}</b> See what isn’t here yet</span></a>`;
 }
 
 /* ---------- what a missing one says ---------- */
@@ -105,7 +106,7 @@ export function heading(v: Pick<View, 'card' | 'does' | 'facts' | 'stateName'>, 
   if (!r) return start;
   const t = thing(r), its1 = r === 'budget' ? 'its budget' : `its ${t}`;
   return `${start}<div class="start"><div><h3>Start with ${esc(its1)}</h3><p>Paste this line into an AI agent, such as Claude Code or Codex. About ten minutes, free.</p><div class="handoff"><pre id="line-first" tabindex="0">${esc(promptFor(full(v.card, v.stateName), record(r).ask ?? t))}</pre><button type="button" data-copy="#line-first"><span data-words>Copy</span></button></div></div>
-<div><h3>No AI agent? Send the page</h3><p>Paste the address of the page with ${esc(its1)}. An agent will read it. You need no account.</p><form class="post" action="/send"><input type="hidden" name="place" value="${esc(v.card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Address of the page with ${its(v.card.name)} ${t}`)}" placeholder="https://"><button>Send</button></form><p class="cost" role="status"></p></div></div>
+<div><h3>No AI agent? Send the page</h3><p>Paste the address of the page with ${esc(its1)}, and we add what is in it. You need no account. ${v.card.website && host(v.card.website) ? `It is often on <a href="${web(v.card.website)}" rel="nofollow">${esc(host(v.card.website))}</a>.` : 'Its clerk can tell you where it is.'}</p><form class="post" action="/send"><input type="hidden" name="place" value="${esc(v.card.id)}"><input type="hidden" name="record" value="${r}"><input type="text" inputmode="url" name="link" required aria-label="${esc(`Address of the page with ${its(v.card.name)} ${t}`)}" placeholder="https://"><button>Send</button></form><p class="cost" role="status"></p></div></div>
 <h3 class="or">Or any of these</h3>`;
 }
 

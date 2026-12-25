@@ -12,7 +12,7 @@ want() { case "$2" in *"$3"*) echo "ok   $name: $1" ;; *) echo "FAIL $name: $1. 
 town() { name=$1; b set viewport "$2" 844 >/dev/null; b open "$base/" >/dev/null; b focus '#your-place' >/dev/null; b keyboard type "marfa" >/dev/null; b wait '#your-place-list li[id]' >/dev/null
   want "the line follows the typing" "$(js 'document.querySelector("#prompt").textContent')" "add marfa to"
   b press Enter >/dev/null; arrive "/tx/marfa"; want "lands on Marfa" "$(js 'location.pathname')" "/tx/marfa"
-  want "lit and missing are counted" "$(js 'document.querySelector(".marks").textContent')" "twelve"
+  want "lit and missing are counted" "$(js 'String(/of twelve lit|own records/.test(document.querySelector(".acts").textContent))')" "true"
   js 'document.querySelector("button.leaf[data-rec=budget]").click()' >/dev/null; want "a missing one opens in place" "$(js 'String(document.querySelector("#open-budget").getClientRects().length > 0 && document.querySelectorAll(".opened:not([hidden])").length)')" "1"
   want "its line names the record and the town" "$(js 'document.querySelector("#line-budget").textContent')" "Help me add budget for Marfa, Texas to civic.sh."
   js 'document.querySelector("button.leaf[data-rec=budget]").click()' >/dev/null; want "a second tap closes it" "$(js 'String(document.querySelectorAll(".opened:not([hidden])").length)')" "0"

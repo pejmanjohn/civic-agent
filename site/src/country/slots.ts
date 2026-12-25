@@ -2,7 +2,7 @@
    each, marked data-place="…". An empty part means the element goes away. No Node, no Astro and no database
    here, because the Worker runs this too. */
 import { order, record } from './records.ts';
-import { best, numbers, shown, told, type Num } from './numbers.ts';
+import { best, FIVE, numbers, shown, told, type Num } from './numbers.ts';
 import type { Pictured } from './sharepic.ts';
 import { credit, heading, marks, twelve } from './twelve.ts';
 import type { Card, Fact, Kind, Named, News, Other, RecordId, Square, View } from './types.ts';
@@ -99,12 +99,14 @@ export function said(f: Fact, name = ''): string {
 /* How a page without records opens. Where something stands out that people wouldn't guess, with that sentence, from
    engine/opening.py. Everywhere else with the number that is furthest from places like it. With no number at all, with
    the question its own records would answer. */
-const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/, STANDS_OUT = new Set(['people', 'runs']);
+const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/, STANDS_OUT = new Set(['people', 'runs']), MUCH = 10;
 function opens(v: View): Fact | undefined {
   const first = v.news.length ? undefined : v.facts.find((f) => f.id === 'opening');
-  return first && (STANDS_OUT.has(first.rule ?? '') || (first.rule === 'where' && v.card.kind === 'county' && !best(numbers(v.card, v.facts)))) && first.through >= '2020' ? first : undefined;
+  /* A few percent more or fewer people is no news to the people who live there. */
+  if (first?.rule === 'people' && Number.parseFloat(first.short) < MUCH) return undefined;
+  return first && (STANDS_OUT.has(first.rule ?? '') || (first.rule === 'where' && v.card.kind === 'county' && !best(numbers(v.card, v.facts, v.does)))) && first.through >= '2020' ? first : undefined;
 }
-const leads0 = (v: View): Num | undefined => (v.news.length || opens(v) ? undefined : best(numbers(v.card, v.facts)));
+const leads0 = (v: View): Num | undefined => (v.news.length || opens(v) ? undefined : best(numbers(v.card, v.facts, v.does)));
 /** "It runs its own power company": the name is in the question already. A long sentence stops at its first turn, and the rest goes under it. */
 function crisp(v: View, first: Fact): [heavy: string, rest: string] {
   const [one, more] = lead(first.say), said = one.replace(YEAR, '').replace(/ tax or serve people in [^:]+:/, ':'), short = first.question.includes(v.card.name) && said.startsWith(`${v.card.name} `) ? `It ${said.slice(v.card.name.length + 1)}` : said;
@@ -143,7 +145,7 @@ function lede(v: View): string {
     const year = YEAR.exec(lead(first.say)[0])?.[1];
     return `${[year && `That was in the year ending ${year}.`, crisp(v, first)[1], first.beside].filter(Boolean).map((x) => esc(x as string)).join(' ')}${by(first.url, first.by)}`;
   }
-  if (num) return `${esc([/^\d{4}$|^the/.test(num.when) ? `In ${num.when}, the newest there is.` : `${upper(num.when)}.`, num.other?.means, num.note].filter(Boolean).join(' '))}${by(num.url, num.by)}`;
+  if (num) return `${esc([/^\d{4}$|^the/.test(num.when) ? `In ${num.when}.` : `${upper(num.when)}.`, num.other?.means, num.note, /^(police|spending|biggest)$/.test(num.id) && num.through < '2022-10' && v.card.kind !== 'school' ? FIVE : ''].filter(Boolean).join(' '))}${by(num.url, num.by)}`;
   if (card.kind === 'tribe') return 'A tribe is a government of its own, and it decides what to publish. If its records are public, an AI agent can bring them here, with somebody who knows them.';
   return `They would say what it spends, who decided and what came of it.${twin(v)}`;
 }
@@ -163,30 +165,30 @@ const leads = (card: Card) => (card.leads.length ? `<h2 class="qa l"><span class
 /** Three numbers beside the headline of a place without records, or under the news of one with them. */
 const CARDS = 3;
 function cards(v: View): Num[] {
-  const n = leads0(v), said = opens(v), all = numbers(v.card, v.facts).filter((x) => x.id !== n?.id && !(said && { people: 'people', runs: 'biggest' }[said.rule ?? ''] === x.id));
+  const n = leads0(v), said = opens(v), all = numbers(v.card, v.facts, v.does).filter((x) => x.id !== n?.id && !(said && { people: 'people', runs: 'biggest' }[said.rule ?? ''] === x.id));
   /* Police can be what most of the money goes to. Once is enough. */
   const police = n?.id === 'police' || all[0]?.id === 'police';
   return all.filter((x) => !(police && x.id === 'biggest' && x.label === 'Police')).slice(0, CARDS);
 }
 const three = (v: View) => { const all = cards(v); return all.length ? `<div class="nums">${all.map((n) => shown(n, v.card.name)).join('')}</div>` : ''; };
-/** Why a number can be low or high without anything being wrong. */
-const FAIR = 'A place can spend less because its county does the work, and more because it runs its own water or power.';
-
-const SHOWN = 6;
-/** Everything else national surveys say, once the best is told. */
+/* What people here would ask next, before what they know about themselves: income, rent and Congress. */
+const NEXT = ['water', 'crime', 'spending', 'biggest', 'police', 'property-tax', 'debt', 'staff', 'voted', 'teachers', 'per-student', 'tax-bill'], SHOWN = 3, turn = (f: Fact) => (NEXT.indexOf(f.id) + 1 || 99) + (f.through < '2020' ? 50 : 0);
+/** Everything else federal records say, once the best is told. */
 const rest = (v: View) => {
-  const { card } = v, told = new Set([...cards(v).map((n) => n.id), leads0(v)?.id, 'opening']), facts = v.facts.filter((f) => !told.has(f.id)), site = card.website ? `<p class="links"><a class="more" href="${web(card.website)}">${esc(its(card.name))} own website</a></p>` : '';
+  const { card } = v, told = new Set([...cards(v).map((n) => n.id), leads0(v)?.id, 'opening']), facts = v.facts.filter((f) => !told.has(f.id)).toSorted((a, b) => turn(a) - turn(b)), site = card.website ? `<p class="links"><a class="more" href="${web(card.website)}">${esc(its(card.name))} own website</a></p>` : '';
   if (!facts.length) return '';
-  return `<h2 class="qa l"><span class="q">What else do we know about ${esc(card.name)}?</span> <span class="a">What national surveys asked.</span></h2>${card.kind === 'city' || card.kind === 'town' || card.kind === 'county' ? `<p class="dek">${FAIR}</p>` : ''}<div class="basics">${facts.slice(0, SHOWN).map((f) => said(f, card.name)).join('')}</div>${facts.length > SHOWN ? `<details class="more-basics"><summary>${facts.length - SHOWN} more</summary><div class="basics">${facts.slice(SHOWN).map((f) => said(f, card.name)).join('')}</div></details>` : ''}${site}`;
+  return `<h2 class="qa l"><span class="a">More about ${esc(card.name)}</span></h2><div class="basics">${facts.slice(0, SHOWN).map((f) => said(f, card.name)).join('')}</div>${facts.length > SHOWN ? `<details class="more-basics"><summary>${facts.length - SHOWN} more, such as ${facts.some((f) => f.id === 'income') ? 'what people earn' : facts[SHOWN].question.replace(/\?$/, '').replace(/^./, (c) => c.toLowerCase())}</summary><div class="basics">${facts.slice(SHOWN).map((f) => said(f, card.name)).join('')}</div></details>` : ''}${site}`;
 };
 
+/** A small town is shown what another small town knows. */
+const SMALL = 20_000;
 const PLURAL: Partial<Record<Kind, string>> = { city: 'Cities and towns', town: 'Towns', county: 'Counties', school: 'School districts', district: 'Districts' };
 /** Under the headline: how many of the twelve are here, and the way to them. */
 const acts = (v: Pick<View, 'card'>) => `<div class="acts">${marks(v.card)}</div>`;
 
 /** What the share picture says: the number the page opens with. */
 export function pictured(v: View): Pictured {
-  const { card } = v, all = numbers(card, v.facts), first = opens({ ...v, news: [] }), n = first ? undefined : best(all), at = { name: card.name, state: v.stateName };
+  const { card } = v, all = numbers(card, v.facts, v.does), first = opens({ ...v, news: [] }), n = first ? undefined : best(all), at = { name: card.name, state: card.kind === 'town' && v.counties[0] ? `${v.counties[0].name}, ${v.stateName}` : v.stateName };
   if (n) return { ...at, big: n.big, tells: n.tells, other: n.other, more: n.id === 'water' && n.note.length < 150 ? n.note : undefined, source: `${upper(n.when)}. ${n.by}.` };
   if (first) return { ...at, big: upper(first.short).replace('.0%', '%'), tells: first.label.replace(/, in the year ending .+$|, in \d{4}$/, ''), more: [crisp(v, first)[1], first.beside].filter(Boolean).join(' '), source: `${/^\d{4}-12-31$/.test(first.through) ? first.through.slice(0, 4) : month(first.through)}. ${first.by}.` };
   if (card.kind === 'tribe') return { ...at, question: `What would you ask ${card.name.length > 40 ? 'about it' : `about ${card.name}`}?`, more: 'Its page is ready for its own records.' };
@@ -214,7 +216,7 @@ export function slots(v: View, near: Near): Slots {
     trail: trail(card, v.stateName, v.counties, beside, `${PLURAL[card.kind] ?? 'Others'} in ${county}`),
     headline: headline(v), lede: lede(v), around: lit ? shot || around : nums, acts: acts(v), numbers: lit && nums ? `<h2 class="qa l"><span class="q">What else would you tell a neighbor?</span></h2>${nums}` : '',
     compare: bars(v), rest: lit ? '' : rest(v), asking: heading(v), squares: twelve(v, v.held, near.files), credit: credit(v),
-    examples: lit ? '' : (near.examples ?? '').replaceAll('{place}', esc(card.name)),
+    examples: lit ? '' : near.examples?.[(card.population ?? 0) < SMALL && (card.kind === 'city' || card.kind === 'town') ? 'small' : 'large'] ?? '',
     national: lit ? rest(v) : '', leads: leads(card), other: `${around && (shot || !lit) ? `<div class="spot-map">${around}</div>` : ''}${others(v.others, county, spans(v))}`,
   });
 }
