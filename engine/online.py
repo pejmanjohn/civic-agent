@@ -16,6 +16,7 @@ from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
+from xml.etree import ElementTree
 
 from engine import documents, download, entries, proof, records, registry, source
 from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number
@@ -98,6 +99,7 @@ def check(result: Result) -> dict:
                     "Add the rest to replay.")
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
             _entries(s, paths, say, evidence["entries"])
+            _votes(s, paths, say, evidence["entries"])
         _linked(s, docs, Path(folder), evidence)
     say.close()
     result.findings.sort(key=lambda f: f.level != "fix")
@@ -665,6 +667,8 @@ def _replay(spec, path, folder, result, say):
                 if value is None:
                     continue
                 measure, _, category = target.partition("/")
+                if spec.get("category_column"):
+                    category = str(row.get(spec["category_column"], "")).strip()
                 key = (place, measure, category, period)
                 if key in theirs and not spec.get("adds"):
                     raise documents.NotThere(f"The official file has two rows for {place}, {period}. Say which with \"where\", or \"adds\": true to add them up")
@@ -837,6 +841,56 @@ def _item(row, text, path, say, seen):
         seen["found"] += found
         if not found:
             say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. The second agent reads both.", row.file)
+
+
+MEMBER = re.compile(r"[A-Z]\d{6}|S\d{3}")      # The numbers the House and the Senate use for people.
+CAST = {"yea": "yes", "aye": "yes", "yes": "yes", "nay": "no", "no": "no", "present": "present", "not voting": "absent"}
+
+
+def _votes(s, paths, say, seen):
+    """Read every member's vote again in the official list, by their number."""
+    held = {}
+    for row in source.votes(s.folder):
+        held.setdefault(row["entry"], {})[row["member"]] = row["vote"]
+    for entry in s.entries:
+        ours, path = held.get(entry["id"]), paths.get(entry["doc"])
+        if not ours or not path:
+            continue
+        try:
+            theirs = _roll_call(path)
+        except (documents.CannotRead, ElementTree.ParseError) as error:
+            say("look", "unread", f'"{entry["doc"]}"', f"{BY_HAND}. {error}, so its votes weren't compared.", SECOND_LOOK)
+            continue
+        wrong = sorted(n for n in ours.keys() | theirs.keys() if ours.get(n) != theirs.get(n))
+        seen["looked"] += len(ours)
+        seen["found"] += len(ours) - len(wrong)
+        if wrong:
+            say("fix", "votes", None, f"{entry['id']}: {len(wrong)} votes differ from the official list, such as {wrong[0]}, "
+                f"{ours.get(wrong[0], 'missing')} here and {theirs.get(wrong[0], 'missing')} there.", "Read the list again.", source.shown(s.folder / "votes.csv"))
+
+
+def _roll_call(path):
+    """member -> vote, from each smallest part of an XML list that holds one number and one vote."""
+    raw = path.read_bytes()
+    if documents.kind(path) != "xml" or b"<!ENTITY" in raw:
+        raise documents.CannotRead("This isn't a plain XML list")
+    found = {}
+
+    def look(part):
+        """What this part holds, once its smaller parts have been read."""
+        numbers = {v.strip() for v in (*part.attrib.values(), part.text or "") if MEMBER.fullmatch(v.strip())}
+        votes = [CAST[w] for w in [(part.text or "").strip().lower()] if w in CAST]
+        for inner in part:
+            more, cast = look(inner)
+            numbers |= more
+            votes += cast
+        if len(numbers) == 1 and len(votes) == 1:
+            found[numbers.pop()] = votes[0]
+            return set(), []
+        return numbers, votes
+
+    look(ElementTree.fromstring(raw))
+    return found
 
 
 def _meeting(row, path, say):

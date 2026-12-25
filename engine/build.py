@@ -208,6 +208,8 @@ CREATE TABLE notes (place INTEGER, measure INTEGER, category TEXT, period TEXT, 
 CREATE TABLE entries (source INTEGER, id TEXT, place INTEGER, record TEXT, date TEXT, until TEXT, title TEXT,
   text TEXT, status TEXT, url TEXT, doc TEXT, location TEXT, PRIMARY KEY(source,id)) WITHOUT ROWID;
 CREATE INDEX by_place ON entries(place,record,date);
+CREATE TABLE votes (source INTEGER, entry TEXT, place INTEGER, seat TEXT, member TEXT, name TEXT, vote TEXT,
+  PRIMARY KEY(source,entry,place,seat,member)) WITHOUT ROWID;
 CREATE TABLE cards (id TEXT PRIMARY KEY, json TEXT) WITHOUT ROWID;
 """
 
@@ -320,6 +322,9 @@ def catalog(db, item, ids, heads):
             head(pk, row["record"], (False, -1), row["date"], row["title"], row["text"].split(". ")[0].rstrip(".") + ".")
         db.execute("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                    (key, row["id"], pk, *(row[k] for k in source.ENTRY_FIELDS[2:])))
+    if national:
+        db.executemany("INSERT INTO votes VALUES (?,?,?,?,?,?,?)", (
+            (key, r["entry"], ids[r["place"]], r["seat"], r["member"], r["name"], r["vote"]) for r in source.votes(item.folder)))
     for record in m["records"]:
         db.execute("INSERT INTO links VALUES (?,?,?,?,?)",
                    (owner, record, key, m.get("none", ""), m.get("see", "")))
