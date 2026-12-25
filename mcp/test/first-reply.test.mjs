@@ -66,7 +66,7 @@ test("a clean water record never stands alone when tests were missed", async () 
   const key = { measure_id: "us/results-drinking-water/health_violations", period: "2026-09" };
   const { value, warning } = await call("get_figures", { government_id: "id/grangeville", ...key });
   assert.equal(value, 0);
-  assert.match(warning, /27 violations for missed or late tests, so nobody can be sure/);
+  assert.match(warning, /27 violations for missed or late tests\. Where a test was missed, the record can’t say/);
   const county = await ask("is the drinking water safe in Ada County, Idaho?");
   assert.match(
     county.summary,

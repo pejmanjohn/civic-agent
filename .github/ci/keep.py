@@ -23,16 +23,18 @@ import published
 import read
 import report
 import standing
+from engine import download
 from ledger import stamp, when
 from report import api
 
 NOTES = "keeper.json"
-FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "marks": [], "told": 0, "labels": {}, "days": {}}
+FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
 FILES = 100                        # Small files opened in one run. The rest wait for the next.
 AN_HOUR, A_RUN = 380, 60           # GitHub allows 500 comments an hour and 80 a minute. The rest is for merges.
 FULL_ROOM = 2000                   # GitHub closes an issue to comments at 2,500.
 ENOUGH = 100                       # Points of this hour that stay free, so a merge can always ask.
 fetched = {}
+OURS = frozenset({*report.LABELS, *standing.READER})
 REFUSED = (subprocess.CalledProcessError, subprocess.TimeoutExpired)
 
 
@@ -69,6 +71,8 @@ def bring(state, book_folder, at):
             p = replace(p, pushed=stamp(at) if held or not p.facts else p.checked, report=held.report if held else p.report)
             if p.facts:
                 p = replace(p, result=next(iter(sorted(p.labels & set(report.LABELS))), ""), reads=standing.of(ledger.reads_of(book_folder, p.source), p.facts["tree"]))
+        if not p.open and p.labels & OURS:
+            state["wipe"].append({"id": p.id, "labels": sorted(p.labels & OURS)})
         if p.open:
             state["pulls"][p.number] = p
             if not held and p.source:
@@ -176,7 +180,7 @@ def reports(state, book_folder, at, files):
         if not p or p.sha != doc["sha"]:
             continue
         success = run["conclusion"] == "success"
-        _, label = report.about(doc, success, p.ran)
+        _, label = report.about(doc, success, p.ran, p.lines)
         # The newest report counts, because a new title or a second try can change it. While both events are on, the one from main wins.
         sure = run["event"] == "pull_request_target"
         if not believed(run, p, label) or p.sure and not sure:
@@ -192,18 +196,36 @@ def reports(state, book_folder, at, files):
 
 
 def scripts(state):
-    """What became of the extract.py files that still have to run. GitHub holds one back until the owner approves, when its author is new here."""
-    open_ones = {p.sha: p for p in state["pulls"].values() if p.facts.get("script") == 1 and p.ran in ("none", "running")}
+    """What became of the extract.py files that still have to run. GitHub holds one back until the owner approves, when its author is new here.
+    A script that didn't simply make the same tables left a small file that says what happened."""
+    open_ones = {p.sha: p for p in state["pulls"].values() if p.facts.get("script") == 1 and p.ran != "success"}
     if not open_ones:
         return
-    for run in reversed(api("actions/workflows/code.yml/runs?event=pull_request&per_page=100")["workflow_runs"]):
-        p = open_ones.get(run["head_sha"])
-        if p:
-            ran = ("none" if run["conclusion"] in ("action_required", "cancelled", "skipped") else "running" if run["status"] != "completed" else
-                   "success" if run["conclusion"] == "success" else "failure")
-            clear = not p.facts["warnings"] and not p.facts["changes"]
-            result = report.LABELS[1] if ran == "failure" else report.LABELS[0] if ran == "success" and clear else report.LABELS[2]
-            state["pulls"][p.number] = replace(p, ran=ran, result=result)
+    files = api("actions/artifacts?name=script&per_page=100")["artifacts"]
+    left = {a["workflow_run"]["id"]: a for a in reversed(files)}
+    newest = {run["head_sha"]: run for run in reversed(api("actions/workflows/code.yml/runs?event=pull_request&per_page=100")["workflow_runs"])}
+    for sha, p in open_ones.items():
+        run = newest.get(sha)
+        if not run:
+            continue
+        ran, lines, file = "success" if run["conclusion"] == "success" else "failure", (), left.get(run["id"])
+        if not file and len(files) == 100 and files[-1]["created_at"] > run["run_started_at"]:              # Anybody can store a hundred files with this name.
+            file = next(iter(api(f"actions/runs/{run['id']}/artifacts?name=script")["artifacts"]), None)
+        if run["status"] != "completed":
+            ran = "running"
+        elif run["conclusion"] in ("action_required", "cancelled", "skipped"):
+            ran = "none"
+        elif file and file["created_at"] >= run["run_started_at"]:              # An older one is from the try before.
+            if file["id"] == p.tried:
+                continue
+            try:
+                ran, lines = report.outcome(opened(file["id"], "script.json") if file["size_in_bytes"] < 10_000 else None)
+            except (ValueError, KeyError, zipfile.BadZipFile):
+                ran = "failure"
+            p = replace(p, tried=file["id"])
+        clear = not p.facts["warnings"] and not p.facts["changes"]
+        result = report.LABELS[1] if ran in report.TO_FIX else report.LABELS[0] if ran in ("success", "site") and clear else report.LABELS[2]
+        state["pulls"][p.number] = replace(p, ran=ran, lines=lines, result=result)
 
 
 def readings(state, book, book_folder, at, lines, files):
@@ -235,7 +257,10 @@ def readings(state, book, book_folder, at, lines, files):
             raise read.No("Something broke on our side while the document was being opened. Nothing is lost. Post the same answer again in a few minutes.")
         if asked[c["id"]]["print"] != read.print_of(c["body"]):
             raise read.No("You changed this comment after it was looked at. Post the answer again as a new one.")
-        if verdict.get("moved") or draw["pull"] and (not p or p.facts.get("tree") != draw["tree"]):
+        if draw["pull"] and not p:
+            draw = {**draw, "pull": None}              # When it went in as it was, this is a read of a published record, and a doubt shows up on "Today".
+        same = p.facts.get("tree") == draw["tree"] if draw["pull"] else read.stands(draw, ())
+        if verdict.get("moved") or not same:
             raise read.No("The record changed after you were given it, so this read is about an older one. Write `/read` for a new one. You don't have to wait.")
         if not verdict.get("ok"):
             raise read.No("It can't count yet. Fix this and post it again:\n\n" + read.quoted("\n".join(map(str, verdict.get("problems", []))), draw))
@@ -260,7 +285,8 @@ def readings(state, book, book_folder, at, lines, files):
     for c in sorted(said.values(), key=lambda c: (c["at"], c["id"])):
         want, given = read.heard(c["body"])
         thread = state["pulls"].get(c["thread"])
-        subject = thread.id if thread else state["room"].get("id") if c["thread"] == state["room"].get("number") else None
+        # On a pull request that went in while an agent read it, the agent still gets an answer. Everywhere else we stay out of it.
+        subject = thread.id if thread else state["room"].get("id") if c["thread"] == state["room"].get("number") else c["pull"] if given else None
         parts = []
         for do, wanted in ((answer, given), (hand_out, want)):
             if not subject or not wanted:
@@ -284,10 +310,29 @@ def readings(state, book, book_folder, at, lines, files):
         done_with(state, asked[c["id"]]["file"])
 
 
-def thanks(state, book):
+def on_the_site(state, book, at):
+    """Which of the merged ones civic.sh shows now. The owner can publish from their own computer, and then no workflow knows. A new record's page is there or it
+    isn't. A change to an old one can't be seen from here, so it counts once something that went in after it is there."""
+    if state["looked"] > stamp(at - timedelta(minutes=9)):
+        return []
+    down, there = set(ledger.held(book)), []
+    new = [o for o in state["owed"] if o["new"] and o["source"] not in down][:10]
+    for o in new:
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                download.fetch(f"https://civic.sh/{o['source']}", Path(folder), limit=5_000_000, seconds=10)
+            there.append(o)
+        except download.DownloadError:
+            continue
+    state["looked"] = stamp(at) if new else state["looked"]
+    last = max((o["merged"] for o in there), default="")
+    return [o["number"] for o in state["owed"] if o in there or not o["new"] and o["source"] not in down and o["merged"] <= last]
+
+
+def thanks(state, book, at):
     """One comment for each person and publish, on the newest of their pull requests, however many of theirs went on."""
     on = {}
-    for line in book["on"][state["told"]:]:
+    for line in [*book["on"][state["told"]:], {"at": stamp(at), "pulls": on_the_site(state, book, at)}]:
         mine = [o for o in state["owed"] if o["number"] in line["pulls"]]
         on |= {o["source"]: line["at"] for o in mine if o["new"]}
         for author in dict.fromkeys(o["author_id"] for o in mine):
@@ -315,11 +360,11 @@ def comments(state):
 def body(p):
     """The whole comment for a pull request. GitHub keeps the report for three days, and extract.py may be let go on later than that."""
     try:
-        return report.about(opened(p.doc, "report.json") if p.doc else None, p.result != report.LABELS[1] or p.ran == "failure", p.ran)[0]
+        return report.about(opened(p.doc, "report.json") if p.doc else None, p.result != report.LABELS[1] or p.ran in report.TO_FIX, p.ran, p.lines)[0]
     except (ValueError, KeyError, zipfile.BadZipFile):
         facts = "<!-- civic-facts " + json.dumps(p.facts) + " -->\n" if p.facts else ""
         return (f"{report.MARK}\n{facts}The checks of commit {p.sha[:7]} came out as **{p.result}**. The full report isn't kept any more. Push again for a new one.\n\n"
-                + (report.script(p.ran) if p.facts.get("script") == 1 else ""))
+                + (report.script(p.ran, p.lines) if p.facts.get("script") == 1 else ""))
 
 
 def speak(state, at):
@@ -358,9 +403,9 @@ def _tens(items):
 
 def mark(state):
     """Make the labels say what we know. They are for whoever looks at the page. No decision here reads them."""
-    names, things, after = {*report.LABELS, *standing.READER, published.TOLD}, [], []
+    names, things, after = {*OURS, published.TOLD}, [], []
     pulls = [p for p in state["pulls"].values() if ours(p)]
-    if not state["marks"] and all(standing.labels(p) == p.labels & names for p in pulls):
+    if not state["marks"] and not state["wipe"] and all(standing.labels(p) == p.labels & names for p in pulls):
         return
     if not names <= state["labels"].keys():
         there = graph.labels()
@@ -377,9 +422,11 @@ def mark(state):
             break
     for id in state["marks"]:
         things.append(("label", {"labelableId": id, "labelIds": [state["labels"][published.TOLD]]}))
+    for w in state["wipe"]:                      # It is closed, and nobody waits for anything there any more.
+        things.append(("unlabel", {"labelableId": w["id"], "labelIds": [state["labels"][n] for n in w["labels"]]}))
     for some in [things[n:n + 25] for n in range(0, len(things), 25)]:
         graph.say(some)
-    state["marks"] = []
+    state["marks"], state["wipe"] = [], []
     state["pulls"].update({p.number: p for p in after})
 
 
@@ -403,6 +450,7 @@ def main(at=None):
         state = notes(notes_folder)
         book = ledger.load(branch.fetch(ledger.NAME, book_folder), at)
         merged = bring(state, book_folder, at)
+        results = {p.number: p.checked for p in state["pulls"].values()}
         if graph.left["points"] < ENOUGH:
             return print("GitHub's limit for this hour is close. The next run goes on from here.")
         reading_room(state)
@@ -418,11 +466,20 @@ def main(at=None):
         if lines:
             # Before the answers, so nobody is told about a draw that isn't written down.
             branch.add(ledger.NAME, "Records were handed out and read", lambda folder: [ledger.write(folder, file, *some) for file, some in lines.items()])
-        on = thanks(state, book)
+        on = thanks(state, book, at)
         speak(state, at)
         state["at"], state["seen"] = stamp(at), state["seen"][-5000:]
         live.write(notes_folder, at, state, merged, book, on)
         (Path(notes_folder) / NOTES).write_text(json.dumps({**state, "pulls": {n: p.plain() for n, p in state["pulls"].items()}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        # For whoever opens the run to see what it did.
+        checked = sum(p.checked != results.get(p.number, "") for p in state["pulls"].values())
+        day = [line for file, some in lines.items() if file.startswith("draws/") for line in some]
+        read_again = sum("done" in line for line in day)
+        print(f"{len(state['pulls'])} open, {len(merged)} went in, {checked} reports, {len(day) - read_again} handed out to read, {read_again} read again, "
+              f"{sum(w == stamp(at) for w in state['wrote'])} comments written, {len(state['replies']) + len(comments(state))} still to write, {len(state['owed'])} not on the site yet, "
+              f"{graph.left['points']} points left this hour.")
+        if "BUSY" in os.environ and (merged or lines or checked or stamp(at) in state["wrote"] or any(p.pushed == stamp(at) for p in state["pulls"].values())):
+            Path(os.environ["BUSY"]).touch()             # stay.py looks again soon.
         return branch.save("live", notes_folder, "What is happening now", alone=True)
 
 

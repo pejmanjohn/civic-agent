@@ -9,13 +9,13 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 from engine import check, online, privacy, read, registry, send, source
-from extract import TABLES
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
 import proposed
 import standing
 
 PROPOSED = Path("../proposed")
+TABLES = ("figures.csv", "entries.csv", "figures.csv.gz")
 FILES = {"source.json", "proof.json", "notes.json", "corrections.csv", "extract.py", *TABLES}
 
 

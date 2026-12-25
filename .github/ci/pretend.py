@@ -24,6 +24,7 @@ import merge
 import proposed
 import read
 import report
+import stay
 import today
 
 OWNER = {"login": "owner", "id": 1, "type": "User"}
@@ -131,7 +132,7 @@ class GitHub:
     def run(self, path, event, sha, conclusion="success", files=None, status="completed", **more):
         id = self.id()
         self.runs[id] = {"id": id, "run_attempt": 1, "path": path, "event": event, "head_sha": sha, "conclusion": conclusion, "status": status, "head_branch": "add/$(curl nowhere)",
-                         "head_repository": {"id": NEIGHBOR["id"], "owner": {"login": NEIGHBOR["login"]}}, "at": self.now, **more}
+                         "head_repository": {"id": NEIGHBOR["id"], "owner": {"login": NEIGHBOR["login"]}}, "at": self.now, "run_started_at": self.now, **more}
         if files:
             packed = io.BytesIO()
             with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED) as archive:
@@ -175,7 +176,7 @@ class GitHub:
             return {"workflow_runs": found[many * (int(query.get("page", 1)) - 1):][:many]}
         if parts[:2] == ["actions", "runs"]:
             name, blob = self.zips.get(int(parts[2]), ("", b""))
-            return {"artifacts": [{"id": int(parts[2]), "size_in_bytes": len(blob), "expired": False}] if name == query["name"] else []}
+            return {"artifacts": [{"id": int(parts[2]), "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[int(parts[2])]["at"]}] if name == query["name"] else []}
         if parts == ["actions", "artifacts"]:
             start = 100 * (int(query.get("page", 1)) - 1)
             return {"artifacts": [{"id": n, "name": name, "size_in_bytes": len(blob), "expired": False, "created_at": self.runs[n]["at"], "workflow_run": {"id": n}} for n, (name, blob) in [z for z in reversed(self.zips.items()) if z[1][0] == query["name"]][start:start + 100]]}
@@ -216,7 +217,7 @@ class GitHub:
             return {f"m{n}": self._say(kind, values[f"v{n}"]) for n, kind in enumerate(re.findall(r"m\d+: (\w+)\(", query))}
         if query is graph.COMMENTS:
             found = [self.comment(i) for i in values["ids"]]
-            return {"nodes": [c and {"id": c["node_id"], "body": c["body"], "createdAt": c["created_at"], "author": {"__typename": c["user"]["type"], "login": c["user"]["login"], "databaseId": c["user"]["id"]},
+            return {"nodes": [c and {"id": c["node_id"], "body": c["body"], "createdAt": c["created_at"], "pullRequest": {"id": self.pulls[c["thread"]]["node_id"]} if c["thread"] in self.pulls else None, "author": {"__typename": c["user"]["type"], "login": c["user"]["login"], "databaseId": c["user"]["id"]},
                                      "url": f"https://github.com/o/r/{'pull' if c['thread'] in self.pulls else 'issues'}/{c['thread']}#issuecomment-{c['id']}"} for c in found]}
         if query is graph.LABELS:
             return {"repository": {"labels": {"nodes": [{"id": i, "name": n} for n, i in self.names.items()]}}}
@@ -274,7 +275,7 @@ class World(sample.Case):
         patch.start()
         self.addCleanup(patch.stop)
         for target, values in [(m, {"api": self.hub.api}) for m in (report, keep, merge, today, auto)] + [
-                (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
+                (graph, {"ask": self.hub.ask}), (branch, {"remote": lambda: str(self.hub.remote)}), (stay, {"remote": lambda: str(self.hub.remote)}), (contribution, {"civic": self.civic}), (merge.time, {"sleep": lambda s: None}),
                 (ledger, {"now": lambda: self.hub.at})]:
             patch = mock.patch.multiple(target, **values)
             patch.start()

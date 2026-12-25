@@ -16,7 +16,7 @@ test("what isn't here is said first, then who has it, and only then how to add i
   assert.equal(found.not_here, "budget");
   assert.equal(
     found.help.paste,
-    "Help me add budget for Marfa, Texas to civic.sh. Start here: https://civic.sh/start",
+    "Help me add the budget for Marfa, Texas to civic.sh. Start here: https://civic.sh/start",
   );
   assert.match(
     found.help.keep_going,

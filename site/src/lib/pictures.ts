@@ -1,6 +1,10 @@
 /* The pictures people see when an address is pasted into a message: the country at night, a state, or a place. */
 import sharp from 'sharp';
-import { dots, states } from '../country/db.ts';
+import { deflateSync } from 'node:zlib';
+import { dots, rows, states } from '../country/db.ts';
+import { sharePicture } from '../country/sharepic.ts';
+import { statePictured } from '../country/state-lines.ts';
+import type { Fact } from '../country/types.ts';
 import { cone } from '../country/geo.ts';
 import { LIGHT, litHeadline } from '../country/lit.ts';
 import { draw, FRAME, lights, nightFile, spot, statePath } from '../country/map.ts';
@@ -10,7 +14,7 @@ import type { Chart } from '../charts/types.ts';
 import { chartOf, headlineOf, newsOf } from '../country/news.ts';
 import { docName, find, github } from '../country/sources.ts';
 import { sides } from '../country/votes.ts';
-import { inWords, lead, list, num, upper } from '../country/words.ts';
+import { lead, list } from '../country/words.ts';
 import { balance, besley, franklin, shape, wide as wideOf } from './lettering.ts';
 
 const W = 1200, H = 630, EDGE = 56, NIGHT = '#10231a', INK = '#e4eedf', QUIET = '#aac0b0', LAMP = '#ffe29a';
@@ -54,11 +58,10 @@ export async function paperPicture(): Promise<Buffer> {
   return sharp(Buffer.from(svg)).png({ palette: true, colours: 96, compressionLevel: 9 }).toBuffer();
 }
 
-export async function statePicture(id: string): Promise<Buffer> {
-  const s = states().find((x) => x.id === id)!, m = mapOf(id), high = 560, wide = Math.min(640, (high * m.width) / m.height), tall = (wide * m.height) / m.width;
-  const inner = nightFile(m).replace(/^<svg [^>]*>/, `<svg x="${W - wide - 24}" y="${(H - tall) / 2}" width="${wide}" height="${tall}" viewBox="0 0 ${m.width} ${m.height}">`);
-  const count = shape(s.lit ? `${num(s.lit)} of ${num(s.all)} places ${s.lit === 1 ? 'is' : 'are'} on` : `${num(s.all)} ${s.all === 1 ? 'place' : 'places'}, none on yet`, EDGE, H - 52, { font: franklin[500], size: 25, color: QUIET });
-  return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/>${inner}${name}${lines(s.name + '.', s.lit * 4 >= s.all * 3 ? 'The lights are on.' : m.few.length && m.few.length < 4 ? `${upper(inWords(m.few.length))} ${m.few.length === 1 ? 'light is' : 'lights are'} on: ${list(m.few.map((f) => f.name))}.` : s.lit ? 'Some lights are on.' : 'Light up your town.', 150, W - wide - EDGE - 60, 330, 84)}${count}`);
+/** A state: its name, and the number most people would repeat. */
+export function statePicture(id: string): Uint8Array {
+  const s = states().find((x) => x.id === id)!, [row] = rows<{ json: string }>('SELECT f.json FROM facts f JOIN places p ON p.pk = f.place WHERE p.id = ?', id);
+  return sharePicture(statePictured(id, s.name, row ? (JSON.parse(row.json) as Fact[]) : []), (d) => deflateSync(d, { level: 9 }));
 }
 
 /* ---------- a place, by day: the one thing worth knowing ---------- */

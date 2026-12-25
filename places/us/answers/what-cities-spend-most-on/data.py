@@ -54,29 +54,43 @@ def middle(rows, share=0.5):
     return f"SELECT value FROM ({rows}) ORDER BY value LIMIT 1 OFFSET (SELECT CAST((COUNT(*) - 1) * {share} AS INTEGER) FROM ({rows}))"
 
 
-# Police for each resident beside the 100 places just larger and the 100 just smaller, all within half to twice the size.
-PLACES = bills("'city', 'town', 'county'").replace("WITH", "WITH RECURSIVE", 1) + f""",
+# Each service a place pays for, for each resident, beside the same service in the 100 places of its kind just larger and the
+# 100 just smaller that pay for it too, all within half to twice its size. "Typical" is the middle one, when there are ten or more.
+FEWEST = 10
+EACH = bills("'city', 'town', 'county'").replace("WITH", "WITH RECURSIVE", 1) + f""",
     steps(step) AS (SELECT -100 UNION ALL SELECT step + 1 FROM steps WHERE step < 100),
-    police AS MATERIALIZED (
-        SELECT pk, kind, residents, value / residents AS each,
-               ROW_NUMBER() OVER (PARTITION BY kind ORDER BY residents, pk) AS line
-        FROM paid WHERE service = 'Police' AND kind <> 'county'
+    each AS MATERIALIZED (
+        SELECT pk, id, kind, service, residents, total, value, value / residents AS each, place,
+               ROW_NUMBER() OVER (PARTITION BY kind, service ORDER BY residents, pk) AS line
+        FROM bills
     ), near AS (
-        SELECT a.pk, b.each, ROW_NUMBER() OVER (PARTITION BY a.pk ORDER BY b.each) AS n, COUNT(*) OVER (PARTITION BY a.pk) AS peers
-        FROM police a JOIN steps JOIN police b ON b.kind = a.kind AND b.line = a.line + steps.step
-        WHERE steps.step <> 0 AND b.residents BETWEEN a.residents / 2 AND a.residents * 2
-    ), peer AS (SELECT pk, each FROM near WHERE n = (peers + 1) / 2 AND peers >= 30)
-    SELECT one.id, one.kind, one.service, two.service AS next_service, one.value AS top, 100 * one.value / one.total AS share,
-           two.value AS next, police.each AS police, peer.each AS peer,
+        SELECT a.pk, a.service, b.each, ROW_NUMBER() OVER (PARTITION BY a.pk, a.service ORDER BY b.each) AS n, COUNT(*) OVER (PARTITION BY a.pk, a.service) AS peers
+        FROM each a JOIN steps JOIN each b ON b.kind = a.kind AND b.service = a.service AND b.line = a.line + steps.step
+        WHERE (a.place <= 5 OR a.service = 'Police') AND steps.step <> 0 AND b.residents BETWEEN a.residents / 2 AND a.residents * 2
+    ), peer AS MATERIALIZED (SELECT pk, service, each FROM near WHERE n = (peers + 1) / 2 AND peers >= {FEWEST})"""
+# The five biggest bills of each place.
+FIVE = EACH + " SELECT e.id, e.service, e.each, peer.each AS typical FROM each e LEFT JOIN peer ON peer.pk = e.pk AND peer.service = e.service WHERE e.place <= 5 ORDER BY e.id, e.place"
+PLACES = EACH + f""",
+    police AS (SELECT e.pk, e.each, peer.each AS peer FROM each e LEFT JOIN peer ON peer.pk = e.pk AND peer.service = 'Police' WHERE e.service = 'Police' AND e.kind <> 'county')
+    SELECT one.id, one.kind, one.service, one.value AS top, one.each AS top_each, mine.each AS top_typical, 100 * one.value / one.total AS share,
+           police.each AS police, police.peer AS peer,
            CASE one.id WHEN 'nv/las-vegas' THEN police.each * one.residents + {SHARED_POLICE} END AS shared,
            CASE one.id WHEN 'nv/las-vegas' THEN police.each + {SHARED_POLICE} / one.residents END AS shared_each,
+           two.each AS second, three.each AS third, four.each AS fourth, five.each AS fifth,
+           two.service AS second_service, three.service AS third_service, four.service AS fourth_service, five.service AS fifth_service,
+           p2.each AS second_typical, p3.each AS third_typical, p4.each AS fourth_typical, p5.each AS fifth_typical,
+           (one.each > mine.each) + (two.each > p2.each) + (three.each > p3.each) + (four.each > p4.each) + (five.each > p5.each) AS above,
            away.value AS away, unsorted.value AS unsorted,
            (SELECT value FROM f WHERE f.pk = one.pk AND measure = 'spending-governments/spending' AND period = 'FY2017'
             AND category = '{HALL}') AS hall_2017,
            (SELECT through FROM f WHERE f.pk = one.pk AND measure = 'spending-governments/spending' AND period = 'FY2022'
             AND category = '') AS closed
-    FROM bills one LEFT JOIN bills two ON two.pk = one.pk AND two.place = 2
-    LEFT JOIN police ON police.pk = one.pk LEFT JOIN peer ON peer.pk = one.pk
+    FROM each one LEFT JOIN peer mine ON mine.pk = one.pk AND mine.service = one.service
+    LEFT JOIN each two ON two.pk = one.pk AND two.place = 2 LEFT JOIN each three ON three.pk = one.pk AND three.place = 3
+    LEFT JOIN each four ON four.pk = one.pk AND four.place = 4 LEFT JOIN each five ON five.pk = one.pk AND five.place = 5
+    LEFT JOIN peer p2 ON p2.pk = one.pk AND p2.service = two.service LEFT JOIN peer p3 ON p3.pk = one.pk AND p3.service = three.service
+    LEFT JOIN peer p4 ON p4.pk = one.pk AND p4.service = four.service LEFT JOIN peer p5 ON p5.pk = one.pk AND p5.service = five.service
+    LEFT JOIN police ON police.pk = one.pk
     LEFT JOIN paid away ON away.pk = one.pk AND away.service = 'Payments to other governments'
     LEFT JOIN paid unsorted ON unsorted.pk = one.pk AND unsorted.service = 'Other services'
     WHERE one.place = 1"""
@@ -96,22 +110,36 @@ def name(service, kind="city"):
     return f"running the {kind}" if service == HALL else WORDS[service]
 
 
-def say_place(row):
+def say_place(row, charted):
+    """The biggest bill for each resident, then what a typical place its size spent. A place with nothing near its size
+    has no chart, so its sentence names the next bills too."""
     kind = row["kind"]
     if row["shared"]:
-        return (f"{{place}} spent the most on **police** {lower(when(row['closed']))}: {{shared}}, or {{shared_each}} for each resident. "
-                "Most of that went to a department it shares with the county, so the count doesn't list it as police. Roads came next, at {top}.")
-    words = [f"{when(row['closed'])}, {{place}} spent the most on **{name(row['service'], kind)}**: {{top}}, or {{share}} of its spending."]
-    half = f" Half of {MANY[kind]} its size spent more than {{peer}}." if row["peer"] else ""
-    if kind == "county":
-        if row["next_service"]:
-            words.append(f"Next came {name(row['next_service'], kind)}, at {{next}}.")
-    elif not row["police"]:
-        words.append("It reported no police bill, so another government may do the policing.")
-    elif row["peer"] and row["police"] < row["peer"] / 4:
-        words.append(f"It spent only {{police}} a year on police for each resident, so another government may do the policing.{half}")
-    else:
-        words.append(f"Police cost {{police}} a year for each resident.{half}")
+        return (f"{{place}} spent the most on **police** {lower(when(row['closed']))}: {{shared_each}} for each resident, or {{shared}} in all. "
+                "Most of that went to a department it shares with the county, so the count doesn't list it as police. Roads came next, at {top_each}.")
+    words = [f"{when(row['closed'])}, {{place}} spent the most on **{name(row['service'], kind)}**: {{top_each}} for each resident, or {{top}} in all."]
+    if row["top_typical"]:
+        near = abs(row["top_each"] / row["top_typical"] - 1) < 0.02
+        words.append(("That is about the same as" if near else "That is less than" if row["top_typical"] > row["top_each"] else "That is more than") + f" a typical {kind} its size, which spent {{top_typical}}.")
+    if charted and row["fifth_typical"]:
+        # The bill furthest from typical, up or down, when it is not the biggest one and is at least half again as much or a third less.
+        gaps = [(max(row[n] / row[f"{n}_typical"], row[f"{n}_typical"] / row[n]), n) for n in ("second", "third", "fourth", "fifth")]
+        far, n = max(gaps)
+        count = ["None of its five biggest bills was", "One of its five biggest bills was", "Two of its five biggest bills were", "Three of its five biggest bills were",
+                 "Four of its five biggest bills were", "All five of its biggest bills were"][int(row["above"])]
+        words.append(f"{count} bigger than in a typical {kind} its size.")
+        if far >= 1.5:
+            words.append(f"The widest gap is in {name(row[f'{n}_service'], kind)}: {{{n}}} for each resident, against {{{n}_typical}}.")
+    if not charted:
+        rest = [f"{name(row[f'{n}_service'], kind)} ({{{n}}})" for n in ("second", "third", "fourth", "fifth") if row[f"{n}_service"]]
+        if rest:
+            words.append("Next came " + (rest[0] if len(rest) == 1 else ", ".join(rest[:-1]) + " and " + rest[-1]) + ".")
+        if not row["top_typical"]:
+            words.append(f"Too few {MANY.get(kind, 'counties')} are near its size to say what is typical.")
+    if kind != "county" and not row["police"]:
+        words.append("It reported no police bill, so somebody else may do the policing.")
+    elif kind != "county" and row["peer"] and row["police"] < row["peer"] / 4:
+        words.append("It spent only {police} a year on police for each resident, so somebody else may do the policing.")
     if (row["away"] or 0) >= row["top"] / 2:
         words.append("It also paid {away} to other governments. We can't tell you yet what that bought, and it could change the answer.")
     elif row["service"] == HALL and row["top"] > 2 * (row["hall_2017"] or 0):
@@ -121,11 +149,11 @@ def say_place(row):
     elif row["police"] and row["peer"] and row["police"] > 4 * row["peer"]:
         words.append("We can't tell you yet why its police bill is so far from the others.")
     elif row["service"] in ("Water and sewer", "Electricity and gas"):
-        words.append("We can't tell you yet how much of the {top} its customers covered in their bills.")
+        words.append(f"We can't tell you yet how much of the {{top}} for {name(row['service'], kind)} its customers covered in their bills.")
     elif row["service"] in PAY:
-        words.append("We can't tell you yet how much of the {top} went to salaries and benefits.")
+        words.append(f"We can't tell you yet how much of the {{top}} for {name(row['service'], kind)} went to salaries and benefits.")
     else:
-        words.append("We can't tell you yet if the {top} was one big project or an ordinary year.")
+        words.append(f"We can't tell you yet if the {{top}} for {name(row['service'], kind)} was one big project or an ordinary year.")
     return " ".join(words)
 
 
@@ -224,10 +252,29 @@ def build(db):
     def spec(unit, *names):
         return {n: dict(unit=unit, period=YEAR, source_id=MONEY) for n in names}
 
-    rows = [
-        *db.place_rows(PLACES, say=say_place, **spec("usd", "top", "next", "away", "unsorted", "shared"), **spec("percent", "share"),
-                       **spec("usd_per_person", "police", "peer", "shared_each")),
-        *db.place_rows(STATES, say=say_state, **spec("percent", "share", "next_share"), **spec("count", "n", "cities")),
-    ]
-    places = {"biggest-bill": Places("What does {place} spend the most on?", "", "oh/columbus", {}, rows)}
+    # A place gets the chart when every one of its five biggest bills has a typical amount to stand beside.
+    five: dict[str, list[dict]] = {}
+    for r in db.rows(FIVE):
+        five.setdefault(r["id"], []).append(r)
+    # Las Vegas is left without one: its biggest bill, the shared police department, isn't among the bills the count lists.
+    charted = {id for id, mine in five.items() if all(r["typical"] is not None for r in mine)} - {"nv/las-vegas"}
+    label = lambda r, kind: ("Running the " + kind) if r["service"] == HALL else name(r["service"]).capitalize()
+    cities = db.place_rows(PLACES, say=lambda r: say_place(r, r["id"] in charted), **spec("usd", "top", "away", "unsorted", "shared"), **spec("percent", "share"),
+                           **spec("usd_per_person", "top_each", "top_typical", "second", "third", "fourth", "fifth", "police", "peer", "shared_each",
+                                  "second_typical", "third_typical", "fourth_typical", "fifth_typical"))
+    for row in cities:
+        if row.id in charted:
+            row.bars = [Point(label(r, row.kind), r["each"]) for r in five[row.id]]
+            row.beside = [Point(label(r, row.kind), r["typical"]) for r in five[row.id]]
+    states = db.place_rows(STATES, say=say_state, **spec("percent", "share", "next_share"), **spec("count", "n", "cities"))
+    # Until a reader picks their own, the box shows the biggest city in their state that has the chart.
+    biggest = db.rows("SELECT id, state FROM places WHERE active = 1 AND kind = 'city' ORDER BY population DESC")
+    examples = {}
+    for r in biggest:
+        if r["id"] in charted:
+            examples.setdefault(r["state"], r["id"])
+    chart = {"kind": "versus", "unit": "usd_per_person", "noun": "Bill", "beside_name": "Typical for its size", "source_ids": [MONEY, PEOPLE],
+             "title": "The five biggest bills in {place}, for each resident",
+             "note": "Each place's budget year that ended between July 2021 and June 2022. Typical is the middle one among the places nearest its size that pay for the same thing. Trash, airports and other costs that aren't one service are left out."}
+    places = {"biggest-bill": Places("What does {place} spend the most on?", "", "oh/columbus", chart, [*cities, *states], examples=examples)}
     return PageData("places", figures, charts, places)

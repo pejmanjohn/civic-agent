@@ -630,9 +630,9 @@ class Facts:
         if alone:
             return self._in_congress(p, f"{today}{whole} {senate}".strip(), self.as_of, alone, "in the U.S. House")
         if len(now) == 1:
-            say = f"Until {said_day(ends)}, {p['name']} is in one U.S. House district: {where(now, True)}."
+            say = f"{p['name']} is in one U.S. House district: {where(now, True)}. That term ends on {said_day(ends)}."
         else:
-            say = f"Until {said_day(ends)}, {p['name']} is split between {len(now)} U.S. House districts: {where(now, True)}. Land isn't people."
+            say = f"{p['name']} is split between {len(now)} U.S. House districts: {where(now, True)}. Land isn't people. Those terms end on {said_day(ends)}."
         say += f" {today}{senate}"
         if later and p["state"] in self.redrawn:
             say += (f" {state['name']} drew new districts for the next Congress, and {p['name']} stays where it is." if later[0][1] == now else
@@ -692,7 +692,7 @@ class Facts:
             if late:
                 say += f" The EPA also lists {tests}."
         elif late:
-            say += f" So nobody can be sure that the water met every limit when {'that test was' if late == 1 else 'those tests were'} due."
+            say += " Where a test was missed, the record can't say if the water met the limit."
         short, label = (count(n), "health violations in five years") if n else (count(late), "violations for missed or late tests in five years, and no health violations") if late else ("no", "health violations or missed tests in five years")
         return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0], short, label, "water")
 

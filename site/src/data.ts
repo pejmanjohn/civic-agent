@@ -83,7 +83,7 @@ export const answers = () => answerSlugs().map(answer);
 /** Answers about the whole country. */
 export const nationalAnswers = () => (has('answers/us.json') ? load<{ slug: string }[]>('answers/us.json').map((a) => answer(a.slug)) : []);
 export const isNational = (a: { slug: string }) => a.slug.startsWith('us/');
-/** Where an answer is on the site: /wa/answers/police-spending or /us/answers/how-many-governments. */
+/** Where an answer is on the site: /wa/answers/police-spending or /us/answers/special-districts-where-i-live. */
 export const answerPath = (slug: string) => (slug.startsWith('us/') ? `/us/answers/${slug.slice(3)}` : `/wa/answers/${slug}`);
 
 /* The address in the data for these opens a raw file or a page of code. This is the page for people.

@@ -158,6 +158,7 @@ class KeepGoing(Work):
     def test_the_question_says_what_it_costs_and_how_long(self):
         said = self.go(expect=2)
         for words in ("only your own agent's usage", "60,000 tokens to check a record and 250,000 to add one", "Shall I go on until you stop me, for an hour, or for five records?",
+                      "All of it stands under your GitHub name", "the whole list, with how to take one back",
                       "add --for 1h", "add --records 5", "If they only say yes, it goes on until they stop it."):
             self.assertIn(words, said)
 
@@ -565,6 +566,26 @@ class KeepGoing(Work):
         self.assertIn("ADD id/boise/audits", said)
         self.assertIn("Somebody started on it here", said)
         self.assertIn("half", (self.copy(said) / "places/id/boise/audits/source.json").read_text())
+
+    def test_the_list_of_all_that_went_out_and_how_to_take_one_back(self):
+        self.hub.pull("ana", {"source.json": "{}"}, name="id/nampa/budget")
+        self.hub.set(room=9, lot=[self.DRAW])
+        self.many_wait(self.item("id/boise/audits"), self.item("id/eagle/audits"))
+        self.read(self.copy(self.go(*YES)))
+        self.worker.waiting = 0
+        said = self.go()
+        for id in ("id/boise/audits", "id/eagle/audits"):
+            self.link(id, self.copy(said))
+            self.send(id, self.copy(said))
+            said = self.go()
+        for words in ("All of this stands under your GitHub name:\n", f"  id/boise/audits  https://github.com/{hub.REPO}/pull/2\n", f"  id/eagle/audits  https://github.com/{hub.REPO}/pull/3\n",
+                      f"  check of id/nampa/budget  https://github.com/{hub.REPO}/pull/1#issuecomment-", "./civic send id/boise/audits --withdraw", "You can delete it on its page"):
+            self.assertIn(words, said)
+        self.assertLess(said.index("Light up your town"), said.index("All of this stands"))      # The part to pass on comes first, and whole.
+        self.civic("send", "id/boise/audits", "--withdraw")
+        self.assertEqual([p["state"] for p in self.pulls()], ["open", "closed", "open"])
+        self.assertIn("Taken back since: id/boise/audits", self.civic("next", "--stop"))
+        self.assertEqual([d["id"] for d in session.load().done], ["id/nampa/budget", "id/eagle/audits"])
 
     def test_a_yes_doesnt_last_until_tomorrow(self):
         self.hand(self.item("id/boise/audits"))

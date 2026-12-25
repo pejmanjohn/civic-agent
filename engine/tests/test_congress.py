@@ -147,12 +147,12 @@ class Sentences(unittest.TestCase):
         return fact["say"]
 
     def test_a_split_town_names_every_district_the_largest_first(self):
-        self.assertEqual(self.say("il/medora"), "Until January 3, 2027, Medora is split between 2 U.S. House districts: the 13th (Nikki Budzinski) with 99.6% of its land and "
-                         "the 15th (Mary E. Miller) with 0.4%. Land isn't people. As of December 24, 2026, Illinois's senators are A. One and B. Two.")
+        self.assertEqual(self.say("il/medora"), "Medora is split between 2 U.S. House districts: the 13th (Nikki Budzinski) with 99.6% of its land and "
+                         "the 15th (Mary E. Miller) with 0.4%. Land isn't people. Those terms end on January 3, 2027. As of December 24, 2026, Illinois's senators are A. One and B. Two.")
 
     def test_a_town_in_a_new_district_hears_both_with_the_day_it_changes(self):
         said = self.say("ut/salt-lake-city")
-        self.assertIn("Until January 3, 2027, Salt Lake City is split between 2 U.S. House districts: the 2nd (empty seat) with 67% of its land and the 1st (Blake D. Moore) with 33%.", said)
+        self.assertIn("Salt Lake City is split between 2 U.S. House districts: the 2nd (empty seat) with 67% of its land and the 1st (Blake D. Moore) with 33%.", said)
         self.assertTrue(said.endswith("Utah drew new districts. From January 3, 2027, Salt Lake City is in the 1st."), said)
 
     def test_a_town_that_stays_in_a_state_with_new_districts_hears_that_too(self):

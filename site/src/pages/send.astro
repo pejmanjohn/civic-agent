@@ -1,55 +1,71 @@
 ---
-/* /send?place=or/eugene&record=budget&link=https://… : says back what it understood, and has one button. It opens the
-   form on GitHub with the three fields filled. Nothing is sent or kept by this page. */
+/* /send: a link to an official page, from somebody with no agent and no account. /send?place=or/eugene&record=budget&link=…
+   fills it in. The Worker takes it at the same address and keeps the place, the record, the link and the day. */
 import { linkUrl } from '../../site.config.ts';
-import { states } from '../country/db.ts';
 import { order, record } from '../country/records.ts';
 import Page from '../layouts/Page.astro';
-const names = Object.fromEntries(states().map((s) => [s.id, s.name]));
 ---
-<Page title="Send a link" path="/send" description="Know where a town keeps one of its records? Paste the link, and an agent picks it up from there." listed={false} fix={false}>
-  <div class="wrap top send-page" data-form={linkUrl()} data-states={JSON.stringify(names)}>
-    <h1 class="qa big"><span class="q" id="send-q">Know where a record is?</span> <span class="a" id="send-a">Send the link.</span></h1>
-    <p class="dek" id="send-says">The next agent starts from there. It doesn’t light the map yet. For that, an agent has to add what is in it.</p>
+<Page title="Send a page" path="/send" description="Know where a town keeps one of its records? Paste the address, and an agent reads it. You need no account." fix={false}>
+  <div class="wrap top send-page" data-form={linkUrl()}>
+    <h1 class="qa big"><span class="q">Know where a record is?</span> <span class="a">Paste its address.</span></h1>
+    <p class="dek">An AI agent opens the page, copies what is in it, and adds it to the town’s page. You need no account, and we keep nothing about you.</p>
     <form class="fields" id="send-form">
-      <label>Place<input id="send-place" name="place" required pattern="[a-z]{2}(/[a-z0-9\-]+)*" placeholder="or/eugene" autocapitalize="off" spellcheck="false" /></label>
-      <label>Record<select id="send-record" name="record" required>{order.map((r) => <option value={r}>{record(r).name}</option>)}</select></label>
-      <label class="wide">Link to the official page<input id="send-link" name="link" type="url" required inputmode="url" placeholder="https://" /></label>
-      <p class="note wide" id="send-host"></p>
-      <p class="wide"><button class="btn">Send it with GitHub</button></p>
-      <p class="note wide">It opens a form on GitHub with these three filled in. You need a free account there. What you send is public, with the name on your account.</p>
+      <label class="wide">Which place?<span class="combo find"><input id="send-place" type="text" autocomplete="off" placeholder=" " readonly /><span class="hint" aria-hidden="true">City, county, school district or state</span></span></label>
+      <input type="hidden" name="place" id="send-id" />
+      <label>Which record?<select id="send-record" name="record" required>{order.filter((r) => r !== 'payments').map((r) => <option value={r} selected={r === 'budget'}>{record(r).name}</option>)}</select></label>
+      <label>Address of the page<input id="send-link" name="link" type="text" required inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" /></label>
+      <p class="wide"><button class="btn" type="submit">Send</button></p>
+      <p class="wide said" id="send-said" role="status"></p>
     </form>
+    <section id="send-next" hidden aria-labelledby="next-h">
+      <h2 class="qa m" id="next-h"><span class="q">What happens next?</span> <span class="a">An agent reads it.</span></h2>
+      <ol class="rows"><li>The next agent that takes this record opens your page and copies what is in it.</li><li>A machine finds every number on the page, and a second agent reads it again.</li><li>Then it is on <a id="send-page" href="/">the town’s page</a>, and anybody can ask about it.</li></ol>
+      <p class="links"><button class="btn" type="button" id="send-more">Send another page</button></p>
+    </section>
+    <p class="note or">Have a GitHub account? You can <a id="send-github" href={linkUrl()}>send it there</a> instead. That one is public, with your name on it, and a person looks at it.</p>
   </div>
 </Page>
 <script>
-  const box = document.querySelector<HTMLElement>('.send-page')!, get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T, asked = new URLSearchParams(location.search);
-  const place = get<HTMLInputElement>('send-place'), record = get<HTMLSelectElement>('send-record'), link = get<HTMLInputElement>('send-link'), host = get('send-host'), names = JSON.parse(box.dataset.states!) as Record<string, string>;
-  const address = (text: string) => { try { const u = new URL(/^[a-z]+:/i.test(text) ? text : `https://${text}`); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u : undefined; } catch { return undefined; } };
-  /** "Eugene, Oregon" from or/eugene, until the page of the place says its real name. */
-  const words = (id: string) => { const [st, ...rest] = id.split('/'), last = rest.at(-1)?.split('-').map((w) => (/^(of|and|the)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' '); return !names[st] ? '' : last ? `${last}, ${names[st]}` : names[st]; };
-  if (/^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/.test(asked.get('place') ?? '')) place.value = asked.get('place')!;
-  if ([...record.options].some((o) => o.value === asked.get('record'))) record.value = asked.get('record')!;
-  const given = address(asked.get('link')?.trim() ?? '');
-  if (given) link.value = given.href;
-  function say(name = words(place.value)) {
-    const u = address(link.value.trim()), what = record.selectedOptions[0].textContent!.toLowerCase();
-    get('send-q').textContent = name ? `${name}.` : 'Know where a record is?';
-    get('send-a').textContent = name ? `${what.charAt(0).toUpperCase()}${what.slice(1)}${u ? `, on ${u.hostname.replace(/^www\./, '')}.` : '.'}` : 'Send the link.';
-    host.textContent = !u ? '' : /\.(gov|mil)$/.test(u.hostname) ? 'This is an official government address.' : 'We can’t tell from this address whether the site is the place’s own. An agent will look.';
+  import { combo } from '../scripts/combo.ts';
+  import { none, places, words } from '../scripts/places.ts';
+  import { sendLink, tell } from '../scripts/send-link.ts';
+  const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T, asked = new URLSearchParams(location.search), ID = /^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/;
+  const form = get<HTMLFormElement>('send-form'), box = get<HTMLInputElement>('send-place'), place = get<HTMLInputElement>('send-id'), record = get<HTMLSelectElement>('send-record'), link = get<HTMLInputElement>('send-link'), said = get('send-said'), next = get('send-next'), page = get<HTMLAnchorElement>('send-page');
+  const choose = (id: string, name: string) => { place.value = id; box.value = name; page.href = `/${id}`; page.textContent = name ? `the page of ${name}` : 'the town’s page'; };
+  combo(box, { items: [], ask: places, pick: (hit) => { choose(hit.href!.slice(1).split('#')[0], hit.label); link.focus(); }, none });
+  box.addEventListener('input', () => { place.value = ''; });
+  if (ID.test(asked.get('place') ?? '')) {
+    const id = asked.get('place')!;
+    choose(id, id.includes('/') ? `${words(id.slice(id.lastIndexOf('/') + 1))}, ${id.slice(0, 2).toUpperCase()}` : id.toUpperCase());
+    fetch(`/${id}.json`).then((r) => (r.ok ? r.json() : undefined)).then((c?: { name?: string }) => { if (c?.name && place.value === id) choose(id, id.includes('/') && !id.startsWith('tribes/') ? `${c.name}, ${id.slice(0, 2).toUpperCase()}` : c.name); }).catch(() => {});
   }
-  say();
-  if (place.value) fetch(`/${place.value}.json`).then((r) => (r.ok ? r.json() : undefined)).then((c: { name?: string } | undefined) => { const st = place.value.split('/')[0]; if (c?.name) say(place.value.includes('/') && names[st] ? `${c.name}, ${names[st]}` : c.name); }).catch(() => {});
-  for (const x of [place, record, link]) x.addEventListener('input', () => say());
-  get('send-form').addEventListener('submit', (e) => {
+  if ([...record.options].some((o) => o.value === asked.get('record'))) record.value = asked.get('record')!;
+  if (asked.get('link')) link.value = asked.get('link')!.slice(0, 500);
+  /* The second way: the form on GitHub, with the same three things filled in. */
+  const github = get<HTMLAnchorElement>('send-github'), base = document.querySelector<HTMLElement>('.send-page')!.dataset.form!, fill = () => { github.href = `${base}&${new URLSearchParams({ place: place.value, record: record.value, link: link.value.trim() })}`; };
+  for (const x of [box, record, link]) x.addEventListener('input', fill);
+  fill();
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const u = address(link.value.trim());
-    if (u) location.href = `${box.dataset.form}&${new URLSearchParams({ place: place.value.trim(), record: record.value, link: u.href })}`;
+    fill();
+    if (!place.value) { said.textContent = 'Pick the place from the list first.'; box.focus(); return; }
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    said.textContent = 'Sending';
+    const answer = await sendLink(new FormData(form)).catch(() => undefined);
+    button.disabled = false;
+    if (!answer) { said.replaceChildren('We can’t take links right now. Try again in a minute, or ', Object.assign(document.createElement('a'), { href: github.href, textContent: 'send it with GitHub' }), '.'); return; }
+    tell(said, answer);
+    next.hidden = !answer.ok;
+    if (answer.ok) { link.value = ''; next.scrollIntoView({ block: 'nearest' }); }
   });
+  get('send-more').addEventListener('click', () => { next.hidden = true; said.textContent = ''; link.focus(); });
 </script>
 <style>
   .top { padding-block: clamp(26px, 3.2vw, 46px) clamp(44px, 6vw, 90px); } .top .qa { max-width: 20em; } .dek { margin-top: 18px; }
   .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; max-width: 720px; margin-top: 30px; } .fields .wide { grid-column: 1 / -1; margin: 0; }
-  .fields label { display: grid; gap: 6px; font-weight: 700; } .fields input, .fields select { height: 50px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: var(--lift); color: var(--ink); font: 400 17px/1 var(--text); min-width: 0; width: 100%; }
-  .fields .btn { font-size: 18px; padding: 13px 22px; }
+  .fields label { display: grid; gap: 6px; font-weight: 700; align-content: start; } .fields input, .fields select { height: 52px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: var(--lift); color: var(--ink); font: 400 17px/1 var(--text); min-width: 0; width: 100%; }
+  .fields .btn { font-size: 19px; padding: 13px 30px; } .said { font-size: 18px; font-weight: 600; min-height: 1.5em; }
+  #send-next { max-width: 720px; border-top: 5px solid var(--ink); margin-top: 26px; padding-top: 16px; } #send-next ol { margin: 14px 0 20px; } .or { margin-top: 34px; max-width: 44em; }
   @media (max-width: 560px) { .fields { grid-template-columns: minmax(0, 1fr); } .fields .btn { width: 100%; } }
 </style>

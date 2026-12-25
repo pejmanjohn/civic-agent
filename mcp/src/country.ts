@@ -32,8 +32,8 @@ const other: Record<string, RegExp> = {
     /\b(?:students|kids|schools?|scores?)\b.*\b(?:doing better|getting better|improv\w*|learning more|paying off|worth it)\b/,
   "what-cities-spend-most-on":
     /\bspends? (?:the )?most(?: of)?(?: its| the| my| our)?(?: money)? on\b|\b(?:biggest|largest) (?:bill|expense|cost)s?\b|\bwhere does (?:my|our|the) (?:city|town|county)[’']?s? money go\b/,
-  "how-many-governments":
-    /\bhow many (?:local )?(?:governments|taxing (?:districts|bodies)|special districts|public bodies)\b/,
+  "special-districts-where-i-live":
+    /\bhow many (?:local )?(?:governments|taxing (?:districts|bodies)|special districts|public bodies)\b|\bspecial districts?\b/,
 };
 const filler = new Set(
   "about are been country does doing from have how into is it its many more most much my national not now of our people place really the they united states usa was what when where which who why with year years".split(

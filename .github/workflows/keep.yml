@@ -2,25 +2,46 @@ name: Keep everything up to date
 on:
   schedule:
     - cron: "3-59/10 * * * *"
+  # What nobody waits for, such as extract.py let go on by the owner, is seen by the clock.
   workflow_run:
-    workflows: [Check a contribution, Run what a change brings, Read a record by lot, Publish]
-    types: [requested, completed]
+    workflows: [Check a contribution, Read a record by lot, Publish]
+    types: [completed]
   workflow_dispatch:
 
 permissions: {}
 
-# The only job that answers, labels and writes live.json, so nothing it knows can be out of date and nobody races it. One runs and one waits.
-# The one that waits takes in everything that came before it, however much that is.
-concurrency:
-  group: keep
-  cancel-in-progress: false
-
 jobs:
-  keep:
-    name: Collect, decide and answer
+  # While the writer is at work, a new record needs no run of its own. This says so and ends green, so GitHub has almost nothing to cancel.
+  ask:
+    name: Is the writer at work?
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      needed: ${{ steps.ask.outputs.needed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github/ci
+      - id: ask
+        run: python3 -I .github/ci/stay.py ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # The only job that answers, labels and writes live.json, so nothing it knows can be out of date and nobody races it. One runs and one waits.
+  keep:
+    name: Collect, decide and answer
+    needs: ask
+    if: ${{ !cancelled() && (needs.ask.result == 'failure' || needs.ask.outputs.needed == 'yes') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: keep
+      cancel-in-progress: false
     permissions:
       actions: read
       contents: write
@@ -31,7 +52,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - run: python3 -I .github/ci/keep.py
+      - run: python3 -I .github/ci/stay.py
         env:
           CIVIC_OFFLINE: "1"
           GH_TOKEN: ${{ github.token }}

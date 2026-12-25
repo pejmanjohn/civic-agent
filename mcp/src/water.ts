@@ -9,8 +9,8 @@ const partner: Record<string, string> = {
 const count = (n: number) => n.toLocaleString("en-US");
 const said = (measure: string, n: number) =>
   measure.endsWith("_unsure")
-    ? `${count(n)} ${n === 1 ? "system" : "systems"} with no health violation missed a test, so nobody can be sure about ${n === 1 ? "that one" : "those"}.`
-    : `The EPA also lists ${count(n)} ${n === 1 ? "violation" : "violations"} for missed or late tests, so nobody can be sure that the water met every limit.`;
+    ? `${count(n)} ${n === 1 ? "system" : "systems"} with no health violation missed a test, so the record can’t say if ${n === 1 ? "that one" : "those"} met every limit.`
+    : `The EPA also lists ${count(n)} ${n === 1 ? "violation" : "violations"} for missed or late tests. Where a test was missed, the record can’t say if the water met the limit.`;
 
 /** What has to be said beside a count of health violations, when there are tests that were missed. */
 export async function untested(

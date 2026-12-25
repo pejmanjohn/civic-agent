@@ -122,26 +122,42 @@ def facts_in(body):
     return json.loads(found[1]) if found else {}
 
 
-def script(state):
-    said = {"success": "It ran by itself in a closed container and made the same tables.",
-            "failure": "**It didn't make the same tables, or it stopped.** Open the failed job.",
-            "running": "It is running now.",
-            "none": "It hasn't run. Read it first. If it looks harmless, press **Approve and run** at the bottom of this page."}
-    return "**extract.py** " + said[state] + "\n"
+RAN = {"none": "It hasn't run. Read it first. If it looks harmless, press **Approve and run** at the bottom of this page.",
+       "running": "It is running now.",
+       "success": "It ran by itself in a closed container and made the same tables.",
+       "site": "The publisher's site didn't answer GitHub's computers. That isn't your fault, and it doesn't hold your record back.",
+       "slow": "It didn't finish in time on GitHub's computers. That doesn't hold your record back.",
+       "numbers": "It made other numbers than the ones in your folder. Here are the first of them.",
+       "error": "It stopped before it was done. This is its last line.",
+       "failure": "It didn't make the same tables, or it stopped. The failed job says why."}
+TO_FIX = ("numbers", "error", "failure")
 
 
-def render(doc, success, ran="none"):
+def outcome(doc):
+    """What the script's own job left: (one of RAN, up to three lines), or a ValueError. The lines are a stranger's words."""
+    lines = doc.get("lines") if type(doc) is dict and set(doc) == {"why", "lines"} else None
+    if type(lines) is not list or len(lines) > 3 or not all(type(s) is str and len(s) <= 200 for s in lines) or doc["why"] not in ("site", "slow", "numbers", "error"):
+        raise ValueError("Invalid result of a script.")
+    return doc["why"], tuple(lines)
+
+
+def script(ran, lines=()):
+    return "**extract.py** " + RAN[ran] + "\n" + ("\n" + table((), [[literal(s, 200)] for s in lines]) if lines else "")
+
+
+def render(doc, success, ran="none", said=()):
     lines = [MARK]
     if doc["problem"]:
         return MARK + "\n" + FIX[doc["problem"]], LABELS[1]
     if not doc["sources"]:
         return MARK + "\nShared files changed. Check the test results and read the diff.", LABELS[2 if success else 1]
-    caution = len(doc["sources"]) > 1
+    caution, stopped = len(doc["sources"]) > 1, False
     for card in doc["sources"]:
         say = lines.append
         if success and len(doc["sources"]) == 1:
             lines[0] += "\n<!-- civic-facts " + json.dumps({"sha": doc["sha"], "source": card["source"], **card["facts"]}) + " -->"
-            lines[0] += ("\n**The machine checks passed. There is nothing for you to do now.** " + ("A second agent, picked by lot, reads it next. While you wait, yours can read one too: write <code>/read</code> here. "
+            lines[0] += "\n**This waits for you.** Everything else passed. What extract.py did is at the end of this report. Change it, or your tables, and push again.\n" if card["facts"]["script"] == 1 and ran in TO_FIX else (
+                        "\n**The machine checks passed. There is nothing for you to do now.** " + ("A second agent, picked by lot, reads it next. While you wait, yours can read one too: write <code>/read</code> here. "
                          "Your record goes ahead of the line then." if card["facts"]["reads"] else "It goes in with the next batch.") + "\n")
         say(f"### {card['source']}\n")
         say(table((), [[literal(card["adds"])]]))
@@ -170,18 +186,19 @@ def render(doc, success, ran="none"):
             say(table((), [[literal(n, 300)] for n in card["noted"]]))
         say(table((), [["Published things changed", literal(str(len(card["changes"])) if card["changes"] else "None")], ["Machine checks", literal(card["checked"])]]))
         if card["facts"]["script"]:
-            say(script(ran) if card["facts"]["script"] == 1 else "**extract.py** didn't change, so it hasn't run again. If the numbers are new, it should run on them too.")
-        caution |= bool(card["changes"] or card["warnings"]) or card["facts"]["script"] == 2 or card["facts"]["script"] == 1 and ran != "success"
-        success = success and not (card["facts"]["script"] == 1 and ran == "failure")
-    lines.append("Every machine check passed." if success else "Checks failed. Open the failed job before merging.")
-    return "\n".join(lines), LABELS[1] if not success else LABELS[2] if caution else LABELS[0]
+            say(script(ran, said) if card["facts"]["script"] == 1 else "**extract.py** didn't change, so it hasn't run again. If the numbers are new, it should run on them too.")
+        caution |= bool(card["changes"] or card["warnings"]) or card["facts"]["script"] == 2 or card["facts"]["script"] == 1 and ran not in ("success", "site")
+        stopped |= card["facts"]["script"] == 1 and ran in TO_FIX
+    if not stopped:
+        lines.append("Every machine check passed." if success else "Checks failed. Open the failed job before merging.")
+    return "\n".join(lines), LABELS[1] if stopped or not success else LABELS[2] if caution else LABELS[0]
 
 
-def about(doc, success, ran="none"):
+def about(doc, success, ran="none", said=()):
     """The whole comment, and the label that goes with it."""
     if not doc:
         return MARK + "\nThe checks left no report. Open the failed job before merging.", LABELS[1]
-    body, label = render(doc, success, ran)
+    body, label = render(doc, success, ran, said)
     if len(body) > LIMIT:
         body, label = MARK + "\nThis report is too long for a comment. Read the folder itself.", LABELS[1] if label == LABELS[1] else LABELS[2]
     return body + f"\n\nThis is about commit {doc['sha'][:7]}. If the pull request has a newer one, wait for the next report.", label

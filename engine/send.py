@@ -26,6 +26,7 @@ BIGGEST = 50_000_000
 START, END = "<!-- civic send -->", "<!-- /civic send -->"
 SECOND = "<!-- civic second look -->"
 LINK_FORM = f"https://github.com/{github.REPO}/issues/new?template=link.yml"
+WRONG_FORM = f"https://github.com/{github.REPO}/issues/new?template=correction.yml"
 NAMELESS = "<!-- civic no name -->"
 NAMED = "Your GitHub name shows on what you add, on the map and beside the record."
 UNNAMED = "Your name stays off civic.sh. GitHub itself still shows who sent it."
@@ -235,6 +236,33 @@ def send(result, seen, job: str = "", agent: str = "", named: bool = True, secon
         raise Stop(f"GitHub's sign-in has run out. {so_far[-1]} Next: gh auth login --hostname github.com --web\nThen: {again}") from None
     except Refused as error:
         raise Stop(f"{'Git' if str(error).startswith(('fatal', 'error')) else 'GitHub'} said no: {str(error).rstrip('.')}. {so_far[-1]} Your work is saved here. When that is settled, run the same line again:\n  {again}") from None
+
+
+def withdraw(name: str) -> str:
+    """Take back a record that hasn't gone in yet, by closing the person's own pull request. Their folder and their copy on GitHub stay."""
+    if not hand._item({"id": name}):
+        raise Stop(f'"{name}" isn\'t the address of a record, such as id/boise/budget.')
+    pulls = f"repos/{github.REPO}/pulls"
+    try:
+        me, missing = needs()
+        if not me:
+            raise Stop("\n".join(["To take one back, sign in to GitHub first:", *(f"  {fix}" for _, fixes in missing for fix in fixes)]))
+        mine = next((p for p in _pulls() if p.by == me["login"] and p.files and all(str(f).startswith(f"places/{name}/") for f in p.files)), None)
+        if mine:
+            _gh(f"{pulls}/{mine.number}", "PATCH", {"state": "closed"})
+            return (f"Taken back. {name} won't go in: {mine.url}\nGitHub keeps the closed page, and people can still read what was in it. "
+                    f"Changed your mind again? ./civic send {name}")
+        try:
+            _gh(f"repos/{github.REPO}/contents/places/{name}?ref=main")
+        except Refused:
+            raise Stop(f"You have nothing open for {name}, so there is nothing to take back.") from None
+        raise Stop(f"{name} went in already, so it can't be taken back from here. Say what is wrong with it, or ask for it to come out: {WRONG_FORM}")
+    except Lost:
+        raise Stop(f"GitHub can't be reached, so it wasn't taken back yet. Run the same line again: ./civic send {name} --withdraw") from None
+    except SignedOut:
+        raise Stop(f"GitHub's sign-in has run out. Next: gh auth login --hostname github.com --web\nThen: ./civic send {name} --withdraw") from None
+    except Refused as error:
+        raise Stop(f"GitHub said no: {str(error).rstrip('.')}. It wasn't taken back. You can also close it yourself, at the bottom of its page.") from None
 
 
 def _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, alone) -> Done:
@@ -570,7 +598,7 @@ def _ending(result, page, done, published) -> str:
     hours = counts.get("hours_to_merge")
     wait = f"Lately that has taken about {_long(hours)}. " if isinstance(hours, (int, float)) and hours > 0 else ""
     lines.append(f"{wait}GitHub will email you when it is in.")
-    lines.append(SIGNED)
+    lines += [SIGNED, f"Changed your mind? Until it goes in, this takes it back: ./civic send {s.id} --withdraw"]
     return "\n".join([*lines, "", "Tokens to spare? This takes whatever is needed most, and keeps going until you stop it: ./civic next --keep-going"])
 
 

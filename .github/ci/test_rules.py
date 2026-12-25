@@ -1,13 +1,18 @@
 """The rules that keep strangers, mistakes and bills out: what the workflow files may do, who reads what, what goes on which list."""
+import gzip
+import io
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from pretend import BOISE, NEIGHBOR, World, git, person
 import auto
@@ -22,6 +27,7 @@ import proposed
 import read
 import report
 import standing
+import stay
 import today
 import weekly
 from engine import source
@@ -50,12 +56,12 @@ class Files(unittest.TestCase):
             kept = re.findall(r"(?s)actions/upload-artifact@.*?path: (\S+).*?retention-days: (\d+)", text)
             self.assertEqual(text.count("upload-artifact@"), len(kept), f"{name}: every stored file says how long it stays.")
             for path, days in kept:
-                self.assertRegex(path, r"^(report|read|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
+                self.assertRegex(path, r"^(report|read|script|\$\{\{ runner\.temp \}\}/weekly)\.json$|^\$\{\{$", f"{name}: only one small file may be stored.")
                 self.assertLessEqual(int(days), 15)
 
     def test_every_script_starts_the_way_its_workflow_starts_it(self):
         """With -I, Python doesn't look beside the script or in this folder, so each one has to say where its neighbors are."""
-        used = sorted({(flag, name) for text in FILES.values() for flag, name in re.findall(r"python3 (-I )?(?:trusted/)?\.github/ci/(\w+\.py)", text)})
+        used = sorted({("-I ", "keep.py")} | {(flag, name) for text in FILES.values() for flag, name in re.findall(r"python3 (-I )?(?:trusted/)?\.github/ci/(\w+\.py)", text)})
         self.assertGreater(len(used), 11)
         started = [(name, subprocess.Popen([sys.executable, *flag.split(), "-c", f"import runpy; runpy.run_path('.github/ci/{name}', run_name='only imported')" if flag else
                                             f"import sys; sys.path.insert(0, '.github/ci'); import {name[:-3]}"], stderr=subprocess.PIPE, text=True)) for flag, name in used]
@@ -68,7 +74,7 @@ class Files(unittest.TestCase):
                 self.assertRegex(used, r"^actions/[a-z-]+@[0-9a-f]{40}$", name)
 
     def test_a_job_that_can_write_runs_only_our_code_from_main(self):
-        # The one file that may use the event GitHub blocks until the owner allows it. The landing doesn't use it yet.
+        # The one file that may use the event GitHub blocks until the owner allows it. Not yet.
         self.assertLessEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request_target:", t)}, {"check.yml"})
         self.assertEqual({n for n, t in FILES.items() if re.search(r"(?m)^  pull_request:", t)}, {"check.yml", "code.yml"})
         for name, text in FILES.items():
@@ -77,8 +83,7 @@ class Files(unittest.TestCase):
             head = re.search(r"(?ms)^permissions:(.*?)^\S", text)[1].strip()
             self.assertIn(head, ("{}", "contents: read"), f"{name}: every right to write is given to one job.")
             if name != "code.yml":
-                landing = text.count("path: itself")          # Only in the pull request that brings all this.
-                self.assertEqual(text.count("actions/checkout@") - landing, len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
+                self.assertEqual(text.count("actions/checkout@"), len(re.findall(r"ref: (?:main|\$\{\{ needs\.release\.outputs\.revision \}\})$", text, re.M)), name)
         self.assertNotRegex(FILES["code.yml"], r"secrets\.|github\.token|: write")
         self.assertNotRegex(FILES["check.yml"], r"secrets\.|github\.token|GH_TOKEN|: write")
         self.assertEqual([n for n, t in FILES.items() if "secrets." in t], ["publish.yml"])
@@ -133,6 +138,18 @@ class Files(unittest.TestCase):
             self.assertRegex(FILES[name], r"group: merge\n +queue: max")
         # Stopping may never wait for what it has to stop.
         self.assertNotIn("concurrency", FILES["merge.yml"][FILES["merge.yml"].index("  hear:"):FILES["merge.yml"].index("  merge:\n    name")])
+
+    def test_a_record_wakes_the_writer_once(self):
+        """The first evening it was four times, and half of its runs were cancelled ones."""
+        text = FILES["keep.yml"]
+        self.assertNotIn("concurrency", text[:text.index("  keep:\n")])               # Asking never waits, and is never cancelled.
+        self.assertRegex(text, r"(?s)  keep:\n.*needs: ask\n.*group: keep\n +cancel-in-progress: false")
+        self.assertGreater(60 * int(re.findall(r"timeout-minutes: (\d+)", text)[1]), (stay.MOST + stay.CALM).total_seconds() + stay.ONE_LOOK)
+        wakes = re.search(r"(?ms)^  workflow_run:\n(.*?)^  \w", text)[1]
+        self.assertIn("types: [completed]", wakes)
+        self.assertNotIn("Run what a change brings", wakes)
+        for name in re.search(r"workflows: \[(.*?)\]", wakes)[1].split(", "):
+            self.assertTrue(any(t.startswith(f"name: {name}\n") for t in FILES.values()), name)
 
     def test_only_one_job_answers_and_writes_live_json(self):
         writers = {n for n, t in FILES.items() if "issues: write" in t}
@@ -242,27 +259,37 @@ class Lot(unittest.TestCase):
 
     def draw(self, days=0, **more):
         given = self.AT - timedelta(days=days)
-        return {"draw": f"d{days}", "reader_id": 200, "given": ledger.stamp(given), "until": ledger.stamp(given + timedelta(hours=48)), "source": BOISE, "tree": "c" * 40, **more}
+        return {"draw": f"d{days}", "reader_id": 200, "given": ledger.stamp(given), "until": ledger.stamp(given + timedelta(hours=48)), "source": BOISE, "tree": "c" * 40, "pull": 7, "sha": pull(7).sha, **more}
 
     def book(self, *draws, done=()):
         return {"draws": list(draws), "done": list(done), "orders": [], "auto": [], "on": []}
 
     def test_one_at_a_time_and_one_other_a_day(self):
         held = self.draw(1)
-        self.assertEqual(read.turn(self.book(held), 200, False, self.AT), held)
-        self.assertIsNone(read.turn(self.book(held), 200, True, self.AT))
+        self.assertEqual(read.turn(self.book(held), 200, False, self.AT, [pull(7)]), held)
+        self.assertIsNone(read.turn(self.book(held), 200, True, self.AT, [pull(7)]))
         with self.assertRaisesRegex(read.No, "once a day"):
-            read.turn(self.book(held, self.draw(0, instead="d1")), 200, True, self.AT)
-        self.assertIsNone(read.turn(self.book(held), 300, False, self.AT))
+            read.turn(self.book(held, self.draw(0, instead="d1")), 200, True, self.AT, [pull(7)])
+        self.assertIsNone(read.turn(self.book(held), 300, False, self.AT, [pull(7)]))
+
+    def test_a_record_that_changed_or_went_in_is_let_go(self):
+        """Or an agent would be given the old one again and again, and told each time that it is an older one."""
+        for pulls in ([], [replace(pull(7), sha="e" * 40)]):
+            self.assertIsNone(read.turn(self.book(self.draw(1)), 200, False, self.AT, pulls))
+            self.assertIsNone(read.turn(self.book(self.draw(3), self.draw(2), self.draw(1)), 200, False, self.AT, pulls))              # It isn't their fault.
+        there = self.draw(1, pull=None)
+        for tree, held in (("c" * 40, there), ("d" * 40, None)):
+            with patch.object(read.proposed, "tree", lambda where, name: tree):
+                self.assertEqual(read.turn(self.book(there), 200, False, self.AT), held)
 
     def test_three_unread_ones_and_the_account_waits_a_week(self):
         three = [self.draw(9), self.draw(7), self.draw(5)]
         with self.assertRaisesRegex(read.No, "January 4"):
-            read.turn(self.book(*three, self.draw(-1, given="2026-12-26T08:00:00Z", until="2026-12-28T08:00:00Z")), 200, False, ledger.when("2026-12-29T00:00:00Z"))
+            read.turn(self.book(*three, self.draw(-1, given="2026-12-26T08:00:00Z", until="2026-12-28T08:00:00Z")), 200, False, ledger.when("2026-12-29T00:00:00Z"), [pull(7)])
         with self.assertRaises(read.No):
-            read.turn(self.book(*three), 200, False, self.AT)
-        self.assertIsNone(read.turn(self.book(*three, done=[{"done": "d5"}]), 200, False, self.AT))
-        self.assertIsNone(read.turn(self.book(*three), 200, False, self.AT + timedelta(days=10)))
+            read.turn(self.book(*three), 200, False, self.AT, [pull(7)])
+        self.assertIsNone(read.turn(self.book(*three, done=[{"done": "d5"}]), 200, False, self.AT, [pull(7)]))
+        self.assertIsNone(read.turn(self.book(*three), 200, False, self.AT + timedelta(days=10), [pull(7)]))
 
     def test_what_can_be_drawn(self):
         def waiting(p, book=None, known=True, no=(200,)):
@@ -278,13 +305,37 @@ class Lot(unittest.TestCase):
         self.assertEqual((waiting(votes, known=False), waiting(votes)), ([], [(4, 7)]))
 
     def test_two_accounts_do_not_vouch_for_each_other(self):
-        done = lambda reader, author, day=10, times=1: [{"done": "x", "reader_id": reader, "author_id": author, "read": f"2026-12-{day:02}T00:00:00Z"}] * times
+        done = lambda reader, author, day=10, times=1, pull=7: [{"done": "x", "pull": pull, "reader_id": reader, "author_id": author, "read": f"2026-12-{day:02}T00:00:00Z"}] * times
         apart = lambda *lines: read.apart(self.book(done=[l for some in lines for l in some]), 200, self.AT)
         self.assertEqual(apart(done(200, 100), done(300, 200), done(5, 6)), {100, 200, 300})
         self.assertEqual(read.apart(self.book(done=[{**done(200, 400)[0], "read": "2026-11-01T00:00:00Z"}]), 200, self.AT), {200})
         # Somebody who sends a lot is read by one account at most one time in ten.
         self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=27)), {100, 200})
         self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=37)), {200})
+        self.assertEqual(apart(done(200, 100, pull=None), done(300, 200, pull=None)), {200})
+
+    def test_a_record_that_waits_comes_before_a_thousand_that_are_in(self):
+        there = [(8, f"wa/{n}/budget", None, "", "", "", 0) for n in range(1000)]
+        with patch.object(read, "published", lambda folder, down: there), patch.object(read.reading, "mark", lambda folder: ""), patch.object(read.proposed, "tree", lambda where, name: ""), \
+                patch.object(graph, "authors", lambda name: set()), patch.object(ledger, "reads_of", lambda folder, name: []):
+            drawn = lambda pulls, known: sum(bool(read.lot(".", self.book(), pulls, 200, "reader", known, False, self.AT)[0]["pull"]) for _ in range(400))
+            crowd = [pull(n, f"id/town{n}/budget", author=1000 + n) for n in range(7, 12)]
+            # 360, give or take. Six times the usual spread is left on both sides.
+            for pulls, known in (([pull(7)], True), (crowd, False)):
+                self.assertTrue(320 < drawn(pulls, known) < 395)
+            # A new account isn't steered to the one record that waits.
+            self.assertLess(drawn([pull(7)], False), 20)
+
+    def test_an_agent_can_go_on_reading_what_is_in(self):
+        """One account may have sent every record there is, or nobody knows who did. Either way the second read is as good as the first."""
+        for author in (100, 0):
+            book = self.book()
+            for n in range(20):
+                book["draws"].append(self.draw(0, draw=f"n{n}", author_id=author, pull=None))
+                self.assertEqual(read.meant(book, 200, {"draw": f"n{n}"})["draw"], f"n{n}")
+                book["done"].append({"done": f"n{n}", "pull": None, "reader_id": 200, "author_id": author, "read": ledger.stamp(self.AT)})
+        with self.assertRaisesRegex(read.No, "your own record"):
+            read.meant(self.book(self.draw(0, author_id=200, pull=None)), 200, {"draw": "d0"})
 
     def test_how_many_reads(self):
         facts = {**FACTS, "reads": 2}
@@ -566,6 +617,56 @@ class Notes(World):
             self.assertIn(label, hub.labels(7))
         self.assertEqual(len(hub.comments[7]), 1)
 
+    def test_a_script_that_came_out_differently(self):
+        hub = self.hub
+        hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
+        sha = hub.pulls[7]["head"]["sha"]
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card]})}))
+        left = lambda why, *lines: ("script", {"script.json": json.dumps({"why": why, "lines": lines})})
+        for conclusion, file, words, never, label in (
+                ("failure", left("error", "KeyError: <b>@someone</b>"), "<code>KeyError: &lt;b&gt;@someone&lt;/b&gt;</code>", "nothing for you to do", "waiting on contributor"),
+                ("failure", left("numbers", "one", "two", "three"), "It made other numbers than the ones in your folder.", "nothing for you to do", "waiting on contributor"),
+                ("failure", left("numbers", *"four"), "The failed job says why", "<code>f</code>", "waiting on contributor"),
+                ("success", left("slow", "It took longer than 160 seconds."), "That doesn't hold your record back.", "This waits for you", "look closely"),
+                ("success", left("site", "timed out"), "That isn't your fault, and it doesn't hold your record back.", "This waits for you", "ready"),
+                ("success", None, "made the same tables", "timed out", "ready")):
+            hub.later(minutes=5)
+            hub.run(report.CODE, "pull_request", sha, conclusion, file)
+            self.keep()
+            self.assertIn(words, hub.last(7))
+            self.assertNotIn(never, hub.last(7))
+            self.assertEqual(hub.labels(7) & set(report.LABELS), {label})
+        self.assertEqual(len(hub.comments[7]), 1)
+
+    def test_a_hundred_files_with_the_same_name_hide_nothing(self):
+        """Anybody may store small files, and only the newest hundred come in one answer."""
+        hub, facts = self.hub, {**FACTS, "script": 1}
+        hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
+        sha = hub.pulls[7]["head"]["sha"]
+        hub.run(report.CODE, "pull_request", sha, "success", ("script", {"script.json": json.dumps({"why": "slow", "lines": ["It took longer than 160 seconds."]})}))
+        hub.later(minutes=1)
+        for n in range(100):
+            hub.run("x.yml", "push", "f" * 40, files=("script", {"script.json": "{}"}))
+        state = {"pulls": {7: graph.Pull(7, "neighbor", 100, BOISE, True, (), sha, False, frozenset(), "", "", facts=facts)}}
+        keep.scripts(state)
+        self.assertEqual((state["pulls"][7].ran, state["pulls"][7].result), ("slow", "look closely"))
+
+    def test_a_second_try_that_works_replaces_what_the_first_one_left(self):
+        hub = self.hub
+        hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
+        sha = hub.pulls[7]["head"]["sha"]
+        card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card]})}))
+        run = hub.run(report.CODE, "pull_request", sha, "failure", ("script", {"script.json": json.dumps({"why": "error", "lines": ["KeyError"]})}))
+        self.keep()
+        self.assertIn("KeyError", hub.last(7))
+        hub.later(minutes=5)
+        run.update(conclusion="success", run_attempt=2, run_started_at=hub.now)
+        self.keep()
+        self.assertIn("made the same tables", hub.last(7))
+        self.assertNotIn("KeyError", hub.last(7))
+
     def test_a_report_that_github_threw_away(self):
         """The owner lets extract.py go on after four days. GitHub keeps the report for three."""
         hub = self.hub
@@ -646,28 +747,178 @@ class Weekly(World):
                 today.shaped(wrong)
 
 
-class Script(unittest.TestCase):
-    def test_it_runs_alone_and_its_tables_are_compared(self):
-        with tempfile.TemporaryDirectory() as root:
-            git(root, "init", "-q")
-            git(root, "commit", "-qm", "main", "--allow-empty")
-            folder = Path(root) / f"places/{BOISE}"
-            folder.mkdir(parents=True)
-            (folder / "extract.py").write_text("print()")
-            (folder / "source.json").write_text("{}")
-            (folder / "figures.csv").write_text("10")
-            git(root, "add", "-A")
-            git(root, "commit", "-qm", "work")
-            given = []
+class Stay(World):
+    """The writer stays while things happen. Whatever happens while its promise holds, it still sees."""
 
-            def run(copy, made="10"):
-                given.append({p.name for p in copy.iterdir()})
-                (copy / "figures.csv").write_text(made)
-            with patch("extract.run", run), patch("builtins.print"):
-                extract.main(Path(root))
-            self.assertEqual(given, [{"extract.py", "source.json"}])          # Not the answer.
-            with patch("extract.run", lambda copy: run(copy, "11")), self.assertRaisesRegex(SystemExit, "exact files it creates"):
-                extract.main(Path(root))
+    def play(self, happens, event="workflow_run", takes=20):
+        """Things happen at these seconds, and each starts a run, as GitHub would. Returns (when a look began, which things started the writer again)."""
+        start, looks, again, seen, waiting = self.hub.at, [], [], set(), []
+        self.told = io.StringIO()
+        at = lambda: (self.hub.at - start).total_seconds()
+        left = sorted(happens)
+
+        def pass_until(moment):
+            while left and left[0] <= moment:
+                second = left.pop(0)
+                self.hub.at = max(self.hub.at, start + timedelta(seconds=second))
+                out = self.home / "output"
+                out.write_text("")
+                with patch.dict(os.environ, GITHUB_OUTPUT=str(out)), redirect_stdout(self.told):
+                    stay.ask(self.hub.at)
+                if "needed=yes" in out.read_text():
+                    waiting.append(second)
+                    again.append(second)
+            self.hub.at = max(self.hub.at, start + timedelta(seconds=moment))
+
+        def look():
+            began = at()
+            looks.append(began)
+            pass_until(began + takes)
+            new = {s for s in happens if s <= began} - seen
+            seen.update(new)
+            waiting[:] = [s for s in waiting if s > began]
+            return bool(new)
+        with patch("stay.look", look), patch("stay.now", lambda: self.hub.at), patch("stay.time", Mock(sleep=lambda s: pass_until(at() + s))), patch.dict(os.environ, GITHUB_EVENT_NAME=event):
+            stay.main()
+            alone = list(again)
+            while waiting or left:                     # The run that waited for the writer to leave, or the next one after it.
+                pass_until(0 if waiting else left[0])
+                stay.main()
+        self.assertEqual(seen, set(happens))
+        return looks, alone
+
+    def test_one_run_sees_everything_that_happens_while_it_stays(self):
+        looks, again = self.play([0, 5, 31, 90, 200, 333, 480])
+        self.assertEqual(again, [])
+        self.assertLess(looks[-1], 480 + 260)
+
+    def test_nothing_is_lost_at_the_moment_it_leaves(self):
+        for last in (146, 151, 169, 171, 185, 190, 192, 195, 260):
+            with self.subTest(last):
+                self.play([0, last, last + 1])
+        self.play([0, 180], takes=45)              # It leaves after a look that began before the promise was over. That look could not have seen this.
+
+    def test_it_leaves_at_last_however_busy_it_is(self):
+        with patch.object(stay, "MOST", timedelta(minutes=10)):
+            looks, again = self.play(range(0, 1500, 30))
+        self.assertTrue(again)
+        self.assertGreater(again[0], 600, self.told.getvalue())
+
+    def test_the_clock_finds_nothing_and_leaves(self):
+        with patch("stay.promise") as promise:
+            self.assertEqual(self.play([], "schedule"), ([0.0], []))
+        promise.assert_not_called()
+
+    def test_without_a_promise_everything_runs_as_before(self):
+        with patch("stay.git", side_effect=OSError("refused")), redirect_stdout(io.StringIO()):
+            _, again = self.play([0, 60, 70])
+        self.assertEqual(again, [0, 60, 70])
+
+    def test_keep_says_whether_it_had_something_to_do(self):
+        busy = self.home / "busy"
+        with patch.dict(os.environ, BUSY=str(busy)):
+            self.hub.pull(7, self.folder())
+            for there in (True, False):
+                self.hub.later(minutes=1)
+                self.keep()
+                self.assertEqual(busy.exists(), there)
+                busy.unlink(missing_ok=True)
+            self.check(7)
+            self.hub.later(minutes=1)
+            self.keep()
+        self.assertTrue(busy.exists())
+
+
+class Script(unittest.TestCase):
+    ROWS = "place,measure,category,period_type,period,value,status,through,doc\n1,taxes,,calendar,2025,10,actual,,a\n1,taxes,,calendar,2024,9,actual,,a\n"
+
+    def setUp(self):
+        self.root = self.enterContext(tempfile.TemporaryDirectory())
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.enterContext(tempfile.TemporaryDirectory()))
+        git(self.root, "init", "-q")
+        git(self.root, "commit", "-qm", "main", "--allow-empty")
+        self.folder = folder = Path(self.root) / f"places/{BOISE}"
+        folder.mkdir(parents=True)
+        (folder / "extract.py").write_text("print()")
+        (folder / "source.json").write_text("{}")
+        (folder / "figures.csv").write_text(self.ROWS)
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-qm", "work")
+        self.given = []
+
+    def enterContext(self, manager):                  # Python 3.11 has this one.
+        value = manager.__enter__()
+        self.addCleanup(manager.__exit__, None, None, None)
+        return value
+
+    def out(self, *made):
+        """What the job says and leaves when the script makes these files, one after another. An exception is a script that stops."""
+        left, said = list(made), []
+
+        def run(copy):
+            self.given.append({p.name for p in copy.iterdir()})
+            make = left.pop(0)
+            if isinstance(make, Exception):
+                raise make
+            make(copy)
+        extract.SAID.unlink(missing_ok=True)
+        with patch("extract.run", run), patch("extract.time.sleep"), patch("builtins.print", lambda *a, **k: said.append(str(a[0]))):
+            try:
+                extract.main(Path(self.root))
+                red = False
+            except SystemExit:
+                red = True
+        return red, "\n".join(said), json.loads(extract.SAID.read_text()) if extract.SAID.is_file() else None
+
+    def test_it_runs_alone_and_a_second_time_when_it_stops(self):
+        red, said, left = self.out(extract.Stopped("site", ["timed out"]), lambda copy: (copy / "figures.csv").write_text(self.ROWS))
+        self.assertEqual((red, said, left), (False, "The same tables came out.", None))
+        self.assertEqual(self.given, [{"extract.py", "source.json"}] * 2)          # Not the answer, and the second try is as clean as the first.
+
+    def test_the_same_rows_in_another_order_and_another_packing_are_the_same(self):
+        head, *rows = self.ROWS.splitlines()
+        mixed = "\r\n".join([head, *reversed(rows)]) + "\r\n"
+        self.assertEqual(self.out(lambda copy: (copy / "figures.csv.gz").write_bytes(gzip.compress(mixed.encode())))[0], False)
+
+    def test_every_table_the_engine_reads_is_compared(self):
+        """One that is right beside one that isn't would hide it."""
+        for name in ("figures.csv.gz", "figures/wa.csv", "figures/wa.csv.gz", "votes.csv"):
+            more = self.folder / name
+            more.parent.mkdir(exist_ok=True)
+            text = self.ROWS.replace(",10,", ",11,").encode()
+            more.write_bytes(gzip.compress(text) if name.endswith(".gz") else text)
+            red, _, left = self.out(lambda copy: (copy / "figures.csv").write_text(self.ROWS))
+            self.assertEqual((red, left["why"]), (True, "numbers"), name)
+            more.unlink()
+
+    def test_other_numbers_come_with_three_of_them(self):
+        red, _, left = self.out(lambda copy: (copy / "figures.csv").write_text(self.ROWS.replace(",9,", ",8,") + "".join(f"{n},taxes,,calendar,2025,1,actual,,a\n" for n in range(2, 9))))
+        self.assertTrue(red)
+        self.assertEqual(left["why"], "numbers")
+        self.assertEqual(left["lines"][0], "1, taxes, calendar, 2024: 9, actual in the folder, 8, actual from the script.")
+        self.assertEqual(left["lines"][1:], [f"{n}, taxes, calendar, 2025: from the script, and not in the folder." for n in (2, 3)])
+        self.assertEqual(self.out(lambda copy: None)[2]["lines"], ["The script doesn't make figures.csv, and it is in the folder."])
+        self.assertEqual(self.out(lambda copy: (copy / "figures.csv").symlink_to("/etc/passwd"))[2], {"why": "error", "lines": ["A table cannot be a link."]})
+
+    def test_a_website_that_stays_away_is_nobodys_fault(self):
+        red, said, left = self.out(*[extract.Stopped("site", ["URLError: timed out"])] * 2)
+        self.assertFalse(red)
+        self.assertIn("isn't the author's fault", said)
+        self.assertEqual(left, {"why": "site", "lines": ["URLError: timed out"]})
+        self.assertTrue(self.out(*[extract.Stopped("error", ["KeyError: 1"])] * 2)[0])
+
+    def test_what_a_script_says_is_only_ever_a_quote(self):
+        """The container is replaced by a shell here. What counts is what is made of its words."""
+        real = subprocess.Popen
+        for command, why, words in (("printf '::error::x\n\033[31mred ##[error]y::z\n' >&2; exit 3", "error", ["[31mred # #[error]y: :z"]), ("exit 3", "error", ["It ended with code 3 and said nothing."]),
+                                    ("yes noise | head -c 3000000 >&2; exit 1", "error", ["noise"]), ("exit 137", "error", ["It used more than 1 GB of memory."]), ("exit 124", "slow", ["It took longer than 160 seconds."]),
+                                    ("echo 'urllib.error.HTTPError: HTTP Error 403: Forbidden' >&2; exit 1", "site", ["urllib.error.HTTPError: HTTP Error 403: Forbidden"]),
+                                    ("echo 'urllib.error.HTTPError: HTTP Error 404: Not Found' >&2; exit 1", "error", ["urllib.error.HTTPError: HTTP Error 404: Not Found"])):
+            with tempfile.TemporaryDirectory() as folder, self.assertRaises(extract.Stopped) as stopped, \
+                    patch("extract.subprocess.Popen", lambda args, **more: real(["sh", "-c", command] if args[0] == "docker" else args, **more)):
+                extract.run(Path(folder))
+            self.assertEqual((stopped.exception.why, stopped.exception.lines), (why, words))
 
 
 if __name__ == "__main__":

@@ -57,6 +57,13 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - run: python3 -I trusted/.github/ci/extract.py proposed
+      - if: ${{ !cancelled() && hashFiles('script.json') != '' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: script
+          path: script.json
+          retention-days: 3
+          overwrite: true
 
   ci:
     name: Tests of the workflows

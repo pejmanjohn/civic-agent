@@ -47,6 +47,6 @@ When the person says so:
 ./civic next --stop
 ```
 
-It stops by itself when the hour or the five records they chose are over, after three failures in a row, or when nothing is left. It finishes the one that is open first. A record that didn't work out counts as one of the five, because it used tokens too. It keeps what isn't finished. Show the person what it prints, all of it. It is theirs to pass on:
+It stops by itself when the hour or the five records they chose are over, after three failures in a row, or when nothing is left. It finishes the one that is open first. A record that didn't work out counts as one of the five, because it used tokens too. It keeps what isn't finished. Show the person what it prints, all of it. It lists everything that stands under their GitHub name, and how to take one back before it goes in: `./civic send <record> --withdraw`. The first lines are theirs to pass on:
 
 > You lit 14 places and checked 9 records. Here they are.

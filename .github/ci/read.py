@@ -25,6 +25,8 @@ from report import literal, table
 ROOM = reading.ROOM
 FOUND = Path("../read.json")
 HOURS, APART, WAIT = 48, 30, 7
+CROWD = 5
+NEEDED = 4                 # How much more often a record that waits comes up than one that is in and was read before.
 SHARE = 10                 # An agent may read one in this many of somebody's records.
 TEXT = ("expected", "model")
 ROW = ("key", "kind", "doc", "page", "near", "as_printed", "found", "matches", "ours_there", "slipped", "url", "what", "why")
@@ -49,8 +51,9 @@ def heard(body):
 
 def apart(book, reader, at):
     """The accounts whose records this one can't have now. Two accounts read each other once in 30 days, and more only when one of them sends so much
-    that it stays under one in ten. So two friends never vouch for each other, and somebody who sends 300 records still finds readers."""
-    lately = ledger.recent([d for d in book["done"] if when(d["read"]) <= at], "read", APART, at)
+    that it stays under one in ten. So two friends never vouch for each other, and somebody who sends 300 records still finds readers.
+    This is about records that wait to go in. One that is in already can be read by everybody but its author, or an agent would run out after the first."""
+    lately = ledger.recent([d for d in book["done"] if d["pull"] and when(d["read"]) <= at], "read", APART, at)
     pairs = Counter(d["author_id"] if d["reader_id"] == reader else d["reader_id"] for d in lately if reader in (d["reader_id"], d["author_id"]))
     sent = Counter(d["author_id"] for d in lately)
     return {other for other, n in pairs.items() if n >= max(1, max(sent[other], sent[reader]) // SHARE)} | {reader}
@@ -62,9 +65,19 @@ def drawn(book, reader):
     return [(d, d["draw"] in answered) for d in book["draws"] if d["reader_id"] == reader]
 
 
-def turn(book, reader, another, at):
+def stands(draw, pulls):
+    """Is the record still as it was when it was handed out? If it changed or went in, nobody has to read it any more."""
+    if draw["pull"]:
+        return any(p.number == draw["pull"] and p.sha == draw["sha"] for p in pulls)
+    try:
+        return proposed.tree(".", draw["source"]) == draw["tree"]
+    except OSError:
+        return False
+
+
+def turn(book, reader, another, at, pulls=()):
     """The draw this account still has, or None when it may have a new one."""
-    mine = drawn(book, reader)
+    mine = [(draw, done) for draw, done in drawn(book, reader) if done or stands(draw, pulls)]
     last = mine[-1] if mine else None
     if last and not last[1] and when(last[0]["until"]) > at:
         if not another:
@@ -92,7 +105,7 @@ def waiting(pulls, book, reader, known, no, at):
         if not known and facts["reads"] > 1 and len(reads) >= facts["reads"] - 1 and not any(r["known"] for r in reads):
             continue
         busy = out[pull.source, facts["tree"]]
-        yield 4 if busy < facts["reads"] - len(reads) or "disputed" in want else 1, pull.source, pull.number, pull.sha, facts["mark"], facts["tree"], pull.author_id
+        yield NEEDED if busy < facts["reads"] - len(reads) or "disputed" in want else 1, pull.source, pull.number, pull.sha, facts["mark"], facts["tree"], pull.author_id
 
 
 def published(folder, down):
@@ -107,7 +120,7 @@ def published(folder, down):
 
 def lot(folder, book, pulls, reader, login, known, another, at):
     """A new draw, by the computer's own randomness: (the draw, was it theirs already). Nobody can choose what they read, or who reads them."""
-    held = turn(book, reader, another, at)
+    held = turn(book, reader, another, at, pulls)
     if held:
         return held, True
     no, home = apart(book, reader, at), {p.place.state for p in pulls if p.source and p.author_id == reader}
@@ -116,8 +129,12 @@ def lot(folder, book, pulls, reader, login, known, another, at):
     down = set(ledger.held(book))
     found = [c for c in (*waiting(pulls, book, reader, known, no, at), *published(folder, down)) if c[1] not in not_again | down]
     while found:
-        weights = [c[0] * (2 if home and c[1].split("/")[0] not in home else 1) for c in found]
-        choice = secrets.SystemRandom().choices(found, weights)[0]
+        # Nine in ten go to a record that needs a reader before it goes in. Without this, a thousand published ones would leave it waiting for weeks.
+        # While few authors wait, a new account doesn't get this, or somebody could open one to be given their own friend's record.
+        waits = [c for c in found if c[2] and c[0] == NEEDED]
+        some = waits if waits and (known or len({c[6] for c in waits}) >= CROWD) and secrets.randbelow(10) else found
+        weights = [c[0] * (2 if home and c[1].split("/")[0] not in home else 1) for c in some]
+        choice = secrets.SystemRandom().choices(some, weights)[0]
         found.remove(choice)
         _, name, pull, sha, mark, tree, author = choice
         if pull is None:
@@ -125,7 +142,7 @@ def lot(folder, book, pulls, reader, login, known, another, at):
             if any(r["reader_id"] == reader for r in standing.of(ledger.reads_of(folder, name), tree)):
                 continue
             wrote = graph.authors(name)
-            if wrote & no:
+            if reader in wrote:
                 continue
             author = min(wrote, default=0)
         line = {"draw": secrets.token_hex(8), "reader": login, "reader_id": reader, "source": name, "pull": pull, "sha": sha, "mark": mark, "tree": tree,
@@ -145,7 +162,7 @@ def meant(book, reader, answer):
         raise No("You have read this one already. Thank you.")
     if any(d.get("instead") == draw["draw"] for d in book["draws"]):
         raise No("You asked for another one instead of this.")
-    if draw["author_id"] in apart(book, reader, when(draw["given"])):
+    if draw["author_id"] in (apart(book, reader, when(draw["given"])) if draw["pull"] else {reader}):
         raise No("This is your own record, or you two have read each other's in the last 30 days.")
     return draw
 

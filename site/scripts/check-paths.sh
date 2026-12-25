@@ -12,12 +12,13 @@ want() { case "$2" in *"$3"*) echo "ok   $name: $1" ;; *) echo "FAIL $name: $1. 
 town() { name=$1; b set viewport "$2" 844 >/dev/null; b open "$base/" >/dev/null; b focus '#your-place' >/dev/null; b keyboard type "marfa" >/dev/null; b wait '#your-place-list li[id]' >/dev/null
   want "the line follows the typing" "$(js 'document.querySelector("#prompt").textContent')" "add marfa to"
   b press Enter >/dev/null; arrive "/tx/marfa"; want "lands on Marfa" "$(js 'location.pathname')" "/tx/marfa"
-  want "lit and missing are counted" "$(js 'document.querySelector(".marks").innerText')" "of twelve lit"
+  want "lit and missing are counted" "$(js 'String(/of twelve lit|own records/.test(document.querySelector(".acts").textContent))')" "true"
   js 'document.querySelector("button.leaf[data-rec=budget]").click()' >/dev/null; want "a missing one opens in place" "$(js 'String(document.querySelector("#open-budget").getClientRects().length > 0 && document.querySelectorAll(".opened:not([hidden])").length)')" "1"
-  want "its line names the record and the town" "$(js 'document.querySelector("#line-budget").textContent')" "Help me add budget for Marfa, Texas to civic.sh."
+  want "its line names the record and the town" "$(js 'document.querySelector("#line-budget").textContent')" "Help me add the budget for Marfa, Texas to civic.sh."
   js 'document.querySelector("button.leaf[data-rec=budget]").click()' >/dev/null; want "a second tap closes it" "$(js 'String(document.querySelectorAll(".opened:not([hidden])").length)')" "0"
-  js '(() => { document.querySelector("button.leaf[data-rec=budget]").click(); const f = document.querySelector("#open-budget form"); f.querySelector("[name=link]").value = "marfa.gov/budget"; f.requestSubmit(); })()' >/dev/null; arrive "/send"
-  want "a link goes to the page that sends it" "$(js 'document.querySelector("h1").innerText.replace(/\s+/g, " ")')" "Marfa, Texas. Budget, on marfa.gov."; }
+  js '(() => { const b = document.querySelector("button.leaf[data-rec=budget]"); b.click(); const f = document.querySelector("#open-budget form"); f.querySelector("[name=link]").value = "marfa.gov/budget"; f.requestSubmit(); })()' >/dev/null; b wait 900 >/dev/null
+  want "a link is sent, or goes to the page that sends it" "$(js 'location.pathname === "/send" ? `sent by hand: ${document.querySelector("#send-id").value} ${document.querySelector("#send-link").value}` : `sent: ${document.querySelector("#open-budget [role=status]").textContent}`')" "sent"
+  b open "$base/send?place=tx/marfa&record=budget&link=marfa.gov/budget" >/dev/null; b wait 300 >/dev/null; want "the page to send a link is filled in" "$(js '[document.querySelector("#send-place").value, document.querySelector("#send-record").value, document.querySelector("#send-link").value].join(" ")')" "Marfa, TX budget marfa.gov/budget"; }
 header() { name=header; b set viewport 1440 900 >/dev/null; b open "$base/wa/spokane" >/dev/null; b click '#find' >/dev/null; b keyboard type "boise, id" >/dev/null; b wait '#find-list li[id]' >/dev/null; want "finds a city in another state" "$(js 'document.querySelector("#find-list").innerText')" "Boise"
   b press Escape >/dev/null; js 'const i=document.querySelector("#find"); i.value=""; i.dispatchEvent(new Event("input"))' >/dev/null; b keyboard type "zzzzqq" >/dev/null; b wait 600 >/dev/null; want "says so when nothing matches" "$(js 'document.querySelector("#find-list").innerText')" "No match"; }
 search() { name=search; b set viewport 1440 900 >/dev/null; b open "$base/" >/dev/null

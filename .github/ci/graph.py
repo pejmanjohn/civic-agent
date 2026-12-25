@@ -22,7 +22,7 @@ PULLS = """query($owner: String!, $name: String!, $after: String, $talk: Boolean
         labels(first: 20) { nodes { name } }
         files(first: 20) { totalCount nodes { path changeType } }
         comments(first: 20) @include(if: $talk) { nodes { id author { __typename login } body createdAt } } } } } }"""
-COMMENTS = """query($ids: [ID!]!) { rateLimit { remaining } nodes(ids: $ids) { ... on IssueComment { id url body createdAt
+COMMENTS = """query($ids: [ID!]!) { rateLimit { remaining } nodes(ids: $ids) { ... on IssueComment { id url body createdAt pullRequest { id }
   author { __typename login ... on User { databaseId } } } } }"""
 LABELS = """query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { labels(first: 100) { nodes { id name } } } }"""
 AUTHORS = """query($owner: String!, $name: String!, $path: String!) {
@@ -53,7 +53,9 @@ class Pull:
     facts: dict = field(default_factory=dict)              # {} until the newest commit has passed
     checked: str = ""
     result: str = ""         # the label its report earned
-    ran: str = "none"        # what became of extract.py
+    ran: str = "none"        # what became of extract.py, one of report.RAN
+    lines: tuple = ()        # and what it said, or the numbers that differ
+    tried: int = 0           # the small file that says so
     doc: int = 0             # the file with its report, as long as GitHub keeps it
     sure: bool = False       # that report came from the workflow on main
     report: str = ""         # our comment on it
@@ -69,11 +71,11 @@ class Pull:
         return source.SOURCE_NAME.fullmatch(self.source.rpartition("/")[2])[1]
 
     def plain(self):
-        return {**asdict(self), "files": list(self.files), "labels": sorted(self.labels), "reads": list(self.reads)}
+        return {**asdict(self), "files": list(self.files), "labels": sorted(self.labels), "reads": list(self.reads), "lines": list(self.lines)}
 
 
 def from_plain(kept):
-    return Pull(**{**kept, "files": tuple(kept["files"]), "labels": frozenset(kept["labels"]), "reads": tuple(kept["reads"])})
+    return Pull(**{**kept, "files": tuple(kept["files"]), "labels": frozenset(kept["labels"]), "reads": tuple(kept["reads"]), "lines": tuple(kept.get("lines", ()))})
 
 
 def ask(query, **values):
@@ -151,7 +153,8 @@ def comments(ids):
         for c in ask(COMMENTS, ids=ids[n:n + 100])["nodes"]:
             thread = re.search(r"/(pull|issues)/(\d+)#", c["url"]) if c and c.get("url") else None
             if thread and c["author"] and c["author"]["__typename"] == "User":
-                found[c["id"]] = {"id": c["id"], "thread": int(thread[2]), "body": c["body"], "at": c["createdAt"], "login": c["author"]["login"], "user": c["author"]["databaseId"]}
+                found[c["id"]] = {"id": c["id"], "thread": int(thread[2]), "body": c["body"], "at": c["createdAt"], "login": c["author"]["login"], "user": c["author"]["databaseId"],
+                                  "pull": (c["pullRequest"] or {}).get("id")}
     return found
 
 
