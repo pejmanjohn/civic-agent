@@ -189,12 +189,12 @@ One line for each member on a vote in `entries.csv`, when there are too many for
            "places": {"101-01": "id/riverton", "101-02": "id/river-county"}}
 ```
 
-`./civic match` makes `places` for you. This table is everything the checker does with `replay`. You don't have to open our code.
+`./civic match` makes `places` for you: first by a number that the state, NCES or the Census Bureau gives a place, then by name and county. It never takes a name alone when a second place has it. What it isn't sure of, it lists. This table is everything the checker does with `replay`. You don't have to open our code.
 
 | Key | What it does |
 |---|---|
 | `doc` | The id of a document in this file. Needed |
-| `id_column` | The column that says which place a row is about. Needed. A row where it is blank is skipped |
+| `id_column` | The column that says which place a row is about. Needed. A row where it is blank is skipped. Two columns together are written `"County + Code"`, and in `places` a bar stands between them: `"Ada|07"` |
 | `columns` | Which column holds each number: `{"spending": "TOT_EXP"}`, or `{"spending/Police": "POL_EXP"}` for one category. Needed |
 | `places` | The publisher's name or number for each place, and ours: `{"101-01": "id/riverton"}`. It has to be written as in the file, with its zeros and spaces inside. It wins over `matches` |
 | `matches` | Instead of `places`, when the column holds a number we have for every place: `census_id`, `geoid`, `nces_id`, `geo_id` (such as 1600000US1608830), `aka` or `name` |
