@@ -14,6 +14,7 @@ import type { Item } from './find.ts';
 import './over.ts';
 import { hint as beside, lives, locate, none, places } from './places.ts';
 import { begin, onTurn, still } from './screen.ts';
+import { onlyPlace, stood, withSpots } from './stood.ts';
 
 const kept = new Map<string, Promise<Answer>>();
 /** The answer at an address, such as /oh/toledo/ask/crime. Asked for once. */
@@ -93,7 +94,7 @@ export function askbox(input: HTMLInputElement, { asked, place, last, helped, mo
         wait((id, said) => send(words, id || undefined, { ...(id && { pick: id }), said }), where || some ? typing : 'Where? Type your town', /^[a-z]{2}$/.test(reply.place?.id ?? '') ? reply.place!.id : '');
         tell(reply, where);
       /* "Bethesda has no city government. Montgomery County runs it." Whoever typed Bethesda reads that first. */
-      } else if (reply.kind === 'place' && reply.place && !reply.instead && isName(words)) go({ label: reply.place.name, sub: '', href: reply.place.link });
+      } else if (reply.kind === 'place' && reply.place && !reply.instead && isName(words) && !stood()) go({ label: reply.place.name, sub: '', href: reply.place.link });
       else tell(reply);
     }, (error: Error) => { if (now()) { busy(false); tell(helped?.() ?? failed(error, inSpanish(whole))); } });
   }
@@ -152,8 +153,24 @@ export function askbox(input: HTMLInputElement, { asked, place, last, helped, mo
           else { forget(); send(typed); } });
         return true;
       }
+      const help = helped?.();
+      /* While a number to call is the whole screen, the name of a place only says where somebody is. The number stays, and a link leads to the page of the
+         place. The words go out by themselves first, and nothing with them says what the number is for. */
+      if (help && typed === whole && (isZip(typed) || (isName(typed) && /\S\s+\S/.test(typed)))) {
+        const now = begin();
+        busy(true);
+        (async () => {
+          const found = isZip(typed) ? (await towns(typed)).slice(0, 3).map((p) => ({ name: p.label, link: p.href! })) : await ask(typed);
+          if (!now()) return;
+          busy(false);
+          const spots = Array.isArray(found) ? found : [onlyPlace(typed, found)].filter((s) => s !== undefined);
+          if (spots.length || Array.isArray(found)) tell(withSpots(help, spots)); else if (found.help) tell(found); else { forget(); send(typed); }
+        })().catch(() => { if (now()) { busy(false); tell(help); } });
+        return true;
+      }
       forget();
-      if (silent || isZip(typed)) return false;
+      /* A ZIP code leads to its town. After a number to call the reply stands below the number, and only a tap leads away from it. */
+      if (silent || (isZip(typed) && !stood())) return false;
       const at = place?.(), known = exactly(typed, at?.id, at?.name);
       if (known) open(known); else send(typed, undefined, undefined, whole);
       return true;

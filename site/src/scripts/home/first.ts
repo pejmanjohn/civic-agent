@@ -9,6 +9,7 @@ import { onScreen } from '../here.ts';
 import { onLeaving } from '../leaving.ts';
 import { locate } from '../places.ts';
 import { begin, leave, still } from '../screen.ts';
+import { forgetHelp, lineStood, stood, withStood } from '../stood.ts';
 import { fly, mark, outline } from './map.ts';
 
 const sheet = document.querySelector<HTMLElement>('#sheet')!, nexts = document.querySelector<HTMLElement>('#nexts')!, input = document.querySelector<HTMLInputElement>('#your-place')!, box = input.closest<HTMLElement>('.combo')!, hint = box.querySelector<HTMLElement>('.hint span')!;
@@ -33,6 +34,7 @@ function asked(typed: string) {
 }
 /** The page as it opened. */
 function fresh() {
+  forgetHelp();
   shown = helped = undefined;
   asking.forget();
   opening.classList.remove('which', 'several', 'unlit', 'answered');
@@ -44,15 +46,20 @@ function which(subject: string) {
   const h = HOLDS.find((x) => x.id === subject);
   if (!h) return;
   onlyWhere('Which town?', `${h.here ?? h.asks.replace('{}', '')} `);
+  if (stood()) back({ kind: 'choose', question: 'Which town?', say: '', more: [] });
+}
+/** A question back, with everything that has to stand on the sheet. */
+function back(a: Answer) {
+  opening.classList.add('several', 'answered');
+  sheet.className = 'sheet lamplit';
+  sheet.innerHTML = `${lineStood() || calmHtml(a.es)}${asks(a.question)}${a.say && `<p class="or">${a.say.replace(/[&<>*]/g, '')}</p>`}${choices(a)}`;
+  nexts.replaceChildren();
 }
 /** Their own question needs a place. The words aren't on the screen, because we never print what somebody typed. */
 function where(a: Answer) {
   input.value = '';
   onlyWhere(a.question);
-  opening.classList.add('several', 'answered');
-  sheet.className = 'sheet lamplit';
-  sheet.innerHTML = `${calmHtml(a.es)}${asks(a.question)}<p class="or">${a.say.replace(/[&<>*]/g, '')}</p>${choices(a)}`;
-  nexts.replaceChildren();
+  back(a);
 }
 function onlyWhere(asks: string, before = '') {
   opening.classList.remove('several', 'answered');
@@ -82,7 +89,7 @@ function put(a: Answer) {
 type Past = { asked?: string; reply?: Answer };
 /** A number to call never stays in the way back. Whoever takes the phone next, and it can be the one somebody is afraid of, must
     not find it there. */
-const stays = (a: Answer) => (a.kind === 'unsure' || a.kind === 'answer') && !a.help && !a.first && !a.below;
+const stays = (a: Answer) => (a.kind === 'unsure' || a.kind === 'answer') && !a.help && !a.first && !a.below && !a.stood;
 function look() {
   const { top, bottom } = sheet.getBoundingClientRect();
   /* On a phone the heading has made room, so the name of the site stays above the answer. */
@@ -90,10 +97,11 @@ function look() {
   else if (top < 0 || bottom > innerHeight + 160) box.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   sheet.querySelector<HTMLElement>('.ans-q')?.focus({ preventScroll: true });
 }
-/** A number to call stays on the screen until somebody clearly asks something else. */
+/** The number to call that is the whole screen. One that stood here before is in stood.ts. */
 let helped: Answer | undefined;
 /** An answer somebody asked for. Its address goes in the bar, so that it can be passed on and gone back from. */
-function show(a: Answer, keep = true, /** An offer brought it along, because its page has another year or there is none. */ brought = false) {
+function show(reply: Answer, keep = true, /** An offer brought it along, because its page has another year or there is none. */ brought = false) {
+  const a = withStood(reply);
   helped = a.help ? a : undefined;
   input.value = '';
   hint.textContent = 'Ask something else';
@@ -108,8 +116,8 @@ function show(a: Answer, keep = true, /** An offer brought it along, because its
   /* Over the address of another answer it would be that answer's page. */
   if (keep && a.help && location.pathname !== '/') history.pushState(null, '', '/');
   /* What has no address of its own stays in this browser's way back, so that Back leads from an answer to what was offered. It
-     holds our words only. */
-  if (keep && stays(a)) history.pushState({ reply: a }, '', '/');
+     holds our words only, and no number to call. */
+  if (keep && stays(reply)) history.pushState({ reply }, '', '/');
 }
 async function open(link: string, keep = true) {
   /* The page of a place holds no answer to show here. */
@@ -127,13 +135,14 @@ for (const part of [sheet, nexts]) {
   part.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-ask], a[data-offer]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const whole = a.dataset.offer && shown?.offers?.[+a.dataset.offer]?.answer; if (whole) show(whole, true, true); else open(a.getAttribute('href')!); });
   for (const near of ['pointerover', 'touchstart'] as const) part.addEventListener(near, (e) => { const a = (e.target as Element).closest('a[data-ask]'); if (a) answerAt(a.getAttribute('href')!).catch(() => {}); }, { passive: true });
 }
-addEventListener('popstate', (e) => { const { asked: link, reply } = (e.state ?? {}) as Past; if (link) open(link, false); else if (reply && stays(reply)) show(reply, false, true); else if (!location.hash) fresh(); });
+addEventListener('popstate', (e) => { forgetHelp(); const { asked: link, reply } = (e.state ?? {}) as Past; if (link) open(link, false); else if (reply && stays(reply)) show(reply, false, true); else if (!location.hash) fresh(); });
 
 /* The browser keeps this page as it is when somebody leaves it. A number to call isn't on it any more by then. */
 onLeaving(() => {
-  if (!shown || stays(shown) || !(shown.help || shown.first || shown.below || shown.look)) return;
+  forgetHelp();
+  if (!shown || stays(shown) || !(shown.help || shown.first || shown.below || shown.stood || shown.look)) return;
   helped = undefined;
-  if (shown.help || shown.look) fresh(); else put({ ...shown, first: undefined, below: undefined });
+  if (shown.help || shown.look) fresh(); else put({ ...shown, first: undefined, below: undefined, stood: undefined });
 });
 
 /* ---------- the box ---------- */

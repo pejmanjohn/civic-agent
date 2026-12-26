@@ -137,6 +137,16 @@ What grows with everybody is added up once an hour, and never once a minute in e
 6. Never keep the address: not in `localStorage`, `history` or an address.
 7. Whatever changes the screen later than right away asks [screen.ts](../site/src/scripts/screen.ts) first whether it is still its turn. Where somebody is is only a guess, so `/where` changes nothing once they have done anything. `npm run check:asked` in `site/` tries all of this in a real Chrome.
 
+**What has stood there stays.** Once a number to call or to write to has stood on a page, it stays on it, whatever somebody types next, until the page opens afresh, goes back or is left. [stood.ts](../site/src/scripts/stood.ts) remembers what stood there, and every screen of both boxes goes through it (`withStood`):
+
+- Another danger comes on top. Below it stands what they said before, in the order they said it, each way once, and in the language they write now. “Text GO” has no Spanish words, so it keeps its own (`together` in [help.ts](../site/src/country/help.ts)).
+- Over an ordinary answer, a question back, an address or an error stands one short line, right under the box: “Somebody is there day and night: 911 · 1-800-422-4453 or text · 988 · 211” (`stoodHtml`). 911, 988 and 211 are always in it, and so is everything that stood there. It never says whose number it is or what it was about, because somebody else can look at the screen.
+- A ZIP code or the whole name of a place in two words or more (“toledo ohio”), with Enter, leaves the number where it is and adds a link to the page of that place (`onlyPlace`). Only the name goes out, and nothing with it says what the number is for. One word never gets a link: Lost and Paradise are places, too. A tap on a place opens its page, and that is leaving.
+- An answer that would open a page of its own comes under the header instead. When it doesn't come, that is said there.
+- Nothing of it goes into the browser's history.
+
+The page tells `/answer` which help is the whole screen now (`helped`). It stays there while the next words say nothing about it, such as “ok thanks”. When they say something else, `lastWords` in [answer.ts](src/answer.ts) looks at them by themselves: “theres a guy w a gun”, after a husband who hits, puts 911 on top. `test/last-words.test.mjs` goes through every pair of needs in both languages and every three, and `npm run check:box` in `site/` walks through one long conversation in a real Chrome.
+
 `/answer` refuses an address in the same way: when `streetAddress(q)` finds one, answer `kind: "place"` with nothing repeated.
 
 **The receipt** gets the exact school district from the same reply: every body with `kind: "school"` has our id. A body whose `lines` say that its budget covers the schools runs them itself. `outside` means no city or town. Without an address, `town-schools.tsv` lists the districts of each town, the one with the most of its land first.

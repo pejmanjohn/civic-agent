@@ -39,6 +39,7 @@
     "check:leaving": "node scripts/check-leaving.mjs",
     "check:asked": "node scripts/check-asked.mjs",
     "check:aim": "node scripts/check-aim.mjs",
+    "check:box": "node scripts/check-box.mjs",
     "check:paths": "scripts/check-paths.sh"
   },
   "dependencies": {

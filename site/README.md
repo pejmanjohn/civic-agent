@@ -17,6 +17,7 @@ npm run check:bills    # types two tax bills into three pages and stops when a n
 npm run check:receipts # who gets the property tax, in ten towns of every state: the box, the page and an agent have to say the same. Needs a build, no browser.
 npm run check:openings # what the page of every place says first, its title and its description: each kind of mistake somebody once read there
 npm run check:kinds    # every kind of sentence on the pages and in the answers, about 3,800. Stops when there is one that nobody has read yet
+npm run check:box      # once a number to call has stood on a page, no later message takes it away. In Chrome, on three pages. Needs a build.
 npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
 npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
 npm run check:clash    # whether a style of the country's pages lands on one of Washington's older pages. Needs agent-browser and npm run serve.

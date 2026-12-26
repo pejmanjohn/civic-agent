@@ -104,8 +104,9 @@ function ofYear(list: StateNumber[], asked?: Period): StateNumber | undefined {
     }
   );
 }
+/** The country has no file of a state's own. Its database is called like one, `DB_us`, and has other tables. */
 const dbOf = (env: Databases, b: Book) =>
-  (env as unknown as Record<string, D1Database | undefined>)[
+  b.kind === "country" ? undefined : (env as unknown as Record<string, D1Database | undefined>)[
     "DB_" + stateOf(b)
   ];
 

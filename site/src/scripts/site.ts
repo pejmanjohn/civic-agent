@@ -1,11 +1,12 @@
 /* On every page: chart values, search, copy buttons and the theme switch. */
 import './my-bill.ts';
 import type { Answer } from '../country/answer.ts';
-import { askbox } from './ask.ts';
+import { answerAt, askbox, failed } from './ask.ts';
 import type { Item } from './find.ts';
 import { calmHere, nothingHere, sayHere } from './here.ts';
 import { onLeaving } from './leaving.ts';
-import { leave } from './screen.ts';
+import { begin, leave } from './screen.ts';
+import { forgetHelp, stood } from './stood.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
@@ -16,10 +17,14 @@ const search = document.querySelector<HTMLInputElement>('#find');
 const PAPER = /\/(?:officials|meetings|laws|elections|budget|spending|taxes|payments|services|results|audits|lawsuits)(?:-[a-z0-9-]+)?$/;
 /** The place this page is about, so that "police" is enough. The page of a document, /ma/rutland-town/meetings, is about its place. */
 const here = /^\/((?:[a-z]{2}|tribes)(?:\/(?!(?:ask|answers|stories)(?:\/|$))[a-z0-9-]+){0,2})(?:\/ask\/.+)?$/.exec(location.pathname.replace(PAPER, ''))?.[1];
-/** The number to call that stands on this page. It stays until somebody clearly asks something else. */
+/** The number to call that is the whole reply. One that stood here before is in stood.ts. */
 let helped: Answer | undefined;
 if (search) {
-  onLeaving(() => { helped = undefined; nothingHere(); });
+  const say = (reply: Answer) => { const a = sayHere(reply); helped = a.help ? a : undefined; search.value = ''; };
+  onLeaving(() => { helped = undefined; forgetHelp(); nothingHere(); });
+  /* Another page would take a number to call away, so an answer comes here, and when it doesn't come, that is said here. */
+  const open = (link: string) => { if (!stood()) { leave(link); return; } const now = begin(); answerAt(link).then((a) => { if (now()) say(a); }, (error: Error) => { if (now()) say({ ...failed(error), kind: 'unsure', offers: [{ question: 'Try again', link }] }); }); };
+  document.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('.help-now a[data-ask]'), link = a?.getAttribute('href'); if (!link?.includes('/ask/') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); open(link); });
   askbox(search, {
     asked: calmHere,
     place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
@@ -32,13 +37,13 @@ if (search) {
       return rows.filter(([, kind, href]) => !(here && kind === 3 && href.startsWith('/wa/') && !/^wa\b/.test(here))).map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
     },
     helped: () => helped,
-    open: leave,
+    open,
     /* An answer has a page. What has none, such as a question back, is said on the home page. It is in our words, not theirs. */
     show: (reply) => {
-      helped = reply.help ? reply : undefined;
-      search.value = '';
       /* A number to call never needs another page, and what didn't load has none. An address stays on the page where somebody typed it. */
-      if (reply.help || reply.look || reply.kind === 'choose' || reply.link === '/address') { sayHere(reply); return; }
+      if (reply.help || reply.look || reply.kind === 'choose' || reply.link === '/address' || stood()) { say(reply); return; }
+      helped = undefined;
+      search.value = '';
       if (reply.link?.includes('/ask/') && !reply.first) { leave(reply.link); return; }
       try { sessionStorage.setItem('reply', JSON.stringify(reply)); } catch { sayHere(reply); return; }
       leave('/#reply');
