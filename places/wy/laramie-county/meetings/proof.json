@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {
+      "id": "meetings",
+      "url": "https://webapi.legistar.com/v1/laramiecounty/events",
+      "official": "The public service behind the city's own meeting pages. It links to the place's own site.",
+      "official_url": "https://laramiecounty.legistar.com/Calendar.aspx",
+      "changes": "every day"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Seattle's next meetings, and the last ones",
+  "publisher": "City of Seattle",
+  "url": "https://seattle.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the city's calendar for the next 60 days, and past meetings of the City Council.",
+  "leaves_out": "Meetings the city keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When does Seattle's council meet next?",
+    "answers": "Tuesday, January 12 at 2 pm."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "City Council"
+}

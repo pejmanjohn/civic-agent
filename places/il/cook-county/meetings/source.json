@@ -1,0 +1,19 @@
+{
+  "title": "Cook County's next meetings, and the last ones",
+  "publisher": "Cook County",
+  "url": "https://cook-county.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the county's calendar for the next 60 days, and past meetings of the Board of Commissioners.",
+  "leaves_out": "Meetings the county keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When did Cook County's board last meet?",
+    "answers": "Thursday, December 17. Its next meeting isn't on the county's calendar yet."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "Board of Commissioners"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "What Seattle's council decided, and who voted no",
+  "publisher": "City of Seattle",
+  "url": "https://seattle.legistar.com/Calendar.aspx",
+  "records": [
+    "laws"
+  ],
+  "covers": "What the City Council voted on since September 15, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
+  "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself.",
+  "headline": {
+    "asks": "What did Seattle's council split on last?",
+    "answers": "Set forth the City of Seattle's 2027 State Legislative Agenda. Passed with changes, 7 to 2."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-26",
+  "adapter": "legistar",
+  "body": "City Council"
+}

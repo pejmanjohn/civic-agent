@@ -1,0 +1,19 @@
+{
+  "title": "Sandy's next meetings, and the last ones",
+  "publisher": "City of Sandy",
+  "url": "https://sandyutah.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the city's calendar for the next 60 days, and past meetings of the City Council.",
+  "leaves_out": "Meetings the city keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When did Sandy's council last meet?",
+    "answers": "Tuesday, December 15. Its next meeting isn't on the city's calendar yet."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-26",
+  "adapter": "legistar",
+  "body": "City Council"
+}

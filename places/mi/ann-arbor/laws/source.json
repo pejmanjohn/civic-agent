@@ -1,0 +1,19 @@
+{
+  "title": "What Ann Arbor's council decided, and who voted no",
+  "publisher": "City of Ann Arbor",
+  "url": "https://a2gov.legistar.com/Calendar.aspx",
+  "records": [
+    "laws"
+  ],
+  "covers": "What the City Council voted on since November 5, 2026, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
+  "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself.",
+  "headline": {
+    "asks": "What did Ann Arbor's council split on last?",
+    "answers": "Approve Professional Services Agreements with Fishbeck, Thompson, Carr & Huber, Inc. for $400,000, Hubbell. Passed, 8 to 2."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-24",
+  "adapter": "legistar",
+  "body": "City Council"
+}

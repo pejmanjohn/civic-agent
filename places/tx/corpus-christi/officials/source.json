@@ -1,0 +1,19 @@
+{
+  "title": "Who sits on Corpus Christi's council",
+  "publisher": "City of Corpus Christi",
+  "url": "https://corpuschristi.legistar.com/Calendar.aspx",
+  "records": [
+    "officials"
+  ],
+  "covers": "Everyone the City Council lists as a member today, with the term.",
+  "leaves_out": "Other elected offices. How each person was chosen. The list may be a few days behind after an election.",
+  "headline": {
+    "asks": "Who represents me on Corpus Christi's council?",
+    "answers": "It has 9 members. 7 of their terms end in 2027."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-26",
+  "adapter": "legistar",
+  "body": "City Council"
+}
