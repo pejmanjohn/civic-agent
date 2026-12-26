@@ -163,14 +163,16 @@ test("published, the rows written are only those of the three places, and a load
   writeFileSync(join(mcp, "src/index.ts"), 'export const sql = "SELECT p.name, r.said FROM places p JOIN rows r ON r.id=1";');
   writeFileSync(join(mcp, "scripts/load.mjs"), loader);
   writeFileSync(join(mcp, "mock.mjs"), fetched);
-  writeFileSync(join(root, "site/dist/index.html"), "");
+  mkdirSync(join(root, "site/dist/_a"));
+  writeFileSync(join(root, "site/dist/index.html"), '<html>Washington<link rel="stylesheet" href="/_a/page.css">');
+  writeFileSync(join(root, "site/dist/_a/page.css"), "");
   writeFileSync(join(root, "build/wa.db"), "");
   writeFileSync(join(root, "cf"), cf);
   chmodSync(join(root, "cf"), 0o755);
   const first = "11111111-1111-4111-8111-111111111111";
   writeFileSync(join(mcp, "state.json"), JSON.stringify({ live: first, db: [], versions: { [first]: [] } }));
   const account = () => JSON.parse(readFileSync(join(mcp, "state.json")));
-  const env = { PATH: root, CLOUDFLARE_API_TOKEN: "pretend" };
+  const env = { PATH: root, CLOUDFLARE_API_TOKEN: "pretend", CIVIC_LOOK_PAUSE: "5" };
   const publish = async (build, extra = {}, madeUp = false) => {
     cpSync(join(build, "us.db"), join(root, "build/us.db"));
     if (!madeUp) {

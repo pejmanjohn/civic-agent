@@ -329,28 +329,66 @@ async function peoples(all, old) {
   return db.uuid;
 }
 
-async function smoke() {
-  async function get(url, options) {
-    const response = await fetch(url, { ...options, redirect: "error", signal: AbortSignal.timeout(15000),
-      headers: { "User-Agent": "civic-data-client/1.0", ...options?.headers } });
+// Right after the switch Cloudflare needs some seconds to bring the new version to all its computers. In those
+// seconds one of them can answer with the page of before while another has the new files already, and the old
+// page's style is then missing. That is no fault of the release, so such a look says "not yet" and nothing more.
+const LOOKS = 36, PAUSE = Number(env.CIVIC_LOOK_PAUSE ?? 5000);
+
+/** One look at the live site. Nothing when all is well, words when the new version isn't everywhere yet, and an error when the new site itself is wrong. */
+async function look(n) {
+  const get = (url, options) => fetch(url, { ...options, redirect: "error", signal: AbortSignal.timeout(15000),
+    headers: { "User-Agent": "civic-data-client/1.0", ...options?.headers } });
+  const read = async (url, options) => {
+    const response = await get(url, options);
     if (!response.ok) throw Error(`${url} returned ${response.status}`);
     return response.text();
-  }
-  const page = await get("https://civic.sh/");
+  };
+  const named = html => [...html.matchAll(/<link rel="stylesheet" href="\/_a\/([^"?]+)"/g)].map(m => m[1]);
+  const ours = named(readFileSync("../site/dist/index.html", "utf8")), built = new Set(readdirSync("../site/dist/_a"));
+  const page = await read("https://civic.sh/");
+  if (ours.some(file => !named(page).includes(file))) return "the home page is still the one of before";
   if (!/<html\b/i.test(page) || !/Washington/i.test(page)) throw Error("The map is missing.");
   // The Worker fills in a town's page, so it can be wrong when the home page is right.
-  for (const html of [page, await get("https://civic.sh/id/boise")]) {
-    const styles = [...html.matchAll(/<link rel="stylesheet" href="(\/_a\/[^"]+)"/g)];
-    if (!styles.length) throw Error("A page has no styles.");
-    for (const [, path] of styles) await get("https://civic.sh" + path);
+  for (const html of [page, await read("https://civic.sh/id/boise")]) {
+    if (!named(html).length) throw Error("A page has no styles.");
+    for (const file of named(html)) {
+      if (!built.has(file)) return `a page still names ${file}, which is of before`;
+      // With something behind the address, so that a "not there" which some computer kept doesn't count.
+      const style = await get(`https://civic.sh/_a/${file}?look=${n}`);
+      if (style.status === 404) return `${file} isn't everywhere yet`;
+      if (!style.ok) throw Error(`${file} returned ${style.status}`);
+    }
   }
-  const reply = await get("https://civic.sh/mcp", {
+  const reply = await read("https://civic.sh/mcp", {
     method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
   });
   const message = JSON.parse(reply.split("\n").find(line => line.startsWith("data:"))?.slice(5) ?? reply);
   if (!message.result?.tools?.some(t => t.name === "place")) throw Error("The MCP place tool is missing.");
-  await get("https://grads.civic.sh/");
+  await read("https://grads.civic.sh/");
+}
+
+/**
+ * Looks every five seconds, for three minutes at most. The release stands when three looks in a row find all well.
+ * It is taken back when the three minutes are over, or at once when the new site itself is wrong three times in a row.
+ */
+async function smoke() {
+  let good = 0, wrong = 0;
+  for (let n = 1; good < 3; n++) {
+    const found = await look(n).catch(error => error);
+    if (found instanceof Error) {
+      good = 0;
+      if (++wrong === 3) throw found;
+    } else if (found) good = wrong = 0;
+    else {
+      good++;
+      wrong = 0;
+    }
+    if (good === 3) return;
+    if (n === LOOKS) throw Error(`The new site isn't everywhere after ${LOOKS} looks: ${found?.message ?? found ?? "it was right only now and then"}.`);
+    console.log(found ? `Look ${n}: ${found.message ?? found}.` : `Look ${n}: all well.`);
+    await sleep(PAUSE);
+  }
 }
 
 async function publish() {
@@ -407,15 +445,7 @@ async function publish() {
       });
     });
     if (await deployment() === previous) throw Error("The Worker version did not change.");
-    for (let attempt = 1; ; attempt++) {
-      try {
-        await smoke();
-        break;
-      } catch (error) {
-        if (attempt === 3) throw error;
-        await sleep(3000);
-      }
-    }
+    await smoke();
   } catch (error) {
     console.error("Release failed.", error.message);
     await rollback(previous);

@@ -78,7 +78,26 @@ for (const [id, said] of JSON.parse(readFileSync("content.json"))[code]) db.prep
 db.close();
 console.log(seal(path));
 `;
-const fetched = `const gone = process.env.STYLES_GONE; globalThis.fetch = async (url) => new Response(url.endsWith("/mcp") ? '{"result":{"tools":[{"name":"place"}]}}' : '<html>Washington<link rel="stylesheet" href="/_a/page.css">', { status: gone && url.endsWith(".css") ? 404 : 200 });`;
+// Stands in for the live site right after a switch. SITE says how it behaves: "mixed" answers with the page of
+// before and the new one in turns for its first twelve looks, and loses a style now and then, as Cloudflare's
+// computers do while a new version spreads. "old" never changes, "broken" has a new page without its map, and
+// "gone" has a new page whose style never comes.
+const fetched = `import { appendFileSync } from "node:fs";
+let looks = 0;
+const page = (style, map = "Washington") => "<html>" + map + '<link rel="stylesheet" href="/_a/' + style + '">';
+globalThis.fetch = async (address) => {
+  const site = process.env.SITE ?? "new", url = new URL(address), mixed = site === "mixed" && looks < 12;
+  if (url.hostname !== "civic.sh") return new Response("<html>");
+  if (url.pathname === "/mcp") return new Response('{"result":{"tools":[{"name":"place"}]}}');
+  if (url.pathname === "/") {
+    appendFileSync("looks", site + "\\n");
+    looks++;
+    return new Response(site === "old" || (mixed && looks % 2) ? page("old.css") : page("page.css", site === "broken" ? "" : undefined));
+  }
+  if (url.pathname === "/id/boise") return new Response(mixed && looks % 3 === 0 ? page("old.css") : page("page.css"));
+  const there = url.pathname === "/_a/page.css" && site !== "gone" && !(mixed && looks % 4 === 0);
+  return new Response("", { status: there ? 200 : 404 });
+};`;
 
 function account(t) {
   const root = mkdtempSync(join(tmpdir(), "civic-publish-"));
@@ -91,7 +110,9 @@ function account(t) {
   mkdirSync(join(mcp, "src"));
   writeFileSync(join(mcp, "src/index.ts"), 'export const sql = "SELECT said FROM rows WHERE id=?";');
   writeFileSync(join(mcp, "mock.mjs"), fetched);
-  writeFileSync(join(root, "site/dist/index.html"), "");
+  mkdirSync(join(root, "site/dist/_a"));
+  writeFileSync(join(root, "site/dist/index.html"), '<html>Washington<link rel="stylesheet" href="/_a/page.css">');
+  writeFileSync(join(root, "site/dist/_a/page.css"), "");
   for (const code of ["us", "wa", "id"]) writeFileSync(join(root, "build", code + ".db"), "");
   writeFileSync(join(root, "cf"), cf);
   chmodSync(join(root, "cf"), 0o755);
@@ -99,7 +120,8 @@ function account(t) {
   const write = (state) => writeFileSync(join(mcp, "state.json"), JSON.stringify(state));
   const first = "11111111-1111-4111-8111-111111111111";
   write({ live: first, db: [], versions: { [first]: [] } });
-  const env = { PATH: root, CLOUDFLARE_API_TOKEN: "pretend" };
+  // The publisher looks at the live site every five seconds. Here, every five thousandths.
+  const env = { PATH: root, CLOUDFLARE_API_TOKEN: "pretend", CIVIC_LOOK_PAUSE: "5" };
   const run = (...mode) =>
     promisify(execFile)(process.execPath, ["--import", "./mock.mjs", "scripts/publish.mjs", ...mode], { cwd: mcp, env });
   const rows = (code) => Array.from({ length: 300 }, (_, i) => [i + 1, code + " row " + (i + 1)]);
@@ -152,8 +174,8 @@ test("the database people write to is made once, kept, and never touched when so
   }
 
   write(good);
-  env.STYLES_GONE = "1";
-  await assert.rejects(run("--prepared"), (error) => /page\.css returned 404/.test(error.stderr));
+  env.SITE = "gone";
+  await assert.rejects(run("--prepared"), (error) => /page\.css isn't everywhere yet/.test(error.stderr));
   assert.equal(read().live, good.live, "a release whose pages lost their styles is taken back");
 });
 
@@ -319,4 +341,44 @@ test("a database that lacks a table the server reads, or lost rows of one, never
   await publish();
   assert.equal(bound("DB_id"), spare);
   assert.deepEqual(held(spare), content.id);
+});
+
+test("after the switch the publisher waits until the new site is everywhere, and takes back only what is wrong", async (t) => {
+  const { mcp, env, run, read, content, publish } = account(t);
+  await publish();
+  const looks = () => readFileSync(join(mcp, "looks"), "utf8").trim().split("\n");
+  const next = async (site) => {
+    env.SITE = site;
+    content.id[0][1] = "for " + site;
+    rmSync(join(mcp, "looks"), { force: true });
+    const before = read().live;
+    const out = await publish().then((stdout) => ({ stdout, stderr: "" }), (error) => error);
+    return { ...out, before, went: read().live !== before };
+  };
+
+  // For some seconds the page of before and the new one come in turns, and a style is missing now and then.
+  // That is no fault of the release. It stands once three looks in a row are right.
+  const mixed = await next("mixed");
+  assert.equal(mixed.went, true, mixed.stderr);
+  assert.match(mixed.stdout, /Look \d+: the home page is still the one of before\./);
+  assert.match(mixed.stdout, /Look \d+: (?:a page still names old\.css, which is of before|page\.css isn't everywhere yet)\./);
+  assert.ok(looks().length >= 14 && looks().length < 36, `${looks().length} looks`);
+
+  // The page of before never goes away: after three minutes of looks the release is taken back.
+  const old = await next("old");
+  assert.equal(old.went, false);
+  assert.match(old.stderr, /The new site isn't everywhere after 36 looks: the home page is still the one of before\./);
+  assert.match(old.stdout, /Restored Worker and database bindings/);
+  assert.equal(looks().length, 36);
+
+  // The new page is there and wrong. Three looks in a row are enough.
+  const broken = await next("broken");
+  assert.equal(broken.went, false);
+  assert.match(broken.stderr, /Release failed\. The map is missing\./);
+  assert.equal(looks().length, 3);
+
+  // And a site that is simply right needs three looks.
+  const right = await next("new");
+  assert.equal(right.went, true, right.stderr);
+  assert.equal(looks().length, 3);
 });

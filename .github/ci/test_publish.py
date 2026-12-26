@@ -113,7 +113,9 @@ class Release(unittest.TestCase):
         (scripts / "load.mjs").write_text(LOADER)
         (self.mcp / "mock.mjs").write_text(MOCK)
         (root / "site/dist").mkdir(parents=True)
-        (root / "site/dist/index.html").touch()
+        (root / "site/dist/_a").mkdir()
+        (root / "site/dist/index.html").write_text('<html>Washington<link rel="stylesheet" href="/_a/page.css">')
+        (root / "site/dist/_a/page.css").touch()
         (root / "build").mkdir()
         for code in ("us", "wa"):
             (root / "build" / (code + ".db")).write_text("one\ntwo\nthree")
@@ -126,7 +128,7 @@ class Release(unittest.TestCase):
 
     def invoke(self, *args, ok=True, **env):
         result = subprocess.run([shutil.which("node"), "--import", "./mock.mjs", "scripts/publish.mjs", *args],
-                                env={"PATH": str(self.mcp.parent), "CLOUDFLARE_API_TOKEN": "pretend", **env},
+                                env={"PATH": str(self.mcp.parent), "CLOUDFLARE_API_TOKEN": "pretend", "CIVIC_LOOK_PAUSE": "5", **env},
                                 cwd=self.mcp, capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode == 0, ok, result.stderr)
         return result.stdout + result.stderr
@@ -171,7 +173,7 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(cmd[0] == "deploy" for cmd in calls), 3)
         self.assertFalse(any("delete" in cmd for cmd in calls))
         self.assertEqual((self.mcp / "requests").read_text().splitlines()[:3],
-                         ["https://civic.sh/", "https://civic.sh/id/boise", "https://civic.sh/_a/page.css"])
+                         ["https://civic.sh/", "https://civic.sh/id/boise", "https://civic.sh/_a/page.css?look=1"])
 
         # Past what the plan includes, nothing is written until the owner says so.
         state["used"] = 50_000_000
