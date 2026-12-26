@@ -1,7 +1,7 @@
 ---
 /* When a council meets. Coming meetings of every body, the council's own in heavy type, then its last few and what came of them.
    The full dates here are right on any day. scripts/council.ts takes out what is over and says "tomorrow". */
-import { agendaSays, nextUp, short } from '../../country/council-words.ts';
+import { agendaSays, nextUp, onceOver, short } from '../../country/council-words.ts';
 import { byDay, wentBy, type Council, type Meeting } from '../../country/council.ts';
 import { day, upper } from '../../country/words.ts';
 interface Props { c: Council }
@@ -14,7 +14,7 @@ const went = (m: Meeting) => (m.state === 'cancelled' ? 'Cancelled or moved' : w
 ---
 <div class="calendar">
   <div>
-    <h2 class="qa l"><span class="a" data-c="next">{nextUp(c.facts) ?? (agendas ? 'No agenda for its next meeting yet.' : `No coming meeting of the ${c.group} on the calendar.`)}</span></h2>
+    <h2 class="qa l"><span class="a" data-c="next" {...onceOver(c.facts)}>{nextUp(c.facts) ?? (agendas ? 'No agenda for its next meeting yet.' : `No coming meeting of the ${c.group} on the calendar.`)}</span></h2>
     {n > 0 && <div data-calendar={FIRST}>
       {[c.coming.slice(0, FIRST), c.coming.slice(FIRST)].map((some, i) => { const list = <ol class="cal">{some.map((m) => <li id={m.id} class:list={[m.own && 'own', m.state === 'cancelled' && 'off']} data-date={m.date}><p class="when">{short(m.date).map((x) => <span>{x} </span>)}</p><div><h3>{m.url ? <a href={m.url}>{called(m)}</a> : called(m)}{m.own && mixed && <span class="sr"> The {c.group}’s own.</span>}</h3><p>{m.state === 'cancelled' ? <><b>Cancelled or moved,</b> the {c.whose} says.</> : says(m)}</p></div></li>)}</ol>; return i === 0 ? list : some.length > 0 && <details class="fold"><summary><span data-c="left">{some.length}</span> more by {day(some.at(-1)!.date)}</summary>{list}</details>; })}
     </div>}

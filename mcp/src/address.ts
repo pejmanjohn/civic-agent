@@ -1,6 +1,7 @@
 /* Everybody who decides something at a street address. The address is somebody's home. It is in the body of the request and
    in the body of ours to the Census Bureau, and nowhere else: never in an address of ours, a log, a cache, an error or a
    database. What people pass on is /who/<town>, which names places and never an address. */
+import { copyDay, NEXT, termDay } from "../../site/src/country/seats.ts";
 import { deflateSync } from "node:zlib";
 import { LOOK_UP, day, members, nth, seatId, vacant } from "./congress.ts";
 import { councilsOf } from "./council-answer.ts";
@@ -47,7 +48,6 @@ const REDRAWN = new Set(["al", "ca", "fl", "la", "nc", "oh", "tn", "tx", "ut"]);
 /** The Bureau's address service still has the map that Missouri passed in 2025. The Supreme Court kept it out of the 2026
     election on September 23, 2026, so Missouri's districts are the ones it had. */
 const NEVER_USED = new Set(["mo"]);
-const NEXT = { congress: 120, from: "2027-01-03" };
 
 /** One request, with the address in its body. Nothing about it is kept, also not by Cloudflare, and it follows no redirect. */
 async function bureau(
@@ -381,7 +381,7 @@ function congress(seats: Seats, state: Row, now: Codes, next: Codes | undefined,
   const called_ = (code: string) =>
     nth("District " + Number(code === "98" ? 0 : code)).replace(
       "whole state",
-      "whole " + (isTerritory(state.id) ? "territory" : "state"),
+      "whole " + (state.id === "dc" ? "district" : isTerritory(state.id) ? "territory" : "state"),
     );
   const people: Person[] = [],
     lines: string[] = [];
@@ -396,7 +396,7 @@ function congress(seats: Seats, state: Row, now: Codes, next: Codes | undefined,
   if (now.length > 1) lines.unshift("Which one it is depends on the address.");
   const waiting = !seats.serving.some((s) => s.id.startsWith("house-"));
   if (waiting && now.length)
-    lines.push("A new Congress has started, and its names aren’t in our records yet.");
+    lines.push(`A new Congress began on ${day(NEXT.from)}. We don’t have its members yet.`);
   // Puerto Rico's commissioner serves four years.
   const later = now.some(({ code }) =>
     seats.serving.some((s) => s.id === seat(code) && !vacant(s) && s.until > NEXT.from),
@@ -422,7 +422,7 @@ function congress(seats: Seats, state: Row, now: Codes, next: Codes | undefined,
       `${whole ? "" : `The district${now.length > 1 ? "s stay" : " stays"} the same after that. `}${WINNER}`,
     );
   const delegate = isTerritory(state.id);
-  if (delegate) lines.push("This member can’t vote when the House passes a bill.");
+  if (delegate) lines.push("The member can’t vote when the House passes a bill.");
   const senators = seats.serving.filter((s) => s.id.startsWith("senate-"));
   const house: Body = {
     kind: "house",
@@ -446,13 +446,15 @@ function congress(seats: Seats, state: Row, now: Codes, next: Codes | undefined,
         ? ["The names aren’t in our records yet."]
         : now_day < NEXT.from && senators.some((s) => !vacant(s) && s.until === NEXT.from)
           ? [`One term ends on ${day(NEXT.from)}. ${WINNER}`]
-          : [],
+          : senators.length < 2
+            ? [`The other seat began a new term on ${day(NEXT.from)}. We don’t have the name yet.`]
+            : [],
       people: senators.map((s) =>
         vacant(s)
           ? { name: "Empty seat", about: `Since ${day(s.since)}.`, url: s.url }
           : { name: s.name, about: `Until ${day(s.until)}.`, url: s.url },
       ),
-      ...(!senators.length && { see: { says: "See them on the Senate’s own site", url: LOOK_UP.senators } }),
+      ...(senators.length < 2 && { see: { says: "See them on the Senate’s own site", url: LOOK_UP.senators } }),
     },
   ];
 }
@@ -561,7 +563,8 @@ async function allowed(env: Databases, { key, connector, busy }: Allow): Promise
 
 const TOWNLESS =
   "The town and its state are missing, or the ZIP code. Type them after a comma: 12 Oak St, Toledo, OH 43604.";
-export async function lookUp(env: Databases, typed: string, allow: Allow, now = today()): Promise<Reply> {
+/** `on` is a day for the tests. Without one, Congress goes by its own clock and each council by the clock of its place. */
+export async function lookUp(env: Databases, typed: string, allow: Allow, on?: string): Promise<Reply> {
   // The page shows the same letters, so what somebody saw is what goes out.
   const all = asSent(typed.slice(0, 2000)),
     spanish = inSpanish(all),
@@ -623,7 +626,7 @@ export async function lookUp(env: Databases, typed: string, allow: Allow, now = 
           : "The Census Bureau doesn’t have that address. It often misses new houses and rural roads.",
         { town: await townIn(env.DB_us, address) },
       );
-    return await at(env, address, kinds[0], allow.signal, now);
+    return await at(env, address, kinds[0], allow.signal, on);
   } catch (error) {
     if (!(error instanceof Silent)) throw error;
     return no(
@@ -639,9 +642,10 @@ async function at(
   address: string,
   m: Match,
   signal: AbortSignal,
-  now: string,
+  on?: string,
 ): Promise<Reply> {
   const db = env.DB_us,
+    now = on ?? termDay(),
     code = layer(m, /^States$/)[0]?.GEOID;
   const [state] = (
     await db
@@ -710,7 +714,7 @@ async function at(
             : "",
     );
   for (const b of bodies) b.lines = b.lines.filter(Boolean);
-  await withCouncils(env, bodies, now);
+  await withCouncils(env, bodies, on);
 
   const here = districtsAt(m);
   if (state.id === "dc" && here.upper) {
@@ -753,11 +757,11 @@ async function at(
 }
 const plain = ({ each: _, ...b }: Local): Body => b;
 /** Says when the councils close to home meet, and who is on them. Only the ids of the places are looked up, never the address. */
-async function withCouncils(env: Databases, bodies: Local[], now: string) {
+async function withCouncils(env: Databases, bodies: Local[], on?: string) {
   const near = bodies.flatMap((b) =>
     b.id && !b.one_of && ["city", "town", "county"].includes(b.kind) ? [{ id: b.id, name: b.name, kind: b.kind }] : [],
   );
-  const councils = await councilsOf(env, near, now);
+  const councils = await councilsOf(env, near, on);
   for (const b of bodies) if (b.id && councils.has(b.id)) b.council = councils.get(b.id);
 }
 const sources = (seats: Seats) => [
@@ -774,9 +778,10 @@ export async function around(
   env: Databases,
   id: string,
   picked: string[],
-  now = today(),
+  on?: string,
 ): Promise<Over | undefined> {
   const db = env.DB_us,
+    now = on ?? termDay(),
     code = id.slice(0, 2);
   const { results } = await db
     .prepare(`SELECT ${COLUMNS} WHERE p.id IN (?,?) AND p.active=1`)
@@ -856,7 +861,7 @@ export async function around(
       ...(all!.length > 1 && { share: p.share }),
     }));
   const most = exact.length || system ? largest(bodies) : undefined;
-  await withCouncils(env, bodies, now);
+  await withCouncils(env, bodies, on);
   return {
     ok: true,
     place: { id, name: called(town.name), state: state.name, what: local(town).what },
@@ -1030,7 +1035,7 @@ export async function who(request: Request, env: Databases, ctx: ExecutionContex
     return nowhere();
   // Without what follows a question mark, and by day, because a term of office ends on one.
   const key = new Request(
-    `${url.origin}/_kept/who/${today()}/${__BUILD__}${url.pathname.replace(/\/$/, "")}`,
+    `${url.origin}/_kept/who/${copyDay(id)}/${__BUILD__}${url.pathname.replace(/\/$/, "")}`,
   );
   const before = await caches.default.match(key);
   if (before) return before;

@@ -13,6 +13,7 @@ import {
   type Item,
 } from "../../site/src/country/checked.ts";
 import { INSIDE, most, OTHER } from "../../site/src/country/most.ts";
+import { NEW } from "../../site/src/country/seats.ts";
 import { doubted as tooWrong, TOP } from "../../site/src/country/settled.ts";
 import type { Kind } from "../../site/src/country/types.ts";
 import { rated } from "../../site/src/lib/format.ts";
@@ -2080,6 +2081,23 @@ const congress: Topic = {
   tell(b) {
     const f = b.fact("congress");
     if (!f) return;
+    // From January 3, 2027 until we have its members. See site/src/country/seats.ts.
+    if (f.say.includes(NEW)) {
+      const [where, ...rest] = f.say.split(NEW).map((x) => x.trim());
+      const senators = rest.join(" ");
+      const both = b.kind === "state" && / senators are /.test(senators);
+      return {
+        question: `Who represents ${b.name} in Congress?`,
+        say: both ? senators : `We don’t have the names yet. ${NEW.replace(", and we don't have its members yet", "")}`,
+        line: join(
+          both && NEW,
+          where.replace(/ is in one U\.S\. House district: the (\w+)\./, " is in the $1 U.S. House district."),
+          !both && senators,
+          "The official lists are at house.gov and senate.gov.",
+        ),
+        covers: "where it is, and not who holds the seat",
+      };
+    }
     // The date stands in front, or with the senators when a place has several districts.
     const date = f.say.match(/As of ([A-Z][a-z]+ \d+, \d{4}), /)?.[1];
     const plain = f.say

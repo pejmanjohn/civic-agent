@@ -5,6 +5,7 @@
 import { money } from './amounts.ts';
 import { Amount, amountOf, caution, DISAGREE, trust, type Item } from './checked.ts';
 import { INSIDE, most, OTHER, type Part } from './most.ts';
+import { seated } from './seats.ts';
 import type { Card, Fact, Kind } from './types.ts';
 import { sentences } from './words.ts';
 
@@ -87,6 +88,7 @@ export const TOP = 'The Census Bureau says only that it is $10,000 or more, so i
 export function settled<F extends Told>(facts: F[], raw: (Raw & { through: string })[], who: Who): F[] {
   const spent = lines(raw, who);
   return facts.flatMap((f) => {
+    if (f.id === 'congress') return [seated(f, who.id.split('/')[0]!)];
     /* These hold the place against others by what it spent. */
     if (f.id === 'opening') return who.kind !== 'state' && (f.rule === 'runs' || f.rule === 'police') ? [] : [opened(f, spent, who)];
     if (f.id === 'tax-bill' && /^\$10,000 or more/.test(f.short ?? '')) return [{ ...f, say: f.say.replace('The survey gives no closer number.', TOP) }];

@@ -2,6 +2,7 @@
 /* The page of one official document: civic.sh/id/boise/budget, civic.sh/us/results-crime, civic.sh/wa/taxes-property. It shows
    that a number is in an official document, and says what that document leaves out. First the document and its original, then
    what it says and leaves out, then two closed lines. */
+import { CONGRESS, NEXT, OLD_LIST } from '../../country/seats.ts';
 import { correctionUrl, site } from '../../../site.config.ts';
 import { lineParts, asked } from '../../answers.ts';
 import { councilOf } from '../../country/council.ts';
@@ -76,7 +77,7 @@ const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(do
     <p class="kind small1">{[council ? `Copied from the ${council.whose}’s own website` : 'Copied from an official document', ...doc.kinds].map((k) => `${k}.`).join(' ')}</p>
     <h1 class={`qa ${council ? 'm' : 'l'}`}><span class={council ? 'q' : 'a'}>{doc.title.replace(/(\w)'/g, '$1’')}</span></h1>
     {!council && <><p class="by small1">Published by {THE.test(doc.publisher) && 'the '}{doc.publisher}.</p>
-    <p class="dek">{doc.what}</p>
+    <p class="dek" {...s?.id === CONGRESS && { 'data-from': NEXT.from, 'data-then': OLD_LIST }}>{doc.what}</p>
     <p class="links">{doc.url && <a class="btn" href={doc.url}>Open the original{doc.file && ` (${doc.file})`}</a>}{doc.see && <a class="more" href={doc.see.href}>{doc.see.label}</a>}</p></>}
     {(held || by || (!page && (found || read.length > 0))) && <p class="note"><Fragment set:html={[held, by && `Added by ${person(by)}.`, found && !page && 'Found on the page by a machine.', read.length && !page && 'Read again by a second agent.'].filter(Boolean).join(' ')} /></p>}
   </div>
