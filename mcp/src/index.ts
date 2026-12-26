@@ -9,7 +9,7 @@ import { search } from "./search.ts";
 import { place, placeInput } from "./place.ts";
 import { brief } from "./brief.ts";
 import { changeAnything, findData } from "./find.ts";
-import { resolve } from "./lookup.ts";
+import { namesFor } from "./lookup.ts";
 import { zipAreas, zipIn } from "./zips.ts";
 import { site } from "./place-page.ts";
 import { comparePlaces, figure, once } from "./national.ts";
@@ -464,10 +464,7 @@ async function handle(
       return Response.json({ places: places.slice(0, 12), zip: area });
     }
     const near = typeof given.state === "string" ? given.state : "";
-    const places = await resolve(data.DB_us, parsed.data.query, true);
-    // The ones in the reader's own state come first.
-    if (/^[a-z]{2}$/.test(near))
-      places.sort((a, b) => Number(b.id.startsWith(near + "/")) - Number(a.id.startsWith(near + "/")));
+    const places = await namesFor(data.DB_us, parsed.data.query, /^[a-z]{2}$/.test(near) ? near : "");
     return Response.json({
       places: places.map(({ area, ...p }) => (area ? { ...p, name: `${area.name} (${p.name})` } : p)),
     });

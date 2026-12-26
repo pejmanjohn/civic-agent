@@ -3,7 +3,7 @@
 import { correctionUrl, licenseUrl, privateUrl, questionUrl, site } from '../../site.config.ts';
 import Fold from '../components/Fold.astro';
 import QA from '../components/QA.astro';
-import { corrected, worst } from '../country/tested.ts';
+import { again, corrected, found } from '../country/tested.ts';
 import { load } from '../data.ts';
 import Page from '../layouts/Page.astro';
 import { words } from '../lib/format.ts';
@@ -28,8 +28,9 @@ const rules: [string, string][] = [
       <p class="dek">{site.signed.line && `${site.signed.line} `}No agency, city or school district runs it, pays for it or reviews what it says.</p>
     </section>
     <section aria-labelledby="wrong">
-      <h2 class="qa m" id="wrong"><span class="q">How often is it wrong?</span> <span class="a">{worst.map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</span></h2>
-      <p class="dek">{corrected} AI did most of the work here, and no accountant has reviewed it. <a href="/accuracy">What we do about it</a></p>
+      <h2 class="qa m" id="wrong"><span class="q">Can a number here be wrong?</span> <span class="a">Yes, so every number links to its official document.</span></h2>
+      <p class="dek">In December 2026, another company’s AI made {again.tables} of our tables again, without seeing ours. That led us to {found.map((p) => p.text).join('').replace(` of ${again.tables} tables`, ' of them')}. {corrected}</p>
+      <p class="dek">AI did most of the work here, and no accountant has reviewed it. <a href="/accuracy">What we found, and what we do about it</a></p>
     </section>
     <section aria-labelledby="mistake">
       <h2 class="qa m" id="mistake"><span class="q">Did you find a mistake?</span> <span class="a">Tell us.</span></h2>

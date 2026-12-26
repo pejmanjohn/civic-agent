@@ -22,6 +22,7 @@ import {
 } from "../../site/src/country/help.ts";
 import { spanish, tokens } from "./evidence.ts";
 import {
+  begun as nameBegins,
   locate,
   normalize,
   SCHOOLS_OF,
@@ -729,6 +730,21 @@ async function darkCouncil(
   return answerFrom(env, { ...(await notHeld(env, b, no, q.toLowerCase())), others });
 }
 
+/** While "Which place do you mean?" is on the screen, somebody may type anything. The old question in front of it waters it down: after
+    "crime in springfield", half of the people in danger got no number of their own. So a reply is heard by itself, too, exactly as if
+    it were a new question, and whatever help that brings goes out. A reply that is only the name of a place isn't a cry for help. */
+async function heardAlone(env: Databases, asked: Typed, analysis: () => Promise<boolean>): Promise<Answer | undefined> {
+  // The page may send a place that it guessed from the words. A place that somebody tapped comes without any.
+  if (!asked.said || asked.typing) return;
+  const alone = { q: asked.said, state: asked.state, helped: asked.helped, spoke: asked.spoke };
+  if (!alarm(asked.said) && !rules(asked.said) && !plainNeed(asked.said)) return;
+  // "The other one in Maine" only says where.
+  const where = asked.said.replace(/^\W*(?:no\W+|i (?:mean|meant)\W+)?(?:the\s+)?(?:(?:other|big|little|small)\s+)?(?:(?:one|city|town|township|village|county)\s+)?(?:(?:in|near|by|from|of)\s+)?/i, "");
+  if (!where || (await nameBegins(env.DB_us, where, asked.state)).whole) return;
+  const a = await careful(env, alone, analysis);
+  return a.kind === "urgent" ? a : undefined;
+}
+
 /** Whoever is in trouble gets a number to call before anything else. In doubt it stands over the answer, and then nothing there
     says "We don't have it". An answer that uses every word of a question stands first, with one line below it when the subject
     is close: "how many people are homeless". And an answer that leaves a word over is none (careful.ts). */
@@ -737,7 +753,7 @@ export async function answerTo(
   asked: Typed,
   analysis: () => Promise<boolean>,
 ): Promise<Answer> {
-  const a = await careful(env, asked, analysis);
+  const a = (await heardAlone(env, asked, analysis)) ?? (await careful(env, asked, analysis));
   // Without an answer the screen begins with the numbers to call, in the language of the message.
   return a.kind !== "answer" && !a.lang && spanishIn(asked.all ?? asked.q) ? { ...a, es: true } : a;
 }
@@ -758,6 +774,7 @@ async function careful(env: Databases, asked: Typed, analysis: () => Promise<boo
   // was wrong once in 900 ordinary questions.
   const tap = boxOf(env) === "tap";
   if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
+  if (!typed.typing && !typed.said && !typed.pick) typed.q = await finished(env, typed.q, typed.state);
   const terms: string[] = [];
   const got = await answered(env, typed, analysis, terms);
   if (typed.typing || got.kind === "urgent") return got;
@@ -1211,6 +1228,16 @@ async function inSpanish(env: Databases, id?: string): Promise<Answer> {
   };
 }
 
+/** Somebody pressed Enter before the name was finished: "mercer islan". Only a few words that are nothing but the beginning of a
+    name count, so "school b" and "help me" stay what they are. */
+async function finished(env: Databases, q: string, state?: string): Promise<string> {
+  const words = normalize(q).split(" ");
+  if (words.length < 2 || words.length > 4 || lettersIn(q) < 6 || /[?\d]/.test(q)) return q;
+  const { places, whole } = await nameBegins(env.DB_us, q, state), [first] = places;
+  if (whole || !first || !normalize(first.area?.name ?? first.name).startsWith(words.join(" "))) return q;
+  return `${first.area?.name ?? first.name}, ${first.id.slice(0, 2).toUpperCase()}`;
+}
+const lettersIn = (q: string) => q.replace(/[^\p{L}]/gu, "").length;
 /** Half a name or half a question. Nothing slow runs, and nothing is guessed. */
 async function whileTyping(env: Databases, q: string, hint: Hint): Promise<Answer> {
   // Only words about a council look there. Otherwise the box would say that we don't have what we have.
@@ -1223,12 +1250,22 @@ async function whileTyping(env: Databases, q: string, hint: Hint): Promise<Answe
   }
   // "Tole" is the beginning of a name. A sentence isn't.
   const words = tokens(q).length;
+  // "Mercer islan" has Mercer in it, and is the beginning of Mercer Island.
+  // "The co" and "why a" begin a question more often than a name, and "city" and "count" are no names at all.
+  const vague = /^(?:(?:the|why|what|who|how|is|are|my|our) \S{0,3}|city|coun\w*|town\w*)$/.test(normalize(q));
+  const starts = words > 4 || vague || at.by === "state" ? undefined : await nameBegins(env.DB_us, q, hint.state ?? hint.place?.split("/")[0]);
+  const towns = starts?.whole || lettersIn(q) < 4 ? [] : (starts?.places ?? []).filter((p) => p.kind !== "district");
+  // "Seattle public" can go on with schools, and with a library.
+  if (towns.length && towns[0].kind !== "school") {
+    const [first, ...more] = towns, own = await asTyped(env, [first], hint);
+    return aboutPlace(env, own[0], [...own.slice(1), ...more.filter((p) => !own.some((o) => o.id === p.id))]);
+  }
   const begun =
     at.places.length || words > 4 ? undefined : await locate(env.DB_us, q, true, hint).catch(() => undefined);
   const order = ["state", "city", "town", "county", "school"];
   const fits = ((begun ?? at).places ?? []).filter((p) => order.includes(p.kind));
   // Three letters are the beginning of too many names. A whole one counts, and so does one in the reader's state.
-  const short = q.replace(/[^\p{L}]/gu, "").length < 4;
+  const short = lettersIn(q) < 4;
   const shown = short
     ? fits.filter(
         (p) => normalize(p.name) === normalize(q) || (hint.state && p.id.startsWith(hint.state + "/")),

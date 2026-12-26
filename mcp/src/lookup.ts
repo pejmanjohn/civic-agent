@@ -1881,3 +1881,70 @@ async function explicitly(
 export async function resolve(db: D1Database, query: string, browse = false) {
   return (await locate(db, query, browse)).places;
 }
+
+/** Names that begin with everything somebody has typed so far. `whole` says that it is a complete name already. */
+export type Begun = { places: Place[]; whole: boolean };
+/** "Mercer islan" is the beginning of Mercer Island, and no longer Mercer. "Paris t" can be Paris in Texas, too, and "reno c" the
+    beginning of a question about Reno. The largest comes first. A place in the reader's own state counts as twenty times its size,
+    a county as a tenth and a state as a third, because whoever types "salt lak" or "new yor" means the city. Schools and districts
+    stand after the towns. */
+export async function begun(db: D1Database, typed: string, state = ""): Promise<Begun> {
+  const text = normalize(typed), cut = text.lastIndexOf(" ");
+  // Schools have their own way to be found, by the town and the word.
+  if (text.length < 3 || text.length > 60 || /\b(?:scho|isd\b|district)/.test(text)) return { places: [], whole: false };
+  const [name, last] = cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : ["", ""];
+  const none: Match[] = [], order = " ORDER BY +p.population DESC LIMIT ", areaOrder = " ORDER BY n.people DESC LIMIT ";
+  const [starts, there, shorter] = await Promise.all([
+    matching(db, "n.term>=? AND n.term<? AND +p.kind<>'country'", [text, text + "~"], order + 60, areaOrder + 20),
+    name
+      ? matching(
+          db,
+          "n.term=? AND +p.kind NOT IN ('state','country') AND +p.state IN (SELECT id FROM places WHERE kind='state' AND (substr(id,1,?)=? OR substr(lower(name),1,?)=?))",
+          [name, last.length, last, last.length, last],
+          order + 20,
+          areaOrder + 10,
+        )
+      : none,
+    name ? matching(db, "n.term=? AND +p.kind NOT IN ('country','district')", [name], order + 6, areaOrder + 2) : none,
+  ]);
+  if (!starts.length && !there.length) return { places: [], whole: false };
+  const rank = (p: Match) => (p.kind === "district" ? 2 : p.kind === "school" ? 1 : 0);
+  // One or two letters more can be anything. With three, the shorter name is left behind once a town goes on with them. Without
+  // a town that does, it isn't half a name.
+  const left = last.length > 2 ? 0.001 : last.length > 1 ? 0.3 : 1, goOn = starts.some((p) => !rank(p));
+  const also = last.length > 2 ? (goOn || !there.length ? none : shorter) : goOn || there.length ? shorter : none;
+  const size = (p: Match) =>
+    Math.max(p.population || 0, p.kind === "tribe" ? 1000 : 1) *
+    (p.kind === "county" ? 0.1 : p.kind === "state" ? (also.includes(p) ? 0.01 : 0.3) : 1) *
+    (state && p.id.startsWith(state + "/") ? 20 : 1) *
+    (there.includes(p) && p.id.startsWith(last + "/") ? 50 : 1) *
+    (also.includes(p) ? left : 1);
+  const key = (p: Match) => p.id + (p.area?.name ?? ""), seen = new Set<string>();
+  return {
+    // "Omaha, NE" is whole, too.
+    whole: starts.some((p) => p.term === text) || there.some((p) => p.id.startsWith(last + "/")) || (/,\s*[a-z]{2}\s*$/i.test(typed) && !there.length),
+    places: [...there, ...starts, ...also]
+      .sort((a, b) => rank(a) - rank(b) || size(b) - size(a))
+      .filter((p) => !seen.has(key(p)) && seen.add(key(p)))
+      .slice(0, 12)
+      .map(short),
+  };
+}
+
+/** What a box for a name shows for the letters in it. A whole name stands first, with the longer ones after it. Only a larger
+    place in the reader's own state goes before it: "Mercer" on Mercer Island. */
+export async function namesFor(db: D1Database, typed: string, state = ""): Promise<Place[]> {
+  const [{ places, whole: complete }, { places: found, by }] = await Promise.all([begun(db, typed, state), locate(db, typed, true)]);
+  // "Haines, Alaska" has its state, and is no beginning of Haines City.
+  const whole = complete || by === "state";
+  const mine = (p: Place) => !!state && p.id.startsWith(state + "/");
+  // The ones in the reader's own state come first.
+  found.sort((a, b) => Number(mine(b)) - Number(mine(a)));
+  if (!places.length) return found;
+  const same = (a: Place, b: Place) => a.id === b.id && a.area?.name === b.area?.name;
+  const at = places.findIndex((p) => found[0] && same(p, found[0]));
+  // A shorter name inside of what they typed isn't what they mean any more.
+  if (!whole && places[0].kind !== "district") return places;
+  const before = at < 0 || mine(found[0]) ? [] : places.slice(0, at).filter(mine);
+  return [...before, ...found, ...places].filter((p, i, all) => all.findIndex((q) => same(p, q)) === i).slice(0, 12);
+}

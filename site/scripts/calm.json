@@ -55,7 +55,7 @@
   "/wa/seattle": {"taps": 16, "why": "Its council adds three ways on: all meetings, all votes and the calendar."},
   "/tribes/wyandotte-nation": {"sizes": 5, "why": "Nothing is here yet, so the next part already stands on the first screen, in its own size."},
   "/ca/fresno/ask/decisions": {"taps": 7, "first": 91, "first_taps": 6, "words": 106, "why": "The newest split vote failed by the clerk's notes and passed by the city's own list. That the two contradict each other is worth the words. What the vote was on, how it went, the day, who said no, and where the city's own list of votes says something else. The next questions are the other split votes."},
-  "/ca/fresno/ask/minutes": {"taps": 7, "first": 62, "first_taps": 7, "why": "The day, the hour, the room and the agenda. The answer is short, so the next questions stand on the first screen."},
+  "/ca/fresno/ask/minutes": {"taps": 7, "first": 62, "first_taps": 7, "bands": 3, "why": "The day, the hour, the room and the agenda. The answer is short, so the next questions stand on the first screen. It has fewer words now, so the foot of the page already stands on the first screen, as a third color."},
   "/wa/answers/police-spending": {"bands": 3, "why": "The opening answer stands on yellow, as every answer does."},
   "/wa/answers/why-washington-has-a-deficit": {"bands": 3, "why": "The opening answer stands on yellow, as every answer does. Its length is one whole story."},
   "/ca/fresno/laws": {"heads": 6, "taps": 14, "first_heads": 4, "sizes": 7, "folds": 6, "first": 116, "why": "Two votes drawn with everybody's name, and each other kind of vote in one closed line. The first one also says what the city's own list has."},

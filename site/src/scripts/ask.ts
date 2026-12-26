@@ -77,6 +77,8 @@ export function askbox(input: HTMLInputElement, { asked, place, last, helped, mo
   const give = (at: string, said?: string) => { const then = next; forget(); then?.(at, said); };
   const blank = (id: string, words: string) => { begin(); theirs = false; wait((at) => open(`/${at}/ask/${id}`), words); which?.(id); };
   const isPlace = (typed: string) => isName(typed) || isZip(typed);
+  /** Whether the place has all of the words. "Mi hijo se puso morado" isn't Michigan, and "baby turning blue" isn't Blue, Oklahoma. */
+  const says = (typed: string, at: Item) => { const words = (text: string) => text.toLowerCase().normalize('NFD').replace(/[^\p{L}\d]+/gu, ' ').trim().split(' '), name = words(`${at.label} ${at.sub} ${at.place ?? ''}`); return words(typed).every((w) => name.some((n) => n.startsWith(w))); };
   const towns = async (typed: string): Promise<Item[]> => (await places(typed, within)).filter((p) => !p.href!.includes('#')).map((p) => ({ ...p, place: p.href!.slice(1) }));
   /** Sends a question, and again with its place when that is what is missing. */
   function send(words: string, at = place?.()?.id, along: Along = { last: last?.(), helped: helped?.() }, whole = words) {
@@ -137,12 +139,17 @@ export function askbox(input: HTMLInputElement, { asked, place, last, helped, mo
       if (home) { look(typed, home); return true; }
       const whole = typed;
       if ('words' in safe) typed = safe.words;
-      if (next && isPlace(typed)) {
+      /* Where a street was cut out, what is left can look like a name. Then all of it is heard as a new question. */
+      if (next && isPlace(typed) && typed === whole) {
         /* The first line of the list, also when it isn't there yet. Words that are no place are a new question. */
         const now = begin();
         busy(true);
         towns(typed).catch(() => []).then(([first]) => { if (!now()) return; busy(false); /* "The one in Gloucester County" is no name of a place, and the server knows which ones it offered. */
-          if (first) give(first.place!, typed); else if (theirs) give('', typed); else { forget(); send(typed); } });
+          if (first && says(typed, first)) give(first.place!, typed); else if (theirs) give('', typed);
+          /* "Music City" can be a nickname, and "everyone left me" isn't one. The server hears the words before a place opens. It knows
+             "Springfield township New Jersey", too. */
+          else if (first) { busy(true); ask(typed, place?.()?.id).then((heard) => { if (!now()) return; busy(false); if (heard.help) { forget(); tell(heard); } else if (typed.trim().split(/\s+/).length < 4 || heard.place?.id === first.place) give(first.place!, typed); else { forget(); send(typed); } }, () => { if (now()) { busy(false); forget(); send(typed); } }); }
+          else { forget(); send(typed); } });
         return true;
       }
       forget();
