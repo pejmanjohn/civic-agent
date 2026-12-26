@@ -37,6 +37,7 @@ const groups = [
     "test/budget.test.mjs",
     "test/namesakes.test.mjs",
     "test/not.test.mjs",
+    "test/help-first.test.mjs",
     "test/lost.test.mjs",
     "test/once.test.mjs",
     "test/ours.test.mjs",

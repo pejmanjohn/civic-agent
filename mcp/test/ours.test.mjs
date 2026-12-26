@@ -22,8 +22,8 @@ for (const [place, least] of [["us", 5], ["or", 50], ["or/bend", 20], ["or/lane-
       const page = await answerAt(env, link, async () => true);
       if (page?.kind !== "answer" || asked.has(page.question)) continue;
       asked.add(page.question);
-      const a = await answerTo(env, { q: plain(page.question), ...(place.includes("/") && { place }) }, async () => true), first = (a.rest ?? a).offers?.[0];
-      if (a.help || a.rest || (first?.link !== link && plain(first?.question) !== plain(page.question))) lost.push(`${link}: ${page.question} -> ${first?.question ?? a.question}`);
+      const a = await answerTo(env, { q: plain(page.question), ...(place.includes("/") && { place }) }, async () => true), first = a.kind === "answer" ? a : a.offers?.[0];
+      if (a.help || (first?.link !== link && plain(first?.question) !== plain(page.question))) lost.push(`${link}: ${page.question} -> ${first?.question ?? a.question}`);
     }
     assert.ok(asked.size >= least, `${asked.size} questions`);
     assert.deepEqual(lost, []);

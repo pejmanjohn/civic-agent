@@ -89,6 +89,8 @@ export type Straight = {
   plain?: Plain;
   /** It holds a street address, which has a page of its own. */
   address?: true;
+  /** A list of the states that only our own question leads to, word for word. */
+  offer?: true;
   leftover?: string[];
   /** The place's own file may have it. */
   maybe?: true;
@@ -856,6 +858,8 @@ export type Asked = {
   analysis?: () => Promise<boolean>;
   /** The question box has no older search behind it, so it is told when a place's own page has the thing. */
   box?: true;
+  /** Only what the words say, and not whether it is one of our own questions. */
+  words?: true;
 };
 /** A levy is what the district itself decides to collect, and its plan says how much more that is. Why a bill rose is kept by town. */
 const asksLevy = (query: string) => /\blev(?:y|ies)\b/i.test(query) && asksPlan(query) && !/\bwhy\b/i.test(query);
@@ -982,12 +986,14 @@ const othersOf = (found: Resolution) =>
 async function read(env: Databases, query: string, asked: Asked): Promise<Straight | undefined> {
   const stop = asked.box ? rules(query) : guard(query);
   if (stop) return stop;
-  const ours = oursIn(query);
+  const ours = asked.words ? undefined : oursIn(query);
   // A list that costs too much right now is no reason to misread it.
   if (ours?.tail && (!asked.analysis || (await asked.analysis()))) {
     const { topic, tail, place = "us" } = ours, told = await listOf(env, place, topic, tail);
     const located: Resolution = { places: place === "us" ? [] : (await locate(env.DB_us, place)).places.slice(0, 1), sure: true };
-    if (told) return { kind: "answer", told, topic, aspect: "list", located, plain: plainly(query) };
+    // A list that the words alone lead to, too, is an answer. One that only our own question leads to is offered.
+    const only = asked.box && place === "us" && (await read(env, query, { ...asked, words: true, ...(asked.analysis && { analysis: async () => true }) }))?.told?.link !== told?.link;
+    if (told) return { kind: "answer", told, topic, aspect: "list", located, plain: plainly(query), ...(only && { offer: true as const }) };
   }
   const there = aboutWhere(query);
   const located = asked.located

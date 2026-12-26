@@ -205,6 +205,8 @@ export type Resolution = {
   runs?: { city: string; say: string; id?: string };
   /** The city whose schools somebody asked about, when we can't tell which district they mean. */
   city?: string;
+  /** Their reply fits this one and doesn't settle it, so the others stay beside it. */
+  open?: true;
 };
 
 /** The county that a city is mostly in: the one of its name, as Durham's, and otherwise the first in the registry, which was the
@@ -1269,8 +1271,9 @@ export async function locate(
         ),
     )
     .filter((p) => p.kind !== "school" || school || browse || p.term.endsWith("sd") || p.term.endsWith("ps"))
-    // Hamilton County runs the schools of Chattanooga, and a village in Oklahoma has a district of that name with 250 students.
-    .filter((p) => p.kind !== "school" || explicitState || !results.some((o) => o.kind === "city" && p.term.startsWith(o.term) && o.population >= 100 * Math.max(p.population, 100) && o.id.split("/")[0] !== p.id.split("/")[0]));
+    // Hamilton County runs the schools of Chattanooga, and a village in Oklahoma has a district of that name with 250 students. Among several
+    // districts of one name, such as Columbus, a small one stays in the list.
+    .filter((p, _, all) => p.kind !== "school" || explicitState || all.some((o) => o.kind === "school" && o.term === p.term && o.population > p.population) || !results.some((o) => o.kind === "city" && p.term.startsWith(o.term) && o.population >= 100 * Math.max(p.population, 100) && o.id.split("/")[0] !== p.id.split("/")[0]));
   const pair = pairOfPlaces(query, rows, school);
   if (pair && !browse)
     return {

@@ -39,23 +39,27 @@ export const cityOf = async (env: Databases, county: string) => {
   const id = await env.DB_us.prepare("SELECT t.id FROM places c CROSS JOIN counties x ON x.county=c.pk CROSS JOIN places t ON t.pk=x.place WHERE c.id=? AND t.kind='city' AND t.active=1 ORDER BY t.population DESC LIMIT 1").bind(county).first<string>("id");
   return id ? rowOf(env, id) : undefined;
 };
-/** The largest town with one of these names in one state. */
-export const townsHere = async (env: Databases, state: string, names: string[]) => (await called(env, names, `p.kind='town' AND p.state='${state}'`, 1))[0];
 /** The name of a place without its kind: "columbus", for the city, the township and the county. */
 export const bareName = (name: string) => normalize(name).replace(/^(?:town|city|village) of | (?:charter township|township|town|city|village|borough|county|parish)$/g, "");
-/** Every other place that people call by the name of this one, the small ones too. Those in one of these states come first, and then the largest. */
+/** Which places share a name. This is the only place that says so: "the other one", "not the city", "the township", a county as the reply and the
+    list below an answer all ask here. The index has Northville Charter Township only by its whole name, so every form that a name has is looked
+    for. The largest come first. */
+export const sharing = (env: Databases, name: string): Promise<Row[]> => {
+  const bare = bareName(name);
+  return called(env, [bare, `town of ${bare}`, ...["township", "charter township", "town", "city", "village", "borough", "county"].map((k) => `${bare} ${k}`)], "p.kind IN ('city','town','county')", 200);
+};
+/** Every other one of them, and the counties that people call by the bare name. Those in one of these states come first, and then the largest. */
 export async function othersCalled(env: Databases, own: Row, ...states: (string | undefined)[]): Promise<Row[]> {
-  // Somebody who says Franklin Township means one of those. "Columbus" is no Columbus Township, except where people say so, and the index knows where.
-  const bare = bareName(own.name), whole = normalize(own.name);
-  const [towns, counties, more] = await Promise.all([
-    called(env, [...new Set([bare, ...(/ (?:township|city|village)$/.test(whole) ? [whole] : [])])], "p.kind IN ('city','town')", 60),
-    bareCounties(env.DB_us, [bare]),
-    own.kind === "county" ? countiesCalled(env, own.name) : [],
-  ]);
-  const rows = [...towns, ...(await Promise.all(counties.map((c) => rowOf(env, c.id)))), ...more].filter((r): r is Row => !!r && r.id !== own.id);
+  const [same, counties, more] = await Promise.all([sharing(env, own.name), bareCounties(env.DB_us, [bareName(own.name)]), own.kind === "county" ? countiesCalled(env, own.name) : []]);
+  const rows = [...same, ...(await Promise.all(counties.map((c) => rowOf(env, c.id)))), ...more].filter((r): r is Row => !!r && r.id !== own.id);
   const home = (r: Row) => { const at = states.indexOf(r.id.split("/")[0]); return at < 0 ? 0 : states.length - at; };
   return rows.filter((r, i) => rows.findIndex((o) => o.id === r.id) === i).sort((a, b) => home(b) - home(a) || b.population - a.population);
 }
+/** Of many, the ones to show: up to two in the first one's own state, and then the seven largest, whichever they are. */
+export const shown = (rows: Row[], state?: string) => {
+  const near = rows.filter((r) => state && r.id.startsWith(state + "/")).slice(0, 2), large = [...rows].sort((a, b) => b.population - a.population).slice(0, 7);
+  return [...near, ...large.filter((r) => !near.includes(r))];
+};
 
 export const SAYS_SCHOOLS = / (?:schools?|isd|usd|school district) /;
 export const SAYS_COUNTY = / (?:county|parish) /;

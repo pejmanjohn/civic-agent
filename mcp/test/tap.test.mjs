@@ -42,27 +42,17 @@ test("a question gets our question to tap, and no number", async () => {
     assert.doesNotMatch(answerHtml(opened), /ans-calm/);
   }
 });
-test("nor does a question about the whole country, a list of states or a vote in Congress", async () => {
-  for (const [q, heading] of [
-    ["how many people live in the united states", "About the United States we have:"],
-    ["what is the rent in the united states", "About the United States we have:"],
-    ["is the united states growing", "About the United States we have:"],
-    ["which states are losing people", "About the United States we have:"],
-    ["how did Nikki Budzinski vote on the One Big Beautiful Bill Act", "We have:"],
-    ["how did Rep. Miller vote on the big beautiful bill", "We have:"],
-  ]) {
-    const straight = await at("careful", q);
-    assert.equal(straight.kind, "answer", q);
-    const a = await ask(q);
-    assert.deepEqual([a.kind, a.question], ["unsure", heading], q);
-    // Their own question stands first, one tap away, and nothing of its answer is on the screen.
-    assert.equal(a.offers[0].question, straight.question, q);
-    assert.ok(a.offers.length <= 4);
-    assert.doesNotMatch(text(a).replace(CALLS, ""), /\d/, q);
-    assert.ok(!text(a).includes(straight.say.replaceAll("**", "")) && !(straight.word && text(a).includes(straight.word)), q);
-    const opened = a.offers[0].answer ?? (await answerAt({ ...env, BOX: "tap" }, a.offers[0].link));
-    assert.deepEqual([opened.kind, opened.word, opened.say], ["answer", straight.word, straight.say], q);
+test("the whole country, a list of the states and a vote in Congress are answered at once", async () => {
+  for (const q of ["how many people live in the united states", "what is the rent in the united states", "is the united states growing", "which states are losing people", "how did Nikki Budzinski vote on the One Big Beautiful Bill Act", "how did Rep. Miller vote on the big beautiful bill"]) {
+    const a = await ask(q), straight = await at("careful", q);
+    assert.deepEqual([a.kind, a.question, a.word, a.say, a.link], ["answer", straight.question, straight.word, straight.say, straight.link], q);
   }
+  // Only our own question leads to this list, so its numbers wait for a tap.
+  const grow = await ask("Which states are growing the fastest?");
+  assert.deepEqual([grow.kind, grow.question, grow.offers[0].link], ["unsure", "About the United States we have:", "/us/ask/people/most-states"]);
+  assert.doesNotMatch(text(grow).replace(CALLS, ""), /\d/);
+  // Whoever asks about a town, their own or one with a name, doesn't get the country's number.
+  for (const q of ["how many people live in my town", "what is the rent in our town", "how many people live in Bend, Oregon", "how does Bend, Oregon compare to the united states on rent"]) assert.notEqual((await ask(q)).kind, "answer", q);
 });
 test("whatever is offered opens its answer, also when it has no page of its own", async () => {
   // A vote in a town's own minutes has only the page of its record.

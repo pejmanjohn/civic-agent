@@ -2,7 +2,7 @@ import { offers, placeRow } from "./careful.ts";
 import { locate, normalize, teachIn, weak } from "./lookup.ts";
 import { isWord, shortNames, stateIn, stateNamed } from "./evidence.ts";
 import { nationsCalled, small } from "./nations.ts";
-import { bareName, cityOf, countiesCalled, doubt, homeOf, inTheirCounty, MORE, NAMES, noCounty, othersCalled, rowOf, SAYS_COUNTY, SAYS_SCHOOLS, stateSaid, strangers, toAdd, townsCalled, townsHere, townshipsCalled, townsNamed, type Row } from "./namesakes.ts";
+import { bareName, cityOf, countiesCalled, doubt, homeOf, inTheirCounty, MORE, NAMES, noCounty, othersCalled, rowOf, SAYS_COUNTY, SAYS_SCHOOLS, shown, stateSaid, strangers, toAdd, townsCalled, whatToType, townshipsCalled, townsNamed, type Row } from "./namesakes.ts";
 import { open } from "./book.ts";
 import { asksBudget, budgetIn, ownBudget, saysNoBudget } from "./own-file.ts";
 import type { Databases } from "./data.ts";
@@ -37,8 +37,8 @@ const nameAlone = (q: string) =>
 const asChoice = (r: Pick<Row, "id" | "name" | "state">) => ({ id: r.id, name: r.state ? `${r.name}, ${r.state}` : r.name, link: "/" + r.id });
 /** "warren county" from "oh/warren-county": Ohio has eight called Salem Township. */
 const countyOf = (r: Row) => (r.county ?? "").split("|")[0]?.split("/")[1]?.replace(/(?:^|-)[a-z]/g, (c) => c.replace("-", " ").toUpperCase());
-function ask(say: string, places: Row[], on = ""): Answer {
-  const list = places.filter((r, i, a) => a.findIndex((o) => o.id === r.id) === i).slice(0, 7);
+function ask(say: string, places: Row[], on = "", most = 7): Answer {
+  const list = places.filter((r, i, a) => a.findIndex((o) => o.id === r.id) === i).slice(0, most);
   const twice = (r: Row) => list.some((o) => o !== r && o.name === r.name && o.state === r.state);
   return {
     kind: "choose",
@@ -48,6 +48,13 @@ function ask(say: string, places: Row[], on = ""): Answer {
     more: [],
   };
 }
+/** Asks for a town in a state, with one there as the example. The state itself isn't what they are on now, so it doesn't come along. */
+const typeOne = async (env: Databases, question: string, say: string, state: string): Promise<Answer> => ({ kind: "choose", question, say: await whatToType(env, { question, say }, state), choose: [], more: [] });
+/** What the words alone had led to stays in the list, behind what is likelier: nobody loses a place by it. */
+const keeping = (x: Answer, a: Answer, on = ""): Answer =>
+  x.kind !== "choose" || !x.choose?.length ? x : { ...x, choose: [...x.choose, ...(a.choose ?? []).filter((c) => !x.choose!.some((o) => o.id === c.id)).map(({ id, name }) => ({ id, name, link: `/${id}${on}` }))].slice(0, FULL) };
+/** As many places as a list shows (country/answer.ts). */
+const FULL = 10;
 const CLOSEST = "We don’t know that name. This is the closest.";
 /** The district and the county of the towns that fit, when the words are about schools or a county. */
 async function besideTowns(env: Databases, q: string, a: Answer, names: string[]): Promise<Answer> {
@@ -68,7 +75,7 @@ async function besideTowns(env: Databases, q: string, a: Answer, names: string[]
     for (const r of [school, county]) if (r && ![...list, ...more].some((x) => x.id === r.id)) more.push(r);
   }
   const added = more.filter((r, i) => more.findIndex((o) => o.id === r.id) === i).slice(0, 3);
-  return added.length ? { ...a, choose: [...list.slice(0, 7 - added.length), ...added.map(asChoice)] } : a;
+  return added.length ? { ...a, choose: [...list, ...added.map(asChoice)].slice(0, FULL) } : a;
 }
 
 /** All counties of a name: "Orange County schools" can be in eight states. With a state in the words, only the one there. */
@@ -100,7 +107,38 @@ async function namesakes(env: Databases, q: string, p: { id: string; state: stri
   // "Houston schools" says that it is the district. After "teachers in Houston" the city is worth a line.
   // Ocean City in Maryland is more than half as large as the one in New Jersey. A small one beside a large one is only noise.
   const size = (await rowOf(env, p.id))?.population;
-  return (await townsCalled(env, [called], 4, size && size / 4)).filter((r) => r.id !== p.id && !(called !== full && ownCity(p.id, r.id))).slice(0, 3);
+  const all = (await townsCalled(env, [called], 5, size && size / 4)).filter((r) => r.id !== p.id && !(called !== full && ownCity(p.id, r.id)));
+  // Arlington County takes no town's room.
+  return all.slice(0, 3 + Number(all.slice(0, 3).some((r) => r.kind === "county")));
+}
+const SAYS_NATION = / (?:nation|tribe|tribal|reservation|pueblo|rancheria|band of) /, SAYS_TOWNSHIP = / (?:township|twp|trustees?) /;
+/** The county, the school district, the nation or the township of the same name, when a word names that kind of place and the one that was found is
+    another one: "Fairfax County schools" and the City of Fairfax, "tribal council" after Omaha, "township trustees" after Northville. The first two
+    are the live version's own reading. */
+async function otherKind(env: Databases, q: string, p: Row): Promise<Row[]> {
+  if (!p.id.includes("/")) return [];
+  const text = flat(q), [state] = p.id.split("/"), found: (Row | null | undefined)[] = [];
+  const named = async (words: string, kind: RegExp) => {
+    const { places, missing } = await locate(env.DB_us, words, false, { state }).catch(() => ({ places: [], missing: "" }));
+    return !missing && kind.test(places[0]?.kind ?? "") ? rowOf(env, places[0].id) : undefined;
+  };
+  const county = SAYS_COUNTY.test(text) && p.kind !== "county" ? / ((?:[a-z]+ ){1,3})(?:county|parish) /.exec(text)?.[1].trim().split(" ") : undefined;
+  for (let i = 0; county && i < county.length; i++) {
+    const name = county.slice(i).join("-");
+    // "Clayton County Georgia schools" is that district, and they said so.
+    if (p.id === `${state}/schools/${name}-county` && SAYS_SCHOOLS.test(text)) break;
+    const own = (await rowOf(env, `${state}/${name}-county`)) ?? (await rowOf(env, `${state}/${name}-parish`));
+    if (!own) continue;
+    // The district that runs the schools of that whole county.
+    if (SAYS_SCHOOLS.test(text)) found.push(await rowOf(env, `${state}/schools/${name}-county`), await named(`${county.slice(i).join(" ")} county public schools`, /^school$/));
+    found.push(own);
+    break;
+  }
+  // "County budget" after the City of Fairfax, which lies in no county.
+  if (SAYS_COUNTY.test(text) && !found.length && ["city", "town"].includes(p.kind) && !text.includes(` ${bareName(p.name)} `)) found.push(...(await besideIt(env, p, "county", [])));
+  if (SAYS_NATION.test(text) && !/tribe|nation/.test(p.kind)) found.push(await named(`${p.name} nation`, /tribe|nation/), ...(await Promise.all((await nationsCalled(env.DB_us, bareName(p.name))).map((n) => rowOf(env, n.id)))));
+  if (SAYS_TOWNSHIP.test(text) && p.kind === "city") found.push((await othersCalled(env, p, state)).find((r) => r.kind === "town" && r.id.startsWith(state + "/")));
+  return found.filter((r, i, a): r is Row => !!r && r.id !== p.id && a.findIndex((o) => o?.id === r.id) === i);
 }
 /** The places to choose from when the one that was found isn't surely meant, and otherwise those with its name to offer beside it. */
 async function otherPlaces(
@@ -108,9 +146,14 @@ async function otherPlaces(
   { q, state, place }: { q: string; state?: string; place?: string },
   p: NonNullable<Answer["place"]>,
   names: Found,
-): Promise<{ ask?: Answer; same: Row[] }> {
+): Promise<{ ask?: Answer; same: Row[]; /** Any place that the words led to can be meant as well. */ any?: true }> {
   const row = await placeRow(env, p.id);
   if (!row || (row.kind !== "county" && inTheirCounty(q, row, names.map(normalize)))) return { same: [] };
+  const beside = await otherKind(env, q, row as Row);
+  // Ada County and Boise share no name.
+  if (beside.length) return { ask: ask(beside.every((r) => bareName(r.name) === bareName(row.name)) ? NAMES : "Tap the one you mean.", [...beside, row as Row]), same: [] };
+  // "Orange County schools" can also mean the county.
+  const own = row.kind === "school" && SAYS_COUNTY.test(flat(q)) ? await rowOf(env, p.id.replace("/schools/", "/")) : undefined, around = own?.kind === "county" ? [own] : [];
   const counties = stateSaid(q, p.id, p.state) ? [] : await anyCounty(env, q);
   if (counties.length > 1 || (counties[0] && counties[0].id !== p.id && row.kind !== "county")) {
     const others = counties.filter((r) => r.id !== p.id && r.id.split("/")[0] !== p.id.split("/")[0]);
@@ -118,10 +161,10 @@ async function otherPlaces(
     const here = p.id.split("/")[0], alone = counties.filter((r) => r.id.startsWith(here + "/")).length === 1;
     // They were on the schools of that county, they are in that state or on a place of it, or nearly everybody means this one.
     const sure = (row.kind === "school" && (p.id === place || (place ?? "").split("/")[0] === here)) || (mine && ((await homeOf(env, place)).includes(p.id) || here === state || (alone && place?.split("/")[0] === here) || (["county", "school"].includes(row.kind ?? "") && others.every((r) => mine.population >= 10 * r.population))));
-    if (sure) return { same: mine ? others.filter((r) => 10 * r.population > mine.population).slice(0, 3) : [] };
-    const own = mine ? undefined : await rowOf(env, p.id);
-    const all = [...counties, ...(own ? [own] : [])].sort((a, b) => Number(b.id.startsWith(state + "/")) - Number(a.id.startsWith(state + "/")));
-    return { ask: ask(all.length > 7 ? MORE : NAMES, all), same: [] };
+    if (sure) return { same: [...around, ...(mine ? others.filter((r) => 10 * r.population > mine.population) : [])].slice(0, 3) };
+    const taken = mine ? undefined : await rowOf(env, p.id);
+    const all = [...counties, ...(taken ? [taken] : [])].sort((a, b) => Number(b.id.startsWith(state + "/")) - Number(a.id.startsWith(state + "/")));
+    return { ask: ask(all.length > 7 ? MORE : NAMES, [...all.slice(0, 7), ...around], "", 8), same: [], any: true };
   }
   const not = await doubt(env, q, row, names);
   if (not) return { ask: ask(not.say, not.places), same: [] };
@@ -129,10 +172,10 @@ async function otherPlaces(
     // "Tempe, Pennsylvania" was read as Temple. Whoever means the one in Arizona finds it here. "Seatle" is only Seattle, and its page says
     // that name at the top.
     const exact = (await strangers(env, q, p.id.split("/")[0], p.state)).filter((r) => r.id !== p.id);
-    const own = exact.length ? await rowOf(env, p.id) : undefined;
-    if (own) return { ask: ask("We don’t find that name there. These are the closest.", [own, ...exact]), same: [] };
+    const near = exact.length ? await rowOf(env, p.id) : undefined;
+    if (near) return { ask: ask("We don’t find that name there. These are the closest.", [near, ...exact]), same: [] };
   }
-  return { same: await namesakes(env, q, p, names) };
+  return { same: [...around, ...(await namesakes(env, q, p, names))].slice(0, 4) };
 }
 /** The place's own newest budget, for whoever says "budget", whatever else stands in the words. `whole` when the question is about all
     of it, and not about one service. */
@@ -152,21 +195,11 @@ const offerOf = (q: string, a: Answer, page: string): Offer => ({
   link: a.link || page,
   ...((!a.link?.includes("/ask/") || periodOf(q)) && { answer: a }),
 });
-/** The whole country, a list of states, or a vote in Congress. They have no place to name, and their number waits for a tap, too. */
-async function ofNoTown(env: Databases, q: string, a: Answer): Promise<Answer> {
-  const top = a.kind === "answer" ? a : a.near;
-  if (!top) return a;
-  const us = /^\/us\/ask\/([^/]+)/.exec(a.link ?? top.link ?? "")?.[1];
+/** A list of the states that nobody's words lead to but our own question's. It has no place to name, and its numbers wait for a tap. */
+async function ofStates(env: Databases, q: string, a: Answer): Promise<Answer> {
+  const us = /^\/us\/ask\/([^/]+)/.exec(a.link ?? "")?.[1], first = offerOf(q, a, "/us/answers");
   const more = us ? await offers(env, "us", q, ["us", "usa", "america", "united states", "country", "nation"], [us.replace(/-(?:rate|over-time|compared)$/, "")]) : [];
-  const first = offerOf(q, { ...top, kind: "answer", more: a.more }, "/us/answers");
-  return {
-    kind: "unsure",
-    question: us ? "About the United States we have:" : "We have:",
-    say: "",
-    offers: [first, ...more.filter((o) => o.link !== first.link && o.question !== first.question)].slice(0, 4),
-    ...(a.kind === "missing" && a.link?.includes("/ask/") && { lacks: { question: a.question, link: a.link } }),
-    more: [],
-  };
+  return { kind: "unsure", question: "About the United States we have:", say: "", offers: [first, ...more.filter((o) => o.link !== first.link && o.question !== first.question)].slice(0, 4), more: [] };
 }
 type Asked = { q: string; pick?: string; state?: string; /** The page they are on. */ place?: string };
 /** What the careful box would have shown, as questions to tap. */
@@ -198,12 +231,13 @@ async function besideNation(env: Databases, { q, pick }: Asked, a: Answer, names
     return ask(rows.length + towns.length > 1 ? NAMES : NO_MORE, [...rows, ...towns]);
   }
   // The county around a spot of that name isn't what most people mean, however many live in it.
-  const large = own.population >= LARGE && text.includes(` ${bareName(own.name)} `);
-  if (a.kind === "choose") return { ...a, choose: large ? [...a.choose!.slice(0, 7 - mine.length), ...mine] : [...mine, ...a.choose!].slice(0, 7) };
+  // "Who is the chief for cherokee" isn't about the county in Texas, wherever they are.
+  const large = own.population >= LARGE && text.includes(` ${bareName(own.name)} `) && !/ (?:chief|tribal|tribe|nation|citizenship|enroll\w*) /.test(text);
+  if (a.kind === "choose") return { ...a, choose: (large ? [...a.choose!, ...mine] : [...mine, ...a.choose!]).slice(0, FULL) };
   // The page of a small town doesn't open by itself, because there would be nothing to tap.
   if (a.kind === "place" && !large) return ask(NAMES, [...rows, own]);
   // A nation has a page, and hardly any answers of its own yet.
-  return { ...a, choose: [mine[0], ...(a.choose ?? [])].slice(0, 3), ...(a.kind === "unsure" && { guess: true as const }) };
+  return { ...a, choose: [mine[0], ...(a.choose ?? [])].slice(0, 5), ...(a.kind === "unsure" && { guess: true as const }) };
 }
 /** A list that doesn't show every place of the name says so, and what to add. */
 async function allSaid(env: Databases, q: string, names: string[], a: Answer): Promise<Answer> {
@@ -224,19 +258,21 @@ async function tapped(env: Databases, { q, pick, state, place }: Asked, a: Answe
     // "A King County Metro bus in Bellevue": the Bellevue that lies in it, and the county.
     const both = all.length && !towns.length ? (await Promise.all((a.choose ?? []).map((c) => rowOf(env, c.id)))).filter((r): r is Row => !!r && ["city", "town"].includes(r.kind) && all.some((c) => (r.county ?? "").split("|").includes(c.id))) : [];
     if (both.length) return ask(NAMES, [...both, ...all.filter((c) => both.some((r) => (r.county ?? "").split("|").includes(c.id)))], on);
-    if (all.length > 1) return ask(all.length > 7 ? MORE : NAMES, all, on);
+    if (all.length > 1) return keeping(ask(all.length > 7 ? MORE : NAMES, all, on), a, on);
     const list = await besideTowns(env, q, a, names);
     // "Salt Lake County" is one, and no Lake County.
     // "Crime" by itself: the whole country is one place to tap, and no number stands there.
     if (!list.choose?.length && list.link) return { kind: "choose", question: "Where?", say: "", choose: [{ id: "us", name: "The whole country", link: list.link }], more: [] };
-    if (all.length && list.choose?.length) return bare({ ...list, choose: [asChoice(all[0]), ...(list.choose ?? []).filter((c) => c.id !== all[0].id)].slice(0, 7) });
+    if (all.length && list.choose?.length) return bare({ ...list, choose: [asChoice(all[0]), ...(list.choose ?? []).filter((c) => c.id !== all[0].id)].slice(0, FULL) });
     return bare(list);
   }
   const p = a.place;
-  if (!p) return ofNoTown(env, q, a);
+  // The whole country and a list of the states are answered at once, but for a list that only our own question leads to.
+  if (!p) return names.offer ? ofStates(env, q, a) : a;
   if (a.kind === "place" && a.link === "/address") return a;
-  const { ask: which, same } = pick ? { ask: undefined, same: [] } : await otherPlaces(env, { q, state, place }, p, names);
-  if (which) return { ...which, choose: which.choose!.map((c) => ({ ...c, link: c.link + (on ?? "") })) };
+  const { ask: which, same, any } = pick ? { ask: undefined, same: [], any: undefined } : await otherPlaces(env, { q, state, place }, p, names);
+  const there = which && { ...which, choose: which.choose!.map((c) => ({ ...c, link: c.link + (on ?? "") })) };
+  if (there) return any ? keeping(there, a, on) : there;
   if (a.kind === "place" && (a.instead || nameAlone(q))) {
     // The page opens at once, unless far more people mean another one.
     const own = await rowOf(env, p.id);
@@ -249,7 +285,7 @@ async function tapped(env: Databases, { q, pick, state, place }: Asked, a: Answe
   // "SD city budget": they said that it is a city, and South Dakota is none.
   const kind = a.kind === "unsure" && !p.id.includes("/") && p.id !== "us" ? / (city|town|county) /.exec(flat(q))?.[1] : undefined;
   if (kind)
-    return { kind: "choose", question: `Which ${kind} do you mean?`, say: `${p.name} is a state.`, choose: [], more: [], place: p };
+    return typeOne(env, `Which ${kind} do you mean?`, `${p.name} is a state.`, p.id);
   const row = await placeRow(env, p.id);
   const topic = /\/ask\/([a-z0-9-]+)(?:\/\d{4}(?:-\d\d)?)?$/.exec(a.link ?? "")?.[1];
   const top = a.kind === "answer" ? a : a.kind === "missing" && a.near ? ({ ...a.near, kind: "answer", place: p, more: [] } as Answer) : undefined;
@@ -274,8 +310,8 @@ async function tapped(env: Databases, { q, pick, state, place }: Asked, a: Answe
   }
   if (!list.length) list = await offers(env, p.id, "", [], most(row?.kind), false, true);
   // "Marion or Indianapolis?" becomes the question without the comparison, or Indianapolis would stand beside itself.
-  const there = /\/ask\/[^/]+/.exec(first[0]?.link ?? list[0]?.link ?? "")?.[0] ?? "";
-  const several = same.length ? same.map((r) => ({ ...asChoice(r), link: `/${r.id}${there}` })) : a.kind === "place" ? undefined : a.choose;
+  const the = /\/ask\/[^/]+/.exec(first[0]?.link ?? list[0]?.link ?? "")?.[0] ?? "";
+  const several = same.length ? same.map((r) => ({ ...asChoice(r), link: `/${r.id}${the}` })) : a.kind === "place" ? undefined : a.choose;
   const closest = !pick && names.corrected && CLOSEST;
   const run = [closest, a.instead?.match(/^[^.]* has no [^.]*government\.[^.]*\.|^This is counted for all of [^.]*\./)?.[0], a.instead?.match(saysNoBudget)?.[0]]
     .filter(Boolean)
@@ -290,7 +326,7 @@ async function tapped(env: Databases, { q, pick, state, place }: Asked, a: Answe
     question: `About ${p.name}${p.state && p.state !== p.name && p.id.includes("/") && (several?.length || !stateSaid(q, p.id, p.state)) ? `, ${p.state}` : ""} we have:`,
     say: list.length ? "" : `${p.name} has a page with everything we know about it.`,
     offers: list,
-    ...(several?.length && { choose: several.slice(0, 3).map(({ id, name, link }) => ({ id, name, link })) }),
+    ...(several?.length && { choose: (same.length ? several : several.slice(0, 3)).map(({ id, name, link }) => ({ id, name, link })) }),
     // What we know that we don't have, and who does. It is no promise, so it doesn't stand among the questions.
     ...(a.kind === "missing" && a.link?.includes("/ask/") && { lacks: { question: a.question, link: a.link, ...(a.missing?.record && { record: a.missing.record }) } }),
     ...(a.kind === "missing" && a.missing?.url && !a.link && { site: { name: a.missing.page ?? `${p.name}’s website`, url: a.missing.url } }),
@@ -308,38 +344,58 @@ function withState(a: Answer): Answer {
 export async function andNow(env: Databases, a: Answer, before: string): Promise<Answer> {
   if (!a.place || a.place.id === before) return a;
   const was = await rowOf(env, before);
-  return was && bareName(was.name) === bareName(a.place.name) ? withState(a) : a;
+  return was && bareName(taught(was.name)) === bareName(taught(a.place.name)) ? withState(a) : a;
 }
-/** "Not the city, the county": the county around Boise is Ada County, and its schools have a name of their own, too. */
-async function besideIt(env: Databases, own: Row, kind: Kind, called: Row[]): Promise<Row | undefined> {
-  const home = own.id.split("/")[0], town = (k: string) => k === "city" || k === "town";
-  const same = called.filter((r) => (town(kind) ? town(r.kind) : r.kind === kind)), here = same.find((r) => r.id.startsWith(home + "/"));
-  if (here) return here;
-  // Plymouth Charter Township lies around Plymouth, and the index knows it only by its whole name.
-  if (kind === "town") { const name = bareName(own.name), near = await townsHere(env, home, [`${name} township`, `${name} charter township`, `town of ${name}`, `${name} town`]); if (near) return near; }
-  // The city in Ada County is Boise.
-  if (kind === "city" && own.kind === "county") { const main = await cityOf(env, own.id); if (main) return main; }
+/** "Springfield" from "Springfield City School District". */
+const taught = (name: string) => name.replace(/ (?:Independent|Unified|Consolidated|Community|Public|City|Union|Central|Area)?(?: (?:Independent|Unified|Public|School|City))* ?(?:Schools?|School District|District|ISD)(?: No\.? ?\d+| \d+\w*)?$/i, "");
+/** The district that teaches in a town of that name in a state. */
+const teaches = async (env: Databases, name: string, state: string) => {
+  const { places } = await locate(env.DB_us, `${name} schools, ${state}`, false, {}).catch(() => ({ places: [] }));
+  return places[0]?.kind === "school" && places[0].id.startsWith(state + "/") ? rowOf(env, places[0].id) : undefined;
+};
+/** "Not the city, the county": the places of another kind that somebody can mean beside this one, the likeliest first. The county around Boise is
+    Ada County, its schools have a name of their own, and Ohio has many a Franklin Township beside Franklin. */
+async function besideIt(env: Databases, own: Row, kind: Kind, called: Row[]): Promise<Row[]> {
+  const home = own.id.split("/")[0], town = (k: string) => k === "city" || k === "town", there = (r: Row) => r.id.startsWith(home + "/");
   // Fairfax is a city outside every county, and Fairfax County lies around it.
-  if (kind === "county") return (own.county && (await rowOf(env, own.county.split("|")[0]))) || ((await rowOf(env, `${own.id}-county`)) ?? same[0]);
-  const name = own.name.replace(/ (?:Independent|Unified|Consolidated|Community|Public|City|Union|Central|Area)?(?: (?:Independent|Unified|Public|School|City))* ?(?:Schools?|School District|District|ISD)(?: No\.? ?\d+| \d+\w*)?$/i, "");
+  const around = kind === "county" ? (own.county ? await rowOf(env, own.county.split("|")[0]) : await rowOf(env, `${own.id}-county`)) : undefined;
+  if (around) return [around];
+  const same = called.filter((r) => (town(kind) ? town(r.kind) : r.kind === kind)), here = same.filter(there), exact = here.filter((r) => r.kind === kind), near = (r: Row) => Number(!!own.county && (r.county ?? "").split("|").some((c) => own.county!.split("|").includes(c)));
+  if (here.length) return (exact.length ? exact : here).sort((a, b) => near(b) - near(a) || b.population - a.population);
+  // The city in Ada County is Boise.
+  if (kind === "city" && own.kind === "county") { const main = await cityOf(env, own.id); if (main) return [main]; }
+  const name = taught(own.name);
   const { places } = kind === "school" || own.kind === "school" ? await locate(env.DB_us, `${name}${kind === "school" ? " schools" : ""}, ${own.state}`, false, {}) : { places: [] };
-  const found = places.find((p) => (town(kind) ? town(p.kind) : p.kind === kind));
-  return (found && (await rowOf(env, found.id))) ?? same[0];
+  const found = places.find((p) => (town(kind) ? town(p.kind) : p.kind === kind)), row = found && (await rowOf(env, found.id));
+  return row ? [row] : same.slice(0, 1);
 }
 const NO_MORE = "Tap it, or type another town and its state.";
-/** The place that somebody means instead of the one before: "i mean the township" and "no, the one in delaware". With it comes what is left to
-    ask, or the last question once more. */
-export async function instead(env: Databases, asked: Asks): Promise<Asks | undefined> {
+/** The place that somebody means instead of the one before: "i mean the township" and "the other one in Ohio". One leads there, with what is left to
+    ask or the last question once more. Several are listed, and where there is none the town is asked for. */
+export async function instead(env: Databases, asked: Asks, run: (more: Asks) => Promise<Answer>): Promise<Answer | undefined> {
   const before = asked.place ?? /^\/((?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+)*?)\/ask\//.exec(asked.last ?? "")?.[1], own = before?.includes("/") && !asked.pick ? await rowOf(env, before) : null;
-  if (!own) return;
-  const kind = wanted(asked.q), at = kind ? undefined : thereIn(asked.q), home = own.id.split("/")[0];
+  if (!own || own.kind === "tribe") return;
+  const kind = /\bnot\b/i.test(asked.q) ? undefined : wanted(asked.q), at = kind ? undefined : thereIn(asked.q), home = own.id.split("/")[0], on = /\/ask\/[^/]+/.exec(asked.last ?? "")?.[0] ?? "";
   if (!(kind && kind.kind !== own.kind) && !at) return;
+  // "No ohio. how many in Dayton" names its town itself.
+  if (at?.rest && (await locate(env.DB_us, aboutWhere(at.rest), false, {})).places.some((p) => !["state", "country"].includes(p.kind))) return;
+  // "Mass", after the schools of a Springfield, means the schools of the one there, or the town.
+  const school = own.kind === "school", there = school && at ? await teaches(env, taught(own.name), at.state) : undefined;
+  const others = [...(there ? [there] : []), ...(await othersCalled(env, school ? { ...own, name: taught(own.name) } : own, home))], other = /\bother\b/i.test(asked.q);
   // "The little one in Delaware" can be the one that we had already.
-  const others = await othersCalled(env, own, home), there = kind ? await besideIt(env, own, kind.kind, others) : at!.state === home && (!at!.kind || at!.kind === own.kind) ? own : ((there) => there.find((r) => r.kind === at!.kind) ?? there[0])(others.filter((r) => r.id.startsWith(at!.state + "/")));
-  // One in another state isn't the township around this city.
-  if (!there || (kind && !there.id.startsWith(home + "/"))) return;
-  const rest = (kind ?? at)!.rest, last = asked.last?.replace(/^\/.+?(?=\/ask\/)/, `/${there.id}`);
-  return /\p{L}{3}/u.test(rest) ? { ...asked, q: rest, place: there.id, last } : { ...asked, q: `what about ${there.name}, ${there.state}`, place: undefined };
+  const mine = at && at.state === home && !other && (!at.kind || at.kind === own.kind) ? [own] : [];
+  const all = kind ? (await besideIt(env, own, kind.kind, others)).filter((r) => r.id.startsWith(home + "/")) : [...mine, ...others.filter((r) => r.id.startsWith(at!.state + "/"))];
+  const fit = at?.kind ? all.filter((r) => r.kind === at.kind || (at.kind === "city" && r.kind === "town") || (at.kind === "town" && r.kind === "city")) : all, some = (fit.length ? fit : all).sort((a, b) => Number(b.kind === own.kind) - Number(a.kind === own.kind));
+  if (mine.length || some.length === 1) {
+    const [one] = some, rest = (kind ?? at)!.rest, last = asked.last?.replace(/^\/.+?(?=\/ask\/)/, `/${one.id}`);
+    const a = await run(/\p{L}{3}/u.test(rest) ? { ...asked, q: rest, place: one.id, last } : { ...asked, q: `what about ${one.name}, ${one.state}`, place: undefined });
+    // Illinois has a Mason Township, a Mason City and a Mason.
+    const twin = kind && a.kind === "unsure" ? others.filter((r) => r.kind === own.kind && r.id.startsWith(home + "/") && !a.choose?.some((c) => c.id === r.id)).slice(0, 1) : [];
+    return twin.length ? { ...a, choose: [...twin.map((r) => ({ id: r.id, name: `${r.name}, ${r.state}`, link: `/${r.id}${on}` })), ...(a.choose ?? [])].slice(0, 4) } : a;
+  }
+  if (some.length) return ask(NAMES, some, on);
+  const state = at && !at.bare ? await rowOf(env, at.state) : undefined;
+  return state ? typeOne(env, `Which town in ${state.name} do you mean?`, "", state.id) : undefined;
 }
 
 type Asks = Asked & { place?: string; last?: string; said?: string };
@@ -353,14 +409,19 @@ export async function butNot(env: Databases, asked: Asks, d: Denied, run: (more:
   const before = asked.place ?? /^\/((?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+)*?)\/ask\//.exec(asked.last ?? "")?.[1];
   const own = before ? await rowOf(env, before) : null, lost = !!own && isOut(d, own);
   // After "not that one" it is another Franklin Township in New Jersey, and after "not Georgia" it can be anywhere.
-  const others = async () => (own ? (await othersCalled(env, own, ...(d.states.size ? [] : [own.id.split("/")[0]]), asked.state)).filter((r) => !isOut(d, r)) : []);
-  const which = (list: Row[], on = "", called = own): Promise<Answer> => allSaid(env, "", called ? [bareName(called.name)] : [], ask(list.length > 1 ? NAMES : list.length ? NO_MORE : "", list, on));
+  // "Not the city", after the smaller of two in one state, can mean the other one, too.
+  const twin = (r: Row) => !!own && r.kind === own.kind && r.id.startsWith(own.id.split("/")[0] + "/");
+  const others = async () => (own ? (await othersCalled(env, own, ...(d.states.size ? [] : [own.id.split("/")[0]]), asked.state)).filter((r) => !isOut(d, r) || (twin(r) && !d.ids.has(r.id) && !d.states.size)) : []);
+  const which = (list: Row[], on = "", called = own): Promise<Answer> => {
+    const [first = [], rest] = [list.filter((r) => !twin(r)), list.filter(twin)], all = shown(first, own?.id.split("/")[0]);
+    return allSaid(env, "", called ? [bareName(called.name)] : [], ask(list.length > 1 ? NAMES : list.length ? NO_MORE : "", [...all.slice(0, 2), ...rest.slice(0, 1), ...all.slice(2)], on, FULL));
+  };
   /** Nothing that they ruled out is taken or offered. */
   const tidy = async (a: Answer): Promise<Answer> => {
     const row = a.place && (await rowOf(env, a.place.id));
     // "Columbus, not Ohio" names it, and the largest is out.
     // And "crime in Boise, not the city" is about what lies around it: the county, whatever its name is.
-    const around = row && isOut(d, row) && d.kinds.has("city") && !d.kinds.has("county") && !d.ids.size && !d.states.size ? await besideIt(env, row, "county", []) : undefined;
+    const around = row && isOut(d, row) && d.kinds.has("city") && !d.kinds.has("county") && !d.ids.size && !d.states.size ? (await besideIt(env, row, "county", []))[0] : undefined;
     if (row && isOut(d, row)) return which([...(around ? [around] : []), ...(await othersCalled(env, row, asked.state))].filter((r) => !isOut(d, r) && (!around || r.id.split("/")[0] === row.id.split("/")[0])), /\/ask\/[^/]+/.exec(a.link ?? a.offers?.[0]?.link ?? "")?.[0], row);
     if (!a.choose) return a;
     const kept = await Promise.all(a.choose.map(async (c) => ({ c, row: d.kinds.size ? await rowOf(env, c.id) : undefined })));
@@ -377,11 +438,19 @@ export async function butNot(env: Databases, asked: Asks, d: Denied, run: (more:
     const only = !!lastOn && nameAlone(d.rest) && normalize(d.rest).split(" ").length < 5;
     return tidy(await run({ ...asked, q: only ? `what about ${d.rest}` : d.rest, ...(lost && { place: undefined }) }));
   }
+  // "Alabama, not Georgia. How many kids do they count?" with no town before it says which state, and still not which town. "Crime in Texas, not
+  // Oklahoma" asks about Texas.
+  const alone = !own && d.states.size ? thereIn(d.rest.split(/[.;!?]/)[0]) : undefined, whole = alone && (await rowOf(env, alone.state));
+  if (whole) return { kind: "choose", question: `Which town in ${whole.name} do you mean?`, say: "Type its name in full, or a ZIP code.", choose: [{ id: whole.id, name: `All of ${whole.name}`, link: `/${whole.id}` }], more: [] };
   if (!lost) return d.rest ? tidy(await run({ ...asked, q: d.rest })) : which(await others());
   const list = await others();
+  // "Not the city" leaves the township around it, when nothing else of that name is in the state.
+  const home = !d.rest && !d.states.size && !d.ids.size ? list.filter((r) => r.kind !== own.kind && r.id.startsWith(own.id.split("/")[0] + "/")) : [];
+  if (home.length === 1 && !list.some((r) => r.kind === own.kind)) return run({ ...asked, q: `what about ${home[0].name}, ${home[0].state}`, place: undefined });
   // "Not Georgia, Ohio" and "not the county, the city" say which one of the name it is.
   const state = stateIn(d.rest);
-  const meant = state ? list.find((r) => r.id.startsWith(state.code + "/")) : kind && (await besideIt(env, own, kind[1], list.filter((r) => !isOut(d, r))));
+  const those = state ? list.filter((r) => r.id.startsWith(state.code + "/")) : kind ? await besideIt(env, own, kind[1], list.filter((r) => !isOut(d, r))) : [], [meant] = those;
+  if (those.length > 1) return which(those, lastOn);
   if (meant) {
     const left = (state ? [normalize(state.name), ...shortNames(state.code), state.code] : []).reduce((t, n) => t.replace(new RegExp(`\\b(?:in |from |the one in )?${n.replace(/ /g, "\\s+")}\\b`, "i"), " "), kind ? d.rest.replace(kind[0], " ") : d.rest).replace(/^[\s,.;:!?-]+/, "").replace(/\s+/g, " ").trim();
     const last = asked.last?.replace(/^\/.+?(?=\/ask\/)/, `/${meant.id}`);
@@ -393,18 +462,33 @@ export async function butNot(env: Databases, asked: Asks, d: Denied, run: (more:
   const said = state && list.length ? { ...asks, say: `We don’t find one in ${state.name}. These have that name.` } : asks;
   return said;
 }
+/** "The township", as the reply to "Which place do you mean?". The list had none, so those of that name come in, before the places that stood there. */
+export async function ofKind(env: Databases, { q, state }: Asks, kind: Kind, a: Answer): Promise<Answer> {
+  if (a.kind !== "choose" || !a.choose?.length) return a;
+  const text = ` ${normalize(q)} `, rows = (await Promise.all(a.choose.map((c) => rowOf(env, c.id)))).filter((r): r is Row => !!r), own = rows.find((r) => text.includes(` ${bareName(r.name)} `));
+  const more = own ? (await othersCalled(env, own, state)).filter((r) => r.kind === kind && !rows.some((o) => o.id === r.id)).slice(0, FULL - rows.length) : [];
+  const on = /\/ask\/[^/]+/.exec(a.choose[0].link)?.[0];
+  return more.length ? allSaid(env, "", [bareName(own!.name)], ask(NAMES, [...more, ...rows], on, FULL)) : a;
+}
 /** The same, as the reply to "Which place do you mean?": the others stay to choose from, and one that is named in the rest is taken. */
-export async function replyNot(env: Databases, asked: Asks & { said: string }, d: Denied, run: (more: Asks) => Promise<Answer>): Promise<Answer> {
+export async function replyNot(env: Databases, asked: Asks & { said: string }, d: Denied, run: (more: Asks) => Promise<Answer>, see: () => Promise<Answer>): Promise<Answer> {
   const first = await run({ ...asked, said: undefined });
   const before = first.place?.id ?? first.choose?.[0]?.id;
   const own = before ? await rowOf(env, before) : null;
   const all = first.kind === "choose" && first.choose?.length ? (await Promise.all(first.choose.map((c) => rowOf(env, c.id)))).filter((r): r is Row => !!r) : own ? [own, ...(await othersCalled(env, own, asked.state))] : [];
-  const left = all.filter((r) => !isOut(d, r));
+  const left = all.filter((r) => !isOut(d, r)), on = /\/ask\/[^/]+/.exec(first.choose?.[0]?.link ?? first.link ?? first.offers?.[0]?.link ?? "")?.[0];
+  // "Not the city" says no name and no state. What it leaves comes first, and the cities stay below.
+  if (!d.rest && d.kinds.size && !d.states.size && !d.ids.size && !d.here && own) {
+    // What the reading without this rule finds comes in first. It knows a village, which stands in the list as a city.
+    const x = await see(), named = [...new Set([x.place?.id, ...(x.choose ?? []).map((c) => c.id)])].filter((id) => id?.includes("/")), rows = (await Promise.all([...named, own.id, ...(first.choose ?? []).map((c) => c.id)].map((id) => rowOf(env, id!)))).filter((r): r is Row => !!r);
+    const theirs = rows.slice(0, named.length), more = [...rows, ...shown((await othersCalled(env, own, asked.state)).filter((r) => !isOut(d, r)), asked.state)].filter((r) => !theirs.includes(r) && !theirs.some((o) => o.id === r.id));
+    const kept = more.filter((r) => !isOut(d, r)).slice(0, FULL - theirs.length);
+    return allSaid(env, "", [bareName(own.name)], ask(NAMES, [...theirs.slice(0, 1), ...kept, ...theirs.slice(1), ...more.filter((r) => isOut(d, r))], on, FULL));
+  }
   if (d.rest || !left.length) {
     const a = await run({ ...asked, said: d.rest || undefined });
     return a.choose ? { ...a, choose: a.choose.filter((c) => !isOut(d, c)) } : a;
   }
   if (left.length === 1) return run({ ...asked, said: undefined, pick: left[0].id });
-  const on = /\/ask\/[^/]+/.exec(first.choose?.[0]?.link ?? first.link ?? first.offers?.[0]?.link ?? "")?.[0];
   return allSaid(env, "", own ? [bareName(own.name)] : [], ask(NAMES, left, on));
 }

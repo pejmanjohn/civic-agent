@@ -62,8 +62,9 @@ export function thingWords(id: string | undefined, typed: string): string {
 }
 
 /** What the place was found by, for whoever weighs the words afterwards. `corrected` is a name that no place has, and the closest was
-    taken for it. `anew` when they were asked which place and asked something else. */
-export type Found = string[] & { corrected?: string; anew?: true };
+    taken for it. `anew` when they were asked which place and asked something else. `offer` when the answer is only
+    to be offered. */
+export type Found = string[] & { corrected?: string; anew?: true; offer?: true; /** The reply didn't settle which place it is. */ open?: true };
 export type Offer = { question: string; link: string };
 /** Up to four of our own questions about this place that are nearest to somebody's words, and only those that have an answer. */
 export async function offers(

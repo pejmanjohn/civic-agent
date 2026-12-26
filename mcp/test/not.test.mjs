@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { answerTo } from "../src/answer.ts";
+import { bareName } from "../src/namesakes.ts";
 import { denied } from "../src/not.ts";
 import { databases } from "./d1.mjs";
 
@@ -126,4 +127,59 @@ test("whoever says no and names a state means the place of that name there", asy
   assert.equal(await got("no way is that right", { place: "ok/tulsa" }), "ok/tulsa");
   // Which one in a state says it without a no.
   for (const [q, place, id] of [["the township in jersey. how do i get the dump sticker", "nh/manchester", "nj/manchester-township"], ["no the town in CT. did we cross 65k yet", "oh/fairfield", "ct/fairfield-town"], ["just the city in ct. how many actual people is that", "wi/hartford", "ct/hartford"]]) assert.equal(await got(q, { place }), id, q);
+});
+/** Every fortieth city, town or village with a township of its name in its own state. */
+const pairs = async (of) => {
+  const { results } = await env.DB_us.prepare("SELECT id,name,kind,state FROM places WHERE active=1 AND kind IN ('city','town') ORDER BY id").all(), by = new Map(), township = (r) => /township/i.test(r.name);
+  for (const r of results) { const name = `${r.state} ${bareName(r.name)}`; by.set(name, [...(by.get(name) ?? []), r]); }
+  return [...by.values()].flatMap((l) => l.filter((r) => !township(r)).map((city) => [city, l.filter(township)])).filter(([, t]) => t.length).filter((_, i) => i % of === 3);
+};
+test("the township beside a city is one reply away, whichever words somebody has for it", async () => {
+  const some = await pairs(40);
+  assert.ok(some.length > 40, `${some.length}`);
+  for (const [city, townships] of some)
+    for (const q of ["the other one", "not the city", "i mean the township"]) {
+      const a = await ask(q, { place: city.id, last: `/${city.id}/ask/crime` }), shown = [a.place?.id, ...(a.choose ?? []).slice(0, 10).map((c) => c.id)];
+      assert.ok(townships.some((t) => shown.includes(t.id)), `${q}, ${city.id}: ${shown}`);
+    }
+  // The only other one of that name in Michigan opens. In a state with several they are listed, the second city too.
+  assert.equal(await got("not the city", { place: "mi/northville", last: "/mi/northville/ask/crime" }), "mi/northville-township");
+  assert.ok((await got("not the city", { place: "il/mason-city", last: "/il/mason-city/ask/crime" })).slice(0, 3).includes("il/mason"));
+});
+test("after a town, a state means the town of that name there, and never the state", async () => {
+  const from = (id) => ({ place: id, last: `/${id}/ask/crime` });
+  for (const [q, place, first] of [["the other one in Ohio", "nj/newark", "oh/newark"], ["the other one in Indiana", "ga/columbus", "in/columbus"], ["the one in Ohio", "ga/columbus", "oh/columbus"], ["i mean Indiana", "ga/columbus", "in/columbus"], ["no, Ohio", "ga/columbus", "oh/columbus"]]) assert.equal([await got(q, from(place))].flat()[0], first, q);
+  // Idaho has no Newark. Which town they mean is asked, with one there as the example.
+  for (const q of ["the other one in Idaho", "the one in Idaho", "no, Idaho", "i mean U.S. Virgin Islands"]) { const a = await ask(q, from("nj/newark")); assert.deepEqual([a.kind, a.question, a.place], ["choose", `Which town in ${/Idaho/.test(q) ? "Idaho" : "U.S. Virgin Islands"} do you mean?`, undefined], q); }
+  // The schools of a Springfield were on the screen.
+  for (const [q, place, id] of [["mass. how much is the whole thing this year", "oh/schools/springfield-city", "ma/springfield"], ["i mean the city", "tx/schools/dallas", "tx/dallas"]]) assert.equal(await got(q, from(place)), id, q);
+  // They say that it is the state.
+  assert.equal(await got("i mean the whole state of Ohio", from("nj/newark")), "oh");
+});
+test("a state against another one, with no town before it, still leaves the town to ask", async () => {
+  for (const q of ["alabama not georgia. how many kids were they counting", "utah not california. how much came from the state"]) { const a = await ask(q); assert.equal(a.kind, "choose", q); assert.match(a.question, /^Which town in (?:Alabama|Utah) do you mean\?$/); }
+  // Here the state is what they ask about.
+  assert.equal(await got("crime in texas not oklahoma"), "tx");
+});
+test("a word for another kind of place asks or leads there, and never to the city's own questions", async () => {
+  for (const [q, place, first] of [["tribal council", "ne/omaha", "tribes/omaha-tribe-of-nebraska"], ["township trustees", "mi/northville", "mi/northville-township"], ["county budget", "va/fairfax", "va/fairfax-county"], ["county commissioners", "id/boise", "id/ada-county"], ["how much does the county spend", "id/boise", "id/ada-county"], ["school board", "id/boise", "id/schools/boise-city"]]) assert.equal([await got(q, { place, last: `/${place}/ask/crime` })].flat()[0], first, q);
+  // A city that is its own county has no other one.
+  assert.equal(await got("county budget", { place: "co/denver", last: "/co/denver/ask/crime" }), "co/denver");
+});
+test("a state in passing leaves the town to ask, and all of the state is one tap away", async () => {
+  const a = await ask("how long do i have to pay a ticket in ohio");
+  assert.deepEqual([a.kind, a.question, a.choose.map((c) => c.id)], ["choose", "Which town in Ohio do you mean?", ["oh"]]);
+});
+test("a typed reply to the question which place keeps the others, unless it says a state or a full name", async () => {
+  // Many states have a Madison County, and one of these Jacksons lies partly in the one of Mississippi.
+  for (const [q, said, first, also] of [["crime in Jackson", "madison county", "ms/jackson", ["tn/jackson"]], ["crime in Dallas", "the township", "nc/dallas", ["tx/dallas", "or/dallas", "ga/dallas"]]]) {
+    const a = await ask(q, { said });
+    assert.deepEqual([a.kind, a.place?.id], ["unsure", first], `${q} || ${said}`);
+    for (const id of also) assert.ok(a.choose?.some((c) => c.id === id), `${q} || ${said}: ${id}`);
+  }
+  // Alabama's Edgewater is run by a Jefferson County, and Colorado's lies in one.
+  for (const [q, said, both] of [["crime in Edgewater", "jefferson county", ["co/edgewater", "al/jefferson-county"]], ["crime in Shelbyville", "shelby county", ["in/shelbyville", "tx/shelby-county"]]]) assert.deepEqual((await got(q, { said })).slice(0, 2), both, q);
+  for (const id of ["nm/columbus", "oh/columbus", "ga/columbus", "in/columbus"]) assert.ok((await got("crime in Columbus", { said: "not the city" })).slice(0, 10).includes(id), id);
+  assert.ok((await got("crime in St Marys", { said: "the township", state: "oh" })).includes("oh/st-marys-township"));
+  for (const [q, said, id] of [["crime in Jackson", "Tennessee", "tn/jackson"], ["crime in Jackson", "the one in Tennessee", "tn/jackson"], ["crime in Jackson", "madison county tennessee", "tn/jackson"]]) { const a = await ask(q, { said }); assert.deepEqual([a.place?.id, a.choose], [id, undefined], said); }
 });

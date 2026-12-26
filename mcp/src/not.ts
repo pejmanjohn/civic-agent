@@ -64,15 +64,24 @@ export function wanted(typed: string): { kind: Kind; rest: string } | undefined 
   const m = WANTS.exec(typed), kind = m && KINDS.find(([r]) => r.test(typed.slice(m.index + m[0].length - m[1].length)));
   return kind ? { kind: kind[1], rest: `${typed.slice(0, m.index)} ${typed.slice(m.index + m[0].length)}`.replace(/\s+/g, " ").trim().replace(/^[\s,.;:!?-]+/, "") } : undefined;
 }
-/** "No the little one in delaware. what about robbery", "no ohio. ..." and "the township in jersey. ...": whoever says no and names only a state,
-    or which one in a state, looks for the place of that name there. */
-const THERE = /^\W*(?:(?:no|nope|nah|not that one)[\s,.!]+)(?:i\s+(?:mean|meant)\s+)?(?:(?:the|that)\s+)?(?:(?:little|small|smaller|big|bigger|large|other)\s+)?(?:(?:one|1)\s+)?(?:(?:in|from|of)\s+)?([\p{L} .]+?)\s*(?:[.,;!?]+\s*|$)/iu;
-const WHICH = /^\W*(?:(?:no|nope|nah|yeah|yes|just|actually|sorry|not that one)[\s,.!]+)*(?:i\s+(?:mean|meant)\s+)?(?:the|that)\s+(?:(?:whole|entire|little|small|smaller|big|bigger|large|other)\s+)?(one|1|city|town|township|twp|village|borough|county|parish)\s+(?:in|from|of)\s+(?:the state of\s+)?([\p{L} .]+?)\s*(?:[.,;!?]+\s*|$)/iu;
-export function thereIn(typed: string): { state: string; rest: string; kind?: Kind } | undefined {
-  const which = WHICH.exec(typed), m = which ?? THERE.exec(typed), state = m && stateNamed(normalize(m.at(-1)!));
-  const kind = which && KINDS.find(([r]) => r.test(which[1]))?.[1];
-  return state ? { state, rest: typed.slice(m[0].length).trim(), ...(kind && { kind }) } : undefined;
+/** "No the little one in delaware. what about robbery", "the other one in ohio", "i mean indiana" and "the township in jersey. ...": after a town,
+    whoever names a state means a town there, and never the state, unless they say so. `bare` is the name of a state and nothing else. */
+const LEADS = String.raw`(?:(?:no|nope|nah|yeah|yes|just|only|actually|sorry|oops|wait|not that one|wrong one|i\s+(?:mean|meant|said)|it['’]?s|that['’]?s|it is|that is)[\s,.!]+)*`;
+const ONE = String.raw`(?:(?:the|that)\s+(?:(?:whole|entire|little|small|smaller|big|bigger|large|other|same|right)\s+)?(?:(one|1|city|town|township|twp|village|borough|county|parish)\s+)?(?:(?:(?:down|up|over|out|back)\s+)?(?:in|from|of)\s+)?)?(?:(?:in|from)\s+)?`;
+const THERE = new RegExp(String.raw`^\W*(${LEADS})(${ONE})([\p{L} .]+?)((?:\s+(?:one|1|side|sorry|instead|please|i mean|i meant))*)\s*(?:[.,;!?]+\s*|$)`, "iu");
+export function thereIn(typed: string): { state: string; rest: string; kind?: Kind; bare: boolean } | undefined {
+  if (/\b(?:the state|statewide|(?:whole|entire) state|all (?:of|over))\b/iu.test(typed)) return;
+  // The dots of "U.S. Virgin Islands" end no sentence.
+  typed = typed.replace(/\bu\.?\s?s\.?\s+(?=virgin)/iu, "");
+  const m = THERE.exec(typed), state = m && stateNamed(normalize(m[4]));
+  if (!m || !state) return;
+  const kind = m[3] ? KINDS.find(([r]) => r.test(m[3]))?.[1] : undefined, rest = typed.slice(m[0].length).trim();
+  return { state, rest, ...(kind && { kind }), bare: !m[1] && !m[2] && !m[5] && !rest };
 }
+
+/** "The township" or "not the city" and nothing else: a kind of place, and no word that says which one. */
+export const kindOf = (typed: string) => KINDS.find(([r]) => r.test(typed.replace(/^\W*(?:i\s+(?:mean|meant|said)\s+)?(?:a\s+|that\s+)?/iu, "")))?.[1];
+export const kindAlone = (typed: string) => new RegExp(String.raw`^\W*(?:(?:i\s+(?:mean|meant|said)|it['’]?s|that['’]?s)\s+)?(?:not\s+)?(?:(?:the|a|that)\s+)?(?:${KINDS.map(([, k]) => k).join("|")}|village|township|twp|borough|parish|schools?|school\s+district)(?:\s+(?:one|1))?\W*$`, "iu").test(typed);
 
 type Row = { term: string; id: string; kind: string; state: string };
 /** What somebody says they don't mean, or nothing. `before` is the place that they were just on. */

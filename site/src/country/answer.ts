@@ -211,7 +211,7 @@ function asked(a: Answer): string {
   return `${q.slice(0, at)}<a class="ans-place" href="${own(a.place!.link)}" data-change="${own(a.link)}" title="Change the place">${q.slice(at, end).replace(/\S+$/, '<span>$&</span>')}</a>${q.slice(end)}`;
 }
 /** The places a question could be about. A tap asks the same words again for that one, so nobody has to type them twice. */
-export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class="ans-which">${choose.slice(0, 7).map((c) => `<li><a href="${own(c.link)}" data-at="${esc(c.id)}">${esc(c.name)}${c.say ? `<small>${esc(plain(c.say))}</small>` : ''}</a></li>`).join('')}</ul>` : '');
+export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class="ans-which">${choose.slice(0, 10).map((c) => `<li><a href="${own(c.link)}" data-at="${esc(c.id)}">${esc(c.name)}${c.say ? `<small>${esc(plain(c.say))}</small>` : ''}</a></li>`).join('')}</ul>` : '');
 /** Nothing is claimed: up to four of our own questions, one tap each, and the ways on. */
 function unsure(a: Answer, level: string): string {
   const list = a.offers ?? [], p = a.place;

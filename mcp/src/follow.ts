@@ -8,6 +8,7 @@ import { isWord, shortNames, stateIn } from "./evidence.ts";
 import { locate, normalize, type Hint, type Place, type Resolution } from "./lookup.ts";
 import { unheld, type Unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
+import { bareName, sharing } from "./namesakes.ts";
 import { asksAbout, chatter } from "./wording.ts";
 import { zipAreas, zipIn } from "./zips.ts";
 
@@ -217,6 +218,11 @@ export async function settle(
   // Lafayette is a city in several states, and no way to say which Odessa. All of them are asked for then.
   if (name?.several) return;
   const [given] = name?.id ? await spots(env, [name.id]) : [];
+  // Many states have a Jefferson County. The Edgewater in Colorado lies in one, and the one in Alabama is a spot that another one runs.
+  if (said && offered.length > 1 && !name?.state && /\b(?:county|parish)\b/i.test(said)) {
+    const [town] = (await among(env, offered, said)) ?? [];
+    if (town && town !== given?.id) return given && offered.includes(given.id) ? { ...by([town, given.id, ...offered].filter((id, i, a) => a.indexOf(id) === i).flatMap((id) => choice.filter((p) => p.id === id))), sure: false } : { ...byId([town]), open: true };
+  }
   if (given && offered.includes(given.id)) return byId([given.id]);
   if (given && ["city", "town", "school"].includes(given.kind)) return whole(given);
   // "In Morris County" says which Washington Township. It is the county itself only when none that we offered lies in it.
@@ -443,24 +449,7 @@ async function movedTo(
   )
     return counties(here)[0];
   // "The Missouri side", "the town, not the city", "Illinois I mean": one of the same name, and it can be the one we took.
-  const plain = normalize(here.name).replace(
-    /^(?:town|city|village) of | (?:charter township|township|town|city|village|borough|county|school district)$/g,
-    "",
-  );
-  const { results } = await env.DB_us.prepare(
-    `SELECT DISTINCT p.id FROM name_index n JOIN places p ON p.id=n.id WHERE n.term IN (SELECT value FROM json_each(?)) AND p.active=1
-      AND p.kind IN ('city','town','county') ORDER BY p.population DESC LIMIT 200`,
-  )
-    .bind(
-      JSON.stringify([
-        plain,
-        `town of ${plain}`,
-        ...["township", "charter township", "town", "city", "village", "borough", "county"].map(
-          (k) => `${plain} ${k}`,
-        ),
-      ]),
-    )
-    .all<{ id: string }>();
+  const plain = bareName(here.name).replace(/ school district$/, ""), results = await sharing(env, plain);
   // The place we took and its own state come first, because most of what people add is about those.
   const ids = results.map((r) => r.id);
   const own = here.id.split("/")[0] + "/";

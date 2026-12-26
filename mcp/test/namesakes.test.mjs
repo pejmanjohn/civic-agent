@@ -59,6 +59,9 @@ test("a nation stands beside the town of the same name, to tap", async () => {
   // The one that they tapped is taken.
   assert.equal((await ask("cherokee crime", { pick: "tribes/cherokee-nation" })).place?.id, "tribes/cherokee-nation");
 });
+test("whoever asks for a chief sees the nations first, also in a state with a county of that name", async () => {
+  for (const state of [undefined, "tx"]) assert.equal((await got("who is the chief for cherokee", state && { state }))[0], "tribes/cherokee-nation", state);
+});
 test("every nation in the registry is found by its own main word", async () => {
   const other = /\b(?:the|of|and|in|on|indians?|nations?|tribes?|tribal|bands?|reservations?|rancheria|community|village|native|traditional|council|confederated|association|pueblo|organized)\b/g;
   const { results } = await env.DB_us.prepare("SELECT id,name FROM places WHERE state='tribes' AND active=1").all();
@@ -135,7 +138,9 @@ test("a misspelled name alone opens its town, and the name of a state is no nati
 });
 test("townships of one name are told apart by their county", async () => {
   const a = await ask("salem township schools");
-  assert.ok(a.choose.length > 4 && a.choose.every((c) => c.name.startsWith("Salem Township")));
+  // Behind them stand the districts that the words alone had led to.
+  const own = a.choose.filter((c) => c.name.startsWith("Salem Township"));
+  assert.ok(own.length > 4 && a.choose.slice(own.length).every((c) => c.id.includes("/schools/")));
   const names = a.choose.map((c) => c.name + (c.say ?? ""));
   assert.equal(new Set(names).size, names.length, names.join("; "));
 });
@@ -278,9 +283,10 @@ test("whoever asks for the school district of a town gets those that teach there
   for (const q of ["Phoenix AZ school district", "phoenix arizona school district"]) assert.deepEqual((await got(q)).slice(0, 6), six, q);
   assert.deepEqual(await got("Columbia SC school district"), ["richland-school-district-2", "richland-school-district-1", "lexington-school-district-5"].map((d) => `sc/schools/${d}`));
   assert.equal(await got("Toledo Ohio school district"), "oh/schools/toledo-city");
-  // Two townships have the name, so the box asks which one. The tap leads to the districts of that one, and not to property tax.
+  // Two townships have the name, so the box asks which one, and the districts of the first come last. The tap leads to the districts of that one, and
+  // not to property tax.
   for (const q of ["Johnstown Township school district", "Johnstown Township schools"]) {
-    assert.deepEqual(await got(q), ["mi/johnstown-township", "nd/johnstown-township"], q);
+    assert.deepEqual((await got(q)).slice(0, 2), ["mi/johnstown-township", "nd/johnstown-township"], q);
     const then = await ask(q, { pick: "mi/johnstown-township" });
     assert.deepEqual([then.question, then.choose.map((c) => c.id)], ["Which school district do you mean?", ["mi/schools/hastings", "mi/schools/delton-kellogg"]], q);
   }
