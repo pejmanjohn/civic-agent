@@ -245,17 +245,19 @@ const fields = "p.pk,p.id,p.name,p.kind,p.state,p.lat,p.lon,p.function";
 const named = "(SELECT name FROM places WHERE id=p.state) stateName";
 /** Places by residents, or by students for school systems, as a table with `size`. */
 const byStudents = (p: One) => p.kind === "school" || !!p.system;
+// The plus keeps "more than nobody" out of the index, which has room for one lower end: the half of a size, and not every place down to one person.
 const sized = (bySchool: boolean) =>
   bySchool
     ? `SELECT ${fields},o.value size FROM observations o INDEXED BY ranking JOIN places p ON p.pk=o.place
       WHERE o.measure=(SELECT pk FROM measures WHERE id='us/${students[0]}') AND o.category=(SELECT pk FROM categories WHERE category='')
       AND o.period=(SELECT pk FROM periods WHERE period='${students[2]}') AND p.active=1`
-    : `SELECT ${fields},p.population size FROM places p WHERE p.active=1 AND p.population>0`;
+    : `SELECT ${fields},p.population size FROM places p WHERE p.active=1 AND +p.population>0`;
 
 /** Places like this one, nearest in size first on each side: the same kind, half to twice the size, at most 200 on each
     side. First the state's, then the country's. The rule of `peers` in engine/facts.py. */
 export async function around(db: D1Database, place: One, state: string): Promise<One[]> {
-  const from = `SELECT * FROM (${sized(byStudents(place))}) WHERE (?4 OR kind=?1) AND (?2='' OR state=?2)`;
+  // Written out for this one, because "(?4 OR kind=?1)" keeps the index out, and then the statement reads every place in the country.
+  const from = `SELECT * FROM (${sized(byStudents(place))}) WHERE ${place.system ? "?1<>''" : "kind=?1"} AND ${state ? "state=?2" : "?2=''"}`;
   const { results } = await db
     .prepare(
       `SELECT x.*,s.name stateName FROM (
@@ -263,17 +265,17 @@ export async function around(db: D1Database, place: One, state: string): Promise
         UNION ALL SELECT * FROM (${from} AND size>=?3 AND size<?3*2 ORDER BY size,pk LIMIT 200)) x
       LEFT JOIN places s ON s.id=x.state`,
     )
-    .bind(place.kind, state, place.size, place.system ? 1 : 0)
+    .bind(place.kind, state, place.size)
     .all<One>();
   return results.filter((p) => p.pk !== place.pk);
 }
 async function largest(db: D1Database, place: One): Promise<One[]> {
   const { results } = await db
     .prepare(
-      `SELECT x.*,s.name stateName FROM (SELECT * FROM (${sized(byStudents(place))}) WHERE (?2 OR kind=?1) ORDER BY size DESC,pk DESC LIMIT 90) x
+      `SELECT x.*,s.name stateName FROM (SELECT * FROM (${sized(byStudents(place))}) WHERE ${place.system ? "?1<>''" : "kind=?1"} ORDER BY size DESC,pk DESC LIMIT 90) x
       LEFT JOIN places s ON s.id=x.state`,
     )
-    .bind(place.kind, place.system ? 1 : 0)
+    .bind(place.kind)
     .all<One>();
   return results;
 }

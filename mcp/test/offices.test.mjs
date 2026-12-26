@@ -197,6 +197,7 @@ test("without the table of who teaches where, no district is guessed", async () 
         ? {
             bind: () => ({
               first: async () => Promise.reject(new Error("D1_ERROR: no such table: town_schools")),
+              all: async () => Promise.reject(new Error("D1_ERROR: no such table: town_schools")),
             }),
           }
         : db.prepare(sql),

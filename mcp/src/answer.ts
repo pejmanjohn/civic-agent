@@ -9,6 +9,7 @@ import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, townshipOrCoun
 import { rules } from "./guard.ts";
 import { askLine } from "./help.ts";
 import { doorOf, website, countyOf } from "./offices.ts";
+import { askedOnce } from "./once.ts";
 import { ask } from "./live.ts";
 import { alarm, asksAnew, FIRST, troubled } from "./alarm.ts";
 import {
@@ -18,6 +19,7 @@ import {
   inSpanish as spanishIn,
   isNeed,
   plainly as plainNeed,
+  together,
   type Need,
 } from "../../site/src/country/help.ts";
 import { spanish, tokens } from "./evidence.ts";
@@ -761,9 +763,19 @@ export async function answerTo(
   asked: Typed,
   analysis: () => Promise<boolean>,
 ): Promise<Answer> {
-  const a = (await heardAlone(env, asked, analysis)) ?? (await careful(env, asked, analysis));
+  env = askedOnce(env);
+  const a = await lastWords(env, asked, analysis, (await heardAlone(env, asked, analysis)) ?? (await careful(env, asked, analysis)));
   // Without an answer the screen begins with the numbers to call, in the language of the message.
   return a.kind !== "answer" && !a.lang && spanishIn(asked.all ?? asked.q) ? { ...a, es: true } : a;
+}
+/** A number to call stands on the screen, and somebody writes about another danger: "theres a guy w a gun", after their husband. What the last words
+    say by themselves comes first, and no number from before gets lost. "Ok thanks" says nothing, so the help stays as it was. */
+async function lastWords(env: Databases, asked: Typed, analysis: () => Promise<boolean>, a: Answer): Promise<Answer> {
+  const { helped } = asked;
+  if (!helped || asked.typing || !a.help) return a;
+  const alone = { ...asked, helped: undefined, spoke: undefined };
+  const own = a.help.need !== helped ? a : ((await heardAlone(env, alone, analysis)) ?? (await careful(env, alone, analysis)));
+  return own.help && own.help.need !== helped ? together(own, [helped], own.lang === "es") : a;
 }
 /** How much the box says by itself: "free", "careful" (careful.ts), and otherwise nothing but questions to tap (tap.ts). */
 const boxOf = (env: Databases) => {

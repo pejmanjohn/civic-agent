@@ -2,7 +2,7 @@
    HTML. The home page draws it in the browser and the Worker puts it in the template at /_answer, so an answer looks the
    same in both. No Node, no Astro and no database here. */
 import { councilHtml, type CouncilDraw } from './council-votes.ts';
-import { calmHtml, helpHtml, unbroken, way, type Help, type Way } from './help.ts';
+import { calmHtml, helpHtml, stoodHtml, unbroken, way, type Help, type Way } from './help.ts';
 import { lookHtml } from './look.ts';
 import { oneBox } from './onebox.ts';
 import { slip, type Slip } from './receipt.ts';
@@ -42,6 +42,8 @@ export interface Answer {
   council?: CouncilDraw;
   more: More[];
   place?: { id: string; name: string; state: string; link: string };
+  /** Added by the page and never sent: every way to call or write that stood on it before, for a screen without any (scripts/stood.ts). */
+  stood?: Way[];
   source?: { name: string; url: string; page: string };
   as_of?: string;
   choose?: { id: string; name: string; say?: string; link: string }[];
@@ -224,7 +226,7 @@ ${a.lacks ? `<p class="ans-who">We don’t have this yet: <a href="${own(a.lacks
 /** The question, the answer and what to do with it. `whole` is its own page. Without an answer, the numbers to call are first. */
 export function answerHtml(a: Answer, { whole = false } = {}): string {
   if (a.help) return helpHtml(a, whole ? 'h1' : 'h2');
-  return `${a.kind === 'answer' || a.first ? '' : calmHtml(a.es ?? a.lang === 'es')}${screen(a, whole)}`;
+  return `${a.stood ? stoodHtml(a.stood, a.es ?? a.lang === 'es') : a.kind === 'answer' || a.first ? '' : calmHtml(a.es ?? a.lang === 'es')}${screen(a, whole)}`;
 }
 function screen(a: Answer, whole: boolean): string {
   if (a.below) { const { below, ...rest } = a; return `${screen(rest, whole)}<aside class="ans-below">${esc(below.says)} <span>${below.ways.map((w) => way(w)).join(' ')}</span></aside>`; }

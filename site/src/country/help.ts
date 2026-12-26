@@ -9,7 +9,7 @@ import { esc, marked } from './words.ts';
 export type Need = 'house' | 'danger' | 'partner' | 'despair' | 'child' | 'old' | 'need';
 export type Way = { says: string; href: string };
 /** What stands on the screen. `call` is the first thing to tap. */
-export interface Help { need: Need; ways: Way[]; also: { says: string; ways: Way[] }[] }
+export interface Help { need: Need; ways: Way[]; also: { says: string; ways: Way[] }[]; /** The place that somebody named while this stood on the screen, and its page. Added by the page and never sent. */ spots?: { name: string; link: string }[] }
 
 /** Each number was read on the line's own page on December 25, 2026. test/alarm.test.mjs holds them. */
 export const NUMBERS = {
@@ -62,6 +62,25 @@ const ES = (need: Need): Words => {
 const NEEDS: readonly string[] = ['house', 'danger', 'partner', 'despair', 'child', 'old', 'need'] satisfies Need[];
 export const isNeed = (v: unknown): v is Need => typeof v === 'string' && NEEDS.includes(v);
 export const helpNow = (need: Need, es = false) => ({ kind: 'urgent' as const, ...(es && { lang: 'es' as const }), ...(es ? ES(need) : EN(need)), more: [] });
+/** One line of a screen with help: what it is for, and the ways to call or write. */
+export type Group = { says: string; ways: Way[] };
+/** What is called or written to, without the first words of a message. */
+const at = (w: Way) => w.href.replace(/\?.*/, '');
+/** "Call now" stands beside its number on top, and further down it has to say whom. */
+const named = (w: Way): Way => { const n = Object.values(NUMBERS).find(({ call: c }) => w.href === `tel:${digits(c)}`)?.call; return n && /now$|ahora$/.test(w.says) ? { ...w, says: `${/ahora$/.test(w.says) ? 'Llama al' : 'Call'} ${n}` } : w; };
+/** Each way once, where it comes first. */
+export function once(groups: Group[], have = new Set<string>()): Group[] {
+  return groups.map((g) => ({ ...g, ways: g.ways.filter((w) => !have.has(at(w)) && have.add(at(w))).map(named) })).filter((g) => g.ways.length);
+}
+/** What has stood on the screen stays there, every number to call and every one to write to: the help for somebody's last words on top, below it what they
+    said before, in the order they said it and in the language they write now. `had` is all that stood there. What has no words in this language, such as
+    "Text GO", keeps those that it had. */
+export function together<A extends { help?: Help }>(now: A, before: Need[], es = false, had: Group[] = []): A {
+  const help = now.help!, earlier = before.map((n) => helpNow(n, es));
+  if (!earlier.length && !had.length) return now;
+  const also = once([...earlier.map((b) => ({ says: b.question, ways: b.help.ways })), ...help.also, ...earlier.flatMap((b) => b.help.also), ...had], new Set(help.ways.map(at)));
+  return { ...now, help: { ...help, also } };
+}
 /** Over an answer, when it isn't clear that somebody needs it. */
 export const HELP_LINE: Record<'en' | 'es', { says: string; ways: Way[] }> = {
   en: { says: 'If you or somebody close to you needs help now, somebody is there day and night:', ways: [call('life', 'Talk to somebody: 988'), call('home', 'Afraid at home: 1-800-799-7233'), call('need', 'Bed, food, bills: 211'), call('now', 'In danger: 911')] },
@@ -78,15 +97,25 @@ export const calmHtml = (es = false) => {
   return `<p class="ans-calm"${es ? ' lang="es"' : ''}><b>${danger}</b> ${rest.join(' ')}</p>`;
 };
 
+/** In the place of that line once a number to call has stood on the page: 911, everything that stood there, 988 and 211, each once, and no word about whose
+    number it is or what it was about. Whoever looks at the screen reads nothing from it. */
+export function stoodHtml(stood: Way[], es = false): string {
+  const tel = (w: Way) => w.href.startsWith('tel:'), number = (w: Way) => Object.values(NUMBERS).map((n) => n.call as string).find((n) => digits(n) === digits(w.href.split(/[?,]/)[0])) ?? digits(w.href.split('?')[0]);
+  const calls = once([{ says: '', ways: [call('now', ''), ...stood.filter((w) => tel(w) && !/:(?:988|211)\b/.test(w.href)), call('life', ''), call('need', '')] }]).flatMap((g) => g.ways), write = es ? 'escribe' : 'text';
+  /* A text to the number itself, or to one of its own: 88788 belongs to the hotline for people who are afraid at home. */
+  const texts = (c: Way) => stood.filter((w) => !tel(w) && (digits(at(w)) === digits(at(c)) || (at(w) === `sms:${NUMBERS.home.text[1]}` && digits(at(c)) === digits(NUMBERS.home.call)))).map((w) => ` ${es ? 'o' : 'or'} ${way({ ...w, says: digits(at(w)) === digits(at(c)) ? write : `${write} ${digits(at(w))}` })}`);
+  return `<p class="ans-calm"${es ? ' lang="es"' : ''}><b>${es ? 'Hay alguien de día y de noche:' : 'Somebody is there day and night:'}</b> ${calls.map((c) => `${way({ ...c, says: number(c) })}${texts(c).join('')}`).join(' · ')}</p>`;
+}
+
 /** A short number stays on one line with its unit: "25 cents", "27% fewer". */
 export const unbroken = (s: string) => s.replace(/\*\*([^*]{1,13})\*\*/g, (_, n: string) => `**${n.replaceAll(' ', '\u00a0')}**`);
 /** One thing to tap: a call or a text. */
 export const way = (w: Way, cls = '') => `<a${cls && ` class="${cls}"`} href="${/^(?:tel|sms):/.test(w.href) ? esc(w.href) : '#'}">${esc(w.says)}</a>`;
 /** One number to call, large, and one tap away. Then the ways on for anything else. Nothing about records. */
 export function helpHtml(a: { question: string; say: string; line?: string; lang?: string; help?: Help }, level: string): string {
-  const { ways, also } = a.help!;
+  const { ways, also, spots = [] } = a.help!, es = a.lang === 'es';
   return `<div class="ans ans-help" data-kind="urgent"${a.lang === 'es' ? ' lang="es"' : ''}><${level} class="ans-q" tabindex="-1">${esc(a.question)}</${level}><p class="ans-say short">${marked(unbroken(a.say))}</p>
-<p class="ans-call">${ways.map((w) => way(w, 'btn')).join(' ')}</p>${a.line ? `<p class="ans-line">${esc(a.line)}</p>` : ''}<ul class="ans-also">${also.map((o) => `<li>${esc(o.says)} ${o.ways.map((w) => way(w)).join(' · ')}</li>`).join('')}</ul></div>`;
+<p class="ans-call">${ways.map((w) => way(w, 'btn')).join(' ')}</p>${a.line ? `<p class="ans-line">${esc(a.line)}</p>` : ''}<ul class="ans-also">${also.map((o) => `<li>${esc(o.says)} ${o.ways.map((w) => way(w)).join(' · ')}</li>`).join('')}${spots.length ? `<li>${es ? '¿Buscas la página de este lugar?' : 'Looking for the page of this place?'} ${spots.map((s) => `<a href="${esc(s.link)}">${esc(s.name)}</a>`).join(' · ')}</li>` : ''}</ul></div>`;
 }
 
 /* ---------- what is plain ---------- */

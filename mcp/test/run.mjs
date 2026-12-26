@@ -34,6 +34,8 @@ const groups = [
     "test/people.test.mjs",
     "test/sync.test.mjs",
     "test/numbers.test.mjs",
+    "test/last-words.test.mjs",
+    "test/once.test.mjs",
   ],
   [
     "test/figures.test.mjs",

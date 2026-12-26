@@ -7,13 +7,14 @@ import { looksUp, lookHtml } from '../country/look.ts';
 import { hasStreet } from '../country/typed.ts';
 import { esc } from '../country/words.ts';
 import { begin } from './screen.ts';
+import { lineStood, withStood } from './stood.ts';
 
 /** Whether a number to call can be seen. */
 export const onScreen = () => [...document.querySelectorAll('.ans-calm, .ans-call, .ans-first')].some((e) => { const { top, bottom } = e.getBoundingClientRect(); return bottom > top && top >= 0 && bottom <= innerHeight; });
 export const nothingHere = () => document.querySelector('.help-now')?.remove();
 /** The numbers to call, from the moment somebody pressed Enter. Whatever comes back has them in the same place. */
 export function calmHere(typed: string) {
-  if (!document.querySelector('.help-now a[href^="tel:"]') || document.querySelector('.help-now .ans-look')) stand(calmHtml(inSpanish(typed)));
+  if (!document.querySelector('.help-now a[href^="tel:"]') || document.querySelector('.help-now .ans-look')) stand(lineStood() || calmHtml(inSpanish(typed)));
   if (!onScreen()) scrollTo({ top: 0, behavior: 'instant' });
 }
 function stand(html: string) {
@@ -24,11 +25,16 @@ function stand(html: string) {
   if (top) top.after(here); else document.body.prepend(here);
   return here;
 }
-export function sayHere(a: Answer) {
-  const here = stand(a.help ? helpHtml(a, 'h2') : `${a.first ? `<aside class="ans-first">${esc(a.first.says)} <span>${a.first.ways.map((w) => way(w)).join(' ')}</span></aside>` : calmHtml(a.es)}${a.look ? lookHtml(a.question, a.look) : `<h2 class="ans-q" tabindex="-1">${esc(a.question)}</h2><p class="ans-line">${esc(a.say)}</p>${a.link ? `<p class="send-this"><a class="btn" href="${esc(a.link)}">${a.link === '/address' ? 'Type your address' : 'See more'}</a></p>` : ''}${choices(a)}`}`);
+/** The questions of an ordinary answer. It stands here only after a number to call, because its own page would take that away. */
+const offers = ({ offers = [] }: Answer) => (offers.length ? `<ul class="ans-which">${offers.map((o) => `<li><a href="${esc(o.link)}" data-ask>${esc(o.question)}</a></li>`).join('')}</ul>` : '');
+/** Says what is on the screen then, because a number to call that stood here before stays. */
+export function sayHere(reply: Answer): Answer {
+  const a = withStood(reply);
+  const here = stand(a.help ? helpHtml(a, 'h2') : `${a.first ? `<aside class="ans-first">${esc(a.first.says)} <span>${a.first.ways.map((w) => way(w)).join(' ')}</span></aside>` : lineStood() || calmHtml(a.es)}${a.look ? lookHtml(a.question, a.look) : `<h2 class="ans-q" tabindex="-1">${esc(a.question)}</h2>${a.say && `<p class="ans-line">${esc(a.say.replaceAll('**', ''))}</p>`}${offers(a)}${a.link ? `<p class="send-this"><a class="btn" href="${esc(a.link)}">${a.link === '/address' ? 'Type your address' : 'See more'}</a></p>` : ''}${choices(a)}`}`);
   scrollTo({ top: 0, behavior: 'instant' });
   /* After a question back they type on, so the cursor stays in the box. */
   if (a.kind !== 'choose') here.querySelector<HTMLElement>('.ans-q')?.focus({ preventScroll: true });
+  return a;
 }
 
 /* ---------- the boxes that are for something else ---------- */

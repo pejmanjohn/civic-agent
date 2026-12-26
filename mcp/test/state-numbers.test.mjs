@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { answerTo } from "../src/answer.ts";
 import { open } from "../src/book.ts";
 import { fromState, stateFigure } from "../src/own-file.ts";
+import { stateNumber } from "../src/state-numbers.ts";
 import { databases } from "./d1.mjs";
 
 function file(state, measures, figures, notes = []) {
@@ -225,4 +226,10 @@ test("an agent gets the key that finds the number again", async () => {
   });
   assert.equal(f.reported[0].value, 72000);
   assert.doesNotMatch(f.summary, /\*\*/);
+});
+test("the whole country has no file of a state's own, and a question about its years breaks nothing", async () => {
+  const us = await open(env, "us");
+  assert.equal(us.kind, "country");
+  assert.equal(await stateNumber(env, us, "property-tax", { said: "2026", year: "FY2026" }), undefined);
+  for (const q of ["how much will the US spend in 2027", "how much property tax does the us collect in 2026"]) assert.ok((await answerTo(env, { q }, async () => true)).kind, q);
 });
