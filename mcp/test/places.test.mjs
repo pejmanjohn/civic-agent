@@ -46,12 +46,9 @@ test("a national comparison shows different year ends and rankings exclude estim
 });
 test("a figure its source says is probably wrong is in no ranking and no comparison", async () => {
   const debt = { measure_id: "us/spending-governments/spending", period: "FY2022" };
-  const rank = await call("rank", { ...debt, kind: "city", limit: 50 });
-  assert.equal(rank.excluded.likely_error, 1);
-  assert.ok(rank.rows.length && !rank.rows.some((r) => r.government_id === "wi/appleton"));
-  assert.match(rank.warnings.join(" "), /leaves out 1 figures that are probably wrong/);
+  await call("rank", { ...debt, kind: "city", limit: 50 }, /We don't rank this\./);
   const pair = ["wi/appleton", "or/bend"].map((government_id) => ({ ...debt, government_id }));
-  await call("compare", { items: pair }, /cannot be compared.*Probably too high/);
+  await call("compare", { items: pair }, /We don’t set these side by side/);
 });
 test("canonical ids in questions take precedence and missing ones give an error", async () => {
   const data = await call("find_data", { query: "tx/marfa budget shortfall" });
@@ -128,7 +125,7 @@ test("a change in how everybody is counted comes with every place, and 2017 is n
   );
   const items = ["FY2017", "FY2022"].map((period) => ({ ...police, government_id: "or/bend", period }));
   const text = await call("compare", { items }, /changed what it counts as spending in 2022/);
-  assert.match(text, /FY2017 \d+, .*FY2022 \d+/);
+  assert.match(text, /FY2017 about \d+0000, .*FY2022 about \d+0000/);
   const found = await call("find_data", { query: "How much does Medford, Oregon spend on police?" });
   assert.ok(found.source_notes.some((n) => n.kind === "series_break"));
 });

@@ -555,7 +555,7 @@ export const subjects: Subject[] = [
       value?.value ??
       (over
         ? {
-            why: "The survey says only that the middle bill is $10,000 or more.",
+            why: "The Census Bureau says only that the middle bill here is $10,000 or more.",
             few: "whose middle bill is $10,000 or more",
             beyond: { most: true, say: "$10,000 or more" },
           }

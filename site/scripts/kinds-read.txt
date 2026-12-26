@@ -7,6 +7,12 @@ answer biggest | #% each on roads and fire, in #.
 answer biggest | #% each on water and sewers and roads, in the year ending Month #.
 answer biggest | #% of its money, in #.
 answer biggest | #% of its money, in the year ending Month #.
+answer biggest | $#, in the year ending Month #.
+answer biggest | About #% each on fire and police, in the year ending Month #, by the Census Bureau's count.
+answer biggest | About #% each on roads and fire, in #, by the Census Bureau's count.
+answer biggest | About #% each on water and sewers and roads, in the year ending Month #, by the Census Bureau's count.
+answer biggest | About #% of its money, in #, by the Census Bureau's count.
+answer biggest | About #% of its money, in the year ending Month #, by the Census Bureau's count.
 answer biggest | Colleges.
 answer biggest | Electricity and gas.
 answer biggest | Fire.
@@ -17,59 +23,127 @@ answer biggest | It is $# in the year ending Month #.
 answer biggest | Its own budget would say what is in that largest part.
 answer biggest | Jails and courts.
 answer biggest | Next come colleges, with $#.
+answer biggest | Next come colleges, with about $#.
 answer biggest | Next come electricity and gas, with $#.
 answer biggest | Next come health and hospitals, with $#.
+answer biggest | Next come health and hospitals, with about $#.
 answer biggest | Next come help for people with low incomes, with $#.
 answer biggest | Next come jails and courts, with $#.
+answer biggest | Next come jails and courts, with about $#.
 answer biggest | Next come payments to other places, with $#.
+answer biggest | Next come payments to other places, with about $#.
+answer biggest | Next come police, with $#.
+answer biggest | Next come police, with about $#.
 answer biggest | Next come roads, with $#.
+answer biggest | Next come roads, with about $#.
 answer biggest | Next come running the offices, with $#.
 answer biggest | Next come schools, with $#.
+answer biggest | Next come schools, with about $#.
 answer biggest | Next come water and sewers, with $#.
+answer biggest | Next come water and sewers, with about $#.
+answer biggest | Next come “other costs”, with $#, and colleges, with $#.
+answer biggest | Next come “other costs”, with $#, and electricity and gas, with $#.
+answer biggest | Next come “other costs”, with $#, and help for people with low incomes, with $#.
+answer biggest | Next come “other costs”, with $#, and payments to other places, with $#.
+answer biggest | Next come “other costs”, with $#, and police, with $#.
+answer biggest | Next come “other costs”, with $#, and roads, with $#.
+answer biggest | Next come “other costs”, with $#, and running the offices, with $#.
+answer biggest | Next come “other costs”, with about $#, and colleges, with about $#.
+answer biggest | Next come “other costs”, with about $#, and electricity and gas, with about $#.
+answer biggest | Next come “other costs”, with about $#, and fire, with about $#.
+answer biggest | Next come “other costs”, with about $#, and parks and recreation, with about $#.
+answer biggest | Next come “other costs”, with about $#, and payments to other places, with about $#.
+answer biggest | Next come “other costs”, with about $#, and police, with about $#.
+answer biggest | Next come “other costs”, with about $#, and roads, with $#.
+answer biggest | Next come “other costs”, with about $#, and roads, with about $#.
+answer biggest | Next come “other costs”, with about $#, and running the offices, with about $#.
 answer biggest | Next comes fire, with $#.
+answer biggest | Next comes fire, with about $#.
 answer biggest | Next comes help for people with low incomes, with $#.
+answer biggest | Next comes help for people with low incomes, with about $#.
 answer biggest | Next comes housing, with $#.
 answer biggest | Next comes interest on debt, with $#.
+answer biggest | Next comes interest on debt, with about $#.
 answer biggest | Next comes parks and recreation, with $#.
+answer biggest | Next comes parks and recreation, with about $#.
 answer biggest | Next comes police, with $#.
+answer biggest | Next comes police, with about $#.
 answer biggest | Next comes running the offices, with $#.
-answer biggest | Of the other parts that the count names, colleges come next, with $#.
-answer biggest | Of the other parts that the count names, electricity and gas come next, with $#.
-answer biggest | Of the other parts that the count names, help for people with low incomes comes next, with $#.
-answer biggest | Of the other parts that the count names, payments to other places come next, with $#.
-answer biggest | Of the other parts that the count names, police comes next, with $#.
-answer biggest | Of the other parts that the count names, roads come next, with $#.
-answer biggest | Of the other parts that the count names, running the offices comes next, with $#.
-answer biggest | Of what the count names, health and hospitals come first, with $#, and water and sewers come next, with $#.
-answer biggest | Of what the count names, help for people with low incomes comes first, with $#, and schools come next, with $#.
-answer biggest | Of what the count names, help for people with low incomes comes first, with $#.
-answer biggest | Of what the count names, jails and courts come first, with $#, and health and hospitals come next, with $#.
-answer biggest | Of what the count names, jails and courts come first, with $#, and housing comes next, with $#.
-answer biggest | Of what the count names, jails and courts come first, with $#, and police comes next, with $#.
-answer biggest | Of what the count names, jails and courts come first, with $#.
-answer biggest | Of what the count names, payments to other places come first, with $#, and running the offices comes next, with $#.
-answer biggest | Of what the count names, police comes first, with $#, and health and hospitals come next, with $#.
-answer biggest | Of what the count names, police comes first, with $#, and water and sewers come next, with $#.
-answer biggest | Of what the count names, police comes first, with $#.
-answer biggest | Of what the count names, running the offices comes first, with $#, and roads come next, with $#.
-answer biggest | Of what the count names, running the offices comes first, with $#, and water and sewers come next, with $#.
-answer biggest | Of what the count names, running the offices comes first, with $#.
-answer biggest | Of what the count names, water and sewers come first, with $#, and police comes next, with $#.
-answer biggest | Of what the count names, water and sewers come first, with $#, and running the offices comes next, with $#.
+answer biggest | Next comes running the offices, with about $#.
+answer biggest | Nobody has checked the amounts with “about”.
 answer biggest | Parks and recreation.
 answer biggest | Payments to other places.
 answer biggest | Police.
+answer biggest | Probably electricity and gas.
+answer biggest | Probably fire.
+answer biggest | Probably health and hospitals.
+answer biggest | Probably help for people with low incomes.
+answer biggest | Probably jails and courts.
+answer biggest | Probably parks and recreation.
+answer biggest | Probably payments to other places.
+answer biggest | Probably police.
+answer biggest | Probably roads.
+answer biggest | Probably running the offices.
+answer biggest | Probably schools.
+answer biggest | Probably water and sewers.
 answer biggest | Roads.
 answer biggest | Running the offices.
 answer biggest | Schools.
+answer biggest | That count is off by a quarter or more for about # city in #.
+answer biggest | That count is off by a quarter or more for about # county in #.
+answer biggest | That count is off by a quarter or more for about # town in #.
+answer biggest | That count names the wrong one for about # city in #.
+answer biggest | That count names the wrong one for about # town in #.
 answer biggest | That is $# and $#.
 answer biggest | That is $# each.
 answer biggest | That is $#, in #.
 answer biggest | That is $#, in the year ending Month #.
 answer biggest | That is $#.
+answer biggest | That is about $# and about $#.
+answer biggest | That is about $# each.
+answer biggest | That is about $#, in #, by the Census Bureau's count.
+answer biggest | That is about $#, in the year ending Month #, by the Census Bureau's count.
+answer biggest | That is about $#.
 answer biggest | The largest number we have is for fire, and that one is wrong too often.
-answer biggest | The largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport.
+answer biggest | The largest part, #%, is “other costs”, such as trash, staff benefits or an airport.
+answer biggest | The largest part, about #%, is “other costs”, such as trash, staff benefits or an airport.
 answer biggest | The number for … isn't in this list, because another count contradicts it.
+answer biggest | The numbers for interest on debt and transit aren't in this list, because another count contradicts them.
+answer biggest | The totals of that count are off by a quarter or more for about # county in #.
+answer biggest | Then come health and hospitals, with $#, and water and sewers, with $#.
+answer biggest | Then come health and hospitals, with about $#, and water and sewers, with about $#.
+answer biggest | Then come jails and courts, with $#, and health and hospitals, with $#.
+answer biggest | Then come jails and courts, with $#, and housing, with $#.
+answer biggest | Then come jails and courts, with $#, and police, with $#.
+answer biggest | Then come jails and courts, with $#.
+answer biggest | Then come jails and courts, with about $#, and health and hospitals, with about $#.
+answer biggest | Then come jails and courts, with about $#, and housing, with about $#.
+answer biggest | Then come jails and courts, with about $#, and police, with about $#.
+answer biggest | Then come jails and courts, with about $#.
+answer biggest | Then come payments to other places, with $#, and running the offices, with $#.
+answer biggest | Then come payments to other places, with about $#, and running the offices, with about $#.
+answer biggest | Then come police, with about $#, and health and hospitals, with about $#.
+answer biggest | Then come police, with about $#, and water and sewers, with about $#.
+answer biggest | Then come police, with about $#.
+answer biggest | Then come water and sewers, with $#, and police, with $#.
+answer biggest | Then come water and sewers, with $#, and running the offices, with $#.
+answer biggest | Then come water and sewers, with about $#, and police, with about $#.
+answer biggest | Then come water and sewers, with about $#, and running the offices, with about $#.
+answer biggest | Then comes fire, with $#, and roads, with $#.
+answer biggest | Then comes help for people with low incomes, with $#, and schools, with $#.
+answer biggest | Then comes help for people with low incomes, with $#.
+answer biggest | Then comes police, with $#, and health and hospitals, with $#.
+answer biggest | Then comes police, with $#, and water and sewers, with $#.
+answer biggest | Then comes police, with $#.
+answer biggest | Then comes police, with about $#, and health and hospitals, with about $#.
+answer biggest | Then comes police, with about $#, and water and sewers, with about $#.
+answer biggest | Then comes police, with about $#.
+answer biggest | Then comes running the offices, with $#, and roads, with $#.
+answer biggest | Then comes running the offices, with $#, and water and sewers, with $#.
+answer biggest | Then comes running the offices, with $#.
+answer biggest | Then comes running the offices, with about $#, and roads, with about $#.
+answer biggest | Then comes running the offices, with about $#, and water and sewers, with about $#.
+answer biggest | Then comes running the offices, with about $#.
 answer biggest | These records can't say.
 answer biggest | Two counts contradict each other on …, so nobody can say how large that part is.
 answer biggest | Water and sewers.
@@ -78,8 +152,16 @@ answer biggest | What does X spend the most on?
 answer biggest | What does X' state government spend the most on?
 answer biggest | What does X's state government spend the most on?
 answer biggest | What it spends the most on
+answer biggest | What it spends the most on. Nobody has checked the amounts with “about”
+answer biggest | What share of its money that is we can't say, because the state's own list has another total.
 answer biggest | Where a state counts the same spending on fire protection, the Census Bureau's number was off by a quarter or more for # city in #.
 answer biggest | Where a state counts the same spending on fire protection, the Census Bureau's number was off by a quarter or more for # town in #.
+answer biggest | Where somebody checked, that count named the wrong one for about # city in #.
+answer biggest | Where somebody checked, that count named the wrong one for about # town in #.
+answer biggest | Where somebody checked, that count was off by a quarter or more for about # city in #.
+answer biggest | Where somebody checked, that count was off by a quarter or more for about # county in #.
+answer biggest | Where somebody checked, that count was off by a quarter or more for about # town in #.
+answer biggest | Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
 answer biggest | … courts …
 answer biggest | … fire …
 answer biggest | … health …
@@ -723,13 +805,21 @@ answer police | How much does X's state government spend on police?
 answer police | Its count of jobs doesn't fit this: $# of pay for police in Month #, which would be $# a year.
 answer police | Spending includes pay, so at least one count is off, and we don't know which.
 answer police | That is very little, and we don't know why.
+answer police | The Census Bureau's count is off by a quarter or more for about # city in #.
+answer police | The Census Bureau's count is off by a quarter or more for about # county in #.
+answer police | The Census Bureau's count is off by a quarter or more for about # town in #.
 answer police | The Census Bureau's count of spending says $# on police, in #.
 answer police | The Census Bureau's count of spending says $# on police, in the year ending Month #.
+answer police | The Census Bureau's count of spending says about $# on police, in #.
+answer police | The Census Bureau's count of spending says about $# on police, in the year ending Month #.
 answer police | The middle among X cities of similar size was $#.
 answer police | The middle among X counties of similar size was $#.
 answer police | The middle among X places of similar size was $#.
 answer police | The middle among X towns of similar size was $#.
 answer police | The middle among X townships of similar size was $#.
+answer police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+answer police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
+answer police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
 answer police-compared | $#, and $# is the middle of # like it.
 answer police-compared | Close to the middle.
 answer police-compared | Far less than most.
@@ -767,27 +857,53 @@ answer police-over-time | $# in #, and $# in #, in the same dollars.
 answer police-over-time | $# in #, and $# in #.
 answer police-over-time | $# in the year ending Month #, and $# in the year ending Month #, in the same dollars.
 answer police-over-time | $# in the year ending Month #, and $# in the year ending Month #.
+answer police-over-time | About #% less in # than in #, by the Census Bureau's count.
+answer police-over-time | About #% more in # than in #, by the Census Bureau's count.
+answer police-over-time | About #% more in the year ending Month # than in the year ending Month #, by the Census Bureau's count.
 answer police-over-time | About the same.
 answer police-over-time | Between them: $# in #, $# in #, $# in #, $# in #, $# in #, $# in #, $# in # and $# in #.
+answer police-over-time | Inflation is taken out.
 answer police-over-time | Is X spending more or less on police?
 answer police-over-time | It goes up and down.
+answer police-over-time | It was $# in # and $# in #, by the Census Bureau's count.
 answer police-over-time | It was $# in #, and it was counted another way in between.
 answer police-over-time | It was $# in #.
+answer police-over-time | It was $# in the year ending Month # and $# in the year ending Month #, by the Census Bureau's count.
 answer police-over-time | It was $# in the year ending Month #, and it was counted another way in between.
 answer police-over-time | It was $# in the year ending Month #.
 answer police-over-time | It was $#, and $# before.
+answer police-over-time | It was about $# in # and about $# in #, by the Census Bureau's count.
+answer police-over-time | It was about $# in #, and it was counted another way in between.
+answer police-over-time | It was about $# in #.
+answer police-over-time | It was about $# in the year ending Month # and about $# in the year ending Month #, by the Census Bureau's count.
+answer police-over-time | It was about $# in the year ending Month #, and it was counted another way in between.
+answer police-over-time | It was about $# in the year ending Month #.
+answer police-over-time | It was about $#, and then about $#.
 answer police-over-time | Its count of jobs doesn't fit this: $# of pay for police in Month #, which would be $# a year.
 answer police-over-time | Less.
 answer police-over-time | More.
 answer police-over-time | Spending includes pay, so at least one count is off, and we don't know which.
 answer police-over-time | Spending on police
 answer police-over-time | Spending on police, in # dollars
+answer police-over-time | That count is off by a quarter or more for about # city in #.
+answer police-over-time | That count is off by a quarter or more for about # county in #.
 answer police-over-time | That is $#, from $# in the same dollars.
+answer police-over-time | The Census Bureau's count is off by a quarter or more for about # city in #.
+answer police-over-time | The Census Bureau's count is off by a quarter or more for about # county in #.
+answer police-over-time | The Census Bureau's count is off by a quarter or more for about # town in #.
 answer police-over-time | The Census Bureau's count of spending says $#, in #.
 answer police-over-time | The Census Bureau's count of spending says $#, in the year ending Month #.
+answer police-over-time | The Census Bureau's count of spending says about $#, in #.
+answer police-over-time | The Census Bureau's count of spending says about $#, in the year ending Month #.
 answer police-over-time | The count changed in #, so older years can't stand beside these.
 answer police-over-time | The count for # isn't here, because the Census Bureau's count of jobs contradicts it.
 answer police-over-time | These records can't say.
+answer police-over-time | We can't say.
+answer police-over-time | Where somebody checked, that count was off by a quarter or more for about # city in #.
+answer police-over-time | Where somebody checked, that count was off by a quarter or more for about # county in #.
+answer police-over-time | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+answer police-over-time | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
+answer police-over-time | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
 answer police-over-time | With inflation taken out, that is #% less.
 answer police-over-time | With inflation taken out, that is #% more.
 answer police-over-time | With inflation taken out, that is about the same.
@@ -813,6 +929,7 @@ answer poverty-compared | How does X compare on poverty?
 answer poverty-compared | People below the poverty line
 answer poverty-compared | That is a higher share than # of # U.S. places of similar size.
 answer poverty-compared | That is a higher share than # of # X places of similar size.
+answer poverty-compared | That is a higher share than all # X places of similar size.
 answer poverty-compared | That is a lower share than # of # U.S. places of similar size.
 answer poverty-compared | That is a lower share than # of # X places of similar size.
 answer poverty-compared | That is close to the middle of # U.S. places of similar size.
@@ -990,8 +1107,11 @@ answer property-tax-why | A higher rate raises every bill.
 answer property-tax-why | A home you own and live in is in a cheaper class.
 answer property-tax-why | A home's taxed value goes up #% a year at most, until it has a new owner.
 answer property-tax-why | A lower tax rate on the home you live in.
+answer property-tax-why | A rate goes down when values rise faster than the charges, so a lower rate doesn't mean a lower bill.
 answer property-tax-why | A revaluation can add at most #% in five years.
+answer property-tax-why | All taxed values in X stayed about the same from # to #, new homes included.
 answer property-tax-why | All taxed values in X stayed about the same, new homes included.
+answer property-tax-why | All taxed values in X went up #% from # to #, new homes included.
 answer property-tax-why | All taxed values in X went up #%, new homes included.
 answer property-tax-why | Ask X.
 answer property-tax-why | Ask the assessor of your city or borough.
@@ -1034,6 +1154,7 @@ answer property-tax-why | If your home's value went up more than your neighbors'
 answer property-tax-why | In X that is about the same in # as in #.
 answer property-tax-why | In X the basic property tax rate is #%, and it stays there.
 answer property-tax-why | In X the taxed value of everything together went up #%, and the tax rate went down #%, from # to #.
+answer property-tax-why | Inflation was #%.
 answer property-tax-why | Is property tax going up in X?
 answer property-tax-why | It depends on your city or town.
 answer property-tax-why | It is called X.
@@ -1046,9 +1167,11 @@ answer property-tax-why | Less school tax on the home you live in.
 answer property-tax-why | Live in your home and # percent of its value isn't taxed.
 answer property-tax-why | Live in your home and $# isn't taxed for schools.
 answer property-tax-why | Live in your home and $# of its value isn't taxed.
+answer property-tax-why | Look for: Your home's value.
 answer property-tax-why | Make sure you get it.
 answer property-tax-why | Most bills print it.
 answer property-tax-why | Most states take something off for the home you live in.
+answer property-tax-why | New homes pay a part of that.
 answer property-tax-why | No general break for living in your own home.
 answer property-tax-why | No school operating tax on the home you live in.
 answer property-tax-why | No tax for running schools on the home you live in.
@@ -1058,12 +1181,15 @@ answer property-tax-why | On your bills: A new owner.
 answer property-tax-why | On your bills: Your home's value.
 answer property-tax-why | Only for owners with a low income.
 answer property-tax-why | Only if your town has chosen to give one.
+answer property-tax-why | Others on the bill have charges of their own.
 answer property-tax-why | Others on the bill have rates of their own.
 answer property-tax-why | STAR covers the school tax on the first $# of value.
 answer property-tax-why | Share of the basic #% property tax in X
 answer property-tax-why | Taxable value goes up #% a year until it meets the market.
 answer property-tax-why | Tell the state each year that it is your main home.
 answer property-tax-why | That is about the same in the # bills as in the # bills.
+answer property-tax-why | That is from everybody each one serves, and new homes pay a part of it.
+answer property-tax-why | That is from everybody it serves, and new homes pay a part of it.
 answer property-tax-why | That is from everybody together, and new homes pay a part of it.
 answer property-tax-why | That isn't money off the bill.
 answer property-tax-why | That leaves the home's value, its discounts, and any extra charges on the bill.
@@ -1075,6 +1201,10 @@ answer property-tax-why | That's about as much as inflation.
 answer property-tax-why | That's less than inflation.
 answer property-tax-why | That's more than inflation.
 answer property-tax-why | The #% limit is the break for your own home.
+answer property-tax-why | The Census Bureau says no more than that, so it doesn't say how much it changed.
+answer property-tax-why | The Census Bureau says no more than that.
+answer property-tax-why | The Census Bureau stops counting there, so it doesn't say how much it changed.
+answer property-tax-why | The Census Bureau stops counting there.
 answer property-tax-why | The X by itself is too small for the survey to show a change.
 answer property-tax-why | The first $# and #% of the rest aren't taxed.
 answer property-tax-why | The first $# is free of one school tax.
@@ -1091,15 +1221,24 @@ answer property-tax-why | The survey has no exact bill from five years before.
 answer property-tax-why | The survey prints no exact bill above that, so it doesn't say how much it changed.
 answer property-tax-why | The survey prints no exact bill above that.
 answer property-tax-why | The tax on the home you live in rises at most #%.
+answer property-tax-why | The tax rate in X is about the same in # as in #.
+answer property-tax-why | The tax rate of X is about the same in the # bills as in the # bills.
+answer property-tax-why | The tax rate of X went down #% from # to #.
+answer property-tax-why | The tax rate of X went down #% from the # to the # bills.
 answer property-tax-why | The tax rate.
 answer property-tax-why | The tax rates of # are missing, from X Department of X.
 answer property-tax-why | The tax rates of # are missing, from X.
+answer property-tax-why | The tax rates of X and its schools together are about the same in # as in #.
+answer property-tax-why | The tax rates of X together went down #% from # to #.
+answer property-tax-why | The tax rates of X, its schools and X together went down #% from the # to the # bills.
 answer property-tax-why | The taxable value of your home can rise #% a year.
 answer property-tax-why | The taxable value of your main home can rise #% in #.
 answer property-tax-why | The taxed value can rise #% a year at most.
 answer property-tax-why | The taxed value can rise by at most #% a year.
 answer property-tax-why | The taxed value of a house can go up # percent a year.
 answer property-tax-why | The taxed value rises slowly, until the home is sold.
+answer property-tax-why | The three we know on the bill here charged #% more together.
+answer property-tax-why | The two we know on the bill here charged #% more together.
 answer property-tax-why | The typical bill in X stayed about the same in the five years to #, at $#.
 answer property-tax-why | The typical bill in X was $# in #.
 answer property-tax-why | The typical bill in X was $# or more in #, and five years before.
@@ -1120,6 +1259,9 @@ answer property-tax-why | Up to $# a year, paid to you.
 answer property-tax-why | Up to $# off the bill for the home you live in.
 answer property-tax-why | Up to $# off the bill for your main home.
 answer property-tax-why | Up to $# off your tax bill.
+answer property-tax-why | Voters approve what the schools charge, such as the enrichment levy in Month #.
+answer property-tax-why | We can't say it for X #U.
+answer property-tax-why | We can't say why.
 answer property-tax-why | We can't see one home's bill, so what changed on yours stands only on your two bills.
 answer property-tax-why | We don't have it for X yet.
 answer property-tax-why | We don't have the others on the bill, and they may have gone up, too.
@@ -1136,25 +1278,41 @@ answer property-tax-why | What comes on top.
 answer property-tax-why | What is behind property tax in X?
 answer property-tax-why | What you get back.
 answer property-tax-why | Why is property tax going up in X?
+answer property-tax-why | X #'s part grew the most: it charged owners in X $# on the # bills, #% more than on the # bills.
 answer property-tax-why | X #-# took in #% less property tax in # than in #, less than inflation.
 answer property-tax-why | X #-# took in #% more property tax in # than in #, less than inflation.
 answer property-tax-why | X #-# took in #% more property tax in # than in #, more than inflation.
 answer property-tax-why | X #: down #%.
 answer property-tax-why | X #: up #%, # cents of each dollar.
 answer property-tax-why | X #: up #%.
+answer property-tax-why | X #C's part grew the most: it charged owners in X $# on the # bills, #% more than on the # bills.
 answer property-tax-why | X #C: down #%.
+answer property-tax-why | X #C: up #%.
+answer property-tax-why | X #U's part grew the most: it charged owners in X $# on the # bills, #% more than on the # bills.
 answer property-tax-why | X #U: down #%.
+answer property-tax-why | X #U: unknown.
+answer property-tax-why | X #U: up #%.
 answer property-tax-why | X Center X took in #% more property tax in # than in #, more than inflation.
 answer property-tax-why | X by itself is too small for the survey to show a change.
+answer property-tax-why | X charged #% less in # than in #.
 answer property-tax-why | X charged #% more for # than the year before, X charged #% more for #-# than the year before and X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for # than the year before, X charged #% more for #-# than the year before and X charged about the same for # as the year before.
 answer property-tax-why | X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for #-# than the year before.
+answer property-tax-why | X charged #% more in # than in #, X #% more and X #%.
+answer property-tax-why | X charged #% more in # than in #, and X #% more.
 answer property-tax-why | X charged #% more in the # bills than the year before.
+answer property-tax-why | X charged #% more on the # bills than on the # bills, X #% more and X #%.
+answer property-tax-why | X charged #% more on the # bills than on the # bills, and X #% more.
+answer property-tax-why | X charged $# in #, #% more than in #.
+answer property-tax-why | X charged $# on the # bills, #% more than on the # bills.
 answer property-tax-why | X took in #% less property tax in # than in #, less than inflation.
 answer property-tax-why | X took in #% more property tax in # than in #, about as much as inflation.
 answer property-tax-why | X took in #% more property tax in # than in #, less than inflation.
 answer property-tax-why | X took in #% more property tax in # than in #, more than inflation.
+answer property-tax-why | X' part grew the most: it charged owners in X $# in #, #% more than in #.
+answer property-tax-why | X's part grew the most: it charged $# in #, #% more than in #.
+answer property-tax-why | X's part grew the most: it charged owners in X $# in #, #% more than in #.
 answer property-tax-why | X.
 answer property-tax-why | X: down #%, # cents of each dollar in #.
 answer property-tax-why | X: down #%, # cents of each dollar.
@@ -1165,6 +1323,7 @@ answer property-tax-why | X: up #%, # cents of each dollar.
 answer property-tax-why | X: up #%.
 answer property-tax-why | Your city or borough may have a break.
 answer property-tax-why | Your home's taxed value can go up # percent a year at most.
+answer property-tax-why | Your last two bills can say it.
 answer property-tax-why | Your taxable value can rise # percent a year at most.
 answer property-tax-why | Your taxed value can go up # percent a year at most.
 answer reading | #% in the #-# school year.
@@ -1267,10 +1426,16 @@ answer rent-compared | X had a middle rent of $# a month.
 answer roads | $# for each resident, or $#, in #.
 answer roads | $# for each resident, or $#, in the year ending Month #.
 answer roads | $#, in the year ending Month #.
+answer roads | About $# for each resident, or $#, in #, by the Census Bureau's count.
+answer roads | About $# for each resident, or $#, in the year ending Month #, by the Census Bureau's count.
+answer roads | About $#, in the year ending Month #, by the Census Bureau's count.
 answer roads | How much does X spend on roads?
 answer roads | Its count of jobs doesn't fit this: $# of pay for roads in Month #, which would be $# a year.
 answer roads | Spending includes pay, so at least one count is off, and we don't know which.
 answer roads | The Census Bureau's count of spending says $# on roads, in the year ending Month #.
+answer roads | The Census Bureau's count of spending says about $# on roads, in the year ending Month #.
+answer roads | Where a state counts it too, nearly all towns are right.
+answer roads | Where somebody checked, that count was right for nearly all towns.
 answer roads-compared | $#, and $# is the middle of # like it.
 answer roads-compared | Close to the middle.
 answer roads-compared | Far less than most.
@@ -1298,7 +1463,13 @@ answer roads-over-time | It was $# in #, and it was counted another way in betwe
 answer roads-over-time | It was $# in #.
 answer roads-over-time | It was $# in the year ending Month #, and it was counted another way in between.
 answer roads-over-time | It was $# in the year ending Month #.
+answer roads-over-time | It was about $# in #, and it was counted another way in between.
+answer roads-over-time | It was about $# in #.
+answer roads-over-time | It was about $# in the year ending Month #, and it was counted another way in between.
+answer roads-over-time | It was about $# in the year ending Month #.
 answer roads-over-time | These records can't say.
+answer roads-over-time | Where a state counts it too, nearly all towns are right.
+answer roads-over-time | Where somebody checked, the Census Bureau's count was right for nearly all towns.
 answer school-money | #% came from people here, mostly with property tax, and #% came from the federal government.
 answer school-money | #% came from people here, mostly with property tax, and #% came from the state.
 answer school-money | #% came from the federal government, and #% came from people here, mostly with property tax.
@@ -1332,15 +1503,23 @@ answer school-money-compared | That is more than # of # X places of similar size
 answer school-money-compared | The state's share of school money
 answer school-money-compared | Where the schools' money came from
 answer school-money-compared | Who pays for the schools in X?
+answer spending | $# for each resident, or $#, in the year ending Month #, by the state's own count.
 answer spending | $# in #.
 answer spending | $# in the year ending Month #.
 answer spending | A number for # exists, but the Census Bureau filled in most of it.
+answer spending | About $#, in #, by the Census Bureau's count.
+answer spending | About $#, in the year ending Month #, by the Census Bureau's count.
+answer spending | About $#, or $# for each resident, in #, by the Census Bureau's count.
+answer spending | About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count.
 answer spending | Day-to-day costs, construction, equipment, land and debt payments.
 answer spending | How much does X spend?
 answer spending | How much does X' state government spend?
 answer spending | How much does X's state government spend?
 answer spending | In # it was $#.
+answer spending | In # it was about $#, by the Census Bureau's count.
 answer spending | In the year ending Month # it was $#.
+answer spending | In the year ending Month # it was about $#, by the Census Bureau's count.
+answer spending | It also holds bodies linked to the place, and what repays loans.
 answer spending | It includes electricity or gas, which many places don't pay for.
 answer spending | It includes hospitals and health care, which many places don't pay for.
 answer spending | It includes schools and a college, which many places don't pay for.
@@ -1349,15 +1528,27 @@ answer spending | It includes schools, which many places don't pay for.
 answer spending | Its count of jobs doesn't fit this: $# of pay in Month #, which would be $# a year.
 answer spending | Leaves out transfers between funds, and water, sewer and other services run on fees.
 answer spending | Money the township spent in X
+answer spending | Nobody has checked that count for school districts.
 answer spending | Spending includes pay, so at least one count is off, and we don't know which.
+answer spending | That count is off by a quarter or more for about # city in #.
+answer spending | That count is off by a quarter or more for about # county in #.
+answer spending | That count is off by a quarter or more for about # district in #.
+answer spending | That count is off by a quarter or more for about # town in #.
 answer spending | That is $# for each resident.
 answer spending | That is too old to say what it spends now.
 answer spending | The Census Bureau's count of spending says $#, in #.
 answer spending | The Census Bureau's count of spending says $#, in the year ending Month #.
+answer spending | The Census Bureau's count of spending says about $#, in #.
+answer spending | The Census Bureau's count of spending says about $#, in the year ending Month #.
+answer spending | The Census Bureau's count says something else, so this is the one of X Department of X.
 answer spending | The Census Bureau's file for # has $# going out for X and nothing coming in, so we don't use it.
 answer spending | The Census Bureau's file for # has $# going out for X and only $# coming in, so we don't use it.
 answer spending | The Census Bureau's file for # has only $# going out for X and $# coming in, so we don't use it.
 answer spending | The Census Bureau's file for # seems to have only part of what X spent.
+answer spending | Where somebody checked, that count was off by a quarter or more for about # city in #.
+answer spending | Where somebody checked, that count was off by a quarter or more for about # county in #.
+answer spending | Where somebody checked, that count was off by a quarter or more for about # district in #.
+answer spending | Where somebody checked, that count was off by a quarter or more for about # town in #.
 answer spending-compared | $#, and $# is the middle of # like it.
 answer spending-compared | Close to the middle.
 answer spending-compared | Far less than most.
@@ -1405,8 +1596,12 @@ answer spending-over-time | $# in #, and $# in #.
 answer spending-over-time | $# in the year ending Month #, and $# in the year ending Month #, in the same dollars.
 answer spending-over-time | $# in the year ending Month #, and $# in the year ending Month #.
 answer spending-over-time | A change this big in one step can be one project, a loan or a new way of counting.
+answer spending-over-time | About #% less in the year ending Month # than in the year ending Month #, by the Census Bureau's count.
+answer spending-over-time | About #% more in # than in #, by the Census Bureau's count.
+answer spending-over-time | About #% more in the year ending Month # than in the year ending Month #, by the Census Bureau's count.
 answer spending-over-time | About the same.
 answer spending-over-time | Between them: $# in #, $# in #, $# in #, $# in #, $# in #, $# in #, $# in # and $# in #.
+answer spending-over-time | Inflation is taken out.
 answer spending-over-time | Is X spending more or less than before?
 answer spending-over-time | It goes up and down.
 answer spending-over-time | It was $# in #, and it was counted another way in between.
@@ -1414,18 +1609,42 @@ answer spending-over-time | It was $# in #.
 answer spending-over-time | It was $# in the year ending Month #, and it was counted another way in between.
 answer spending-over-time | It was $# in the year ending Month #.
 answer spending-over-time | It was $#, and $# before.
+answer spending-over-time | It was about $# in # and about $# in #, by the Census Bureau's count.
+answer spending-over-time | It was about $# in #, and it was counted another way in between.
+answer spending-over-time | It was about $# in #.
+answer spending-over-time | It was about $# in the year ending Month # and about $# in the year ending Month #, by the Census Bureau's count.
+answer spending-over-time | It was about $# in the year ending Month #, and it was counted another way in between.
+answer spending-over-time | It was about $# in the year ending Month #.
+answer spending-over-time | It was about $#, and then about $#.
 answer spending-over-time | Its count of jobs doesn't fit this: $# of pay in Month #, which would be $# a year.
 answer spending-over-time | Less.
 answer spending-over-time | More.
+answer spending-over-time | Nobody has checked that count for school districts.
+answer spending-over-time | Nobody has checked the Census Bureau's count for school districts.
 answer spending-over-time | Spending includes pay, so at least one count is off, and we don't know which.
+answer spending-over-time | That count is off by a quarter or more for about # city in #.
+answer spending-over-time | That count is off by a quarter or more for about # county in #.
 answer spending-over-time | That is $#, from $# in the same dollars.
+answer spending-over-time | The Census Bureau's count is off by a quarter or more for about # city in #.
+answer spending-over-time | The Census Bureau's count is off by a quarter or more for about # county in #.
+answer spending-over-time | The Census Bureau's count is off by a quarter or more for about # district in #.
+answer spending-over-time | The Census Bureau's count is off by a quarter or more for about # town in #.
 answer spending-over-time | The Census Bureau's count of spending says $#, in #.
 answer spending-over-time | The Census Bureau's count of spending says $#, in the year ending Month #.
+answer spending-over-time | The Census Bureau's count of spending says about $#, in #.
+answer spending-over-time | The Census Bureau's count of spending says about $#, in the year ending Month #.
 answer spending-over-time | The count changed in #, so older years can't stand beside these.
 answer spending-over-time | The count for # isn't here, because the Census Bureau's count of jobs contradicts it.
 answer spending-over-time | These records can't say.
 answer spending-over-time | Total spending
 answer spending-over-time | Total spending, in # dollars
+answer spending-over-time | We can't say.
+answer spending-over-time | Where somebody checked, that count was off by a quarter or more for about # city in #.
+answer spending-over-time | Where somebody checked, that count was off by a quarter or more for about # county in #.
+answer spending-over-time | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+answer spending-over-time | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
+answer spending-over-time | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # district in #.
+answer spending-over-time | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
 answer spending-over-time | With inflation taken out, that is #% less.
 answer spending-over-time | With inflation taken out, that is #% more.
 answer spending-over-time | With inflation taken out, that is about the same.
@@ -1502,7 +1721,10 @@ answer tax-bill | $# or more a year, for a typical homeowner.
 answer tax-bill | It can't say what one home pays, or why a bill went up.
 answer tax-bill | Less than $# a year, for a typical homeowner.
 answer tax-bill | That is the whole bill, for schools, county, city and others, as homeowners told the Census Bureau.
+answer tax-bill | The Census Bureau gives no closer number below $#.
 answer tax-bill | The Census Bureau gives no closer number.
+answer tax-bill | The Census Bureau says only that it is $# or more, so it can be much more.
+answer tax-bill | The Census Bureau stops counting at $#, so it can be much more.
 answer tax-bill | What does a typical homeowner in X pay in property tax?
 answer tax-bill | X it is $#.
 answer tax-bill-compared | $#, and $# is the middle of # like it.
@@ -1528,6 +1750,8 @@ answer tax-bill-compared | That is lower than # of # X places of similar size.
 answer tax-bill-compared | That is lower than # of the other # states.
 answer tax-bill-compared | That is lower than all # X places of similar size.
 answer tax-bill-compared | That is lower than all of the other # states.
+answer tax-bill-compared | The Census Bureau says only that the middle bill here is $# or more.
+answer tax-bill-compared | The Census Bureau stops counting at $# a year, and the middle bill here is that or more.
 answer tax-bill-compared | The survey can't tell it apart from the middle one.
 answer tax-bill-compared | The survey says only that the middle bill is $# or more.
 answer tax-bill-compared | The survey says only that the middle bill is less than $#.
@@ -1742,11 +1966,19 @@ answer water-over-time | … the yearly water report, late, missing or incomplet
 answer water-over-time | … trihalomethanes above the limit (a byproduct of disinfecting the water)
 answer water-spending | $# for each resident, or $#, in #.
 answer water-spending | $# for each resident, or $#, in the year ending Month #.
+answer water-spending | About $# for each resident, or $#, in #, by the Census Bureau's count.
+answer water-spending | About $# for each resident, or $#, in the year ending Month #, by the Census Bureau's count.
 answer water-spending | How much does X spend on water and sewers?
 answer water-spending | Its count of jobs doesn't fit this: $# of pay for water and sewers in Month #, which would be $# a year.
 answer water-spending | Spending includes pay, so at least one count is off, and we don't know which.
 answer water-spending | That is very little, and we don't know why.
 answer water-spending | The Census Bureau's count of spending says $# on water and sewers, in the year ending Month #.
+answer water-spending | The Census Bureau's count of spending says about $# on water and sewers, in the year ending Month #.
+answer water-spending | The totals of that count are off by a quarter or more for about # city in #.
+answer water-spending | The totals of that count are off by a quarter or more for about # county in #.
+answer water-spending | The totals of that count are off by a quarter or more for about # town in #.
+answer water-spending | Where somebody checked, the totals of that count were off by a quarter or more for about # city in #.
+answer water-spending | Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
 answer water-spending-compared | $#, and $# is the middle of # like it.
 answer water-spending-compared | Close to the middle.
 answer water-spending-compared | Far less than most.
@@ -1772,13 +2004,23 @@ answer water-spending-over-time | #% less in # than in #, with inflation taken o
 answer water-spending-over-time | #% less in the year ending Month # than in the year ending Month #, with inflation taken out.
 answer water-spending-over-time | $# in the year ending Month #, and $# in the year ending Month #, in the same dollars.
 answer water-spending-over-time | $# in the year ending Month #, and $# in the year ending Month #.
+answer water-spending-over-time | About #% less in # than in #, by the Census Bureau's count.
+answer water-spending-over-time | About #% less in the year ending Month # than in the year ending Month #, by the Census Bureau's count.
 answer water-spending-over-time | About the same.
+answer water-spending-over-time | Inflation is taken out.
 answer water-spending-over-time | Is X spending more or less on water and sewers?
 answer water-spending-over-time | It was $# in #, and it was counted another way in between.
 answer water-spending-over-time | It was $# in #.
 answer water-spending-over-time | It was $# in the year ending Month #, and it was counted another way in between.
 answer water-spending-over-time | It was $# in the year ending Month #.
 answer water-spending-over-time | It was $#, and $# before.
+answer water-spending-over-time | It was about $# in # and about $# in #, by the Census Bureau's count.
+answer water-spending-over-time | It was about $# in #, and it was counted another way in between.
+answer water-spending-over-time | It was about $# in #.
+answer water-spending-over-time | It was about $# in the year ending Month # and about $# in the year ending Month #, by the Census Bureau's count.
+answer water-spending-over-time | It was about $# in the year ending Month #, and it was counted another way in between.
+answer water-spending-over-time | It was about $# in the year ending Month #.
+answer water-spending-over-time | It was about $#, and then about $#.
 answer water-spending-over-time | Its count of jobs doesn't fit this: $# of pay for water and sewers in Month #, which would be $# a year.
 answer water-spending-over-time | Less.
 answer water-spending-over-time | Spending includes pay, so at least one count is off, and we don't know which.
@@ -1786,8 +2028,14 @@ answer water-spending-over-time | Spending on water and sewers
 answer water-spending-over-time | Spending on water and sewers, in # dollars
 answer water-spending-over-time | That is $#, from $# in the same dollars.
 answer water-spending-over-time | The Census Bureau's count of spending says $#, in the year ending Month #.
+answer water-spending-over-time | The Census Bureau's count of spending says about $#, in the year ending Month #.
 answer water-spending-over-time | The count changed in #, so older years can't stand beside these.
+answer water-spending-over-time | The totals of that count are off by a quarter or more for about # city in #.
+answer water-spending-over-time | The totals of that count are off by a quarter or more for about # town in #.
 answer water-spending-over-time | These records can't say.
+answer water-spending-over-time | We can't say.
+answer water-spending-over-time | Where somebody checked, the totals of that count were off by a quarter or more for about # city in #.
+answer water-spending-over-time | Where somebody checked, the totals of the Census Bureau's count were off by a quarter or more for about # city in #.
 answer water-spending-over-time | With inflation taken out, that is #% less.
 answer weekly-pay | $# a week, on average, in #.
 answer weekly-pay | A few very high salaries pull an average up.
@@ -1912,6 +2160,8 @@ document taxes | Share of the basic #% property tax, fiscal year # $#
 document taxes | Shared state revenue by account, # $#
 document taxes | State levy help for school districts, #-# $#
 document taxes | … Still in force on the day we read it: # cents for each ounce of sweetened drink, regular or diet.
+fact biggest | Housing.
+fact biggest | It has another amount, so we can't say how much.
 fact biggest | Next came colleges, with $#.
 fact biggest | Next came electricity and gas, with $#.
 fact biggest | Next came fire protection, with $#.
@@ -1929,39 +2179,47 @@ fact biggest | Next came running the government, with $#.
 fact biggest | Next came schools, with $#.
 fact biggest | Next came transit, with $#.
 fact biggest | Next came water and sewers, with $#.
-fact biggest | Of the other parts that the count names, colleges came next, with $#.
-fact biggest | Of the other parts that the count names, electricity and gas came next, with $#.
-fact biggest | Of the other parts that the count names, health and hospitals came next, with $#.
-fact biggest | Of the other parts that the count names, help for people with low incomes came next, with $#.
-fact biggest | Of the other parts that the count names, housing came next, with $#.
-fact biggest | Of the other parts that the count names, interest on debt came next, with $#.
-fact biggest | Of the other parts that the count names, jails and courts came next, with $#.
-fact biggest | Of the other parts that the count names, libraries came next, with $#.
-fact biggest | Of the other parts that the count names, parks and recreation came next, with $#.
-fact biggest | Of the other parts that the count names, payments to other places came next, with $#.
-fact biggest | Of the other parts that the count names, police came next, with $#.
-fact biggest | Of the other parts that the count names, roads came next, with $#.
-fact biggest | Of the other parts that the count names, running the government came next, with $#.
-fact biggest | Of the other parts that the count names, schools came next, with $#.
-fact biggest | Of the other parts that the count names, transit came next, with $#.
-fact biggest | Of the other parts that the count names, water and sewers came next, with $#.
-fact biggest | Of what it names, colleges came first, with $#.
-fact biggest | Of what it names, electricity and gas came first, with $#.
-fact biggest | Of what it names, health and hospitals came first, with $#.
-fact biggest | Of what it names, help for people with low incomes came first, with $#.
-fact biggest | Of what it names, housing came first, with $#.
-fact biggest | Of what it names, interest on debt came first, with $#.
-fact biggest | Of what it names, jails and courts came first, with $#.
-fact biggest | Of what it names, libraries came first, with $#.
-fact biggest | Of what it names, parks and recreation came first, with $#.
-fact biggest | Of what it names, payments to other places came first, with $#.
-fact biggest | Of what it names, police came first, with $#.
-fact biggest | Of what it names, roads came first, with $#.
-fact biggest | Of what it names, running the government came first, with $#.
-fact biggest | Of what it names, schools came first, with $#.
-fact biggest | Of what it names, transit came first, with $#.
-fact biggest | Of what it names, water and sewers came first, with $#.
+fact biggest | Next came “other costs”, with $#, and colleges, with $#.
+fact biggest | Next came “other costs”, with $#, and electricity and gas, with $#.
+fact biggest | Next came “other costs”, with $#, and health and hospitals, with $#.
+fact biggest | Next came “other costs”, with $#, and help for people with low incomes, with $#.
+fact biggest | Next came “other costs”, with $#, and housing, with $#.
+fact biggest | Next came “other costs”, with $#, and interest on debt, with $#.
+fact biggest | Next came “other costs”, with $#, and jails and courts, with $#.
+fact biggest | Next came “other costs”, with $#, and libraries, with $#.
+fact biggest | Next came “other costs”, with $#, and parks and recreation, with $#.
+fact biggest | Next came “other costs”, with $#, and payments to other places, with $#.
+fact biggest | Next came “other costs”, with $#, and police, with $#.
+fact biggest | Next came “other costs”, with $#, and roads, with $#.
+fact biggest | Next came “other costs”, with $#, and running the government, with $#.
+fact biggest | Next came “other costs”, with $#, and schools, with $#.
+fact biggest | Next came “other costs”, with $#, and transit, with $#.
+fact biggest | Next came “other costs”, with $#, and water and sewers, with $#.
+fact biggest | Parks and recreation.
+fact biggest | Police.
+fact biggest | Probably colleges: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably electricity and gas: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably health and hospitals: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably help for people with low incomes: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably housing: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably interest on debt: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably jails and courts: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably libraries: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably parks and recreation: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably payments to other places: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably police: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably roads: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably running the government: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably schools: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably transit: about #% of its spending, by the Census Bureau's count.
+fact biggest | Probably water and sewers: about #% of its spending, by the Census Bureau's count.
+fact biggest | Roads.
+fact biggest | Running the government.
+fact biggest | That count names the wrong one for about # city in #.
+fact biggest | That count names the wrong one for about # town in #.
 fact biggest | That is $#.
+fact biggest | That was $#.
+fact biggest | The Census Bureau's count and the state's own list don't agree.
 fact biggest | The largest share of that spending, #%, went to colleges: $#.
 fact biggest | The largest share of that spending, #%, went to electricity and gas: $#.
 fact biggest | The largest share of that spending, #%, went to fire protection: $#.
@@ -1979,7 +2237,32 @@ fact biggest | The largest share of that spending, #%, went to running the gover
 fact biggest | The largest share of that spending, #%, went to schools: $#.
 fact biggest | The largest share of that spending, #%, went to transit: $#.
 fact biggest | The largest share of that spending, #%, went to water and sewers: $#.
-fact biggest | We can't say, because the largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport.
+fact biggest | The state's own list says so, too.
+fact biggest | The totals of that count are off by a quarter or more for about # county in #.
+fact biggest | Then came colleges, with $#.
+fact biggest | Then came electricity and gas, with $#.
+fact biggest | Then came health and hospitals, with $#.
+fact biggest | Then came help for people with low incomes, with $#.
+fact biggest | Then came housing, with $#.
+fact biggest | Then came interest on debt, with $#.
+fact biggest | Then came jails and courts, with $#.
+fact biggest | Then came libraries, with $#.
+fact biggest | Then came parks and recreation, with $#.
+fact biggest | Then came payments to other places, with $#.
+fact biggest | Then came police, with $#.
+fact biggest | Then came roads, with $#.
+fact biggest | Then came running the government, with $#.
+fact biggest | Then came schools, with $#.
+fact biggest | Then came transit, with $#.
+fact biggest | Then came water and sewers, with $#.
+fact biggest | Water and sewers.
+fact biggest | We can't say, because the largest part, #%, is “other costs”, such as trash, staff benefits or an airport.
+fact biggest | We can't say, because the largest part, about #%, is “other costs”, such as trash, staff benefits or an airport.
+fact biggest | We can't say.
+fact biggest | What share of its money that is we can't say, because the state's own list has another total.
+fact biggest | Where somebody checked, that count named the wrong one for about # city in #.
+fact biggest | Where somebody checked, that count named the wrong one for about # town in #.
+fact biggest | Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
 fact congress | From Month #, #, X is in the # with #% of its land and the # with #%.
 fact congress | From Month #, #, X is in the # with #% of its land, the # with #% and the # with #%.
 fact congress | From Month #, #, X is in the # with #% of its land, the # with #% and the # with under #%.
@@ -2271,7 +2554,15 @@ fact police | One says X spent $# on its sheriff and police in #.
 fact police | One says X spent $# on its sheriff and police in the year ending Month #.
 fact police | One says X spent $# on police in #.
 fact police | One says X spent $# on police in the year ending Month #.
+fact police | One says X spent about $# on its sheriff and police in #.
+fact police | One says X spent about $# on its sheriff and police in the year ending Month #.
+fact police | One says X spent about $# on police in #.
+fact police | One says X spent about $# on police in the year ending Month #.
 fact police | Spending includes pay, so at least one of them is off, and we don't know which.
+fact police | The Census Bureau's count and the state's own list don't agree.
+fact police | The Census Bureau's count is off by a quarter or more for about # city in #.
+fact police | The Census Bureau's count is off by a quarter or more for about # county in #.
+fact police | The Census Bureau's count is off by a quarter or more for about # town in #.
 fact police | The middle among U.S. cities of similar size was $#.
 fact police | The middle among U.S. counties of similar size was $#.
 fact police | The middle among U.S. places of similar size was $#.
@@ -2286,8 +2577,12 @@ fact police | The middle among the # U.S. counties closest in size was $#.
 fact police | The other has $# of police pay in Month #, which would be $# a year.
 fact police | This is far from places like it.
 fact police | Two counts by the Census Bureau don't fit together here.
+fact police | We can't say.
 fact police | We don't know why it is so low.
 fact police | We don't know why yet.
+fact police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+fact police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
+fact police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
 fact property-tax | Caps on tax bills can make it much less.
 fact property-tax | In #, X collected $# in property tax, or $# for each resident.
 fact property-tax | In #, X collected $# in property tax.
@@ -2398,6 +2693,10 @@ fact run-by | In the year ending Month #, the city paid for schools, transit, he
 fact run-by | Look under X for what they cost.
 fact run-by | X does, for all five of its counties.
 fact run-by | X has no government or budget of its own.
+fact spending | About $#, in #, by the Census Bureau's count.
+fact spending | About $#, in the year ending Month #, by the Census Bureau's count.
+fact spending | About $#, or $# for each resident, in #, by the Census Bureau's count.
+fact spending | About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count.
 fact spending | In # it was $# for each resident.
 fact spending | In #, X spent $#, or $# for each resident.
 fact spending | In #, X spent $#.
@@ -2407,11 +2706,18 @@ fact spending | In the year ending Month #, X spent $#.
 fact spending | In the year ending Month #, X's state government spent $#, or $# for each resident.
 fact spending | One says X spent $# in #.
 fact spending | One says X spent $# in the year ending Month #.
+fact spending | One says X spent about $# in #.
+fact spending | One says X spent about $# in the year ending Month #.
 fact spending | Spending includes pay, so at least one of them is off, and we don't know which.
+fact spending | That count is off by a quarter or more for about # city in #.
+fact spending | That count is off by a quarter or more for about # county in #.
+fact spending | That count is off by a quarter or more for about # district in #.
+fact spending | That count is off by a quarter or more for about # town in #.
 fact spending | That includes …, which many cities don't pay for.
 fact spending | That includes …, which many counties don't pay for.
 fact spending | That includes …, which many towns don't pay for.
 fact spending | That is for all of X, which it also governs.
+fact spending | The Census Bureau's count and the state's own list don't agree.
 fact spending | The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year.
 fact spending | The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year.
 fact spending | The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year.
@@ -2429,7 +2735,12 @@ fact spending | The middle among the # U.S. cities closest in size was $#.
 fact spending | The other has $# of pay in Month #, which would be $# a year.
 fact spending | This is far from places like it.
 fact spending | Two counts by the Census Bureau don't fit together here.
+fact spending | We can't say.
 fact spending | We don't know why yet.
+fact spending | Where somebody checked, that count was off by a quarter or more for about # city in #.
+fact spending | Where somebody checked, that count was off by a quarter or more for about # county in #.
+fact spending | Where somebody checked, that count was off by a quarter or more for about # district in #.
+fact spending | Where somebody checked, that count was off by a quarter or more for about # town in #.
 fact spending | Without …, that is $#.
 fact spending | … a college …
 fact spending | … electricity or gas …
@@ -2454,6 +2765,8 @@ fact tax-bill | At least half of the homeowners in X paid less than $# a year in
 fact tax-bill | For all of X State it was $#.
 fact tax-bill | For all of X it was $#.
 fact tax-bill | That is the whole bill, for schools, city, county and others.
+fact tax-bill | The Census Bureau says only that it is $# or more, so it can be much more.
+fact tax-bill | The Census Bureau stops counting at $#, so it can be much more.
 fact tax-bill | The middle homeowner in X paid $# a year in property tax, owners told a survey from # to #.
 fact tax-bill | The survey gives no closer number.
 fact tax-up | A home's taxed value goes up #% a year at most, until it has a new owner.
@@ -3641,6 +3954,8 @@ picture | #% more students than in #
 picture | $# a typical property tax bill, for a year
 picture | $# collected in property tax in a year
 picture | $# or more a typical property tax bill, for a year
+picture | $# or more a typical property tax bill, for a year. The Census Bureau says no more than that
+picture | $# or more a typical property tax bill, for a year. The Census Bureau stops counting there
 picture | $# owed
 picture | $# spent for each resident
 picture | $# spent in a year
@@ -3736,10 +4051,102 @@ row biggest | What does X spend the most on? Libraries. $#, or # cents of every 
 row biggest | What does X spend the most on? Libraries. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Parks and recreation. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Parks and recreation. $#, or # cents of every dollar. Year ending Month #
+row biggest | What does X spend the most on? Parks and recreation. That was $#. What share of its money that is we can't say, because the state's own list has another total.
 row biggest | What does X spend the most on? Payments to other places. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Payments to other places. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Police. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Police. $#, or # cents of every dollar. Year ending Month #
+row biggest | What does X spend the most on? Police. That was $#. What share of its money that is we can't say, because the state's own list has another total.
+row biggest | What does X spend the most on? Probably colleges: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably colleges: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably colleges: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably colleges: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably electricity and gas: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably electricity and gas: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably electricity and gas: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably electricity and gas: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably electricity and gas: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably electricity and gas: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably health and hospitals: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably health and hospitals: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably health and hospitals: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably health and hospitals: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably health and hospitals: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably health and hospitals: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably help for people with low incomes: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably help for people with low incomes: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably help for people with low incomes: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably help for people with low incomes: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably help for people with low incomes: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably help for people with low incomes: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably housing: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably housing: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably housing: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably housing: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably housing: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably housing: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably interest on debt: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably interest on debt: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably interest on debt: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably interest on debt: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably interest on debt: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably interest on debt: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably jails and courts: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably jails and courts: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably jails and courts: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably jails and courts: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably jails and courts: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably jails and courts: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably libraries: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably libraries: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably libraries: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably libraries: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably parks and recreation: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably parks and recreation: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably parks and recreation: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably parks and recreation: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably parks and recreation: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably parks and recreation: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably payments to other places: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably payments to other places: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably payments to other places: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably payments to other places: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably payments to other places: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably payments to other places: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably police: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably police: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably police: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably police: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably police: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably police: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably roads: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably roads: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably roads: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably roads: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably running the government: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably running the government: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably running the government: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably running the government: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably running the government: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably running the government: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably schools: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably schools: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably schools: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably schools: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably schools: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably schools: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably transit: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably transit: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably transit: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably transit: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably transit: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably transit: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably water and sewers: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably water and sewers: about #% of its spending, by the Census Bureau's count. That count names the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably water and sewers: about #% of its spending, by the Census Bureau's count. The totals of that count are off by a quarter or more for about # county in #.
+row biggest | What does X spend the most on? Probably water and sewers: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # city in #.
+row biggest | What does X spend the most on? Probably water and sewers: about #% of its spending, by the Census Bureau's count. Where somebody checked, that count named the wrong one for about # town in #.
+row biggest | What does X spend the most on? Probably water and sewers: about #% of its spending, by the Census Bureau's count. Where somebody checked, the totals of that count were off by a quarter or more for about # county in #.
 row biggest | What does X spend the most on? Roads. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Roads. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Running the borough. $#, or # cents of every dollar. Year ending Month #
@@ -3747,6 +4154,8 @@ row biggest | What does X spend the most on? Running the city. $#, or # cents of
 row biggest | What does X spend the most on? Running the city. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Running the county. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Running the county. $#, or # cents of every dollar. Year ending Month #
+row biggest | What does X spend the most on? Running the government. That was $#. What share of its money that is we can't say, because the state's own list has another total.
+row biggest | What does X spend the most on? Running the government. The state's own list says so, too. It has another amount, so we can't say how much.
 row biggest | What does X spend the most on? Running the parish. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Running the town. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Running the town. $#, or # cents of every dollar. Year ending Month #
@@ -3756,11 +4165,16 @@ row biggest | What does X spend the most on? Transit. $#, or # cents of every do
 row biggest | What does X spend the most on? Transit. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Water and sewers. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Water and sewers. $#, or # cents of every dollar. Year ending Month #
-row biggest | What does X spend the most on? We can't say, because the largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport. #
+row biggest | What does X spend the most on? Water and sewers. That was $#. What share of its money that is we can't say, because the state's own list has another total.
+row biggest | What does X spend the most on? Water and sewers. The state's own list says so, too. It has another amount, so we can't say how much.
+row biggest | What does X spend the most on? We can't say, because the largest part, #%, is “other costs”, such as trash, staff benefits or an airport. #
+row biggest | What does X spend the most on? We can't say, because the largest part, about #%, is “other costs”, such as trash, staff benefits or an airport.
+row biggest | What does X spend the most on? X. That was $#. What share of its money that is we can't say, because the state's own list has another total.
+row biggest | What does X spend the most on? X. The state's own list says so, too. It has another amount, so we can't say how much.
 row biggest | What does the state of X spend the most on? Colleges. $#, or # cents of every dollar. #
 row biggest | What does the state of X spend the most on? Help for people with low incomes. $#, or # cents of every dollar. #
 row biggest | What does the state of X spend the most on? Payments to other places. $#, or # cents of every dollar. #
-row biggest | What does the state of X spend the most on? We can't say, because the largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport. #
+row biggest | What does the state of X spend the most on? We can't say, because the largest part, #%, is “other costs”, such as trash, staff benefits or an airport. #
 row congress | Who speaks for X in Congress? Month X, in the X House.
 row congress | Who speaks for X in Congress? Nobody right now. Its seat in the X House is empty.
 row congress | Who speaks for X in Congress? X and Month X, in the X House.
@@ -3826,7 +4240,16 @@ row police | What does X spend on its sheriff and police? $# for each resident. 
 row police | What does X spend on its sheriff and police? $# for each resident. For the # U.S. counties closest in size it is $#. #
 row police | What does X spend on its sheriff and police? $# for each resident. For the # U.S. counties closest in size it is $#. Year ending Month #
 row police | What does X spend on its sheriff and police? $# for each resident. Year ending Month #
+row police | What does X spend on its sheriff and police? In #, X spent $# on its sheriff and police, or $# for each resident. The Census Bureau's count is off by a quarter or more for about # county in #.
+row police | What does X spend on its sheriff and police? In #, X spent $# on its sheriff and police, or $# for each resident. We don't know why it is so low. The Census Bureau's count is off by a quarter or more for about # county in #.
+row police | What does X spend on its sheriff and police? In #, X spent $# on its sheriff and police, or $# for each resident. We don't know why it is so low. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
+row police | What does X spend on its sheriff and police? In #, X spent $# on its sheriff and police, or $# for each resident. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
+row police | What does X spend on its sheriff and police? In the year ending Month #, X spent $# on its sheriff and police, or $# for each resident. The Census Bureau's count is off by a quarter or more for about # county in #.
+row police | What does X spend on its sheriff and police? In the year ending Month #, X spent $# on its sheriff and police, or $# for each resident. We don't know why it is so low. The Census Bureau's count is off by a quarter or more for about # county in #.
+row police | What does X spend on its sheriff and police? In the year ending Month #, X spent $# on its sheriff and police, or $# for each resident. We don't know why it is so low. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
+row police | What does X spend on its sheriff and police? In the year ending Month #, X spent $# on its sheriff and police, or $# for each resident. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
 row police | What does X spend on its sheriff and police? We can't say. Two counts don't fit together, and one says $#. #
+row police | What does X spend on its sheriff and police? We can't say. Two counts don't fit together, and one says about $#. #
 row police | What does X spend on police? $# for each resident. #
 row police | What does X spend on police? $# for each resident. Cities its size in X spend $#. #
 row police | What does X spend on police? $# for each resident. Cities its size in X spend $#. Year ending Month #
@@ -3848,7 +4271,28 @@ row police | What does X spend on police? $# for each resident. Townships its si
 row police | What does X spend on police? $# for each resident. Year ending Month #
 row police | What does X spend on police? $#. #
 row police | What does X spend on police? $#. Year ending Month #
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. The Census Bureau's count is off by a quarter or more for about # city in #.
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. The Census Bureau's count is off by a quarter or more for about # town in #.
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. We don't know why it is so low. The Census Bureau's count is off by a quarter or more for about # city in #.
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. We don't know why it is so low. The Census Bureau's count is off by a quarter or more for about # town in #.
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. We don't know why it is so low. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. We don't know why it is so low. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+row police | What does X spend on police? In #, X spent $# on police, or $# for each resident. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
+row police | What does X spend on police? In #, X spent $# on police. The Census Bureau's count is off by a quarter or more for about # city in #.
+row police | What does X spend on police? In #, X spent $# on police. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. The Census Bureau's count is off by a quarter or more for about # city in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. The Census Bureau's count is off by a quarter or more for about # town in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. We don't know why it is so low. The Census Bureau's count is off by a quarter or more for about # city in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. We don't know why it is so low. The Census Bureau's count is off by a quarter or more for about # town in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. We don't know why it is so low. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. We don't know why it is so low. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police, or $# for each resident. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police. The Census Bureau's count is off by a quarter or more for about # city in #.
+row police | What does X spend on police? In the year ending Month #, X spent $# on police. Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
 row police | What does X spend on police? We can't say. Two counts don't fit together, and one says $#. #
+row police | What does X spend on police? We can't say. Two counts don't fit together, and one says about $#. #
 row property-tax | How much property tax does X collect? $# in a year. #
 row property-tax | How much property tax does X collect? $# in a year. Year ending Month #
 row property-tax | How much property tax does X collect? Up to $# in a year. #
@@ -3890,7 +4334,96 @@ row spending | What does X spend in a year? $# in the year ending Month #. The C
 row spending | What does X spend in a year? $# in the year ending Month #. The Census Bureau's file for # seems to have only part of what X spent.
 row spending | What does X spend in a year? $#. #
 row spending | What does X spend in a year? $#. Year ending Month #
+row spending | What does X spend in a year? About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and nothing coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
 row spending | What does X spend in a year? We can't say. Two counts don't fit together, and one says $#. #
+row spending | What does X spend in a year? We can't say. Two counts don't fit together, and one says about $#. #
 row spending | What does X spend? $# in a year. #
 row spending | What does the state of X spend? $# in a year. #
 row staff | How many people work for X? # full time. #
@@ -3902,6 +4435,8 @@ row students | Is X losing students? #% fewer students than in #. Fall #
 row tax-bill | What is a typical property tax bill in X? $# a year. # to #
 row tax-bill | What is a typical property tax bill in X? $# a year. For all of X State it is $#. # to #
 row tax-bill | What is a typical property tax bill in X? $# a year. For all of X it is $#. # to #
+row tax-bill | What is a typical property tax bill in X? $# or more a year, and the Census Bureau says no more. # to #
+row tax-bill | What is a typical property tax bill in X? $# or more a year, where the survey stops counting. # to #
 row tax-bill | What is a typical property tax bill in X? $# or more a year. # to #
 row tax-bill | What is a typical property tax bill in X? Less than $# a year. # to #
 row teachers | How many students for each teacher? #. Fall #
@@ -3967,7 +4502,9 @@ search result | $# for each resident in the year ending Month #.
 search result | $# in #-#.
 search result | $# in #.
 search result | $# in the year ending Month #.
+search result | $# or more a year, and the Census Bureau says no more, owners told a survey from # to #.
 search result | $# or more a year, owners told a survey from # to #.
+search result | $# or more a year, where the survey stops counting, owners told a survey from # to #.
 search result | $#, or # cents of every dollar in #.
 search result | $#, or # cents of every dollar in the year ending Month #.
 search result | Cities its size in X spend $#.
@@ -4152,6 +4689,8 @@ top | What is X? It is a public college in X.
 top | What is X? It is a school district in X.
 top | What is X? It is one of # school districts in X.
 top | What is a typical property tax bill in X? $# a year.
+top | What is a typical property tax bill in X? $# or more a year, and the Census Bureau says no more.
+top | What is a typical property tax bill in X? $# or more a year, where the survey stops counting.
 top | What is a typical property tax bill in X? $# or more a year.
 top | What is a typical property tax bill in X? Less than $# a year.
 top | What stands out about X? It has #% fewer people than in #.

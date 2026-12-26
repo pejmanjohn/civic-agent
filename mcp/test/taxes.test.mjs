@@ -38,7 +38,7 @@ test("the state's rule answers for every town in it, with the law, the date and 
   const said = await ask("Do I get a break on property tax at 66 in Spokane, Washington?");
   assert.match(
     said.summary,
-    /^.+[.!?] In Washington, and so in Spokane: We last read these for 2020\. At 61 with a low income/,
+    /^.+[.!?] In Washington, and so in Spokane: We last read this for 2020\. At 61 with a low income/,
   );
   assert.match(said.summary, /At 60 you can put the tax off\. From 2099 the income limit is higher\./);
   assert.match(

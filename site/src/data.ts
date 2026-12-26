@@ -6,6 +6,7 @@ import type { Chart } from './charts/types.ts';
 import type { Unit } from './lib/format.ts';
 import type { PlaceBlock } from './lib/place.ts';
 import type { Story } from './stories/types.ts';
+import { unsettled } from './country/unsettled.ts';
 
 /* Astro always runs from site/. */
 const ROOT = resolve(process.env.SITE_DATA ?? '../build/site');
@@ -77,7 +78,7 @@ export interface Source {
 
 /* A page's slug is its folder in places/wa/answers, or "us/" and its folder in places/us/answers. */
 export const answerSlugs = () => load<{ slug: string }[]>('answers.json').map((a) => a.slug);
-export const answer = (slug: string) => load<Answer>(`answers/${slug}.json`);
+export const answer = (slug: string): Answer => unsettled(load<Answer>(`answers/${slug}.json`));
 /** Washington's answers. */
 export const answers = () => answerSlugs().map(answer);
 /** Answers about the whole country. */

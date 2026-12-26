@@ -10,8 +10,9 @@ import { open } from "../src/book.ts";
 import { cardFile } from "../src/cards.ts";
 import { machineCard } from "../src/machine.ts";
 import { readPlace } from "../src/place.ts";
-import { unsure } from "../src/unsure.ts";
-import { DOUBTED, most } from "../../site/src/country/most.ts";
+import { Amount } from "../../site/src/country/checked.ts";
+import { most } from "../../site/src/country/most.ts";
+import { doubted } from "../../site/src/country/settled.ts";
 
 // The page's code reads JSON files the way a bundler does.
 registerHooks({
@@ -26,37 +27,41 @@ const { view, NOWHERE } = await import("../../site/src/country/view.ts");
 const { numbers } = await import("../../site/src/country/numbers.ts");
 const { rows } = await import("../../site/src/country/rows.ts");
 
-// Thousands of dollars in the Census Bureau's file, and the sentence that engine/facts.py wrote for the page.
+// Thousands of dollars, and the sentence that engine/facts.py writes for the page. The first has the numbers of Dallas, and the last those
+// of Monroe County, New York. They stand under places where Michigan confirms the total, the largest line and the police. Nobody has checked
+// roads there, or the line without a name, so those are "about". Vermont stands for a whole state, where the Bureau reviews every line.
 const places = {
-  "tx/dallas": {
-    name: "Dallas",
+  "mi/dearborn": {
+    name: "Dearborn",
     kind: "city",
     spent: { "": 5473466, "Other services": 2021955, "Water and sewer": 819979, Police: 672300, "Interest on debt": 486139, Fire: 444810 },
     says: "The largest share of that spending, 15%, went to water and sewers: $820 million. Next came police, with $672 million.",
     label: "of spending went to water and sewers",
   },
-  "tx/plano": {
-    name: "Plano",
+  "mi/ferndale": {
+    name: "Ferndale",
     kind: "city",
     spent: { "": 1000000, Police: 300000, "Other services": 200000, Roads: 150000, Libraries: 50000 },
     says: "The largest share of that spending, 30%, went to police: $300 million. Next came roads, with $150 million.",
     label: "of spending went to police",
   },
-  "tx/waco": {
-    name: "Waco",
+  "mi/coldwater": {
+    name: "Coldwater",
     kind: "city",
     spent: { "": 1000000, Police: 300000, Roads: 200000, "Other services": 150000, Libraries: 50000 },
     says: "The largest share of that spending, 30%, went to police: $300 million. Next came roads, with $200 million.",
     label: "of spending went to police",
   },
-  "ny/monroe-county": {
-    name: "Monroe County",
+  "mi/genesee-county": {
+    name: "Genesee County",
     kind: "county",
     spent: { "": 2000000, "Payments to other governments": 925994, "Public assistance": 309078, "Other services": 257934, Police: 200000, Roads: 90000 },
     says: "The largest share of that spending, 15%, went to help for people with low incomes: $309 million. Next came police, with $200 million.",
     label: "of spending went to help for people with low incomes",
   },
 };
+places.vt = { ...places["mi/coldwater"], name: "Vermont", kind: "state" };
+places.nh = { ...places["mi/genesee-county"], name: "New Hampshire", kind: "state" };
 const card = (id) => ({
   ...{ id, name: places[id].name, kind: places[id].kind, state: id.slice(0, 2), county: "", population: 1e6, website: "", squares: {}, about: {} },
   ...{ sources: [], leads: [], lit: 0 },
@@ -77,7 +82,7 @@ us.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,
   INSERT INTO measures VALUES(1,'us/spending-governments/spending','usd',1,'spending','Spending','filed_actual');
   INSERT INTO periods VALUES(1,'FY2022','fiscal_year'),(2,'FY2024','fiscal_year');
   INSERT INTO editions VALUES(1,'final','2021-09-30','x'),(2,'final','2023-09-30','y');
-  INSERT INTO places(id,name,kind,state,population) VALUES('us','United States','country','us',340000000),('tx','Texas','state','tx',30000000),('ny','New York','state','ny',20000000)`);
+  INSERT INTO places(id,name,kind,state,population) VALUES('us','United States','country','us',340000000),('mi','Michigan','state','mi',10000000)`);
 for (const [id, { name, kind, spent, says, label }] of Object.entries(places)) {
   const { lastInsertRowid: pk } = us
     .prepare("INSERT INTO places(id,name,kind,state,population) VALUES(?,?,?,?,1000000)")
@@ -109,72 +114,71 @@ const answer = async (id) => topicOf.get("biggest").tell(await open(env, id));
 const page = (id) => view(sql, id, NOWHERE, card(id));
 
 test("a line without a name that is larger than every service takes the winner away, and says what we can tell apart", async () => {
-  const a = await answer("tx/dallas");
+  const a = await answer("mi/dearborn");
   assert.equal(a.word, undefined);
   assert.equal(
     a.say,
-    "We can’t say. The largest part, **37%**, is for everything that the Census Bureau’s count doesn’t name, such as trash, staff benefits or an airport.",
+    "We can’t say. The largest part, **about 37%**, is “other costs”, such as trash, staff benefits or an airport.",
   );
   assert.equal(
     a.line,
-    "That is $2 billion, in the year ending September 2023. Of what the count names, water and sewers come first, with $820 million, and police comes next, with $672 million.",
+    "That is about $2 billion, in the year ending September 2023, by the Census Bureau’s count. Then come water and sewers, with $820 million, and police, with $672 million. Where somebody checked, that count was off by a quarter or more for about 1 city in 4.",
   );
-  assert.deepEqual([a.draw.rows[0].name, a.draw.rows[1].name], ["Not named in the count", "Water and sewers"]);
+  assert.deepEqual([a.draw.rows[0].name, a.draw.rows[1].name], ["Other costs", "Water and sewers"]);
   assert.equal(a.f.category, "Other services");
 });
 
 test("every other reader of the fact says the same: the book, the page, its rows and pictures, the card for programs and the place tool", async () => {
-  const says = /^We can’t say, because the largest part, 37%, is for everything that the Census Bureau’s count doesn’t name/;
-  const v = await page("tx/dallas");
-  const { facts } = await machineCard(env, "tx/dallas");
-  const tool = await readPlace(env, "tx/dallas", "", "spending", true);
-  for (const [f] of [(await open(env, "tx/dallas")).rows.facts, v.facts, facts, tool.facts].map((all) => all.filter((x) => x.id === "biggest"))) {
+  const says = /^We can’t say, because the largest part, about 37%, is “other costs”, such as trash/;
+  const v = await page("mi/dearborn");
+  const { facts } = await machineCard(env, "mi/dearborn");
+  const tool = await readPlace(env, "mi/dearborn", "", "spending", true);
+  for (const [f] of [(await open(env, "mi/dearborn")).rows.facts, v.facts, facts, tool.facts].map((all) => all.filter((x) => x.id === "biggest"))) {
     assert.match(f.say, says);
-    // The comparison by address puts this after "The largest share, 37%,".
-    assert.equal(f.label, "of spending went to services that the count doesn’t name");
+    // The comparison by address puts this after "The largest share, about 37%,".
+    assert.equal(f.label, "of spending went to “other costs”, such as trash or an airport");
   }
   assert.ok(!numbers(v.card, v.facts).some((n) => n.id === "biggest"), "nothing opens the page or stands on a picture");
   const [row] = rows(v);
-  assert.equal(row.question, "What does Dallas spend the most on?");
-  assert.match(row.answer, /^We can’t say, because the largest part, \*\*37%\*\*, is for everything/);
+  assert.equal(row.question, "What does Dearborn spend the most on?");
+  assert.match(row.answer, /^We can’t say, because the largest part, \*\*about 37%\*\*, is “other costs”/);
 });
 
-test("a winner that is larger than that line stays, and the second is named only among the parts with a name", async () => {
-  const a = await answer("tx/plano");
+test("a winner that is larger than that line stays, and what nobody has checked isn't named after it", async () => {
+  const a = await answer("mi/ferndale");
   assert.equal(a.word, "Police.");
-  assert.equal(a.line, "That is $300 million. Of the other parts that the count names, roads come next, with $150 million.");
-  assert.deepEqual(a.draw.rows.map((r) => r.name).slice(0, 3), ["Police", "Not named in the count", "Roads"]);
-  const [f] = (await page("tx/plano")).facts;
-  assert.equal(
-    f.say,
-    "The largest share of that spending, 30%, went to police: $300 million. Of the other parts that the count names, roads came next, with $150 million.",
-  );
+  assert.equal(a.line, "That is $300 million.");
+  assert.equal(a.draw.what, "What it spends the most on. Nobody has checked the amounts with “about”");
+  assert.deepEqual(a.draw.rows.map((r) => r.name).slice(0, 3), ["Police", "Other costs", "Roads"]);
+  const [f] = (await page("mi/ferndale")).facts;
+  assert.equal(f.say, "The largest share of that spending, 30%, went to police: $300 million.");
 });
 
-test("where the line without a name is smaller than the first two, every sentence stays as engine/facts.py wrote it", async () => {
-  assert.equal((await answer("tx/waco")).line, "That is $300 million. Next come roads, with $200 million.");
-  const [f] = (await page("tx/waco")).facts;
-  assert.deepEqual([f.say, f.label], [places["tx/waco"].says, places["tx/waco"].label]);
+test("where every line is confirmed, every sentence stays as engine/facts.py wrote it", async () => {
+  const a = await answer("vt");
+  assert.deepEqual([a.line, a.draw.what], ["That is $300 million. Next come roads, with $200 million.", "What it spends the most on"]);
+  const [f] = (await page("vt")).facts;
+  assert.deepEqual([f.say, f.label], [places.vt.says, places.vt.label]);
 });
 
 test("the page names payments to others when they are the largest, as the answer does", async () => {
-  assert.equal((await answer("ny/monroe-county")).word, "Payments to other places.");
-  const v = await page("ny/monroe-county");
+  assert.equal((await answer("mi/genesee-county")).word, "Payments to other places.");
+  const v = await page("nh");
   assert.equal(v.facts[0].label, "of spending went to payments to other places");
-  assert.equal(numbers(v.card, v.facts).find((n) => n.id === "biggest").label, "Payments to other places");
+  // Nobody has checked the county's amount, so its page names the part, and no number.
+  const [f] = (await page("mi/genesee-county")).facts;
+  assert.deepEqual([f.trust, f.short], ["unchecked", ""]);
+  assert.match(f.say, /^Payments to other places\. The state’s own list says so, too\.$/);
 });
 
 test("nothing is sure when there is nothing, and a tie with the line without a name still names the part", () => {
   assert.deepEqual(most([]), { parts: [], rest: undefined, sure: 0 });
-  const tie = most([{ category: "Other services", value: 5 }, { category: "Police", value: 5 }, { category: "", value: 10 }]);
+  const line = (category, n) => ({ category, amount: new Amount(n, "unchecked") });
+  const tie = most([line("Other services", 5), line("Police", 5), line("", 10)]);
   assert.deepEqual([tie.sure, tie.parts.length], [1, 1]);
 });
 
-test("the numbers that are never named are the same ones in the answers and on the page", () => {
-  for (const kind of ["state", "county", "city", "town", "school"])
-    assert.deepEqual(
-      ["Fire", "Roads"].filter((c) => unsure(c.toLowerCase(), kind)),
-      DOUBTED[kind] ?? [],
-      kind,
-    );
+test("only a county's fire and roads are wrong too often to be named", () => {
+  const never = (kind) => ["Fire", "Roads", "Police"].filter((c) => doubted(c, { kind }));
+  assert.deepEqual(["state", "county", "city", "town", "school"].map(never), [[], ["Fire", "Roads"], [], [], []]);
 });

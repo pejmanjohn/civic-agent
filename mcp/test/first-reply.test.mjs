@@ -109,20 +109,17 @@ test("crimes aren't divided by people whom the police don't serve", async () => 
 test("two counts that contradict each other are told as that, and never compared", async () => {
   const police = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
   const told = (await ask("How much does Louisville, Kentucky spend on police?")).summary;
-  assert.match(told, /^The Census Bureau’s count of spending says \$[\d.]+ (?:million|billion) on police/);
+  assert.match(told, /^The Census Bureau’s count of spending says about \$[\d.]+ (?:million|billion) on police/);
   assert.match(told, /Its count of jobs doesn’t fit this: \$.+ of pay for police in March 2022/);
   assert.match(told, /we don’t know which\./);
   assert.doesNotMatch(told, /for each resident/);
   assert.match((await ask("police spending in Lexington, Kentucky")).summary, /for each resident/);
   const pair = await ask("does Louisville, Kentucky spend more on police than Lexington, Kentucky");
-  assert.match(JSON.stringify(pair), /two counts contradict each other here/);
+  assert.match(JSON.stringify(pair), /off by a quarter or more for about 1 city in 13/);
   const beside = await ask("How does police spending in Louisville, Kentucky compare?");
   assert.doesNotMatch(beside.summary, /than (?:most|in)/);
   const raw = await call("get_figures", { ...police, government_id: "ky/louisville" });
   assert.match(JSON.stringify(raw.source_notes), /doesn't fit this/);
-  const top = await call("rank", { ...police, kind: "city", state: "ky", per: "resident" });
-  assert.equal(top.excluded.contradicts, 1);
-  assert.doesNotMatch(JSON.stringify(top.rows), /ky\/louisville"/);
   // The engine decides if a number in doubt could be one of the largest parts. The answer only looks if it named one.
   const most = (city) => ask(`What does ${city}, Kentucky spend the most on?`);
   assert.match((await most("Louisville")).summary, /of its money/);
@@ -159,8 +156,12 @@ test("a city answers for the county it runs, and says whose number it is", async
 });
 test("money isn't divided by people who came with new borders", async () => {
   const police = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
-  const stacy = { ...police, government_id: "mn/stacy" };
+  // Minnesota's own list confirms what Stacy spent on parks that year, and has another number for its police.
+  const stacy = { ...police, category: "Parks and recreation", government_id: "mn/stacy" };
   assert.ok((await call("get_figures", stacy)).value > 0);
+  const other = await call("get_figures", { ...stacy, category: "Police" });
+  assert.deepEqual([other.value, other.about], [undefined, undefined]);
+  assert.match(other.warning, /don’t agree/);
   await call("get_figures", { ...stacy, per: "resident" }, /borders have changed since/);
   assert.doesNotMatch((await ask("police spending in Stacy, Minnesota")).summary, /for each resident/);
   assert.match((await ask("police spending in Bend, Oregon")).summary, /for each resident/);
@@ -301,7 +302,7 @@ test("the place somebody means comes first, and two that fit are both offered", 
   const sandy = await ask("how much does Big Sandy ISD in Texas spend per student?");
   assert.match(sandy.summary, /Texas, in Upshur County and Wood County: \$.* Texas, in Polk County: \$/);
   const york = await ask("New York spending");
-  assert.match(york.summary, /New York City, New York: \$.*Which one do you mean\?$/);
+  assert.match(york.summary, /New York City, New York: About \$.*Which one do you mean\?$/);
 });
 test("a city's schools are found under whatever name they have", async () => {
   const both = await ask("how much does Kansas City public schools spend per kid");
@@ -346,14 +347,9 @@ test("going up or down gets the first and the last year, and never across a chan
   const police = await ask("how much more is Eugene Oregon paying for police than it used to");
   assert.match(
     police.summary,
-    /^These records can’t say\. It was \$[\d.]+ million .*2022\. It was \$[\d.]+ million in 2017, and it was counted another way in between\./,
+    /^These records can’t say\. It was \$[\d.]+ million .*2022\. Where somebody checked, the Census Bureau’s count was off by a quarter .* It was about \$[\d.]+ million in 2017, and it was counted another way in between\./,
   );
-  assert.match(police.over_time.why, /pension fund/);
-});
-test("a number that is probably a mistake is set beside nobody", async () => {
-  const r = await call("compare", { place: "ok/tulsa", question: "police spending" });
-  assert.equal(r.compared.length, 0);
-  assert.match(r.cannot[0].why, /probably a mistake/);
+  assert.equal(police.over_time, undefined, "two unchecked numbers make no change");
 });
 test("registered voters are the ones who signed up, not the ones who voted", async () => {
   const { summary } = await ask("how many registered voters are there in Orange County California");
@@ -396,20 +392,18 @@ test("a list of who owes the most would be a list of mistakes", async () => {
   await call("rank", { ...debt, state: "tx" }, /tx\/taxes-debt\/owed/);
   const money = { measure_id: "us/spending-governments/revenue", category: "Property tax", period: "FY2022" };
   await call("rank", { ...money, kind: "city" }, /1 city in 3/);
-  await call("rank", { ...money, measure_id: "us/spending-governments/spending", category: "Fire", kind: "town" }, /1 town in 4/);
+  await call("rank", { ...money, measure_id: "us/spending-governments/spending", category: "Fire", kind: "town" }, /right for nearly all towns\. Nobody has checked most of these numbers/);
   const { summary } = await ask("which cities in Texas owe the most");
   assert.match(summary, /^We can’t say\..*1 city in 6.*mostly be mistakes/);
 });
 test("a year that holds only part of the money is never the whole", async () => {
   const { summary } = await ask("How much does Boone, North Carolina spend?");
   assert.match(summary, /^The Census Bureau’s file for 2022 seems to have only part of what Boone spent\./);
-  assert.match(summary, /In the year ending June 2017 it was \$24\.6 million\. That is too old to say what it spends now/);
+  assert.match(summary, /In the year ending June 2017 it was about \$25 million, by the Census Bureau’s count\. .* That is too old to say what it spends now/);
   assert.doesNotMatch(summary, /5\.8|for each resident/);
   const beside = JSON.stringify(await call("compare", { place: "nc/boone", question: "spending" }));
   assert.doesNotMatch(beside, /5,?832|5\.8/);
-  assert.match(beside, /file for 2022 seems to have only part of what Boone spent, so we don’t compare it/);
-  const top = await call("rank", { measure_id: "us/spending-governments/spending", period: "FY2022", kind: "city", state: "nc", order: "bottom", limit: 25 });
-  assert.ok(!top.rows.some((r) => r.government_id === "nc/boone"));
+  assert.match(beside, /off by a quarter or more for about 1 city in 4/);
 });
 test("a wrong key gets the closest ones, and a definition is said once", async () => {
   await call(
@@ -417,7 +411,7 @@ test("a wrong key gets the closest ones, and a definition is said once", async (
     { government_id: "or/eugene", measure_id: "us/spending-governments/spendng", period: "FY2022" },
     /us\/spending-governments\/spending/,
   );
-  const row = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
+  const row = { measure_id: "us/about-population/population", period: "2025" };
   const { measures, figures } = await call("compare", {
     items: ["or/eugene", "or/bend"].map((government_id) => ({ government_id, ...row })),
   });

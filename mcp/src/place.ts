@@ -31,8 +31,8 @@ import { councilRecord, placeInCouncil } from "./council.ts";
 import { itemOn, taxQuestion, taxRules } from "./taxes.ts";
 import { both, inLegislature, legislature } from "./legislature.ts";
 import { nothing as gone } from "./steady.ts";
-import { unsureLine } from "./unsure.ts";
-import { factsOf, SPENT } from "../../site/src/country/most.ts";
+import { told as toldOf, unsureLine } from "./unsure.ts";
+import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 
 const records = [
   "officials",
@@ -264,7 +264,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     /capital|spen[dt]|revenue|income|street|road|highway|hospital|construction|rent|average|avg|crime|shooting|murder|homicide|fees|jail|insurance|poverty|mortgage|rent burden|rent and|housing|broadband|birth|abroad|commute|transit|trip to work|instruction|margin|uninsured|homeowners/i.test(
       query,
     );
-  const facts = [...factsOf<Fact>(row, card.kind), ...((card.facts ?? []) as Fact[])]
+  const facts = [...factsOf<Fact>(row, card), ...((card.facts ?? []) as Fact[])]
     .map(({ id, record, topic, question, say, through, source, by, url, label, beside, unknown, add }) => ({
       id,
       record,
@@ -348,12 +348,15 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     )
     .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 4)
-    .map(({ previous, ...f }) => ({
-      ...f,
-      government_id: id,
-      warning: changeWarning(f.value, previous),
-      how_known: undefined as string | undefined,
-    }));
+    .map(({ previous, ...f }) => {
+      const { careful, ...number } = toldOf(f, { id, kind: card.kind }, f);
+      return {
+        ...number,
+        government_id: id,
+        warning: [careful, changeWarning(f.value, previous)].filter(Boolean).join(" ") || undefined,
+        how_known: undefined as string | undefined,
+      };
+    });
   for (const f of national)
     if (f.record === "results") {
       f.warning = (await untested(db, id, f.measure_id, f.category, f.period)) ?? f.warning;

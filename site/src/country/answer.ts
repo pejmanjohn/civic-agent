@@ -28,6 +28,8 @@ export interface Answer {
   line?: string;
   /** Said before the answer when it isn't quite what was asked: "The records don’t say why." */
   instead?: string;
+  /** Its number is told with how often that count is off, and never on a picture. See checked.ts. */
+  unchecked?: true;
   cannot?: string;
   /** Nobody counted this here. The Census Bureau worked it out from places like it. */
   soft?: true;
@@ -142,6 +144,9 @@ function how(a: Answer): string {
   if (!s && !more) return '';
   return `<details class="ans-how"><summary>How we know${s ? `: ${esc(s.name)}${a.as_of ? `, ${esc(a.as_of)}` : ''}` : ''}</summary>${s ? `<p><a href="${web(s.url)}">The official page</a>${/^\/(?!\/)/.test(page!) ? ` and <a href="${own(page!)}">everything we have from it</a>` : ''}</p>` : ''}${worked ? `<p>${esc(worked)}</p>` : ''}${more && `<p>${esc(more)}</p>`}</details>`;
 }
+/** What belongs to a number and isn't the answer: how sure it is, and what a rule makes of one home. It is said with it wherever the
+    answer goes. On the page it stands right under it, in the size of a sentence. */
+const SMALL = /^(.+?[.!?]) ((?:Where somebody checked,|Nobody has checked |A \$[\d,]+ home ).+)$/s;
 function told(a: Answer): string {
   if (a.quiet) return '';
   const { big, rest, off } = verdict(a), set = twoLines(plain(big)), hot = big.startsWith('**');
@@ -149,7 +154,8 @@ function told(a: Answer): string {
      permit office decides that." */
   /* "City Hall may" and "Try Fresno’s website" say one thing twice. */
   const under = off ? (a.missing?.url && !a.missing.who ? more(a.say).replace(/ (?:City Hall|The \w+|USA\.gov) may\.$/, '') : more(a.say)) : rest;
-  return `<p class="ans-say ${size(rest)}">${big ? `<span class="ans-big${/[gjpqy]/.test(set.at(-1)!) ? ' deep' : ''}${off ? ' off' : ''}" style="--c:${Math.max(...set.map((l) => l.length))}">${set.map((l) => (hot ? `<span class="n">${esc(l)}</span>` : esc(l))).join('<br />')}</span> ` : ''}${under && `<span class="ans-rest">${marked(unbroken(under))}</span>`}</p>`;
+  const [, main, small] = SMALL.exec(under) ?? ['', under, ''];
+  return `<p class="ans-say ${size(small ? main : rest)}">${big ? `<span class="ans-big${/[gjpqy]/.test(set.at(-1)!) ? ' deep' : ''}${off ? ' off' : ''}" style="--c:${Math.max(...set.map((l) => l.length))}">${set.map((l) => (hot ? `<span class="n">${esc(l)}</span>` : esc(l))).join('<br />')}</span> ` : ''}${main && `<span class="ans-rest">${marked(unbroken(main))}</span>`}</p>${small && `<p class="ans-care">${esc(plain(small))}</p>`}`;
 }
 /** A picture that is the answer: the receipt of a property tax bill. It stands beside the words on a wide screen and under them
     on a phone. */

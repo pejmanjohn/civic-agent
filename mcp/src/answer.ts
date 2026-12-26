@@ -106,7 +106,8 @@ export function next(
     // A subject with one year has no "over time" of its own.
     if (!told || told.lacks || told.aspect !== as || seen.has(told.link)) return;
     seen.add(told.link);
-    more.push({ question: told.question, say: told.say, link: told.link });
+    // "About 22% of its money" is no answer without the word before it.
+    more.push({ question: told.question, say: [told.word, told.say].filter(Boolean).join(" "), link: told.link });
   };
   const usual = (id: string): Aspect => (topicOf.get(id)?.overFirst ? "change" : "level");
   const mine = topic ? topicOf.get(topic) : undefined;
@@ -190,6 +191,7 @@ const forTold = (t: Told) => ({
   say: t.say,
   ...(t.line && { line: t.line }),
   ...(t.as_of && { as_of: t.as_of }),
+  ...(t.unchecked && { unchecked: true as const }),
   ...(t.source && { source: { ...t.source, name: spokenOf(t.source.name), url: pageFor(t.source.url) } }),
   ...(t.rise && { rise: t.rise }),
   ...(t.slip && { slip: t.slip }),

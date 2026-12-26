@@ -75,7 +75,7 @@ const CALLED: Record<string, string> = { teachers: 'class-size', 'water-system':
 /** The Census Bureau counts these every few years. One from before its last full count is too old to say what is spent now. */
 const DATES = new Set(['police', 'spending', 'biggest', 'property-tax']), LAST = '2020';
 /** The file for a newer year holds only part of the money, so an older year stands here, and the row says why. The words are from engine/facts.py. */
-const older = (f: Fact) => (f.id === 'spending' ? /^The Census Bureau's file for \d{4} .*?\.(?= In )/.exec(f.say)?.[0].replaceAll("'", '’') : undefined);
+const older = (f: Fact) => (f.id === 'spending' ? /^The Census Bureau's file for \d{4} .*?\.(?= (?:In|About) )/.exec(f.say)?.[0].replaceAll("'", '’') : undefined);
 /** Without a year in the answer itself. */
 const undated = (when: string) => upper(when.replace(/^the (?=year|end)/, ''));
 
@@ -94,16 +94,20 @@ export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Ro
         : [f.id === 'police' ? `What does ${card.name} spend on ${card.kind === 'county' ? 'its sheriff and police' : 'police'}?` : f.id === 'property-tax' ? `How much property tax does ${card.name} collect?` : `What does ${card.name} spend in a year?`, 'Two counts don’t fit together, and one says'];
       return [{ id: f.id, question, answer: `We can’t say. ${why} **${f.short}**.`, when: year(f.through), href, doubt: true }];
     }
+    /* Another count says something else, so ours isn't on the page. The answer at its own address says that, or has the state's number. */
+    if (f.trust === 'contradicted') return [];
+    /* Nobody has confirmed it, so it says how often that count is off, and it is no first answer. */
+    if (f.trust) return [{ id: f.id, question: f.id === 'police' ? `What does ${card.name} spend on ${card.kind === 'county' ? 'its sheriff and police' : 'police'}?` : f.id === 'biggest' ? `What does ${card.name} spend the most on?` : `What does ${card.name} spend in a year?`, answer: f.short ? f.say.replace(new RegExp(f.short.replace('$', '\\$').replace(/^about /, '(?:about )?'), 'i'), '**$&**') : f.say, when: '', href, doubt: true }];
     /* numbers.ts leaves out what is too small to mean anything. */
     if (f.id === 'police') return [];
     const [question, answer] = MAKE[f.id]?.(f, card.id === 'dc' ? `the ${card.name}` : card.name, card.kind) ?? [f.question, undefined];
     /* A sentence nobody planned for is told as it is. */
-    return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href }];
+    return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href, ...(/^We can’t say/.test(f.say) && { doubt: true as const }) }];
   }).sort((a, b) => at(a.id) - at(b.id));
 }
 /** What people see before they open the rest. A number that another one contradicts is no first answer, and a broken rule for healthy water is always there. */
 export function firstOf(all: Row[], many: number): Row[] {
-  const sure = all.filter((r) => !r.doubt), broke = sure.find((r) => r.id === 'water' && !r.answer.startsWith('**No**')), first = sure.slice(0, many);
+  const known = all.filter((r) => !r.doubt), sure = known.length ? known : all.filter((r) => !r.answer.startsWith('We can’t say')), broke = sure.find((r) => r.id === 'water' && !r.answer.startsWith('**No**')), first = sure.slice(0, many);
   return broke && !first.includes(broke) ? [...first.slice(0, many - 1), broke] : first;
 }
 /** The documents a place has here, each as what its number is, and the way to it. */

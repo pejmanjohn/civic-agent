@@ -31,7 +31,7 @@ function fit(all: Word[], face: Face, width: number, height: number, most: numbe
 export function answerPicture(a: Answer, deflate: (data: Uint8Array) => Uint8Array): Uint8Array {
   const lit = a.kind === 'answer', ink = lit ? NIGHT : PALE, soft = lit ? SOFT : DIM, hot = lit ? BLUE : LAMP, c = new Canvas(W, H, lit ? LAMP : NIGHT);
   const write = (set: Word[][], y: number, face: Face, size: number, lead: number) => { set.forEach((line, i) => { let x = EDGE; line.forEach((w, k) => { x = c.text(`${w.text}${k < line.length - 1 ? ' ' : ''}`, x, y + size * 0.8 + i * size * lead, face, size, w.hot ? hot : ink); }); }); return y + set.length * size * lead; };
-  const foot = H - 52, p = a.place, { big, rest } = verdict(a);
+  const foot = H - 52, p = a.place, { big, rest } = a.unchecked ? { big: '', rest: 'There is one count, and nobody has checked it. The page says how sure it is.' } : verdict(a);
   let y = 50;
   if (p) { c.text(p.id.includes('/') ? `${p.name}, ${p.state}` : p.name, EDGE, y + 24, 'strong', 30, soft); y += 48; }
   const q = fit(words(a.question), 'light', FULL, 118, 56, 38, 1.1);
@@ -39,8 +39,8 @@ export function answerPicture(a: Answer, deflate: (data: Uint8Array) => Uint8Arr
   c.text('civic.sh', EDGE, foot, 'heavy', 38, ink);
   const from = a.source ? `${a.source.name}${a.as_of ? `, ${a.as_of}` : ''}` : '', small = from && wide(from, 'text', 25) > FULL - 220 ? a.source!.name : from;
   if (small) c.text(small, W - EDGE - wide(small, 'text', 25), foot, 'text', 25, soft);
-  /* What it stands beside goes under it, because that is what people send it for. */
-  const beside = lit && a.line && a.line.length <= 150 ? fit(words(a.line.replaceAll('**', '')), 'text', FULL, 84, 32, 25, 1.3) : undefined, tall = beside ? beside.set.length * beside.size * 1.3 + 14 : 0, room = foot - 58 - tall - y;
+  /* What it stands beside goes under it, because that is what people send it for. No amount that nobody has confirmed. */
+  const beside = lit && !a.unchecked && a.line && a.line.length <= 150 && !/\babout \$/.test(a.line) ? fit(words(a.line.replaceAll('**', '')), 'text', FULL, 84, 32, 25, 1.3) : undefined, tall = beside ? beside.set.length * beside.size * 1.3 + 14 : 0, room = foot - 58 - tall - y;
   let end: number;
   if (big) {
     const b = fit(words(big), 'heavy', FULL, room * 0.54, 200, 84, 1), under = write(b.set, y, 'heavy', b.size, /[,$]/.test(big) ? 1.03 : 0.98), s = fit(words(rest), 'heavy', FULL, foot - 58 - tall - under, 72, 34, 1.06);

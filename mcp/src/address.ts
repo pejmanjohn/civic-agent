@@ -25,10 +25,10 @@ import {
 import { inSpanish } from "../../site/src/country/help.ts";
 import { SEEN } from "../../site/src/country/look.ts";
 import { asSent, LONGEST, postBox, streetAddress } from "../../site/src/country/typed.ts";
-import { factsOf, SPENT } from "../../site/src/country/most.ts";
+import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 import { sharePicture } from "../../site/src/country/sharepic.ts";
-import { called, inWords, list, month, noun } from "../../site/src/country/words.ts";
-import type { Kind } from "../../site/src/country/types.ts";
+import { called, inWords, list, month, noun, sentences } from "../../site/src/country/words.ts";
+import type { Fact as PageFact, Kind } from "../../site/src/country/types.ts";
 
 /** Lookups on one day, from everybody together. Each asks the Bureau once or twice. */
 export const mostInADay = 50_000;
@@ -148,7 +148,7 @@ type Row = {
   facts: string | null;
   spent: string | null;
 };
-type Fact = { id: string; say: string; short: string; label: string; through: string };
+type Fact = Pick<PageFact, "id" | "say" | "short" | "label" | "through" | "trust">;
 /** What one of them spends for each resident, and the day its year ended. */
 type Local = Body & { each?: { usd: number; through: string } };
 
@@ -157,8 +157,8 @@ const when = (through: string) =>
   through.slice(5) === "12-31" ? "in " + through.slice(0, 4) : "in the year ending " + month(through);
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
-function local(p: Row, spent?: { value: number; through: string }): Local {
-  const facts = factsOf<Fact>(p, p.kind);
+function local(p: Row): Local {
+  const facts = factsOf<Fact>(p, p);
   const fact = (id: string) => facts.find((f) => f.id === id);
   const spending = fact("spending"),
     biggest = fact("biggest"),
@@ -176,16 +176,7 @@ function local(p: Row, spent?: { value: number; through: string }): Local {
   if (p.kind === "school") {
     const students = fact("students"),
       each = fact("per-student");
-    if (spent && p.population) {
-      body.each = { usd: spent.value / p.population, through: spent.through };
-      Object.assign(body, {
-        big: usd(body.each.usd),
-        says: `spent for each resident of the district, ${when(spent.through)}.`,
-      });
-      lines.push(
-        `That is for each resident, not each student.${students ? ` It has ${students.short} ${students.label}.` : ""}`,
-      );
-    } else if (each ?? students)
+    if (each ?? students)
       Object.assign(
         body,
         each
@@ -194,15 +185,18 @@ function local(p: Row, spent?: { value: number; through: string }): Local {
       );
     return body;
   }
-  const shown = spending ?? ["property-tax", "staff", "people"].map(fact).find(Boolean);
+  const shown = [spending, ...["property-tax", "staff", "people"].map(fact)].find(
+    (f) => f && f.trust !== "contradicted",
+  );
   if (shown)
     Object.assign(body, {
-      big: shown.short,
-      says: `${shown === spending && !/^spent/.test(shown.label) ? "spent " : ""}${shown.label}.`,
+      big: shown.short.replace(/^about/, "About"),
+      says: `${shown === spending && !/^spent/.test(shown.label) ? "spent " : ""}${shown.label}.${shown.trust ? ` ${sentences(shown.say).at(-1)}` : ""}`,
     });
-  if (spending && /^for each resident/.test(spending.label))
+  // Only a number that somebody has confirmed stands beside the others.
+  if (spending && !spending.trust && /^for each resident/.test(spending.label))
     body.each = { usd: Number(spending.short.replace(/[$,]/g, "")), through: spending.through };
-  if (spending && biggest)
+  if (spending && biggest?.short && biggest.trust !== "contradicted")
     lines.push(
       `The largest share, ${biggest.short}, ${biggest.label.replace(/^of spending /, "").replace(/ police$/, p.kind === "county" ? " the sheriff and police" : " police")}.`,
     );
@@ -266,21 +260,6 @@ async function districtsOf(
     kinds: kinds.length > 3 ? [...kinds.slice(0, 3), "more"] : kinds,
   };
 }
-
-const spentBy = (db: D1Database, schools: Row[]) =>
-  db
-    .prepare(
-      // By place first. By measure, it would read every place in the country.
-      `SELECT p.id,f.value,f.through FROM places p CROSS JOIN figures f ON f.place=p.pk
-      WHERE p.id IN (SELECT value FROM json_each(?)) AND f.category='' AND f.status='final'
-        AND f.measure=(SELECT pk FROM measures WHERE id='us/spending-governments/spending')
-        AND NOT EXISTS (SELECT 1 FROM figures e WHERE e.place=f.place AND e.period=f.period AND e.category='Spending' AND e.value>10
-          AND e.measure=(SELECT pk FROM measures WHERE id='us/spending-governments/estimated_share'))
-      ORDER BY f.through`,
-    )
-    .bind(JSON.stringify(schools.map((s) => s.id)))
-    .all<{ id: string; value: number; through: string }>()
-    .then(({ results }) => new Map(results.map((r) => [r.id, r])));
 
 /** One body for a city and its county: Honolulu, Denver, Juneau, Baton Rouge. */
 const BOTH = /county|and borough|parish|consolidated|unified|metro/i;
@@ -699,12 +678,8 @@ async function at(
   const schools = near.filter((p) => p.kind === "school"),
     others = near.filter((p) => p.kind !== "school"),
     county = near.find((p) => p.kind === "county");
-  const [spent, districts, nation] = await Promise.all([
-    spentBy(db, schools),
-    districtsOf(db, county),
-    tribe(db, m),
-  ]);
-  const bodies: Local[] = near.map((p) => local(p, spent.get(p.id))),
+  const [districts, nation] = await Promise.all([districtsOf(db, county), tribe(db, m)]);
+  const bodies: Local[] = near.map(local),
     last = theState(state);
 
   // The schools the Bureau names and we have no page for.
@@ -786,7 +761,7 @@ async function withCouncils(env: Databases, bodies: Local[], now: string) {
   for (const b of bodies) if (b.id && councils.has(b.id)) b.council = councils.get(b.id);
 }
 const sources = (seats: Seats) => [
-  "What each one spends is from the Census Bureau, which asks every one of them the same questions. Open a name to see the number’s source.",
+  "What each one spends is from the Census Bureau, which asks every one of them the same questions and doesn’t check a single place’s answers. Open a name to see the number’s source.",
   `Members of Congress are from the lists of the House and the Senate, as of ${day(seats.asOf)}.`,
 ];
 
@@ -850,8 +825,7 @@ export async function around(
       ? listed
       : [];
   const pool = exact.length ? [] : town.kind === "county" ? inside : listed;
-  const spent = await spentBy(db, exact),
-    last = theState(state);
+  const last = theState(state);
   const several = (kind: "county" | "school", what: string, all: Row[]): Local => ({
     kind,
     name: `One of ${all.length.toLocaleString("en-US")}`,
@@ -864,7 +838,7 @@ export async function around(
     : [
         local(town),
         ...(one ? [local(one)] : counties.length ? [several("county", "The county", counties)] : []),
-        ...exact.map((s) => local(s, spent.get(s.id))),
+        ...exact.map((s) => local(s)),
         ...(pool.length === 1
           ? [local(pool[0])]
           : pool.length

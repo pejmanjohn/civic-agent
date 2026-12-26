@@ -85,13 +85,13 @@ test("a rate that fell leaves room for the value to rise, and the page says how 
   const say = (whole, value) => taxWhy.tell(book(rates(whole, { value }))).rise.home[0].say;
   assert.match(
     say(-0.56, 1.38),
-    /only where the home’s taxed value rose by more than 127%\. All taxed values in Riverton went up 138%, new homes included\./,
+    /only where the home’s taxed value rose by more than 127%\. All taxed values in Riverton went up 138% from 2025 to 2026, new homes included\./,
   );
   assert.match(
     say(0.004, 0.027),
     /^If it went up, your bill goes up with it\. All taxed values in Riverton went up 3%/,
   );
-  assert.match(say(0.14, -0.005), /stayed about the same, new homes included/);
+  assert.match(say(0.14, -0.005), /stayed about the same from 2025 to 2026, new homes included/);
 });
 test("the first sentence is the answer, and its number is marked", () => {
   const t = taxWhy.tell(book(rates(0.14)));
@@ -105,19 +105,19 @@ test("the number that answers is marked, also in dollars", () => {
   const bill = "The typical bill in Riverton ";
   assert.equal(
     say(bill + "went from $1,614 to $1,849 in the five years to 2024."),
-    bill + "went from $1,614 to **$1,849** in the five years to 2024.",
+    "We can’t say why. " + bill + "went from $1,614 to **$1,849** in the five years to 2024.",
   );
   assert.equal(
     say(bill + "was $10,000 or more in 2024."),
-    bill + "was **$10,000 or more** in 2024.",
+    "We can’t say why. " + bill + "was **$10,000 or more** in 2024.",
   );
   assert.equal(
     say(bill + "stayed about the same in the five years to 2024, at $930."),
-    bill + "stayed about the same in the five years to 2024, at **$930**.",
+    "We can’t say why. " + bill + "stayed about the same in the five years to 2024, at **$930**.",
   );
   // Nothing in this one is a number that answers.
   const same = "It’s not the tax rate. In Riverton that is about the same in 2026 as in 2025.";
-  assert.equal(say(same), same);
+  assert.equal(say(same), "We can’t say why. The tax rate in Riverton is about the same in 2026 as in 2025.");
 });
 test("a county’s slip has the county in blue, and says its name once", () => {
   const lines = [

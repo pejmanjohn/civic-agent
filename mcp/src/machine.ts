@@ -1,4 +1,4 @@
-import { factsOf, SPENT } from "../../site/src/country/most.ts";
+import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 import type { Fact } from "../../site/src/country/types.ts";
 import { cardFor } from "./cards.ts";
 import { stillTheirs, withoutLost, type Databases } from "./data.ts";
@@ -41,7 +41,7 @@ export async function machineCard(env: Databases, id: string) {
   const from = await Promise.all([...card.sources, ...(sources.results as { url?: string }[])].map(async (s) => ((await theirs(s.url)) ? s : { ...s, url: "" })));
   return {
     ...card,
-    facts: factsOf<Fact>(row, card.kind),
+    facts: factsOf<Fact>(row, card),
     other: other.results,
     sources: from,
   };

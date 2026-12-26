@@ -8,33 +8,31 @@ import { connect } from "./client.mjs";
 process.env.TEST_ADDRESS = "10.5.0.1";
 const { client, call } = await connect();
 const us = new DatabaseSync(".local/us.db", { readOnly: true });
-/** Police spending for each resident, worked out here from the same made-up numbers, for cities a page would compare. */
-const police = us
+/** How much each city grew, worked out here from the same made-up numbers. What cities spend stands in no comparison: nobody checks it. */
+const grown = us
   .prepare(
-    `SELECT p.id,p.state,p.function,p.population size,f.value/p.population each,s.value share FROM places p
-    JOIN figures f ON f.place=p.pk AND f.measure=3 AND f.category='Police' AND f.period='FY2022'
-    JOIN figures s ON s.place=p.pk AND s.measure=8 AND s.category='Spending' WHERE p.kind='city' AND p.active=1`,
+    `SELECT p.id,p.state,p.function,p.population size,100.0*(b.value-a.value)/a.value value FROM places p
+    JOIN figures a ON a.place=p.pk AND a.measure=2 AND a.period='2020' JOIN figures b ON b.place=p.pk AND b.measure=2 AND b.period='2025'
+    WHERE p.kind='city' AND p.active=1`,
   )
-  .all()
-  .filter((p) => p.share <= 50 && p.each >= 25 && p.id !== "ks/topeka");
+  .all();
 const like = (id, state) => {
-  const me = police.find((p) => p.id === id);
-  return police.filter(
+  const me = grown.find((p) => p.id === id);
+  return grown.filter(
     (p) =>
       p.id !== id &&
       (!state || p.state === state) &&
       p.size >= me.size / 2 &&
-      p.size < me.size * 2 &&
-      (me.size < 2500 || p.size >= 2500),
+      p.size < me.size * 2,
   );
 };
 
 test("one call says where a place stands among places like it", async () => {
-  const r = await call("compare", { place: "Bend, Oregon", question: "Is that a lot to spend on police?" });
+  const r = await call("compare", { place: "Bend, Oregon", question: "How fast is it growing?" });
   const [first] = r.compared;
-  const me = police.find((p) => p.id === "or/bend");
+  const me = grown.find((p) => p.id === "or/bend");
   const peers = like("or/bend");
-  assert.equal(first.value, Number(me.each.toPrecision(4)));
+  assert.ok(Math.abs(first.value - me.value) < 0.01);
   assert.equal(first.beside.who, "U.S. cities of similar size");
   // At most two hundred on each side of its size.
   const sorted = peers.sort((a, b) => a.size - b.size);
@@ -42,16 +40,11 @@ test("one call says where a place stands among places like it", async () => {
   assert.ok(first.beside.below + first.beside.above <= first.beside.how_many);
   assert.match(
     r.summary,
-    /^In 2022, Bend spent \$\d+ on police for each resident\. That is .* U\.S\. cities of similar size\. The middle one spent \$\d+\.$/,
+    /Bend .* U\.S\. cities of similar size\. The middle one /,
   );
   assert.equal(first.closest_in_size.length, 5);
   assert.ok(
     first.closest_in_size.every((p) => /, /.test(p.name) && p.people > me.size / 2 && p.people < me.size * 2),
-  );
-  assert.match(first.left_out, /mostly filled in/);
-  assert.match(
-    first.left_out,
-    /with no police spending in the file|with very little police spending in the file/,
   );
 });
 test("the state's own places come first when thirty of them have the number", async () => {
@@ -61,28 +54,34 @@ test("the state's own places come first when thirty of them have the number", as
     ["City", "Texas cities of similar size"],
     ["Town", "Texas places of similar size"],
   ]) {
-    const { id, each } = police.find((p) => {
+    const { id, value } = grown.find((p) => {
       if (p.state !== "tx" || p.size < 2500 || p.function !== does) return false;
       const n = like(p.id, "tx").length;
       return n >= 30 && n < 200;
     });
-    const { compared } = await call("compare", { place: id, question: "police" });
+    const { compared } = await call("compare", { place: id, question: "How fast is it growing?" });
     const peers = like(id, "tx");
     assert.deepEqual(
       [compared[0].beside.who, compared[0].beside.how_many, compared[0].beside.below],
-      [who, peers.length, peers.filter((p) => p.each < each).length],
+      [who, peers.length, peers.filter((p) => p.value < value).length],
     );
   }
 });
-test("a year whose file doesn't fit the one before is neither compared nor ranked", async () => {
-  const { compared, cannot } = await call("compare", { place: "Topeka, Kansas", question: "police" });
-  assert.deepEqual(compared, []);
-  assert.match(cannot[0].why, /file for that year and the one before it don’t fit together here/);
+test("what a city spends stands beside no other city's and in no list, and the answer says why", async () => {
   const police = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
-  const top = await call("rank", { ...police, kind: "city", state: "ks", per: "resident", limit: 50 });
-  assert.equal(top.excluded.jumps, 1);
-  assert.ok(top.rows.length > 5 && !top.rows.some((r) => r.government_id === "ks/topeka"));
-  assert.match(top.warnings.join(" "), /leaves out 1 place whose file for that year doesn't fit/);
+  for (const question of ["police", "spending", "roads"]) {
+    const { compared, cannot } = await call("compare", { place: "Topeka, Kansas", question });
+    assert.deepEqual(compared, []);
+    assert.match(cannot[0].why, /the Census Bureau’s count was off by a quarter or more for about 1 city in \d+/);
+  }
+  await call("rank", { ...police, kind: "city", state: "ks", per: "resident" }, /We don't rank this\..*1 city in 13/);
+  await call("rank", { ...police, category: "", kind: "county" }, /We don't rank this\..*1 county in 4/);
+  const pair = ["or/eugene", "or/bend"].map((government_id) => ({ ...police, government_id }));
+  await call("compare", { items: pair }, /We don’t set these side by side\. or\/eugene, FY2022: Nobody has checked this number/);
+  const { summary } = await call("find_data", { query: "which Texas cities spend the most on police" });
+  assert.match(summary, /^We can’t say\./);
+  // The states are what the Bureau does review.
+  assert.ok(Array.isArray((await call("rank", { ...police, category: "", kind: "state" })).rows));
 });
 test("a number that something else explains stands beside nobody", () => {
   const of = (id, got, whose = {}) =>
@@ -109,12 +108,10 @@ test("a number that something else explains stands beside nobody", () => {
   );
 });
 test("which ones spend less, how many, and who is closest", async () => {
-  const r = await call("find_data", {
-    query: "Which cities my size spend less on police? I live in Bend, Oregon",
-  });
-  const { with_less } = r.comparison.compared[0];
+  const r = await call("compare", { place: "or/bend", question: "Which cities my size are growing less?" });
+  const { with_less } = r.compared[0];
   assert.ok(with_less.closest_in_size.length > 0 && with_less.how_many >= with_less.closest_in_size.length);
-  assert.ok(with_less.closest_in_size.every((p) => p.value < r.comparison.compared[0].value));
+  assert.ok(with_less.closest_in_size.every((p) => p.value <= r.compared[0].value));
   assert.match(r.summary, /of them have less\. The closest in size: /);
 });
 test("what can't be compared is said, with the reason", async () => {
@@ -122,20 +119,11 @@ test("what can't be compared is said, with the reason", async () => {
     (await call("compare", { place, question })).cannot.map((c) => c.what + " | " + c.why).join("\n");
   assert.match(
     await why("or/eugene", "How do we compare?"),
-    /Its whole budget \| Eugene pays for electricity or gas \(\d+ cents of every dollar\)/,
+    /the Census Bureau’s count was off by a quarter or more for about 1 city in 4/,
   );
   assert.match(
     await why("ak/sitka", "police"),
-    /file says \$0 on police for Sitka in 2022, and we don’t know why/,
-  );
-  const guessed = us
-    .prepare(
-      "SELECT id FROM places WHERE kind='city' AND active=1 AND pk%50=1 AND pk%10<>0 AND population>5000 LIMIT 1",
-    )
-    .get().id;
-  assert.match(
-    await why(guessed, "police"),
-    /In 2022, .* spent \$\d+ on police.*filled in most of this number itself/,
+    /the Census Bureau’s count was off by a quarter or more for about 1 city in 13/,
   );
   assert.match(await why("ny/new-york", "How fast is it growing?"), /Too few cities are close to its size/);
   assert.match(
@@ -163,7 +151,7 @@ test("places somebody names stand side by side, in the state they said", async (
   const r = await call("compare", {
     place: "Eugene, Oregon",
     with: ["Salem, Oregon", "Bend, Oregon"],
-    question: "police",
+    question: "How fast is it growing?",
   });
   assert.deepEqual(
     r.places.map((p) => p.id),
@@ -192,25 +180,25 @@ test("places somebody names stand side by side, in the state they said", async (
 });
 test("which places have the most, in one state, over a size", async () => {
   const r = await call("find_data", {
-    query: "which Texas cities over 100,000 people spend the most on police for each resident",
+    query: "which Texas cities over 100,000 people are growing the fastest",
   });
-  const best = police
+  const best = grown
     .filter((p) => p.state === "tx" && p.size >= 100000)
-    .sort((a, b) => b.each - a.each || b.size - a.size);
+    .sort((a, b) => b.value - a.value || b.size - a.size);
   assert.deepEqual(
     r.ranking.places.slice(0, 5).map((p) => p.id),
     best.slice(0, 5).map((p) => p.id),
   );
   assert.match(
     r.summary,
-    new RegExp(`, in 2022\\. Next come .* Among ${best.length} Texas cities with at least 100,000 people\\.`),
+    new RegExp(`Next come .* Among ${best.length} Texas cities with at least 100,000 people\\.`),
   );
   const least = await call("compare", {
     kind: "city",
     state: "tx",
     min_size: 100000,
     order: "least",
-    question: "police",
+    question: "How fast is it growing?",
     limit: 3,
   });
   assert.deepEqual(
@@ -249,7 +237,7 @@ test("rank does the same for one exact measure: a state, a smallest size, and gr
     category: "Police",
     period: "FY2022",
   };
-  await call("rank", { ...spending, since: "FY2017" }, /changed what it counts as spending in 2022/);
+  await call("rank", { ...spending, kind: "state", since: "FY2017" }, /changed what it counts as spending in 2022/);
   await call("rank", { ...spending, inflation: true }, /National rankings take state, since/);
 });
 test("compare says what it needs, and still takes exact figures", async () => {

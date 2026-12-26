@@ -198,7 +198,7 @@ test("a total that can't hold isn't told, and the answer says what we do know", 
   assert.equal(bridge.say, "We can’t say what Old Bridge Township took in.");
   assert.equal(
     bridge.line,
-    "In the Census Bureau’s count, the property tax for the county and the schools is in it, too. It spent $86.7 million in 2023. Old Bridge Township budgeted $39.6 million in property tax for 2026, or $562 for each resident.",
+    "In the Census Bureau’s count, the property tax for the county and the schools is in it, too. It spent about $87 million in 2023. Old Bridge Township budgeted $39.6 million in property tax for 2026, or $562 for each resident.",
   );
   const peru = await tell("in/peru");
   assert.equal(peru.say, "We can’t say what Peru took in.");

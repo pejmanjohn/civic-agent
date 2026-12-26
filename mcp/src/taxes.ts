@@ -1,3 +1,5 @@
+import { pageOf, shortOf, textOf } from "./short-rules.ts";
+import { onDay, over } from "./rule-years.ts";
 import type { Said, Topic } from "./asks.ts";
 import type { Databases } from "./data.ts";
 import { normalize, type Place } from "./lookup.ts";
@@ -323,31 +325,38 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
   const state = place.id.split("/")[0];
   const found = asked.sales ? sales : [];
   const is = (r: Rule, id: string) => r.id === id || r.id.startsWith(id + "-");
-  const chosen = asked.about.flatMap((id) => all.filter((r) => is(r, id) && r.date <= today));
+  const held = onDay(all, state, today);
+  const chosen = asked.about.flatMap((id) => held.filter((r) => is(r, id) && r.date <= today));
   if (!chosen.length && !found.length) return;
-  // A change that is already decided, when it is about the same thing.
-  const coming = all.filter(
-    (r) => r.date > today && asked.about.some((id) => is(r, id) || r.id.startsWith("coming-" + id)),
+  // A change that is already decided, when it is about the same thing. After its first day it stays, until the rule itself is new.
+  const coming = held.filter((r) =>
+    asked.about.some((id) => (r.date > today ? is(r, id) : false) || (r.id.startsWith("coming-" + id) && (!r.until || r.until >= today))),
   );
   // "… This isn't tax advice. Your county assessor takes the forms."
   const advice = all.at(0)?.leaves_out.match(/This isn.t tax advice\..*/)?.[0] ?? "This isn’t tax advice.";
   const whole = place.kind === "state";
+  const who = { id: place.id, kind: place.kind, county: place.county ?? "" };
   const named = state === "dc" ? "Washington, D.C." : stateName;
-  const old = chosen.length && chosen[0].until && chosen[0].until < today ? chosen[0].until : "";
+  // The year of a rule that has run out stands in front of its text, when the text doesn't name it.
+  const lastYear = (r?: Rule) => (r && over(r, today) && !textOf(r, who).includes(r.until.slice(0, 4)) ? r.until.slice(0, 4) : "");
+  const told = (r: Rule, i = 0, among: Rule[] = []) => {
+    const year = lastYear(r);
+    return (year && year !== lastYear(among[i - 1]) ? `We last read this for ${year}. ` : "") + textOf(r, who);
+  };
   const rate = spoken(found, place, stateName);
   const law = [
     ...chosen
       .slice(0, found.length ? 1 : 3)
-      .map((r) => r.text + (r.id === "sales-tax-look-up" ? ` It is at ${r.url}.` : "")),
+      .map((r, i, among) => told(r, i, among) + (r.id === "sales-tax-look-up" ? ` It is at ${r.url}.` : "")),
     ...coming.slice(0, 1).map((r) => r.text),
   ].join(" ");
   const lead = found.length
     ? ""
-    : (whole ? `In ${named}: ` : `In ${named}, and so in ${place.name}: `) +
-      (old ? `We last read these for ${old.slice(0, 4)}. ` : "");
+    : whole || (chosen[0] && pageOf(chosen[0], who)) ? `In ${whole ? named : place.name}: ` : `In ${named}, and so in ${place.name}: `;
   const read = chosen[0]?.retrieved ?? found[0].retrieved;
   // The answer by itself: the rate, or the rule in a few words. The question box shows it, and every tool starts with it.
-  const short = rate || (/[.!?]$/.test(chosen[0].title) ? chosen[0].title : chosen[0].title + ".");
+  const title = chosen[0] && shortOf(chosen[0], who, all, today);
+  const short = rate || (/[.!?]$/.test(title) ? title : title + ".");
   const say = [short, lead + law, asked.sales ? "" : advice, `Read on ${day(read)}.`]
     .filter(Boolean)
     .join(" ");
@@ -359,19 +368,20 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
       lead +
         chosen
           .slice(0, found.length ? 1 : 2)
-          .map((r) => r.text)
+          .map(told)
           .join(" "),
       coming[0]?.text,
     ]
       .filter(Boolean)
       .join(" "),
     advice: asked.sales ? undefined : advice,
-    as_of: (found[0] ? found[0].period : chosen[0].until || today).slice(0, 4),
+    as_of: (found[0] ? found[0].period : over(chosen[0], today) ? chosen[0].until : today).slice(0, 4),
     rules: [...chosen, ...coming].map((r) => ({
-      title: r.title,
-      text: r.text,
-      law: r.location,
-      link: r.url,
+      title: shortOf(r, who, all, today),
+      text: told(r),
+      law: pageOf(r, who) ? undefined : r.location,
+      link: pageOf(r, who)?.url ?? r.url,
+      by: pageOf(r, who)?.by,
       from: r.date,
       until: r.until || undefined,
       ...(r.date > today && { not_yet: true }),
@@ -427,7 +437,11 @@ const topic = (id: string, about: string[], question: (name: string) => string, 
       line: law.line || undefined,
       cannot: law.advice,
       as_of: law.as_of,
-      covers: rate ? "state and local together" : `the rule for everybody in ${b.laws!.stateName || b.name}`,
+      covers: rate
+        ? "state and local together"
+        : rule.by
+          ? `the rule of ${rule.by}`
+          : `the rule for everybody in ${b.laws!.stateName || b.name}`,
       ...(one && {
         at: one.id,
         f: {
@@ -443,7 +457,7 @@ const topic = (id: string, about: string[], question: (name: string) => string, 
       }),
       source: rate
         ? { name: b.laws!.sales[0].publisher, url: rate.link, page: where("taxes-sales-rates") }
-        : { name: law.source.publisher, url: rule.link, page: where("taxes-rules") },
+        : { name: rule.by ?? law.source.publisher, url: rule.link, page: where("taxes-rules") },
       ...(rate && { big: percent(rate.percent), tells: "in sales tax, state and local together" }),
     };
   },

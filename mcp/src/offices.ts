@@ -206,8 +206,7 @@ async function opened(
 
 /** Whether a place's own budget pays for something, by the newest year the Census Bureau has. */
 export function pays(b: Book, part: string) {
-  const newest = b.all("spending-governments/spending", part).at(-1);
-  return !!newest && newest.value > 0;
+  return !!b.spent(part).at(-1)?.amount.some;
 }
 /** A city in two counties is mostly in the one with more people. */
 export const countyOf = async (env: Databases, place: Place) => {
