@@ -2,7 +2,9 @@
    rest here. The best match is answered in a sentence. Every match is an ordinary link. */
 import { words } from '../lib/format.ts';
 import { payeeWords, SKIP, withThe } from '../lib/payee-find.ts';
+import { calmHtml, inSpanish } from '../country/help.ts';
 import { find, plainName, type Item } from './find.ts';
+import { leave, order } from './screen.ts';
 
 type Row = [name: string, latest: number | null, total: number, slug: string | null, also?: string];
 interface Hit extends Item { row: Row }
@@ -44,9 +46,10 @@ function answer(row: Row) {
   box.replaceChildren(q, ' ', a, note, next);
 }
 
-let turn = 0;
+/* The list has an order of its own. It stands under whatever the screen says, and takes nothing away. */
+const turns = order();
 async function search(query: string, push = true) {
-  const mine = ++turn, text = query.trim();
+  const now = turns.begin(), text = query.trim();
   if (push) { const url = new URL(location.href); if (text) url.searchParams.set('q', text); else url.searchParams.delete('q'); history.replaceState(null, '', url); }
   document.title = text ? `${text}: ${title}` : title;
   const look = keys(text), on = look.length > 0;
@@ -54,18 +57,20 @@ async function search(query: string, push = true) {
   if (on && found.hidden && document.activeElement === input && innerWidth < 760) form.scrollIntoView({ block: 'start' });
   found.hidden = !on; before.hidden = on;
   if (!on) { said.textContent = text ? 'Keep typing' : ''; return; }
+  /** Nothing is there for what they typed, and nobody knows what they need. */
+  const calm = () => box.insertAdjacentHTML('afterbegin', calmHtml(inSpanish(text)));
   let hits: Hit[] = [];
   try {
     for (const key of look) {
       const all = await load(key);
-      if (mine !== turn) return;
+      if (!now()) return;
       hits = find(all, text, 400) as Hit[];
       if (hits.length) break;
     }
   } catch {
-    if (mine !== turn) return;
+    if (!now()) return;
     list.replaceChildren(); more.textContent = '';
-    box.replaceChildren(el('span', 'The names did not load.', 'q'), ' ', el('span', 'Check your connection and try again.', 'a'));
+    box.replaceChildren(el('span', 'The names did not load.', 'q'), ' ', el('span', 'Check your connection and try again.', 'a')); calm();
     said.textContent = 'The names did not load.';
     return;
   }
@@ -82,7 +87,7 @@ async function search(query: string, push = true) {
   if (!hits.length) {
     list.replaceChildren(); more.textContent = '';
     box.replaceChildren(el('span', 'Nothing by that name on our list.', 'q'), ' ', el('span', 'That does not mean nobody was paid.', 'a'),
-      el('p', `We leave out names that could belong to a private person, and names that got less than ${least} in all since ${start}. Try fewer letters, or the name on the invoice instead of the brand.`));
+      el('p', `We leave out names that could belong to a private person, and names that got less than ${least} in all since ${start}. Try fewer letters, or the name on the invoice instead of the brand.`)); calm();
     said.textContent = 'No match. That does not mean nobody was paid.';
     return;
   }
@@ -100,7 +105,7 @@ async function search(query: string, push = true) {
 }
 
 input.addEventListener('input', () => search(input.value));
-form.addEventListener('submit', (e) => { e.preventDefault(); const to = list.querySelector('a'); if (!found.hidden && to) location.href = to.href; });
+form.addEventListener('submit', (e) => { e.preventDefault(); const to = list.querySelector('a'); if (!found.hidden && to) leave(to.href); });
 /* Down from the box into the list, and up again. */
 form.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !found.hidden) { const to = list.querySelector('a'); if (to) { e.preventDefault(); to.focus(); } } });
 list.addEventListener('keydown', (e) => {

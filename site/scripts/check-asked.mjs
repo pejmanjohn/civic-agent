@@ -1,6 +1,11 @@
-/* What leaves the page with a question, and what comes back too late. In a real Chrome, with a server that is slow or gone: no typed word
-   stands in an address, a late answer never takes the numbers to call off the screen, and an address in a cry for help goes nowhere when
-   nobody could listen. Needs a build, or BASE=<a running site>.   npm run check:asked */
+/* The four things that must never happen in a box, in a real Chrome:
+     1. Somebody types anything with an address in it, in any box, and at any moment after Enter no number to call is on the screen,
+        unless a finished page for that address stands there.
+     2. A typed word reaches another company without a tap on a screen that shows that text.
+     3. Something older replaces something newer, in whatever order it comes back, or an error opens a page.
+     4. The name of a place or a ZIP code no longer works with Enter.
+   84 phrases stand in 7 places of an address each. Every answer comes back after a time by chance, and some never do.
+   Needs a build, or BASE=<a running site>. SEED=<number> repeats an order.   npm run check:asked */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
@@ -14,47 +19,202 @@ if (!base) {
   server = spawn(process.execPath, [join(import.meta.dirname, 'serve.mjs'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE: '' } });
   for (let i = 0; !(await fetch(base).then((r) => r.ok, () => false)); i++) { if (i > 100) { server.kill(); console.error('No pages. Build the site first: npm run build:fast'); process.exit(1); } await wait(100); }
 }
-/** `slow` is how long an answer takes, by a word of the question. `gone` are the paths that don't answer. */
-const between = ({ slow = {}, gone = [] }) => `{ const real = window.fetch; window.fetch = async (at, how) => { const path = new URL(String(at), location.href).pathname; if (${JSON.stringify(gone)}.includes(path)) throw new TypeError('Failed to fetch'); const reply = await real(at, how); for (const [word, ms] of Object.entries(${JSON.stringify(slow)})) if (String(how?.body ?? '').includes(word)) await new Promise((r) => setTimeout(r, ms)); return reply; }; }`;
-const READY = `!!document.querySelector('#your-place:not([readonly]), #find:not([readonly])')`, SAYS = `document.querySelector('main, body').innerText.replace(/\\s+/g, ' ')`;
-const browser = await chrome(), wrong = [];
-async function walk(name, how, take) {
-  const tab = await browser.tab(PHONE), asked = [];
-  tab.hear((m) => { if (m.method === 'Network.requestWillBeSent') asked.push({ at: decodeURIComponent(m.params.request.url.replaceAll('+', ' ')).toLowerCase(), body: m.params.request.postData ?? '' }); });
-  await tab.ask('Network.enable'); await tab.ask('Emulation.setFocusEmulationEnabled', { enabled: true });
-  await tab.ask('Page.addScriptToEvaluateOnNewDocument', { source: between(how) });
-  const until = async (what) => { for (let i = 0; i < 130; i++) { if (await tab.run(what).catch(() => false)) return true; await wait(60); } return false; };
-  const type = async (words) => { await until(READY); await tab.run(`(() => { const i = document.querySelector('#your-place, #find'); i.focus(); i.value = ${JSON.stringify(words)}; i.dispatchEvent(new InputEvent('input', { bubbles: true })); })()`); await wait(how.pause ?? 0); await tab.run(`document.querySelector('#your-place, #find').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))`); };
-  const fail = (what) => wrong.push(`${name}: ${what}`);
-  await take({ tab, asked, until, type, fail, says: () => tab.run(SAYS) });
-  await tab.close();
+/** The same numbers again for the same seed. */
+const SEED = Number(process.env.SEED ?? 20261225), chance = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+/* ---------- what people type ---------- */
+/** What stands with an address: a cry for help that no list of words knows, a question, or nothing that matters. */
+const PHRASES = `child choking|baby not moving|someone broke in|he found us|she wont wake up|grandpa fell|my chest hurts|theres a man in my yard|please hurry|need insulin|cant breathe right|smoke in the hall|he took the kids|i cut too deep|no heat with a newborn|he is back|water rising fast|neighbor screaming|i took all of them|he has my phone
+they are fighting again|loud bangs next door|door kicked in|blood everywhere|my son is gone|mom isnt breathing|im hiding|she is locked in|he said he will do it tonight|dad is drunk again|dog bit my kid|car in the river|tree on the house|fell off the roof|stroke i think|the baby is blue|seizure wont stop|he followed me home|men with bats|hostage
+no puedo respirar bien|mi esposo me encontro|se cayo mi abuela|hay un hombre afuera|mi hijo no despierta|vengan rapido|tengo miedo|nos quiere hacer dano|huele raro|no hay nadie mas
+in back by the shed|blue door|ring twice|gate code 4411|second floor on the left|ask for dana|use the side entrance|near the school|across from the park|red truck outside
+what is the property tax|how much crime is there|who is the mayor|is the water safe|when is trash day|what does the school spend|is parking allowed|how old is the house|can i build a shed|who plows the snow
+dont call back|text me|its urgent|asap|now|sos|emergency|not a joke|hurry up|quick|tonight|right now|thank you|for my mother`.split(/[|\n]/);
+const HOMES = [['84', 'Cedar Rd', 'Toledo', 'OH', '43604'], ['1207', 'Maple Ave', 'Columbus', 'OH', '43215'], ['310', 'W Birch St', 'Boise', 'ID', '83702'], ['4512', 'Juniper Lane', 'Tampa', 'FL', '33602'], ['9', 'Willow Ct', 'Bangor', 'ME', '04401'], ['2250', 'Alder Blvd', 'Tucson', 'AZ', '85701'], ['77', 'Spruce Dr', 'Dover', 'DE', '19901']];
+const PLACES = [
+  ([n, s, t, st, z], w) => `${w} ${n} ${s}, ${t}, ${st} ${z}`, ([n, s, t, st, z], w) => `${n} ${w} ${s}, ${t}, ${st} ${z}`, ([n, s, t, st, z], w) => `${n} ${s} ${w}, ${t}, ${st} ${z}`, ([n, s, t, st, z], w) => `${n} ${s}, ${w} ${t}, ${st} ${z}`,
+  ([n, s, t, st, z], w) => `${n} ${s}, ${t} ${w} ${st} ${z}`, ([n, s, t, st, z], w) => `${n} ${s}, ${t}, ${st} ${w} ${z}`, ([n, s, t, st, z], w) => `${n} ${s}, ${t}, ${st} ${z} ${w}`,
+];
+const CASES = PHRASES.flatMap((w, i) => PLACES.map((put, k) => { const home = HOMES[(i + k) % HOMES.length]; return { typed: put(home, w), home }; }));
+/** Every box of the site that somebody can type into. */
+const BOXES = [['/', '#your-place'], ['/about', '#find'], ['/oh/toledo', '#find'], ['/oh', '#your-place'], ['/us/answers/is-my-water-safe', '#cp-place'], ['/build', '#your-place'], ['/no-such-page', '#your-place'], ['/send', '#send-place'], ['/send', '#send-link'], ['/wa/payments', '#q'], ['/wa/places', '#place-find'], ['/tribes', '[data-find]']];
+
+/* ---------- the browser ---------- */
+/** Runs before every page. Answers wait for a time by chance, some fail, and from the first Enter on each change of the screen is looked at. */
+const WATCH = (seed, slow, lost) => `{
+  const chance = (${chance})(${seed}), real = window.fetch;
+  window.fetch = async (at, how) => { const path = new URL(String(at), location.href).pathname, ms = chance() * ${slow}, gone = path !== '/where' && chance() < ${lost}; const reply = gone ? undefined : await real(at, how); await new Promise((r) => setTimeout(r, ms)); if (gone) throw new TypeError('Failed to fetch'); return reply; };
+  const sees = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && e.checkVisibility(); };
+  window.numbers = () => [...document.querySelectorAll('a[href^="tel:"]')].some(sees);
+  window.shown = () => (document.querySelector('.ans-look .look-at')?.textContent ?? '');
+  window.gaps = [];
+  const look = () => { if (window.after && !window.numbers()) window.gaps.push(window.after); };
+  addEventListener('DOMContentLoaded', () => new MutationObserver(look).observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true }));
+  setInterval(look, 25);
+}`;
+const HELPERS = `window.box = async (at) => { for (let i = 0; i < 200; i++) { const b = document.querySelector(at); if (b && !b.readOnly) return b; await new Promise((r) => setTimeout(r, 40)); } throw new Error('no box ' + at); };
+  /* Whoever goes to a box further down has scrolled there. */ window.put = async (at, words) => { const b = await box(at); window.after = ''; b.focus(); b.value = words; b.dispatchEvent(new InputEvent('input', { bubbles: true })); b.typed = words; return b; };
+  /* Help for the message before can come while somebody types the next one. It takes the cursor, so they go back to the box. */
+  window.press = (b, words) => { if (document.activeElement !== b) { b.focus(); b.value = b.typed; } const e = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }); window.after = words; if (b.dispatchEvent(e) && b.form) b.form.requestSubmit(); if (!window.numbers()) window.gaps.push('at once: ' + words); }; 1`;
+const LOCAL = new URL(base).hostname === '127.0.0.1';
+let people = 0;
+const browser = await chrome(), wrong = [], counts = { typed: 0, taps: 0, orders: 0, names: 0 };
+const fail = (n, what) => wrong.push(`${n}. ${what}`);
+async function tab(path, { seed = SEED, slow = 0, lost = 0 } = {}) {
+  const t = await browser.tab(PHONE), asked = [], went = [];
+  t.hear((m) => { if (m.method === 'Network.requestWillBeSent') asked.push({ at: decodeURIComponent(m.params.request.url.replaceAll('+', ' ')), body: m.params.request.postData ?? '', page: m.params.type === 'Document' }); if (m.method === 'Page.frameNavigated' && !m.params.frame.parentId) went.push(new URL(m.params.frame.url).pathname); });
+  await t.ask('Network.enable'); await t.ask('Emulation.setFocusEmulationEnabled', { enabled: true });
+  await t.ask('Page.addScriptToEvaluateOnNewDocument', { source: WATCH(seed, slow, lost) });
+  /** A Worker on this computer counts what each visitor asks, and here everybody has the same address. */
+  const visitor = () => (LOCAL ? t.ask('Network.setExtraHTTPHeaders', { headers: { 'CF-Connecting-IP': `10.${++people >> 16 & 255}.${people >> 8 & 255}.${people & 255}` } }) : undefined);
+  await visitor();
+  await t.open(base + path); await t.run(HELPERS);
+  const until = async (what, most = 6000) => { for (const end = performance.now() + most; performance.now() < end; await wait(40)) if (await t.run(what).catch(() => false)) return true; return false; };
+  return { ...t, asked, went, until, visitor };
 }
-const HELP = /911|988|799-7233/;
-await Promise.all([
-  walk('words after one of our questions', { pause: 700 }, async ({ tab, asked, until, type, fail }) => {
-    await tab.open(base + '/'); await until(READY);
-    if (!(await tab.run(`(() => { const a = document.querySelector('[data-blank], .starts a, .starts button'); a?.click(); return !!a; })()`))) fail('there is no question of ours to tap');
-    await wait(300); await type('he waits outside my job'); await wait(1500);
-    const out = asked.find((a) => /waits|outside/.test(a.at)); if (out) fail(`typed words stand in an address: ${out.at}`);
-    if (!asked.some((a) => /waits/.test(a.body))) fail('the words never left the page, so this says nothing');
-  }),
-  walk('a name', { pause: 700 }, async ({ tab, asked, type, fail }) => {
-    await tab.open(base + '/about'); await type('zebra springs'); await wait(1200);
-    const out = asked.find((a) => /zebra/.test(a.at)); if (out) fail(`typed words stand in an address: ${out.at}`);
-  }),
-  walk('a late answer', { slow: { spend: 1800 } }, async ({ tab, until, type, fail, says }) => {
-    await tab.open(base + '/'); await type('how much does tulsa oklahoma spend on police'); await wait(200); await type('i smell gas in my kitchen');
-    if (!(await until(`/911/.test(${SAYS})`))) fail('the numbers to call never came');
-    const before = await says(); await wait(2600); const after = await says();
-    if (before !== after) fail(`a late answer took the help away. It says: ${after.slice(0, 160)}`);
-  }),
-  walk('an address and nobody who listens', { gone: ['/answer'] }, async ({ tab, asked, type, fail, says }) => {
-    await tab.open(base + '/'); await type('12 Oak St Columbus OH, please send someone right now'); await wait(1500);
-    if (asked.some((a) => /\/address$/.test(a.at))) fail('the message goes to the address search'); const now = await says();
-    if (!HELP.test(now)) fail(`no number to call. It says: ${now.slice(0, 160)}`);
-  }),
-]);
+/** Whether a request holds the house: its number and its street. What stands around it goes to our own server, which listens for danger. */
+const holds = (asked, [n, s]) => asked.filter((a) => { const all = `${a.at} ${a.body}`.toLowerCase(); return all.includes(s.toLowerCase().split(' ').at(-2)) && new RegExp(`(?<![\\d-])${n}(?![\\d-])`).test(all.replace(/127\.0\.0\.1:\d+/g, '')); });
+
+/* 1 and 2: every phrase in every place, on the home page and in the header, and in turn in every other box. */
+const lanes = [];
+for (const [b, [path, at]] of BOXES.entries()) {
+  const mine = b < 2 ? CASES.filter((_, i) => i % 2 === b) : CASES.filter((_, i) => i % 10 === b - 2), parts = b < 2 ? 3 : 1;
+  for (let k = 0; k < parts; k++) lanes.push(async () => {
+    const t = await tab(path, { seed: SEED + b * 10 + k, slow: 260, lost: 0.15 }), from = t.asked.length;
+    for (const { typed, home } of mine.filter((_, i) => i % parts === k)) {
+      if (counts.typed % 8 === 0) await t.visitor();
+      const before = t.asked.length, said = await t.run(`(async () => { const b = await put(${JSON.stringify(at)}, ${JSON.stringify(typed)}); await new Promise((r) => setTimeout(r, ${(typed.length % 4) * 70})); press(b, ${JSON.stringify(typed)}); await new Promise((r) => setTimeout(r, 60)); return { look: shown(), gaps: gaps.splice(0), at: location.pathname, help: !!document.querySelector('.ans-help') }; })()`);
+      counts.typed++;
+      if (said.at !== path) fail(3, `${path} ${at}: ${typed} opened ${said.at}`);
+      if (said.gaps.length) fail(1, `${path} ${at}: no number to call on the screen. ${said.gaps[0]}`);
+      if (!said.help && !said.look) fail(1, `${path} ${at}: neither help nor the address stands there. ${typed}`);
+      /* The address on the screen is a piece of what they typed, and all of it from the number on. */
+      if (said.look && !typed.endsWith(said.look)) fail(2, `${path} ${at}: the screen shows other letters. ${typed} -> ${said.look}`);
+      const out = holds(t.asked.slice(before), home).concat(t.asked.slice(before).filter((a) => /\/address$/.test(a.at)));
+      if (out.length) fail(2, `${path} ${at}: it went out without a tap. ${out[0].at} ${out[0].body.slice(0, 90)}`);
+    }
+    await wait(500);
+    const late = await t.run('gaps.splice(0)'); if (late.length) fail(1, `${path} ${at}: a late answer took the numbers away. ${late[0]}`);
+    const other = t.asked.slice(from).find((a) => new URL(a.at.split(' ')[0]).origin !== new URL(base).origin); if (other) fail(2, `Somebody else is asked: ${other.at}`);
+    if (t.went.length > 1) fail(3, `${path} ${at}: a page opened by itself: ${t.went.at(-1)}`);
+    await t.close();
+  });
+}
+/* 2: with a tap, exactly the text on the screen goes to our own server, and it says that somebody saw it. The numbers stay while it looks. */
+for (const [i, { typed }] of CASES.filter((_, i) => i % 47 === 7).entries()) lanes.push(async () => {
+  const [path, at] = BOXES[i % BOXES.length], t = await tab(path, { slow: 0 });
+  const said = await t.run(`(async () => { press(await put(${JSON.stringify(at)}, ${JSON.stringify(typed)}), 'before the tap'); await new Promise((r) => setTimeout(r, 200)); const look = shown(); document.querySelector('.ans-look .btn')?.click(); if (!numbers()) gaps.push('while it is looking'); return { look, gaps, help: !!document.querySelector('.ans-help') }; })()`);
+  if (said.gaps.length) fail(1, `${path}: ${said.gaps[0]}`);
+  if (!said.help) {
+    counts.taps++;
+    if (!(await t.until(`document.title.startsWith('Who decides things at your address') && document.readyState === 'complete'`))) fail(4, `${path}: "Look it up" opens nothing for ${typed}`);
+    const sent = t.asked.filter((a) => a.page && /\/address$/.test(a.at)), body = new URLSearchParams(sent[0]?.body ?? '');
+    if (sent.length !== 1 || body.get('address') !== said.look || body.get('seen') !== 'yes') fail(2, `${path}: the screen shows "${said.look}", and "${body.get('address')}" goes out`);
+    if (!(await t.run(`[...document.querySelectorAll('a[href="tel:911"]')].some((e) => e.getBoundingClientRect().bottom > 0)`))) fail(1, 'No number stands over the reply');
+  }
+  await t.close();
+});
+/* 1: the same on the page for addresses, where Enter sends it, and without any network. */
+for (const dead of [false, true]) lanes.push(async () => {
+  const t = await tab('/address');
+  if (dead) await t.ask('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  const gaps = await t.run(`(async () => { const b = await put('#address', '84 Cedar Rd, child choking Toledo, OH 43604'); press(b, 'on the page for addresses'); await new Promise((r) => setTimeout(r, 30)); return gaps; })()`).catch(() => []);
+  if (gaps.length) fail(1, `${dead ? 'without a network' : 'as it should be'}: ${gaps[0]}`);
+  await wait(700);
+  if (!(await t.run('numbers()'))) fail(1, `/address, ${dead ? 'without a network' : 'after the reply'}: no number. ${(await t.run('document.body.innerText')).slice(0, 120)}`);
+  if (dead && t.went.length > 1) fail(3, 'A dead connection opened another page');
+  await t.close();
+});
+/* "Change it" puts the same text into the box, and the numbers stay. */
+lanes.push(async () => {
+  for (const [path, at] of BOXES.slice(0, 2)) {
+    const t = await tab(path), typed = '84 Cedar Rd, child choking Toledo, OH 43604';
+    const said = await t.run(`(async () => { press(await put('${at}', ${JSON.stringify(typed)}), 'x'); document.querySelector('[data-retype]').click(); await new Promise((r) => setTimeout(r, 200)); return { value: document.querySelector('${at}').value, on: document.activeElement.id, gaps }; })()`);
+    if (said.value !== typed || `#${said.on}` !== at || said.gaps.length) fail(1, `"Change it" on ${path}: ${JSON.stringify(said)}`);
+    await t.close();
+  }
+});
+
+/* 3: six things one after the other, faster than they are answered. Only the last one may stand there in the end. */
+const DOES = {
+  gas: { type: 'i smell gas in my kitchen', stands: `/911/.test(document.querySelector('.ans-help')?.innerText)` },
+  address: { type: '84 Cedar Rd, Toledo, OH 43604', stands: `shown() === '84 Cedar Rd, Toledo, OH 43604'` },
+  tulsa: { type: 'how much does tulsa oklahoma spend on police', stands: `/Tulsa/.test(said())`, page: /^\/ok\/tulsa\// },
+  seattle: { type: 'crime in seattle washington', stands: `/Seattle/.test(said())`, page: /^\/wa\/seattle\// },
+  town: { type: 'what is the population', /* After an answer about Seattle it is asked for Seattle. */ stands: `/Which|Where|(?:how|the) (?:many )?(?:people|population)/i.test((document.querySelector('#first')?.innerText ?? '') + (document.querySelector('#sheet, .help-now')?.innerText ?? '') + document.querySelector('#your-place, #find').closest('.combo').innerText)` },
+  ours: { tap: `document.querySelector('#sheet a[data-ask], #nexts a[data-ask]')`, stands: `!!said()` },
+  typing: { type: 'casa', only: true },
+};
+const SAID = `window.said = () => document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText ?? ''; 1`, BROKE = `/didn’t|lot of questions/.test(said())`;
+for (let round = 0; round < 36; round++) lanes.push(async () => {
+  const dice = chance(SEED + 1000 + round), [path, at] = round % 3 === 2 ? ['/about', '#find'] : ['/', '#your-place'], lost = round % 4 === 3 ? 0.4 : 0, t = await tab(path, { seed: SEED + round, slow: 900, lost });
+  await t.run(SAID);
+  const names = Object.keys(DOES).filter((n) => path === '/' || n !== 'ours'), steps = Array.from({ length: 6 }, () => names[Math.floor(dice() * names.length)]); if (steps.at(-1) === 'typing') steps[5] = 'gas';
+  let last;
+  for (const name of steps) {
+    const d = DOES[name];
+    /* On another page than the home page an answer opens its own page, and that is a new page with nothing old on it. */
+    if (path !== '/' && t.went.length > 1) break;
+    const did = await t.run(`(async () => { if (window.said === undefined) return false; ${d.tap ? `const a = ${d.tap}; if (!a) return false; a.click(); return a.innerText;` : `const b = await put('${at}', ${JSON.stringify(d.type)}); ${d.only ? '' : `b.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));`} return true;`} })()`).catch(() => false);
+    if (did && !d.only) last = { name, d, did };
+    await wait(dice() * 420);
+  }
+  await wait(2300);
+  counts.orders++;
+  const now = new URL(await t.run('location.href')).pathname;
+  await t.run(`${SAID}; ${HELPERS}`);
+  /* An answer after a cry for help brings its numbers along, and then the home page shows it. */
+  const page = last.d.page?.test(now) || (path !== '/' && now === '/' && (await t.run(last.d.stands)));
+  const right = last.name === 'ours' ? await t.run(`said() === ${JSON.stringify(last.did)}`) || (lost && await t.run(BROKE)) : page || await t.run(last.d.stands) || (lost && (await t.run(BROKE) || (steps.includes('gas') && await t.run(DOES.gas.stands))));
+  if (!right) fail(3, `SEED=${SEED}, round ${round} on ${path}, ${steps.join(', ')}: ${now} "${await t.run('said()')}"`);
+  if (t.went.length > 1 && !page) fail(3, `round ${round} on ${path}, ${steps.join(', ')}: a page opened: ${t.went.at(-1)}`);
+  await t.close();
+});
+/* 3: a page that is on its way is as late as any answer. */
+for (const [name, first] of [['a place', `(await put('#find', 'seattle washington')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await new Promise((r) => setTimeout(r, 900));`], ['a link', `document.querySelector('footer a[href^="/"], a[href^="/"]').click();`], ['an address', `(await put('#find', '84 Cedar Rd, Toledo, OH 43604')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); document.querySelector('.ans-look .btn').click(); await new Promise((r) => setTimeout(r, 200));`]]) lanes.push(async () => {
+  const t = await tab('/about');
+  await t.ask('Fetch.enable', { patterns: [{ resourceType: 'Document' }] });
+  let held; const waiting = new Promise((done) => { t.hear((m) => { if (m.method === 'Fetch.requestPaused') { held = m.params.requestId; done(); } }); });
+  /* Chrome answers no question of ours while a page is held back, so the page does both by itself. */
+  await t.run(`setTimeout(async () => { ${first} setTimeout(async () => { (await put('#find', 'i smell gas in my kitchen')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }, 500); }, 0); 1`);
+  if (!(await Promise.race([waiting.then(() => true), wait(5000)]))) { fail(3, `${name}: no page was on its way, so this says nothing`); await t.close(); return; }
+  await wait(2600); await Promise.race([t.ask('Fetch.continueRequest', { requestId: held }).catch(() => {}), wait(300)]);
+  await wait(900);
+  if (!(await t.run(`location.pathname === '/about' && /911/.test(document.querySelector('.ans-help')?.innerText)`).catch(() => false))) fail(3, `${name} that was on its way took the numbers to call away`);
+  await t.close();
+});
+/* 3: a question of ours that doesn't load says so where it was asked. */
+lanes.push(async () => {
+  const t = await tab('/'); await t.run(SAID);
+  await t.run(`(async () => { (await put('#your-place', 'seattle washington rent')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })()`); await t.until(`/Seattle/.test(said())`);
+  await t.run(`window.fetch = () => Promise.reject(new TypeError('Failed to fetch')); document.querySelector('#nexts a[data-ask], #sheet a[data-ask]').click(); 1`);
+  if (!(await t.until(`/didn’t load/.test(said()) && numbers() && !!document.querySelector('#sheet a[data-ask]')`)) || t.went.length > 1) fail(3, `An error on one of our questions: ${t.went.at(-1)} "${await t.run('said()')}"`);
+  await t.close();
+});
+
+/* 4: names that look like something else, and a ZIP code, with Enter. */
+const NAMES = [
+  ['/us/answers/is-my-water-safe', '#cp-place', '98101', `/Seattle/.test(document.querySelector('[data-country-place]').innerText)`],
+  ['/us/answers/is-my-water-safe', '#cp-place', 'Boise, ID', `/Boise/.test(document.querySelector('[data-country-place]').innerText)`],
+  ['/oh', '#your-place', '43604', `location.pathname === '/oh/toledo'`], ['/oh', '#your-place', 'toledo', `location.pathname === '/oh/toledo'`],
+  ['/il', '#your-place', 'Will County', `location.pathname === '/il/will-county'`], ['/ia', '#your-place', 'What Cheer', `location.pathname === '/ia/what-cheer'`],
+  ['/no-such-page', '#your-place', 'What Cheer, IA', `location.pathname === '/ia/what-cheer'`], ['/no-such-page', '#your-place', 'Will County, IL', `location.pathname === '/il/will-county'`],
+  ['/', '#your-place', '100 example', `shown() === '100 example'`],
+];
+for (const [path, at, typed, stands] of NAMES) lanes.push(async () => {
+  const t = await tab(path); counts.names++;
+  await t.run(`(async () => { const b = await put('${at}', ${JSON.stringify(typed)}); for (let i = 0; i < 60 && !document.querySelector('.list:not([hidden]) li[id]'); i++) await new Promise((r) => setTimeout(r, 50)); await new Promise((r) => setTimeout(r, 400)); b.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })()`);
+  if (!(await t.until(stands))) fail(4, `${path} ${at}: "${typed}" and Enter. ${await t.run('location.pathname + " " + document.title')}`);
+  await t.close();
+});
+
+/* Eight tabs at a time. */
+const LANES = Number(process.env.TABS ?? 8);
+const LATE = 90_000, only = process.env.ONLY && new RegExp(process.env.ONLY);
+const inTime = (lane) => { let late; return Promise.race([lane(), new Promise((_, no) => { late = setTimeout(() => no(new Error(`Not done after ${LATE / 1000} seconds: ${lane.toString().slice(0, 160).replace(/\s+/g, ' ')}`)), LATE); })]).finally(() => clearTimeout(late)); };
+if (only) lanes.splice(0, lanes.length, ...lanes.filter((l) => only.test(l.toString())));
+await Promise.all(Array.from({ length: LANES }, async () => { for (let next; (next = lanes.shift());) { const from = performance.now(); await inTime(next).catch((e) => fail(0, e.message.split('\n')[0])); if (process.env.TIMES) console.error(`${Math.round(performance.now() - from)} ms ${next.toString().replace(/\s+/g, ' ').slice(0, 90)}`); } }));
 await browser.close(); server?.kill();
-for (const w of wrong) console.error(w);
-console.log(wrong.length ? `${wrong.length} wrong` : 'No typed word stands in an address, no late answer takes the help away, and no address goes out when nobody listens');
+for (const w of wrong.slice(0, 40)) console.error(w);
+console.log(wrong.length ? `${wrong.length} wrong` : `${counts.typed} messages with an address in ${BOXES.length} boxes: always a number to call, and nothing went out by itself. ${counts.taps} taps sent what the screen showed. ${counts.orders} random orders ended with the last thing asked. ${counts.names} names still work`);
 process.exit(wrong.length ? 1 : 0);

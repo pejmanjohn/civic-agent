@@ -2,6 +2,7 @@
    HTML. The address itself is never in it, except once, as the Census Bureau read it, in the reply to whoever typed it.
    No Node, no Astro and no database here. */
 import { calmHtml } from './help.ts';
+import { asItStands, SEEN } from './look.ts';
 import { sendThis } from './send.ts';
 import { REPO } from './slots.ts';
 import { COUNTRY, esc, inWords, list, marked, num } from './words.ts';
@@ -52,8 +53,12 @@ export interface Refused {
   ok: false;
   why: 'empty' | 'box' | 'which' | 'unknown' | 'down' | 'often' | 'full' | 'origin' | 'help';
   say: string;
-  /** With `help`: the message may come from somebody in danger. The numbers to call for an AI to pass on, and whether they wrote in Spanish. */
-  words?: string; es?: boolean;
+  /** With `help`: the message may come from somebody in danger. The numbers to call for an AI to pass on. */
+  words?: string;
+  /** They wrote in Spanish, and so are the numbers to call. */
+  es?: boolean;
+  /** What they typed, when we don't take it for an address. They can say that it is one, and then it goes out as it stands. */
+  look?: string;
   /** Their town, when it can be told from what they typed. */
   town?: { id: string; name: string };
   /** The Bureau has more than one. */
@@ -74,9 +79,11 @@ const NOT_A_BILL = 'The dollars are all the money each one spends, with state an
 const web = (url: string) => (/^https:\/\//.test(url) ? esc(url) : '#');
 const own = (id: string, name: string) => `<a href="/${esc(id)}">${esc(name)}</a>`;
 
-export const form = (again = false) => `<form class="ask-address" method="post" action="/address">
-<label for="address">${again ? 'Another address' : 'Type a street address. Yours, or a school or library near you.'}</label>
-<div><input id="address" name="address" type="text" required maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Number, street, city, state" aria-describedby="promise" /><button>Look it up</button></div>
+/** `change` is what they typed, back in the field. Without a script there is no way to show the numbers to call while it is looking, so
+    they stand there from the start. */
+export const form = (again = false, change = '') => `<form class="ask-address" method="post" action="/address"><noscript>${calmHtml()}</noscript>
+<label for="address">${change ? 'Or change it' : again ? 'Another address' : 'Type a street address. Yours, or a school or library near you.'}</label>
+<div><input id="address" name="address" type="text" required maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Number, street, city, state" aria-describedby="promise"${change && ` value="${esc(change)}"`} /><button>Look it up</button></div>
 <p id="promise">${esc(PROMISE)} <a href="${REPO}/blob/main/mcp/src/address.ts">Read the code</a></p></form>`;
 
 /** Past this many, the names open in place. */
@@ -120,11 +127,11 @@ ${sendThis({ link: o.link, title: full, text: `Who decides things in ${full}? ${
   };
 }
 
-/** When there is no list: what happened, and what to do now. */
+/** When there is no list: the numbers to call, because nobody can say who is asking, then what happened, and what to do now. */
 export function refusedSlots(r: Refused): OverSlots {
-  const again = r.choose?.length ? `<form class="pick" method="post" action="/address">${r.choose.map((a) => `<button name="address" value="${esc(a)}">${esc(a)}</button>`).join('')}</form>` : '';
+  const again = r.choose?.length ? `<form class="pick" method="post" action="/address"><input type="hidden" name="${SEEN}" value="yes">${r.choose.map((a) => `<button name="address" value="${esc(a)}">${esc(a)}</button>`).join('')}</form>` : r.look ? asItStands(r.look) : '';
   return {
     title: 'Who decides things at your address', description: PROMISE, trail: '<ol></ol>', list: '', foot: '',
-    top: `${r.why === 'help' ? calmHtml(r.es) : ''}<h1 class="qa"><span class="a">${esc(r.say)}</span></h1>${again}${r.town ? `<p class="dek">Most of the list is the same for everybody in town. <a href="/who/${esc(r.town.id)}">See who decides things in ${esc(r.town.name)}</a></p>` : ''}${form()}`,
+    top: `${calmHtml(r.es)}<h1 class="qa"><span class="a">${esc(r.say)}</span></h1>${again}${r.town ? `<p class="dek">Most of the list is the same for everybody in town. <a href="/who/${esc(r.town.id)}">See who decides things in ${esc(r.town.name)}</a></p>` : ''}${form(false, r.look)}`,
   };
 }

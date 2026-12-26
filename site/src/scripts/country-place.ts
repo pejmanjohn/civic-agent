@@ -6,7 +6,9 @@ import { marked } from '../lib/text.ts';
 import { combo } from './combo.ts';
 import { say } from './dom.ts';
 import { drawPlace } from './place-chart.ts';
+import { homeIn } from '../country/typed.ts';
 import { findPlaces } from './places.ts';
+import { order } from './screen.ts';
 import { STATE, tell, TOWN } from '../charts/say.ts';
 
 interface Found { id: string; name: string; kind: string; county?: string }
@@ -19,7 +21,9 @@ const SAME: Record<string, string> = { 'is-crime-going-up': 'crime', 'is-my-wate
 function setUp(box: HTMLElement) {
   const slug = box.dataset.countryPlace!, kinds = new Set((box.dataset.kinds ?? '').split(' ')), few = JSON.parse(box.dataset.few ?? '{}') as Record<string, string[]>, chart = box.dataset.chartOf && (JSON.parse(box.dataset.chartOf) as PlaceBlock['chart']);
   const part = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, st = (id: string) => id.split('/')[0];
-  let here = st(box.dataset.id!), asked = 0;
+  /* The chart has an order of its own. It stands under whatever the screen says, and takes nothing away. */
+  const turns = order();
+  let here = st(box.dataset.id!);
   /* The places of a state are in one file or several, in the order of their addresses. `firsts` has the first in each. */
   const firsts = JSON.parse(box.dataset.held ?? '{}') as Record<string, string[]>, files = new Map<string, Promise<PlaceRow[]>>();
   const held = (state: string, id = ''): Promise<PlaceRow[]> => {
@@ -32,10 +36,10 @@ function setUp(box: HTMLElement) {
   const examples = JSON.parse(box.dataset.examples ?? '{}') as Record<string, string>;
   let picked = false, place: { set(value: string): void } | undefined;
   const example = async (state: string) => {
-    const id = examples[state], turn = ++asked;
+    const id = examples[state], now = turns.begin();
     if (picked || !id) return;
     const row = (await held(state, id).catch(() => [])).find((r) => r.id === id);
-    if (!row || turn !== asked || picked) return;
+    if (!row || !now() || picked) return;
     draw(id, row.name, row);
     place?.set(`${row.name}, ${state.toUpperCase()}`);
     const note = box.querySelector('[data-example]');
@@ -87,7 +91,9 @@ function setUp(box: HTMLElement) {
     return counties.map((id) => ({ ...item({ id, name: titled(id), kind: 'county' }), sub: `includes ${counties.length > 1 ? 'part of ' : ''}${found.name}` }));
   };
   const only = kinds.has('school') ? ' school' : '';
-  const ask = async (typed: string) => {
+  const ask = async (typed: string): Promise<Item[]> => {
+    /* A street is somebody's home. Enter shows what would be sent. */
+    if (homeIn(typed)) return [{ label: 'Press Enter to see who decides at this address.', sub: '', enter: true }];
     const tries = await Promise.all([typed, ...(only && !/school/i.test(typed) ? [typed.replace(/(,|$)/, `${only}$1`)] : [])].map((q) => findPlaces<{ places: Found[] }>(q).catch(() => ({ places: [] }))));
     const found = tries.flatMap((t) => t.places);
     /* A question about schools is about the district first, and then the few cities and counties that run their own. */
@@ -99,11 +105,11 @@ function setUp(box: HTMLElement) {
     items: async () => [item({ id: box.dataset.id!, name: box.dataset.name!, kind: box.dataset.kind! }), ...(await held(here)).filter((r) => r.id !== box.dataset.id).map((r) => ({ ...item({ id: r.id, name: r.name, kind: r.kind }), sub: r.sub || KIND[r.kind] || '' }))], keep: true, ask,
     none: 'No place by that name. Try fewer letters, or add the state.', failed: 'The list did not load. Check your connection and try again.',
     pick: async (hit) => {
-      const id = hit.href!.slice(1), name = hit.label.replace(/, [A-Z]{2}$/, ''), turn = ++asked;
+      const id = hit.href!.slice(1), name = hit.label.replace(/, [A-Z]{2}$/, ''), now = turns.begin();
       picked = true;
       box.querySelector('[data-example]')?.remove();
-      try { const row = (await held(st(id), id)).find((r) => r.id === id); if (turn === asked) draw(id, row?.name ?? name, row); }
-      catch { if (turn === asked) { say(part('say'), [{ text: 'That did not load. Check your connection and pick it again.' }]); part('more').hidden = true; } }
+      try { const row = (await held(st(id), id)).find((r) => r.id === id); if (now()) draw(id, row?.name ?? name, row); }
+      catch { if (now()) { say(part('say'), [{ text: 'That did not load. Check your connection and pick it again.' }]); part('more').hidden = true; } }
     },
   });
 }

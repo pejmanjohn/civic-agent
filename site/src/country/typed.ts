@@ -1,5 +1,6 @@
 /* Is this somebody's street address? The question boxes ask before they send anything, because an address is a home. It
-   goes to POST /address and nowhere else. No Node, no page and no database here: the browser and the Worker both run it. */
+   goes to POST /address, after they saw it and tapped, and nowhere else. No Node, no page and no database here: the browser and
+   the Worker both run it. */
 
 const SURE = 'st|street|ave?|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|pl|ter|terrace|cir|circle|hwy|highway|pkwy|parkway|sq|trl|trail|plz|plaza|broadway|route|rte|pike|turnpike|tpke|alley|aly|xing|expy|fwy|cove|calle|cll|avenida|carr|carretera|camino|paseo';
 /** Also everyday words, so what comes after has to look like the rest of an address. */
@@ -47,7 +48,19 @@ export function streetAddress(text: string): string | undefined {
   return undefined;
 }
 /** The number and the street of an address, when the kind of street says where it ends. */
-export const streetOf = (address: string) => PLACES.slice(0, 2).map((p) => p.exec(address)?.[0]).find(Boolean);
+const streetOf = (address: string) => PLACES.slice(0, 2).map((p) => p.exec(address)?.[0]).find(Boolean);
+/** What an address is asked about, and nothing that somebody would have to hear: "who represents 12 Oak St". */
+export const LEAD = new Set('who what which where find look up lookup show tell me my our the a an home house address addresses is are i im we live lives living at in for on of to and do does decides decide decision makers represents represent representative representatives rep reps district districts congress congressman congresswoman senator senators council ward wards precinct county city town state school schools zoned assigned elected officials office offices government governments please pls thanks thank you hi hello hey usa us united states america'.split(' '));
+/** Words that stand in no address, but in a message. */
+const TELLING = /\b(?:help|please|pls|plz|call|911|988|he|hes|she|shes|they|him|her|his|my|i|im|we|us|you|gun|knife|weapon|shots?|shooting|hurt\w*|hits?|hitting|kill\w*|scared|afraid|bleed\w*|dying|dead|fire|smoke|gas|now|hurry|quick|come|send|someone|somebody|outside|inside|here|there|with|because|is|are|was|has|have|not|no|ayuda\w*|auxilio|socorro|polic[ií]a|arma|pistola|ahora|venga\w*|por favor|matar|golpe\w*|estoy|esta|hay)\b/iu;
+/** Whether somebody typed an address and nothing else, as far as a page can tell. The server looks again, and it knows the towns. */
+export function justAddress(text: string): boolean {
+  const address = streetAddress(text);
+  if (!address) return startsLikeAddress(text) && !TELLING.test(text.replace(/^\s*\S+/, ''));
+  const before = text.slice(0, text.indexOf(address)).toLowerCase().match(/[\p{L}\d'’]+/gu) ?? [], rest = address.slice((streetOf(address) ?? '').length).replace(/[?!.\s]+$/, '');
+  /* After a ZIP code an address is over. */
+  return !/[\s,]\d{5}(?:-\d{4})?[\s,.]+\p{L}{3}/u.test(rest) && before.every((w) => LEAD.has(w.replace(/['’]/g, ''))) && !TELLING.test(rest.replace(/\b(?:ME|IN|OR|HI|OK)\b(?=[\s,]*(?:\d{5}(?:-\d{4})?)?\s*$)/, '')) && (rest.match(/[\p{L}\d]+/gu) ?? []).length < 12;
+}
 /** Words that ask who has the say at an address. The page of an address answers that. */
 const WHO = /\b(?:represent\w*|decides?|districts?|congress\w*|in charge|elected|precinct|wards?)\b/iu;
 /** Takes out every number that could be a house number: one with a name after it. A street without its number is nobody's home,
@@ -75,7 +88,7 @@ const TOWN = /^[\p{L}][\p{L}.'’ -]*(?:,\s*[\p{L}][\p{L}. ]*)?(?:,?\s+\d{5}(?:-
     asks this one function for what it promises and for what it does. */
 export function withoutStreet(text: string): { address: string } | { words: string } {
   const address = streetAddress(text);
-  if (!address) return startsLikeAddress(text) ? { address: text.trim() } : { words: withoutNumbers(text) };
+  if (!address) return startsLikeAddress(text) ? { address: text.trim() } : { words: looseAt(text) === undefined ? withoutNumbers(text) : withoutDigits(text) };
   const before = text.slice(0, text.indexOf(address)).trim(), asks = before.replace(/\b(?:at|in|for|near|on|of|my|home|house|address|is|i|live|we)\b|[^\p{L}]/giu, '');
   /* "455 N Main St Wichita KS is there parking nearby?" asks something after the address. Everything up to the end of the street
      goes, and the rest is the question. */
@@ -96,10 +109,36 @@ export function withoutStreet(text: string): { address: string } | { words: stri
     keys im at 12 Oak St please". Nothing when a part of a street could be left. */
 export function besideStreet(text: string): string {
   const address = streetAddress(text);
-  if (!address) return startsLikeAddress(text) ? '' : withoutNumbers(text);
-  const street = PLACES.map((p) => p.exec(address)?.[0]).find(Boolean) ?? address, words = `${text.slice(0, text.indexOf(address))} . ${address.slice(street.length)}`.replace(/\d+/g, ' ').replace(/\s+/g, ' ').trim();
-  return streetAddress(words) || startsLikeAddress(words) ? '' : words;
+  if (!address) return startsLikeAddress(text) ? '' : looseAt(text) === undefined ? withoutNumbers(text) : withoutDigits(text);
+  const street = PLACES.map((p) => p.exec(address)?.[0]).find(Boolean) ?? address, words = `${text.slice(0, text.indexOf(address))} . ${address.slice(street.length)}`;
+  return left(withoutDigits(words));
 }
+/** Not a number in it but the two that somebody calls. */
+const withoutDigits = (text: string) => text.replace(/\d+/g, (n, at: number) => (/^(?:911|988)$/.test(n) && text[at - 1] !== '-' && text[at + 3] !== '-' ? n : ' ')).replace(/\s+/g, ' ').trim();
+const left = (words: string) => (streetAddress(words) || startsLikeAddress(words) ? '' : words);
 /** Whether it could become an address while somebody types. Until it is clear, a box sends nothing anywhere. */
 export const startsLikeAddress = (text: string) => !noHome(text) && /^\s*[nsew]?\d{1,6}[a-z]?(?:-\d{1,5})?\s+\S/iu.test(text) && !ASKS.test(text) && !TELLS.test(text) && !(COUNTED.test(/^\s*\d+\s+([\p{L}]+)\s+(?:in|near|a|per|of|for|on)\b/iu.exec(text)?.[1] ?? '') && !STREETY.test(text.trim()));
 export const postBox = (text: string) => BOX.test(text);
+/** Whether a house could stand in it at all, also when other words stand in the middle of the address: "9 he found us Willow Ct, Bangor".
+    A number, and later a kind of street that an address goes on after, or a ZIP code. It is only for the screen that shows an address
+    before anybody sends it, so it may be wrong now and then: of 25,888 questions that people ask here, it takes 12 for one. */
+const HOUSE = String.raw`(?<![\p{L}\d$.,/#-])${NUMBER}\s+`, STATES = 'a[klrz]|c[aot]|d[ce]|fl|ga|hi|i[adln]|k[sy]|la|m[adeinost]|n[cdehjmvy]|o[hkr]|p[ar]|ri|s[cd]|t[nx]|ut|v[at]|w[aivy]';
+const LOOSE = [
+  new RegExp(String.raw`${HOUSE}(?:[^\s?!]+\s+){1,12}?(?:${SURE}|${MAYBE})\b\.?(?=\s*$|\s*[,#]|\s+(?:[ns]?[ew]|[ns])\b|\s+(?:apt|unit|suite|ste|fl)\b|(?:\s+[^\s?!]+){1,14}?\s+(?:\d{5}|${STATES})[\s?!.]*$)`, 'iu'),
+  new RegExp(String.raw`${HOUSE}\p{L}(?:[^?!]*\s)\d{5}\b`, 'iu'),
+];
+/** The address in what somebody typed, or everything from its number on when other words stand in it. The screen shows exactly this
+    before anybody sends it. */
+export function homeIn(text: string): string | undefined {
+  const whole = streetAddress(text) ?? (startsLikeAddress(text) || /\bbox\s*#?\s*\d/i.test(postBox(text) ? text : '') ? text : undefined);
+  const from = whole === undefined ? looseAt(text) : undefined, home = whole ?? (from === undefined ? undefined : text.slice(from).replace(/[?!.\s]+$/, ''));
+  return home && asSent(home);
+}
+/** Where a house could begin that other words stand in the middle of. */
+function looseAt(text: string): number | undefined { const at = noHome(text) ? [] : LOOSE.flatMap((l) => l.exec(text)?.index ?? []); return at.length ? Math.min(...at) : undefined; }
+/** The letters as the Census Bureau gets them. The page and the Worker both use this, so what somebody sees is what is sent. */
+export const asSent = (text: string) => text.normalize('NFC').replace(/[\p{C}\p{Z}\s]+/gu, ' ').trim();
+/** No address is this long, so it is a message. */
+export const LONGEST = 200;
+/** Whether words can only be a name: short, and nothing that a question begins with or ends in. "Canóvanas" doesn't begin with "can". */
+export const isName = (typed: string) => typed.length <= 40 && !/[?!]|\d{3}|^(?:who|what|when|where|why|how|is|are|was|were|do|does|did|can|could|has|have|will|should|my|i|we)(?![\p{L}\p{M}\d])/iu.test(typed);

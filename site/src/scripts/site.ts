@@ -3,11 +3,13 @@ import './my-bill.ts';
 import type { Answer } from '../country/answer.ts';
 import { askbox } from './ask.ts';
 import type { Item } from './find.ts';
-import { nothingHere, sayHere } from './here.ts';
+import { hearEverywhere, nothingHere, sayHere } from './here.ts';
 import { onLeaving } from './leaving.ts';
+import { leave } from './screen.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
+hearEverywhere();
 
 /* ---------- search ---------- */
 const KINDS = ['City or town', 'County', 'School district', 'Answer', 'State', 'Paid by the state', 'Special district'];
@@ -30,17 +32,18 @@ if (search) {
       return rows.filter(([, kind, href]) => !(here && kind === 3 && href.startsWith('/wa/') && !/^wa\b/.test(here))).map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
     },
     helped: () => helped,
-    open: (link) => { location.href = link; },
+    open: leave,
     /* An answer has a page. What has none, such as a question back, is said on the home page. It is in our words, not theirs. */
     show: (reply) => {
       helped = reply.help ? reply : undefined;
       search.value = '';
-      /* A number to call never needs another page, and what didn't load has none. */
-      if (reply.help || reply.kind === 'choose') { sayHere(reply); return; }
-      if (reply.link?.includes('/ask/') && !reply.first) { location.href = reply.link; return; }
-      try { sessionStorage.setItem('reply', JSON.stringify(reply)); location.href = '/#reply'; } catch { location.href = reply.link ?? '/'; }
+      /* A number to call never needs another page, and what didn't load has none. An address stays on the page where somebody typed it. */
+      if (reply.help || reply.look || reply.kind === 'choose' || reply.link === '/address') { sayHere(reply); return; }
+      if (reply.link?.includes('/ask/') && !reply.first) { leave(reply.link); return; }
+      try { sessionStorage.setItem('reply', JSON.stringify(reply)); } catch { sayHere(reply); return; }
+      leave('/#reply');
     },
-    go: (hit) => { location.href = hit.href!; },
+    go: (hit) => { leave(hit.href!); },
   });
 }
 

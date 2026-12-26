@@ -3,6 +3,7 @@
    same in both. No Node, no Astro and no database here. */
 import { councilHtml, type CouncilDraw } from './council-votes.ts';
 import { calmHtml, helpHtml, unbroken, way, type Help, type Way } from './help.ts';
+import { lookHtml } from './look.ts';
 import { oneBox } from './onebox.ts';
 import { slip, type Slip } from './receipt.ts';
 import { riseHtml, type Rise } from './rise.ts';
@@ -72,6 +73,9 @@ export interface Answer {
   site?: { name: string; url: string };
   /** The words were Spanish, so the numbers to call are said in Spanish. */
   es?: true;
+  /** The box only: the address somebody typed, exactly as it would be sent. Nothing leaves the page before they tap. The Worker never
+      sends this, and it is in no history and no storage. */
+  look?: string;
   /** With `missing`: the closest thing we do know, whole. */
   near?: Pick<Answer, 'question' | 'word' | 'say' | 'line' | 'source' | 'as_of'> & { link: string };
   /** Somebody needs help now: the numbers to call. It is the whole screen. */
@@ -224,6 +228,7 @@ function screen(a: Answer, whole: boolean): string {
     const { first, ...rest } = a, bare: Answer = rest.kind === 'missing' ? { ...rest, say: '', missing: rest.missing && { ...rest.missing, record: '', ask: '' }, quiet: true } : rest;
     return `<aside class="ans-first">${esc(first.says)} <span>${first.ways.map((w) => way(w)).join(' ')}</span></aside>${screen(bare, whole)}`;
   }
+  if (a.look) return lookHtml(a.question, a.look);
   const missing = a.kind === 'missing', level = whole ? 'h1' : 'h2';
   const which = a.kind === 'choose' ? choices(a) : '';
   /* A name that isn't quite the place it leads to, and the page for addresses. Both are said first, and then there is a way on. */

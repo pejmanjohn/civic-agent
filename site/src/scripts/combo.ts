@@ -1,6 +1,10 @@
 /* A text box that lists matches. Used by the site search and by the blank in a question.
    Follows the ARIA combobox pattern: arrow keys move, Enter picks, Escape closes. */
+import { calmHtml, inSpanish } from '../country/help.ts';
+import { isName } from '../country/typed.ts';
 import { find, type Item } from './find.ts';
+import { hearOut, notForHere } from './here.ts';
+import { begin, still } from './screen.ts';
 
 interface Options {
   /** The list, or a way to fetch it the first time the box is used. */
@@ -42,7 +46,14 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   let all: Item[] | undefined = Array.isArray(items) ? items : undefined, loading: Promise<void> | undefined, broken = false;
   let answered = { typed: '', items: [] as Item[] }, timer: ReturnType<typeof setTimeout> | undefined;
   let hits: Item[] = [], at = 0, moved = false, kept = input.value, whole = false;
-  const load = () => (all || loading ? loading : (loading = (items as () => Promise<Item[]>)().then((got) => { all = got; broken = false; }, () => { broken = true; loading = undefined; }).then(() => { if (!list.hidden) open(whole); })));
+  /** The turn that the open list belongs to. Names that come later don't open it again over what stands there by then. */
+  let mine = still();
+  /** A line above what was offered, which stays as long as the offer: the numbers to call. */
+  let over = '';
+  /** Somebody pressed Enter and nothing fits. Then nobody knows what they need, so the numbers to call stand there. A box for places shows
+      them as soon as it found nothing. */
+  let lost = false;
+  const load = () => (all || loading ? loading : (loading = (items as () => Promise<Item[]>)().then((got) => { all = got; broken = false; }, () => { broken = true; loading = undefined; }).then(() => { if (mine() && !list.hidden) open(whole); })));
   /* The ghost gives the box its size. Closed, it is the name people read, and it can wrap. Open, it follows the typing. */
   const fit = () => {
     if (!ghost) return;
@@ -80,18 +91,20 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     if (li?.id) { input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
   };
   const again = () => { place(); if (hits.length) mark(at); };
+  /** Whether a line leads anywhere. */
+  const picks = (hit: Item) => keep || !!(hit.href || hit.subject || hit.enter);
   const choose = (i: number) => {
     const hit = hits[i];
-    if (hit?.enter) { if (enter?.(input.value.trim())) { clearTimeout(timer); close(); } return; }
-    if (!hit || (!keep && !hit.href && !hit.subject)) return;
+    if (hit?.enter) { if (takes(input.value.trim())) { clearTimeout(timer); close(); } return; }
+    if (!hit || !picks(hit)) { if (input.value.trim()) nothing(); return; }
+    begin();
+    over = ''; lost = false;
     if (keep) kept = hit.label; else input.value = '';
     close();
     /* A phone's keyboard would stay up and cover the answer. */
     if (keep && !matchMedia('(hover: hover)').matches) input.blur();
     pick(hit);
   };
-  /** A line above what was offered: the numbers to call. It is last in the page, so the keys count only what can be picked. */
-  let over = '';
   const say = (text: string) => { list.replaceChildren(make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }, text)); status.textContent = text; input.removeAttribute('aria-activedescendant'); };
   function open(everything = false) {
     whole = everything;
@@ -112,8 +125,10 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
         status.textContent = `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`;
       } else say(waiting ? 'Looking' : typeof none === 'string' ? none : none(typed));
     }
-    list.classList.toggle('over', !!over);
-    if (over) { const li = make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }); li.innerHTML = over; if (hits.length) list.append(li); else list.replaceChildren(li); }
+    /* It is last in the page and first on the screen, so the keys count only what can be picked. */
+    const nobody = !hits.some(picks) && (lost || (!!typed && !!all && !waiting && input.dataset.asks === undefined)), line = over || (nobody ? calmHtml(inSpanish(typed)) : '');
+    list.classList.toggle('over', !!line);
+    if (line) { const li = make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }); li.innerHTML = line; if (hits.length || !over) list.append(li); else list.replaceChildren(li); status.textContent = `${li.textContent} ${status.textContent}`; }
     if (keep && list.hidden) {
       /* The sentence keeps the room the old name had, so it stays still while the box grows over it. */
       const { width, height } = box.getBoundingClientRect();
@@ -134,36 +149,44 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   const onArrow = (e: MouseEvent) => e.offsetX > input.offsetWidth - parseFloat(getComputedStyle(input).paddingRight);
   /* Focus moves on mousedown. Safari on a phone sends that after a tap even when pointerdown was cancelled. */
   list.addEventListener('mousedown', (e) => e.preventDefault());
-  input.addEventListener('focus', () => { load(); if (keep) input.select(); });
-  input.addEventListener('click', (e) => { if (keep && (list.hidden || onArrow(e))) { load(); open(true); } });
+  input.addEventListener('focus', () => { mine = still(); load(); if (keep) input.select(); });
+  input.addEventListener('click', (e) => { if (keep && (list.hidden || onArrow(e))) { mine = still(); load(); open(true); } });
   const later = () => {
     moved = false;
     clearTimeout(timer);
-    const typed = input.value.trim();
+    const typed = input.value.trim(), now = mine = still();
     if (!ask || typed.length < 2) return;
-    timer = setTimeout(() => { ask(typed).catch(() => []).then((items) => { answered = { typed, items }; if (input.value.trim() === typed && !list.hidden) open(); }); }, 140);
+    timer = setTimeout(() => { ask(typed).catch(() => []).then((items) => { if (!now()) return; answered = { typed, items }; if (input.value.trim() !== typed || list.hidden) return; open(); if (lost && elsewhere(typed)) close(); }); }, 140);
   };
-  input.addEventListener('input', () => { later(); if (input.value.trim()) open(); else if (keep) open(true); else close(); });
+  /** Enter, and nothing to pick. It is a new turn, so the list is asked for again. */
+  function nothing() { const typed = input.value.trim(); begin(); mine = still(); lost = true; if (answered.typed !== typed) later(); open(); }
+  /** "Will County" is a name and no question, because the list has it. */
+  const flat = (text: string) => text.toLowerCase().normalize('NFD').replace(/[^\p{L}\d]+/gu, ' ').trim(), named = (typed: string) => hits.some((h) => flat(h.label).startsWith(flat(typed)));
+  /** An address, a cry for help or a whole sentence in a box for the name of a place. The box that takes questions hears all of it. A long
+      name can look like a sentence, so the list is asked for that one first. */
+  const elsewhere = (typed: string) => input.dataset.asks === undefined && !named(typed) && (notForHere(typed) || (typed.split(/\s+/).length > 3 && !isName(typed.replace(/\d/g, '')) && (!ask || answered.typed === typed))) && hearOut(input, typed);
+  const takes = (typed: string) => elsewhere(typed) || !!enter?.(typed);
+  input.addEventListener('input', () => { over = ''; lost = false; later(); if (input.value.trim()) open(); else if (keep) open(true); else close(); });
   input.addEventListener('blur', close);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       if (!keep && !input.value.trim()) return;
       e.preventDefault();
       moved = true;
-      if (list.hidden) open(keep); else if (hits.length) mark((at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length);
+      if (list.hidden) { mine = still(); open(keep); } else if (hits.length) mark((at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length);
     } else if (e.key === 'Enter') {
       e.preventDefault();
       const typed = input.value.trim();
-      if (enter && typed && !(moved && !list.hidden) && enter(typed)) { clearTimeout(timer); close(); }
-      else if (!list.hidden) choose(at); else if (keep) open(true);
+      if (typed && !(moved && !list.hidden) && takes(typed)) { clearTimeout(timer); close(); }
+      else if (!list.hidden) choose(at); else if (keep) open(true); else if (typed) nothing();
     } else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); close(); }
   });
   fit();
   return {
     set(value: string) { kept = value; if (list.hidden) { input.value = value; fit(); } },
     /** Nothing typed is left, and no line that was offered for it. */
-    clear() { clearTimeout(timer); answered = { typed: '', items: [] }; hits = []; close(); if (!keep) input.value = ''; list.replaceChildren(); status.textContent = ''; },
+    clear() { clearTimeout(timer); over = ''; lost = false; answered = { typed: '', items: [] }; hits = []; close(); if (!keep) input.value = ''; list.replaceChildren(); status.textContent = ''; },
     /** Opens the list on these lines, under the words that are in the box. */
-    offer(items: Item[], first = '') { clearTimeout(timer); answered = { typed: input.value.trim(), items }; over = first; open(); over = ''; },
+    offer(items: Item[], first = '') { clearTimeout(timer); mine = still(); answered = { typed: input.value.trim(), items }; over = first; lost = false; open(); },
   };
 }

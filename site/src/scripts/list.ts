@@ -1,5 +1,6 @@
 /* The box over a list. It finds a row, and a question inside one, by words that are nearly right. While somebody types, what
    it found stands where the list was. */
+import { calmHtml, inSpanish } from '../country/help.ts';
 import { find, type Item } from './find.ts';
 
 for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
@@ -17,6 +18,8 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
     const typed = box.value.trim(), found = typed ? (find(ready(), typed, MOST + 1) as Hit[]) : [];
     all.hidden = !!typed; hits.hidden = !found.length; tell.hidden = !typed;
     tell.textContent = found.length > MOST ? `The ${MOST} closest. Type more to narrow it down.` : found.length ? `${found.length} found.` : 'No match. Try fewer letters.';
+    /* Nothing is there for what they typed, and nobody knows what they need. */
+    if (typed && !found.length) tell.insertAdjacentHTML('afterbegin', calmHtml(inSpanish(typed)));
     hits.replaceChildren(...found.slice(0, MOST).map(({ row, label, href, sub }) => {
       const li = document.createElement('li');
       if (row) { li.append(...[...row.childNodes].map((n) => n.cloneNode(true))); return li; }

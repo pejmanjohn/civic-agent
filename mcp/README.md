@@ -118,7 +118,7 @@ What grows with everybody is added up once an hour, and never once a minute in e
 | Asks | `{"address": "129 N 2nd St, Yakima, WA"}` as JSON, or a form. With `Accept: application/json` it answers with JSON, else with a page. Only from our own site |
 | Answers | `ok: true` with `bodies`, `largest`, `districts`, `outside`, `tribal`, `link` and `read_as`, the address as the Bureau has it. The types are in [over.ts](../site/src/country/over.ts) |
 | `check: true` | The Bureau has another number, direction or ZIP code than the one typed. It takes the closest it has, and 200 N Spring St comes back as 200 S. Say so |
-| `ok: false` | `say` is ready to show. `why` is `empty`, `box`, `which` (with `choose`), `unknown` (404), `down` (503), `often` or `full` (429), or `origin` (403). `town` is their town, when the text names one |
+| `ok: false` | `say` is ready to show. `why` is `empty`, `box`, `which` (with `choose`), `unknown` (404), `down` (503), `often` or `full` (429), or `origin` (403). `town` is their town, when the text names one. `look` is what they typed, when it doesn't look like an address to us |
 | Limits | Five a minute for each visitor, 60 for each network of an AI company, 240 for everybody in one location, and 50,000 a day. Nothing about a visitor is kept, so a day has no limit of its own for each. Somebody with ten networks can use up a day. Then people get their town |
 
 **`GET /who/<town>`**, such as `/who/oh/columbus/schools/worthington-city`, is the page to pass on, and `/card/who/….png` its picture. It is about the town. It names a school district only when the town has several and about 1,000 people or more live in both ([town-schools.tsv](../registry/evidence/town-schools.tsv)). Outside every town it is about the county. A county, a state seat or a House district is only there when the town alone settles it. What depends on the address says so.
@@ -130,9 +130,11 @@ What grows with everybody is added up once an hour, and never once a minute in e
 **The question boxes.** [typed.ts](../site/src/country/typed.ts) runs in the browser and tells an address from a question. The agreement:
 
 1. While somebody types, `startsLikeAddress(text)` is true: send nothing to `/answer` or `/find`. Half an address is an address.
-2. On Enter, `streetAddress(text)` gives the address inside the text, or nothing. With one, send it to `/address` and nowhere else.
-3. Show `PROMISE` from `over.ts` beside the box before it goes. Then call `hand(address)` from [over.ts](../site/src/scripts/over.ts), which posts a form and opens the page. For an answer in place, ask for JSON and draw it with `overSlots(reply, true)`.
+2. On Enter, `looksUp(text)` from [look.ts](../site/src/country/look.ts) gives a screen when there is an address in it, or nothing. The screen has the numbers to call, the text letter by letter, and "Look it up". No program can tell for sure which words belong to an address, so nothing goes to the Census Bureau before somebody saw it there and tapped.
+3. That tap posts the form with `seen=yes`. Then the Worker sends the text as it stands. It only refuses a message that sounds like danger, a post office box, and more than 200 letters. Without `seen`, from the field on `/address` or an old page, it refuses whatever doesn't look like an address, and gives the text back as `look` for the same tap.
 4. Never keep it: not in `localStorage`, `history` or an address.
+5. Every page and screen about an address that isn't the finished list begins with the numbers to call.
+6. Whatever changes the screen later than right away asks [screen.ts](../site/src/scripts/screen.ts) first whether it is still its turn. `npm run check:asked` in `site/` tries all of this in a real Chrome.
 
 `/answer` refuses an address in the same way: when `streetAddress(q)` finds one, answer `kind: "place"` with nothing repeated.
 

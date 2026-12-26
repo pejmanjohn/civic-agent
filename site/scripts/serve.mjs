@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { createGzip } from 'node:zlib';
 import * as answers from './answers.mjs';
-import { answerPage, answerPicture, find, page, picture, zipCode } from './place.mjs';
+import { answerPage, answerPicture, find, page, picture, whoPage, zipCode } from './place.mjs';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), port = Number(process.argv[2] ?? 4321);
 const types = { '.webp': 'image/webp', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
@@ -42,6 +42,8 @@ async function answer(req, res) {
   }
   /* The Worker answers with the state Cloudflare attached to the request. STATE= tries another one, or none. */
   if (url.pathname === '/where') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'private, no-store' }).end(JSON.stringify({ state: process.env.STATE ?? 'oh' })); return; }
+  /* An address goes to nobody here. The page is the one for an address that the Census Bureau doesn't have. */
+  if (url.pathname === '/address' && req.method === 'POST') { await new Response(req).text(); res.writeHead(404, { 'content-type': types['.html'], 'cache-control': 'no-store' }).end(whoPage({ ok: false, why: 'unknown', say: 'The Census Bureau doesn’t have that address.' }, await text('/_who'))); return; }
   /* What the Worker says is being added right now. LIVE is a made-up file in its shape, for trying the pages. */
   if (url.pathname === '/live.json' && process.env.LIVE) { res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(process.env.LIVE)); return; }
   /* The picture of a place, drawn as the Worker draws it. */

@@ -419,7 +419,9 @@ async function handle(
     return site(request, data.ASSETS, data.DB_us, ctx);
   const question =
     asking && request.method === "POST" && request.body ? await atMost(request.body, 8192) : undefined;
+  const lookedFor = looking && request.body ? await atMost(request.body, 2048) : undefined;
   if (!(await mayAsk())) {
+    if (looking) return address(request, data, { key, connector, busy: true }, lookedFor);
     // Nobody in trouble is told to come back in a minute.
     const typed = asking ? typedIn(url, question) : undefined;
     const heard = typed && alarm(typed.all ?? typed.q);
@@ -449,12 +451,7 @@ async function handle(
   if (sending)
     return send(request, data, ctx, key, request.body ? await atMost(request.body, 4096) : undefined);
   if (looking)
-    return address(
-      request,
-      data,
-      { key, connector },
-      request.body ? await atMost(request.body, 2048) : undefined,
-    );
+    return address(request, data, { key, connector }, lookedFor);
   if (find) {
     if (!["GET", "POST"].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
     // Our own pages send the words in the body, because an address stands in logs. Whoever has only an address can still use one.

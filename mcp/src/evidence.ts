@@ -126,6 +126,8 @@ export const shortNames = (code: string) => [
   ...(written[code] ?? "").split("|").slice(1).map(normalize),
   ...(code === "nj" ? ["jersey"] : []),
 ];
+/** The state that exactly these words are: "georgia", "ga", "n carolina", "jersey". */
+export const stateNamed = (words: string) => forms.get(words)?.state ?? (words === "jersey" ? "nj" : undefined);
 /** The state that a few words name, such as "the college one in ohio". */
 export function stateIn(said: string): { code: string; name: string } | undefined {
   const text = ` ${normalize(said)} `;
