@@ -1,6 +1,9 @@
 import type { Said, Topic } from "./asks.ts";
 import type { Book, MissingFile } from "./book.ts";
+import { publicBase } from "./config.ts";
+import { LIMITED, ownBreak } from "./own-break.ts";
 import { receiptTopic } from "./receipt-answer.ts";
+import { onDay } from "./rule-years.ts";
 import { lawsOf, rulesOn } from "./taxes.ts";
 import { published } from "./wanted.ts";
 import { chargesOr, printed, rowsOf, told } from "./charged.ts";
@@ -39,9 +42,6 @@ export const OFFICE: Record<string, string> = Object.fromEntries(
   }).flatMap(([office, states]) => states.map((s) => [s, office])),
 );
 
-/** Titles of the law that say there is no limit, or one that isn't for a single home. */
-const noLimit =
-  /^(?:We found no|Nothing caps|There is no|Your bill is capped|The 1% limit isn|The 2\.5% limit|A limit only|A limit on two|New York City limits|Help if|In many places)/;
 /** Where the first sentence of the answer already is the limit, what comes after it. From <state>/taxes-rules: yearly-rise, yearly-rise-rate. */
 const AFTER: Record<string, Rise["home"]> = {
   ca: [
@@ -55,10 +55,6 @@ const AFTER: Record<string, Rise["home"]> = {
     },
   ],
 };
-/** What not everybody gets, so nobody is asked whether they have it. */
-const notForAll = /^(?:We found no|No general|Only |It depends|Your city|A break in some|The 10% limit)/;
-
-const check = (own = "") => (/^Tell the state/.test(own) ? "Did you?" : "Make sure you get it.");
 /** The two things to look for on one's own bill, in the words of the state's law. */
 const percent = (v: number) => `${Math.round(Math.abs(v) * 100)}%`;
 type Rates = NonNullable<NonNullable<ReturnType<Book["fact"]>>["rise"]>["rates"];
@@ -66,14 +62,14 @@ type Rates = NonNullable<NonNullable<ReturnType<Book["fact"]>>["rise"]>["rates"]
 function worth(b: Book, r: Rates) {
   const c = b.charges;
   const neighbors =
-    "If your home’s value went up more than your neighbors’, your bill goes up more than theirs.";
+    "If your home’s value went up more than your neighbors’, your bill can go up more than theirs.";
   if (r?.of !== "rate") return neighbors;
   const mine =
     r.whole !== undefined && r.whole <= -0.01
       ? `At the new rate, a bill goes up only where the home’s taxed value rose by more than ${percent(1 / (1 + r.whole) - 1)}.`
       : r.rows.some((x) => x.change! <= -0.01) // With lower rates, a home that is worth a little more can still pay less.
         ? neighbors
-        : "If it went up, your bill goes up with it.";
+        : "If it went up, your bill can go up with it.";
   // Over the same years as the charges where the state prints both values. Otherwise the page's own, from last year to this one.
   const own = c?.value !== undefined;
   const value = own ? c.value : r.value;
@@ -83,32 +79,28 @@ function worth(b: Book, r: Rates) {
   return [mine, all].filter(Boolean).join(" ");
 }
 function home(b: Book, rates: Rates): Rise["home"] {
-  const rule = (id: string) => b.laws?.all.find((r) => r.id === id && r.status === "done")?.title;
   const state = b.id.split("/")[0];
+  /** The rule as it holds today. */
+  const { all, today = "", place } = b.laws ?? { all: [], place: b.place };
+  const who = { id: b.id, kind: b.kind, county: place?.county ?? "" };
+  const rule = (id: string) => onDay(all, state, today).find((x) => x.id === id && x.status === "done");
   const office = OFFICE[state];
-  const [cap, own] = [rule("yearly-rise"), rule("own-home")];
-  const ends = (s: string) => (/[.!?]$/.test(s) ? s : s + ".");
+  const cap = rule("yearly-rise") && LIMITED[state];
+  const own = ownBreak(rule("own-home"), who);
   return [
     ...(AFTER[state] ?? [
       {
         what: "Your home’s value.",
         say: [
-          cap && !noLimit.test(cap) ? ends(cap) : worth(b, rates),
+          cap ? `${cap}.` : worth(b, rates),
           office ? `Ask ${office}.` : "Ask whoever sets it where you live.",
         ].join(" "),
       },
     ]),
     {
-      what: /paid to you/.test(own ?? "") ? "What you get back." : "Discounts.",
-      say: own
-        ? [
-            ends(own),
-            /off the assessed value/.test(own) && "That isn’t money off the bill.",
-            !notForAll.test(own) && check(own),
-          ]
-            .filter(Boolean)
-            .join(" ")
-        : `Most states take something off for the home you live in. ${check()}`,
+      what: /paid to them/.test(own.say) ? "What you get back." : "Discounts.",
+      say: own.say,
+      ...(own.see && { see: { say: own.see, href: `/${b.id}/ask/home-tax-own` } }),
     },
   ];
 }
@@ -309,7 +301,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
           rise.rows.length > 1 &&
           `${went && rise.of === "rate" ? "Their tax rates: " : ""}${rise.rows.map((r) => `${r.name}: ${r.change === undefined ? "unknown" : r.change ? `${r.change > 0 ? "up" : "down"} ${(Math.abs(r.change) * 100).toFixed(1).replace(".0", "")}%` : "the same"}${r.cents ? `, ${r.cents} cents of each dollar${rise.dollar ? ` in ${rise.dollar}` : ""}` : ""}`).join(". ")}.`,
         more?.say,
-        `${ask} ${own.map((h) => `${h.what} ${h.say}`).join(" ")}`,
+        `${ask} ${own.map((h) => [h.what, h.say, h.see && `${h.see.say}: ${publicBase}${h.see.href}.`].filter(Boolean).join(" ")).join(" ")}`,
       ]
         .filter(Boolean)
         .join(" "),

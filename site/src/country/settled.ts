@@ -95,6 +95,15 @@ function opened<F extends Told>(f: F, spent: Line[], who: Who): F {
   return { ...f, say: sentences(f.say).filter(sure).join(' ') };
 }
 
+/** Washington has a second total, its auditor's, and the answer about spending gives that one. "$2,090 for each resident, in 2021" stood on
+    the page of an address, beside $2,509 one tap further. So the first says whose it is, and what makes the two differ. */
+const BUILT = 'It counts construction, which the state auditor’s total doesn’t.';
+function whose<F extends Told>(f: F, { id, kind }: Who): F {
+  if (!id.startsWith('wa/') || !['city', 'county'].includes(kind) || !f.short || !f.label || f.label.includes(COUNT)) return f;
+  const [first = '', ...rest] = sentences(f.say);
+  return { ...f, label: `${f.label}, ${COUNT}`, say: [first.replace(/\.$/, `, ${COUNT}.`), ...rest, BUILT].join(' ') };
+}
+
 /** What the Census Bureau prints for the highest bills. It asks for the amount, and gives nothing closer. */
 export const TOP = 'The Census Bureau says only that it is $10,000 or more, so it can be much more.';
 export function settled<F extends Told>(facts: F[], raw: (Raw & { through: string })[], who: Who): F[] {
@@ -110,7 +119,8 @@ export function settled<F extends Told>(facts: F[], raw: (Raw & { through: strin
     if (f.id === 'biggest') return [largest(f, year, all, who)];
     if (who.kind === 'state') return [f];
     const told = amount(f, row, f.id === 'police' ? 'police' : 'spending'), part = f.id === 'spending' && told.trust !== 'contradicted' && partOfIt(year, all, printed(f, all.amount), who);
-    return [part ? { ...told, say: `${told.say} ${part}` } : told];
+    const mine = f.id === 'spending' && !told.trust && !f.apart ? whose(told, who) : told;
+    return [part ? { ...mine, say: `${mine.say} ${part}` } : mine];
   });
 }
 /** The facts of a row that was read with SPENT beside them. */

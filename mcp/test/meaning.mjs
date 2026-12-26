@@ -43,6 +43,7 @@ const allow = async () => true;
 const count = {
   held: 0,
   questions: 0,
+  unchecked: 0,
   ways: 0,
   boxed: 0,
   addresses: 0,
@@ -132,6 +133,15 @@ for (const { topic, asks, says, places } of wordings)
       if (first.way !== way && first.is.asks === is.asks && first.spoken !== spoken)
         off("another word", way, name, spoken, first.spoken);
       first.spoken ??= spoken;
+      // A number that nobody has checked says so, wherever it goes: whose count it is, how often that count was wrong where somebody checked, and to an agent that nobody checked it.
+      if (box.unchecked) {
+        count.unchecked++;
+        const often = /Where somebody checked, [^.]*\bcount\b[^.]*? for [^.]*\d/;
+        // Two counts that contradict each other say that instead.
+        const two = /contradict each other/.test(is.covers);
+        if (!/Census Bureau’s count/.test(found.summary) || !(two || (/nobody has checked/.test(is.covers) && (is.asks !== "level" || often.test(found.summary)))))
+          off("an unchecked number without its caution", way, name, is.covers, found.summary.slice(0, 200));
+      }
       // A part has to be called a part.
       if (is.category && !/^(?:only|everybody|all jobs|spending on )/.test(is.covers))
         off("a part without its name", way, name, is.covers);
@@ -250,3 +260,4 @@ console.log(count, `${all} wrong`);
 for (const [line, places] of [...wrong].slice(0, Number(process.env.SHOW ?? 40)))
   console.log(`- ${places.length} × ${line} | ${places[0].slice(0, 260)}`);
 assert.equal(all, 0);
+assert.ok(count.unchecked > 0, "no answer here is an unchecked number, so nothing was tested about them");

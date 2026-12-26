@@ -1,0 +1,3 @@
+/** What a city or a county in Washington's file spends on what people pay for by a bill of their own, and its short name. `UTILITIES` in
+    engine/export.py is the same list. The page of a place leaves these out of its first number, and the answer about spending says both. */
+export const PIPES: Record<string, string> = { 'Sewer and reclaimed water': 'sewer', 'Garbage and recycling': 'garbage', 'Electric or gas utility': 'power', 'Storm drainage': 'storm drains', 'Irrigation and reclamation': 'irrigation', 'Cable and internet': 'cable and internet', 'Combined utilities': 'combined utilities', Water: 'water' };

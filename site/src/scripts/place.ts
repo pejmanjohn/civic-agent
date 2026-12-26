@@ -1,10 +1,32 @@
 /* The page of a place. The line to copy at its end changes when somebody picks another document, or when somebody's agent
    already has the first one. Without a script, or when /live.json doesn't answer, the page stays as it is. */
 import { gave, onTheWay, RECORDS } from '../country/coming.ts';
+import { todayIn, zoneOf } from '../country/council-words.ts';
 import type { Live } from '../country/live.ts';
+import { search } from '../country/words.ts';
 import { townBox } from './town-box.ts';
 
 const add = document.getElementById('add'), line = document.getElementById('line-first'), page = document.querySelector<HTMLAnchorElement>('[data-send-page]'), every = [...document.querySelectorAll<HTMLAnchorElement>('[data-rec]')];
+/* The Worker sends the page of today (country/gate.ts). A tab that was left open, or comes back, can be older than its day. */
+const today = todayIn(zoneOf(location.pathname.slice(1, 3)));
+for (const e of document.querySelectorAll<HTMLElement>('[data-until]')) if (e.dataset.until! < today) e.remove();
+
+/** Does a word or a number stick out of its own box? */
+const over = (all: Iterable<HTMLElement>) => [...all].some((e) => e.offsetParent && e.scrollWidth > Math.ceil(e.getBoundingClientRect().width));
+/* A question in the header's box is about the place whose page it stands on. On a town's page it says so, where the name fits. */
+const its = document.querySelector('.town1 h1 [data-name]')?.textContent?.trim(), stage = document.querySelector<HTMLElement>('.stage1');
+function fit() {
+  for (const words of its ? document.querySelectorAll<HTMLElement>('.mast .hint span') : []) {
+    if (!words.offsetParent) continue;
+    const room = words.closest('.combo')!.querySelector('input')!.getBoundingClientRect().right - 14;
+    for (const says of [`Ask about ${its}`, 'Ask about this place', 'Ask a question', 'Ask', '']) { words.textContent = says; if (words.getBoundingClientRect().right <= room) break; }
+  }
+  /* Large letters: three buildings in a row, and then one. */
+  stage?.classList.remove('rows1', 'ones1');
+  for (const as of ['rows1', 'ones1']) if (stage && over(stage.querySelectorAll<HTMLElement>('.door b, .door .num1, .door small'))) stage.classList.add(as);
+}
+if (its) { fit(); void document.fonts.ready.then(fit); addEventListener('resize', fit); }
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Puts one document into the line, and lists the others. */
 function offer(a: HTMLAnchorElement) {
@@ -22,12 +44,20 @@ for (const a of every) a.addEventListener('click', (e) => {
   [...add!.querySelectorAll<HTMLElement>('[data-copy], [data-send]')].find((x) => x.offsetParent)?.focus({ preventScroll: true });
 });
 
-/* An address such as /or/eugene#budget goes to that document: to its line when it isn't here. Something inside a closed
-   part opens it. */
+/** Opens everything around an element, its building too, and brings it onto the screen. */
+function show(e: Element) {
+  const room = e.closest<HTMLElement>('[data-room]')?.dataset.room, door = room && document.querySelector<HTMLInputElement>(`.stage1 input[value="${room}"]`);
+  if (door) door.checked = true;
+  for (let shut = e.closest<HTMLDetailsElement>('details'); shut; shut = shut.parentElement!.closest('details')) shut.open = true;
+  (e.getClientRects().length ? e : e.closest('details') ?? e).scrollIntoView({ block: 'start' });
+}
+/* An address such as /or/eugene#budget goes to that document: to its line when it isn't here. People have sent such addresses to each other, so each
+   that ever worked still does. */
+const CALLED: Record<string, string> = { ask: '.stage1', receipt: '.slip', 'who-spends': '.slip-spent' };
 function arrive() {
-  const id = decodeURIComponent(location.hash.slice(1)), a = every.find((x) => x.dataset.rec === id), at = id && document.getElementById(id), shut = at && at.closest('details:not([open])');
-  if (a && !at) { offer(a); add!.querySelector('details')!.open = true; add!.scrollIntoView({ block: 'start' }); }
-  if (shut) { (shut as HTMLDetailsElement).open = true; at.scrollIntoView({ block: 'start' }); }
+  const id = decodeURIComponent(location.hash.slice(1)), a = every.find((x) => x.dataset.rec === id), at = id && (document.getElementById(id) ?? document.querySelector(CALLED[id] ?? 'never'));
+  if (at) show(at);
+  else if (a) { offer(a); show(line ?? a); }
 }
 arrive();
 addEventListener('hashchange', arrive);
@@ -58,9 +88,14 @@ function arrived(live: Live | undefined, name: string) {
     .map((g) => (link?.dataset.website && !g.with ? { ...g, needs: undefined } : g));
   const site = given.find((g) => g.state === 'shown')?.website;
   if (link && site) Object.assign(link, { href: site, textContent: link.textContent!.replace(/^Search the web for /, '') });
+  /* Each thing that is missing has a way to look for it on the town's own website. When that isn't the town's any more, none of them may lead there. What the county that runs its schools has (`data-of`) stays on the county's. */
+  if (live?.website_lost || site) for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-look]:not([data-of])')) {
+    const host = site && new URL(site).hostname.replace(/^www\./, '');
+    Object.assign(a, host ? { href: search(`site:${host} ${a.dataset.look}`), textContent: `Search ${host}` } : { href: a.dataset.search, textContent: 'Search the web' });
+  }
   for (const { fresh, says, website } of gave(given, name)) {
-    if (fresh) document.querySelector('.place-top h1')?.before(line(says, website));
-    else add?.querySelector('[data-says]')?.closest('p')?.after(line(says, website));
+    if (fresh) document.querySelector(':is(.place-top, .town1) h1')?.before(line(says, website));
+    else (add?.querySelector('[data-says]')?.closest('p') ?? add?.querySelector('h2'))?.after(line(says, website));
   }
 }
 if (add && place && !place.startsWith('_')) fetch('/live.json?place=' + place).then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
@@ -71,7 +106,7 @@ if (add && place && !place.startsWith('_')) fetch('/live.json?place=' + place).t
   const taken = new Set((live?.now ?? []).filter((n) => n.place === place).map((n) => n.record).concat(first.record)), says = add.querySelector('[data-says]');
   const now = Object.assign(document.createElement('p'), { className: 'now1', textContent: `${first.title} ${first.says}` });
   now.setAttribute('role', 'status');
-  says?.closest('p')!.before(now);
+  if (says) says.closest('p')!.before(now); else add.querySelector('h2')?.after(now);
   if (taken.has(every[0]?.dataset.rec ?? '')) add.querySelector('[data-soon]')?.remove();
   const free = every.find((x) => !taken.has(x.dataset.rec!));
   if (free && line && taken.has(add.querySelector<HTMLElement>('[data-give]')?.dataset.give ?? '')) offer(free);

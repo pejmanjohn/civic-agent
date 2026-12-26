@@ -36,6 +36,7 @@ const places = {
   "mi/flint": ["Flint", "city", "FY2024", "2024-06-30"], // police contradicted
   "mi/adrian": ["Adrian", "city", "FY2022", "2022-06-30"], // the largest part confirmed, and its amount contradicted
   "ut/centerville": ["Centerville", "city", "FY2022", "2022-06-30"], // an audit says something else about parks
+  "mi/albion": ["Albion", "city", "FY2024", "2023-12-31", { "Other services": 60e6 }], // the total contradicted, the largest line without a name
   "tx/districts/marfa-water": ["Marfa Water District", "district", "FY2022", "2022-06-30"],
   tx: ["Texas", "state", "FY2024", "2023-08-31"], // reviewed by the Bureau
 };
@@ -53,13 +54,13 @@ us.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,
   INSERT INTO categories(pk,category) VALUES(1,''); INSERT INTO places(id,name,kind,state,population) VALUES('us','United States','country','us',340000000),('mi','Michigan','state','mi',10000000),('ut','Utah','state','ut',3500000)`);
 const PEOPLE = 40_000;
 const usd = (n) => `$${n.toLocaleString("en-US")}`;
-for (const [id, [name, kind, period, through]] of Object.entries(places)) {
+for (const [id, [name, kind, period, through, more]] of Object.entries(places)) {
   const { lastInsertRowid: pk } = us
     .prepare("INSERT INTO places(id,name,kind,state,population) VALUES(?,?,?,?,?)")
     .run(id, name, kind, id.slice(0, 2), PEOPLE);
   us.prepare("INSERT OR IGNORE INTO periods(period,period_type) VALUES(?,'fiscal_year')").run(period);
   us.prepare("INSERT OR IGNORE INTO editions(status,through) VALUES('final',?)").run(through);
-  for (const [category, value] of Object.entries(spent)) {
+  for (const [category, value] of Object.entries({ ...spent, ...more })) {
     us.prepare("INSERT OR IGNORE INTO categories(category) VALUES(?)").run(category);
     us.prepare(
       "INSERT INTO observations SELECT ?,1,c.pk,p.pk,e.pk,? FROM categories c,periods p,editions e WHERE c.category=? AND p.period=? AND e.through=?",
@@ -95,6 +96,7 @@ mi.exec(`CREATE TABLE sources(id TEXT,publisher TEXT,title TEXT,url TEXT); CREAT
   INSERT INTO measures VALUES('mi/spending/spending','usd'),('mi/spending/police','usd');
   INSERT INTO figures VALUES('mi/allegan','mi/spending/spending','','fiscal_year','FY2025',64000000,'final','2025-06-30'),
     ('mi/allegan','mi/spending/spending','Money moved out to other accounts, and other financing uses','fiscal_year','FY2025',4000000,'final','2025-06-30'),
+    ('mi/albion','mi/spending/spending','','fiscal_year','FY2025',22000000,'final','2025-12-31'),
     ('mi/flint','mi/spending/police','','fiscal_year','FY2025',40000000,'final','2025-06-30')`);
 const env = { DB_us: adapt(us), DB_mi: adapt(mi), lost: async () => new Set() };
 const ask = async (id, topic, aspect = "level") => tell(await open(env, id), topicOf.get(topic), aspect);
@@ -120,6 +122,11 @@ test("a number that nobody has checked is told as about, with how often that cou
   assert.deepEqual([police.unchecked, police.big], [true, undefined]);
 });
 
+// Verdigris Township in Kansas: $2,000 for 276 people is $7.246. Its page has $7.25 and made "about $7.30" of it, and the answer said $7.20.
+test("two digits are made from what the page prints, whole dollars or cents, so that page and answer say the same", () => {
+  assert.deepEqual([1_449.6, 7.246, 7.25, 9.996, 0.044].map(rough), ["$1,500", "$7.30", "$7.30", "$10", "$0.04"]);
+});
+
 test("a confirmed number is told as before, and a state's is always confirmed", async () => {
   const a = await ask("mi/allen-park", "spending");
   assert.equal(a.say, "**$100 million** in the year ending June 2022.");
@@ -133,6 +140,11 @@ test("where another count disagrees, ours goes: the state's own number stands th
   assert.equal(total.say, "**$1,500** for each resident, or $60 million, in the year ending June 2025, by the state’s own count.");
   assert.match(total.line, /the one of the Michigan Department of Treasury\.$/);
   assert.equal(total.is.measure_id, "mi/spending/spending");
+  // "What does Albion spend the most on?" got everything it spent, by the state's count. That answers another question.
+  assert.match((await ask("mi/albion", "spending")).say, /by the state’s own count\.$/);
+  const albion = await ask("mi/albion", "biggest");
+  assert.equal(albion.say, "We can’t say. The Census Bureau’s count and the state’s own list don’t agree.");
+  assert.equal(albion.is.value, undefined);
   assert.match((await ask("mi/flint", "police")).say, /^\*\*\$1,000\*\* for each resident, or \$40 million, .* by the state’s own count\.$/);
   const parks = await ask("ut/centerville", "parks");
   assert.equal(parks.say, "**$93** for each resident, or $1.5 million, in the year ending June 2022, by the city’s own audit.");

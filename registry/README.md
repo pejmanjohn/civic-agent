@@ -65,6 +65,8 @@ python3 -I registry/named_places.py --cache "$HOME/.cache/government-roster"
 
 [town_schools.py](town_schools.py) writes [town-schools.tsv](evidence/town-schools.tsv) from the locked school geography file. It lists a district when it covers nearly all of a town, or when about 1,000 people or more live in both. Smaller overlaps are left out on purpose: a link that named one could point at a few homes. Run it after each rebuild.
 
+[water_areas.py](water_areas.py) writes [water-areas.tsv](evidence/water-areas.tsv) from the Census Bureau's Gazetteer Files of 2024. It lists a town when at least 15% of its area is water. The page of such a town has water in front of its street.
+
 ```sh
 python3 -I registry/town_schools.py "$HOME/.cache/government-roster"
 ```

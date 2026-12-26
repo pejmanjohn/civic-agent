@@ -6,6 +6,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { after, test } from "node:test";
 import { url, connect } from "./client.mjs";
 import { liveDb } from "./live-db.mjs";
+import { cardFile } from "../src/cards.ts";
+import { homeFile } from "../../site/src/country/home.ts";
 
 const pull = (id, step, number, more = {}) => ({
   id,
@@ -126,6 +128,13 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   assert.match(still.says, /<a data-website="known" [^>]*href="http:\/\/www\.cityofcondon\.com[^>]*>Condon’s website<\/a>/);
   assert.deepEqual([JSON.parse(goneJson.says).website, JSON.parse(stillJson.says).website], ["", "http://www.cityofcondon.com"]);
   for (const p of [gone, still, goneJson, stillJson]) assert.match(p.keep, /s-maxage=86400/, "It is known, so it is kept for a day.");
+  // Nor does the name of a file go around the page.
+  for (const path of ["/or/burns.html", "/or/burns/", "/or/burns/index.html?from=a"]) {
+    const r = await fetch(new URL(path, url), { redirect: "manual" });
+    assert.deepEqual([r.status, r.headers.get("location")], [307, "/or/burns" + new URL(path, url).search], path);
+  }
+  // The files that the Worker draws from still have the old address, and nobody gets in there.
+  for (const path of [cardFile("or/burns"), homeFile("or/burns")]) assert.equal((await fetch(new URL(path, url))).status, 404, path);
   const bend = live.now.find((n) => n.id === "or/bend/budget");
   assert.deepEqual(
     [bend.name, bend.place, bend.record, bend.pull],

@@ -1,6 +1,7 @@
 /* Everything the page of one place needs, from the national tables and one small file for its state.
    The site runs this while it is built. The Worker runs the same code when somebody opens a place that has no page of its own. */
 import { order } from './records.ts';
+import { labelled, retitled } from './titles.ts';
 import { SPENT, settled } from './settled.ts';
 import type { Card, Fact, Hands, Held, Kind, Named, News, Other, Sql, Square, View } from './types.ts';
 import { blue, called, its, noun } from './words.ts';
@@ -59,7 +60,7 @@ export function holds(card: Card): View['held'] {
   return Object.fromEntries(Object.entries(card.squares).filter(([, s]) => s.own === 'loaded').map(([record, s]): [string, Held] => {
     /* The source of the number that is shown. For one that shows none, the nearest. */
     const from = s.say?.source ?? leading(card, record, s);
-    return [record, { ...(s.say ? { question: s.say.question, answer: blue(s.say.answer) } : { question: PLAIN, answer: card.sources?.find((t) => t.id === from)?.title ?? 'Its own records' }), title: card.sources?.find((t) => t.id === from)?.title ?? '', href: `/${from}` }];
+    return [record, { ...(s.say ? { question: labelled(from, retitled(from, s.say.question), card.kind), answer: blue(s.say.answer) } : { question: PLAIN, answer: card.sources?.find((t) => t.id === from)?.title ?? 'Its own records' }), title: card.sources?.find((t) => t.id === from)?.title ?? '', href: `/${from}` }];
   }));
 }
 

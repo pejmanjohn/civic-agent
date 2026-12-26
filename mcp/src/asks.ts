@@ -14,6 +14,8 @@ import {
 } from "../../site/src/country/checked.ts";
 import { INSIDE, most, OTHER } from "../../site/src/country/most.ts";
 import { NEW } from "../../site/src/country/seats.ts";
+import type { Near } from "../../site/src/country/view.ts";
+import { keeping } from "./kept.ts";
 import { doubted as tooWrong, partOfIt, TOP } from "../../site/src/country/settled.ts";
 import type { Kind } from "../../site/src/country/types.ts";
 import { rated } from "../../site/src/lib/format.ts";
@@ -24,7 +26,7 @@ import { extras } from "./subjects.ts";
 import { taxTopics } from "./taxes.ts";
 import { taxWhy as taxUp } from "./tax-up.ts";
 import { receiptTopic } from "./receipt-answer.ts";
-import { ownCount } from "./own-spending.ts";
+import { EARLY, NOT_IN, ownCount, UTILITIES, utilities } from "./own-spending.ts";
 import { wrongTooOften as tooOften } from "./unsure.ts";
 import { sentences } from "../../site/src/country/words.ts";
 
@@ -74,6 +76,8 @@ export type Said = {
   at?: string;
   /** Where it was read, when that isn't the file of its number. */
   source?: { name: string; url: string; page: string };
+  /** What decides if somebody gets a break, one short line each. The page draws them in the place of `line`, which has them, too. */
+  steps?: { rows: { what: string; say: string }[]; rest: string };
   /** Why a bill goes up: the rows and what to look for at home. The page draws it in the place of `line`. */
   rise?: Rise;
   /** Where property tax goes, as the receipt that opens the page of a place. */
@@ -464,7 +468,7 @@ function service(
           b.skipped(f),
           b.isLocal(money_ + "spending", category) &&
             f.status === "provisional" &&
-            "It is what the place told the state auditor, and it can still change.",
+            EARLY,
           each && !each.above(least) && "That is very little, and we don’t know why.",
         ),
         as_of: bare(when(f)),
@@ -497,6 +501,8 @@ function spentOver(b: Book, category: string, what: string, question: string): S
     );
   const cut = b.since(measure, category).from;
   const newest = list.at(-1);
+  // Water rates go up and a new sewer plant opens, and "9.9% more" is about these, too.
+  const pipes = local && !category && newest?.amount.exact !== undefined && utilities(b, newest, newest.amount.exact, b.residents(newest));
   // A change needs both of its years. If one of them isn't what the state counted, it has no direction.
   const wrong = (f: Spent): Said => ({
     question,
@@ -562,6 +568,8 @@ function spentOver(b: Book, category: string, what: string, question: string): S
         way !== "same" && inSame(t, money),
         way === "mixed" && between(t.same, money),
         !way && leapt,
+        pipes && `${cap(pipes.names)} ${/ and |s$/.test(pipes.names) ? "are" : "is"} in it.`,
+        local && !category && NOT_IN,
         later,
       ),
       cannot:
@@ -632,7 +640,9 @@ const spending: Topic = {
             .filter(([c]) => (b.spent(c).find((x) => x.period === f.period)?.amount.over(amount) ?? 0) >= 0.1)
             .map(([, words]) => words);
     const sure = amount.exact !== undefined;
-    const part = b.isLocal(money_ + "spending") ? "" : partOfIt(b.spentIn(f.period), f, each, b.place);
+    const local = b.isLocal(money_ + "spending");
+    const part = local ? "" : partOfIt(b.spentIn(f.period), f, each, b.place);
+    const pipes = local && sure ? utilities(b, f, amount.exact!, people) : undefined;
     return {
       question,
       say: sure
@@ -641,7 +651,9 @@ const spending: Topic = {
           ? amount.tell((all, one) => `**${cap(all)}**, or ${plain(one)} for each resident, ${when(f)}, ${COUNT}.`, each)!
           : amount.tell((all) => `**${cap(all)}**, ${when(f)}, ${COUNT}.`)!,
       line: join(
-        sure && each && `That is ${each.says} for each resident.`,
+        sure && each && `That is ${each.says} for each resident${pipes ? `, and ${pipes.without} without ${pipes.names}` : ""}.`,
+        local && NOT_IN,
+        local && f.status === "provisional" && EARLY,
         b.parish(f) && `That is for all of ${b.parish(f)}, which it also governs.`,
         b.skipped(f),
         part,
@@ -656,6 +668,31 @@ const spending: Topic = {
     };
   },
   over: (b) => spentOver(b, "", "total spending", `Is ${b.name} spending more or less than before?`),
+};
+
+/** The same page of the auditor's file, only for what people pay for by a bill of their own. No subject of its own: the answer about
+    spending has the same two amounts, and it is where this one leads. */
+export const utilitySpending: Topic = {
+  ...spending,
+  over: undefined,
+  tell(b) {
+    const got = b.spends();
+    if (!got || !("f" in got) || !b.isLocal(money_ + "spending") || got.f.amount.exact === undefined) return;
+    const { f } = got;
+    const u = utilities(b, f, got.f.amount.exact, b.residents(f));
+    if (!u) return;
+    const { amount: _, ...rest } = f;
+    return {
+      question: `How much does ${b.name} spend on utilities?`,
+      say: `**${u.each}** for each resident, or ${money(u.value)}, ${when(f)}.`,
+      line: join(`That is for ${u.names}.`, NOT_IN, f.status === "provisional" && EARLY),
+      as_of: bare(when(f)),
+      f: { ...rest, value: u.value, category: UTILITIES },
+      covers: `only ${u.names}`,
+      big: u.each,
+      tells: "spent on utilities for each resident",
+    };
+  },
 };
 
 const income: Record<string, string> = {
@@ -894,7 +931,8 @@ const biggest: Topic = {
     const by = (a: Amount) => `${when(all)}${a.exact === undefined ? `, ${COUNT}` : ""}`;
     if (rest && !sure) {
       const share = rest.amount.of(all.amount);
-      if (!share.says) return disagree(b, question, "spending");
+      // What it spent in all is another question. That stood here for Brown County, as if it were what it spends the most on.
+      if (!share.says) return { question, say: DISAGREE, covers: "nothing, because two counts don’t agree", lacks: "budget" };
       const second = next?.amount.says && !unnamed(next.f, b.kind) ? `, and ${next.name}, with ${next.amount.says}` : "";
       return {
         question,
@@ -1274,6 +1312,16 @@ function rateOf(b: Book) {
       : county && "The county has a rate of its own on the same bill.",
   };
 }
+/** Every place's rate in a few states, from the state's own list. The site's build finds the middle one (site/src/country/near.ts), so nobody has to
+    read a thousand rows for it. */
+const middles = keeping<NonNullable<Near["peers"]>>();
+const rateLists = (env: Databases, state: string) =>
+  middles(state, async () => {
+    // The asset binding only uses the path.
+    const file = await env.ASSETS.fetch(`http://localhost/near/${state}.json`);
+    const { peers = {} } = file.ok ? await file.json<Near>() : {};
+    return Object.fromEntries(Object.entries(peers).filter(([question]) => question.startsWith("Property tax rate")));
+  });
 /** For each $100, as most states write it. New York and Washington write it for each $1,000. */
 const taxRate: Topic = {
   id: "tax-rate",
@@ -1284,18 +1332,31 @@ const taxRate: Topic = {
   fromState: "property tax rate",
   read: { wa: "where-property-tax-goes" },
   next: ["tax-bill", "property-tax", "biggest"],
+  async load(env, b) {
+    const { f } = rateOf(b) ?? {};
+    const state = b.id.split("/")[0];
+    b.middle = undefined;
+    if (!f?.value || f.measure !== `${state}/taxes/rate`) return;
+    const lists = await rateLists(env, state).catch(() => ({}) as NonNullable<Near["peers"]>);
+    // Of the same year only.
+    b.middle = Object.entries(lists).find(([question]) => question.endsWith(`, ${f.period}`))?.[1][b.kind as Kind];
+  },
   tell(b) {
     const got = rateOf(b);
     if (!got) return;
     const { f, together, others } = got;
     const of = `for each ${f.unit === "percent" ? "$100" : "$1,000"} of a home’s taxable value, ${when(f)}`;
     const rate = f.unit === "percent" ? rated(f.value) : "$" + f.value.toFixed(2);
+    const alike = { county: "counties", school: "school districts" }[b.kind as string] ?? "places like it";
+    // "Is that high?" is what people ask next.
+    const middle = b.middle && f.value > 0 && `Of ${count(b.middle.n)} ${alike} in ${b.place.stateName}, the middle one ${together ? "has" : "charges"} ${b.middle.middle}.`;
     return {
       question: `What is the property tax rate in ${b.name}?`,
       say: f.value ? `**${rate}** ${of}.` : `The ${noun(b)} itself charged **nothing** ${when(f)}.`,
       line: together
-        ? `That is for the county, the schools and ${b.name} together. Special districts, such as one for fire, can add their own.`
+        ? join(middle, `That is for the county, the schools and ${b.name} together. Special districts, such as one for fire, can add their own.`)
         : join(
+            middle,
             f.value > 0 && `It is only what the ${noun(b)} itself charges.`,
             others,
             f.measure.startsWith("ny/") &&
@@ -2121,7 +2182,8 @@ const congress: Topic = {
     const [, split, parts] = /^(.* is split between \d+ U\.S\. House districts): (.*)$/.exec(first) ?? [];
     return {
       question: `Who represents ${b.name} in Congress?`,
-      ...(one && one !== "empty seat" && { word: one + "." }),
+      // "Robert F. Onder, Jr." has its period already.
+      ...(one && one !== "empty seat" && { word: one.replace(/\.$/, "") + "." }),
       // Their name is the word, so the sentence doesn't say it again.
       say: cap(
         split
@@ -2207,14 +2269,18 @@ const water: Topic = {
             ? `Have the water systems of ${b.name} broken health rules?`
             : `Has drinking water in ${b.name} broken health rules?`,
         say: `${
-          broke.value
+          all.value === 1
+            ? `Its **one** water system ${broke.value ? "broke a health rule" : "isn’t listed with a broken health rule"} in five years.`
+            : broke.value
             ? `**${count(broke.value)}** of its ${count(all.value)} water systems broke a health rule in five years.`
             : `None of its **${count(all.value)}** water systems is listed with a broken health rule in five years.`
         } The records can’t say if it is safe today.`,
         line: join(
-          !!still?.value && `At ${count(still.value)}, one is still open.`,
+          !!still?.value && (all.value === 1 ? "One is still open." : `At ${count(still.value)}, one is still open.`),
           !!unsure?.value &&
-            `Another ${count(unsure.value)} missed a test, so nobody can be sure about those.`,
+            (all.value === 1
+              ? "It missed a test, so nobody can be sure."
+              : `Another ${count(unsure.value)} missed a test, so nobody can be sure about those.`),
           b.kind !== "tribe"
             ? "Ask about a town for its own system."
             : b.id === "tribes/navajo-nation"
@@ -2224,7 +2290,12 @@ const water: Topic = {
         as_of: "October 2021 to September 2026",
         f: broke,
         big: count(broke.value),
-        tells: `of ${count(all.value)} water systems broke a health rule in five years`,
+        tells:
+          all.value === 1
+            ? broke.value
+              ? "water system, and it broke a health rule in five years"
+              : "broken health rules listed for its one water system in five years"
+            : `of ${count(all.value)} water systems broke a health rule in five years`,
       };
     }
     const fact = b.fact("water");

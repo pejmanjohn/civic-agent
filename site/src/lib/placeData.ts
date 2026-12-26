@@ -77,7 +77,7 @@ const GAP = 'Difference between FIT headline and service accounts';
 /* Cities have police and counties have a sheriff. The filing puts both under one name. */
 const serviceName = (name: string, city: boolean) => (name === GAP ? 'Not assigned to a service' : name === 'Police and sheriff' ? (city ? 'Police' : 'Sheriff') : name);
 /** Short names for the utilities, for lists in a sentence. */
-export const PIPES: Record<string, string> = { 'Sewer and reclaimed water': 'sewer', 'Garbage and recycling': 'garbage', 'Electric or gas utility': 'power', 'Storm drainage': 'storm drains', 'Irrigation and reclamation': 'irrigation', 'Cable and internet': 'cable and internet', 'Combined utilities': 'combined utilities', Water: 'water' };
+export { PIPES } from './utilities.ts';
 
 export interface Service { name: string; each: number; utility: boolean; flagged: boolean }
 export interface Row {

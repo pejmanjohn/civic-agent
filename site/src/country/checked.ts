@@ -70,6 +70,8 @@ export function caution(kind: string, item: Item | undefined, far?: Far): string
   if (item === 'biggest' && mine) return `Where somebody checked, that count named the wrong one for ${often(kind, item)}.`;
   return mine ? `Where somebody checked, that count was off by a quarter or more for ${often(kind, item)}.` : `Where somebody checked, the totals of that count were off by a quarter or more for ${often(kind, 'spending')}.`;
 }
+/** How each of these cautions begins, for whoever puts it under its number and not behind it. */
+export const CAREFUL = 'For each resident that is at least (?:twice|10 times) |Where somebody checked,|Nobody has checked ';
 /** The same, where nothing before it has named the count. */
 export const cautionAlone = (kind: string, item: Item | undefined, far?: Far): string => caution(kind, item, far).replace(/\bthat count\b/, 'the Census Bureau’s count').replace(/(such numbers|totals this high) /, '$1 in the Census Bureau’s count ');
 export const DISAGREE = 'We can’t say. The Census Bureau’s count and the state’s own list don’t agree.';
@@ -77,8 +79,8 @@ export const DISAGREE = 'We can’t say. The Census Bureau’s count and the sta
 /** Two digits are all that such a number can carry: $2,400, $450 million. */
 export function rough(n: number): string {
   if (!n) return '$0';
-  /* Whole dollars first, because the page has only those: $1,450 is $1,500 there and here. */
-  const whole = n >= 10 ? Math.round(n) : n, two = twoDigits(whole);
+  /* Whole dollars first, and cents under $10, because the page has only those: $1,450 is $1,500 there and here, and $7.246 is $7.30. */
+  const whole = n >= 10 ? Math.round(n) : Math.round(n * 100) / 100, two = twoDigits(whole);
   return n >= 1000 ? money(two) : `$${n >= 10 ? fixed(two) : fixed(two, 2).replace(/\.00$/, '')}`;
 }
 const twoDigits = (n: number) => { if (!n) return 0; const size = 10 ** (Math.floor(Math.log10(Math.abs(n))) - 1); return Math.round(n / size) * size; };

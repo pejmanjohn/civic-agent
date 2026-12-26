@@ -65,7 +65,7 @@ const names: Record<string, string> = {
   reading: "reading",
   "tax-rate": "property tax rate",
 };
-const nameFor = (id: string) =>
+export const nameFor = (id: string) =>
   names[id] ?? (topicOf.has(id) ? called[id]?.replace(/^the /, "") : undefined);
 
 /** These are in the name of every amount. "What do schools spend on each student" isn't about "Fire spending". */

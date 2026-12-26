@@ -1,0 +1,190 @@
+/* What the page of a place knows about it, and in which building of the picture each question lives. The answers are worked out before the
+   site is built, by the code that writes /answer (mcp/src/homes.ts), so the page says what the answer says, word for word. Nothing here has a
+   number. No Node, no Astro and no database, because the Worker runs this too. */
+import type { Row } from './rows.ts';
+import type { Card, Fact, Kind, Named, RecordId } from './types.ts';
+import { nextDay } from './gate.ts';
+import { day } from './words.ts';
+
+/** One answer: its subject, the short answer with the number between ** marks, when it is from, who says it, the same number for the whole state,
+    for a sum of money that somebody has confirmed what it is for each resident, what belongs right under it (how often such a number is wrong, what is in it,
+    or what was counted), and the last day on which it holds. */
+export type Lit = [id: string, say: string, when: string, by: string, state: string, each: string, under: string, until: string];
+/** A change that has its day, read out of the answer that says so. Once the day is over the page doesn't tell it. */
+export interface Soon { id: string; now: string; then: string; day: string }
+/** A line of /homes/<state>/<nn>.json. Only what is the place's own: its schools and its county have lines of their own. */
+export interface Home {
+  a: Lit[];
+  /** The questions behind the names under "Not here yet" that /ask was asked for this place, and had no answer to. Only these can be missing. */ none: string[];
+  /** The district that runs its schools, and the county its other numbers are counted in. */ s?: string; c?: string;
+  /** Its counties, the one it is mostly in first, and the districts that teach there. */ names: Named[];
+  /** The other place of its name, such as the Town of Naples around the village. */ twin?: Named;
+  /** Its receipt for property tax, and for a county who spends all the money there, as the tables have them. */ money?: Fact[];
+  /** Who keeps some of its records, or all of them: New York City runs the Bronx. The card says which records (`elsewhere`), and this is what they are called. */ run?: Named[];
+  soon?: Soon; /** The name of its state, and what it is in the Census Bureau's words. */ state: string; does?: string;
+  /** Of a county that runs schools, its website: what a town's page has nothing on, it looks for there. */ web?: string;
+  /** Answers whose number lies far from those of places like it, of the same kind and about its size. They never stand under a building. */ far?: string[];
+  /** How much of its area is water, when that is a lot. Census Bureau, Gazetteer of 2024. */ water?: number;
+}
+/** A file has each office, and each sentence that several places share, once in `by`. An answer has its place in that list. `v` is the format, and `n` is how many
+    answers the place has, so that a line with fewer shows it. */
+type Told = string | number;
+export interface HomeFile { v: string; by: string[]; places: Record<string, Omit<Home, 'a' | 'none'> & { n: number; /** With a space between them. */ none: Told; a: [string, Told, Told, number, string?, string?, Told?, string?][] }> }
+const hash = (text: string) => { let h = 0x811c9dc5; for (const byte of new TextEncoder().encode(text)) h = Math.imul(h ^ byte, 0x01000193); return h >>> 0; };
+/** The file that has a place's line. The same sixty-four that /cards uses. */
+export const homeFile = (id: string): string => `/homes/${id.split('/')[0]}/${(hash(id) & 63).toString(16).padStart(2, '0')}.json`;
+
+export type Room = 'homes' | 'hall' | 'police' | 'schools' | 'water' | 'people';
+interface Ask {
+  id: string; /** In the words of somebody who lives there. */ q: string;
+  /** What a bar is called when the state has the number, too. `rate` is the answer that has the number for a fair comparison. */ bar?: string; rate?: string;
+  /** Counted for the whole county, or by the school district. */ from?: 'c' | 's';
+}
+interface Building {
+  id: Room; name: string; /** Over its answers. */ title: string;
+  /** The number under its name: the first of these that is here. One that says if things go well comes before one that only says how much. */
+  sign: [ask: string, counts: string, /** On a phone, where six buildings stand in a row: two lines of about nine letters. The building itself says it exactly. */ word: string][];
+  asks: Ask[];
+}
+const HOMES: Building = { id: 'homes', name: 'Homes', title: 'What it costs to live here', sign: [['rent', 'rent and utilities', 'rent|a month'], ['home-value', 'the middle home', 'a home'], ['tax-bill', 'property tax a year', 'tax|a year']], asks: [
+  { id: 'rent', q: 'What does it cost to rent?', bar: 'Rent and utilities for a month' }, { id: 'tax-bill', q: 'What does a homeowner pay in property tax?', bar: 'Property tax on a home for a year' }, { id: 'home-value', q: 'What is a home worth?', bar: 'What owners think a home is worth' }, { id: 'own-home', q: 'How many households own their home?', bar: 'Households that own their home' },
+  { id: 'property-tax-why', q: 'Why is property tax going up?' }, { id: 'sales-tax', q: 'What is the sales tax?' }, { id: 'home-tax-seniors', q: 'Do older people pay less property tax?' }, { id: 'home-tax-appeal', q: 'How do I appeal what my home is valued at?' }, { id: 'tax-rate', q: 'What is the city’s own property tax rate?' }, { id: 'property-tax', q: 'How much property tax does the city bill?' }, { id: 'receipt', q: 'Where does the property tax go?' }, { id: 'internet', q: 'How many homes have broadband?', bar: 'Homes with broadband' }] };
+const PEOPLE: Building = { id: 'people', name: 'People', title: 'Who lives here', sign: [['income', 'a household in a year', 'income|a year'], ['poverty', 'live in poverty', 'live in|poverty'], ['unemployment', 'of workers have no job', 'no job'], ['college', 'finished college', 'finished|college'], ['people', 'people', 'people']], asks: [
+  { id: 'income', q: 'What do people earn?', bar: 'The middle household earns in a year' }, { id: 'poverty', q: 'How many live in poverty?', bar: 'Live in poverty' }, { id: 'unemployment', q: 'How many are out of work?', bar: 'Want to work and have no job', from: 'c' }, { id: 'college', q: 'How many adults finished college?', bar: 'Adults who finished college' }, { id: 'health-insurance', q: 'How many have no health insurance?', bar: 'No health insurance' },
+  { id: 'born-abroad', q: 'How many were born abroad?', bar: 'Born abroad' }, { id: 'age', q: 'How old are people?', bar: 'Half are older than' }, { id: 'commute', q: 'How long is the trip to work?', bar: 'Trip to work, one way' }, { id: 'child-poverty', q: 'How many children live in poverty?', bar: 'Children in poverty' }, { id: 'weekly-pay', q: 'What does a job pay?', bar: 'What a job pays in a week', from: 'c' }, { id: 'people', q: 'How many people live here?' }, { id: 'homeless', q: 'How many people have no home?', from: 'c' }] };
+const WATER: Building = { id: 'water', name: 'Water', title: 'The water', sign: [['water', 'rules broken', 'rules|broken']], asks: [{ id: 'water', q: 'Has the drinking water broken health rules?' }, { id: 'water-spending', q: 'What is spent on water and sewers?' }] };
+const SCHOOLS: Building = { id: 'schools', name: 'Schools', title: 'The schools', sign: [['math', 'meet the math standard', 'meet|math'], ['graduation', 'finish high school', 'finish|school'], ['per-student', 'for each student', 'for each|student'], ['class-size', 'students for each teacher', 'students|a teacher'], ['students', 'students', 'students']], asks: [
+  { id: 'math', q: 'How many meet the state’s standard in math?', bar: 'Meet the standard in math', from: 's' }, { id: 'reading', q: 'How many meet the state’s standard in reading?', bar: 'Meet the standard in reading', from: 's' }, { id: 'graduation', q: 'How many finish high school?', bar: 'Finish high school in four years', from: 's' }, { id: 'per-student', q: 'What is spent on each student?', bar: 'Spent on each student', from: 's' }, { id: 'class-size', q: 'How many students are there for each teacher?', bar: 'Students for each teacher', from: 's' }, { id: 'teacher-pay', q: 'What do teachers earn?', from: 's' },
+  { id: 'students', q: 'How many students are there?', from: 's' }, { id: 'school-money', q: 'Who pays for the schools?', from: 's' }, { id: 'teachers', q: 'How many teachers are there?', from: 's' }, { id: 'schools', q: 'How many schools are there?', from: 's' }] };
+const POLICE: Building = { id: 'police', name: 'Police', title: 'Police and fire', sign: [['crime-rate', 'violent crimes per 1,000', 'violent|in 1,000'], ['property-crime-rate', 'property crimes per 1,000', 'thefts|in 1,000'], ['crime', 'violent crimes', 'violent|crimes'], ['police-staff', 'work in police', 'jobs']], asks: [
+  { id: 'crime', q: 'How much violent crime is there?', bar: 'Violent crimes for every 1,000 people', rate: 'crime-rate' }, { id: 'property-crime', q: 'How much property crime is there?', bar: 'Property crimes for every 1,000 people', rate: 'property-crime-rate' }, { id: 'crimes-solved', q: 'How many violent crimes are solved?' }, { id: 'vehicle-theft', q: 'How many cars are stolen?' }, { id: 'burglary', q: 'How many burglaries are there?' }, { id: 'robbery', q: 'How many robberies are there?' }, { id: 'assault', q: 'How many serious assaults are there?' }, { id: 'murder', q: 'How many murders are there?' },
+  { id: 'police', q: 'What do the police cost?' }, { id: 'police-staff', q: 'How many people work in the police?' }, { id: 'fire', q: 'What does the fire department cost?' }, { id: 'fire-staff', q: 'How many people work in the fire department?' }, { id: 'police-pay', q: 'What are the police paid?' }, { id: 'fire-pay', q: 'What is the fire department paid?' }] };
+const HALL: Building = { id: 'hall', name: 'City hall', title: 'The city’s money, and who votes', sign: [['spending', 'spent for each resident', 'spent|a person'], ['voted', 'of adult citizens voted', 'voted'], ['staff', 'full time jobs', 'full time|jobs']], asks: [
+  { id: 'spending', q: 'How much does the city spend?' }, { id: 'biggest', q: 'What does it spend the most on?' }, { id: 'debt', q: 'What does it owe?' }, { id: 'money-in', q: 'Where does its money come from?' }, { id: 'voted', q: 'How many people vote?', bar: 'Adult citizens who voted', from: 'c' }, { id: 'congress', q: 'Who represents us in Congress?' }, { id: 'roads', q: 'What does it spend on roads?' }, { id: 'parks', q: 'What does it spend on parks?' }, { id: 'staff', q: 'How many people work for the city?' },
+  { id: 'libraries', q: 'What does it spend on libraries?' }, { id: 'transit', q: 'What does it spend on buses and trains?' }, { id: 'jails', q: 'What does it spend on jails and courts?' }, { id: 'health', q: 'What does it spend on health?' }, { id: 'building', q: 'What does it spend on building?' }, { id: 'interest', q: 'What does it pay in interest?' }, { id: 'pay', q: 'What does it pay its workers?' },
+  { id: 'registered', q: 'How many are registered to vote?', from: 'c' }, { id: 'how-people-vote', q: 'How do people vote?', from: 'c' }, { id: 'federal-money', q: 'How much federal money comes here?', from: 'c' }, { id: 'governments', q: 'How many public bodies serve us?', from: 'c' }] };
+/** A school district has an office of its own, and the homes and the people in it. */
+const OFFICE: Building = { id: 'hall', name: 'Money', title: 'The district’s money', sign: [['school-money', 'from the state', 'from state'], ['spending', 'spent for each resident', 'spent|a person'], ['staff', 'full time jobs', 'jobs']], asks: [
+  { id: 'school-money', q: 'Who pays for the schools?' }, { id: 'spending', q: 'How much does the district spend?' }, { id: 'debt', q: 'What does it owe?' }, { id: 'property-tax', q: 'How much property tax does it bill?' }, { id: 'tax-rate', q: 'What is its own property tax rate?' }, { id: 'staff', q: 'How many people work for it?' }, { id: 'pay', q: 'What does it pay its workers?' }, { id: 'interest', q: 'What does it pay in interest?' }, { id: 'congress', q: 'Who represents us in Congress?' }] };
+const only = (b: Building, but: string[]): Building => ({ ...b, asks: b.asks.filter((x) => !but.includes(x.id)) });
+const TOWN = [HOMES, HALL, POLICE, SCHOOLS, WATER, PEOPLE];
+const ROOMS: Partial<Record<Kind, Building[]>> = { city: TOWN, town: TOWN, county: TOWN, tribe: [HALL, WATER, PEOPLE], school: [only(SCHOOLS, ['school-money']), OFFICE, only(HOMES, ['property-tax-why', 'sales-tax', 'home-tax-seniors', 'home-tax-appeal', 'tax-rate', 'property-tax', 'receipt']), PEOPLE] };
+/** The kinds of place whose page is drawn like this. A special district does one job, and a state has a map. */
+export const hasHome = (kind: Kind) => !!ROOMS[kind];
+/** Every answer that a page can ask for. */
+export const asked = [...new Set([...TOWN, OFFICE].flatMap((b) => b.asks.flatMap((x) => [x.id, ...(x.rate ? [x.rate] : [])])))];
+
+/* What the reader below expects of a line. Whoever adds a field to Home or to Lit has to add it here, or the types don't fit, and with it the format gets a new
+   name by itself. So does a new question. A file of another format goes unread, and the page is drawn from the tables. */
+const LIT = ['id', 'say', 'when', 'by', 'state', 'each', 'under', 'until'] as const satisfies { readonly length: Lit['length'] };
+type Check = 'told' | 'text' | 'text?' | 'number?' | 'list' | 'list?' | 'names' | 'names?' | 'name?' | 'soon?';
+const LINE = { n: 'number?', a: 'list', none: 'told', names: 'names', state: 'text', s: 'text?', c: 'text?', twin: 'name?', run: 'names?', money: 'list?', soon: 'soon?', does: 'text?', web: 'text?', far: 'list?', water: 'number?' } as const satisfies Record<keyof Home | 'n', Check>;
+const named = (x: unknown) => typeof (x as Named | null)?.id === 'string' && typeof (x as Named).name === 'string', soonIs = (x: unknown) => ['id', 'now', 'then', 'day'].every((k) => typeof (x as Record<string, unknown> | null)?.[k] === 'string');
+const IS: Record<string, (x: unknown) => boolean> = { told: (x) => typeof x === 'string' || typeof x === 'number', text: (x) => typeof x === 'string', number: (x) => typeof x === 'number', list: Array.isArray, names: (x) => Array.isArray(x) && x.every(named), name: named, soon: soonIs };
+const known = new Set(asked);
+/** A place's line, when it is of this format and all of it is there: as many answers as it says it has, each of them once, for a window that the page has. It is ours, and
+    still it can come cut off, from another version, or with a hole. Then there is none, and the page is drawn from the tables, which is plainer, and there. */
+export function homeIn(file: HomeFile | undefined, id: string): Home | undefined {
+  const h = file?.v === FORMAT ? file.places?.[id] : undefined, by = file?.by;
+  if (!h || !Array.isArray(by) || !Object.entries(LINE).every(([k, is]) => { const x = h[k as keyof typeof h]; return x === undefined ? is.endsWith('?') : IS[is.replace('?', '')]!(x); })) return undefined;
+  if (h.a.length !== h.n || new Set(h.a.map((l) => l?.[0])).size !== h.n) return undefined;
+  const text = (t: Told) => (typeof t === 'number' ? by[t] : t), a: Lit[] = [];
+  for (const line of h.a) {
+    if (!Array.isArray(line)) return undefined;
+    const [ask, say, when, who, state = '', each = '', under = '', until = ''] = line, whole = [ask, text(say), text(when), text(who), state, each, text(under), until];
+    if (!known.has(ask) || whole.some((x) => typeof x !== 'string')) return undefined;
+    a.push(whole as Lit);
+  }
+  /* Two answers need something that isn't in them: the receipt its amounts, for your own bill, and a seat in Congress the last day of its term. Puerto Rico's
+     member stays for four years, so nothing ends there. */
+  if (a.some(([ask, , , , , , , until]) => (ask === 'receipt' && !h.money) || (ask === 'congress' && !until && !id.startsWith('pr/')))) return undefined;
+  const none = text(h.none);
+  return typeof none === 'string' ? { ...h, a, none: none.split(' ').filter(Boolean) } : undefined;
+}
+
+/** The answers whose number can stand under a building. */
+export const signs = new Set([...TOWN, OFFICE].flatMap((b) => b.sign.map(([id]) => id)));
+
+/** What nobody has brought yet. `id` is its page, such as /wa/mercer-island/ask/council, which says who has it. */
+export interface Gap { id: string; /** What it is called in its building, in a word or three: "Not here yet: test results, graduation". */ name: string; /** What to type into a search on its own website. */ find: string; room: Room; record: RecordId; q: (what: string) => string; have: string; /** What a line of a state's own file says that says it, too: "Total school spending" stands in the same building. */ said?: RegExp; /** The questions behind it, when they aren't called like it. It is missing only where /ask has no answer to any of them. */ asks?: string[]; /** What fills it besides an answer. "held": its record is the thing itself, so nothing is missing where we have any of it, such as a budget. "brought": a document of that kind that people brought. Without either, a document of its record says something else: a list of services doesn't say how fast the police come. */ by?: 'held' | 'brought'; /** A count that nobody can send us for so small a place. Its county can have one. */ counted?: true; kinds?: Kind[] }
+const LOCAL: Kind[] = ['city', 'town'], RUN: Kind[] = ['city', 'town', 'county'];
+/** What people ask for first comes first, here and on the page. */
+export const GAPS: Gap[] = [
+  { id: 'council', name: 'the council', find: 'city council members', room: 'hall', record: 'officials', q: (w) => (w === 'school district' ? 'Who is on the school board?' : LOCAL.includes(w as Kind) || /village|borough|township/.test(w) ? `Who runs the ${w}, and who is on the council?` : w === 'tribe' ? 'Who is on the tribal council?' : `Who runs the ${w}?`), have: 'the names', by: 'held' },
+  { id: 'tests', name: 'test results', find: 'state test results', room: 'schools', record: 'results', q: () => 'How do students do on tests?', have: 'the results', asks: ['math', 'reading'], by: 'brought' },
+  { id: 'spending', name: 'spending', find: 'annual financial report', room: 'hall', record: 'spending', q: (w) => `What did the ${w} spend its money on?`, have: 'confirmed numbers', asks: ['spending', 'biggest'], by: 'brought', said: /^(?!Budgeted|Approved|Planned).*\bspen(?:t|ding)\b/i },
+  { id: 'budget', name: 'the budget', find: 'adopted budget', room: 'hall', record: 'budget', q: (w) => `What does the ${w} plan to spend this year?`, have: 'the budget', by: 'held' },
+  { id: 'minutes', name: 'meetings', find: 'council meeting calendar', room: 'hall', record: 'meetings', q: () => 'When is the next meeting, and when can I speak?', have: 'the meetings', by: 'held' },
+  { id: 'decisions', name: 'votes', find: 'council votes minutes', room: 'hall', record: 'laws', q: (w) => (w === 'school district' ? 'How did each member of the board vote?' : 'What was decided, and who voted for it?'), have: 'the votes', by: 'held' },
+  { id: 'debt', name: 'debt', find: 'audit financial statements', room: 'hall', record: 'audits', q: (w) => `What does the ${w} owe?`, have: 'the audit', by: 'brought', said: /^Bonds still to be repaid/ },
+  { id: 'results', name: 'election results', find: 'election results', room: 'hall', record: 'elections', q: () => 'Who ran for office here, and who won?', have: 'the results', by: 'held' },
+  { id: 'crime', name: 'crime', find: 'crime statistics', room: 'police', record: 'results', q: () => 'How much crime is there?', have: 'a count', asks: ['crime', 'property-crime'], by: 'brought', said: /\bcrimes reported\b/i, kinds: RUN },
+  { id: 'graduation', name: 'graduation', find: 'graduation rate', room: 'schools', record: 'results', q: () => 'How many finish high school?', have: 'the rate', by: 'brought', said: /\bgraduat/i },
+  { id: 'rent', name: 'rent', find: 'rent', room: 'homes', record: 'services', q: () => 'What does it cost to rent?', have: 'the rent', by: 'brought', counted: true, kinds: LOCAL },
+  { id: 'water', name: 'water safety', find: 'drinking water report', room: 'water', record: 'results', q: () => 'Has the drinking water broken health rules?', have: 'the record', by: 'brought', counted: true, kinds: LOCAL },
+  { id: 'police-conduct', name: 'how fast they come', find: 'police response times', room: 'police', record: 'services', q: () => 'How fast do the police come?', have: 'the times', kinds: RUN },
+  { id: 'crimes-solved', name: 'solved crimes', find: 'police annual report crimes solved', room: 'police', record: 'results', q: () => 'How many violent crimes are solved?', have: 'the count', kinds: RUN },
+  { id: 'teacher-pay', name: 'teacher pay', find: 'teacher salary schedule', room: 'schools', record: 'services', q: () => 'What do teachers earn?', have: 'the pay' },
+  { id: 'school-closings', name: 'closings', find: 'school board votes', room: 'schools', record: 'laws', q: () => 'Will a school close?', have: 'the school board’s votes' },
+  { id: 'utility-bill', name: 'what water and trash cost', find: 'water sewer trash rates', room: 'water', record: 'taxes', q: () => 'What do we pay for water, sewer and trash?', have: 'the rates', kinds: LOCAL },
+  { id: 'permits', name: 'building permits', find: 'building permits', room: 'homes', record: 'services', q: () => 'What is being built here?', have: 'the permits', kinds: RUN },
+];
+/** The questions behind a name. Each is an address, such as /oh/dayton/ask/teacher-pay. */
+export const questions = (g: Gap): string[] => g.asks ?? [g.id];
+export const FORMAT = hash(JSON.stringify([LIT, LINE, asked, GAPS.map(questions)])).toString(16);
+const here = (g: Gap, kind: Kind) => !!ROOMS[kind]?.some((b) => b.id === g.room) && (!g.kinds || g.kinds.includes(kind));
+/** All that /ask has to be asked for a place of this kind, before its page may call anything missing. A place whose schools have a line of their own leaves theirs to it. */
+export const behind = (kind: Kind, answered: Set<string>): string[] => { const teaches = kind === 'school' || SCHOOLS.asks.some((x) => answered.has(x.id)); return [...new Set(GAPS.filter((g) => here(g, kind) && (g.room !== 'schools' || teaches)).flatMap(questions))]; };
+/** A district of colleges or for a trade has no state tests, and one for young children nobody who finishes high school. */
+const taughtThere = (g: Gap, does = '') => !(g.id === 'tests' && /Post-Secondary|Vocational/.test(does)) && !(g.id === 'graduation' && /Post-Secondary|Vocational|Elementary Only/.test(does));
+
+/** A line that isn't one of the answers: a document of its own that people `brought`, or what only its state's file or its county's receipt says. Each
+    is a lit window, too. */
+export type Paper = Row & { record: RecordId; brought?: true };
+export interface Standing { b: Building; papers: Paper[]; lit: Lit[]; dark: Gap[]; /** How many windows are lit. */ on: number }
+/** The building of a line that isn't one of the answers, by its record, and where that says too little, by its words. */
+function roomOf(kind: Kind, { record: r, question: q }: Paper): Room {
+  if (kind === 'school') return r === 'results' || r === 'services' ? 'schools' : 'hall';
+  if (r === 'taxes') return 'homes';
+  if (r !== 'results' && r !== 'services') return 'hall';
+  return /crime|offens|police|officer|ticket|sheriff/i.test(q) ? 'police' : /without a home|homeless/i.test(q) ? 'people' : /student|school|graduat|English/i.test(q) ? 'schools' : /water/i.test(q) ? 'water' : 'hall';
+}
+/** Somebody else who keeps a place's records. `all` is for one who runs the place. */
+export interface Keeper { by: Named; records: RecordId[]; all: boolean }
+const keepersOf = ({ squares }: Pick<Card, 'squares'>, run: Named[] = []): Keeper[] => { const all = Object.keys(squares) as RecordId[]; return run.map((by) => { const records = all.filter((r) => squares[r]!.elsewhere === by.id); return { by, records, all: records.length === all.length }; }).filter((k) => k.records.length); };
+/** Everything a page needs about a place, from its own line and those of its schools and its county. */
+export interface Town { /** The ones that are far from those of places like it. */ far: Set<string>; /** Every answer by its subject, also the rates that only a bar needs. */ lit: Map<string, Lit>; rooms: Standing[]; count: number; gaps: Gap[]; /** Who keeps records of its, and which ones. */ keepers: Keeper[]; /** Whose answer it is, by its subject. */ whose: (id: string) => 'c' | 's' | undefined }
+const MONTHS = 'January February March April May June July August September October November December'.split(' '), DAY = new RegExp(`(${MONTHS.join('|')}) (\\d{1,2}), (20\\d\\d)`, 'g');
+/** The day that a sentence waits for: "It goes to 10.41% on January 1, 2027." From then on it isn't true as it stands, so the page leaves it out. */
+export const turns = (say: string): string => [...say.matchAll(DAY)].map(([, m, d, y]) => `${y}-${String(MONTHS.indexOf(m!) + 1).padStart(2, '0')}-${d!.padStart(2, '0')}`).toSorted()[0] ?? '';
+/** An answer whose day is over, on a page that nobody has built again. A rule or a rate has a new one from that day on, and its answer at its own address knows it.
+    Who sits in Congress changes at noon in Washington, so that line turns by itself (gate.ts). */
+const turned = (l: Lit): Lit | undefined => (/^(?:home-tax-|sales-tax$)/.test(l[0]) ? [l[0], `This changed on ${day(nextDay(l[7]))}. The answer says what holds now.`, '', '', '', '', '', ''] : undefined);
+export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools: Home | undefined, county: Home | undefined, today: string, papers: Paper[] = []): Town {
+  const far = new Set<string>(), lit = new Map<string, Lit>(), theirs = new Map<string, 'c' | 's'>(), at = (h: Home | undefined, id: string) => { const l = h?.a.find((x) => x[0] === id); return l && l[7] && l[0] !== 'congress' && l[7] < today ? turned(l) : l; };
+  const find = (x: Ask, id: string) => { const mine = at(own, id), l = mine ?? (x.from && at(x.from === 's' ? schools : county, id)); if (l) { lit.set(id, l); if (!mine) theirs.set(id, x.from!); if ((mine ? own : x.from === 's' ? schools : county)?.far?.includes(id)) far.add(id); } return l; };
+  const built = new Set((ROOMS[card.kind] ?? []).map((b) => b.id)), all = (ROOMS[card.kind] ?? []).map((b): Standing => ({ b, papers: papers.filter((p) => { const to = roomOf(card.kind, p); return (built.has(to) ? to : 'hall') === b.id; }), on: 0, lit: b.asks.flatMap((x) => { if (x.rate) find(x, x.rate); const l = find(x, x.id); return l ? [l] : []; }), dark: [] }));
+  const teaches = !!schools || card.kind === 'school' || (all.find((r) => r.b.id === 'schools')?.lit.length ?? 0) > 0;
+  /* What somebody else keeps isn't missing here, and nobody is asked for it. */
+  const gaps = GAPS.filter((g) => {
+    const taught = g.room === 'schools', square = card.squares[g.record], { none } = (taught && schools) || own;
+    if (!here(g, card.kind) || (taught && !(teaches && taughtThere(g, (card.kind === 'school' ? own : schools)?.does)))) return false;
+    if (square?.elsewhere || (g.by === 'held' && square?.own === 'loaded') || papers.some((p) => (g.by && p.brought && p.record === g.record) || g.said?.test(p.question) || (p.question.length < 12 && g.said?.test(p.answer)))) return false;
+    return questions(g).every((id) => none.includes(id));
+  });
+  for (const g of gaps) all.find((r) => r.b.id === g.room)!.dark.push(g);
+  for (const r of all) r.on = r.lit.length + r.papers.length;
+  /* A building with nothing in it, not even something to ask for, isn't there. */
+  const rooms = all.filter((r) => r.on + r.dark.length);
+  return { far, lit, rooms, count: rooms.reduce((n, r) => n + r.on, 0), gaps, keepers: keepersOf(card, own.run), whose: (id) => theirs.get(id) };
+}
+
+/** The lines that a page needs: the place's own, and those of its schools and its county, where it names them. `load` gives a file of /homes, or nothing. When one of
+    them isn't there, there is no such page, and the caller draws the plain one from the tables. A page that is a dozen answers short doesn't say so. */
+export async function linesOf(id: string, load: (path: string) => Promise<HomeFile | undefined>): Promise<{ own: Home; schools?: Home; county?: Home } | undefined> {
+  const line = async (of?: string) => (of ? homeIn(await load(homeFile(of)).catch(() => undefined), of) : undefined), own = await line(id);
+  if (!own) return undefined;
+  const [schools, county] = await Promise.all([line(own.s), line(own.c)]);
+  if ((own.s && !schools) || (own.c && !county)) return undefined;
+  return { own, schools, county };
+}

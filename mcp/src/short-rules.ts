@@ -10,13 +10,16 @@
    Every amount and date has to stand in the state's rules, too. If their text changes, the title is said again. A line that has run
    out says so, and never stands there as if it were today's. */
 
-import { OWN, type Rule, type Who } from "./rule-years.ts";
+import { RETITLED } from "../../site/src/country/titles.ts";
+import { countyOf, type Who } from "./counties.ts";
+import { byCook, OWN_HOME, type Home } from "./own-home.ts";
+import { ALSO, OWN, type Rule } from "./rule-years.ts";
 
 /** What an amount comes off. */
 export type Off =
-  | "bill" | "value" | "assessed value" | "taxed value" | "one tax" | "paid back" | "income tax" | "put off" | "frozen" | "a day";
+  | "bill" | "value" | "assessed value" | "taxed value" | "one tax" | "paid back" | "income tax" | "put off" | "frozen" | "a rate or a limit" | "a day" | "nothing";
 type Say = string | ((who: Who) => string);
-type Version = {
+export type Version = {
   say: Say;
   /** Its first day, for what comes after the first. */
   day?: string;
@@ -24,7 +27,8 @@ type Version = {
   /** What changes, in one sentence, for the last three months before it. */
   soon?: Say;
 };
-export type Line = Version & { off: Off; from: string; next?: Version[]; /** Worked out here from two amounts of the record. */ made?: string[] };
+export type Line = Version & {
+  off: Off; from: string; next?: Version[]; /** Worked out here from two amounts of the record. */ made?: string[] };
 
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 const table = (text: string) =>
@@ -108,11 +112,6 @@ const ASSESSORS: Record<string, string> = {
 };
 
 /** Its one county, "king" from wa/king-county. A town in two of them has none. */
-function countyOf({ id, kind, county }: Who) {
-  const all = kind === "county" ? [id] : county.split("|").filter(Boolean);
-  // Philadelphia is its own county.
-  return all.length > 1 ? "" : (all[0] ?? id).replace(/^[a-z]{2}\/|-county$/g, "");
-}
 const named = (county: string) =>
   county.replace(/(^|-)(\w)/g, (_, dash, c) => (dash ? " " : "") + c.toUpperCase()) + " County";
 const oahu = (who: Who) => countyOf(who) === "honolulu";
@@ -151,17 +150,19 @@ const YEAR = { until: "2026-12-31" };
 const NEXT = { day: "2027-01-01" };
 
 export const LINES: Record<string, Line> = {
+  ...Object.fromEntries(Object.entries(OWN_HOME).map(([state, line]) => [`${state} own-home`, line])),
   /* At 65 */
   "ak over-65": { off: "value", from: "the first $150,000 of its value is free of local property tax", say: "At 65, the first $150,000 of your home’s value is free of local property tax" },
   "al over-65": { off: "one tax", from: "you pay no state property tax on it", say: "At 65 you stop paying the state’s part of the tax on your home. County, city and school taxes stay" },
   "az over-65": {
     off: "frozen", from: "you can have its taxable value frozen", ...YEAR,
-    say: "At 65 your home’s taxable value can be frozen, if your income over three years averaged $47,712 or less as the only owner, or $59,640 with two or more, for 2026",
-    next: [{ ...NEXT, until: "2027-12-31", soon: "For 2027 the limits are $49,392 and $61,740", say: "At 65 your home’s taxable value can be frozen, if your income over three years averaged $49,392 or less as the only owner, or $61,740 with two or more, for 2027" }],
+    say: "At 65, after two years in the home, its taxable value can be frozen, if your income over three years averaged $47,712 or less as the only owner, or $59,640 with two or more, for 2026",
+    next: [{ ...NEXT, until: "2027-12-31", soon: "For 2027 the limits are $49,392 and $61,740", say: "At 65, after two years in the home, its taxable value can be frozen, if your income over three years averaged $49,392 or less as the only owner, or $61,740 with two or more, for 2027" }],
   },
   "co over-65": { off: "value", from: "half of the first $200,000 of its value isn’t taxed", say: "At 65, after ten years in the home, half of the first $200,000 of its value isn’t taxed" },
-  "ct over-65": { off: "bill", from: "up to $1,250 comes off the bill for a couple and up to $1,000 for a single person", say: "At 65, up to $1,000 off the bill if your income is $46,300 or less, or up to $1,250 for a couple with $56,500 or less" },
-  "dc over-65": { off: "bill", from: "your tax is cut by 50 percent", say: "At 65, your property tax is cut in half, if everyone in the household together had less than $169,050 of income in 2025" },
+  "ct over-65": { off: "bill", from: "up to $1,250 comes off the bill for a couple and up to $1,000 for a single person", say: "At 65, after a year in the state, up to $1,000 off the bill if your income is $46,300 or less, or up to $1,250 for a couple with $56,500 or less" },
+  "dc over-65": { off: "bill", from: "your tax is cut by 50 percent", say: "At 65, your property tax is cut in half, if you own at least half of the home and everyone in the household together had less than $169,050 of income in 2025" },
+  "dc disability": { off: "bill", from: "It cuts the tax by 50 percent", say: "With a disability, your property tax is cut in half, if you own half of the home and your household’s income in 2025 was under $169,050" },
   "de over-65": { off: "one tax", from: "half of the regular school property tax on your main home comes off, but never more than $500", say: "At 65, half of your school tax comes off, up to $500" },
   "fl over-65": { off: "value", from: "may take up to $50,000 more off its own tax", say: "At 65, up to $50,000 more of your home’s value can be free of county or city tax, where they chose it and your household income is $38,686 or less for 2026" },
   "ga over-65": { off: "assessed value", from: "$4,000 of your home’s assessed value is free of county taxes", made: ["$76,000"], say: "At 65, $4,000 of your home’s assessed value is free of county taxes, with an income of $10,000 or less. A $200,000 home is assessed at $80,000, so before any other breaks the county taxes $76,000 of it" },
@@ -177,9 +178,9 @@ export const LINES: Record<string, Line> = {
     say: "At 65, up to $1,500 off your bill for 2026, if your income in 2025 was $39,130 or less",
     next: [{ ...NEXT, until: "2027-12-31", soon: "For 2027 your income in 2026 can be up to $40,030", say: "At 65, up to $1,500 off your bill for 2027, if your income in 2026 was $40,030 or less" }],
   },
-  "il over-65": { off: "assessed value", from: "up to $8,000 more comes off its assessed value in Cook County and counties that touch it, or $5,000 elsewhere", say: "At 65, another $5,000 comes off your home’s assessed value, or $8,000 in Cook County and counties that touch it. That isn’t money off the bill" },
-  "in over-65": { off: "bill", from: "up to $150 comes off for the home you live in", say: "At 65, up to $150 off the bill, if your income is $60,000 or less, or $70,000 as a couple" },
-  "ks over-65": { off: "paid back", from: "the state pays back 75% of the property tax", say: "At 65 the state pays back 75% of your property tax, if your household income for 2026 was $25,968 or less" },
+  "il over-65": { off: "assessed value", from: "up to $8,000 more comes off its assessed value in Cook County and counties that touch it, or $5,000 elsewhere", say: (who) => { const at = byCook(who); return `At 65, up to ${at ? (at === "elsewhere" ? "$5,000" : "$8,000") : "$5,000"} more comes off your home’s assessed value${at ? "" : ", or up to $8,000 in Cook County and counties that touch it"}. That isn’t money off the bill`; } },
+  "in over-65": { off: "bill", from: "up to $150 comes off for the home you live in", say: "At 65, after a year as the owner, up to $150 off the bill, if your income is $60,000 or less, or $70,000 as a couple" },
+  "ks over-65": { off: "paid back", from: "the state pays back 75% of the property tax", say: "At 65 the state pays back 75% of your property tax, if your household income for 2026 was $25,968 or less and the home is worth no more than $350,000" },
   "ky over-65": {
     off: "value", from: "$49,100 of its value isn’t taxed in 2026", ...YEAR,
     say: "At 65, $49,100 of your home’s value isn’t taxed in 2026. A $200,000 home is taxed on $150,900",
@@ -190,10 +191,10 @@ export const LINES: Record<string, Line> = {
     say: "At 65 your home’s assessed value can be frozen, with an income up to $102,700 for 2026",
     next: [{ ...NEXT, until: "2027-12-31", soon: "From January 1, 2027, your income can be up to $150,000", say: "At 65 your home’s assessed value can be frozen, with an income up to $150,000 in 2027" }],
   },
-  "ma over-65": { off: "income tax", from: "you can get a credit on your state income tax return", say: "At 65, a credit on your state income tax when property tax takes more than 10% of your income" },
+  "ma over-65": { off: "income tax", from: "you can get a credit on your state income tax return", say: "At 65, a credit on your state income tax when property tax takes more than 10% of your income. Your income and the home’s value have limits" },
   "me over-65": { off: "paid back", from: "you can get up to $2,000 back", say: "At 65, up to $2,000 back from the state when property tax takes more than 4% of your income" },
-  "mi over-65": { off: "paid back", from: "the state’s yearly homestead credit counts more for a senior with household resources of $30,000 or less", say: "The state’s yearly credit for homeowners pays back more at 65, with household resources of $30,000 or less" },
-  "mn over-65": { off: "put off", from: "the state lends you the rest, with interest", say: "At 65 you can put off part of the tax as a loan from the state, if your household income is $96,000 or less" },
+  "mi over-65": { off: "paid back", from: "the state’s yearly homestead credit counts more for a senior with household resources of $30,000 or less", say: "The state’s yearly credit for homeowners pays back more at 65, with household resources of $30,000 or less. The home’s value has a limit, too" },
+  "mn over-65": { off: "put off", from: "the state lends you the rest, with interest", say: "At 65, after five years in the home, you can put off part of the tax as a loan from the state, if your household income is $96,000 or less" },
   "mo over-65": { off: "paid back", from: "you can get back up to $1,550", say: "At 65, up to $1,550 back from the state for 2026, if your household income is $42,200 or less, or $53,800 for a married couple" },
   "ms over-65": { off: "value", from: "That is $75,000 of market value", say: "At 65, the first $75,000 of your home’s market value isn’t taxed" },
   "mt over-65": { off: "paid back", from: "the state can pay back part of your property tax", say: "We found no cut at 65. From 62 the state can pay back part of your property tax, if your household’s income is under $45,000" },
@@ -203,8 +204,8 @@ export const LINES: Record<string, Line> = {
     next: [{ ...NEXT, until: "2027-12-31", soon: "For 2027 your income in 2026 can be up to $39,900", say: "At 65, half of your home’s value isn’t taxed for 2027, if your income in 2026 was $39,900 or less" }],
   },
   "nd over-65": { off: "value", from: "the first $200,000 of your home’s value isn’t taxed", say: "At 65, the first $200,000 of your home’s value isn’t taxed with an income up to $40,000. Up to $70,000 it is half the value, at most $100,000" },
-  "ne over-65": { off: "value", from: "part or all of your home’s value can be free of tax", say: "At 65, part or all of your home’s value can be free of tax for 2026, if your income in 2025 was under $54,301, or $64,501 for a married couple" },
-  "nh over-65": { off: "assessed value", from: "part of your home’s assessed value can be free of tax", say: "At 65, part of your home’s assessed value can be free of tax. Your town decides if, and how much" },
+  "ne over-65": { off: "value", from: "part or all of your home’s value can be free of tax", say: "At 65, part or all of your home’s value can be tax-free for 2026, with 2025 income under $54,301, or $64,501 as a couple, unless it’s worth far more than others" },
+  "nh over-65": { off: "assessed value", from: "part of your home’s assessed value can be free of tax", say: "At 65, part of your home’s assessed value can be free of tax. Your town decides if, how much, and up to what income and savings" },
   "nj over-65": { off: "bill", from: "you can get $250 a year off your bill", say: "At 65, $250 a year off the bill, if your income is $10,000 or less without Social Security" },
   "nm over-65": { off: "frozen", from: "its assessed value can stay where it is", say: "At 65 your home’s assessed value can be frozen for 2026, if your household’s income in 2025 was $44,200 or less" },
   "ny over-65": {
@@ -212,7 +213,7 @@ export const LINES: Record<string, Line> = {
     say: "At 65, the state helps more with your school tax in 2026-27, if the owners who live there made $110,750 or less",
     next: [{ day: "2027-07-01", until: "2028-06-30", soon: "For 2027-28 the limit is $113,550", say: "At 65, the state helps more with your school tax in 2027-28, if the owners who live there made $113,550 or less" }],
   },
-  "ny over-65-local": { off: "taxed value", from: "may take up to 50% off your home’s taxed value at 65", say: "At 65, up to 50% off your home’s taxed value, where your county, town or school district chose it" },
+  "ny over-65-local": { off: "taxed value", from: "may take up to 50% off your home’s taxed value at 65", say: "At 65, up to 50% off your home’s taxed value, where your county, town or school district chose it, and up to the income it sets" },
   "oh over-65": {
     off: "value", from: "you pay no tax on the first $29,700 of your home’s value for 2026", ...YEAR,
     say: "At 65, the first $29,700 of your home’s value isn’t taxed for 2026, if your income in 2025 was $41,000 or less",
@@ -222,59 +223,39 @@ export const LINES: Record<string, Line> = {
   "or over-65": { off: "put off", from: "the state can pay your property tax for you", say: "We found no cut at 65. From 62 the state can pay your property tax as a loan, if your household’s income is $70,000 or less for 2026" },
   "pa over-65": { off: "paid back", from: "the state pays back up to $1,000 of last year’s property tax", say: "At 65, the state pays back up to $1,000 of last year’s property tax, if your household income in 2025 was $48,110 or less" },
   "ri over-65": { off: "paid back", from: "the state gives you back part of your property tax, at most $715", say: "At 65, up to $715 of your property tax back from the state, if your household’s income for 2026 is $41,425 or less" },
-  "sc over-65": { off: "value", from: "the first $50,000 of your home’s market value isn’t taxed", say: "At 65, the first $50,000 of your home’s market value isn’t taxed" },
+  "sc over-65": { off: "value", from: "the first $50,000 of your home’s market value isn’t taxed", say: "At 65, after a year in the state, the first $50,000 of your home’s market value isn’t taxed" },
   "sc over-65-extra": { off: "value", from: "another $25,000 of your home’s value isn’t taxed", say: "For 2026 only, another $25,000 of your home’s value isn’t taxed" },
-  "sd over-65": { off: "frozen", from: "your home’s value for tax can be frozen", say: "At 65 your home’s value for tax can be frozen for 2026, if your income was under $56,595 living alone, or $66,885 in a larger household" },
+  "sd over-65": { off: "frozen", from: "your home’s value for tax can be frozen", say: "At 65, after five years in the home, its value for tax can be frozen for 2026, if it is worth at most $514,500 and your income was under $56,595 living alone, or $66,885 in a larger household" },
   "tn over-65": { off: "paid back", from: "The state pays back the tax on up to $33,600 of the home’s value", say: "At 65, the state pays back the tax on up to $33,600 of your home’s value for 2026, if your income in 2025 was $38,470 or less" },
   "tx over-65": { off: "value", from: "school districts take $60,000 more off, on top of the $140,000", made: ["$100,000"], say: "At 65, school districts take another $60,000 off your home’s value, on top of $140,000. A $300,000 home is then taxed for schools on $100,000" },
   "ut over-65": { off: "bill", from: "It takes up to $1,412 off, plus the tax on 20 percent of the home’s value", say: "At 67, up to $1,412 off the bill for 2026, and the tax on 20% of your home’s value, if your household income in 2025 was under $44,221" },
-  "ut over-65-half": { off: "bill", from: "your county can take off half of the tax, up to $1,412", say: "From 67 your county can also take off half of the tax, up to $1,412 for 2026" },
+  "ut over-65-half": { off: "bill", from: "your county can take off half of the tax, up to $1,412", say: "From 67 your county can also take off half of the tax, up to $1,412 for 2026, if your income in 2025 was under $44,221" },
   "wa over-65": lower(["At 61, a lower tax", "At 61, a lower tax"]),
   "wi over-65": { off: "paid back", from: "The homestead credit is for owners with a household income under $24,680 in 2026", say: "At 62, the state’s homestead credit pays you up to $1,168, if your household income is under $24,680 in 2026" },
   "wv over-65": { off: "assessed value", from: "$20,000 comes off its assessed value", made: ["$100,000"], say: "At 65, $20,000 comes off your home’s assessed value. A $200,000 home is assessed at $120,000, and then taxed on $100,000" },
-  "wy over-65": { off: "value", from: "At 65, half of your home’s value may not be taxed", say: "At 65, half of your home’s value isn’t taxed, if you paid property tax on a home in Wyoming for 25 years" },
+  "wy over-65": { off: "value", from: "At 65, half of your home’s value may not be taxed", say: "At 65, half of the first $3,000,000 of your home’s value isn’t taxed, if you paid property tax on a home in Wyoming for 25 years" },
 
-  /* The home somebody lives in */
-  "fl own-home": {
-    off: "value", from: "$25,000 of its value isn’t taxed", ...YEAR,
-    say: "If you live there, $25,000 of your home’s value isn’t taxed, and up to $26,411 more outside school taxes in 2026",
-    next: [{ ...NEXT, until: "2027-12-31", soon: "From 2027 it is the first $150,000 outside school taxes", say: "If you live there, the first $150,000 of your home’s value is free of all but school taxes in 2027. School taxes leave out $25,000" }],
-  },
+  /* The home somebody lives in has a table of its own, own-home.ts. Here is what a state gives beside it. */
+
   "ga own-home-grant": { off: "assessed value", from: "the state also pays for $18,000 off the assessed value", say: "For 2026 only, the state pays for $18,000 off your home’s assessed value" },
-  "hi own-home": {
-    off: "value", from: "$120,000 of its value isn’t taxed",
-    say: (who) => (oahu(who) ? "On Oahu, $120,000 of your home’s value isn’t taxed if you live there" : "Your county has its own amount for the home you live in, so ask it. On Oahu, $120,000 of a home’s value isn’t taxed"),
-    next: [{ day: "2027-07-01", soon: "On Oahu it is $140,000 from July 1, 2027", say: (who) => (oahu(who) ? "On Oahu, $140,000 of your home’s value isn’t taxed if you live there" : "Your county has its own amount for the home you live in, so ask it. On Oahu, $140,000 of a home’s value isn’t taxed") }],
-  },
+
   "hi own-home-maui": { off: "value", from: "$300,000 of the value isn’t taxed if you live in the home you own", say: "In Maui County, $300,000 of your home’s value isn’t taxed if you live there" },
-  "ia own-home": { off: "taxed value", from: "10% of its taxable value isn’t taxed", say: "10% of your home’s taxable value isn’t taxed if you live there, at most $20,000 for 2026" },
-  "in own-home": {
-    off: "assessed value", from: "the first $40,000 of your home’s assessed value isn’t taxed, and then 46% of the rest", until: "2027-12-31",
-    say: "If you live there, the first $40,000 of your home’s assessed value isn’t taxed on bills in 2027, and 46% of the rest. A $240,000 home is taxed on $108,000",
-    next: [{ day: "2028-01-01", until: "2028-12-31", soon: "For bills in 2028 it is $30,000, and 52% of the rest", say: "If you live there, the first $30,000 of your home’s assessed value isn’t taxed on bills in 2028, and 52% of the rest" }],
-  },
+
   "in own-home-credit": { off: "bill", from: "10% of your bill comes off, up to $300", say: "10% of your bill comes off, up to $300" },
-  "ks own-home": { off: "one tax", from: "the first $75,000 of value is free of the statewide school tax", say: "The first $75,000 of every home’s value is free of the statewide school tax. Other taxes count all of it" },
-  "me own-home": {
-    off: "value", from: "$10,000 of its value isn’t taxed, plus another $15,000",
-    say: "$25,000 of your home’s value isn’t taxed if you live there. A $200,000 home is taxed on $175,000",
-    next: [{ day: "2027-04-01", say: "Up to $25,000 of your home’s value isn’t taxed if you live there and have owned it for 12 months" }],
-  },
-  "mn own-home": { off: "value", from: "40% of the first $95,000 of its value isn’t taxed", say: "40% of the first $95,000 of your home’s value isn’t taxed if you live there" },
-  "nm own-home": { off: "taxed value", from: "$2,000 of its taxable value isn’t taxed", say: "$2,000 of your home’s taxable value isn’t taxed if you head a family and live there" },
-  "oh own-home": {
-    off: "bill", from: "It only comes off taxes that voters approved before late September 2013, their renewals, and taxes set without a vote", ...YEAR,
-    say: "5.7% off part of the bill for the home you live in, for tax year 2026. It doesn’t count for newer taxes that voters approved",
-    next: [
-      { ...NEXT, until: "2027-12-31", soon: "For 2027 it is 8.92%", say: "8.92% off part of the bill for the home you live in, for tax year 2027. It doesn’t count for newer taxes that voters approved" },
-      { day: "2028-01-01", until: "2028-12-31", soon: "For 2028 it is 12.15%", say: "12.15% off part of the bill for the home you live in, for tax year 2028. It doesn’t count for newer taxes that voters approved" },
-      { day: "2029-01-01", soon: "From 2029 it is 15.38%", say: "15.38% off part of the bill for the home you live in. It doesn’t count for newer taxes that voters approved" },
-    ],
-  },
+
+  "in coming-over-65": { off: "assessed value", from: "the second grows to 52% of the rest", say: RETITLED["in coming-over-65"].say },
+  "ia coming-yearly-rise": { off: "taxed value", from: "the $20,000 limit on the 10% break", say: RETITLED["ia coming-yearly-rise"].say },
+  "ky coming-own-home": { off: "value", from: "$52,500 of your home’s value won’t be taxed if you are 65 or older", say: RETITLED["ky coming-own-home"].say },
+  "me coming-own-home": { off: "value", from: "the break for living in your own home is up to $25,000 in one amount", say: RETITLED["me coming-own-home"].say },
+  "me coming-veterans": { off: "value", from: "This is on top of the $25,000", say: "From April 2027 up to $50,000 more of a home’s value isn’t taxed for disabled veterans" },
+  "ct coming-own-home": { off: "value", from: "a town may leave $50,000 untaxed", say: "From October 1, 2027 a town can leave $50,000 of a home’s value untaxed for whoever lives in it" },
+  "oh coming-over-65": { off: "bill", from: "It counts for the same taxes as today: older levies", say: RETITLED["oh coming-over-65"].say },
+  "oh own-home-all-houses": { off: "bill", from: "Every house also gets 7.5% off the same taxes for 2026", say: "Every house gets another 7.5% off the same part of the bill for tax year 2026. It gets smaller each year and ends in 2029" },
+  "wv over-65-when": { off: "a day", from: "File with your county assessor after July 1 and by December 1", say: "When to apply for the break at 65: after July 1 and by December 1" },
+  "pr own-home-when": { off: "a day", from: "Send form AS-38 to CRIM by January 31", say: "When to ask for the break for the home you live in: by January 31" },
+
   "ok own-home-low-income": { off: "assessed value", from: "another $1,000 comes off the assessed value of your home", say: "Another $1,000 comes off your home’s assessed value, with a household income of $30,000 or less" },
-  "tx own-home": { off: "value", from: "School districts must take $140,000 off the value of the home you own and live in", say: "If you live there, $140,000 of your home’s value isn’t taxed for schools. A $300,000 home is taxed for schools on $160,000" },
-  "ut own-home": { off: "value", from: "45% taken off its market value", say: "45% of your home’s market value isn’t taxed if somebody lives there as their main home. A $400,000 home is taxed on $220,000" },
-  "ut coming-value-taxed": { off: "value", from: "didn’t have the 45% off the year before", say: "From 2027 a new owner has to ask the county for the 45% off the home’s value" },
+  "ut coming-value-taxed": { off: "value", from: "didn’t have the 45% off the year before", say: RETITLED["ut coming-value-taxed"].say },
 
   /* With a disability */
   "hi disability": { off: "value", from: "$25,000 of your property’s value isn’t taxed", say: "On Oahu, another $25,000 of your property’s value isn’t taxed with some disabilities. The other counties have their own rules" },
@@ -316,7 +297,7 @@ export const LINES: Record<string, Line> = {
   "il veterans": { off: "assessed value", from: "decides what comes off your home’s assessed value", say: "For disabled veterans, $2,500 to $250,000 comes off the home’s assessed value, by the VA rating" },
   "in veterans-credit": { off: "bill", from: "$350 comes off your bill", say: "$350 or $250 off the bill for other disabled veterans, by service and age" },
   "la veterans": { off: "assessed value", from: "$2,500 more of your home’s assessed value isn’t taxed", say: "From a VA rating of 50%, another $2,500 of your home’s assessed value isn’t taxed. From 70% it is $4,500, and at 100% nearly all of it" },
-  "ma veterans": { off: "bill", from: "at least $400 comes off the bill for the home you live in", say: "For disabled veterans, at least $400 off the bill, and at least $1,000 with a rating of 100%" },
+  "ma veterans": { off: "bill", from: "at least $400 comes off the bill for the home you live in", say: "For disabled veterans who lived in the state for two years, or before they served, at least $400 off the bill, and at least $1,000 with a rating of 100%" },
   "me veterans": {
     off: "value", from: "$6,000 of your home’s value isn’t taxed",
     say: "For many veterans, $6,000 of your home’s value isn’t taxed",
@@ -383,6 +364,7 @@ const facts =
   /\$\d[\d,.]*\d|\b\d[\d.]*%|\b\d+ days\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d+\b/g;
 const plain = (text: string) => text.replaceAll(" percent", "%");
 const said = (say: Say, who: Who) => (typeof say === "string" ? say : say(who));
+const homeOf = (rule: Rule, place: Who) => (rule.id === "own-home" ? OWN_HOME[place.id.split("/")[0]] : undefined);
 const before = (day: string, days: number) => new Date(Date.parse(day) - days * 86_400_000).toISOString().slice(0, 10);
 
 /** What to say for a rule in a few words on one day. `all` are the state's rules, where the text of another one can hold the amount. */
@@ -394,8 +376,10 @@ export function shortOf(rule: Rule, place: Who, all: Rule[], today = new Date().
   const text = plain(all.map((r) => `${r.title} ${r.text}`).join(" "));
   // The county's own limits and days stand in the lists above, and the state's text names only the highest and the lowest.
   const own = state === "wa" ? WASHINGTON.flatMap(({ of }) => [...Object.values(of).map(usd)]) : [];
+  const home = homeOf(rule, place);
+  const law = plain([...(home?.law ?? []), ...(home?.more ?? []).flatMap((l) => l.law)].join(" "));
   const known = (words: string) =>
-    (words.match(facts) ?? []).every((x) => text.includes(x) || own.includes(x) || !!line?.made?.includes(x));
+    (words.match(facts) ?? []).every((x) => text.includes(x) || own.includes(x) || law.includes(x) || !!line?.made?.includes(x));
   const versions: Version[] = line
     ? [{ ...line, until: line.until ?? rule.until }, ...(line.next ?? [])]
     : [{ say: rule.title, until: rule.until }];
@@ -419,11 +403,35 @@ export function shortOf(rule: Rule, place: Who, all: Rule[], today = new Date().
   }
   return soon && known(soon) ? `${words}. ${soon}` : words;
 }
+/** What comes right under the headline about one's own home: who gets it, and what to do. Nothing where the record has changed since. */
+export function thenOf(rule: Rule, place: Who, all: Rule[], today: string): { steps?: { what: string; say: string }[]; then: string } | undefined {
+  const home = homeOf(rule, place);
+  if (!home) return;
+  const now = [home, ...(home.next ?? [])].findLast((v) => !v.day || v.day <= today)!;
+  const steps = now.steps ?? home.steps;
+  // The headline has gone back to the title of the record, because an amount of ours isn't in it any more.
+  if (shortOf(rule, place, all, today) === rule.title && said(now.say, place) !== rule.title) return;
+  return {
+    steps: steps && [
+      { what: "Own it and live there", say: said(steps.lives, place) },
+      { what: "Apply", say: said(steps.apply, place) },
+      { what: "How often", say: said(steps.again, place) },
+    ],
+    then: said(now.then ?? home.then, place),
+  };
+}
+/** The same in one piece, for whoever reads only text. */
+export const inOne = ({ steps = [], then }: { steps?: { what: string; say: string }[]; then: string }) => [...steps.map((s) => `${s.what}: ${s.say}`), then].join(" ");
 const appeals = (rule: Rule, place: Who) => (place.id.startsWith("wa") && rule.id === "appeal" ? countyOf(place) : "");
 /** The rule at length. Washington's text only knows that some counties give 60 days. */
-export function textOf(rule: Rule, place: Who): string {
+export function textOf(rule: Rule, place: Who, all: Rule[] = [rule], today = new Date().toISOString().slice(0, 10)): string {
   const here = OWN[`${place.id.split("/")[0]} ${rule.id}`]?.(place);
   if (here) return here.text;
+  // A place with a rule of its own never hears the state's.
+  if (homeOf(rule, place)?.page?.(place)) {
+    const then = thenOf(rule, place, all, today);
+    return `${shortOf(rule, place, all, today)}. ${then ? inOne(then) : ""}`.trim();
+  }
   const county = appeals(rule, place);
   const [own, office] = [DAYS[county], ASSESSORS[county]];
   return own
@@ -433,12 +441,14 @@ export function textOf(rule: Rule, place: Who): string {
       )
     : office
       ? `${rule.text} Ask ${named(county)}’s assessor: ${office.replace(/^https?:\/\//, "")}`
-      : rule.text;
+      : [rule.text, ALSO[`${place.id.split("/")[0]} ${rule.id}`]?.(place)].filter(Boolean).join(" ");
 }
 /** The county's own page, where that is what the answer stands on. */
 export function pageOf(rule: Rule, place: Who): { url: string; by: string } | undefined {
   const here = OWN[`${place.id.split("/")[0]} ${rule.id}`]?.(place);
   if (here) return here.page;
+  const local = homeOf(rule, place)?.page?.(place);
+  if (local) return local;
   const county = appeals(rule, place);
   return DAYS[county] && { url: DAYS[county][1], by: named(county) };
 }
