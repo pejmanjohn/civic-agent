@@ -32,6 +32,7 @@ import { itemOn, taxQuestion, taxRules } from "./taxes.ts";
 import { both, inLegislature, legislature } from "./legislature.ts";
 import { nothing as gone } from "./steady.ts";
 import { unsureLine } from "./unsure.ts";
+import { factsOf, SPENT } from "../../site/src/country/most.ts";
 
 const records = [
   "officials",
@@ -226,10 +227,17 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     cardFor(env.ASSETS, id),
     db
       .prepare(
-        "SELECT p.pk,p.population_year,t.json facts,(SELECT name FROM places WHERE id=p.state) stateName FROM places p LEFT JOIN facts t ON t.place=p.pk WHERE p.id=?",
+        `SELECT p.pk,p.population_year,t.json facts,${SPENT},(SELECT name FROM places WHERE id=p.state) stateName
+        FROM places p LEFT JOIN facts t ON t.place=p.pk WHERE p.id=?`,
       )
       .bind(id)
-      .first<{ pk: number; population_year: string; facts: string | null; stateName: string }>(),
+      .first<{
+        pk: number;
+        population_year: string;
+        facts: string | null;
+        spent: string | null;
+        stateName: string;
+      }>(),
   ]);
   if (!row) throw new UserError("Unknown place. Give its name and state, or its exact id.");
   const card = await withoutLost(env, { ...found, id });
@@ -256,7 +264,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     /capital|spen[dt]|revenue|income|street|road|highway|hospital|construction|rent|average|avg|crime|shooting|murder|homicide|fees|jail|insurance|poverty|mortgage|rent burden|rent and|housing|broadband|birth|abroad|commute|transit|trip to work|instruction|margin|uninsured|homeowners/i.test(
       query,
     );
-  const facts = [...(JSON.parse(row.facts ?? "[]") as Fact[]), ...((card.facts ?? []) as Fact[])]
+  const facts = [...factsOf<Fact>(row, card.kind), ...((card.facts ?? []) as Fact[])]
     .map(({ id, record, topic, question, say, through, source, by, url, label, beside, unknown, add }) => ({
       id,
       record,

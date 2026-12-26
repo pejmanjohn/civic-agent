@@ -25,6 +25,7 @@ import {
 import { inSpanish } from "../../site/src/country/help.ts";
 import { SEEN } from "../../site/src/country/look.ts";
 import { asSent, LONGEST, postBox, streetAddress } from "../../site/src/country/typed.ts";
+import { factsOf, SPENT } from "../../site/src/country/most.ts";
 import { sharePicture } from "../../site/src/country/sharepic.ts";
 import { called, inWords, list, month, noun } from "../../site/src/country/words.ts";
 import type { Kind } from "../../site/src/country/types.ts";
@@ -145,19 +146,19 @@ type Row = {
   county: string;
   population: number | null;
   facts: string | null;
+  spent: string | null;
 };
-type Fact = { id: string; short: string; label: string; through: string };
+type Fact = { id: string; say: string; short: string; label: string; through: string };
 /** What one of them spends for each resident, and the day its year ended. */
 type Local = Body & { each?: { usd: number; through: string } };
 
-const COLUMNS =
-  "p.pk,p.id,p.geoid,p.name,p.kind,p.function does,p.county,p.population,t.json facts FROM places p LEFT JOIN facts t ON t.place=p.pk";
+const COLUMNS = `p.pk,p.id,p.geoid,p.name,p.kind,p.function does,p.county,p.population,t.json facts,${SPENT} FROM places p LEFT JOIN facts t ON t.place=p.pk`;
 const when = (through: string) =>
   through.slice(5) === "12-31" ? "in " + through.slice(0, 4) : "in the year ending " + month(through);
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 function local(p: Row, spent?: { value: number; through: string }): Local {
-  const facts: Fact[] = JSON.parse(p.facts ?? "[]");
+  const facts = factsOf<Fact>(p, p.kind);
   const fact = (id: string) => facts.find((f) => f.id === id);
   const spending = fact("spending"),
     biggest = fact("biggest"),

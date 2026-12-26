@@ -91,8 +91,8 @@ export function numbers(card: Card, facts: Fact[], does = ''): Num[] {
 export function best(all: Num[]): Num | undefined {
   const now = all.filter((n) => n.through >= FRESH && n.id !== 'water'), by = (id: string) => now.find((n) => n.id === id), far = (id: string, least: number) => { const n = by(id); return n?.other && Math.abs(gap(n)) >= least ? n : undefined; };
   const most = by('biggest'), grew = by('students');
-  /* "Running the city" could be anything. */
-  const twice = far('spending', 0.45), vague = /^Running the/.test(most?.label ?? '');
+  /* "Running the city" and "payments to other places" could be anything. */
+  const twice = far('spending', 0.45), vague = /^(?:Running the|Payments to)/.test(most?.label ?? '');
   return (grew && value(grew.big) >= 8 && /%/.test(grew.big) ? grew : undefined) ?? far('police', 0.2) ?? twice ?? (most && !vague && Number(/^\d+/.exec(most.unit)?.[0]) >= 40 ? most : undefined) ?? far('tax-bill', 0.15) ?? far('per-student', 0.12) ?? far('spending', 0.2) ?? (vague ? undefined : most) ?? by('tax-bill') ?? now.find((n) => n.id !== 'staff' || value(n.big) >= 5);
 }
 /** "Places its size in Indiana", from "Indiana places its size", which people read as what Indiana spends. */
