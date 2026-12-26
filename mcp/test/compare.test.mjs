@@ -16,12 +16,13 @@ const grown = us
     WHERE p.kind='city' AND p.active=1`,
   )
   .all();
+/* By state, because a list of the whole country for each of a thousand towns took five seconds, and the server hangs up on whoever is silent for that long. */
+const grownIn = Map.groupBy(grown, (p) => p.state), byId = new Map(grown.map((p) => [p.id, p]));
 const like = (id, state) => {
-  const me = grown.find((p) => p.id === id);
-  return grown.filter(
+  const me = byId.get(id);
+  return (state ? grownIn.get(state) : grown).filter(
     (p) =>
       p.id !== id &&
-      (!state || p.state === state) &&
       p.size >= me.size / 2 &&
       p.size < me.size * 2,
   );

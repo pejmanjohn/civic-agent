@@ -91,9 +91,12 @@ for (const [b, [path, at]] of BOXES.entries()) {
     const t = await tab(path, { seed: SEED + b * 10 + k, slow: 260, lost: 0.15 }), from = t.asked.length;
     for (const { typed } of mine.filter((_, i) => i % parts === k)) {
       if (counts.typed % 8 === 0) await t.visitor();
-      const before = t.asked.length, look = await t.run(`(async () => { const b = await put(${JSON.stringify(at)}, ${JSON.stringify(typed)}); await new Promise((r) => setTimeout(r, ${(typed.length % 4) * 70})); press(b, ${JSON.stringify(typed)}); await new Promise((r) => setTimeout(r, 30)); return document.querySelector('.ans-help') ? 'help' : shown(); })()`).catch(() => '');
+      const before = t.asked.length, enter = () => t.run(`(async () => { const b = await put(${JSON.stringify(at)}, ${JSON.stringify(typed)}); await new Promise((r) => setTimeout(r, ${(typed.length % 4) * 70})); press(b, ${JSON.stringify(typed)}); for (let i = 0; ; i++) { await new Promise((r) => setTimeout(r, 30)); const there = document.querySelector('.ans-help') ? 'help' : shown(); if (there || i > ${15 * SLOW}) return there; } })()`);
+      /* An answer to the message before can open a page in the middle of this one. Then it is typed again there. */
+      const look = await enter().catch(enter).catch(() => '');
       counts.typed++;
       const address = isAddress(typed) && !ROWS.includes(at);
+      /* A slow computer needs more than a moment to draw it. That a number to call stands there at every moment is watched on its own. */
       if (address && !look) fail(4, `${path} ${at}: neither help nor the address stands there. ${typed}`);
       /* The address on the screen is a piece of what they typed, and all of it from the number on. */
       if (address && look !== 'help' && !typed.endsWith(look)) fail(2, `${path} ${at}: the screen shows other letters. ${typed} -> ${look}`);
