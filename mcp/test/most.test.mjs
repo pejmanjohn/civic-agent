@@ -126,7 +126,7 @@ test("a line without a name that is larger than every service takes the winner a
 test("every other reader of the fact says the same: the book, the page, its rows and pictures, the card for programs and the place tool", async () => {
   const says = /^We can’t say, because the largest part, 37%, is for everything that the Census Bureau’s count doesn’t name/;
   const v = await page("tx/dallas");
-  const { facts } = await machineCard(env.DB_us, env.ASSETS, "tx/dallas");
+  const { facts } = await machineCard(env, "tx/dallas");
   const tool = await readPlace(env, "tx/dallas", "", "spending", true);
   for (const [f] of [(await open(env, "tx/dallas")).rows.facts, v.facts, facts, tool.facts].map((all) => all.filter((x) => x.id === "biggest"))) {
     assert.match(f.say, says);
