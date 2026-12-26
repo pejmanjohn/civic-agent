@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: "3-59/10 * * * *"
   workflow_run:
-    workflows: [Check a contribution, Run what a change brings, Read a record by lot, Publish]
+    workflows: [Check a contribution, Run what a change brings, Read a record by lot, Publish, Open every official website again]
     types: [completed]
   # Somebody sent a page with the form, changed whether their name is shown, or the owner closed the issue. An issue that is made with a label sends "labeled", too, so
   # "opened" would only start a second run. Like every run here, this one takes our code from main and reads the issue as data.

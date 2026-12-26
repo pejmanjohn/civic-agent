@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1]), str(HERE.parents[1] / "registry")]
 import addresses
 import websites
-from engine import download
+from engine import download, registry
 from ledger import now, stamp
 
 AT = now()
@@ -66,6 +66,13 @@ class Addresses(unittest.TestCase):
         for said, right in ((["ri/bristol-town", 3], ["ri/bristol-town"]), (None, []), ("x", [])):
             self.run_it([MARFA], live={"websites_lost": said, "names_lost": said})
             self.assertEqual((self.lost, self.names), (right, right))
+
+    def test_an_address_that_main_has_put_right_isnt_passed_on_as_lost(self):
+        """live.json names the place until the site has the new one, too. Here main counts, and the name that it has now may speak for its towns."""
+        ours, other = registry.place("ri/bristol-town").website, "https://bets.example/"
+        for sites, right in (([ours], ["ri/bristol-town"]), ([other], []), ([other, ours], ["ri/bristol-town"])):
+            self.run_it([MARFA], live={"websites_lost": ["ri/bristol-town", "ri/nowhere-at-all"], "websites_lost_prints": [addresses.fingerprint("ri/bristol-town", site) for site in sites]})
+            self.assertEqual(self.lost, right, sites)
 
     def test_nothing_is_opened_twice(self):
         print_ = addresses.fingerprint(**MARFA)

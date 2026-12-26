@@ -34,7 +34,7 @@ Open "Today". It is written again within an hour of anything that happens. You a
 
 **Issues with the label `link`** hold pages that people sent for their towns, and need nothing from you. One on a government's own website goes to the next agent by itself. On another website, a program looks if the town's own front page links to it. When it doesn't, the page waits, and "Today" says how many there are. Give one the label `official` to let it go on, or close it. The label counts for the text that stands there then, and comes off when somebody changes it.
 
-Once a month the list also says which official websites stopped opening, or belong to somebody else now. Their pages stop showing the address within hours, on their own, before you read this. `python3 -I registry/websites.py take websites.json` takes them out of the registry for good, once you agree. All that you merge goes on the map with the next publish, and everybody hears about theirs. In the first days of a month they also hear, on their own pull request, how many answers used their records. Counts under 5 are left out.
+Once a month the list also says which official websites stopped opening, or belong to somebody else now. Their pages stop showing the address within the hour, on their own, before you read this, and it doesn't come back when the registry changes. `python3 -I registry/websites.py take websites.json` takes them out of the registry for good, once you agree. All that you merge goes on the map with the next publish, and everybody hears about theirs. In the first days of a month they also hear, on their own pull request, how many answers used their records. Counts under 5 are left out.
 
 ## The switch
 

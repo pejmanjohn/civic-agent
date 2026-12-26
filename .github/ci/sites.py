@@ -3,6 +3,7 @@ file the way it takes a stranger's, because that job had just visited strangers.
 
 A name that isn't proven is a stranger's word, and live.json is public. So only a fingerprint of it stands there, and the Worker knows which one it belongs to."""
 import csv
+import hashlib
 import os
 import re
 import zipfile
@@ -22,7 +23,13 @@ CHECKED = Path("registry/websites/checked.csv")
 STATES = ("proven", "not-proven", "not-opened")
 HOME = re.compile(r"https://((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9])/")
 FORGET = timedelta(days=7)               # The Worker has forgotten the link by then. When it comes again, it is opened again.
+KEPT = timedelta(days=365)               # An address that main replaced stays named for a year. No publish takes that long to bring the new one.
 MOST, MOST_SHOWN, TRIES = 200, 3000, 3   # Lines of one file, lines of live.json, and how often one that doesn't open is tried.
+
+
+def fingerprint(place, host, on=""):
+    """The same as fingerprint() in mcp/src/links.ts. With another page that links to it, the same address is a new question."""
+    return hashlib.sha256(f"{place} {host} {on}".strip().encode()).hexdigest()[:16]
 
 
 def fine(website):
@@ -50,9 +57,9 @@ def take(found, held, at):
     return new
 
 
-def ours(run):
+def ours(run, flow=FLOW):
     """GitHub names a run by its file and its branch, and somebody's copy can have both. Neither of these two events can come from a pull request."""
-    return run["event"] in ("schedule", "workflow_dispatch") and run["path"].partition("@")[0] == FLOW and run["head_branch"] == "main" and str(run["head_repository"]["id"]) == os.environ["GITHUB_REPOSITORY_ID"]
+    return run["event"] in ("schedule", "workflow_dispatch") and run["path"].partition("@")[0] == flow and run["head_branch"] == "main" and str(run["head_repository"]["id"]) == os.environ["GITHUB_REPOSITORY_ID"]
 
 
 def collect(state, book, at, opened):
@@ -127,14 +134,16 @@ def order(away, name, at):
 
 
 def from_the_month(state, at):
-    """The websites that the monthly round found dead, for sale or in somebody else's hands. It is asked for at most every six hours. One that somebody sent, and that was
-    proven before the round began, is proven no more."""
-    from today import last_month
-    if state["month"].get("looked", "") > stamp(at - timedelta(hours=6)):
+    """The websites that the monthly round found dead, for sale or in somebody else's hands. Every look asks if there is a newer round, which is one small request, and opens only
+    that one. A website that somebody sent, and that was proven before the round began, is proven no more."""
+    from today import MONTHLY, last_month
+    before = state["month"]
+    newest = [run for run in api("actions/workflows/monthly.yml/runs?branch=main&status=success&per_page=20")["workflow_runs"] if ours(run, MONTHLY)][:1]
+    if not newest or newest[0]["id"] == before.get("run"):
         return
-    found = last_month()
-    names = set(state["month"].get("names", []))
-    state["month"] = {"looked": stamp(at), "lost": {place: said["site"] for place, said in found["dead"].items()} if found else state["month"].get("lost", {})}
+    found = last_month(newest)
+    names = set(before.get("names", []))
+    state["month"] = {"run": newest[0]["id"], "lost": {place: said["site"] for place, said in found["dead"].items()} if found else before.get("lost", {}), "was": replaced(before, at)}
     host = lambda one: HOME.fullmatch(one["website"])[1].removeprefix("www.")
     held = [one for one in state.get("sites", {}).get("held", {}).values() if found and one["state"] == "proven" and one["at"] < found["at"]]
     names |= {host(one) for one in held if one["website"] == found.get("sent", {}).get(one["place"])}
@@ -145,10 +154,20 @@ def from_the_month(state, at):
     state["month"]["names"] = sorted(names)              # For good: an old link to one still stands, and whoever has it now can write the town's name on a page.
 
 
+def replaced(month, at):
+    """[[place, address, when]] of the lost ones that main has another address for by now, or none. No later round opens them again, and the site can have them until the next publish."""
+    known = {(place, site): then for place, site, then in month.get("was", [])}
+    known = {**{(place, site): stamp(at) for place, site in month.get("lost", {}).items()}, **known}
+    return [[place, site, then] for (place, site), then in sorted(known.items()) if when(then) > at - KEPT and (there := registry.place(place)) and there.website != site]
+
+
 def lost(state):
-    """The places whose address in the registry leads nowhere, or to a stranger. No page shows it from this minute on, and it speaks for nobody. When somebody has put the
-    registry right, the address there is another one, and the place is gone from here."""
-    return sorted(place for place, site in state.get("month", {}).get("lost", {}).items() if (there := registry.place(place)) and there.website == site)
+    """For live.json: the places whose address leads nowhere, or to a stranger, and which address that is, by its fingerprint. The site takes its addresses from its own database, so
+    each one stays here also when main has the right one already. The Worker hides it from this minute on, and shows the right one as soon as a publish brings it."""
+    month = state.get("month", {})
+    found = {(place, site) for place, site in month.get("lost", {}).items() if registry.place(place)}
+    found |= {(place, site) for place, site, _ in month.get("was", []) if (there := registry.place(place)) and there.website != site}              # Or main has it back.
+    return {"websites_lost": sorted({place for place, _ in found}), "websites_lost_prints": sorted(fingerprint(*one) for one in found)}
 
 
 def proven(live_file):

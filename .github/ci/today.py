@@ -258,9 +258,9 @@ def our_runs(path):
     return sorted(runs, key=lambda r: r["created_at"], reverse=True)
 
 
-def left(path, name, shape):
-    """The one small file that the newest good run of a workflow left behind, or None."""
-    for run in our_runs(path):
+def left(path, name, shape, runs=None):
+    """The one small file that the newest good run of a workflow left behind, or None. `runs` are ours already."""
+    for run in our_runs(path) if runs is None else runs:
         if run["conclusion"] != "success":
             continue
         for item in api(f"actions/runs/{run['id']}/artifacts?name={name}")["artifacts"]:
@@ -275,8 +275,8 @@ def last_week():
     return left(WEEKLY, "weekly", shaped)
 
 
-def last_month():
-    return left(MONTHLY, "websites", websites)
+def last_month(runs=None):
+    return left(MONTHLY, "websites", websites, runs)
 
 
 def websites(found):
