@@ -7,7 +7,7 @@ import type { Databases } from "./data.ts";
 import { immediate } from "./questions.ts";
 import { nothing } from "./steady.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
-import { closed, inWords, its, upper } from "../../site/src/country/words.ts";
+import { closed, inWords, its, sentences, upper } from "../../site/src/country/words.ts";
 
 /* A council's answer in the question box, and at an address of its own. The words come from council.ts, which find_data
    uses too. Here they are cut to what fits beside a picture: a day, a vote, or a list of people. */
@@ -174,7 +174,7 @@ export function forPeople(c: CouncilAnswer): Partial<Answer> {
 function forMember(c: CouncilAnswer, name: string): Partial<Answer> {
   const lines = c.summary.split("\n");
   const about = lines
-    .flatMap((l) => l.split(/(?<=[a-z\d)]\.) (?=[A-Z])/))
+    .flatMap(sentences)
     .find((s) => s.includes(name) && /\b(?:voted|abstained|stepped|absent|named|listed|list|split votes?)\b/.test(s));
   const [d] = c.decisions ?? [];
   const drawn = d && forVote(c, d);

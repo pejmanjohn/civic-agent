@@ -135,7 +135,7 @@ const ours = (page: string) => page.replace(/^https:\/\/civic\.sh(?=\/)/, '');
 /** What an answer can't say: the first sentence stands on the page when it is short, because "It isn’t the size of a class"
     is no use to somebody who has read it as one. The rest is one tap away. */
 function warns({ cannot = '' }: Answer): [string, string] {
-  const [first = '', ...rest] = plain(cannot).split(/(?<=[.!?])\s+(?=[A-Z])/);
+  const [first = '', ...rest] = sentences(plain(cannot));
   return first.split(' ').length <= 14 ? [first, rest.join(' ')] : ['', plain(cannot)];
 }
 /** Who counted it stands on the page. The official page and all we have from it are one tap away. */
@@ -146,7 +146,7 @@ function how(a: Answer): string {
 }
 /** What belongs to a number and isn't the answer: how sure it is, and what a rule makes of one home. It is said with it wherever the
     answer goes. On the page it stands right under it, in the size of a sentence. */
-const SMALL = /^(.+?[.!?]) ((?:Where somebody checked,|Nobody has checked |A \$[\d,]+ home ).+)$/s;
+const SMALL = /^(.+?[.!?]) ((?:For each resident that is at least (?:twice|10 times) |Where somebody checked,|Nobody has checked |A \$[\d,]+ home ).+)$/s;
 function told(a: Answer): string {
   if (a.quiet) return '';
   const { big, rest, off } = verdict(a), set = twoLines(plain(big)), hot = big.startsWith('**');

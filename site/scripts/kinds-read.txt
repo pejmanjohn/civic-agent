@@ -1512,6 +1512,9 @@ answer spending | About $#, in the year ending Month #, by the Census Bureau's c
 answer spending | About $#, or $# for each resident, in #, by the Census Bureau's count.
 answer spending | About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count.
 answer spending | Day-to-day costs, construction, equipment, land and debt payments.
+answer spending | For each resident that is at least twice as much as in the middle city of its size in the state.
+answer spending | For each resident that is at least twice as much as in the middle county of its size in the state.
+answer spending | For each resident that is at least twice as much as in the middle town of its size in the state.
 answer spending | How much does X spend?
 answer spending | How much does X' state government spend?
 answer spending | How much does X's state government spend?
@@ -1529,6 +1532,7 @@ answer spending | Its count of jobs doesn't fit this: $# of pay in Month #, whic
 answer spending | Leaves out transfers between funds, and water, sewer and other services run on fees.
 answer spending | Money the township spent in X
 answer spending | Nobody has checked that count for school districts.
+answer spending | Of # county totals this high that somebody checked, # were off by a quarter or more.
 answer spending | Spending includes pay, so at least one count is off, and we don't know which.
 answer spending | That count is off by a quarter or more for about # city in #.
 answer spending | That count is off by a quarter or more for about # county in #.
@@ -1545,6 +1549,7 @@ answer spending | The Census Bureau's file for # has $# going out for X and noth
 answer spending | The Census Bureau's file for # has $# going out for X and only $# coming in, so we don't use it.
 answer spending | The Census Bureau's file for # has only $# going out for X and $# coming in, so we don't use it.
 answer spending | The Census Bureau's file for # seems to have only part of what X spent.
+answer spending | Where somebody checked, about # in # such numbers was off by a quarter or more.
 answer spending | Where somebody checked, that count was off by a quarter or more for about # city in #.
 answer spending | Where somebody checked, that count was off by a quarter or more for about # county in #.
 answer spending | Where somebody checked, that count was off by a quarter or more for about # district in #.
@@ -2697,6 +2702,18 @@ fact spending | About $#, in #, by the Census Bureau's count.
 fact spending | About $#, in the year ending Month #, by the Census Bureau's count.
 fact spending | About $#, or $# for each resident, in #, by the Census Bureau's count.
 fact spending | About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count.
+fact spending | For each resident that is at least # times as much as in the middle city of its size in the state.
+fact spending | For each resident that is at least # times as much as in the middle county of its size in the state.
+fact spending | For each resident that is at least # times as much as in the middle one of the state's cities with # people or more.
+fact spending | For each resident that is at least # times as much as in the middle one of the state's counties with # people or more.
+fact spending | For each resident that is at least # times as much as in the middle one of the state's towns with # people or more.
+fact spending | For each resident that is at least # times as much as in the middle town of its size in the state.
+fact spending | For each resident that is at least twice as much as in the middle city of its size in the state.
+fact spending | For each resident that is at least twice as much as in the middle county of its size in the state.
+fact spending | For each resident that is at least twice as much as in the middle one of the state's cities with # people or more.
+fact spending | For each resident that is at least twice as much as in the middle one of the state's counties with # people or more.
+fact spending | For each resident that is at least twice as much as in the middle one of the state's towns with # people or more.
+fact spending | For each resident that is at least twice as much as in the middle town of its size in the state.
 fact spending | In # it was $# for each resident.
 fact spending | In #, X spent $#, or $# for each resident.
 fact spending | In #, X spent $#.
@@ -2704,6 +2721,7 @@ fact spending | In the year ending Month # it was $# for each resident.
 fact spending | In the year ending Month #, X spent $#, or $# for each resident.
 fact spending | In the year ending Month #, X spent $#.
 fact spending | In the year ending Month #, X's state government spent $#, or $# for each resident.
+fact spending | Of # county totals this high that somebody checked, # were off by a quarter or more.
 fact spending | One says X spent $# in #.
 fact spending | One says X spent $# in the year ending Month #.
 fact spending | One says X spent about $# in #.
@@ -2722,6 +2740,17 @@ fact spending | The Census Bureau's file for # has $# going out for X and nothin
 fact spending | The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year.
 fact spending | The Census Bureau's file for # has only $# going out for X and $# coming in, so this is an older year.
 fact spending | The Census Bureau's file for # seems to have only part of what X spent.
+fact spending | The Census Bureau's file puts #% of its spending under roads.
+fact spending | The Census Bureau's file puts about #% of its spending under electricity and gas.
+fact spending | The Census Bureau's file puts about #% of its spending under fire protection.
+fact spending | The Census Bureau's file puts about #% of its spending under health and hospitals.
+fact spending | The Census Bureau's file puts about #% of its spending under payments to other places.
+fact spending | The Census Bureau's file puts about #% of its spending under police.
+fact spending | The Census Bureau's file puts about #% of its spending under roads.
+fact spending | The Census Bureau's file puts about #% of its spending under running the government.
+fact spending | The Census Bureau's file puts about #% of its spending under schools.
+fact spending | The Census Bureau's file puts about #% of its spending under water and sewers.
+fact spending | The Census Bureau's file puts about #% of its spending under “other costs”, such as trash, staff benefits or an airport.
 fact spending | The middle among U.S. cities of similar size was $#.
 fact spending | The middle among U.S. counties of similar size was $#.
 fact spending | The middle among U.S. places of similar size was $#.
@@ -2737,6 +2766,7 @@ fact spending | This is far from places like it.
 fact spending | Two counts by the Census Bureau don't fit together here.
 fact spending | We can't say.
 fact spending | We don't know why yet.
+fact spending | Where somebody checked, about # in # such numbers was off by a quarter or more.
 fact spending | Where somebody checked, that count was off by a quarter or more for about # city in #.
 fact spending | Where somebody checked, that count was off by a quarter or more for about # county in #.
 fact spending | Where somebody checked, that count was off by a quarter or more for about # district in #.
@@ -4346,12 +4376,45 @@ row spending | What does X spend in a year? About $#, in the year ending Month #
 row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
 row spending | What does X spend in a year? About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under police.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under water and sewers.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under “other costs”, such as trash, staff benefits or an airport.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle county of its size in the state. Of # county totals this high that somebody checked, # were off by a quarter or more. The Census Bureau's file puts about #% of its spending under health and hospitals.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle one of the state's towns with # people or more. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under fire protection.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under roads.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under water and sewers.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle county of its size in the state. Of # county totals this high that somebody checked, # were off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle one of the state's cities with # people or more. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle one of the state's counties with # people or more. Of # county totals this high that somebody checked, # were off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle one of the state's towns with # people or more. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
 row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
 row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under electricity and gas.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under health and hospitals.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under running the government.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under schools.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under water and sewers.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under “other costs”, such as trash, staff benefits or an airport.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle one of the state's cities with # people or more. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle one of the state's counties with # people or more. Of # county totals this high that somebody checked, # were off by a quarter or more. The Census Bureau's file puts about #% of its spending under health and hospitals.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under roads.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under “other costs”, such as trash, staff benefits or an airport.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle county of its size in the state. Of # county totals this high that somebody checked, # were off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle one of the state's cities with # people or more. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle one of the state's counties with # people or more. Of # county totals this high that somebody checked, # were off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle one of the state's towns with # people or more. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
 row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
@@ -4386,6 +4449,8 @@ row spending | What does X spend in a year? The Census Bureau's file for # has $
 row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # district in #.
 row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least # times as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more. The Census Bureau's file puts about #% of its spending under health and hospitals.
+row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
 row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
 row spending | What does X spend in a year? The Census Bureau's file for # has $# going out for X and only $# coming in, so this is an older year. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
@@ -4410,12 +4475,17 @@ row spending | What does X spend in a year? The Census Bureau's file for # seems
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, in the year ending Month #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle one of the state's counties with # people or more. Of # county totals this high that somebody checked, # were off by a quarter or more.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in #, by the Census Bureau's count. Where somebody checked, that count was off by a quarter or more for about # town in #.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle city of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
+row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. For each resident that is at least twice as much as in the middle town of its size in the state. Where somebody checked, about # in # such numbers was off by a quarter or more.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # city in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # county in #.
 row spending | What does X spend in a year? The Census Bureau's file for # seems to have only part of what X spent. About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count. That count is off by a quarter or more for about # town in #.

@@ -1,6 +1,7 @@
 """Which numbers about spending in the Census Bureau's file somebody else has confirmed: writes registry/spending-checked.json.
 
     python3 -m registry.spending_checked pairs.tsv     one row for each place and number that was held against a state's own list
+    python3 -m registry.spending_checked far           only the middles again, after new data. site/scripts/check-far.mjs asks for it
 
 The Bureau's file of local money (us/spending-governments) is the only one for the whole country, and nobody reviews its local numbers.
 Held against the lists of five states in December 2026, 18% of its totals were off by a quarter or more. So each number is confirmed,
@@ -18,6 +19,7 @@ from __future__ import annotations
 import csv
 import json
 import sqlite3
+import statistics
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -34,6 +36,11 @@ BY_HAND = [
 ]
 # With fewer than this many places held together, a share for one kind of place says nothing.
 ENOUGH = 100
+# Totals for each resident are held against the middle one of the same kind and size: under 500 people, under 1,000 and so on.
+SIZES = [500, 1000, 2500, 10000, 50000]
+FAR = 2
+# A middle of fewer places than this says nothing.
+GROUP = 10
 
 
 def verdict(row) -> str:
@@ -65,6 +72,38 @@ def held_here(db):
             if p.kind in KINDS and (p.state == "wa" or p.kind == "district"):
                 found[p.place, item] = (said[p.place][2], "n" if ruler.times(p) >= ruler.QUARTER else "y", p.kind)
     return found
+
+
+def distance(db, places):
+    """The middle amount for each resident by state, kind and size, and how often an amount at FAR times that or more was off: [off, checked].
+    Both from the amounts that the pages show, which engine/facts.py divides by the people of the year of the spending. By state, because a
+    township in New Jersey runs what a township in Kansas leaves to the county: held against the middle town of the country, nearly every
+    town in New England is far out. Held together in December 2026, 1 total in 7 was off near the middle, 1 city in 3 and 1 town in 4 from
+    twice the middle on. Farther out it isn't worse."""
+    u, shown, groups = sqlite3.connect(f"file:{db}?mode=ro", uri=True), {}, defaultdict(list)
+    years = {(place, through): period for place, through, period in u.execute(
+        "SELECT p.id,f.through,f.period FROM figures f JOIN places p ON p.pk=f.place WHERE f.category='' AND f.measure=(SELECT pk FROM measures WHERE "
+        "id='us/spending-governments/spending')")}
+    for place, state, kind, people, facts in u.execute("SELECT p.id,p.state,p.kind,p.population,f.json FROM facts f JOIN places p ON p.pk=f.place WHERE "
+                                                       "p.active=1 AND p.population>0 AND p.kind IN ('city','town','county')"):
+        for f in json.loads(facts):
+            if f["id"] == "spending" and f["label"].startswith("for each resident") and not f.get("apart"):
+                group = f"{state} {kind}", sum(people >= s for s in SIZES)
+                shown[place] = group, float(f["short"][1:].replace(",", "")), years.get((place, f["through"]), "-")
+                groups[group].append(shown[place][1])
+    middles = {k: [statistics.median(v) if len(v := groups[k, i]) >= GROUP else None for i in range(len(SIZES) + 1)] for k in sorted({k for k, _ in groups})}
+    off = defaultdict(Counter)
+    for place, ((group, size), each, period) in shown.items():
+        said, middle = places.get(place, "-"), middles[group][size]
+        if middle and each >= FAR * middle and said[0] == period[-1]:
+            off[group[3:]][said[1]] += 1
+    return dict(sizes=SIZES, middles=middles, off={k: [c["n"], c["y"] + c["n"]] for k, c in sorted(off.items())})
+
+
+def write(parts):
+    lines = ",\n".join(f'    {json.dumps(p)}: {json.dumps(s)}' for p, s in parts["places"].items())
+    OUT.write_text("{\n" + "".join(f'  "{k}": {json.dumps(v, ensure_ascii=False)},\n' for k, v in parts.items() if k != "places") + f'  "places": {{\n{lines}\n  }}\n}}\n', encoding="utf-8")
+    print(f"{len(parts['places']):,} places in {OUT.name}, {OUT.stat().st_size:,} bytes. From {FAR} times the middle on: {parts['far']['off']}")
 
 
 def main(path, db):
@@ -105,13 +144,15 @@ def main(path, db):
             line = led.get((place, survey))
             places[place] = survey[-1] + said + (str(LINES.index(line)) if line else "")
     off = {k: {i: [c["n"], c["y"] + c["n"]] for i in ITEMS for c in [shares[k, i]] if c["y"] + c["n"] >= ENOUGH} for k in KINDS}
-    lines = ",\n".join(f'    {json.dumps(p)}: {json.dumps(s)}' for p, s in places.items())
-    parts = dict(items=ITEMS, lines=LINES, off=off, by_hand=BY_HAND)
-    OUT.write_text("{\n" + "".join(f'  "{k}": {json.dumps(v, ensure_ascii=False)},\n' for k, v in parts.items()) + f'  "places": {{\n{lines}\n  }}\n}}\n', encoding="utf-8")
-    print(f"{len(places):,} places in {OUT.name}, {OUT.stat().st_size:,} bytes")
+    write(dict(items=ITEMS, lines=LINES, off=off, far=distance(db, places), by_hand=BY_HAND, places=places))
     for k in KINDS:
         print(k, {i: f"{a} of {b}, {100 * a / b:.1f}%" for i, (a, b) in off[k].items()})
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else HERE.parent / "build" / "us.db")
+    where = sys.argv[2] if len(sys.argv) > 2 else HERE.parent / "build" / "us.db"
+    if sys.argv[1] == "far":
+        held = json.loads(OUT.read_text(encoding="utf-8"))
+        write({**held, "far": distance(where, held["places"])})
+    else:
+        main(sys.argv[1], where)

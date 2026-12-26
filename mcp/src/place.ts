@@ -350,7 +350,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 4)
     .map(({ previous, ...f }) => {
-      const { careful, ...number } = toldOf(f, { id, kind: card.kind }, f);
+      const { careful, ...number } = toldOf(f, card, f);
       return {
         ...number,
         government_id: id,

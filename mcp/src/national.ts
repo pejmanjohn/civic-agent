@@ -109,11 +109,10 @@ export async function figure(env: Databases, k: Lookup) {
           ? "Its police serve a different area than the place itself, or we have no count of its residents for that year. Omit per."
           : "No matching population within two years, or the place's borders have changed since. Omit per.",
       );
-    const each = Number(point.value) / count.value;
-    perResident = { per: "resident", count, each };
+    perResident = { per: "resident", count };
   }
   const meta = await env.DB_us.prepare(
-    `SELECT p.name,p.kind,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
+    `SELECT p.name,p.kind,p.population,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
     (SELECT json_object('value',x.value,'period',x.period) FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<?${notOfOne(k.measure_id, "x")} ORDER BY x.period DESC LIMIT 1) before,
     (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes n WHERE ${everywhere} AND measure=m.pk AND category=? AND period=?) source_notes
     FROM measures m JOIN sources s ON s.pk=m.source JOIN places p ON p.id=? WHERE m.id=?`,
@@ -127,20 +126,19 @@ export async function figure(env: Databases, k: Lookup) {
       k.government_id,
       k.measure_id,
     )
-    .first<{ kind: string; definition: string; before: string | null; source_notes: string }>();
-  const who = { id: k.government_id, kind: meta?.kind ?? "" };
+    .first<{ kind: string; population: number | null; definition: string; before: string | null; source_notes: string }>();
+  const who = { id: k.government_id, kind: meta?.kind ?? "", population: meta?.population };
   // The year before has its own word: confirmed, about, or contradicted. A contradicted one isn't here.
-  const { before, ...about } = meta ?? { before: null };
+  const { before, population: _, ...about } = meta ?? { before: null, population: null };
   const old = JSON.parse(before ?? "null") as { value: number; period: string } | null;
   const was = old && toldOf({ value: old.value }, who, { ...k, period: old.period });
   const previous = was && (was.value ?? (was.about === undefined ? undefined : { about: was.about, careful: was.careful }));
   const point = { ...rows.results[0], unit: String(rows.results[0].unit), value: Number(rows.results[0].value) };
   const { careful, ...number } = toldOf(point, who, k);
-  const { each, ...people } = perResident ?? {};
-  const one = each === undefined ? undefined : toldOf({ value: each }, who, k);
+  const one = perResident && toldOf({ value: point.value }, who, k, perResident.count.value);
   const warning =
     [
-      careful,
+      one?.careful ?? careful,
       changeWarning(Number(rows.results[0].value), old?.value ?? null),
       await untested(env.DB_us, k.government_id, k.measure_id, k.category, k.period),
     ]
@@ -152,7 +150,7 @@ export async function figure(env: Databases, k: Lookup) {
     ...about,
     ...(meta && { definition: defined(meta.definition) }),
     ...(old && previous !== undefined && previous !== null && { previous, previous_period: old.period }),
-    ...people,
+    ...perResident,
     ...(one && {
       per_resident: one.value ?? one.about,
       ...(point.unit === "usd" && one.value !== undefined && { usd_per: one.value }),

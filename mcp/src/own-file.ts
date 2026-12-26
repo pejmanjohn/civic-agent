@@ -7,7 +7,7 @@ import { day } from "./congress.ts";
 import type { Databases } from "./data.ts";
 import { settled, type Loose } from "./find.ts";
 import { normalize } from "./lookup.ts";
-import { month } from "../../site/src/country/words.ts";
+import { month, sentences } from "../../site/src/country/words.ts";
 import { searched } from "./place.ts";
 import {
   bondVotes,
@@ -467,7 +467,7 @@ export async function fromOwnFile(
       as_of: when,
     };
   }
-  const [first] = entry!.source_note.text.split(/(?<=[a-z\d)]\.) (?=[A-Z])/);
+  const [first] = sentences(entry!.source_note.text);
   return {
     ...base,
     question: entry!.source_note.title,

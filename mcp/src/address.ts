@@ -28,7 +28,7 @@ import { SEEN } from "../../site/src/country/look.ts";
 import { asSent, LONGEST, postBox, streetAddress } from "../../site/src/country/typed.ts";
 import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 import { sharePicture } from "../../site/src/country/sharepic.ts";
-import { called, inWords, list, month, noun, sentences } from "../../site/src/country/words.ts";
+import { called, inWords, list, month, noun } from "../../site/src/country/words.ts";
 import type { Fact as PageFact, Kind } from "../../site/src/country/types.ts";
 
 /** Lookups on one day, from everybody together. Each asks the Bureau once or twice. */
@@ -148,7 +148,7 @@ type Row = {
   facts: string | null;
   spent: string | null;
 };
-type Fact = Pick<PageFact, "id" | "say" | "short" | "label" | "through" | "trust">;
+type Fact = Pick<PageFact, "id" | "say" | "short" | "label" | "through" | "trust" | "careful">;
 /** What one of them spends for each resident, and the day its year ended. */
 type Local = Body & { each?: { usd: number; through: string } };
 
@@ -191,7 +191,7 @@ function local(p: Row): Local {
   if (shown)
     Object.assign(body, {
       big: shown.short.replace(/^about/, "About"),
-      says: `${shown === spending && !/^spent/.test(shown.label) ? "spent " : ""}${shown.label}.${shown.trust ? ` ${sentences(shown.say).at(-1)}` : ""}`,
+      says: `${shown === spending && !/^spent/.test(shown.label) ? "spent " : ""}${shown.label}.${shown.careful ? ` ${shown.careful}` : ""}`,
     });
   // Only a number that somebody has confirmed stands beside the others.
   if (spending && !spending.trust && /^for each resident/.test(spending.label))
