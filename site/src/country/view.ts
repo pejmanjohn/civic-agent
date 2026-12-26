@@ -1,5 +1,6 @@
 /* Everything the page of one place needs, from the national tables and one small file for its state.
    The site runs this while it is built. The Worker runs the same code when somebody opens a place that has no page of its own. */
+import { SPENT, settled } from './most.ts';
 import { order } from './records.ts';
 import type { Card, Fact, Hands, Held, Kind, Named, News, Other, Sql, Square, View } from './types.ts';
 import { blue, called, its, noun } from './words.ts';
@@ -25,7 +26,7 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
   const inCounty = card.county.split('|').filter(Boolean).sort((a, b) => Number(b === near.homes[tail]) - Number(a === near.homes[tail]));
   const jobs = Object.values(card.squares).flatMap((s) => s.elsewhere || []);
   const [[row], others, named, theirs] = await Promise.all([
-    sql.all<{ facts: string | null; does: string }>('SELECT f.json AS facts, p.function AS does FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?', id),
+    sql.all<{ facts: string | null; spent: string | null; does: string }>(`SELECT f.json AS facts, ${SPENT}, p.function AS does FROM places p LEFT JOIN facts f ON f.place = p.pk WHERE p.id = ?`, id),
     sql.all<Other>(`SELECT p.id, p.name, p.kind, p.function FROM counties c JOIN places p ON p.pk = c.place
       WHERE c.county = (SELECT pk FROM places WHERE id = ?) AND p.active = 1 AND p.id != ? ORDER BY p.population IS NULL, p.population DESC, p.name`, card.kind === 'county' ? id : inCounty[0] ?? '', id),
     sql.all<Named>('SELECT id, name FROM places WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify([card.state, ...taught, ...inCounty, ...jobs])),
@@ -36,7 +37,7 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
     countySlips: theirs.filter((t) => t.kind === 'county').map((t) => JSON.parse(t.fact) as Fact), stateSlip: theirs.filter((t) => t.kind === 'state').map((t) => JSON.parse(t.fact) as Fact)[0],
     card: { ...card, name }, held, hands: handsOn(card, near.hands ?? {}), elsewhere: Object.fromEntries(jobs.map((j) => [j, nameOf(j)])), news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
     counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
-    facts: [...(row?.facts ? (JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[]) : []), ...(card.facts ?? [])], others: others.map((o) => ({ ...o, name: called(o.name) })),
+    facts: [...(row?.facts ? settled(JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[], JSON.parse(row.spent ?? '[]'), card.kind) : []), ...(card.facts ?? [])], others: others.map((o) => ({ ...o, name: called(o.name) })),
     schools: taught.flatMap((t) => { const n = nameOf(t); return n ? [{ id: t, name: n }] : []; }), taught: typeof serve === 'number' ? serve : 0,
   };
 }

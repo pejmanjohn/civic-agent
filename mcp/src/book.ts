@@ -1,5 +1,6 @@
 import type { Receipt } from "../../site/src/country/receipt.ts";
 import type { RiseFact } from "../../site/src/country/rise.ts";
+import { settled } from "../../site/src/country/most.ts";
 import { withoutPayOfOne } from "./alone.ts";
 import { withoutLost, type Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
@@ -78,7 +79,6 @@ const washington: Record<string, [measure: string, category: string]> = {
   [key(money + "revenue")]: ["wa/spending-cities-and-counties/sao_revenue", ""],
   [key(money + "revenue", "Property tax")]: ["wa/taxes-property/property_tax_own_levy", ""],
   [key("spending-schools/current")]: ["wa/spending-schools/school_spending_per_student", ""],
-  [key("services-schools/students")]: ["wa/spending-schools/school_enrollment_k12", ""],
   [key("results-crime/police_violent")]: ["wa/results-crime/crime_nibrs", "Violent crime"],
   [key("results-crime/police_property")]: ["wa/results-crime/crime_nibrs", "Property crime"],
   [key("results-crime/sheriff_violent")]: ["wa/results-crime/crime_nibrs_sheriff", "Violent crime"],
@@ -95,6 +95,7 @@ const own = [
   "wa/taxes-property/property_tax_own_rate",
   "wa/results-homelessness/homeless_pit",
   "wa/results-traffic/traffic_deaths_fars",
+  "wa/spending-schools/school_enrollment_k12",
   "wa/spending-schools/school_spending_per_student",
   "wa/spending-schools/school_spending",
   "wa/spending-schools/school_staff",
@@ -446,11 +447,12 @@ async function rows(db: D1Database, id: string): Promise<Rows | undefined> {
     [placeSQL, figuresSQL, notesSQL, factsSQL].map((sql) => db.prepare(sql).bind(id)),
   );
   if (!place.results[0]) return;
+  const spent = figures.results.filter((f) => f.k === money + "spending");
   return {
     place: place.results[0],
     figures: sorted(withoutPayOfOne(figures.results, (f) => f.measure)),
     notes: notes.results,
-    facts: JSON.parse(facts.results[0]?.json ?? "[]"),
+    facts: settled<Fact>(JSON.parse(facts.results[0]?.json ?? "[]"), spent, place.results[0].kind),
   };
 }
 /** The state's own numbers under the national names, and what only it has under its own. */

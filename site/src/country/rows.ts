@@ -24,7 +24,7 @@ function speaks(say: string): string | undefined {
 /** The government of a state, apart from the people who live in it. */
 const itself = (n: string) => (n.startsWith('the ') ? n : `the state of ${n}`);
 
-type Make = (f: Fact, name: string) => [question: string, answer: string | undefined];
+type Make = (f: Fact, name: string, kind: Kind) => [question: string, answer: string | undefined];
 /** What numbers.ts doesn't tell, because none of it opens a page. */
 const MAKE: Record<string, Make> = {
   crime: ({ say }, n) => {
@@ -51,7 +51,7 @@ const MAKE: Record<string, Make> = {
   unemployment: ({ say, short }, n) => [`How many people in ${n} are out of work?`, `**${short}** of workers.${whole(say)}`],
   graduation: ({ say, short }, n) => [`How many finish high school in ${n}?`, `**${short}** in four years, in the class of ${/class of (\d{4})/.exec(say)?.[1]}.`],
   reading: ({ say, short }, n) => [`How well do children in ${n} read?`, `Fourth graders scored **${short}** out of 500 in ${/in (\d{4})\./.exec(say)?.[1]}.${/ The national average was \d+\./.exec(say)?.[0] ?? ''}`],
-  biggest: ({ say }, n) => { const m = /(\d+%), went to (.+?): (\$[\d,.]+(?: (?:million|billion))?)/.exec(say); return [`What does ${itself(n)} spend the most on?`, m ? `${upper(m[2])}. **${m[3]}**, or ${m[1].replace('%', '')} cents of every dollar.` : undefined]; },
+  biggest: ({ say }, n, kind) => { const m = /(\d+%), went to (.+?): (\$[\d,.]+(?: (?:million|billion))?)/.exec(say); return [`What does ${kind === 'state' ? itself(n) : n} spend the most on?`, m ? `${upper(m[2])}. **${m[3]}**, or ${m[1].replace('%', '')} cents of every dollar.` : undefined]; },
   staff: ({ short }, n) => [`How many people work for ${n}?`, `**${short.replace(/ people$/, '')}** full time.`],
   'property-tax': ({ say, short }, n) => [`How much property tax does ${n} collect?`, `**${/(?:collected|billed) (\$[\d,.]+(?: (?:thousand|million|billion))?)/.exec(say)?.[1] ?? short}** in a year.`],
   'per-student': ({ say, short }, n) => [`What do schools in ${n} spend on each student?`, `**${/spent (\$[\d,]+) on each/.exec(say)?.[1] ?? short}** a year, without buildings and debt.`],
@@ -96,7 +96,7 @@ export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Ro
     }
     /* numbers.ts leaves out what is too small to mean anything. */
     if (f.id === 'police') return [];
-    const [question, answer] = MAKE[f.id]?.(f, card.id === 'dc' ? `the ${card.name}` : card.name) ?? [f.question, undefined];
+    const [question, answer] = MAKE[f.id]?.(f, card.id === 'dc' ? `the ${card.name}` : card.name, card.kind) ?? [f.question, undefined];
     /* A sentence nobody planned for is told as it is. */
     return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href }];
   }).sort((a, b) => at(a.id) - at(b.id));

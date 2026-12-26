@@ -48,6 +48,8 @@ const groups = [
     "test/pay.test.mjs",
     "test/state-numbers.test.mjs",
     "test/income.test.mjs",
+    "test/most.test.mjs",
+    "test/students.test.mjs",
   ],
   [
     "test/grammar.test.mjs",

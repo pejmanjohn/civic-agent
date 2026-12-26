@@ -7,8 +7,8 @@ import QA from '../components/QA.astro';
 import { rows } from '../country/db.ts';
 import { find, folders, yearly } from '../country/sources.ts';
 import { how, tally } from '../country/reads.ts';
-import { again, corrected as right, hard, latest, simple, found } from '../country/tested.ts';
-import { called, corrected, day, howMany, inside, mistakes, num, upper } from '../country/words.ts';
+import { again, hard, latest, seen, simple, found } from '../country/tested.ts';
+import { called, corrected, day, howMany, inside, inWords, mistakes, num, upper } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 const t = tally();
@@ -17,10 +17,10 @@ const placeOf = (id: string) => called(rows<{ name: string }>('SELECT name FROM 
 ---
 <Page title="How often are we wrong?" path="/accuracy" description="What our own tests miss, what second agents find in the official documents, and every correction." fix={false}>
   <div class="wrap page four">
-    <QA as="h1" size="l" question="How often are we wrong?" answer={[{ text: 'We found ' }, ...found, { text: again.corrected === again.mistakes ? ', and corrected them.' : '.' }]} />
-    <p class="dek">Before we opened, another company’s AI made them again from the same documents, without seeing ours. The two share {(again.numbers / 1e6).toFixed(1)} million numbers. {again.corrected === again.mistakes ? '' : `${right} `}<a href={`${site.repo}/blob/main/docs/made-twice.md`}>What was wrong</a></p>
-    <p class="dek">Its tables alone showed {num(again.shown)} of the {num(again.mistakes)}. Most of the others stand in the official file itself, such as the Census Bureau’s on what towns owe. Only another office’s count shows those.</p>
-    <p class="dek">This counts tables, and not answers. Nobody has measured yet how many answers are wrong. We are doing that now, with 300. Before you rely on a number, open its document.</p>
+    <QA as="h1" size="l" question="How often are we wrong?" answer={found} />
+    <p class="dek">In December 2026, another company’s AI picked them at random and checked each against its official document. {upper(inWords(seen.misleading))} more could mislead. {seen.corrected === seen.wrong + seen.misleading ? 'All of these are corrected.' : ''} For {num(seen.alone)}, nothing else could confirm the document. <a href={`${site.repo}/blob/main/docs/300-answers.md`}>How it was done</a></p>
+    <p class="dek">A document can be wrong, too. In five states, the Census Bureau’s count of what cities spend is a quarter or more away from the state’s own for almost 1 place in 5. Open the document before you rely on a number.</p>
+    <p class="dek">That AI also made {num(again.tables)} of our tables again. {again.corrected === again.mistakes ? 'We corrected' : 'We found'} {num(again.mistakes)} serious mistakes. <a href={`${site.repo}/blob/main/docs/made-twice.md`}>What was wrong</a></p>
     <section aria-labelledby="next">
       <h2 class="qa m" id="next"><span class="q">What do we do about it?</span> <span class="a">Big tables will be made twice.</span></h2>
       <p class="dek">We are building that now. A program compares every number, and other official counts are held beside it.</p>

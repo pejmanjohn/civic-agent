@@ -14,6 +14,7 @@ answer biggest | Health and hospitals.
 answer biggest | Help for people with low incomes.
 answer biggest | It is $# in #.
 answer biggest | It is $# in the year ending Month #.
+answer biggest | Its own budget would say what is in that largest part.
 answer biggest | Jails and courts.
 answer biggest | Next come colleges, with $#.
 answer biggest | Next come electricity and gas, with $#.
@@ -26,18 +27,48 @@ answer biggest | Next come running the offices, with $#.
 answer biggest | Next come schools, with $#.
 answer biggest | Next come water and sewers, with $#.
 answer biggest | Next comes fire, with $#.
+answer biggest | Next comes help for people with low incomes, with $#.
 answer biggest | Next comes housing, with $#.
 answer biggest | Next comes interest on debt, with $#.
 answer biggest | Next comes parks and recreation, with $#.
 answer biggest | Next comes police, with $#.
+answer biggest | Next comes running the offices, with $#.
+answer biggest | Of the other parts that the count names, colleges come next, with $#.
+answer biggest | Of the other parts that the count names, electricity and gas come next, with $#.
+answer biggest | Of the other parts that the count names, help for people with low incomes comes next, with $#.
+answer biggest | Of the other parts that the count names, payments to other places come next, with $#.
+answer biggest | Of the other parts that the count names, police comes next, with $#.
+answer biggest | Of the other parts that the count names, roads come next, with $#.
+answer biggest | Of the other parts that the count names, running the offices comes next, with $#.
+answer biggest | Of what the count names, health and hospitals come first, with $#, and water and sewers come next, with $#.
+answer biggest | Of what the count names, help for people with low incomes comes first, with $#, and schools come next, with $#.
+answer biggest | Of what the count names, help for people with low incomes comes first, with $#.
+answer biggest | Of what the count names, jails and courts come first, with $#, and health and hospitals come next, with $#.
+answer biggest | Of what the count names, jails and courts come first, with $#, and housing comes next, with $#.
+answer biggest | Of what the count names, jails and courts come first, with $#, and police comes next, with $#.
+answer biggest | Of what the count names, jails and courts come first, with $#.
+answer biggest | Of what the count names, payments to other places come first, with $#, and running the offices comes next, with $#.
+answer biggest | Of what the count names, police comes first, with $#, and health and hospitals come next, with $#.
+answer biggest | Of what the count names, police comes first, with $#, and water and sewers come next, with $#.
+answer biggest | Of what the count names, police comes first, with $#.
+answer biggest | Of what the count names, running the offices comes first, with $#, and roads come next, with $#.
+answer biggest | Of what the count names, running the offices comes first, with $#, and water and sewers come next, with $#.
+answer biggest | Of what the count names, running the offices comes first, with $#.
+answer biggest | Of what the count names, water and sewers come first, with $#, and police comes next, with $#.
+answer biggest | Of what the count names, water and sewers come first, with $#, and running the offices comes next, with $#.
 answer biggest | Parks and recreation.
 answer biggest | Payments to other places.
 answer biggest | Police.
 answer biggest | Roads.
 answer biggest | Running the offices.
 answer biggest | Schools.
+answer biggest | That is $# and $#.
+answer biggest | That is $# each.
+answer biggest | That is $#, in #.
+answer biggest | That is $#, in the year ending Month #.
 answer biggest | That is $#.
 answer biggest | The largest number we have is for fire, and that one is wrong too often.
+answer biggest | The largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport.
 answer biggest | The number for … isn't in this list, because another count contradicts it.
 answer biggest | These records can't say.
 answer biggest | Two counts contradict each other on …, so nobody can say how large that part is.
@@ -1887,30 +1918,68 @@ fact biggest | Next came fire protection, with $#.
 fact biggest | Next came health and hospitals, with $#.
 fact biggest | Next came help for people with low incomes, with $#.
 fact biggest | Next came housing, with $#.
+fact biggest | Next came interest on debt, with $#.
 fact biggest | Next came jails and courts, with $#.
 fact biggest | Next came libraries, with $#.
 fact biggest | Next came parks and recreation, with $#.
+fact biggest | Next came payments to other places, with $#.
 fact biggest | Next came police, with $#.
 fact biggest | Next came roads, with $#.
 fact biggest | Next came running the government, with $#.
 fact biggest | Next came schools, with $#.
 fact biggest | Next came transit, with $#.
 fact biggest | Next came water and sewers, with $#.
+fact biggest | Of the other parts that the count names, colleges came next, with $#.
+fact biggest | Of the other parts that the count names, electricity and gas came next, with $#.
+fact biggest | Of the other parts that the count names, health and hospitals came next, with $#.
+fact biggest | Of the other parts that the count names, help for people with low incomes came next, with $#.
+fact biggest | Of the other parts that the count names, housing came next, with $#.
+fact biggest | Of the other parts that the count names, interest on debt came next, with $#.
+fact biggest | Of the other parts that the count names, jails and courts came next, with $#.
+fact biggest | Of the other parts that the count names, libraries came next, with $#.
+fact biggest | Of the other parts that the count names, parks and recreation came next, with $#.
+fact biggest | Of the other parts that the count names, payments to other places came next, with $#.
+fact biggest | Of the other parts that the count names, police came next, with $#.
+fact biggest | Of the other parts that the count names, roads came next, with $#.
+fact biggest | Of the other parts that the count names, running the government came next, with $#.
+fact biggest | Of the other parts that the count names, schools came next, with $#.
+fact biggest | Of the other parts that the count names, transit came next, with $#.
+fact biggest | Of the other parts that the count names, water and sewers came next, with $#.
+fact biggest | Of what it names, colleges came first, with $#.
+fact biggest | Of what it names, electricity and gas came first, with $#.
+fact biggest | Of what it names, health and hospitals came first, with $#.
+fact biggest | Of what it names, help for people with low incomes came first, with $#.
+fact biggest | Of what it names, housing came first, with $#.
+fact biggest | Of what it names, interest on debt came first, with $#.
+fact biggest | Of what it names, jails and courts came first, with $#.
+fact biggest | Of what it names, libraries came first, with $#.
+fact biggest | Of what it names, parks and recreation came first, with $#.
+fact biggest | Of what it names, payments to other places came first, with $#.
+fact biggest | Of what it names, police came first, with $#.
+fact biggest | Of what it names, roads came first, with $#.
+fact biggest | Of what it names, running the government came first, with $#.
+fact biggest | Of what it names, schools came first, with $#.
+fact biggest | Of what it names, transit came first, with $#.
+fact biggest | Of what it names, water and sewers came first, with $#.
+fact biggest | That is $#.
 fact biggest | The largest share of that spending, #%, went to colleges: $#.
 fact biggest | The largest share of that spending, #%, went to electricity and gas: $#.
 fact biggest | The largest share of that spending, #%, went to fire protection: $#.
 fact biggest | The largest share of that spending, #%, went to health and hospitals: $#.
 fact biggest | The largest share of that spending, #%, went to help for people with low incomes: $#.
 fact biggest | The largest share of that spending, #%, went to housing: $#.
+fact biggest | The largest share of that spending, #%, went to interest on debt: $#.
 fact biggest | The largest share of that spending, #%, went to jails and courts: $#.
 fact biggest | The largest share of that spending, #%, went to libraries: $#.
 fact biggest | The largest share of that spending, #%, went to parks and recreation: $#.
+fact biggest | The largest share of that spending, #%, went to payments to other places: $#.
 fact biggest | The largest share of that spending, #%, went to police: $#.
 fact biggest | The largest share of that spending, #%, went to roads: $#.
 fact biggest | The largest share of that spending, #%, went to running the government: $#.
 fact biggest | The largest share of that spending, #%, went to schools: $#.
 fact biggest | The largest share of that spending, #%, went to transit: $#.
 fact biggest | The largest share of that spending, #%, went to water and sewers: $#.
+fact biggest | We can't say, because the largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport.
 fact congress | From Month #, #, X is in the # with #% of its land and the # with #%.
 fact congress | From Month #, #, X is in the # with #% of its land, the # with #% and the # with #%.
 fact congress | From Month #, #, X is in the # with #% of its land, the # with #% and the # with under #%.
@@ -3583,9 +3652,11 @@ picture | $# went to fire protection, # cents of every dollar
 picture | $# went to health and hospitals, # cents of every dollar
 picture | $# went to help for people with low incomes, # cents of every dollar
 picture | $# went to housing, # cents of every dollar
+picture | $# went to interest on debt, # cents of every dollar
 picture | $# went to jails and courts, # cents of every dollar
 picture | $# went to libraries, # cents of every dollar
 picture | $# went to parks and recreation, # cents of every dollar
+picture | $# went to payments to other places, # cents of every dollar
 picture | $# went to police, # cents of every dollar
 picture | $# went to roads, # cents of every dollar
 picture | $# went to running the city, # cents of every dollar
@@ -3657,12 +3728,16 @@ row biggest | What does X spend the most on? Help for people with low incomes. $
 row biggest | What does X spend the most on? Help for people with low incomes. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Housing. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Housing. $#, or # cents of every dollar. Year ending Month #
+row biggest | What does X spend the most on? Interest on debt. $#, or # cents of every dollar. #
+row biggest | What does X spend the most on? Interest on debt. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Jails and courts. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Jails and courts. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Libraries. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Libraries. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Parks and recreation. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Parks and recreation. $#, or # cents of every dollar. Year ending Month #
+row biggest | What does X spend the most on? Payments to other places. $#, or # cents of every dollar. #
+row biggest | What does X spend the most on? Payments to other places. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Police. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Police. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Roads. $#, or # cents of every dollar. #
@@ -3681,8 +3756,11 @@ row biggest | What does X spend the most on? Transit. $#, or # cents of every do
 row biggest | What does X spend the most on? Transit. $#, or # cents of every dollar. Year ending Month #
 row biggest | What does X spend the most on? Water and sewers. $#, or # cents of every dollar. #
 row biggest | What does X spend the most on? Water and sewers. $#, or # cents of every dollar. Year ending Month #
+row biggest | What does X spend the most on? We can't say, because the largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport. #
 row biggest | What does the state of X spend the most on? Colleges. $#, or # cents of every dollar. #
 row biggest | What does the state of X spend the most on? Help for people with low incomes. $#, or # cents of every dollar. #
+row biggest | What does the state of X spend the most on? Payments to other places. $#, or # cents of every dollar. #
+row biggest | What does the state of X spend the most on? We can't say, because the largest part, #%, is for everything that the Census Bureau's count doesn't name, such as trash, staff benefits or an airport. #
 row congress | Who speaks for X in Congress? Month X, in the X House.
 row congress | Who speaks for X in Congress? Nobody right now. Its seat in the X House is empty.
 row congress | Who speaks for X in Congress? X and Month X, in the X House.
@@ -3919,6 +3997,7 @@ search result | How many people live in X?
 search result | How many people work for X?
 search result | How many students does X have?
 search result | How much property tax does X collect?
+search result | Interest on debt.
 search result | Is X growing?
 search result | Is X losing students?
 search result | It had # students in fall #.
@@ -3928,6 +4007,7 @@ search result | Less than $# a year, owners told a survey from # to #.
 search result | Libraries.
 search result | Nobody has added its own records yet.
 search result | Parks and recreation.
+search result | Payments to other places.
 search result | Places its size in X spend $#.
 search result | Places its size spend $#.
 search result | Police.
@@ -4028,9 +4108,11 @@ top | What does X spend the most on? Fire protection. $#, or # cents of every do
 top | What does X spend the most on? Health and hospitals. $#, or # cents of every dollar.
 top | What does X spend the most on? Help for people with low incomes. $#, or # cents of every dollar.
 top | What does X spend the most on? Housing. $#, or # cents of every dollar.
+top | What does X spend the most on? Interest on debt. $#, or # cents of every dollar.
 top | What does X spend the most on? Jails and courts. $#, or # cents of every dollar.
 top | What does X spend the most on? Libraries. $#, or # cents of every dollar.
 top | What does X spend the most on? Parks and recreation. $#, or # cents of every dollar.
+top | What does X spend the most on? Payments to other places. $#, or # cents of every dollar.
 top | What does X spend the most on? Police. $#, or # cents of every dollar.
 top | What does X spend the most on? Roads. $#, or # cents of every dollar.
 top | What does X spend the most on? Running the city. $#, or # cents of every dollar.
@@ -4148,6 +4230,7 @@ under the top | One of # in X.
 under the top | One of # in X. We don't have its numbers yet.
 under the top | One person lives here.
 under the top | Parks and recreation took the most.
+under the top | Payments to other places took the most.
 under the top | Places its size grew #%.
 under the top | Places its size in X grew #%.
 under the top | Places its size in X shrank #%.

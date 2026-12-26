@@ -83,14 +83,14 @@ const roles: Spec | undefined = !jobs && lastStaff ? { kind: 'bars', title: `Ful
 /* ---------- enrollment ---------- */
 const crowd = k12.filter(([, v]) => v.enrollment > 0), finals = crowd.filter(([, v]) => v.status === 'final'), peak = finals.reduce<(typeof finals)[number] | undefined>((a, b) => (!a || b[1].enrollment > a[1].enrollment ? b : a), undefined), latest = finals.at(-1);
 const enrollment: Spec | undefined = finals.length > 2 ? {
-  kind: 'lines', title: 'K-12 students each school year', unit: 'count', noun: 'School year', source_ids: ['wa/spending-schools'],
+  kind: 'lines', title: 'Full-time K-12 students, on average over each school year', unit: 'count', noun: 'School year', source_ids: ['wa/spending-schools'],
   series: [{ name: 'Students', points: crowd.map(([label, v]) => ({ label, value: Math.round(v.enrollment), ...(v.status === 'final' ? {} : { partial: true, note: 'the year so far' }) })) }],
-  note: 'Full-time equivalent K-12 students. The count used for spending per student is a few percent higher, because it adds preschool special education, Running Start and others.',
+  note: 'Two half-time students count as one, so there are usually more children. The count used for spending per student is a few percent higher, because it adds preschool special education, Running Start and others.',
 } : undefined;
 const old = latest && latest[0] < last, ago = finals.at(-6), five = latest && ago ? (latest[1].enrollment / ago[1].enrollment - 1) * 100 : 0, below = peak && latest ? (1 - latest[1].enrollment / peak[1].enrollment) * 100 : 0;
-const fromPeak = !peak || peak === latest ? ', to the most in these records.' : below < 1 ? `, and close to its peak in ${peak[0]}.` : `${five > 0 ? ', but still' : ', and'} ${words(below, 'percent')} below its peak of ${count(peak[1].enrollment)} students in ${peak[0]}.`;
+const fromPeak = !peak || peak === latest ? ', to the most in these records.' : below < 1 ? `, and close to its peak in ${peak[0]}.` : `${five > 0 ? ', but still' : ', and'} ${words(below, 'percent')} below its peak of ${count(peak[1].enrollment)} full-time students in ${peak[0]}.`;
 const enrolled: Part[] = !latest ? [] : old || !ago
-  ? [{ text: 'It had ' }, { text: count(latest[1].enrollment), n: true }, { text: ` in ${latest[0]}${old ? ', the last year on record' : ''}.` }]
+  ? [{ text: 'The equivalent of ' }, { text: count(latest[1].enrollment), n: true }, { text: ` full-time students in ${latest[0]}${old ? ', the last year on record' : ''}.` }]
   : Math.abs(five) < 1 ? [{ text: 'Neither. It is ' }, { text: 'about the same', n: true }, { text: ` as five years ago${fromPeak}` }]
   : [{ text: five > 0 ? 'Up ' : 'Down ' }, { text: words(Math.abs(five), 'percent'), n: true }, { text: ` in five years${fromPeak}` }];
 
@@ -116,7 +116,7 @@ const neighbors = table('schools').rows.filter((r) => r.slug !== code && r.count
     <div class="under split">
       <p class="dek">{kind.one.charAt(0).toUpperCase() + kind.one.slice(1)} in <a href={`/wa/${homeSlug}`}>{countyWords(school.county)}</a>. {row
         ? <>{count(row.people)} students in {year}, by the count the state uses for these figures. It spent {now.display.spending} in all.</>
-        : <>{lastCount ? `The only figures we have are enrollment counts, the last of them ${count(lastCount[1].enrollment)} students in ${lastCount[0]}.` : 'It appears in the state records by name only.'} It filed no finance report from {Object.keys(school.years)[0]} on, which is as far back as these records go.</>}</p>
+        : <>{lastCount ? `The only figures we have are enrollment counts, the last of them the equivalent of ${count(lastCount[1].enrollment)} full-time students in ${lastCount[0]}.` : 'It appears in the state records by name only.'} It filed no finance report from {Object.keys(school.years)[0]} on, which is as far back as these records go.</>}</p>
       <PlaceNotes notes={notes} />
     </div>
     {jump.length > 2 && <nav class="jump" aria-label="On this page"><ul>{jump.map((j) => <li><a href={j.href}>{j.label}</a></li>)}</ul></nav>}

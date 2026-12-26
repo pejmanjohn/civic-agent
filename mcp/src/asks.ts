@@ -2,6 +2,8 @@ import { unsaid } from "./alone.ts";
 import { inYear, type Book, type Figure } from "./book.ts";
 import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
+import { fixed, money, percent } from "../../site/src/country/amounts.ts";
+import { INSIDE, most } from "../../site/src/country/most.ts";
 import { rated } from "../../site/src/lib/format.ts";
 import type { Slip } from "../../site/src/country/receipt.ts";
 import type { Rise } from "../../site/src/country/rise.ts";
@@ -100,31 +102,11 @@ export type Topic = {
 
 /* Words for numbers */
 
-/** Rounds the way engine/facts.py does, where a half goes to the even number. The page and the answer print the same. */
-export function fixed(n: number, digits = 0) {
-  // Only x.5, and x.25 or x.75 for tenths, are halves that a computer holds exactly.
-  const rest = Math.abs(n % 1);
-  const half = digits ? digits === 1 && (rest === 0.25 || rest === 0.75) : rest === 0.5;
-  const size = 10 ** digits;
-  const even = half ? (2 * Math.round((n * size) / 2)) / size : +n.toFixed(digits);
-  return even.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-}
+export { fixed, money, percent };
 export const count = (n: number) => fixed(n);
 export const number = (n: number, digits = 1) => fixed(n, digits).replace(/\.0+$/, "");
 /** Dollars for one: $387, and $4.20. */
 export const usd = (n: number) => "$" + (n >= 10 ? fixed(n) : fixed(n, 2));
-export function money(value: number) {
-  const n = Math.abs(value);
-  for (const [size, word] of [
-    [1e12, "trillion"],
-    [1e9, "billion"],
-    [1e6, "million"],
-  ] as const)
-    if (n >= size * 0.9995)
-      return `$${n / size >= 99.5 ? fixed(n / size) : fixed(n / size, 1).replace(/\.0$/, "")} ${word}`;
-  return "$" + (n < 10_000 ? fixed(n) : fixed(Math.round(n / 1000) * 1000));
-}
-export const percent = (n: number) => (n < 10 && +fixed(n, 1) % 1 ? fixed(n, 1) : fixed(n)) + "%";
 /** Unemployment moves by tenths, so it keeps them. */
 const tenth = (n: number) => fixed(n, 1) + "%";
 const many = (n: number, one: string, more = one + "s") => `${count(n)} ${n === 1 ? one : more}`;
@@ -733,10 +715,10 @@ const biggest: Topic = {
           doubted.push(name);
           return [];
         }
-        return f && f.value > 0 && category !== "Other services" ? [{ name, f }] : [];
-      })
-      .sort((a, b) => b.f.value - a.f.value);
-    const [top, next] = lines;
+        return f ? [{ category, name, value: f.value, f }] : [];
+      });
+    const { parts: known, rest, sure } = most(lines);
+    const [top, next] = known;
     if (!top) return;
     const left = doubted.length > 0 && inWords(doubted);
     // `biggest` in engine/facts.py decides if a number in doubt could be one of the largest. Then it names nothing.
@@ -749,6 +731,37 @@ const biggest: Topic = {
         f: all,
         covers: "only what the two counts agree on",
       };
+    const isnt = left && `The number for ${left} isn’t in this list, because another count contradicts it.`;
+    const draw: Draw = {
+      as: "parts",
+      what: "What it spends the most on",
+      rows: [...known, ...(rest ? [rest] : [])]
+        .sort((x, y) => y.value - x.value)
+        .slice(0, 6)
+        .map((l) => ({ name: l === rest ? "Not named in the count" : cap(l.name), value: l.value, says: money(l.value) })),
+    };
+    const comes = ({ name }: typeof top) => (/^(?:help|running)|[^s]$/.test(name) ? "comes" : "come");
+    if (rest && !sure) {
+      const share = percent((100 * rest.value) / all.value);
+      const second = next && !unnamed(next.f, b.kind) ? `, and ${next.name} ${comes(next)} next, with ${money(next.value)}` : "";
+      return {
+        question: `What does ${spends(b)} spend the most on?`,
+        say: `We can’t say. The largest part, **${share}**, is for everything that the Census Bureau’s count doesn’t name, ${INSIDE}.`,
+        line: join(
+          `That is ${money(rest.value)}, ${when(all)}.`,
+          !unnamed(top.f, b.kind) &&
+            `Of what the count names, ${top.name} ${comes(top)} first, with ${money(top.value)}${second}.`,
+          isnt,
+        ),
+        cannot: "Its own budget would say what is in that largest part.",
+        draw,
+        as_of: bare(when(all)),
+        f: rest.f,
+        covers: "only everything that the count doesn’t name, its largest part",
+        big: share,
+        tells: "of its money is for things that the Census Bureau’s count doesn’t name",
+      };
+    }
     const share = (100 * top.f.value) / all.value;
     // The rule of `unsaid` in engine/facts.py.
     const off = unnamed(top.f, b.kind);
@@ -763,25 +776,26 @@ const biggest: Topic = {
         wrong: true,
         lacks: "budget",
       };
+    const even = sure > 1 && next.value > top.value * 0.97;
     return {
       question: `What does ${spends(b)} spend the most on?`,
-      word: next && next.f.value > top.f.value * 0.97 ? undefined : cap(top.name) + ".",
-      say:
-        next && next.f.value > top.f.value * 0.97
-          ? `**${percent(share)}** each on ${top.name} and ${next.name}, ${when(all)}.`
-          : `**${percent(share)}** of its money, ${when(all)}.`,
+      word: even ? undefined : cap(top.name) + ".",
+      say: even
+        ? `**${percent(share)}** each on ${top.name} and ${next.name}, ${when(all)}.`
+        : `**${percent(share)}** of its money, ${when(all)}.`,
       line: join(
-        `That is ${money(top.f.value)}.`,
+        even && money(top.value) !== money(next.value)
+          ? `That is ${money(top.value)} and ${money(next.value)}.`
+          : `That is ${money(top.value)}${even ? " each" : ""}.`,
         next &&
+          !even &&
           !unnamed(next.f, b.kind) &&
-          `Next ${/s$/.test(next.name) ? "come" : "comes"} ${next.name}, with ${money(next.f.value)}.`,
-        left && `The number for ${left} isn’t in this list, because another count contradicts it.`,
+          (sure > 1
+            ? `Next ${comes(next)} ${next.name}, with ${money(next.value)}.`
+            : `Of the other parts that the count names, ${next.name} ${comes(next)} next, with ${money(next.value)}.`),
+        isnt,
       ),
-      draw: {
-        as: "parts",
-        what: "What it spends the most on",
-        rows: lines.slice(0, 6).map((l) => ({ name: cap(l.name), value: l.f.value, says: money(l.f.value) })),
-      },
+      draw,
       as_of: bare(when(all)),
       f: top.f,
       covers: `only ${top.name}, its largest part`,
@@ -2144,7 +2158,21 @@ const perStudent: Topic = {
     };
   },
 };
+/** The children who were there in fall, as the national count has them. */
 const enrolled = "services-schools/students";
+/** What Washington pays for: an average over the school year, where two half-time students are one. It is no count of children, so
+    it stands in only where there is none, and under its own name. */
+const averaged = "wa/spending-schools/school_enrollment_k12";
+function pupils(b: Book, asked = b.asked): { list: Figure[]; average?: true } {
+  const whole = (measure: string) => b.all(measure).filter((f) => f.status !== "partial");
+  const [heads, average] = [whole(enrolled), whole(averaged)];
+  const lacks = (list: Figure[]) => !!asked && !list.some((f) => inYear(f, asked));
+  return average.length && (!heads.length || (lacks(heads) && !lacks(average)))
+    ? { list: average, average: true }
+    : { list: heads };
+}
+const notHeads =
+  "That is Washington’s average for the school year, and two half-time students count as one. So there are usually more children.";
 const students: Topic = {
   id: "students",
   which: [
@@ -2162,8 +2190,20 @@ const students: Topic = {
   read: { us: "fewer-students", wa: "fewer-students-more-spending" },
   next: ["class-size", "per-student", "school-money"],
   tell(b) {
-    const f = b.pick(b.all(enrolled).filter((x) => x.status !== "partial"));
+    const { list, average } = pupils(b);
+    const f = b.pick(list);
     if (!f) return;
+    if (average)
+      return {
+        question: `How many students ${isDistrict(b) ? `does ${b.name} have` : `go to school in ${b.name}`}?`,
+        say: `The equivalent of **${count(f.value)}** full-time students, ${when(f)}.`,
+        line: notHeads,
+        as_of: bare(when(f)),
+        f,
+        covers: "as full-time students, on average over the school year",
+        big: count(f.value),
+        tells: `full-time students, on average ${when(f)}`,
+      };
     const schools = b.at("services-schools/schools", f.period)?.value;
     return {
       question: `How many students ${isDistrict(b) ? `does ${b.name} have` : `go to school in ${b.name}`}?`,
@@ -2177,23 +2217,25 @@ const students: Topic = {
   },
   over(b) {
     // California counted many charter schools with their districts in 2015 and apart from them by 2020.
-    const list = b
-      .all(enrolled)
-      .filter((f) => f.status !== "partial" && f.period >= (b.place.state === "ca" ? "2020-21" : "2015-16"));
-    const t = trend(b, { list, what: "students", says: count });
+    const { list: all, average } = pupils(b, undefined);
+    const list = all.filter((f) => f.period >= (b.place.state === "ca" ? "2020-21" : "2015-16"));
+    const t = trend(b, { list, what: average ? "full-time students, on average" : "students", says: count });
     if (!t) return;
-    const [now, then] = [t.last.period.slice(0, 4), t.first.period.slice(0, 4)];
+    const [now, then] = average
+      ? [when(t.last), t.first.period]
+      : ["in fall " + t.last.period.slice(0, 4), t.first.period.slice(0, 4)];
+    const who = average ? "full-time students" : "students";
     const same = Math.abs(t.change) < 1;
     if (Math.abs(t.change) > 50)
       return {
         question: `${isDistrict(b) ? `Is ${b.name}` : `Are ${whose(b.name)} schools`} gaining or losing students?`,
-        say: `**${count(t.last.value)}** students in fall ${now}, and ${count(t.first.value)} in ${then}.`,
-        line: "A change this big can also come from a merger, an online school or a new way of counting.",
+        say: `**${count(t.last.value)}** ${who} ${now}, and ${count(t.first.value)} in ${then}.`,
+        line: join("A change this big can also come from a merger, an online school or a new way of counting.", average && notHeads),
         draw: { ...t.draw, rows: t.draw.rows.map((r) => ({ ...r, name: r.name.slice(0, 4) })) },
-        as_of: "fall " + now,
+        as_of: bare(now),
         f: t.last,
         big: count(t.last.value),
-        tells: `students in fall ${now}`,
+        tells: `${who} ${now}`,
       };
     return {
       question: `${isDistrict(b) ? `Is ${b.name}` : `Are ${whose(b.name)} schools`} gaining or losing students?`,
@@ -2202,19 +2244,20 @@ const students: Topic = {
           ? undefined
           : wordOf(wayOfPeople(t.list.map((f) => f.value)), "Gaining.", "Losing."),
       say: same
-        ? `**${count(t.last.value)}** students in fall ${now}, about as many as in ${then}.`
-        : `**${percent(Math.abs(t.change))}** ${t.change > 0 ? "more" : "fewer"} students in fall ${now} than in ${then}.`,
+        ? `**${count(t.last.value)}** ${who} ${now}, about as many as in ${then}.`
+        : `**${percent(Math.abs(t.change))}** ${t.change > 0 ? "more" : "fewer"} ${who} ${now} than in ${then}.`,
       line: join(
-        !same && `${count(t.last.value)} students, and ${count(t.first.value)} then.`,
+        !same && `${count(t.last.value)} ${who}, and ${count(t.first.value)} then.`,
         wayOfPeople(t.list.map((f) => f.value)) === "mixed" &&
           t.list.length > 2 &&
           `Between them: ${listOf_(t.list.slice(1, -1).map((f) => `${count(f.value)} in ${f.period.slice(0, 4)}`))}.`,
+        average && notHeads,
       ),
       draw: { ...t.draw, rows: t.draw.rows.map((r) => ({ ...r, name: r.name.slice(0, 4) })) },
-      as_of: "fall " + now,
+      as_of: bare(now),
       f: t.last,
       big: percent(Math.abs(t.change)),
-      tells: `${t.change > 0 ? "more" : "fewer"} students in fall ${now} than in ${then}`,
+      tells: `${t.change > 0 ? "more" : "fewer"} ${who} ${now} than in ${then}`,
     };
   },
 };
