@@ -1,5 +1,7 @@
 import { UserError } from "./errors.ts";
 
+/** Whether somebody else has a place's website by now. `website` is the one that our database gives the place, and is looked up when it isn't given. */
+export type Lost = { has(id: string, website?: string): boolean | Promise<boolean> };
 export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Database> & {
   ASSETS: Fetcher;
   LIVE: D1Database;
@@ -12,7 +14,7 @@ export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Databas
   EVERYBODY: RateLimit;
   BUREAU: string;
   /** Places whose website somebody else has by now, so that nothing names it. Without this list nothing names any website. */
-  lost: () => Promise<{ has(id: string): boolean }>;
+  lost: () => Promise<Lost>;
 };
 /** Read as a browser reads it, so that nothing before or after the host can look like one. */
 function onGovernmentSite(url: string) {
@@ -25,14 +27,15 @@ function onGovernmentSite(url: string) {
 export async function stillTheirs(env: Databases, url: string, ...ids: string[]): Promise<boolean> {
   if (onGovernmentSite(url)) return true;
   const lost = await env.lost();
-  return !ids.some((id) => id && lost.has(id));
+  for (const id of ids) if (id && (await lost.has(id))) return false;
+  return true;
 }
 /** The place with no website, when somebody else has its address by now. */
 export async function withoutLost<P extends { id: string; website: string }>(
   env: Databases,
   place: P,
 ): Promise<P> {
-  return place.website && (await env.lost()).has(place.id) ? { ...place, website: "" } : place;
+  return place.website && (await (await env.lost()).has(place.id, place.website)) ? { ...place, website: "" } : place;
 }
 
 export function database(env: Databases, id: string, analysis = false) {

@@ -1,5 +1,6 @@
 // Who has what we don't have. An office is named only by a row with a proof, and never by a guess.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import test from "node:test";
 import { answerTo, typedIn } from "../src/answer.ts";
 import { topics } from "../src/asks.ts";
@@ -117,6 +118,53 @@ test("when nobody can say which websites are lost, none is named", async () => {
     assert.equal((await lostWebsites({ ...kept(), LIVE_FILE: "" }, ctx)).has("or/bend"), false);
   } finally {
     globalThis.caches = before;
+  }
+});
+
+test("an address that was found lost stays hidden as long as our database has it, and the next one shows as soon as it is there", async () => {
+  const { lostWebsites, liveJson } = await import("../src/live.ts");
+  const { stillTheirs, withoutLost } = await import("../src/data.ts");
+  const old = "http://www.town.example", right = "https://town-has-moved.example/", id = "or/bend";
+  const print = (place, site) => createHash("sha256").update(`${place} ${site}`).digest("hex").slice(0, 16);
+  // Neither of the two workflows knows what our database has. The older one drops a place when main has another address, and until then it names only the place.
+  const older = { websites_lost: [id] }, newer = { ...older, websites_lost_prints: [print(id, old), print("or/salem", right)] };
+  const counts = { lit: 0, states: 0, sources: 0, people: 0, sent_7d: 0, merged_7d: 0, hours_to_merge: null };
+  const { caches, fetch } = globalThis;
+  let asked = 0;
+  globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
+  /** What the answers name and what the page hears, with this file, this address in our database, and GitHub there or not. */
+  const says = async (said, has, { github = true, answers = true } = {}) => {
+    const file = { at: "2026-12-26T00:00:00Z", counts, ...said };
+    globalThis.fetch = async () => (github ? new Response(JSON.stringify(file)) : new Response("", { status: 503 }));
+    const kept = (sql) => /FROM kept WHERE name='live'/.test(sql) ? { json: JSON.stringify(file) } : null;
+    const at = {
+      LIVE_FILE: "https://example.org/live.json",
+      LIVE: { prepare: (sql) => ({ bind: () => ({ run: async () => {}, first: async () => null, all: async () => ({ results: [] }) }), first: async () => kept(sql), all: async () => ({ results: [] }) }), batch: async () => { throw new Error("nothing is held"); } },
+      DB_us: { prepare: () => ({ bind: () => ({ all: async () => ({ results: [] }), first: async () => { asked++; if (!answers) throw new Error("D1 is busy"); return { website: has }; } }) }) },
+    };
+    const ctx = { waitUntil() {} }, lost = lostWebsites(at, ctx), env = { ...at, lost: () => lost };
+    const page = await (await liveJson(at, ctx, id)).json();
+    return [(await withoutLost(env, { id, website: has })).website, await stillTheirs(env, has + "/minutes", id), !page.website_lost].map(Boolean);
+  };
+  const hidden = [false, false, false], shown = [true, true, true];
+  try {
+    assert.deepEqual(await says(newer, old), hidden, "Main has it still, or main has the right one and nobody has published yet.");
+    assert.deepEqual(await says(newer, right), shown, "A publish brought the right one.");
+    assert.deepEqual(await says(older, old), hidden);
+    assert.deepEqual(await says(older, right), hidden, "Without fingerprints the place has to do, as before.");
+    assert.deepEqual(await says({ ...newer, websites_lost_prints: [print(id, right), "odd"] }, old), hidden, "One odd line, and none of them counts.");
+    assert.deepEqual(await says({ websites_lost: [], websites_lost_prints: [] }, old), shown);
+    assert.deepEqual(await says(newer, old, { github: false }), hidden, "GitHub is silent, and what we kept says which one it is.");
+    assert.deepEqual(await says(newer, right, { github: false }), shown);
+    assert.deepEqual((await says(newer, right, { answers: false })).slice(1), [false, false], "When our database is silent, it counts as lost.");
+    // Nothing is looked up for a place that lost nothing, and one that did is looked up once for all of its pages.
+    asked = 0;
+    await says({ websites_lost: ["or/salem"], websites_lost_prints: [print("or/salem", old)] }, old);
+    assert.equal(asked, 0);
+    await says(newer, old);
+    assert.equal(asked, 2, "Once for the answers and once for the page.");
+  } finally {
+    Object.assign(globalThis, { caches, fetch });
   }
 });
 

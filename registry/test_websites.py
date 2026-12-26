@@ -456,6 +456,16 @@ class VerdictTest(unittest.TestCase):
         # A page that repeats its own address and doesn't say where it is can be anybody's.
         self.assertEqual([websites.verdict(page(*given))[0] for given in ((True,), (False,), (True, False))], ["unsure", "taken", "taken"])
 
+    def test_a_page_that_somebody_knew_by_sight(self):
+        """On December 25, 2026 we opened 100 pages of districts, schools and tribes that this program had called somebody else's. 52 of them were surely theirs, and no sign on the pages told them apart."""
+        (place, host), on = min(websites.by_eye().items())
+        mark = dict(id=place, asked=f"http://{host}", state=websites.OPENS, status=200, host=f"www.{host}", path=False, safe=True, title_named=False, front_named=False, named=False, some=1, of=3, state_named=False, state_times=0,
+                    other_state="", other_times=0, county=False, zip=False, zips=0, label=True, offices=0, school=0, public=0, shop=0, bets=0, platform=False, mail=False, gov=0, links=3, length=3000, foreign=0.0, goes_on="", title="", on=f"{on[:4]}-12-28")
+        for change, whose in (({}, "unsure"), ({"shop": 30}, "unsure"), ({"other_times": 4}, "unsure"), ({"host": "elsewhere.example"}, "taken"), ({"on": f"{int(on[:4]) + 1}-12-28"}, "taken"), ({"bets": 2}, "taken"),
+                              ({"foreign": 0.9}, "taken"), ({"state": websites.TAKEN}, "taken"), ({"state": websites.FOR_SALE}, "for sale")):
+            self.assertEqual(websites.verdict(dict(mark, **change))[0], whose, change)
+        self.assertTrue(all(registry.place(i) for i, _ in websites.by_eye()))
+
     def test_a_visit_keeps_no_words_of_the_page(self):
         place = registry.place("id/meridian")
         said = dict(websites.reads(dict(url="https://www.meridiancity.org/", body=TOWN.replace(b"Riverton", b"Secret Words"))), state=websites.OPENS, url="https://www.meridiancity.org/")

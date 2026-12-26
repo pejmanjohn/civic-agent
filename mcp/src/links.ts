@@ -2,7 +2,7 @@ import { z } from "zod";
 import { cardFor } from "./cards.ts";
 import { publicBase, repository } from "./config.ts";
 import type { Databases } from "./data.ts";
-import { ago, file, stamp, today } from "./live.ts";
+import { ago, file, lostOf, stamp, today } from "./live.ts";
 import { wordOf, words as reasons } from "./tried.ts";
 import { nameOf, published, starting, whose, type Item } from "./wanted.ts";
 
@@ -375,11 +375,10 @@ export async function send(request: Request, env: Databases, ctx: ExecutionConte
 const office = async (env: Databases, ctx: ExecutionContext, id: string) => {
   const found = await known(env.DB_us, id);
   if (!found) return null;
-  const { websites_lost } = await file(env, ctx);
-  const near = found.near.split("\n").filter(Boolean).map((line) => line.split(" "));
-  const gone = (place: string) => websites_lost.includes(place);
-  const lost = [...(gone(id) ? [found.website] : []), ...near.filter(([place]) => gone(place)).map(([, site]) => site)].map(hostOf).filter(Boolean);
-  const place = { ...found, website: gone(id) ? "" : found.website, near: near.filter(([place]) => !gone(place)).map(([, site]) => site).join("\n"), lost };
+  const gone = lostOf(env, await file(env, ctx)), mine = await gone.has(id, found.website);
+  const near = await Promise.all(found.near.split("\n").filter(Boolean).map((line) => line.split(" ")).map(async ([place, site]) => ({ site, gone: await gone.has(place, site) })));
+  const lost = [...(mine ? [found.website] : []), ...near.filter((n) => n.gone).map((n) => n.site)].map(hostOf).filter(Boolean);
+  const place = { ...found, website: mine ? "" : found.website, near: near.filter((n) => !n.gone).map((n) => n.site).join("\n"), lost };
   // What was proven since the last publish counts, too.
   const since = await newer(env, ctx, place).catch(() => "");
   const theirs = since && !isLost(since, place) ? since : "";
@@ -392,25 +391,26 @@ const isLost = (site: string, { lost }: Pick<Office, "lost">) => {
 };
 /** For each of these places, the hosts that it, its county or its state has lost. */
 async function lostAround(env: Databases, ctx: ExecutionContext, ids: string[]) {
-  const { websites_lost } = await file(env, ctx), around = new Map<string, string[]>();
-  if (!websites_lost.length || !ids.length) return around;
+  const said = await file(env, ctx), gone = lostOf(env, said), around = new Map<string, string[]>();
+  if (!said.websites_lost.length || !ids.length) return around;
   const { results } = await env.DB_us.prepare(
-    `SELECT p.id,n.website FROM json_each(?1) w CROSS JOIN places p ON p.id=w.value
+    `SELECT p.id,n.id near,n.website FROM json_each(?1) w CROSS JOIN places p ON p.id=w.value
       CROSS JOIN json_each('["'||replace(p.id||'|'||p.state||'|'||p.county,'|','","')||'"]') a CROSS JOIN places n ON n.id=a.value
     WHERE n.id IN (SELECT value FROM json_each(?2))`,
   )
-    .bind(JSON.stringify([...new Set(ids)]), JSON.stringify(websites_lost))
-    .all<{ id: string; website: string }>();
-  for (const { id, website: site } of results) around.set(id, [...(around.get(id) ?? []), hostOf(site)].filter(Boolean));
+    .bind(JSON.stringify([...new Set(ids)]), JSON.stringify(said.websites_lost))
+    .all<{ id: string; near: string; website: string }>();
+  for (const { id, near, website: site } of results) if (await gone.has(near, site)) around.set(id, [...(around.get(id) ?? []), hostOf(site)].filter(Boolean));
   return around;
 }
 /** The host that each of these places has lost, for whoever wants to say where its website is. */
 export async function lostHosts(env: Databases, ctx: ExecutionContext, ids: string[]): Promise<Map<string, string>> {
-  const { websites_lost } = await file(env, ctx);
-  const some = [...new Set(ids)].filter((id) => websites_lost.includes(id));
-  if (!some.length) return new Map();
+  const said = await file(env, ctx), gone = lostOf(env, said), hosts = new Map<string, string>();
+  const some = [...new Set(ids)].filter((id) => said.websites_lost.includes(id));
+  if (!some.length) return hosts;
   const { results } = await env.DB_us.prepare("SELECT id,website FROM places WHERE id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(some)).all<{ id: string; website: string }>();
-  return new Map(results.map((r) => [r.id, hostOf(r.website)]));
+  for (const { id, website: site } of results) if (await gone.has(id, site)) hosts.set(id, hostOf(site));
+  return hosts;
 }
 const known = (db: D1Database, id: string) =>
   db

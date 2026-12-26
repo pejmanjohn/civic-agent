@@ -5,7 +5,6 @@ python3 -I .github/ci/addresses.py addresses.json
 It holds no token. What is decided already comes from the public file live.json, so nothing is opened twice. A website that didn't open gets
 another try the next day, and three in all. A stranger chose every one of these names, so one that isn't proven leaves here only as a
 fingerprint, and never as a word."""
-import hashlib
 import json
 import os
 import re
@@ -20,16 +19,12 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT), str(ROOT / "reg
 import websites
 from engine import download, github, registry
 from ledger import now, stamp, when
+from sites import fingerprint
 
 SENT = "https://civic.sh/send/websites.json"
 LIVE = f"https://raw.githubusercontent.com/{github.REPO}/live/live.json"
 MOST, TRIES = 40, 3
 HOST = re.compile(r"(?=.{4,120}$)(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]")
-
-
-def fingerprint(place, host, on=""):
-    """The same as fingerprint() in mcp/src/links.ts. With another page that links to it, the same address is a new question."""
-    return hashlib.sha256(f"{place} {host} {on}".strip().encode()).hexdigest()[:16]
 
 
 def ask(url):
@@ -70,9 +65,12 @@ def look(todo, live):
     said = lambda key: [one for one in live.get(key) or () if isinstance(one, str)] if isinstance(live.get(key), list) else []
     if not todo:
         return []
+    prints = said("websites_lost_prints")
+    # The site shows the old address until the next publish. What is opened here comes from main, which can have the right one already.
+    lost = [i for i in said("websites_lost") if not prints or (there := registry.place(i)) and fingerprint(i, there.website) in prints]
     with tempfile.TemporaryDirectory() as folder:
         given, out = Path(folder) / "sent.json", Path(folder) / "out.json"
-        given.write_text(json.dumps({"websites": todo, "lost": said("websites_lost"), "names": said("names_lost")}), encoding="utf-8")
+        given.write_text(json.dumps({"websites": todo, "lost": lost, "names": said("names_lost")}), encoding="utf-8")
         found = websites.sent(given, out)
     return [{"place": o["place"], "print": fingerprint(o["place"], o["host"], o["on"]), "website": o["website"], "state": o["state"]} for o in found]
 

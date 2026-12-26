@@ -162,7 +162,7 @@ def build(at, before, history, state, merged, book, on):
                    "hours_to_merge": round(statistics.median(hours), 1) if hours else None},
         "now": being_added(pulls, at), "new": new, "fixed": fixed(folders, at),
         # What became of the official websites that people sent. The page shows a proven one from this minute on.
-        **sites.shown(state, book), "websites_lost": sites.lost(state), "names_lost": state.get("month", {}).get("names", []),
+        **sites.shown(state, book), **sites.lost(state), "names_lost": state.get("month", {}).get("names", []),
         # The pages that people sent with the form on GitHub, and which of those on another website civic.sh/send may take.
         **links.shown(state, down),
         "readers_wanted": sum(bool(standing.labels(p) & {"waiting for a reader", "disputed"}) for p in pulls if not p.draft),

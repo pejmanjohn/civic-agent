@@ -1,5 +1,6 @@
 """The rules that keep strangers, mistakes and bills out: what the workflow files may do, who reads what, what goes on which list."""
 import gzip
+import hashlib
 import importlib.util
 import io
 import json
@@ -941,7 +942,7 @@ class Monthly(World):
         site = registry.place("wa/yakima").website
         found = {"at": "2027-01-03T08:00:00Z", "looked": 22000, "first": False, "new": ["wa/yakima"],
                  "dead": {"wa/yakima": {"site": site, "what": "Nothing answers."}, "wa/spokane": {"site": "http://an-old-address.example", "what": "The name is for sale."}}}
-        self.hub.run(today.MONTHLY, "schedule", "a" * 40, files=("websites", {"websites.json": json.dumps(found)}), head_repository={"id": 77})
+        self.hub.run(today.MONTHLY, "schedule", "a" * 40, files=("websites", {"websites.json": json.dumps(found)}), head_repository={"id": 77}, head_branch="main")
         said = "\n".join(today.monthly_lines(today.last_month()))
         self.assertIn("1 official website was lost this month, of 22,000 we opened on 2027-01-03.", said)
         self.assertIn("wa/yakima", said)
@@ -950,11 +951,78 @@ class Monthly(World):
             with self.assertRaises(ValueError):
                 today.websites(wrong)
         # No page shows it from now on, and nobody had to look.
-        self.assertEqual(self.keep()["websites_lost"], ["wa/yakima"])
+        self.assertIn("wa/yakima", self.keep()["websites_lost"])
         state = self.notes()
         self.assertEqual((links.vouches(state, "wa/yakima", ()), links.vouches(state, "wa/spokane", ())), ("", registry.place("wa/spokane").website))
-        with patch.object(registry, "place", lambda i, real=registry.place: replace(real(i), website="https://yakimawa.gov/") if i == "wa/yakima" else real(i)):
-            self.assertEqual(sites.lost(state), [])
+
+    def found(self, dead, at="2027-01-03T08:00:00Z"):
+        """One finished round."""
+        said = {"at": at, "looked": 9, "first": False, "new": [], "dead": {place: {"site": site, "what": "Somebody else has the name now, for bets or worse."} for place, site in dead.items()}}
+        return self.hub.run(today.MONTHLY, "workflow_dispatch", "a" * 40, files=("websites", {"websites.json": json.dumps(said)}), head_repository={"id": 77}, head_branch="main")
+
+    def main_has(self, website):
+        return patch.object(registry, "place", lambda i, real=registry.place: replace(real(i), website=website) if i == "wa/yakima" else real(i))
+
+    def test_a_lost_address_stays_on_the_list_whatever_main_says(self):
+        """The site shows it from its own database until the next publish, and that can be weeks and rounds later. So live.json names the address, and never in clear."""
+        old, new = registry.place("wa/yakima").website, "https://yakima-has-moved.example/"
+        mark = lambda site: hashlib.sha256(f"wa/yakima {site}".encode()).hexdigest()[:16]
+        listed = lambda made: (made["websites_lost"], made["websites_lost_prints"])
+        self.assertEqual(listed(self.keep()), ([], []))
+        self.found({"wa/yakima": old})
+        made = self.keep()
+        self.assertEqual(listed(made), (["wa/yakima"], [mark(old)]))
+        self.assertNotIn(old.split("/")[2], json.dumps(made))
+        with self.main_has(new):
+            self.assertEqual(listed(self.keep()), (["wa/yakima"], [mark(old)]))
+            self.found({})              # The next round opens what main has, and nobody has published yet.
+            for _ in range(2):
+                self.hub.later(days=30)
+                self.assertEqual(listed(self.keep()), (["wa/yakima"], [mark(old)]))
+            self.found({"wa/yakima": new})
+            self.assertEqual(listed(self.keep()), (["wa/yakima"], sorted([mark(old), mark(new)])))
+        with self.main_has(""):
+            self.assertEqual(listed(self.keep()), (["wa/yakima"], sorted([mark(old), mark(new)])))
+        # Main has the first one again, because it is theirs again.
+        self.assertEqual(listed(self.keep()), (["wa/yakima"], [mark(new)]))
+        self.found({})
+        self.assertEqual(listed(self.keep()), (["wa/yakima"], [mark(new)]))
+        self.hub.later(days=sites.KEPT.days + 1)
+        self.found({})
+        self.assertEqual(listed(self.keep()), ([], []))
+
+    def test_a_round_that_sees_their_own_page_again_ends_it(self):
+        self.found({"wa/yakima": registry.place("wa/yakima").website})
+        self.assertEqual(self.keep()["websites_lost"], ["wa/yakima"])
+        self.found({})
+        self.assertEqual(self.keep()["websites_lost"], [])
+
+    def test_the_first_look_after_a_round_has_its_result(self):
+        """Its end wakes the writer. A look costs one small request as long as there is nothing new."""
+        wakes = re.search(r"(?ms)^  workflow_run:\n(.*?)^  \w", FILES["keep.yml"])[1]
+        self.assertIn(re.match("name: (.+)", FILES["monthly.yml"])[1], re.search(r"workflows: \[(.*?)\]", wakes)[1].split(", "))
+        state = keep.notes(self.home)
+
+        def spent():
+            before = self.hub.rest
+            sites.from_the_month(state, self.hub.at)
+            return self.hub.rest - before
+        self.assertEqual(spent(), 1)
+        self.found({"wa/yakima": registry.place("wa/yakima").website})
+        self.hub.later(seconds=40)
+        self.assertEqual(spent(), 3)              # And its file.
+        self.assertEqual(sites.lost(state)["websites_lost"], ["wa/yakima"])
+        self.assertEqual([spent() for _ in range(3)], [1, 1, 1])
+        # GitHub is tired just when the next one is there. It isn't lost.
+        self.found({})
+        with patch.object(today, "api", side_effect=subprocess.CalledProcessError(1, "gh")), self.assertRaises(subprocess.CalledProcessError):
+            spent()
+        self.assertGreater(spent(), 1)
+        self.assertEqual(sites.lost(state)["websites_lost"], [])
+        # Somebody's copy can have a branch called main and a workflow of the same name.
+        self.hub.run(today.MONTHLY, "pull_request", "b" * 40, files=("websites", {"websites.json": "{}"}), head_repository={"id": 77}, head_branch="main")
+        self.hub.run(today.MONTHLY, "schedule", "b" * 40, files=("websites", {"websites.json": "{}"}), head_repository={"id": 100}, head_branch="main")
+        self.assertEqual(spent(), 1)
 
     def test_a_website_that_somebody_sent_is_proven_until_a_round_finds_it_lost(self):
         """Nobody has to look, and a proof that came after the round began isn't touched by it."""
@@ -963,7 +1031,7 @@ class Monthly(World):
                                                             "c": proven("wa/spokane", "spokane.example", "2026-12-20T00:00:00Z"), "d": proven("tx/presidio-county", "www.portal.marfa.example", "2026-12-20T00:00:00Z")}}}
         found = {"at": "2027-01-03T08:00:00Z", "looked": 9, "first": False, "new": [], "dead": {},
                  "sent": {"tx/marfa": "https://marfa.example/", "wa/yakima": "https://yakima.example/", "wa/spokane": "https://another.example/"}}
-        self.hub.run(today.MONTHLY, "schedule", "a" * 40, files=("websites", {"websites.json": json.dumps(found)}), head_repository={"id": 77})
+        self.hub.run(today.MONTHLY, "schedule", "a" * 40, files=("websites", {"websites.json": json.dumps(found)}), head_repository={"id": 77}, head_branch="main")
         sites.from_the_month(state, ledger.when("2027-01-05T00:00:00Z"))
         self.assertEqual({key: (one["state"], one["website"]) for key, one in state["sites"]["held"].items()},
                          {"a": ("not-proven", ""), "d": ("not-proven", ""), "b": ("proven", "https://yakima.example/"), "c": ("proven", "https://spokane.example/")})

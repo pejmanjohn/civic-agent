@@ -48,6 +48,7 @@ sys.path.insert(0, str(ROOT.parent))
 from engine import download, registry
 
 CHECKED = ROOT / "websites" / "checked.csv"
+BY_EYE = ROOT / "websites" / "by-eye.csv"               # Pages that say so little that verdict() takes them for a stranger's, and that somebody opened and knew.
 UNSURE_LIST = ROOT / "websites" / "unsure.csv"          # The addresses that stay, and that no program can vouch for. Pages say "website" there, and not "own website".
 FIELDS = "place was what_happened website proof checked".split()
 AGENT, HOPS, MOST, PAUSE = download.AGENT, 6, 400_000, 1.5
@@ -432,21 +433,31 @@ def verdict(mark, listed=None):
         return UNSURE, "an official website that doesn't name this government on its front page"
     if mark.get("safe") is False:              # A server that has no certificate for a name answers with the page of any of its customers.
         return UNSURE, "its certificate is another website's"
+    # metro.net never says "Los Angeles County Metro Transit Authority". Whoever knew it by sight speaks for a year, and only for what a page doesn't say, the shops of an airport and another state's name.
+    # Nobody sees everything: dozens of links to bets are hidden in Mooresville, Alabama's own page.
+    seen = by_eye().get((place, host), "")
+    known = bool(seen) and mark["on"] < f"{int(seen[:4]) + 1}{seen[4:]}"
     # Our list doesn't say which state a tribe is in, so no page can name the wrong one.
-    if not place.startswith("tribes/") and mark["other_times"] >= 4 and not mark["state_named"] and not mark["zip"] and not mark["county"]:
+    if not place.startswith("tribes/") and not known and mark["other_times"] >= 4 and not mark["state_named"] and not mark["zip"] and not mark["county"]:
         return TAKEN_BY, "the page of a place in another state"
     if mark["length"] < 400:
         return (SOLD, "it only leads to a seller of names") if SELLERS.search(mark["goes_on"]) else (UNSURE, "its front page has hardly a word that a program can read")
     asked = (urlsplit(mark["asked"] if "//" in mark["asked"] else "http://" + mark["asked"]).hostname or "").lower().removeprefix("www.")
     moved = asked.split(".")[-2:] != host.split(".")[-2:]
-    other = mark["shop"] + 6 * mark["bets"] + 12 * (mark["foreign"] > 0.3) + 5 * moved
+    other = 6 * mark["bets"] + 12 * (mark["foreign"] > 0.3) + (0 if known else mark["shop"] + 5 * moved)
     # A page that fills a screen, and says neither the place's name and state nor one word about a council, an office, water or taxes, isn't a government's. With the name and
     # the state on it, that silence says nothing: a small town writes about its parks and its history. A special district is often known by a short name, the one
     # in its address. Anybody's page can repeat that, so it has to say where it is, too.
-    silent = speaks <= 3 and mark["length"] >= 1200 and not (mark["front_named"] and mark["state_named"]) and not ("/districts/" in place and here and (mark["named"] or mark["label"]))
+    silent = not known and speaks <= 3 and mark["length"] >= 1200 and not (mark["front_named"] and mark["state_named"]) and not ("/districts/" in place and here and (mark["named"] or mark["label"]))
     if not (mark["offices"] or mark["platform"] or mark["mail"]) and (silent or speaks < 7 and other >= 8 and other > 2 * speaks):
         return TAKEN_BY, "somebody else's page"
     return UNSURE, "nothing on its front page says for sure whose it is"
+
+
+@lru_cache(maxsize=1)
+def by_eye():
+    with BY_EYE.open(encoding="utf-8", newline="") as stream:
+        return {(r["place"], r["host"]): r["on"] for r in csv.DictReader(stream)}
 
 
 def visit(todo, out, workers=60, seconds=None):

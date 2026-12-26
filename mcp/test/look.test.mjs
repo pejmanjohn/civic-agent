@@ -301,4 +301,20 @@ test("an address that somebody else has by now is nobody's website: not to start
   // Our program can't be made to bring the lost one back.
   more = { ...more, websites: [{ ...more.websites[0], website: website.replace(/^http:/, "https:").replace(/\/?$/, "/") }] };
   assert.equal((await post("audits", `https://www.${host(website)}/audits`)).why, "official");
+
+  // The file says which address each of the two lost. As long as our database has that one, it is nobody's, whatever the list on GitHub has by now.
+  const print = (place, site) => createHash("sha256").update(`${place} ${site}`).digest("hex").slice(0, 16);
+  const says = async () => {
+    const [mine, theirs, { where, file }] = [await post("website", `https://${host(website)}/`), await post("audits", `https://www.${host(above)}/audits-of-the-town`), await meetings()];
+    return [mine.known ?? mine.why, theirs.ok, where, file];
+  };
+  const { where, file } = list.at(-1);
+  more = { websites_lost: [town, county], websites_lost_prints: [print(town, website), print(county, above)] };
+  assert.deepEqual(await says(), ["official", false, "", ""]);
+  // A publish brought other ones since. Those count, also as the county's.
+  more = { ...more, websites_lost_prints: [print(town, "https://bets.example/"), print(county, "https://bets.example/")] };
+  assert.deepEqual(await says(), [true, true, where, file]);
+  // An older workflow says only which places they are.
+  more = { websites_lost: [town, county] };
+  assert.deepEqual(await says(), ["official", false, "", ""]);
 });

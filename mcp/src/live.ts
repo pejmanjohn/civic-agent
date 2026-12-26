@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { Databases } from "./data.ts";
-import { given, oldLinks } from "./links.ts";
+import type { Databases, Lost } from "./data.ts";
+import { fingerprint, given, oldLinks } from "./links.ts";
 import { oldServed } from "./served.ts";
 import { forget } from "./tried.ts";
 
@@ -87,8 +87,10 @@ const shape = z.object({
   links: some(z.object({ place: z.string().max(120), record: z.string().regex(/^[a-z]{2,20}$/), since: words, by, needs: z.literal("website").optional() })),
   /** Pages on a strange website that the front page of the town's own links to, by their fingerprint. Then /send takes them. */
   pages_proven: some(z.string().regex(/^[0-9a-f]{16}$/)),
-  /** Places whose address in our own list leads nowhere by now, or to a stranger. The list itself is corrected weeks later. */
+  /** Places with an address that leads nowhere by now, or to a stranger. */
   websites_lost: some(z.string().max(120)),
+  /** Which address that is, by its fingerprint. An older workflow writes none. One odd line, and it is as if there were none, so that nothing lost is ever shown. */
+  websites_lost_prints: z.array(z.string().regex(/^[0-9a-f]{16}$/)).optional().catch(undefined),
   /** Places whose website the owner holds back, whoever said that it is theirs. */
   websites_held: some(z.string().max(120)),
 });
@@ -168,13 +170,29 @@ export async function minute<T>(ctx: ExecutionContext, name: string, make: () =>
 }
 export const file = (env: Databases, ctx: ExecutionContext) => minute(ctx, "file", () => fromWorkflow(env));
 
+/** Which places have the lost address in our own database. The list on GitHub gets the right one weeks before a publish brings it here, so the address decides, and not that
+    list. Without fingerprints only the place is known, and that has to do. The same when the database doesn't answer. */
+export function lostOf(env: Databases, said: Written): Lost {
+  const places = new Set(said.websites_lost), prints = said.websites_lost_prints, asked = new Map<string, Promise<boolean>>();
+  const same = async (id: string, website: string) => prints!.includes(await fingerprint(id, website, ""));
+  const looked = (id: string) =>
+    env.DB_us.prepare("SELECT website FROM places WHERE id=?").bind(id).first<{ website: string }>().then((row) => same(id, row?.website ?? "")).catch(() => true);
+  return {
+    has(id, website) {
+      if (!prints || !places.has(id)) return places.has(id);
+      if (website !== undefined) return same(id, website);
+      if (!asked.has(id)) asked.set(id, looked(id));
+      return asked.get(id)!;
+    },
+  };
+}
+
 /** Places whose website somebody else has by now. When that can't be known, every place counts as one, so that no website is
     named by mistake. A server without a workflow to ask, as on a laptop, has none. */
-export async function lostWebsites(env: Databases, ctx: ExecutionContext): Promise<{ has(id: string): boolean }> {
-  const all = { has: () => true };
+export async function lostWebsites(env: Databases, ctx: ExecutionContext): Promise<Lost> {
   const said = await file(env, ctx).catch(() => undefined);
-  if (!env.LIVE_FILE) return new Set(said?.websites_lost);
-  return !said || said.lost_unknown || !said.at ? all : new Set(said.websites_lost);
+  if (env.LIVE_FILE && (!said || said.lost_unknown || !said.at)) return { has: () => true };
+  return lostOf(env, said ?? nothing);
 }
 
 export type Asked = { id: string; place: string; name: string; record: string; times: number };
@@ -310,7 +328,7 @@ export async function liveJson(env: Databases, ctx: ExecutionContext, place: str
     {
       ...everybody,
       given: await given(env, ctx, place).catch(() => []),
-      ...((await file(env, ctx)).websites_lost.includes(place) && { website_lost: true }),
+      ...((await lostOf(env, await file(env, ctx)).has(place)) && { website_lost: true }),
     },
     { headers: { "Cache-Control": "public, max-age=15", "Access-Control-Allow-Origin": "*" } },
   );

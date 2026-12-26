@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
+import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import { after, test } from "node:test";
 import { url, connect } from "./client.mjs";
@@ -20,6 +21,8 @@ const pull = (id, step, number, more = {}) => ({
 });
 /** As .github/ci/addresses.py writes it: the first 16 letters of sha256 of "<place> <host> <on>". */
 const print = (place, host, on = "") => createHash("sha256").update(`${place} ${host} ${on}`.trim()).digest("hex").slice(0, 16);
+/** Its address, as the server's own database has it. */
+const burns = new DatabaseSync(".local/us.db", { readOnly: true }).prepare("SELECT website FROM places WHERE id='or/burns'").get().website;
 const written = {
   at: "2026-12-24T18:00:00Z",
   counts: { lit: 6205, states: 7, sources: 110, people: 9, sent_7d: 3, merged_7d: 2, hours_to_merge: 20.5 },
@@ -38,7 +41,9 @@ const written = {
     { place: "or/condon", record: "https://evil.example/", since: "2026-12-24T17:00:00Z", by: null },
   ],
   pages_proven: [print("or/spray", "https://spray-budget.example.org/2027"), "no print"],
-  websites_lost: ["or/adrian"],
+  // Bend lost one that our database doesn't have any more.
+  websites_lost: ["or/burns", "or/bend"],
+  websites_lost_prints: [print("or/burns", burns), print("or/bend", "https://bets.example/")],
   websites_held: ["md/friendsville", "mn/aastad-township", 7],
   websites: [
     { place: "id/riggins", print: print("id/riggins", "www.riggins-is-mine.org"), website: "", at: "2026-12-24T18:00:00Z" },
@@ -111,7 +116,8 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
     { record: "audits", since: "2026-12-24T17:00:00Z", state: "waiting", with: "github", needs: "website" },
   ]);
   assert.equal("links" in live, false, "Only the page of the place says it.");
-  assert.deepEqual([(await get("/live.json?place=or/adrian")).website_lost, (await get("/live.json?place=or/condon")).website_lost, "website_lost" in live], [true, undefined, false]);
+  const lost = () => Promise.all(["or/burns", "or/bend", "or/condon"].map(async (id) => (await get("/live.json?place=" + id)).website_lost));
+  assert.deepEqual([await lost(), "website_lost" in live], [[true, undefined, undefined], false]);
   const bend = live.now.find((n) => n.id === "or/bend/budget");
   assert.deepEqual(
     [bend.name, bend.place, bend.record, bend.pull],
@@ -158,6 +164,7 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   await delay(61000);
   const later = await get("/live.json");
   assert.ok(asked > before);
+  assert.deepEqual(await lost(), [true, undefined, undefined], "The copy we kept has the fingerprints, too.");
   assert.deepEqual(later.counts, live.counts);
   assert.ok(later.now.some((n) => n.id === "or/salem/budget"));
   assert.equal(live.new[0].by, "a-person");
