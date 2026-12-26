@@ -25,6 +25,8 @@ interface Options {
   asked?: (typed: string) => void;
   /** What Enter does with the words themselves, unless somebody moved to a line of the list. Says whether it took them. */
   enter?: (typed: string) => boolean;
+  /** The box of a form that is about something else. Enter only picks. */
+  form?: boolean;
   /** Keep the picked name in the box, and show the whole list on a click. For the blank in a question. */
   keep?: boolean;
 }
@@ -38,7 +40,7 @@ const make = (tag: string, props: Record<string, string> = {}, ...kids: (Node | 
 
 const flat = (text: string) => text.toLowerCase().normalize('NFD').replace(/[^\p{L}\d]+/gu, ' ').trim();
 
-export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, ask, now, asked, enter, hint }: Options) {
+export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, form = false, ask, now, asked, enter, hint }: Options) {
   const box = input.closest<HTMLElement>('.combo')!, id = `${input.id}-list`, ghost = box.querySelector('.ghost');
   const list = make('ul', { class: 'list', role: 'listbox', id, 'aria-label': input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent ?? 'Matches', hidden: '' });
   const status = make('span', { class: 'sr', role: 'status' });
@@ -99,13 +101,13 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   const choose = (i: number, entered = false) => {
     const hit = hits[i], typed = input.value.trim();
     if (hit?.enter) { if (takes(typed)) { clearTimeout(timer); close(); } return; }
-    if (!hit || !picks(hit)) { if (typed) nothing(); return; }
+    if (!hit || !picks(hit)) { if (typed && !form) nothing(); return; }
     begin();
     if (keep) kept = hit.label; else input.value = '';
     /* A phone's keyboard would stay up and cover the answer. */
     const done = () => { close(); if (keep && !matchMedia('(hover: hover)').matches) input.blur(); };
     /* A box that takes questions has the numbers on its page. */
-    if (!entered || asked) { done(); pick(hit); return; }
+    if (!entered || asked || form) { done(); pick(hit); return; }
     hits = [];
     if (keep) input.value = kept;
     list.replaceChildren(calmLine(typed));
@@ -136,7 +138,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     }
     /* It is last in the page and first on the screen, so the keys count only what can be picked. */
     list.classList.remove('over');
-    if (pressed || (!asked && typed && all && !waiting && !hits.some(picks))) { const li = calmLine(typed); list.append(li); status.textContent = `${li.textContent} ${status.textContent}`; }
+    if (pressed || (!asked && !form && typed && all && !waiting && !hits.some(picks))) { const li = calmLine(typed); list.append(li); status.textContent = `${li.textContent} ${status.textContent}`; }
     if (keep && list.hidden) {
       /* The sentence keeps the room the old name had, so it stays still while the box grows over it. */
       const { width, height } = box.getBoundingClientRect();
@@ -172,7 +174,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   const named = (typed: string) => hits.some((h) => flat(h.label).startsWith(flat(typed)));
   /** An address, a cry for help or a whole sentence in a box for the name of a place. The box that takes questions hears all of it. A long
       name can look like a sentence, so the list is asked for that one first. */
-  const elsewhere = (typed: string) => !asked && !named(typed) && (notForHere(typed) || (typed.split(/\s+/).length > 3 && !isName(typed.replace(/\d/g, '')) && (!ask || answered.typed === typed))) && hearOut(input, typed);
+  const elsewhere = (typed: string) => !asked && !form && !named(typed) && (notForHere(typed) || (typed.split(/\s+/).length > 3 && !isName(typed.replace(/\d/g, '')) && (!ask || answered.typed === typed))) && hearOut(input, typed);
   const takes = (typed: string) => elsewhere(typed) || !!enter?.(typed);
   input.addEventListener('input', () => { pressed = false; later(); if (input.value.trim()) open(); else if (keep) open(true); else close(); });
   input.addEventListener('blur', close);
@@ -185,9 +187,9 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     } else if (e.key === 'Enter') {
       e.preventDefault();
       const typed = input.value.trim();
-      if (typed) { pressed = true; asked?.(typed); }
+      if (typed && !form) { pressed = true; asked?.(typed); }
       if (typed && !(moved && !list.hidden) && takes(typed)) { clearTimeout(timer); close(); }
-      else if (!list.hidden) choose(at, true); else if (keep) open(true); else if (typed) nothing();
+      else if (!list.hidden) choose(at, true); else if (keep) open(true); else if (typed && !form) nothing();
     } else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); close(); }
   });
   fit();

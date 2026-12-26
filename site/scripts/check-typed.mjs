@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { answerHtml, nextHtml } from '../src/country/answer.ts';
 import { holds, HOLDS } from '../src/country/holds.ts';
 import { oneBox } from '../src/country/onebox.ts';
+import { inSpanish } from '../src/country/help.ts';
 import { looksUp } from '../src/country/look.ts';
 import { besideStreet, isName, streetAddress, withoutStreet } from '../src/country/typed.ts';
 import { ADDS, ANY, KEEP, LOOKS } from '../src/country/words.ts';
@@ -30,6 +31,8 @@ for (const [typed, want] of Object.entries({ '84 Cedar Rd, child choking Toledo,
 /* "Canóvanas" doesn't begin with "can", and "Doña Ana County" not with "do". */
 for (const name of ['Canóvanas, PR', 'Doña Ana County, NM', 'Boise']) if (!isName(name)) bad.push(`${name} is no name`);
 for (const asks of ['can i park here', 'do they plow', 'is it safe?']) if (isName(asks)) bad.push(`"${asks}" is taken for a name`);
+/* "Detroit MI crime" is about Michigan. */
+for (const [typed, es] of Object.entries({ 'crime in detroit mi': false, 'Ann Arbor, MI': false, 'Flint, MI 48502': false, 'detroit mi crime': false, 'no respira bien mi bebe': true, 'me sigue al trabajo mi ex': true, 'mejor sin mi': true, 'es por mi': true, 'mi vecino bebe mucho': true, 'mi nieta llora': true, 'tengo miedo': true })) if (inSpanish(typed) !== es) bad.push(`"${typed}" is ${es ? 'not ' : ''}taken for Spanish`);
 /* One counter for the page. Only screen.ts opens another page, because a new turn has to be able to stop one that is on its way. A story
    is a page without a box. */
 for (const file of globSync('src/scripts/**/*.ts', { cwd: join(import.meta.dirname, '..') })) if (!/(?:screen|story)\.ts$/.test(file) && /\blocation\.(?:href\s*=(?!=)|assign\(|replace\()/.test(readFileSync(join(import.meta.dirname, '..', file), 'utf8'))) bad.push(`${file} opens a page past screen.ts. Call leave()`);

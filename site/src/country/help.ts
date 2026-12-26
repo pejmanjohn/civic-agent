@@ -145,5 +145,7 @@ export function plainly(typed: string): Need | undefined {
   return PLAIN.find(([, words]) => words.test(t))?.[0];
 }
 /** Two words that only Spanish has, or one and nothing English. "Me", "no" and "la" stand in English, too. */
-export const inSpanish = (typed: string) => { const n = spanishWords(typed); return n > 1 || (n === 1 && !/ (?:i|im|is|the|my|and|to|you|are|do|what|how|who|have|was|of|at|she|her|his|it|for|a) /.test(flat(typed))); };
+export const inSpanish = (typed: string) => { const n = spanishWords(typed), words = flat(typed); return n > 1 || (n === 1 && !MICHIGAN.test(words) && !/ (?:i|im|is|the|my|and|to|you|are|do|what|how|who|have|was|of|at|she|her|his|it|for|a) /.test(words)); };
+/** A lone "mi" is Michigan at the end, as in "flint mi", or beside what people ask here in English. "No respira bien mi bebe" and "mejor sin mi" are not. */
+const MICHIGAN = /^(?=.* mi )(?:.*(?<! (?:sin|por|para|de|a|en|con|contra|sobre|hacia|y)) mi (?:\d{5} )?$|.* (?:in|near|crimes?|tax|taxes|budgets?|spend|spending|debt|schools?|police|city|county|township|twp|village|water|population|people|mayor|council|rent|homes?) )/;
 const spanishWords = (typed: string) => (flat(typed).match(/ (?:que|mi|mis|yo|por|para|pero|donde|como|cuando|esta|estoy|estan|tengo|tiene|puedo|puede|quiero|necesito|y|ya|nos|se|lo|muy|hay|soy|miedo|ayuda|alguien|nadie|una|unos|mucho|noche|hoy|aqui|aki|casa|hijos?|hijas?|esposo|esposa|mama|pega|golpea|dormir|comida|vivir|ahora|porfavor|favor|gracias|quien|cual|cuanto|cuantos|xq|q|seguir|viviendo|morir|sola|solo|asustada|asustado|duermo|hambre|refugio|renta|luz|abuela|nino|nina|ninos)(?= )/g) ?? []).length;

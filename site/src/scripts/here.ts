@@ -6,9 +6,10 @@ import { choices } from '../country/answer.ts';
 import { looksUp, lookHtml } from '../country/look.ts';
 import { hasStreet } from '../country/typed.ts';
 import { esc } from '../country/words.ts';
-import { calmOver, onScreen } from './calm.ts';
 import { begin } from './screen.ts';
 
+/** Whether a number to call can be seen. */
+export const onScreen = () => [...document.querySelectorAll('.ans-calm, .ans-call, .ans-first')].some((e) => { const { top, bottom } = e.getBoundingClientRect(); return bottom > top && top >= 0 && bottom <= innerHeight; });
 export const nothingHere = () => document.querySelector('.help-now')?.remove();
 /** The numbers to call, from the moment somebody pressed Enter. Whatever comes back has them in the same place. */
 export function calmHere(typed: string) {
@@ -17,13 +18,11 @@ export function calmHere(typed: string) {
 }
 function stand(html: string) {
   nothingHere();
-  return onTop(Object.assign(document.createElement('section'), { className: 'help-now wrap', innerHTML: html }));
-}
-/** Right under the header. Some pages draw theirs inside the first section, and there it is above everything. */
-export function onTop<T extends Element>(e: T): T {
+  const here = Object.assign(document.createElement('section'), { className: 'help-now wrap', innerHTML: html });
+  /* Some pages draw their header inside the first section, and there it is above everything. */
   const top = document.querySelector('body > header');
-  if (top) top.after(e); else document.body.prepend(e);
-  return e;
+  if (top) top.after(here); else document.body.prepend(here);
+  return here;
 }
 export function sayHere(a: Answer) {
   const here = stand(a.help ? helpHtml(a, 'h2') : `${a.first ? `<aside class="ans-first">${esc(a.first.says)} <span>${a.first.ways.map((w) => way(w)).join(' ')}</span></aside>` : calmHtml(a.es)}${a.look ? lookHtml(a.question, a.look) : `<h2 class="ans-q" tabindex="-1">${esc(a.question)}</h2><p class="ans-line">${esc(a.say)}</p>${a.link ? `<p class="send-this"><a class="btn" href="${esc(a.link)}">${a.link === '/address' ? 'Type your address' : 'See more'}</a></p>` : ''}${choices(a)}`}`);
@@ -48,13 +47,4 @@ export function hearOut(from: HTMLInputElement, typed: string): boolean {
     main.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
   } else { begin(); from.blur(); sayHere(said!); }
   return true;
-}
-/** Every other box of a page: a link to send, the numbers of a bill. A list and the search for a company have a place of their own for this. */
-export function hearEverywhere() {
-  addEventListener('keydown', (e) => {
-    const box = e.target as HTMLInputElement, typed = box.value?.trim();
-    if (e.key !== 'Enter' || !typed || !box.matches('input:is([type=text], [type=search]):not([role=combobox], [name=address])')) return;
-    if (notForHere(typed) && hearOut(box, typed)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    if (/\p{L}/u.test(typed) && !box.matches('[data-find], [type=search]')) calmOver(box.closest('form') ?? box, typed);
-  }, true);
 }

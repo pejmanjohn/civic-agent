@@ -3,13 +3,12 @@ import './my-bill.ts';
 import type { Answer } from '../country/answer.ts';
 import { askbox } from './ask.ts';
 import type { Item } from './find.ts';
-import { calmHere, hearEverywhere, nothingHere, sayHere } from './here.ts';
+import { calmHere, nothingHere, sayHere } from './here.ts';
 import { onLeaving } from './leaving.ts';
 import { leave } from './screen.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
-hearEverywhere();
 
 /* ---------- search ---------- */
 const KINDS = ['City or town', 'County', 'School district', 'Answer', 'State', 'Paid by the state', 'Special district'];

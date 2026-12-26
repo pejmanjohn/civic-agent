@@ -26,6 +26,8 @@ export function begin(): Still {
 }
 /** Runs when a new turn begins, for what only the old one said: "Looking", on a button. */
 export const onTurn = (end: () => void) => { ends.push(end); };
+/** The browser itself is opening a page, for a form. */
+export const opens = () => { opening = true; };
 /** Opens a page. What it returns never comes, so whoever waits for it stays as it is until the page is gone. */
 export function leave(to: string): Promise<never> { begin(); opening = true; location.href = to; return new Promise(() => {}); }
 

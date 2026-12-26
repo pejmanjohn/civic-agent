@@ -105,7 +105,7 @@ async function search(query: string, push = true) {
 }
 
 input.addEventListener('input', () => search(input.value));
-form.addEventListener('submit', (e) => { e.preventDefault(); if (!input.value.trim()) return; found.hidden = false; calm(); const to = list.querySelector('a'); if (to) leave(to.href); });
+form.addEventListener('submit', (e) => { e.preventDefault(); if (found.hidden) return; calm(); const to = list.querySelector('a'); if (to) leave(to.href); });
 /* Down from the box into the list, and up again. */
 form.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !found.hidden) { const to = list.querySelector('a'); if (to) { e.preventDefault(); to.focus(); } } });
 list.addEventListener('keydown', (e) => {

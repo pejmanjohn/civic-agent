@@ -44,7 +44,15 @@ export async function chrome() {
           let late;
           await Promise.race([loaded, new Promise((done) => { late = setTimeout(done, 15000); })]);
           clearTimeout(late);
-          await run(`document.fonts.ready.then(() => new Promise((done) => { let was = -1, same = 0; const look = () => { const now = document.documentElement.scrollHeight; same = now === was ? same + 1 : 0; was = now; if (same >= 4) done(); else setTimeout(look, 100); }; look(); setTimeout(done, 4000); }))`);
+          /* Still is a page that is there and has kept its height for a moment. While one page gives way to the next there is none, and that isn't
+             still yet. Some never are, because something moves on them. */
+          for (let from = performance.now(), was = -1, same = 0; same < 4; await new Promise((done) => setTimeout(done, 100))) {
+            const now = await run(`document.fonts.ready.then(() => document.documentElement?.scrollHeight ?? -1)`).catch(() => -1), took = performance.now() - from;
+            same = now >= 0 && now === was ? same + 1 : 0;
+            was = now;
+            if (now >= 0 && took > 4000) break;
+            if (took > 30_000) throw new Error(`${url} never came`);
+          }
         },
         /** What the screen shows. */
         picture: async () => Buffer.from((await ask('Page.captureScreenshot', { format: 'png' })).data, 'base64'),
