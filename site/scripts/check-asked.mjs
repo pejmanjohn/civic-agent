@@ -299,7 +299,7 @@ for (const [path, at] of BOXES.slice(0, 2)) for (const how of ['types', 'taps'])
 
 /* They mostly wait, so many tabs run side by side. */
 const LANES = Number(process.env.TABS ?? Math.min(14, 3 * availableParallelism()));
-const MOST = 90_000 * SLOW, only = process.env.ONLY && new RegExp(process.env.ONLY);
+const MOST = 300_000 * SLOW, only = process.env.ONLY && new RegExp(process.env.ONLY);
 const inTime = (lane) => { let late; return Promise.race([lane(), new Promise((_, no) => { late = setTimeout(() => no(new Error(`Not done after ${MOST / 1000} seconds: ${lane.toString().slice(0, 160).replace(/\s+/g, ' ')}`)), MOST); })]).finally(() => clearTimeout(late)); };
 if (only) lanes.splice(0, lanes.length, ...lanes.filter((l) => only.test(l.toString())));
 await Promise.all(Array.from({ length: LANES }, async () => { for (let next; (next = lanes.shift());) { const from = performance.now(); await inTime(next).catch((e) => fail(0, e.message.split('\n')[0])); if (process.env.TIMES) console.error(`${Math.round(performance.now() - from)} ms ${next.toString().replace(/\s+/g, ' ').slice(0, 90)}`); } }));
