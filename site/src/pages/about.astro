@@ -29,7 +29,7 @@ const rules: [string, string][] = [
     </section>
     <section aria-labelledby="wrong">
       <h2 class="qa m" id="wrong"><span class="q">Can a number here be wrong?</span> <span class="a">Yes, so every number links to its official document.</span></h2>
-      <p class="dek">We also look for mistakes ourselves. In December 2026, another company’s AI made {again.tables} of our tables again from the same documents, without seeing ours. That led us to {found.map((p) => p.text).join('').replace(` of ${again.tables} tables`, ' of them')}. {corrected}</p>
+      <p class="dek">In December 2026, another company’s AI made {again.tables} of our tables again, without seeing ours. That led us to {found.map((p) => p.text).join('').replace(` of ${again.tables} tables`, ' of them')}. {corrected}</p>
       <p class="dek">AI did most of the work here, and no accountant has reviewed it. <a href="/accuracy">What we found, and what we do about it</a></p>
     </section>
     <section aria-labelledby="mistake">

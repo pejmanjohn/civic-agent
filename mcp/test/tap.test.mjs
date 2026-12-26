@@ -171,3 +171,23 @@ test("over the web it is this setting", async () => {
   const a = await (await fetch(new URL("/answer", url), { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "10.9.0.1" }, body: JSON.stringify({ q: "how many people live in Bend, Oregon" }) })).json();
   assert.deepEqual([a.kind, a.offers[0].link], ["unsure", "/or/bend/ask/people"]);
 });
+
+test("a cry for help is heard while a list of places is on the screen", async () => {
+  const list = await ask("crime in springfield");
+  assert.equal(list.kind, "choose");
+  for (const said of [
+    "mi hijo se puso morado mientras comía",
+    "the foster house I'm in locks the fridge",
+    "my husband hit me",
+    "something is burning inside the wall and the outlet is black who comes for that",
+  ]) {
+    const alone = await ask(said);
+    assert.equal(alone.kind, "urgent", said);
+    // The page sends along what it takes for a place in the words, such as Michigan for "mi".
+    for (const more of [{}, { pick: "mi" }, { pick: "ca/foster-city" }])
+      assert.deepEqual(await ask("crime in springfield", { said, ...more }), alone, said);
+  }
+  // Whoever only says where gets their question answered.
+  for (const said of ["Illinois", "the one in Ohio", "the other one in Maine", "no, the other one in Vermont", "62701", "Springfield, MO"])
+    assert.notEqual((await ask("crime in springfield", { said })).kind, "urgent", said);
+});

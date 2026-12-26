@@ -730,6 +730,21 @@ async function darkCouncil(
   return answerFrom(env, { ...(await notHeld(env, b, no, q.toLowerCase())), others });
 }
 
+/** While "Which place do you mean?" is on the screen, somebody may type anything. The old question in front of it waters it down: after
+    "crime in springfield", half of the people in danger got no number of their own. So a reply is heard by itself, too, exactly as if
+    it were a new question, and whatever help that brings goes out. A reply that is only the name of a place isn't a cry for help. */
+async function heardAlone(env: Databases, asked: Typed, analysis: () => Promise<boolean>): Promise<Answer | undefined> {
+  // The page may send a place that it guessed from the words. A place that somebody tapped comes without any.
+  if (!asked.said || asked.typing) return;
+  const alone = { q: asked.said, state: asked.state, helped: asked.helped, spoke: asked.spoke };
+  if (!alarm(asked.said) && !rules(asked.said) && !plainNeed(asked.said)) return;
+  // "The other one in Maine" only says where.
+  const where = asked.said.replace(/^\W*(?:no\W+|i (?:mean|meant)\W+)?(?:the\s+)?(?:(?:other|big|little|small)\s+)?(?:(?:one|city|town|township|village|county)\s+)?(?:(?:in|near|by|from|of)\s+)?/i, "");
+  if (!where || (await nameBegins(env.DB_us, where, asked.state)).whole) return;
+  const a = await careful(env, alone, analysis);
+  return a.kind === "urgent" ? a : undefined;
+}
+
 /** Whoever is in trouble gets a number to call before anything else. In doubt it stands over the answer, and then nothing there
     says "We don't have it". An answer that uses every word of a question stands first, with one line below it when the subject
     is close: "how many people are homeless". And an answer that leaves a word over is none (careful.ts). */
@@ -738,7 +753,7 @@ export async function answerTo(
   asked: Typed,
   analysis: () => Promise<boolean>,
 ): Promise<Answer> {
-  const a = await careful(env, asked, analysis);
+  const a = (await heardAlone(env, asked, analysis)) ?? (await careful(env, asked, analysis));
   // Without an answer the screen begins with the numbers to call, in the language of the message.
   return a.kind !== "answer" && !a.lang && spanishIn(asked.all ?? asked.q) ? { ...a, es: true } : a;
 }

@@ -69,7 +69,9 @@ test("an answer has a page and a picture at its own address", async () => {
   assert.match(html, /<body class="lamplit">/);
   assert.ok(!html.includes("noindex"));
   assert.equal(html.match(/<h1/g).length, 1);
-  for (const m of a.more.slice(0, 3)) assert.ok(html.includes(`href="${m.link}"`), m.link);
+  // Two questions, and the way from one answer to the whole town.
+  for (const m of a.more.slice(0, 2)) assert.ok(html.includes(`href="${m.link}"`), m.link);
+  assert.match(html, new RegExp(`<a href="${a.place.link}">Everything about `));
   const picture = await at(a.picture);
   assert.deepEqual([picture.status, picture.headers.get("content-type")], [200, "image/png"]);
   const png = Buffer.from(await picture.arrayBuffer());

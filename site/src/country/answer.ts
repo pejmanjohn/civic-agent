@@ -244,14 +244,16 @@ function screen(a: Answer, whole: boolean): string {
 <div class="ans-side">${a.rise ? riseHtml(a.rise) : ''}${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}${on}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}<div class="ans-else">${keeps(a)}</div>${add(a)}` : ''}</div>`;
 }
 
-/** The next questions: three at most, once on a page, at the end. After what we don't have, none, because the closest thing we
+/** The next questions: two and the way to the place, or three without a place, once on a page, at the end. After what we don't have, none, because the closest thing we
     do know is the way on. Without one, a single question. Those in `seen` come last, so nobody gets the same ones every time. */
 export function nextHtml(a: Answer, seen = new Set<string>()): string {
   if (a.kind === 'urgent' || a.near) return '';
-  const all = a.more.filter((m) => m.link !== a.link && m.question !== a.question), fresh = [...all.filter((m) => !seen.has(m.link)), ...all.filter((m) => seen.has(m.link))].slice(0, a.kind === 'missing' ? 1 : 3);
-  /* One answer isn't the town. The way to its own page stands last, on every answer about a place. */
-  const home = a.place && a.place.id !== 'us' && own(a.place.link) !== '#' ? `<p class="ans-all"><a href="${own(a.place.link)}">Everything about ${esc(a.place.name)}</a></p>` : '';
-  return fresh.length || home ? `<nav class="ans-next night" aria-label="Ask next">${fresh.length ? `<p class="ans-h">Ask next</p><ul>${fresh.map((m) => `<li><a href="${own(m.link)}" data-ask>${esc(m.question)}</a></li>`).join('')}</ul>` : ''}${home}</nav>` : '';
+  const all = a.more.filter((m) => m.link !== a.link && m.question !== a.question), fresh = [...all.filter((m) => !seen.has(m.link)), ...all.filter((m) => seen.has(m.link))];
+  /* One answer isn't the town. The way to its own page stands last, in the room of one question. An answer without a next one
+     gets no band of its own for it. */
+  const home = fresh.length && a.place && a.place.id !== 'us' && own(a.place.link) !== '#' ? `<p class="ans-all"><a href="${own(a.place.link)}">Everything about ${esc(a.place.name)}</a></p>` : '';
+  const next = fresh.slice(0, (a.kind === 'missing' ? 1 : 3) - (home ? 1 : 0));
+  return fresh.length ? `<nav class="ans-next night" aria-label="Ask next">${next.length ? `<p class="ans-h">Ask next</p><ul>${next.map((m) => `<li><a href="${own(m.link)}" data-ask>${esc(m.question)}</a></li>`).join('')}</ul>` : ''}${home}</nav>` : '';
 }
 
 /** The place among places like it, the years, or the parts, as bars that start at zero. */
