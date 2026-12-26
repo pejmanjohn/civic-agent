@@ -31,7 +31,7 @@ createServer((req, res) => answer(req, res).catch((error) => { console.error(req
 
 async function answer(req, res) {
   const url = new URL(req.url, 'http://x');
-  if (url.pathname === '/find') { const q = url.searchParams.get('q') ?? '', said = JSON.stringify({ places: find(q), ...(await zipCode(q)) }); res.writeHead(200, { 'content-type': 'application/json' }).end(said); return; }
+  if (url.pathname === '/find') { const q = (req.method === 'POST' ? JSON.parse(await new Response(req).text()).q : url.searchParams.get('q')) ?? '', said = JSON.stringify({ places: find(q), ...(await zipCode(q)) }); res.writeHead(200, { 'content-type': 'application/json' }).end(said); return; }
   /* A question, an answer's own page, the same as JSON, and its picture, from the Worker's own code. */
   const asked = /^(?:\/card)?(\/[a-z]{2}(?:\/[a-z0-9-]+){0,2}\/ask\/[a-z0-9/-]+?)(\.json|\.png)?$/.exec(url.pathname);
   if (answers.ready && !process.env.SILENT && (url.pathname === '/answer' || asked)) {

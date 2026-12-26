@@ -6,6 +6,7 @@ import { marked } from '../lib/text.ts';
 import { combo } from './combo.ts';
 import { say } from './dom.ts';
 import { drawPlace } from './place-chart.ts';
+import { findPlaces } from './places.ts';
 import { STATE, tell, TOWN } from '../charts/say.ts';
 
 interface Found { id: string; name: string; kind: string; county?: string }
@@ -87,7 +88,7 @@ function setUp(box: HTMLElement) {
   };
   const only = kinds.has('school') ? ' school' : '';
   const ask = async (typed: string) => {
-    const tries = await Promise.all([typed, ...(only && !/school/i.test(typed) ? [typed.replace(/(,|$)/, `${only}$1`)] : [])].map((q) => json<{ places: Found[] }>(`/find?q=${encodeURIComponent(q)}`).catch(() => ({ places: [] }))));
+    const tries = await Promise.all([typed, ...(only && !/school/i.test(typed) ? [typed.replace(/(,|$)/, `${only}$1`)] : [])].map((q) => findPlaces<{ places: Found[] }>(q).catch(() => ({ places: [] }))));
     const found = tries.flatMap((t) => t.places);
     /* A question about schools is about the district first, and then the few cities and counties that run their own. */
     const all = (only ? [...found.filter((f) => f.kind === 'school'), ...found.filter((f) => f.kind !== 'school')] : found).flatMap(fits);

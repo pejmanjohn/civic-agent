@@ -46,6 +46,8 @@ export function streetAddress(text: string): string | undefined {
   }
   return undefined;
 }
+/** The number and the street of an address, when the kind of street says where it ends. */
+export const streetOf = (address: string) => PLACES.slice(0, 2).map((p) => p.exec(address)?.[0]).find(Boolean);
 /** Words that ask who has the say at an address. The page of an address answers that. */
 const WHO = /\b(?:represent\w*|decides?|districts?|congress\w*|in charge|elected|precinct|wards?)\b/iu;
 /** Takes out every number that could be a house number: one with a name after it. A street without its number is nobody's home,

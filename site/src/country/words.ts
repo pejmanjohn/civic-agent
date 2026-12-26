@@ -12,6 +12,8 @@ export const day = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${
 
 /** "4,948 numbers like this", when one line of corrections.csv stands for a whole kind of mistake. */
 export const howMany = (c: Record<string, string>) => (Number(c.count) > 1 ? `${num(Number(c.count))} numbers${c.period ? ' like this' : ''}` : '');
+/** A label inside a sentence. Names keep their capital letter: "March payroll", "sales tax sent to all Texas cities". */
+export const inside = (label: string) => /^(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|English|Medicaid|Medicare|Apple Health|Connecting Washington|General Fund|Interstate)\b|[A-Z]{2})/.test(label) ? label : label.replace(/^./, (c) => c.toLowerCase());
 /** The corrections of one record, one line for each mistake: lines with the same reason and day are one, and its first number is the example. */
 export const mistakes = <T extends Record<string, string>>(lines: T[]): T[] => {
   const kinds = new Map<string, T[]>();

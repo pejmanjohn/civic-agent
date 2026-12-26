@@ -9,6 +9,8 @@ import finders from "./finders.json";
 import { holding, located, roster, whereIs, type Half, type Roster, type Seat } from "./legislature.ts";
 import { today } from "./live.ts";
 import { locate } from "./lookup.ts";
+import { inWords as helpInWords } from "./alarm.ts";
+import { onlyAddress } from "./only-address.ts";
 import { published } from "./wanted.ts";
 import {
   overSlots,
@@ -575,13 +577,20 @@ export async function lookUp(env: Databases, typed: string, allow: Allow, now = 
     .slice(0, 200);
   if (postBox(text))
     return refuse("box", "A post office box isn’t where you live. Try the street address of your home.");
-  const address = streetAddress(text);
-  if (!address)
+  const whole = streetAddress(text);
+  if (!whole)
     return refuse(
       "empty",
       "That doesn’t look like a street address. Give the number, the street, the city and the state.",
       { town: await townIn(env.DB_us, "," + text) },
     );
+  const { address, heard } = await onlyAddress(env.DB_us, text);
+  // Whoever may be in danger gets a number to call, and nobody looks up where they are.
+  if (heard) return refuse("help", "We didn’t look up that address.", { es: heard.es, words: helpInWords(heard) });
+  if (!address)
+    return refuse("empty", "The city and the state are missing, or the ZIP code. Without one of them nobody can find that house.", {
+      town: await townIn(env.DB_us, whole),
+    });
   const no = await allowed(env, allow);
   if (no) return no.why === "full" ? { ...no, town: await townIn(env.DB_us, address) } : no;
   try {
@@ -919,6 +928,7 @@ const STATUS: Record<Refused["why"], number> = {
   which: 200,
   unknown: 404,
   down: 503,
+  help: 200,
   often: 429,
   full: 429,
   origin: 403,
@@ -1035,7 +1045,7 @@ export async function placeAt(env: Databases, typed: string, visitor: Omit<Allow
   const r = await lookUp(env, typed, { ...visitor, signal: AbortSignal.timeout(3300) });
   if (!r.ok)
     return {
-      summary: r.say + (r.town ? ` We can answer for ${r.town.name}.` : ""),
+      summary: (r.words ? `${r.words} ` : "") + r.say + (r.town ? ` We can answer for ${r.town.name}.` : ""),
       why: r.why,
       ...(r.choose && { which: r.choose }),
       ...(r.town && { next: { name: "place", arguments: { place: r.town.id } } }),

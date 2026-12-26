@@ -1,6 +1,7 @@
 /* Everybody who decides something at one address, or in one town: the shape the Worker sends, and the same as finished
    HTML. The address itself is never in it, except once, as the Census Bureau read it, in the reply to whoever typed it.
    No Node, no Astro and no database here. */
+import { calmHtml } from './help.ts';
 import { sendThis } from './send.ts';
 import { REPO } from './slots.ts';
 import { COUNTRY, esc, inWords, list, marked, num } from './words.ts';
@@ -49,8 +50,10 @@ export interface Over {
 }
 export interface Refused {
   ok: false;
-  why: 'empty' | 'box' | 'which' | 'unknown' | 'down' | 'often' | 'full' | 'origin';
+  why: 'empty' | 'box' | 'which' | 'unknown' | 'down' | 'often' | 'full' | 'origin' | 'help';
   say: string;
+  /** With `help`: the message may come from somebody in danger. The numbers to call for an AI to pass on, and whether they wrote in Spanish. */
+  words?: string; es?: boolean;
   /** Their town, when it can be told from what they typed. */
   town?: { id: string; name: string };
   /** The Bureau has more than one. */
@@ -122,6 +125,6 @@ export function refusedSlots(r: Refused): OverSlots {
   const again = r.choose?.length ? `<form class="pick" method="post" action="/address">${r.choose.map((a) => `<button name="address" value="${esc(a)}">${esc(a)}</button>`).join('')}</form>` : '';
   return {
     title: 'Who decides things at your address', description: PROMISE, trail: '<ol></ol>', list: '', foot: '',
-    top: `<h1 class="qa"><span class="a">${esc(r.say)}</span></h1>${again}${r.town ? `<p class="dek">Most of the list is the same for everybody in town. <a href="/who/${esc(r.town.id)}">See who decides things in ${esc(r.town.name)}</a></p>` : ''}${form()}`,
+    top: `${r.why === 'help' ? calmHtml(r.es) : ''}<h1 class="qa"><span class="a">${esc(r.say)}</span></h1>${again}${r.town ? `<p class="dek">Most of the list is the same for everybody in town. <a href="/who/${esc(r.town.id)}">See who decides things in ${esc(r.town.name)}</a></p>` : ''}${form()}`,
   };
 }

@@ -1,4 +1,4 @@
-/* Any government in the country, asked of the server: /find?q=boise. */
+/* Any government in the country, asked of the server. The words go in the body of a request, because addresses are written into logs. */
 import { withoutStreet } from '../country/typed.ts';
 import type { Item } from './find.ts';
 
@@ -29,14 +29,18 @@ declare global { interface Window { where?: Promise<{ state?: string } | undefin
 interface Found { id: string; name: string; kind: string; county?: string }
 /** `alone` when nearly all of a ZIP code's area is in one town. */
 interface Reply { places: Found[]; zip?: { zip: string; alone: boolean; say: string } }
-/** The one way a name goes to /find, whose words stand in an address. A street never does. */
+/** The one way a name leaves a page. */
+export async function findPlaces<T>(q: string, state = ''): Promise<T> {
+  const got = await fetch('/find', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, ...(state && { state }) }) });
+  if (!got.ok) throw new Error(String(got.status));
+  return (await got.json()) as T;
+}
+/** What somebody typed, without a street. */
 async function reply(words: string, within = ''): Promise<Reply> {
   const safe = withoutStreet(words);
   if ('address' in safe && !/^\s*\d+(?:-\d*)?\s*$/.test(words)) return { places: [] };
   const typed = 'words' in safe ? safe.words : words;
-  const near = within || lives(), got = await fetch(`/find?q=${encodeURIComponent(typed)}${near && `&state=${near}`}`);
-  if (!got.ok) throw new Error(String(got.status));
-  return (await got.json()) as Reply;
+  return findPlaces<Reply>(typed, within || lives());
 }
 const ask = async (typed: string, within = '') => (await reply(typed, within)).places;
 /** The Census Bureau's word at the end of thirteen names in Massachusetts, which people there don't use. */

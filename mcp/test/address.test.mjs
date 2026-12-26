@@ -268,6 +268,35 @@ test("the Bureau gets the address in a body, and nothing about who asked", async
   assert.deepEqual([...body.keys()].sort(), ["address", "benchmark", "format", "layers", "vintage"]);
 });
 
+test("the Bureau gets a house, a street, a town and a ZIP code, and never another word", async () => {
+  // Whoever may be in danger gets the numbers to call, and nobody looks up where they are.
+  let before = heard.length;
+  for (const typed of ["12 Oak St, please send someone right now", "100 Example Rd, Columbus, OH 43235 please hurry he is outside", "he took my keys, im at 100 Example Rd Columbus OH", "100 Example Rd Columbus Ohio i smell gas", "5 shots fired Oak St, Columbus, Ohio"]) {
+    const r = await look(typed);
+    assert.deepEqual([r.ok, r.why, /911/.test(r.words)], [false, "help", true], typed);
+    assert.doesNotMatch(JSON.stringify(r), /oak|example rd|hurry|my keys/i, typed);
+  }
+  const page = await (await post("12 Oak St, please send someone right now", { accept: "text/html" })).text();
+  assert.match(page, /<p class="ans-calm">.*href="tel:911".*<\/p><h1/);
+  // Without a town or a ZIP code it can find no house.
+  assert.equal((await look("100 Example Rd")).why, "empty");
+  assert.equal(heard.length, before, "none of these goes to the Bureau");
+  for (const [typed, sent] of [
+    ["who represents 100 Example Rd, Columbus, OH 43235?", "100 Example Rd, Columbus, OH 43235"],
+    ["100 Example Rd Apt 3 Columbus Ohio is there parking nearby", "100 Example Rd, Columbus, Ohio"],
+    ["100 example rd 43235 zebra crossing", "100 example rd, 43235"],
+    ["1350 Pennsylvania Ave NW, Washington, DC 20004", "1350 Pennsylvania Ave NW, Washington, DC 20004"],
+    ["200 The Embarcadero, San Francisco, CA", "200 The Embarcadero, San Francisco, CA"],
+    ["4512 County Road 12, Dane, Wisconsin", "4512 County Road 12, Dane, Wisconsin"],
+    // A name in the mail that is no place in our list.
+    ["4512 Maple Avenue, Van Nuys, CA", "4512 Maple Avenue, Van Nuys, CA"],
+  ]) {
+    before = heard.length;
+    await look(typed);
+    assert.equal(heard[before]?.body.get("address"), sent, typed);
+  }
+});
+
 test("nothing keeps the address: no cache, no database, no log, no link", async () => {
   const typed = "100 Example Rd, Columbus, OH 43235",
     first = await post(typed, { accept: "text/html" });

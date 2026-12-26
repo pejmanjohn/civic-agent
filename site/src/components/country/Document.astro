@@ -13,7 +13,7 @@ import { docName, github, said, web, yearly, type Shown } from '../../country/so
 import { person } from '../../country/twelve.ts';
 import type { RecordId } from '../../country/types.ts';
 import { grid, sides } from '../../country/votes.ts';
-import { blue, corrected, day, howMany, marked, mistakes, num, sentences } from '../../country/words.ts';
+import { blue, corrected, day, howMany, inside, marked, mistakes, num, sentences } from '../../country/words.ts';
 import { answerPath } from '../../data.ts';
 import Page from '../../layouts/Page.astro';
 import { fit, type Doc } from '../../lib/document.ts';
@@ -118,7 +118,7 @@ const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(do
         <section><h3>How it was checked</h3><div><p>{council ? `A program copies this from the ${council.whose}’s own website.${s!.name === 'laws' ? ' A vote counts once the minutes are final. Titles are shortened by fixed rules, and each one opens the original.' : ''}` : found ? how(doc.id) : washington ? 'We copied it, added it up again and compared our totals with the ones it prints. A number that is missing stays missing.' : `Every line links to the document it came from. ${readAgain(doc.id)}`}</p>
           {read.length > 0 && <p set:html={`Read again by ${read.slice(0, 12).map(person).join(', ')}.`} />}
           {totals.length > 0 && <ul class="rows">{totals.slice(0, 8).map((t) => <li><b>{t.as_printed}</b>{t.times && t.times > 1 ? ` (in ${t.times === 1000 ? 'thousands' : `units of ${num(t.times)}`})` : ''} as “{t.says}”{where(t) && `, ${where(t)}`} of <a href={open(t)}>{docName(s!, t.doc)}</a></li>)}</ul>}
-          {checks.length > 0 && <ul class="rows">{checks.slice(0, 8).map((c) => <li><b>{c.as_printed}</b> for {label(c.measure).toLowerCase()}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={open(c)}>{docName(s!, c.doc)}</a></li>)}</ul>}</div></section>
+          {checks.length > 0 && <ul class="rows">{checks.slice(0, 8).map((c) => <li><b>{c.as_printed}</b> for {inside(label(c.measure))}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={open(c)}>{docName(s!, c.doc)}</a></li>)}</ul>}</div></section>
         {documents.length > 0 && <section><h3>{documents.length === 1 ? 'The original' : 'The originals'}</h3><ul class="rows outside">{documents.slice(0, 12).map((d) => <li><a href={web(d.url)}>{docName(s!, d.id)}</a> <span class="note">{host(d.url)}{d.official && `. ${d.official}`}{web(d.archived) && <>. <a href={web(d.archived)}>Saved copy</a></>}</span></li>)}</ul></section>}
         {s && s.corrections.length > 0 && <section><h3>What we corrected</h3><ul class="rows">{mistakes(s.corrections).map((c) => <li><b>{day(c.date)}.</b> {howMany(c) && <b>{howMany(c)}. </b>}{[c.measure && label(c.measure), c.category, c.period && yearly(c.period)].filter(Boolean).join(', ') || s.meta.title}: {corrected(c, s.meta.measures?.[c.measure]?.unit)}</li>)}{mistakes(s.corrections).length < s.corrections.length && <li><a href={`${site.repo}/blob/main/places/${s.id}/corrections.csv`}>Every number we corrected here</a></li>}</ul></section>}
         {s && <section data-story={s.id} hidden><h3>The day it came in</h3><div><p data-took /><ol class="rows" /></div></section>}

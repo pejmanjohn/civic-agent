@@ -29,7 +29,7 @@ export function townBox(input: HTMLInputElement) {
       if (isHome(typed)) return [{ label: 'Press Enter to see who decides at this address.', sub: '' }];
       if (isZip(typed)) return places(typed);
       const mine = find(await items(state).catch(() => []), typed, 8);
-      /* /find has what it is asked in its address, so it gets the name of a place and nothing else. */
+      /* /find gets the name of a place and nothing else. */
       return mine.length || !isName(typed) || postBox(typed) ? mine : (await places(`${typed}, ${state.toUpperCase()}`)).filter((p) => p.href!.startsWith(`/${state}/`));
     },
     enter: (typed) => {
