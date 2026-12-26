@@ -65,6 +65,22 @@ answer biggest | … schools …
 answer biggest | … sewers …
 answer biggest | … transit …
 answer biggest | … water …
+answer budget | #-# is the approved budget, which the state's file calls proposed.
+answer budget | #-# is the revised budget.
+answer budget | $# in #, and $# in #.
+answer budget | $# in #-#, and $# in #-#.
+answer budget | Excludes the separate transportation and capital budgets.
+answer budget | How much does X plan to spend in #-#?
+answer budget | How much does X plan to spend in #?
+answer budget | How much is X's operating budget for #-#?
+answer budget | Includes federal and other budgeted accounts.
+answer budget | Planned, not spent.
+answer budget | The approved budget of X
+answer budget | The largest part is “X safety”, with $#.
+answer budget | The largest part is “X school budget”, with $#.
+answer budget | The state says this includes utility funds such as water and sewer.
+answer budget | Total appropriations for the budget year.
+answer budget | We don't have the approved budget of X.
 answer child-poverty | #% of them.
 answer child-poverty | For all of X it is #%.
 answer child-poverty | How many children in X live in poverty?

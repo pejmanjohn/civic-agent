@@ -65,6 +65,9 @@ export const alsoCalled = (id: string) => [
   ...(joinedCounties[id] ? [joinedCounties[id]] : []),
   ...(partOf[id] ?? []).map((n) => n.name),
 ];
+const joined = new Set(Object.values(joinedCounties).map((name) => name.toLowerCase()));
+/** "Wyandotte County" has no office of its own and so no page, and there is one. */
+export const isJoined = (county: string) => joined.has(county.toLowerCase());
 /** Whose number it is, for somebody who used another name than the place's. */
 export function whose({ id, name }: { id: string; name: string }, query: string, topic: Topic) {
   // A crime count says itself whose police it is, and the money of a whole parish says that.

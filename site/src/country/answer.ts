@@ -40,9 +40,13 @@ export interface Answer {
   council?: CouncilDraw;
   more: More[];
   place?: { id: string; name: string; state: string; link: string };
+  /** The box took this place, and others have the same name. */
+  guess?: true;
   source?: { name: string; url: string; page: string };
   as_of?: string;
   choose?: { id: string; name: string; say?: string; link: string }[];
+  /** More places have the name than `choose` shows, and this says what to add to it. With `choose` as the whole answer, `say` does. */
+  add?: string;
   /** What we don't hold. Without a record, nobody should add it, and there is no line to paste. */
   missing?: {
     /** Our own name for what it is. "narrower" is what nothing here understands. */
@@ -212,7 +216,7 @@ export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class=
 function unsure(a: Answer, level: string): string {
   const list = a.offers ?? [], p = a.place;
   return `<div class="ans ans-unsure" data-kind="unsure">${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${esc(a.question)}</${level}>${a.say ? `<p class="ans-say long">${esc(a.say)}</p>` : ''}
-${list.length ? `<ul class="ans-offers">${list.map((o, i) => `<li><a href="${own(o.link)}"${o.answer ? ` data-offer="${i}"` : o.link.includes('/ask/') ? ' data-ask' : ''}>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${a.choose?.length ? `<p class="ans-who">Not this one? ${a.choose.map((c) => `<a href="${own(c.link)}"${c.link.includes('/ask/') ? ' data-ask' : ''}>${esc(c.name)}</a>`).join(' · ')}</p>` : ''}
+${list.length ? `<ul class="ans-offers">${list.map((o, i) => `<li><a href="${own(o.link)}"${o.answer ? ` data-offer="${i}"` : o.link.includes('/ask/') ? ' data-ask' : ''}>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${a.choose?.length ? `<p class="ans-who">Not this one? ${a.choose.map((c) => `<a href="${own(c.link)}"${c.link.includes('/ask/') ? ' data-ask' : ''}>${esc(c.name)}</a>`).join(' · ')}${a.add ? `. ${esc(a.add)}` : ''}</p>` : ''}
 ${a.lacks ? `<p class="ans-who">We don’t have this yet: <a href="${own(a.lacks.link)}" data-ask>${esc(a.lacks.question)}</a></p>` : ''}${a.site ? `<p class="ans-who">Something else? Try <a href="${web(a.site.url)}">${esc(a.site.name)}</a>.</p>` : ''}${p ? `<p class="ans-who"><a href="${own(p.link)}">Everything about ${esc(p.name)}</a></p>` : ''}</div>`;
 }
 /** The question, the answer and what to do with it. `whole` is its own page. Without an answer, the numbers to call are first. */

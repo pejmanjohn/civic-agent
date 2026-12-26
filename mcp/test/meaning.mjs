@@ -12,7 +12,8 @@ import { forPlace } from "../src/straight.ts";
 import { databases, limiter, visit } from "./d1.mjs";
 import { otherPlaces, others, wordings } from "./wordings.mjs";
 
-const env = databases();
+// BOX=free answers at once, and only such an answer has a meaning to compare. test/tap.test.mjs holds what the box online shows.
+const env = { ...databases(), BOX: "free" };
 const [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
 let turn = 0;
 const mine = () => turn++ % parts === part - 1;

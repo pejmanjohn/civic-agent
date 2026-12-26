@@ -17,13 +17,14 @@ npm run check:bills    # types two tax bills into three pages and stops when a n
 npm run check:receipts # who gets the property tax, in ten towns of every state: the box, the page and an agent have to say the same. Needs a build, no browser.
 npm run check:openings # what the page of every place says first, its title and its description: each kind of mistake somebody once read there
 npm run check:kinds    # every kind of sentence on the pages and in the answers, about 3,800. Stops when there is one that nobody has read yet
+npm run check:box      # the question box as somebody uses it, in Chrome: a second question and a tap on a town. Needs a build.
 npm run check:places   # opens 1,500 places at random and the hard cases, the way a visitor would. Needs npm run serve.
-npm run check:layout   # overlaps, clipped words and sideways scroll at five widths. Needs agent-browser and npm run serve.
+npm run check:layout   # overlaps, clipped words and sideways scroll at five widths, on 180 pages. Under a minute, in a Chrome of its own.
 npm run check:clash    # whether a style of the country's pages lands on one of Washington's older pages. Needs agent-browser and npm run serve.
 npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
 npm run check:map      # presses the map with a thumb, a mouse and the keyboard: into a state, one step closer, a town, and Back. Needs a build and Chrome.
 npm run check:aim      # presses beside the 60 best known towns of every state, a finger's width off, and counts who finds theirs. Needs a build, no browser.
-npm run check:paths    # what people come to do: find a town, copy the words, change states, report a number. Needs agent-browser and npm run serve.
+npm run check:paths    # what people come to do: find a town, copy the words, change states, report a number, ask. In Chrome, half a minute. Needs a build.
 DESIGN=1 npm run build:fast   # also makes /design (every component) and /design-deep (a long answer)
 ```
 

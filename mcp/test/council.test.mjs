@@ -29,7 +29,7 @@ const insert = (db, table, rows) => {
 
 const country = new DatabaseSync(":memory:");
 country.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,state TEXT,county TEXT,population INTEGER,active INTEGER);
-CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE areas(term TEXT,id TEXT,name TEXT,people INTEGER,whole INTEGER);CREATE TABLE measures(pk INTEGER,id TEXT);
+CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE counties(county INTEGER,place INTEGER);CREATE TABLE areas(term TEXT,id TEXT,name TEXT,people INTEGER,whole INTEGER);CREATE TABLE measures(pk INTEGER,id TEXT);
 CREATE TABLE figures(place INTEGER,measure INTEGER,category TEXT)`);
 const places = [
   ["wi", "Wisconsin", "state", 5900000],

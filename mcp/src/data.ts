@@ -1,7 +1,7 @@
 import { UserError } from "./errors.ts";
 
 /** Whether somebody else has a place's website by now. `website` is the one that our database gives the place, and is looked up when it isn't given. */
-export type Lost = { has(id: string, website?: string): boolean | Promise<boolean> };
+export type Lost = { has(id: string, website?: string): boolean | Promise<boolean>; /** Nobody can say right now, so every place counts as one that lost its website. */ unknown?: true };
 export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Database> & {
   ASSETS: Fetcher;
   LIVE: D1Database;
@@ -52,3 +52,5 @@ export function database(env: Databases, id: string, analysis = false) {
     );
   return db;
 }
+/** The file of one state. The country's database is called like one, `DB_us`, and has other tables. */
+export const stateDb = (env: Databases, state: string): D1Database | undefined => (state === "us" ? undefined : env[`DB_${state}`]);

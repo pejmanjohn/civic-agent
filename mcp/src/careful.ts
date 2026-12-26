@@ -1,3 +1,4 @@
+import { unclear } from "./follow.ts";
 import { topicOf } from "./asks.ts";
 import { open } from "./book.ts";
 import type { Databases } from "./data.ts";
@@ -60,6 +61,9 @@ export function thingWords(id: string | undefined, typed: string): string {
     .join(" ");
 }
 
+/** What the place was found by, for whoever weighs the words afterwards. `corrected` is a name that no place has, and the closest was
+    taken for it. `anew` when they were asked which place and asked something else. */
+export type Found = string[] & { corrected?: string; anew?: true };
 export type Offer = { question: string; link: string };
 /** Up to four of our own questions about this place that are nearest to somebody's words, and only those that have an answer. */
 export async function offers(
@@ -349,7 +353,8 @@ export async function wider(
   hint: { place?: string; state?: string },
 ): Promise<Resolution> {
   const [p] = at.places;
-  if (!p || !["city", "town"].includes(p.kind ?? "") || at.pair || at.several)
+  // "This county" and "Conewago Township" is about one of several counties, and nobody has said which.
+  if (!p || !["city", "town"].includes(p.kind ?? "") || at.pair || at.several || unclear(at))
     return at;
   const text = flat(typed);
   const letter = normalize(p.name)[0];
@@ -380,8 +385,9 @@ export async function wider(
     .bind(`${state}/${name}-county`)
     .first<{ id: string; name: string; kind: string; county: string }>();
   const main = (p.county ?? "").split("|")[0];
+  // Boise lies in Ada County, and Boise County lies beside it.
   const county =
-    same ??
+    (same && (p.county ? p.county.split("|").includes(same.id) : at.by !== "zip") ? same : undefined) ??
     (main
       ? await env.DB_us.prepare(
           "SELECT id,name,kind,county FROM places WHERE id=? AND active=1",
@@ -394,20 +400,29 @@ export async function wider(
     : at;
 }
 const stateName = (id: string) => id.split("/")[0].toUpperCase();
-/** "Cowtown tx": a name that nobody here knows stands before the state. */
+/** Any word that nobody knows, up to three before the state. Whoever may be in danger is asked for their town a little too often, and gets no
+    offers about a whole state. */
+export const maybeTown = (typed: string, left: string[], state: string, name: string) => {
+  const words = flat(typed).trim().split(" "), names = [state, normalize(name), ...shortNames(state)];
+  return [...new Set(left)].some((w) => { const at = words.indexOf(w), next = ` ${words.slice(at + 1, at + 4).join(" ")} `; return names.some((n) => next.includes(` ${n} `)); });
+};
+/** The second word of many towns: "Zork Hills Ohio". */
+const endings = new Set("city town village township island heights falls springs point creek valley beach grove park hill hills lake lakes harbor bay view ridge river junction center".split(" "));
+/** "Cowtown tx": a name that nobody here knows stands right before the state. "Suicide rate Montana" and "a motel license in Illinois" have other
+    words in between, so nothing there is the name of a town. The words are walked through once, however often somebody repeats one. */
 export function strangeTown(
   typed: string,
   left: string[],
   state: string,
   name: string,
 ): boolean {
-  const words = flat(typed).trim().split(" ");
-  const names = [state, normalize(name), ...shortNames(state)];
-  return left.some((w) => {
-    const next = words
-      .slice(words.indexOf(w) + 1, words.indexOf(w) + 4)
-      .join(" ");
-    return names.some((n) => ` ${next} `.includes(` ${n} `));
+  const words = flat(typed).trim().split(" "), unknown = new Set(left);
+  const names = [state, normalize(name), ...shortNames(state)].map((n) => n.split(" "));
+  return words.some((_, at) => {
+    if (!names.some((n) => n.every((w, i) => words[at + i] === w))) return false;
+    let i = at - 1;
+    while (i >= 0 && endings.has(words[i]) && !unknown.has(words[i])) i--;
+    return i >= 0 && unknown.has(words[i]);
   });
 }
 export { linkTo };

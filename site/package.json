@@ -25,7 +25,7 @@
     "kinds": "node scripts/kinds.mjs",
     "check:kinds": "node scripts/kinds.mjs --check",
     "check:places": "node scripts/check-places.mjs",
-    "check:layout": "scripts/check-layout.sh",
+    "check:layout": "node scripts/check-layout.mjs",
     "check:asks": "node scripts/check-asks.mjs",
     "check:receipts": "node scripts/check-receipts.mjs",
     "check:calm": "node scripts/check-calm.mjs",
@@ -38,7 +38,8 @@
     "check:leaving": "node scripts/check-leaving.mjs",
     "check:asked": "node scripts/check-asked.mjs",
     "check:aim": "node scripts/check-aim.mjs",
-    "check:paths": "scripts/check-paths.sh"
+    "check:box": "node scripts/check-box.mjs",
+    "check:paths": "node scripts/check-paths.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

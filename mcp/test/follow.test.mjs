@@ -1,5 +1,6 @@
 // What somebody says after an answer, or after we asked which place they mean.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { answerTo, typedIn } from "../src/answer.ts";
 import { databases } from "./d1.mjs";
@@ -133,4 +134,71 @@ test("a few words after an answer stay with its subject", async () => {
   // Nothing here knows who, and still that number is the first of our questions.
   const who = await then("to who");
   assert.deepEqual([who.kind, who.offers[0].link], ["unsure", last]);
+});
+
+test("a place typed as a reply is read like the same place in the question", async () => {
+  const before = env.BOX;
+  env.BOX = "tap";
+  try {
+    const ids = (a) => (a.kind === "choose" ? a.choose.map((c) => c.id) : [a.place?.id, ...(a.choose ?? []).map((c) => c.id)]);
+    // More than one has that name, so none of them is taken: not after "Where?", and not when they had named another place.
+    for (const said of ["Springfield", "Hamilton Township", "Osage", "Portland"])
+      assert.deepEqual(ids(await ask("crime rate", { said })), ids(await ask(`crime rate in ${said}`)), said);
+    assert.ok(ids(await ask("crime rate in springfield", { said: "Hamilton Township" })).length > 3);
+    // Whatever is in the list is found: D.C. in each spelling, a letter too few, the schools and the county of a town, and another state.
+    for (const [q, said, id] of [
+      ["crime rate", "Washington, DC", "dc"],
+      ["crime rate", "washington dc", "dc"],
+      ["crime rate", "Washington D.C.", "dc"],
+      ["crime in washington", "Washington, DC", "dc"],
+      ["crime rate", "Portlnd, OR", "or/portland"],
+      ["crime rate in springfield", "Portlnd, OR", "or/portland"],
+      ["what did eps spend", "Eugene, OR", "or/schools/eugene-school-district-4j"],
+      ["our whole county budget", "Eugene, OR", "or/lane-county"],
+      ["budget for springfield oregon", "Springfield, OH", "oh/springfield"],
+    ])
+      assert.equal((await ask(q, { said })).place?.id, id, `${q} + ${said}`);
+    // A small town that is the only one of its name isn't asked about again.
+    assert.equal((await ask("crime rate", { said: "Benton Harbor" })).place?.id, "mi/benton-harbor");
+    // Only what isn't there is called unknown, and a ZIP code is no name.
+    for (const said of ["Zzyzzx, OR", "Hell, Michigan"]) assert.match((await ask("crime rate", { said })).say, /^We don’t find a city, town, county or school district by that name/, said);
+    assert.match((await ask("crime rate", { said: "99999" })).say, /^We don’t find a place with that ZIP code/);
+  } finally {
+    env.BOX = before;
+  }
+});
+
+/* Whoever answers "Which place do you mean?" gets that place and no other: not the city that the question had named, no word of it that is a town
+   somewhere, and nothing that we had guessed. Tried as a rule, on questions with such words and with any place as the answer. */
+test("the person's answer always wins", async () => {
+  const before = env.BOX;
+  env.BOX = "tap";
+  try {
+    const { results: places } = await env.DB_us.prepare("SELECT p.id,p.name,p.kind,p.county,s.name state FROM places p JOIN places s ON s.id=p.state WHERE p.active=1 AND p.kind IN ('city','county') AND p.population>=60000 ORDER BY p.id").all();
+    const questions = [...["things", "numbers"].flatMap((f) => readFileSync(`ways/${f}.tsv`, "utf8").split("\n").filter((l) => l && !l.startsWith("#") && !l.includes("{")).map((l) => l.split("\t")[1])).filter((_, i) => i % 97 === 5), "crime in springfield", "how much is rent in jackson", "who runs portland", "park an RV", "medical card weed", "rush to work time", "is it still duck season", "they estimated my meter again instead of reading it"];
+    const county = new Map(places.map((p) => [p.id, (p.county ?? "").split("|")])), wrong = [];
+    /** Theirs, the county that has the number when a town has none, the district that teaches there, or the state that makes the law. */
+    const theirs = (id, p) => id === p.id || id === p.id.split("/")[0] || county.get(p.id)?.includes(id) || (id.includes("/schools/") && id.split("/")[0] === p.id.split("/")[0]);
+    let n = 0;
+    for (const [i, q] of questions.entries()) {
+      const p = places[(i * 7919) % places.length], guess = places[(i * 104729) % places.length].id;
+      for (const more of [{ pick: p.id }, { place: guess, pick: p.id }, { said: `${p.name}, ${p.state}` }, { place: guess, said: `${p.name}, ${p.state}` }]) {
+        const a = await ask(q, more), x = a.rest ?? a;
+        if (a.help || (!x.place && x.kind !== "choose")) continue;
+        n++;
+        if (x.place ? !theirs(x.place.id, p) : !x.choose?.some((c) => c.id === p.id)) wrong.push(`${q} | ${JSON.stringify(more)} | ${x.place?.id ?? x.say}`);
+      }
+    }
+    assert.ok(n > 300, String(n));
+    assert.deepEqual(wrong, []);
+    assert.equal((await ask("they estimated my meter again instead of reading it", { pick: "pa/reading" })).place.id, "pa/reading");
+    // Ohio has many Green Townships, and Boise doesn't lie in Boise County.
+    assert.ok((await ask("who runs columbus", { said: "Green Township, Ohio" })).choose.every((c) => c.name.startsWith("Green Township")));
+    assert.equal((await ask("home prices in this county", { said: "boise" })).place.id, "id/ada-county");
+    // The county around a city, tapped. Typed, it says which Springfield is meant.
+    assert.equal((await ask("crime in eugene", { pick: "or/lane-county" })).place.id, "or/lane-county");
+    assert.equal((await ask("crime in springfield", { said: "Lane County, Oregon" })).place.id, "or/springfield");
+  } finally {
+    env.BOX = before;
+  }
 });

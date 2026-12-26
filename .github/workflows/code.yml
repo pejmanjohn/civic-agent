@@ -152,6 +152,8 @@ jobs:
           npm run check:receipts
           npm run check:calm
           npm run check:leaving
+          npm run check:paths
+          npm run check:box
           npm run check:asked
           npm run check:bills
 

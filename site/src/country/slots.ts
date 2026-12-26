@@ -52,7 +52,9 @@ function bodies(all: Other[]): string {
 const SOME = 4;
 /** Who else decides things here: a sentence or two, with the way to each. On a county's page the map names its towns, and the closed list has everybody in it. */
 function here(v: View): string {
-  const { card, others, counties, schools, taught } = v, sought = esc(search(`${full(card, v.stateName)} official website`)), site = card.website ? ` <a data-website="known" data-search="${sought}" href="${web(card.website)}" rel="nofollow">${esc(its(card.name))} ${card.website_unsure ? '' : 'own '}website</a>` : card.population || card.kind === 'school' ? ` <a data-website href="${sought}" rel="nofollow">Search the web for ${esc(its(card.name))} own website</a>` : '';
+  const { card, others, counties, schools, taught } = v, sought = esc(search(`${full(card, v.stateName)} official website`)), theirs = `${esc(its(card.name))} ${card.website_unsure ? '' : 'own '}website`;
+  /* For a lost one the words are those of scripts/place.ts. */
+  const site = card.website ? ` <a data-website="known" data-search="${sought}" href="${web(card.website)}" rel="nofollow">${theirs}</a>` : card.population || card.kind === 'school' || card.website_lost ? ` <a data-website href="${sought}" rel="nofollow">Search the web for ${card.website_lost ? theirs : `${esc(its(card.name))} own website`}</a>` : '';
   if (card.kind === 'tribe') return site && `<h2>Who decides here</h2><p>${site}</p>`;
   if (card.kind === 'county') {
     return `<h2>What is in ${esc(card.name)}</h2>${site && `<p>${site.trim()}</p>`}<div class="state-map" data-state="${card.state}" data-name="${esc(v.stateName)}" data-county="${esc(card.id.slice(card.id.indexOf('/') + 1))}"><div class="stage" style="aspect-ratio:1.16"></div></div>${others.length ? `<details class="fold"><summary>${others.length === 1 ? 'The one town, school or district in it' : `All ${num(others.length)} towns, schools and districts`}</summary>${bodies(others)}</details>` : ''}`;

@@ -3,7 +3,7 @@ import { open, type Book } from "./book.ts";
 import { publicBase } from "./config.ts";
 import { aboutCongress } from "./congress.ts";
 import { askCouncil, bySeat, council, councilRecord, decisionOf, short, type CouncilAnswer } from "./council.ts";
-import type { Databases } from "./data.ts";
+import { stateDb, type Databases } from "./data.ts";
 import { immediate } from "./questions.ts";
 import { nothing } from "./steady.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
@@ -246,7 +246,7 @@ const unheard = (c: CouncilAnswer, b: Book): Answer => ({
   as_of: full(c.as_of),
 });
 
-const dbOf = (env: Databases, id: string): D1Database | undefined => env[`DB_${id.split("/")[0]}`];
+const dbOf = (env: Databases, id: string) => stateDb(env, id.split("/")[0]);
 
 /** What somebody typed, when it is about a council we hold. On a place's own page a question can leave the place out. */
 const COMMON = new Set("city town county council board commission vote votes voted about that this with from what when".split(" "));
