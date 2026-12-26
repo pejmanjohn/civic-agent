@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { mock, test } from "node:test";
+import { topicOf } from "../src/asks.ts";
 import { gzipSync } from "node:zlib";
 import { copyDay, dayAt, ENDS, NEXT, seated, termDay } from "../../site/src/country/seats.ts";
 import { onceOver, thisWeek, weekHtml } from "../../site/src/country/council-words.ts";
@@ -250,4 +251,12 @@ test("a finished page is turned on its way out, and the browser's older copy isn
   assert.match(await on("2027-01-01T05:58:00Z", () => council("/mn/st-paul")), /Rebecca Noecker/);
   assert.match(await on("2027-01-01T06:01:00Z", () => council("/mn/st-paul")), /Term ended/);
   assert.match(await on("2027-01-01T06:01:00Z", () => council("/wa/granger")), /Rebecca Noecker/);
+});
+
+test("St. Paul keeps its name when its sentence is taken apart", () => {
+  const tell = (say) => topicOf.get("congress").tell({ kind: "city", name: "St. Paul", fact: () => fact(say) });
+  const paul = tell("As of December 24, 2026, St. Paul is in one U.S. House district: the 4th (Betty McCollum). That term ends on January 3, 2027.");
+  assert.equal(paul.say, "St. Paul is in the **4th** U.S. House district.");
+  assert.equal(paul.line, "That term ends on January 3, 2027.");
+  assert.match(tell("As of December 24, 2026, Van Hornesville-Owen D. Young Central is split between 2 U.S. House districts: the 19th (Josh Riley) and the 21st (Elise M. Stefanik). Those terms end on January 3, 2027.").say, /^Van Hornesville-Owen D\. Young Central is split between \*\*2\*\* House districts\.$/);
 });

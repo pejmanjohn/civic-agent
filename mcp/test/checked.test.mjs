@@ -8,8 +8,8 @@ import { test } from "node:test";
 import { topicOf } from "../src/asks.ts";
 import { open } from "../src/book.ts";
 import { tell } from "../src/straight.ts";
-import { defined, notInRows, unsure, unsureLine } from "../src/unsure.ts";
-import { Amount, amountOf, caution, rough, trust, weaker } from "../../site/src/country/checked.ts";
+import { defined, notInRows, told as toldTo, unsure, unsureLine } from "../src/unsure.ts";
+import { Amount, amountOf, caution, middleOf, rough, trust, weaker } from "../../site/src/country/checked.ts";
 import { figure } from "../src/national.ts";
 
 registerHooks({
@@ -25,6 +25,7 @@ const { numbers } = await import("../../site/src/country/numbers.ts");
 const { firstOf, rows } = await import("../../site/src/country/rows.ts");
 const { pictured, slots } = await import("../../site/src/country/slots.ts");
 const { unsettled, lineOf } = await import("../../site/src/country/unsettled.ts");
+const { settled } = await import("../../site/src/country/settled.ts");
 
 const spent = { "": 100e6, Police: 24e6, "Water and sewer": 40e6, "Other services": 10e6, "Parks and recreation": 5e6, Roads: 8e6, "Running the government": 6e6 };
 const places = {
@@ -304,4 +305,67 @@ test("no story draws or prints what one place spent", () => {
   // An amount from a city's own audit isn't the Census Bureau's, and stays.
   const audit = "{place} owed **$1.2 billion**, by its own audit for 2021.";
   assert.equal(lineOf("us/what-my-city-owes", { name: "x", say: audit }).say, audit);
+});
+
+const list = JSON.parse(readFileSync(new URL("../../registry/spending-checked.json", import.meta.url)));
+/** A total with what it is for each of so many residents, as an answer says both. */
+const both = (value, who, people) => ((a) => a.tell((all, one) => `${all}, or ${one} for each resident, by the count.`, a.each(people)))(amountOf(value, who, "", "FY2022"));
+
+test("from twice the middle on, an amount for each resident says how far out it is and how often such a number is off", () => {
+  // The middle city of Utah between 2,500 and 10,000 people, by the list.
+  const middle = list.far.middles["ut city"][3], who = { id: "ut/beaver", kind: "city", population: 4000 }, told = (times) => both(times * middle * 4000, who, 4000);
+  assert.match(told(1.9), /Where somebody checked, that count was off by a quarter or more for about 1 city in 4\.$/);
+  assert.match(told(2.1), /by the count\. For each resident that is at least twice as much as in the middle city of its size in the state\. Where somebody checked, about 1 in 3 such numbers was off by a quarter or more\.$/);
+  assert.match(told(12), /For each resident that is at least 10 times as much as in the middle/);
+  // A town in Massachusetts runs its schools, and a township in Kansas leaves nearly everything to the county. So each is held against
+  // the ones of its own state.
+  const town = (id) => amountOf(4500 * 5000, { id, kind: "town", population: 5000 }, "", "FY2022").each(5000).far.times;
+  assert.ok(town("ma/x") < 1.5 && town("ks/x") > 20);
+  // The largest group has no upper end, so nobody there is "of its size".
+  assert.equal(middleOf({ id: "ca/san-francisco", kind: "city", population: 830_000 }).among, "one of the state’s cities with 50,000 people or more");
+  assert.equal(middleOf({ id: "ut/x", kind: "city", population: undefined }), undefined);
+  assert.equal(middleOf({ id: "ut/x", kind: "district", population: 100 }), undefined);
+  assert.equal(caution("city", "police", { times: 50, among: "city" }), caution("city", "police"));
+});
+
+test("the distance is that of the amount that stands there, by the people it was divided by, and a total has none", async () => {
+  // Greene, New York, had 1,479 people in the year of its spending and has 1,424 today. Only by today's it would be twice the middle.
+  const greene = { id: "ny/greene", kind: "city", population: 1424 }, middle = list.far.middles["ny city"][2];
+  assert.ok(4_198_000 / 1479 < 2 * middle && 4_198_000 / 1424 > 2 * middle, "the case still holds");
+  assert.doesNotMatch(both(4_198_000, greene, 1479), /twice/);
+  assert.match(both(4_198_000, greene, 1424), /at least twice/);
+  // The engine printed whole dollars, and the page and the answer may not differ by a cent.
+  const total = amountOf(4_198_000, greene, "", "FY2022");
+  assert.equal(total.each(1479).far.times, total.printed(2838).far.times);
+  assert.equal(total.far, undefined);
+  assert.doesNotMatch(total.tell((all) => `${all}.`), /middle/);
+  assert.doesNotMatch(JSON.stringify(total), /middle/);
+  assert.equal(amountOf(1e9, greene, "Police", "FY2022").each(1479).far, undefined, "a part has its own share");
+  assert.equal(total.each(1479).worth(1.3).far, undefined, "the middle one isn't in the dollars of another year");
+  // A program gets the same: the distance only with per, and the ordinary caution without it.
+  const row = { value: 41_000_000 }, who = { id: "ut/beaver", kind: "city", population: 3708 }, key = { measure_id: "us/spending-governments/spending", category: "", period: "FY2022" };
+  assert.match(toldTo(row, who, key).careful, /^Nobody has checked this number\. Where somebody checked, the Census Bureau’s count was off .* 1 city in 4\./);
+  assert.match(toldTo(row, who, key, 3708).careful, /For each resident that is at least twice as much/);
+  assert.equal(toldTo(row, who, key, 3708).about, 11_000);
+});
+
+test("a share from few checks is told as it was counted", () => {
+  const { city, town, county } = list.far.off, far = { times: 3, among: "county of its size in the state" };
+  assert.ok(city[1] >= 100 && town[1] >= 100 && county[1] < 100);
+  assert.match(caution("city", "spending", far), new RegExp(`about 1 in ${Math.round(city[1] / city[0])} such numbers was off`));
+  assert.match(caution("town", "spending", far), new RegExp(`about 1 in ${Math.round(town[1] / town[0])} such numbers was off`));
+  assert.equal(caution("county", "spending", far), `For each resident that is at least twice as much as in the middle county of its size in the state. Of ${county[1]} county totals this high that somebody checked, ${county[0]} were off by a quarter or more.`);
+});
+
+test("from ten times the middle on, the part that makes it so large is named, and only when it is half of all", () => {
+  const who = { id: "ut/beaver", kind: "city", population: 3708 }, through = "2022-06-30", period = "FY2022";
+  const line = (category, value) => ({ category, value, period, through });
+  const fact = { id: "spending", say: "In the year ending June 2022, Beaver spent $411 million, or $110,830 for each resident.", short: "$110,830", label: "for each resident, in the year ending June 2022", through };
+  const say = (lines) => settled([fact], lines, who)[0].say;
+  assert.match(say([line("", 410_958_000), line("Health and hospitals", 400_734_000), line("Electricity and gas", 4_400_000)]), /^About \$410 million, or \$110,000 for each resident, .* about 1 in 3 such numbers was off by a quarter or more\. The Census Bureau’s file puts about 98% of its spending under health and hospitals\.$/);
+  assert.doesNotMatch(say([line("", 410_958_000), line("Health and hospitals", 150_000_000), line("Schools", 140_000_000)]), /of its spending under/);
+  assert.match(say([line("", 410_958_000), line("Other services", 300_000_000), line("Schools", 90_000_000)]), /puts about 73% of its spending under “other costs”, such as trash/);
+  // Whoever prints only the number, such as the list by address, takes the caution from its own field, wherever it stands in the sentence.
+  const [far] = settled([fact], [line("", 410_958_000), line("Health and hospitals", 400_734_000)], who);
+  assert.match(far.careful, /^For each resident that is at least 10 times as much .* about 1 in 3 such numbers in the Census Bureau’s count was off by a quarter or more\.$/);
 });

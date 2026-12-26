@@ -3,7 +3,7 @@
    checked.ts. Every reader comes through here: the page, the address comparison, the card for programs, the MCP. No database here,
    because the Worker runs this too. */
 import { money } from './amounts.ts';
-import { Amount, amountOf, caution, DISAGREE, trust, type Item } from './checked.ts';
+import { Amount, amountOf, caution, DISAGREE, HUGE, trust, type Item, type Sized } from './checked.ts';
 import { INSIDE, most, OTHER, type Part } from './most.ts';
 import { seated } from './seats.ts';
 import type { Card, Fact, Kind } from './types.ts';
@@ -26,14 +26,24 @@ export const SPENT = `CASE WHEN p.kind<>'school' THEN (SELECT json_group_array(j
 /** A line of the national file as the database has it. Nobody prints it: `lines` makes Amounts of it. */
 export type Raw = { category: string; value: number; period: string };
 type Line = Part & { through: string; period: string };
-type Told = Pick<Fact, 'id' | 'say' | 'through'> & Partial<Pick<Fact, 'short' | 'label' | 'rule' | 'bars' | 'apart' | 'trust'>>;
+type Told = Pick<Fact, 'id' | 'say' | 'through'> & Partial<Pick<Fact, 'short' | 'label' | 'rule' | 'bars' | 'apart' | 'trust' | 'careful'>>;
 
 /** Each line with what is known about it. */
-export const lines = <T extends Raw>(spent: T[], who: Pick<Who, 'id' | 'kind'>): (Omit<T, 'value'> & { amount: Amount })[] =>
+export const lines = <T extends Raw>(spent: T[], who: Sized): (Omit<T, 'value'> & { amount: Amount })[] =>
   spent.map(({ value, ...s }) => ({ ...s, amount: amountOf(value, who, s.category, s.period) }));
 
 const COUNT = 'by the Census Bureau’s count', upper = (s: string): string => s[0].toUpperCase() + s.slice(1);
 const none = { trust: 'contradicted' as const, say: DISAGREE, short: '', label: '', bars: undefined, apart: undefined };
+
+/** From ten times the middle on, the part that makes a total so large. The largest line, also when it is the one without a name, and only
+    when it is half of all. Below that it isn't the reason. Nothing where another count contradicts that line or the total. `each` is what
+    stands there for each resident. */
+export function partOfIt(year: Part[], all: Part, each: Amount | undefined, who: Pick<Who, 'kind'>): string {
+  if (!each?.far || each.far.times < HUGE) return '';
+  const { parts: [first], rest } = most(year), top = rest && (!first || rest.amount.over(first.amount) > 1) ? rest : first;
+  const share = top && !doubted(top.category, who) && top.amount.over(all.amount) >= 0.5 ? top.amount.of(all.amount).says : undefined;
+  return share ? `The Census Bureau’s file puts ${share} of its spending under ${top === rest ? `${OTHER}, ${INSIDE}` : named(top!.category)}.` : '';
+}
 
 /** The largest part. Which one it is, how much it is, the total and what comes next are decided one by one. */
 function largest<F extends Told>(f: F, year: Line[], all: Line, who: Who): F {
@@ -63,6 +73,8 @@ function largest<F extends Told>(f: F, year: Line[], all: Line, who: Who): F {
 /** What a sentence of engine/facts.py says beside its number: other places and other years, which nobody has checked either. */
 const BESIDE = /^(?:The middle among|This is far from|We don't know why yet)|^In [^,]*\d{4} it was /;
 const alone = (say: string) => sentences(say).filter((s) => !BESIDE.test(s)).join(' ');
+/** The amount for each resident that stands in a sentence. */
+const printed = <F extends Told>(f: F, all: Amount): Amount | undefined => (/^for each resident/.test(f.label ?? '') ? all.printed(Number((f.short ?? '').replace(/[$,]/g, ''))) : undefined);
 /** In all, or for police. */
 function amount<F extends Told>(f: F, { amount: a }: Line, item: Item): F {
   const { bars: _, ...rest } = f;
@@ -72,9 +84,9 @@ function amount<F extends Told>(f: F, { amount: a }: Line, item: Item): F {
   if (a.trust === 'confirmed') return { ...(rest as F), say: alone(f.say) };
   /* Police are right more often, so they keep their digits. */
   if (item === 'police') return { ...(rest as F), trust: a.trust, say: a.tell(() => alone(f.say))! };
-  const people = /^for each resident/.test(f.label ?? '') ? Number((f.short ?? '').replace(/[$,]/g, '')) : 0, each = people ? new Amount(people, a.trust, a.kind, a.item, 'each') : undefined;
+  const each = printed(f, a);
   const date = / (in (?:the year ending \w+ )?\d{4})/.exec(` ${(f.label ?? '').replace(/^for each resident(?: on police)?, |^spent (?:on police, )?/, '')}`)?.[1] ?? '', why = /^The Census Bureau's file for \d{4} .+?\.(?= In )/.exec(f.say)?.[0];
-  return { ...(rest as F), trust: a.trust, short: (each ?? a).says!, say: `${why ? `${why} ` : ''}${a.tell((says) => `${upper(says)}${each ? `, or ${each.says!.replace('about ', '')} for each resident` : ''}, ${date}, ${COUNT}.`)}` };
+  return { ...(rest as F), trust: a.trust, careful: (each ?? a).careful(), short: (each ?? a).says!, say: `${why ? `${why} ` : ''}${a.tell((says) => `${upper(says)}${each ? `, or ${each.says!.replace('about ', '')} for each resident` : ''}, ${date}, ${COUNT}.`, ...(each ? [each] : []))}` };
 }
 
 /** "It is one of 11 special districts in Walker County. It spent $971,000 in 2021." The second half only where it is confirmed. */
@@ -96,7 +108,9 @@ export function settled<F extends Told>(facts: F[], raw: (Raw & { through: strin
     const year = spent.filter((s) => s.through === f.through), all = year.find((s) => !s.category), row = f.id === 'police' ? year.find((s) => s.category === 'Police') : all;
     if (!all || !row) return [f];
     if (f.id === 'biggest') return [largest(f, year, all, who)];
-    return [who.kind === 'state' ? f : amount(f, row, f.id === 'police' ? 'police' : 'spending')];
+    if (who.kind === 'state') return [f];
+    const told = amount(f, row, f.id === 'police' ? 'police' : 'spending'), part = f.id === 'spending' && told.trust !== 'contradicted' && partOfIt(year, all, printed(f, all.amount), who);
+    return [part ? { ...told, say: `${told.say} ${part}` } : told];
   });
 }
 /** The facts of a row that was read with SPENT beside them. */

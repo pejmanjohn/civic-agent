@@ -14,7 +14,7 @@ import {
 } from "../../site/src/country/checked.ts";
 import { INSIDE, most, OTHER } from "../../site/src/country/most.ts";
 import { NEW } from "../../site/src/country/seats.ts";
-import { doubted as tooWrong, TOP } from "../../site/src/country/settled.ts";
+import { doubted as tooWrong, partOfIt, TOP } from "../../site/src/country/settled.ts";
 import type { Kind } from "../../site/src/country/types.ts";
 import { rated } from "../../site/src/lib/format.ts";
 import type { Slip } from "../../site/src/country/receipt.ts";
@@ -517,7 +517,7 @@ function spentOver(b: Book, category: string, what: string, question: string): S
     const bad = [last, first].find((f) => !f.amount.says);
     if (bad) return wrong(bad);
     const worth = b.worth(first.period, last.period);
-    const then = first.amount.times(worth ?? 1);
+    const then = first.amount.worth(worth ?? 1);
     const moved = last.amount.since(then);
     // Each of the two years can be off by a quarter, so a smaller change may be no change at all.
     if (moved?.trust === "unchecked") {
@@ -632,6 +632,7 @@ const spending: Topic = {
             .filter(([c]) => (b.spent(c).find((x) => x.period === f.period)?.amount.over(amount) ?? 0) >= 0.1)
             .map(([, words]) => words);
     const sure = amount.exact !== undefined;
+    const part = b.isLocal(money_ + "spending") ? "" : partOfIt(b.spentIn(f.period), f, each, b.place);
     return {
       question,
       say: sure
@@ -643,7 +644,8 @@ const spending: Topic = {
         sure && each && `That is ${each.says} for each resident.`,
         b.parish(f) && `That is for all of ${b.parish(f)}, which it also governs.`,
         b.skipped(f),
-        runs.length > 0 &&
+        part,
+        !part && runs.length > 0 &&
           `It includes ${runs.length > 1 ? runs.slice(0, -1).join(", ") + " and " + runs.at(-1) : runs[0]}, which many places don’t pay for.`,
       ),
       as_of: bare(when(f)),
@@ -2103,7 +2105,7 @@ const congress: Topic = {
     const plain = f.say
       .replace(/^As of [A-Z][a-z]+ \d+, \d{4}, /, "")
       .replace(/\. As of [A-Z][a-z]+ \d+, \d{4}, /g, ". ");
-    const [first, ...more] = plain.split(/(?<=[a-z%\d]\.) (?=[A-Z])/);
+    const [first, ...more] = sentences(plain);
     // "Who are the senators from Arizona" wants the two names, and not how many seats there are.
     const senators = b.kind === "state" && more.find((x) => /senators? (?:is|are) /.test(x));
     if (senators)

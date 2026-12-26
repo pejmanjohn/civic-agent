@@ -253,7 +253,7 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
     const worth = newest && b.worth(year, newest.period);
     if (worth) {
       const v = typeof told === "number" ? told * worth : told.exact === undefined ? undefined : told.exact * worth;
-      const says = v === undefined ? (told as Amount).times(worth).says : `$${v >= 1e6 ? (v / 1e6).toFixed(1) + " million" : Math.round(v).toLocaleString("en-US")}`;
+      const says = v === undefined ? (told as Amount).worth(worth).says : `$${v >= 1e6 ? (v / 1e6).toFixed(1) + " million" : Math.round(v).toLocaleString("en-US")}`;
       line = [says && `In ${newest.period} dollars, that is ${says}.`, line].filter(Boolean).join(" ") || undefined;
       inflation = !!says;
     }

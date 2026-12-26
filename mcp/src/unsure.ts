@@ -1,7 +1,7 @@
 /* What the Census Bureau's file of local money gets wrong too often to compare or rank. engine/ruler.py holds that file against the
    lists that some states keep of the same money, and prints these shares. Run it after each new file, and copy them again. */
 
-import { amountOf, Amount, cautionAlone, itemOf, trust } from "../../site/src/country/checked.ts";
+import { amountOf, Amount, cautionAlone, itemOf, trust, type Sized } from "../../site/src/country/checked.ts";
 
 type Off = Partial<Record<string, string>>;
 const debt = (where: string, share: string) =>
@@ -64,19 +64,21 @@ const spentLine = /^us\/spending-governments\/(?:spending|capital)$/;
 export const defined = (definition: string | null | undefined) =>
   definition?.replace(/ ?Beside the states' own lists, fire protection is off by a quarter or more for 1 city in 10\./, "");
 /** One exact number of the file as a program gets it: as it is where somebody has confirmed it, with two digits and its caution where
-    nobody has, and with the caution alone where another count says something else. Anything else stays as it is. */
+    nobody has, and with the caution alone where another count says something else. Anything else stays as it is. With `people` it is the
+    amount for each of them. */
 export function told<T extends { value: number }>(
   row: T,
-  who: { id: string; kind: string },
+  who: Sized,
   { measure_id, category, period }: { measure_id: string; category: string; period: string },
+  people?: number,
 ): Omit<T, "value"> & { value?: number; about?: number; careful?: string } {
-  if (!spentLine.test(measure_id)) return row;
+  if (!spentLine.test(measure_id)) return people ? { ...row, value: row.value / people } : row;
   const { value, ...rest } = row;
   const amount = measure_id.endsWith("/capital")
     ? new Amount(value, trust(who, undefined, period), who.kind)
     : amountOf(value, who, category, period);
-  const kept = amount.toJSON();
-  return typeof kept === "number" ? row : { ...rest, ...kept };
+  const kept = (people ? amount.each(people) : amount).toJSON();
+  return typeof kept === "number" ? { ...row, value: kept } : { ...rest, ...kept };
 }
 /** Why somebody's own query doesn't get the numbers of these measures: a row has no room for what is known about one. */
 export const notInRows = (measures: string[]) =>

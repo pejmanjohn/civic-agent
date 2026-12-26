@@ -45,6 +45,8 @@ export interface Fact {
   apart?: true;
   /** A number about spending that nobody has confirmed. It opens nothing and stands on no picture. See checked.ts. */
   trust?: 'unchecked' | 'contradicted';
+  /** How often such a number is off. It is in the sentence, too, and whoever prints only the number takes it from here. */
+  careful?: string;
 }
 
 /** What is in a record that is here, and where it leads. */

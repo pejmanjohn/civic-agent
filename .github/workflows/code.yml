@@ -147,6 +147,7 @@ jobs:
           npm run check:text
           npm run check:council
           npm run check:openings
+          npm run check:far
           npm run check:kinds
           npm run check:asks
           npm run check:receipts
