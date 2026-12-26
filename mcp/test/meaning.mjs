@@ -8,10 +8,13 @@ import { changeAnything, findData } from "../src/find.ts";
 import { figure } from "../src/national.ts";
 import { rank } from "../src/rank.ts";
 import { answerAt, answerTo } from "../src/answer.ts";
+import { machineCard } from "../src/machine.ts";
 import { forPlace } from "../src/straight.ts";
 import { databases, limiter, visit } from "./d1.mjs";
 import { otherPlaces, others, wordings } from "./wordings.mjs";
 
+// The box that lets stand what the listener hears. The one online shows questions to tap, and tap.test.mjs holds that.
+process.env.BOX ??= "free";
 const env = databases();
 const [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
 let turn = 0;
@@ -50,7 +53,7 @@ const count = {
 };
 
 /** The number that the place's own page prints for a subject. Washington's pages are built from its own files. */
-const factOf = { teachers: "class-size" };
+const factOf = { teachers: "class-size" }, cards = new Map();
 async function onPage(is) {
   if (is.place.startsWith("wa/")) {
     const file = `${process.env.SITE_DIR}/${is.place}.html`;
@@ -61,10 +64,9 @@ async function onPage(is) {
       ? { short: number, there: text.includes("$" + number) }
       : undefined;
   }
-  const row = await env.DB_us.prepare("SELECT json FROM facts WHERE place=(SELECT pk FROM places WHERE id=?)")
-    .bind(is.place)
-    .first();
-  const fact = JSON.parse(row?.json ?? "[]").find((f) => (factOf[f.id] ?? f.id) === is.subject);
+  // As the page prints it. The database still has the sentences from before anybody checked the spending: see settled.ts.
+  cards.set(is.place, cards.get(is.place) ?? (await machineCard(env, is.place)));
+  const fact = cards.get(is.place)?.facts.find((f) => (factOf[f.id] ?? f.id) === is.subject);
   return fact?.short && { short: fact.short };
 }
 const kindOf = async (id) => env.DB_us.prepare("SELECT kind FROM places WHERE id=?").bind(id).first("kind");
@@ -131,7 +133,7 @@ for (const { topic, asks, says, places } of wordings)
         off("another word", way, name, spoken, first.spoken);
       first.spoken ??= spoken;
       // A part has to be called a part.
-      if (is.category && !/^(?:only|everybody|all jobs)/.test(is.covers))
+      if (is.category && !/^(?:only|everybody|all jobs|spending on )/.test(is.covers))
         off("a part without its name", way, name, is.covers);
       if (is.asks !== "level" || is.value === undefined) continue;
       const beside = await changeAnything(env, { place: name, question: way.replace("{p}", "here") }).catch(

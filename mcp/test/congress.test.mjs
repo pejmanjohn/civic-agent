@@ -32,6 +32,7 @@ const places = [
   [10, "in", "Indiana", "state"],
   [11, "ut/newtown", "Newtown", "city"],
   [12, "ut/salt-lake-county", "Salt Lake County", "county"],
+  [13, "ut/tooele", "Tooele", "city"],
 ];
 insert(
   "places",
@@ -64,6 +65,7 @@ const land = (place, now, later = now, redrawn = false) => [
   ]),
 ];
 insert("figures", [
+  ...land(13, [[2, 100]]),
   ...land(2, [
     [15, 3953],
     [13, 980516],
@@ -312,6 +314,45 @@ test("a vote stays with the district the town was in that day", async () => {
       ["Blake D. Moore", "1st District", "yes"],
     ],
   );
+});
+test("from January 3 on, a vote belongs to the people of the last Congress, and nobody is said to hold a seat now", async () => {
+  const query = "how did Salt Lake City's representatives vote on H.R. 1";
+  const [before, after] = [await ask(query, "2027-01-02"), await ask(query, "2027-01-03")];
+  assert.equal(before.last_congress, undefined);
+  assert.equal(after.last_congress, true);
+  const cast = (x) => x.votes.map((v) => v.members.map((m) => [m.name, m.vote]));
+  assert.deepEqual(cast(after), cast(before));
+  assert.deepEqual(after.house, [{ district: "3rd District" }], "the seats of the new Congress, without names");
+  assert.match(after.summary, /A new Congress began on January 3, 2027, and the records here don't have its members or votes yet\.$/);
+  const lately = await ask("how did Tulsa, Oklahoma's representative vote lately", "2027-01-04");
+  assert.match(lately.summary, /the people who represented Tulsa in the last Congress/);
+  assert.doesNotMatch(lately.summary, /who represent /);
+});
+test("a seat that was empty in the last Congress isn't said to be empty now", async () => {
+  const query = "how did Tooele, Utah's representative vote lately";
+  assert.match((await ask(query)).summary, /^Nobody represents Tooele in the U\.S\. House now.* has been empty since April 14, 2026\./);
+  const { summary } = await ask(query, "2027-01-04");
+  assert.match(summary, /was empty from April 14, 2026 until the last Congress ended/);
+  assert.doesNotMatch(summary, /Nobody represents|has been empty/);
+  const vote = await ask("how did Salt Lake City's representatives vote on H.R. 1", "2027-01-04");
+  assert.doesNotMatch(JSON.stringify(vote), /has been empty|Empty since/);
+});
+test("somebody's votes are still found after their term, with the day it ended", async () => {
+  const query = "how did Nikki Budzinski vote on H.R. 1";
+  const [before, after] = [await ask(query, "2027-01-02"), await ask(query, "2027-01-03")];
+  assert.deepEqual(after.answers[0].votes, before.answers[0].votes);
+  assert.equal(before.answers[0].term_ended, undefined);
+  assert.equal(after.answers[0].term_ended, "2027-01-03");
+  assert.match(after.answers[0].member.about, /^Until January 3, 2027: /);
+  assert.doesNotMatch(before.answers[0].member.about, /^Until/);
+  assert.match(after.summary, /That term ended on January 3, 2027\. The records here don't say who holds the seat now\.$/);
+  // The other senator's term goes on, and nothing is said about it.
+  assert.equal((await ask("how did James Lankford vote on H.R. 1", "2027-01-03")).answers[0].term_ended, undefined);
+});
+test("one senator stays, and the other seat is said to be new", async () => {
+  const after = await ask("who represents Tulsa, Oklahoma in Congress", "2027-01-03");
+  assert.match(after.summary, /James Lankford is one of Oklahoma's senators\. The other seat began a new term on January 3, 2027/);
+  assert.doesNotMatch(JSON.stringify(after), /Hern|Tedford/);
 });
 test("a law without a recorded vote says so and puts no vote on anybody", async () => {
   const said = await ask("did the congressman for Tulsa, Oklahoma vote for the License to Drill Act");

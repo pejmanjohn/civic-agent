@@ -8,6 +8,8 @@ const MONTHS = 'January February March April May June July August September Octo
 export const month = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
 
 /** "September 28, 2026" from 2026-09-28. */
+/** What a list covers, in words that stay true: "today" and "the next 60 days" are those of the day we read it. */
+export const onItsDay = (covers: string, read: string) => covers.replace(/\blists as a member today\b/, `listed as a member on ${day(read)}`).replace(/\bfor the next (\d+) days\b/, `for $1 days from ${day(read)}`).replace(/\bwhat is on its next agendas\b/, `what was on its next agendas on ${day(read)}`);
 export const day = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}, ${date.slice(0, 4)}`;
 
 /** "4,948 numbers like this", when one line of corrections.csv stands for a whole kind of mistake. */

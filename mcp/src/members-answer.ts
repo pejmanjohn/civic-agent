@@ -1,3 +1,4 @@
+import { NEXT } from "../../site/src/country/seats.ts";
 import { next, options, placeOf, type Answer } from "./answer.ts";
 import { open } from "./book.ts";
 import { publicBase } from "./config.ts";
@@ -52,8 +53,9 @@ type Told = {
   matters?: unknown[];
   not_held?: true;
   votes?: Vote[];
-  answers?: { member: { name: string }; not_held?: true; votes?: Vote[]; missed?: Missed }[];
+  answers?: { member: { name: string }; not_held?: true; votes?: Vote[]; missed?: Missed; term_ended?: string }[];
   missed?: Missed[];
+  last_congress?: true;
 };
 
 const SIDE: Record<string, string> = { yes: "Yes.", no: "No.", present: "Present.", absent: "Didn’t vote." };
@@ -150,7 +152,8 @@ export async function votedInCongress(env: Databases, q: string, here?: string):
   const place = b && placeOf(b);
   const base = { more: b ? next(b, "congress", "level") : [], ...(place && { place }) };
   const [person] = said.answers ?? [];
-  const them = person ? person.member.name : b ? `the people who represent ${b.name}` : "Congress";
+  const spoke = said.last_congress ? "represented" : "represent";
+  const them = person ? person.member.name : b ? `the people who ${spoke} ${b.name}` : "Congress";
   if (said.not_held || person?.not_held)
     return {
       kind: "missing",
@@ -165,6 +168,11 @@ export async function votedInCongress(env: Databases, q: string, here?: string):
       },
       ...base,
     };
+  const newer = person?.term_ended
+    ? `${possessive(person.member.name)} term ended on ${day(person.term_ended)}. We can’t say yet who holds the seat now.`
+    : said.last_congress
+      ? `A new Congress began on ${day(NEXT.from)}. We don’t have its members or votes yet.`
+      : "";
   const asOf = said.as_of && { as_of: day(said.as_of) };
   const away = person ? person.missed && [person.missed] : said.missed;
   if (away?.length && /\bmiss|\battend|\bskip/i.test(q)) {
@@ -172,12 +180,13 @@ export async function votedInCongress(env: Databases, q: string, here?: string):
     return {
       kind: "answer",
       question: away[1]
-        ? `How many votes have the people who represent ${b!.name} missed?`
+        ? `How many votes have the people who ${spoke} ${b!.name} missed?`
         : `How many votes has ${first.name} missed?`,
       say: away[1]
         ? `${list(away.slice(0, 4).map((a) => `${a.name} missed **${a.missed}**`))}.`
         : `**${first.missed}** of the ${first.of} votes in Congress that we have.`,
       line: "Since January 2025. Only votes that decided something are counted.",
+      ...(newer && { cannot: newer }),
       source: source(),
       ...asOf,
       ...base,
@@ -215,7 +224,7 @@ export async function votedInCongress(env: Databases, q: string, here?: string):
         .join(". ")}.`,
       line: [
         became ? `It is ${said.bill!.law}.` : outcome(v),
-        "Add a town, and we’ll say how the people who represent it voted.",
+        "Add a town, and we’ll say how its members of Congress voted.",
       ].join(" "),
       source: source(v.url),
       ...base,
@@ -230,14 +239,14 @@ export async function votedInCongress(env: Databases, q: string, here?: string):
   return {
     kind: "answer",
     question: lately
-      ? `How did the people who represent ${b!.name} last vote in Congress?`
+      ? `How did the people who ${spoke} ${b!.name} last vote in Congress?`
       : `How did ${them} vote on ${thing(v)}?`,
     ...(instead && { instead: upper(instead) }),
     ...(each.length === 1 && one.word
       ? one
       : { say: each.map((x) => (x.word ? sentence(x) : x.say)).join(" ") }),
     line: [lately ? `It was on ${thing(v)}.` : "", outcome(v)].filter(Boolean).join(" "),
-    ...(note && { cannot: `${note.name}: ${note.note}` }),
+    ...((note || newer) && { cannot: [note && `${note.name}: ${note.note}`, newer].filter(Boolean).join(" ") }),
     source: source(v.url),
     ...asOf,
     ...base,

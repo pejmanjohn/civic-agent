@@ -1,6 +1,7 @@
 import { pageOf, shortOf, textOf } from "./short-rules.ts";
 import { onDay, over } from "./rule-years.ts";
 import type { Said, Topic } from "./asks.ts";
+import { dayAt } from "../../site/src/country/seats.ts";
 import type { Databases } from "./data.ts";
 import { normalize, type Place } from "./lookup.ts";
 
@@ -84,6 +85,9 @@ const day = (iso: string) =>
   });
 const percent = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 4 }) + "%";
 const quarter = (iso: string) => iso.slice(0, 4) + "-Q" + Math.ceil(Number(iso.slice(5, 7)) / 3);
+const MONTHS = ["January to March", "April to June", "July to September", "October to December"];
+/** "October to December 2026", the three months that a list of rates is for. */
+const monthsOf = (q: string) => `${MONTHS[Number(q.slice(6)) - 1]} ${q.slice(0, 4)}`;
 const begins = (q: string) => `${q.slice(0, 4)}-${String(Number(q.slice(6)) * 3 - 2).padStart(2, "0")}-01`;
 
 type Rate = {
@@ -120,6 +124,8 @@ async function rates(db: D1Database, place: Place, today: string) {
   const base = results.find((r) => r.kind === "state_rate" && r.period <= now)?.value;
   const of = (id: string) =>
     results.filter((r) => r.id === id && r.kind !== "state_rate" && (id === place.id || r.kind !== "total"));
+  // Rates change on the first day of a quarter. A list that ends before this one says what a rate was.
+  const old = !results.some((r) => r.period >= now);
   const holders = of(place.id).length ? [place.id] : counties;
   return holders.flatMap((id) => {
     const all = of(id);
@@ -133,6 +139,7 @@ async function rates(db: D1Database, place: Place, today: string) {
         return {
           ...r,
           value: whole(r.value),
+          old,
           next: later && { period: later.period, value: whole(later.value) },
           made_of: added === undefined ? undefined : { state: added, county: r.value },
         };
@@ -246,6 +253,12 @@ export type TaxRules = NonNullable<Awaited<ReturnType<typeof taxRules>>>;
 /** The rate as a sentence. A city in several counties has one for each, the county it is mostly in first. A county can have one
     for each transit area outside its cities, the highest first. */
 function spoken(found: Awaited<ReturnType<typeof rates>>, place: Place, stateName: string) {
+  const [first] = found;
+  if (first?.old)
+    return `From ${monthsOf(first.period)}, ${ratesOf(found, place, stateName, "was").replace(/^The /, "the ")} We don’t have the list of the new rates yet.`;
+  return ratesOf(found, place, stateName, "is");
+}
+function ratesOf(found: Awaited<ReturnType<typeof rates>>, place: Place, stateName: string, is: "is" | "was") {
   const later = (r: (typeof found)[number], say: (rate: string, from: string) => string) =>
     r.next ? say(percent(r.next.value), day(begins(r.next.period))) : "";
   const parts = found.filter((r) => r.part);
@@ -264,7 +277,7 @@ function spoken(found: Awaited<ReturnType<typeof rates>>, place: Place, stateNam
         (r) =>
           `${percent(r.value)} ${r.part[0].toLowerCase() + r.part.slice(1)}${later(r, (v, from) => ` (${v} from ${from})`)}`,
       );
-    const all = `sales tax in ${place.name}, ${stateName}, state and local together, depends on`;
+    const all = `sales tax in ${place.name}, ${stateName}, state and local together, ${is === "is" ? "depends" : "depended"} on`;
     return parts.some((r) => r.part.endsWith("County"))
       ? `The ${all} the county: ${each.join(", ")}.`
       : `Outside its cities, the ${all} the transit area: ${each.join(", ")}. In a transit area, part of the tax pays for buses or trains.`;
@@ -281,7 +294,7 @@ function spoken(found: Awaited<ReturnType<typeof rates>>, place: Place, stateNam
       const of = r.made_of
         ? ` That is the state’s ${percent(r.made_of.state)} and ${percent(r.made_of.county)} for the county.`
         : "";
-      return `The sales tax in ${where}, state and local together, is ${percent(r.value)}${reach}.${of}${later(r, (v, from) => ` It goes to ${v} on ${from}.`)}`;
+      return `The sales tax in ${where}, state and local together, ${is} ${percent(r.value)}${reach}.${of}${later(r, (v, from) => ` It goes to ${v} on ${from}.`)}`;
     })
     .join(" ");
 }
@@ -298,7 +311,7 @@ export async function lawsOf(
   env: Databases,
   place: Place,
   stateName: string,
-  today = new Date().toISOString().slice(0, 10),
+  today = dayAt(place.id),
 ): Promise<Laws | undefined> {
   const state = place.id.split("/")[0];
   const db = env[`DB_${state}`];
@@ -393,6 +406,7 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
       category: r.part,
       part: r.part || undefined,
       period: r.period,
+      old: r.old,
       percent: r.value,
       made_of: r.made_of,
       next: r.next && { period: r.next.period, percent: r.next.value },
@@ -458,7 +472,10 @@ const topic = (id: string, about: string[], question: (name: string) => string, 
       source: rate
         ? { name: b.laws!.sales[0].publisher, url: rate.link, page: where("taxes-sales-rates") }
         : { name: rule.by ?? law.source.publisher, url: rule.link, page: where("taxes-rules") },
-      ...(rate && { big: percent(rate.percent), tells: "in sales tax, state and local together" }),
+      ...(rate && {
+        big: percent(rate.percent),
+        tells: `in sales tax, state and local together${rate.old ? `, ${monthsOf(rate.period)}` : ""}`,
+      }),
     };
   },
 });

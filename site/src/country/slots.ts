@@ -184,7 +184,7 @@ export const send = ({ question, answer, against }: Lead, id: string, name: stri
 /* ---------- what people ask ---------- */
 
 const SHOWN = 3;
-export const row = ({ question, answer, when, href }: Row) => `<li><a href="${esc(href)}"><span class="q">${esc(question)}</span> <span class="a">${marked(answer)}</span>${when && ` <small>${esc(when)}</small>`}</a></li>`;
+export const row = ({ question, answer, when, href, then }: Row) => `<li><a href="${esc(href)}"><span class="q">${esc(question)}</span> <span class="a"${then ? ` data-from="${esc(then.from)}" data-then="${esc(then.says)}"` : ''}>${marked(answer)}</span>${when && ` <small>${esc(when)}</small>`}</a></li>`;
 /** The rate of a place whose typical bill opens the page, beside the middle one of its state. */
 function rateRow(v: View, near: Near): Row[] {
   const n = typical(v) && rateOf(v), peers = n && (n.peers ?? (n.asked ? near.peers?.[n.asked]?.[v.card.kind] : undefined)), when = n && / in (\d{4})\.$/.exec(n.answer)?.[1];

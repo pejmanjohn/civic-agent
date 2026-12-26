@@ -5,7 +5,7 @@ import { calmHtml } from './help.ts';
 import { asItStands, SEEN } from './look.ts';
 import { sendThis } from './send.ts';
 import { REPO } from './slots.ts';
-import { COUNTRY, esc, inWords, list, marked, num } from './words.ts';
+import { COUNTRY, esc, inWords, list, marked, num, upper } from './words.ts';
 
 type Kind = 'tribe' | 'city' | 'town' | 'county' | 'school' | 'legislature' | 'state' | 'house' | 'senate';
 export interface Person { name: string; about: string; url: string }
@@ -23,7 +23,7 @@ export interface Body {
   lines: string[];
   people?: Person[];
   /** Its council, when we keep it: the next meeting, with the official page, and everybody on it. */
-  council?: { who: string; meets?: { date: string; time?: string; agenda: boolean; url: string }; names?: { name: string; seat: string }[] };
+  council?: { who: string; meets?: { date: string; time?: string; agenda: boolean; url: string }; names?: { name: string; seat: string }[]; /** So many terms on its list have ended, and we don't know who came after. */ ended?: number };
   /** The official page that knows more. */
   see?: { says: string; url: string };
   /** Which one it is depends on the address: these are the ones it can be. */
@@ -89,11 +89,12 @@ export const form = (again = false, change = '') => `<form class="ask-address" m
 /** Past this many, the names open in place. */
 const NAMES = 9;
 /** "Fresno’s council meets next on Tuesday, December 29, at 9 am." */
-function council({ who, meets, names = [] }: NonNullable<Body['council']>): string {
+function council({ who, meets, names = [], ended }: NonNullable<Body['council']>): string {
   const on = meets && new Date(`${meets.date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const next = meets ? `<p>${esc(who)} meets next on <b>${on}</b>${meets.time ? `, at ${esc(meets.time)}` : ''}. <a href="${web(meets.url)}">${meets.agenda ? 'See the agenda' : 'Its own page'}</a></p>` : '';
   const all = names.map((p) => p.name), some = names.length > NAMES;
-  return next + (!all.length ? '' : some ? `<details><summary>See the ${all.length} people on it</summary><ul class="who">${names.map((p) => `<li>${esc(p.name)} <span>${esc(p.seat)}</span></li>`).join('')}</ul></details>` : `<p>${meets ? 'On it' : `On ${esc(who)}`}: ${esc(list(all))}${/\.$/.test(all.at(-1)!) ? '' : '.'}</p>`);
+  const after = ended ? `<p>${ended === 1 ? 'One more term on its list has' : `${upper(inWords(ended))} more terms on its list have`} ended, and we don’t know yet who came after.</p>` : '';
+  return next + (!all.length ? '' : some ? `<details><summary>See the ${all.length} people on it</summary><ul class="who">${names.map((p) => `<li>${esc(p.name)} <span>${esc(p.seat)}</span></li>`).join('')}</ul></details>` : `<p>${meets ? 'On it' : `On ${esc(who)}`}: ${esc(list(all))}${/\.$/.test(all.at(-1)!) ? '' : '.'}</p>`) + after;
 }
 
 function row(b: Body, n: number): string {

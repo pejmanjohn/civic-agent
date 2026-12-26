@@ -3,6 +3,7 @@
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { find } from '../country/sources.ts';
+import { onItsDay } from '../country/words.ts';
 import { answers, load, nationalAnswers, sources, type Answer, type Source } from '../data.ts';
 
 interface About {
@@ -101,7 +102,7 @@ const ABOUT: Record<string, About> = {
   'wa/results-federal-crime-counts': { what: "The FBI's yearly estimate of crime in Washington and the whole country. It fills in for police departments that did not report." },
   'wa/results-crime-survey': { what: 'A yearly survey that asks households across the country whether they were victims of a crime. It counts crimes that nobody reported to the police.' },
   'wa/results-crime-by-state': { what: "The FBI's yearly estimate of crime in every state. It shows how Washington compares with the others." },
-  'wa/results-recent-crime': { what: "Crimes that police in Washington's largest cities have reported to the FBI so far this year, next to the same months a year earlier." },
+  'wa/results-recent-crime': { what: "Crimes that police in Washington's largest cities have reported to the FBI, month by month, next to the same months a year earlier." },
   'wa/results-state-crime-surveys': { what: 'What households in Washington and other large states told a federal survey about crimes against them, and whether police heard about them.' },
   'wa/results-deaths': { what: 'How many Washington residents were killed and how many died of a drug overdose, from death certificates.' },
   'wa/spending-police-pay': { what: 'A Census Bureau survey of how many police officers work for state and local governments in every state, and what they were paid in March.' },
@@ -116,7 +117,7 @@ const ABOUT: Record<string, About> = {
 };
 /* A council that a program keeps up to date says what it covers itself. */
 const councils = sources().flatMap((s) => { const f = find(s.id); return f?.meta.adapter ? [f] : []; });
-for (const f of councils) ABOUT[f.id] = { what: f.meta.covers, see: { href: `/${f.place}`, label: 'The council on the page of its place' } };
+for (const f of councils) ABOUT[f.id] = { what: onItsDay(f.meta.covers, f.meta.retrieved), see: { href: `/${f.place}`, label: 'The council on the page of its place' } };
 if (councils.length) GROUPS.push({ name: 'City and county councils', ids: councils.map((f) => f.id) });
 /* A new source needs words before the site can be built. This names every one that is missing them. */
 {

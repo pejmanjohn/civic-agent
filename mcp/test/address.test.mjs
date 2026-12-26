@@ -616,7 +616,7 @@ test("on January 3, 2027, the new district is the only one", async () => {
     );
     const before = heard.length,
       after = await on("100 Example Rd, Columbus, OH", "2027-01-03");
-    assert.match(after, /^15th District\. A new Congress has started/);
+    assert.match(after, /^15th District\. A new Congress began on January 3, 2027\. We don’t have its members yet/);
     assert.doesNotMatch(after, /3rd District|From January/);
     assert.equal(heard.length, before + 1, "and nobody asks for the old map any more");
     // The Bureau's address service may keep the blocked map, so Missouri still goes by the older one.

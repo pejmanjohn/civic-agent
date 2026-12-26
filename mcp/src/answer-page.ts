@@ -1,6 +1,7 @@
 /* An answer at its own address, in three forms: the page at /ok/tulsa/ask/crime, the same as JSON with .json at the end,
    and what its link looks like in a message at /card/ok/tulsa/ask/crime.png. All three are made from answerAt(), and an
    address is only a place and a subject, so nobody can put words of their own on a page or in a picture. */
+import { copyDay } from "../../site/src/country/seats.ts";
 import { deflateSync } from "node:zlib";
 import { answerAt, isAnswer, reply } from "./answer.ts";
 import { publicBase } from "./config.ts";
@@ -73,9 +74,12 @@ export async function addressed(
   { allowed, analysis }: { allowed: () => Promise<boolean>; analysis: () => Promise<boolean> },
 ) {
   const send = (response: Response) => (request.method === "HEAD" ? new Response(null, response) : response);
-  // Without what follows a question mark, or anybody could have the same page made again and again.
+  // Without what follows a question mark, or anybody could have the same page made again and again. By day, because a term of
+  // office ends on one, and so does a year of a tax. The day is the one on which the request came, or an answer worked out before
+  // midnight would be kept as the new day's.
+  const from = copyDay(path.slice(1));
   const key = (as: string) =>
-    new Request(new URL("/_kept/" + __BUILD__ + "/" + as + path, new URL(request.url).origin));
+    new Request(new URL("/_kept/" + from + "/" + __BUILD__ + "/" + as + path, new URL(request.url).origin));
   const keep = (as: string, response: Response) => {
     ctx.waitUntil(caches.default.put(key(as), response.clone()));
     return response;

@@ -291,3 +291,12 @@ test("when the law's own text changes, its title is said again, and never an old
   const rule = all.find((r) => r.id === "over-65");
   assert.equal(shortOf(rule, { id: "id/boise", kind: "city", county: "id/ada-county" }, all, TODAY), rule.title);
 });
+
+test("a list of sales tax rates that ends before this quarter says what a rate was", () => {
+  const all = states.tx.map((r) => ({ ...r, location: "", publisher: "the state", page: "", retrieved: TODAY, leaves_out: "" }));
+  const rate = (old) => ({ id: "tx/dallas", name: "Dallas", measure: "tx/taxes-sales-rates/total", part: "", kind: "total", period: "2026-Q4", value: 8.25, url: "u", publisher: "p", retrieved: TODAY, old });
+  const on = (old) => rulesOn({ place: { id: "tx/dallas", name: "Dallas", kind: "city", county: "tx/dallas-county" }, stateName: "Texas", all, sales: [rate(old)], today: old ? "2027-01-02" : TODAY }, { about: ["sales-tax"], sales: true });
+  assert.match(on(false).say, /^The sales tax in Dallas, Texas, state and local together, is 8\.25%\./);
+  assert.match(on(true).say, /^From October to December 2026, the sales tax in Dallas, Texas, state and local together, was 8\.25%\. We don’t have the list of the new rates yet\./);
+  assert.equal(on(true).rates[0].old, true);
+});

@@ -7,7 +7,7 @@ import type { Databases } from "./data.ts";
 import { immediate } from "./questions.ts";
 import { nothing } from "./steady.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
-import { closed } from "../../site/src/country/words.ts";
+import { closed, inWords, its, upper } from "../../site/src/country/words.ts";
 
 /* A council's answer in the question box, and at an address of its own. The words come from council.ts, which find_data
    uses too. Here they are cut to what fits beside a picture: a day, a vote, or a list of people. */
@@ -112,8 +112,8 @@ function forMeeting(c: CouncilAnswer): Partial<Answer> {
   const link = addressOf(c.place.id, "minutes");
   if (!m)
     return {
-      say: `No meeting of ${whose(c)} is on its calendar for the next 60 days.`,
-      line: `That is the calendar as of ${full(c.as_of)}. New meetings are often posted only a few days ahead.`,
+      say: `We don’t know of a coming meeting of ${whose(c)}.`,
+      line: `That is by its calendar as of ${full(c.as_of)}. New meetings are often posted only a few days ahead.`,
       link,
     };
   const where = m.room && m.room.length < 60 ? `, ${m.room}` : "";
@@ -138,10 +138,17 @@ function forMeeting(c: CouncilAnswer): Partial<Answer> {
   };
 }
 
-function forPeople(c: CouncilAnswer): Partial<Answer> {
+export function forPeople(c: CouncilAnswer): Partial<Answer> {
   const rows = c.members ?? [];
   const head = rows.find((p) => /mayor|chair|president|judge/i.test(p.seat) && !/\bvice\b|pro.?tem/i.test(p.seat));
-  const one = rows.length === 1;
+  if (rows.length === 1 && rows[0].over)
+    return {
+      question: `Is ${rows[0].name} on ${whose(c)}?`,
+      say: `${its(rows[0].name)} term ended on ${full(rows[0].term_ends!)}. We don’t know yet who came after.`,
+      link: addressOf(c.place.id, "council"),
+    };
+  const { terms = 0, last = "" } = c.ended ?? {};
+  const one = rows.length === 1 && !terms;
   const names = fits(`${end(list(rows.map((p) => p.name)))}`);
   const [{ name, seat, term_ends: ends } = { name: "", seat: "", term_ends: "" }] = rows;
   return {
@@ -149,8 +156,11 @@ function forPeople(c: CouncilAnswer): Partial<Answer> {
     ...(one && seat && { question: `Who is ${whose(c).replace(/^(.*[’']s?) .*/, "$1")} ${seat.replace(/^Council member/, "council member")}?` }),
     say: one
       ? `${rows[0].name} is on ${whose(c)}${/^(?:council ?member|commissioner|supervisor|alder\w*|member)$/i.test(rows[0].seat) ? "" : `, as ${rows[0].seat}`}.`
-      : `${c.seats ? `The ${hall(c)}’s own list names **${rows.length} of the ${c.seats} members** of ${whose(c)}` : `${whose(c)} has **${rows.length} people** on its list`}${head ? `. ${head.name} is ${/^(?:mayor|vice mayor)$/i.test(head.seat) ? "the mayor" : head.seat}` : ""}.`,
+      : `${terms ? `We know **${rows.length} of the ${c.seats ?? rows.length + terms} people** on ${whose(c)} now` : c.seats ? `The ${hall(c)}’s own list names **${rows.length} of the ${c.seats} members** of ${whose(c)}` : `${whose(c)} has **${rows.length} people** on its list`}${head ? `. ${head.name} is ${/^(?:mayor|vice mayor)$/i.test(head.seat) ? "the mayor" : head.seat}` : ""}.`,
     line: one ? (ends ? `The term ends on ${full(ends)}.` : undefined) : names ?? `Their names, seats and terms are below, as of ${full(c.as_of)}.`,
+    ...(terms && {
+      cannot: `${terms === 1 ? `One term ended on ${full(last)}` : `${upper(inWords(terms))} terms on its list ended by ${full(last)}`}. We don’t know yet who came after.`,
+    }),
     council: {
       as: "people",
       rows: rows.map((p) => ({ name: p.name, seat: p.seat, ...(p.term_ends && { until: p.term_ends }) })),
@@ -322,11 +332,12 @@ export async function councilsOf(env: Databases, places: { id: string; name: str
       const said = when ?? who;
       const m = when?.meetings?.find((x) => x.agenda);
       const names = who?.members?.map(({ name, seat }) => ({ name, seat }));
+      const ended = names?.length && who?.ended && { ended: who.ended.terms };
       if (!said || !(m || names?.length)) return;
       const next = m && { date: m.date, agenda: m.agenda === "out", url: m.url, ...(m.time && { time: m.time }) };
       return [
         place.id,
-        { who: whose(said), ...(next && { meets: next }), ...(names?.length && { names }) },
+        { who: whose(said), ...(next && { meets: next }), ...(names?.length && { names }), ...ended },
       ] as const;
     }),
   );

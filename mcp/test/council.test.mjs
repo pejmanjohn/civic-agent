@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { askCouncil, council, councilPlace, councilRecord, dayIn, placeInCouncil } from "../src/council.ts";
-import { voted } from "../src/council-answer.ts";
+import { councilsOf, forPeople, voted } from "../src/council-answer.ts";
 import { names } from "../src/lookup.ts";
 
 process.env.TEST_ADDRESS = "10.8.0.1";
@@ -277,7 +277,10 @@ test("who sits on it comes with seats and terms, and the leader first", async ()
   // It is known who the council's mayor is, or that the list has none. Never a member in the mayor's place.
   assert.match(await say("who is fairviews mayor, wisconsin"), /^We don't have the mayor of Fairview\./);
   // After the term on the list has ended, nobody is said to be in office.
-  assert.equal(await say("Who is on the Fairview, Wisconsin city council?", "2028-05-01"), undefined);
+  assert.match(
+    await say("Who is on the Fairview, Wisconsin city council?", "2028-05-01"),
+    /^All the terms on the list of Fairview's council ended by April 17, 2028, and we don't know yet who came after\.\nThe city's page/,
+  );
 });
 test("absent isn't no, and yes, no and gone are told apart", async () => {
   const arena = "in Fairview, WI on the lakefront arena";
@@ -421,7 +424,7 @@ test("what is planned isn't decided, and a day that has passed isn't next", asyn
   );
   assert.match(
     await say("When does the Fairview, WI council meet next?", "2027-01-06"),
-    /^No meeting of Fairview's council is on the city's calendar/,
+    /^No coming meeting of Fairview's council is on the city's calendar/,
   );
 });
 test("the days in a question are counted from today", async () => {
@@ -465,7 +468,7 @@ test("another body's meeting is found by its name, and isn't the council's", asy
   );
   assert.match(
     await say("When does the library board meet in Fairview, Wisconsin?"),
-    /^No meeting of that body/,
+    /^No coming meeting of that body/,
   );
 });
 test("what isn't in the copy is said, with the days it covers, and no name from the question", async () => {
@@ -604,6 +607,29 @@ test("a big council with long titles still fits on a screen", async () => {
     assert.ok(said.summary.length <= 1200, `${query} ${said.summary.length}`);
     assert.ok(JSON.stringify(said).length < 16000, query);
   }
+});
+
+test("when some terms on the list have ended, the ones that are left aren't called the council", async () => {
+  const place = { id: "wi/fairview", name: "Fairview", kind: "city" }, db = fairview(), env = { DB_wi: wrap(db) };
+  db.exec("UPDATE entries SET until='2026-12-31' WHERE text IN ('Dana Smith','Cora Ellis')");
+  const who = (query, day) => council(wrap(db), place, query, day);
+  const [before, after] = [await who("Who is on the council?", "2026-12-31"), await who("Who is on the council?", "2027-01-01")];
+  assert.equal(before.ended, undefined);
+  assert.match(forPeople(before).say, /^Fairview’s council has \*\*6 people\*\* on its list/);
+  assert.deepEqual(after.ended, { terms: 2, last: "2026-12-31" });
+  assert.match(after.summary, /^The records here know 4 of the 6 people on Fairview's council/);
+  assert.match(after.summary, /Two more terms on it ended since, and we don't know yet who came after\./);
+  const said = forPeople(after);
+  assert.match(said.say, /^We know \*\*4 of the 6 people\*\* on Fairview’s council now/);
+  assert.equal(said.cannot, "Two terms on its list ended by December 31, 2026. We don’t know yet who came after.");
+  assert.doesNotMatch(JSON.stringify([said, after]), /Dana Smith|Cora Ellis/);
+  // Somebody who is asked about by name hears that the term is over, and never that they sit there.
+  const one = forPeople(await who("Is Dana Smith on the council?", "2027-01-01"));
+  assert.equal(one.say, "Dana Smith’s term ended on December 31, 2026. We don’t know yet who came after.");
+  assert.equal(one.word, undefined);
+  const near = (await councilsOf(env, [place], "2027-01-01")).get(place.id);
+  assert.deepEqual([near.names.length, near.ended], [4, 2]);
+  assert.equal((await councilsOf(env, [place], "2026-12-31")).get(place.id).ended, undefined);
 });
 
 test("a list that names fewer people than there are seats is never called the council", async () => {

@@ -2,6 +2,7 @@
 import json
 import sqlite3
 import sys
+from datetime import date as calendar
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -55,7 +56,9 @@ def add(gov, measure, amount, period="2024", kind="calendar_year", category="", 
     db.execute("INSERT INTO figures VALUES (?,?,?,?,?,?,?,?)", row)
 
 
-# A state's tax rules, and the sales tax of its cities. The dates are far away, so the tests hold in any year.
+# A state's tax rules, and the sales tax of its cities. The dates are far away, so the tests hold in any year. The rates are this quarter's,
+# because an older list only says what a rate was.
+QUARTER = f"{calendar.today().year}-Q{(calendar.today().month + 2) // 3}"
 db.execute("""INSERT INTO sources VALUES ('wa/taxes-rules','Tax rules','Test department','https://example.org/rules','2026-07-01','','Rules',
     'Your own bill. This isn''t tax advice. Your county assessor takes the forms.','')""")
 db.execute("INSERT INTO sources VALUES ('wa/taxes-sales-rates','Sales tax','Test department','https://example.org/sales','2026-07-01','','Rates','Parts','')")
@@ -70,10 +73,10 @@ for key, date, until, title, text, status in (
     db.execute("INSERT INTO entries VALUES('wa/taxes-rules',?,'wa','taxes',?,?,?,?,?,'https://example.org/law','law','Section 1')", (key, date, until, title, text, status))
 for key in ("total", "total_all_county"):
     db.execute("INSERT INTO measures VALUES (?,?,'levy','percent','Test rate.','wa/taxes-sales-rates')", ("wa/taxes-sales-rates/" + key, "Sales tax in total"))
-for gov, measure, category, period, rate in (("wa/spokane", "total", "", "2020-Q1", 9.1), ("wa/spokane", "total", "", "2099-Q1", 9.3), ("wa/king-county", "total_all_county", "", "2020-Q1", 10.2),
-                                             ("wa/tacoma", "total", "In Pierce County", "2020-Q1", 10.3), ("wa/tacoma", "total", "In King County", "2020-Q1", 10.1),
-                                             ("wa/spokane-county", "total", "In the transit area", "2020-Q1", 8.9), ("wa/spokane-county", "total", "In the transit area", "2099-Q1", 9.0),
-                                             ("wa/spokane-county", "total", "Outside the transit area", "2020-Q1", 8.1)):
+for gov, measure, category, period, rate in (("wa/spokane", "total", "", QUARTER, 9.1), ("wa/spokane", "total", "", "2099-Q1", 9.3), ("wa/king-county", "total_all_county", "", QUARTER, 10.2),
+                                             ("wa/tacoma", "total", "In Pierce County", QUARTER, 10.3), ("wa/tacoma", "total", "In King County", QUARTER, 10.1),
+                                             ("wa/spokane-county", "total", "In the transit area", QUARTER, 8.9), ("wa/spokane-county", "total", "In the transit area", "2099-Q1", 9.0),
+                                             ("wa/spokane-county", "total", "Outside the transit area", QUARTER, 8.1)):
     db.execute("INSERT INTO figures VALUES (?,?,?,'quarter',?,?,'final','')", (gov, "wa/taxes-sales-rates/" + measure, category, period, rate))
 
 

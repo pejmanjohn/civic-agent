@@ -53,6 +53,7 @@ const groups = [
     "test/charged.test.mjs",
     "test/checked.test.mjs",
     "test/short-rules.test.mjs",
+    "test/seats.test.mjs",
   ],
   [
     "test/grammar.test.mjs",

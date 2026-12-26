@@ -97,7 +97,9 @@ const READER_URL: Record<string, string> = {
   'wa/about-population': 'https://ofm.wa.gov/data-research/population-demographics/estimates/april-1-official/',
   'wa/spending-cities-and-counties': 'https://portal.sao.wa.gov/FIT/',
 };
-export const sources = () => load<Source[]>('sources.json').map((s) => ({ ...s, url: READER_URL[s.id] ?? s.url }));
+/** "So far this year" is a year ago in January. The months are in the source, and say it for as long as the page stands. */
+const months = (title: string, through: string) => title.replace(/\bso far this year\b/, `from January to ${new Date(`${through}-15`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}`);
+export const sources = () => load<Source[]>('sources.json').map((s) => ({ ...s, title: months(s.title, s.data_through), url: READER_URL[s.id] ?? s.url }));
 export const source = (id: string): Source => {
   const found = (id.startsWith('us/') && has('answers/us-sources.json') ? load<Source[]>('answers/us-sources.json') : sources()).find((s) => s.id === id);
   if (!found) throw new Error(`Unknown source ${id}`);
