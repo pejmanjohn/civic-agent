@@ -1,12 +1,14 @@
 import type { Aspect } from "./straight.ts";
 import { askOf } from "./straight.ts";
+import { budgetIn } from "./own-file.ts";
 import type { Topic } from "./asks.ts";
 import { asksChange } from "./change.ts";
 import type { Databases } from "./data.ts";
-import { shortNames, stateIn } from "./evidence.ts";
+import { isWord, shortNames, stateIn } from "./evidence.ts";
 import { locate, normalize, type Hint, type Place, type Resolution } from "./lookup.ts";
 import { unheld, type Unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
+import { bareName, sharing } from "./namesakes.ts";
 import { asksAbout, chatter } from "./wording.ts";
 import { zipAreas, zipIn } from "./zips.ts";
 
@@ -171,6 +173,14 @@ async function stateOf(env: Databases, said: string): Promise<{ code: string; na
   return state && { code: state.id, name: state.name };
 }
 
+export const isTown = (p?: Place) => !!p && p.kind !== "state" && p.kind !== "country";
+/** Nobody can say which of these places is meant. Then the box asks, and never takes the largest. */
+export const unclear = (at: Resolution) =>
+  !at.pair &&
+  (!at.correction || !!at.loose) &&
+  (at.loose || at.missing
+    ? at.places.length > 0
+    : isTown(at.places[0]) && (at.small || (!at.sure && !at.clear && at.places.length > 1)));
 /** What somebody picked or typed after we asked settles it: one of the places we offered, the one they describe, or exactly the
     place they name. Nothing at all when their words don't say it. */
 export async function settle(
@@ -195,11 +205,35 @@ export async function settle(
     by: "place",
   });
   const byId = (ids: string[]) => by(ids.flatMap((id) => choice.filter((p) => p.id === id)).slice(0, 1));
-  // A tap on a name is plainer than any words, also than two names that would be compared.
+  const whole = (p: Spot) => by([{ id: p.id, name: p.name, kind: p.kind, county: p.county }]);
+  // A tap on a name is plainer than any words, also than two names that would be compared. Nothing in the question says anything about the place
+  // any more: not the city of that name, and no word that is a town somewhere.
   if (pick && offered.includes(pick)) return { ...byId([pick]), ...(!said && { pair: undefined }) };
+  if (pick && !said) {
+    const [tapped] = await spots(env, [pick]);
+    return tapped && { ...whole(tapped), pair: undefined };
+  }
+  // "Lakeland, Florida" is that town, whatever we had offered or guessed. "Springfield ohio" is one of those that we offered.
+  const name = said && !describes(said) ? await namedBy(env, asked, said, pick, hint, offered) : undefined;
+  // Lafayette is a city in several states, and no way to say which Odessa. All of them are asked for then.
+  if (name?.several) return;
+  const [given] = name?.id ? await spots(env, [name.id]) : [];
+  // Many states have a Jefferson County. The Edgewater in Colorado lies in one, and the one in Alabama is a spot that another one runs.
+  if (said && offered.length > 1 && !name?.state && /\b(?:county|parish)\b/i.test(said)) {
+    const [town] = (await among(env, offered, said)) ?? [];
+    if (town && town !== given?.id) return given && offered.includes(given.id) ? { ...by([town, given.id, ...offered].filter((id, i, a) => a.indexOf(id) === i).flatMap((id) => choice.filter((p) => p.id === id))), sure: false } : { ...byId([town]), open: true };
+  }
+  if (given && offered.includes(given.id)) return byId([given.id]);
+  if (given && ["city", "town", "school"].includes(given.kind)) return whole(given);
+  // "In Morris County" says which Washington Township. It is the county itself only when none that we offered lies in it.
+  if (given?.kind === "county") {
+    const inIt = choice.filter((p) => (p.county ?? "").split("|").includes(given.id));
+    return inIt.length ? byId([inIt[0].id]) : whole(given);
+  }
   const heard = said && offered.length > 1 ? await among(env, offered, said) : undefined;
   if (heard) return byId(heard);
-  // "Oxford rent", and then "the college one in ohio": the name was in the question and the state in the reply.
+  // "Oxford rent", and then "the college one in ohio" or only "Ohio": the name was in the question and the state in the reply. A word that is
+  // also another one is no such name: "park an RV" and "Kentucky" aren't about Park, Kentucky.
   const state = !said
     ? undefined
     : describes(said)
@@ -207,7 +241,8 @@ export async function settle(
       : offered.length
         ? undefined
         : stateIn(said);
-  for (const name of state ? [...(at.terms ?? []), ...namesIn(asked)] : []) {
+  const bare = !given || given.kind === "state";
+  for (const name of state && bare ? [...(at.terms ?? []), ...namesIn(asked).filter((n) => !isWord(n) && !n.split(" ").every((w) => isWord(w) || asksAbout(w)))] : []) {
     const there = await locate(env.DB_us, `${name}, ${state!.name}`, false, hint);
     if (there.places[0]?.id.startsWith(state!.code + "/"))
       return { ...there, said: asked, terms: [name], sure: true, by: "place" };
@@ -219,47 +254,37 @@ export async function settle(
     const inIt = there ? at.places.filter((p) => (p.county ?? "").split("|").includes(there.id)) : [];
     return inIt.length ? byId([inIt[0].id]) : undefined;
   }
-  const id = said ? await namedBy(env, asked, said, pick, hint) : pick;
-  const [given] = id ? await spots(env, [id]) : [];
-  // They typed the state already, so a place in another one isn't what they mean by "the one in Delco".
-  if (
-    !given ||
-    (!!said && at.by === "state" && !choice.some((p) => p.id.split("/")[0] === given.id.split("/")[0]))
-  )
-    return;
-  if (offered.includes(given.id)) return byId([given.id]);
-  // "Jackson County" was once taken for the city of Jackson, which is in it.
-  if (pick && !said && given.kind !== "state")
-    return { ...by([{ id: given.id, name: given.name, kind: given.kind, county: given.county }]), pair: undefined };
-  // "Wise County, VA" is that county, when the question named no place for sure.
-  const within = (at.places.length || given.kind === "state" ? choice : []).filter(
-    (p) =>
-      (given.kind === "state" && p.id.startsWith(given.id + "/")) ||
-      (given.kind === "county" && (p.county ?? "").split("|").includes(given.id)),
-  );
-  return within.length
-    ? byId([within[0].id])
-    : by([{ id: given.id, name: given.name, kind: given.kind, county: given.county }]);
+  if (!given) return;
+  // They typed only a state: the one of those we offered that is there.
+  const within = choice.filter((p) => p.id.startsWith(given.id + "/"));
+  return within.length ? byId([within[0].id]) : whole(given);
 }
 const ofSchools =
   /\b(?:schools?|students?|kids?|teachers?|class(?:es)?|graduat\w*|grad|enroll\w*|district)\b/i;
 /** The place that a reply names. The page looks the words up, too (`pick`), and what it found counts only when it is a name and not
     the closest one, or the state beside a name that nobody knows. */
-async function namedBy(env: Databases, asked: string, said: string, pick: string | undefined, hint: Hint) {
+async function namedBy(env: Databases, asked: string, said: string, pick: string | undefined, hint: Hint, offered: string[]): Promise<{ id?: string; /** They said its state, too. */ state?: boolean; /** Towns of that name, and nobody said which. */ several?: true } | undefined> {
   const typed = await locate(env.DB_us, said, true, hint);
+  // Ohio has many Green Townships, and Columbus is none of them.
+  if (typed.missing && typed.places.length > 1 && ["city", "town"].includes(typed.places[0].kind ?? "") && offered.length && !typed.places.some((p) => offered.includes(p.id))) return { several: true };
   if (typed.correction || typed.loose || typed.missing) return;
   const names = typed.places;
+  const ours = names.filter((p) => offered.includes(p.id));
+  // "Washington Township" is one of many, and nobody has said which.
+  const plainly = await locate(env.DB_us, said, false, hint);
+  if (!pick && ours.length !== 1 && plainly.places.length > 1 && unclear(plainly)) return !offered.length || /\bcount(?:y|ies)\b|\bparish\b/i.test(said) || ours.length || !["city", "town"].includes(plainly.places[0].kind ?? "") ? undefined : { several: true };
   const found =
-    names.find((p) => p.id === pick) ?? names[0] ?? (await locate(env.DB_us, said, false, hint)).places[0];
+    names.find((p) => p.id === pick) ?? (ours.length === 1 ? ours[0] : undefined) ?? names[0] ?? (await locate(env.DB_us, said, false, hint)).places[0];
   if (!found) return;
   if (found.kind === "state") {
     const others = namesIn(said.replace(/,?\s*[a-z]{2}\s*$/i, ""));
-    const its = [normalize(found.name), ...shortNames(found.id)].join(" ");
-    return others.some((name) => !its.includes(name)) ? undefined : found.id;
+    // "Washington, DC": what the list itself knows it by is its own, too.
+    const its = [normalize(found.name), ...shortNames(found.id), ...(typed.terms ?? [])].join(" "), solid = (words: string) => words.replaceAll(" ", "");
+    return others.some((name) => !solid(its).includes(solid(name))) ? undefined : { id: found.id };
   }
   // Whoever asks about taxes in Thief River Falls doesn't mean its school district, which comes first by the alphabet.
   const town = names.find((p) => p.kind === "city" || p.kind === "town");
-  return found.kind === "school" && town && !ofSchools.test(`${asked} ${said}`) ? town.id : found.id;
+  return { id: found.kind === "school" && town && !ofSchools.test(`${asked} ${said}`) ? town.id : found.id, state: typed.by === "state" };
 }
 
 /* After an answer */
@@ -270,7 +295,9 @@ export function lastOf(link?: string): Last | undefined {
   const [, place, id] =
     /^\/((?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2})\/ask\/([a-z0-9-]+)(?:\/|$)/.exec(link ?? "") ?? [];
   if (!place) return;
-  const asked = askOf(id);
+  // After what a town plans to spend, "is that a lot?" is about what it spends.
+  const plan = budgetIn(id);
+  const asked = askOf(plan === "budget" ? "spending" : (plan ?? id));
   const no = asked ? undefined : unheld.find((u) => u.id === id);
   return asked || no ? { place, aspect: "level", ...asked, ...(no && { no }) } : undefined;
 }
@@ -422,24 +449,7 @@ async function movedTo(
   )
     return counties(here)[0];
   // "The Missouri side", "the town, not the city", "Illinois I mean": one of the same name, and it can be the one we took.
-  const plain = normalize(here.name).replace(
-    /^(?:town|city|village) of | (?:charter township|township|town|city|village|borough|county|school district)$/g,
-    "",
-  );
-  const { results } = await env.DB_us.prepare(
-    `SELECT DISTINCT p.id FROM name_index n JOIN places p ON p.id=n.id WHERE n.term IN (SELECT value FROM json_each(?)) AND p.active=1
-      AND p.kind IN ('city','town','county') ORDER BY p.population DESC LIMIT 200`,
-  )
-    .bind(
-      JSON.stringify([
-        plain,
-        `town of ${plain}`,
-        ...["township", "charter township", "town", "city", "village", "borough", "county"].map(
-          (k) => `${plain} ${k}`,
-        ),
-      ]),
-    )
-    .all<{ id: string }>();
+  const plain = bareName(here.name).replace(/ school district$/, ""), results = await sharing(env, plain);
   // The place we took and its own state come first, because most of what people add is about those.
   const ids = results.map((r) => r.id);
   const own = here.id.split("/")[0] + "/";

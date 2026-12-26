@@ -1,5 +1,5 @@
 import type { Said, Topic } from "./asks.ts";
-import type { Databases } from "./data.ts";
+import { stateDb, type Databases } from "./data.ts";
 import { normalize, type Place } from "./lookup.ts";
 
 /* The tax rules of a state, and the sales tax of its cities and counties. `<state>/taxes-rules` has one entry for each rule,
@@ -150,7 +150,7 @@ export type Plan = {
 };
 export async function planOf(env: Databases, id: string): Promise<Plan | undefined> {
   const state = id.split("/")[0];
-  const db = env[`DB_${state}`];
+  const db = stateDb(env, state);
   if (!db) return;
   const { results } = await db
     .prepare(
@@ -196,7 +196,7 @@ const telling = (text: string) =>
 /** A tax of one city, such as the one on soda, is a dated item with a sentence. The one that shares the most telling words with
     the question answers it. */
 export async function itemOn(env: Databases, place: { id: string; name: string }, query: string) {
-  const db = env[`DB_${place.id.split("/")[0]}`];
+  const db = stateDb(env, place.id.split("/")[0]);
   if (!db || !/\btax/i.test(query)) return;
   const { results } = await db
     .prepare(
@@ -220,7 +220,7 @@ export async function itemOn(env: Databases, place: { id: string; name: string }
 }
 /** The sentence of a place's own tax page that has its rate, as Philadelphia's: "1.3998% of what the city says". */
 export async function rateItem(env: Databases, id: string) {
-  const db = env[`DB_${id.split("/")[0]}`];
+  const db = stateDb(env, id.split("/")[0]);
   if (!db) return;
   return (
     (await db
@@ -299,7 +299,7 @@ export async function lawsOf(
   today = new Date().toISOString().slice(0, 10),
 ): Promise<Laws | undefined> {
   const state = place.id.split("/")[0];
-  const db = env[`DB_${state}`];
+  const db = stateDb(env, state);
   if (!db || state === "us" || state === "tribes") return;
   const [{ results: all }, sales] = await Promise.all([
     db

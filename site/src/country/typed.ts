@@ -13,7 +13,8 @@ const PLACES = [
   new RegExp(String.raw`^${NUMBER}\s+(?:${WORD}\s+){1,5}?(?:${MAYBE})\b\.?${REST}`, 'iu'),
   /* No kind of street, but a ZIP code or a city and a state at the end: 200 The Embarcadero, San Francisco, CA */
   new RegExp(String.raw`^${NUMBER}\s+(?:${WORD},?\s+){1,9}\d{5}(?:-\d{4})?\s*$`, 'iu'),
-  new RegExp(String.raw`^${NUMBER}\s+(?:${WORD}\s+){0,5}${WORD},\s*[\p{L}.' -]+,?\s+[a-z]{2}\s*$`, 'iu'),
+  /* "School District 1 changed, beside others like it" ends in no state. */
+  new RegExp(String.raw`^${NUMBER}\s+(?:${WORD}\s+){0,5}${WORD},\s*[\p{L}.' -]+,?\s+(?!it\b)[a-z]{2}\s*$`, 'iu'),
 ];
 /** Words that a question has and a street doesn't: "2024 spending on road repairs", "3 people a day". */
 const ASKS = /\b(?:whats?|who|whos|hows?|wheres?|why|when|which|does|did|are|is|was|were|has|have|per|for|on|than|more|less|spen[dt]\w*|budget|tax(?:es)?|crimes?|people|residents|students|teachers|cities|towns|counties|states|years?|days?|months?|degrees|percent|million|billion|dollars|votes?|killed|largest|biggest|most|least)\b/iu;

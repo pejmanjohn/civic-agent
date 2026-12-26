@@ -966,8 +966,10 @@ const propertyTax: Topic = {
   ],
   record: "taxes",
   words: /\bproperty tax(?:es)?\b|\blev(?:y|ies)\b|\btax(?:es)?\b/,
+  // Washington's cities bill it themselves, and "how much property tax does Spokane bill" isn't about one homeowner's bill.
+  surely: /\bhow much property tax does (?:(?!homeowners?|homes?|houses?|property)[a-z]+ )*(?:bill|collect|levy)\b/,
   not: /\b(?:sales|income|gas|rate|rates)\b/,
-  with: "collect collects collected collecting levy levies raise raises raised raising take takes bring brings revenue in",
+  with: "bill collect collects collected collecting levy levies raise raises raised raising take takes bring brings revenue in",
   subject: "property-tax",
   read: { wa: "where-property-tax-goes" },
   next: ["tax-bill", "spending", "biggest"],
@@ -2463,6 +2465,8 @@ const graduation: Topic = {
 const districts: Topic = {
   id: "governments",
   record: "about",
+  // Before "tax" and "people" in it are heard as subjects of their own.
+  surely: /\bbodies (?:that )?(?:tax|serve)\b/,
   words:
     /\b(?:public )?bodies (?:that )?(?:tax|serve)\b|\bhow many (?:local )?(?:governments|taxing (?:districts|bodies)|special districts|districts|public bodies|cities|towns)\b|\bspecial districts?\b|\bwho taxes\b/,
   with: "governments taxing districts bodies special public cities towns local tax serve",

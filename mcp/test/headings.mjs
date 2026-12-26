@@ -7,7 +7,8 @@ import { topics } from "../src/asks.ts";
 import { open } from "../src/book.ts";
 import { databases } from "./d1.mjs";
 
-const env = databases();
+// The box online shows questions to tap. Here it answers straight, so that the two answers can stand side by side.
+const env = { ...databases(), BOX: "careful" };
 const places = {
   "oh/toledo": "Ohio",
   "ga/buford": "Georgia",
@@ -28,6 +29,8 @@ for (const [id, state] of Object.entries(places))
     const b = await open(env, id);
     const wrong = [];
     for (const topic of topics) {
+      // Dallas has no receipt of its own. Its county's is loaded with the subject, as the box and the page do it.
+      await topic.load?.(env, b);
       const said = await topic.tell(b);
       if (!said?.say || said.lacks || said.soft) continue;
       // "How much does Toledo, Ohio spend on police?", and "How many people work in Toledo’s police, Ohio?"

@@ -1,3 +1,4 @@
+import { listWords, oursIn, superl } from "./ours.ts";
 import { linkTo as pageLink } from "../../site/src/country/send.ts";
 import { whose } from "./also.ts";
 import { plainYear, topicOf, topics, first, type Said, type Topic } from "./asks.ts";
@@ -88,6 +89,8 @@ export type Straight = {
   plain?: Plain;
   /** It holds a street address, which has a page of its own. */
   address?: true;
+  /** A list of the states that only our own question leads to, word for word. */
+  offer?: true;
   leftover?: string[];
   /** The place's own file may have it. */
   maybe?: true;
@@ -139,6 +142,8 @@ function rest(text: string, topic: Topic | undefined) {
     .filter((w) => w.length > 2 && !filler.has(w) && !chatter.has(w) && !own.has(w) && !/^\d+$/.test(w));
 }
 
+/** "With at least 100,000 people" says how large, and "the least" which end of the list. */
+const direction = (query: string) => query.toLowerCase().replace(/\bat least\b/g, " ");
 const superlative =
   /\b(?:most|highest|biggest|largest|lowest|least|cheapest|safest|poorest|richest|fastest|best|worst|top|fewest|smallest)\b/;
 /** "Which cities are losing people?" asks for a list without a word like most. */
@@ -574,6 +579,9 @@ const many: Record<string, Kind> = {
 /** The sizes that a list has an address for. Any other size is answered, and has no page of its own. */
 const sizes = new Set([1000, 2500, 5000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000]);
 /** `tail` is the end of an address, such as most-cities, least-big-counties or most-cities-over-100000. */
+/** "Which states have the highest property tax bills?" */
+const listAsks = (topic: Topic, order: "most" | "least", kinds: string, { big, state, min }: { big?: boolean; state?: string; min?: number } = {}) =>
+  `Which ${big ? "big " : ""}${kinds === "districts" ? "school districts" : kinds}${state ? ` in ${state}` : ""}${min ? ` with at least ${min.toLocaleString("en-US")} ${kinds === "districts" ? "students" : "people"}` : ""} ${listWords(topic, order)}?`;
 export async function listOf(
   env: Databases,
   place: string,
@@ -610,7 +618,7 @@ export async function listOf(
   const short = (name: string) =>
     state && name.endsWith(`, ${state.name}`) ? name.slice(0, -state.name.length - 2) : name;
   return {
-    question: `Which ${big ? "big " : ""}${kinds === "districts" ? "school districts" : kinds}${state ? ` in ${state.name}` : ""}${min ? ` with at least ${min.toLocaleString("en-US")} ${kinds === "districts" ? "students" : "people"}` : ""} ${topic.which?.[order === "most" ? 1 : 2] ?? `have the ${superl(word)} ${subject.name}`}?`,
+    question: listAsks(topic, order as "most" | "least", kinds, { big: !!big, state: state?.name, min }),
     // Two that are nearly alike have no first.
     ...(!past.length &&
       (!nexts[0] || amount(subject, nexts[0].value) !== amount(subject, top.value)) && {
@@ -735,19 +743,6 @@ export async function largestOf(
 }
 const list = (names: string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
-const superl = (word: string) =>
-  ({
-    more: "most",
-    less: "least",
-    fewer: "fewest",
-    higher: "highest",
-    lower: "lowest",
-    longer: "longest",
-    shorter: "shortest",
-    "a higher share": "highest share of",
-    "a lower share": "lowest share of",
-  })[word] ?? word;
-
 /* From a question to its meaning */
 
 /** The district that runs the schools of a city or a town. */
@@ -863,7 +858,11 @@ export type Asked = {
   analysis?: () => Promise<boolean>;
   /** The question box has no older search behind it, so it is told when a place's own page has the thing. */
   box?: true;
+  /** Only what the words say, and not whether it is one of our own questions. */
+  words?: true;
 };
+/** A levy is what the district itself decides to collect, and its plan says how much more that is. Why a bill rose is kept by town. */
+const asksLevy = (query: string) => /\blev(?:y|ies)\b/i.test(query) && asksPlan(query) && !/\bwhy\b/i.test(query);
 /** "Who represents Fargo in Washington DC" is about Fargo. */
 export const aboutWhere = (typed: string) => {
   // "For a school project" says nothing about schools.
@@ -881,7 +880,7 @@ export const aboutWhere = (typed: string) => {
   // "The college town" says which Athens, and asks about no degree.
   const wetter = wet.replace(/\bcollege town\b/gi, " ");
   const dry =
-    /\bschools?\b/i.test(wetter) && homeBill(wetter) ? wetter.replace(/\bschools?\b/gi, " ") : wetter;
+    /\bschools?\b/i.test(wetter) && homeBill(wetter) && !asksLevy(wetter) ? wetter.replace(/\bschools?\b/gi, " ") : wetter;
   return /\b(?:represent\w*|congress\w*|senators?)\b/i.test(dry)
     ? dry.replace(/(?<=\S )in (?:the )?(?:washington(?:,? d\.?c\.?)?|d\.?c\.?)(?![a-z])/i, " ")
     : dry;
@@ -987,6 +986,15 @@ const othersOf = (found: Resolution) =>
 async function read(env: Databases, query: string, asked: Asked): Promise<Straight | undefined> {
   const stop = asked.box ? rules(query) : guard(query);
   if (stop) return stop;
+  const ours = asked.words ? undefined : oursIn(query);
+  // A list that costs too much right now is no reason to misread it.
+  if (ours?.tail && (!asked.analysis || (await asked.analysis()))) {
+    const { topic, tail, place = "us" } = ours, told = await listOf(env, place, topic, tail);
+    const located: Resolution = { places: place === "us" ? [] : (await locate(env.DB_us, place)).places.slice(0, 1), sure: true };
+    // A list that the words alone lead to, too, is an answer. One that only our own question leads to is offered.
+    const only = asked.box && place === "us" && (await read(env, query, { ...asked, words: true, ...(asked.analysis && { analysis: async () => true }) }))?.told?.link !== told?.link;
+    if (told) return { kind: "answer", told, topic, aspect: "list", located, plain: plainly(query), ...(only && { offer: true as const }) };
+  }
   const there = aboutWhere(query);
   const located = asked.located
     ? asked.located
@@ -998,6 +1006,14 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
   let meant = about(there, found);
   let { plain } = meant;
   const { names } = meant;
+  // "How much is the Wantagh school tax levy going up": the district's own plan says it, before the reasons why a bill can rise.
+  if (sure?.kind === "school" && asksLevy(query)) {
+    const told = await forPlace(env, sure.id, planTopic, "level");
+    if (told?.told) return { ...told, others: othersOf(found), located: found, plain };
+    // Without a plan it is about the bill, and that is kept by town.
+    const less = query.replace(/\bschools?\b/gi, " "), town = await locate(env.DB_us, aboutWhere(less));
+    if (homeBill(query) && town.places.length && town.places[0].kind !== "school" && !town.missing) return read(env, less, { ...asked, located: town });
+  }
   if (plain.law) {
     const told = await lawOf(env, query, plain.law, found);
     // What the law says now is known. Whether somebody raised it, or will, isn't.
@@ -1015,10 +1031,13 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
     meant = about(there, found, { law: false });
     ({ plain } = meant);
   }
+  const mine = ours?.aspect && sure && !found.pair ? await forPlace(env, sure.id, ours.topic, ours.aspect, { city: found.runs?.city, plain, analysis: asked.analysis }) : undefined;
+  if (mine?.told) return { ...mine, others: othersOf(found), located: found, plain };
   const { no, leftover, text } = meant;
   const kindSaid = kinds.find(([words]) => words.test(text))?.[1];
   // "Which big city spends the most" is about cities, and not about what one of them spends the most on.
   const topic = meant.topic?.id === "biggest" && kindSaid && !no ? topicOf.get("spending") : meant.topic;
+
   if (sure?.kind === "school" && asksPlan(query)) {
     const told = await forPlace(env, sure.id, planTopic, "level");
     if (told?.told) return { ...told, others: othersOf(found), located: found, plain };
@@ -1034,7 +1053,7 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
     if (told) return { kind: "answer", told, topic: told.topic, aspect: "list", located: found, plain };
   }
   const listing =
-    (superlative.test(query.toLowerCase()) ||
+    (superlative.test(direction(query)) ||
       (kindSaid && moving.test(query.toLowerCase()) && ["people", "students"].includes(topic?.id ?? ""))) &&
     topic?.subject &&
     (!sure || sure.kind === "state" || sure.kind === "country");
@@ -1045,7 +1064,7 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
     const lost =
       /\b(?:losing|shrinking)\b/i.test(query) ||
       (topic.subject === "growth" && /\b(?:lost|lose|shr[aiu]nk\w*|fewer|dying)\b/i.test(query));
-    const order = lost || least.test(query.toLowerCase()) ? "least" : "most";
+    const order = lost || least.test(direction(query)) ? "least" : "most";
     const has = subjects.find((x) => x.id === topic.subject)!.kinds;
     const of =
       said ??
