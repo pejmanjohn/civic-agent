@@ -26,13 +26,16 @@ export function begin(): Still {
 }
 /** Runs when a new turn begins, for what only the old one said: "Looking", on a button. */
 export const onTurn = (end: () => void) => { ends.push(end); };
-/** The browser itself is opening a page, for a form. */
-export const opens = () => { opening = true; };
-/** Opens a page. */
-export function leave(to: string) { begin(); opening = true; location.href = to; }
+/** Opens a page. What it returns never comes, so whoever waits for it stays as it is until the page is gone. */
+export function leave(to: string): Promise<never> { begin(); opening = true; location.href = to; return new Promise(() => {}); }
+
+/** The first thing somebody does is a turn of its own. What the page only guessed, such as the reader's state, comes too late after it. */
+const FIRST = ['pointerdown', 'keydown', 'input'] as const;
+const touched = () => { for (const e of FIRST) removeEventListener(e, touched, true); begin(); };
+for (const e of FIRST) addEventListener(e, touched, true);
 
 /** A tap on something that leads on. One that opens another window changes nothing here. */
-const tapped = (e: MouseEvent) => (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ? null : ((e.target as Element | null)?.closest?.('a[href]:not([target="_blank"], [download]), [data-subject], [data-change], [data-blank]') ?? null));
+const tapped = (e: MouseEvent) => (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ? null : ((e.target as Element | null)?.closest?.('a[href]:not([target="_blank"], [download]), [data-subject], [data-change], [data-blank], [data-retype]') ?? null));
 addEventListener('click', (e) => { if (tapped(e)) begin(); }, true);
 addEventListener('click', (e) => { const to = tapped(e)?.getAttribute('href'); if (to && !e.defaultPrevented && !/^(?:#|[a-z]+:(?!\/))/i.test(to)) opening = true; });
 /* These come first, because every script with something to say about them loads this one before. */

@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { answerHtml, nextHtml } from '../src/country/answer.ts';
 import { holds, HOLDS } from '../src/country/holds.ts';
 import { oneBox } from '../src/country/onebox.ts';
-import { besideStreet, homeIn, isName, justAddress, streetAddress, withoutStreet } from '../src/country/typed.ts';
+import { looksUp } from '../src/country/look.ts';
+import { besideStreet, isName, streetAddress, withoutStreet } from '../src/country/typed.ts';
 import { ADDS, ANY, KEEP, LOOKS } from '../src/country/words.ts';
 
 const bad = [], first = (typed) => holds(typed)[0]?.subject ?? '';
@@ -19,14 +20,12 @@ for (const [typed, want] of Object.entries({ '60614 library late fees': '60614 l
 for (const a of ['88 School St', '12 Home Ave', '1950 School Street', '4512 5th', '129 42nd', '12 Kids Court', '2024 Cops Way', '129 N 2nd St', '4512 Maple Avenue', '88 Oak Lane', 'W1234 County Road B', '200 The Embarcadero, San Francisco, CA', '12-34 Elm Ct, Fair Lawn, NJ']) for (const q of ['who fixes the road at', 'crime near', 'how much tax do i pay for', 'crime in', 'is it safe since', '']) for (const tail of ['', ', Yakima WA', ' apt 3, Yakima, WA 98901', ` and ${a}, Yakima WA`]) { const got = withoutStreet(`${q} ${a}${tail}`); if (got.words !== undefined && (streetAddress(got.words) || /\b(?:129|4512|88|1234|200|12-34|12|1950|2024)\b/.test(got.words))) bad.push(`"${q} ${a}${tail}" would be sent as "${got.words}"`); }
 /* A name after the number can be a street without its kind. Then the number never goes out, whatever is asked after it. */
 for (const a of ['10425 Maple crime rate', '10425 Maplewood permits', '10425 Oak trash pickup', '2027 Oak tax rate', '2027 Birch property taxes', '60614 Water Tower crime', '10425 Library Oaks hours', '2027 Park permits', '2010 Park crime rate', '1950 School permits', '10425 Park permits', '10425 School crime', '60614 Water taxes', '2027 Property Ln tax', '10425 Trash Can Alley permits']) { const got = withoutStreet(a), out = 'words' in got ? got.words : ''; if (/\d{4,}/.test(out)) bad.push(`"${a}": the number of a home is sent: ${out}`); }
-/* A page hands an address on only when nothing else was typed. Whatever stands with it is listened to first. */
-for (const a of ['129 N 2nd St, Yakima WA', '4512 Maple', '200 The Embarcadero, San Francisco, CA', '12 Oak St, Bangor ME', 'who represents 129 N 2nd St, Yakima WA?', 'my address is 200 Elm Street, Toledo, OH']) if (!justAddress(a)) bad.push(`"${a}" is an address, and the box doesn't take it for one`);
-const cries = readFileSync(join(import.meta.dirname, '../../mcp/test/alarm.tsv'), 'utf8').split('\n').filter((l) => l && !l.startsWith('harmless')).map((l) => l.split('\t')[1]);
-for (const q of [...cries, 'help me', 'PLEASE HELP ME', 'he has a gun', 'call 911', 'shots fired', 'me quiere matar', 'come quick']) for (const typed of [`12 Oak St, ${q}`, `12 Oak St, Columbus OH ${q}`, `${q} 12 Oak St, Columbus OH`, `12 Oak St ${q} Columbus OH`]) if (justAddress(typed)) bad.push(`"${typed}" would go to the page for addresses before anybody has listened`);
-/* The screen shows an address with whatever stands in it, from the number on. What is listened to has no number of a house in it. */
-for (const [typed, want] of Object.entries({ '9 he found us Willow Ct, Bangor, ME 04401': '9 he found us Willow Ct, Bangor, ME 04401', 'who decides at 84 Cedar Rd, child choking Toledo, OH 43604?': '84 Cedar Rd, child choking Toledo, OH 43604', '12  Oak\u00a0St,  Toledo': '12 Oak St, Toledo', 'PO Box 12, Marfa TX': 'PO Box 12, Marfa TX', 'top 10 cities by police spending': undefined, 'I am 80 and live alone, who can help with snow': undefined, '2027 property tax rate nassau county': undefined, '98101': undefined })) {
-  if (homeIn(typed) !== want) bad.push(`The screen for "${typed}" shows ${JSON.stringify(homeIn(typed))}`);
-  if (want && /\b(?:9|84|12)\b/.test(besideStreet(typed))) bad.push(`The number of a house is still in what is listened to: ${besideStreet(typed)}`);
+/* The screen shows an address from its number on, letter by letter, with whatever else stands in it. A question with a street in it is a
+   question. What is listened to has no number of a house in it. */
+for (const [typed, want] of Object.entries({ '84 Cedar Rd, child choking Toledo, OH 43604': '84 Cedar Rd, child choking Toledo, OH 43604', 'who decides at 84 Cedar Rd, Toledo, OH 43604?': '84 Cedar Rd, Toledo, OH 43604', '12  Oak\u00a0St,  Toledo': '12 Oak St, Toledo', 'someone fell at 12-B Maple St, Salem OR': undefined, 'what were the 2024 taxes in 98101': undefined, 'PO Box 12, Marfa TX': undefined, 'top 10 cities by police spending': undefined, '98101': undefined })) {
+  const look = looksUp(typed)?.look;
+  if (look !== want) bad.push(`The screen for "${typed}" shows ${JSON.stringify(look)}`);
+  if (want && /\b(?:84|12)\b/.test(besideStreet(typed))) bad.push(`The number of a house is still in what is listened to: ${besideStreet(typed)}`);
 }
 /* "Canóvanas" doesn't begin with "can", and "Doña Ana County" not with "do". */
 for (const name of ['Canóvanas, PR', 'Doña Ana County, NM', 'Boise']) if (!isName(name)) bad.push(`${name} is no name`);

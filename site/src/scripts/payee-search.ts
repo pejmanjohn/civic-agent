@@ -48,6 +48,8 @@ function answer(row: Row) {
 
 /* The list has an order of its own. It stands under whatever the screen says, and takes nothing away. */
 const turns = order();
+/** The numbers to call, over whatever stands there: when nothing was found, and from the moment somebody presses Enter. */
+const calm = () => { if (!box.querySelector('.ans-calm')) box.insertAdjacentHTML('afterbegin', calmHtml(inSpanish(input.value))); };
 async function search(query: string, push = true) {
   const now = turns.begin(), text = query.trim();
   if (push) { const url = new URL(location.href); if (text) url.searchParams.set('q', text); else url.searchParams.delete('q'); history.replaceState(null, '', url); }
@@ -57,8 +59,6 @@ async function search(query: string, push = true) {
   if (on && found.hidden && document.activeElement === input && innerWidth < 760) form.scrollIntoView({ block: 'start' });
   found.hidden = !on; before.hidden = on;
   if (!on) { said.textContent = text ? 'Keep typing' : ''; return; }
-  /** Nothing is there for what they typed, and nobody knows what they need. */
-  const calm = () => box.insertAdjacentHTML('afterbegin', calmHtml(inSpanish(text)));
   let hits: Hit[] = [];
   try {
     for (const key of look) {
@@ -105,7 +105,7 @@ async function search(query: string, push = true) {
 }
 
 input.addEventListener('input', () => search(input.value));
-form.addEventListener('submit', (e) => { e.preventDefault(); const to = list.querySelector('a'); if (!found.hidden && to) leave(to.href); });
+form.addEventListener('submit', (e) => { e.preventDefault(); if (!input.value.trim()) return; found.hidden = false; calm(); const to = list.querySelector('a'); if (to) leave(to.href); });
 /* Down from the box into the list, and up again. */
 form.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !found.hidden) { const to = list.querySelector('a'); if (to) { e.preventDefault(); to.focus(); } } });
 list.addEventListener('keydown', (e) => {

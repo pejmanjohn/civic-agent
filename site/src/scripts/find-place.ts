@@ -10,5 +10,5 @@ const fill = (name: string) => { if (!prompt) return; prompt.textContent = was.r
 box.addEventListener('input', () => fill(box.value.trim().replace(/[^\p{L}\p{N} ,.'-]/gu, '').slice(0, 60)));
 
 combo(box, {
-  items: [], ask: places, hint, pick: (hit) => { if (!prompt) { leave(hit.href!); return; } fill(hit.label); box.value = hit.label; box.blur(); }, none,
+  items: [], ask: places, hint, pick: (hit) => { if (!prompt) return leave(hit.href!); fill(hit.label); box.value = hit.label; box.blur(); }, none,
 });

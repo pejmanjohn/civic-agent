@@ -6,9 +6,9 @@ import { marked } from '../lib/text.ts';
 import { combo } from './combo.ts';
 import { say } from './dom.ts';
 import { drawPlace } from './place-chart.ts';
-import { homeIn } from '../country/typed.ts';
+import { hasStreet } from '../country/typed.ts';
 import { findPlaces } from './places.ts';
-import { order } from './screen.ts';
+import { order, still } from './screen.ts';
 import { STATE, tell, TOWN } from '../charts/say.ts';
 
 interface Found { id: string; name: string; kind: string; county?: string }
@@ -36,8 +36,9 @@ function setUp(box: HTMLElement) {
   const examples = JSON.parse(box.dataset.examples ?? '{}') as Record<string, string>;
   let picked = false, place: { set(value: string): void } | undefined;
   const example = async (state: string) => {
-    const id = examples[state], now = turns.begin();
+    const id = examples[state];
     if (picked || !id) return;
+    const now = turns.begin();
     const row = (await held(state, id).catch(() => [])).find((r) => r.id === id);
     if (!row || !now() || picked) return;
     draw(id, row.name, row);
@@ -61,7 +62,9 @@ function setUp(box: HTMLElement) {
     /* The chart above speaks of the same state. */
     select.addEventListener('change', () => { show(select.value); tell(STATE, select.value); });
     document.addEventListener(STATE, (e) => { const { detail } = e as CustomEvent<string>; if (detail !== select.value) show(detail); });
-    json<{ state: string }>('/where').then(({ state }) => { if (!select.value) { show(state); tell(STATE, state); } }, () => {});
+    /* Only a guess, so it comes too late when somebody has done anything. */
+    const now = still();
+    json<{ state: string }>('/where').then(({ state }) => { if (now() && !select.value) { show(state); tell(STATE, state); } }, () => {});
   }
 
   /* Any place in the country. */
@@ -93,7 +96,7 @@ function setUp(box: HTMLElement) {
   const only = kinds.has('school') ? ' school' : '';
   const ask = async (typed: string): Promise<Item[]> => {
     /* A street is somebody's home. Enter shows what would be sent. */
-    if (homeIn(typed)) return [{ label: 'Press Enter to see who decides at this address.', sub: '', enter: true }];
+    if (hasStreet(typed)) return [{ label: 'Press Enter to see who decides at this address.', sub: '', enter: true }];
     const tries = await Promise.all([typed, ...(only && !/school/i.test(typed) ? [typed.replace(/(,|$)/, `${only}$1`)] : [])].map((q) => findPlaces<{ places: Found[] }>(q).catch(() => ({ places: [] }))));
     const found = tries.flatMap((t) => t.places);
     /* A question about schools is about the district first, and then the few cities and counties that run their own. */

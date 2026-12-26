@@ -3,7 +3,7 @@ import './my-bill.ts';
 import type { Answer } from '../country/answer.ts';
 import { askbox } from './ask.ts';
 import type { Item } from './find.ts';
-import { hearEverywhere, nothingHere, sayHere } from './here.ts';
+import { calmHere, hearEverywhere, nothingHere, sayHere } from './here.ts';
 import { onLeaving } from './leaving.ts';
 import { leave } from './screen.ts';
 import { wireCharts } from './wire.ts';
@@ -22,6 +22,7 @@ let helped: Answer | undefined;
 if (search) {
   onLeaving(() => { helped = undefined; nothingHere(); });
   askbox(search, {
+    asked: calmHere,
     place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
     last: () => (/\/ask\//.test(location.pathname) ? location.pathname : undefined),
     more: async () => {

@@ -13,7 +13,7 @@ combo(document.querySelector<HTMLInputElement>('#place-find')!, {
       label, href, also, rank: kind, sub: kind === 1 ? KINDS[1] : `${KINDS[kind]}, ${county}`,
     }));
   },
-  pick: (hit) => { leave(hit.href!); },
+  pick: (hit) => leave(hit.href!),
   none: 'No place by that name. Try fewer letters, or your county.',
   failed: 'The list did not load. Check your connection, or look in the lists below.',
 });

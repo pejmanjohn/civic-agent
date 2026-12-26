@@ -1,6 +1,7 @@
 /* What a reader can change on the charts of a page about the country: their own state on strands and on a dotmap, and
    the town they picked on a dotmap. The parts of a page tell each other with two events on the document, so the
    chart and the box under it always speak of the same place. Nothing is stored. */
+import { still } from '../scripts/screen.ts';
 import { chartHtml, describe } from './index.ts';
 import { PAINT, pin, type Ground } from './dotmap.ts';
 import { unpack, type Packed } from './own.ts';
@@ -28,7 +29,7 @@ function own(line: HTMLElement) {
   });
   document.addEventListener(STATE, (e) => { const state = (e as CustomEvent<string>).detail; if (state !== select.value) show(state); });
   /* The box about the reader's place asks where they are and tells everybody. Without one on the page, ask here. */
-  if (!document.querySelector('[data-country-place]')) fetch('/where').then((r) => r.json()).then(({ state }: { state?: string }) => { if (state && !select.value) show(state); }).catch(() => {});
+  if (!document.querySelector('[data-country-place]')) { const now = still(); fetch('/where').then((r) => r.json()).then(({ state }: { state?: string }) => { if (now() && state && !select.value) show(state); }).catch(() => {}); }
 }
 
 function towns(map: HTMLElement) {

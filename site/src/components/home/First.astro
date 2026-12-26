@@ -33,7 +33,7 @@ import Map from './Map.astro';
   .which:not(.several) .sheet, .which .next1 { display: none; } .opening.which { grid-template-areas: "say map map"; } .opening.which.several { grid-template-areas: "say map map" "sheet sheet sheet"; }
   @media (min-width: 961px) { .several .sheet :global(.ans-which) { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 72px); } }
   .sheet :global(.ans + .or) { margin-top: 26px; } h1 :global(b) { display: block; font-weight: 820; }
-  .sheet.night { border-top: 1px solid var(--line); min-height: 0; }
+  .sheet { border-top: 1px solid var(--lamp); } .sheet.night { border-top-color: var(--line); min-height: 0; }
   /* What we don't have gets the whole width, and what else we know comes under it. */
   @media (min-width: 961px) { .opening.unlit { grid-template-areas: "say map map" "sheet sheet sheet" "next next next"; } .unlit .sheet { padding-right: var(--gut); } .unlit .next1 { padding-left: var(--gut); } }
   @media (prefers-reduced-motion: no-preference) {
@@ -45,6 +45,8 @@ import Map from './Map.astro';
   }
   /* An answer needs the room, and somebody who came by a question should still see whose page it is. */
   @media (max-width: 960px) { .answered h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .answered .lede { padding-top: 12px; } }
+  /* A question back is the heading on a wide screen, and on a phone it stands on the sheet. */
+  @media (min-width: 961px) { .sheet :global(.asks) { display: none; } }
   /* A short word is a poster on a phone. */
   @media (max-width: 760px) { .sheet :global(.ans-big:not(.off)) { font-size: min(136px, calc(138vw / var(--c))); } .find { margin-top: 5px; } .find input { height: 56px; font-size: 17px; padding-inline: 14px; } .find .hint { font-size: 17px; left: 16px; color: inherit; } .sheet :global(:is(.ans-instead, .ans-side)) { font-size: 17px; } .find button { padding: 0 20px; font-size: 17px; } }
   @media (max-width: 345px) { .find .hint { font-size: 15px; left: 12px; } .find button { padding: 0 13px; } }

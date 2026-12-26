@@ -3,18 +3,18 @@
    the Worker, for what it won't send by itself. No Node, no page and no database here. */
 import type { Answer } from './answer.ts';
 import { inSpanish } from './help.ts';
-import { homeIn, LONGEST, postBox } from './typed.ts';
+import { asSent, LONGEST, withoutStreet } from './typed.ts';
 import { esc } from './words.ts';
 
-/** Goes with the form when somebody saw the text. Then the Worker takes it whole, and never cuts it. */
+/** Goes with the text when somebody saw it. Then the Worker takes it whole, and never cuts it. */
 export const SEEN = 'seen';
 const SENDS = 'We send this to the Census Bureau, and keep nothing.';
 
-/** The screen for what somebody typed, when there is an address in it. */
+/** The screen for what somebody typed, when the box takes it for an address. */
 export function looksUp(typed: string): Answer | undefined {
-  const look = homeIn(typed), es = inSpanish(typed) && { es: true as const };
-  if (!look) return undefined;
-  if (postBox(look)) return { kind: 'place', question: 'A post office box isn’t where you live.', say: 'Try the street address of your home.', link: '/address', ...es, more: [] };
+  const safe = withoutStreet(typed), es = inSpanish(typed) && { es: true as const };
+  if (!('address' in safe)) return undefined;
+  const look = asSent(safe.address);
   if (look.length > LONGEST) return { kind: 'place', question: 'Who decides things at your address?', say: 'Type only the address there: number, street, town, state.', link: '/address', ...es, more: [] };
   return { kind: 'place', question: 'Look up who decides at this address?', say: '', look, ...es, more: [] };
 }

@@ -1,9 +1,11 @@
 /* The home page: the box, the answer somebody asked for, and the reader's own state on the map. The state comes from /where,
    which reads what Cloudflare attached to the request. Nothing is kept, here or there. */
 import { answerHtml, choices, nextHtml, type Answer } from '../../country/answer.ts';
-import { calmHtml } from '../../country/help.ts';
+import { calmHtml, inSpanish } from '../../country/help.ts';
 import { HOLDS } from '../../country/holds.ts';
+import { esc } from '../../country/words.ts';
 import { answerAt, askbox, failed } from '../ask.ts';
+import { onScreen } from '../calm.ts';
 import { onLeaving } from '../leaving.ts';
 import { locate } from '../places.ts';
 import { begin, leave, still } from '../screen.ts';
@@ -16,15 +18,22 @@ const phone = matchMedia('(max-width: 960px)'), calm = matchMedia('(prefers-redu
 const seen = new Set<string>();
 let /** What stands on the sheet. An offer brings its answer along. */ shown: Answer | undefined, /** The place of the last answer that somebody asked for. */ about: { id: string; name: string } | undefined, /** Its address. */ last: string | undefined;
 const opening = sheet.parentElement!, head = document.querySelector<HTMLElement>('#first')!, was0 = { sheet: sheet.innerHTML, head: head.textContent!, hint: hint.textContent! };
-/** "Which town?" is no answer, so the numbers to call stand above it, too. */
-function calmly(a?: Answer) {
-  opening.querySelector('.lede > .ans-calm')?.remove();
-  if (a) head.insertAdjacentHTML('beforebegin', calmHtml(a.es));
+/** On a phone the heading makes room for what stands on the sheet, so a question back stands there, too. */
+const asks = (q: string) => `<h2 class="ans-q asks">${esc(q)}</h2>`;
+/** The numbers to call, from the moment somebody presses Enter. Every answer that has them has them right here, so nothing moves under a
+    finger when it comes. */
+function asked(typed: string) {
+  const line = calmHtml(inSpanish(typed));
+  /* The address before isn't what they mean any more. */
+  sheet.querySelector('.ans-look')?.remove();
+  if (opening.classList.contains('which') && !opening.classList.contains('several')) { sheet.className = 'sheet lamplit'; sheet.innerHTML = line + asks(head.textContent!); opening.classList.add('several'); }
+  else if (!sheet.querySelector('.ans-calm, .ans-call, .ans-first')) sheet.insertAdjacentHTML('afterbegin', line);
+  opening.classList.add('answered');
+  if (phone.matches) scrollTo({ top: 0, behavior: 'instant' }); else if (!onScreen()) box.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 /** The page as it opened. */
 function fresh() {
   shown = helped = undefined;
-  calmly();
   asking.forget();
   opening.classList.remove('which', 'several', 'unlit', 'answered');
   sheet.className = 'sheet lamplit';
@@ -40,14 +49,12 @@ function which(subject: string) {
 function where(a: Answer) {
   input.value = '';
   onlyWhere(a.question);
-  calmly(a);
-  opening.classList.toggle('several', !!a.choose?.length);
+  opening.classList.add('several', 'answered');
   sheet.className = 'sheet lamplit';
-  sheet.innerHTML = a.choose?.length ? `<p class="or">${a.say.replace(/[&<>*]/g, '')}</p>${choices(a)}` : '';
+  sheet.innerHTML = `${calmHtml(a.es)}${asks(a.question)}<p class="or">${a.say.replace(/[&<>*]/g, '')}</p>${choices(a)}`;
   nexts.replaceChildren();
 }
 function onlyWhere(asks: string, before = '') {
-  calmly();
   opening.classList.remove('several', 'answered');
   opening.classList.add('which');
   head.replaceChildren(before, Object.assign(document.createElement('b'), { textContent: asks }));
@@ -58,7 +65,6 @@ function onlyWhere(asks: string, before = '') {
 function put(a: Answer) {
   shown = a;
   const lit = a.kind === 'answer', dark = !sheet.classList.contains('lamplit');
-  calmly();
   sheet.className = `sheet ${lit ? 'lamplit' : 'night'}`;
   sheet.parentElement!.classList.toggle('unlit', a.kind === 'missing');
   opening.classList.remove('which', 'several');
@@ -137,6 +143,7 @@ const line = document.querySelector('#prompt')!, was = line.textContent!;
 function fill(name: string) { line.textContent = was.replace('my town', name || 'my town'); }
 const idle = go.textContent!;
 const asking = askbox(input, {
+  asked,
   place: () => about, last: () => last, helped: () => helped, which, where,
   open: (link) => { open(link); }, show,
   /* The words stay in the box, and the button says what is going on. */
@@ -158,4 +165,6 @@ if (location.hash === '#reply') try { const kept = sessionStorage.getItem('reply
 /* Back from a place's own page, when the browser didn't keep this one. */
 else { const { reply } = (history.state ?? {}) as Past; if (reply && stays(reply)) show(reply, false, true); }
 
-locate().then((state) => { if (state) outline(state); });
+/* Only a guess, so it comes too late when somebody has done anything, or something stands there already. */
+const now = still();
+locate().then((state) => { if (state && now() && !shown) outline(state); });
