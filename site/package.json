@@ -30,6 +30,7 @@
     "check:asks": "node scripts/check-asks.mjs",
     "check:receipts": "node scripts/check-receipts.mjs",
     "check:calm": "node scripts/check-calm.mjs",
+    "check:wide": "node scripts/check-wide.mjs",
     "check:bills": "node scripts/check-bills.mjs",
     "check:clash": "scripts/check-clash.sh",
     "check:pickers": "scripts/check-pickers.sh",

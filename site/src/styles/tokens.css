@@ -31,7 +31,9 @@
   --head: "Besley", "Besley Stand-in", "Rockwell", Georgia, serif;
   --text: "Libre Franklin", "Franklin Stand-in", "Helvetica Neue", Arial, sans-serif;
 
-  --gut: clamp(16px, 3.4vw, 48px);
+  /* The colors run to the edges of the screen, and the words stay in a column in the middle. Everything that keeps away from an edge does it by --gut. */
+  --page: clamp(1440px, 52vw, 1760px);
+  --gut: max(clamp(16px, 3.4vw, 48px), calc((100vw - var(--page)) / 2));
   --col: clamp(28px, 3.4vw, 56px);
   --band: clamp(36px, 5vw, 72px);
   --gap: clamp(44px, 5.5vw, 84px);

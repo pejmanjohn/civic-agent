@@ -22,7 +22,7 @@ import Map from './Map.astro';
   .lede { grid-area: say; position: relative; z-index: 3; display: grid; gap: 14px; align-content: center; padding: 14px 0 34px var(--gut); }
   h1 { font: 480 clamp(31px, 2.95vw, 50px)/1.08 var(--head); letter-spacing: -.024em; text-wrap: balance; }
   .find { display: flex; margin-top: 8px; scroll-margin-top: -14px; } .find input { height: 62px; font-size: 19px; padding-inline: 18px; border-color: var(--lamp); } .find .hint { font-size: 18px; left: 20px; } .find button { flex: none; border: 0; border-radius: 0; background: var(--lamp); color: var(--lamp-ink); font-weight: 700; font-size: 18px; padding: 0 26px; } .find button:hover { background: var(--ink); }
-  .land { grid-area: map; justify-self: end; width: min(100%, (100svh - 540px) * 1.7, 860px); min-width: 520px; margin: 6px var(--gut) 14px 0; }
+  .land { grid-area: map; justify-self: end; width: min(100%, (100svh - 540px) * 1.7, max(860px, var(--page) * .56)); min-width: 520px; margin: 6px var(--gut) 14px 0; }
   .sheet { grid-area: sheet; position: relative; padding: clamp(22px, 2.4vw, 40px) clamp(28px, 4vw, 72px) clamp(24px, 2.4vw, 38px) var(--gut); min-height: clamp(380px, 47svh, 560px); }
   .next1 { grid-area: next; padding: clamp(22px, 2.4vw, 40px) var(--gut) 24px clamp(24px, 2.6vw, 44px); border-top: 1px solid var(--line); }
   .sheet :global(.ans) { transition: opacity .25s; } .sheet.slow :global(.ans) { opacity: .45; }

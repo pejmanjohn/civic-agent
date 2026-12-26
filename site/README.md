@@ -121,6 +121,7 @@ The same drawing stands on a state's page (`<StateMap id name />`) and on a coun
 **Things that must stay true**
 
 - A page stays calm. `npm run check:calm` opens every kind of page on a phone in a real Chrome, about 50 in 20 seconds, and stops when one goes over its limits in `scripts/calm.json`. What is over today stands there under `still`, and may only go down: `npm run check:calm -- --lower`. A story carries `data-telling` on its telling, and only what stands before and after it is measured.
+- On a wide screen the colors run to the edges and the words stay in a column in the middle. Everything keeps away from an edge by `--gut` in `tokens.css`, and by no other width. `npm run check:wide` looks at 24 pages at 1920, 2560 and 3440 wide.
 - Somebody has read every kind of sentence. `npm run kinds` writes them to `build/kinds.txt`, once each with a real example, the new ones first: a number is #, a name is X. A word that is right for one kind of number can be false for another, and no other check sees that. Read each new one as somebody who lives there, fix what is false or odd, and then store the list with `npm run kinds -- --read`. It takes about a minute.
 - A part of a place's page is there when a neighbor would want to know it. How we work, where numbers come from and what is missing is one line, or closed.
 - Readers never see "record", "source", "lit" or "dim". They see what they can find out.
