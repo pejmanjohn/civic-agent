@@ -118,6 +118,14 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   assert.equal("links" in live, false, "Only the page of the place says it.");
   const lost = () => Promise.all(["or/burns", "or/bend", "or/condon"].map(async (id) => (await get("/live.json?place=" + id)).website_lost));
   assert.deepEqual([await lost(), "website_lost" in live], [[true, undefined, undefined], false]);
+  // The page itself and the .json beside it, for whoever reads them without a script. Burns lost its address, and Condon didn't.
+  const page = (id) => fetch(new URL("/" + id, url), { headers: { "CF-Connecting-IP": "10.9.0.6" } }).then(async (r) => ({ keep: r.headers.get("cache-control"), says: await r.text() }));
+  const [gone, still, goneJson, stillJson] = await Promise.all(["or/burns", "or/condon", "or/burns.json", "or/condon.json"].map(page));
+  assert.ok(!gone.says.includes(new URL(burns).host), "The old address isn't in the page.");
+  assert.match(gone.says, /<a data-website(?:="")? href="https:\/\/duckduckgo\.com\/[^"]+" rel="nofollow">Search the web for Burns’ own website<\/a>/);
+  assert.match(still.says, /<a data-website="known" [^>]*href="http:\/\/www\.cityofcondon\.com[^>]*>Condon’s website<\/a>/);
+  assert.deepEqual([JSON.parse(goneJson.says).website, JSON.parse(stillJson.says).website], ["", "http://www.cityofcondon.com"]);
+  for (const p of [gone, still, goneJson, stillJson]) assert.match(p.keep, /s-maxage=86400/, "It is known, so it is kept for a day.");
   const bend = live.now.find((n) => n.id === "or/bend/budget");
   assert.deepEqual(
     [bend.name, bend.place, bend.record, bend.pull],

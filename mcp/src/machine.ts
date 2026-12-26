@@ -1,9 +1,16 @@
 import { factsOf, SPENT } from "../../site/src/country/most.ts";
 import type { Fact } from "../../site/src/country/types.ts";
 import { cardFor } from "./cards.ts";
+import { stillTheirs, withoutLost, type Databases } from "./data.ts";
 
-export async function machineCard(db: D1Database, assets: Fetcher, id: string) {
-  const card = await cardFor(assets, id);
+/** Everything about a place as JSON. No script takes a stranger's address out of it later, so nothing here leads to a website that is lost, and
+    to none at all while nobody can say which are. */
+export async function machineCard(env: Databases, id: string) {
+  const { DB_us: db, ASSETS: assets } = env;
+  const found = await cardFor(assets, id);
+  const near = [id, found.state, ...(found.county ?? "").split("|")];
+  const theirs = async (url = "") => !url || (await stillTheirs(env, url, ...near));
+  const card = { ...(await withoutLost(env, found)), leads: (await Promise.all(found.leads.map(async (l) => ((await theirs(l.url)) ? [l] : [])))).flat() };
   const row = await db
     .prepare(
       `SELECT p.pk,t.json facts,${SPENT} FROM places p
@@ -30,10 +37,12 @@ export async function machineCard(db: D1Database, assets: Fetcher, id: string) {
       )
       .bind(JSON.stringify(sourceIds)),
   ]);
+  // What a number is from stays named, also when its page is gone.
+  const from = await Promise.all([...card.sources, ...(sources.results as { url?: string }[])].map(async (s) => ((await theirs(s.url)) ? s : { ...s, url: "" })));
   return {
     ...card,
     facts: factsOf<Fact>(row, card.kind),
     other: other.results,
-    sources: [...card.sources, ...sources.results],
+    sources: from,
   };
 }

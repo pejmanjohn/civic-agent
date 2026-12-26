@@ -56,6 +56,7 @@ const groups = [
     "test/places.test.mjs",
     "test/zips.test.mjs",
     "test/names.test.mjs",
+    "test/lost.test.mjs",
     "test/missing.test.mjs",
     "test/country.test.mjs",
     "test/compare.test.mjs",
