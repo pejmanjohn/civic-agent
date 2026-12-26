@@ -4,7 +4,7 @@
     @whole("us")                          only the finished one will do. Without it the test is skipped, and the line that says so is printed
 
 On GitHub the build runs first. There a missing database is an error, so a test can't be left out without anybody noticing.
-What a large national file says is asked here too. ./civic keeps that file in .civic/cache on a new computer, and a test looks in ~/.cache/civic."""
+What a large national file says is asked here too, because a new computer may not have that file."""
 import atexit
 import os
 import shutil
