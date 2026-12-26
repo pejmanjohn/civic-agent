@@ -19,6 +19,8 @@ const here = /^\/((?:[a-z]{2}|tribes)(?:\/(?!(?:ask|answers|stories)(?:\/|$))[a-
 let helped: Answer | undefined;
 if (search) {
   onLeaving(() => { helped = undefined; nothingHere(); });
+  /* "Ask something else" takes the numbers away, before the box says what it has. */
+  document.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-rest]')) nothingHere(); }, true);
   askbox(search, {
     place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
     last: () => (/\/ask\//.test(location.pathname) ? location.pathname : undefined),
@@ -36,7 +38,7 @@ if (search) {
       helped = reply.help ? reply : undefined;
       search.value = '';
       /* A number to call never needs another page, and what didn't load has none. */
-      if (reply.help || reply.kind === 'choose') { sayHere(reply); return; }
+      if (reply.help || reply.rest || reply.kind === 'choose') { sayHere(reply); return; }
       if (reply.link?.includes('/ask/') && !reply.first) { location.href = reply.link; return; }
       try { sessionStorage.setItem('reply', JSON.stringify(reply)); location.href = '/#reply'; } catch { location.href = reply.link ?? '/'; }
     },

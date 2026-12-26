@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { locate, normalize } from "../src/lookup.ts";
+import { isWord } from "../src/evidence.ts";
 import { databases } from "./d1.mjs";
 
 const env = databases();
@@ -129,7 +130,18 @@ const ways = [
 const written = own
   .filter((p) => !/\d|\//.test(p.name))
   .flatMap((p) => ways.map((way) => ({ ...p, said: way(p.name, p) })).filter((x) => x.said !== p.name));
-const places = [...own, ...areas, ...written].filter((_, i) => i % parts === part - 1);
+// "Loudoun, Virginia" is the county, when no city and no town there has the name. A name that is a word needs more around it.
+const term = env.DB_us.prepare("SELECT 1 one FROM name_index n JOIN places p ON p.id=n.id WHERE n.term=? AND p.state=? AND p.active=1 AND p.kind IN ('city','town','state')");
+const bare = [];
+for (const p of own.filter((p) => p.kind === "county" && p.state !== "ny" && / (?:County|Parish)$/.test(p.name))) {
+  const said = p.name.replace(/ (?:County|Parish)$/, "");
+  if (!isWord(normalize(said)) && !(await term.bind(normalize(said), p.state).first("one"))) bare.push({ ...p, said });
+}
+const places = [...own, ...areas, ...written, ...bare].filter((_, i) => i % parts === part - 1);
+const words = (n) =>
+  normalize(everyday(n))
+    .replace(/^(?:city|town|village) of (?:the )?/, "")
+    .replace(/ (?:city|town|village|county|parish|borough)$/, "");
 let asked = 0;
 let offered = 0;
 const wrong = [];
@@ -158,12 +170,17 @@ for (const [i, p] of places.entries())
     const found = await locate(env.DB_us, q);
     slow.push(performance.now() - began);
     const at = found.places.findIndex(
-      (x) => x.id === p.id && (p.kind === "area" ? x.area?.name === p.name : !x.area),
+      // New Kent is a spot in New Kent County, and either name means the county.
+      (x) =>
+        (x.id === p.id && (p.kind === "area" ? x.area?.name === p.name || x.name.replace(/ (?:County|Parish)$/, "") === p.name : !x.area || p.said === x.area.name)) ||
+        // Zia Pueblo is a nation, and not only a spot in Sandoval County.
+        (p.kind === "area" && x.kind === "tribe" && / (?:pueblo|tribal|indian) /.test(` ${normalize(p.name)} `)),
     );
     const [first] = found.places;
-    const same = first && normalize(everyday(first.area?.name ?? first.name)) === normalize(everyday(p.name));
+    const same = first && [p.name, p.said ?? p.name].some((n) => words(first.area?.name ?? first.name) === words(n));
     if (at === 0) continue;
-    if (at > 0 && same && !found.sure) offered++;
+    // `clear` is a county fifty times the size of a spot without a government that has its name.
+    if (at > 0 && same && (!found.sure || found.clear)) offered++;
     else {
       wrong.push({
         q,
@@ -181,10 +198,6 @@ for (const [i, p] of places.entries())
 // Without its state the box may ask, or find nothing. It may not be sure of a place that nobody calls by this name.
 const known = db.prepare("SELECT 1 one FROM places WHERE id=? AND name=?");
 const called = env.DB_us.prepare("SELECT 1 one FROM name_index WHERE term=? AND id=?");
-const words = (n) =>
-  normalize(everyday(n))
-    .replace(/^(?:city|town|village) of (?:the )?/, "")
-    .replace(/ (?:city|town|village|county|parish|borough)$/, "");
 let alone = 0;
 for (const [i, p] of own.filter((_, i) => i % parts === part - 1).entries()) {
   const name = p.name.replace(/^\((City|Town|Village) of\) /, "$1 of ");

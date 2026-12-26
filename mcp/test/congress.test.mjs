@@ -7,7 +7,7 @@ import { connect } from "./client.mjs";
 
 const raw = new DatabaseSync(":memory:");
 raw.exec(`CREATE TABLE places(pk INTEGER PRIMARY KEY,id TEXT,name TEXT,kind TEXT,state TEXT,county TEXT,population INTEGER,active INTEGER);
-CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE areas(term TEXT,id TEXT,name TEXT,people INTEGER,whole INTEGER);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT,leaves_out TEXT);
+CREATE TABLE name_index(term TEXT,id TEXT);CREATE TABLE counties(county INTEGER,place INTEGER);CREATE TABLE areas(term TEXT,id TEXT,name TEXT,people INTEGER,whole INTEGER);CREATE TABLE sources(pk INTEGER PRIMARY KEY,id TEXT,retrieved TEXT,leaves_out TEXT);
 CREATE TABLE measures(pk INTEGER PRIMARY KEY,id TEXT);
 CREATE TABLE figures(place INTEGER,measure INTEGER,category TEXT,period TEXT,value REAL,through TEXT,doc TEXT);
 CREATE TABLE entries(source INTEGER,id TEXT,place INTEGER,date TEXT,until TEXT,title TEXT,text TEXT,url TEXT,location TEXT);

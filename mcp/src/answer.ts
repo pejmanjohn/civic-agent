@@ -4,13 +4,14 @@ import { publicBase } from "./config.ts";
 import { councilPlace, councilRecord } from "./council.ts";
 import { councilAt, inCouncil } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
-import { toTap } from "./tap.ts";
-import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, townshipOrCounty, wider } from "./careful.ts";
+import { afterGuess, toTap } from "./tap.ts";
+import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, townshipOrCounty, wider, type Found } from "./careful.ts";
 import { rules } from "./guard.ts";
+import { MORE, NAMES, strangers, whatToType } from "./namesakes.ts";
 import { askLine } from "./help.ts";
 import { doorOf, website, countyOf } from "./offices.ts";
 import { ask } from "./live.ts";
-import { alarm, asksAnew, FIRST, troubled } from "./alarm.ts";
+import { alarm, asksAnew, calmAlone, FIRST, troubled, unlikely } from "./alarm.ts";
 import {
   asksCount,
   helpNow,
@@ -20,7 +21,7 @@ import {
   plainly as plainNeed,
   type Need,
 } from "../../site/src/country/help.ts";
-import { spanish, tokens } from "./evidence.ts";
+import { isWord, spanish, tokens } from "./evidence.ts";
 import {
   locate,
   normalize,
@@ -31,7 +32,7 @@ import {
   type Resolution,
   ranBy,
 } from "./lookup.ts";
-import { fromOwnFile, fromState, ofThatYear } from "./own-file.ts";
+import { asksBudget, budgetIn, fromOwnFile, fromState, noBudget, ofBudget, ofThatYear, ownBudget } from "./own-file.ts";
 import { asksLegislature, legislatureAt, votedInCongress } from "./members-answer.ts";
 import {
   schools,
@@ -62,7 +63,7 @@ import { trouble } from "./trouble.ts";
 import { nothingOn, unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
 import { owned } from "./used.ts";
-import { plainly } from "./wording.ts";
+import { asksAbout, periodOf, plainly } from "./wording.ts";
 import { AGAIN, LATER, nothing, slipped } from "./steady.ts";
 import { unsure } from "./unsure.ts";
 
@@ -218,6 +219,29 @@ const literal: Record<string, RegExp> = {
   debt: /\b(?:debts?|owes?|owed|borrow\w*|bonds?|loans?)\b/,
 };
 
+/** What somebody gets who asks for a budget: the place's own newest one. Where we hold none, what was spent, if that is known and it is
+    said, or else a plain no. Nothing when the question is about something else than the amount. */
+async function itsBudget(env: Databases, b: Book, s: Straight, id: string): Promise<Answer | undefined> {
+  const { told, topic, missing: m } = s;
+  if (b.kind === "country" || ["compared", "list", "pair"].includes(told?.aspect ?? "")) return;
+  const own = await ownBudget(env, b, id, s.plain?.period);
+  if (own) {
+    const { answer } = own;
+    const choose = await options(env, (s.others ?? []).slice(0, 5), (one) => linkTo(one, "budget"));
+    // "Next year's budget", and the newest is this year's.
+    const late = m?.id === "ahead" && !s.plain?.period && +/\d{2}$/.exec(answer.as_of!)![0] <= new Date().getFullYear() % 100;
+    const instead = [s.runs, answer.instead, late && "We don’t have next year’s budget yet."].filter(Boolean).join(" ");
+    return { ...answer, ...(instead && { instead }), ...(choose.length && { choose }) };
+  }
+  if (s.kind === "answer" && told?.as_of && topic?.record === "spending") {
+    // The state's file can have what was spent in the year that somebody asked for.
+    const then = told.gone && s.plain?.period && (await ofThatYear(env, b, topic.id, s.plain.period))?.answer;
+    if (then) return { ...then, instead: noBudget(b, id, then.as_of!) };
+    told.instead = [noBudget(b, id, told.as_of), !told.gone && told.instead].filter(Boolean).join(" ");
+  } else if (s.kind === "missing" && topic?.id === "spending" && ofBudget(b, id))
+    return answerFrom(env, { ...(await notHeld(env, b, unheld.find((u) => u.id === "budget")!)), located: s.located, plain: s.plain });
+}
+
 const UNKNOWN_ONE = "We don’t know which one that is. Its county or a ZIP code says it.";
 /** Turns what a question means into what the page draws. */
 export async function answerFrom(env: Databases, s: Straight, typed?: string): Promise<Answer> {
@@ -236,6 +260,8 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
   if (s.missing?.id === "private")
     return { kind: "missing", question: s.missing.what, say: s.say!, more: [] };
   const { book: b, told, topic, missing: m } = s;
+  const plan = b && asksBudget(typed) && (await itsBudget(env, b, s, topic?.id ?? (m?.id === "budget" ? "budget" : "")));
+  if (plan) return plan;
   if (s.kind === "missing" && m) {
     const place = b && placeOf(b, s.located?.runs?.id);
     const title = b ? b.name : "any place";
@@ -256,7 +282,7 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
     const theirs =
       b &&
       (m.id === "ahead"
-        ? topic && asked && (await ofThatYear(env, b, topic.id, asked))?.answer
+        ? topic && asked && (await ofThatYear(env, b, topic.id, asked, typed))?.answer
         : await fromState(env, typed, b, { ...m, asked }));
     if (theirs) return theirs;
     // A place's own file can have what no national record does.
@@ -374,7 +400,7 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
     };
   }
   if (s.kind === "answer" && b && topic && told?.gone && told.aspect === "level" && s.plain?.period) {
-    const then = await ofThatYear(env, b, topic.id, s.plain.period);
+    const then = await ofThatYear(env, b, topic.id, s.plain.period, typed);
     const choose = then && (await options(env, (s.others ?? []).slice(0, 5), (id) => "/" + id));
     if (then) return { ...then.answer, ...(choose?.length && { choose }) };
   }
@@ -395,7 +421,7 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
       more: home ? next(home, told.topic.id, whole ? undefined : told.aspect) : [],
       ...(place && { place }),
       ...(choose.length && { choose }),
-      ...(told.link && { link: told.link, picture: pictureOf(told.link) }),
+      ...((link) => link && { link, picture: pictureOf(link) })(addressOf(told, s.plain)),
     };
   }
   if (s.kind === "choose") return choose(env, s);
@@ -481,7 +507,7 @@ async function choose(env: Databases, s: Straight): Promise<Answer> {
       ...(city
         ? { say: s.located.missing }
         : {
-            say: "We don’t find a city, town, county or school district by that name.",
+            say: s.located.missing.startsWith("We don’t find") ? s.located.missing : "We don’t find a city, town, county or school district by that name.",
             line: "Some places that people know by name, such as The Villages in Florida, have no city government. Their county is here.",
           }),
       choose: [],
@@ -539,11 +565,18 @@ async function aboutPlace(
   };
 }
 
-/* By address: /ok/tulsa/ask/crime, /nj/ask/tax-bill/most-counties and /nc/raleigh/ask/roads/nc/durham */
+/* By address: /ok/tulsa/ask/crime, /nj/ask/tax-bill/most-counties, /nc/raleigh/ask/roads/nc/durham, and with a year at the end
+   /nj/hoboken/ask/budget/2024 */
 
 const ADDRESS =
   /^\/((?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2})\/ask\/([a-z-]{2,40})(?:\/([a-z0-9/-]{2,120}))?$/;
 export const isAnswer = (path: string) => ADDRESS.test(path);
+/** The end of an address, when it is a year or a school year. */
+const yearAt = (tail = "") =>
+  /^(?:19|20)\d\d(?:-\d\d)?$/.test(tail) ? { said: tail, year: tail, ...(tail.includes("-") && { school: true as const }) } : undefined;
+/** The address that gives back exactly this answer. A year stands in it only when the record has that year. */
+export const addressOf = (told: Told, plain?: Straight["plain"]) =>
+  told.link && plain?.period && !told.gone && told.aspect === "level" ? `${told.link}/${plain.period.year}` : told.link;
 
 /** The answer at an address, or nothing when the place or the subject is made up. "busy" is over the limit. */
 export async function answerAt(
@@ -556,12 +589,20 @@ export async function answerAt(
   const asked = askOf(name);
   const no = unheld.find((u) => u.id === name);
   const elected = name === "legislature";
-  if (!asked && !no && !elected) return;
+  const plan = budgetIn(name);
+  if (!asked && !no && !elected && !plan) return;
   const known = await env.DB_us.prepare("SELECT id FROM places WHERE id=? AND active=1")
     .bind(id)
     .first<string>("id");
   if (!known) return;
   if (elected) return tail ? undefined : legislatureAt(env, id);
+  const year = yearAt(tail);
+  if (plan && (!tail || year)) {
+    const b = await open(env, id);
+    const own = b && (await ownBudget(env, b, plan, year));
+    if (own) return own.answer;
+    if (!no) return;
+  }
   const sits = no && !asked && (await councilAt(env, id, name, tail));
   if (sits) return sits;
   if (no && !asked && tail) return;
@@ -572,6 +613,11 @@ export async function answerAt(
   const { topic, aspect } = asked!;
   const heavy = aspect === "compared" || /^(?:most|least)-/.test(tail ?? "");
   if (heavy && analysis && !(await analysis())) return "busy";
+  if (year) {
+    const plain = { text: "", words: [], period: year };
+    const s = aspect === "level" ? await forPlace(env, id, topic, aspect, { plain }) : undefined;
+    return s && s.kind !== "choose" ? answerFrom(env, { ...s, plain }) : undefined;
+  }
   if (tail) {
     // A list or a second place goes with the plain subject only, so each answer has one address.
     if (name !== topic.id || !topic.subject) return;
@@ -641,6 +687,8 @@ type Typed = {
   q: string;
   /** The place of the last answer, or of the page the box is on. It decides when the question names none. */
   place?: string;
+  /** The place of the last answer, when the box had only guessed it. A question that names none is asked which one it is about. */
+  maybe?: string;
   /** The state somebody is in, as Cloudflare guesses it. It only decides between places of one name. */
   state?: string;
   typing?: boolean;
@@ -664,13 +712,14 @@ export function typedIn(url: URL, body?: Uint8Array): Typed | undefined {
     } catch {
       return;
     }
-  const { q, place, state, typing, pick, said, last, all, helped, spoke } = given ?? {};
+  const { q, place, maybe, state, typing, pick, said, last, all, helped, spoke } = given ?? {};
   if (typeof q !== "string" || !q.trim() || q.length > 300) return;
   const id = (v: unknown) => typeof v === "string" && /^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/.test(v);
-  if ((place !== undefined && !id(place)) || (pick !== undefined && !id(pick))) return;
+  if ([place, maybe, pick].some((v) => v !== undefined && !id(v))) return;
   return {
     q: q.trim(),
     place: place as string | undefined,
+    ...(typeof maybe === "string" && { maybe }),
     ...(typeof state === "string" && /^[a-z]{2}$/.test(state) && { state }),
     typing: [true, 1, "1"].includes(typing as never),
     ...(typeof all === "string" && { all: all.slice(0, 2000) }),
@@ -737,7 +786,23 @@ export async function answerTo(
   asked: Typed,
   analysis: () => Promise<boolean>,
 ): Promise<Answer> {
-  const a = await careful(env, asked, analysis);
+  let got = await careful(env, asked, analysis);
+  const { anew } = got;
+  if (asked.maybe && !asked.place && !asked.typing) {
+    // We had asked which place, and they typed another question: it is read by itself.
+    const now = anew ? { ...asked, q: asked.said!, said: undefined } : asked;
+    if (!now.said) got = (await afterGuess(env, { ...now, maybe: asked.maybe }, (place) => careful(env, { ...now, place }, analysis))) ?? got;
+  }
+  // Nobody is asked for a town without one to tap or an example to type. The country's own number isn't such a question.
+  const typing = async (x: Answer): Promise<Answer> =>
+    x.kind === "choose" && !x.choose?.some((c) => c.id.includes("/")) && !x.link ? { ...x, say: await whatToType(env, x, x.place?.id, asked.state) } : x;
+  const a: Answer = {
+    ...(await typing(got)),
+    ...(got.rest && { rest: await typing(got.rest) }),
+    ...(anew && { anew }),
+    // Straight answers have the others of that name beside them, too.
+    ...(got.kind !== "unsure" && got.kind !== "choose" && got.place?.id.includes("/") && got.choose?.length && { guess: true as const }),
+  };
   // Without an answer the screen begins with the numbers to call, in the language of the message.
   return a.kind !== "answer" && !a.lang && spanishIn(asked.all ?? asked.q) ? { ...a, es: true } : a;
 }
@@ -749,26 +814,35 @@ const boxOf = (env: Databases) => {
 async function careful(env: Databases, asked: Typed, analysis: () => Promise<boolean>): Promise<Answer> {
   const typed = { ...asked, q: owned(asked.q) };
   const words = typed.all ?? typed.q;
-  const plain = plainNeed([words, typed.said].filter(Boolean).join(". "));
+  const message = [words, typed.said].filter(Boolean).join(". ");
+  const plain = plainNeed(message);
   // "Ok we are outside, what was the number": the help stays until somebody clearly asks something else.
   if (typed.helped && !plain && !asksAnew(typed.q))
     return helpNow(typed.helped, typed.spoke === "es" || spanishIn(words));
-  const heard = alarm([words, typed.said].filter(Boolean).join(". "));
+  const heard = alarm(message);
   // With questions to tap, every other screen begins with the calm line. So the ear speaks up only when it is sure: at 0.9 it
   // was wrong once in 900 ordinary questions.
   const tap = boxOf(env) === "tap";
   if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
-  const terms: string[] = [];
+  const terms: Found = [];
   const got = await answered(env, typed, analysis, terms);
   if (typed.typing || got.kind === "urgent") return got;
-  const { a, clean } = await onlyUsed(env, typed, got, terms);
-  if (tap) return heard && !clean && heard.p >= 0.9 ? helpNow(heard.need, heard.es) : toTap(env, typed, a, terms);
+  const anew = got.anew && { anew: true as const };
+  const { a: used, clean } = await onlyUsed(env, typed, got, terms);
+  const a = { ...used, ...anew };
   const es = heard?.es ?? spanishIn(words);
+  if (tap) {
+    if (heard && !clean && heard.p >= 0.9) return helpNow(heard.need, heard.es);
+    const rest = { ...(await toTap(env, typed, a, terms)), ...anew };
+    // When it isn't sure, questions about property tax have no place under the numbers to call.
+    return heard && !clean && (heard.sure || heard.p >= FIRST) && !unlikely(message, heard) ? calmAlone(rest, es) : rest;
+  }
   if (clean) return heard ? { ...a, below: HELP_LINE[es ? "es" : "en"] } : a;
   if (heard && heard.p >= 0.9) return helpNow(heard.need, heard.es);
   // Under it there is only "Where?" or nothing that fits. Then help is all there is to say.
+  // What we have about a whole state is nothing for them either.
   const empty =
-    a.kind === "choose" ? !a.choose?.length : a.kind === "unsure" ? !a.offers?.length : a.kind === "missing" && !a.near;
+    a.kind === "choose" ? !a.choose?.some((c) => c.id.includes("/")) : a.kind === "unsure" ? !a.offers?.length || !a.place?.id.includes("/") : a.kind === "missing" && !a.near;
   if (heard && empty && heard.p >= 0.6) return helpNow(heard.need, heard.es);
   // Words are left over that can mean danger, and somebody writes about themselves or somebody close.
   const line = HELP_LINE[es ? "es" : "en"];
@@ -794,7 +868,9 @@ async function onlyUsed(
   if (a.kind === "missing" && unheld.some((u) => u.id === topic) && listen(wordsOf(q, terms))[0]?.id === topic && left.length < 4)
     return { a, clean: false };
   if (!place) return { a, clean: false };
-  if (place.kind === "state" && !pick && !said && strangeTown(q, left, place.id, place.name)) {
+  // "Denver, Ohio": the ones of that name elsewhere. "The most dangerous city in Ohio" names no town.
+  const elsewhere = place.kind === "state" && !pick && !said ? await strangers(env, q, place.id, place.name) : [];
+  if (place.kind === "state" && !pick && !said && (elsewhere.length || strangeTown(q, left.filter((w) => ![w, w.replace(/(?:s|es|est)$/, "")].some((x) => isWord(x) || asksAbout(x) || vocabulary.has(x))), place.id, place.name))) {
     // "Oak pk IL"
     const full = inFull(q);
     if (full !== q) {
@@ -806,9 +882,9 @@ async function onlyUsed(
       clean: false,
       a: {
         kind: "choose",
-        question: `Which town in ${place.name} do you mean?`,
-        say: "Type its name in full, or a ZIP code.",
-        choose: [],
+        question: `Which ${elsewhere.some((r) => r.kind === "county") ? "place" : "town"} in ${place.name} do you mean?`,
+        say: elsewhere.some((r) => r.id.startsWith(place.id + "/")) ? "More than one fits." : `We don’t find one by that name in ${place.name}.`,
+        choose: [...(await options(env, elsewhere, (id) => "/" + id)), { id: place.id, name: `All of ${place.name}`, link: "/" + place.id }],
         more: [],
       },
     };
@@ -833,8 +909,7 @@ async function answered(
   env: Databases,
   { q, place, state, typing, pick, said, last }: Typed,
   analysis: () => Promise<boolean>,
-  /** What the place was found by, for whoever weighs the words afterwards. */
-  terms: string[] = [],
+  terms: Found = [],
 ): Promise<Answer> {
   const stop = rules(q);
   if (stop) return answerFrom(env, stop);
@@ -850,6 +925,7 @@ async function answered(
     hint,
   );
   terms.push(...(looked.terms ?? []), ...(at.terms ?? []));
+  if (at.correction) terms.corrected = at.correction;
   if (said && at.by !== "place") {
     // "The witch one" and "Knob Lick, KY": it isn't asked again as if they had said nothing. Any other words are a new question.
     const more = about(said, { places: [] }, { few: true });
@@ -865,12 +941,15 @@ async function answered(
       return describes(said)
         ? { ...(await where(env, q, looked)), say: UNKNOWN_ONE }
         : choose(env, { kind: "choose", located: { places: [], missing: "unknown" } });
-    return answered(env, { q: said, place, state, last }, analysis, terms);
+    return { ...(await answered(env, { q: said, place, state, last }, analysis, terms)), anew: true };
   }
-  const before = settling ? undefined : lastOf(last);
+  const was = lastOf(last);
+  // "Is that a lot?", and then a tap on the town: the page sends the last answer as it is for that one.
+  const again = !!pick && !said && was?.place === pick;
+  const before = settling && !again ? undefined : was;
   if (before && withoutAside(q) !== q)
     return answered(env, { q: withoutAside(q), place, state, last }, analysis, terms);
-  const next = before && !spanish(tokens(q)) ? await after(env, q, at, before, analysis, state) : undefined;
+  const next = before && !spanish(tokens(q)) ? await after(env, q, again ? { places: [] } : at, before, analysis, state) : undefined;
   if (next) return next;
   if (spanish(tokens(q))) return inSpanish(env, unclear(at) ? undefined : (at.places[0]?.id ?? place));
   if (whichPlace.words.test(plainly(q).text)) return byAddress;
@@ -988,6 +1067,8 @@ async function after(
   // "The college one in Missouri" says which Columbia, and asks about no college.
   const which = /\b(?:the|that) (?:\w+ ){0,2}(?:one|1)\b/i.test(q);
   const topic = ofWater || which || heard.topic?.id === last.topic?.id ? undefined : heard.topic;
+  // "Tulsa population 1987", after how many live there now, has its place, its subject and its year.
+  if (heard.topic && at.places.length && periodOf(q)) return;
   const { no } = heard;
   const size = tokens(q).length;
   // "Per person?" has the word for all spending in it, and still it is about what was asked before.
@@ -1156,7 +1237,9 @@ async function which(env: Databases, q: string, at: Resolution): Promise<Answer>
         : at.loose
           ? "We don’t know that name. This is the closest."
           : at.places.length > 1
-            ? "More than one has that name."
+            ? at.places.length > 7
+              ? MORE
+              : NAMES
             : "We know one by that name. If it isn’t yours, add the state."),
     choose: await options(env, at.places.slice(0, 7), sameThere(q, at)),
     more: [],

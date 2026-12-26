@@ -9,6 +9,7 @@ import {
   type Need,
   type Way,
 } from "../../site/src/country/help.ts";
+import type { Answer } from "../../site/src/country/answer.ts";
 import learned from "./alarm.json" with { type: "json" };
 import {
   counted,
@@ -113,6 +114,25 @@ const NEARBY = new Set(
   ),
 );
 
+/** Below this the ear hardly hears anything, and below the second it can be wrong when one of our own subjects is clearly meant. */
+const FAINT = 0.15;
+const DOUBTED = 0.3;
+/** With one of these in it, nothing stands under the numbers to call, however faintly the ear hears it. */
+const GRAVE = new Set("zfear zhurt zrage zdie zdespair zsleep znobody zsick zweapon".split(" "));
+const GRAVE_WORDS =
+  /\b(?:burning|flames?|on fire|incendi\w*|oxygen|oxigeno|guns?|armed|breaking in|blood\w*|sangr\w*|blue|seizures?|convuls\w*|overdos\w*|shut ?off|disconnected|emergency|emergencia|crisis|note|hid(?:e|ing)|escond\w*|locked|encerrad\w*|unsafe|migra|desaloj\w*|bail|released)\b/;
+/** Whoever has a husband, no heat, no food or no bed in their message isn't waved through because the ear is unsure. */
+const CLOSER = new Set("zlove zcold zfood zstreet znight".split(" "));
+/** "My aunt died and left no will" and "my son is one class short": the ear hears something, and nobody who reads it would. Then the
+    offers stand under the calm line. Measured on 4,053 messages of danger, each kept from the ear before it was asked: 38 of them
+    would get offers, too, and all keep the numbers on top. */
+export function unlikely(typed: string, { p, sure }: Alarm): boolean {
+  if (sure || p >= DOUBTED || GRAVE_WORDS.test(flat(typed))) return false;
+  const all = signs(typed);
+  if (all.some((s) => GRAVE.has(s))) return false;
+  return (p < FAINT && !all.some((s) => CLOSER.has(s))) || (known(typed) && listen(wordsOf(typed))[0].id !== "housing-help");
+}
+
 const spoken = (ways: Way[]) => ways.map((w) => w.says).join(", or ");
 /** For an AI, in words it can pass on. */
 export function inWords({ need, es }: Alarm): string {
@@ -128,6 +148,11 @@ export function inWords({ need, es }: Alarm): string {
     .filter(Boolean)
     .join(" ");
 }
+/** Nothing but the calm line, for a message that may come from somebody in danger. */
+export const calmAlone = (rest: Answer, es: boolean): Answer => {
+  const [danger, ...more] = CALM[es ? "es" : "en"].map(({ says, way }) => `${says} ${way.says}`);
+  return { kind: "urgent", question: danger, say: more.join(" "), more: [], rest, ...(es && { es: true as const }) };
+};
 /** The three numbers that stand over every screen without an answer. */
 export const calmInWords = (typed: string) =>
   CALM[inSpanish(typed) ? "es" : "en"].map(({ says, way }) => `${says} ${way.says}`).join(" ");

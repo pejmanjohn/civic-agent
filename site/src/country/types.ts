@@ -11,6 +11,7 @@ export interface Square { own?: 'loaded' | 'link' | 'none'; first_period?: strin
 export interface Lead { record: string; title: string; url: string }
 export interface Card {
   id: string; name: string; kind: Kind; state: string; county: string; population: number | null; website: string; /** No program could tell whose this website is, so the page doesn't say that it is theirs. */ website_unsure?: boolean;
+  /** It had one, and somebody else has that address by now. Only the Worker knows, so a finished page never has it. */ website_lost?: boolean;
   /** Only the squares that apply to this kind of government. */
   squares: Partial<Record<RecordId, Square>>;
   /** The sources behind its lit squares. National ones are left out. */

@@ -60,6 +60,9 @@ export function thingWords(id: string | undefined, typed: string): string {
     .join(" ");
 }
 
+/** What the place was found by, for whoever weighs the words afterwards. `corrected` is a name that no place has, and the closest was
+    taken for it. */
+export type Found = string[] & { corrected?: string };
 export type Offer = { question: string; link: string };
 /** Up to four of our own questions about this place that are nearest to somebody's words, and only those that have an answer. */
 export async function offers(

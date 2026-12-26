@@ -78,6 +78,10 @@ export const calmHtml = (es = false) => {
   return `<p class="ans-calm"${es ? ' lang="es"' : ''}><b>${danger}</b> ${rest.join(' ')}</p>`;
 };
 
+/** Somebody may be in danger, and nobody can say. Then these three numbers are the whole screen, and one quiet way on for everybody else:
+    a tap brings what we have for their words, without typing them again. */
+export const aloneHtml = (es = false) => `<div class="ans ans-alone" data-kind="urgent" tabindex="-1">${calmHtml(es)}<p><button type="button" data-rest>${es ? 'Preguntar otra cosa' : 'Ask something else'}</button></p></div>`;
+
 /** A short number stays on one line with its unit: "25 cents", "27% fewer". */
 export const unbroken = (s: string) => s.replace(/\*\*([^*]{1,13})\*\*/g, (_, n: string) => `**${n.replaceAll(' ', '\u00a0')}**`);
 /** One thing to tap: a call or a text. */

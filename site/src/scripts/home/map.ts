@@ -263,16 +263,18 @@ function arrange() {
 new ResizeObserver(arrange).observe(box);
 document.fonts.ready.then(arrange);
 
-/** Outlines a state and says its name. */
-export function outline(state: string) {
-  const p = shape(state);
-  if (!p) return;
+/** Outlines a state and says its name. Without one, nothing is marked. */
+export function outline(state = '') {
+  const p = state && shape(state);
   hush();
-  own = state; spot = undefined; marks++;
-  ground.querySelector('.rim2')!.setAttribute('d', p.getAttribute('d')!);
-  roam(of(state));
+  own = p ? state : ''; spot = undefined; marks++;
+  ground.querySelector('.rim2')!.setAttribute('d', p ? p.getAttribute('d')! : '');
+  label.hidden = dot.hidden = true;
+  if (p) roam(of(state));
   arrange();
 }
+/** Whether a place lies on the map. The country itself and a tribal nation don't. */
+export const onMap = (id: string) => !!shape(id.split('/')[0]);
 /** Marks the place an answer is about, by its address: "tx/amarillo". A school district only gets its state. */
 export async function mark(id: string) {
   const state = id.slice(0, 2);

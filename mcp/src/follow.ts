@@ -1,5 +1,6 @@
 import type { Aspect } from "./straight.ts";
 import { askOf } from "./straight.ts";
+import { budgetIn } from "./own-file.ts";
 import type { Topic } from "./asks.ts";
 import { asksChange } from "./change.ts";
 import type { Databases } from "./data.ts";
@@ -270,7 +271,9 @@ export function lastOf(link?: string): Last | undefined {
   const [, place, id] =
     /^\/((?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2})\/ask\/([a-z0-9-]+)(?:\/|$)/.exec(link ?? "") ?? [];
   if (!place) return;
-  const asked = askOf(id);
+  // After what a town plans to spend, "is that a lot?" is about what it spends.
+  const plan = budgetIn(id);
+  const asked = askOf(plan === "budget" ? "spending" : (plan ?? id));
   const no = asked ? undefined : unheld.find((u) => u.id === id);
   return asked || no ? { place, aspect: "level", ...asked, ...(no && { no }) } : undefined;
 }

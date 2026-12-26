@@ -406,7 +406,7 @@ async function handle(
     !asking &&
     !["/mcp", "/mcp/"].includes(url.pathname)
   )
-    return site(request, data.ASSETS, data.DB_us, ctx);
+    return site(request, data, ctx);
   const question =
     asking && request.method === "POST" && request.body ? await atMost(request.body, 8192) : undefined;
   if (!(await mayAsk())) {

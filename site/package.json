@@ -37,7 +37,8 @@
     "check:map": "node scripts/check-map.mjs",
     "check:leaving": "node scripts/check-leaving.mjs",
     "check:aim": "node scripts/check-aim.mjs",
-    "check:paths": "scripts/check-paths.sh"
+    "check:box": "node scripts/check-box.mjs",
+    "check:paths": "node scripts/check-paths.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

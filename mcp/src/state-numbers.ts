@@ -149,44 +149,61 @@ export async function stateNumber(
 /** The lines of a budget that are exactly one of our subjects. "Personnel and police oversight" isn't the police. */
 const lines: Record<string, string[]> = {
   spending: [""],
+  biggest: [""],
   budget: [""],
+  "per-student": [""],
   police: ["police"],
   fire: ["fire"],
   parks: ["parks and recreation", "parks"],
   libraries: ["library", "libraries"],
 };
-/** What a place planned to spend in one year, by its own budget or by its state's list of them. */
+/** Lists of approved budgets that a state keeps for its places. */
+const planned = (b: Book) => [stateOf(b) + "/budget/approved", stateOf(b) + "/spending-schools/budget"];
+/** Washington has three budgets, and this is the one that people mean. */
+const OPERATING = "wa/budget-operating/operating_total_revised";
+export type Plan = StateNumber & {
+  /** All that the place plans to spend, and not one fund or one line of it. */
+  whole: boolean;
+  /** Its largest part, when the budget lists them. */
+  most?: { name: string; value: number };
+};
+/** What a place planned to spend, by its own budget or by its state's list of them: in the year that was asked for, and otherwise in
+    the newest. A budget that somebody only proposed is none yet. */
 export async function plannedFor(
   env: Databases,
   b: Book,
   id: string,
-  asked: Period,
-): Promise<StateNumber | undefined> {
+  asked?: Period,
+): Promise<Plan | undefined> {
   const db = dbOf(env, b);
   if (!db || !lines[id]) return;
   const { results } = await db
     .prepare(
       `SELECT f.measure_id,f.category,f.period,f.period_type,f.value,m.unit,m.label,m.definition,s.publisher,s.url
       FROM figures f JOIN measures m ON m.id=f.measure_id JOIN sources s ON s.id=m.source_id
-      WHERE f.government_id=?1 AND (f.measure_id LIKE ?2 OR f.measure_id=?3) AND lower(f.category) IN (SELECT value FROM json_each(?4))
-        AND m.unit='usd' AND f.status<>'partial'
+      WHERE f.government_id=?1 AND f.measure_id IN (SELECT id FROM measures WHERE id LIKE ?2 UNION SELECT value FROM json_each(?3))
+        AND m.unit='usd' AND f.status NOT IN ('partial','proposed')
         AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.government_id=f.government_id AND n.measure_id=f.measure_id
           AND n.category=f.category AND n.period=f.period AND n.kind IN ('likely_error','partial'))
       ORDER BY f.measure_id NOT LIKE '%/approved',f.measure_id,f.period`,
     )
-    .bind(
-      b.id,
-      `${b.id}/budget/%`,
-      stateOf(b) + "/budget/approved",
-      JSON.stringify(lines[id]),
-    )
+    .bind(b.id, `${b.id}/budget/%`, JSON.stringify([...planned(b), OPERATING]))
     .all<StateNumber>();
-  for (const measure of new Set(results.map((r) => r.measure_id))) {
+  const own = results.filter((r) => r.value > 0 && lines[id].includes(r.category.toLowerCase()));
+  for (const measure of new Set(own.map((r) => r.measure_id))) {
     const found = ofYear(
-      results.filter((r) => r.measure_id === measure),
+      own.filter((r) => r.measure_id === measure),
       asked,
     );
-    if (found && !found.missed) return found;
+    if (!found || found.missed) continue;
+    const parts = results.filter((r) => r.measure_id === measure && r.period === found.period && r.category);
+    const most = found.category ? undefined : parts.reduce((a, r) => (r.value > (a?.value ?? 0) ? r : a), parts[0]);
+    return {
+      ...found,
+      whole: !found.category && (planned(b).includes(measure) || measure.endsWith("/approved")),
+      // "Other Human Services" says nothing about where it goes.
+      ...(most && !/^(?:other|not sorted)\b/i.test(most.category) && { most: { name: most.category.replace(/ \([^)]*\)$/, ""), value: most.value } }),
+    };
   }
 }
 

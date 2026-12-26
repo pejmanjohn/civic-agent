@@ -82,6 +82,8 @@ const USES: Record<string, string> = {
   building:
     "construction capital projects project infrastructure building buildings budget",
   biggest: "biggest largest most money budget priorities tax taxes goes",
+  budget:
+    "budget budgets budgeted total overall government plan plans planned planning approved adopted fiscal big large size next coming upcoming biggest largest expense part breakdown",
   spending:
     "budget budgets budgeted money total overall government tax taxpayer taxpayers dollars expenses expenditures",
   interest: "interest debt debts bonds loans payments",
@@ -165,6 +167,7 @@ for (const id of [
   "building",
   "biggest",
   "spending",
+  "budget",
   "interest",
   "per-student",
 ])
@@ -212,6 +215,8 @@ for (const [id, more] of Object.entries({
   water: "watr okay",
 }))
   USES[id] += " " + more;
+for (const id of ["police", "fire", "parks", "libraries"])
+  USES["budget-" + id] = `${USES.budget} ${USES[id]}`;
 for (const id of [
   "share",
   "rise",

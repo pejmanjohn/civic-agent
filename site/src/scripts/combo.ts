@@ -62,6 +62,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     box.style.left = `${Math.min(0, -over)}px`;
   };
   const close = () => {
+    over = '';
     list.hidden = true;
     input.setAttribute('aria-expanded', 'false');
     input.removeAttribute('aria-activedescendant');
@@ -90,7 +91,8 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     if (keep && !matchMedia('(hover: hover)').matches) input.blur();
     pick(hit);
   };
-  /** A line above what was offered: the numbers to call. It is last in the page, so the keys count only what can be picked. */
+  /** A line above what was offered: the numbers to call. It is last in the page, so the keys count only what can be picked. It stays
+      until somebody types again or closes the list, also when the names are loaded only after it. */
   let over = '';
   const say = (text: string) => { list.replaceChildren(make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }, text)); status.textContent = text; input.removeAttribute('aria-activedescendant'); };
   function open(everything = false) {
@@ -138,6 +140,7 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   input.addEventListener('click', (e) => { if (keep && (list.hidden || onArrow(e))) { load(); open(true); } });
   const later = () => {
     moved = false;
+    over = '';
     clearTimeout(timer);
     const typed = input.value.trim();
     if (!ask || typed.length < 2) return;
@@ -164,6 +167,6 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     /** Nothing typed is left, and no line that was offered for it. */
     clear() { clearTimeout(timer); answered = { typed: '', items: [] }; hits = []; close(); if (!keep) input.value = ''; list.replaceChildren(); status.textContent = ''; },
     /** Opens the list on these lines, under the words that are in the box. */
-    offer(items: Item[], first = '') { clearTimeout(timer); answered = { typed: input.value.trim(), items }; over = first; open(); over = ''; },
+    offer(items: Item[], first = '') { clearTimeout(timer); answered = { typed: input.value.trim(), items }; over = first; open(); },
   };
 }

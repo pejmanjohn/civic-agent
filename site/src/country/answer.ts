@@ -2,7 +2,7 @@
    HTML. The home page draws it in the browser and the Worker puts it in the template at /_answer, so an answer looks the
    same in both. No Node, no Astro and no database here. */
 import { councilHtml, type CouncilDraw } from './council-votes.ts';
-import { calmHtml, helpHtml, unbroken, way, type Help, type Way } from './help.ts';
+import { aloneHtml, calmHtml, helpHtml, unbroken, way, type Help, type Way } from './help.ts';
 import { oneBox } from './onebox.ts';
 import { slip, type Slip } from './receipt.ts';
 import { riseHtml, type Rise } from './rise.ts';
@@ -39,9 +39,15 @@ export interface Answer {
   council?: CouncilDraw;
   more: More[];
   place?: { id: string; name: string; state: string; link: string };
+  /** The box took this place, and others have the same name. So the next question isn't about it before somebody has said so. */
+  guess?: true;
+  /** We had asked which place, and what came back was a question of its own. It is what they ask now. */
+  anew?: true;
   source?: { name: string; url: string; page: string };
   as_of?: string;
   choose?: { id: string; name: string; say?: string; link: string }[];
+  /** More places have the name than `choose` shows, and this says what to add to it. With `choose` as the whole answer, `say` does. */
+  add?: string;
   /** What we don't hold. Without a record, nobody should add it, and there is no line to paste. */
   missing?: {
     /** Our own name for what it is. "narrower" is what nothing here understands. */
@@ -76,6 +82,9 @@ export interface Answer {
   near?: Pick<Answer, 'question' | 'word' | 'say' | 'line' | 'source' | 'as_of'> & { link: string };
   /** Somebody needs help now: the numbers to call. It is the whole screen. */
   help?: Help;
+  /** It isn't clear that somebody does. Then nothing stands on the screen but the calm line, and this is what one tap on "Ask something
+      else" brings. It holds our words only, as every reply does. */
+  rest?: Answer;
   /** It isn't clear that somebody does, so the numbers stand over the answer. */
   first?: { says: string; ways: Way[] };
   /** The same line below an answer that stands by itself and is about something close. */
@@ -208,22 +217,23 @@ export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class=
 function unsure(a: Answer, level: string): string {
   const list = a.offers ?? [], p = a.place;
   return `<div class="ans ans-unsure" data-kind="unsure">${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${esc(a.question)}</${level}>${a.say ? `<p class="ans-say long">${esc(a.say)}</p>` : ''}
-${list.length ? `<ul class="ans-offers">${list.map((o, i) => `<li><a href="${own(o.link)}"${o.answer ? ` data-offer="${i}"` : o.link.includes('/ask/') ? ' data-ask' : ''}>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${a.choose?.length ? `<p class="ans-who">Not this one? ${a.choose.map((c) => `<a href="${own(c.link)}"${c.link.includes('/ask/') ? ' data-ask' : ''}>${esc(c.name)}</a>`).join(' · ')}</p>` : ''}
+${list.length ? `<ul class="ans-offers">${list.map((o, i) => `<li><a href="${own(o.link)}"${o.answer ? ` data-offer="${i}"` : o.link.includes('/ask/') ? ' data-ask' : ''}>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${a.choose?.length ? `<p class="ans-who">Not this one? ${a.choose.map((c) => `<a href="${own(c.link)}"${c.link.includes('/ask/') ? ' data-ask' : ''}>${esc(c.name)}</a>`).join(' · ')}${a.add ? `. ${esc(a.add)}` : ''}</p>` : ''}
 ${a.lacks ? `<p class="ans-who">We don’t have this yet: <a href="${own(a.lacks.link)}" data-ask>${esc(a.lacks.question)}</a></p>` : ''}${a.site ? `<p class="ans-who">Something else? Try <a href="${web(a.site.url)}">${esc(a.site.name)}</a>.</p>` : ''}${p ? `<p class="ans-who"><a href="${own(p.link)}">Everything about ${esc(p.name)}</a></p>` : ''}</div>`;
 }
 /** The question, the answer and what to do with it. `whole` is its own page. Without an answer, the numbers to call are first. */
 export function answerHtml(a: Answer, { whole = false } = {}): string {
   if (a.help) return helpHtml(a, whole ? 'h1' : 'h2');
+  if (a.rest) return aloneHtml(a.es);
   return `${a.kind === 'answer' || a.first ? '' : calmHtml(a.es ?? a.lang === 'es')}${screen(a, whole)}`;
 }
 function screen(a: Answer, whole: boolean): string {
   if (a.below) { const { below, ...rest } = a; return `${screen(rest, whole)}<aside class="ans-below">${esc(below.says)} <span>${below.ways.map((w) => way(w)).join(' ')}</span></aside>`; }
-  if (a.kind === 'unsure') return unsure(a, whole ? 'h1' : 'h2');
   /* Over an answer, in doubt. Then no sign says "We don't have it", and nobody is asked to help us. */
   if (a.first) {
     const { first, ...rest } = a, bare: Answer = rest.kind === 'missing' ? { ...rest, say: '', missing: rest.missing && { ...rest.missing, record: '', ask: '' }, quiet: true } : rest;
     return `<aside class="ans-first">${esc(first.says)} <span>${first.ways.map((w) => way(w)).join(' ')}</span></aside>${screen(bare, whole)}`;
   }
+  if (a.kind === 'unsure') return unsure(a, whole ? 'h1' : 'h2');
   const missing = a.kind === 'missing', level = whole ? 'h1' : 'h2';
   const which = a.kind === 'choose' ? choices(a) : '';
   /* A name that isn't quite the place it leads to, and the page for addresses. Both are said first, and then there is a way on. */

@@ -5,10 +5,11 @@ import { resolve } from "./lookup.ts";
 import { publicBase } from "./config.ts";
 import { pages } from "./routes.ts";
 import { cardFor } from "./cards.ts";
+import { withoutLost, type Databases, type Lost } from "./data.ts";
 import { machineCard } from "./machine.ts";
 import { fill } from "./template.ts";
-import { view, type Near } from "../../site/src/country/view";
-import { slots, nameOnly } from "../../site/src/country/slots";
+import { view, type Near } from "../../site/src/country/view.ts";
+import { slots, nameOnly } from "../../site/src/country/slots.ts";
 
 declare const __PLACE_NAMES__: string[];
 declare const __BUILD__: string;
@@ -20,7 +21,8 @@ function anchor(p: { id: string; name: string }) {
   return '<a href="/' + escape(p.id) + '">' + escape(p.name) + "</a>";
 }
 
-async function pageSlots(db: D1Database, assets: Fetcher, url: URL, id: string) {
+async function pageSlots(env: Databases, url: URL, id: string, sure: boolean) {
+  const { DB_us: db, ASSETS: assets } = env;
   const state = id.split("/")[0];
   const response = await assets.fetch(new URL("/near/" + state + ".json", url));
   const near = response.ok
@@ -31,6 +33,9 @@ async function pageSlots(db: D1Database, assets: Fetcher, url: URL, id: string) 
         homes: {},
         said: {},
       } as Near);
+  // With the way to search for the website from the start, as site/src/scripts/place.ts puts it there later.
+  const found = await cardFor(assets, id);
+  const card = sure ? await withoutLost(env, found) : found;
   const v = await view(
     {
       all: (sql, ...args) =>
@@ -42,18 +47,18 @@ async function pageSlots(db: D1Database, assets: Fetcher, url: URL, id: string) 
     },
     id,
     near,
-    await cardFor(assets, id),
+    found.website && !card.website ? { ...card, website_lost: true } : card,
   );
   return v && slots(v, near);
 }
 
-function render(template: Response, id: string, name: string, content?: ReturnType<typeof slots>) {
+function render(template: Response, id: string, name: string, keep: string, content?: ReturnType<typeof slots>) {
   const [state] = id.split("/");
   return fill(template, content ?? nameOnly(id, name, names(state)[state] ?? ""), {
     url: pages.government(id),
     picture: publicBase + "/card/" + id + ".png",
     status: content ? 200 : 503,
-    cache: content ? day : "no-store",
+    cache: content ? keep : "no-store",
   });
 }
 
@@ -62,24 +67,28 @@ function names(id: string): Record<string, string> {
 }
 // A browser asks again after five minutes. Our own copy lasts a day, or until the next publish.
 const day = "public, max-age=300, s-maxage=86400";
-function json(data: unknown, status = 200) {
+/** Nobody could say which websites are lost. The page names the one in our list, as it did before, and the script takes it away when it is a
+    stranger's. Kept for a day it would stand there long after the answer is back, and kept not at all every visit would draw it again. */
+const minutes = "public, max-age=300, s-maxage=300";
+function json(data: unknown, status = 200, keep = day) {
   return Response.json(data, {
     status,
-    headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": status === 200 ? day : "no-store" },
+    headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": status === 200 ? keep : "no-store" },
   });
 }
 
-async function available<T>(operation: Promise<T>) {
+async function available<T>(operation: Promise<T>, most = 1800) {
   let timer: number | undefined;
   const timeout = new Promise<undefined>((accept) => {
-    timer = setTimeout(accept, 1800);
+    timer = setTimeout(accept, most);
   });
   return Promise.race([operation, timeout])
     .catch(() => undefined)
     .finally(() => clearTimeout(timer));
 }
 
-export async function site(request: Request, assets: Fetcher, db: D1Database, ctx: ExecutionContext) {
+export async function site(request: Request, env: Databases, ctx: ExecutionContext) {
+  const { ASSETS: assets, DB_us: db } = env;
   const url = new URL(request.url);
   if (
     (request.method === "GET" || request.method === "HEAD") &&
@@ -118,11 +127,17 @@ export async function site(request: Request, assets: Fetcher, db: D1Database, ct
       })
       .transform(original);
   }
+  // A page doesn't wait long for it. Whoever comes in the next minute finds the answer.
+  const asked = env.lost();
+  ctx.waitUntil(asked.catch(() => {}));
+  const lost: Lost = (await available(asked, 1000)) ?? { has: () => true, unknown: true };
+  const now = { ...env, lost: async () => lost };
+  const keep = lost.unknown ? minutes : day;
   let response: Response;
   if (machine) {
     // Washington's comparison picker already reads years from these URLs.
     const [card, comparison] = await Promise.all([
-      available(machineCard(db, assets, id)),
+      available(machineCard(now, id)),
       original.ok ? original.json<Record<string, unknown>>() : undefined,
     ]);
     if (!card)
@@ -130,12 +145,12 @@ export async function site(request: Request, assets: Fetcher, db: D1Database, ct
         { ...comparison, id, name: registry[id], error: "Records are unavailable right now." },
         503,
       );
-    response = json({ ...comparison, ...card });
+    response = json({ ...comparison, ...card }, 200, keep);
   } else {
     const template = await assets.fetch(new URL("/_place", url));
     if (!template.ok) return original;
-    const content = await available(pageSlots(db, assets, url, id));
-    response = render(template, id, registry[id], content);
+    const content = await available(pageSlots(now, url, id, !lost.unknown));
+    response = render(template, id, registry[id], keep, content);
   }
   if (response.ok) ctx.waitUntil(caches.default.put(key, response.clone()));
   return response;

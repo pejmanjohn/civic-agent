@@ -11,7 +11,8 @@ import { askLine, notHere, type Visit } from "./help.ts";
 import { fits, spokenDoor } from "./offices.ts";
 import { alarm, calmInWords, inWords, lineInWords, personal } from "./alarm.ts";
 import { ask } from "./live.ts";
-import { foretold, ofThatYear, ownFigure, stateFigure } from "./own-file.ts";
+import { addressOf } from "./answer.ts";
+import { asksBudget, foretold, ofThatYear, ownBudget, ownFigure, stateFigure } from "./own-file.ts";
 import { searched } from "./place.ts";
 import { immediate } from "./questions.ts";
 import { reads } from "./reads.ts";
@@ -235,6 +236,13 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
     entries?.some((e) => e.record === "laws" && !e.source_id.startsWith("us/"))
   )
     return withMeaning(before);
+  // "Budget" is what a place plans to spend. Its own newest one comes before what was spent in an older year.
+  if (s.book && s.book.kind !== "country" && !lists && s.told?.aspect !== "compared" && asksBudget(query)) {
+    const plan = await ownBudget(env, s.book, s.topic?.id ?? (s.missing?.id === "budget" ? "budget" : ""), s.plain?.period);
+    const its = plan && (withMeaning(plan.figure) as Loose & { meaning?: Is });
+    // The search can have found the same number, with its notes and what else there is.
+    if (its) return { ...around(before, s, its.meaning), ...its };
+  }
   const state = s.kind === "missing" && s.book ? await ofState(env, query, s.book, s.missing!) : undefined;
   if (state) return { ...around(before, s, undefined), ...state };
   if (s.kind === "missing" && s.book && !s.told) {
@@ -265,7 +273,7 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
   // The year that somebody asked for is in the place's own budget or its state's file, though the country's has others.
   const year = s.plain?.period;
   if (s.book && s.topic && year && (s.missing?.id === "ahead" || s.told?.gone)) {
-    const then = await ofThatYear(env, s.book, s.topic.id, year);
+    const then = await ofThatYear(env, s.book, s.topic.id, year, query);
     if (then) return { ...around(before, s, undefined), ...withMeaning(then.figure) };
   }
   if (its && s.kind === "answer" && s.told && (s.told.gone || s.book?.id === "wa"))
@@ -300,7 +308,7 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
     summary: said(told, s.runs),
     question: told.question,
     meaning: is,
-    ...(told.link && { answer_page: publicBase + told.link }),
+    ...(told.link && { answer_page: publicBase + addressOf(told, s.plain) }),
     ...(read && { longer_read: read }),
     ...(next && next.name !== "place" && { next }),
     ...(told.source && { source: told.source }),

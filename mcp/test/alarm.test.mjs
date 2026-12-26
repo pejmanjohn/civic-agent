@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { alarm, inWords } from "../src/alarm.ts";
+import { alarm, FIRST, inWords, unlikely } from "../src/alarm.ts";
 import { answerTo, typedIn } from "../src/answer.ts";
 import { alarmFrom } from "../scripts/listen.mjs";
 import {
@@ -232,4 +232,23 @@ test("an AI that finds nothing on somebody gets the three numbers to pass on", a
   assert.equal(thing.if_somebody_needs_help, undefined);
   const number = await findData(env, "how many people live in my town Bend, Oregon", visit);
   assert.equal(number.if_somebody_needs_help, undefined);
+});
+/* With questions to tap, a doubt leaves nothing on the screen but the calm line. That is for whoever may be in danger, and not for an aunt's
+   will. `unlikely` says when the offers may stand under the line, and it never says so with a sign or a word of danger in the message. */
+test("a faint doubt about an ordinary question leaves its offers, and one about danger never does", () => {
+  const alone = (q) => { const h = alarm(q); return !!h && (h.sure || h.p >= FIRST) && !unlikely(q, h); };
+  for (const q of ["got called for jury duty, can i get out of it", "found a stray cat in my yard, what do i do", "my kid's teacher hates him, what do i do", "is it legal to record a phone call without telling the other person", "my realtor took my earnest money and wont explain, who do i report her to"])
+    assert.ok(!alone(q), q);
+  // The ear hears each of these faintly, or would, and our own subjects are in all of them.
+  for (const q of ["someone is breaking in right now", "neighbors house is burning", "electricity off and im on oxygen", "do any churches in zanesville give out blankets today, we're under the bridge by the river", "i took more of my pills than i meant to and i feel floaty"]) {
+    const h = alarm(q) ?? { need: "danger", sure: false, es: false, p: 0.1 };
+    assert.ok(!unlikely(q, { ...h, sure: false, p: 0.1 }), q);
+  }
+  const danger = lines.filter(([is]) => is !== "harmless").map(([, q]) => q);
+  assert.deepEqual(danger.filter((q) => { const h = alarm(q); return h && h.p >= FIRST && !alone(q); }), []);
+  // One in twenty ordinary questions gets only the line, and one tap brings the rest.
+  const read = (file) => readFileSync(`test/${file}`, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+  const plain = [...read("typed.txt"), ...read("typed-new.txt"), ...read("where.tsv").map((l) => l.split("\t")[0]), ...read("ways.tsv").map((l) => l.split("\t")[1].replace("{place}", "Tulsa, Oklahoma").replace("{other}", "Denver, Colorado"))];
+  const some = plain.filter(alone);
+  assert.ok(some.length <= 0.085 * plain.length, `${some.length} of ${plain.length}`);
 });
