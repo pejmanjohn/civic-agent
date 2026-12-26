@@ -257,11 +257,13 @@ def new_york():
                            parts={HALL: money(r[own]), COUNTY: money(r[county]), SCHOOLS: school, SPECIAL: sum(money(r.get(c)) for c in districts)})
 
 
-# What each column of districts in Illinois's table is for, and what the name of a district in Texas says it does.
+# What each column of districts in Illinois's table is for.
 IL_JOBS = {"S": "fire", "T": "parks", "U": "sewers", "V": "forest preserve", "W": "airport", "X": "library", "Y": "nature", "Z": "health", "AA": "mosquito control", "AB": "hospital",
            "AC": "health", "AD": "cemeteries", "AE": "assessor", "AF": "buses and trains", "AG": "water", "AH": "water"}
-TX_JOBS = (("schools", r"DEPARTMENT OF EDUCATION|SCHOOL EQUALIZATION"), ("hospitals", r"HOSP|HEALTH|MEDICAL|MEMORI|\bHD\b"), ("emergency services", r"\bESD\b|EMERGENCY|FIRE|\bEMS\b"), ("flood control", r"FLOOD|\bFCD\b|DRAIN|LEVEE|\bLID\b|\bDD\b"),
-           ("ports", r"\bPORT\b|NAVIG"), ("roads", r"\bROAD"), ("libraries", r"LIBR"), ("water", r"\bM\.?U\.?D|MUNICIPAL UTIL|UTILITY|WATER|\bWCID|\bFWSD|\bSUD\b|\bPUD\b|\bUD\b|RIVER"))
+# The third part of a Texas district's number says what it is: 044-201-11 is a hospital district. Its name says less: Collingsworth General
+# Hospital District has "Coll" in it, and Memorial MUD is a water district. The ones without a word do several jobs, or something else.
+TX_KINDS = {**dict.fromkeys("04 05 06 13 14 19 20 21 23 24 25 26 27".split(), "water"), **dict.fromkeys("07 08 12".split(), "flood control"), "10": "roads", "11": "hospitals", "15": "college",
+            "18": "ports", "22": "irrigation", "33": "schools", "40": "emergency services", **dict.fromkeys("09 28 30 48 50 51 52".split(), "")}
 
 
 def most_live():
@@ -343,13 +345,17 @@ def minnesota():
             if r.get(columns["Year"]) != "2026":
                 continue
             value = lambda title: money(r.get(columns[title]))
+            # "Other local" is the tax that development areas keep, and a little on power lines. In 285 places it is more than the districts get.
+            other = value("Other Local Levies Total")
             parts = {COUNTY: value("County Levies Total"), HALL: value("City/Town Levies Total"), SCHOOLS: value("School District Levies Total"),
-                     SPECIAL: value("Special Taxing District Levies Total") + value("Other Local Levies Total")}
+                     SPECIAL_TIF if other else SPECIAL: value("Special Taxing District Levies Total") + other}
             row = dict(year=2026, doc="mn", measure="levied", parts=parts, total=None)
             if name == "County":
                 yield dict(row, kind="county", name=r.get(columns["County"], ""))
             else:
                 town = r.get(columns["City/Town"], "")
+                if "(UNORG" in town:          # Land around a city that has no town of its own. Baudette's was once added to the city's.
+                    continue
                 yield dict(row, kind="town" if re.search(r" TOWN(SHIP)? OF$| TWP$| TOWNSHIP$", town) else "city",
                            name=re.sub(r" (TOWN|CITY|TOWNSHIP) OF$| CITY$| TWP$", "", town), county=r.get(columns["Home County"]), zero=zero(r.get(columns["City/Town Levies Total"])))
 
@@ -458,10 +464,10 @@ def texas():
             if r.get("D"):
                 kind = part
                 if part == SPECIAL:
-                    name = r.get("F", "").upper()
-                    # Two of Houston's and Kaufman's colleges have only letters for a name.
-                    kind = COLLEGE if re.search(r"COLL|\bCC\b|\bHCC\b|\bJCD\b", name) else next(
-                        (f"{SPECIAL}: {job}" for job, says in TX_JOBS if re.search(says, name)), SPECIAL)
+                    code = r["E"].split("-")[2]
+                    if code not in TX_KINDS:
+                        raise SystemExit(f"Texas has a kind of district that has no word here: {code}, such as {r['F']}")
+                    kind = COLLEGE if TX_KINDS[code] == "college" else f"{SPECIAL}: {TX_KINDS[code]}" if TX_KINDS[code] else SPECIAL
                 counties[re.sub(" County$", "", r["D"])][kind] += money(r.get(levy))
     for name, parts in counties.items():
         if name in wrong:

@@ -17,7 +17,9 @@ import { trouble } from "./trouble.ts";
 import { localPeers } from "./local-peers.ts";
 import { database, type Databases } from "./data.ts";
 import { dictionary, query, queryInput } from "./sql.ts";
-import { answer } from "./answer.ts";
+import { alarm } from "./alarm.ts";
+import { answer, reply, typedIn } from "./answer.ts";
+import { helpNow } from "../../site/src/country/help.ts";
 import { addressed, formOf } from "./answer-page.ts";
 import { clientLimit } from "./limits.ts";
 import { rank, ranking } from "./rank.ts";
@@ -25,11 +27,12 @@ import { next, onlyLooks } from "./next.ts";
 import { serve, servedJson } from "./served.ts";
 import { send, sentWebsites } from "./links.ts";
 import { address, placeAt, who } from "./address.ts";
-import { file, liveJson, tidy } from "./live.ts";
+import { file, liveJson, lostWebsites, tidy } from "./live.ts";
 import { person } from "./people.ts";
 import { without } from "./hide.ts";
 import { shareCard } from "./share.ts";
 import { published } from "./wanted.ts";
+import { AGAIN, LATER, note, slipped, steady, visited } from "./steady.ts";
 import { documentInput, documentOutput, listOutput, searchFigures, fetchFigure } from "./citations.ts";
 
 type Env = InferEnv<typeof config.worker>;
@@ -38,9 +41,16 @@ type Env = InferEnv<typeof config.worker>;
 function analysisOf(env: Env, key: string, connector: boolean) {
   let allowed: Promise<boolean> | undefined;
   const ask = async () => (await (connector ? env.CONNECTOR_QUERIES : env.QUERIES).limit({ key })).success;
-  return () => (allowed ??= ask());
+  return async () => {
+    const may = await (allowed ??= ask());
+    if (!may) note("busy");
+    return may;
+  };
 }
 
+/** Whether an answer tells an AI that something isn't here. */
+const absent =
+  /"not_here"|don’t have|isn’t here|\bNo (?:matching|exact|such)\b|"(?:results|entries|figures)":\[\]/;
 async function attempt(
   work: () => Promise<unknown>,
   structured: boolean,
@@ -58,8 +68,20 @@ async function attempt(
     const text = JSON.stringify(value);
     if (new TextEncoder().encode(text).length > 20000)
       throw new UserError("Result too large. Request fewer items or columns.");
+    const slip = slipped();
+    if (slip && absent.test(text)) throw new UserError(slip === "busy" ? LATER : AGAIN);
     return {
-      content: [{ type: "text", text }],
+      content: [
+        { type: "text", text },
+        ...(slip === "failed"
+          ? [
+              {
+                type: "text" as const,
+                text: "Part of this couldn’t be looked up just now. Ask again before you say that something isn’t here.",
+              },
+            ]
+          : []),
+      ],
       ...(structured ? { structuredContent: value as Record<string, unknown> } : {}),
     };
   } catch (error) {
@@ -102,7 +124,7 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
   const visit = { ctx, address: key, analysis };
   const run = (tool: string, input: unknown, work: () => Promise<unknown>, structured = false) =>
     attempt(work, structured, (error) => ctx.waitUntil(trouble(data.LIVE, tool, error, input)));
-  const data = env as unknown as Databases;
+  const data = known(env, ctx);
   /** Counts the records that an answer cites. */
   const count = async (work: Promise<CallToolResult>) => {
     const result = await work;
@@ -137,7 +159,10 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
         run("find_data", query, () =>
           findData(data, query, {
             ...visit,
-            failed: (error) => ctx.waitUntil(trouble(data.LIVE, "find_data", error, query)),
+            failed: (error) => {
+              note("failed");
+              ctx.waitUntil(trouble(data.LIVE, "find_data", error, query));
+            },
           }).then(brief),
         ),
       ),
@@ -328,6 +353,15 @@ async function atMost(stream: ReadableStream<Uint8Array>, size: number) {
   }
 }
 
+/** What the code asks for, with the websites that somebody else has by now. They are looked up once for each request, and when
+    nobody can say which they are, no website is named. */
+function known(env: Env, ctx: ExecutionContext): Databases {
+  let lost: ReturnType<Databases["lost"]> | undefined;
+  const data = steady({ ...env } as unknown as Databases);
+  data.lost = () => (lost ??= lostWebsites(data, ctx));
+  return data;
+}
+
 async function handle(
   request: Request<unknown, IncomingRequestCfProperties>,
   env: Env,
@@ -338,7 +372,7 @@ async function handle(
     url.protocol = "https:";
     return Response.redirect(url.href, 308);
   }
-  const data = env as unknown as Databases;
+  const data = known(env, ctx);
   if (url.pathname === "/where") return where(request);
   if (url.pathname === "/live.json") return liveJson(data, ctx, url.searchParams.get("place") ?? "");
   if (url.pathname === "/served.json") return servedJson(request, data);
@@ -372,18 +406,24 @@ async function handle(
     !asking &&
     !["/mcp", "/mcp/"].includes(url.pathname)
   )
-    return site(request, env.ASSETS, (env as unknown as Databases).DB_us, ctx);
-  if (!(await mayAsk()))
+    return site(request, data.ASSETS, data.DB_us, ctx);
+  const question =
+    asking && request.method === "POST" && request.body ? await atMost(request.body, 8192) : undefined;
+  if (!(await mayAsk())) {
+    // Nobody in trouble is told to come back in a minute.
+    const typed = asking ? typedIn(url, question) : undefined;
+    const heard = typed && alarm(typed.all ?? typed.q);
+    if (heard) return reply(helpNow(heard.need, heard.es), 200, "no-store", { "Referrer-Policy": "no-referrer" });
     return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
+  }
   if (handsOut) return next(request, data, ctx, key);
   if (asking) {
-    const body = request.method === "POST" && request.body ? await atMost(request.body, 2048) : undefined;
     const said = await answer(
       request,
       data,
       ctx,
       { key, analysis: analysisOf(env, key, connector) },
-      body,
+      question,
       stateOf(request),
     );
     if (said.ok && said.body && !onlyLooks(request))
@@ -463,8 +503,10 @@ async function handle(
 export default {
   async fetch(request, env, ctx) {
     try {
-      return await without(request, env as unknown as Databases, ctx, (asked) =>
-        handle(asked as typeof request, env, ctx),
+      return await visited(() =>
+        without(request, env as unknown as Databases, ctx, (asked) =>
+          handle(asked as typeof request, env, ctx),
+        ),
       );
     } catch {
       return new Response("Request failed", { status: 500 });

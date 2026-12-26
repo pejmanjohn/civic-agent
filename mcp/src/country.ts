@@ -3,6 +3,7 @@ import { UserError } from "./errors.ts";
 import { normalize, weak, type Place } from "./lookup.ts";
 import { pages } from "./routes.ts";
 import { published } from "./wanted.ts";
+import { nothing } from "./steady.ts";
 
 /** An answer about the whole country, and where it keeps its line about each place. */
 type Told = {
@@ -94,7 +95,7 @@ async function line(assets: Fetcher, blocks: Told["here"], place: Place) {
     );
     const { rows } = await published(assets, `/data/your-place/${block.id}/${state}-${part}.json`, {
       rows: [] as { id: string; say: string }[],
-    }).catch(() => ({ rows: [] }));
+    }).catch((error) => (nothing(error), { rows: [] }));
     const row = rows.find((r) => r.id === place.id);
     if (row) return plain(block, place, row.say);
   }

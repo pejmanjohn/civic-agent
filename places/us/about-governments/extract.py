@@ -88,7 +88,7 @@ SOURCE = dict(
     updates="The list every year, the full count in years ending in 2 and 7", next="2027-09-30", retrieved="2026-12-24", data_through="2026-06-30", license="public domain",
     measures=dict(
         listed=dict(record="about", label="Counties, cities, towns and districts", unit="count", basis="count", topic="general",
-                    definition="The Census Bureau's own totals. They include the ones it calls dormant. It counts Washington, D.C. as a city."),
+                    definition="The Census Bureau's own totals. They include the ones it calls dormant. It counts Washington, D.C. as a city, and in many states places called town, such as all in North Carolina."),
         in_county=dict(record="about", label="Public bodies that tax or serve people in the county", unit="count", basis="count", topic="general",
                        definition="Counted from the list: the county itself and every active one that covers any part of it. A special district counts only in its main county."),
         jobs=dict(record="about", label="Special districts by the job they do", unit="count", basis="count", topic="general",

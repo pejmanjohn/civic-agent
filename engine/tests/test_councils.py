@@ -1,5 +1,6 @@
 """A council read from its city's own meeting system: what may be said, what must be left out, and what stops the day."""
 import csv
+import gzip
 import io
 import json
 import shutil
@@ -150,7 +151,14 @@ class Members_are_public(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
             self.assertEqual(council.without_members("No: Mary Johnson.", folder), "No: Mary Johnson.")
-            (folder / "members.csv").write_text("member,name,place,seat,period\n1,Mary T. Johnson,fl/deltona,Commissioner,\n2,\"James Smith, Jr.\",fl/deltona,Mayor,\n")
+            (folder / "members.csv").write_text("member,name,place,seat,period\n1,Mary T. Johnson,fl/deltona,Commissioner,\n2,\"James Smith, Jr.\",fl/deltona,Mayor,\n3,Rosa Diaz,fl/deltona,Mayor,\n")
+            self.assertEqual(council.without_members("No: Mary Johnson.", folder), "No: Mary Johnson.")          # Nobody has voted here.
+            (folder / "votes.csv").write_text("entry,vote,members\nitem-1,yes,2\nitem-1,no,1\n")
+            self.assertEqual(council.without_members("Rosa Diaz asked for it", folder), "Rosa Diaz asked for it")          # A line in the list, and no vote.
+            with gzip.open(folder / "votes.csv.gz", "wt") as packed:
+                packed.write((folder / "votes.csv").read_text())
+            (folder / "votes.csv").unlink()          # The votes of Congress are packed, and 297 of its members were taken for private people.
+            self.assertEqual({p["name"] for p in council.office(folder)}, {"Mary T. Johnson", "James Smith, Jr."})
             for text in ("The page says Mary T. Johnson voted no", "No: MARY JOHNSON", "James Smith, Jr. was away", "Passed, 5 to 2. No: Johnson, Smith."):
                 left = council.without_members(text, folder)
                 self.assertNotRegex(left, "(?i)johnson|smith")
@@ -441,6 +449,36 @@ class Motions(City):
         self.assertIn("we can't read what 5 of 5 motions were about", self.run_it().stopped)
         self.assertFalse((self.places / "ct/ledyard-town/laws").exists())
 
+    def odd(self, start, many):
+        return [item(n, f"An ordinance on street number {n}", action="Action taken", words="Moved, Hart/Park, item as is, 4-1.") for n in range(start, start + many)]
+
+    def test_a_city_that_we_have_goes_on_after_some_odd_motions(self):
+        """Wake County writes six of 25 its own way. It was read when it was new, and a few such evenings can't freeze it."""
+        self.items[7] = [item(n, f"An ordinance on trees in ward {n}") for n in range(70, 80)]
+        self.votes = {n: votes(no=(2,)) for n in range(1, 120)}
+        self.run_it()
+        site = {r["id"]: r for r in self.rows()}
+        self.events.append(event(8, "2026-12-15"))
+        self.items[8] = self.odd(1, 6)
+        self.assertEqual(self.run_it().stopped, "")
+        self.assertEqual({r["text"].partition(",")[0] for r in self.rows() if r["date"] == "2026-12-15"}, {'The city wrote "Action taken"'})
+        self.assertEqual(councils.reread(self.places / "ct/ledyard-town/laws", TODAY, site, set()).wrong, [])
+        # Most of them odd: it writes in another way now, and somebody has to read that first.
+        self.events.append(event(9, "2026-12-20"))
+        self.items[9] = self.odd(20, 12)
+        before = (self.places / "ct/ledyard-town/laws/entries.csv").read_text()
+        self.assertIn("we can't read what 18 of 28 motions were about", self.run_it().stopped)
+        self.assertEqual((self.places / "ct/ledyard-town/laws/entries.csv").read_text(), before)
+
+    def test_the_first_day_of_the_votes_is_a_first_day(self):
+        """A place can have only its meetings. When its votes come, nobody has read its motions yet."""
+        self.run_it()
+        shutil.rmtree(self.places / "ct/ledyard-town/laws")
+        self.items[7] = [item(n, f"An ordinance on trees in ward {n}") for n in range(70, 80)] + self.odd(1, 6)
+        self.votes = {n: votes(no=(2,)) for n in range(1, 120)}
+        self.assertEqual(self.run_it(whole=True).stopped, "", "Its meetings go on. They don't say what a motion was about.")
+        self.assertIn("we can't read what 6 of 16 motions", councils.update("ct/ledyard-town", TODAY, council.RECORDS).stopped)
+
     def test_a_split_vote_about_the_agenda_is_a_vote_and_never_the_headline(self):
         self.items[7].append(item(71, "Additions and deletions", action="Approve", matter=False, kind=None, line=99, words="Motion by Ben Hart, seconded by Dee Park, to add to the agenda a talk about the planning board. The motion carried by the following vote:"))
         self.votes[71] = votes(no=(3,))
@@ -696,12 +734,12 @@ class Titles(unittest.TestCase):
 
     def test_the_subject_is_kept_and_the_rest_is_cut(self):
         for title, ours in (
-                ("AN ORDINANCE relating to City employment; providing wage increases for 2027 for certain City job titles; and ratifying and confirming certain prior acts.", "City employment; providing wage increases for 2027 for certain City job titles"),
-                ("Consider a resolution authorizing the Mayor to execute a contract with E-Z Bel Construction, LLC for the Traffic Signal Installation project.", "Contract with E-Z Bel Construction, LLC for the Traffic Signal Installation project"),
+                ("AN ORDINANCE relating to City employment; providing wage increases for 2027 for certain City job titles; and ratifying and confirming certain prior acts.", "Provide wage increases for 2027 for certain City job titles"),
+                ("Consider a resolution authorizing the Mayor to execute a contract with E-Z Bel Construction, LLC for the Traffic Signal Installation project.", "Approve a contract with E-Z Bel Construction, LLC for the Traffic Signal Installation project"),
                 ("Substitute resolution establishing the 2027 Local Sewerage Charge.", "Establish the 2027 Local Sewerage Charge"),
                 ("A bill for an ordinance amending Article IV of Chapter 20, regarding the competitive selection process for certain contracts.", "Change the rules on competitive selection process for certain contracts"),
-                ("Sponsor: Mayor Lucas\nCOMMITTEE SUBSTITUTE\n\nRESOLUTION - Directing the City Manager to report on parks.", "Direct the City Manager to report on parks"),
-                ("NOW, THEREFORE BE IT RESOLVED, that the Council of the City of Riverton affirms its commitment to safe streets", "The Council of the City of Riverton affirms its commitment to safe streets")):
+                ("Sponsor: Mayor Lucas\nCOMMITTEE SUBSTITUTE\n\nRESOLUTION - Directing the City Manager to report on parks.", "Direct the city manager to report on parks"),
+                ("NOW, THEREFORE BE IT RESOLVED, that the Council of the City of Riverton affirms its commitment to safe streets", "Affirm the council's commitment to safe streets")):
             self.assertEqual(self.said(title), (ours, False))
 
     def test_letters_nobody_can_see_are_gone(self):

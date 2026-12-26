@@ -100,12 +100,28 @@ jobs:
         run: exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "24"
           package-manager-cache: false
-      - run: ./civic build --release     # It stops on any record that fails, a national one too.
+      # The last build of main kept what only national records go into: docs/build.md. This job may fetch that folder and can
+      # never store one, because only the restore half of the action is here. What a pull request stores stays with that pull
+      # request, and what main stored can't be changed by one. The name holds the engine's code, the registry, the national
+      # files, Python and SQLite. A pull request that changes one of those finds nothing and builds from nothing, as before.
+      # The build doesn't trust the name: it compares each kept thing with the files of this pull request again.
+      - id: kept
+        run: ./civic build --kept >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: build/kept
+          key: kept-${{ steps.kept.outputs.national }}-${{ steps.kept.outputs.answers }}
+          restore-keys: kept-${{ steps.kept.outputs.national }}-
+      # It stops on any record that fails, a national one too, and when it can't see what is published. GitHub merges the pull request into main, so main is the first parent.
+      - run: ./civic build --release
+        env:
+          CIVIC_BASE: HEAD^1
       - if: needs.plan.outputs.engine == 'yes'
         env:
           CIVIC_OFFLINE: "1"
@@ -129,9 +145,11 @@ jobs:
           npm run check:text
           npm run check:council
           npm run check:openings
+          npm run check:kinds
           npm run check:asks
           npm run check:receipts
           npm run check:calm
+          npm run check:leaving
           npm run check:bills
 
   mcp:

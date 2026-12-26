@@ -1021,6 +1021,54 @@
    "near": "Waldron",
    "as_printed": "0.065",
    "times": 100
+  },
+  {
+   "place": "ks/bonner-springs",
+   "measure": "total",
+   "category": "In Wyandotte County",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Sales Tax Rates",
+   "cell": "M120",
+   "near": "Bonner Springs (Wyandotte County)",
+   "as_printed": "0.0925",
+   "times": 100
+  },
+  {
+   "place": "ks/lake-quivira",
+   "measure": "total",
+   "category": "In Wyandotte County",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Sales Tax Rates",
+   "cell": "M934",
+   "near": "Lake Quivira (Wyandotte County)",
+   "as_printed": "0.075",
+   "times": 100
+  },
+  {
+   "place": "ks/bonner-springs",
+   "measure": "total",
+   "category": "In Wyandotte County",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Sales Tax Rates",
+   "cell": "M120",
+   "near": "Bonner Springs (Wyandotte County)",
+   "as_printed": "0.0925",
+   "times": 100
+  },
+  {
+   "place": "ks/lake-quivira",
+   "measure": "total",
+   "category": "In Wyandotte County",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Sales Tax Rates",
+   "cell": "M940",
+   "near": "Lake Quivira (Wyandotte County)",
+   "as_printed": "0.075",
+   "times": 100
   }
  ],
  "replay": [

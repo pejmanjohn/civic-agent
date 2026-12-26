@@ -23,7 +23,8 @@ const three = {
   close: "ny/dolgeville",
   rename: { id: "ny/dobbs-ferry", name: "Dobbs Ferry Village" },
 };
-const named = ["fl/doral", "ny/dolgeville", "ny/dobbs-ferry", "ks/dodge-city"];
+// The last one carries the notes that the server needs to be there (src/needs.ts).
+const named = ["fl/doral", "ny/dolgeville", "ny/dobbs-ferry", "ks/dodge-city", "nd/fargo"];
 const nicknames = readFileSync("../registry/nicknames.tsv", "utf8").trim().split(/\r?\n/).slice(1).map((line) => line.split("\t")[1]);
 
 // Two builds: the country as it was, and the same after one place opened, one closed and one got another name.
@@ -120,16 +121,28 @@ console.log(JSON.stringify(result));
 // The national database goes through the real loader. Washington is one small table. With FORGET, the loader
 // is one that doesn't keep the site's numbers, as it was before.
 const loader = `import { execFileSync } from "node:child_process";
-import { rmSync } from "node:fs";
-import { resolve } from "node:path";
+import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { seal } from "./sync.mjs";
 const [, , flag, code, path] = process.argv;
 if (code === "us") {
-  const env = { ...process.env, MCP_BUILD: resolve("../build") };
+  // The publisher doesn't publish a build that says it is made up, so the one it is given here doesn't say so.
+  // It is small all the same, and the real loader hears that from a copy.
+  const build = mkdtempSync(join(tmpdir(), "civic-made-up-"));
+  cpSync(resolve("../build/us.db"), join(build, "us.db"));
+  const small = new DatabaseSync(join(build, "us.db"));
+  small.exec("CREATE TABLE test_country(why TEXT)");
+  small.close();
+  const env = { ...process.env, MCP_BUILD: build };
   if (env.CIVIC_KEYS && !env.FORGET) env.CIVIC_KEYS = resolve(env.CIVIC_KEYS);
   else delete env.CIVIC_KEYS;
-  process.stdout.write(execFileSync(process.execPath, ["scripts/load.mjs", flag, code, resolve(path)], { cwd: ${JSON.stringify(resolve("."))}, env }));
+  try {
+    process.stdout.write(execFileSync(process.execPath, ["scripts/load.mjs", flag, code, resolve(path)], { cwd: ${JSON.stringify(resolve("."))}, env }));
+  } finally {
+    rmSync(build, { recursive: true });
+  }
 } else {
   rmSync(path, { force: true });
   const db = new DatabaseSync(path);
@@ -158,10 +171,16 @@ test("published, the rows written are only those of the three places, and a load
   writeFileSync(join(mcp, "state.json"), JSON.stringify({ live: first, db: [], versions: { [first]: [] } }));
   const account = () => JSON.parse(readFileSync(join(mcp, "state.json")));
   const env = { PATH: root, CLOUDFLARE_API_TOKEN: "pretend" };
-  const publish = async (build, extra = {}) => {
+  const publish = async (build, extra = {}, madeUp = false) => {
     cpSync(join(build, "us.db"), join(root, "build/us.db"));
+    if (!madeUp) {
+      const given = new DatabaseSync(join(root, "build/us.db"));
+      given.exec("DROP TABLE test_country");
+      given.close();
+    }
     const options = { cwd: mcp, env: { ...env, ...extra }, maxBuffer: 1 << 26 };
-    await run(process.execPath, ["--import", "./mock.mjs", "scripts/publish.mjs", "--prepare"], options);
+    const prepared = await run(process.execPath, ["--import", "./mock.mjs", "scripts/publish.mjs", "--prepare"], options).catch((error) => error);
+    if (prepared.code) return { ...prepared, written: {} };
     const was = Object.fromEntries(account().db.map((d) => [d.name, d.written ?? 0]));
     const done = await run(process.execPath, ["--import", "./mock.mjs", "scripts/publish.mjs", "--prepared"], options).catch((error) => error);
     // What the pretend Cloudflare counted, for each of its databases, in this publish.
@@ -169,6 +188,11 @@ test("published, the rows written are only those of the three places, and a load
     return { ...done, written };
   };
   const national = (written) => Object.entries(written).filter(([name, n]) => name.startsWith("civic-us-") && n).map(([, n]) => n);
+
+  // A build that says it is the made-up country is never published, whatever else is right about it.
+  const refused = await publish(before, {}, true);
+  assert.match(refused.stderr, /^Not published\. This build says that it is the made-up country of the tests/m);
+  assert.deepEqual(account().db, []);
 
   // The first publish fills one pair. The second, with one more name changed, has to fill the other pair.
   const [filled] = national((await publish(before)).written);
@@ -242,4 +266,40 @@ test("every table the server reads is in the test country's databases", { skip: 
   for (const name of ["places", "observations", "figures", "catalogue", "holds"]) assert.ok(reads(source).has(name), name);
   assert.equal(lacking(source + "\nconst sql = `SELECT a FROM nobody_made_this WHERE b=?`;", held, people), "nobody_made_this");
   assert.equal(lacking("`WITH top AS (SELECT 1 FROM places) SELECT * FROM top JOIN json_each(?)` and words: FROM and IN", ["places"]), undefined);
+});
+
+// The server compares and ranks by rules that lean on rows of certain kinds (src/needs.ts). A build that lost
+// them would look right and answer wrong, so the loader refuses it, whoever loads and wherever to.
+test("a national build without the rows the server needs is refused before anything is written", { skip }, async () => {
+  for (const [gone, says] of [
+    ["kind='jumps'", /has 0 notes on totals that jump from one year to the next and the server needs at least 1,/],
+    ["kind='contradicts'", /has 0 notes on figures that another official number contradicts and the server needs at least 1,/],
+  ]) {
+    const build = join(folder, "needs-" + says.source.length);
+    mkdirSync(build);
+    cpSync(".local/us.db", join(build, "us.db"));
+    const db = new DatabaseSync(join(build, "us.db"));
+    db.exec("DELETE FROM notes WHERE " + gone);
+    db.close();
+    const env = { ...process.env, FIXTURE_TEST: "", MCP_BUILD: build, MCP_LOCAL_STATE: join(build, "state") };
+    for (const how of [["--file", "us", join(build, "out.db")], ["--local", "us"]])
+      await assert.rejects(run(process.execPath, ["scripts/load.mjs", ...how], { env }), (error) => says.test(error.stderr) && /src\/needs\.ts/.test(error.stderr), how[0]);
+    assert.ok(!existsSync(join(build, "state", "v3", "d1")) || !readdirSync(join(build, "state", "v3", "d1", "miniflare-D1DatabaseObject")).some((f) => f.endsWith(".sqlite") && f !== "metadata.sqlite" && new DatabaseSync(join(build, "state", "v3", "d1", "miniflare-D1DatabaseObject", f)).prepare("SELECT count(*) n FROM sqlite_schema WHERE name='places'").get().n), "no local database got a row");
+  }
+});
+
+test("a build that doesn't say it is made up needs as many rows as a real country has, so one that lost most of a table is refused", { skip }, async () => {
+  const build = join(folder, "floor");
+  mkdirSync(build);
+  cpSync(".local/us.db", join(build, "us.db"));
+  const db = new DatabaseSync(join(build, "us.db"));
+  const places = db.prepare("SELECT count(*) n FROM places").get().n;
+  db.exec("DROP TABLE test_country");
+  db.close();
+  // The test country has every place of the real one, and so enough names. It has a few notes where a real build has 76,000.
+  assert.ok(places > 90_000);
+  const env = { ...process.env, FIXTURE_TEST: "", MCP_BUILD: build };
+  await assert.rejects(run(process.execPath, ["scripts/load.mjs", "--file", "us", join(build, "out.db")], { env }), (error) =>
+    /Nothing was written, because the national data has \d notes on totals that jump from one year to the next and the server needs at least 1,000,/.test(error.stderr));
+  assert.ok(!existsSync(join(build, "out.db")) || !new DatabaseSync(join(build, "out.db")).prepare("SELECT 1 FROM sqlite_schema WHERE name='civic_release'").get(), "the file was never finished");
 });

@@ -83,6 +83,7 @@ def parser() -> argparse.ArgumentParser:
         sheet={"default": "", "help": "of a spreadsheet, or each: every sheet with these columns"}, header_row={"type": int, "default": 0, "metavar": "4", "help": "the row with the columns' names"},
         where={"action": "append", "default": [], "metavar": "COLUMN=VALUE", "help": "only the rows that say this"}, inside={"default": "", "metavar": "NAME", "help": "the file inside a ZIP"},
         doc={"default": "", "help": "the document's id in proof.json"})
+    add("words", words, "count what the headline and \"leaves_out\" have to say, and look at the numbers in them", one)
     add("check", check, "everything a machine can check. With no name, every source", ("names", {"nargs": "*", "help": "such as id/boise/budget"}),
         online={**yes, "help": "also open the official documents and look for each number"},
         changed={**yes, "help": "only what this branch changes, and nothing outside one folder"}, json=yes)
@@ -368,6 +369,20 @@ def match(args):
     return code
 
 
+def words(args):
+    from engine import words as writer
+    if _open_elsewhere(args.name):
+        return 2
+    folders, missing = _folders([args.name])
+    if missing or len(folders) != 1:
+        return _stop(f"Give one source, such as id/boise/budget. Start one with: ./civic new {args.name} --numbers")
+    from engine import source
+    try:
+        print(writer.show(source.source_id(folders[0])))
+    except writer.Refused as error:
+        return _stop(str(error))
+
+
 def _folders(names):
     """Source folders for what was typed: a source, a place with all its sources, or a folder path."""
     from engine import source
@@ -409,8 +424,9 @@ def check(args):
         from engine import online
         for result in results:
             online.check(result)
+    blind, old = rules.blind(), rules.old_main() if args.names or args.changed else ""
     if args.json:
-        print(json.dumps({"ok": not before and not any(r.fixes for r in results), "scope": [f.__dict__ for f in before],
+        print(json.dumps({"ok": not before and not blind and not any(r.fixes for r in results), "scope": [f.__dict__ for f in before], **({"main": " ".join(blind) if blind else old} if blind or old else {}),
                           "sources": [rules.as_data(r) for r in results]}, indent=2, ensure_ascii=False))
     else:
         if before:
@@ -418,8 +434,10 @@ def check(args):
             _findings(before)
         elif args.changed:
             print("This branch changes one source folder and nothing else.")
-        _say(results, args.online, bool(args.names or args.changed) and len(folders) < 4)
-    return 1 if before or any(r.fixes for r in results) else 0
+        _say(results, args.online, bool(args.names or args.changed) and len(folders) < 4, blind)
+        if blind or old:
+            print("\n" + ("\n".join(blind) if blind else old))
+    return 1 if before or blind or any(r.fixes for r in results) else 0
 
 
 def _findings(findings):
@@ -428,22 +446,23 @@ def _findings(findings):
     print()
 
 
-def _say(results, online, full):
-    _findings_of(results, online, full)
+def _say(results, online, full, blind=None):
+    _findings_of(results, online, full, blind)
     for r in results if full else ():
         if r.id.endswith("/taxes-who-gets-it") and r.source and not r.fixes:
             from engine import receipts
             print(receipts.preview(r.source.folder) + "\n")
-    _next_step(results, online, full)
+    _next_step(results, online, full, blind)
 
 
-def _findings_of(results, online, full):
+def _findings_of(results, online, full, blind):
+    from engine import compare
     for r in results:
         if not (r.findings or full):
             continue
-        amount = f"{r.figures:,} figures" if r.figures else f"{len(r.source.entries)} dated items" if r.source and r.source.entries else "a link, no numbers"
+        amount = compare.line(r.numbers).rstrip(".") if online and r.numbers["all"] else f"{r.figures:,} figures" if r.figures else f"{len(r.source.entries)} dated items" if r.source and r.source.entries else "a link, no numbers"
         if not r.findings:
-            print(f"{r.id}: good. {amount}. Nothing to fix.")
+            print(f"{r.id}: {amount}. Not compared with what is published." if blind else f"{r.id}: good. {amount}. Nothing to fix.")
             continue
         print(f"{r.id}: {len(r.fixes)} to fix, {len(r.looks)} worth a look. {amount}.")
         if r.fixes:
@@ -454,11 +473,11 @@ def _findings_of(results, online, full):
             _findings(r.looks)
 
 
-def _next_step(results, online, full):
+def _next_step(results, online, full, blind):
     bad = sum(bool(r.fixes) for r in results)
     if len(results) > 1:
-        print(f"{len(results)} sources, {sum(r.figures for r in results):,} figures. " + (f"{bad} have something to fix." if bad else "Nothing to fix."))
-    elif len(results) == 1 and full:
+        print(f"{len(results)} sources, {sum(r.figures for r in results):,} figures. " + (f"{bad} have something to fix." if bad else "Not compared with what is published." if blind else "Nothing to fix."))
+    elif len(results) == 1 and full and (bad or not blind):
         name = results[0].id
         if bad:
             print(f"Fix these, then run again: ./civic check{' --online' * online} {name}")
@@ -481,6 +500,8 @@ def report(args):
     if missing or len(folders) != 1:
         return _stop(f"Give one source, such as id/boise/budget. There is no source at places/{args.name}/." if missing else
                      "Give one source: " + ", ".join(str(f.relative_to(rules.source.PLACES)) for f in folders[:6]))
+    if rules.blind():
+        return _stop("\n".join(rules.blind()))
     result = rules.check(folders[0], rules.survey())
     if result.source is None:
         _findings(result.fixes)
@@ -514,6 +535,8 @@ def send(args):
     if missing or len(folders) != 1:
         return _stop(f"There is no source at places/{args.name}/. Start one with: ./civic new {args.name}" if missing else
                      "Send one at a time: " + ", ".join(str(f.relative_to(rules.source.PLACES)) for f in folders[:6]))
+    if rules.blind():
+        return _stop("\n".join(rules.blind()) + "\nNothing has been sent.")
     start.keep_line(folders[0])
     result, seen = rules.check(folders[0], rules.survey()), None
     if not result.fixes:

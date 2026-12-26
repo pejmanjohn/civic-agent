@@ -5,8 +5,8 @@
   "records": [
     "results"
   ],
-  "covers": "EPA's September 2026 records for 49,000 active community water systems, whoever owns them. A system is matched to a city when EPA's map of its area covers a quarter of the city or more. Every system also counts in the county EPA lists. City numbers cover the whole system.",
-  "leaves_out": "Private wells, and systems that only sell to others. EPA draws some areas itself, so a few may be wrong. Reports can arrive late. Zero means EPA lists no such violation. These records can't tell you whether your tap water is safe today.",
+  "covers": "EPA's September 2026 records for 49,000 active community water systems, whoever owns them. On tribal land the EPA itself watches over most of them, and the Navajo Nation over its own. We match a system to a city by its name, by EPA's list of cities served, or by EPA's map and one more sign.",
+  "leaves_out": "Private wells, 216 systems that only sell to others or have no count of people, and 133 that no longer report. Where only EPA's map gives a place a system, we say so. EPA draws some areas itself, so a few are wrong. City numbers cover the whole system. Reports can arrive late. Zero means EPA lists no such violation. These records can't tell you whether your tap water is safe today.",
   "updates": "quarterly",
   "next": "2027-01-31",
   "retrieved": "2026-12-24",
@@ -19,7 +19,7 @@
       "basis": "context",
       "unit": "people",
       "label": "People served by the water system",
-      "definition": "EPA's count of the people the whole system serves, inside and outside the city. A city can have more than one system."
+      "definition": "EPA's count of the people the whole system serves, inside and outside the city. A city can have more than one system. The system carries the city's name unless a note says how else we know it."
     },
     "health_violations": {
       "record": "results",
@@ -53,13 +53,45 @@
       "label": "Other violations in five years, such as late reports and notices",
       "definition": "All others EPA lists from October 2021 through September 2026: a report or notice that was late, missing or incomplete. None is a broken health rule or a missed test. The category says what it was."
     },
+    "may_serve": {
+      "record": "results",
+      "topic": "water",
+      "basis": "context",
+      "unit": "people",
+      "label": "People served by a system that may serve this place",
+      "definition": "Only EPA's map links this system to the place, or EPA's map and its list of cities served name two different ones. So we can't say that it's the place's own system. The water bill says which one it is."
+    },
+    "may_serve_violations": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Health violations at a system that may serve this place",
+      "definition": "Health violations in five years at the system that has most of the place in its area on EPA's map. Nothing else in EPA's files links the two. Only for places of 10,000 people or more."
+    },
+    "may_serve_open": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Health violations still open at a system that may serve this place",
+      "definition": "Of those violations, how many EPA still listed as unresolved in September 2026."
+    },
+    "may_serve_missed": {
+      "record": "results",
+      "topic": "water",
+      "basis": "count",
+      "unit": "count",
+      "label": "Missed or late tests at a system that may serve this place",
+      "definition": "Violations for required tests that weren't done or weren't reported on time, in the same five years at the same system."
+    },
     "systems": {
       "record": "results",
       "topic": "water",
       "basis": "count",
       "unit": "count",
       "label": "Community water systems",
-      "definition": "Water systems that serve people's homes all year, counted in every county EPA lists for them. A system has at least 15 connections or 25 residents."
+      "definition": "Water systems that serve people's homes all year, counted in every county and for the tribe EPA lists for them. A system has at least 15 connections or 25 residents."
     },
     "systems_violating": {
       "record": "results",
@@ -85,5 +117,12 @@
       "label": "Water systems with no health violation that missed a test",
       "definition": "Community water systems with no health violation in the five years, but at least one test of the water that wasn't done or wasn't reported on time."
     }
+  },
+  "not_private": {
+    "Aqua PA Bristol (PA1090001)": "A water utility, listed by EPA",
+    "Aqua PA Main System (PA1460073)": "A water utility, listed by EPA",
+    "Bell Arthur Water Corp (NC0474045)": "A water utility named after the community of Bell Arthur, listed by EPA",
+    "Cal AM - Lincoln Oaks (CA3410013)": "California American Water, a utility listed by EPA",
+    "Harry S Truman PWSD 2 (MO1024247)": "A public water supply district in Missouri, listed by EPA"
   }
 }

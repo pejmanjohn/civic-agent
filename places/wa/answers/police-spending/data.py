@@ -34,6 +34,9 @@ LOCAL = f"""
         WHERE f.measure_id = 'wa/results-crime/police_officers' AND g.kind IN ('city', 'county')
     ), types AS (
         SELECT government_id AS id, period, category AS type, value FROM figures WHERE measure_id = 'wa/spending-local-accounts/local_police_spending' AND category <> ''
+    ), untold AS (  /* Places whose parts are not all shown, because one of them would be the pay of one person. */
+        SELECT t.id FROM types t JOIN figures w ON w.government_id = t.id AND w.period = t.period AND w.measure_id = 'wa/spending-local-accounts/local_police_spending' AND w.category = ''
+        WHERE t.period IN ('{FIRST}', '{LAST}') GROUP BY t.id, t.period HAVING ABS(SUM(t.value) - MAX(w.value)) > 1
     ), activity AS (
         SELECT government_id AS id, period, category AS type, value FROM figures WHERE measure_id = 'wa/spending-police/local_police_activity' AND government_id <> '{SEATTLE}'
     ), police AS (
@@ -93,8 +96,8 @@ def build(db: Database) -> PageData:
     grew = lambda column, start=FIRST, end=LAST: f"SELECT 100 * ({at(column, end)} / {at(column, start)} - 1)"
     needed = lambda column: f"{price} * {at(column, LAST, 'residents')} / {at(column, FIRST, 'residents')}"
     extra = f"({at('everywhere', LAST)} - {at('everywhere', FIRST)})"
-    part = lambda *kinds: f"((SELECT SUM(value) FROM types WHERE type IN {kinds + ('',)} AND period = '{LAST}') - (SELECT SUM(value) FROM types WHERE type IN {kinds + ('',)} AND period = '{FIRST}'))"
-    cents = lambda *kinds: LOCAL + f"SELECT 100 * {part(*kinds)} / {extra}"
+    rise = lambda source: f"((SELECT SUM(value) FROM {source} AND period = '{LAST}' AND id NOT IN (SELECT id FROM untold)) - (SELECT SUM(value) FROM {source} AND period = '{FIRST}' AND id NOT IN (SELECT id FROM untold)))"
+    cents = lambda *kinds: LOCAL + f"SELECT 100 * {rise(f'types WHERE type IN {kinds + (str(),)}')} / {rise(f'spent WHERE category = {POLICE!r}')}"
     duty = lambda kind, year: f"(SELECT SUM(value) FROM activity WHERE type = '{kind}' AND period = '{year}')"
     # Vancouver and Kitsap County moved most of their police costs into administration in 2024.
     office = lambda year: ("SELECT 100 * SUM(a.value * (a.type = 'Administration')) / (SELECT SUM(value) FROM spent WHERE category = '" + POLICE + f"' AND period = '{year}' "
@@ -136,6 +139,7 @@ def build(db: Database) -> PageData:
         ("state_rate", "count", LAST, "wa/spending-police-pay", (rate("Washington"),)),
         ("us_rate", "count", LAST, "wa/spending-police-pay", (rate("United States"),)),
         # Where the money went. Cents of every extra dollar, because a percent here reads like the size of a raise.
+        ("untold", "count", span, "wa/spending-local-accounts", (LOCAL + "SELECT COUNT(DISTINCT id) FROM untold",)),
         ("people_cents", "count", span, "wa/spending-local-accounts", (cents("Salaries", "Benefits"),)),
         ("pay_cents", "count", span, "wa/spending-local-accounts", (cents("Salaries"),)),
         ("benefit_cents", "count", span, "wa/spending-local-accounts", (cents("Benefits"),)),

@@ -104,6 +104,9 @@ And {no_police} of cities reported no police bill at all. Somebody else may do t
 
 ## Dates and other fixed labels
 
+- 1 city in 10
+- 1 town in 4
+- 1 county in 10
 - 2021
 - 2022
 - 2017

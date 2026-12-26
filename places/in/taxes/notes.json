@@ -976,5 +976,389 @@
     "period": "2025",
     "kind": "as_filed",
     "note": "The state's file shows this rate going from 0.5798 in 2024 to 1.5151 in 2025. Most of the change is in one fund, Debt service: $0, then $100,807."
+  },
+  {
+    "place": "in/cedar-creek-township-allen-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/cedar-creek-township-allen-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/center-township-hendricks-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/center-township-hendricks-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/floyd-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/floyd-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/floyd-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/floyd-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/fulton-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/fulton-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/fulton-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/fulton-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/greene-township-st-joseph-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/greene-township-st-joseph-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/hensley-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/hensley-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/jordan-township-warren-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/jordan-township-warren-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/jordan-township-warren-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/jordan-township-warren-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/kent-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/kent-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/kent-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/kent-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/madison-township-carroll-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/madison-township-carroll-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/morgan-township-harrison-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/morgan-township-harrison-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/nevins-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/nevins-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/noble-township-rush-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/noble-township-rush-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/prairie-creek-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/prairie-creek-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/seelyville",
+    "measure": "levy",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/seelyville",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/shawnee-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/shawnee-township",
+    "measure": "levy",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/shawnee-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/shawnee-township",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/sugar-creek-township-montgomery-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/sugar-creek-township-montgomery-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2024",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/tippecanoe-township-carroll-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/tippecanoe-township-carroll-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/union-township-benton-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/union-township-benton-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2026",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/walker-township-jasper-county",
+    "measure": "levy",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
+  },
+  {
+    "place": "in/walker-township-jasper-county",
+    "measure": "rate",
+    "category": "",
+    "period": "2025",
+    "kind": "as_filed",
+    "note": "The state's file prints 0 for this year and a tax for another. It doesn't say why."
   }
 ]

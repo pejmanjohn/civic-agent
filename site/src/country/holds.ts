@@ -6,7 +6,7 @@ import type { Item } from '../scripts/find.ts';
 /** `asks` has {} where the place goes. `words` are what somebody types for it, and need not be in the question. */
 interface Hold { id: string; about: string; asks: string; words: string; /** As somebody would say it about their own town, for the first screen. */ here?: string }
 export const HOLDS: Hold[] = [
-  { id: 'property-tax-over-time', about: 'Property tax', asks: 'Is property tax going up{}?', words: 'property taxes levy levies house raised increase assessment' },
+  { id: 'property-tax-why', about: 'Property tax', asks: 'Why is property tax going up{}?', words: 'property taxes levy levies house raised increase assessment' },
   { id: 'tax-bill', about: 'Property tax', asks: 'What does a typical homeowner pay in property tax{}?', words: 'property taxes house', here: 'What do people here pay in property tax?' },
   { id: 'crime', about: 'Crime', asks: 'Is violent crime going up or down{}?', words: 'crime crimes criminals violent violence safe safer safety dangerous murders shootings guns robbery assault', here: 'Is crime going up or down here?' },
   { id: 'property-crime', about: 'Theft', asks: 'Is property crime going up or down{}?', words: 'crime theft thefts stolen stealing burglary break ins cars broken' },
@@ -23,7 +23,6 @@ export const HOLDS: Hold[] = [
   { id: 'fire', about: 'Fire', asks: 'How much is spent on fire protection{}?', words: 'fire firefighters station department' },
   { id: 'biggest', about: 'Spending', asks: 'What gets the most money{}?', words: 'money taxes spend spending budget most biggest' },
   { id: 'spending-over-time', about: 'Spending', asks: 'Is more or less being spent than before{}?', words: 'spend spending budget money cuts total' },
-  { id: 'debt', about: 'Debt', asks: 'How much is owed{}?', words: 'debt owes owe bonds loans broke bankrupt' },
   { id: 'parks', about: 'Parks', asks: 'How much is spent on parks and recreation{}?', words: 'parks recreation' },
   { id: 'people-over-time', about: 'People', asks: 'Are more or fewer people living{}?', words: 'population people growing shrinking moving leaving town size' },
   { id: 'income', about: 'Income', asks: 'What do people earn{}?', words: 'income earn salary wages money pay median' },
@@ -37,7 +36,7 @@ export const HOLDS: Hold[] = [
 ];
 /** The three on the first screen. Only what we answer today for nearly every town: a question we can't answer never stands
     there. "Why is my property tax going up?" is what most people
-    tap, and it comes first as soon as its answer is good. Until then the list below asks if it is, which we can say. */
+    tap, and it comes first as soon as its answer is good. The list below has it. */
 export const FIRST = ['tax-bill', 'crime', 'students-over-time'].map((id) => HOLDS.find((h) => h.id === id)!);
 /** Said when nothing we hold fits what somebody typed. */
 export const KNOWS = 'No match. We know about taxes, spending, schools, crime, water, homes, jobs and votes.';

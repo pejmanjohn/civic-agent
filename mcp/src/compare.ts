@@ -20,6 +20,7 @@ import {
   type Subject,
   type Why,
 } from "./subjects.ts";
+import { unsure } from "./unsure.ts";
 
 export type One = {
   pk: number;
@@ -202,6 +203,8 @@ const redrawn: Why = {
   few: "whose borders have changed since then",
 };
 function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined, place: One, beside?: Home) {
+  const off = unsure(s.id, place.kind);
+  if (off) return { why: off, few: "whose number is too often wrong" };
   if (!got) return;
   const mine = Object.fromEntries(Object.entries(s.series(year)).map(([k, one]) => [k, got[slot(one)]]));
   if (Object.values(mine).some((row) => row?.status === "likely_error")) return doubted;

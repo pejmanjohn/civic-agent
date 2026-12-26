@@ -1,0 +1,3 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date
+wa,long_term_care_month,Adult residential care,fiscal_year,FY2026,2755,4721,,"Rate Setting Board briefing book, July 15, 2026, PDF page 44",The two kinds of care were interchanged. The table has assisted living in the fourth column and adult residential care in the fifth.,2026-12-25
+wa,long_term_care_month,Assisted living,fiscal_year,FY2026,4721,2755,,"Rate Setting Board briefing book, July 15, 2026, PDF page 44",The two kinds of care were interchanged. The table has assisted living in the fourth column and adult residential care in the fifth.,2026-12-25

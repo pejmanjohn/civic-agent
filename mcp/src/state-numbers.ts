@@ -1,5 +1,6 @@
-import type { Book } from "./book.ts";
+import { inYear, type Book } from "./book.ts";
 import type { Databases } from "./data.ts";
+import type { Period } from "./wording.ts";
 
 /* What a state's own file has and no national record does, by the thing people ask for. The files have words of their own:
    Ohio's riders are "students who ride a school bus", and Texas calls a debt "bonds still to be repaid". Looking for the
@@ -23,6 +24,7 @@ const measures: Record<string, string[]> = {
   fire: ["mi/spending/fire", "mi/spending/police_fire_joint"],
   "property-tax": ["nj/budget/levy", "il/taxes/billed"],
   debt: ["tx/taxes-debt/owed", "nj/budget/debt"],
+  staff: ["nj/budget/staff"],
   spending: [
     "nj/budget/approved",
     "mi/spending/spending",
@@ -43,19 +45,28 @@ const reported: Record<string, string> = Object.fromEntries(
 export function byName(id: string, typed: string | undefined, b: Book) {
   if (!typed || !has("school-score", b)) return id;
   if (["reading", "math"].includes(id))
-    return /\b(?:read\w*|english|writ\w*|literacy|math\w*)\b/i.test(typed) ? id : "school-score";
+    return /\b(?:read\w*|english|writ\w*|literacy|math\w*)\b/i.test(typed)
+      ? id
+      : "school-score";
   // "Does Houston ISD have a good rating" is about nothing else that has a rating.
   const rated =
-    b.kind === "school" && /\b(?:rat(?:ed|ings?)|grade|report card|accountability)\b/i.test(typed);
-  return id === "narrower" && rated && !/\b(?:bond|credit)\b/i.test(typed) ? "school-score" : id;
+    b.kind === "school" &&
+    /\b(?:rat(?:ed|ings?)|grade|report card|accountability)\b/i.test(typed);
+  return id === "narrower" && rated && !/\b(?:bond|credit)\b/i.test(typed)
+    ? "school-score"
+    : id;
 }
 const stateOf = (b: Book) => b.id.split("/")[0];
 /** docs/format.md calls what one government charges `levy` in every <state>/taxes, so the next state's file is found by itself.
     New Jersey's counts the county, the schools and the town together. */
 function named(id: string, b: Book) {
   const state = stateOf(b);
-  const own = id === "property-tax" && state !== "nj" ? [state + "/taxes/levy"] : [];
-  return [...(measures[id] ?? []).filter((m) => m.startsWith(state + "/")), ...own];
+  const own =
+    id === "property-tax" && state !== "nj" ? [state + "/taxes/levy"] : [];
+  return [
+    ...(measures[id] ?? []).filter((m) => m.startsWith(state + "/")),
+    ...own,
+  ];
 }
 const has = (id: string, b: Book) => named(id, b).length > 0;
 
@@ -74,11 +85,36 @@ export type StateNumber = {
   before?: { period: string; value: number };
   /** How many crimes were reported in the same year. */
   reported?: number;
+  /** The year that was asked for isn't there, so this is the newest. */
+  missed?: true;
 };
+/** The one of the year that somebody asked for, with the year before it. */
+function ofYear(list: StateNumber[], asked?: Period): StateNumber | undefined {
+  const at = asked
+    ? list.findLastIndex((r) =>
+        inYear({ period: r.period, through: "" }, asked),
+      )
+    : -1;
+  const i = at < 0 ? list.length - 1 : at;
+  return (
+    list[i] && {
+      ...list[i],
+      ...(i > 0 && { before: list[i - 1] }),
+      ...(asked && at < 0 && { missed: true as const }),
+    }
+  );
+}
 const dbOf = (env: Databases, b: Book) =>
-  (env as unknown as Record<string, D1Database | undefined>)["DB_" + stateOf(b)];
+  (env as unknown as Record<string, D1Database | undefined>)[
+    "DB_" + stateOf(b)
+  ];
 
-export async function stateNumber(env: Databases, b: Book, id: string): Promise<StateNumber | undefined> {
+export async function stateNumber(
+  env: Databases,
+  b: Book,
+  id: string,
+  asked?: Period,
+): Promise<StateNumber | undefined> {
   const db = dbOf(env, b);
   if (!db || !has(id, b)) return;
   const { results } = await db
@@ -93,8 +129,10 @@ export async function stateNumber(env: Databases, b: Book, id: string): Promise<
     .bind(b.id, JSON.stringify(named(id, b)))
     .all<StateNumber>();
   for (const measure of named(id, b)) {
-    const list = results.filter((r) => r.measure_id === measure && !(notNone.has(id) && !r.value));
-    const last = list.at(-1);
+    const list = results.filter(
+      (r) => r.measure_id === measure && !(notNone.has(id) && !r.value),
+    );
+    const last = ofYear(list, asked);
     if (!last) continue;
     const all =
       reported[measure] &&
@@ -104,14 +142,67 @@ export async function stateNumber(env: Databases, b: Book, id: string): Promise<
         )
         .bind(b.id, reported[measure], last.period)
         .first<number>("value"));
-    return { ...last, ...(list.length > 1 && { before: list.at(-2) }), ...(all && { reported: all }) };
+    return { ...last, ...(all && { reported: all }) };
   }
 }
 
-export type Votes = { period: string; approved: Prop[]; down: Prop[]; publisher: string; url: string };
+/** The lines of a budget that are exactly one of our subjects. "Personnel and police oversight" isn't the police. */
+const lines: Record<string, string[]> = {
+  spending: [""],
+  budget: [""],
+  police: ["police"],
+  fire: ["fire"],
+  parks: ["parks and recreation", "parks"],
+  libraries: ["library", "libraries"],
+};
+/** What a place planned to spend in one year, by its own budget or by its state's list of them. */
+export async function plannedFor(
+  env: Databases,
+  b: Book,
+  id: string,
+  asked: Period,
+): Promise<StateNumber | undefined> {
+  const db = dbOf(env, b);
+  if (!db || !lines[id]) return;
+  const { results } = await db
+    .prepare(
+      `SELECT f.measure_id,f.category,f.period,f.period_type,f.value,m.unit,m.label,m.definition,s.publisher,s.url
+      FROM figures f JOIN measures m ON m.id=f.measure_id JOIN sources s ON s.id=m.source_id
+      WHERE f.government_id=?1 AND (f.measure_id LIKE ?2 OR f.measure_id=?3) AND lower(f.category) IN (SELECT value FROM json_each(?4))
+        AND m.unit='usd' AND f.status<>'partial'
+        AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.government_id=f.government_id AND n.measure_id=f.measure_id
+          AND n.category=f.category AND n.period=f.period AND n.kind IN ('likely_error','partial'))
+      ORDER BY f.measure_id NOT LIKE '%/approved',f.measure_id,f.period`,
+    )
+    .bind(
+      b.id,
+      `${b.id}/budget/%`,
+      stateOf(b) + "/budget/approved",
+      JSON.stringify(lines[id]),
+    )
+    .all<StateNumber>();
+  for (const measure of new Set(results.map((r) => r.measure_id))) {
+    const found = ofYear(
+      results.filter((r) => r.measure_id === measure),
+      asked,
+    );
+    if (found && !found.missed) return found;
+  }
+}
+
+export type Votes = {
+  period: string;
+  approved: Prop[];
+  down: Prop[];
+  publisher: string;
+  url: string;
+};
 type Prop = { what: string; value: number; yes?: number; no?: number };
 /** The newest vote on borrowing: what each question was for, and how much it allowed. Only Texas lists them. */
-export async function bondVotes(env: Databases, b: Book): Promise<Votes | undefined> {
+export async function bondVotes(
+  env: Databases,
+  b: Book,
+): Promise<Votes | undefined> {
   const db = dbOf(env, b);
   if (!db || !b.id.startsWith("tx/")) return;
   const { results } = await db
@@ -138,8 +229,10 @@ export async function bondVotes(env: Databases, b: Book): Promise<Votes | undefi
     .at(-1);
   const now = results.filter((r) => r.period === last);
   if (!last || now.some((r) => r.odd)) return;
-  const of = (name: string) => now.filter((r) => r.measure_id === "tx/elections/" + name);
-  const votes = (name: string, c: string) => of(name).find((r) => r.category === c)?.value;
+  const of = (name: string) =>
+    now.filter((r) => r.measure_id === "tx/elections/" + name);
+  const votes = (name: string, c: string) =>
+    of(name).find((r) => r.category === c)?.value;
   const props = (name: string) =>
     of(name).map((r) => ({
       what: r.category.replace(/^[^:]*: /, "").replace(/\.$/, ""),

@@ -1,0 +1,6 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date,count
+mn/baudette,levied,City or town,tax_year,2026,841622,791079,mn,"Sheet CityTown, Baudette","The land around the city, which has no town of its own, was added to the city's numbers.",2026-12-25,
+mn/baudette,levied,County,tax_year,2026,745805,478491,mn,"Sheet CityTown, Baudette","The land around the city, which has no town of its own, was added to the city's numbers.",2026-12-25,
+mn/baudette,levied,Schools,tax_year,2026,687194,450882,mn,"Sheet CityTown, Baudette","The land around the city, which has no town of its own, was added to the city's numbers.",2026-12-25,
+mn/baudette,levied,Special districts,tax_year,2026,27056,,mn,"Sheet CityTown, Baudette","The land around the city was added in, and the name left out the city's development areas. It is $25,496 with both in the name.",2026-12-25,
+tx/collin-county,levied,Community college,tax_year,2024,217196181,182218715,tx-districts,The third part of each district’s number,"Districts were sorted by a word in their name, so water districts of “Collin” County counted as the college. The state’s own number says what each is.",2026-12-25,177

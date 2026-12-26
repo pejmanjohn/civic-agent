@@ -80,7 +80,8 @@ def one(folder, into, today, by=1, given=None, run=None, get=None, check=checked
         said["found"] = {id: [n.url, n.how] for id, n in new.items()}
         last = renew.newest(proof)
         ahead, period, renamed, notes = renew.advance(proof, new, into, by)
-        before, docs = rows(folder), {d["id"]: d for d in proof["documents"]}
+        ours_now = renew.record(source.read(folder))
+        before, docs = ours_now.rows, {d["id"]: d for d in proof["documents"]}
         olds = {id: path for id in renamed if (path := kept(docs[id], into))}              # Last time's files, when they can still be had.
         lost = renew.cells(ahead, olds, new, renamed, last, by)
         gone, fresh = names(proof, ahead, new, renamed, olds, into, last)
@@ -113,7 +114,7 @@ def one(folder, into, today, by=1, given=None, run=None, get=None, check=checked
             if renamed:
                 raise renew.Stopped("shape", "The script found no numbers of the next period in the new file.")
             raise renew.Stopped("nothing", "The file with every year in it has no new one yet.")
-        told = renew.told(before, after, meta.get("measures") or {}, ahead)
+        told = renew.told(ours_now, renew.Record(after, ours, ahead, ours_now.notes))
         # A script can have the years written in, and make the right numbers beside a proof that is wrong. Our check reads the official file with the proof alone.
         fixes, looks = check(name)
         if fixes:

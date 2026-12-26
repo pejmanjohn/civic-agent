@@ -27,7 +27,7 @@
     },
     "county_billed": {
       "record": "taxes",
-      "label": "Property taxes billed in all of a county's towns",
+      "label": "Property taxes billed in all of the county's towns",
       "unit": "usd",
       "basis": "levy",
       "definition": "Total levy for county, schools and towns, all towns in the county added together. Special district taxes are not in it."
@@ -37,7 +37,7 @@
       "label": "County government's property taxes",
       "unit": "usd",
       "basis": "levy",
-      "definition": "Net taxes apportioned to the towns for the county, and separately for county library, health service and open space where listed."
+      "definition": "Net taxes apportioned to the towns for the county, and separately for county library, health service and open space where listed. State aid that pays a part of the county tax in Newark and Secaucus is taken off."
     }
   },
   "headline": {

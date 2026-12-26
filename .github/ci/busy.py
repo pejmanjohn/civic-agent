@@ -7,6 +7,7 @@ import heapq
 import json
 import os
 import random
+import re
 import statistics
 import sys
 import tempfile
@@ -163,7 +164,7 @@ class Day:
 
     def check(self, number, name, sha, bad):
         votes = name.endswith("/laws")
-        facts = {"kind": "entries" if votes else "figures", "figures": 0 if votes else 20, "places": 1, "reads": 2 if votes else 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16,
+        facts = {"kind": "entries" if votes else "figures", "figures": 0 if votes else 20, "places": 1, "reads": 2 if votes else 1, "whole": 20, "compared": 20, "differ": 0, "named": 20, "cleared": 0, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16,
                  "tree": sha, "host": "city.gov", "by": ""}
         card = {"source": name, "adds": "x", "publisher": "x", "url": "https://city.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [["title", "x" * 60]] * 20, "official": [], "totals": [],
                 "samples": [["x" * 40, "1", "y" * 90]] * 12, "facts": facts}
@@ -197,7 +198,7 @@ class Day:
         if not said:
             return self.soon(60, self.listen, who, left, thread, since) if self.at - since < timedelta(hours=6) else None
         self.delay["answer"].append((ledger.when(said["created_at"]) - since).total_seconds())
-        draw = said["body"].rpartition("--draw ")[2][:16]
+        draw = (re.match(r"[0-9a-f]+", said["body"].rpartition("--draw ")[2]) or [""])[0]
         if "--draw" not in said["body"]:             # Nothing to read. An agent that keeps going adds a record, and asks again.
             return self.soon(60 if self.apart and "Thank you" in said["body"] else 30 * 60, self.begin, who, left) if left else None
         line = next((json.loads(l) for f in self.files["ledger"] if f.startswith("draws/") for l in self.files["ledger"][f].splitlines() if draw in l and '"done"' not in l), None)

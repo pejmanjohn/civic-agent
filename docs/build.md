@@ -2,6 +2,25 @@
 
 Run `./civic build wa` for the national and Washington databases and static JSON under `build/`. The build checks all sources. During development it lists and skips national sources that fail. Use `--release` to stop on any failure. Set `CIVIC_CACHE` to the folder holding downloaded national files.
 
+## What a build keeps
+
+The first build makes everything. The next one is much shorter, because `build/kept` holds what only national records go into:
+
+| Kept | Made from | Used for |
+| --- | --- | --- |
+| checked | each folder's files, what `main` has of it, the registry, the engine | a folder that passed exactly as it is isn't checked again |
+| national.db | `places/us`, the large national files, the registry, the engine | copied into `us.db` and each state's database |
+| facts.db | national.db | the `facts` table of `us.db` |
+| us-answers | national.db, where the records a page asks about are loaded, the names of Washington's pages | `build/answers/us` |
+
+Each one is kept with a fingerprint of everything it was made from, and of itself. If a file under `engine/`, `registry/`, `records/` or `places/us/` differs in one byte, or Python or SQLite is another version, it is made again. A town's new record changes none of these, so only the checks, `us.db`, that state's database and the site's files are made again. A change to any folder checks every state's and town's folder again, because a check holds a folder against the others.
+
+So the work that is kept may read nothing else. A page about the country sees national records only. If it has to know where a record of the places' own is loaded, its `data.py` says `LOADED = ("results",)` and reads the table `coverage(place, record, own)`. A page that needs more of what states and towns added, such as the property tax receipts, says `ALL_RECORDS = True`: it is made from `us.db` in every build and never kept. The receipts themselves are added to `us.db` in every build too, after the kept sentences. `engine/tests/test_kept.py` watches which files that work opens.
+
+To start from nothing, delete `build/kept`. To see that a change to the build leaves every result as it was, run `python3 -I scripts/sums.py make build before.json` before and after, then `python3 -I scripts/sums.py same before.json after.json`.
+
+On GitHub, `publish.yml` stores `build/kept` between builds of `main`, named by `./civic build --kept`. The check of a pull request, `code.yml`, fetches that folder and can't store one. A pull request that changes the engine, the registry or a national record finds nothing under its name and builds from nothing. GitHub gives a stored folder back to the branch that stored it and to branches made from it, never the other way. So a pull request can't put anything there.
+
 IDs are addresses without the leading slash. A measure ID appends its local name to its source ID. For example, `wa/spending-cities-and-counties/sao_spending` comes from `wa/spending-cities-and-counties`.
 
 ## us.db

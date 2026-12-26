@@ -890,7 +890,7 @@ def build(raw):
     held = {r["place"]: r for r in text_rows(ROOT / "websites" / "checked.csv")}
     for x in data:
         found = held.get(x["id"])
-        if found and x["website"] in (found["was"], found["website"]):
+        if found and (x["website"] or "") in ("", *found["was"].split(), found["website"]):
             x["website"] = found["website"]
     audit(raw, state, data, ccd)
     positions(raw, data)

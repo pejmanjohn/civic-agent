@@ -48,19 +48,19 @@ const isRate = (label: string) => /tax rate/i.test(label);
 export function chartOf(s: Source): Chart | undefined {
   const h = headlineOf(s), m = h?.measure ? s.meta.measures?.[h.measure] : undefined;
   if (!h || !m) return undefined;
-  const mine = s.figures.filter((f) => f.measure === h.measure && f.place === s.place), rate = m.unit === 'percent' && isRate(m.label), unit = rate ? 'usd_per_1000_av' : m.unit === 'usd' || m.unit === 'percent' ? m.unit : 'count';
+  const mine = s.figures.filter((f) => f.measure === h.measure && f.place === s.place), rate = m.unit === 'percent' && isRate(m.label), small = rate && mine.every((f) => Number(f.value) < 1), size = (f: Source['figures'][number]) => Number(f.value) * (small ? 100 : 1), unit = small ? 'cents' : rate ? 'usd_per_1000_av' : m.unit === 'usd' || m.unit === 'percent' ? m.unit : 'count';
   const line = mine.filter((f) => f.category === (h.category ?? '')).sort((a, b) => a.period.localeCompare(b.period)).slice(-10), last = line.at(-1)?.period;
   if (!last) return undefined;
   const { label } = m, dated = (y: string) => (label.includes(y) ? label : `${label}, ${y}`);
   if (line.length > 2) return {
-    kind: 'columns', unit, noun: 'Year', title: h.category ? `${split(h.category)[0]}, year by year` : rate ? `${label} for each $100 of value` : `${label}, year by year`, note: `${h.category ? `${label}. ` : ''}${rate ? 'Dollars for each $100 of property value.' : ''}`.trim(),
-    series: [{ name: label, points: line.map((f) => ({ label: yearOf(f.period, s.meta.year_ends), value: Number(f.value), highlight: f.period === last })) }],
+    kind: 'columns', unit, noun: 'Year', title: h.category ? `${split(h.category)[0]}, year by year` : rate ? `${label} for each $100 of taxable value` : `${label}, year by year`, note: `${h.category ? `${label}. ` : ''}${rate ? `${small ? 'Cents' : 'Dollars'} for each $100 of taxable value.` : ''}`.trim(),
+    series: [{ name: label, points: line.map((f) => ({ label: yearOf(f.period, s.meta.year_ends), value: size(f), highlight: f.period === last })) }],
   };
   const all = mine.filter((f) => f.period === last && f.category && Number(f.value) > 0).sort((a, b) => Number(b.value) - Number(a.value));
   if (all.length < 3) return undefined;
   return {
     kind: 'bars', unit, noun: 'What for', title: dated(yearOf(last, s.meta.year_ends)), note: all.length > 8 ? `The 8 largest of ${all.length}.` : '',
-    series: [{ name: label, points: all.slice(0, 8).map((f) => { const [name, own] = split(f.category); return { label: name, sub: own || undefined, value: Number(f.value), highlight: f.category === h.category }; }) }],
+    series: [{ name: label, points: all.slice(0, 8).map((f) => { const [name, own] = split(f.category); return { label: name, sub: own || undefined, value: size(f), highlight: f.category === h.category }; }) }],
   };
 }
 const drawn = (c: Chart) => `<div class="plot" data-chart="${c.kind}" role="group" aria-label="${esc(describe(c))}">${chartHtml(c)}</div>`;

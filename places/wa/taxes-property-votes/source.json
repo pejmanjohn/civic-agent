@@ -12,7 +12,7 @@
   ],
   "title": "Levy detail: votes, limits and new construction",
   "url": "https://dor.wa.gov/about/statistics-reports/data-statistics/local-taxing-district-levy-detail",
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-25",
   "updates": "Once a year, usually in October, for bills due that year",
   "publications": {
     "2015": "https://dor.wa.gov/sites/default/files/2022-02/All_County_Levy_Detail_2015.xlsx",
@@ -30,12 +30,12 @@
   "measures": {
     "property_tax_by_approval": {
       "basis": "levy",
-      "definition": "All property tax billed for the year, split by who had to approve it. School levies and bonds, bonds of other local governments, ambulance levies and Sound Transit's tax need a public vote by law.",
+      "definition": "All property tax billed for the year, split by who had to approve it. Voters have to approve school levies and bonds, bonds of other local governments, ambulance levies, Sound Transit's tax, and extra levies of fire, hospital, park and other small districts.",
       "label": "Property tax billed, by who approved it",
       "unit": "usd",
       "record": "taxes",
       "topic": "general",
-      "full_definition": "All property tax billed for the year, split by who had to approve it. School levies and bonds, bonds of other local governments, ambulance levies and Sound Transit's tax need a public vote by law. Increases voters approved are counted only when the county bills them on their own line, so the amount voters approved is a minimum. In 2024 about $100 million of Seattle's voter-approved increases was entered in its regular levy, so that year is low. The state school tax is set by the Legislature. Other local levies mix amounts set by councils and boards with increases voters approved that the files do not separate."
+      "full_definition": "All property tax billed for the year, split by who had to approve it. By law voters have to approve school levies and bonds, bonds of other local governments, ambulance levies, Sound Transit's tax, extra levies above the usual limits, such as those of fire and hospital districts, and taxes for park and recreation districts, mosquito control and affordable housing. The last four kinds stand with the other increases voters approved. Those are counted only when the county bills them on their own line, so the amount voters approved is a minimum. In 2024 about $100 million of Seattle's voter-approved increases was entered in its regular levy, so that year is low. Until 2022 all of Bellevue's city tax is one line, which the file calls a lid lift. It is with the other local levies here. The state school tax is set by the Legislature. Other local levies mix amounts set by councils and boards with increases voters approved that the files do not separate."
     },
     "property_tax_growth_room": {
       "basis": "levy",
@@ -49,6 +49,7 @@
     "fire_tax_above_limit": {
       "basis": "levy",
       "definition": "Regular fire and ambulance levies whose limit for that year was above 1%. The Department says the limit is 1% or inflation, whichever is less, unless voters approved an increase.",
+      "full_definition": "Regular fire and ambulance levies whose limit for that year was above 1%. The Department says the limit is 1% or inflation, whichever is less, unless voters approved an increase. Eight entries from 2020 to 2023 with a limit above 50% are left out. They are at most 0.6% of a year's sum.",
       "label": "Fire and ambulance taxes that voters let grow faster than 1%",
       "unit": "usd",
       "record": "taxes",
@@ -61,7 +62,7 @@
       "unit": "usd",
       "record": "about",
       "topic": "general",
-      "full_definition": "Locally assessed real property by use, for taxes due in the year. Values were set the year before. Houses are what the Department calls single family residences. Leaves out business equipment and property the state assesses."
+      "full_definition": "Locally assessed real property by use, for taxes due in the year. Values were set the year before. Houses are what the Department calls single family residences. Leaves out business equipment and property the state assesses. For 2015 the kinds in the state's table add up to $351 million more than its total. We keep its total, and the difference is taken out of farms, land and other property."
     },
     "senior_relief_households": {
       "basis": "count",
@@ -85,5 +86,5 @@
     "about"
   ],
   "beside": "Alongside wa/taxes-local-debt, this source covers levy detail: votes, limits and new construction.",
-  "how": "Extracted from the publisher’s records. See commit 91f6214, source property_tax_votes, extract.py."
+  "how": "Made by extract.py from the state's yearly files. The first version is in commit 91f6214, source property_tax_votes."
 }

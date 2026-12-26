@@ -6,6 +6,34 @@ const partner: Record<string, string> = {
   [WATER + "systems_violating"]: WATER + "systems_unsure",
   [WATER + "systems_open"]: WATER + "systems_unsure",
 };
+/** How we know that a system serves a place. The record has a note where it isn't the name: see extract.py in places/us/results-drinking-water. */
+const mine = /\/(?:people_served|health_violations|still_open|missed_tests|other_violations|may_serve\w*)$/;
+export async function knownBy(
+  db: D1Database,
+  place: string,
+  measure: string,
+  category: string,
+): Promise<string | undefined> {
+  if (!measure.startsWith(WATER) || !mine.test(measure)) return;
+  const may = measure.includes("/may_serve");
+  const note = await db
+    .prepare(
+      `SELECT note FROM notes WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id=?)
+      AND category=? AND kind='context'`,
+    )
+    .bind(
+      place,
+      WATER + (may ? "may_serve" : "people_served"),
+      may || category.startsWith("Water system ") ? category : "",
+    )
+    .first<string>("note");
+  return (
+    note ??
+    (may
+      ? "Only EPA's map links this system to the place, and the map can be wrong. Say what it did about the system, never about the place. The water bill says which system it is."
+      : "By its name: the system carries the name of the place.")
+  );
+}
 const count = (n: number) => n.toLocaleString("en-US");
 const said = (measure: string, n: number) =>
   measure.endsWith("_unsure")
@@ -62,7 +90,7 @@ export async function waterIn(db: D1Database, place: string, name: string): Prom
       ? `The EPA lists a health violation at ${broke === all && all > 1 ? "all of them" : count(broke)} from October 2021 to September 2026${open ? `, and at ${open === broke ? (broke === 1 ? "that one" : "all of those") : count(open)} one is still open` : ""}.`
       : "The EPA lists no health violations there from October 2021 to September 2026.",
     unsure ? said("_unsure", unsure) : "",
-    "Give the town for its own system.",
+    place.startsWith("tribes/") ? "" : "Give the town for its own system.",
   ]
     .filter(Boolean)
     .join(" ");

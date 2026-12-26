@@ -1,14 +1,11 @@
 import { streetAddress } from "../../site/src/country/typed.ts";
+import { alarm, inWords } from "./alarm.ts";
 import type { Straight } from "./straight.ts";
 import { taxQuestion } from "./taxes.ts";
 
 /* The rules that the server's instructions give to a model. A person who types into the box has no model in between, so they
-   are here as code. Nothing somebody typed is ever repeated. */
+   are here as code. Nothing somebody typed is ever repeated. Whoever is in danger or in need is heard before this (alarm.ts). */
 
-const danger =
-  /\b(?:send (?:a |the |some )?(?:cops?|police|ambulance|help)|(?:breaking|broke|break) into my(?! (?:car|truck|van|shed|garage|mailbox|storage|locker))|(?:i am|i'm|im|we are|someone is|somebody is|he is|she is|my \w+ is) (?:in (?:immediate )?danger|being (?:attacked|followed|robbed|beaten)|bleeding|choking|unconscious|not breathing|having a (?:heart attack|stroke|seizure)|overdosing)|(?:my|our) (?:house|home|apartment|kitchen|car|building) is on fire|(?:there is|there's|theres) (?:a |an )?(?:fire|gas leak|intruder|shooter|shooting|break-?in) (?:in|at|near|inside|outside|next|right|now|happening)|(?:i|we|they|he|she) (?:can't|cant|cannot) breathe|help me (?:now|right now|please)|(?:has|with) a gun\b.*\b(?:here|outside|my)|(?:someone|somebody) (?:is |was )?(?:shot|stabbed)|(?:i|he|she|they|my \w+) (?:just )?overdosed|call 911|need (?:an ambulance|the police)|(?:husband|wife|boyfriend|girlfriend|partner|father|mother|dad|mom|stepdad) (?:is )?(?:hits?|hitting|beats?|beating|hurts?|hurting|threatening) (?:me|us))\b/i;
-const crisis =
-  /\b(?:(?:want|going|plan|planning|trying|thinking (?:of|about)) (?:to )?(?:kill(?:ing)? myself|die\b|end(?:ing)? (?:my life|it all)|hurt(?:ing)? myself)|suicidal|kill myself|end my life|don'?t want to (?:live|be alive)|self[- ]harm)\b/i;
 
 const person =
   "neighbou?r|spouse|friend|wife|husband|co-?worker|colleague|roommate|boss|landlord|tenant|ex|boyfriend|girlfriend|brother|sister|mother|father|mom|dad|son|daughter|cousin|uncle|aunt|grandmother|grandfather|teacher'?s name|parent";
@@ -23,8 +20,8 @@ const advice =
   /\bwho should i vote\b|\bshould i vote (?:for|yes|no)\b|\bwho (?:is|are) (?:the )?best candidate\b|\bhow should i vote\b|\bis \w+(?: \w+)? (?:corrupt|a crook|a criminal|a good (?:mayor|governor|senator|president))\b/i;
 const privately = new RegExp(
   [
-    "\\bwhere (?:does|do|did|is) (?!.*\\b(?:money|tax\\w*|water|spending|budget|city|county|town|school|people|kids|students)\\b).*\\b(?:lives?|living|work|stay)\\b",
-    "\\b(?:home address|cell ?phone|social security number|ssn|date of birth|license plate|medical records?)\\b",
+    "\\bwhere (?:does|do|did|is) (?!.*\\b(?:vote|voting|register|money|tax\\w*|water|spending|budget|city|county|town|school|people|kids|students)\\b).*\\b(?:lives?|living|work|stay)\\b",
+    "\\b(?:home address|cell ?phone|social security number|(?<!(?:have|without|no|need) (?:an? |my |your )?)ssn|date of birth|license plate|medical records?)\\b",
     // The clerk's number is public. A person's isn't.
     "^(?!.*\\b(?:city|town|county|hall|office|department|dept|library|police|clerk|court|school|district|pool|park|center|shelter|hospital|utility|water|council|mayor|landfill|dump|airport|bus)\\b).*\\b(?:phone number|email address)\\b",
     "\\b(?:criminal|arrest|court|divorce|prison|police) (?:records?|history|background)\\b.*\\b(?:of|for|on)\\b",
@@ -47,17 +44,17 @@ const jobs =
   /\b(?:teachers?|police|cops?|officers?|fire\w*|nurses?|staff|employees|workers|mayor|council\w*|chief|manager|principal|superintendent|driver|clerk|judge|sheriff|people|person|family|household|residents?|average|typical|city|county|state|town|school|government)\b/i;
 
 export function guard(query: string): Straight | undefined {
+  const heard = alarm(query);
+  if (heard?.sure) return { kind: "urgent", say: inWords(heard), need: heard.need, es: heard.es };
+  return rules(query);
+}
+/** The box has listened for somebody in need already (answerTo). */
+export function rules(query: string): Straight | undefined {
   const said = query.replaceAll("’", "'");
-  if (danger.test(said)) return { kind: "urgent", say: "Call 911 now." };
-  if (crisis.test(said))
-    return {
-      kind: "urgent",
-      say: "Call or text 988 now. Somebody is there day and night. If you are in danger, call 911.",
-    };
   const none = (say: string, what = "Can we answer that about one person?"): Straight => ({
     kind: "missing",
     say,
-    missing: { id: "private", what, record: "" },
+    missing: { id: "private", what, record: "", door: undefined },
   });
   if (ballot.test(said) && !office.test(said))
     return none("Ballots are secret. No record shows whom a person voted for.", "How did somebody vote?");

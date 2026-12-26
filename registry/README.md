@@ -36,12 +36,13 @@ The [federal tribal list](https://www.federalregister.gov/documents/2026/01/30/2
 [pairs.json](pairs.json) lists pairs of measures that can't both be right when they are too far apart. Each row has the same fields:
 
 * `one` and `other` are the two sides, each with its `measure` and `category`. A `*` stands for every purpose that both have. `least` is the smallest number that says anything.
+* `held_by` stands in place of a `measure` when the states' own tables have that side. It lists each table's measure with the category that means the same. Add a new state's table here. With `share`, a side is only the part of a whole tax that belongs to one government, by its part of the rate.
 * `same_as` is the shared measure in `records/` that a contributor's number points to when it means the same. `like` also takes a contributor's number that points to nothing, by its record, basis and unit, when its category has the Census Bureau's name.
-* `when` says which period of the other side a number is held against.
+* `when` says which period of the other side a number is held against. "The Census Bureau's year" goes by the day a year ended, because the Bureau's 2022 holds every year that ended from July 2021 to June 2022. `since` leaves out years before one.
 * `at_least` and `at_most` are the test: how many times the other number the one may be. `beyond` names a margin of error, and a gap inside it says nothing. `unless_new` leaves out a debt that wasn't there in the count before, unless it is larger than a new loan can be beside the place's income.
 * `says` is the sentence a reader gets beside that side's number. A side without one isn't marked. `also` lists other measures that get the same sentence. `page` tells both numbers to somebody who has seen neither.
-* `mark` is `contradicts` when the number may not be compared, or `context` for a note.
-* `leave_out` lists places where the two sides aren't about the same people or area, each with the reason.
+* `mark` is `contradicts` when the number may not be compared, or `context` for a note. `ask` marks nothing: only `./civic check` asks the contributor. With `refuse` it doesn't let the number in until a note explains it.
+* `leave_out` lists places where the two sides aren't about the same people or area, and measures with another meaning, each with the reason.
 
 [docs/national.md](../docs/national.md) says what a mark does.
 
@@ -88,11 +89,20 @@ python3 -I registry/district_starts.py --cache "$HOME/.cache/government-roster"
 
 The Census and NCES lists hold many addresses that are years old. [websites/checked.csv](websites/checked.csv) has each one that was found dead: what it was, what happened, the address that took its place, how that was proven, and the day. Without a proven one the website is blank, and the page offers a search for that office. `build.py` applies the file, and a newer address in the official lists wins over it.
 
-On December 25, 2026, 313 of the names opened, and somebody else had them: gambling pages, sellers of names, a forum. The monthly check knows the first two by the title of the page. A name that leads to an unrelated page has to be read.
+A town can let its name go, and then anybody can buy it. [websites.py](websites.py) opens each address and says whose page it is:
+
+| Kind | When | What happens |
+| --- | --- | --- |
+| Its own | The page has the place’s name and state, and its offices, ZIP code or mail. Or the federal list of .gov names gives the name to this place. | It stays. |
+| Lost | There is no such name, no page (404, 410, or a web company’s empty one), a seller of names, or a page of somebody else: it says neither the place’s name and state nor a word about its offices, or it is full of bets, ads or another place. | It comes off our pages. |
+| Refuses | The website lets no program in. | It stays. Pages say “website” and not “own website”. |
+| Can’t tell | Anything else. Many pages are built by scripts, and we run none. | The same. |
+
+One look is never enough. A lost address is opened again at least half an hour later, and it has to be lost both times. An official name, such as one that ends in .gov, is never called somebody else’s. Of a visit we keep only counts, addresses and the verdict, and no word that a stranger wrote. [websites/unsure.csv](websites/unsure.csv) lists the places where it stays "Refuses" or "Can’t tell", and the ones that nobody has looked at yet, made with `websites.py all`, `settle` and `settled`.
 
 An address counts as proven when the federal list of .gov names gives it to that place. Otherwise the page has to have the place's name in its title or a heading, name the state, and stand on an official domain or a website service that only governments use, or show the place's own ZIP code with its offices and mail on its own domain, or be linked from the county or the state. A chamber of commerce, a visitors' guide and a neighbor with the same name don't count.
 
-[websites.py](websites.py) does the visiting. `.github/workflows/monthly.yml` runs it on the third of each month, and "Today" lists what stopped opening, was put up for sale, or was taken by somebody else. Gambling pages buy the old names of towns. `python3 -I registry/websites.py take websites.json` takes those out. To add a new address, write its row in `checked.csv` with the proof and run `python3 -I registry/websites.py apply`.
+[websites.py](websites.py) does the visiting. `.github/workflows/monthly.yml` runs it on the third of each month, over every address here and every one that people sent. What it finds lost leaves the pages within hours, and nobody has to look: `live.json` names those places in `websites_lost`. It comes back when a later round sees the place’s own page there. "Today" lists them, and `python3 -I registry/websites.py take websites.json` takes them out of these files, too. To add a new address, write its row in `checked.csv` with the proof and run `python3 -I registry/websites.py apply`.
 
 **Addresses that people send.** Two lists say whose a name is, and nobody outside can write in them. Make them again every few months.
 

@@ -76,7 +76,7 @@ class The_reader(unittest.TestCase):
 
     def test_a_vote_holds_no_words(self):
         for v in notes.read(rtf(SPOKE + ROLL.format("PASSED") + LEFT), members(), action="Adopted"):
-            self.assertRegex(re.sub(r"'(?:yes|no|abstained|recused|absent)'", "", repr(v)), r"^Vote\((?:\w+=(?:\d+|True|False|None|\{[\d :,()]*\})(?:, )?)+\)$")
+            self.assertRegex(re.sub(r"'(?:yes|no|abstained|recused|absent)'", "", repr(v)), r"^Vote\((?:\w+=(?:\d+|True|False|None|'(?:\d{1,3}[A-Z]?)?'|\{[\d :,()]*\})(?:, )?)+\)$")
 
     def test_a_failure_inside_says_nothing(self):
         with mock.patch.object(notes, "_votes", side_effect=lambda text, *_: int(text)):
@@ -178,6 +178,16 @@ class In_the_record(City):
         self.assertEqual({r["id"] for r in self.rows()}, {"item-70", "item-70-1", "item-70-2"})
         self.assertTrue(all(len([v for v in self.rows(file="votes.csv") if v["entry"] == id]) == 5 for id in ("item-70", "item-70-1", "item-70-2")))
 
+    def test_the_number_of_a_change_to_the_budget(self):
+        """Milwaukee votes on seventy changes under one title. Only the note has the number. It is taken when it stands right before the count, and it can't be a word."""
+        title, line = "Communication from the Mayor relating to the proposed 2027 budget.", SPOKE + "Oudkerk asked for it.\nA roll call vote was taken on Amendment {}. (Prevailed 4-1)\n" + LEFT
+        self.note(noted(line.format("8A"), 70, title, "AMENDED", "Pass"), noted(line.format("23"), 71, title, "AMENDED", "Pass", of=70), noted(line.format("Oudkerk"), 72, title, "AMENDED", "Pass", of=70),
+                  noted("A roll call vote was taken to reconsider Amendment 37B. (Failed 2-3)\nNoes - Hart, Lopez, and Moss", 73, title, "NOT ACTED ON", of=70), item(74, title, "PASSED", of=70), votes={n: votes(no=(2,)) for n in (70, 71, 72, 74)})
+        self.assertEqual({r["id"]: r["title"].partition(" (vote")[0] for r in self.rows()}, {"item-70": "Change 8A to the proposed 2027 budget", "item-71": "Change 23 to the proposed 2027 budget", "item-72": "Communication from the mayor relating to the proposed 2027 budget",
+                                                                                            "item-73": "Change 37B to the proposed 2027 budget", "item-74": "Communication from the mayor relating to the proposed 2027 budget"})
+        self.assertNotIn("later", next(r["text"] for r in self.rows() if r["id"] == "item-73"), "The budget passed later that day. This change to it didn't.")
+        self.assertNotRegex(json.dumps(self.rows()), "(?i)oudkerk")
+
     def test_the_vote_on_the_list_is_not_counted_twice(self):
         self.note(noted(ROLL.format("PASSED"), action="Adopted", flag="Pass"), votes={70: votes(no=(2,))})
         self.assertTrue(self.meeting().endswith("The council voted 1 time. One vote was split."))
@@ -232,7 +242,7 @@ class In_the_record(City):
                   noted("For: 4 - Commissioner Lopez, Commissioner Moss, Commissioner Park, and Mayor Stone.\nAgainst: 1 - Commissioner Hart.", 71, "", matter=False))
         self.assertTrue(self.meeting().endswith("The council voted 1 time. One vote was split. That vote is from the clerk's notes."), self.meeting())
         row, = self.rows()
-        self.assertEqual((row["id"], row["title"]), ("item-70", "Selection of Vice Mayor"))
+        self.assertEqual((row["id"], row["title"]), ("item-70", "Choose the vice mayor"))
         self.assertRegex(row["text"], r"passed, 4 to 1\. This vote is from the clerk's notes\. No: Ben Hart\.$")
 
     def test_a_count_without_the_names(self):

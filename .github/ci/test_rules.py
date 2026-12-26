@@ -25,10 +25,12 @@ import extract
 import graph
 import keep
 import ledger
+import links
 import proposed
 import published
 import read
 import report
+import sites
 import standing
 import stay
 import today
@@ -36,7 +38,7 @@ import weekly
 from engine import registry, source
 
 FILES = {p.name: p.read_text() for p in sorted((Path(__file__).parents[1] / "workflows").glob("*.y*ml"))}
-FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov", "by": ""}
+FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "whole": 10, "compared": 10, "differ": 0, "named": 10, "cleared": 0, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov", "by": ""}
 
 
 def pull(number, name=BOISE, result="ready", author=None, facts=None, new=True, files=None, draft=False, touched="2026-12-26T08:00:00Z", reads=(), passed=True):
@@ -54,7 +56,21 @@ class Files(unittest.TestCase):
         for name, text in FILES.items():
             self.assertEqual(set(re.findall(r"runs-on:\s*(.+)", text)), {"ubuntu-latest"}, f"{name}: only the standard computer is free for a public repository.")
             self.assertEqual(text.count("runs-on:"), len(re.findall(r"(?m)^    timeout-minutes:", text)), f"{name}: every job says when to stop.")
-            self.assertNotIn("actions/cache", text)
+            # One folder is kept between builds, by the one job that builds main and runs no stranger's code. GitHub keeps
+            # 10 GB for a repository free and throws the oldest away past that. Nobody may raise that limit in the settings.
+            self.assertEqual(len(re.findall(r"actions/cache@", text)), name == "publish.yml", f"{name}: only publishing keeps anything between runs.")
+            # The check of a pull request may fetch that folder. It has the half of the action that can't store. GitHub gives a
+            # stored folder to the branch that stored it and to pull requests into it, never back: what a pull request brings can't reach main.
+            self.assertEqual(text.count("actions/cache/restore@"), name == "code.yml", f"{name}: only the check of a pull request fetches what main kept.")
+            self.assertEqual(text.count("actions/cache"), name in ("publish.yml", "code.yml"), name)
+        self.assertRegex(FILES["publish.yml"], r"(?m)^on:\n  push:\n    branches: \[main\]\n  workflow_dispatch:\n")
+        self.assertIn("if: github.ref == 'refs/heads/main'", FILES["publish.yml"], "Publishing, which stores the folder, runs for main alone.")
+        for name, uses in (("publish.yml", "actions/cache"), ("code.yml", "actions/cache/restore")):
+            kept = re.search(r"(?s)uses: " + uses + r"@[0-9a-f]{40}\n        with:\n(.*?)\n      - ", FILES[name])[1]
+            self.assertEqual(re.findall(r"(?m)^          (\w[\w-]*): (.*)$", kept), [
+                ("path", "build/kept"), ("key", "kept-${{ steps.kept.outputs.national }}-${{ steps.kept.outputs.answers }}"),
+                ("restore-keys", "kept-${{ steps.kept.outputs.national }}-")], f"{name}: what is kept is named by what it was made from, and nothing else is kept.")
+        for name, text in FILES.items():
             self.assertEqual(text.count("actions/setup-node@"), text.count("package-manager-cache: false"), name)
             kept = re.findall(r"(?s)actions/upload-artifact@.*?path: (\S+).*?retention-days: (\d+)", text)
             self.assertEqual(text.count("upload-artifact@"), len(kept), f"{name}: every stored file says how long it stays.")
@@ -74,7 +90,9 @@ class Files(unittest.TestCase):
     def test_every_action_is_named_by_its_commit(self):
         for name, text in FILES.items():
             for used in re.findall(r"uses:\s*(\S+)", text):
-                self.assertRegex(used, r"^actions/[a-z-]+@[0-9a-f]{40}$", name)
+                # GitHub's own actions, and of its cache action the half that only fetches, for code.yml.
+                self.assertRegex(used, r"^actions/(?:[a-z-]+|cache/restore)@[0-9a-f]{40}$", name)
+                self.assertEqual("/restore@" in used, name == "code.yml" and used.startswith("actions/cache/restore@"), name)
 
     def test_a_job_that_can_write_runs_only_our_code_from_main(self):
         # The one file that may use the event GitHub blocks until the owner allows it. Not yet.
@@ -385,7 +403,7 @@ class Lot(unittest.TestCase):
         line, short = read.lines_for(verdict, draw, self.AT)
         self.assertEqual((len(line["rows"]), line["expected"], line["fair"], line["words"]), (10, "", 40, [{"ours": "b", "says": "misleads", "why": "c"}]))
         self.assertFalse({"evil", "extra", "by_hand"} & {*line, *line["rows"][0]})
-        self.assertEqual(len(read.lines_for({**verdict, "expected": "x" * 9000}, draw, self.AT)[0]["expected"]), 500)
+        self.assertEqual(len(read.lines_for({**verdict, "expected": "x" * 9000}, draw, self.AT)[0]["expected"]), 600)
         self.assertEqual((line["model"], line["words_count"]), ("claude-opus-5-6", True))
         self.assertEqual((short["done"], short["looked"], short["matched"]), ("d0", 10, 5))
         self.assertFalse(read.lines_for({**verdict, "words_count": "yes"}, draw, self.AT)[0]["words_count"])
@@ -395,6 +413,70 @@ class Lot(unittest.TestCase):
         text = read.quoted("[x](https://evil.example) @owner\nCall 555-867-5309", draw)
         self.assertNotIn("867", text)
         self.assertNotIn("@owner", re.sub("<code>.*?</code>", "", text))
+
+
+class ByItself(unittest.TestCase):
+    """The owner's switch. Each part alone keeps a record out."""
+
+    def why(self, name=BOISE, reads=None, **facts):
+        return standing.by_itself(name, {**FACTS, **facts}, [said()] if reads is None else reads)
+
+    def test_a_record_that_may_go_in(self):
+        self.assertEqual(self.why(), "")
+        self.assertEqual(self.why(reads=[said(verdict="remarks")]), "")          # A neighbor would only miss something.
+
+    def test_every_number_was_compared(self):
+        self.assertEqual(self.why(whole=151, compared=148), "No program has compared 3 of its 151 numbers with the document.")
+        self.assertEqual(self.why(whole=0, compared=0), "No program has compared its numbers with the document.")
+
+    def test_and_each_is_the_same(self):
+        self.assertEqual(self.why(differ=1), "A number is different in the document.")
+
+    def test_and_its_line_has_the_name_we_give_it(self):
+        """In the fair test of December 25 a city had its neighbor's number, and its proof pointed at the neighbor's line. Every number was "compared"."""
+        self.assertEqual(self.why(named=9), "1 of its 10 numbers stand in a line without the name that we give them.")
+        self.assertIn("without the name", standing.by_itself(BOISE, {k: v for k, v in FACTS.items() if k != "named"}, [said()]))          # A report from before this rule.
+
+    def test_or_a_reader_has_looked_at_the_few_that_are_left(self):
+        """Five of seven records without a mistake waited for the owner, because one place in thousands was spelled another way."""
+        self.assertEqual(self.why(named=8, left=2, reads=[said(left=2)]), "")
+        for facts, reads in (({"named": 8}, [said(left=2)]), ({"named": 8, "left": 2}, [said()]), ({"named": 8, "left": 3}, [said(left=2)]), ({"named": 8, "left": 2}, [said(left=2, words_count=False), said(6)])):
+            self.assertIn("without the name", self.why(reads=reads, **facts), facts)
+        self.assertEqual(self.why(named=8, left=2, reads=[said(verdict="words", left=2)]), "A reader found something serious.")
+
+    def test_one_reader_judged_its_words(self):
+        for reads in ([], [said(words_count=False)]):
+            self.assertEqual(self.why(reads=reads), "No second agent has judged its words.")
+
+    def test_and_found_nothing_serious(self):
+        for verdict in ("words", "disputed", "two numbers"):
+            self.assertEqual(self.why(reads=[said(6), said(verdict=verdict)]), "A reader found something serious.")
+            self.assertEqual(self.why(reads=[said(6), said(verdict=verdict, words_count=False)]), "A reader found something serious.")
+
+    def test_no_vote(self):
+        for record in ("laws", "laws-congress", "meetings", "elections-run"):
+            self.assertEqual(self.why(f"id/boise/{record}"), "It is about a vote.")
+
+    def test_no_person_in_office(self):
+        for record in ("officials", "officials-legislature"):
+            self.assertEqual(self.why(f"id/{record}"), "It names people in office.")
+
+    def test_nothing_from_the_privacy_list(self):
+        self.assertEqual(self.why("id/boise/payments"), "It could name a private person.")
+        self.assertEqual(self.why(cleared=1), "It could name a private person.")
+
+    def test_a_settled_renewal_needs_no_new_reader_and_everything_else(self):
+        may = lambda name=BOISE, reads=(), **facts: standing.by_itself(name, {**FACTS, **facts}, list(reads), True)
+        self.assertEqual(may(), "")
+        self.assertIn("No program has compared", may(compared=9))
+        self.assertEqual(may(differ=1), "A number is different in the document.")
+        self.assertEqual(may("id/boise/laws"), "It is about a vote.")
+        self.assertEqual(may(reads=[said(verdict="words")]), "A reader found something serious.")
+
+    def test_what_nobody_knows_counts_against_it(self):
+        for missing in ("whole", "compared", "differ", "cleared"):
+            facts = {k: v for k, v in FACTS.items() if k != missing}
+            self.assertNotEqual(standing.by_itself(BOISE, facts, [said()]), "", missing)
 
 
 class Lists(World):
@@ -708,6 +790,37 @@ class Notes(World):
             self.assertEqual(hub.labels(7) & set(report.LABELS), {label})
         self.assertEqual(len(hub.comments[7]), 1)
 
+    def test_only_the_container_itself_says_that_it_made_the_same_tables(self):
+        """A job that was skipped ends well, too, and leaves nothing."""
+        hub, facts = self.hub, {**FACTS, "script": 1}
+        hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
+        sha, same = hub.pulls[7]["head"]["sha"], json.dumps({"why": "same", "lines": []})
+        for conclusion, left, ran, made in (("success", None, "success", ""), ("success", same, "success", sha), ("failure", same, "success", ""), ("skipped", same, "none", ""), ("success", '{"why": "site", "lines": []}', "site", "")):
+            hub.later(minutes=5)
+            hub.run(report.CODE, "pull_request", sha, conclusion, ("script", {"script.json": left}) if left else None)
+            state = {"pulls": {7: graph.Pull(7, "neighbor", 100, BOISE, True, (), sha, False, frozenset(), "", "", facts=facts)}}
+            keep.scripts(state)
+            self.assertEqual((state["pulls"][7].ran, state["pulls"][7].made), (ran, made), (conclusion, left))
+
+    def test_the_same_commit_checked_again_hears_the_new_answer(self):
+        """A new title or a second try checks the same commit again. When it failed for another reason, its author kept reading the old one."""
+        hub = self.hub
+        sha = hub.pull(7, {f"places/{BOISE}/source.json": "{}"})["head"]["sha"]
+
+        def checked(problem):
+            hub.later(minutes=5)
+            hub.run(report.CHECK, "pull_request_target", sha, "failure", ("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": problem, "sources": []})}))
+            self.keep()
+            return hub.last(7).splitlines()[1]
+        self.assertEqual([checked(problem) for problem in ("missing", "conflict")], [report.FIX["missing"], report.FIX["conflict"]])
+        self.assertEqual((len(hub.comments[7]), hub.labels(7)), (1, {"waiting on contributor"}))              # The one comment says something else now.
+        wrote = len(self.notes()["wrote"])
+        self.assertEqual((checked("conflict"), len(self.notes()["wrote"])), (report.FIX["conflict"], wrote))
+        # Notes from before this rule don't have what a report says. Nobody's comment is written again for that.
+        p = keep.newest()["pulls"][7]
+        old = replace(p, says="", told=f"{p.sha}:{p.result}:{p.ran}")
+        self.assertEqual((keep.comments({"pulls": {7: old}}), keep.comments({"pulls": {7: p}})), ([], []))
+
     def test_a_hundred_files_with_the_same_name_hide_nothing(self):
         """Anybody may store small files, and only the newest hundred come in one answer."""
         hub, facts = self.hub, {**FACTS, "script": 1}
@@ -830,12 +943,42 @@ class Monthly(World):
                  "dead": {"wa/yakima": {"site": site, "what": "Nothing answers."}, "wa/spokane": {"site": "http://an-old-address.example", "what": "The name is for sale."}}}
         self.hub.run(today.MONTHLY, "schedule", "a" * 40, files=("websites", {"websites.json": json.dumps(found)}), head_repository={"id": 77})
         said = "\n".join(today.monthly_lines(today.last_month()))
-        self.assertIn("1 official website stopped opening, of 22,000 we opened on 2027-01-03.", said)
+        self.assertIn("1 official website was lost this month, of 22,000 we opened on 2027-01-03.", said)
         self.assertIn("wa/yakima", said)
         self.assertNotIn("wa/spokane", said)        # Somebody has put it right since then.
         for wrong in ({}, {**found, "dead": {"wa/yakima": {"site": site, "what": "Click here"}}}, {**found, "dead": {"zz/nowhere": found["dead"]["wa/yakima"]}}, {**found, "new": ["wa/tacoma"]}, {**found, "at": "soon"}):
             with self.assertRaises(ValueError):
                 today.websites(wrong)
+        # No page shows it from now on, and nobody had to look.
+        self.assertEqual(self.keep()["websites_lost"], ["wa/yakima"])
+        state = self.notes()
+        self.assertEqual((links.vouches(state, "wa/yakima", ()), links.vouches(state, "wa/spokane", ())), ("", registry.place("wa/spokane").website))
+        with patch.object(registry, "place", lambda i, real=registry.place: replace(real(i), website="https://yakimawa.gov/") if i == "wa/yakima" else real(i)):
+            self.assertEqual(sites.lost(state), [])
+
+    def test_a_website_that_somebody_sent_is_proven_until_a_round_finds_it_lost(self):
+        """Nobody has to look, and a proof that came after the round began isn't touched by it."""
+        proven = lambda place, host, at: {"place": place, "website": f"https://{host}/", "state": "proven", "at": at, "tries": 0}
+        state = {"month": {}, "sites": {"runs": [], "held": {"a": proven("tx/marfa", "marfa.example", "2026-12-20T00:00:00Z"), "b": proven("wa/yakima", "yakima.example", "2027-01-04T00:00:00Z"),
+                                                            "c": proven("wa/spokane", "spokane.example", "2026-12-20T00:00:00Z"), "d": proven("tx/presidio-county", "www.portal.marfa.example", "2026-12-20T00:00:00Z")}}}
+        found = {"at": "2027-01-03T08:00:00Z", "looked": 9, "first": False, "new": [], "dead": {},
+                 "sent": {"tx/marfa": "https://marfa.example/", "wa/yakima": "https://yakima.example/", "wa/spokane": "https://another.example/"}}
+        self.hub.run(today.MONTHLY, "schedule", "a" * 40, files=("websites", {"websites.json": json.dumps(found)}), head_repository={"id": 77})
+        sites.from_the_month(state, ledger.when("2027-01-05T00:00:00Z"))
+        self.assertEqual({key: (one["state"], one["website"]) for key, one in state["sites"]["held"].items()},
+                         {"a": ("not-proven", ""), "d": ("not-proven", ""), "b": ("proven", "https://yakima.example/"), "c": ("proven", "https://spokane.example/")})
+        self.assertEqual(state["month"]["names"], ["marfa.example"])
+        sites.from_the_month(state, ledger.when("2027-01-06T00:00:00Z"))
+        self.assertEqual(state["month"]["names"], ["marfa.example"])              # For good.
+
+    def test_the_round_is_asked_to_look_at_what_people_sent(self):
+        import addresses
+        import monthly
+        live = {"websites": [{"place": "tx/marfa", "website": "https://new.example/"}, {"place": "tx/marfa", "website": "https://old.example/"}, {"place": "wa/yakima", "website": ""}]}
+        with patch.object(addresses, "ask", lambda url: live):
+            self.assertEqual(monthly.sent(), {"tx/marfa": "https://new.example/"})
+        with patch.object(addresses, "ask", side_effect=addresses.download.CouldNotOpen("silence")):
+            self.assertEqual(monthly.sent(), {})
 
 
 class Stay(World):
@@ -1015,7 +1158,7 @@ class Script(unittest.TestCase):
 
     def test_it_runs_alone_and_a_second_time_when_it_stops(self):
         red, said, left = self.out(extract.Stopped("site", ["timed out"]), lambda copy: (copy / "figures.csv").write_text(self.ROWS))
-        self.assertEqual((red, said, left), (False, "The same tables came out.", None))
+        self.assertEqual((red, said, left), (False, "The same tables came out.", {"why": "same", "lines": []}))          # So that a job which never started can't pass for one that did.
         self.assertEqual(self.given, [{"extract.py", "source.json"}] * 2)          # Not the answer, and the second try is as clean as the first.
 
     def test_a_script_may_write_over_what_it_is_given(self):
@@ -1029,7 +1172,9 @@ class Script(unittest.TestCase):
 
     def test_its_author_can_try_it_first(self):
         """Really run, without a container. The tables it is compared with aren't there, and neither are other programs."""
-        here = lambda text: ((self.folder / "extract.py").write_text(text), subprocess.run([sys.executable, "-I", extract.__file__, "here", str(self.folder)], capture_output=True, text=True,
+        # Whose it is has a test of its own, in engine/tests/test_send.py.
+        start = f"import sys, pathlib; sys.path.insert(0, {str(Path(extract.__file__).parent)!r}); import extract; extract.yours = lambda folder: True; extract.here(pathlib.Path(sys.argv[1]))"
+        here = lambda text: ((self.folder / "extract.py").write_text(text), subprocess.run([sys.executable, "-I", "-c", start, str(self.folder)], capture_output=True, text=True,
                                                                                             env={k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"} | {"SECRET": "x", "CI": "true"}))[1]
         write = f"open('figures.csv', 'w').write({self.ROWS!r})\n"
         for text, code, words in ((write, 0, "The same tables came out."), (write.replace(",9,", ",8,"), 1, "9, actual in the folder, 8, actual from the script"), ("import os\nassert 'SECRET' not in os.environ\n" + write, 0, "same"),
@@ -1040,6 +1185,11 @@ class Script(unittest.TestCase):
             self.assertFalse(extract.SAID.is_file())
         with patch.dict(os.environ, GITHUB_ACTIONS="true"), self.assertRaisesRegex(SystemExit, "closed container"):
             extract.run_here(self.folder)
+        ran = self.folder / "ran"
+        (self.folder / "extract.py").write_text(f"open({str(ran)!r}, 'w')")
+        done = subprocess.run([sys.executable, "-I", extract.__file__, "here", str(self.folder)], capture_output=True, text=True)          # Nobody's, as far as Git can say.
+        self.assertEqual((done.returncode, ran.exists()), (2, False))
+        self.assertIn("One that somebody else wrote runs in our closed container on GitHub, and nowhere else.", done.stdout)
         done = subprocess.run([sys.executable, "-I", extract.__file__, "here", str(self.folder.parent)], capture_output=True, text=True)
         self.assertEqual((done.returncode, done.stdout), (0, "There is no extract.py here, so there is nothing to run.\n"))
 

@@ -90,6 +90,8 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
     if (keep && !matchMedia('(hover: hover)').matches) input.blur();
     pick(hit);
   };
+  /** A line above what was offered: the numbers to call. It is last in the page, so the keys count only what can be picked. */
+  let over = '';
   const say = (text: string) => { list.replaceChildren(make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }, text)); status.textContent = text; input.removeAttribute('aria-activedescendant'); };
   function open(everything = false) {
     whole = everything;
@@ -110,6 +112,8 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
         status.textContent = `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}`;
       } else say(waiting ? 'Looking' : typeof none === 'string' ? none : none(typed));
     }
+    list.classList.toggle('over', !!over);
+    if (over) { const li = make('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }); li.innerHTML = over; if (hits.length) list.append(li); else list.replaceChildren(li); }
     if (keep && list.hidden) {
       /* The sentence keeps the room the old name had, so it stays still while the box grows over it. */
       const { width, height } = box.getBoundingClientRect();
@@ -157,7 +161,9 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   fit();
   return {
     set(value: string) { kept = value; if (list.hidden) { input.value = value; fit(); } },
+    /** Nothing typed is left, and no line that was offered for it. */
+    clear() { clearTimeout(timer); answered = { typed: '', items: [] }; hits = []; close(); if (!keep) input.value = ''; list.replaceChildren(); status.textContent = ''; },
     /** Opens the list on these lines, under the words that are in the box. */
-    offer(items: Item[]) { clearTimeout(timer); answered = { typed: input.value.trim(), items }; open(); },
+    offer(items: Item[], first = '') { clearTimeout(timer); answered = { typed: input.value.trim(), items }; over = first; open(); over = ''; },
   };
 }

@@ -10,7 +10,7 @@
   "next": "2027-05-31",
   "beside": "School accounts only. See us/spending-governments for all government services.",
   "covers": "School finances in 2013-14, 2018-19 and 2023-24. Census state tables and the federal district survey cover the states and DC. Puerto Rico comes from the National Public Education Financial Survey. Dollars do not account for inflation.",
-  "leaves_out": "No Puerto Rico debt balance or systems without matching IDs. Estimated means Census filled in more than half. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high.",
+  "leaves_out": "No Puerto Rico debt balance or systems without matching IDs. Estimated means Census filled in more than half. State totals can include estimates. District and state accounting can differ. Small enrollments can make costs per student very high. No cost per student where the count of students fits none of the years beside it, where a system runs no school, or where it teaches other districts' students, such as career centers and California's county offices.",
   "measures": {
     "federal": {
       "record": "spending",
@@ -66,7 +66,7 @@
       "label": "School debt at year end",
       "unit": "usd",
       "basis": "filed_actual",
-      "definition": "Debt still owed at the end of the school system's financial year. For a state it is long-term and short-term debt. For one district it is only long-term debt, because the Census Bureau's district table leaves short-term notes out.",
+      "definition": "Long-term and short-term debt still owed at the end of the school system's financial year. Many town schools have none of their own, because the town or the state borrows for them.",
       "topic": "schools"
     },
     "pr_current": {

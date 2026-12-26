@@ -138,7 +138,7 @@ def _trade(label):
         return False
     split = (re.sub(r"'S\b", " ", whole).replace("'", " "), whole.replace("'", " "), whole.replace("'", ""))
     words = {w for form in split for w in re.findall(r"[A-Z]+", form)}
-    return not (GIVEN | SURNAMES) & words
+    return GIVEN.isdisjoint(words) and SURNAMES.isdisjoint(words)
 
 
 CARE = re.compile(r"\b(?:CARE|CAREGIVER|FOSTER|ADULT|FAMILY|HOME|HOMES|TRUST|ESTATE|GUARDIAN|TRUSTEE|CLIENT|DBA|ATTN|FBO|NURSE|COUNSELING|THERAPY)\b|[/@;:]|\d{6,}")

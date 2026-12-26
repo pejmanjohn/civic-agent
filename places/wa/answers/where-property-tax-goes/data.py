@@ -40,6 +40,11 @@ def build(db: Database) -> PageData:
         where = f"f.category IN ({among(categories)})" if categories else f"f.category NOT IN ({among(but)})" if but else "1"
         return db.figure(part_sql(where, measure), place, YEAR, unit=unit, period=YEAR, source_id=source_id)
 
+    def left_over():
+        votes = "wa/taxes-property-votes/property_tax_by_approval"
+        parts = [part_sql("1"), part_sql(f"f.category NOT IN ({among(NOT_VOTED)})", votes), part_sql("f.category IN ('State schools')")]
+        return db.figure("SELECT " + " - ".join(f"ROUND(({part}))" for part in parts), *("wa", YEAR) * 3, unit="usd", period=YEAR, source_id="wa/taxes-property-votes")
+
     def share(place, unit="percent"):
         """What schools get of all property tax billed in a place, in percent or in cents of every dollar."""
         return db.figure(
@@ -71,7 +76,8 @@ def build(db: Database) -> PageData:
         "buildings": bill("wa", "School building, technology and bus levies", **by_type),
         # Who decides.
         "voters": bill("wa", but=NOT_VOTED, measure="wa/taxes-property-votes/property_tax_by_approval", source_id="wa/taxes-property-votes"),
-        "councils": bill("wa", "Other local levies", measure="wa/taxes-property-votes/property_tax_by_approval", source_id="wa/taxes-property-votes"),
+        # What is left of the printed bill, so that the three printed parts add up to it.
+        "councils": left_over(),
         # Counties.
         "columbia": share("wa/columbia-county"),
         "franklin": share("wa/franklin-county"),

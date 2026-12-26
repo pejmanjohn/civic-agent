@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import textwrap
 
-from engine import check, councils, entries, national, online, proof, records, registry, show, source
+from engine import check, compare, councils, entries, national, online, proof, records, registry, show, source
 
 
 # Worth knowing, and no reason to doubt the work. Every other remark earns "look closely", and the contributor can answer it.
-MILD = {"headline-none", "words", "zeros", "gap", "year-ends", "proof-doc", "proof-years", "settled", "online-replay-unknown", "online-replay-left", "online-replay-spelled"}
+MILD = {"headline-none", "words", "zeros", "gap", "year-ends", "proof-doc", "proof-years", "settled", "online-replay-left", "online-replay-spelled", "online-words-unopened", "online-words-unsaid", "online-beside-left"}
+# What a program counted is for the author, who hears it before sending, and for the reader, who has to settle each one before the record can go in. The kinds that
+# aren't here are doubts: a number on the wrong place, a headline whose first isn't the first, a name that is said to be missing and isn't. So is any new kind.
+MILD |= {"online-count-" + kind for kind in ("apart", "below", "beside", "crooked", "days", "ends", "everyone", "flips", "headline", "hidden", "inside", "kinds", "larger", "lopsided", "missing", "months", "names", "numbers", "out", "pairs", "parts", "same", "second",
+                                             "tiny", "total", "totals", "twice", "unnamed", "votes", "years")}
+
 # What somebody hides or fakes comes before what somebody got wrong.
 FIRST = ("online-orders", "online-unseen", "lookalike", "host", "online-document", "online-link", "none", "proposal", "online-cover", "online-replay-names", "unproven")
 
@@ -28,12 +33,10 @@ def _few(findings, most):
     seen, said = {}, []
     for f in findings:
         seen.setdefault(f.rule, []).append(f)
-    for f in findings:
-        same = seen[f.rule]
-        at = next(n for n, other in enumerate(same) if other is f)
-        if at < most:
-            left = len(same) - most
-            said.append(f"{f.where}: {f.says}" + f" ({left} more like this.)" * (at == most - 1 and left > 0))
+    for rule in dict.fromkeys(f.rule for f in findings):          # All lines of one kind stand together, the odd one first.
+        same = check.apart(seen[rule], len(seen[rule]))
+        left = len(same) - most
+        said += [f"{f.where}: {f.says}" + f" ({left} more like this.)" * (n == most - 1 and left > 0) for n, f in enumerate(same[:most])]
     return said
 
 
@@ -65,7 +68,7 @@ def data(result, evidence: dict | None) -> dict:
         "warnings": _few(_doubts(result), 3), "noted": _few([f for f in result.looks if f.rule in MILD], 1),
         "yearly": _few([f for f in _doubts(result) if f.rule in YEARLY], 3),
         "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
-        "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
+        "numbers": {k: (evidence or {}).get("numbers", {}).get(k, 0) for k in ("all", "compared", "differ", "named", "left")}, "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
     }
 
 
@@ -129,7 +132,8 @@ def _change(change, unit):
     place, measure, category, _, period = change["key"]
     unit = unit(measure)
     now = proof.money(change["now"], unit) if change["now"] else "gone"
-    return f"{place}, {measure}, {category or 'total'}, {period}: {proof.money(change['was'], unit)} -> {now}. {change['reason'] or 'No reason given.'}"
+    was = change["was"] if change["was"] == source.HIDDEN else proof.money(change["was"], unit)
+    return f"{place}, {measure}, {category or 'total'}, {period}: {was} -> {now}. {change['reason'] or 'No reason given.'}"
 
 
 def _words(s, result):
@@ -145,7 +149,7 @@ def _words(s, result):
 
 def _checked(result, evidence):
     totals = [w for w in result.wants if w.kind == "total"]
-    said = []
+    said = [compare.line(evidence["numbers"]).rstrip(".")] if evidence and evidence["numbers"]["all"] else []
     if result.wants:
         said += [f"{sum(w.matches for w in totals)} of {len(totals)} totals match"] * bool(totals)
         checks = [w for w in result.wants if w.kind == "check"]
@@ -165,7 +169,7 @@ def _checked(result, evidence):
     if seen.get("rolls"):
         said.append(f"each member's side compared with the document for {seen['sided']} of {seen['rolls']} votes")
     said.append(f"{len(result.fixes)} to fix, {len(result.looks)} to look at")
-    return ", ".join(said) + "."
+    return (said.pop(0) + ". " if evidence and evidence["numbers"]["all"] else "") + ", ".join(said) + "."
 
 
 def _not_checked(result, evidence):
@@ -180,8 +184,8 @@ def _not_checked(result, evidence):
             said.append("who voted which way, where the document doesn't list the names under each side")
     if (evidence or {}).get("replayed") and evidence.get("uncovered"):
         said.append(f"{evidence['uncovered']:,} figures that the replayed file doesn't hold, beyond the ones in proof.json")
-    elif result.figures > len([w for w in result.wants if w.kind == "check"]) and not (evidence or {}).get("replayed") and not result.older:
-        said.append(f"the figures that proof.json doesn't list, beyond adding up to the totals")
+    elif result.figures > (evidence or {}).get("numbers", {}).get("compared", 0) and result.figures > len([w for w in result.wants if w.kind == "check"]) and not (evidence or {}).get("replayed") and not result.older:
+        said.append("the numbers that no program found in the document, beyond adding up to the totals")
     return ". ".join(x[0].upper() + x[1:] for x in said) + "." if said else ""
 
 

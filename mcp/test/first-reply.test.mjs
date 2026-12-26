@@ -61,7 +61,7 @@ test("a question about water gets water, even when it asks about rules", async (
     // Tests were missed there, so "none" can't stand alone.
     assert.match(
       r.summary,
-      /^The records can’t say if it is safe today\. They show no broken health rule, but 27 tests were missed or late, so nobody can be sure\./,
+      /^No broken health rule in five years, but 27 tests were missed or late, so nobody can be sure\. The records can’t say if it is safe today\./,
     );
   }
   assert.match(
@@ -185,7 +185,7 @@ test("a clean water record never stands alone when tests were missed", async () 
   const county = await ask("is the drinking water safe in Ada County, Idaho?");
   assert.match(
     county.summary,
-    /^The records can’t say if it is safe today\. 2 of its 37 water systems broke a health rule in five years\. Another 5 missed a test, so nobody can be sure about those\./,
+    /^2 of its 37 water systems broke a health rule in five years\. The records can’t say if it is safe today\. Another 5 missed a test, so nobody can be sure about those\./,
   );
   const list = await call("rank", { ...key, kind: "city", order: "bottom" });
   assert.match(list.warnings.join(" "), /a zero doesn't show clean water/);
@@ -194,6 +194,39 @@ test("a clean water record never stands alone when tests were missed", async () 
     !(
       "comparison" in (await ask("is the drinking water in Grangeville Idaho worse than in similar cities?"))
     ),
+  );
+});
+test("what only a map says about a city's water is said about the system, and every number says how we know it", async () => {
+  const large = await ask("is the tap water in Post Falls Idaho safe?");
+  assert.match(
+    large.summary,
+    /^The records can’t say if it is safe today, or for sure which water system serves Post Falls\. On the EPA’s map, most of it is in the area of a water system called Upper Valley Water District\. The EPA lists 3 broken health rules there in five years, and 1 is still open\./,
+  );
+  assert.match(large.summary, /Your water bill says which system you have\./);
+  const small = (await ask("has the drinking water in Kellogg, Idaho broken any rules")).summary;
+  assert.match(
+    small,
+    /On the EPA’s map, it is in the area of a water system called Lower Valley Water\. Nothing else in its files says that\. Your water bill says which system you have\./,
+  );
+  assert.doesNotMatch(small, /broken health rule|violation/);
+  const at = (government_id, measure, category = "") =>
+    call("get_figures", {
+      government_id,
+      measure_id: "us/results-drinking-water/" + measure,
+      category,
+      period: "2026-09",
+    });
+  const map = await at("id/post-falls", "may_serve_violations", "Upper Valley Water District (ID9000001)");
+  assert.equal(map.value, 3);
+  assert.match(map.how_known, /^Only EPA's map links this system to the place/);
+  assert.match((await at("id/orofino", "health_violations")).how_known, /EPA lists this place among those/);
+  assert.match((await at("id/grangeville", "health_violations")).how_known, /^By its name/);
+  assert.equal((await at("id/ada-county", "systems")).how_known, undefined);
+});
+test("a tribal nation's water systems have an answer, and it says who watches over them", async () => {
+  assert.match(
+    (await ask("has the drinking water of the Navajo Nation broken any health rules")).summary,
+    /1 of its 2 water systems broke a health rule in five years\..* The Navajo Nation watches over most of them itself, and the EPA over the rest\./,
   );
 });
 test("what homeowners pay has a number, and the rules behind it are the state's", async () => {
@@ -213,7 +246,7 @@ test("what homeowners pay has a number, and the rules behind it are the state's"
     ],
     [
       "what is the sales tax in Pasadena TX",
-      /^We don’t have the sales tax rate of Pasadena, Texas\. The tax office of the state publishes it\./,
+      /^We don’t have the sales tax rate of Pasadena, Texas\. Texas has one page for the whole state\./,
     ],
   ]) {
     const r = await ask(query);
@@ -274,7 +307,7 @@ test("a city's schools are found under whatever name they have", async () => {
   const both = await ask("how much does Kansas City public schools spend per kid");
   assert.match(
     both.summary,
-    /^Kansas City 33 School District, Missouri: \$[\d,]+ in the 2023-24 school year, in all\..*Kansas City Unified School District 500, Kansas: \$[\d,]+ in the 2023-24 school year, in all\..*Which one do you mean\?$/,
+    /^Kansas City 33 School District, Missouri: \$[\d,]+ in the 2023-24 school year\..*Kansas City Unified School District 500, Kansas: \$[\d,]+ in the 2023-24 school year\..*Which one do you mean\?$/,
   );
   assert.match(
     (await ask("where does Davis school districts money come from?")).summary,
@@ -284,7 +317,7 @@ test("a city's schools are found under whatever name they have", async () => {
   assert.equal(vegas.place.id, "nv/schools/clark-county");
   assert.match(
     vegas.summary,
-    /^The schools in Las Vegas are part of Clark County School District\. \$[\d,]+ in the 2023-24 school year, in all\./,
+    /^The schools in Las Vegas are part of Clark County School District\. \$[\d,]+ in the 2023-24 school year\./,
   );
   const raleigh = await ask("students per teacher in Raleigh schools");
   assert.match(
@@ -346,9 +379,37 @@ test("a debt that its own interest doesn't fit is told as that, and never compar
   assert.match(summary, /The interest paid that year doesn’t fit this: \$3(?:\.0)? million, which is 1\.5 times the debt\./);
   assert.match(summary, /We don’t know which\./);
   assert.doesNotMatch(summary, /for each resident|of its income/);
-  assert.match((await ask("How much does Bowling Green, Kentucky owe?")).summary, /for each resident/);
-  const beside = await call("compare", { place: "ky/owensboro", question: "debt" });
-  assert.match(JSON.stringify(beside), /interest it paid doesn’t fit the count of its debt/);
+});
+test("what a place owes is its state's own number, or a number with how often it is wrong", async () => {
+  const { summary } = await ask("How much does Bowling Green, Kentucky owe?");
+  assert.match(summary, /^We can’t say\. The only count we have is wrong too often\. The Census Bureau’s file has \$90(?:\.0)? million/);
+  assert.match(summary, /off by two times or more for 1 city in 6\./);
+  const hereford = await ask("How much does Hereford, Texas owe?");
+  assert.match(hereford.summary, /^Hereford owed \$2\.8 million in bonds and similar long-term debt at the end of August 2025/);
+  assert.doesNotMatch(JSON.stringify(hereford.summary), /923/);
+  for (const place of ["ky/bowling-green", "tx/hereford"])
+    assert.match(JSON.stringify(await call("compare", { place, question: "debt" })), /1 city in 6/);
+});
+test("a list of who owes the most would be a list of mistakes", async () => {
+  const debt = { measure_id: "us/spending-governments/debt", period: "FY2022", kind: "city" };
+  await call("rank", debt, /We don't rank this\..*1 city in 6/);
+  await call("rank", { ...debt, state: "tx" }, /tx\/taxes-debt\/owed/);
+  const money = { measure_id: "us/spending-governments/revenue", category: "Property tax", period: "FY2022" };
+  await call("rank", { ...money, kind: "city" }, /1 city in 3/);
+  await call("rank", { ...money, measure_id: "us/spending-governments/spending", category: "Fire", kind: "town" }, /1 town in 4/);
+  const { summary } = await ask("which cities in Texas owe the most");
+  assert.match(summary, /^We can’t say\..*1 city in 6.*mostly be mistakes/);
+});
+test("a year that holds only part of the money is never the whole", async () => {
+  const { summary } = await ask("How much does Boone, North Carolina spend?");
+  assert.match(summary, /^The Census Bureau’s file for 2022 seems to have only part of what Boone spent\./);
+  assert.match(summary, /In the year ending June 2017 it was \$24\.6 million\. That is too old to say what it spends now/);
+  assert.doesNotMatch(summary, /5\.8|for each resident/);
+  const beside = JSON.stringify(await call("compare", { place: "nc/boone", question: "spending" }));
+  assert.doesNotMatch(beside, /5,?832|5\.8/);
+  assert.match(beside, /file for 2022 seems to have only part of what Boone spent, so we don’t compare it/);
+  const top = await call("rank", { measure_id: "us/spending-governments/spending", period: "FY2022", kind: "city", state: "nc", order: "bottom", limit: 25 });
+  assert.ok(!top.rows.some((r) => r.government_id === "nc/boone"));
 });
 test("a wrong key gets the closest ones, and a definition is said once", async () => {
   await call(
@@ -415,18 +476,20 @@ test("comparing shares the limit of rank, and a question over it still gets an a
   assert.ok(!("comparison" in plain) && plain.summary);
   assert.notEqual(plain.meaning?.asks, "compared");
 });
-test("a list in find_data asks the same limit, once for each question", async () => {
+test("a list in find_data asks the same limit, once for each question, and over it nobody hears that something is missing", async () => {
   process.env.TEST_ADDRESS = "10.7.0.3";
   const busy = await connect();
-  const query = "which Texas cities spend the most on police";
+  const question = { name: "find_data", arguments: { query: "which Texas cities spend the most on police" } };
   let over = false;
   for (let i = 0; i < 24 && !over; i++) {
-    const replies = await Promise.all(Array.from({ length: 4 }, () => busy.call("find_data", { query })));
-    assert.ok(replies.every((r) => r.summary));
-    over = replies.some((r) => r.meaning?.asks !== "list");
+    const replies = await Promise.all(Array.from({ length: 4 }, () => busy.client.callTool(question)));
+    for (const r of replies)
+      if (r.isError) {
+        assert.equal(r.content[0].text, "That was a lot of questions. Try again in a minute.");
+        over = true;
+      } else assert.equal(JSON.parse(r.content[0].text).meaning?.asks, "list");
     // 30 a minute. Asking twice for each question would stop it after 15.
     assert.ok(i > 4 || !over, "over the limit after " + 4 * (i + 1));
-    if (over) assert.ok(replies.some((r) => !("ranking" in r)));
   }
   assert.ok(over);
 });

@@ -68,7 +68,7 @@ function write(f: Finding, who: string, kind: string): { headline: string; text:
     const moved = (v: number, days = '') => (Math.abs(v) < 0.5 && unit !== 'usd_per_1000_av' ? 'barely changed' : `${v > 0 ? 'rose' : 'fell'} ${amount(v, unit)}${days}`), long = (v: number) => (unit !== 'count' ? '' : amount(v, unit) === '1' ? ' day' : ' days');
     const subject = {
       spending_change: `Spending on ${SPENT[category]} per ${person}`, revenue_change: `${upper(TOOK[category] ?? category)} per ${person}`, teaching_change: "Teaching's share of spending",
-      rate_change: `The property tax rate per ${'$'}1,000 of value`, levy_change: category || f.topic === 'property' ? 'Property tax per resident' : 'Property tax from all districts per resident', tax_base_change: 'Taxable property per resident', bill_change: `${SHARE[category] ?? `${category} share`} of property tax`,
+      rate_change: `The property tax rate per ${'$'}1,000 of taxable value`, levy_change: category || f.topic === 'property' ? 'Property tax per resident' : 'Property tax from all districts per resident', tax_base_change: 'Taxable property per resident', bill_change: `${SHARE[category] ?? `${category} share`} of property tax`,
     }[f.type];
     const text = `This compares a typical year from ${span(periods.slice(0, 3))} with one from ${recent}. ${caution}`;
     if (f.type === 'balance_change' || f.type === 'enrollment') {
@@ -118,7 +118,7 @@ function write(f: Finding, who: string, kind: string): { headline: string; text:
     case 'debt': return plain(`Debt payments took **${own}** of its revenue`);
     case 'county_bill': return plain(`All the property tax billed in ${who} came to **${own}** per resident`);
     case 'road_levy': return plain(`The road levy came to **${own}** per resident outside cities`);
-    case 'all_rates': return plain(`Property tax across ${who} averaged **${own}** for every $1,000 of value`);
+    case 'all_rates': return plain(`Property tax across ${who} averaged **${own}** for every $1,000 of taxable value`);
     case 'tax_recipients': return plain(`${GETS[category] ?? category} got **${own}** of the property tax billed here`);
     case 'aid': return plain(`${upper(TOOK[category])} came to **${own}** per student`);
     case 'school_funding': return plain(`${upper(TOOK[category])} supplied **${own}** of its money`);

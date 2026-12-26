@@ -33,6 +33,9 @@ export type Subject = {
   rest?: (got: Got<string>) => string;
   /** When "more than" needs other words, such as a bigger loss. */
   than?: (mine: number, higher: boolean) => string;
+  /** A change over years. An answer says first what happened and then how that compares: "less than most" beside a loss is read
+      the wrong way around. `since` is the year it is counted from. */
+  change?: { of: "people" | "students"; since: (state: string) => string; digits: number };
   careful?: string | ((kind: Kind) => string | undefined);
   size?: "students";
   /** A change from here on is more likely a new way of counting. */
@@ -83,6 +86,20 @@ const hole = (what: string, { name, year }: Whose, total?: Row): Why => ({
   why: `The Census Bureau’s file has no ${what} for ${name} in ${year}, and we don’t know why.${filled(total) ? ` The Bureau filled in most of ${name}’s total itself.` : ""}`,
   few: `with no ${what} in the file`,
 });
+/** A year that doesn't look like all it spent isn't in the spending. See extract.py in places/us/spending-governments. */
+const notWhole = (y: string): Record<string, Series> => ({
+  part: [money + "not_whole", "Spent, probably only a part", y],
+  off: [money + "not_whole", "Spent, far from what came in", y],
+});
+const unfit = ({ part, off }: Record<string, Row | undefined>, { name, year }: Whose): Why | undefined =>
+  part || off
+    ? {
+        why: part
+          ? `The Census Bureau’s file for ${year} seems to have only part of what ${name} spent, so we don’t compare it.`
+          : `In the Census Bureau’s file for ${year}, what goes out for ${name} and what comes in are far apart, so we don’t compare it.`,
+        few: "whose file for that year doesn’t look whole",
+      }
+    : undefined;
 /** Dollars for each resident on one kind of service. */
 function service(
   id: string,
@@ -104,11 +121,12 @@ function service(
       people: [people, "", year(y)],
       filled: [money + "estimated_share", "Spending", y],
       total: [money + "spending", "", y],
+      ...notWhole(y),
     }),
-    value: ({ spent, people, filled: share, total }, whose, beside) => {
+    value: ({ spent, people, filled: share, total, part, off }, whose, beside) => {
       if (!people?.value) return;
       // In most years the Census Bureau asks only some places. One that it didn't ask has no hole.
-      if (!spent) return total ? hole(name + " spending", whose, share) : undefined;
+      if (!spent) return total ? hole(name + " spending", whose, share) : unfit({ part, off }, whose);
       const each = spent.value / people.value;
       // One line can be the place's own number when most of the total isn't.
       if (filled(share) && (beside !== undefined || spent.status === "estimated")) return guessed(each);
@@ -407,6 +425,7 @@ export const subjects: Subject[] = [
     more: ["more", "less"],
     than: (v, higher) =>
       higher ? (v >= 0 ? "a bigger gain" : "a smaller loss") : v < 0 ? "a bigger loss" : "a smaller gain",
+    change: { of: "students", since: (state) => (recounted(state) ? "2020" : "2015"), digits: 0 },
     rest: ({ now }) => (now ? `That is ${number(now.value, 0)} students.` : ""),
     size: "students",
     strange: (mine) => Math.abs(mine) > 50,
@@ -672,6 +691,7 @@ export const subjects: Subject[] = [
     more: ["more", "less"],
     than: (v, higher) =>
       higher ? (v >= 0 ? "a bigger gain" : "a smaller loss") : v < 0 ? "a bigger loss" : "a smaller gain",
+    change: { of: "people", since: () => "2020", digits: 1 },
     strange: (mine) => Math.abs(mine) > 25,
   },
   {
@@ -711,9 +731,12 @@ export const subjects: Subject[] = [
       people: [people, "", year(y)],
       filled: [money + "estimated_share", "Spending", y],
       ...Object.fromEntries(Object.keys(extras).map((c) => [c, [money + "spending", c, y] as Series])),
+      ...notWhole(y),
     }),
-    value: (got, { kind }, beside) => {
-      if (!got.total || !got.people?.value || tiny(got.people, beside)) return;
+    value: (got, whose, beside) => {
+      const { kind } = whose;
+      if (!got.total) return unfit(got, whose);
+      if (!got.people?.value || tiny(got.people, beside)) return;
       const apart =
         kind === "state" ? 0 : Object.keys(extras).reduce((sum, c) => sum + (got[c]?.value ?? 0), 0);
       const each = (got.total.value - apart) / got.people.value;
@@ -734,9 +757,9 @@ export const subjects: Subject[] = [
 
 /** What to show when somebody only asks how a place compares. */
 export const overview: Record<Kind, string[]> = {
-  city: ["spending", "police", "property-tax", "debt", "growth", "median-rent"],
-  town: ["spending", "roads", "property-tax", "debt", "growth", "median-income"],
-  county: ["spending", "police", "property-tax", "debt", "growth", "median-income"],
+  city: ["spending", "police", "tax-bill", "growth", "median-rent"],
+  town: ["spending", "roads", "tax-bill", "growth", "median-income"],
+  county: ["spending", "police", "tax-bill", "growth", "median-income"],
   school: ["per-student", "class-size", "students", "state-share"],
   state: ["spending", "taxes", "per-student", "reading4", "math8", "violent-crime", "median-income"],
 };

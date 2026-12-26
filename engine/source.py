@@ -10,6 +10,8 @@ import os
 import re
 import zipfile
 from dataclasses import dataclass, field
+from functools import lru_cache
+from itertools import groupby
 from pathlib import Path
 from typing import Iterator
 
@@ -27,8 +29,11 @@ WORD_FIELDS = ("bill", "period", "parts", "words")
 MEMBER_FIELDS = ("member", "name", "place", "seat", "period")
 CORRECTION_FIELDS = ("place", "measure", "category", "period_type", "period", "was", "now", "doc", "where",
                      "reason", "date")
-OPTIONAL = {"through", "doc", "until", "text"}
+# One line can stand for a whole kind of mistake. Then "count" says for how many numbers.
+CORRECTIONS = (*CORRECTION_FIELDS, "count")
+OPTIONAL = {"through", "doc", "until", "text", "count"}
 KEY = FIGURE_FIELDS[:5]
+HIDDEN = "hidden"      # In corrections.csv, for a number that may be the pay of one person. The site prints what a number was.
 NOT_SOURCES = {"answers", "stories", "figures"}
 BIGGEST_FILE = 200_000_000
 BIGGEST_NATIONAL_FILE = 2_000_000_000
@@ -40,6 +45,9 @@ class SourceError(ValueError):
     def __init__(self, file, line, says):
         self.file, self.line, self.says = str(file), line, says
         super().__init__(f"{file}{f', line {line}' if line else ''}: {says}")
+
+    def __reduce__(self):      # So that it can come back from another process as itself.
+        return SourceError, (self.file, self.line, self.says)
 
 
 class Row(dict):
@@ -100,7 +108,7 @@ def read(folder: Path, figures: bool = True) -> Source:
         figures=list(rows(folder, meta)) if figures else [],
         entries=_table(folder / "entries.csv", ENTRY_FIELDS),
         notes=_json(folder / "notes.json", list) or [],
-        corrections=_table(folder / "corrections.csv", CORRECTION_FIELDS),
+        corrections=_table(folder / "corrections.csv", CORRECTIONS),
         proof=_json(folder / "proof.json", dict) or {},
     )
 
@@ -110,20 +118,21 @@ MARK = "the 64 letters and numbers that ./civic fingerprint prints"
 _PLACE_IN_FILE = {**dict.fromkeys(("doc", "measure", "category", "period", "period_type", "place", "kind", "near", "says", "sheet", "file"), TEXT),
                   **dict.fromkeys(("page", "times", "as_printed", "cell", "row", "column"), NUMBER)}
 _REPLAY = {**dict.fromkeys(("doc", "id_column", "matches", "period", "period_as", "period_column", "category_column", "sheet", "file", "kind"), TEXT),
-           "categories": {"*": TEXT}, "times": NUMBER, "adds": YES, "header_row": NUMBER, "columns": {"*": TEXT}, "where": {"*": NUMBER}, "places": {"*": TEXT}, "fixed": BLOCK}
+           "categories": {"*": TEXT}, "times": NUMBER, "adds": YES, "header_row": NUMBER, "columns": {"*": TEXT}, "where": {"*": NUMBER}, "places": {"*": TEXT}, "fixed": BLOCK,
+           "codes": {**dict.fromkeys(("doc", "id_column", "name_column", "sheet", "file"), TEXT), "header_row": NUMBER}}
 SHAPES = {
     "source.json": {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",
                          "beside", "added_by", "none", "see", "adapter", "body", "wanted"), TEXT),
         "headline": {"asks": TEXT, "answers": TEXT},
         "records": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": MARK, "name": TEXT},
-        "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose"), TEXT)},
+        "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose", "paid_to"), TEXT)},
     },
     "proof.json": {
         "documents": [{**dict.fromkeys(("id", "url", "official", "official_url", "archived", "approved_by", "approved_url", "changes"), TEXT), "sha256": MARK}],
         "totals": [{**_PLACE_IN_FILE, "adds_up": _PLACE_IN_FILE}], "checks": [_PLACE_IN_FILE], "replay": _REPLAY,
         "words": [{**dict.fromkeys(("entry", "doc", "as_printed"), TEXT), "page": NUMBER}],
-        "renewed": {"on": TEXT, "period": TEXT, "open": WORDS},
+        "renewed": {"on": TEXT, "period": TEXT, "open": WORDS}, "not_missing": TEXT,
     },
     "notes.json": [dict.fromkeys(("place", "measure", "category", "period", "kind", "note"), TEXT)],
 }
@@ -187,7 +196,101 @@ def rows(folder: Path, meta: dict | None = None) -> Iterator[Row]:
         if not national:
             raise SourceError(shown(folder / "source.json"), line_of(folder / "source.json", '"files"'),
                               '"files" is only for the very large national files under places/us/')
-        yield from _cached_rows(folder, meta["files"], limit)
+        yield from public(folder, _cached_rows(folder, meta["files"], limit))
+
+
+@lru_cache(maxsize=None)
+def _said(folder: Path) -> dict[tuple, tuple[str, str]]:
+    return {tuple(r[k] for k in KEY): (r["was"], r["now"]) for r in _table(folder / "corrections.csv", CORRECTIONS)}
+
+
+def corrected(folder: Path, found) -> Iterator[Row]:
+    """A large file stays in its release as it was, and nobody ever replaces it. So what corrections.csv says about a number in it
+    holds here: it is gone, or it is another one. A newer file with another number isn't touched."""
+    said = _said(Path(folder))
+    places = {key[0] for key in said}
+    for row in found:
+        if row["place"] in places:
+            was, now = said.get(tuple(row[k] for k in KEY), ("", ""))
+            if was == HIDDEN:
+                continue
+            if was and float(was) == float(row["value"]):
+                if not now:
+                    continue
+                row["value"] = now
+        yield row
+
+
+NAMES = re.compile(r"[a-z][a-z0-9_]*(?:\s*\+\s*[a-z][a-z0-9_]*)*")
+
+
+def counted(measures: dict) -> dict[str, tuple[str, ...]]:
+    """The measures that are pay, and the ones in the same table that count who gets it: {"payroll": ("employees",)}. "paid_to" says it,
+    as "employees" or "full_time + part_time". It can also be a sentence, for a document that counts them somewhere else."""
+    who = {name: str((m or {}).get("paid_to") or "") for name, m in measures.items()}
+    return {name: tuple(re.split(r"\s*\+\s*", said)) for name, said in who.items() if NAMES.fullmatch(said)}
+
+
+def pay_of_one(rows, measures: dict) -> dict[tuple, bool]:
+    """The pay that says what one person earns, by its key. Where a table counts one employee, or less, the whole amount is theirs: True.
+    Where it has the total, too, the other parts would still give it away. So others go with it, until what is missing is at least half as
+    much again as that person's pay: False."""
+    paid = counted(measures)
+    staff, pay, hidden = {}, {}, {}
+    for r in rows:
+        at = r["place"], r["period_type"], r["period"]
+        if r["measure"] in paid:
+            pay.setdefault((r["measure"], at), {})[r["category"]] = float(r["value"])
+        else:
+            staff.setdefault(at, {})[r["measure"], r["category"]] = float(r["value"])
+    for (measure, at), held in pay.items():
+        place, *when = at
+        working = dict.fromkeys(held)          # How many people get each part, or None when nobody says.
+        for (name, part), some in staff.get(at, {}).items():
+            if name in paid[measure]:
+                working[part] = (working.get(part) or 0) + some
+        gone = {part: True for part, amount in held.items() if amount and working[part] is not None and working[part] <= 1}
+        if held.get("") and "" not in gone:
+            gone.update(dict.fromkeys(_beside(held, working, set(gone)), False))
+        hidden.update({(place, measure, part, *when): one for part, one in gone.items()})
+    return hidden
+
+
+def _beside(held, working, gone) -> list[str]:
+    """The other parts to leave out, so that the total doesn't give away the pay of one: the smallest that is large enough. The police
+    only when nothing else is left, because people ask about them most."""
+    left = {part: amount for part, amount in held.items() if part and amount and part not in gone}
+    missing = held[""] - sum(left.values())
+    alone = [held[part] for part in gone]
+    away = [part for part, some in working.items() if part and some and part not in held]          # Somebody left these out before us.
+    if not alone and len(away) == 1 and working[away[0]] <= 1:
+        alone = [missing]
+    also = []
+    while alone and left and missing - max(alone) < max(alone) / 2:
+        some = {part: amount for part, amount in left.items() if part != "Police"} or left
+        need = max(alone) * 1.5 - missing
+        enough = [part for part, amount in some.items() if amount >= need]
+        part = min(enough, key=lambda p: (some[p], p)) if enough else max(some, key=lambda p: (some[p], p))
+        also.append(part)
+        missing += left.pop(part)
+    return also
+
+
+@lru_cache(maxsize=None)
+def _measured(folder: Path) -> dict:
+    return (_json(folder / "source.json", dict) or {}).get("measures") or {}
+
+
+def public(folder: Path, found) -> Iterator[Row]:
+    """What anybody may get of a large table: with its corrections, and without the pay of one person. Whoever reads one comes through here."""
+    measures = _measured(Path(folder))
+    if not counted(measures):
+        yield from corrected(folder, found)
+        return
+    for _, held in groupby(corrected(folder, found), key=lambda r: r["place"].partition("/")[0]):      # A state at a time, because a place's rows don't stand together.
+        held = list(held)
+        hidden = pay_of_one(held, measures)
+        yield from (r for r in held if tuple(r[k] for k in KEY) not in hidden)
 
 
 def votes(folder: Path) -> list[Row]:
@@ -209,6 +312,11 @@ def parse(data: bytes, name: str) -> Iterator[Row]:
     """Figures that are already in memory, such as an older version from Git."""
     raw = io.BytesIO(data)
     yield from _lines(_text(gzip.open(raw) if data[:2] == b"\x1f\x8b" else raw, BIGGEST_FILE, name), name, FIGURE_FIELDS)
+
+
+def parse_corrections(data: bytes, name: str) -> list[Row]:
+    """corrections.csv, from a folder or from main."""
+    return list(_lines(_text(io.BytesIO(data), BIGGEST_FILE, name), name, CORRECTIONS))
 
 
 def parse_entries(data: bytes, name: str) -> list[Row]:
@@ -406,15 +514,16 @@ def _once(pairs):
     return block
 
 
-def line_of(path: Path, text: str) -> int | None:
-    """The first line of a small file that holds this text."""
+def lines_of(path: Path) -> list[str]:
     try:
-        for number, line in enumerate(Path(path).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            if text in line:
-                return number
+        return Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
     except OSError:
-        pass
-    return None
+        return []
+
+
+def line_of(path: Path, text: str, lines: list[str] | None = None) -> int | None:
+    """The first line of a small file that holds this text. Give it the file's `lines` when it is asked about one file many times."""
+    return next((number for number, line in enumerate(lines_of(path) if lines is None else lines, 1) if text in line), None)
 
 
 def shown(path: Path) -> str:

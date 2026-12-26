@@ -19,6 +19,10 @@ wa/asotin,total,,quarter,2026-Q4,8.3,final,,rates-2026-q4
 wa/asotin,total,,quarter,2027-Q1,8.3,final,,rates-2027-q1
 wa/asotin-county,total,,quarter,2026-Q4,8.3,final,,rates-2026-q4
 wa/asotin-county,total,,quarter,2027-Q1,8.3,final,,rates-2027-q1
+wa/auburn,total,In King County,quarter,2026-Q4,10.5,final,,rates-2026-q4
+wa/auburn,total,In King County,quarter,2027-Q1,10.61,final,,rates-2027-q1
+wa/auburn,total,In Pierce County,quarter,2026-Q4,10.4,final,,rates-2026-q4
+wa/auburn,total,In Pierce County,quarter,2027-Q1,10.41,final,,rates-2027-q1
 wa/bainbridge-island,total,,quarter,2026-Q4,9.2,final,,rates-2026-q4
 wa/bainbridge-island,total,,quarter,2027-Q1,9.3,final,,rates-2027-q1
 wa/battle-ground,total,,quarter,2026-Q4,8.9,final,,rates-2026-q4
@@ -31,8 +35,10 @@ wa/bellingham,total,,quarter,2026-Q4,9.2,final,,rates-2026-q4
 wa/bellingham,total,,quarter,2027-Q1,9.2,final,,rates-2027-q1
 wa/benton-city,total,,quarter,2026-Q4,8.7,final,,rates-2026-q4
 wa/benton-city,total,,quarter,2027-Q1,8.7,final,,rates-2027-q1
-wa/benton-county,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
-wa/benton-county,total,,quarter,2027-Q1,8.1,final,,rates-2027-q1
+wa/benton-county,total,In the transit area,quarter,2026-Q4,8.7,final,,rates-2026-q4
+wa/benton-county,total,In the transit area,quarter,2027-Q1,8.7,final,,rates-2027-q1
+wa/benton-county,total,Outside the transit area,quarter,2026-Q4,8.1,final,,rates-2026-q4
+wa/benton-county,total,Outside the transit area,quarter,2027-Q1,8.1,final,,rates-2027-q1
 wa/bingen,total,,quarter,2026-Q4,7.7,final,,rates-2026-q4
 wa/bingen,total,,quarter,2027-Q1,7.7,final,,rates-2027-q1
 wa/black-diamond,total,,quarter,2026-Q4,9,final,,rates-2026-q4
@@ -41,6 +47,10 @@ wa/blaine,total,,quarter,2026-Q4,9.1,final,,rates-2026-q4
 wa/blaine,total,,quarter,2027-Q1,9.1,final,,rates-2027-q1
 wa/bonney-lake,total,,quarter,2026-Q4,9.6,final,,rates-2026-q4
 wa/bonney-lake,total,,quarter,2027-Q1,9.7,final,,rates-2027-q1
+wa/bothell,total,In King County,quarter,2026-Q4,10.3,final,,rates-2026-q4
+wa/bothell,total,In King County,quarter,2027-Q1,10.41,final,,rates-2027-q1
+wa/bothell,total,In Snohomish County,quarter,2026-Q4,10.5,final,,rates-2026-q4
+wa/bothell,total,In Snohomish County,quarter,2027-Q1,10.6,final,,rates-2027-q1
 wa/bremerton,total,,quarter,2026-Q4,9.2,final,,rates-2026-q4
 wa/bremerton,total,,quarter,2027-Q1,9.3,final,,rates-2027-q1
 wa/brewster,total,,quarter,2026-Q4,8.4,final,,rates-2026-q4
@@ -83,8 +93,10 @@ wa/chewelah,total,,quarter,2026-Q4,8,final,,rates-2026-q4
 wa/chewelah,total,,quarter,2027-Q1,8,final,,rates-2027-q1
 wa/clallam-county,total,,quarter,2026-Q4,8.6,final,,rates-2026-q4
 wa/clallam-county,total,,quarter,2027-Q1,8.6,final,,rates-2027-q1
-wa/clark-county,total,,quarter,2026-Q4,8,final,,rates-2026-q4
-wa/clark-county,total,,quarter,2027-Q1,8,final,,rates-2027-q1
+wa/clark-county,total,In the transit area,quarter,2026-Q4,8.7,final,,rates-2026-q4
+wa/clark-county,total,In the transit area,quarter,2027-Q1,8.7,final,,rates-2027-q1
+wa/clark-county,total,Outside the transit area,quarter,2026-Q4,8,final,,rates-2026-q4
+wa/clark-county,total,Outside the transit area,quarter,2027-Q1,8,final,,rates-2027-q1
 wa/clarkston,total,,quarter,2026-Q4,8.5,final,,rates-2026-q4
 wa/clarkston,total,,quarter,2027-Q1,8.5,final,,rates-2027-q1
 wa/cle-elum,total,,quarter,2026-Q4,8.5,final,,rates-2026-q4
@@ -133,8 +145,10 @@ wa/deer-park,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
 wa/deer-park,total,,quarter,2027-Q1,8.2,final,,rates-2027-q1
 wa/des-moines,total,,quarter,2026-Q4,10.4,final,,rates-2026-q4
 wa/des-moines,total,,quarter,2027-Q1,10.51,final,,rates-2027-q1
-wa/douglas-county,total,,quarter,2026-Q4,7.9,final,,rates-2026-q4
-wa/douglas-county,total,,quarter,2027-Q1,7.9,final,,rates-2027-q1
+wa/douglas-county,total,In the transit area,quarter,2026-Q4,8.5,final,,rates-2026-q4
+wa/douglas-county,total,In the transit area,quarter,2027-Q1,8.5,final,,rates-2027-q1
+wa/douglas-county,total,Outside the transit area,quarter,2026-Q4,7.9,final,,rates-2026-q4
+wa/douglas-county,total,Outside the transit area,quarter,2027-Q1,7.9,final,,rates-2027-q1
 wa/dupont,total,,quarter,2026-Q4,9.7,final,,rates-2026-q4
 wa/dupont,total,,quarter,2027-Q1,9.7,final,,rates-2027-q1
 wa/duvall,total,,quarter,2026-Q4,9.2,final,,rates-2026-q4
@@ -183,8 +197,10 @@ wa/fircrest,total,,quarter,2026-Q4,10.2,final,,rates-2026-q4
 wa/fircrest,total,,quarter,2027-Q1,10.2,final,,rates-2027-q1
 wa/forks,total,,quarter,2026-Q4,8.6,final,,rates-2026-q4
 wa/forks,total,,quarter,2027-Q1,8.6,final,,rates-2027-q1
-wa/franklin-county,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
-wa/franklin-county,total,,quarter,2027-Q1,8.1,final,,rates-2027-q1
+wa/franklin-county,total,In the transit area,quarter,2026-Q4,8.7,final,,rates-2026-q4
+wa/franklin-county,total,In the transit area,quarter,2027-Q1,8.7,final,,rates-2027-q1
+wa/franklin-county,total,Outside the transit area,quarter,2026-Q4,8.1,final,,rates-2026-q4
+wa/franklin-county,total,Outside the transit area,quarter,2027-Q1,8.1,final,,rates-2027-q1
 wa/friday-harbor,total,,quarter,2026-Q4,8.65,final,,rates-2026-q4
 wa/friday-harbor,total,,quarter,2027-Q1,8.65,final,,rates-2027-q1
 wa/garfield,total,,quarter,2026-Q4,8,final,,rates-2026-q4
@@ -251,8 +267,10 @@ wa/kent,total,,quarter,2026-Q4,10.4,final,,rates-2026-q4
 wa/kent,total,,quarter,2027-Q1,10.51,final,,rates-2027-q1
 wa/kettle-falls,total,,quarter,2026-Q4,8,final,,rates-2026-q4
 wa/kettle-falls,total,,quarter,2027-Q1,8,final,,rates-2027-q1
-wa/king-county,total,,quarter,2026-Q4,10.3,final,,rates-2026-q4
-wa/king-county,total,,quarter,2027-Q1,10.41,final,,rates-2027-q1
+wa/king-county,total,In Sound Transit's area,quarter,2026-Q4,10.3,final,,rates-2026-q4
+wa/king-county,total,In Sound Transit's area,quarter,2027-Q1,10.41,final,,rates-2027-q1
+wa/king-county,total,Outside Sound Transit's area,quarter,2026-Q4,8.9,final,,rates-2026-q4
+wa/king-county,total,Outside Sound Transit's area,quarter,2027-Q1,9.01,final,,rates-2027-q1
 wa/kirkland,total,,quarter,2026-Q4,10.4,final,,rates-2026-q4
 wa/kirkland,total,,quarter,2027-Q1,10.51,final,,rates-2027-q1
 wa/kitsap-county,total,,quarter,2026-Q4,9.2,final,,rates-2026-q4
@@ -339,6 +357,10 @@ wa/mill-creek,total,,quarter,2026-Q4,10.6,final,,rates-2026-q4
 wa/mill-creek,total,,quarter,2027-Q1,10.7,final,,rates-2027-q1
 wa/millwood,total,,quarter,2026-Q4,8.9,final,,rates-2026-q4
 wa/millwood,total,,quarter,2027-Q1,9,final,,rates-2027-q1
+wa/milton,total,In King County,quarter,2026-Q4,10.3,final,,rates-2026-q4
+wa/milton,total,In King County,quarter,2027-Q1,10.41,final,,rates-2027-q1
+wa/milton,total,In Pierce County,quarter,2026-Q4,10.2,final,,rates-2026-q4
+wa/milton,total,In Pierce County,quarter,2027-Q1,10.2,final,,rates-2027-q1
 wa/monroe,total,,quarter,2026-Q4,9.4,final,,rates-2026-q4
 wa/monroe,total,,quarter,2027-Q1,9.6,final,,rates-2027-q1
 wa/montesano,total,,quarter,2026-Q4,8.9,final,,rates-2026-q4
@@ -389,8 +411,10 @@ wa/odessa,total,,quarter,2026-Q4,8,final,,rates-2026-q4
 wa/odessa,total,,quarter,2027-Q1,8,final,,rates-2027-q1
 wa/okanogan,total,,quarter,2026-Q4,8.5,final,,rates-2026-q4
 wa/okanogan,total,,quarter,2027-Q1,8.5,final,,rates-2027-q1
-wa/okanogan-county,total,,quarter,2026-Q4,8,final,,rates-2026-q4
-wa/okanogan-county,total,,quarter,2027-Q1,8,final,,rates-2027-q1
+wa/okanogan-county,total,In the transit area,quarter,2026-Q4,8.4,final,,rates-2026-q4
+wa/okanogan-county,total,In the transit area,quarter,2027-Q1,8.4,final,,rates-2027-q1
+wa/okanogan-county,total,Outside the transit area,quarter,2026-Q4,8,final,,rates-2026-q4
+wa/okanogan-county,total,Outside the transit area,quarter,2027-Q1,8,final,,rates-2027-q1
 wa/olympia,total,,quarter,2026-Q4,10,final,,rates-2026-q4
 wa/olympia,total,,quarter,2027-Q1,10.01,final,,rates-2027-q1
 wa/omak,total,,quarter,2026-Q4,8.5,final,,rates-2026-q4
@@ -401,6 +425,10 @@ wa/orting,total,,quarter,2026-Q4,9.6,final,,rates-2026-q4
 wa/orting,total,,quarter,2027-Q1,9.7,final,,rates-2027-q1
 wa/othello,total,,quarter,2026-Q4,8.2,final,,rates-2026-q4
 wa/othello,total,,quarter,2027-Q1,8.2,final,,rates-2027-q1
+wa/pacific,total,In King County,quarter,2026-Q4,10.4,final,,rates-2026-q4
+wa/pacific,total,In King County,quarter,2027-Q1,10.51,final,,rates-2027-q1
+wa/pacific,total,In Pierce County,quarter,2026-Q4,10.3,final,,rates-2026-q4
+wa/pacific,total,In Pierce County,quarter,2027-Q1,10.3,final,,rates-2027-q1
 wa/pacific-county,total,,quarter,2026-Q4,8.2,final,,rates-2026-q4
 wa/pacific-county,total,,quarter,2027-Q1,8.2,final,,rates-2027-q1
 wa/palouse,total,,quarter,2026-Q4,8,final,,rates-2026-q4
@@ -413,8 +441,14 @@ wa/pe-ell,total,,quarter,2026-Q4,8,final,,rates-2026-q4
 wa/pe-ell,total,,quarter,2027-Q1,8,final,,rates-2027-q1
 wa/pend-oreille-county,total,,quarter,2026-Q4,7.7,final,,rates-2026-q4
 wa/pend-oreille-county,total,,quarter,2027-Q1,7.7,final,,rates-2027-q1
-wa/pierce-county,total,,quarter,2026-Q4,9.6,final,,rates-2026-q4
-wa/pierce-county,total,,quarter,2027-Q1,9.6,final,,rates-2027-q1
+wa/pierce-county,total,In both transit areas,quarter,2026-Q4,10.2,final,,rates-2026-q4
+wa/pierce-county,total,In both transit areas,quarter,2027-Q1,10.2,final,,rates-2027-q1
+wa/pierce-county,total,Only in Sound Transit's area,quarter,2026-Q4,9.6,final,,rates-2026-q4
+wa/pierce-county,total,Only in Sound Transit's area,quarter,2027-Q1,9.6,final,,rates-2027-q1
+wa/pierce-county,total,Only in the local transit area,quarter,2026-Q4,8.8,final,,rates-2026-q4
+wa/pierce-county,total,Only in the local transit area,quarter,2027-Q1,8.8,final,,rates-2027-q1
+wa/pierce-county,total,Outside both transit areas,quarter,2026-Q4,8.2,final,,rates-2026-q4
+wa/pierce-county,total,Outside both transit areas,quarter,2027-Q1,8.2,final,,rates-2027-q1
 wa/pomeroy,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
 wa/pomeroy,total,,quarter,2027-Q1,8.1,final,,rates-2027-q1
 wa/port-angeles,total,,quarter,2026-Q4,8.9,final,,rates-2026-q4
@@ -487,16 +521,24 @@ wa/shelton,total,,quarter,2026-Q4,8.9,final,,rates-2026-q4
 wa/shelton,total,,quarter,2027-Q1,8.9,final,,rates-2027-q1
 wa/shoreline,total,,quarter,2026-Q4,10.5,final,,rates-2026-q4
 wa/shoreline,total,,quarter,2027-Q1,10.61,final,,rates-2027-q1
-wa/skagit-county,total,,quarter,2026-Q4,8.3,final,,rates-2026-q4
-wa/skagit-county,total,,quarter,2027-Q1,8.3,final,,rates-2027-q1
+wa/skagit-county,total,In the transit area,quarter,2026-Q4,8.7,final,,rates-2026-q4
+wa/skagit-county,total,In the transit area,quarter,2027-Q1,8.7,final,,rates-2027-q1
+wa/skagit-county,total,Outside the transit area,quarter,2026-Q4,8.3,final,,rates-2026-q4
+wa/skagit-county,total,Outside the transit area,quarter,2027-Q1,8.3,final,,rates-2027-q1
 wa/skamania-county,total,,quarter,2026-Q4,7.7,final,,rates-2026-q4
 wa/skamania-county,total,,quarter,2027-Q1,7.7,final,,rates-2027-q1
 wa/skykomish,total,,quarter,2026-Q4,8.9,final,,rates-2026-q4
 wa/skykomish,total,,quarter,2027-Q1,9.01,final,,rates-2027-q1
 wa/snohomish,total,,quarter,2026-Q4,9.3,final,,rates-2026-q4
 wa/snohomish,total,,quarter,2027-Q1,9.4,final,,rates-2027-q1
-wa/snohomish-county,total,,quarter,2026-Q4,9.3,final,,rates-2026-q4
-wa/snohomish-county,total,,quarter,2027-Q1,9.4,final,,rates-2027-q1
+wa/snohomish-county,total,In both transit areas,quarter,2026-Q4,10.5,final,,rates-2026-q4
+wa/snohomish-county,total,In both transit areas,quarter,2027-Q1,10.6,final,,rates-2027-q1
+wa/snohomish-county,total,Only in Sound Transit's area,quarter,2026-Q4,9.3,final,,rates-2026-q4
+wa/snohomish-county,total,Only in Sound Transit's area,quarter,2027-Q1,9.4,final,,rates-2027-q1
+wa/snohomish-county,total,Only in the local transit area,quarter,2026-Q4,9.1,final,,rates-2026-q4
+wa/snohomish-county,total,Only in the local transit area,quarter,2027-Q1,9.2,final,,rates-2027-q1
+wa/snohomish-county,total,Outside both transit areas,quarter,2026-Q4,7.9,final,,rates-2026-q4
+wa/snohomish-county,total,Outside both transit areas,quarter,2027-Q1,8,final,,rates-2027-q1
 wa/snoqualmie,total,,quarter,2026-Q4,9.3,final,,rates-2026-q4
 wa/snoqualmie,total,,quarter,2027-Q1,9.41,final,,rates-2027-q1
 wa/soap-lake,total,,quarter,2026-Q4,8.4,final,,rates-2026-q4
@@ -511,8 +553,10 @@ wa/spangle,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
 wa/spangle,total,,quarter,2027-Q1,8.2,final,,rates-2027-q1
 wa/spokane,total,,quarter,2026-Q4,9.1,final,,rates-2026-q4
 wa/spokane,total,,quarter,2027-Q1,9.3,final,,rates-2027-q1
-wa/spokane-county,total,,quarter,2026-Q4,8.1,final,,rates-2026-q4
-wa/spokane-county,total,,quarter,2027-Q1,8.2,final,,rates-2027-q1
+wa/spokane-county,total,In the transit area,quarter,2026-Q4,8.9,final,,rates-2026-q4
+wa/spokane-county,total,In the transit area,quarter,2027-Q1,9,final,,rates-2027-q1
+wa/spokane-county,total,Outside the transit area,quarter,2026-Q4,8.1,final,,rates-2026-q4
+wa/spokane-county,total,Outside the transit area,quarter,2027-Q1,8.2,final,,rates-2027-q1
 wa/spokane-valley,total,,quarter,2026-Q4,9,final,,rates-2026-q4
 wa/spokane-valley,total,,quarter,2027-Q1,9.1,final,,rates-2027-q1
 wa/sprague,total,,quarter,2026-Q4,8,final,,rates-2026-q4
@@ -545,8 +589,10 @@ wa/tekoa,total,,quarter,2026-Q4,8,final,,rates-2026-q4
 wa/tekoa,total,,quarter,2027-Q1,8,final,,rates-2027-q1
 wa/tenino,total,,quarter,2026-Q4,8.4,final,,rates-2026-q4
 wa/tenino,total,,quarter,2027-Q1,8.51,final,,rates-2027-q1
-wa/thurston-county,total,,quarter,2026-Q4,8.4,final,,rates-2026-q4
-wa/thurston-county,total,,quarter,2027-Q1,8.41,final,,rates-2027-q1
+wa/thurston-county,total,In the transit area,quarter,2026-Q4,9.6,final,,rates-2026-q4
+wa/thurston-county,total,In the transit area,quarter,2027-Q1,9.61,final,,rates-2027-q1
+wa/thurston-county,total,Outside the transit area,quarter,2026-Q4,8.4,final,,rates-2026-q4
+wa/thurston-county,total,Outside the transit area,quarter,2027-Q1,8.41,final,,rates-2027-q1
 wa/tieton,total,,quarter,2026-Q4,8.3,final,,rates-2026-q4
 wa/tieton,total,,quarter,2027-Q1,8.3,final,,rates-2027-q1
 wa/toledo,total,,quarter,2026-Q4,8,final,,rates-2026-q4
@@ -577,8 +623,10 @@ wa/waitsburg,total,,quarter,2026-Q4,8.5,final,,rates-2026-q4
 wa/waitsburg,total,,quarter,2027-Q1,8.5,final,,rates-2027-q1
 wa/walla-walla,total,,quarter,2026-Q4,9.1,final,,rates-2026-q4
 wa/walla-walla,total,,quarter,2027-Q1,9.1,final,,rates-2027-q1
-wa/walla-walla-county,total,,quarter,2026-Q4,8.3,final,,rates-2026-q4
-wa/walla-walla-county,total,,quarter,2027-Q1,8.3,final,,rates-2027-q1
+wa/walla-walla-county,total,In the transit area,quarter,2026-Q4,8.9,final,,rates-2026-q4
+wa/walla-walla-county,total,In the transit area,quarter,2027-Q1,8.9,final,,rates-2027-q1
+wa/walla-walla-county,total,Outside the transit area,quarter,2026-Q4,8.3,final,,rates-2026-q4
+wa/walla-walla-county,total,Outside the transit area,quarter,2027-Q1,8.3,final,,rates-2027-q1
 wa/wapato,total,,quarter,2026-Q4,8.2,final,,rates-2026-q4
 wa/wapato,total,,quarter,2027-Q1,8.2,final,,rates-2027-q1
 wa/warden,total,,quarter,2026-Q4,8.2,final,,rates-2026-q4
@@ -597,8 +645,10 @@ wa/west-richland,total,,quarter,2026-Q4,8.7,final,,rates-2026-q4
 wa/west-richland,total,,quarter,2027-Q1,8.8,final,,rates-2027-q1
 wa/westport,total,,quarter,2026-Q4,8.9,final,,rates-2026-q4
 wa/westport,total,,quarter,2027-Q1,9,final,,rates-2027-q1
-wa/whatcom-county,total,,quarter,2026-Q4,8.3,final,,rates-2026-q4
-wa/whatcom-county,total,,quarter,2027-Q1,8.3,final,,rates-2027-q1
+wa/whatcom-county,total,In the transit area,quarter,2026-Q4,8.9,final,,rates-2026-q4
+wa/whatcom-county,total,In the transit area,quarter,2027-Q1,8.9,final,,rates-2027-q1
+wa/whatcom-county,total,Outside the transit area,quarter,2026-Q4,8.3,final,,rates-2026-q4
+wa/whatcom-county,total,Outside the transit area,quarter,2027-Q1,8.3,final,,rates-2027-q1
 wa/white-salmon,total,,quarter,2026-Q4,7.7,final,,rates-2026-q4
 wa/white-salmon,total,,quarter,2027-Q1,7.7,final,,rates-2027-q1
 wa/whitman-county,total,,quarter,2026-Q4,8,final,,rates-2026-q4

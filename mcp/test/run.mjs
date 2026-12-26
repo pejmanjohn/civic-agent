@@ -21,6 +21,12 @@ const groups = [
     "test/holes.test.mjs",
     "test/meaning.test.mjs",
     "test/answer.test.mjs",
+    "test/steady.test.mjs",
+    "test/ears.test.mjs",
+    "test/alarm.test.mjs",
+    "test/careful.test.mjs",
+    "test/offices.test.mjs",
+    "test/follow.test.mjs",
     "test/sql.test.mjs",
     "test/publish.test.mjs",
     "test/years.test.mjs",
@@ -39,7 +45,9 @@ const groups = [
     "test/tax-up.test.mjs",
     "test/my-bill.test.mjs",
     "test/evidence.test.mjs",
+    "test/pay.test.mjs",
     "test/state-numbers.test.mjs",
+    "test/income.test.mjs",
   ],
   [
     "test/grammar.test.mjs",
@@ -64,7 +72,7 @@ const groups = [
   // Sixth, because it finds its pretend Census Bureau the same way.
   ["test/address.test.mjs"],
   // Not beside next.test.mjs, which plays 950 people. On a small computer an answer here would run out of its four seconds.
-  ["test/first-reply.test.mjs"],
+  ["test/first-reply.test.mjs", "test/tap.test.mjs"],
 ].map((files, i) => {
   const port = first + i;
   const state = ".local/test-state-" + i;
@@ -75,6 +83,8 @@ const groups = [
     CLOUDFLARE_CF_FETCH_ENABLED: "false",
     MCP_LOCAL_STATE: state,
     TEST_URL: `http://127.0.0.1:${port}/mcp`,
+    // The box online shows questions to tap, and tap.test.mjs holds that. Every other group asks for the answers themselves.
+    BOX: files.includes("test/tap.test.mjs") ? "tap" : "careful",
     // This stands in for GitHub. The test that needs it answers there.
     ...(files.includes("test/live.test.mjs") && { LIVE_FILE: `http://127.0.0.1:${first + 50}/live.json` }),
     ...(files.includes("test/address.test.mjs") && { BUREAU: `http://127.0.0.1:${first + 60}/geocoder` }),

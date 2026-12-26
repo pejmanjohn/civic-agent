@@ -1,0 +1,7 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date
+wa/black-diamond,crime_other,Fraud,calendar_year,2021,5,15,,"Crime in Washington 2021, PDF page 230",The note under the department's page says that fraud should be 15 rather than 5.,2026-12-25
+wa/pullman,crime_other,Fraud,calendar_year,2016,21,209,,"Crime in Washington 2016, PDF page 522",Pullman's police sent some crimes after the report was made. The note under their page gives the right totals.,2026-12-25
+wa/pullman,crime_other,Simple assault,calendar_year,2016,146,190,,"Crime in Washington 2016, PDF page 522",Pullman's police sent some crimes after the report was made. The note under their page gives the right totals.,2026-12-25
+wa/pullman,crime_other,Vandalism,calendar_year,2016,62,264,,"Crime in Washington 2016, PDF page 522",Pullman's police sent some crimes after the report was made. The note under their page gives the right totals.,2026-12-25
+wa/wahkiakum-county,crime_other_sheriff,Drug crimes,calendar_year,2024,3,5,,"Crime in Washington 2024, PDF page 518",The sheriff sent some crimes late. The state's report has the newer numbers.,2026-12-25
+wa/wahkiakum-county,crime_other_sheriff,Vandalism,calendar_year,2024,0,7,,"Crime in Washington 2024, PDF page 518",The sheriff sent some crimes late. The state's report has the newer numbers.,2026-12-25

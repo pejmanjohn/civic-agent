@@ -1,0 +1,5 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date
+nj/essex-county,county_levy,County tax,tax_year,2025,460435003.65,430435003.65,essex-2025,"Columns V, W and X","The county tax had $30 million in it that state aid pays for Newark. The state's own total levy doesn't have it, and this is what taxpayers owe.",2026-12-25
+nj/hudson-county,county_levy,County tax,tax_year,2025,453180876.11,450180876.11,hudson-2025,"Columns V, W and X","The county tax had $3 million in it that state aid pays for Secaucus. The state's own total levy doesn't have it, and this is what taxpayers owe.",2026-12-25
+nj/sussex-county,county_levy,County tax,tax_year,2025,103907650.00,103907450.00,sussex-2025,"Columns V, W and X",The county tax had $200 in it that state aid pays for Walpack Township. The state's own total levy doesn't have it.,2026-12-25
+nj/sussex-county,county_levy,County tax,tax_year,2026,108695401.00,108695201.00,sussex-2026,"Columns V, W and X",The county tax had $200 in it that state aid pays for Walpack Township. The state's own total levy doesn't have it.,2026-12-25

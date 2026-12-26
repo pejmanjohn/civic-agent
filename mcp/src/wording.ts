@@ -110,6 +110,13 @@ export const filler = new Set(
   ).split(" "),
 );
 
+/** How people talk around a question. None of it asks for something narrower: "does Gilbert owe a ton of money", "that's insane". */
+export const chatter = new Set(
+  "reach afford ton tons bunch loads heaps crazy nuts insane insanely ridiculous ridiculously wild eyeballs eyeball freakin freaking friggin frickin damn dang darn heck gosh omg lol lmao smh wtf tho thou honestly literally seriously basically totally super way hella mad sick tiny little teeny bitty huge massive enormous gigantic outrageous absurd obscene stupid dumb awful terrible horrible bad scary shocking unbelievable unreal through roof sky sudden suddenly lately nowadays days anyways anyway guys folks buddy bro dude man hey yo hiya sir maam please kindly quick quickly simple question questions wonder wonders curious heard hear hearing friend friends said told somebody someone something mean means meant deal story truth true fact facts real honest honestly come comes came coming back bill bills tab price tag total grand whopping whole entire shape doing holding compared nearby around locally here there everybody everyone anybody nobody stuff thing things kinda sorta sort kind type gotta gonna wanna aint dont doesnt isnt wasnt cant wont whats whos hows thats theres heres".split(
+    " ",
+  ),
+);
+
 export type Plain = {
   /** The question in one set of words, with spaces at both ends. */
   text: string;
@@ -121,9 +128,14 @@ export type Plain = {
   law?: Asked;
   /** Somebody added a reason of their own. */
   guess?: true;
+  /** The patterns alone didn’t hear all of it. A place’s own file can hold exactly what was asked. */
+  heard?: true;
 };
 export type Period = { said: string; year: string; school?: true };
 
+/** That a year isn't here. */
+export const lacking = (said: string) =>
+  `We don’t have ${said === "last year" || said === "this year" ? said + " yet" : said}.`;
 /** The year somebody asked for. "Last year" is one, too. */
 export function periodOf(query: string, now = new Date()): Period | undefined {
   const said = query.toLowerCase();
@@ -165,10 +177,12 @@ export function plainly(query: string, names: Set<string> = new Set()): Plain {
     .replace(/\b(?:fy)?(?:18|19|20)\d\d(?: \d\d)?\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const text = reworded(` ${bare
-    .split(" ")
-    .map((w) => spell(w, names))
-    .join(" ")} `).replace(/\s+/g, " ");
+  const text = reworded(
+    ` ${bare
+      .split(" ")
+      .map((w) => spell(w, names))
+      .join(" ")} `,
+  ).replace(/\s+/g, " ");
   const per = /\bper resident\b/.test(text)
     ? "resident"
     : /\bper student\b/.test(text)

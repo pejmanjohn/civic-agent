@@ -6,7 +6,7 @@
     "taxes"
   ],
   "covers": "How property tax divides between schools, county, city or town, special districts and the state, for bills charged for 2023 to 2026: the newest year each state has printed. Illinois and Texas say what each district is for. Ten states show it for each town, thirteen for each county.",
-  "leaves_out": "States with no such table online, or one we can't read by machine. Towns a state's own files contradict, such as Loves Park, Illinois. Six Wisconsin towns whose own tax is below zero. Towns whose larger side, across a county line, isn't in the file. The average bill of 36 Illinois cities, where townships differ by over a quarter. Fees that aren't property tax. Fire districts in New Jersey, flood districts in New Mexico, village tax in New York, and New York City. Discounts for homeowners, such as New York's STAR. Minnesota's state tax, which homes don't pay.",
+  "leaves_out": "States with no such table online that a machine can read. Towns a state's own files contradict, such as Loves Park, Illinois. Six Wisconsin towns with a tax below zero. Towns whose larger side, across a county line, isn't in the file. The average bill of 36 Illinois cities, where townships differ by over a quarter. Fees that aren't property tax. Special districts in North Carolina, fire districts in New Jersey, flood districts in New Mexico, village tax in New York, and New York City. Discounts for homeowners, such as New York's STAR. Minnesota's state tax, which cabins pay and homes don't.",
   "updates": "Yearly in most states",
   "next": "2027-06-30",
   "retrieved": "2026-12-24",
@@ -19,7 +19,7 @@
       "unit": "usd",
       "basis": "levy",
       "topic": "general",
-      "definition": "All property, not only homes: stores, farms and factories pay too. Add the parts to get the total."
+      "definition": "All property, not only homes: stores, farms and factories pay too. Add the parts to get the total. In Montana, community colleges are with the schools."
     },
     "rate": {
       "record": "taxes",
@@ -27,7 +27,7 @@
       "unit": "percent",
       "basis": "levy",
       "topic": "general",
-      "definition": "Dollars for each $100 of taxable value. Add the parts to get the whole rate. States value homes differently, so compare only shares."
+      "definition": "Dollars for each $100 of taxable value. Add the parts to get the whole rate, in North Carolina without special districts. In Illinois counties without townships, that part is the county's road district. States value homes differently, so compare only shares."
     },
     "part": {
       "record": "taxes",
@@ -43,7 +43,7 @@
       "unit": "usd",
       "basis": "levy",
       "topic": "general",
-      "definition": "The state's own average for homes in this place, before credits. In Illinois it is the average home of the township a city is in, at the city's rates. It is the whole bill, for everybody who gets a part."
+      "definition": "The state's own average for homes in this place, before credits. In Illinois it is the average home of the township a city is in, at the city's rates. It is the whole bill for the parts shown here."
     }
   }
 }

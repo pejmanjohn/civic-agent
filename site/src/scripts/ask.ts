@@ -4,9 +4,11 @@
    /answer doesn't answer and the words can't be a question. A street address is a home. Nothing is sent while somebody
    types one, and then it goes to /address and nowhere else. */
 import type { Answer } from '../country/answer.ts';
+import { onLeaving } from './leaving.ts';
 import { PROMISE } from '../country/over.ts';
 import { exactly, holds, KNOWS } from '../country/holds.ts';
-import { startsLikeAddress, streetAddress, withoutStreet } from '../country/typed.ts';
+import { calmHtml, helpNow, HELP_LINE, inSpanish, plainly } from '../country/help.ts';
+import { besideStreet, startsLikeAddress, streetAddress, withoutStreet } from '../country/typed.ts';
 import { combo } from './combo.ts';
 import type { Item } from './find.ts';
 import { hand } from './over.ts';
@@ -15,15 +17,23 @@ import { hint as beside, lives, locate, none, places } from './places.ts';
 const kept = new Map<string, Promise<Answer>>();
 /** The answer at an address, such as /oh/toledo/ask/crime. Asked for once. */
 export const answerAt = (link: string): Promise<Answer> => kept.get(link) ?? kept.set(link, fetch(`${link}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Answer>; }).catch((error) => { kept.delete(link); throw error; })).get(link)!;
+/** What goes along with a question: the place somebody picked after we asked which one, what they typed then, and the address
+    of the last answer, so that "is that a lot?" has something to be about. */
+export interface Along { pick?: string; said?: string; last?: string; /** What the help on the screen is for. It stays until somebody asks something else. */ helped?: Answer }
+/** Somebody plainly needs help. The page knows the numbers itself, so nothing is sent, and it works without a connection. */
+const needs = (typed: string): Answer | undefined => { const need = plainly(typed); return need && helpNow(need, inSpanish(typed)); };
 /** The one way a question leaves the page. An address is stopped here too, whatever the box did before. */
-export async function ask(typed: string, place?: string, typing = false): Promise<Answer> {
-  const safe = withoutStreet(typed);
-  if ('address' in safe) throw new Error('address');
-  const q = safe.words;
-  const reply = await fetch('/answer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q.slice(0, 300), ...(place && { place }), ...(lives() && { state: lives() }), ...(typing && { typing: true }) }) });
+export async function ask(typed: string, place?: string, typing = false, { pick, said, last, helped }: Along = {}, /** What they typed before a street was taken out. */ whole = typed): Promise<Answer> {
+  const near = needs(said ? `${whole}. ${said}` : whole);
+  if (near) return near;
+  const safe = withoutStreet(typed), also = said ? withoutStreet(said) : undefined;
+  if ('address' in safe || (also && 'address' in also)) throw new Error('address');
+  const q = safe.words, along = { ...(pick && { pick }), ...(also && 'words' in also && { said: also.words.slice(0, 80) }), ...(last && { last }), ...(helped?.help && { helped: helped.help.need, ...(helped.lang && { spoke: helped.lang }) }) };
+  const reply = await fetch('/answer', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q.slice(0, 300), ...(place && { place }), ...(lives() && { state: lives() }), ...(typing && { typing: true }), ...((whole.length > 300 || whole !== typed) && { all: besideStreet(whole).slice(0, 1500) }), ...along }) });
   if (!reply.ok) throw new Error(String(reply.status));
   const answer = (await reply.json()) as Answer;
-  if (answer.link?.includes('/ask/') && !typing) kept.set(answer.link, Promise.resolve(answer));
+  /* The line with numbers to call belongs to the words, and not to the page of the answer. */
+  if (answer.link?.includes('/ask/') && !typing) kept.set(answer.link, Promise.resolve({ ...answer, first: undefined, below: undefined }));
   return answer;
 }
 
@@ -38,6 +48,8 @@ export function lines(reply: Answer): Item[] {
   if (reply.kind === 'place' && p) return [spot(p, 'Its page', reply.instead), ...first(reply.more, 3, `Ask about ${p.name}`, question), ...first(reply.choose, 3, 'Other places', (c, head) => spot(c, c.say ?? '', head))];
   /* "Which school district am I in?" needs an address. Picking the line says so, and then there is the page for it. */
   if (reply.kind === 'place' && reply.link === '/address') return [{ label: reply.question, sub: '', enter: true }];
+  if (reply.kind === 'unsure' && reply.offers?.length) return first(reply.offers, 4, reply.question.replace(/:$/, ''), question);
+  if (reply.help) return reply.help.ways.map((w, i) => ({ label: w.says, href: w.href, sub: '', ...(!i && { head: reply.question }) }));
   return reply.kind !== 'urgent' && reply.choose?.length ? reply.choose.map((c) => ({ ...spot(c, c.say ?? ''), place: c.id })) : [reply.kind === 'missing' ? ELSE : { label: reply.say.replaceAll('**', ''), sub: '' }];
 }
 /** Whether words can only be a name: short, and nothing that a question begins with or ends in. */
@@ -45,33 +57,34 @@ export const isName = (typed: string) => typed.length <= 40 && !/[?!]|\d{3}|^(?:
 
 const isZip = (typed: string) => /^\s*\d+(?:-\d*)?\s*$/.test(typed), isHome = (typed: string) => startsLikeAddress(typed) || !!streetAddress(typed);
 
-interface Box { /** The place this page is about, or on the home page the place of the last answer, so that "and the schools?" is enough. */ place?: () => { id: string; name?: string } | undefined; /** Somebody chose a question, and the next name is its place. */ which?: (subject: string) => void; /** Their own question needs a place. It says so in our words, with the places it could be, if there are some. */ where?: (reply: Answer) => void; /** Somebody asked, and the answer is on its way. */ busy?: (on: boolean) => void; more?: () => Promise<Item[]>; open(link: string): void; show(reply: Answer): void; go(hit: Item): void }
-export function askbox(input: HTMLInputElement, { place, more, open, show, go, which, where, busy = () => {} }: Box) {
+interface Box { /** The answer on the screen, when it is a number to call. */ helped?: () => Answer | undefined; /** The address of the last answer on this page. */ last?: () => string | undefined; /** The place this page is about, or on the home page the place of the last answer, so that "and the schools?" is enough. */ place?: () => { id: string; name?: string } | undefined; /** Somebody chose a question, and the next name is its place. */ which?: (subject: string) => void; /** Their own question needs a place. It says so in our words, with the places it could be, if there are some. */ where?: (reply: Answer) => void; /** Somebody asked, and the answer is on its way. */ busy?: (on: boolean) => void; more?: () => Promise<Item[]>; open(link: string): void; show(reply: Answer): void; go(hit: Item): void }
+export function askbox(input: HTMLInputElement, { place, last, helped, more, open, show, go, which, where, busy = () => {} }: Box) {
   const hint = input.closest('.combo')!.querySelector<HTMLElement>('.hint span'), other = hint?.nextElementSibling;
-  let was = '', said = '', /** Nothing answers questions here, so the box only finds places. */ silent = false;
+  let was = '', said = '', /** Their own words wait for a place, and not one of our questions. */ theirs = false, /** Nothing answers questions here, so the box only finds places. */ silent = false;
   /** What to do with the next place somebody names: one of our questions, or their own words again. Those stay here, in this
       variable, until they are asked. They are never printed, put in an address or stored. */
-  let next: ((at: string) => void) | undefined, /** The state it has to be in, when they said so. */ within = '';
+  let next: ((at: string, said?: string) => void) | undefined, /** The state it has to be in, when they said so. */ within = '';
   const say = (words: string) => { for (const h of [hint, other]) if (h) h.textContent = words; };
   const forget = () => { if (next) say(was); next = undefined; within = ''; };
-  const wait = (then: (at: string) => void, words: string, state = '') => { if (!next) was = hint?.textContent ?? ''; next = then; within = state; say(words); input.focus(); };
-  const give = (at: string) => { const then = next; forget(); then?.(at); };
-  const blank = (id: string, words: string) => { wait((at) => open(`/${at}/ask/${id}`), words); which?.(id); };
+  const wait = (then: (at: string, said?: string) => void, words: string, state = '') => { if (!next) was = hint?.textContent ?? ''; next = then; within = state; say(words); input.focus(); };
+  const give = (at: string, said?: string) => { const then = next; forget(); then?.(at, said); };
+  const blank = (id: string, words: string) => { theirs = false; wait((at) => open(`/${at}/ask/${id}`), words); which?.(id); };
   const isPlace = (typed: string) => isName(typed) || isZip(typed);
   const towns = async (typed: string): Promise<Item[]> => (await places(typed, within)).filter((p) => !p.href!.includes('#')).map((p) => ({ ...p, place: p.href!.slice(1) }));
   /** Sends a question, and again with its place when that is what is missing. */
-  function send(words: string, at = place?.()?.id) {
+  function send(words: string, at = place?.()?.id, along: Along = { last: last?.(), helped: helped?.() }, whole = words) {
     busy(true);
-    ask(words, at).then((reply) => {
+    ask(words, at, false, along, whole).then((reply) => {
       if (reply.kind === 'choose') {
         const some = reply.choose?.length ? lines(reply) : [], typing = some.length ? 'Type the town and its state' : 'Type your town or ZIP code';
         if (!where && !some.length) input.value = '';
-        wait((id) => send(words, id), where || some.length ? typing : 'Where? Type your town', /^[a-z]{2}$/.test(reply.place?.id ?? '') ? reply.place!.id : '');
-        if (where) where(reply); else if (some.length) list.offer(some);
+        theirs = true;
+        wait((id, said) => send(words, id || undefined, { ...(id && { pick: id }), said }), where || some.length ? typing : 'Where? Type your town', /^[a-z]{2}$/.test(reply.place?.id ?? '') ? reply.place!.id : '');
+        if (where) where(reply); else list.offer(some, calmHtml(reply.es));
       /* "Bethesda has no city government. Montgomery County runs it." Whoever typed Bethesda reads that first. */
       } else if (reply.kind === 'place' && reply.place && !reply.instead && isName(words)) go({ label: reply.place.name, sub: '', href: reply.place.link });
       else show(reply);
-    }, (error: Error) => show({ kind: 'choose', ...(error.message === '429' ? { question: 'That was a lot of questions.', say: 'Try again in a minute.' } : { question: 'That didn’t load.', say: 'Check your connection, and ask again.' }), more: [] })).finally(() => busy(false));
+    }, (error: Error) => show(helped?.() ?? { kind: 'choose', ...(inSpanish(whole) && { es: true as const }), ...(error.message === '429' ? { question: 'That was a lot of questions.', say: 'Try again in a minute.' } : /^50\d$/.test(error.message) ? { question: 'That didn’t work just now.', say: 'Try again.' } : { question: 'That didn’t load.', say: 'Check your connection, and ask again.' }), more: [] })).finally(() => busy(false));
   }
   const own = (typed: string) => { const at = place?.(); return holds(typed, at?.name, at?.id); };
   input.addEventListener('focus', () => { locate(); }, { once: true });
@@ -85,8 +98,9 @@ export function askbox(input: HTMLInputElement, { place, more, open, show, go, w
       if (next && isPlace(typed)) { const found = await towns(typed); if (found.length) return found; }
       said = typed;
       if (isZip(typed)) return places(typed);
-      const reply = await ask(typed, place?.()?.id, true).catch(() => undefined), mine = reply ? own(typed) : [];
-      silent = !reply;
+      let nobody = false;
+      const reply = await ask(typed, place?.()?.id, true).catch((error: Error) => { nobody = /^40[45]$/.test(error.message); return undefined; }), mine = reply ? own(typed) : [];
+      silent = !reply && nobody;
       const theirs = reply ? lines(reply) : isName(typed) ? await places(typed) : [];
       /* The server knows the place and the subject, so its line is exactly what was asked. With only one of the two, what we
          hold comes first, and then the places. "tax" and "cri" are no towns. */
@@ -96,19 +110,28 @@ export function askbox(input: HTMLInputElement, { place, more, open, show, go, w
     /* The server decides whether the words are a place or a question, and says so when its answer is only close. Only a name
        leads to a place's page. Whoever asked something reads the reply where they asked it. */
     enter: (typed) => {
+      const near = needs(typed);
+      if (near) { forget(); show(near); return true; }
       const safe = withoutStreet(typed);
-      if ('address' in safe) { hand(safe.address); return true; }
+      if ('address' in safe) {
+        /* "He took my keys, im at 12 Oak St" goes to no page about addresses before somebody has listened. The street stays here. */
+        const words = besideStreet(typed), on = () => hand(safe.address);
+        if (words.split(' ').length < 4) on(); else { busy(true); ask(words).then((a) => (a.help || a.first ? show(a) : on()), on).finally(() => busy(false)); }
+        return true;
+      }
+      const whole = typed;
       typed = safe.words;
       if (next && isPlace(typed)) {
         /* The first line of the list, also when it isn't there yet. Words that are no place are a new question. */
         busy(true);
-        towns(typed).catch(() => []).then(([first]) => { busy(false); if (first) give(first.place!); else { forget(); send(typed); } });
+        towns(typed).catch(() => []).then(([first]) => { busy(false); /* "The one in Gloucester County" is no name of a place, and the server knows which ones it offered. */
+          if (first) give(first.place!, typed); else if (theirs) give('', typed); else { forget(); send(typed); } });
         return true;
       }
       forget();
       if (silent || isZip(typed)) return false;
       const at = place?.(), known = exactly(typed, at?.id, at?.name);
-      if (known) open(known); else send(typed);
+      if (known) open(known); else send(typed, undefined, undefined, whole);
       return true;
     },
     pick: (hit) => {
@@ -119,6 +142,7 @@ export function askbox(input: HTMLInputElement, { place, more, open, show, go, w
       if (hit.place && !hit.href!.includes('/ask/')) send(said, hit.place); else if (hit.href!.includes('/ask/')) open(hit.href!); else go(hit);
     },
   });
+  onLeaving(() => { said = ''; forget(); list.clear(); });
   /* In a header, whoever leaves the box has given up on it. On the home page the whole screen asks which town, and a phone's
      keyboard can be closed without giving up. */
   if (!which) input.addEventListener('blur', () => setTimeout(forget, 200));

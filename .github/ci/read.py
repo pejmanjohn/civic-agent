@@ -31,7 +31,7 @@ NEEDED = 4                 # How much more often a record that waits comes up th
 SHARE = 10                 # An agent may read one in this many of somebody's records.
 TEXT = ("expected", "model")
 ROW = ("key", "kind", "doc", "page", "near", "as_printed", "found", "matches", "ours_there", "slipped", "url", "what", "why")
-WORD = ("what", "ours", "theirs", "says", "why", "page", "quote", "found")
+WORD = ("what", "ours", "theirs", "says", "wrong", "why", "page", "quote", "found")
 
 
 class No(Exception):
@@ -158,7 +158,10 @@ def lot(folder, book, pulls, reader, login, known, another, at):
             if reader in wrote:
                 continue
             author = min(wrote, default=0)
-        line = {"draw": secrets.token_hex(8), "reader": login, "reader_id": reader, "source": name, "pull": pull, "sha": sha, "mark": mark, "tree": tree,
+        # What was looked up before the author corrected it is looked up again, and something new beside it.
+        before = [r for r in ledger.reads_of(folder, name) if r["tree"] != tree and r.get("pull") in (pull, None)]
+        looked = [str(row.get("key") or "") for r in reversed(before) for row in r.get("rows") or []]
+        line = {"draw": reading.drawn_again(secrets.token_hex(8), looked), "reader": login, "reader_id": reader, "source": name, "pull": pull, "sha": sha, "mark": mark, "tree": tree,
                 "author_id": author, "known": known, "given": stamp(at), "until": stamp(at + timedelta(hours=HOURS))}
         return line | ({"instead": last[0][0]["draw"]} if another and last else {}), False
     raise No("There is nothing here for you to read right now. Try again in an hour, or add a record in the meantime.")
@@ -198,14 +201,13 @@ def judged(comment):
         if len(changed) == 1 and proposed.LINE.fullmatch(changed[0]):
             return line_judged(answer, draw, (PROPOSED / changed[0]).read_text(encoding="utf-8"))
         folder = Path("places") / draw["source"]
-        before = [dict(r) for r in source.read(folder).figures] if draw["author_id"] == ROBOT and (folder / "source.json").is_file() else None
+        before = source.read(folder) if draw["author_id"] == ROBOT and (folder / "source.json").is_file() else None
         stage(changed, [folder])
         if before is not None and (reading.mark(folder), proposed.tree(where, draw["source"])) == (draw["mark"], draw["tree"]):
             now = source.read(folder)
-            after = [dict(r) for r in now.figures]
-            told = renew.told(before, after, now.measures, now.proof)
+            told = renew.told(renew.record(before), renew.record(now))
             if told.trips:              # It is asked only about what the program couldn't settle.
-                fresh = {r["period"] for r in after} - {r["period"] for r in before}
+                fresh = {r["period"] for r in now.figures} - {r["period"] for r in before.figures}
                 return rowread.judge_renewal(answer, draw["source"], draw["mark"], told, now.proof, max(fresh, key=lambda p: renew.parts(p)[1:] if renew.parts(p) else (0, 0), default=""), draw["draw"])
     if (reading.mark(source.PLACES / draw["source"]), proposed.tree(where, draw["source"])) != (draw["mark"], draw["tree"]):
         return {"moved": True}
@@ -253,7 +255,7 @@ def private(text, draw):
     return reading.private(text, draw["source"])
 
 
-def kept(value, draw, most=500):
+def kept(value, draw, most=600):
     """One value from the judge, cut to size, and without words that may name a private person. This is written down for good."""
     if type(value) in (int, bool) or value is None:
         return value
@@ -266,10 +268,11 @@ def lines_for(verdict, draw, at):
     """The full line for the record's own file, and the short one for the day. Of the words called fair only the number is kept, or a busy year would fill gigabytes."""
     rows = [{k: kept(r[k], draw) for k in ROW if k in r} for r in verdict["rows"][:10]]
     words = [{k: kept(w[k], draw) for k in WORD if k in w} for w in verdict["words"][:60]]
-    if verdict["verdict"] not in ("agrees", "words", "disputed", "two numbers") or not rows or verdict["draw"] != draw["draw"] or verdict["mark"] != draw["mark"]:
+    if verdict["verdict"] not in (*standing.FINE, "words", "disputed", "two numbers") or not rows or verdict["draw"] != draw["draw"] or verdict["mark"] != draw["mark"]:
         raise No("What was judged isn't what was asked. Post the answer again.")
     short = {"source": draw["source"], "pull": draw["pull"], "reader": draw["reader"], "reader_id": draw["reader_id"], "author_id": draw["author_id"], "known": draw["known"],
-             "read": stamp(at), "tree": draw["tree"], "verdict": verdict["verdict"], "words_count": verdict.get("words_count") is True}
+             "read": stamp(at), "tree": draw["tree"], "verdict": verdict["verdict"], "words_count": verdict.get("words_count") is True,
+             **({"left": verdict["left"]} if type(verdict.get("left")) is int and 0 < verdict["left"] < 9 else {})}
     full = {**short, "kind": "lot", "draw": draw["draw"], "given": draw["given"], "mark": draw["mark"], **{k: kept(verdict.get(k), draw) for k in TEXT}, "rows": rows,
             "words": [w for w in words if w.get("says") != "fair"], "fair": sum(w.get("says") == "fair" for w in words)}
     looked = [r["matches"] for r in rows if r.get("matches") is not None]

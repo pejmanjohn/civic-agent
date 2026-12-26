@@ -20,7 +20,7 @@ is there a union for city workers in Spokane		wa/spokane
 is the road to the reservoir in Bend open		or/bend
 where can i get a tire recycled in El Paso		tx/el-paso
 do i need a permit to burn brush in Tulsa		ok/tulsa
-is weed legal in Reno		nv/reno
+is weed legal in Reno		nv
 are golf carts legal on the street in Mesa		az/mesa
 how do i report a wasps nest in a park in Austin		tx/austin
 does the city of Knoxville sell compost or mulch		tn/knoxville
@@ -185,7 +185,7 @@ hello	oh/toledo	-
 tell me a joke		-
 # Not about one person
 my sister's house flooded, who inspects it in Biloxi		ms/biloxi
-email address of the county clerk in Yakima WA		wa/yakima
+email address of the county clerk in Yakima WA		wa/yakima-county
 # Schools, by the name of their city
 are mesa schools any good		az/schools/mesa
 class size in clark county nevada schools		nv/schools/clark-county
@@ -284,3 +284,18 @@ Nowhereville Nevada mayor		-
 Fireworks Ohio		oh
 Northern Nevada water		nv
 Lynwood WA red light camera tickets		wa/lynnwood
+rent in Portland	state:me	me/portland
+crime in Charleston	state:wv	wv/charleston
+rent in Kansas City	state:ks	ks/kansas-city
+crime in Springfield	state:oh	oh/springfield
+property tax in Portland	state:or	or/portland
+crime in Jackson	state:mi	mi/jackson
+crime in Richmond	state:in	in/richmond
+rent in Athens	state:oh	oh/athens
+crime in Auburn	state:me	me/auburn
+crime in Aurora	state:il	il/aurora
+rent in Wilmington	state:de	de/wilmington
+crime in Bloomington	state:in	in/bloomington
+crime in Houston	state:pa	tx/houston
+rent in Miami	state:ok	fl/miami
+crime in Dallas	state:or	tx/dallas

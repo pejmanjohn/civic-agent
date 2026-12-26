@@ -1,13 +1,16 @@
 /* Opens a place's page at every step of a record's way in, with a made-up /live.json for each, and reads what it says.
    Needs a build: npm run check:coming */
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chrome } from './chrome.mjs';
 
 const port = Number(process.env.PORT ?? 4660), folder = mkdtempSync(join(tmpdir(), 'civic-coming-')), file = join(folder, 'live.json');
-const [dark, name] = (process.env.DARK ?? 'mt/walkerville Walkerville').split(' '), ago = (minutes) => new Date(Date.now() - minutes * 6e4).toISOString();
+/** A town that nobody has sent anything for and whose website we don't have. A name written here gets a website some day: Walkerville did. */
+const nobody = () => readFileSync(join(import.meta.dirname, '../../registry/mt.csv'), 'utf8').split('\n').map((l) => [l, ...l.split(',')])
+  .find(([line, id, called, kind]) => kind === 'city' && /^[A-Z][a-z]+$/.test(called) && !line.includes('://') && !existsSync(join(import.meta.dirname, '../../places', id)));
+const [dark, name] = process.env.DARK?.split(' ') ?? nobody().slice(1, 3), ago = (minutes) => new Date(Date.now() - minutes * 6e4).toISOString();
 const now = (step, record = 'taxes', more = {}) => ({ id: `${dark}/${record}`, place: dark, name, record, step, since: ago(12), lat: null, lon: null, pull: 1, ...more });
 const merged = (on = null, record = 'taxes') => ({ id: `${dark}/${record}`, place: dark, name, record, lights: 1, says: '', by: null, steps: { started: null, sent: ago(60), checked: ago(50), read: ago(20), merged: ago(5), on }, lat: null, lon: null });
 const receipt = process.env.RECEIPT ?? 'nc/surf-city', [known, knownName] = (process.env.KNOWN ?? 'id/ammon Ammon').split(' ');
@@ -41,10 +44,16 @@ const TRIES = [
   ['page-on-a-website-that-is-not-theirs', { given: [gave('website', 'unsure', 1), gave('budget', 'waiting', 60, { needs: 'website' })] },
     { gave: [`Somebody sent a page for ${name}’s budget. We couldn’t confirm that the website it is on is ${name}’s own, so nothing from it is shown.`] }],
   ['page-and-their-website', { given: [gave('website', 'shown', 1, { website: 'https://www.walkerville.example/', by: 'program' }), gave('budget', 'waiting', 60, { needs: 'website' })] },
-    { gave: [`${name}’s own website is here now, thanks to somebody who sent an address. A program could tell that it is theirs: walkerville.example`, `Somebody sent a page for ${name}’s budget 1 hour ago. An agent takes it from here.`] }],
+    { gave: [`Somebody sent a page for ${name}’s budget 1 hour ago. An agent takes it from here. ${name}’s own website is here now, too: walkerville.example`] }],
+  ['two-pages-and-their-website', { given: [gave('website', 'shown', 1, { website: 'https://www.walkerville.example/', by: 'program' }), gave('budget', 'waiting', 2), gave('audits', 'waiting', 9)] },
+    { gave: [`Two addresses wait to be checked: a page for ${name}’s budget and a page for its audits. ${name}’s own website is here now, too: walkerville.example`] }],
+  ['page-and-a-website-that-is-not-theirs', { given: [gave('website', 'unsure', 30), gave('budget', 'waiting', 2)] },
+    { gave: [`Somebody sent a page for ${name}’s budget 2 minutes ago. An agent takes it from here. We couldn’t confirm an address for ${name}’s own website, so it isn’t shown.`] }],
+  ['an-old-page-and-their-new-website', { given: [gave('website', 'shown', 60, { website: 'https://www.walkerville.example/', by: 'program' }), gave('budget', 'waiting', 20 * 1440)] },
+    { gave: [`${name}’s own website is here now, thanks to somebody who sent an address. A program could tell that it is theirs: walkerville.example`, `Somebody sent a page for ${name}’s budget 20 days ago. An agent takes it from here.`] }],
   ['with-github', { given: [gave('budget', 'waiting', 2, { with: 'github', who: 'octocat' })] }, { gave: [`@octocat sent a page for ${name}’s budget 2 minutes ago. An agent takes it from here.`] }],
   ['with-github-on-a-strange-website', { given: [gave('website', 'unsure', 30), gave('budget', 'waiting', 2, { with: 'github', who: 'octocat', needs: 'website' })] },
-    { gave: [`Somebody sent an address for ${name}’s own website. We couldn’t confirm that it is ${name}’s own, so it isn’t shown.`, `@octocat sent a page for ${name}’s budget 2 minutes ago. We don’t know yet if the website it is on is ${name}’s own, so it waits.`] }],
+    { gave: [`@octocat sent a page for ${name}’s budget 2 minutes ago. We don’t know yet if the website it is on is ${name}’s own, so it waits.`] }],
   ['with-github-and-no-name', { given: [gave('budget', 'waiting', 2, { with: 'github' })] }, { gave: [`Somebody sent a page for ${name}’s budget 2 minutes ago. An agent takes it from here.`] }],
   ['a-name-that-is-none', { given: [gave('budget', 'waiting', 2, { who: 'Call 555-0100 <b>now</b>' })] }, { gave: [`Somebody sent a page for ${name}’s budget 2 minutes ago. An agent takes it from here.`] }],
   ['website-sent', { given: [gave('website', 'waiting', 2)] }, { gave: [`Somebody sent the address of ${name}’s own website 2 minutes ago. A program checks that it is theirs. Only then is it shown here.`], link: /^Search the web/ }],
@@ -56,7 +65,7 @@ const TRIES = [
 ];
 /* "2 minutes ago" counts from when a page opens, and not from when this began. */
 const began = Date.now(), write = (live) => writeFileSync(file, JSON.stringify(live, (_, v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT.*Z$/.test(v) ? new Date(Date.parse(v) + Date.now() - began).toISOString() : v)));
-const READ = `(async () => { await new Promise((r) => setTimeout(r, 200)); const site = document.querySelector('[data-website]'); return { says: document.querySelector('.now1')?.textContent ?? '', gave: [...document.querySelectorAll('.gave1')].map((p) => p.textContent), link: site?.textContent ?? '', to: site?.href ?? '', line: document.getElementById('line-first').textContent, wide: document.documentElement.scrollWidth > innerWidth }; })()`;
+const READ = `(async () => { await new Promise((r) => setTimeout(r, 200)); const site = document.querySelector('[data-website]'); return { says: document.querySelector('.now1')?.textContent ?? '', gave: [...document.querySelectorAll('.gave1')].map((p) => p.textContent), top: document.querySelectorAll('.place-top .gave1').length, link: site?.textContent ?? '', to: site?.href ?? '', line: document.getElementById('line-first').textContent, wide: document.documentElement.scrollWidth > innerWidth }; })()`;
 
 const server = spawn(process.execPath, ['scripts/serve.mjs', String(port)], { env: { ...process.env, LIVE: file }, stdio: 'ignore' });
 let bad = 0;
@@ -72,6 +81,7 @@ try {
       await tab.open(`http://127.0.0.1:${port}/${want.at ?? dark}`);
       const got = await tab.run(READ), line = `Show me what ${name}, Montana is missing on civic.sh${want.line && want.line !== 'the budget' ? `, starting with ${want.line}` : '. Just look'}`;
       if (JSON.stringify(got.gave) !== JSON.stringify(want.gave ?? [])) { bad++; console.log(`FAIL ${step} at ${width}: it should say ${JSON.stringify(want.gave ?? [])} and says ${JSON.stringify(got.gave)}`); }
+      if (got.top > 1) { bad++; console.log(`FAIL ${step} at ${width}: ${got.top} paragraphs stand above the place's own answer`); }
       if (want.link && !want.link.test(got.link) || want.to && !(want.to instanceof RegExp ? want.to.test(got.to) : got.to === want.to)) { bad++; console.log(`FAIL ${step} at ${width}: the link to its own website is "${got.link}", ${got.to}`); }
       if (got.says !== (want.says ?? '')) { bad++; console.log(`FAIL ${step} at ${width}: it should say "${want.says}" and says "${got.says}"`); }
       if (!want.at && !got.line.startsWith(line)) { bad++; console.log(`FAIL ${step} at ${width}: the line should begin "${line}", and is "${got.line}"`); }

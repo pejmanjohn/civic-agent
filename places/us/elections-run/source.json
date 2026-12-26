@@ -6,7 +6,7 @@
     "elections"
   ],
   "covers": "Who was registered, who voted, how they voted, and polling places, as local election offices reported them for 2024 and 2020, with voters in 2016. The office is usually the county. In New England and Wisconsin it is the city or town.",
-  "leaves_out": "Who won. A missing number means none we could use, not zero. Where the official file mixes up rows, we left them out: Vermont 2020 and 2024, voters in Rhode Island 2020, registration in Illinois 2020 and Connecticut 2024. Kansas City, Missouri. North Dakota has no registration.",
+  "leaves_out": "Who won. A missing number means none we could use, not zero. Where the official file mixes up rows, we left them out: Vermont 2020 and 2024, voters in Rhode Island 2020, registration in Illinois 2020 and Connecticut 2024. 18 numbers of voters that can't be true beside the place's others, such as East Hartford's in 2024. Mail ballots sent back in Indiana 2024 and Rhode Island 2020, where they include early voters in person. Kansas City, Missouri. North Dakota has no registration.",
   "updates": "every two years, the summer after a general election",
   "next": "2027-06-30",
   "retrieved": "2026-12-24",

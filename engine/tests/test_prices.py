@@ -5,6 +5,7 @@ import gzip
 import unittest
 
 from engine import answers as A, prices
+from engine.tests import built
 
 
 class PricesTest(unittest.TestCase):
@@ -20,6 +21,7 @@ class PricesTest(unittest.TestCase):
             held = {(r["period_type"], r["period"]): (float(r["value"]), r["status"]) for r in csv.DictReader(stream) if r["measure"] == "cpi_us"}
         self.assertEqual(held, prices._indexes())
 
+    @built.small("us", "us/about-inflation")
     def test_a_page_about_the_country_can_take_inflation_out(self):
         db = A.Database("us")
         self.addCleanup(db.conn.close)

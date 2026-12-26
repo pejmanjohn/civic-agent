@@ -1,12 +1,14 @@
 import type { Receipt } from "../../site/src/country/receipt.ts";
 import type { RiseFact } from "../../site/src/country/rise.ts";
-import type { Databases } from "./data.ts";
+import { withoutPayOfOne } from "./alone.ts";
+import { withoutLost, type Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
 import { keeping } from "./kept.ts";
 import { parishOf, served } from "./parish.ts";
 import type { Kind } from "./subjects.ts";
 import type { Laws, Plan } from "./taxes.ts";
 import type { Period } from "./wording.ts";
+import { nothing } from "./steady.ts";
 
 /* Everything the records say about one place, read once, so that an answer, the next questions and every tool get the same
    numbers by the same rules. The rules for which year to trust are the ones of engine/facts.py, which writes the pages. */
@@ -73,6 +75,7 @@ const washington: Record<string, [measure: string, category: string]> = {
   [key(money + "spending", "Parks and recreation")]: [sao, "Parks"],
   [key(money + "spending", "Jails and courts")]: [sao, "Courts and jail"],
   [key(money + "capital")]: ["wa/spending-cities-and-counties/sao_capital", ""],
+  [key(money + "revenue")]: ["wa/spending-cities-and-counties/sao_revenue", ""],
   [key(money + "revenue", "Property tax")]: ["wa/taxes-property/property_tax_own_levy", ""],
   [key("spending-schools/current")]: ["wa/spending-schools/school_spending_per_student", ""],
   [key("services-schools/students")]: ["wa/spending-schools/school_enrollment_k12", ""],
@@ -99,8 +102,16 @@ const own = [
 /** What each state's own file adds: numbers that stand for a national one, and numbers that only it has. */
 const states: Record<string, { as: typeof washington; own: string[] }> = {
   wa: { as: washington, own },
-  tx: { as: {}, own: ["tx/results/graduation", "tx/taxes/rate"] },
+  tx: { as: {}, own: ["tx/results/graduation"] },
 };
+/** Every state's file keeps a property tax rate under one of these names, so the next state's is found by itself. */
+const ofState = (state: string) => ({
+  as: states[state]?.as ?? {},
+  own: [
+    ...(states[state]?.own ?? []),
+    ...["taxes", "taxes-who-gets-it", "taxes-schools"].map((file) => `${state}/${file}/rate`),
+  ],
+});
 
 export class Book {
   /** The year somebody asked for, and whether an answer had to do without it. */
@@ -110,8 +121,8 @@ export class Book {
   laws?: Laws;
   /** The one file that would say what happened to the tax rate here. From build/site/sets.json. */
   file?: MissingFile;
-  /** Whether its county has a receipt, when a town has none. Only the question about that asks. */
-  county?: boolean;
+  /** The receipt of its county, when a town has none. Only the question about that asks. */
+  county?: { name: string; fact: Fact };
   /** The property tax that a school district put to its voters. */
   plan?: Plan;
   readonly rows: Rows;
@@ -273,7 +284,9 @@ export class Book {
   /** The people its police serve and what the source says of them, when they aren't the city's own. */
   policed(f: Figure) {
     return this.rows.notes
-      .filter((n) => n.kind === "context" && n.measure === f.measure.replace(/^us\//, "") && n.period === f.period)
+      .filter(
+        (n) => n.kind === "context" && n.measure === f.measure.replace(/^us\//, "") && n.period === f.period,
+      )
       .map((n) => served(n.note))
       .find(Boolean);
   }
@@ -435,7 +448,7 @@ async function rows(db: D1Database, id: string): Promise<Rows | undefined> {
   if (!place.results[0]) return;
   return {
     place: place.results[0],
-    figures: sorted(figures.results),
+    figures: sorted(withoutPayOfOne(figures.results, (f) => f.measure)),
     notes: notes.results,
     facts: JSON.parse(facts.results[0]?.json ?? "[]"),
   };
@@ -444,7 +457,7 @@ async function rows(db: D1Database, id: string): Promise<Rows | undefined> {
 async function local(
   db: D1Database,
   place: Office,
-  { as, own }: (typeof states)[string],
+  { as, own }: ReturnType<typeof ofState>,
 ): Promise<Rows | undefined> {
   const wanted = JSON.stringify([...new Set([...Object.values(as).map(([m]) => m), ...own])]);
   const [figures, notes] = await db.batch<Figure & Note>([
@@ -523,14 +536,13 @@ export async function open(env: Databases, id: string, city = "", asked?: Period
     sourcesOf(db, "us"),
   ]);
   if (!mine || !country) return;
-  const file =
-    states[state] && !wide
-      ? (env as unknown as Record<string, D1Database | undefined>)["DB_" + state]
-      : undefined;
+  // The state is kept for the whole life of an isolate, and a website can be lost any day.
+  const here = { ...mine, place: await withoutLost(env, mine.place) };
+  const file = wide ? undefined : (env as unknown as Record<string, D1Database | undefined>)["DB_" + state];
   const [theirs, its] = file
     ? await Promise.all([
-        local(file, mine.place, states[state]).catch(() => undefined),
-        sourcesOf(file, state).catch(() => undefined),
+        local(file, here.place, ofState(state)).catch(nothing),
+        sourcesOf(file, state).catch(nothing),
       ])
     : [];
   if (theirs) countedByFbi(mine, theirs);
@@ -544,7 +556,7 @@ export async function open(env: Databases, id: string, city = "", asked?: Period
       : ((city ? systems.find((s) => s.name.toLowerCase().startsWith(city.toLowerCase())) : undefined) ??
         systems[0]);
   const book = new Book(
-    mine,
+    here,
     home,
     country,
     its ? new Map([...sources, ...its]) : sources,

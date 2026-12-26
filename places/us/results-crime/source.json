@@ -6,7 +6,7 @@
     "results"
   ],
   "covers": "FBI estimates for the country and every state, 1979 to 2025. Counts from city, county and sheriff departments for 2022 to 2025, matched by the FBI's agency number. Provisional ones come from its monthly file, because its yearly tables leave them out. Los Angeles starts in 2024.",
-  "leaves_out": "Crimes police never heard about. Departments that sent less than a full year, or that several governments share. Counts far too low for the city, or that a later FBI file changed by more than a fifth. A department's rapes and thefts are only in its totals. Few Florida departments sent full years.",
+  "leaves_out": "Crimes police never heard about. Departments that sent less than a full year, or that several governments share. Counts far too low for the city, or that a later FBI file changed by more than a fifth. Los Angeles' property crimes of 2024 and Oakland's crimes of 2023, which California's own file corrects. A department's rapes and thefts are only in its totals. Few Florida departments sent full years.",
   "updates": "yearly",
   "next": "2027-09-30",
   "retrieved": "2026-12-24",

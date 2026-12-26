@@ -8679,7 +8679,6 @@
     "0160162400030": "il/flossmoor",
     "0160162400031": "il/forest-park",
     "0160162400032": "il/glencoe",
-    "0160162400033": "il/oak-lawn",
     "0160162400034": "il/golf",
     "0160162400035": "il/hazel-crest",
     "0160162400037": "il/homewood",
@@ -12927,6 +12926,29 @@
     "1021027040010": "il/schools/metamora",
     "1021027040020": "il/schools/riverview",
     "1021027260600": "il/schools/roanoke-benson"
+   }
+  },
+  {
+   "doc": "funds-2025",
+   "sheet": "Table 27",
+   "header_row": 4,
+   "id_column": "District ID",
+   "period": "2025",
+   "adds": true,
+   "columns": {
+    "rate": "Rate"
+   },
+   "category_column": "Fund Name",
+   "categories": {
+    "Bond And Interest": "",
+    "Corporate": "",
+    "Firefighters Pension": "",
+    "Library": "",
+    "Police Pension": "",
+    "Prior Year Adjustment": ""
+   },
+   "places": {
+    "0160162400033": "il/oak-lawn"
    }
   },
   {

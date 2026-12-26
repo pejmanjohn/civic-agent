@@ -1,0 +1,171 @@
+// Who has what we don't have. An office is named only by a row with a proof, and never by a guess.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { answerTo, typedIn } from "../src/answer.ts";
+import { topics } from "../src/asks.ts";
+import { offices } from "../src/offices.ts";
+import { unheld } from "../src/unheld.ts";
+import { ahead, decided } from "../src/when.ts";
+import { databases } from "./d1.mjs";
+
+const env = databases(process.env.MCP_LOCAL_STATE, ".local/assets");
+const ask = (q, more = {}, at = env) =>
+  answerTo(
+    at,
+    typedIn(new URL("http://x/answer"), new TextEncoder().encode(JSON.stringify({ q, ...more }))),
+    async () => true,
+  );
+
+test("every row says where it is so, and stands on words of an official page", () => {
+  const known = new Set([...unheld.map((u) => u.id), ...topics.map((t) => t.id)]);
+  for (const [thing, rows] of Object.entries(offices)) {
+    assert.ok(known.has(thing), thing);
+    for (const r of rows) {
+      assert.ok(["federal", "state", "budget", "own", "schools"].includes(r.level), thing);
+      // What a town pays for stands in its own budget.
+      if (r.level !== "budget") assert.ok(/^https:\/\//.test(r.proof) && r.words.length > 8, thing);
+      if (["federal", "state"].includes(r.level))
+        assert.ok(r.who && (r.url || r.office || r.seek || r.who === "The state of {state}"), thing);
+      if (r.level === "state") assert.match(r.who, /\{state\}/, thing);
+      if (r.level === "budget") assert.match(r.say, /^\{place\} /, thing);
+      assert.doesNotMatch(r.say + r.who, /[—–]/, thing);
+    }
+  }
+});
+
+test("without a row nobody is named, whatever is asked", async () => {
+  for (const u of unheld) {
+    if (offices[u.id] || ["home-tax-rules", "which-place"].includes(u.id)) continue;
+    const { doorOf } = await import("../src/offices.ts");
+    const { open } = await import("../src/book.ts");
+    const door = await doorOf(env, await open(env, "or/bend"), u.id);
+    assert.deepEqual([door.who, /City Hall|\bmay\.$/.test(door.say)], ["", false], u.id);
+  }
+});
+
+test("everyday things go to whoever they belong to", async () => {
+  for (const [q, who] of [
+    ["how do i renew my drivers license in Bend, Oregon", /^Oregon’s motor vehicle office$/],
+    ["how do i transfer my rn license to Bend, Oregon", /^Oregon’s board of nursing$/],
+    ["the lights are out on the i-5 ramp in Eugene, Oregon", /^Oregon’s transportation department$/],
+    ["i need a copy of my birth certificate from Eugene, Oregon", /^Oregon’s health department$/],
+    ["social security office near Bend, Oregon", /^The Social Security Administration$/],
+    ["is my barber licensed in Bend, Oregon", /^$/],
+    ["where do we get a marriage license in Bend, Oregon", /^$/],
+    ["when is trash pickup in Bend, Oregon", /^$/],
+    ["my landlord wont fix the heat in Bend, Oregon", /^USA\.gov$/],
+  ]) {
+    const a = await ask(q);
+    assert.equal(a.kind, "missing", q);
+    assert.match(a.missing.who, who, `${q}: ${a.missing.who}`);
+  }
+});
+
+test("a website that somebody else has by now is named nowhere", async () => {
+  const lost = { ...env, lost: async () => new Set(["or/bend", "or"]) };
+  for (const q of [
+    "council minutes in Bend, Oregon",
+    "i-5 closed near Bend, Oregon",
+  ]) {
+    assert.match(JSON.stringify(await ask(q)), /bend\.or\.us|oregon\.gov/, q);
+    assert.doesNotMatch(JSON.stringify(await ask(q, {}, lost)), /bend\.or\.us|www\.oregon\.gov/, q);
+  }
+});
+
+test("a year that hasn't come and a decision are never answered with another year", async () => {
+  for (const [q, next, done] of [
+    ["Will property tax go up next year?", true, false],
+    ["will rent go down in 2031", true, false],
+    ["is unemployment gonna get worse", true, false],
+    ["did they raise the property tax", false, true],
+    ["has the city cut police spending", false, true],
+    ["who raised my taxes", false, true],
+    ["did crime go up", false, false],
+    ["has rent increased", false, false],
+    ["did taxes go up", false, false],
+    ["did police pay go up", false, false],
+    ["will you tell me the tax rate", false, false],
+    ["how much did they spend on police in 2023", false, false],
+  ])
+    assert.deepEqual([ahead(q), decided(q)], [next, done], q);
+  for (const [q, says] of [
+    ["will spending go up next year in Bend, Oregon", "Nobody can say yet."],
+    ["how many people will live in Bend, Oregon in 2040", "We don’t have 2040, and nobody can say yet."],
+    ["did they raise spending in Bend, Oregon", "We don’t have what was decided."],
+  ]) {
+    const a = await ask(q);
+    assert.deepEqual([a.kind, a.word, a.say, a.near?.word], ["missing", undefined, says, undefined], q);
+    assert.ok(a.near.question, q);
+  }
+});
+
+test("when nobody can say which websites are lost, none is named", async () => {
+  const { lostWebsites } = await import("../src/live.ts");
+  const kept = (json) => ({
+    LIVE_FILE: "http://127.0.0.1:9/live.json",
+    LIVE: { prepare: () => ({ bind: () => ({ run: async () => {} }), first: async () => json && { json } }) },
+  });
+  const before = globalThis.caches;
+  globalThis.caches = { default: { match: async () => undefined, put: async () => {} } };
+  const ctx = { waitUntil() {} };
+  try {
+    assert.equal((await lostWebsites(kept(), ctx)).has("or/bend"), true);
+    assert.equal((await lostWebsites(kept('{"at":"2026-12-25"}'), ctx)).has("or/bend"), true);
+    const known = await lostWebsites(kept('{"at":"2026-12-25","websites_lost":["or/eugene"]}'), ctx);
+    assert.deepEqual([known.has("or/bend"), known.has("or/eugene")], [false, true]);
+    // A laptop has no workflow to ask.
+    assert.equal((await lostWebsites({ ...kept(), LIVE_FILE: "" }, ctx)).has("or/bend"), false);
+  } finally {
+    globalThis.caches = before;
+  }
+});
+
+test("a page on a lost address isn't named either, and a .gov address is", async () => {
+  const { stillTheirs } = await import("../src/data.ts");
+  const lost = { lost: async () => new Set(["ga/forest-park"]) };
+  for (const [url, id, may] of [
+    ["https://www.forestparkga.org/minutes", "ga/forest-park", false],
+    ["https://forestparkga.gov/minutes", "ga/forest-park", true],
+    ["https://www.forestparkga.org/minutes", "ga/atlanta", true],
+    ["https://forestpark.gov.example.com/", "ga/forest-park", false],
+    ["https://example.com?a.forestpark.gov/", "ga/forest-park", false],
+    ["https://example.com#.forestpark.gov/", "ga/forest-park", false],
+    ["https://forestpark.gov@example.com/", "ga/forest-park", false],
+    ["https://example.com\\\\.forestpark.gov/", "ga/forest-park", false],
+    ["javascript://forestpark.gov/", "ga/forest-park", false],
+    ["forestpark.gov/minutes", "ga/forest-park", false],
+  ])
+    assert.equal(await stillTheirs(lost, url, id), may, url);
+});
+
+test("without the table of who teaches where, no district is guessed", async () => {
+  const { locate, teachIn } = await import("../src/lookup.ts");
+  const { schools } = await import("../src/straight.ts");
+  const { open } = await import("../src/book.ts");
+  // The same database, and the one table isn't there.
+  const without = (db) => ({
+    prepare: (sql) =>
+      /\btown_schools\b/.test(sql)
+        ? {
+            bind: () => ({
+              first: async () => Promise.reject(new Error("D1_ERROR: no such table: town_schools")),
+            }),
+          }
+        : db.prepare(sql),
+    batch: (list) => db.batch(list),
+  });
+  const bare = { ...env, DB_us: without(env.DB_us) };
+  assert.equal(await teachIn(bare.DB_us, "or/bend"), undefined);
+  assert.equal(await schools(bare, await open(bare, "or/bend")), undefined);
+  for (const q of ["how much does Bend, Oregon spend on each student", "Bend, Oregon schools"]) {
+    const found = await locate(bare.DB_us, q);
+    assert.ok(!found.places.some((p) => p.kind === "school" && p.id !== "or/schools/bend-lapine"), q);
+    const a = await ask(q, {}, bare);
+    assert.doesNotMatch(a.say, /\d/, `${q}: ${a.say}`);
+  }
+  // Any other trouble with the table is an error, and no reason to say that we don't know.
+  const broken = {
+    prepare: () => ({ bind: () => ({ first: async () => Promise.reject(new Error("busy")) }) }),
+  };
+  await assert.rejects(teachIn(broken, "or/bend"), /busy/);
+});

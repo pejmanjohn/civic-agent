@@ -1,0 +1,162 @@
+[
+ {
+  "place": "wa/sedro-woolley",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2021",
+  "kind": "other",
+  "note": "The state's file has a second rate here, 1.44012 for 2% of the property. It is what exempt seniors and others pay instead of this one, without the increase that voters approved."
+ },
+ {
+  "place": "wa/sedro-woolley",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2022",
+  "kind": "other",
+  "note": "The state's file has a second rate here, 1.37975 for 2% of the property. It is what exempt seniors and others pay instead of this one, without the increase that voters approved."
+ },
+ {
+  "place": "wa/sedro-woolley",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "The state's file has a second rate here, 1.21593 for 1% of the property. It is what exempt seniors and others pay instead of this one, without the increase that voters approved."
+ },
+ {
+  "place": "wa/vancouver",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2024",
+  "kind": "other",
+  "note": "The state's file has a second rate here, 1.89434 for 1% of the property. It is what exempt seniors and others pay instead of this one, without the increase that voters approved."
+ },
+ {
+  "place": "wa/vancouver",
+  "measure": "property_tax_own_rate",
+  "category": "Regular levy",
+  "period": "2024",
+  "kind": "other",
+  "note": "In 2024 the state's file has the increase that voters approved inside this levy. In 2023 and 2025 it is a line of its own."
+ },
+ {
+  "place": "wa/vancouver",
+  "measure": "property_tax_own_levy",
+  "category": "Regular levy",
+  "period": "2024",
+  "kind": "other",
+  "note": "In 2024 the state's file has the increase that voters approved inside this levy. In 2023 and 2025 it is a line of its own."
+ },
+ {
+  "place": "wa/issaquah",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2008",
+  "kind": "other",
+  "note": "One more levy, 0.19056 for each $1,000, is paid on only 16% of the property here. It isn't in this rate."
+ },
+ {
+  "place": "wa/schools/omak",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2012",
+  "kind": "other",
+  "note": "One more levy, 0.96187 for each $1,000, is paid on only 44% of the property here. It isn't in this rate."
+ },
+ {
+  "place": "wa/vancouver",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2002",
+  "kind": "other",
+  "note": "One more levy, 0.03855 for each $1,000, is paid on only 32% of the property here. It isn't in this rate."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2002",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2003",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2004",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2005",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2006",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2007",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2008",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2009",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/green-mountain",
+  "measure": "property_tax_own_rate",
+  "category": "",
+  "period": "2010",
+  "kind": "other",
+  "note": "One of its two levies is paid on about two thirds of the property here. The rest pays only the other."
+ },
+ {
+  "place": "wa/schools/riverside",
+  "measure": "property_tax_own_levy",
+  "category": "",
+  "period": "2012",
+  "kind": "other",
+  "note": "The state's file has this levy twice in Pend Oreille County, under two codes. It is counted once here."
+ },
+ {
+  "place": "wa/schools/warden",
+  "measure": "property_tax_own_levy",
+  "category": "",
+  "period": "2018",
+  "kind": "other",
+  "note": "The state's file has this levy twice in Adams County, under two codes. It is counted once here."
+ }
+]

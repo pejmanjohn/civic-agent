@@ -1199,15 +1199,6 @@
    "page": 1,
    "near": "At the rate of",
    "as_printed": "6"
-  },
-  {
-   "place": "fl",
-   "measure": "state_rate",
-   "period": "2027-Q1",
-   "doc": "state-rate",
-   "page": 1,
-   "near": "At the rate of",
-   "as_printed": "6"
   }
  ]
 }

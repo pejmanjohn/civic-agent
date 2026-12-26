@@ -218,6 +218,20 @@ export async function itemOn(env: Databases, place: { id: string; name: string }
     .sort((a, b) => b.score - a.score);
   return best?.score > 1 ? best : undefined;
 }
+/** The sentence of a place's own tax page that has its rate, as Philadelphia's: "1.3998% of what the city says". */
+export async function rateItem(env: Databases, id: string) {
+  const db = env[`DB_${id.split("/")[0]}`];
+  if (!db) return;
+  return (
+    (await db
+      .prepare(
+        `SELECT e.id,e.title,e.text,e.url,e.date,s.id source,s.publisher FROM entries e JOIN sources s ON s.id=e.source_id
+      WHERE e.government_id=?1 AND e.record='taxes' AND e.source_id=?1||'/taxes' AND lower(e.title) LIKE '%property tax rate%' ORDER BY e.date DESC LIMIT 1`,
+      )
+      .bind(id)
+      .first<Record<"id" | "title" | "text" | "url" | "date" | "source" | "publisher", string>>()) ?? undefined
+  );
+}
 
 /** `taxes:ca/firebaugh:yearly-rise` */
 export function taxId(id: string) {
@@ -227,7 +241,8 @@ export function taxId(id: string) {
 }
 export type TaxRules = NonNullable<Awaited<ReturnType<typeof taxRules>>>;
 
-/** The rate as a sentence. A city in several counties has one for each, the county it is mostly in first. */
+/** The rate as a sentence. A city in several counties has one for each, the county it is mostly in first. A county can have one
+    for each transit area outside its cities, the highest first. */
 function spoken(found: Awaited<ReturnType<typeof rates>>, place: Place, stateName: string) {
   const later = (r: (typeof found)[number], say: (rate: string, from: string) => string) =>
     r.next ? say(percent(r.next.value), day(begins(r.next.period))) : "";
@@ -245,9 +260,12 @@ function spoken(found: Awaited<ReturnType<typeof rates>>, place: Place, stateNam
       .sort((a, b) => rank(a) - rank(b))
       .map(
         (r) =>
-          `${percent(r.value)} ${r.part.replace(/^In/, "in")}${later(r, (v, from) => ` (${v} from ${from})`)}`,
+          `${percent(r.value)} ${r.part[0].toLowerCase() + r.part.slice(1)}${later(r, (v, from) => ` (${v} from ${from})`)}`,
       );
-    return `The sales tax in ${place.name}, ${stateName}, state and local together, depends on the county: ${each.join(", ")}.`;
+    const all = `sales tax in ${place.name}, ${stateName}, state and local together, depends on`;
+    return parts.some((r) => r.part.endsWith("County"))
+      ? `The ${all} the county: ${each.join(", ")}.`
+      : `Outside its cities, the ${all} the transit area: ${each.join(", ")}. In a transit area, part of the tax pays for buses or trains.`;
   }
   return found
     .map((r) => {

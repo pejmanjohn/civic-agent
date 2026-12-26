@@ -11,7 +11,8 @@ HERE = Path(__file__).resolve().parent
 RATES = {"": "CC", "County": "BS", "County library": "BT", "County health service": "BU", "County open space": "BV",
          "Schools: district school tax": "BW", "Schools: regional, consolidated and joint": "BX", "Schools: local school tax": "BY",
          "Town: local purpose": "BZ", "Town: open space": "CA", "Town: library": "CB"}
-COUNTY = {"County tax": "V", "County library tax": "Y", "County health service tax": "Z", "County open space tax": "AA"}
+# X is V without the state aid that pays a part of the county tax in Newark and Secaucus. The state's total levy has X in it.
+COUNTY = {"County tax": "X", "County library tax": "Y", "County health service tax": "Z", "County open space tax": "AA"}
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
@@ -32,6 +33,12 @@ def sheet(data):
 def number(text, places):
     said = Decimal(text).quantize(Decimal(1).scaleb(-places))
     return str(said if said else abs(said))
+
+
+def adds_up(row):
+    """Is the total levy (AH) what the county, the schools and the towns charge together?"""
+    parts = [*COUNTY.values(), "AB", "AC", "AD", "AE", "AF", "AG"]
+    return abs(sum(Decimal(row.get(c, "0")) for c in parts) - Decimal(row["AH"])) <= 1
 
 
 def main():
@@ -64,6 +71,8 @@ def main():
         for column in ["AH", *COUNTY.values()]:
             if abs(sum(Decimal(rows[n].get(column, "0")) for n in districts) - Decimal(rows[total].get(column, "0"))) > 1:
                 raise SystemExit(f"{county} {year} column {column}: the towns don't make the county total")
+        if not adds_up(rows[total]):
+            raise SystemExit(f"{county} {year}: the county's part and the towns' and schools' don't make the total levy")
         place = f"nj/{county}-county"
         add(place, "county_billed", "", number(rows[total]["AH"], 2))
         for category, column in COUNTY.items():

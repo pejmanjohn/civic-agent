@@ -37,7 +37,7 @@ const notes = [
 ---
 <section class="story s12" id={id}>
   {last ? (<Fragment>
-    <QA size="m" question="What does it charge in property tax?" answer={[{ text: words(last[1].rate!, 'usd_per_1000_av'), n: true }, { text: ` for every $1,000 of property value in ${last[0]}${first !== last ? `, ${direction} ${words(first[1].rate!, 'usd_per_1000_av')} in ${first[0]}` : ''}.` }]} />
+    <QA size="m" question="What does it charge in property tax?" answer={[{ text: words(last[1].rate!, 'usd_per_1000_av'), n: true }, { text: ` for every $1,000 of taxable value in ${last[0]}${first !== last ? `, ${direction} ${words(first[1].rate!, 'usd_per_1000_av')} in ${first[0]}` : ''}.` }]} />
     <p class="dek">A home assessed at {exact(HOME)} pays {words((last[1].rate! * HOME) / 1000)} a year to {to}. {kind === 'school' ? 'The state has a school levy of its own on top of that.' : `The rest of the bill comes from schools, the state${kind === 'city' ? ', the county' : ''} and other districts.`}{first !== last && change < -0.02 && ' A falling rate does not mean a smaller bill. It falls when property values rise faster than the tax.'}</p>
     <div class:list={['two', !(levy && rate) && 'one']}>
       {levy && <Chart chart={levy} />}

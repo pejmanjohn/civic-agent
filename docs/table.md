@@ -54,6 +54,7 @@ This is everything the checker does with it. You don't have to open our code.
 | `columns` | Which column holds each number: `{"spending": "TOT_EXP"}`, or `{"spending/Police": "POL_EXP"}` for one category. Needed |
 | `places` | The file's name or number for each place, and ours: `{"101-01": "id/riverton"}`. `./civic match` writes it |
 | `matches` | Instead of `places`, when the column holds a number we have for every place: `census_id`, `geoid`, `nces_id`, `geo_id` (such as 1600000US1608830), `aka` or `name` |
+| `codes` | The publisher's own list of its codes, when the file has codes and no names: `{"doc": "units", "id_column": "Unit", "name_column": "Unit name"}`, with `sheet` and `header_row` if it needs them. Then the checker looks up the name of every code in `places`. Without it nothing shows that your list is right |
 | `kind` | With `matches`: only places of this kind, such as `city`, when a city and a county share a name |
 | `period` | The period of every row, as in `figures.csv`: `"FY2025"` |
 | `period_column`, `period_as` | Instead of `period`: the column that says it, and how ours is written. `"period_as": "FY{}"` turns 2025 into FY2025 |
@@ -71,8 +72,16 @@ This is everything the checker does with it. You don't have to open our code.
 - **Rounding:** an amount may be off by less than half a cent, or by half when yours has no cents, and by half of `times` when that is 1000 or more. A rate has to be right to its last digit, and never more than 1% off.
 - **Several documents or sheets:** make `replay` a list, one block for each. A number is compared with every table that holds it, whatever `doc` its row names.
 - **What it says at the end:** how many figures it compared, which of yours no table has, which of theirs you don't have, how many names match no place, and the largest of them. Put that one in `leaves_out`, with its number.
+- **Never write that something is missing when it isn't.** The program can be wrong about it: a file can list a place whole and in parts, or a row can be another body with a town's name. Then say why in `"not_missing"` in `proof.json`, beside `replay`, in one sentence. The record can be sent, and somebody looks at the names.
 
-Then `./civic check --online <place>/<record>`. Fix what it finds in your folder. An official file can be wrong, too: look at the year before and at anything the check calls worth a look. Leave out what the publisher's own files contradict, keep what only looks odd, with a note in `notes.json`, and never type in a number that no document has.
+**Is it theirs?** Two careful agents took these four, because each number looked right:
+
+- **A row with a flag, a 0 or nothing** where the others have a number. In Illinois' sales tax list the rates of almost 200 cities stand in a second file. Look for it, and don't take the row next to it. A rate of 0 needs a note, or a word in the definition or in `leaves_out` that says what a 0 means.
+- **A name inside a longer one.** Golden is not Golden City. A name counts only with its county.
+- **Two columns with one heading.** The checker calls them `Local Tax (AR)` and `Local Tax (BH)`. Read what stands above each, and hold five of the rows where they differ against another official number.
+- **A total with somebody else's part in it.** New York's table adds the high school district's tax to that of the elementary districts under it. One levy with two codes in two counties is still one levy. If some of your totals are about twice what another official source says, read how the table is made.
+
+Then `./civic check --online <place>/<record>`. Fix what it finds in your folder. An official file can be wrong, too: look at the years on both sides and at anything the check calls worth a look. Leave out what the publisher's own files contradict, keep what only looks odd, with a note in `notes.json`, and never type in a number that no document has.
 
 ## 5. Read your own words
 

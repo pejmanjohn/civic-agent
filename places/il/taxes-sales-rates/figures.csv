@@ -361,8 +361,10 @@ il/burnham,total,,quarter,2026-Q4,10.25,final,,rates-2026-08
 il/burnham,total,,quarter,2027-Q1,10.25,final,,rates-2027-01
 il/burnt-prairie,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/burnt-prairie,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
-il/burr-ridge,total,,quarter,2026-Q4,7.5,final,,rates-2026-08
-il/burr-ridge,total,,quarter,2027-Q1,8.25,final,,rates-2027-01
+il/burr-ridge,total,In Cook County,quarter,2026-Q4,9.5,final,,addresses-2026-08
+il/burr-ridge,total,In Cook County,quarter,2027-Q1,10.25,final,,addresses-2027-01
+il/burr-ridge,total,In DuPage County,quarter,2026-Q4,7.5,final,,rates-2026-08
+il/burr-ridge,total,In DuPage County,quarter,2027-Q1,8.25,final,,rates-2027-01
 il/bush,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/bush,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/bushnell,total,,quarter,2026-Q4,8.5,final,,rates-2026-08
@@ -547,8 +549,10 @@ il/coal-city,total,In Grundy County,quarter,2026-Q4,6.25,final,,rates-2026-08
 il/coal-city,total,In Grundy County,quarter,2027-Q1,6.25,final,,rates-2027-01
 il/coal-city,total,In Will County,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/coal-city,total,In Will County,quarter,2027-Q1,7.25,final,,rates-2027-01
-il/coal-valley,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
-il/coal-valley,total,,quarter,2027-Q1,7.75,final,,rates-2027-01
+il/coal-valley,total,In Henry County,quarter,2026-Q4,7.75,final,,rates-2026-08
+il/coal-valley,total,In Henry County,quarter,2027-Q1,7.75,final,,rates-2027-01
+il/coal-valley,total,In Rock Island County,quarter,2026-Q4,7.25,final,,addresses-2026-08
+il/coal-valley,total,In Rock Island County,quarter,2027-Q1,7.25,final,,addresses-2027-01
 il/coalton,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/coalton,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/coatsburg,total,,quarter,2026-Q4,6.5,final,,rates-2026-08
@@ -747,8 +751,10 @@ il/dunlap,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/dunlap,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/dupage-county,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/dupage-county,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
-il/dupo,total,,quarter,2026-Q4,7.5,final,,rates-2026-08
-il/dupo,total,,quarter,2027-Q1,7.5,final,,rates-2027-01
+il/dupo,total,In Monroe County,quarter,2026-Q4,7.5,final,,rates-2026-08
+il/dupo,total,In Monroe County,quarter,2027-Q1,7.5,final,,rates-2027-01
+il/dupo,total,In St. Clair County,quarter,2026-Q4,7.35,final,,addresses-2026-08
+il/dupo,total,In St. Clair County,quarter,2027-Q1,7.35,final,,addresses-2027-01
 il/durand,total,,quarter,2026-Q4,8.75,final,,rates-2026-08
 il/durand,total,,quarter,2027-Q1,8.75,final,,rates-2027-01
 il/dwight,total,In Grundy County,quarter,2026-Q4,7.25,final,,addresses-2026-08
@@ -769,8 +775,10 @@ il/east-carondelet,total,,quarter,2026-Q4,7.35,final,,rates-2026-08
 il/east-carondelet,total,,quarter,2027-Q1,7.35,final,,rates-2027-01
 il/east-dubuque,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
 il/east-dubuque,total,,quarter,2027-Q1,7.75,final,,rates-2027-01
-il/east-dundee,total,,quarter,2026-Q4,11.25,final,,rates-2026-08
-il/east-dundee,total,,quarter,2027-Q1,11.25,final,,rates-2027-01
+il/east-dundee,total,In Cook County,quarter,2026-Q4,11.25,final,,rates-2026-08
+il/east-dundee,total,In Cook County,quarter,2027-Q1,11.25,final,,rates-2027-01
+il/east-dundee,total,In Kane County,quarter,2026-Q4,9.25,final,,addresses-2026-08
+il/east-dundee,total,In Kane County,quarter,2027-Q1,9.25,final,,addresses-2027-01
 il/east-galesburg,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
 il/east-galesburg,total,,quarter,2027-Q1,7.75,final,,rates-2027-01
 il/east-gillespie,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
@@ -949,10 +957,14 @@ il/forreston,total,,quarter,2026-Q4,6.25,final,,addresses-2026-08
 il/forreston,total,,quarter,2027-Q1,6.25,final,,addresses-2027-01
 il/forsyth,total,,quarter,2026-Q4,8.75,final,,rates-2026-08
 il/forsyth,total,,quarter,2027-Q1,8.75,final,,rates-2027-01
-il/fox-lake,total,,quarter,2026-Q4,8,final,,rates-2026-08
-il/fox-lake,total,,quarter,2027-Q1,8,final,,rates-2027-01
-il/fox-river-grove,total,,quarter,2026-Q4,8.25,final,,rates-2026-08
-il/fox-river-grove,total,,quarter,2027-Q1,8.25,final,,rates-2027-01
+il/fox-lake,total,In Lake County,quarter,2026-Q4,7.75,final,,addresses-2026-08
+il/fox-lake,total,In Lake County,quarter,2027-Q1,7.75,final,,addresses-2027-01
+il/fox-lake,total,In McHenry County,quarter,2026-Q4,8,final,,rates-2026-08
+il/fox-lake,total,In McHenry County,quarter,2027-Q1,8,final,,rates-2027-01
+il/fox-river-grove,total,In Lake County,quarter,2026-Q4,8.25,final,,rates-2026-08
+il/fox-river-grove,total,In Lake County,quarter,2027-Q1,8.25,final,,rates-2027-01
+il/fox-river-grove,total,In McHenry County,quarter,2026-Q4,8.5,final,,addresses-2026-08
+il/fox-river-grove,total,In McHenry County,quarter,2027-Q1,8.5,final,,addresses-2027-01
 il/frankfort,total,In Cook County,quarter,2026-Q4,10.25,final,,rates-2026-08
 il/frankfort,total,In Cook County,quarter,2027-Q1,10.25,final,,rates-2027-01
 il/frankfort,total,In Will County,quarter,2026-Q4,8.25,final,,rates-2026-08
@@ -1033,8 +1045,8 @@ il/glencoe,total,,quarter,2026-Q4,10.25,final,,rates-2026-08
 il/glencoe,total,,quarter,2027-Q1,10.25,final,,rates-2027-01
 il/glendale-heights,total,,quarter,2026-Q4,8.75,final,,rates-2026-08
 il/glendale-heights,total,,quarter,2027-Q1,8.75,final,,rates-2027-01
-il/glenview,total,,quarter,2026-Q4,7.35,final,,rates-2026-08
-il/glenview,total,,quarter,2027-Q1,7.35,final,,rates-2027-01
+il/glenview,total,,quarter,2026-Q4,10,final,,addresses-2026-08
+il/glenview,total,,quarter,2027-Q1,10,final,,addresses-2027-01
 il/glenwood,total,,quarter,2026-Q4,11.25,final,,rates-2026-08
 il/glenwood,total,,quarter,2027-Q1,11.25,final,,rates-2027-01
 il/godfrey,total,,quarter,2026-Q4,7.6,final,,addresses-2026-08
@@ -1651,8 +1663,6 @@ il/marietta,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
 il/marietta,total,,quarter,2027-Q1,7.75,final,,rates-2027-01
 il/marine,total,,quarter,2026-Q4,6.85,final,,rates-2026-08
 il/marine,total,,quarter,2027-Q1,6.85,final,,rates-2027-01
-il/marion,total,,quarter,2026-Q4,9.5,final,,addresses-2026-08
-il/marion,total,,quarter,2027-Q1,9.5,final,,addresses-2027-01
 il/marion,total,In Johnson County,quarter,2026-Q4,10,final,,rates-2026-08
 il/marion,total,In Johnson County,quarter,2027-Q1,10,final,,rates-2027-01
 il/marion,total,In Williamson County,quarter,2026-Q4,9.5,final,,rates-2026-08
@@ -1819,8 +1829,10 @@ il/montgomery-county,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/montgomery-county,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/monticello,total,,quarter,2026-Q4,7.25,final,,addresses-2026-08
 il/monticello,total,,quarter,2027-Q1,7.25,final,,addresses-2027-01
-il/montrose,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
-il/montrose,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
+il/montrose,total,In Cumberland County,quarter,2026-Q4,7.25,final,,rates-2026-08
+il/montrose,total,In Cumberland County,quarter,2027-Q1,7.25,final,,rates-2027-01
+il/montrose,total,In Effingham County,quarter,2026-Q4,6.5,final,,addresses-2026-08
+il/montrose,total,In Effingham County,quarter,2027-Q1,6.5,final,,addresses-2027-01
 il/morgan-county,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/morgan-county,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/morris,total,,quarter,2026-Q4,6.25,final,,rates-2026-08
@@ -1901,8 +1913,10 @@ il/neponset,total,,quarter,2026-Q4,8.25,final,,rates-2026-08
 il/neponset,total,,quarter,2027-Q1,8.25,final,,rates-2027-01
 il/new-athens,total,,quarter,2026-Q4,7.1,final,,addresses-2026-08
 il/new-athens,total,,quarter,2027-Q1,7.1,final,,addresses-2027-01
-il/new-baden,total,,quarter,2026-Q4,6.75,final,,addresses-2026-08
-il/new-baden,total,,quarter,2027-Q1,6.75,final,,addresses-2027-01
+il/new-baden,total,In Clinton County,quarter,2026-Q4,6.75,final,,addresses-2026-08
+il/new-baden,total,In Clinton County,quarter,2027-Q1,6.75,final,,addresses-2027-01
+il/new-baden,total,In St. Clair County,quarter,2026-Q4,7.85,final,,addresses-2026-08
+il/new-baden,total,In St. Clair County,quarter,2027-Q1,7.85,final,,addresses-2027-01
 il/new-bedford,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/new-bedford,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/new-berlin,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
@@ -1923,6 +1937,8 @@ il/new-holland,total,,quarter,2026-Q4,8.25,final,,rates-2026-08
 il/new-holland,total,,quarter,2027-Q1,8.25,final,,rates-2027-01
 il/new-lenox,total,,quarter,2026-Q4,9.75,final,,rates-2026-08
 il/new-lenox,total,,quarter,2027-Q1,9.75,final,,rates-2027-01
+il/new-milford,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
+il/new-milford,total,,quarter,2027-Q1,7.75,final,,rates-2027-01
 il/new-minden,total,,quarter,2026-Q4,6.25,final,,rates-2026-08
 il/new-minden,total,,quarter,2027-Q1,6.25,final,,rates-2027-01
 il/new-salem,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
@@ -1981,6 +1997,8 @@ il/northlake,total,In DuPage County,quarter,2026-Q4,8.25,final,,rates-2026-08
 il/northlake,total,In DuPage County,quarter,2027-Q1,8.25,final,,rates-2027-01
 il/norwood,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/norwood,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
+il/o-fallon,total,,quarter,2026-Q4,8.35,final,,addresses-2026-08
+il/o-fallon,total,,quarter,2027-Q1,8.35,final,,addresses-2027-01
 il/oak-brook,total,In Cook County,quarter,2026-Q4,9.75,final,,rates-2026-08
 il/oak-brook,total,In Cook County,quarter,2027-Q1,9.75,final,,rates-2027-01
 il/oak-brook,total,In DuPage County,quarter,2026-Q4,7.75,final,,rates-2026-08
@@ -2057,9 +2075,10 @@ il/orion,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
 il/orion,total,,quarter,2027-Q1,7.75,final,,rates-2027-01
 il/orland-hills,total,,quarter,2026-Q4,10.25,final,,rates-2026-08
 il/orland-hills,total,,quarter,2027-Q1,10.25,final,,rates-2027-01
-il/orland-park,total,,quarter,2027-Q1,8.5,final,,rates-2027-01
 il/orland-park,total,In Cook County,quarter,2026-Q4,10.5,final,,rates-2026-08
+il/orland-park,total,In Cook County,quarter,2027-Q1,10.5,final,,addresses-2027-01
 il/orland-park,total,In Will County,quarter,2026-Q4,8.5,final,,rates-2026-08
+il/orland-park,total,In Will County,quarter,2027-Q1,8.5,final,,rates-2027-01
 il/oswego,total,,quarter,2026-Q4,8.5,final,,rates-2026-08
 il/oswego,total,,quarter,2027-Q1,8.5,final,,rates-2027-01
 il/ottawa,total,,quarter,2026-Q4,7.5,final,,rates-2026-08
@@ -2120,8 +2139,10 @@ il/pearl-city,total,,quarter,2026-Q4,6.75,final,,rates-2026-08
 il/pearl-city,total,,quarter,2027-Q1,6.75,final,,rates-2027-01
 il/pecatonica,total,,quarter,2026-Q4,7.75,final,,addresses-2026-08
 il/pecatonica,total,,quarter,2027-Q1,7.75,final,,addresses-2027-01
-il/pekin,total,,quarter,2026-Q4,9,final,,rates-2026-08
-il/pekin,total,,quarter,2027-Q1,9,final,,rates-2027-01
+il/pekin,total,In Peoria County,quarter,2026-Q4,9,final,,rates-2026-08
+il/pekin,total,In Peoria County,quarter,2027-Q1,9,final,,rates-2027-01
+il/pekin,total,In Tazewell County,quarter,2026-Q4,8.5,final,,addresses-2026-08
+il/pekin,total,In Tazewell County,quarter,2027-Q1,8.5,final,,addresses-2027-01
 il/peoria,total,,quarter,2026-Q4,9,final,,addresses-2026-08
 il/peoria,total,,quarter,2027-Q1,9,final,,addresses-2027-01
 il/peoria-county,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
@@ -2338,8 +2359,10 @@ il/roscoe,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
 il/roscoe,total,,quarter,2027-Q1,7.75,final,,rates-2027-01
 il/rose-hill,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/rose-hill,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
-il/roselle,total,,quarter,2026-Q4,10.75,final,,rates-2026-08
-il/roselle,total,,quarter,2027-Q1,10.75,final,,rates-2027-01
+il/roselle,total,In Cook County,quarter,2026-Q4,10.75,final,,rates-2026-08
+il/roselle,total,In Cook County,quarter,2027-Q1,10.75,final,,rates-2027-01
+il/roselle,total,In DuPage County,quarter,2026-Q4,8.75,final,,addresses-2026-08
+il/roselle,total,In DuPage County,quarter,2027-Q1,8.75,final,,addresses-2027-01
 il/rosemont,total,,quarter,2026-Q4,10.5,final,,rates-2026-08
 il/rosemont,total,,quarter,2027-Q1,10.5,final,,rates-2027-01
 il/roseville,total,,quarter,2026-Q4,8,final,,rates-2026-08
@@ -2610,8 +2633,10 @@ il/strawn,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/strawn,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/streamwood,total,,quarter,2026-Q4,10.25,final,,rates-2026-08
 il/streamwood,total,,quarter,2027-Q1,10.25,final,,rates-2027-01
-il/streator,total,,quarter,2026-Q4,8.25,final,,rates-2026-08
-il/streator,total,,quarter,2027-Q1,8.25,final,,rates-2027-01
+il/streator,total,In LaSalle County,quarter,2026-Q4,7.5,final,,addresses-2026-08
+il/streator,total,In LaSalle County,quarter,2027-Q1,7.5,final,,addresses-2027-01
+il/streator,total,In Livingston County,quarter,2026-Q4,8.25,final,,rates-2026-08
+il/streator,total,In Livingston County,quarter,2027-Q1,8.25,final,,rates-2027-01
 il/stronghurst,total,,quarter,2026-Q4,7.25,final,,rates-2026-08
 il/stronghurst,total,,quarter,2027-Q1,7.25,final,,rates-2027-01
 il/sublette,total,,quarter,2026-Q4,7.75,final,,rates-2026-08
@@ -2816,8 +2841,8 @@ il/washburn,total,In Marshall County,quarter,2026-Q4,6.25,final,,rates-2026-08
 il/washburn,total,In Marshall County,quarter,2027-Q1,6.25,final,,rates-2027-01
 il/washburn,total,In Woodford County,quarter,2026-Q4,8.25,final,,rates-2026-08
 il/washburn,total,In Woodford County,quarter,2027-Q1,8.25,final,,rates-2027-01
-il/washington,total,,quarter,2027-Q1,0,final,,rates-2027-01
-il/washington,total,In Tazewell County,quarter,2026-Q4,9,final,,rates-2026-08
+il/washington,total,,quarter,2026-Q4,9,final,,rates-2026-08
+il/washington,total,,quarter,2027-Q1,9,final,,addresses-2027-01
 il/washington-county,total,,quarter,2026-Q4,6.25,final,,rates-2026-08
 il/washington-county,total,,quarter,2027-Q1,6.25,final,,rates-2027-01
 il/washington-park,total,,quarter,2026-Q4,7.35,final,,rates-2026-08

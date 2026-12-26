@@ -13,30 +13,6 @@
  ],
  "checks": [
   {
-   "place": "mo/appleton-city",
-   "measure": "total",
-   "category": "In Cape Girardeau County",
-   "period": "2026-Q4",
-   "doc": "rates-2026-q4",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D333",
-   "near": "APPLETON",
-   "as_printed": "5.7250%",
-   "times": 1
-  },
-  {
-   "place": "mo/appleton-city",
-   "measure": "total",
-   "category": "In St. Clair County",
-   "period": "2026-Q4",
-   "doc": "rates-2026-q4",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D334",
-   "near": "APPLETON CITY",
-   "as_printed": "8.1000%",
-   "times": 1
-  },
-  {
    "place": "mo/argyle",
    "measure": "total",
    "category": "In Maries County",
@@ -382,30 +358,6 @@
    "cell": "D1035",
    "near": "GLASGOW",
    "as_printed": "9.8500%",
-   "times": 1
-  },
-  {
-   "place": "mo/golden-city",
-   "measure": "total",
-   "category": "In Barry County",
-   "period": "2026-Q4",
-   "doc": "rates-2026-q4",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D1042",
-   "near": "GOLDEN",
-   "as_printed": "6.7250%",
-   "times": 1
-  },
-  {
-   "place": "mo/golden-city",
-   "measure": "total",
-   "category": "In Barton County",
-   "period": "2026-Q4",
-   "doc": "rates-2026-q4",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D1043",
-   "near": "GOLDEN CITY",
-   "as_printed": "8.3500%",
    "times": 1
   },
   {
@@ -1358,30 +1310,6 @@
    "times": 1
   },
   {
-   "place": "mo/appleton-city",
-   "measure": "total",
-   "category": "In Cape Girardeau County",
-   "period": "2027-Q1",
-   "doc": "rates-2027-q1",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D338",
-   "near": "APPLETON",
-   "as_printed": "5.7250%",
-   "times": 1
-  },
-  {
-   "place": "mo/appleton-city",
-   "measure": "total",
-   "category": "In St. Clair County",
-   "period": "2027-Q1",
-   "doc": "rates-2027-q1",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D339",
-   "near": "APPLETON CITY",
-   "as_printed": "8.1000%",
-   "times": 1
-  },
-  {
    "place": "mo/argyle",
    "measure": "total",
    "category": "In Maries County",
@@ -1727,30 +1655,6 @@
    "cell": "D1041",
    "near": "GLASGOW",
    "as_printed": "9.8500%",
-   "times": 1
-  },
-  {
-   "place": "mo/golden-city",
-   "measure": "total",
-   "category": "In Barry County",
-   "period": "2027-Q1",
-   "doc": "rates-2027-q1",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D1048",
-   "near": "GOLDEN",
-   "as_printed": "6.7250%",
-   "times": 1
-  },
-  {
-   "place": "mo/golden-city",
-   "measure": "total",
-   "category": "In Barton County",
-   "period": "2027-Q1",
-   "doc": "rates-2027-q1",
-   "sheet": "Sales and Use Tax Rate Chart",
-   "cell": "D1049",
-   "near": "GOLDEN CITY",
-   "as_printed": "8.3500%",
    "times": 1
   },
   {
@@ -2701,6 +2605,30 @@
    "near": "CORNING",
    "as_printed": "6.7250%",
    "times": 1
+  },
+  {
+   "place": "mo/pacific",
+   "measure": "total",
+   "category": "In St. Louis County",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Sales and Use Tax Rate Chart",
+   "cell": "D1875",
+   "near": "PACIFIC",
+   "as_printed": "9.7380%",
+   "times": 1
+  },
+  {
+   "place": "mo/pacific",
+   "measure": "total",
+   "category": "In St. Louis County",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Sales and Use Tax Rate Chart",
+   "cell": "D1879",
+   "near": "PACIFIC",
+   "as_printed": "9.7380%",
+   "times": 1
   }
  ],
  "replay": [
@@ -3474,7 +3402,6 @@
     "59330-221-000": "mo/potosi",
     "59420-171-000": "mo/powersville",
     "59726-053-000": "mo/prairie-home",
-    "59798-019-000": "mo/prathersville",
     "59870-085-000": "mo/preston",
     "59942-129-000": "mo/princeton",
     "60140-097-000": "mo/purcell",
@@ -3691,7 +3618,12 @@
     "81106-171-000": "mo/worthington",
     "81124-219-000": "mo/wright-city",
     "81142-045-000": "mo/wyaconda",
-    "81178-133-000": "mo/wyatt"
+    "81178-133-000": "mo/wyatt",
+    "59816-047-000": "mo/prathersville",
+    "01522-185-000": "mo/appleton-city",
+    "27676-011-000": "mo/golden-city",
+    "37178-189-000": "mo/jennings",
+    "80908-177-000": "mo/wood-heights"
    }
   },
   {
@@ -4464,7 +4396,6 @@
     "59330-221-000": "mo/potosi",
     "59420-171-000": "mo/powersville",
     "59726-053-000": "mo/prairie-home",
-    "59798-019-000": "mo/prathersville",
     "59870-085-000": "mo/preston",
     "59942-129-000": "mo/princeton",
     "60140-097-000": "mo/purcell",
@@ -4681,7 +4612,11 @@
     "81106-171-000": "mo/worthington",
     "81124-219-000": "mo/wright-city",
     "81142-045-000": "mo/wyaconda",
-    "81178-133-000": "mo/wyatt"
+    "81178-133-000": "mo/wyatt",
+    "59816-047-000": "mo/prathersville",
+    "01522-185-000": "mo/appleton-city",
+    "27676-011-000": "mo/golden-city",
+    "80908-177-000": "mo/wood-heights"
    }
   }
  ]

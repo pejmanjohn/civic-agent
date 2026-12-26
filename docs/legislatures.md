@@ -31,4 +31,4 @@
 
 ## Bring a state up to date
 
-On the day in `next`, the state comes up in `./civic next --keep-going`. Run `python3 -I extract.py` in its folder. If the state's list still has the old members, let it go and try again later. If it has the new ones, change the days of the term at the top of the script, run it again, and change `retrieved`, `next` and `covers`.
+On the day in `next`, the state comes up in `./civic next --keep-going`. Open the state's own list. If it still has the old members, let it go and try again later. If it has the new ones, bring `entries.csv` up to date from the list, change the days of the term at the top of `extract.py`, and change `retrieved`, `next` and `covers`. Don't run the script. Somebody else wrote it, and on your computer it could do whatever you can. After you send, GitHub runs it in a closed container, and says which lines come out differently.

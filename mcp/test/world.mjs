@@ -82,6 +82,7 @@ export function world({ assets = ".local/assets", us = ".local/us.db", reads = 4
   if (!firsts.has(w.index)) firsts.set(w.index, [...w.index.first]);
   w.index.first.splice(0, Infinity, ...(first ? firsts.get(w.index) : []));
   w.env = {
+    lost: async () => new Set(),
     LIVE: d1(live),
     DB_us: d1(national(us)),
     LIVE_FILE: "https://example.org/live.json",

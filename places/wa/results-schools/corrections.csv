@@ -1,0 +1,4 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date
+wa/schools/central-valley,student_graduation,,school_year,2021-22,5.7889822596,,,"Graduation file for 2021-22, district 32356","The state's file has 62 graduates in a class of 1,071 and counts 957 as still in school. The years before and after are at 88% and 90%.",2026-12-25
+wa/schools/naches-valley,student_graduation,,school_year,2014-15,4.2735042735,,,"Graduation file for 2014-15, district 39003",The state's file has 5 graduates in a class of 117. The year after is at 90%.,2026-12-25
+wa/schools/summit-public-school-olympus,student_graduation,,school_year,2025-26,0.0,,,"Graduation file for 2025-26, district 27905","The class had no students, so 0% was only a placeholder.",2026-12-25

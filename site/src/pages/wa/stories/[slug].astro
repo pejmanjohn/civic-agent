@@ -40,7 +40,7 @@ const { a, story } = Astro.props, home = `/wa/answers/${a.slug}`, path = `/wa/st
             <p class="sr words">{slideWords(a, story, i)}</p>
           </section>
         ))}
-        <div class="end" id="end"><a href={home}>Read the whole answer</a><button type="button" data-share><span>Send this</span></button></div>
+        <div class="end" id="end"><a href={home}>Read the whole answer</a><button type="button" data-share><span>Share this</span></button></div>
       </div>
       <p class="sr" id="said" aria-live="polite"></p>
     </main>

@@ -10,6 +10,7 @@
     "test:places": "python3 -I test/questions.py",
     "test": "node test/run.mjs",
     "fixture": "python3 -B test/fixture.py && node scripts/load.mjs --fixture",
+    "listen": "node scripts/listen.mjs",
     "build": "cf build",
     "publish": "node ../site/scripts/story-video.mjs --check && node scripts/publish.mjs",
     "test:real": "node --test test/real.mjs",
@@ -32,8 +33,10 @@
     "test:noplace": "node test/noplace.mjs",
     "test:everyplace": "node test/everyplace.mjs",
     "test:districts": "node test/districts.mjs",
+    "test:link": "node test/same-link.mjs",
     "test:where": "node test/where.mjs",
     "test:readers": "node --test test/readers.mjs",
+    "test:headings": "node --test test/headings.mjs",
     "test:addresses": "node test/addresses.mjs",
     "test:same": "node test/pages-same.mjs"
   },

@@ -7,6 +7,7 @@ import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
 import { fill } from "./template.ts";
 import { trouble } from "./trouble.ts";
+import { slipped } from "./steady.ts";
 import { answerSlots, type Answer } from "../../site/src/country/answer";
 import { answerPicture } from "../../site/src/country/answerpic";
 
@@ -32,7 +33,7 @@ const notNow = {
   503: { question: "That didn’t load.", say: "Try again in a minute." },
 };
 
-async function page(assets: Fetcher, path: string, a: Answer, status = 200) {
+async function page(assets: Fetcher, path: string, a: Answer, status = 200, keeps = lasts(a)) {
   // The asset binding only uses the path. Vite also checks that the host is local.
   const template = await assets.fetch("http://localhost/_answer");
   if (!template.ok) throw new Error("The template of an answer is missing.");
@@ -40,7 +41,7 @@ async function page(assets: Fetcher, path: string, a: Answer, status = 200) {
     url: publicBase + (a.link ?? path),
     picture: publicBase + (a.picture ?? "/card" + path + ".png"),
     status,
-    cache: status === 200 ? lasts(a) : "no-store",
+    cache: status === 200 ? keeps : "no-store",
     // Somebody who follows a link should see who has it. Nobody who searches the web needs 90,000 such pages.
     hidden: a.kind === "missing" || status !== 200,
   });
@@ -51,12 +52,12 @@ async function page(assets: Fetcher, path: string, a: Answer, status = 200) {
 /** The owner can hide a council's title at once, and a picture can't be searched for it. So no picture has one. */
 const untitled = (a: Answer): Answer =>
   a.council?.as === "vote" && a.place ? { ...a, question: `How did the council of ${a.place.name} vote?` } : a;
-const picture = (a: Answer) =>
+const picture = (a: Answer, keeps = lasts(a)) =>
   new Response(answerPicture(untitled(a), (data) => deflateSync(data, { level: 6 })) as BufferSource, {
     headers: {
       "Content-Type": "image/png",
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": lasts(a) === day ? "public, max-age=3600, s-maxage=86400" : lasts(a),
+      "Cache-Control": keeps === day ? "public, max-age=3600, s-maxage=86400" : keeps,
     },
   });
 
@@ -102,7 +103,18 @@ export async function addressed(
       const found = (await allowed()) ? await answerAt(env, path, analysis) : "busy";
       if (!found) return await no(404);
       if (found === "busy") return await no(429);
+      const slip = slipped();
+      if (slip && found.kind !== "answer") return await no(slip === "busy" ? 429 : 503);
       a = found;
+      // A copy is kept for a day, and this one lacks something that was only out of reach for a moment.
+      if (slip)
+        return send(
+          form === "json"
+            ? reply(a, 200, "no-store", open)
+            : form === "page"
+              ? await page(env.ASSETS, path, a, 200, "no-store")
+              : picture(a, "no-store"),
+        );
       const made = keep("json", json(path, a));
       if (form === "json") return send(made);
     }

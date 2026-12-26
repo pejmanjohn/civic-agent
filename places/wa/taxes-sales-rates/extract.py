@@ -51,22 +51,37 @@ def table(data, spec):
         yield from csv.DictReader(io.StringIO(data.decode("utf-8-sig")))
 
 
+def left_out(files, specs, rows):
+    """Rates that the list has for places outside a county's cities, and we don't show. They depend on the transit area, and we had only the lower one."""
+    for spec in specs:
+        for row in table(files[spec["doc"]], spec):
+            county = re.search(r"([A-Z][\w ]*) County Unincorp", str(row.get("Location name", "")))
+            if county:
+                place = f"wa/{county[1].lower().replace(' ', '-')}-county"
+                rate = said(row[next(iter(spec["columns"].values()))], spec)
+                if rate not in {value[0] for key, value in rows.items() if key[0] == place and key[4] == spec["period"]}:
+                    yield f"{row['Location name']}: {rate}% in {spec['period']}"
+
+
+def said(cell, spec):
+    text = str(cell).strip().rstrip("*")
+    value = Decimal(text.rstrip("%")) * (1 if "%" in text else Decimal(str(spec["times"])))
+    return format(value.quantize(Decimal("0.000001")).normalize(), "f")
+
+
 def main():
     proof = json.loads((HERE / "proof.json").read_text(encoding="utf-8"))
     files, rows = {d["id"]: fetch(d["url"]) for d in proof["documents"]}, {}
     for spec in proof["replay"]:
-        (measure, column), = spec["columns"].items()
+        (target, column), = spec["columns"].items()
+        measure, _, part = target.partition("/")
         for row in table(files[spec["doc"]], spec):
             place = spec["places"].get(str(row.get(spec["id_column"], "")).strip())
-            said = str(row.get(column, "")).strip().rstrip("*")
-            if place and re.search(r"\d", said) and all(row.get(k) == v for k, v in spec.get("where", {}).items()):
-                value = Decimal(said.rstrip("%")) * (1 if "%" in said else Decimal(str(spec["times"])))
-                rows[place, measure, "", "quarter", spec["period"]] = (format(value.quantize(Decimal("0.000001")).normalize(), "f"), "final", "", spec["doc"])
-    # A city whose rate depends on the county. Each of these is in "checks", with its own cell.
-    for c in proof["checks"]:
-        if c.get("category"):
-            value = Decimal(c["as_printed"].rstrip("%")) * Decimal(str(c.get("times", 1)))
-            rows[c["place"], c["measure"], c["category"], "quarter", c["period"]] = (format(value.normalize(), "f"), "final", "", c["doc"])
+            if place and re.search(r"\d", str(row.get(column, ""))):
+                rows[place, measure, part, "quarter", spec["period"]] = (said(row[column], spec), "final", "", spec["doc"])
+    missing = sorted(set(left_out(files, proof["replay"], rows)))
+    if missing:
+        raise SystemExit("The list has rates outside the cities that proof.json doesn't read: " + "; ".join(missing))
     with (HERE / "figures.csv").open("w", encoding="utf-8", newline="") as stream:
         out = csv.writer(stream, lineterminator="\n")
         out.writerow("place,measure,category,period_type,period,value,status,through,doc".split(","))

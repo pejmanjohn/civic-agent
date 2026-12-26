@@ -2,6 +2,7 @@
 and live.json, and answers everybody. What GitHub's limits don't allow now waits in keeper.json for the next run, and the most urgent goes first:
 agents that wait for an answer, then authors who have something to fix, then the rest."""
 import calendar
+import hashlib
 import io
 import json
 import os
@@ -33,7 +34,7 @@ from ledger import stamp, when
 from report import api
 
 NOTES = "keeper.json"
-FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "rows": [], "renewed": [], "used": {}, "weekly": {}, "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
+FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "rows": [], "renewed": [], "used": {}, "month": {}, "weekly": {}, "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
 LINE_IS_IN = "**`{0}` in the list is better now.** The next agent that takes it starts from what you found out. Thank you."
 USED = "https://civic.sh/served.json"
 FILES = 100                        # Small files opened in one run. The rest wait for the next.
@@ -206,7 +207,7 @@ def reports(state, book_folder, at, files):
         facts = {"sha": doc["sha"], "source": doc["sources"][0]["source"], **doc["sources"][0]["facts"]} if success and len(doc["sources"]) == 1 else {}
         if p.line and facts.get("kind") == "row" and facts["source"][:2] == p.files[0][-6:-4] and source.SOURCE_NAME.fullmatch(facts["source"].partition("/")[2]):
             p = replace(p, source=facts["source"])
-        p = replace(p, doc=number, sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
+        p = replace(p, doc=number, says=hashlib.sha256(report.about(doc, success)[0].encode()).hexdigest()[:12], sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
         if p.facts:
             p = replace(p, reads=standing.of(ledger.reads_of(book_folder, p.source), facts["tree"]))
         state["pulls"][p.number] = p
@@ -228,7 +229,7 @@ def scripts(state):
         run = newest.get(sha)
         if not run:
             continue
-        ran, lines, file = "success" if run["conclusion"] == "success" else "failure", (), left.get(run["id"])
+        ran, lines, file, made = "success" if run["conclusion"] == "success" else "failure", (), left.get(run["id"]), ""
         if not file and len(files) == 100 and files[-1]["created_at"] > run["run_started_at"]:              # Anybody can store a hundred files with this name.
             file = next(iter(api(f"actions/runs/{run['id']}/artifacts?name=script")["artifacts"]), None)
         if run["status"] != "completed":
@@ -240,12 +241,13 @@ def scripts(state):
                 continue
             try:
                 ran, lines = report.outcome(opened(file["id"], "script.json") if file["size_in_bytes"] < 10_000 else None)
+                made = p.sha if ran == "success" and run["conclusion"] == "success" else ""
             except (ValueError, KeyError, zipfile.BadZipFile):
                 ran = "failure"
             p = replace(p, tried=file["id"])
         clear = not p.facts["warnings"] and not p.facts["changes"]
         result = report.LABELS[1] if ran in report.TO_FIX else report.LABELS[0] if ran in ("success", "site") and clear else report.LABELS[2]
-        state["pulls"][p.number] = replace(p, ran=ran, lines=lines, result=result)
+        state["pulls"][p.number] = replace(p, ran=ran, lines=lines, result=result, made=made)
 
 
 def readings(state, book, book_folder, at, lines, files):
@@ -435,9 +437,14 @@ def ours(p):
     return bool(p.source) or p.line or p.author != os.environ.get("GITHUB_REPOSITORY_OWNER") and p.result == report.LABELS[1]
 
 
+def news(p):
+    """What our comment would say now, in short. As long as it is what it said last time, nothing is written."""
+    return ":".join([p.sha, p.result, p.ran, *([hashlib.sha256(json.dumps([p.says, *p.lines]).encode()).hexdigest()[:12]] if p.says else [])])
+
+
 def comments(state):
     """The reports that nobody has seen yet: those with something to fix first."""
-    due = [p for p in state["pulls"].values() if ours(p) and p.result and p.told != f"{p.sha}:{p.result}:{p.ran}"]
+    due = [p for p in state["pulls"].values() if ours(p) and p.result and p.told != news(p)]
     return sorted(due, key=lambda p: (p.result != report.LABELS[1], p.checked))
 
 
@@ -472,7 +479,7 @@ def speak(state, at):
             for p, answer in zip(some, said):
                 node = ((answer or {}).get("commentEdge") or {}).get("node") or (answer or {}).get("issueComment") or {}
                 if node.get("id"):
-                    state["pulls"][p.number] = replace(p, report=node["id"], told=f"{p.sha}:{p.result}:{p.ran}")
+                    state["pulls"][p.number] = replace(p, report=node["id"], told=news(p))
             state["wrote"] += [stamp(at)] * len(some)
         mark(state)
     except REFUSED as error:
@@ -547,7 +554,7 @@ def main(at=None):
                 do()
             except REFUSED as error:
                 print("GitHub's limit for this hour is used up. The rest waits.", str(getattr(error, "output", b"") or b"")[:200])
-        for do in (lambda: used(state, book, at, lines), lambda: tell_authors(state), lambda: from_the_weekly_job(state, at)):
+        for do in (lambda: used(state, book, at, lines), lambda: tell_authors(state), lambda: from_the_weekly_job(state, at), lambda: sites.from_the_month(state, at)):
             try:
                 do()
             except (*REFUSED, ValueError, KeyError, TypeError, AttributeError, zipfile.BadZipFile, download.DownloadError) as error:

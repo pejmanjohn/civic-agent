@@ -1,10 +1,23 @@
 // "Why is my property tax going up?" without a database: what somebody reads for each thing we can know.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { registerHooks } from "node:module";
 import { test } from "node:test";
 import { OFFICE, taxWhy } from "../src/tax-up.ts";
 import { receiptTopic } from "../src/receipt-answer.ts";
+import { against, slip, slipOf, spendsOf, under } from "../../site/src/country/receipt.ts";
 import { moved, riseHtml } from "../../site/src/country/rise.ts";
+
+// The page's code reads JSON files the way a bundler does.
+registerHooks({
+  load: (url, context, next) =>
+    url.endsWith(".json")
+      ? { format: "json", source: readFileSync(new URL(url)), shortCircuit: true }
+      : next(url, context),
+  resolve: (name, context, next) =>
+    next(name, name.endsWith(".json") ? { ...context, importAttributes: { type: "json" } } : context),
+});
+const { pictured, slots } = await import("../../site/src/country/slots.ts");
 
 const lead = "The property tax rate in Riverton went up 14% from 2025 to 2026.";
 const then =
@@ -85,6 +98,184 @@ test("the first sentence is the answer, and its number is marked", () => {
   assert.equal(t.say, lead.replace("14%", "**14%**"));
   assert.deepEqual(t.rise.more, { what: "Over five years", say: then });
   assert.match(t.line, /Riverton Schools: up 20%, 60 cents of each dollar\. Riverton: up 0\.4%, 30 cents/);
+});
+test("the number that answers is marked, also in dollars", () => {
+  const say = (first) =>
+    taxWhy.tell(book({ lead: first.length, note: first.length, bill: { way: "more" } }, { say: first })).say;
+  const bill = "The typical bill in Riverton ";
+  assert.equal(
+    say(bill + "went from $1,614 to $1,849 in the five years to 2024."),
+    bill + "went from $1,614 to **$1,849** in the five years to 2024.",
+  );
+  assert.equal(
+    say(bill + "was $10,000 or more in 2024."),
+    bill + "was **$10,000 or more** in 2024.",
+  );
+  assert.equal(
+    say(bill + "stayed about the same in the five years to 2024, at $930."),
+    bill + "stayed about the same in the five years to 2024, at **$930**.",
+  );
+  // Nothing in this one is a number that answers.
+  const same = "It’s not the tax rate. In Riverton that is about the same in 2026 as in 2025.";
+  assert.equal(say(same), same);
+});
+test("a county’s slip has the county in blue, and says its name once", () => {
+  const lines = [
+    { name: "Schools", who: "", amount: 85, cents: 85 },
+    { name: "Oak County", who: "The county itself", amount: 15, cents: 15, hall: true },
+  ];
+  const receipt = {
+    of: "county",
+    total: 100,
+    each: "",
+    lines,
+    foot: "Oak County got 15 cents of every dollar.",
+    small: "",
+    by: "",
+    year: "2025",
+    url: "",
+  };
+  const s = { name: "Oak County", state: "Zed", question: "?", receipt: { ...receipt } };
+  assert.match(slip(s), /class="hall"><b>Oak County/);
+  assert.match(slip(s), /<p class="slip-foot"[^>]*>Oak County got <b>15 cents<\/b>/);
+  // A state's sentence still says whose it is.
+  const zed = {
+    ...s,
+    name: "Zed",
+    receipt: { ...receipt, of: "state", foot: "City halls got 28 cents of every dollar." },
+  };
+  assert.match(slip(zed), /In all of Zed, city halls got/);
+});
+test("on a town’s page the same slip of its county has the city halls in blue", () => {
+  const line = (name, cents, hall) => ({ name, who: "", amount: cents, cents, ...(hall && { hall }) });
+  const lines = [line("Schools", 72), line("City halls", 13), line("Oak County", 15, true)];
+  const paper = { of: "county", total: 100, each: "", lines, small: "", by: "", year: "2025", url: "" };
+  const tax = {
+    ...paper,
+    foot: "Oak County got 15 cents of every dollar.",
+    beside: { who: "Zed’s counties together", whole: 30 },
+  };
+  const money = { ...paper, spends: true, foot: "Oak County spent 15 cents of every dollar." };
+  const slips = [
+    { id: "receipt", receipt: tax },
+    { id: "who-spends", receipt: money },
+  ];
+  const page = (kind, name, facts, countySlips) => ({
+    card: { kind, name },
+    facts,
+    countySlips,
+    stateName: "Zed",
+    counties: [{ id: "zz/oak-county", name: "Oak County" }],
+  });
+  const blue = (s) => s.receipt.lines.filter((l) => l.hall).map((l) => l.name);
+  const [town, county] = [page("city", "Riverton", [], slips), page("county", "Oak County", slips, [])];
+  assert.deepEqual([blue(slipOf(town)), blue(spendsOf(town))], [["City halls"], ["City halls"]]);
+  assert.equal(slipOf(town).receipt.foot, "City halls got 13 cents of every dollar.");
+  assert.equal(spendsOf(town).receipt.foot, "City halls spent 13 cents of every dollar.");
+  assert.match(
+    slip(slipOf(town)),
+    /class="hall"><b>City halls.*In all of Oak County, city halls got <b>13 cents/s,
+  );
+  assert.deepEqual([blue(slipOf(county)), blue(spendsOf(county))], [["Oak County"], ["Oak County"]]);
+  assert.match(against(slipOf(county)), /Is that a lot for Oak County\?.*Less than in Zed as a whole\./);
+  // The page chose, and the data stayed as it is. A county without cities has nothing to choose.
+  assert.deepEqual(blue({ receipt: tax }), ["Oak County"]);
+  const alone = { ...tax, lines: [line("Schools", 85), line("Oak County", 15, true)] };
+  assert.deepEqual(blue(slipOf(page("city", "Riverton", [], [{ id: "receipt", receipt: alone }]))), [
+    "Oak County",
+  ]);
+});
+/** A place as the page gets it, with only what the first screen needs. */
+const place = (facts, news = [], kind = "city") => ({
+  card: { id: "zz/riverton", kind, name: "Riverton", state: "zz", squares: {}, lit: 1, population: 9000 },
+  held: {},
+  hands: [],
+  elsewhere: {},
+  news,
+  stateName: "Zed",
+  does: "City",
+  facts,
+  counties: [],
+  others: [],
+  schools: [],
+  taught: 0,
+  countySlips: [],
+});
+const near = { homes: {}, peers: { taxes: { city: { n: 40, middle: "48 cents" } } } };
+const fact = (id, say, short, more) => ({
+  id,
+  record: "about",
+  question: "",
+  say,
+  short,
+  label: "",
+  source: "us/x",
+  by: "Census Bureau",
+  url: "https://example.org",
+  through: "2024-12-31",
+  ...more,
+});
+const typical = fact("tax-bill", "Owners paid $1,797 a year. For all of Zed it was $4,232.", "$1,797");
+const plain = (html) => html.replace(/<[^>]+>/g, "");
+test("a page opens with the bill that people know, and the tax rate comes next", () => {
+  const rate = {
+    question: "What is Riverton’s own property tax rate?",
+    answer: "**29** cents for each $100 of taxable value in 2025.",
+    asked: "taxes",
+    title: "Rates",
+    href: "/zz/taxes",
+  };
+  const both = slots(place([typical], [rate]), near);
+  assert.match(plain(both.headline), /^What is a typical property tax bill in Riverton\? \$1,797 a year\.$/);
+  assert.match(both.description, /\$1,797/);
+  assert.equal(pictured(place([typical], [rate])).big, "$1,797");
+  // The first line under it, once, with the middle one of its state.
+  assert.match(
+    plain(both.asks),
+    /^Ask about Riverton\s*What is Riverton’s own property tax rate\? 29 cents for each \$100 of taxable value\. Of 40 Zed cities, the middle one charges 48 cents\. .*2025/,
+  );
+  assert.equal(both.asks.match(/own property tax rate/g).length, 1);
+  // Without a bill the rate stays where it was.
+  assert.match(plain(slots(place([], [rate]), near).headline), /own property tax rate\? 29 cents/);
+});
+test("a receipt with one line opens no page, and stays an answer", () => {
+  const line = (name, cents, hall) => ({ name, who: "", amount: cents * 10, cents, ...(hall && { hall }) });
+  const paper = (lines, foot) => ({
+    of: "town",
+    total: 1000,
+    each: "a year",
+    lines,
+    foot,
+    small: "",
+    by: "Zed Tax Office",
+    year: "2025",
+    url: "",
+  });
+  const one = paper([line("Town hall", 100, true)], "Town hall gets every cent, and runs the schools with it.");
+  const two = paper([line("Schools", 60), line("Town hall", 40, true)], "Town hall gets 40 cents of every dollar.");
+  const page = (receipt) => place([typical, fact("receipt", "", "", { receipt })]);
+  const alone = slots(page(one), near);
+  assert.equal(alone.receipt, "");
+  assert.match(plain(alone.headline), /typical property tax bill/);
+  assert.match(
+    alone.asks,
+    /href="\/zz\/riverton\/ask\/receipt"[^]*Who gets the property tax in Riverton\?[^]*every cent/,
+  );
+  assert.equal(pictured(page(one)).slip, undefined);
+  assert.match(slots(page(two), near).receipt, /class="slip/);
+  assert.ok(pictured(page(two)).slip);
+});
+test("a county’s slip says on top that it divides $100", () => {
+  const receipt = { of: "county", total: 100, each: "", lines: [], foot: "", small: "", by: "", year: "2026", url: "" };
+  const top = (more, asked) =>
+    under({ name: "Oak County", state: "Zed", question: "", asked, receipt: { ...receipt, ...more } });
+  assert.equal(top({}), "Zed. Of every $100 of property tax, 2026");
+  assert.equal(
+    top({}, "Riverton"),
+    "The whole county, not only Riverton. Of every $100 of property tax, 2026",
+  );
+  assert.equal(top({ of: "town", total: 5705, estimate: true }), "Zed. Estimate, 2026 taxes");
+  assert.equal(top({ spends: true }), "Zed. Spent in 2026, for each resident");
 });
 test("under How we know stands who counted each part", () => {
   const t = taxWhy.tell(
@@ -266,6 +457,16 @@ test("a town without a receipt gets its state's, and hears so first", () => {
   assert.equal(t.instead, "We don’t have Riverton by itself.");
   assert.equal(t.say, "City halls got **28 cents** of the property tax in Zed in 2022.");
   assert.deepEqual([t.slip.name, t.slip.asked], ["Zed", "Riverton"]);
-  // Its county has one: then this place has no answer of its own, and the county is asked.
-  assert.equal(receiptTopic.tell({ ...b, county: true }), undefined);
+  // Its county has one: that is closer, and it is still said that it isn't the town's.
+  const near = receiptTopic.tell({
+    ...b,
+    county: {
+      name: "Zed County",
+      fact: { ...fact, say: "City halls got 7 cents of it in Zed County.", lead: 43 },
+    },
+  });
+  assert.equal(near.question, "Where does property tax go in Riverton?");
+  assert.equal(near.instead, "We don’t have Riverton by itself.");
+  assert.equal(near.say, "City halls got **7 cents** of it in Zed County.");
+  assert.deepEqual([near.slip.name, near.slip.asked], ["Zed County", "Riverton"]);
 });

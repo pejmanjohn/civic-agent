@@ -34,8 +34,8 @@ class AnotherFile(PullRequest):
         out = io.BytesIO()
         with zipfile.ZipFile(out, "w") as z:
             z.writestr("data.csv", "name,value\nLibrary,1\n")
-        for item in self.proof["totals"] + self.proof["checks"]:
-            item.update(file="../../cities.csv", row="Library", column="value", doc="../../cities.csv")
+        for n, item in enumerate(self.proof["totals"] + self.proof["checks"]):
+            item.update(file="../../cities.csv", row=f"Library {n}", column="value", doc="../../cities.csv")
         for r in self.rows:
             r[8] = "../../cities.csv"
         self.proof["documents"][0]["id"] = "../../cities.csv"

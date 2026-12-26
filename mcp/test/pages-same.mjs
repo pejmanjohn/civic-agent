@@ -17,7 +17,7 @@ const held = (db) => {
   return { prepare, batch: (list) => Promise.all(list.map((s) => s.all())) };
 };
 const db = new DatabaseSync(build + "/us.db", { readOnly: true });
-const env = { DB_us: held(db) };
+const env = { DB_us: held(db), lost: async () => new Set() };
 // Washington's own file has crimes, too, and counts them in another way.
 const both = existsSync(build + "/wa.db")
   ? { ...env, DB_wa: held(new DatabaseSync(build + "/wa.db", { readOnly: true })) }

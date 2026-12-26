@@ -69,7 +69,7 @@ function opening(name: string, held: View['held']): News[] {
   return (best.length ? best : Object.values(held).filter((h) => h.question === PLAIN).slice(0, 1)).map((held): News => {
     const h = { ...held, asked: held.question };
     const [, rate, year] = /^((?:city |county )?property tax rate), (\d{4})$/i.exec(h.question) ?? [];
-    if (rate) return { ...h, question: `What is ${its(name)} property tax rate?`, answer: `${h.answer} in ${year}.` };
+    if (rate) return { ...h, question: `What is ${its(name)} own property tax rate?`, answer: `${h.answer} in ${year}.` };
     return { ...h, question: h.question === PLAIN ? `What is here about ${name}?` : `${name}. ${h.question}:` };
   });
 }

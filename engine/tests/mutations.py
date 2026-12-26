@@ -65,8 +65,11 @@ def examples(name, rows, meta, proof, sample, rng, trial):
             trial("tally", i, {"text": entries.TALLY.sub(f"{vote.yes + 1} to {vote.no}", text, 1)})
             for a, b in sample([(a, b) for a in yes for b in no]):
                 trial("side", i, {"text": text.replace(a, "@").replace(b, a).replace("@", b)})
-            outcome = "failed" if "passed" in text else "passed"
-            trial("outcome", i, {"text": re.sub("passed|failed", outcome, text, count=1)})
+            # The words of a record change: "Motion passed" became "Passed 11 to 1", and then nothing was planted and the same text counted as missed.
+            turned = re.sub("passed|failed", lambda m: {"passed": "failed", "failed": "passed", "Passed": "Failed", "Failed": "Passed"}[m[0]], text, count=1, flags=re.I)
+            if turned == text:
+                raise ValueError((name, "outcome", "no outcome to turn around", text[:80]))
+            trial("outcome", i, {"text": turned})
         return
 
     checks = proof["checks"]

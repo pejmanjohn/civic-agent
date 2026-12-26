@@ -68,13 +68,14 @@ function slipPicture(s: Slip, deflate: (data: Uint8Array) => Uint8Array): Uint8A
   c.rect(left, foot, right - left, 3, INK); c.rect(left, foot + 7, right - left, 3, INK);
   c.text('Total', left, foot + 50, 'heavy', 42, INK); end(money(r, r.total), right, foot + 50, 'heavy', 42, INK);
   c.text(upper(r.each), left, foot + 80, 'text', 22, SOFT);
-  const [, who, much, rest] = /^(.+? (?:got|gets?)(?: about)?) (less than a cent|every cent|nothing|\d+ cents?)( of every dollar)?\.$/.exec(whose(s)) ?? ['', whose(s), '', ''];
+  const [, who, much, rest, tail] = /^(.+? (?:got|gets?)(?: about| nearly)?) (less than a cent|every cent|nothing|\d+ cents?)( of every dollar)?(?:, (and .+))?\.$/.exec(whose(s)) ?? ['', whose(s), '', ''];
   const says = fit(upper(who), 'heavy', full, 58, 34, 2), big = fit(much, 'heavy', full, 124, 52, 1), over = s.question;
   c.text(over, right2, 74, 'light', fit(over, 'light', full, 30, 20, 1).size, SOFT);
   let v = 74 + 40;
   for (const l of says.set) { v += says.size * 1.02; c.text(l, right2, v, 'heavy', says.size, INK); }
   c.text(big.set[0], right2, (v += big.size * 0.98), 'heavy', big.size, BLUE);
-  if (rest) c.text(`${rest.trim()}.`, right2, (v += 66), 'heavy', 54, INK);
+  if (rest) c.text(`${rest.trim()}${tail ? '' : '.'}`, right2, (v += 66), 'heavy', 54, INK);
+  if (tail) c.text(`${tail}.`, right2, (v += 46), 'heavy', fit(`${tail}.`, 'heavy', full, 34, 20, 1).size, INK);
   const all = bars(r), one = full / 100, code = Math.max(v + 40, 420);
   all.forEach((hot, i) => c.rect(right2 + i * one, code, one * 0.62, hot ? 92 : 78, hot ? BLUE : INK));
   c.text('One bar for each cent', right2, code + 122, 'text', 22, SOFT); end('civic.sh', W - 52, code + 122, 'heavy', 28, INK);

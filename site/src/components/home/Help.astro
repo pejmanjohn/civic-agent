@@ -24,6 +24,6 @@ const READ = ['us/are-students-doing-better', 'us/is-crime-going-up', 'us/what-m
   /* The page for what we don't have brings a box of its own, for exactly that. Two of them would be one too many. */
   :global(main:has(#sheet .onebox)) .giving { display: none; }
   .giving { padding-block: clamp(38px, 5vw, 84px); } .help2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 5vw, 88px); }
-  .read2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(32px, 5vw, 88px); padding-block: clamp(34px, 4.4vw, 72px); } .read2 li { border-top: 1px solid var(--line); } .read2 li:first-child { border-top: 0; } .read2 a { display: block; padding: 11px 0; line-height: 1.4; text-decoration: none; } .read2 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .read2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(32px, 5vw, 88px); padding-block: clamp(34px, 4.4vw, 72px); } .read2 li { border-top: 1px solid var(--line); } .read2 li:first-child { border-top: 0; } .read2 a { display: block; padding: 11px 0; line-height: 1.4; text-decoration: none; } .read2 b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } .read2 a:hover { text-decoration: underline; text-underline-offset: .2em; }
   @media (max-width: 960px) { .help2, .read2 { grid-template-columns: minmax(0, 1fr); } }
 </style>

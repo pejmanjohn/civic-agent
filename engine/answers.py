@@ -9,7 +9,18 @@ placeholder or a declared literal. So a number on the site cannot drift from the
 data, and nobody can type one in by hand.
 
 Washington's pages are in places/wa/answers and read build/wa.db. Pages about the
-whole country are in places/us/answers and read build/us.db.
+whole country are in places/us/answers and read build/kept/national.db: the directory
+of places and the national publications, with no state's or town's own source and no
+place cards. So a page about the country changes only when a national record does,
+and the build keeps it until then.
+
+A page about the country that has to know where a record of the places' own is loaded
+says so in data.py, with LOADED = ("results",). It then finds a table
+coverage(place, record, own) with one row for each such place, and is made again
+when that list changes. It can read nothing else about states and towns.
+
+A page that needs more of what states and towns added, such as the receipts, says
+ALL_RECORDS = True. It reads build/us.db, and is made again in every build.
 
     python3 -m engine.answers               build every answer
     python3 -m engine.answers <slug>        build one, wherever it is
@@ -18,7 +29,9 @@ whole country are in places/us/answers and read build/us.db.
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import re
 import shutil
@@ -26,8 +39,10 @@ import sqlite3
 import sys
 from collections import defaultdict
 from dataclasses import MISSING, asdict, dataclass, field
+from functools import partial
 from pathlib import Path
 
+from engine.kept import LOADED, NATIONAL
 from engine.story import read_story
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +63,7 @@ class Home:
 
 HOMES = {home.id: home for home in (
     Home("wa", ANSWERS, DB, OUT),
-    Home("us", ROOT / "places/us/answers", DB.with_name("us.db"), OUT / "us"),
+    Home("us", ROOT / "places/us/answers", NATIONAL, OUT / "us"),
 )}
 
 TOPICS = {"state", "places", "schools", "taxes", "payments", "people", "safety", "elections"}
@@ -277,12 +292,35 @@ def both(counties: list[str]) -> str:
 
 
 class Database:
-    def __init__(self, home: str = "wa"):
-        self.home = home
-        self.conn = sqlite3.connect(f"file:{HOMES[home].db}?mode=ro", uri=True)
+    def __init__(self, home: str | Home = "wa"):
+        home = HOMES[home] if isinstance(home, str) else home
+        self.home = home.id
+        self.conn = sqlite3.connect(f"file:{home.db}?mode=ro", uri=True)
         self.conn.row_factory = sqlite3.Row
-        if home == "us":
+        # A page about every city sorts millions of rows. In memory that takes two thirds of the time.
+        self.conn.executescript("PRAGMA temp_store=MEMORY; PRAGMA cache_size=-400000; PRAGMA mmap_size=3000000000;")
+        self.national = home.db == NATIONAL
+        if self.home == "us":
             self.conn.executescript(NATIONAL_VIEW)
+        if self.national:
+            self.conn.set_authorizer(self._national_only)
+
+    given: set = frozenset()
+
+    def _national_only(self, action, table, column, database, inside):
+        """national.db holds only national sources. Asked what a state or a town has loaded, it would say that nothing is.
+        So these tables can't be read, except the one that `loaded` puts in front of the database's own."""
+        hidden = action == sqlite3.SQLITE_READ and table in ("coverage", "links", "cards") and (database == "main" or table not in self.given)
+        return sqlite3.SQLITE_DENY if hidden else sqlite3.SQLITE_OK
+
+    def loaded(self, records) -> None:
+        """Give a page about the country the one table about states' and towns' own records: where each of these is loaded."""
+        if self.national and records:
+            self.given = {"coverage"}
+            held = json.loads(LOADED.read_text(encoding="utf-8"))
+            self.conn.execute("CREATE TEMP TABLE coverage (place INTEGER, record TEXT, own TEXT, PRIMARY KEY (place, record)) WITHOUT ROWID")
+            self.conn.executemany("INSERT INTO coverage SELECT pk,?,'loaded' FROM places WHERE id=?",
+                                  ((record, place) for record in records for place in held.get(record, ())))
 
     def rows(self, sql: str, *params) -> list[dict]:
         return [dict(row) for row in self.conn.execute(sql, params)]
@@ -910,6 +948,16 @@ def read_page(path: Path, data: PageData) -> Answer:
                   data.charts, places=data.places, story=story, **values)
 
 
+def asks(home: Home) -> list[str]:
+    """The records that this home's pages ask about, where they are loaded."""
+    return sorted({record for folder in folders(home.pages) if (folder / "data.py").is_file() for record in getattr(load(folder), "LOADED", ())})
+
+
+def all_records(folder: Path) -> bool:
+    """Does this page say that it reads what states and towns added? Then it is made from us.db, and nothing of it is kept."""
+    return (folder / "data.py").is_file() and bool(getattr(load(folder), "ALL_RECORDS", False))
+
+
 def folders(root: Path):
     """Every folder that holds a page, finished or not."""
     return sorted({path.parent for name in ("answer.py", "page.md", "data.py") for path in root.glob("*/" + name)})
@@ -932,6 +980,7 @@ def load(folder: Path):
         calculate = module.build
 
         def build(db):
+            db.loaded(getattr(module, "LOADED", ()))
             data = calculate(db)
             if not isinstance(data, PageData):
                 raise AnswerError(f"{source}:1: build(db) must return PageData.")
@@ -956,6 +1005,8 @@ def build_answer(folder: Path, db: Database) -> Answer:
             if trace.tb_frame.f_code.co_filename == str(source):
                 line = trace.tb_lineno
             trace = trace.tb_next
+        if "prohibited" in str(error) or "not authorized" in str(error):
+            error = 'a page about the country reads national records only. To ask where a record is loaded, write LOADED = ("results",) at the top, and read the table coverage(place, record, own)'
         raise AnswerError(f"{source}:{line}: Check this calculation. {error}") from error
 
 
@@ -1026,24 +1077,20 @@ def exists(name: str, home: Home) -> bool:
     return bool(pages) and any((pages / slug / file).exists() for file in ("page.md", "answer.py"))
 
 
-def build_home(home: Home, wanted: set[str]) -> int:
-    """Build this home's pages, or only the wanted ones. Returns how many failed."""
-    db = Database(home.id)
-    source_ids = {row["id"] for row in db.rows("SELECT id FROM sources") if home.id != "us" or row["id"].startswith("us/")}
-    home.out.mkdir(parents=True, exist_ok=True)
-    failed = 0
-    place_owner: dict[str, str] = {}
-    pages = folders(home.pages)
-    for folder in pages:
-        if wanted and folder.name not in wanted:
-            continue
-        try:
+def one_page(home: Home, folder: Path, telling: bool = False):
+    """Everything about one page that doesn't depend on another: (slug, the page, its files for each state, the keys of its
+    place blocks, what to print), or (None, what went wrong). Pages can be made side by side, each in a process of its own."""
+    home_id, said = home.id, io.StringIO()
+    db = Database(Home("us", home.pages, DB.with_name("us.db"), home.out) if home_id == "us" and all_records(folder) else home)
+    try:
+        with contextlib.redirect_stdout(said):
+            source_ids = {row["id"] for row in db.rows("SELECT id FROM sources") if home_id != "us" or row["id"].startswith("us/")}
             answer = build_answer(folder, db)
             if answer.slug != folder.name:
                 raise AnswerError(f"{folder.name}: slug is {answer.slug}")
             try:
                 check(answer, source_ids)
-                if home.id == "us":
+                if home_id == "us":
                     if len(answer.places) > 1:
                         raise AnswerError("a page about the country has one place block, which also holds each state's line")
                     if any(block.chart and block.chart.get("kind") not in ONE_PLACE for block in answer.places.values()):
@@ -1056,26 +1103,48 @@ def build_home(home: Home, wanted: set[str]) -> int:
             for name in [n for n in answer.related if not exists(n, home)]:
                 print(f"     Related pages: there is no page called {name} yet, so nothing links to it.")
                 answer.related.remove(name)
-            content, states = page_json(answer, home.id)
-            for key in answer.places:  # each block becomes one file, named by its key
-                if place_owner.setdefault(key, answer.slug) != answer.slug:
-                    raise AnswerError(f"{answer.slug}: place block {key!r} is already used by {place_owner[key]}")
-        except (AnswerError, sqlite3.Error) as error:
+            content, states = page_json(answer, home_id)
+        first, said = said.getvalue(), io.StringIO()
+        with contextlib.redirect_stdout(said):
+            print(f"ok   {answer.slug}: {len(answer.figures)} figures, {len(answer.charts)} charts")
+            print(f"     {answer.question} {render(answer.answer, answer)}")
+            if telling:
+                tell(answer)
+        return answer.slug, content, {name: encode(held) for name, held in states.items()}, list(answer.places), (first, said.getvalue())
+    except (AnswerError, sqlite3.Error) as error:
+        return None, said.getvalue(), str(error)
+    finally:
+        db.conn.close()
+
+
+def build_home(home: Home, wanted: set[str], side_by_side=map, only=None) -> int:
+    """Build this home's pages, or only the wanted ones. Returns how many failed. `side_by_side` is the `map` of a pool of processes.
+    `only` is for the build, which makes the pages about the country in two parts: these folders, and nothing else is touched."""
+    home.out.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    place_owner: dict[str, str] = {}
+    pages = folders(home.pages)
+    chosen = [folder for folder in pages if not wanted or folder.name in wanted] if only is None else only
+    for slug, *made in side_by_side(partial(one_page, home, telling=bool(wanted)), chosen):
+        if slug is None:
             failed += 1
-            print(f"FAIL {error}")
+            print(f"{made[0]}FAIL {made[1]}")
             continue
-        (home.out / f"{answer.slug}.json").write_text(content, encoding="utf-8")
+        content, states, places, (first, last) = made
+        print(first, end="")
+        used = next((key for key in places if place_owner.setdefault(key, slug) != slug), None)  # each block becomes one file, named by its key
+        if used:
+            failed += 1
+            print(f"FAIL {slug}: place block {used!r} is already used by {place_owner[used]}")
+            continue
+        (home.out / f"{slug}.json").write_text(content, encoding="utf-8")
         if home.id == "us":
-            shutil.rmtree(home.out / answer.slug, ignore_errors=True)
+            shutil.rmtree(home.out / slug, ignore_errors=True)
             for name, held in states.items():
-                (home.out / answer.slug).mkdir(exist_ok=True)
-                (home.out / answer.slug / f"{name}.json").write_text(encode(held), encoding="utf-8")
-        print(f"ok   {answer.slug}: {len(answer.figures)} figures, {len(answer.charts)} charts")
-        print(f"     {answer.question} {render(answer.answer, answer)}")
-        if wanted:
-            tell(answer)
-    db.conn.close()
-    if not wanted and not failed:
+                (home.out / slug).mkdir(exist_ok=True)
+                (home.out / slug / f"{name}.json").write_text(held, encoding="utf-8")
+        print(last, end="")
+    if not wanted and not failed and only is None:
         slugs = {folder.name for folder in pages}
         for old in home.out.glob("*.json"):
             if old.stem not in slugs:
@@ -1084,7 +1153,7 @@ def build_home(home: Home, wanted: set[str]) -> int:
     return failed
 
 
-def main(names=None) -> None:
+def main(names=None, side_by_side=map) -> None:
     wanted = wanted_pages(names or ())
     failed = 0
     built = False
@@ -1095,7 +1164,7 @@ def main(names=None) -> None:
             print(f"Skipped places/{home.id}/answers. It reads build/{home.db.name}, which ./civic build makes.")
             continue
         built = True
-        failed += build_home(home, wanted[home.id])
+        failed += build_home(home, wanted[home.id], side_by_side)
     if not built:
         sys.exit("Build the data first with ./civic build wa.")
     if failed:

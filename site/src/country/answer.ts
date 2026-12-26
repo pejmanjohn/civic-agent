@@ -2,6 +2,7 @@
    HTML. The home page draws it in the browser and the Worker puts it in the template at /_answer, so an answer looks the
    same in both. No Node, no Astro and no database here. */
 import { councilHtml, type CouncilDraw } from './council-votes.ts';
+import { calmHtml, helpHtml, unbroken, way, type Help, type Way } from './help.ts';
 import { oneBox } from './onebox.ts';
 import { slip, type Slip } from './receipt.ts';
 import { riseHtml, type Rise } from './rise.ts';
@@ -12,9 +13,11 @@ export interface Row { id?: string; name: string; value: number; /** The number 
 export interface Drawing { as: 'years' | 'places' | 'parts'; what: string; rows: Row[] }
 export interface More { question: string; say?: string; link: string }
 export interface Answer {
-  kind: 'answer' | 'choose' | 'missing' | 'place' | 'urgent';
+  kind: 'answer' | 'choose' | 'missing' | 'place' | 'urgent' | 'unsure';
   /** The question was in Spanish, and so are `question` and `say`. */
   lang?: 'es';
+  /** Our own name for its subject, when its address leads somewhere else. */
+  about?: string;
   /** Always our words, never what somebody typed. */
   question: string;
   /** "Yes.", "No.", "About the same." or "It goes up and down.", only when the numbers have earned it. See sure.ts. */
@@ -41,6 +44,10 @@ export interface Answer {
   choose?: { id: string; name: string; say?: string; link: string }[];
   /** What we don't hold. Without a record, nobody should add it, and there is no line to paste. */
   missing?: {
+    /** Our own name for what it is. "narrower" is what nothing here understands. */
+    about?: string;
+    /** Which of our subjects it is about, when there is one. */
+    subject?: string;
     record: string;
     /** Whoever really keeps it, so that "Ask …" is right: "The Florida Department of Revenue". */
     who: string; url: string;
@@ -59,8 +66,24 @@ export interface Answer {
     /** Without a page to open: the words that find it in a web search. */
     find?: string;
   };
+  /** With `unsure`: what we know that we don't have, on its own page with who has it. */
+  lacks?: { question: string; link: string; record?: string };
+  /** With `unsure`: where the place itself is on the web. */
+  site?: { name: string; url: string };
+  /** The words were Spanish, so the numbers to call are said in Spanish. */
+  es?: true;
   /** With `missing`: the closest thing we do know, whole. */
   near?: Pick<Answer, 'question' | 'word' | 'say' | 'line' | 'source' | 'as_of'> & { link: string };
+  /** Somebody needs help now: the numbers to call. It is the whole screen. */
+  help?: Help;
+  /** It isn't clear that somebody does, so the numbers stand over the answer. */
+  first?: { says: string; ways: Way[] };
+  /** The same line below an answer that stands by itself and is about something close. */
+  below?: { says: string; ways: Way[] };
+  /** When it isn't clear what somebody asks: up to four of our own questions about the place. */
+  offers?: { question: string; link: string; /** The answer itself, when no page has exactly this one. It is shown when somebody taps it, and not before. */ answer?: Answer }[];
+  /** Under that, nothing says that we don't have it. */
+  quiet?: true;
   link?: string;
   picture?: string;
 }
@@ -75,8 +98,9 @@ const host = (url: string) => { try { return new URL(url).hostname.replace(/^www
    a sign that said "Not yet." was read as the answer. "Yet" is only for what somebody can add. */
 const dark = (m: Answer['missing']) => (m?.ask ? 'We don’t have it yet.' : 'We don’t have it.');
 export const HELP = 'Help us get the answer';
-/** "We don’t have the days for trash pickup in Toledo." says what the sign and the heading say, so it isn't said twice. */
-const more = (say: string) => (/^\W*(?:not yet|we don[’']t have)\b/i.test(say) ? '' : say);
+/** "We don’t have the days for trash pickup in Toledo." says what the sign and the heading say, so it isn't said twice. What
+    comes after it does stay: "and we don’t know whose job it is. City Hall may." */
+const more = (say: string) => { const [, rest] = /^\W*we don[’']t have\b.*?, and (.+)$/is.exec(say) ?? []; return rest ? rest[0].toUpperCase() + rest.slice(1) : /^\W*(?:not yet|we don[’']t have)\b/i.test(say) ? '' : say; };
 /** What goes across the screen, and the sentence under it. A word that the numbers have earned, or else the number. When
     we don't have it, the words are a sign that isn't lit. */
 export function verdict(a: Pick<Answer, 'word' | 'say'> & Partial<Pick<Answer, 'kind' | 'missing' | 'place' | 'lang'>>): { big: string; rest: string; off?: true } {
@@ -98,8 +122,6 @@ export function twoLines(big: string): string[] {
 }
 const size = (text: string) => { const n = plain(text).length; return n < 48 ? 'short' : n < 92 ? '' : 'long'; };
 
-/** A short number stays on one line with its unit: "25 cents", "27% fewer". */
-const unbroken = (s: string) => s.replace(/\*\*([^*]{1,13})\*\*/g, (_, n: string) => `**${n.replaceAll(' ', '\u00a0')}**`);
 /** What gets passed on: the answer, and what it stands beside, because that is what people write when they send one. */
 export const passed = (a: Answer) => [a.question, a.instead, a.word, plain(a.say), a.line && a.line.length <= 150 ? plain(a.line) : ''].filter(Boolean).join(' ');
 /** Our own page of the record. */
@@ -117,10 +139,12 @@ function how(a: Answer): string {
   return `<details class="ans-how"><summary>How we know${s ? `: ${esc(s.name)}${a.as_of ? `, ${esc(a.as_of)}` : ''}` : ''}</summary>${s ? `<p><a href="${web(s.url)}">The official page</a>${/^\/(?!\/)/.test(page!) ? ` and <a href="${own(page!)}">everything we have from it</a>` : ''}</p>` : ''}${worked ? `<p>${esc(worked)}</p>` : ''}${more && `<p>${esc(more)}</p>`}</details>`;
 }
 function told(a: Answer): string {
+  if (a.quiet) return '';
   const { big, rest, off } = verdict(a), set = twoLines(plain(big)), hot = big.startsWith('**');
   /* The sign says that we don't have it. What the server says about it stands under it only when it adds something: "Bend’s
      permit office decides that." */
-  const under = off ? more(a.say) : rest;
+  /* "City Hall may" and "Try Fresno’s website" say one thing twice. */
+  const under = off ? (a.missing?.url && !a.missing.who ? more(a.say).replace(/ (?:City Hall|The \w+|USA\.gov) may\.$/, '') : more(a.say)) : rest;
   return `<p class="ans-say ${size(rest)}">${big ? `<span class="ans-big${/[gjpqy]/.test(set.at(-1)!) ? ' deep' : ''}${off ? ' off' : ''}" style="--c:${Math.max(...set.map((l) => l.length))}">${set.map((l) => (hot ? `<span class="n">${esc(l)}</span>` : esc(l))).join('<br />')}</span> ` : ''}${under && `<span class="ans-rest">${marked(unbroken(under))}</span>`}</p>`;
 }
 /** A picture that is the answer: the receipt of a property tax bill. It stands beside the words on a wide screen and under them
@@ -132,26 +156,27 @@ function thing({ question, place }: Answer): string {
   const end = place && [' in ', ' of ', ' for ', ' from ', ' against '].map((w) => w + place.name).find((e) => question.endsWith(e));
   return end ? question.slice(0, -end.length).replace(/^The /, 'the ').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()) : '';
 }
-const OWN = / own website$/;
+const OWN = /[’'](?:s)? website$/;
 /** A search for what we don't have, in our words and never in theirs. It says where it goes before anybody taps it. */
 function search(a: Answer): string {
   const { find = '', site = '', page = '' } = a.missing!, ours = thing(a), at = /^[a-z0-9.-]+$/.test(site) ? site : '';
-  const [words, says] = find ? [find, `Search the web for “${find}”`] : at && ours ? [`site:${at} ${ours.replace(/,| and\b/g, '')}`, `Search ${page.replace(OWN, ' website') || at} for ${ours}`] : [];
+  const [words, says] = find ? [find, `Search the web for “${find}”`] : at && ours ? [`site:${at} ${ours.replace(/,| and\b/g, '')}`, `Search ${page || at} for ${ours}`] : [];
   return words ? `<p class="ans-who"><a href="https://duckduckgo.com/?q=${encodeURIComponent(words)}" rel="noreferrer">${esc(says!)}, with DuckDuckGo</a></p>` : '';
 }
 /** Whoever has it: the page itself where we know it, and a search for exactly that. It stands above the line that asks for
     help, because 24 people who walked the site wanted to be helped first. */
 function keeps(a: Answer): string {
   const m = a.missing;
-  if (!m?.who) return '';
+  if (!m || (!m.who && !m.url && !m.find)) return '';
   if (a.lang) return m.url ? `<p class="ans-who"><a href="${web(m.url)}">Sitio web de ${esc(a.place?.name ?? host(m.url))}</a></p>` : '';
-  /* "Fresno’s own website" says already who that is. */
-  const link = m.url && `<a href="${web(m.url)}">${esc(m.page ?? host(m.url))}</a>`, who = esc(m.who.replace(/^The /, 'the '));
-  return `<p class="ans-who">${link && OWN.test(m.page ?? '') ? `Try ${link}.` : `Ask ${who}${link ? `: ${link}` : '.'}`}</p>${search(a)}`;
+  /* "Fresno’s website" says already whose that is. Without somebody to name, it is only where the town is on the web. */
+  const link = m.url && `<a href="${web(m.url)}">${esc(m.page ?? host(m.url))}</a>`, who = esc(m.who.replace(/^The /, 'the ')), note = m.note && !m.easy ? `${esc(m.note)} ` : '';
+  const ask = !m.who || (link && OWN.test(m.page ?? '')) ? link && `Try ${link}.` : `Ask ${who}${link ? `: ${link}` : '.'}`;
+  return `${note || ask ? `<p class="ans-who">${note}${ask}</p>` : ''}${search(a)}`;
 }
-/** The closest thing we do know, whole, and the way on from here. It is the one light on the page. */
+/** The closest thing we do know, whole, with its own question and its year, and the way on from here. It is the one light on the page. */
 function closest({ near: n }: Answer): string {
-  return n ? `<aside class="ans-near lamplit"><p class="ans-h">What we do know</p><a href="${own(n.link)}" data-ask><span class="ans-near-q">${esc(n.question)}</span> <span class="ans-near-say">${n.word ? `${esc(n.word)} ` : ''}${marked(unbroken(n.say))}</span></a></aside>` : '';
+  return n ? `<aside class="ans-near lamplit"><p class="ans-h">What we do know</p><a href="${own(n.link)}" data-ask><span class="ans-near-q">${esc(n.question)}</span> <span class="ans-near-say">${n.word ? `${esc(n.word)} ` : ''}${marked(unbroken(n.say))}${n.as_of && !n.say.includes(n.as_of) && !/\b(?:19|20)\d\d\b/.test(n.say) ? ` From ${esc(n.as_of)}.` : ''}</span></a></aside>` : '';
 }
 /** One light for each place that one file would answer for, all of them off but the reader's. They come on when somebody
     takes the line. A pattern draws them, so 5,000 weigh as much as fifty. */
@@ -179,8 +204,26 @@ function asked(a: Answer): string {
 }
 /** The places a question could be about. A tap asks the same words again for that one, so nobody has to type them twice. */
 export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class="ans-which">${choose.slice(0, 7).map((c) => `<li><a href="${own(c.link)}" data-at="${esc(c.id)}">${esc(c.name)}${c.say ? `<small>${esc(plain(c.say))}</small>` : ''}</a></li>`).join('')}</ul>` : '');
-/** The question, the answer and what to do with it. `whole` is its own page. */
+/** Nothing is claimed: up to four of our own questions, one tap each, and the ways on. */
+function unsure(a: Answer, level: string): string {
+  const list = a.offers ?? [], p = a.place;
+  return `<div class="ans ans-unsure" data-kind="unsure">${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${esc(a.question)}</${level}>${a.say ? `<p class="ans-say long">${esc(a.say)}</p>` : ''}
+${list.length ? `<ul class="ans-offers">${list.map((o, i) => `<li><a href="${own(o.link)}"${o.answer ? ` data-offer="${i}"` : o.link.includes('/ask/') ? ' data-ask' : ''}>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${a.choose?.length ? `<p class="ans-who">Not this one? ${a.choose.map((c) => `<a href="${own(c.link)}"${c.link.includes('/ask/') ? ' data-ask' : ''}>${esc(c.name)}</a>`).join(' · ')}</p>` : ''}
+${a.lacks ? `<p class="ans-who">We don’t have this yet: <a href="${own(a.lacks.link)}" data-ask>${esc(a.lacks.question)}</a></p>` : ''}${a.site ? `<p class="ans-who">Something else? Try <a href="${web(a.site.url)}">${esc(a.site.name)}</a>.</p>` : ''}${p ? `<p class="ans-who"><a href="${own(p.link)}">Everything about ${esc(p.name)}</a></p>` : ''}</div>`;
+}
+/** The question, the answer and what to do with it. `whole` is its own page. Without an answer, the numbers to call are first. */
 export function answerHtml(a: Answer, { whole = false } = {}): string {
+  if (a.help) return helpHtml(a, whole ? 'h1' : 'h2');
+  return `${a.kind === 'answer' || a.first ? '' : calmHtml(a.es ?? a.lang === 'es')}${screen(a, whole)}`;
+}
+function screen(a: Answer, whole: boolean): string {
+  if (a.below) { const { below, ...rest } = a; return `${screen(rest, whole)}<aside class="ans-below">${esc(below.says)} <span>${below.ways.map((w) => way(w)).join(' ')}</span></aside>`; }
+  if (a.kind === 'unsure') return unsure(a, whole ? 'h1' : 'h2');
+  /* Over an answer, in doubt. Then no sign says "We don't have it", and nobody is asked to help us. */
+  if (a.first) {
+    const { first, ...rest } = a, bare: Answer = rest.kind === 'missing' ? { ...rest, say: '', missing: rest.missing && { ...rest.missing, record: '', ask: '' }, quiet: true } : rest;
+    return `<aside class="ans-first">${esc(first.says)} <span>${first.ways.map((w) => way(w)).join(' ')}</span></aside>${screen(bare, whole)}`;
+  }
   const missing = a.kind === 'missing', level = whole ? 'h1' : 'h2';
   const which = a.kind === 'choose' ? choices(a) : '';
   /* A name that isn't quite the place it leads to, and the page for addresses. Both are said first, and then there is a way on. */

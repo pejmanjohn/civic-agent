@@ -12,7 +12,7 @@
       "basis": "count",
       "definition": "Infractions issued from fixed city cameras in 2025. Excludes warnings, school bus cameras and the state's work zone cameras.",
       "label": "Tickets from traffic cameras",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety"
     },
@@ -36,7 +36,7 @@
       "basis": "count",
       "definition": "Events that camera companies sent to 29 cities to check in 2025. The rest got neither a ticket nor a warning. The report's numbers do not fit together for every city.",
       "label": "What cities did with what cameras flagged",
-      "unit": "offenses",
+      "unit": "count",
       "record": "services",
       "topic": "safety",
       "full_definition": "Events that camera companies sent to 29 cities to check in 2025. The rest got neither a ticket nor a warning. The report's numbers do not fit together for every city. Pasco has more tickets and warnings than events."

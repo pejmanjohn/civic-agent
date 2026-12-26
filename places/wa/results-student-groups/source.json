@@ -1,7 +1,7 @@
 {
   "covers": "Statewide state test results by grade, by group of students and by level, spring 2018 to spring 2026. Students who missed a lot of school. Each district's share of tested students from low-income families.",
   "data_through": "2025-26",
-  "leaves_out": "Alternate tests, private schools and the shorter tests given in fall 2021. No tests were given in spring 2020. Groups that OSPI hides because they are small.",
+  "leaves_out": "Alternate tests, private schools and the shorter tests given in fall 2021. No tests were given in spring 2020. Groups that OSPI hides because they are small. Riverview's share of low-income students for 2025-26: 5.0% in the test file, and 20.2% in OSPI's enrollment table.",
   "publisher": "Washington Office of Superintendent of Public Instruction",
   "title": "Washington State Report Card, by grade, group and level",
   "url": "https://data.wa.gov/d/9fjj-2374",

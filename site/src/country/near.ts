@@ -3,6 +3,7 @@
    Worker nor the database has to measure anything. */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { rated } from '../lib/format.ts';
 import { handsOf } from './credits.ts';
 import { dots, rows } from './db.ts';
 import { home, stateMap, type StateMap } from './map.ts';
@@ -17,7 +18,10 @@ const geoid = new Map(rows<{ id: string; geoid: string }>(`SELECT id, geoid FROM
 
 /* ---------- places held against each other ---------- */
 
-const STEPS = 24, shown = (v: number, m: { label: string; unit: string }) => (m.unit === 'percent' && /tax rate/i.test(m.label) ? `$${v.toFixed(4).replace(/(\.\d\d\d*?)0+$/, '$1')}` : m.unit === 'percent' ? `${Number(v.toFixed(1))}%` : num(v));
+/* `spoken` and `printed` in engine/build.py say it the same way: "January to March 2027", "52 cents", "$3.78", "7.75%". */
+const QUARTERS = ['January to March', 'April to June', 'July to September', 'October to December'];
+const spoken = (period: string) => period.replace(/^(\d{4})-Q([1-4])$/, (_, y: string, q: string) => `${QUARTERS[Number(q) - 1]} ${y}`);
+const STEPS = 24, shown = (v: number, m: { label: string; unit: string }) => (m.unit !== 'percent' ? num(v) : /property tax rate/i.test(m.label) ? rated(v) : `${Number(v.toFixed(/sales tax/i.test(m.label) ? 4 : 1))}%`);
 /** From the files that hold one number for many places of a state. The question is written the way the engine writes it on a card. */
 function peersOf(state: string): Near['peers'] {
   const out: NonNullable<Near['peers']> = {}, kinds = new Map(dots().filter((d) => d.state === state).map((d) => [d.id, d.kind]));
@@ -30,7 +34,7 @@ function peersOf(state: string): Near['peers'] {
         if (!kind || kind === 'district' || kind === 'state' || all.length < 30 || m.unit !== 'percent') continue;
         const v = all.map((f) => Number(f.value)).sort((a, b) => a - b), at = (q: number) => v[Math.round(q * (v.length - 1))], low = at(0.01), high = at(0.99), steps = Array<number>(STEPS).fill(0);
         for (const x of v) steps[Math.min(STEPS - 1, Math.max(0, Math.floor(((x - low) / (high - low || 1)) * STEPS)))]++;
-        (out[`${m.label}, ${last}`] ??= {})[kind] = { n: v.length, middle: shown(at(0.5), m), low, high, steps };
+        (out[`${m.label}, ${spoken(last!)}`] ??= {})[kind] = { n: v.length, middle: shown(at(0.5), m), low, high, steps };
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "covers": "Table 6 from 1960. Washington state and local splits from 2013. All states from 2018 for income, 2019 for per person and property, 2022 for sales. See comparison.json.",
+  "covers": "Table 6 from 1960. Washington state and local splits from 2013. All states from 2018 for income, 2019 for per person and property, 2022 for sales. The sales taxes of 2022 are worked out from tables 11 and 12.",
   "data_through": "FY2022",
   "household_model": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupTechnicalNotes2020.pdf",
   "household_report": "https://dor.wa.gov/sites/default/files/2022-02/TaxStructureWorkGroupPrelimReport2020.pdf",

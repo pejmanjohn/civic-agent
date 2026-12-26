@@ -41,6 +41,11 @@ class Names(unittest.TestCase):
         self.assertEqual([r.place for r in rows], ["", ""])
         self.assertEqual((rows[0].near, rows[0].how), (["tx/schools/houston"], "several rows have this name, and none says its county"))
 
+    def test_a_name_inside_a_longer_one_is_another_place(self):
+        """Missouri's record had the rate of Golden, in the next county, as a part of Golden City."""
+        rows = [Row("1", "Golden", "Barry"), Row("2", "Golden City", "Barton"), Row("3", "Prathersville", "Boone"), Row("4", "Prathersville Village", "Clay")]
+        self.assertEqual(placed(rows, "mo", "city"), ["", "mo/golden-city", "", "mo/prathersville"])
+
     def test_a_county_and_its_city_share_a_name(self):
         """With no word about the kind, the table is asked. When every county says County, a bare name is a city."""
         self.assertEqual(placed([Row("1", "Ventura")], "ca", "city", "county"), [""])
@@ -223,6 +228,18 @@ class Command(Case):
         self.assertLess(said.index("CAREFUL"), said.index("Nowhere At All"))
         self.assertEqual(said.count("Bonds After 2001"), 1)
         self.assertNotIn('"Lane Esd": a part of', said, "It says it is another kind of place.")
+
+    def test_the_same_place_under_its_older_name_comes_first(self):
+        """Texas lists a district twice after it changed its name. We took the new entry alone, a tenth of the debt."""
+        self.table.write_text("Id,Name,County,Owed\n079-346-04,Sienna Plantation MUD 05,Fort Bend,76935000\n079-XXX-X1,Sienna MUD 5,Fort Bend,9375000\n"
+                              "079-323-04,Sienna Plantation MUD 12,Fort Bend,55985000\n079-1,Plantation MUD,Fort Bend,500000\n")
+        folder = source.PLACES / "tx" / "taxes-debt"
+        folder.mkdir(parents=True)
+        (folder / "proof.json").write_text(self.proof.read_text())
+        said = self.civic("tx/taxes-debt", str(self.table), "--id", "Id", "--name", "Name", "--county", "County")
+        self.assertIn("CAREFUL: 1 open row may be a part of a place that is matched already, such as its bonds, or the same place under an older name.", said)
+        self.assertIn('"Sienna Plantation MUD 05" (Fort Bend): a part of tx/districts/sienna-mud-5, which has "Sienna MUD 5" (Fort Bend)?', said)
+        self.assertIn('"Sienna Plantation MUD 12" (Fort Bend): tx/districts/sienna-mud-12?', said)
 
     def test_a_no_to_every_row_of_a_place_is_said(self):
         """A Codex agent answered no to both rows of Portland, because it had two. The record lacked Oregon's largest city, and looked finished."""

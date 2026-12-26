@@ -121,6 +121,21 @@ for (const [state, all] of Object.entries(written)) {
   const full = all.split("|")[0];
   for (const form of [...all.split("|").map(normalize), state]) forms.set(form, { state, full, form });
 }
+/** The shorter ways to write a state that aren't its code: "mass", "penn", "calif". */
+export const shortNames = (code: string) => [
+  ...(written[code] ?? "").split("|").slice(1).map(normalize),
+  ...(code === "nj" ? ["jersey"] : []),
+];
+/** The state that a few words name, such as "the college one in ohio". */
+export function stateIn(said: string): { code: string; name: string } | undefined {
+  const text = ` ${normalize(said)} `;
+  // West Virginia before Virginia.
+  for (const [code, all] of Object.entries(written).sort(([, a], [, b]) => b.indexOf(" ") - a.indexOf(" "))) {
+    const [name] = all.split("|");
+    if (text.includes(` ${normalize(name)} `) || shortNames(code).some((s) => text.includes(` ${s} `)))
+      return { code, name };
+  }
+}
 /** These are words, too. They mean a state only where a state stands: after a name, and written like one or at the end. */
 const words = new Set(
   "al ala ark as cal co de del hi id ida ill in ind ken la ma mass md me mi miss mo mont ms mt oh ok or ore pa penn va vi wash".split(
@@ -349,7 +364,7 @@ const follows = new Set(
 );
 const does = /^(?:does|did|is|was|has|can|could|will|should|would|do|why|when)$/;
 const verb =
-  /^(?:have|has|allow|allows|spend|spends|owe|owes|pay|pays|collect|get|gets|need|needs|offer|charge|charges|use|own|run|runs|tax|plow|pick|fix|keep|still|even|growing|shrinking|losing|safe|broke|in|a|an|the|more|less|require|requires|provide|provides|make|let|accept|do|take|sell|ban|go|raise|vote|compare|compares)$/;
+  /^(?:have|has|allow|allows|spend|spends|owe|owes|pay|pays|collect|get|gets|need|needs|offer|charge|charges|use|own|run|runs|tax|plow|pick|fix|keep|still|even|growing|shrinking|losing|safe|broke|in|a|an|the|more|less|require|requires|provide|provides|make|let|accept|do|take|sell|ban|go|raise|vote|compare|compares|pass|approve|cut|close|decide|lose|poor|rich|growing)$/;
 /** Large cities with an everyday name that nearly always mean the city, unless "a" or "the" stands before them. */
 export const cities = new Set(
   "queens phoenix mesa aurora anchorage reno buffalo pueblo davenport redding champaign troy auburn flagstaff waterloo billings quincy tupelo bossier".split(
@@ -387,13 +402,16 @@ function onStreet(all: Token[], at: number, size: number) {
 const spoken =
   /^(?:is|are|was|were|ask|asks|asked|tell|call|calls|told|about|with|and|or|did|does|do|to|by|for|from|of|says?|said|know|knows|met|meet|see|saw|like|love|hate|miss|thank|thanks|vote|voted|against|who|whos)$/;
 const wordsOfSpanish =
-  /^(?:el|la|los|las|un|una|de|del|en|que|como|cuando|donde|cual|quien|por|para|con|mi|mis|su|es|son|esta|hay|necesito|quiero|puedo|tengo|abre|abren|cuanto|cuanta|cuesta|basura|calle|ciudad|escuela|agua|pagar|pago|multa|permiso|ayuda|renta|se|le|lo|al|y|o|si|muy|donde|dónde|cuándo|cómo|qué)$/;
+  /^(?:q|tan|cuantos|cuantas|bomberos|policias?|escuelas?|peligros[oa]|crimen|casero|calefaccion|prende|llamo|aqui|corte|carta|jurado|hablo|ingles|llego|estoy|bien|impuestos?|venta|dinero|paga|pagan|cobran|vivo|vivir|segur[oa]|licencia|manejar|sacar?|dia|esta|estan|hace|hacer|sin|con|sobre|mas|menos|mucho|mucha|puede|puedo|tomar|el|la|los|las|un|una|de|del|en|que|como|cuando|donde|cual|quien|por|para|con|mi|mis|su|es|son|esta|hay|necesito|quiero|puedo|tengo|abre|abren|cuanto|cuanta|cuesta|basura|calle|ciudad|escuela|agua|pagar|pago|multa|permiso|ayuda|renta|se|le|lo|al|y|o|si|muy|donde|dónde|cuándo|cómo|qué)$/;
 export const spanish = (all: { word: string }[]) =>
   all.length > 2 && all.filter((t) => wordsOfSpanish.test(t.word)).length >= Math.max(2, all.length * 0.4);
 /** What a town has, and a person doesn't: "Wilson's budget", "Duncan's crime rate". */
 const asked =
   /^(?:council|budget|police|schools?|crime|taxes|population|water|mayor|city|debt|state|representatives?|senators?|on|spending|streets|roads|parks|library|libraries|trash|public|fire|downtown|property|sales|unemployment|median|average)$/;
 const units = /\b(?:county|parish|borough|township)$/;
+/** After a name at the beginning, the question begins here. */
+const opens =
+  /^(?:what|whats|how|hows|who|whos|when|whens|why|pay|pays|spends?|owes?|taxes|crime|rents?|budget)$/;
 
 /** The state that stands at this word, when it can be nothing else. Without one, any state will do. */
 function stateAt(all: Token[], i: number, own?: string) {
@@ -422,7 +440,10 @@ export function evidence(all: Token[], query: string, p: Named): 0 | 1 | 2 | 3 {
         (w, i) =>
           all[at + i].word === w ||
           (i === name.length - 1 &&
-            (last.owner === w || (last.lost === w && !isWord(p.term) && !people.has(last.word)))),
+            (last.owner === w ||
+              (last.lost === w && !isWord(p.term) && !people.has(last.word)) ||
+              // "Flints water": nobody has several of them before something that a city has.
+              (last.lost === w && p.population >= 50_000 && asked.test(all[at + name.length]?.word ?? "")))),
       )
     )
       continue;
@@ -432,6 +453,13 @@ export function evidence(all: Token[], query: string, p: Named): 0 | 1 | 2 | 3 {
     if (grade > best) best = grade;
   }
   return best;
+}
+/** The state of a question that ends with its code: "Lawrence Township unemployment nj". "Is it safe for me" ends with a word. */
+export function codeAtEnd(all: Token[], query: string): string | undefined {
+  const last = all.at(-1);
+  if (!last || all.length < 3 || !/^[a-z]{2}$/.test(last.word)) return;
+  if (risky.has(last.word) && (shouts(query) || !/^\p{Lu}{2}$/u.test(last.raw))) return;
+  return forms.get(last.word)?.state;
 }
 function one(
   all: Token[],
@@ -491,6 +519,8 @@ function one(
   // In Spanish, "saco" and "casa" are words. A name comes after "en".
   if (spanish(all)) return back === "en" && (capital || !isWord(p.term)) ? 2 : 0;
   const word = isWord(p.term);
+  // "Saint cloud population": nobody writes that and means a cloud.
+  if (size > 1 && /^(?:saint|st) /.test(p.term)) return led || capital ? 3 : 2;
   // "My husband Houston" and "Charlotte is 5, can she start kindergarten". Any name can be somebody's.
   if (
     size === 1 &&
@@ -503,9 +533,22 @@ function one(
   if (!word && !(size === 1 && people.has(p.term))) return led || capital ? 3 : 2;
   // Orange County is a name, and "what county" isn't.
   if (units.test(p.term) && size > 1) return /^(?:what|which|my|our|your|any|every|each)$/.test(back) ? 0 : 2;
-  if (article.test(back) || kin.test(back)) return 0;
   const first = at === 0;
   const last = at + size === all.length;
+  // People in Cherry Hill Township say Cherry Hill.
+  const whole = normalize(p.area?.name ?? p.name);
+  const itsName =
+    whole === p.term || whole.replace(/^town of | (?:charter township|township|town)$/g, "") === p.term;
+  // "Whats the property tax like, phoenix": what stands alone behind the comma, or before it, is where they are.
+  if (
+    itsName &&
+    p.population >= (size > 1 ? 10_000 : 25_000) &&
+    all.length > size + 2 &&
+    !/^(?:reading|surprise|independence)$/.test(p.term) &&
+    ((last && /,/.test(all[at].before)) || (first && !!next && /,/.test(next.before)))
+  )
+    return 2;
+  if (article.test(back) || kin.test(back)) return 0;
   const asks = does.test(back) && !!next && verb.test(next.word);
   if (!word) {
     // "I talked to Beverly", "ask Allen about it" and "how much does Floyd make" are about people.
@@ -546,7 +589,7 @@ function one(
   const large = p.population >= 100_000;
   // "Mesa public schools" and "Orange police": the name of a large city before something that a city has.
   if (
-    large &&
+    (large || (first && p.population >= 60_000)) &&
     next &&
     !p.term.startsWith("the ") &&
     /^(?:public|schools?|police|city|council|county|isd)$/.test(next.word)
@@ -556,13 +599,22 @@ function one(
   // "The Land" is a name for Cleveland, and nearly always two words.
   if (size > 1 && (capital || (large && !p.term.startsWith("the ")))) return 2;
   // "In silver spring" and "of the villages". The Land is only what some people call Cleveland.
-  const said = normalize(p.area?.name ?? p.name) === p.term;
   if (
     size > 1 &&
-    said &&
+    itsName &&
     p.population >= 25_000 &&
     stops &&
     /^(?:in|near|of|from|around|outside)$/.test(back)
+  )
+    return 2;
+  // "Bowling green water", "fall river how much is rent" and "did traverse city raise it": two such words together, where a
+  // name stands.
+  if (
+    size > 1 &&
+    itsName &&
+    (p.kind === "city" || p.kind === "town" || !!p.area) &&
+    p.population >= 10_000 &&
+    ((first && !!next && (asksAbout(next.word) || opens.test(next.word))) || asks)
   )
     return 2;
   if (cities.has(p.term) && (led || first || last || asks || capital)) return 2;
@@ -586,7 +638,13 @@ export function oneSchool(query: string): { start: number; end: number } | undef
     if (kind === "junior" && !junior) continue;
     // "Is crime high in Tulsa" has no school in it, and "Kennedy High" is written with capitals.
     const named = /^\p{Lu}/u.test(all[i].raw) && /^\p{Lu}/u.test(all[i - 1].raw) && !shouts(query);
-    if (kind !== "elementary" && !school && !junior && !named) continue;
+    // "My kid is bullied at washington high in sioux city". Rent can be high in Sioux City as well.
+    const talked =
+      ofSchool.test(query) &&
+      /^(?:in|at|near)$/.test(all[i + 1]?.word ?? "") &&
+      !asksAbout(all[i - 1].word) &&
+      !between.test(all[i - 1].word);
+    if (kind !== "elementary" && !school && !junior && !named && !talked) continue;
     // "Tulsa high school graduation rate" is about all of them.
     if (
       /^(?:schools|district|isd|grad\w*|diplomas?|drop\w*|students?|degrees?|education|tests?|math|reading|teachers?|scores?|enrollment)$/.test(
@@ -601,6 +659,8 @@ export function oneSchool(query: string): { start: number; end: number } | undef
     return { start: all[from].start, end: all[i + junior + school].end };
   }
 }
+const ofSchool =
+  /\b(?:principal|kids?|son|daughter|child|teachers?|class(?:es)?|students?|freshm[ae]n|seniors?|bull(?:y|ied|ying)|coach|football|graduat\w*|accredit\w*|overcrowded|rating|report card|attend|enroll\w*)\b/i;
 const between =
   /^(?:is|are|was|were|be|does|did|do|has|have|had|will|can|could|should|would|the|a|an|to|at|in|of|for|from|by|on|near|about|with|and|or|but|my|our|your|his|her|their|this|that|which|what|when|where|how|who|why|i|we|they|there|it|if|public|good|best|local|new|old|say|says|call|like|every|any|all|only|finish\w*|start\w*|attend\w*|graduat\w*|complet\w*|leav\w*|skip\w*|kids|children|students?|people|teachers?|go|goes|went|get|gets|through|after|before|during|private|charter|nearest|closest|per|each|average|typical|many|much|more|most|no|not|into|open|close|closing|build|building|spending|into|enter\w*|than)$/;
 /** Whether a place is expected here, so that a word nobody knows can be a misspelled one: "in Tuledo", "Tuledo Ohio". */

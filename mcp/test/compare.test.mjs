@@ -260,3 +260,19 @@ test("compare says what it needs, and still takes exact figures", async () => {
   const tool = (await client.listTools()).tools.find((t) => t.name === "compare");
   assert.match(tool.description, /Is that a lot\?/);
 });
+
+test("a change says first what happened, and never less or more without saying of what", async () => {
+  const { moved } = await import("../src/straight.ts");
+  const people = { of: "people", since: () => "2020", digits: 1 }, students = { of: "students", since: (s) => (s === "ca" ? "2020" : "2015"), digits: 0 };
+  const say = (change, value, middle, verdict, state = "ny") => moved(change, { value, verdict, beside: { middle, how_many: 1387 } }, state).say;
+  // "Less than most. 5% fewer people, and 1% fewer people is the middle" was read as a smaller loss.
+  assert.equal(say(people, -5, -1, "below most"), "It has lost **5%** of its people since 2020. That’s more than most: the middle one of 1,387 like it lost 1%.");
+  assert.equal(say(people, -1, -8.2, "far above most"), "It has lost **1%** of its people since 2020. That’s far less than most: the middle one of 1,387 like it lost 8.2%.");
+  assert.equal(say(people, 15.7, 1.8, "far above most"), "It has grown **15.7%** since 2020. That’s far more than most: the middle one of 1,387 like it grew 1.8%.");
+  assert.equal(say(people, 0.5, 3, "below most"), "It has grown **0.5%** since 2020. That’s less than most: the middle one of 1,387 like it grew 3%.");
+  assert.equal(say(people, -2.5, 1.8, "far below most"), "It has lost **2.5%** of its people since 2020. The middle one of 1,387 like it grew 1.8%.");
+  assert.equal(say(people, 0, -1.4, "above most"), "It has about as many people as in 2020. The middle one of 1,387 like it lost 1.4%.");
+  assert.equal(say(people, -1.6, 0.02, "below most"), "It has lost **1.6%** of its people since 2020. The middle one of 1,387 like it stayed about the same.");
+  assert.equal(say(students, -4, -3, "near the middle"), "It has lost **4%** of its students since 2015. That’s close to the middle one of 1,387 like it, which lost 3%.");
+  assert.equal(say(students, 12, -6, "far above most", "ca"), "It has **12%** more students than in 2020. The middle one of 1,387 like it lost 6%.");
+});

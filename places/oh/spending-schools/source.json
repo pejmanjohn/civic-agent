@@ -27,7 +27,8 @@
       "unit": "usd",
       "basis": "filed_actual",
       "topic": "schools",
-      "definition": "Average salary of full-time-equivalent classroom teachers, without benefits. The Ohio figure is the state's average, weighted by enrollment."
+      "definition": "Average salary of full-time-equivalent classroom teachers, without benefits. The Ohio figure is the state's average, weighted by enrollment.",
+      "paid_to": "The federal count in us/services-schools. No district here has fewer than 16 full-time teaching jobs in 2025-26."
     },
     "per_student": {
       "record": "spending",

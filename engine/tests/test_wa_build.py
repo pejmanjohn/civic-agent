@@ -92,3 +92,7 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(cards["wa/seattle"]["squares"]["spending"]["last_period"], "2023")
         self.assertEqual(self.db.execute("SELECT * FROM figures").fetchall(),
                          [(3, 1, "", "fiscal_year", "FY2022", 125, "final", "", "")])
+        # The page says "own website" only where a program could tell that it is.
+        with patch.object(registry, "unsure", lambda: frozenset(["wa/spokane"])):
+            cards = {k: json.loads(v) for k, v in build.cards(self.db, self.places, self.heads)}
+        self.assertEqual((cards["wa/spokane"].get("website_unsure"), "website_unsure" in cards["wa/seattle"]), (True, False))

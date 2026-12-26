@@ -1,5 +1,5 @@
 """Records go in by themselves, when the owner has written `auto on`. Off until then. Only what stands on lists A and B of "Today" goes in: the checks passed, the
-website is official, nothing was flagged, and what has numbers was read again by a second agent picked by lot. Votes, people in office, tribal nations, files for
+website is official, nothing serious was flagged, and what has numbers was compared number by number and read again by a second agent picked by lot. `standing.by_itself` says it all. Votes, people in office, tribal nations, files for
 1,000 places, anything with a script and everything with a doubt wait for the owner."""
 import sys
 import time
@@ -11,6 +11,7 @@ import branch
 import ledger
 import live
 import published
+import standing
 from engine import source
 from engine.github import ROBOT
 from ledger import stamp, when
@@ -34,7 +35,7 @@ def wrong(book, weekly=None):
     """Which of those were corrected later, doubted by another agent, held by the owner, or lost a number that the document never had."""
     found = []
     held = {o["source"]: o["at"] for o in book["orders"] if o.get("held")}
-    doubts = {d["source"]: d["read"] for d in book["done"] if d["pull"] is None and d["verdict"] != "agrees"}
+    doubts = {d["source"]: d["read"] for d in book["done"] if d["pull"] is None and d["verdict"] not in standing.FINE}
     for a in went_in(book):
         name, day = a["source"], a["at"][:10]
         folder = source.PLACES / name
@@ -60,11 +61,19 @@ def candidates(pulls, book, at):
     import today
     letters = ledger.switch(book)["auto"]
     found = today.sort(pulls, book, at.date())
-    # A script is somebody's code. It runs without any secret here, but next year somebody runs it on their own computer.
-    # A renewal changes no script: it ran the one that is in main and was read when it went in. When the program settled everything, nobody has to read it.
+    # A script is somebody's code, and it only ever runs in the closed container. A new one may go in when that container made the same tables from this very commit,
+    # and a program that reads it found nothing odd: no modules, addresses or numbers that it has no reason to have. What isn't known counts against it.
+    # Only with a new record. Whoever replaces the script of one that is in waits for the owner.
+    # A renewal changes no script: it ran the one that is in main and was read when it went in.
+    # When nothing but numbers and years changed, and a program showed that each sentence with a number or an order still holds, nobody has to read it.
     # One for a thousand places or more waits for the owner's `merge B`.
     renewed = lambda p: p.facts.get("renewal") and p.author_id == ROBOT and p.facts["script"] == 2
-    fine = lambda p: when(p.pushed) <= at - QUIET and p.facts["places"] < 1000 and (not p.facts["script"] or renewed(p)) and (p.facts["kind"] == "link" or renewed(p) and p.facts["renewal"] == 1 or any(r["known"] and r["words_count"] for r in p.reads))
+    settled = lambda p: renewed(p) and p.facts["renewal"] == 1
+    judged = lambda p: p.facts["kind"] == "link" or settled(p) or any(r["known"] and r["words_count"] for r in p.reads)
+    # A link and a line of the list hold no numbers. Everything else has to meet the owner's rule.
+    proven = lambda p: p.new and p.facts["script"] == 1 and p.ran == "success" and p.made == p.sha and p.facts.get("odd", 1) == 0
+    may = lambda p: p.facts["kind"] in ("link", "row") or not standing.by_itself(p.source, p.facts, p.reads, settled(p))
+    fine = lambda p: when(p.pushed) <= at - QUIET and p.facts["places"] < 1000 and (not p.facts["script"] or renewed(p) or proven(p)) and judged(p) and may(p)
     return [(p, letter) for letter in letters for p, _ in today.order(found[letter], book, at) if fine(p)]
 
 

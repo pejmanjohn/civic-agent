@@ -22,7 +22,7 @@ header() { name=header; b set viewport 1440 900 >/dev/null; b open "$base/wa/spo
   b press Escape >/dev/null; js 'const i=document.querySelector("#find"); i.value=""; i.dispatchEvent(new Event("input"))' >/dev/null; b keyboard type "zzzzqq" >/dev/null; b wait 600 >/dev/null; [ "$asks" ] || want "says so when nothing matches" "$(js 'document.querySelector("#find-list").innerText')" "No match"; }
 search() { name=search; b set viewport 1440 900 >/dev/null; b open "$base/" >/dev/null
   look() { js '{ const i = document.querySelector("#your-place"); i.focus(); i.value = ""; i.dispatchEvent(new Event("input")); }' >/dev/null; b keyboard type "$1" >/dev/null; b wait 700 >/dev/null; js '[...document.querySelectorAll("#your-place-list li")].map((l) => l.innerText.replace(/\s+/g, " ")).join(" | ")'; }
-  [ "$asks" ] && want "two letters offer what we can answer" "$(look "tax")" "Is property tax going up?"
+  [ "$asks" ] && want "two letters offer what we can answer" "$(look "tax")" "Why is property tax going up?"
   want "a state needs no comma" "$(look "eugene oregon")" "Eugene, OR"
   want "a place and a topic" "$(look "spokane police")" "$([ "$asks" ] && echo "How much does Spokane spend on police?" || echo "Spokane, WA Police")"
   want "schools stand beside their city" "$(look "houston texas")" "Houston Independent School District"

@@ -31,6 +31,8 @@ function arrive() {
 }
 arrive();
 addEventListener('hashchange', arrive);
+/* A second press, after somebody has closed it again, doesn't change the address. */
+document.querySelector('[data-deeper]')?.addEventListener('click', () => setTimeout(arrive));
 
 /* Charts take their size from the room they have, and a closed part has none. */
 document.querySelector('.deep1 details')?.addEventListener('toggle', () => dispatchEvent(new Event('resize')));

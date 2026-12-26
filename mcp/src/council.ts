@@ -285,13 +285,16 @@ const tense = (query: string) => (OVER.test(query) ? true : COMING.test(query) ?
 
 /** The record that would answer a question about a council, or nothing when the question isn't about one. */
 export function councilRecord(query: string, today = dayIn("")): Row["record"] | undefined {
-  if (another(query) || !plainly(query)) return;
+  if (another(query) || TURNOUT.test(query) || !plainly(query)) return;
   const about = aim(clear(query), daysIn(query, today, tense(query)).days, today);
   // "Can the mayor change zoning alone?" isn't about who the mayor is.
   if (about === "all" || (about === "people" && !SITS.test(query) && !TERM.test(query))) return;
   return about === "coming" ? "meetings" : about === "people" ? "officials" : "laws";
 }
 
+/** "What share of people voted in Cook County?" is about everybody, and not about its board. */
+const TURNOUT =
+  /\b(?:turnout|(?:share|percent(?:age)?|how many|how much|number|most|what part) (?:of )?(?:the )?(?:people|voters|adults|citizens|residents|folks|us|registered)\b.*\bvot(?:e|ed|es|ing))\b/i;
 type Aim = "people" | "coming" | "votes" | "all";
 function aim(query: string, days: Days | undefined, today: string): Aim {
   const ahead = days && days.until >= today && days.from >= plus(today, -6);
@@ -1493,8 +1496,9 @@ const STATE_CITY = new RegExp(
   "giu",
 );
 /** "The Tulsa, Oklahoma city council" is Tulsa's, not Oklahoma City's. */
+/** "How many" asks for a number. Many is a town in Louisiana. */
 export const placeInCouncil = (query: string) =>
-  query.replace(STATE_CITY, (whole, before: string, state: string) =>
+  query.replace(/\bhow (?:many|much|often|long|come)\b/gi, "how").replace(STATE_CITY, (whole, before: string, state: string) =>
     NOT_PLACES.test(before) ? whole : before + state + " ",
   );
 
@@ -1568,7 +1572,7 @@ export async function councilPlace(env: Databases, query: string): Promise<strin
 /** Finds the place a question names, and answers when we hold its council. */
 export async function askCouncil(env: Databases, query: string, today?: string) {
   const text = clear(query);
-  if (ELSEWHERE.test(text) || !(plainly(text) || maybe(text))) return;
+  if (ELSEWHERE.test(text) || TURNOUT.test(text) || !(plainly(text) || maybe(text))) return;
   const db = (p: Place): D1Database | undefined => env[`DB_${p.id.split("/")[0]}`];
   const asked = placeInCouncil(query);
   for (const words of [...placeWords(asked), asked]) {

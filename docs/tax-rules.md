@@ -22,7 +22,7 @@ A second rule about the same thing gets a longer id, such as `over-65-freeze`.
 
 **The title is the short answer.** The question box shows it by itself, and `text` comes after it. "At 65, the first $50,000 isn't taxed" works. "The break at 65" doesn't.
 
-- `date` is the first day of the tax year the rule holds for. Fill in `until` only when an amount is for one year. After that day the MCP says that it is the last one we read.
+- `date` is the first day of the tax year the rule holds for. A law seldom names a year. Quote words that do, from this year's notice or guide, in `words` too. Fill in `until` only when an amount is for one year. After that day the MCP says that it is the last one we read.
 - `text` is at most 300 letters, in words a homeowner uses, and true for everybody it is said to. "Up to" and "if" matter more here than anywhere. So do the exceptions: only the home you live in, ends when you sell, the county may raise it, you have to ask for it, and by when.
 - `where` is the section of law, or the page and its heading. Read the law on the state's own site, or the revenue department's page. A private tax site is a lead and never a source.
 - `words` in `proof.json` are the law's own words. [format.md](format.md) says how.

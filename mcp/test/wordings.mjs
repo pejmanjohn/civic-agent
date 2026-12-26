@@ -237,7 +237,8 @@ export const wordings = [
   {
     topic: "property-tax-why",
     says: [
-      "did the county raise property taxes {p}",
+      // Not "did the county raise property taxes": that asks what was decided. See when.ts.
+      "did they raise my property taxes {p}",
       "county raised my taxes {p}",
       "why are they raising my taxes {p}",
       "who is responsible for my property tax increase {p}",
@@ -589,7 +590,7 @@ export const others = [
   ["hotel tax increase {p}", "one-tax"],
   ["why are cigarette taxes so high in {p}", "one-tax"],
   ["why did my water bill go up {p}", "utility-bill"],
-  ["why did my electric bill go up {p}", "utility-bill"],
+  ["why did my electric bill go up {p}", "power-bill"],
   ["car registration went up {p}", "licenses"],
 ];
 export const otherPlaces = list(

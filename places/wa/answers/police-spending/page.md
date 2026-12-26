@@ -192,6 +192,7 @@ Tukwila spends the most of any city with more than 10,000 people, {tukwila} for 
 
 - Every city and county files a yearly report with the State Auditor. We added up the police lines from 2015, the first year available, through 2024. We left out 2025. Its reports are not final and some are missing.
 - The places with no 2024 report include Chelan County, Moses Lake and Gig Harbor.
+- Where a city's police had one officer or one employee, we don't show the pay. {untold} such cities aren't in the cents of every extra dollar.
 - Inflation is the national consumer price index. Officer counts come from the police chiefs' yearly survey. Statewide crime rates are FBI estimates.
 - Officer pay and the state ranking are our estimates from the Census Bureau's survey of public payrolls. Our average pay for Washington is within 2% of the bureau's printed figures for 2015 and 2023.
 - The list of cities covers places with at least {smallest} people. It leaves out Medical Lake and Sultan, whose figures more than doubled or fell by more than half in a year.

@@ -23,7 +23,7 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import quote, unquote, urldefrag, urljoin, urlsplit
 
-from engine import check, documents, download, online, records, registry, source
+from engine import check, documents, download, online, records, registry, source, still
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 MOVES = ("covers", "retrieved", "next")          # All that a year may change in source.json.
@@ -536,6 +536,7 @@ class Compared:
     lines: list[str] = field(default_factory=list)      # For the agent and for the pull request.
     trips: list[str] = field(default_factory=list)      # Each is reason enough that it doesn't go in by itself.
     far: tuple = (0, 0)                                 # How many places moved further than usual in the last measure, and how many of them ten times.
+    stale: list[str] = field(default_factory=list)      # Those of the trips that are about our own words: sentences that nobody has shown to be true of the new numbers.
 
 
 def unsettled(gone, fresh, lost, many) -> list[str]:
@@ -652,13 +653,76 @@ def jumps(rows, measures) -> dict[str, tuple[int, int]]:
     return most
 
 
-def told(before, after, measures: dict, proof: dict) -> Compared:
-    """The same comparison for whoever didn't make the renewal: our check, and the agent that is asked about it. It opens no file."""
-    periods = {r["period"] for r in after} - {r["period"] for r in before}
+@dataclass
+class Record:
+    """What a record says, before a renewal or after it."""
+    rows: list[dict]              # of figures.csv
+    meta: dict                    # source.json
+    proof: dict
+    notes: list[dict]
+
+
+def record(s: source.Source) -> Record:
+    return Record([dict(r) for r in s.figures], s.meta, s.proof, s.notes)
+
+
+def told(old: Record, new: Record) -> Compared:
+    """The same comparison for whoever didn't make the renewal: our check, and the agent that is asked about it. It opens no file.
+    Without a trip, nothing but numbers, periods and dates changed, and every sentence with a number or an order in it still holds."""
+    measures = new.meta.get("measures") or {}
+    periods = {r["period"] for r in new.rows} - {r["period"] for r in old.rows}
     top = max(periods, key=lambda p: parts(p)[1:] if parts(p) else (0, 0), default="the new file")
-    found = compare(before, after, measures, top, jumps(before, measures))
-    found.trips += [str(t)[:400] for t in ((proof.get("renewed") or {}).get("open") or [])[:4]]
+    found = compare(old.rows, new.rows, measures, top, jumps(old.rows, measures))
+    found.trips += [str(t)[:400] for t in ((new.proof.get("renewed") or {}).get("open") or [])[:4]] + reread(old.proof, new.proof)
+    found.stale = still.stale(old.rows, new.rows, new.meta, new.notes) + _rewritten(old.meta, new.meta, {r["period"] for r in old.rows}, periods)
+    found.trips += found.stale
     return found
+
+
+SAID = {"sheet": "sheet", "file": "file", "columns": "columns", "id_column": "column with the places", "category_column": "column with the parts", "where": "lines it takes", "places": "places", "matches": "places", "times": "size of the numbers",
+        "adds": "lines it adds up", "categories": "parts", "fixed": "layout", "kind": "kind of file"}
+FREE = ("doc", "period", "header_row")          # The new file, its year, and the line where the names stand.
+
+
+def reread(was: dict, now: dict) -> list[str]:
+    """Is the new period read the way the last one was? Whatever says how to read the table may differ in its year only. Anything else may be another table."""
+    def same(a, b, ways):
+        """Is `b` what `a` is called in the new period?"""
+        if a == b:
+            return True
+        if isinstance(a, dict) and isinstance(b, dict):
+            left = {k: v for k, v in b.items() if k not in a or a[k] != v}
+            return len(a) == len(b) and all(any(k in left and same(v, left[k], ways) for k in (key, *ways(key))) for key, v in a.items() if key not in b or b[key] != v)
+        if isinstance(a, list) and isinstance(b, list):
+            return len(a) == len(b) and all(same(x, y, ways) for x, y in zip(a, b))
+        return isinstance(a, str) and isinstance(b, str) and _squeeze(b).lower() in {_squeeze(w).lower() for w in (a, *ways(a))}
+
+    def odd(a, b, again):
+        ways = lambda text: moved(str(text), str(a["period"])) if parts(str(a.get("period", ""))) else []
+        none = lambda text: []
+        stands = {c for t, c in (b.get("columns") or {}).items() if (a.get("columns") or {}).get(t) == c and ways(c)} if not again else ()          # "Levy 2026" for 2027 is last year's.
+        return [k for k in sorted({*a, *b} - set(FREE)) if not same(a.get(k), b.get(k), none if again and k not in ("sheet", "file") else ways) or k == "columns" and stands]
+
+    old, found = replays(was), []
+    for block in replays(now):
+        period = str(block.get("period", ""))
+        kept = [b for b in old if str(b.get("period", "")) == period]
+        last = kept or [b for b in old if parts(str(b.get("period", ""))) and parts(period) and step(str(b["period"])) == period]
+        if not last:
+            found.append(f"A table for {period or 'every year'} is read, and none was read this way before.")
+        elif differs := min((odd(b, block, bool(kept)) for b in last), key=len):
+            found += [f"The {SAID.get(k, k)} of the table for {period or 'every year'} {'are' if SAID.get(k, k).endswith('s') and k != 'times' else 'is'} not what the last one had: {_squeeze(json.dumps(block.get(k), ensure_ascii=False))[:120]}." for k in differs]
+    gone = {str(b.get("period", "")) for b in old} - {str(b.get("period", "")) for b in replays(now)}
+    found += [f"No table is read for {min(gone) or 'every year'} any more."] if gone else []
+    return list(dict.fromkeys(found))
+
+
+def _rewritten(was, now, old, fresh) -> list[str]:
+    """In our words only the years may be new. Everything else was written by somebody, and nobody has read it."""
+    others = [k for k in sorted({*was, *now} - set(MOVES)) if was.get(k) != now.get(k)]
+    if was.get("covers") != now.get("covers") and now.get("covers") not in {words(was, a, b, date.min)["covers"] for a in old for b in fresh}:
+        others.append("covers")
+    return [f"The words of \"{k}\" changed, and more than their year." for k in others]
 
 
 def names(path: Path, block: dict, into: Path) -> set[str]:

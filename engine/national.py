@@ -45,14 +45,17 @@ def of_places(measure: str, places, fetch=False):
     folder = source.PLACES / where
     if not (folder / "source.json").is_file():
         return
-    meta, start = source.read(folder, figures=False).meta, tuple(f"{place},{name},".encode() for place in places)
+    meta = source.read(folder, figures=False).meta
+    # Pay comes with the count of who gets it, so that what one person earns can stay out.
+    wanted = {(place.encode(), one.encode()) for place in places for one in (name, *source.counted(meta.get("measures") or {}).get(name, ()))}
     if fetch and meta.get("files"):
         source.keep_large(folder, meta["files"])
     for state in sorted({place.split("/")[0] for place in places}):
         for data in _held(folder, state, meta):
             head, *lines = data.split(b"\n")
             if head.lstrip(b"\xef\xbb\xbf").startswith(b"place,measure,"):
-                yield from source.parse(b"\n".join([head, *(line for line in lines if line.startswith(start))]), source.shown(folder))
+                found = source.parse(b"\n".join([head, *(line for line in lines if tuple(line.split(b",", 2)[:2]) in wanted)]), source.shown(folder))
+                yield from (row for row in source.public(folder, found) if row["measure"] == name)
 
 
 def rows_for(folder, place_id: str, meta: dict | None = None) -> list[dict]:
@@ -62,7 +65,7 @@ def rows_for(folder, place_id: str, meta: dict | None = None) -> list[dict]:
         head = data.split(b"\n", 1)[0].lstrip(b"\xef\xbb\xbf")
         if head.startswith(b"place,"):
             lines = re.findall(rb"(?m)^" + re.escape(place_id.encode()) + rb",.*$", data)
-            found += source.parse(b"\n".join([head, *lines]), source.shown(folder)) if lines else []
+            found += source.public(folder, source.parse(b"\n".join([head, *lines]), source.shown(folder))) if lines else []
     return found
 
 

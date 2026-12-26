@@ -8,6 +8,7 @@ import { askLine } from "./help.ts";
 import { asksVotes, finder, inLegislature, legislature } from "./legislature.ts";
 import { normalize, type Place } from "./lookup.ts";
 import { closest, linkTo } from "./straight.ts";
+import { nothing } from "./steady.ts";
 
 /* The people who are elected for a place, in the question box: how they voted in Congress, and who sits in the state's
    legislature. The records and the rules are in congress.ts and legislature.ts, which find_data uses too. Here they are cut
@@ -69,7 +70,9 @@ const cut = (s: string, most: number) =>
 function thing({ question }: Vote) {
   const [, passed] = /^(?:Pass|Accept the \w+'s changes to) (?:H|S)\.[\w. ]*?\d+, (.+)$/.exec(question) ?? [];
   if (passed && !/President's veto/.test(question)) {
-    const name = passed.replace(/^the /i, "").split(/, (?=(?:to|an?|which|as) )/)[0];
+    // "With more changes, by adopting H.Res. 1689," says how the House did it, and not to what.
+    const what = passed.replace(/^with (?:more |further )?changes, (?:by adopting [\w. ]*\d+, )?/i, "");
+    const name = what.replace(/^the /i, "").split(/, (?=(?:to|an?|which|as) )/)[0];
     if (/\bAct\b/.test(name)) return `the ${name}`;
     return cut(name.replace(/^which would cancel/, "canceling"), 90);
   }
@@ -126,10 +129,16 @@ const names = (q: string, v: Vote) => {
     .split(" ")
     .some((w) => w.length > 3 && !COMMON.test(w) && title.includes(w.slice(0, 6)));
 };
+/** People don't say "appropriations". The No New Burma Funds Act has the word "fund" in it and funds no government. */
+const inItsWords = (q: string) =>
+  q.replace(
+    /\b(?:fund(?:ing|ed)?|keep(?:ing)?) (?:the |our )?(?:government|govt)(?: open| funded)?\b|\b(?:government|govt) (?:funding|shut ?down)(?: bill| vote)?\b|\bshut ?down\b|\b(?:spending|budget|funding) (?:bill|act|deal|package|thing|law|vote)\b/gi,
+    "continuing appropriations",
+  );
 export async function votedInCongress(env: Databases, q: string, here?: string): Promise<Answer | undefined> {
   if (!asksHowTheyVoted(q) && !aboutCongress(q) && !NAMED.test(q)) return;
   const look = async (text: string) =>
-    (await congress(env.DB_us, text).catch(() => undefined)) as Told | undefined;
+    (await congress(env.DB_us, inItsWords(text)).catch(nothing)) as Told | undefined;
   let said = await look(q);
   // "How did my representative vote", on the page of a place.
   if (here && said && !said.place && !said.answers && /\b(?:my|our)\b/i.test(q))

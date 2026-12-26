@@ -15,6 +15,7 @@
   {
    "place": "wa/king-county",
    "measure": "total",
+   "category": "In Sound Transit's area",
    "period": "2026-Q4",
    "doc": "rates-2026-q4",
    "sheet": "Local Sales & Use Tax Rates",
@@ -26,6 +27,7 @@
   {
    "place": "wa/pierce-county",
    "measure": "total",
+   "category": "Only in Sound Transit's area",
    "period": "2026-Q4",
    "doc": "rates-2026-q4",
    "sheet": "Local Sales & Use Tax Rates",
@@ -37,6 +39,7 @@
   {
    "place": "wa/snohomish-county",
    "measure": "total",
+   "category": "Only in Sound Transit's area",
    "period": "2026-Q4",
    "doc": "rates-2026-q4",
    "sheet": "Local Sales & Use Tax Rates",
@@ -59,6 +62,7 @@
   {
    "place": "wa/spokane-county",
    "measure": "total",
+   "category": "Outside the transit area",
    "period": "2026-Q4",
    "doc": "rates-2026-q4",
    "sheet": "Local Sales & Use Tax Rates",
@@ -134,8 +138,117 @@
    "times": 100
   },
   {
+   "place": "wa/snohomish-county",
+   "measure": "total",
+   "category": "In both transit areas",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F317",
+   "near": "Snohomish",
+   "as_printed": "0.105",
+   "times": 100
+  },
+  {
+   "place": "wa/snohomish-county",
+   "measure": "total",
+   "category": "Only in the local transit area",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F318",
+   "near": "Snohomish",
+   "as_printed": "0.091",
+   "times": 100
+  },
+  {
+   "place": "wa/snohomish-county",
+   "measure": "total",
+   "category": "Outside both transit areas",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F316",
+   "near": "Snohomish",
+   "as_printed": "0.079",
+   "times": 100
+  },
+  {
+   "place": "wa/spokane-county",
+   "measure": "total",
+   "category": "In the transit area",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F327",
+   "near": "Spokane",
+   "as_printed": "0.089",
+   "times": 100
+  },
+  {
+   "place": "wa/clark-county",
+   "measure": "total",
+   "category": "In the transit area",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F59",
+   "near": "Clark",
+   "as_printed": "0.087",
+   "times": 100
+  },
+  {
+   "place": "wa/thurston-county",
+   "measure": "total",
+   "category": "In the transit area",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F358",
+   "near": "Thurston",
+   "as_printed": "0.096",
+   "times": 100
+  },
+  {
    "place": "wa/king-county",
    "measure": "total",
+   "category": "Outside Sound Transit's area",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F159",
+   "near": "King",
+   "as_printed": "0.089",
+   "times": 100
+  },
+  {
+   "place": "wa/auburn",
+   "measure": "total",
+   "category": "In King County",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F13",
+   "near": "King",
+   "as_printed": "0.105",
+   "times": 100
+  },
+  {
+   "place": "wa/auburn",
+   "measure": "total",
+   "category": "In Pierce County",
+   "period": "2026-Q4",
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F15",
+   "near": "Pierce",
+   "as_printed": "0.104",
+   "times": 100
+  },
+  {
+   "place": "wa/king-county",
+   "measure": "total",
+   "category": "In Sound Transit's area",
    "period": "2027-Q1",
    "doc": "rates-2027-q1",
    "sheet": "Local Sales & Use Tax Rates",
@@ -147,6 +260,7 @@
   {
    "place": "wa/pierce-county",
    "measure": "total",
+   "category": "Only in Sound Transit's area",
    "period": "2027-Q1",
    "doc": "rates-2027-q1",
    "sheet": "Local Sales & Use Tax Rates",
@@ -158,6 +272,7 @@
   {
    "place": "wa/snohomish-county",
    "measure": "total",
+   "category": "Only in Sound Transit's area",
    "period": "2027-Q1",
    "doc": "rates-2027-q1",
    "sheet": "Local Sales & Use Tax Rates",
@@ -180,6 +295,7 @@
   {
    "place": "wa/spokane-county",
    "measure": "total",
+   "category": "Outside the transit area",
    "period": "2027-Q1",
    "doc": "rates-2027-q1",
    "sheet": "Local Sales & Use Tax Rates",
@@ -253,6 +369,114 @@
    "near": "Grant",
    "as_printed": "0.082",
    "times": 100
+  },
+  {
+   "place": "wa/snohomish-county",
+   "measure": "total",
+   "category": "In both transit areas",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F318",
+   "near": "Snohomish",
+   "as_printed": "0.106",
+   "times": 100
+  },
+  {
+   "place": "wa/snohomish-county",
+   "measure": "total",
+   "category": "Only in the local transit area",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F319",
+   "near": "Snohomish",
+   "as_printed": "0.092",
+   "times": 100
+  },
+  {
+   "place": "wa/snohomish-county",
+   "measure": "total",
+   "category": "Outside both transit areas",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F317",
+   "near": "Snohomish",
+   "as_printed": "0.08",
+   "times": 100
+  },
+  {
+   "place": "wa/spokane-county",
+   "measure": "total",
+   "category": "In the transit area",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F328",
+   "near": "Spokane",
+   "as_printed": "0.09",
+   "times": 100
+  },
+  {
+   "place": "wa/clark-county",
+   "measure": "total",
+   "category": "In the transit area",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F59",
+   "near": "Clark",
+   "as_printed": "0.087",
+   "times": 100
+  },
+  {
+   "place": "wa/thurston-county",
+   "measure": "total",
+   "category": "In the transit area",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F359",
+   "near": "Thurston",
+   "as_printed": "0.0961",
+   "times": 100
+  },
+  {
+   "place": "wa/king-county",
+   "measure": "total",
+   "category": "Outside Sound Transit's area",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F159",
+   "near": "King",
+   "as_printed": "0.0901",
+   "times": 100
+  },
+  {
+   "place": "wa/auburn",
+   "measure": "total",
+   "category": "In King County",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F13",
+   "near": "King",
+   "as_printed": "0.1061",
+   "times": 100
+  },
+  {
+   "place": "wa/auburn",
+   "measure": "total",
+   "category": "In Pierce County",
+   "period": "2027-Q1",
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "cell": "F15",
+   "near": "Pierce",
+   "as_printed": "0.1041",
+   "times": 100
   }
  ],
  "replay": [
@@ -275,7 +499,6 @@
     "103": "wa/othello",
     "104": "wa/ritzville",
     "105": "wa/washtucna",
-    "1100": "wa/franklin-county",
     "1101": "wa/connell",
     "1102": "wa/kahlotus",
     "1103": "wa/mesa",
@@ -313,7 +536,6 @@
     "1503": "wa/oak-harbor",
     "1600": "wa/jefferson-county",
     "1601": "wa/port-townsend",
-    "1700": "wa/king-county",
     "1701": "wa/algona",
     "1703": "wa/beaux-arts",
     "1704": "wa/bellevue",
@@ -388,7 +610,6 @@
     "2208": "wa/wilbur",
     "2300": "wa/mason-county",
     "2301": "wa/shelton",
-    "2400": "wa/okanogan-county",
     "2401": "wa/brewster",
     "2402": "wa/conconully",
     "2403": "wa/coulee-dam",
@@ -413,7 +634,6 @@
     "2603": "wa/metaline",
     "2604": "wa/metaline-falls",
     "2605": "wa/newport",
-    "2700": "wa/pierce-county",
     "2701": "wa/bonney-lake",
     "2702": "wa/buckley",
     "2703": "wa/carbonado",
@@ -436,7 +656,6 @@
     "2721": "wa/lakewood",
     "2800": "wa/san-juan-county",
     "2801": "wa/friday-harbor",
-    "2900": "wa/skagit-county",
     "2901": "wa/anacortes",
     "2902": "wa/burlington",
     "2903": "wa/concrete",
@@ -445,7 +664,6 @@
     "2906": "wa/lyman",
     "2907": "wa/mount-vernon",
     "2908": "wa/sedro-woolley",
-    "300": "wa/benton-county",
     "3000": "wa/skamania-county",
     "3001": "wa/north-bonneville",
     "3002": "wa/stevenson",
@@ -454,7 +672,6 @@
     "303": "wa/prosser",
     "304": "wa/richland",
     "305": "wa/west-richland",
-    "3100": "wa/snohomish-county",
     "3101": "wa/arlington",
     "3102": "wa/brier",
     "3103": "wa/darrington",
@@ -474,7 +691,6 @@
     "3117": "wa/sultan",
     "3118": "wa/woodway",
     "3119": "wa/mill-creek",
-    "3200": "wa/spokane-county",
     "3201": "wa/airway-heights",
     "3202": "wa/cheney",
     "3203": "wa/deer-park",
@@ -495,7 +711,6 @@
     "3304": "wa/marcus",
     "3305": "wa/northport",
     "3306": "wa/springdale",
-    "3400": "wa/thurston-county",
     "3401": "wa/bucoda",
     "3402": "wa/lacey",
     "3403": "wa/olympia",
@@ -505,12 +720,10 @@
     "3407": "wa/yelm",
     "3500": "wa/wahkiakum-county",
     "3501": "wa/cathlamet",
-    "3600": "wa/walla-walla-county",
     "3601": "wa/college-place",
     "3602": "wa/prescott",
     "3603": "wa/waitsburg",
     "3604": "wa/walla-walla",
-    "3700": "wa/whatcom-county",
     "3701": "wa/bellingham",
     "3702": "wa/blaine",
     "3703": "wa/everson",
@@ -560,7 +773,6 @@
     "501": "wa/forks",
     "502": "wa/port-angeles",
     "503": "wa/sequim",
-    "600": "wa/clark-county",
     "601": "wa/battle-ground",
     "602": "wa/camas",
     "603": "wa/la-center",
@@ -577,7 +789,6 @@
     "803": "wa/kelso",
     "804": "wa/longview",
     "805": "wa/woodland",
-    "900": "wa/douglas-county",
     "901": "wa/bridgeport",
     "902": "wa/east-wenatchee",
     "903": "wa/mansfield",
@@ -604,7 +815,6 @@
     "103": "wa/othello",
     "104": "wa/ritzville",
     "105": "wa/washtucna",
-    "1100": "wa/franklin-county",
     "1101": "wa/connell",
     "1102": "wa/kahlotus",
     "1103": "wa/mesa",
@@ -642,7 +852,6 @@
     "1503": "wa/oak-harbor",
     "1600": "wa/jefferson-county",
     "1601": "wa/port-townsend",
-    "1700": "wa/king-county",
     "1701": "wa/algona",
     "1703": "wa/beaux-arts",
     "1704": "wa/bellevue",
@@ -717,7 +926,6 @@
     "2208": "wa/wilbur",
     "2300": "wa/mason-county",
     "2301": "wa/shelton",
-    "2400": "wa/okanogan-county",
     "2401": "wa/brewster",
     "2402": "wa/conconully",
     "2403": "wa/coulee-dam",
@@ -742,7 +950,6 @@
     "2603": "wa/metaline",
     "2604": "wa/metaline-falls",
     "2605": "wa/newport",
-    "2700": "wa/pierce-county",
     "2701": "wa/bonney-lake",
     "2702": "wa/buckley",
     "2703": "wa/carbonado",
@@ -765,7 +972,6 @@
     "2721": "wa/lakewood",
     "2800": "wa/san-juan-county",
     "2801": "wa/friday-harbor",
-    "2900": "wa/skagit-county",
     "2901": "wa/anacortes",
     "2902": "wa/burlington",
     "2903": "wa/concrete",
@@ -774,7 +980,6 @@
     "2906": "wa/lyman",
     "2907": "wa/mount-vernon",
     "2908": "wa/sedro-woolley",
-    "300": "wa/benton-county",
     "3000": "wa/skamania-county",
     "3001": "wa/north-bonneville",
     "3002": "wa/stevenson",
@@ -783,7 +988,6 @@
     "303": "wa/prosser",
     "304": "wa/richland",
     "305": "wa/west-richland",
-    "3100": "wa/snohomish-county",
     "3101": "wa/arlington",
     "3102": "wa/brier",
     "3103": "wa/darrington",
@@ -803,7 +1007,6 @@
     "3117": "wa/sultan",
     "3118": "wa/woodway",
     "3119": "wa/mill-creek",
-    "3200": "wa/spokane-county",
     "3201": "wa/airway-heights",
     "3202": "wa/cheney",
     "3203": "wa/deer-park",
@@ -824,7 +1027,6 @@
     "3304": "wa/marcus",
     "3305": "wa/northport",
     "3306": "wa/springdale",
-    "3400": "wa/thurston-county",
     "3401": "wa/bucoda",
     "3402": "wa/lacey",
     "3403": "wa/olympia",
@@ -834,12 +1036,10 @@
     "3407": "wa/yelm",
     "3500": "wa/wahkiakum-county",
     "3501": "wa/cathlamet",
-    "3600": "wa/walla-walla-county",
     "3601": "wa/college-place",
     "3602": "wa/prescott",
     "3603": "wa/waitsburg",
     "3604": "wa/walla-walla",
-    "3700": "wa/whatcom-county",
     "3701": "wa/bellingham",
     "3702": "wa/blaine",
     "3703": "wa/everson",
@@ -889,7 +1089,6 @@
     "501": "wa/forks",
     "502": "wa/port-angeles",
     "503": "wa/sequim",
-    "600": "wa/clark-county",
     "601": "wa/battle-ground",
     "602": "wa/camas",
     "603": "wa/la-center",
@@ -906,12 +1105,373 @@
     "803": "wa/kelso",
     "804": "wa/longview",
     "805": "wa/woodland",
-    "900": "wa/douglas-county",
     "901": "wa/bridgeport",
     "902": "wa/east-wenatchee",
     "903": "wa/mansfield",
     "904": "wa/rock-island-city",
     "905": "wa/waterville"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/In King County": "Combined sales tax (1)"
+   },
+   "places": {
+    "1702": "wa/auburn",
+    "1706": "wa/bothell",
+    "1723": "wa/pacific",
+    "1731": "wa/milton"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/In Pierce County": "Combined sales tax (1)"
+   },
+   "places": {
+    "2709": "wa/milton",
+    "2723": "wa/pacific",
+    "2724": "wa/auburn"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/In Snohomish County": "Combined sales tax (1)"
+   },
+   "places": {
+    "3120": "wa/bothell"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/In Sound Transit's area": "Combined sales tax (1)"
+   },
+   "places": {
+    "1700": "wa/king-county"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/In both transit areas": "Combined sales tax (1)"
+   },
+   "places": {
+    "2727": "wa/pierce-county",
+    "3131": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/In the transit area": "Combined sales tax (1)"
+   },
+   "places": {
+    "1111": "wa/franklin-county",
+    "2424": "wa/okanogan-county",
+    "2929": "wa/skagit-county",
+    "3232": "wa/spokane-county",
+    "333": "wa/benton-county",
+    "3434": "wa/thurston-county",
+    "3636": "wa/walla-walla-county",
+    "3737": "wa/whatcom-county",
+    "666": "wa/clark-county",
+    "909": "wa/douglas-county"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/Only in Sound Transit's area": "Combined sales tax (1)"
+   },
+   "places": {
+    "2700": "wa/pierce-county",
+    "3100": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/Only in the local transit area": "Combined sales tax (1)"
+   },
+   "places": {
+    "4127": "wa/pierce-county",
+    "4231": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/Outside Sound Transit's area": "Combined sales tax (1)"
+   },
+   "places": {
+    "4000": "wa/king-county"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/Outside both transit areas": "Combined sales tax (1)"
+   },
+   "places": {
+    "4100": "wa/pierce-county",
+    "4200": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2026-q4",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2026-Q4",
+   "columns": {
+    "total/Outside the transit area": "Combined sales tax (1)"
+   },
+   "places": {
+    "1100": "wa/franklin-county",
+    "2400": "wa/okanogan-county",
+    "2900": "wa/skagit-county",
+    "300": "wa/benton-county",
+    "3200": "wa/spokane-county",
+    "3400": "wa/thurston-county",
+    "3600": "wa/walla-walla-county",
+    "3700": "wa/whatcom-county",
+    "600": "wa/clark-county",
+    "900": "wa/douglas-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/In King County": "Combined sales tax (1)"
+   },
+   "places": {
+    "1702": "wa/auburn",
+    "1706": "wa/bothell",
+    "1723": "wa/pacific",
+    "1731": "wa/milton"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/In Pierce County": "Combined sales tax (1)"
+   },
+   "places": {
+    "2709": "wa/milton",
+    "2723": "wa/pacific",
+    "2724": "wa/auburn"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/In Snohomish County": "Combined sales tax (1)"
+   },
+   "places": {
+    "3120": "wa/bothell"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/In Sound Transit's area": "Combined sales tax (1)"
+   },
+   "places": {
+    "1700": "wa/king-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/In both transit areas": "Combined sales tax (1)"
+   },
+   "places": {
+    "2727": "wa/pierce-county",
+    "3131": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/In the transit area": "Combined sales tax (1)"
+   },
+   "places": {
+    "1111": "wa/franklin-county",
+    "2424": "wa/okanogan-county",
+    "2929": "wa/skagit-county",
+    "3232": "wa/spokane-county",
+    "333": "wa/benton-county",
+    "3434": "wa/thurston-county",
+    "3636": "wa/walla-walla-county",
+    "3737": "wa/whatcom-county",
+    "666": "wa/clark-county",
+    "909": "wa/douglas-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/Only in Sound Transit's area": "Combined sales tax (1)"
+   },
+   "places": {
+    "2700": "wa/pierce-county",
+    "3100": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/Only in the local transit area": "Combined sales tax (1)"
+   },
+   "places": {
+    "4127": "wa/pierce-county",
+    "4231": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/Outside Sound Transit's area": "Combined sales tax (1)"
+   },
+   "places": {
+    "4000": "wa/king-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/Outside both transit areas": "Combined sales tax (1)"
+   },
+   "places": {
+    "4100": "wa/pierce-county",
+    "4200": "wa/snohomish-county"
+   }
+  },
+  {
+   "doc": "rates-2027-q1",
+   "sheet": "Local Sales & Use Tax Rates",
+   "header_row": 2,
+   "id_column": "Location code",
+   "times": 100,
+   "period": "2027-Q1",
+   "columns": {
+    "total/Outside the transit area": "Combined sales tax (1)"
+   },
+   "places": {
+    "1100": "wa/franklin-county",
+    "2400": "wa/okanogan-county",
+    "2900": "wa/skagit-county",
+    "300": "wa/benton-county",
+    "3200": "wa/spokane-county",
+    "3400": "wa/thurston-county",
+    "3600": "wa/walla-walla-county",
+    "3700": "wa/whatcom-county",
+    "600": "wa/clark-county",
+    "900": "wa/douglas-county"
    }
   }
  ]

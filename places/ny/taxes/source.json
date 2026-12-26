@@ -29,7 +29,7 @@
       "label": "Property tax levied for each $1,000 of taxable full value",
       "unit": "usd_per_1000_av",
       "basis": "levy",
-      "definition": "The levy divided by taxable full value, multiplied by 1,000. Compare similar governments in New York. The rate on an individual bill can differ.",
+      "definition": "The levy divided by taxable full value, multiplied by 1,000. It is 0 where the table has a levy of 0. Compare similar governments in New York. The rate on an individual bill can differ.",
       "topic": "general"
     },
     "full_value": {

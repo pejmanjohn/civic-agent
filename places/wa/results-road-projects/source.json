@@ -79,7 +79,7 @@
       "basis": "count",
       "definition": "State highway culverts corrected in the area the federal court order covers, as of June.",
       "label": "Culverts fixed under the court order",
-      "unit": "people",
+      "unit": "count",
       "record": "services",
       "topic": "roads"
     },
@@ -103,7 +103,7 @@
       "basis": "count",
       "definition": "Construction projects paid for by the 2003 and 2005 gas tax increases and finished by June 2021.",
       "label": "Projects finished since 2003",
-      "unit": "people",
+      "unit": "count",
       "record": "services",
       "topic": "roads"
     },

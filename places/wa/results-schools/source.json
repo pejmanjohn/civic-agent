@@ -1,7 +1,7 @@
 {
   "covers": "All students statewide and in school finance districts. Four-year graduation, regular attendance and Smarter Balanced scores.",
   "data_through": "2025-26",
-  "leaves_out": "No masked or bounded rates, alternate tests, separate colleges or educational service districts. No spring 2020 test. Fall 2021 appears as 2020-21.",
+  "leaves_out": "Graduation in Central Valley in 2021-22 and Naches Valley in 2014-15, where the state's file has almost no graduates. No masked or bounded rates, alternate tests, separate colleges or educational service districts. No spring 2020 test. Fall 2021 appears as 2020-21.",
   "notes_urls": [
     "https://data.wa.gov/api/views/5pzm-ence/files/3bff989c-a29b-4bbc-975f-769bef6ae2e4?download=true&filename=ReportCardDataNotes.xlsx",
     "https://data.wa.gov/api/views/9fjj-2374/files/a3fd4b45-9407-42f0-bfad-40f0f93d71d5?download=true&filename=2026-report-card-assessment-change-qa.pdf"

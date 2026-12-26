@@ -34,6 +34,7 @@ from engine.opening import standouts
 from engine.standouts import build_standouts
 
 SITE = Path(os.environ.get("SITE_DATA", DB.parent / "site"))  # the site reads the same variable
+US = DB.with_name("us.db")
 ASSETS = Path(__file__).resolve().parent / "older/assets"
 GAZETTEER = ASSETS / "census-places-2024-wa.txt"
 CENSUS = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_53.txt"
@@ -872,7 +873,7 @@ def export(root):
         special_districts(r, files)
         vendors, privacy, shards = payments(db, r, files)
         state(db, r, files, vendors)
-        with sqlite3.connect(f"file:{HOMES['us'].db}?mode=ro", uri=True) as directory:
+        with sqlite3.connect(f"file:{US}?mode=ro", uri=True) as directory:
             national = country(files, directory)
             entries = search(r, files, summaries, vendors, national)
             for address, card in directory.execute("""
@@ -896,7 +897,7 @@ def only_country():
         raise SystemExit(f"There is nothing in {SITE} to add to. Run python3 -m engine.export first.")
     for folder in ("answers/us", "standouts"):
         shutil.rmtree(SITE / folder, ignore_errors=True)
-    with sqlite3.connect(f"file:{HOMES['us'].db}?mode=ro", uri=True) as db:
+    with sqlite3.connect(f"file:{US}?mode=ro", uri=True) as db:
         found = country(Files(SITE), db)
     print(f"{len(found)} answers about the country in {SITE}")
 

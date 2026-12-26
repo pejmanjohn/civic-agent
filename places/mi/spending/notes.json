@@ -1,5 +1,29 @@
 [
  {
+  "place": "mi/detroit",
+  "measure": "fire",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Police $175 million and fire $389 million in 2024, as filed. In 2025: police $418 million, fire $162 million. For 2024 the Census Bureau counts $374 million for police and $154 million for fire."
+ },
+ {
+  "place": "mi/detroit",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "Police $175 million and fire $389 million in 2024, as filed. In 2025: police $418 million, fire $162 million. For 2024 the Census Bureau counts $374 million for police and $154 million for fire."
+ },
+ {
+  "place": "mi/flint",
+  "measure": "police",
+  "category": "",
+  "period": "FY2024",
+  "kind": "as_filed",
+  "note": "The Census Bureau's own estimate for the same year is $41.8 million. This report has $34.3 million of pay for everybody who works for the city."
+ },
+ {
   "place": "mi/ada-township",
   "measure": "police",
   "category": "",

@@ -57,11 +57,15 @@ for (const [query, id] of [
   test(query, async () => assert.equal((await find(query)).place?.id, id));
 test("keep unaddressed words", async () => {
   for (const [q, w] of [
-    ["what does buffalo spend on snow plows", "plows"],
     ["mosquito control spending Monroe County, Florida", "mosquito"],
     ["memphis crime down cuz of the national guard?", "guard"],
   ])
     assert.ok((await find(q)).unmatched.includes(w), q);
+  // Clearing snow is inside the number for roads, and the reply says so before it gives that number.
+  assert.match(
+    (await find("what does buffalo spend on snow plows")).summary,
+    /^All roads, streets and bridges are one number here, with clearing snow\. \$/,
+  );
 });
 for (const [query, ids, measure] of [
   ["chandler or gilbert which has more crime", ["az/chandler", "az/gilbert"], "police_violent"],

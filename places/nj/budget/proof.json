@@ -91,7 +91,7 @@
    "period": "FY2024",
    "doc": "ufb",
    "sheet": "2024 Summary",
-   "cell": "AR99",
+   "cell": "BH99",
    "near": "Bass River township",
    "as_printed": "675519.98"
   },
@@ -148,7 +148,7 @@
    "period": "FY2022",
    "columns": {
     "approved": "DK",
-    "levy": "AR",
+    "levy": "BH",
     "staff": "GG",
     "debt": "LU"
    },
@@ -730,7 +730,7 @@
    "period": "FY2023",
    "columns": {
     "approved": "DK",
-    "levy": "AR",
+    "levy": "BH",
     "staff": "GG",
     "debt": "LU"
    },
@@ -1312,7 +1312,7 @@
    "period": "FY2024",
    "columns": {
     "approved": "DK",
-    "levy": "AR",
+    "levy": "BH",
     "staff": "GG",
     "debt": "LU"
    },
@@ -1894,7 +1894,7 @@
    "period": "FY2025",
    "columns": {
     "approved": "DK",
-    "levy": "AR",
+    "levy": "BH",
     "staff": "GG",
     "debt": "LU"
    },
@@ -2476,7 +2476,7 @@
    "period": "FY2026",
    "columns": {
     "approved": "DK",
-    "levy": "AR",
+    "levy": "BH",
     "staff": "GG",
     "debt": "LU",
     "approved/Town administration (General Government)": "CN",

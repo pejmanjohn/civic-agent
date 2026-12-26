@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
+import { answerTo } from "../src/answer.ts";
 import { open } from "../src/book.ts";
 import { fromState, stateFigure } from "../src/own-file.ts";
 import { databases } from "./d1.mjs";
@@ -9,12 +10,12 @@ import { databases } from "./d1.mjs";
 function file(state, measures, figures, notes = []) {
   const db = new DatabaseSync(":memory:");
   db.exec(`CREATE TABLE sources(id TEXT,publisher TEXT,url TEXT); CREATE TABLE measures(id TEXT,label TEXT,unit TEXT,definition TEXT,source_id TEXT);
-    CREATE TABLE figures(government_id TEXT,measure_id TEXT,category TEXT,period_type TEXT,period TEXT,value REAL,status TEXT);
+    CREATE TABLE figures(government_id TEXT,measure_id TEXT,category TEXT,period_type TEXT,period TEXT,value REAL,status TEXT,data_through TEXT DEFAULT '');
     CREATE TABLE notes(government_id TEXT,measure_id TEXT,category TEXT,period TEXT,kind TEXT,note TEXT)`);
   db.prepare("INSERT INTO sources VALUES(?,?,?)").run(state, "The state", "https://example.org");
   for (const m of measures) db.prepare("INSERT INTO measures VALUES(?,?,?,?,?)").run(...m, state);
   for (const f of figures)
-    db.prepare("INSERT INTO figures VALUES(?,?,?,'fiscal_year',?,?,'final')").run(...f);
+    db.prepare("INSERT INTO figures VALUES(?,?,?,'fiscal_year',?,?,'final','')").run(...f);
   for (const n of notes) db.prepare("INSERT INTO notes VALUES(?,?,?,?,?,'')").run(...n);
   const prepare = (sql, args = []) => {
     const all = async () => ({ results: db.prepare(sql).all(...args) });
@@ -24,7 +25,7 @@ function file(state, measures, figures, notes = []) {
       first: async (c) => (await all()).results[0]?.[c] ?? null,
     };
   };
-  return { prepare };
+  return { prepare, batch: (list) => Promise.all(list.map((s) => s.all())) };
 }
 const districts = { oh: "oh/schools/columbus-city", tx: "tx/schools/dallas", il: "il/schools/peoria" };
 const oh = file(
@@ -145,6 +146,70 @@ test("what a town charges is found in any state's file of taxes, and never what 
   assert.equal(await say("id/boise"), "**$5 million** in 2026.");
   assert.equal(await say("nj/hoboken"), "**$70 million** in 2026.");
   assert.equal(await say("nj/newark"), undefined);
+});
+test("a tax rate that a state prints is never denied, and says whose it is", async () => {
+  const rate = (id, unit = "percent") => [id, "Property tax rate", unit, "What it charges."];
+  const [nj, mi, ny] = ["nj/taxes/rate", "mi/taxes-who-gets-it/rate", "ny/taxes/rate"];
+  const files = {
+    DB_nj: file(
+      "nj/taxes",
+      [rate(nj)],
+      [
+        ["nj/hoboken", nj, "", "2024", 1.6],
+        ["nj/hoboken", nj, "", "2025", 3.508],
+        ["nj/hoboken", nj, "Town: local purpose", "2025", 0.77],
+      ],
+    ),
+    DB_mi: file(
+      "mi/taxes-who-gets-it",
+      [rate(mi)],
+      [
+        ["mi/ann-arbor", mi, "City or town", "2024", 0.766],
+        ["mi/ann-arbor", mi, "Schools", "2024", 1.76],
+        ["mi/ann-arbor", mi, "County", "2024", 0.734],
+        ["mi/lansing", mi, "City or town", "2024", 0],
+        ["mi/lansing", mi, "Schools", "2024", 1.2],
+        // Without the city's own part there is no rate of the city.
+        ["mi/detroit", mi, "Schools", "2024", 1.2],
+      ],
+    ),
+    DB_ny: file("ny/taxes", [rate(ny, "usd_per_1000_av")], [["ny/albany", ny, "", "2026", 8.4891]]),
+  };
+  const say = async (place, more = "") => {
+    const a = await answerTo(
+      { ...env, ...files },
+      { q: `property tax rate in ${place}${more}` },
+      async () => true,
+    );
+    return [a.kind, a.instead, a.say, a.line];
+  };
+  const each = "for each $100 of a home’s taxable value, in";
+  const both = "Schools and the county have rates of their own on the same bill.";
+  assert.deepEqual(await say("Hoboken, New Jersey"), [
+    "answer",
+    undefined,
+    `**$3.51** ${each} 2025.`,
+    "That is for the county, the schools and Hoboken together. Special districts, such as one for fire, can add their own.",
+  ]);
+  assert.equal((await say("Hoboken, New Jersey", " in 2024"))[2], `**$1.60** ${each} 2024.`);
+  assert.equal((await say("Hoboken, New Jersey", " in 1999"))[1], "We don’t have 1999.");
+  assert.deepEqual((await say("Ann Arbor, Michigan")).slice(2), [
+    `**77 cents** ${each} 2024.`,
+    `It is only what the city itself charges. ${both}`,
+  ]);
+  assert.deepEqual((await say("Lansing, Michigan")).slice(2), [
+    "The city itself charged **nothing** in 2024.",
+    "Schools have a rate of their own on the same bill.",
+  ]);
+  assert.match(
+    (await say("Albany, New York"))[2],
+    /^\*\*\$8\.49\*\* for each \$1,000 of a home’s taxable value/,
+  );
+  assert.deepEqual((await say("Detroit, Michigan")).slice(0, 3), [
+    "missing",
+    undefined,
+    "We don’t have that for Detroit yet.",
+  ]);
 });
 test("an agent gets the key that finds the number again", async () => {
   const f = await stateFigure(env, "teacher pay", await open(env, districts.oh), {

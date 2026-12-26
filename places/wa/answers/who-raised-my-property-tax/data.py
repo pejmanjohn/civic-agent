@@ -211,7 +211,7 @@ def build(db: Database) -> PageData:
         "AND measure_id = 'wa/taxes-property-votes/property_tax_by_approval' AND category <> '' GROUP BY category", END, START)}
     if abs(sum(voted_gaps.values()) - total) > 1:
         raise AnswerError("the two ways to split the extra tax have different totals")
-    names = {"Local school levies and bonds": "Local school taxes", "Other increases voters approved, billed on their own line": "City and county increases",
+    names = {"Local school levies and bonds": "Local school taxes", "Other increases voters approved, billed on their own line": "Cities, counties and small districts",
              "Ambulance levies": "Ambulance taxes", "Sound Transit": "Sound Transit", "Bonds of other local governments": "Repaying loans for local projects"}
     if set(voted_gaps) != set(names) | set(NOT_VOTED):
         raise AnswerError(f"the kinds of approval changed: {set(voted_gaps)}")

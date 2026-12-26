@@ -4,7 +4,9 @@ import { test } from "node:test";
 import { answerAt, answerTo } from "../src/answer.ts";
 import { databases } from "./d1.mjs";
 
-const env = databases();
+// What the box hears, with the switch on free. What it does with a word that is left over is at the end.
+const held = databases();
+const env = { ...held, BOX: "free" };
 const ask = (q, more = {}) => answerTo(env, { q, ...more }, async () => true);
 /** What we don't have: a heading that is the thing itself, one plain sentence, and somebody to ask. */
 function dark(a, { heading, who, near }) {
@@ -51,13 +53,40 @@ test("a part that is inside a number gets the number, and hears that first", asy
   assert.equal(home.link, "/mi/saginaw/ask/property-tax-why");
   assert.match(home.instead, /^This is for homes that their owners live in\./);
 });
-test("raised or not, when there is one year", async () => {
-  for (const q of [
-    "did cookeville raise property taxes this year and what is the money going to",
-    "how much has the city of salina raised property taxes in the last 5 years",
+test("what a place's own file has is never denied, and a part never gets the number for all of it", async () => {
+  // A budget that was approved for next year is known. What Chicago will spend isn't.
+  const boise = await ask("boise police budget 2027");
+  assert.deepEqual([boise.kind, boise.place.id], ["answer", "id/boise"]);
+  assert.match(boise.say, /\*\*\$105 million\*\* in 2027/);
+  assert.match((await ask("chicago police budget 2027")).say, /nobody can say yet/);
+  assert.match((await ask("washington state revenue forecast")).question, /revenue forecast in Washington/);
+  assert.match((await ask("assessed value in Seattle")).question, /^Assessed value/);
+  for (const [q, near] of [
+    ["Tacoma utility revenue", /Where does Tacoma get its money/],
+    ["Seattle homeless spending", /How many people are homeless/],
+    ["mosquito control spending Monroe County, Florida", /health and hospitals/],
   ]) {
     const a = await ask(q);
-    assert.equal(a.kind, "answer", q);
+    assert.equal(a.kind, "missing", q);
+    assert.match(a.say, /^We don’t have exactly that\.$/);
+    assert.match(a.near.question, near);
+  }
+  // Hawaii's island is no hamlet in Virginia, and not the whole country either.
+  const island = await ask("Big Island population");
+  assert.deepEqual([island.kind, island.place], ["choose", undefined]);
+  assert.match(island.say, /could not match the full name/);
+});
+test("raised or not, when there is one year", async () => {
+  // Whether they raised it was decided by somebody, and no number says it.
+  const did = await ask("did cookeville raise property taxes this year and what is the money going to");
+  assert.deepEqual([did.kind, did.say, did.word], ["missing", "We don’t have what was decided.", undefined]);
+  // Wisconsin counts this tax itself. In Kansas only the Census Bureau does, and that count is wrong too often to be the answer.
+  for (const [q, kind] of [
+    ["how much has Eau Claire Wisconsin raised property taxes in the last 5 years", "answer"],
+    ["how much has the city of salina raised property taxes in the last 5 years", "missing"],
+  ]) {
+    const a = await ask(q);
+    assert.equal(a.kind, kind, q);
     assert.match(a.link, /\/ask\/property-tax$/);
     assert.match(a.instead, /^We can’t say if it went up or down/);
   }
@@ -74,7 +103,8 @@ test("who has it when we don't", async () => {
   );
   assert.deepEqual([break_.kind, break_.place.id], ["answer", "fl/polk-county"]);
   assert.equal((await ask("who is the mayor of alsip il")).missing.who, "The Village of Alsip");
-  assert.equal((await ask("trash day in cherry hill nj")).missing.who, "Cherry Hill Township");
+  // In many towns a company picks it up, so nobody is named.
+  assert.equal((await ask("trash day in cherry hill nj")).missing.who, "");
   // A page only when somebody opened it.
   const vote = await ask("did texas vote for trump");
   assert.match(vote.missing.url, /sos\.texas\.gov/);
@@ -178,5 +208,25 @@ test("a question about schools never gets a town's fire trucks, and its link ope
     if (!a.link) continue;
     const same = await answerAt(env, a.link, async () => true);
     assert.deepEqual([same.question, same.say], [a.question, a.say], q);
+  }
+});
+test("with the switch on careful, a word left over gives no number, and the right question is one tap away", async () => {
+  for (const [q, link, more] of [
+    ["how much do cops make in eugene oregon", "/or/eugene/ask/police-pay"],
+    ["how much does winneshiek county spend on gravel roads and bridges", "/ia/winneshiek-county/ask/roads"],
+    [
+      "why are my property taxes so high on my rental house in saginaw",
+      "/mi/saginaw/ask/property-tax-why",
+      { state: "mi" },
+    ],
+    ["Seattle homeless spending", "/wa/king-county/ask/homeless"],
+    ["mosquito control spending Monroe County, Florida", "/fl/monroe-county/ask/health"],
+  ]) {
+    const a = await answerTo({ ...held, BOX: "careful" }, { q, ...more }, async () => true);
+    assert.equal(a.kind, "unsure", q);
+    assert.ok(
+      a.offers.some((o) => o.link === link),
+      `${q}: ${a.offers.map((o) => o.link).join(" ")}`,
+    );
   }
 });

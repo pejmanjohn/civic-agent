@@ -1,13 +1,14 @@
+import { withoutPayOfOne } from "./alone.ts";
 import { cardFor } from "./cards.ts";
 import { immediate, paired, stateRank } from "./questions.ts";
 import { recordFor } from "./vocabulary.ts";
 import { z } from "zod";
 import { locate, normalize, weak, type Place, ranBy } from "./lookup.ts";
 import { stateSearch, type Result } from "./search.ts";
-import { untested, waterIn } from "./water.ts";
+import { knownBy, untested, waterIn } from "./water.ts";
 import { pages } from "./routes.ts";
 import { UserError } from "./errors.ts";
-import type { Databases } from "./data.ts";
+import { stillTheirs, withoutLost, type Databases } from "./data.ts";
 import {
   answerFor,
   compares,
@@ -29,6 +30,8 @@ import { aboutCongress, congress, represented } from "./congress.ts";
 import { councilRecord, placeInCouncil } from "./council.ts";
 import { itemOn, taxQuestion, taxRules } from "./taxes.ts";
 import { both, inLegislature, legislature } from "./legislature.ts";
+import { nothing as gone } from "./steady.ts";
+import { unsureLine } from "./unsure.ts";
 
 const records = [
   "officials",
@@ -219,7 +222,7 @@ export function changeWarning(value: number, previous: number | null) {
 
 export async function readPlace(env: Databases, id: string, query = "", record?: string, filter = false) {
   const db = env.DB_us;
-  const [card, row] = await Promise.all([
+  const [found, row] = await Promise.all([
     cardFor(env.ASSETS, id),
     db
       .prepare(
@@ -229,6 +232,10 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
       .first<{ pk: number; population_year: string; facts: string | null; stateName: string }>(),
   ]);
   if (!row) throw new UserError("Unknown place. Give its name and state, or its exact id.");
+  const card = await withoutLost(env, { ...found, id });
+  const near = [id, card.state, ...(card.county ?? "").split("|")];
+  const theirs = async <T extends { url: string }>(list: T[]) =>
+    (await Promise.all(list.map(async (x) => ((await stillTheirs(env, x.url, ...near)) ? [x] : [])))).flat();
   const { pk, population_year } = row;
   const terms = new Set(words(query).filter((w) => !words(card.name).includes(w)));
   const score = (text: string, type: string) =>
@@ -292,7 +299,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     .bind(pk, covered ? 0 : 1, year ?? null, year ?? null, year ? "FY" + year : "")
     .all<National>();
   const sources = new Map(card.sources.map((s) => [s.id, s]));
-  const links = Object.entries({ ...card.squares, about: card.about })
+  const official = Object.entries({ ...card.squares, about: card.about })
     .flatMap(([kind, square]) =>
       (square.sources ?? []).flatMap((source_id) => {
         const source = sources.get(source_id);
@@ -304,7 +311,10 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
         Number(b.record === record) - Number(a.record === record) || Number(!!b.none) - Number(!!a.none),
     )
     .slice(0, 6);
-  const leads = card.leads.filter((l) => !record || l.record === record).slice(0, 4);
+  const [links, leads] = await Promise.all([
+    theirs(official),
+    theirs(card.leads.filter((l) => !record || l.record === record).slice(0, 4)),
+  ]);
   const evidence = (f: National) => [f.label, f.measure_id.split("/").at(-1), f.category].join(" ");
   const relevance = (f: National) =>
     score(evidence(f), f.record) +
@@ -314,7 +324,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     (f.measure_id.endsWith("/estimated_share") ? -5 : 0) +
     (query.includes(f.measure_id) ? 100 : 0) +
     (f.unit === "usd" && /cost|spend|paid|pay|money/i.test(query) ? 4 : 0);
-  const national = numbers.results
+  const national = withoutPayOfOne(numbers.results, (f) => f.measure_id)
     .filter(
       (f) =>
         !f.measure_id.includes("/margin_") && (!f.category || words(f.category).some((t) => terms.has(t))),
@@ -330,10 +340,17 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     )
     .sort((a, b) => relevance(b) - relevance(a))
     .slice(0, 4)
-    .map(({ previous, ...f }) => ({ ...f, government_id: id, warning: changeWarning(f.value, previous) }));
+    .map(({ previous, ...f }) => ({
+      ...f,
+      government_id: id,
+      warning: changeWarning(f.value, previous),
+      how_known: undefined as string | undefined,
+    }));
   for (const f of national)
-    if (f.record === "results")
+    if (f.record === "results") {
       f.warning = (await untested(db, id, f.measure_id, f.category, f.period)) ?? f.warning;
+      f.how_known = await knownBy(db, id, f.measure_id, f.category);
+    }
   const surveys = [
     ...new Set(
       national.filter((f) => f.source_id === "us/about-people-and-homes").map((f) => f.source_title),
@@ -546,7 +563,9 @@ function answers(report: Report, record: string | undefined, query = "") {
   const fact = exact ?? facts.at(0);
   // What the Census Bureau filled in describes places like this one, so it is never the answer about this one.
   const counted = national.filter(
-    (f) => !(f.status === "estimated" && /^us\/(?:spending-governments|services-)/.test(f.measure_id)),
+    (f) =>
+      !(f.status === "estimated" && /^us\/(?:spending-governments|services-)/.test(f.measure_id)) &&
+      !unsureLine(f.measure_id, f.category, report.place.kind),
   );
   return { exact, fact, number: counted.at(0), any: !!fact || national.length > 0 };
 }
@@ -568,9 +587,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       : undefined,
     wantedHere(env, visit, chosen.id).catch(() => undefined),
     input.record === "officials" && !input.text ? represented(db, chosen) : undefined,
-    input.record === "officials" && !input.text
-      ? inLegislature(env, chosen).catch(() => undefined)
-      : undefined,
+    input.record === "officials" && !input.text ? inLegislature(env, chosen).catch(gone) : undefined,
   ]);
   // What the state's law says about homes holds in every town of it.
   const law =
@@ -583,7 +600,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
             about: ["value-taxed", "yearly-rise", "own-home", "over-65", "appeal", "sales-tax"],
             sales: true,
           },
-        ).catch(() => undefined)
+        ).catch(gone)
       : undefined;
   const missed =
     !inState &&
@@ -591,7 +608,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     !items.entries.length &&
     !available?.figures?.length &&
     !answers(report, input.record).any
-      ? await notHere(env, visit, { place: chosen.id, record: input.record! }).catch(() => undefined)
+      ? await notHere(env, visit, { place: chosen.id, record: input.record! }).catch(gone)
       : undefined;
   const summary = missed
     ? missed.say
@@ -783,7 +800,7 @@ function headline(
   )
     return "National records cover " + topic + " for " + where + ".";
   if (!record && query && unmatched.length)
-    return `We don’t have anything on “${unmatched.slice(0, 4).join(" ")}” for ${where}.${report.place.website ? ` Its own site is ${report.place.website}.` : ""} Here is what we do have.`;
+    return `We don’t have anything on “${unmatched.slice(0, 4).join(" ")}” for ${where}.${report.place.website ? ` Its website is ${report.place.website}.` : ""} Here is what we do have.`;
   if (!record) return "Here are the records available for " + where + " (" + kind + ").";
   if (report.squares.in.includes(record))
     return where + " has " + topic + " records, but no exact match for this question.";
@@ -798,6 +815,7 @@ function inferredRecord(query: string) {
 /** One state's database can be down while the national one answers. Then the rest is still worth saying. */
 function broken(error: unknown): Result {
   if (error instanceof UserError) throw error;
+  gone(error);
   console.error("state database", error instanceof Error ? error.message : error);
   return { unmatched: [] };
 }
@@ -836,21 +854,18 @@ const money = (v: number) =>
 export async function searched(env: Databases, query: string, visit: Visit) {
   const found = await findAnswers(env, query, visit);
   if (!("alternatives" in found)) return found;
-  const beside = await compared(env, query, found, visit).catch(() => undefined);
+  const beside = await compared(env, query, found, visit).catch(gone);
   if (beside) return beside;
   if (!("place" in found)) return found;
   if (!asksChange(query)) {
     const others = found.alternatives as Place[];
     if (!unclear(found) || !others.length || others.length > 3 || "answer" in found) return found;
-    const each = await forEach(env, [found.place.id, ...others.map((p) => p.id)], query).catch(
-      () => undefined,
-    );
+    const each = await forEach(env, [found.place.id, ...others.map((p) => p.id)], query).catch(gone);
     return each ? { ...found, summary: each } : found;
   }
   const place = await one(env.DB_us, found.place.id);
   const { runs } = found as { runs?: { city: string } };
-  const over_time =
-    place && (await overTime(env, { ...place, city: runs?.city }, query).catch(() => undefined));
+  const over_time = place && (await overTime(env, { ...place, city: runs?.city }, query).catch(gone));
   if (!over_time) return found;
   const own = "answer" in found ? found.answer : undefined;
   return {
@@ -877,7 +892,7 @@ export async function findAnswers(env: Databases, query: string, visit: Visit) {
   const legislators = sits || taxes ? undefined : await legislature(env, query);
   if (legislators && "not_held" in legislators) {
     const state = legislators.place.id.split("/")[0];
-    const missed = await notHere(env, visit, { place: state, record: "officials" }).catch(() => undefined);
+    const missed = await notHere(env, visit, { place: state, record: "officials" }).catch(gone);
     if (!missed) return legislators;
     return {
       ...legislators,
@@ -893,9 +908,7 @@ export async function findAnswers(env: Databases, query: string, visit: Visit) {
   if ("told" in found) delete found.told;
   const place = "place" in found ? found.place : undefined;
   // "Which cities spend the most on police?" asks for a list. "What does my city spend the most on?" has a page.
-  const country = whichOnes(query)
-    ? undefined
-    : await countryAnswer(env.ASSETS, query, place).catch(() => undefined);
+  const country = whichOnes(query) ? undefined : await countryAnswer(env.ASSETS, query, place).catch(gone);
   if (!country) return found;
   if ("answer" in found && found.answer) return { ...found, country_answer: country };
   if (place && !unclear(found)) {
@@ -1135,9 +1148,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
   const alternatives = sure && other ? [] : others;
   // A city's own taxes are dated items with a sentence each.
   const item =
-    record === "taxes" && !alternatives.length
-      ? await itemOn(env, chosen, query).catch(() => undefined)
-      : undefined;
+    record === "taxes" && !alternatives.length ? await itemOn(env, chosen, query).catch(gone) : undefined;
   const itself = item && `${chosen.name}, ${item.title}: ${item.text}`;
   if (itself) for (const key of ["figures", "next", "pages"] as const) delete result[key];
   // A question that could mean two places says nothing about what either one is missing.
@@ -1172,7 +1183,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
           ? undefined
           : await one(db, id)
               .then((p) => p && justThis(env, { ...p, city: runs?.city }, query))
-              .catch(() => undefined)) ??
+              .catch(gone)) ??
         answers(report, record, query).fact?.say)
       : undefined;
   const missed =
@@ -1192,7 +1203,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
           visit,
           { place: id, record: aboutTax ? "taxes" : record! },
           !aboutTax && gap?.endsWith("tax") ? undefined : gap,
-        ).catch(() => undefined)
+        ).catch(gone)
       : undefined;
   const assumption = !other ? "Assuming Washington because this matches its state records." : undefined;
   const evidence = [

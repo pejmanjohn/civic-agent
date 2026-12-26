@@ -49,7 +49,9 @@ def sort(pulls, book, day):
     states = {source.source_id(f).split("/")[0] for f in source.folders()}
     for p in pulls:
         want = standing.labels(p)
-        if p.draft or "waiting on contributor" in want:
+        if p.flows and not p.draft:              # GitHub runs the check that the pull request brings. Its green says what it wants to say.
+            found["judge"].append((p, "It changes something in .github, where the checks are, or more files than we are shown. Its green check can be its own. Read those lines before you merge it, or close it."))
+        elif p.draft or "waiting on contributor" in want:
             found["wait"].append((p, "author"))
         elif not p.result:
             found["wait"].append((p, "check"))
@@ -158,7 +160,7 @@ def yesterday(live_file, history, day):
 
 def doubted(book, at):
     """Published records where a second agent found something else. These come before everything."""
-    odd = sorted({d["source"] for d in ledger.recent(book["done"], "read", 90, at) if d["pull"] is None and d["verdict"] != "agrees"} - set(ledger.held(book)))
+    odd = sorted({d["source"] for d in ledger.recent(book["done"], "read", 90, at) if d["pull"] is None and d["verdict"] not in standing.FINE} - set(ledger.held(book)))
     return [f"### {len(odd)} published record{'s' * (len(odd) != 1)} in doubt", "An agent read the document again and found something else.", "",
             *(f"- [{name}](https://civic.sh/{name})" for name in odd[:20]), ""] if odd else []
 
@@ -279,7 +281,7 @@ def last_month():
 
 def websites(found):
     """The monthly file, or a ValueError. Every address in it has to be one of ours, because the job that wrote it had visited strangers."""
-    good = type(found) is dict and set(found) == {"at", "looked", "first", "new", "dead"} and re.fullmatch(r"\d{4}-\d\d-\d\dT[\d:]{8}Z", str(found["at"])) and type(found["looked"]) is int
+    good = type(found) is dict and set(found) | {"sent"} == {"at", "looked", "first", "new", "dead", "sent"} and type(found.get("sent", {})) is dict and re.fullmatch(r"\d{4}-\d\d-\d\dT[\d:]{8}Z", str(found["at"])) and type(found["looked"]) is int
     good = good and type(found["dead"]) is dict and type(found["new"]) is list and all(type(i) is str and i in found["dead"] for i in found["new"])
     for place, said in found["dead"].items() if good else ():
         good = good and type(said) is dict and set(said) == {"site", "what"} and said["what"] in DEAD and registry.place(place) is not None
@@ -289,20 +291,20 @@ def websites(found):
 
 
 # Every reason that registry/websites.py gives. A file with another one is refused.
-DEAD = ("There is no website by that name.", "The name is for sale.", "Nothing answers.", "Somebody else has the name now, for bets or worse.")
+DEAD = ("There is no website by that name.", "That page is gone.", "Nobody has put a page there.", "Nothing answers.", "The name is for sale.", "Somebody else has the name now, for bets or worse.", "It leads to somebody else's page now.")
 
 
 def monthly_lines(found):
-    """Official websites that stopped opening. One that somebody has put right since then is gone from the list."""
+    """Official websites that stopped opening, or that belong to somebody else now. One that somebody has put right since then is gone from the list."""
     if not found:
         return []
     still = {i: said for i, said in found["dead"].items() if registry.place(i).website == said["site"]}
     new = sorted((i for i in still if i in found["new"]), key=lambda i: -(registry.place(i).population or 0))
     if not still:
         return []
-    how = "don't open" if found["first"] else "stopped opening"
+    how = ("isn't theirs any more" if len(new) == 1 else "aren't theirs any more") if found["first"] else "was lost this month" if len(new) == 1 else "were lost this month"
     return [f"<details><summary>{len(new):,} official website{'s' * (len(new) != 1)} {how}, of {found['looked']:,} we opened on {found['at'][:10]}.</summary>", "",
-            f"The largest come first. {len(still):,} in all don't open. To take them out, so that a page offers a search and never a dead link, download `websites` from the run and write "
+            f"The largest come first, {len(still):,} in all. No page of ours shows these addresses any more. To take them out of the registry as well, download `websites` from the run and write "
             "`python3 -I registry/websites.py take websites.json`.", "",
             table((), [[literal(i, 120), literal(still[i]["site"], 200), still[i]["what"]] for i in new[:40]]), "</details>"]
 

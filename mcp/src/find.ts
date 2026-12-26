@@ -8,14 +8,19 @@ import { UserError } from "./errors.ts";
 import type { Databases } from "./data";
 import { normalize } from "./lookup.ts";
 import { askLine, notHere, type Visit } from "./help.ts";
+import { fits, spokenDoor } from "./offices.ts";
+import { alarm, calmInWords, inWords, lineInWords, personal } from "./alarm.ts";
 import { ask } from "./live.ts";
-import { ownFigure, stateFigure } from "./own-file.ts";
+import { foretold, ofThatYear, ownFigure, stateFigure } from "./own-file.ts";
 import { searched } from "./place.ts";
 import { immediate } from "./questions.ts";
 import { reads } from "./reads.ts";
-import { rulesOn, taxQuestion } from "./taxes.ts";
+import { oneTax, rulesOn, taxQuestion } from "./taxes.ts";
+import { owned } from "./used.ts";
 import { filler } from "./wording.ts";
 import { closest, holding, narrower, straight, tell, type Is, type Straight, type Told } from "./straight.ts";
+import { nothing } from "./steady.ts";
+import { nothingOn } from "./unheld.ts";
 
 /* find_data: the one meaning of a question first, with the number it stands on, and then what the older search finds around
    it. Whatever that finds about something else stays out, or an agent could pass on the wrong number. */
@@ -160,6 +165,17 @@ export const asksHowTheyVoted = (query: string) =>
   /\bvot(?:e|ed|es|ing)\b/i.test(query) &&
   (aboutCongress(query) || /\b(?:act|bill|h\.? ?r\.?|law)\b/i.test(query));
 export async function findData(env: Databases, query: string, visit: Visit) {
+  // An AI passes on what somebody wrote to it. Whoever is in trouble hears a number to call, and nothing else.
+  const heard = alarm(query);
+  if (heard?.sure) return { summary: inWords(heard) };
+  const found = await dataFor(env, owned(query), visit);
+  if (heard) return { if_somebody_needs_help: lineInWords(heard.es), ...found };
+  // The ear can miss somebody. So whoever writes about a person and gets nothing gets the numbers all the same.
+  return foundNothing(found) && personal(query) ? { if_somebody_needs_help: calmInWords(query), ...found } : found;
+}
+const foundNothing = ({ meaning, answer, entries }: Loose) =>
+  (meaning as Is | undefined)?.value === undefined && !answer && !(entries as unknown[] | undefined)?.length;
+async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loose> {
   // A council's own record answers with names and dates, where the rest of this looks for one number.
   if (!immediate(query) && (!aboutCongress(query) || councilRecord(query) || bySeat(query))) {
     const council = await askCouncil(env, query).catch((error) => (visit.failed?.(error), undefined));
@@ -205,7 +221,13 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   // A place's own file can hold something narrower, a later year, or a thing that no national record has.
   const own = settled(before, s.topic);
   const its = own && !own.measure_id.startsWith("us/");
-  if (s.kind === "missing" && s.maybe && its) return withMeaning(before);
+  if (
+    s.kind === "missing" &&
+    s.maybe &&
+    its &&
+    fits.holds(s.missing!.id, s.missing!.record, `${own.measure_id} ${own.category}`)
+  )
+    return withMeaning(before);
   // "How did Amherst vote on data centers" is about its council, when its votes are here and one of them fits.
   const entries = before.entries as { record: string; source_id: string }[] | undefined;
   if (
@@ -219,18 +241,40 @@ export async function findData(env: Databases, query: string, visit: Visit) {
     const theirs = await ownFigure(env, s.book, s.missing!);
     if (theirs) return { ...withMeaning(theirs.found), question: theirs.question };
   }
+  // "Tacoma utility revenue": each word is in the name of that number, and only the listener heard something wider. And a
+  // budget that was approved for next year is known already.
+  // Buffalo's file has the property tax of its schools, and that is no income tax.
+  const exactly = settled(before);
+  const tax = oneTax(query);
+  const named = ((before.reported ?? []) as { measure_id: string; label: string }[]).find(
+    (r) => r.measure_id === exactly?.measure_id,
+  );
+  if (
+    ((s.plain?.heard || s.kind === "missing") &&
+      exactly &&
+      !exactly.measure_id.startsWith("us/") &&
+      (!tax || tax.test(named?.label ?? ""))) ||
+    (s.missing?.id === "ahead" && its && foretold(query, s.plain?.period))
+  )
+    return withMeaning(before);
   if (own && s.kind === "missing" && s.leftover?.length && s.missing!.id === "narrower") {
     const wide = s.missing!.near ? await closest(env, s.book!.id, s.missing!.near) : undefined;
     if (!wide || wide.is.measure_id !== own.measure_id || (wide.is.category ?? "") !== own.category)
       return withMeaning(before);
+  }
+  // The year that somebody asked for is in the place's own budget or its state's file, though the country's has others.
+  const year = s.plain?.period;
+  if (s.book && s.topic && year && (s.missing?.id === "ahead" || s.told?.gone)) {
+    const then = await ofThatYear(env, s.book, s.topic.id, year);
+    if (then) return { ...around(before, s, undefined), ...withMeaning(then.figure) };
   }
   if (its && s.kind === "answer" && s.told && (s.told.gone || s.book?.id === "wa"))
     return withMeaning(before);
   // A council that isn't here. Which record that is counts, and not whose name was in the question.
   const sits = councilRecord(query);
   if (s.kind === "missing" && s.book && sits && (!s.missing?.record || s.missing.id === "results")) {
-    const id = (await councilPlace(env, query).catch(() => undefined)) ?? s.book.id;
-    const no = await notHere(env, visit, { place: id, record: sits }).catch(() => undefined);
+    const id = (await councilPlace(env, query).catch(nothing)) ?? s.book.id;
+    const no = await notHere(env, visit, { place: id, record: sits }).catch(nothing);
     if (no) return { ...around(before, s, undefined), summary: no.say, not_here: sits, help: no.help };
   }
   if (s.kind === "missing") return missing(env, s, before, visit);
@@ -317,8 +361,11 @@ const countiesOf = (b: Book) =>
     )
     .join(" and ");
 type Named = { t: Told; b: Book };
+/** Its name and state, and its county when another one here is called the same. */
+const apart = (b: Book, all: Book[]) =>
+  `${titleOf(b)}${all.some((o) => o.id !== b.id && titleOf(o) === titleOf(b)) ? `, in ${countiesOf(b)}` : ""}`;
 const forOne = ({ t, b }: Named, all: Book[]) =>
-  `${titleOf(b)}${all.some((o) => o.id !== b.id && titleOf(o) === titleOf(b)) ? `, in ${countiesOf(b)}` : ""}: ${[spoken(t), plainText(t.line)].filter(Boolean).join(" ")}`;
+  `${apart(b, all)}: ${[spoken(t), plainText(t.line)].filter(Boolean).join(" ")}`;
 /** The same question for the other places with the name somebody gave. */
 async function theOthers(env: Databases, s: Straight): Promise<{ t?: Told; b: Book }[]> {
   if (!s.topic || !s.others?.length) return [];
@@ -348,7 +395,7 @@ async function each(env: Databases, s: Straight, before: Loose) {
     ...(lookUp(told.is) && { next: lookUp(told.is) }),
     ...(told.source && { source: told.source }),
     ...around(before, s, told.is),
-    ...(!before.clarify && { clarify: `Which do you mean: ${all.map(titleOf).join(" or ")}?` }),
+    ...(!before.clarify && { clarify: `Which do you mean: ${all.map((b) => apart(b, all)).join(" or ")}?` }),
     unmatched: [],
   };
 }
@@ -357,11 +404,6 @@ async function each(env: Databases, s: Straight, before: Loose) {
 async function missing(env: Databases, s: Straight, before: Loose, visit: Visit) {
   const m = s.missing!;
   const b = s.book;
-  const title = !b
-    ? "any place"
-    : ["state", "country"].includes(b.kind)
-      ? b.name
-      : `${b.name}, ${b.place.stateName}`;
   if (b && m.record && m.record !== "payments")
     visit.ctx.waitUntil(ask(env, visit.address, { place: b.id, record: m.record }));
   const [near, others] = await Promise.all([
@@ -369,20 +411,24 @@ async function missing(env: Databases, s: Straight, before: Loose, visit: Visit)
     m.id === s.topic?.id ? theOthers(env, s) : ([] as { t?: Told; b: Book }[]),
   ]);
   const more = others.filter((r): r is Named => !!r.t);
+  const same = b ? [b, ...others.map((r) => r.b)] : [];
+  const title = !b ? "any place" : ["state", "country"].includes(b.kind) ? b.name : apart(b, same);
   const words = m.what === narrower ? (s.leftover ?? []).slice(0, 4).join(" ") : "";
   const what = words ? `anything on “${words}” for` : m.what;
   return {
     summary: [
-      s.told ? said(s.told, s.runs) : [s.runs, `We don’t have ${what} ${title}.`].filter(Boolean).join(" "),
+      s.told
+        ? said(s.told, s.runs)
+        : [s.runs, m.says ?? `We don’t have ${nothingOn(what)} ${title}.`].filter(Boolean).join(" "),
       m.say,
-      m.keeper?.say ?? (b && "We don’t have a working address for its site."),
+      m.door && spokenDoor(m.door),
       m.record === "payments"
         ? "Lists of payments can hold private names, so only maintainers add them."
         : b && m.record && "Anyone can add it. The line to paste is in help.",
       ...more.map((r) => forOne(r, [r.b])),
       more.length > 0
         ? "Which one do you mean?"
-        : others.length > 0 && `Or do you mean ${others.map((r) => titleOf(r.b)).join(" or ")}?`,
+        : others.length > 0 && `Or do you mean ${others.map((r) => apart(r.b, same)).join(" or ")}?`,
     ]
       .filter(Boolean)
       .join(" "),
@@ -399,11 +445,13 @@ async function missing(env: Databases, s: Straight, before: Loose, visit: Visit)
             covers: "nothing, because we don’t have it",
           },
         }),
-    ...(m.keeper?.url && { official: { name: m.keeper.name, url: m.keeper.url } }),
+    ...(m.door?.who && m.door.url && { official: { name: m.door.who, url: m.door.url } }),
     search:
-      m.keeper && !m.keeper.url
-        ? `We don’t hold this. Search the web for it, starting with the official website of ${m.keeper.name}.`
-        : "We don’t hold this. Search the web for it, starting with the official address.",
+      m.door?.who && !m.door.url
+        ? `We don’t hold this. Search the web for it, starting with the official website of ${m.door.who.replace(/^The /, "the ")}.`
+        : m.door?.who
+          ? "We don’t hold this. Search the web for it, starting with the official address."
+          : "We don’t hold this, and we don’t know whose job it is. Search the web for it, and say so if you can’t find out.",
     ...(near && {
       closest: {
         question: near.question,

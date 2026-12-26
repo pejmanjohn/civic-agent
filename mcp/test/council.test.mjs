@@ -710,7 +710,7 @@ test("the server answers in one call, and says so when a council isn't here", as
     [
       "What is on the city council agenda in Tulsa, Oklahoma next week?",
       "meetings",
-      /^We don’t have council and board meetings in Tulsa, Oklahoma\./,
+      /^We don’t have anything on council and board meetings in Tulsa, Oklahoma\./,
     ],
   ]) {
     const none = await call("find_data", { query });
@@ -753,7 +753,7 @@ test("the box gives the same answers with a picture to draw, each at an address 
   assert.equal(split.word, undefined);
   assert.match(
     split.line,
-    /No: Mara Quill\. This vote is from the clerk.s notes\. The city.s list of votes says it failed, 3 to 4\.$/,
+    /No: Mara Quill\. From the clerk.s notes\. The city.s own list says it failed, 3 to 4\.$/,
     "the link leads to a list that says the opposite",
   );
   assert.equal(split.council.named, true);

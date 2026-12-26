@@ -1,0 +1,188 @@
+govid	name	county	kind	owed_2025	last_year	nearest
+DFW	Dallas-Fort Worth Int Airport	Dallas-Tarrant	CITY	7675155000	2025	
+015-201-11	Bexar County Hospital District (University Health System)	Bexar	HHD	1247585000	2025	
+101-201-12	Harris County FCD	Harris	WD	1211870000	2025	
+101-202-11	Harris County Hospital District	Harris	HHD	1064940000	2025	
+071-202-11	El Paso County Hospital District	El Paso	HHD	589225000	2025	tx/districts/el-paso-county-housing-authority tx/districts/el-paso-city-housing-authority
+057-201-11	Dallas County Hospital District	Dallas	HHD	511285000	2025	tx/districts/dallas-county-utility-and-reclamation-district
+220-203-11	Tarrant County Hospital District	Tarrant	HHD	435595000	2025	
+220-201-48	Viridian MMD	Tarrant	WD	318356000	2025	
+036-201-09	Cedar Port Navigation & ID	Chambers	WD	308745000	2025	
+101-213-09	Harris County ID 18	Harris	WD	213515000	2025	tx/districts/harris-county-mud-18
+227-201-11	Travis County Healthcare District	Travis	HHD	157670000	2025	
+101-208-48	Generation Park Management District	Harris	WD	144380000	2025	
+061-201-48	Highway 380 MMD 01	Denton	WD	137235000	2025	
+043-unk	North Parkway MMD 1	Collin	WD	127668000	2025	tx/districts/north-collin-county-mud-1
+249-000-HA	Decatur Hospital Authority	Wise	HHD	106556000	2025	
+170-297-04	Conroe MMD 1	Montgomery	WD	101495000	2025	
+237-201-10	Waller County RID 01	Waller	WD	101370000	2025	tx/districts/waller-county-mud-1
+061-202-48	Northlake MMD 1	Denton	WD	99710000	2025	tx/districts/northlake-fwsd-1-of-denton-county
+094-000-HB	Joint Guadalupe County-City of Seguin Hospital Board of Managers	Guadalupe	HHD	97735000	2025	
+004-901-02	Aransas County ISD	Aransas	ISD	81807000	2025	
+036-202-09	Chambers County ID 2	Chambers	WD	76670000	2025	
+057-203-28	Dallas County U&RD	Dallas	WD	76430000	2025	
+015-005-OT	Brooks Development Authority	Bexar	OSD	75808061	2025	
+079-204-48	Fort Bend County Management District 1	Fort Bend	WD	75200000	2025	tx/districts/fort-bend-emergency-services-district-1
+107-201-48	Lake View Management & Development District	Henderson	WD	70280000	2025	
+036-000-WDA	Gulf Coast Auth	Chambers	WD	69820000	2025	
+079-000-HA	OakBend Medical Center	Fort Bend	HHD	68244367	2025	
+101-732-04	Harris County MUD 165 Defined Area 2	Harris	WD	66485000	2025	
+101-668-04	Harris-Brazoria County MUD 509	Harris	WD	62765000	2025	tx/districts/harris-county-mud-509
+227-208-19	Travis County WCID 17 (A)	Travis	WD	61880000	2025	tx/districts/travis-co-water-control-and-improvement-district-17
+015-201-09	Cibolo Canyons Special ID	Bexar	OSD	55090000	2025	
+057-000-XX	University Hills MMD	Dallas	WD	52984000	2025	
+079-399-04	Katy West MUD	Fort Bend-Waller	WD	52125000	2025	
+079-201-48	Sienna Plantation Management District	Fort Bend	WD	46095000	2025	
+061-219-04	Tradition MUD 2B of Denton County	Denton	WD	43720000	2025	tx/districts/tradition-mud-2b tx/districts/denton-county-fresh-water-supply-district-2-b
+084-SD	Westwood Management District	Galveston	WD	42475000	2025	
+170-313-04	East Montgomery County MUD 12	Montgomery	WD	40595000	2025	
+086-000-HA	Fredericksburg Hospital Authority	Gillespie	HHD	40000000	2025	
+101-715-04	Harris County MUD 165 Defined Area 1	Harris	WD	39945000	2025	
+079-205-48	Missouri City Management District 1	Fort Bend	WD	37730000	2025	
+101-210-09	Harris County ID 1	Harris	WD	35290000	2025	tx/districts/harris-county-fresh-water-supply-district-1b
+129-001-04	Club MMD 1	Kaufman-Rockwall	WD	33466000	2025	
+101-206-48	Lower Kirby Pearland Management District	Harris	WD	31385000	2025	
+061-204-48	Northlake MMD 2	Denton	WD	31350000	2025	
+227-214-19	Travis County WCID 17 (B) Steiner Ranch	Travis	WD	30635000	2025	
+015-207-09	Westpointe Special ID	Bexar	WD	30505000	2025	
+101-219-09	Harris County ID 14	Harris	WD	30100000	2025	
+163-201-13	Redbird Ranch WCID 2	Medina, Bexar	WD	29920000	2025	tx/districts/redbird-ranch-fwsd-2
+246-242-04	Siena MUD 2	Williamson	WD	29020000	2025	
+101-201-33	Harris County Department of Education	Harris	OSD	28960000	2025	
+220-000-21	Benbrook WA	Tarrant	WD	27785000	2025	
+079-000-MUD2	Fort Bend County MUD 214	Fort Bend	WD	26730000	2025	
+237-XXX-00	East Waller County Management District	Waller	WD	25634000	2025	
+079-388-04	Fort Bend County MUD 198	Fort Bend	WD	25540000	2025	
+101-MHIDD	Harris Center for MHIDD	Harris	HHD	24745000	2025	
+232-201-15	Southwest Texas JCD	Uvalde-Real-Zavala	CCD	24220000	2025	
+XXX-XXX-XX	Elm Ridge WCID	Denton	WD	23835000	2025	
+079-201-08	Fort Bend County DD	Fort Bend	WD	21645000	2025	tx/districts/west-fort-bend-water-authority tx/districts/fort-bend-subsidence-district
+015-003-OT	Port Authority of San Antonio	Bexar	OSD	21510000	2025	tx/districts/san-antonio-housing-authority
+170-297-48	Valley Ranch Town Center Management District	Mongtomery	WD	21485000	2025	
+079-208-48	Arcola MMD 01	Fort Bend	WD	21135000	2025	
+246-204-10	Somerset Hills Road District 4	Williamson	OSD	20695000	2025	
+237-221-04	Waller County MUD 35	Waller	WD	20380000	2025	
+170-208-05	Woodlands Road UD 1 The	Montgomery	OSD	19715000	2025	tx/districts/woodlands-mud-1
+116-201-48	Caddo Mills MMD 01	Hunt	WD	19535000	2025	
+031-001-21	Southmost Regional WA	Cameron	WD	17945000	2025	tx/districts/southmost-regional-water-district
+237-201-09	Waller County ID 2	Waller	WD	17450000	2025	
+170-325-04	Montgomery County MUD 174	Montgomery	WD	16865000	2025	
+126-XXX	Joshua Farms MMD 1	Johnson	WD	16577000	2025	
+101-205-48	West Ranch Management District	Harris	WD	16355000	2025	
+204-904-02	Shepherd ISD	San Jacinto	ISD	15920000	2025	tx/schools/shepherd
+172-001-25	Northeast Texas MWD	Morris	WD	14943893	2025	
+119-201-11	Jack County Hospital District	Jack	HHD	14675000	2025	
+170-302-04	Audubon MUD 1	Montgomery	WD	14330000	2025	
+101-001-09	East Aldine Management District	Harris	OSD	14100000	2025	
+004-201-09	Lamar ID	Aransas	WD	13990000	2025	
+070-201-XX	Midlothian MMD 2	Ellis	WD	13780000	2025	
+101-233-04	Bissonnet MUD	Harris	WD	13555000	2025	
+089-201-11	Gonzales Healthcare Systems	Gonzales	HHD	13531230	2025	
+227-218-19	Travis County WCID 17 (D) Flintrock Ranch Estates	Travis	WD	13275000	2025	
+225-201-11	Titus County Memorial Hospital District	Titus	HHD	12751667	2025	
+084-248-04	Galveston County MUD 36	Galveston	WD	11985000	2025	
+079-209-48	Missouri City Management District 2	Fort Bend	WD	11725000	2025	
+220-207-48	Karis MMD	Tarrant	WD	11477000	2025	
+101-222-09	Tomball Business ID 1	Harris	WD	10885000	2025	
+021-201-48	Rock Prairie Management District 2	Brazoria	WD	10645000	2025	
+011-207-04	The Colony MUD 1B	Bastrop	WD	10495000	2025	tx/districts/the-colony-mud-1f
+015-205-09	Crosswinds at South Lake Special ID	Bexar	OSD	10340000	2025	
+101-710-04	Harris County MUD 518	Harris	WD	10325000	2025	
+163-000-HA	Hondo Hospital Authority	Medina	HHD	9963000	2025	
+101-755-04	Harris County MUD 478	Harris	WD	9700000	2025	
+043-02-MHMR	Collin County MHMR Center	Collin	HHD	9630175	2025	
+208-201-11	Scurry County Hospital District	Scurry	HHD	8813000	2025	
+020-243-04	Rancho Isabella MUD	Brazoria	WD	8800000	2025	
+015-202-09	Westside 211 Special ID	Bexar	OSD	8380000	2025	
+246-202-10	Northwoods Road District 1	Williamson	OSD	8360000	2025	
+105-201-23	Driftwood CD	Hays	WD	8245000	2025	
+079-366-04	Fort Bend County MUD 168	Fort Bend	WD	7970000	2025	
+147-001-28	Bistone MWSD	Limestone	WD	7880000	2025	tx/districts/bistone-municipal-water-supply-district
+071-202-48	El Paso MMD 1	El Paso	WD	7590000	2025	tx/districts/el-paso-county-water-improvement-district-1
+011-208-04	The Colony MUD 1C	Bastrop	WD	7445000	2025	tx/districts/the-colony-mud-1f
+161-MHMR	Heart of Texas Regional MHMR Center	McLennan	HHD	7360000	2025	
+246-235-04	Brushy Creek MUD-Defined Area	Williamson	WD	7220000	2025	
+101-216-09	Harris County ID 15	Harris	WD	6790000	2025	
+227-209-10	Travis County Bee Cave Road District 1	Travis	OSD	6735000	2025	
+170-218-04	Southern Montgomery County MUD	Montgomery	WD	6650000	2025	tx/districts/southern-montgomery-mud
+170-340-04	East Montgomery County MUD 14	Montgomery	WD	6575000	2025	
+246-204-RD	Somerset Hills Road District 3	Williamson	OSD	6285000	2025	
+188-OT	Amarillo-Potter Events Venue District	Potter	OSD	6180000	2025	
+101-210-48	Fall Creek Management District	Harris	WD	6105000	2025	
+246-206-10	Avery Centre Road District #1	Williamson	OSD	5815000	2025	
+176-000-OT	South Newton Water Supply Corporation	Newton-Orange	WD	5265000	2025	
+101-219-13	Sunbelt FWSD Defined Area 1	Harris	WD	5200000	2025	
+070-201-48	Midlothian MMD 3	Ellis	WD	5105000	2025	
+108-001-04	Hidalgo County MUD 1	Hidalgo	WD	4930000	2025	tx/districts/hidalgo-mud-1 tx/districts/hidalgo-county-emergency-services-district-1
+020-231-04	Brazoria County MUD 42	Brazoria	WD	4900000	2025	
+107-910-02	La Poynor ISD	Henderson	ISD	4770000	2025	tx/poynor
+084-203-48	Kemah MMD 1	Galveston	WD	4510000	2025	
+170-321-04	Montgomery County MUD 100	Montgomery	WD	4500000	2025	
+036-201-48	Riceland Management District	Chambers	WD	4245000	2025	
+025-104-OT	Brownwood Municipal Development District	Brown	OSD	4215000	2025	
+101-201-10	Harris County Road ID 1	Harris	OSD	4075000	2025	
+246-203-10	Pearson Place Road District	Williamson	OSD	4045000	2025	
+199-206-04	Poetry Road MUD	Rockwall-Hunt	WD	4010000	2025	
+182-209-06	Possum Kingdom Water Supply Corporation	Palo Pinto	WD	3975000	2025	
+170-252-04	Clovercreek MUD	Montgomery	WD	3900000	2025	
+025-001-26	Brown County WID 1	Brown	WD	3795000	2025	tx/districts/brown-county-water-improvement-district-1
+011-210-04	Elgin MUD 2	Bastrop	WD	3500000	2025	
+101-707-04	Newport MUD Defined Area No. 1	Harris	WD	3500000	2025	
+104-201-24	North Central Texas MWA	Haskell-Knox	WD	3349000	2025	
+019-OT	Texamericas Center	Bowie	OSD	3315000	2025	
+101-220-09	Harris County ID 23	Harris	WD	3100000	2025	
+084-201-48	Galveston County Management District 1	Galveston	WD	2860000	2025	tx/districts/galveston-county-navigation-district-1 tx/districts/galveston-county-drainage-district-1
+130-201-04	Miralomas MUD	Kendall	WD	2475000	2025	
+079-387-04	Fort Bend County MUD 195	Fort Bend	WD	2355000	2025	
+011-206-04	West Bastrop Village MUD	Bastrop	WD	2250000	2025	
+079-294-04	Sienna Plantation MUD 02	Fort Bend	WD	2080000	2025	
+116-X-SUD	Ables Springs Special UD	Hunt, Van Zandt, Kaufman	WD	2078000	2025	
+221-OT	Abilene-Taylor County Events Venue District	Taylor	OSD	2025000	2025	
+073-SUD	Tri-County Special UD	Falls	WD	1451000	2025	
+031-WSC	El Jardin Water Supply Corporation	Cameron	WD	1440000	2025	
+014-201-19	Bell County WCID 2-Little River	Bell	WD	1285000	2025	tx/districts/bell-county-water-control-and-improvement-district-2 tx/districts/bell-county-mud-2
+115-201-19	Fort Hancock WCID 1	Hudspeth	WD	1273000	2025	
+221-101-12	Tuscola-Taylor County WCID 1	Taylor	WD	1148000	2025	tx/districts/tuscola-taylor-county-fresh-water-supply-district-1
+101-214-09	Airline ID	Harris	WD	1075000	2025	
+227-291-04	Onion Creek Metro Park District	Travis	OSD	1050000	2025	
+061-001-13	Denton County FWSD 01A	Denton	WD	1020000	2025	tx/districts/tradition-mud-1of-denton-county tx/districts/sanctuary-mud-1-of-denton-county
+239-201-10	Pecan Glen Road District	Washington	OSD	825000	2025	
+227-OT	Housing Authority of Travis County	Travis	OSD	567343	2025	tx/districts/travis-county-housing-authority
+178-MHMR-01	Behavioral Health Center of Nueces County	Nueces	HHD	490000	2025	
+245-001-04	Sebastian MUD 1	Willacy	WD	406500	2025	
+043-5-SUD	Marilee Special UD	Collin-Grayson	WD	175000	2025	
+161-000-HA	West Hospital Authority	McLennan	HHD	102931	2025	
+133-208-10	Lake Ingram Estates Road District	Kerr	OSD	89000	2025	
+253-000-19	San Ygnacio MUD	Zapata	WD	73000	2025	
+074-000-11	Fannin County Hospital Authority	Fannin	HHD	20691	2025	
+079-274-04	Fort Bend County MUD 108	Fort Bend	WD	0	2017	
+057-201-33	Dallas County Schools	Dallas	OSD	0	2021	tx/districts/dallas-county-utility-and-reclamation-district
+015-002-OT	Housing Authority of Bexar County	Bexar	OSD	0	2024	tx/districts/bexar-county-housing-authority
+079-286-04	Fort Bend County MUD 111	Fort Bend	WD	0	2020	
+077-201-24	Mackenzie MWA	Floyd-Briscoe-Swisher	WD	0	2023	
+079-307-04	Fort Bend County MUD 117	Fort Bend	WD	0	2017	
+174-910-02	Etoile ISD	Nacogdoches	ISD	0	2021	
+061-202-13	Denton County FWSD 01C	Denton	WD	0	2021	tx/districts/tradition-mud-1of-denton-county tx/districts/sanctuary-mud-1-of-denton-county
+227-251-04	West Travis County MUD 03	Travis	WD	0	2018	tx/districts/southeast-travis-county-mud-3
+079-207-48	Katy Management District 1	Fort Bend, Harris	WD	0	2019	
+057-201-12	Baylor Health Care System	Dallas	HHD	0	2018	
+148-903-02	Higgins ISD	Lipscomb	ISD	0	2019	
+246-201-10	Avery Ranch Road District 1	Williamson	OSD	0	2024	
+010-201-14	"Flying ""L"" Ranch PUD"	Bandera	WD	0	2017	
+061-MHMR	Denton County MHMR Center	Denton	HHD	0	2023	
+079-283-04	Fort Bend County MUD 069	Fort Bend	WD	0	2016	
+079-275-04	Fort Bend County MUD 109	Fort Bend	WD	0	2017	
+227-250-04	West Travis County MUD 05	Travis	WD	0	2024	
+079-292-04	Fort Bend County MUD 106	Fort Bend	WD	0	2017	
+071-001	El Paso County 911 District	El Paso	HHD	0	2024	
+169-000-HA	Bowie Hospital Authority	Montague	HHD	0	2017	tx/districts/bowie-water-supply-district
+148-201-11	Booker Hospital District	Lipscomb	HHD	0	2017	
+027-000-HA	Burnet County Hospital Authority	Burnet	HHD	0	2023	
+079-269-04	Fort Bend County MUD 068	Fort Bend	WD	0	2016	
+139-908-02	Roxton ISD	Lamar	ISD	0	2018	
+079-312-04	Fort Bend-Harris County MUD 4	Fort Bend +	WD	0	2018	
+229-201-11	Tyler County Hospital District	Tyler	HHD	0	2018	tx/tyler-county
+084-215-04	Galveston County MUD 13	Galveston	WD	0	2016	
+057-MHMR	Dallas Metrocare Services (MHMR)	Dallas	HHD	0	2016	
+181-SUD	Mauriceville Special UD	Orange	WD	0	2021	
+079-300-04	Fort Bend County MUD 112	Fort Bend	WD	0	2017	

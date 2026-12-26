@@ -92,7 +92,10 @@ const shape = z.object({
   /** Places whose website the owner holds back, whoever said that it is theirs. */
   websites_held: some(z.string().max(120)),
 });
-export type Written = z.infer<typeof shape>;
+export type Written = z.infer<typeof shape> & {
+  /** Nobody can say which websites are lost: there was never a file, or it came without that list. */
+  lost_unknown?: true;
+};
 export type Now = Omit<Written["now"][number], "step" | "pull" | "wanted"> & {
   step: "held" | Written["now"][number]["step"];
   pull: number | null;
@@ -116,7 +119,8 @@ const nothing: Written = {
 async function kept(env: Databases) {
   const row = await env.LIVE.prepare("SELECT json FROM kept WHERE name='live'").first<{ json: string }>();
   // One that an older Worker kept doesn't have everything.
-  return row ? { ...nothing, ...(JSON.parse(row.json) as Partial<Written>) } : nothing;
+  const said = row && (JSON.parse(row.json) as Partial<Written>);
+  return said ? { ...nothing, ...said, ...(!said.websites_lost && { lost_unknown: true as const }) } : nothing;
 }
 
 /** What the workflow wrote, or the last good copy when GitHub is silent, or an empty one when there has never been any. */
@@ -128,7 +132,11 @@ async function fromWorkflow(env: Databases): Promise<Written> {
         signal: AbortSignal.timeout(2500),
       });
       if (response.ok) {
-        const said = shape.parse(await response.json());
+        const written = (await response.json()) as { websites_lost?: unknown };
+        const said: Written = {
+          ...shape.parse(written),
+          ...(!Array.isArray(written.websites_lost) && { lost_unknown: true as const }),
+        };
         // People who asked for credit are named in the file, and never in our database. And what spoke for a page yesterday can be taken back by now,
         // so when GitHub is silent no page is proven.
         const nameless = <T,>(list: T[]) => list.map((n) => ({ ...n, by: null }));
@@ -159,6 +167,15 @@ export async function minute<T>(ctx: ExecutionContext, name: string, make: () =>
   return made;
 }
 export const file = (env: Databases, ctx: ExecutionContext) => minute(ctx, "file", () => fromWorkflow(env));
+
+/** Places whose website somebody else has by now. When that can't be known, every place counts as one, so that no website is
+    named by mistake. A server without a workflow to ask, as on a laptop, has none. */
+export async function lostWebsites(env: Databases, ctx: ExecutionContext): Promise<{ has(id: string): boolean }> {
+  const all = { has: () => true };
+  const said = await file(env, ctx).catch(() => undefined);
+  if (!env.LIVE_FILE) return new Set(said?.websites_lost);
+  return !said || said.lost_unknown || !said.at ? all : new Set(said.websites_lost);
+}
 
 export type Asked = { id: string; place: string; name: string; record: string; times: number };
 /** What enough people looked for in the last 30 days and didn't find. Counting reads every row of those days, and every page of a

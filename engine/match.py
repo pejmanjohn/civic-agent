@@ -21,7 +21,6 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from functools import lru_cache
 from itertools import islice
-from math import cos, hypot, radians
 from pathlib import Path
 
 from engine import documents, next as hand, online, registry, source
@@ -535,16 +534,8 @@ def _next_door(rows, read, kinds, counties, world):
             continue
         found = _named(said.words, kind, world)
         id = next(iter(found)) if len(found) == 1 else ""
-        if id and (home.get(key) == id or world.words[id] == said.words) and any(_far(world.of.get(c), world.of.get(county)) <= NEXT_DOOR for c in world.is_in[id]):
+        if id and (home.get(key) == id or world.words[id] == said.words) and any(registry.distance(world.of.get(c), world.of.get(county)) <= NEXT_DOOR for c in world.is_in[id]):
             row.place, row.how, row.near = id, "the same name in the next county", []
-
-
-def _far(a, b) -> float:
-    """Kilometers between the middles of two places."""
-    if not a or not b or not a.lat or not b.lat:
-        return 9e9
-    y, x = float(a.lat) - float(b.lat), (float(a.lon) - float(b.lon)) * cos(radians(float(a.lat)))
-    return hypot(x, y) * 111
 
 
 def _alike(words, kinds, county, world, many) -> list[str]:
@@ -554,7 +545,8 @@ def _alike(words, kinds, county, world, many) -> list[str]:
     if not listed or many * len(listed) > 200_000:
         return []
     scores = [(SequenceMatcher(None, text, "".join(world.words[id])).ratio() * (1 if _fits(words, world.words[id]) else .5), id) for id in listed]
-    return [id for score, id in sorted(scores, key=lambda s: (-s[0], s[1])) if score > .7]
+    # "Sienna Plantation MUD 5" is likelier Sienna's number 5 than Plantation MUD, which has none.
+    return [id for score, id in sorted(scores, key=lambda s: (_numbers(words) != _numbers(world.words[s[1]]), -s[0], s[1])) if score > .7]
 
 
 def _closest(words, kinds, county, world) -> list[str]:
@@ -565,7 +557,8 @@ def _closest(words, kinds, county, world) -> list[str]:
             hits = world.by_word.get((kind, word), ())
             for id in hits if len(hits) < 400 else ():
                 scores[id] += 1 / (1 + len(hits) ** .5)
-    ranked = [(s * (2 if county and county in world.is_in[id] else 1) * (1 if _fits(words, world.words[id]) else .4), id) for id, s in scores.items()]
+    says = lambda id: .4 if not _fits(words, world.words[id]) else 1 if _numbers(words) == _numbers(world.words[id]) else .6
+    ranked = [(s * (2 if county and county in world.is_in[id] else 1) * says(id), id) for id, s in scores.items()]
     return [id for _, id in sorted(ranked, key=lambda x: (-x[0], x[1]))[:3]]
 
 
@@ -868,6 +861,10 @@ def _report(rows, specs, id, desk) -> str:
     twice = [held for held in by_place.values() if len({r.code for r in held}) > 1]
     some(f"{len(twice):,} place{'s have' if len(twice) != 1 else ' has'} more than one row. Look at their numbers. Parts of one place are added up with \"adds\": true. If one row is already the whole, answer no for the others, and never for all of them:", twice,
          lambda held: f"{held[0].place}: " + "; ".join(_said(r) + f" {shown_name(r.code, 30)}" * (r.name not in r.code) for r in held[:3]) + f"; and {len(held) - 3} more" * (len(held) > 3))
+    # In Illinois' list 200 cities have a flag and a 0. Their rates are in a second file, and taking the row next to it gave Pekin its neighbor's.
+    nothing = [r for r in sure if not r.size]
+    if 0 < len(nothing) <= .5 * len(sure):
+        some(f"CAREFUL: {len(nothing):,} of these have a 0 or no number in the column you compare, and the others have one. Look for a flag in those rows: their number may stand in a second file or sheet. Don't take another row's:", nothing, _said)
     lost = defaultdict(list)
     for row in rows:
         if row.was and row.was not in by_place:
@@ -875,8 +872,10 @@ def _report(rows, specs, id, desk) -> str:
     some(f"GONE: you said no to every row of {len(lost):,} place{'s' * (len(lost) != 1)}, so {'they are' if len(lost) != 1 else 'it is'} not in your record at all. Is one of the rows the whole, or do they add up?", sorted(lost, key=_people, reverse=True),
          lambda id: f"{id}: " + "; ".join(_said(r) for r in lost[id][:4]))
     # "Lane Community College (Bond)" is open, and Lane Community College is matched: its number is too small, and nothing else would say so.
-    parts = sorted((r for r in still if r.near and r.near[0] in by_place and _part_of(r, r.near[0])), key=lambda r: (not A_PART & set(_tokens(r.name)), -r.size))
-    some(f"CAREFUL: {len(parts):,} open row{'s' * (len(parts) != 1)} may be a part of a place that is matched already, such as its bonds. Then that place's number is too small. Decide {'these' if len(parts) != 1 else 'this one'} first:", parts,
+    # Texas lists "Sienna Plantation MUD 05" and "Sienna MUD 5", one district before and after it changed its name. We showed a tenth of its debt.
+    likely = lambda r: A_PART & set(_tokens(r.name)) or _numbers(_tokens(r.name)) & _numbers(_tokens(registry.place(r.near[0]).name))
+    parts = sorted((r for r in still if r.near and r.near[0] in by_place and _part_of(r, r.near[0])), key=lambda r: (not likely(r), -r.size))
+    some(f"CAREFUL: {len(parts):,} open row{'s' * (len(parts) != 1)} may be a part of a place that is matched already, such as its bonds, or the same place under an older name. Then that place's number is too small. Decide {'these' if len(parts) != 1 else 'this one'} first:", parts,
          lambda r: f"{_said(r)}: a part of {r.near[0]}, which has {_said(by_place[r.near[0]][0])}?")
     numbered = lambda r: _numbers(_tokens(r.name)) == _numbers(_tokens(registry.place(r.place).name))            # A number that only one side has is the likeliest mistake.
     some("Matched by nearly the same name. Read them:", sorted((r for r in sure if r.how.startswith("nearly")), key=numbered), lambda r: f"{_said(r)} is {registry.place(r.place).name}")

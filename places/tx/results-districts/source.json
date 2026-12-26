@@ -6,7 +6,7 @@
     "results"
   ],
   "covers": "State scores for 1,016 school districts, from its 2023 to 2026 ratings (school years 2022-23 to 2025-26). It kept the same grade cutoffs in these years, with small changes in what counts. Districts were matched by state number, using the federal list.",
-  "leaves_out": "Single campuses, charters, two university-run schools, Shepherd ISD. Years before 2022-23: other rules, so don't compare. No score means not rated, not a low score: Boys Ranch all years, Goodrich and San Vicente 2023-24, Monte Alto 2022-23.",
+  "leaves_out": "Single campuses, charters, two university-run schools, Shepherd ISD, and Spring Creek ISD, which has closed (59 and 55). Years before 2022-23: other rules, so don't compare. No score means not rated, not a low score: Boys Ranch all years, Goodrich and San Vicente 2023-24, Monte Alto 2022-23.",
   "updates": "every August",
   "next": "2027-08-31",
   "retrieved": "2026-12-24",

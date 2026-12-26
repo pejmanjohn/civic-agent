@@ -47,7 +47,9 @@ const asks = `<h2>Ask about ${esc(name)}</h2><ul class="rows3">${three.map(row).
 const got = rows<{ record: string }>(`SELECT DISTINCT c.record FROM places p JOIN coverage c ON c.place = p.pk WHERE p.state = ? AND p.active = 1 AND c.own = 'loaded'`, id).map((r) => r.record), here = order.filter((r) => got.includes(r)), files = stateFiles(id).length;
 /* Whichever is shorter is named: what is here, or what isn't. */
 const absent = order.filter((r) => !here.includes(r)), where = `${state.lit === 1 ? 'one place' : `${num(state.lit)} places`} in ${name}`, are = (all: RecordId[]) => (all.length > 1 || /s$/.test(thing(all[0])) ? 'are' : 'is');
-const so = !here.length ? `Nothing from ${its(name)} own towns and schools is here yet. Their documents are public.` : here.length <= absent.length ? `${upper(list(here.map(thing)))} ${are(here)} here for ${where}. The other ${inWords(absent.length)} kinds of document aren’t.` : `${upper(inWords(here.length))} kinds of document are here for ${where}.${absent.length ? ` ${upper(list(absent.map(thing)))} ${are(absent)}n’t.` : ''}`;
+/* "Spending; taxes, fees and debt; and services". With commas alone nobody sees where one kind ends. */
+const kinds = (all: RecordId[]) => { const names = all.map(thing); return names.length > 1 && names.some((n) => / and /.test(n)) ? `${names.slice(0, -1).join('; ')}; and ${names.at(-1)}` : list(names); };
+const so = !here.length ? `Nothing from ${its(name)} own towns and schools is here yet. Their documents are public.` : here.length <= absent.length ? `${upper(kinds(here))} ${are(here)} here for ${where}. The other ${inWords(absent.length)} kinds of document aren’t.` : `${upper(inWords(here.length))} kinds of document are here for ${where}.${absent.length ? ` ${upper(kinds(absent))} ${are(absent)}n’t.` : ''}`;
 const says = files > 1 ? `${so} ${upper(inWords(files))} files would add most of what is missing.` : so;
 const missing = `<h2>Not here yet</h2>${credit(v)}<p data-says>${esc(says)}</p>${helping('Help add them', '', oneBox({ id: 'line-first', tab: name, line: promptFor(name) }), `/send?place=${id}`)}`;
 

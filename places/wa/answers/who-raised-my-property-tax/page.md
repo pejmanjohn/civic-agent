@@ -126,7 +126,7 @@ Key: voters
 
 [chart: approved]
 
-Local school taxes, ambulance taxes and Sound Transit's tax all need a public vote, and so do taxes that repay loans for things like fire stations. We also count other increases that the state's tax records label as approved by voters.
+Local school taxes, ambulance taxes and Sound Transit's tax all need a public vote. So do taxes that repay loans for things like fire stations, and extra taxes for fire, hospital and park districts. We also count increases that the state's tax records label as approved by voters.
 
 The other {unknown} cents went to cities, counties, and fire, library and other districts.^ Voters approved some of that too, but many counties don't label it. Some of what is labeled may not have needed a vote. So {voters} is our best estimate, not an exact count.
 
@@ -165,7 +165,7 @@ The typical Washington homeowner paid {more_than_us} more in 2025 than the typic
 - We added up every levy in the Department of Revenue's yearly records, which list each taxing district in all {counties} counties. The amounts are what was billed. Some may not have been collected. Property values are the ones used for that year's bills, which are set the year before.
 - "Every extra dollar" means the difference between all property tax billed in 2015, {start}, and in 2025, {end}. It is not adjusted for inflation. Inflation and population growth alone would have brought the 2015 total to {keep_up}.
 - Schools' part doesn't depend on that choice. If we count only the growth beyond inflation and population growth, schools are {schools_beyond} of it, and the state's school tax is more than that by itself, because local school taxes grew more slowly.
-- To count what voters approved, we used levies that the law says need a vote, and lines labeled as increases approved by voters. One King County levy, for mental health crisis centers, isn't labeled. The county assessor lists it as approved by voters in 2023.
+- To count what voters approved, we used levies that the law says need a vote, and lines labeled as increases approved by voters. One King County levy, for mental health crisis centers, isn't labeled. The county assessor lists it as approved by voters in 2023. And one of Bellevue's lines is labeled as an increase, but it is the city's whole regular tax, so we don't count it.
 - The cents for the yearly 1% and for new buildings are what the limit allowed. Some governments took less. The state's tax grew {state_since} from 2022 to 2025, counting new buildings, and inflation was {inflation_since}.
 
 ## What we couldn't find
@@ -214,6 +214,9 @@ The typical Washington homeowner paid {more_than_us} more in 2025 than the typic
 - [RCW 84.52.053, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.053) School district levies on top of the regular limits need voter approval.
 - [RCW 84.52.056, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.056) Property taxes above the regular limits to repay bonds need voter approval.
 - [RCW 84.52.069, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.069) Emergency medical levies need voter approval.
+- [RCW 84.52.052, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.052) Extra levies of hospital, park, cemetery and other districts, above the usual limits, need voter approval.
+- [RCW 84.52.130, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=84.52.130) So do extra levies of fire districts.
+- [RCW 36.69.145, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=36.69.145) A park and recreation district can charge its regular tax only when voters agree.
 - [RCW 81.104.175, Washington State Legislature](https://app.leg.wa.gov/RCW/default.aspx?cite=81.104.175) Sound Transit's property tax pays for a plan that voters approved.
 - [Sound Transit property and sales tax questions](https://www.soundtransit.org/sites/default/files/property-sales-use-taxes-frequently-asked-questions.pdf) Voters approved the property tax in November 2016.
 - [King County Assessor, active voter-approved property tax measures, 2025](https://kingcounty.gov/ko-kr/dept/assessor/buildings-and-property/property-value-and-information/reports/annual-reports/-/media/king-county/depts/assessor/buildings-property/reports/annual-reports/2025/25levies.ashx) Voters approved the crisis care center levy on April 25, 2023.

@@ -1,0 +1,4 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date
+wa,lawsuit_payouts,Corrections,fiscal_year,FY2022,9578269,16788109,,"2026 report, page 3. 2022 report, PDF pages 42 to 46","The state's reports mix up three agencies. The five largest payments for Corrections that year add up to $15,752,820, so $9,578,269 can't be right.",2026-12-25
+wa,lawsuit_payouts,Social and Health Services,fiscal_year,FY2022,16788109,5562646,,"2026 report, page 3: the total less the other agencies","The state's reports mix up three agencies. This amount belongs to Corrections. What is left of the total fits this department's three largest payments, $4,790,000.",2026-12-25
+wa,lawsuit_payouts,Transportation,fiscal_year,FY2022,5562646,9578269,,"2026 report, page 3","The state's reports mix up three agencies. The newest one has this amount for Transportation, and the old one goes with Social and Health Services.",2026-12-25

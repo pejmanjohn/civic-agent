@@ -14,6 +14,7 @@ import type { Databases } from "./data.ts";
 import type { Visit } from "./help.ts";
 import { pages } from "./routes.ts";
 import { taxId, taxRules } from "./taxes.ts";
+import { nothing } from "./steady.ts";
 
 const citation = z.object({ id: z.string(), title: z.string(), url: z.string() });
 export const listOutput = z.object({
@@ -58,7 +59,7 @@ export async function searchFigures(db: Databases, query: string, visit: Visit) 
   const [data, found] = await Promise.all([
     findAnswers(db, query, visit),
     // The same figure as find_data comes first here, too.
-    findData(db, query, visit).catch(() => ({})) as Promise<{
+    findData(db, query, visit).catch((error) => nothing(error) ?? {}) as Promise<{
       meaning?: Is;
       question?: string;
       answer_page?: string;

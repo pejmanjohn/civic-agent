@@ -26,7 +26,7 @@ Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-p
 
 **Anyone can add a record or bring one up to date,** whoever added it first. A pull request changes one folder under `places/`, and one account can have 20 of them open. [The file format](docs/format.md) says what goes in it.
 
-Your GitHub name goes on what you add, unless you say `--no-name`. Never put a password, a private person's name or a raw list of payments in the folder.
+Your GitHub name goes on what you add, unless you say `--no-name`. Never put a password, a private person's name or a raw list of payments in the folder. Leave out what people are paid where the document counts one employee: that is one person's pay, even when the publisher prints it.
 
 **Two things only maintainers add:** the `payments` record, because lists of payments name private people, and national files in `places/us/`. Send us [the link](https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml) and say what it holds.
 
@@ -40,7 +40,9 @@ Your GitHub name goes on what you add, unless you say `--no-name`. Never put a p
 
 ## What the checks can't see
 
-In the newest hard test, another AI model hid mistakes in copies of real records, the way a careless agent makes them. Our check and a second AI reader caught 15 of 21 serious ones and missed 6. Simple mistakes are easier: of 554 that we planted, the checks flagged 98 in 100. They still miss a wrong digit in a row nobody proved, and a number copied from the wrong column when the same number stands in both. They can't tell whether a title is fair, whether "total" means all of it, or whether a better source exists. In our first records every number was right, and eight of nine had words that would have misled somebody. That is what readers are for.
+In the newest hard test, another AI model hid mistakes in copies of big tables, the way a careless agent makes them. Our check and a second AI reader caught 10 of 15 serious ones and missed 5. Simple mistakes are easier: of 572 that we planted, the checks flagged 99 in 100. They still miss a proof that names the page next door when the same number stands there, and a wrong digit inside what rounding allows. They can't tell whether a title is fair, whether "total" means all of it, or whether a better source exists. In our first records every number was right, and eight of nine had words that would have misled somebody. That is what readers are for.
+
+Then an AI model from another company made 107 of our own tables again, and [20 had a serious mistake](docs/made-twice.md). Two kinds came up most: a column that holds something else than its name says, and one part of a place taken for the whole. So read the publisher's guide before you name a column, and look for a second line with the same place. In the national files the file itself was often wrong, and only another office's count showed it. So when somebody else counts the same thing, hold the two together.
 
 ## Correct a number
 

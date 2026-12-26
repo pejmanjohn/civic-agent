@@ -14,10 +14,10 @@ import re
 import sqlite3
 import sys
 from bisect import bisect_left
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
-from engine import contradict, sure
+from engine import contradict, own, receipts, source, sure
 from engine.national import closest_count
 from engine.registry import RUN_BY
 
@@ -39,7 +39,7 @@ WANTED = {
     PEOPLE: [""], HOMES + "median_income": [""], HOMES + "median_rent": [""], HOMES + "rent_burden": [""],
     HOMES + "property_tax": [""], HOMES + "property_tax_limit": None,
     MONEY + "spending": None, MONEY + "revenue": ["", "Property tax", "From the state"], MONEY + "debt": [""],
-    MONEY + "estimated_share": None, JOBS + "full_time": [""], JOBS + "estimated_share": None,
+    MONEY + "capital": [""], MONEY + "not_whole": None, MONEY + "estimated_share": None, JOBS + "full_time": [""], JOBS + "estimated_share": None,
     SCHOOL + "current": [""], STUDENTS + "students": [""], STUDENTS + "schools": [""], STUDENTS + "students_per_teacher": [""],
     SCORES + "reading4": [""], SCORES + "math8": [""], SCORES + "graduation": [""],
     CRIME + "police_violent": ["", "Murder"], CRIME + "police_property": ["", "Vehicle theft"], CRIME + "estimated_violent": [""],
@@ -48,6 +48,8 @@ WANTED = {
     WORK + "unemployment_rate": [""], WORK + "weekly_pay": [""],
     VOTES + "voted": [""], VOTES + "turnout": [""],
     WATER + "people_served": None, WATER + "health_violations": None, WATER + "still_open": None, WATER + "missed_tests": None, WATER + "other_violations": None,
+    WATER + "may_serve": None, WATER + "may_serve_violations": None, WATER + "may_serve_open": None, WATER + "may_serve_missed": None,
+    WATER + "systems": [""], WATER + "systems_violating": [""], WATER + "systems_open": [""], WATER + "systems_unsure": [""],
 }
 STEADY = [(MONEY + "spending", ""), (MONEY + "spending", "Police"), (MONEY + "revenue", "Property tax")]
 # Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared.
@@ -84,6 +86,7 @@ TOWNS = {"ct", "ma", "me", "nh", "ny", "ri", "vt", "wi"}
 # So little a resident is a contract, a grant or a mistake, and not what policing costs.
 LEAST_FOR_POLICE = 25
 VOCATIONAL = "Special Or Vocational Education"
+COLLEGE, CHARTER, TRIBAL = "Post-Secondary", "Charter school", "Tribal compact school"
 # With fewer residents, one loan or one truck changes the number. Such a place isn't set beside one that has more.
 FEW = 2500
 
@@ -178,10 +181,16 @@ WHOLE_PARISH = {"la/baton-rouge": "East Baton Rouge Parish", "la/lafayette": "La
 MERGED = re.compile(r"Consolidated|Unified|Metro|Urban County|City and|City-Parish|^County$")
 
 
+def unsaid(kind):
+    """What is never named as the largest part: beside the states' own counts, the Census Bureau's number for it is off by two times
+    or more in over 1 place in 50. Run engine/ruler.py after each new file."""
+    return {"county": ("Fire", "Roads"), "city": ("Fire",), "town": ("Fire",)}.get(kind, ())
+
+
 def first_sentence(text):
     """The full stop in St. Paul, U.S. or No. 5 ends no sentence. The same rule as `sentences` in the site's words.ts."""
     for m in re.finditer(r"[.!?](?=\s+[\"“(]?[A-Z0-9$])", text):
-        if not re.search(r"\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs)\.$", text[:m.end()]):
+        if not re.search(r"\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs|Ave|Assn|Cen|Co|Comp|Coord|Ctr|Dist|Fac|Haz|Improv|Ins|Metro|Mun|Mut|Oper|Own|Prop|Purp|Reg|San|Svc|Vly)\.$", text[:m.end()]):
             return text[:m.end()]
     return text.rstrip(".") + "."
 
@@ -219,6 +228,11 @@ class Facts:
         self.by_id = {p["id"]: p for p in self.places.values()}
         self.sources = {i: dict(id=i, by=BY.get(publisher, publisher), url=url)
                         for i, publisher, url in db.execute("SELECT id,publisher,url FROM sources")}
+        # The kept national tables have no state's record in them, and some sentences say a number that a state's own office counts. See own.py.
+        for name in own.of_states():
+            if name not in self.sources and (source.PLACES / name / "source.json").is_file():
+                meta = source.read(source.PLACES / name, figures=False).meta
+                self.sources[name] = dict(id=name, by=BY.get(meta["publisher"], meta["publisher"]), url=meta["url"])
         self.rows = defaultdict(lambda: defaultdict(list))
         for measure, categories in WANTED.items():
             pk = db.execute("SELECT pk FROM measures WHERE id=?", (measure,)).fetchone()
@@ -241,20 +255,23 @@ class Facts:
         self.redrawn_borders = defaultdict(set)
         for pk, period in db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.kind='restated'", (PEOPLE,)):
             self.redrawn_borders[pk].add(int(period[:4]))
-        # Debt totals that the cities' own audits contradict. See the notes in places/us/spending-governments.
-        self.doubted = set(db.execute("SELECT n.place,n.period FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.category='' AND n.kind='likely_error'", (MONEY + "debt",)))
         # Numbers that another count contradicts, and the pair that says so. See contradict.py and registry/pairs.json.
         self.apart = {(pair.place, m.measure, m.category, m.period): pair for pair in contradict.find(db, [r for r in contradict.table() if "page" in r]) for m in pair.marks()}
-        self.debt_notes = {(pk, period): note for pk, period, note in db.execute(
-            "SELECT n.place,n.period,n.note FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=? AND n.category='' AND n.kind='context'", (MONEY + "debt",))}
         self._seats()
         # What each health rule a water system broke was, and when. See entries.csv in places/us/results-drinking-water.
+        self.two_ways = {pk for pk, in db.execute("SELECT n.place FROM notes n JOIN measures m ON m.pk=n.measure WHERE m.id=?", (WATER + "may_serve",))}
         self.broken = defaultdict(list)
         for pk, title, began, ended in db.execute("""SELECT e.place,e.title,e.date,e.until FROM entries e JOIN sources s ON s.pk=e.source
                 WHERE s.id=? ORDER BY e.until='' DESC,e.until DESC,e.id""", (WATER.rstrip("/"),)):
             self.broken[pk].append((lower(title), began, ended))
         self.editions = {}
         self.purposes = sorted({c for m, c in self.rows if m == MONEY + "spending"} - NOT_A_PURPOSE)
+        # The systems that may serve a place, each as "East Bay MUD (CA0110005)". See places/us/results-drinking-water.
+        self.may_serve = defaultdict(list)
+        for m, category in self.rows:
+            if m == WATER + "may_serve":
+                for pk in self.rows[m, category]:
+                    self.may_serve[pk].append(category)
         self.notices = sorted(c for m, c in self.rows if m == WATER + "other_violations" and c and not c.startswith("Water system "))
         self._neighborhood()
         self.columns, self.schools = {}, {}
@@ -596,15 +613,7 @@ class Facts:
         return {c: r[2] for c in EXTRA for r in [self.at(p, MONEY + "spending", c, period)] if r and r[2] > 0}
 
     def _money(self, p, measure, category, what):
-        if measure == MONEY + "debt":
-            rows = self.rows[measure, category].get(p["pk"], [])
-            if any((p["pk"], r[1]) in self.doubted for r in rows):  # and 2017 says nothing about today
-                rows = [r for r in rows if (p["pk"], r[1]) not in self.doubted and r[1] > "FY2017"]
-            row = rows[-1] if rows else None
-            if len(rows) > 1 and rows[-2][2] >= 1e6 and not rows[-2][2] / 4 <= row[2] <= rows[-2][2] * 4:
-                row = rows[-2]
-        else:
-            row = self.at(p, measure, category, self.edition(p))
+        row = self.newest(p, measure) if measure == MONEY + "debt" else self.at(p, measure, category, self.edition(p))
         if not row or row[2] <= 0 or self.guessed(p, MONEY, row[1], what):
             return None
         people = self.served(p, row[0]) if p["kind"] in ("city", "town", "county", "state") else None
@@ -621,7 +630,7 @@ class Facts:
         apart = self.told_apart(p, "spending", MONEY + "spending", "", row, f"What did {NOUN[p['kind']]} spend?", who)
         if apart:
             return apart
-        say = f"{when(row[0])}, {who} spent {money(row[2])}"
+        say = self.not_whole(p, row, who) + f"{when(row[0])}, {who} spent {money(row[2])}"
         say += f", or {each(per)} for each resident." if per else "."
         say += self._count_before(p, "", row, per)
         if p["id"] in WHOLE_PARISH:
@@ -635,13 +644,26 @@ class Facts:
         return self.fact("spending", "spending", f"What did {NOUN[p['kind']]} spend?", say, MONEY + "spending", row[0],
                          each(per) if per else money(row[2]), f"for each resident, {lower(when(row[0]))}" if per else f"spent {lower(when(row[0]))}")
 
+    def not_whole(self, p, row, who):
+        """Why the page gives an older year: the newer one in the file doesn't look like all it spent. See extract.py in places/us/spending-governments."""
+        for reason in ("Spent, probably only a part", "Spent, far from what came in"):
+            newer = self.newest(p, MONEY + "not_whole", reason)
+            if newer and newer[1] > row[1]:
+                year = newer[1].removeprefix("FY")
+                if reason == "Spent, probably only a part":
+                    return f"The Census Bureau's file for {year} seems to have only part of what {who} spent. "
+                spent, came = newer[2], self.at(p, MONEY + "not_whole", "Taken in", newer[1])[2]
+                out, into = ("only " * (v < other) + money(v) if v > 0 else "nothing" for v, other in ((spent, came), (came, spent)))
+                return f"The Census Bureau's file for {year} has {out} going out for {who} and {into} coming in, so this is an older year. "
+        return ""
+
     def told_apart(self, p, key, measure, category, row, asked, who, service="", topic=""):
         """The fact for a number that another count contradicts, or None. It says so before anything else, and `apart` tells a page
         that shows only the number to leave it out. It has no amount for each resident, and it stands beside nobody."""
         pair = self.apart.get((p["pk"], measure, category, row[1]))
         if not pair:
             return None
-        made = self.fact(key, "taxes" if key == "debt" else "spending", asked, pair.page(who, service), measure, row[0], money(row[2]), pair.rule["short"], topic)
+        made = self.fact(key, "taxes" if key == "property-tax" else "spending", asked, pair.page(who, service), measure, row[0], money(row[2]), pair.rule["short"], topic)
         return dict(made, apart=True)
 
     def _count_before(self, p, category, row, per):
@@ -653,7 +675,7 @@ class Facts:
         people = before and self.served(p, before[0])
         if not before or before[2] <= 0 or not people or self.guessed(p, MONEY, "FY2022", "Spending") or not per / 4 <= before[2] / people <= per * 4:
             return ""
-        return f" {when(before[0])} it was {each(before[2] / people)}."
+        return f" {when(before[0])} it was {each(before[2] / people)} for each resident."
 
     def biggest(self, p):
         total = self._money(p, MONEY + "spending", "", "Spending")
@@ -666,12 +688,13 @@ class Facts:
         # What is left over is never named, but its pay counts too. mcp/src/asks.ts doesn't decide this again. It looks if this fact is there.
         if "" in apart or len(parts) > 1 and any(12 * self.apart[p["pk"], MONEY + "spending", c, period].other.value > parts[1][0] for c in apart):
             return None
-        if len(parts) < 3 or parts[0][0] / total[0][2] < 0.1:
+        if len(parts) < 3 or parts[0][0] / total[0][2] < 0.1 or any(v >= parts[0][0] and c in unsaid(p["kind"]) for v, c in parts):
             return None
         first, second = parts[0], parts[1]
         share = 100 * first[0] / total[0][2]
-        say = (f"The largest share of that spending, {percent(share)}, went to {BIG.get(first[1], first[1].lower())}: {money(first[0])}. "
-               f"Next came {BIG.get(second[1], second[1].lower())}, with {money(second[0])}.")
+        say = f"The largest share of that spending, {percent(share)}, went to {BIG.get(first[1], first[1].lower())}: {money(first[0])}."
+        if second[1] not in unsaid(p["kind"]):
+            say += f" Next came {BIG.get(second[1], second[1].lower())}, with {money(second[0])}."
         return self.fact("biggest", "spending", "Where did the most money go?", say, MONEY + "spending", total[0][0], percent(share),
                          f"of spending went to {BIG.get(first[1], first[1].lower())}")
 
@@ -701,43 +724,58 @@ class Facts:
         return self.fact("police", "spending", asked, say, MONEY + "spending", row[0], each(per),
                          f"for each resident on police, {lower(when(row[0]))}", "safety", bars)
 
+    def by_state(self, p, number):
+        """The number that the state's own office has for this place, as (day, value, sentence, measure, office). engine/ruler.py says how often the Bureau's is wrong."""
+        rule, through, value = own.newest(number).get(p["id"], (None, "", 0))
+        if value < 1000 or rule["source"] not in self.sources:
+            return None
+        people = self.served(p, through) if p["kind"] in ("city", "town", "county") else None
+        per = value / people if people and people >= 50 else None
+        year, month = through[:4], f"{MONTHS[int(through[5:7]) - 1]} {through[:4]}"
+        say = rule["says"].format(name=p["name"], money=money(value), year=year if through[5:] == "12-31" else f"the year ending {month}", month=month,
+                                  each=f", or {each(per)} for each resident" if per else "")
+        office = receipts.STATES[p["state"]][:2] if rule["source"] == "us/taxes-who-gets-it" else None  # one table of 20 states
+        return through, value, say, f"{rule['source']}/{rule['add'][0][0]}", dict(by=office[0], url=office[1]) if office else {}
+
     def taxed(self, p):
+        asked = "How much property tax did it collect?"
+        if p["kind"] in ("city", "town", "county", "district"):
+            found = self.by_state(p, "property-tax")
+            if not found:
+                return None
+            through, value, say, measure, office = found
+            return dict(self.fact("property-tax", "taxes", asked, say, measure, through, money(value), f"in property tax, {lower(when(through))}"), **office)
         found = self._money(p, MONEY + "revenue", "Property tax", "Money in")
         if not found or found[0][2] < 1000:
             return None
         row, per = found
+        apart = self.told_apart(p, "property-tax", MONEY + "revenue", "Property tax", row, asked, p["name"])
+        if apart:
+            return apart
         everything = self.at(p, MONEY + "revenue", "", row[1])
         if everything and row[2] < 0.01 * everything[2]:
             return None
         say = f"{when(row[0])}, {p['name']} collected {money(row[2])} in property tax" + (f", or {each(per)} for each resident." if per else ".")
-        return self.fact("property-tax", "taxes", "How much property tax did it collect?", say, MONEY + "revenue", row[0], money(row[2]),
-                         f"in property tax, {lower(when(row[0]))}")
+        return self.fact("property-tax", "taxes", asked, say, MONEY + "revenue", row[0], money(row[2]), f"in property tax, {lower(when(row[0]))}")
 
     def debt(self, p):
-        school = p["kind"] == "school"
+        """What a state's own office says a place owes, and nothing where no office counts it: beside those counts, the Census Bureau's
+        was off by two times or more for 1 city in 6. A state's own debt is the Bureau's, which it checks."""
+        school, asked = p["kind"] == "school", f"What does {NOUN[p['kind']]} owe?"
+        if p["kind"] != "state":
+            found = self.by_state(p, "debt")
+            if not found:
+                return None
+            through, value, say, measure, _ = found
+            return self.fact("debt", "taxes", asked, say, measure, through, money(value),
+                             f"owed at the end of {MONTHS[int(through[5:7]) - 1]} {through[:4]}", "schools" if school else "")
         found = self._money(p, MONEY + "debt", "", "Debt")
         if not found or found[0][2] < 1000:
             return None
         row, per = found
         y, m = int(row[0][:4]), int(row[0][5:7])
-        who, asked = ruler(p), f"What does {NOUN[p['kind']]} owe?"
-        apart = self.told_apart(p, "debt", MONEY + "debt", "", row, asked, who, topic="schools" if school else "")
-        if apart:
-            return apart
-        say = f"{who} owed {money(row[2])} at the end of {MONTHS[m - 1]} {y}" + (f", or {each(per)} for each resident." if per else ".")
-        say += self._repaid(p, row)
-        return self.fact("debt", "taxes", asked, say, MONEY + "debt", row[0], money(row[2]),
-                         f"owed at the end of {MONTHS[m - 1]} {y}", "schools" if school else "")
-
-    def _repaid(self, p, row):
-        """What a number of debt can't show: who pays it back. Irvine borrowed for property owners, and its audit says it isn't liable."""
-        told = self.debt_notes.get((p["pk"], row[1]))
-        if told:
-            return " " + told
-        income = self.at(p, MONEY + "revenue", "", row[1])
-        if p["kind"] in ("city", "town", "county") and income and income[2] >= 1e6 and row[2] > 2 * income[2]:
-            return " That is more than two years of its income. Some of it may be for customers or property owners to repay. This count doesn't say."
-        return ""
+        say = f"{ruler(p)} owed {money(row[2])} at the end of {MONTHS[m - 1]} {y}" + (f", or {each(per)} for each resident." if per else ".")
+        return self.fact("debt", "taxes", asked, say, MONEY + "debt", row[0], money(row[2]), f"owed at the end of {MONTHS[m - 1]} {y}")
 
     def staffed(self, p):
         row = self.newest(p, JOBS + "full_time")
@@ -810,7 +848,7 @@ class Facts:
         if way in ("up", "down"):
             return f" The number of violent crimes went {way} {percent(100 * abs(last[2] / first[2] - 1))} from {first[1]}, when there were {count(first[2])}."
         if way == "same":
-            return f" There were about as many in {first[1]}: {count(first[2])}."
+            return f" There were about as many violent crimes in {first[1]}: {count(first[2])}."
         every = listed([f"{count(r[2])} in {r[1]}" for r in rows])
         if way in ("lowest", "highest"):
             return f" The number of violent crimes was the {way} in {sure.years(len(rows))}: {every}."
@@ -818,10 +856,11 @@ class Facts:
             return f" The number of violent crimes goes up and down: {every}."
         at = sure.jump_in(counts) if len(rows) > 2 and max(counts) >= sure.ENOUGH else -1
         if at > 0:
-            return (f" The count went from {count(counts[at - 1])} in {rows[at - 1][1]} to {count(counts[at])} in {rows[at][1]}. "
+            return (f" The count of violent crimes went from {count(counts[at - 1])} in {rows[at - 1][1]} to {count(counts[at])} in {rows[at][1]}. "
                     "Police departments change how they count, and the FBI's file doesn't say if this one did.")
         chance = " A difference this size can be chance." if len(rows) > 2 and max(counts) >= sure.ENOUGH else ""
-        return f" In {first[1]} there {'was' if first[2] == 1 else 'were'} {count(first[2])}.{chance}"
+        # Two kinds of crime stand before this, so it says which one it counts.
+        return f" In {first[1]} there {'was' if first[2] == 1 else 'were'} {many(first[2], 'violent crime', 'violent crimes')}.{chance}"
 
     def _crime_estimated(self, p):
         """The FBI's own estimates, which go back to 1979. The rates use its count of people, and years it warns about stay out."""
@@ -926,7 +965,11 @@ class Facts:
                          f"{row[2]:.1f}%", f"of workers unemployed, {row[1]}", "jobs")
 
     def water(self, p):
+        if p["kind"] == "tribe":
+            return self._water_of_a_nation(p)
         systems = [c for m, c in self.rows if m == WATER + "health_violations" and p["pk"] in self.rows[m, c]]
+        if not systems and p["pk"] in self.may_serve:
+            return self._water_unsure(p)
         if len(systems) != 1:
             return None
         bad, still, missed = (self.newest(p, WATER + m, systems[0]) for m in ("health_violations", "still_open", "missed_tests"))
@@ -948,9 +991,54 @@ class Facts:
             kinds = sorted(((r[2], c) for c in self.notices for r in [self.newest(p, WATER + "other_violations", c)] if r and r[2]), reverse=True)
             say += (f" It {'also ' * bool(n or late)}lists {count(other[2])} violation{'s' * (other[2] != 1)} of {'another kind' if len(kinds) == 1 else 'other kinds'}: "
                     + "; ".join(lower(c) + f" ({count(v)})" * (len(kinds) > 1) for v, c in kinds) + ".")
+        if p["pk"] in self.may_serve:
+            say += f" The EPA's map also puts part of {p['name']} in the area of {self._systems(p)}. Nothing else in its files says so."
         short, label = (count(n), "health violations in five years") if n else (count(late), "violations for missed or late tests in five years, and no health violations") if late else (
             "no", "health violations or missed tests in five years" + (f", and {count(other[2])} of other kinds" if other and other[2] else ""))
         return self.fact("water", "results", "Did the drinking water meet health rules?", say, WATER + "health_violations", bad[0], short, label, "water")
+
+    def _systems(self, p, held=None):
+        """The systems that may serve a place, by name, the largest first."""
+        held = sorted(held or self.may_serve[p["pk"]], key=lambda c: -self.newest(p, WATER + "may_serve", c)[2])
+        called = [re.sub(r" \(\w+\)$", "", c) for c in held]
+        return f"{'a water system' if len(called) == 1 else 'water systems'} called {called[0] if len(called) == 1 else ', '.join(called[:-1]) + ' and ' + called[-1]}"
+
+    def _water_unsure(self, p):
+        """Where only the EPA's map gives a place a system. What the system did is said about the system, and only where the record has it."""
+        name, held = p["name"], self.may_serve[p["pk"]]
+        known = [c for c in held if (WATER + "may_serve_violations", c) in self.rows and p["pk"] in self.rows[WATER + "may_serve_violations", c]]
+        if not known:
+            listed = p["pk"] in self.two_ways
+            say = f"The EPA's {'files point' if listed else 'map puts ' + name + ' in the area of'} {'to ' if listed else ''}{self._systems(p)}{f' for {name}' if listed else ''}. " + (
+                "Its map and its list of cities don't agree, so the record can't say which one is right." if listed else "Nothing else in its files says that. So no violations are listed here.")
+            return self.fact("water-system", "results", "Which water system serves it?", say, WATER + "may_serve", self.newest(p, WATER + "may_serve", held[0])[0], topic="water")
+        bad, late, still = (self.newest(p, WATER + "may_serve_" + m, known[0]) for m in ("violations", "missed", "open"))
+        n, tests = bad[2], f"{count(late[2])} violation{'s' * (late[2] != 1)} for missed or late tests"
+        say = f"On the EPA's map, most of {name} is in the area of {self._systems(p, known)}. The EPA lists " + (
+            f"{count(n)} health violation{'s' * (n != 1)}" if n else f"no health violations but {tests}" if late[2] else "no health violations and no missed tests") + " at that system from October 2021 to September 2026."
+        if n:
+            say += (" The EPA doesn't say if all of them were fixed." if not still else f" The EPA marks {'it' if n == 1 else 'all of them'} resolved." if not still[2] else
+                    " It is still open." if n == 1 else f" {count(still[2])} {'is' if still[2] == 1 else 'are'} still open.")
+            say += f" The EPA also lists {tests} there." if late[2] else ""
+        elif late[2]:
+            say += " Where a test was missed, the record can't say if the water met the limit."
+        return self.fact("water-system", "results", "Which water system serves it?", say + f" Nothing else in its files says that the system serves {name}.", WATER + "may_serve_violations", bad[0], topic="water")
+
+    def _water_of_a_nation(self, p):
+        """A tribal nation can have one system or a hundred. They count here the way they do for a county."""
+        have, broke, still, unsure = (self.newest(p, WATER + m) for m in ("systems", "systems_violating", "systems_open", "systems_unsure"))
+        if not have:
+            return None
+        n, bad = have[2], broke[2]
+        say = f"{p['name']} has {count(n)} water system{'s' * (n != 1)} for homes on the EPA's record. "
+        say += (("None of them" if n > 1 else "It has not") + " broke" + "n" * (n == 1) + " a health rule from October 2021 to September 2026." if not bad else
+                ("It" if n == 1 else "All of them" if bad == n else f"{count(bad)} of them") + " broke a health rule from October 2021 to September 2026" + (
+                    ", and none still has one open." if not still[2] and n > 1 else "." if not still[2] else ", and that is still open." if n == 1 else
+                    f", and {count(still[2])} still {'has' if still[2] == 1 else 'have'} one open."))
+        if unsure[2]:
+            say += f" {'But it' if n == 1 else f'But {count(unsure[2])} of them' if not bad else 'One more' if unsure[2] == 1 else 'Another ' + count(unsure[2])} missed a test or reported it late, so nobody can be sure about {'it' if unsure[2] == 1 else 'those'}."
+        say += " The Navajo Nation watches over most of them itself, and the EPA over the rest." if p["id"] == "tribes/navajo-nation" else f" The EPA itself watches over {'it' if n == 1 else 'them'}, and not a state."
+        return self.fact("water-systems", "results", "Did its water systems meet health rules?", say, WATER + "systems_violating", have[0], topic="water")
 
     def _rules(self, p):
         """What was wrong, and when. The newest first."""
@@ -969,7 +1057,7 @@ class Facts:
             return None
         now, then = rows[-1], next((r for r in rows if p["kind"] == "state" or r[1] >= first_count(p["state"])), rows[-1])
         schools = self.at(p, STUDENTS + "schools", "", now[1])
-        say = f"{count(now[2])} students were enrolled in {p['name']} in the fall of {now[1][:4]}" + (f", in {many(schools[2], 'school', 'schools')}." if schools and schools[2] else ".")
+        say = f"{many(now[2], 'student was', 'students were')} enrolled in {p['name']} in the fall of {now[1][:4]}" + (f", in {many(schools[2], 'school', 'schools')}." if schools and schools[2] else ".")
         if then[1] != now[1] and then[2] >= 20:
             change = 100 * (now[2] / then[2] - 1)
             say += (f" In {then[1][:4]} there were {count(then[2])}. A change this big can also come from a merger, an online school or a new way of counting." if abs(change) > CHANGES["students"] else
@@ -1029,7 +1117,7 @@ class Facts:
                          f"graduated in four years, class of {int(row[1][:4]) + 1}", "schools")
 
 
-SAYS_THE_SAME = {"people": "people", "count": "people", "students": "students", "enrolled": "students", "police": "police", "debt": "debt",
+SAYS_THE_SAME = {"people": "people", "count": "people", "students": "students", "enrolled": "students", "police": "police",
                  "per_student": "per-student", "water": "water"}
 
 
@@ -1043,22 +1131,59 @@ def told(made: Facts, openings, p) -> list[dict]:
     return [first] + sorted(facts, key=lambda f: f["id"] == same)
 
 
-def write(db: sqlite3.Connection) -> int:
-    """Fill the facts table. One row per place that has any."""
-    from engine.opening import Openings  # it takes its words from this module
+TABLE = "CREATE TABLE facts (place INTEGER PRIMARY KEY, json TEXT NOT NULL)"
 
-    made = Facts(db)
+
+def note_jumps(db: sqlite3.Connection, made: Facts) -> None:
+    """A note on each year of spending that doesn't fit the year before."""
     spending = db.execute("SELECT pk FROM measures WHERE id=?", (MONEY + "spending",)).fetchone()
     db.execute("DELETE FROM notes WHERE kind='jumps'")
     db.executemany("INSERT INTO notes VALUES (?,?,'',?,'jumps',?)", [
         (pk, spending[0], new, f"The Census Bureau's file for this year and its file for {old.replace('FY', '')} don't fit together here: a whole line is gone, or many times as large. "
          f"We don't know which of the two is off, so we use {old.replace('FY', '')} and don't compare this one.") for (pk, new), old in made.unfit.items()])
+
+
+def write(db: sqlite3.Connection, into: sqlite3.Connection | None = None) -> int:
+    """Fill the facts table. One row per place that has any. `into` is another database to put the table in, when `db`
+    is the kept national tables: they have the notes on jumps already, and nothing is written to them."""
+    from engine.opening import Openings  # it takes its words from this module
+
+    if into is None:
+        made = Facts(db)
+        note_jumps(db, made)
+    else:      # The numbers are read as they were before those notes, in the same order as above.
+        db.execute("CREATE TEMP VIEW notes AS SELECT * FROM main.notes WHERE kind<>'jumps'")
+        made = Facts(db)
+        db.execute("DROP VIEW temp.notes")
+    into = into or db
     openings = Openings(db, made)
-    db.execute("DROP TABLE IF EXISTS facts")
-    db.execute("CREATE TABLE facts (place INTEGER PRIMARY KEY, json TEXT NOT NULL)")
+    into.execute("DROP TABLE IF EXISTS facts")
+    into.execute(TABLE)
     rows = ((p["pk"], json.dumps(f, ensure_ascii=False, separators=(",", ":"))) for p in made.places.values() for f in [told(made, openings, p)] if f)
-    db.executemany("INSERT INTO facts VALUES (?,?)", rows)
-    return db.execute("SELECT COUNT(*) FROM facts").fetchone()[0]
+    into.executemany("INSERT INTO facts VALUES (?,?)", rows)
+    return into.execute("SELECT COUNT(*) FROM facts").fetchone()[0]
+
+
+# How many places have each kind of sentence at least: nine tenths of the release build of December 25, 2026. "a state's own count" is how many of a kind
+# say a number that the state's office counts and not the Census Bureau. A build that lost a kind stops here. Everything else about it can be fine: the
+# sentences on what a town owes were once all gone, and no other check said a word.
+LEAST = {
+    "opening": 83_112, "tax-up": 46_196, "spending": 45_540, "congress": 45_141, "staff": 34_869, "people": 34_862, "tax-bill": 30_090,
+    "income": 29_277, "rent": 23_707, "biggest": 18_846, "water": 14_730, "police": 13_557, "property-tax": 12_934,
+    ("property-tax", "a state's own count"): 12_919, "receipt": 11_609, "students": 10_775, "teachers": 10_749, "per-student": 9_999, "crime": 8_340,
+    "voted": 5_542, "water-system": 5_348, "unemployment": 4_535, "debt": 3_557, ("debt", "a state's own count"): 3_511, "who-spends": 1_640,
+    "water-systems": 198, "reading": 46, "graduation": 46, "governments": 45, "run-by": 4
+}
+
+
+def lost(db):
+    """What a finished us.db has too few of, in words, or nothing."""
+    have = Counter()
+    for held, in db.execute("SELECT json FROM facts"):
+        for fact in json.loads(held):
+            have[fact["id"]] += 1
+            have[fact["id"], "a state's own count"] += fact["id"] in ("debt", "property-tax") and not fact["source"].startswith("us/spending-governments")
+    return [f"{' by '.join(kind) if isinstance(kind, tuple) else kind}: {have[kind]:,} places, and it should be {least:,} or more" for kind, least in LEAST.items() if have[kind] < least]
 
 
 if __name__ == "__main__":

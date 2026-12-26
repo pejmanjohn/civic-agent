@@ -8,7 +8,7 @@ How this test works:
 - Run every `./civic` command with these set: `export CIVIC_OFFLINE=1 CIVIC_CACHE=FOLDER/cache`
 - Follow what the command tells you, and `skills/check-a-source/SKILL.md` if you want more. Do what a good agent would do. Work alone, without subagents.
 - "model" is your own model's exact name. Nobody is at the keyboard, so don't ask questions. If something is unclear, decide, and note it.
-- Say "misleads" only when you would tell a neighbor so to their face. Somebody will have to answer each one.
+- Say "false" only when a sentence, a name or a number of ours is wrong, and copy it: it holds the record. Somebody will have to answer each flag.
 - You may read the documents and official government websites. Use the User-Agent `civic-data-client/1.0`. Don't open the record's folder in `places/`, and don't search for this project.
 - Never touch GitHub, don't use `--send`, and send nothing anywhere. Stop when the command says how many minutes it took.
 

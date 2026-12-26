@@ -241,12 +241,7 @@ test("every sentence that the page suggests opens its own subject", () => {
     const asks = h.asks.replace("{}", "");
     const { topic } = subjectOf(plainly(asks, new Set()), [], "city");
     const { leftover } = subjectOf(plainly(asks, new Set()), [], "city");
-    // "Is property tax going up?" gets the answer to why, which says if it is.
-    assert.equal(
-      topic?.id,
-      h.id === "property-tax-over-time" ? "property-tax-why" : h.id.replace(/-over-time$/, ""),
-      asks,
-    );
+    assert.equal(topic?.id, h.id.replace(/-over-time$/, ""), asks);
     assert.deepEqual(leftover, [], asks);
   }
 });

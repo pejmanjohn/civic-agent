@@ -1,7 +1,7 @@
 {
   "covers": "What each district paid office staff in administration, spent on special education and spent on outside services for it and for student transportation, and got in state levy help and from technology levies, in 2025-26.",
   "data_through": "2025-26",
-  "leaves_out": "Other programs and earlier years. Districts can differ in how they split a student's cost between regular and special education.",
+  "leaves_out": "Other programs and earlier years. Districts can differ in how they split a student's cost between regular and special education. Office pay where all support jobs add up to one full-time job or less.",
   "publisher": "Washington Office of Superintendent of Public Instruction (OSPI)",
   "title": "School district year-end reports (F-196), detail",
   "url": "https://ospi.k12.wa.us/safs-data-files",
@@ -29,7 +29,8 @@
       "unit": "usd",
       "record": "spending",
       "topic": "schools",
-      "full_definition": "Salaries of classified staff (object 3) in the district office, supervision and principals' offices (activities 11 to 15, 21 and 23). These are jobs that do not require a state education certificate, such as office workers and business managers. Leaves out benefits."
+      "full_definition": "Salaries of classified staff (object 3) in the district office, supervision and principals' offices (activities 11 to 15, 21 and 23). These are jobs that do not require a state education certificate, such as office workers and business managers. Leaves out benefits.",
+      "paid_to": "The support staff in wa/spending-schools. Where that is one full-time job or less, the pay is left out."
     },
     "school_outside_services": {
       "basis": "filed_actual",

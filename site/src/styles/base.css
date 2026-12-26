@@ -120,6 +120,7 @@ input:not(:placeholder-shown) ~ .hint { display: none; }
 .list li[aria-selected="true"] span:last-child { color: inherit; }
 /* A small heading in the list under a box */
 .list li[data-head] { flex-wrap: wrap; } .list li span:empty { display: none; } .list li[data-head]::before { content: attr(data-head); flex: 1 0 100%; margin: 2px 0 -6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); } .list li[data-head][aria-selected="true"]::before { color: inherit; }
+.list.over:not([hidden]) { display: flex; flex-direction: column; } .list.over li { flex: none; } .list.over li:last-child { order: -1; } .list li a { color: inherit; font-weight: 700; } .list .ans-calm { margin: 0; }
 .list li.none { cursor: default; color: var(--ink-2); display: block; font-weight: 400; }
 .mast .list { left: auto; right: 0; width: max(100%, 400px); }
 @media (max-width: 760px) { .mast .list { width: calc(100vw - 2 * var(--gut)); } }
@@ -184,8 +185,8 @@ input:not(:placeholder-shown) ~ .hint { display: none; }
 
 /* ---------- footer ---------- */
 .foot { padding-block: clamp(32px, 4vw, 56px) 40px; }
-.foot .colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 20px 40px; align-items: center; font-size: 15px; }
-.foot p { max-width: 40em; }
+.foot .colophon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: center; font-size: 15px; }
+.foot p { max-width: 46em; }
 .foot nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .foot nav a { display: inline-block; padding-block: 5px; font-weight: 600; }
 .foot button { background: none; border: 2px solid var(--ink); border-radius: 0; padding: 7px 14px; font-weight: 600; font-size: 14px; }
@@ -234,3 +235,10 @@ button.mark:hover i { background: var(--ink); border-color: var(--ink); color: v
 .lamplit:not(body), body.lamplit > .mast, body.lamplit .front2, body.lamplit .place-top, body.lamplit .ask { --bg: var(--lamp); --paper: var(--lamp); --ink: #10231a; --ink-2: #41401f; --line: #d8b762; --lift: #fff5d8; --field: #f6d483; --blue: #1f35d6; --mid: #5c7c67; --on-blue: #fff; background: var(--lamp); color: var(--ink); }
 /* On a laptop the first three questions stand beside a receipt, so they are in the same light. */
 @media (min-width: 961px) { body.lamplit main:has(> .place-top .slip) #ask { --bg: var(--lamp); --paper: var(--lamp); --ink: #10231a; --ink-2: #41401f; --line: #d8b762; --lift: #fff5d8; --field: #f6d483; --blue: #1f35d6; --mid: #5c7c67; --on-blue: #fff; background: var(--lamp); color: var(--ink); } }
+
+/* Somebody needs help now: one number, large and one tap away. It can stand on every page, right under the header. */
+.ans-help .ans-say { font-size: clamp(32px, 4vw, 62px); } .ans-help .ans-say :is(b, strong, .n) { white-space: nowrap; } .ans-call { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; } .ans-call .btn { display: inline-block; padding: 15px 24px; font-size: 19px; text-decoration: none; }
+.ans-help .ans-line { margin-top: 16px; max-width: 36em; font-size: 17.5px; line-height: 1.45; } .ans-also { margin-top: 18px; padding: 0; list-style: none; max-width: 40em; font-size: 17px; line-height: 1.4; } .ans-also li { padding: 11px 0; border-top: 1px solid var(--line); } .ans-also a { font-weight: 700; white-space: nowrap; }
+.ans-calm { margin-bottom: 18px; font-size: 15.5px; line-height: 1.5; } .ans-calm a { font-weight: 700; white-space: nowrap; }
+.help-now { --bg: var(--slab); --paper: var(--slab); --ink: var(--slab-ink); --ink-2: var(--slab-ink-2); --line: var(--slab-line); padding-block: 22px 26px; background: var(--slab); color: var(--slab-ink); border-bottom: 1px solid var(--slab-line); } .help-now a { color: inherit; } .help-now a.btn { color: var(--slab); }
+.help-now .ans-q { font: 440 clamp(23px, 2.1vw, 33px)/1.14 var(--head); letter-spacing: -.02em; text-wrap: balance; } .help-now .ans-q:focus { outline: none; } .help-now .ans-say { margin-top: 10px; font-family: var(--head); font-weight: 820; letter-spacing: -.028em; line-height: 1.03; text-wrap: balance; } .help-now .ans-line { margin-top: 10px; font-size: 17.5px; line-height: 1.45; }

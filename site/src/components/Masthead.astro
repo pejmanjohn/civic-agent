@@ -9,7 +9,7 @@ const here = (href: string) => (path === href ? 'page' : path.startsWith(`${href
 ---
 <header class:list={['wrap', 'mast', trail && 'where']}>
   <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
-  {trail && trail !== '<ol></ol>' || path.startsWith('/_') ? <nav class="trail" aria-label="Where you are" data-place="trail" set:html={trail} /> : <p class:list={['what', path !== '/' && 'inner']}>{site.tagline}</p>}
+  {trail && trail !== '<ol></ol>' || path.startsWith('/_') ? <nav class="trail" aria-label="Where you are" data-place="trail" set:html={trail} /> : <p class:list={['what', path !== '/' && 'inner']}>An open project. Free, no ads.</p>}
   <nav class="main" aria-label="Main"><ul>{site.nav.map((n) => <li><a href={n.href} aria-current={here(n.href)} aria-label={n.brief && n.label}>{n.brief ? <><span class="long">{n.label}</span><span class="brief">{n.brief}</span></> : n.label}</a></li>)}</ul></nav>
   <div class="combo find" role="search" aria-label="This site">
     <label class="sr" for="find">Ask a question, or find a city, county, school district or state</label>

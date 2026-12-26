@@ -7,6 +7,7 @@ import type { Databases } from "./data";
 import finders from "./finders.json" with { type: "json" };
 import { today as now } from "./live.ts";
 import { locate, normalize, type Place } from "./lookup.ts";
+import { nothing } from "./steady.ts";
 
 const LAND = "us/officials-legislative-districts";
 const HALVES = ["upper", "lower"] as const;
@@ -462,7 +463,7 @@ export async function both<T extends { summary: string }>(
   const place = (found as { place?: Place }).place;
   if (!place || place.kind === "state" || !/\brepresents?\b/i.test(query) || /\b(?:congress\w*|house|senat\w*|rep(?:s|resentatives?)?)\b/i.test(query) || VOTED.test(query))
     return found;
-  const more = await inLegislature(env, place).catch(() => undefined);
+  const more = await inLegislature(env, place).catch(nothing);
   if (!more) return found;
   const { summary, ...state_legislature } = more;
   return { ...found, summary: `${found.summary} In the state’s own legislature: ${summary}`, state_legislature };

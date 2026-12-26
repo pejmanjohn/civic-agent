@@ -2,6 +2,7 @@
 
 from engine.answers import AnswerError, Chart, PageData, Places, Point, Series
 
+LOADED = ("results",)  # each district's line says if its own test scores are here
 THEN, MID, NOW = "2013-14", "2018-19", "2023-24"  # the school years the Census Bureau tables hold
 FIRST, BEFORE, LAST = "2015", "2019", "2024"  # the first test after THEN, the last before the pandemic, the newest
 EVERY, PEAK = "2003", "2013"  # the first test every state took, and the high point for three of the four

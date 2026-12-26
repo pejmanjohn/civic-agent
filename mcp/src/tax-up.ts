@@ -170,6 +170,9 @@ function yearsOf(r: NonNullable<Rates>) {
     ? { short: `${r.was} and ${r.now} bills`, long: `on the ${r.was} and ${r.now} bills` }
     : { short: `${r.was} to ${last}`, long: `from ${r.was} to ${last}` };
 }
+/** The number that answers: how much the rate changed, or else what the typical bill is now. "About the same" has none. */
+const marked = (lead: string) =>
+  lead.replace(/%/.test(lead) ? /\d[\d.]*%/ : /\$\d[\d,]*(?: or more)?(?!.*\$\d)/, "**$&**");
 /** Under "How we know": every number of the answer, with who counted it and for which years. */
 function counted(b: Book, { rates, bill, school }: NonNullable<ReturnType<Book["fact"]>>["rise"] & object) {
   const paper = b.fact("receipt");
@@ -257,7 +260,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
     };
     return {
       question: f.question,
-      say: lead.replace(/\d[\d.]*%/, "**$&**"),
+      say: marked(lead),
       // For an agent, and for whoever passes it on. The page draws the same from `rise`.
       line: [
         note,

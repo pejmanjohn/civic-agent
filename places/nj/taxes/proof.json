@@ -317,7 +317,7 @@
    "period": "2025",
    "doc": "atlantic-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V30",
+   "cell": "X30",
    "as_printed": "188474439.81",
    "category": "County tax"
   },
@@ -366,7 +366,7 @@
    "period": "2025",
    "doc": "bergen-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V76",
+   "cell": "X76",
    "as_printed": "544413736.71",
    "category": "County tax"
   },
@@ -415,7 +415,7 @@
    "period": "2025",
    "doc": "burlington-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V46",
+   "cell": "X46",
    "as_printed": "202500000.00",
    "category": "County tax"
   },
@@ -464,7 +464,7 @@
    "period": "2025",
    "doc": "camden-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V42",
+   "cell": "X42",
    "as_printed": "329112062.00",
    "category": "County tax"
   },
@@ -513,7 +513,7 @@
    "period": "2025",
    "doc": "cape-may-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V22",
+   "cell": "X22",
    "as_printed": "164570417.92",
    "category": "County tax"
   },
@@ -562,7 +562,7 @@
    "period": "2025",
    "doc": "cumberland-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V20",
+   "cell": "X20",
    "as_printed": "107020000.00",
    "category": "County tax"
   },
@@ -611,8 +611,8 @@
    "period": "2025",
    "doc": "essex-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V28",
-   "as_printed": "460435003.65",
+   "cell": "X28",
+   "as_printed": "430435003.65",
    "category": "County tax"
   },
   {
@@ -660,7 +660,7 @@
    "period": "2025",
    "doc": "gloucester-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V30",
+   "cell": "X30",
    "as_printed": "182500000.00",
    "category": "County tax"
   },
@@ -709,8 +709,8 @@
    "period": "2025",
    "doc": "hudson-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V18",
-   "as_printed": "453180876.11",
+   "cell": "X18",
+   "as_printed": "450180876.11",
    "category": "County tax"
   },
   {
@@ -758,7 +758,7 @@
    "period": "2025",
    "doc": "hunterdon-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V32",
+   "cell": "X32",
    "as_printed": "90041642.97",
    "category": "County tax"
   },
@@ -807,7 +807,7 @@
    "period": "2025",
    "doc": "mercer-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V18",
+   "cell": "X18",
    "as_printed": "334828937.00",
    "category": "County tax"
   },
@@ -856,7 +856,7 @@
    "period": "2025",
    "doc": "middlesex-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V31",
+   "cell": "X31",
    "as_printed": "503437638.00",
    "category": "County tax"
   },
@@ -905,7 +905,7 @@
    "period": "2025",
    "doc": "monmouth-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V59",
+   "cell": "X59",
    "as_printed": "369672000.00",
    "category": "County tax"
   },
@@ -954,7 +954,7 @@
    "period": "2025",
    "doc": "morris-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V45",
+   "cell": "X45",
    "as_printed": "294032643.99",
    "category": "County tax"
   },
@@ -1003,7 +1003,7 @@
    "period": "2025",
    "doc": "ocean-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V39",
+   "cell": "X39",
    "as_printed": "497909182.00",
    "category": "County tax"
   },
@@ -1052,7 +1052,7 @@
    "period": "2025",
    "doc": "passaic-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V22",
+   "cell": "X22",
    "as_printed": "360794341.00",
    "category": "County tax"
   },
@@ -1101,7 +1101,7 @@
    "period": "2025",
    "doc": "salem-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V21",
+   "cell": "X21",
    "as_printed": "74867000.00",
    "category": "County tax"
   },
@@ -1150,7 +1150,7 @@
    "period": "2025",
    "doc": "somerset-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V27",
+   "cell": "X27",
    "as_printed": "239705605.96",
    "category": "County tax"
   },
@@ -1199,8 +1199,8 @@
    "period": "2025",
    "doc": "sussex-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V30",
-   "as_printed": "103907650.00",
+   "cell": "X30",
+   "as_printed": "103907450.00",
    "category": "County tax"
   },
   {
@@ -1238,7 +1238,7 @@
    "period": "2025",
    "doc": "union-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V27",
+   "cell": "X27",
    "as_printed": "380263119.10",
    "category": "County tax"
   },
@@ -1287,7 +1287,7 @@
    "period": "2025",
    "doc": "warren-2025",
    "sheet": "Abstract of Ratables",
-   "cell": "V28",
+   "cell": "X28",
    "as_printed": "79500000.00",
    "category": "County tax"
   },
@@ -1336,7 +1336,7 @@
    "period": "2026",
    "doc": "atlantic-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V30",
+   "cell": "X30",
    "as_printed": "198529916.11",
    "category": "County tax"
   },
@@ -1385,7 +1385,7 @@
    "period": "2026",
    "doc": "bergen-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V76",
+   "cell": "X76",
    "as_printed": "574632575.76",
    "category": "County tax"
   },
@@ -1434,7 +1434,7 @@
    "period": "2026",
    "doc": "burlington-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V46",
+   "cell": "X46",
    "as_printed": "212500000.00",
    "category": "County tax"
   },
@@ -1483,7 +1483,7 @@
    "period": "2026",
    "doc": "camden-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V42",
+   "cell": "X42",
    "as_printed": "333044951.00",
    "category": "County tax"
   },
@@ -1532,7 +1532,7 @@
    "period": "2026",
    "doc": "cape-may-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V22",
+   "cell": "X22",
    "as_printed": "167862571.86",
    "category": "County tax"
   },
@@ -1581,7 +1581,7 @@
    "period": "2026",
    "doc": "cumberland-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V20",
+   "cell": "X20",
    "as_printed": "112312993.36",
    "category": "County tax"
   },
@@ -1630,7 +1630,7 @@
    "period": "2026",
    "doc": "gloucester-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V30",
+   "cell": "X30",
    "as_printed": "191700000.00",
    "category": "County tax"
   },
@@ -1679,7 +1679,7 @@
    "period": "2026",
    "doc": "hudson-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V18",
+   "cell": "X18",
    "as_printed": "495180876.11",
    "category": "County tax"
   },
@@ -1728,7 +1728,7 @@
    "period": "2026",
    "doc": "hunterdon-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V32",
+   "cell": "X32",
    "as_printed": "96301896.66",
    "category": "County tax"
   },
@@ -1777,7 +1777,7 @@
    "period": "2026",
    "doc": "mercer-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V18",
+   "cell": "X18",
    "as_printed": "355694103.01",
    "category": "County tax"
   },
@@ -1826,7 +1826,7 @@
    "period": "2026",
    "doc": "middlesex-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V31",
+   "cell": "X31",
    "as_printed": "527257307.00",
    "category": "County tax"
   },
@@ -1875,7 +1875,7 @@
    "period": "2026",
    "doc": "morris-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V45",
+   "cell": "X45",
    "as_printed": "302690752.78",
    "category": "County tax"
   },
@@ -1924,7 +1924,7 @@
    "period": "2026",
    "doc": "ocean-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V39",
+   "cell": "X39",
    "as_printed": "544639035.00",
    "category": "County tax"
   },
@@ -1973,7 +1973,7 @@
    "period": "2026",
    "doc": "passaic-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V22",
+   "cell": "X22",
    "as_printed": "383787810.00",
    "category": "County tax"
   },
@@ -2022,7 +2022,7 @@
    "period": "2026",
    "doc": "salem-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V21",
+   "cell": "X21",
    "as_printed": "80295408.00",
    "category": "County tax"
   },
@@ -2071,7 +2071,7 @@
    "period": "2026",
    "doc": "somerset-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V27",
+   "cell": "X27",
    "as_printed": "252965204.50",
    "category": "County tax"
   },
@@ -2120,8 +2120,8 @@
    "period": "2026",
    "doc": "sussex-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V30",
-   "as_printed": "108695401.00",
+   "cell": "X30",
+   "as_printed": "108695201.00",
    "category": "County tax"
   },
   {
@@ -2169,7 +2169,7 @@
    "period": "2026",
    "doc": "union-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V27",
+   "cell": "X27",
    "as_printed": "387868381.48",
    "category": "County tax"
   },
@@ -2218,7 +2218,7 @@
    "period": "2026",
    "doc": "warren-2026",
    "sheet": "Abstract of Ratables",
-   "cell": "V28",
+   "cell": "X28",
    "as_printed": "86600000.00",
    "category": "County tax"
   },

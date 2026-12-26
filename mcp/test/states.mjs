@@ -25,6 +25,7 @@ for (const [query, id, measure, period, category, value] of [
   ["austin tx property tax rate", "tx/austin", "tx/taxes/rate", "2025", "", 0.574017],
   ["houston isd graduation rate", "tx/schools/houston", "tx/results/graduation", "2024-25", "", 82.8],
   ["boise police budget 2027", "id/boise", "id/boise/budget/general_fund", "FY2027", "Police", 105117980],
+  ["boise budget 2027", "id/boise", "id/boise/budget/approved", "FY2027", "", 1234900395],
 ]) {
   test(query, async () => {
     const result = await call("find_data", { query });

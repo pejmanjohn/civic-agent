@@ -55,7 +55,9 @@ def sheets(path):
     return rows
 
 
-MAIN = {"approved": "DK", "levy": "AR", "staff": "GG", "debt": "LU"}
+# The sheet has the heading "Local Tax for Municipal Purposes" twice for the budget year. BH is in the general budget, and the state
+# treasury has the same tax for the town. AR is in the total of every fund, and in 57 towns it holds other money too, such as Piscataway's.
+MAIN = {"approved": "DK", "levy": "BH", "staff": "GG", "debt": "LU"}
 FAR = {"approved": 1.25, "levy": 1.3, "staff": 1.5, "debt": 1.5}
 
 
@@ -95,13 +97,20 @@ def wrong(rows, places):
             again = lambda *columns: all(get(k, y, c) is not None and get(k, y, c) == get(k, y - 1, c) for c in columns)
             if k in town[y - 1] and get(k, y, "DK") and again("DK", "CM"):
                 bad = y - 1 if again("AR") and get(k, y, "AR") and get(k, y + 1, "AB") == get(k, y, "AR") else y
-                for m, columns in (("approved", ()), ("levy", ("AR", "AB")), ("staff", ("AR", "GG", "GI")), ("debt", ("AR", "LU"))):
+                costs = "GI" if get(k, y, "GI") is not None or get(k, y - 1, "GI") is not None else "FH"     # Deerfield's say "No data" in both.
+                for m, columns in (("approved", ()), ("levy", ("AR", "AB")), ("staff", ("GG", costs)), ("debt", ("LU",))):
                     if again(*columns):
                         out.setdefault((k, bad, m), "The state's file has the same budget for this town in %d and %d, to the cent. It is the one for %d" % (y - 1, y, 2 * y - 1 - bad))
 
+            # A budget from longer ago, such as Cape May Point's of 2021 in the row for 2026.
+            for z in range(2018, y - 1):
+                if get(k, y, "DK") and all(get(k, y, c) is not None and get(k, y, c) == get(k, z, c) for c in ("DK", "CM", "AR", "AX")):
+                    for m in MAIN:
+                        out.setdefault((k, y, m), "The state's file has the same budget for this town in %d and %d, to the cent" % (z, y))
+
     # Another town's numbers. The one it belongs to is the one whose other years are like it.
     for y in range(2022, 2027):
-        for measures, columns in ((("approved", "levy"), ("DK", "AR")), (("staff",), ("GG", "GJ", "GL")), (("debt",), ("LU",))):
+        for measures, columns in ((("approved", "levy"), ("DK", MAIN["levy"])), (("staff",), ("GG", "GJ", "GL")), (("debt",), ("LU",))):
             same = {}
             for k in town[y]:
                 held = tuple(get(k, y, c) for c in columns)

@@ -11,7 +11,7 @@ LONGEST = 400_000
 
 @dataclass(frozen=True)
 class Vote:
-    """One vote in a note. Numbers, a yes or no, and the numbers of members. There is no place here for a word of the note."""
+    """One vote in a note. Numbers, a yes or no, and the numbers of members and of the amendment. There is no place here for a word of the note."""
     yes: int = 0
     no: int = 0
     passed: bool | None = None                                      # None when the note doesn't say.
@@ -21,6 +21,7 @@ class Vote:
     voice: bool = False         # A voice vote. Nobody was counted.
     own: bool = False           # The clerk wrote the item's own action beside it.
     change: bool = False        # It was on an amendment.
+    number: str = ""            # The number of that amendment: "23" or "8A". Digits and at most one letter, so no word can stand here.
     turned: bool = False        # The clerk explains that a yes to this motion was a no to the item.
 
 
@@ -43,6 +44,7 @@ VOICE = re.compile(rf"\bmotion (?:to amend )?({ENDED}) by (?:a )?(?:unanimous )?
 AFTER = re.compile(rf"\s*(?:[^\n()]{{0,40}}\((those opposed being )?([^()]{{1,300}})\)|({WORDS}) ?[-–—] ?)", re.I)         # "(those opposed being ...)", "(Hart - not in favor)", "No - Hart"
 SAID_OF_THEM = ((re.compile(r"\bnot in favor\b|\bopposed\b|\bagainst\b|\bvoted no\b", re.I), "no"), (re.compile(r"\babstain", re.I), "abstained"), (re.compile(r"\brecus", re.I), "recused"))
 CHANGE = re.compile(r"\b(?:motion|moved|seconded|carried,?|voted) (?:\w+ ){0,4}to amend\b|\bmoved (?:the|an|this) (?:\w+ ){0,3}amendment\b|\bvote was taken on amendment\b|\bamendment (?:no\. ?)?\w{1,4}\b[^\n]{0,80}$", re.I)
+NUMBER = re.compile(r"\bvote was taken (?:on|to \w+) Amendment (?:No\. ?)?(\d{1,3}[A-Z]?)\.\s*$")          # Right before the count, so it is the number of this vote's amendment and of no other.
 TURNED = re.compile(r"\byes\W{0,3} votes? .{0,60}\bno\W{0,3} votes?\b", re.I)
 SKIP = re.compile(r"(?:[\s,;.&()]+|and\b|(?:city |town |county )?council ?(?:members?|man|woman|or|ors|lors?)\b|councill?ors?\b|members?\b|commissioners?\b|supervisors?\b|trustees?\b|alder(?:man|woman|person|men)?\b|ald\b|mayor\b|vice\b|deputy\b|pro ?-?tem(?:pore)?\b|president\b|(?:vice-)?chair(?:man|woman|person)?\b|the honorable\b)+", re.I)
 
@@ -135,7 +137,7 @@ def _votes(text: str, members: _Members, action: str) -> list[Vote]:
             continue
         before = text[max(end, start - 4000):start]
         beside = _bare(before[-600:] + text[start:stop + 60])
-        votes.append(Vote(**{**vars(vote), "own": bool(action) and bool(re.search(rf"\b{re.escape(action)}\b", beside)), "change": bool(CHANGE.search(before)), "turned": bool(TURNED.search(before[-400:]))}))
+        votes.append(Vote(**{**vars(vote), "own": bool(action) and bool(re.search(rf"\b{re.escape(action)}\b", beside)), "change": bool(CHANGE.search(before)), "number": n[1] if (n := NUMBER.search(before[-120:])) else "", "turned": bool(TURNED.search(before[-400:]))}))
         end = stop
     return votes
 

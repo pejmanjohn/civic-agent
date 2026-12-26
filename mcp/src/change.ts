@@ -1,6 +1,7 @@
 import type { Databases } from "./data.ts";
 import { studentsOf, type One } from "./compare.ts";
 import { schooling, subjectsFor, dollars, recounted } from "./subjects.ts";
+import { unsure } from "./unsure.ts";
 
 type Track = { measure: string; category: string; what: string; unit: "usd" | "count" | "percent" | "score" };
 const spent = (category: string, what: string): Track => ({
@@ -85,7 +86,7 @@ const show = (v: number, unit: Track["unit"]) =>
 const label = (period: string) => period.replace("FY", "");
 
 export const asksChange = (question: string) =>
-  /\b(?:go(?:es|ing|ne)? (?:up|down)|went (?:up|down)|ris(?:e|es|ing|en)|rose|fall(?:s|ing|en)?|fell|drop(?:s|ped|ping)?|increas\w*|decreas\w*|grow\w*|grew|shr[iau]nk\w*|chang\w*|used to|(?:more|less|fewer|higher|lower)\b.*\bthan (?:before|last year|(?:it|they|we) (?:was|were|did)|(?:in )?(?:19|20)\d\d|\w+ years ago)|(?:more|less|fewer|higher|lower)(?: \w+){0,3} this year|(?:more or (?:less|fewer))|(?:are|is) (?:more|fewer) (?:people|students|kids|crimes?)\b|(?:gain|los)ing (?:\w+ )?(?:people|students|kids|pupils|children|residents)|fewer (?:students|kids|pupils|children|people)|since (?:19|20)\d\d|trend\w*|getting (?:better|worse|bigger|smaller)|(?:last|past) (?:couple|few|\w+) (?:of )?years|over (?:the years|time))\b/i.test(
+  /\b(?:go(?:es|ing|ne)? (?:up|down)|went (?:up|down)|ris(?:e|es|ing|en)|rose|fall(?:s|ing|en)?|fell|drop(?:s|ped|ping)?|increas\w*|decreas\w*|grow\w*|grew|shr[iau]nk\w*|chang\w*|used to|(?:more|less|fewer|higher|lower)\b.*\bthan (?:before|last year|(?:it|they|we) (?:was|were|did)|(?:in )?(?:19|20)\d\d|\w+ years ago)|(?:more|less|fewer|higher|lower)(?: \w+){0,3} this year|(?:spending|paying|collecting|borrowing|hiring) (?:\w+ )?(?:more|less|fewer)\b(?!.*\bthan\b)|(?:more or (?:less|fewer))|(?:are|is) (?:more|fewer) (?:people|students|kids|crimes?)\b|(?:gain|los)ing (?:\w+ )?(?:people|students|kids|pupils|children|residents)|fewer (?:students|kids|pupils|children|people)|since (?:19|20)\d\d|trend\w*|getting (?:better|worse|bigger|smaller)|(?:last|past) (?:couple|few|\w+) (?:of )?years|over (?:the years|time))\b/i.test(
     question,
   );
 
@@ -97,7 +98,7 @@ export async function overTime(env: Databases, place: One, question: string) {
     question,
     schooling(question) && place.kind !== "state" ? "school" : place.kind,
   ).filter((s) => tracks[s.id]);
-  const found = subject && tracks[subject.id];
+  const found = subject && !unsure(subject.id, place.kind) && tracks[subject.id];
   if (!found) return;
   const track = typeof found === "function" ? found(place) : found;
   const id = "us/" + track.measure;

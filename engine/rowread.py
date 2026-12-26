@@ -115,9 +115,12 @@ def sheet(id: str, row: dict, draw: str, number: int) -> tuple[str, dict]:
     return "\n".join(lines), blanks
 
 
+STILL = "Is that still true?"          # Asked about a sentence of ours. It is shown as it is written, because it is in main already.
+
+
 def questions(told: renew.Compared) -> list[tuple[str, str]]:
     """What a program couldn't settle about a renewal. Each is a question to the publisher's file."""
-    return [(f"open {n}", f"{trip} Is that what the publisher's file says, and does it make sense?") for n, trip in enumerate(told.trips[:8], 1)]
+    return [(f"open {n}", f"{trip} {STILL}" if trip in told.stale else f"{trip} Is that what the publisher's file says, and does it make sense?") for n, trip in enumerate(told.trips, 1)]          # However many there are.
 
 
 def renewal(id: str, told: renew.Compared, proof: dict, period: str, draw: str, number: int) -> tuple[str, dict]:
@@ -127,6 +130,7 @@ def renewal(id: str, told: renew.Compared, proof: dict, period: str, draw: str, 
     if not asked:
         raise Refused("The new file doesn't open today, so nobody can read this. Try again tomorrow, or write /read another.")
     show = lambda text: online.shown_name(str(text), 400)
+    ours = lambda text: "(words meant for a program, left out)" if online.gives_orders(text) else " ".join(online.HIDDEN.sub("", text).split())
     lines = [f"A program brought {id} up to date with the script its author left (pull request {number}). It couldn't settle everything by itself, so you were picked by lot.",
              f"The new file: {show(doc['url'])}" + (f", sheet \"{show(block['sheet'])}\"" if block.get("sheet") else ""), "",
              *(show(line) if not line.startswith("  ") else "  " + show(line) for line in told.lines[:22]), "", "Open the file. Then:"]
@@ -135,7 +139,7 @@ def renewal(id: str, told: renew.Compared, proof: dict, period: str, draw: str, 
         lines.append(f"{n}. What stands in row {cell['row']} of the table, in the column \"{show(cell['column'])}\"? Rows count from the first line.")
         blanks[f"cell {n}"] = ""
     for n, (key, asks) in enumerate(questions(told), len(asked) + 1):
-        lines.append(f"{n}. {show(asks)} yes or no, and why when it is no.")
+        lines.append(f"{n}. {ours(asks) if asks.endswith(STILL) else show(asks)} yes or no, and why when it is no.")
         blanks[key], blanks[f"{key} why"] = "", ""
     return "\n".join(lines), blanks
 

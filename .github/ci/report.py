@@ -33,6 +33,9 @@ FIX = {
     "slow": "Our check of this record ran out of time. That is about our computer and not about your numbers, so there is nothing for you to do. Whoever looks after this will see it.",
     "tables": "Include the figures or entries produced by extract.py.",
     "large": "Split this change into smaller reviews.",
+    "numbers": "A published number changed here without a correction, or is gone. Put it back, or say in corrections.csv what it was and why.",
+    "blind": "We couldn't compare this with what is published. That is our mistake and not yours, so there is nothing for you to do. Whoever looks after this will see it.",
+    "unrelated": "This branch has no commit in common with main, so we can't see what it changes. Start a new branch from the newest main, copy your folder under places/ into it, and push that.",
     "conflict": "Somebody else changed the same lines since you started. Bring your branch up to date with main, then push again.",
 }
 
@@ -83,8 +86,8 @@ def validate(doc):
         require(all(type(s) is str and len(s) <= 600 for s in strings))
         require(re.fullmatch(r"(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", item["source"]))
         facts = item["facts"]
-        require(type(facts) is dict and set(facts) - {"wanted", "renewal"} == {"kind", "mark", "tree", "host", "by", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
-        require(type(facts.get("wanted", "")) is str and re.fullmatch(f"(?:{standing.WANTED})?", facts.get("wanted", "")) and type(facts.get("renewal", 0)) is int)
+        require(type(facts) is dict and set(facts) - {"wanted", "renewal", "named", "odd", "left"} == {"kind", "mark", "tree", "host", "by", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
+        require(type(facts.get("wanted", "")) is str and re.fullmatch(f"(?:{standing.WANTED})?", facts.get("wanted", "")) and type(facts.get("renewal", 0)) is int and all(type(facts.get(k, 0)) is int and facts.get(k, 0) >= 0 for k in ("named", "odd", "left")))
         require(all(type(facts[k]) is int and facts[k] >= 0 for k in standing.NUMBERS))
         require(type(facts["mark"]) is str and re.fullmatch("[0-9a-f]{16}", facts["mark"]) and type(facts["tree"]) is str and re.fullmatch("[0-9a-f]{40}", facts["tree"]))
         require(type(facts["by"]) is str and re.fullmatch("[A-Za-z0-9-]{0,39}", facts["by"]))
@@ -143,9 +146,9 @@ TO_FIX = ("numbers", "own", "error", "failure")
 def outcome(doc):
     """What the script's own job left: (one of RAN, up to three lines), or a ValueError. The lines are a stranger's words."""
     lines = doc.get("lines") if type(doc) is dict and set(doc) == {"why", "lines"} else None
-    if type(lines) is not list or len(lines) > 3 or not all(type(s) is str and len(s) <= 200 for s in lines) or doc["why"] not in ("site", "slow", "numbers", "own", "error"):
+    if type(lines) is not list or len(lines) > 3 or not all(type(s) is str and len(s) <= 200 for s in lines) or doc["why"] not in ("same", "site", "slow", "numbers", "own", "error"):
         raise ValueError("Invalid result of a script.")
-    return doc["why"], tuple(lines)
+    return "success" if doc["why"] == "same" else doc["why"], tuple(lines)
 
 
 def script(ran, lines=()):
@@ -156,7 +159,7 @@ def render(doc, success, ran="none", said=()):
     lines = [MARK]
     if doc["problem"]:
         said = doc.get("said") or ["It gave no reason. That is our mistake and not yours. If it passes on your computer, say so here."] * (doc["problem"] in ("invalid", "online"))
-        return MARK + "\n" + FIX[doc["problem"]] + ("\n\n" + table((), [[literal(s)] for s in said]) if said else ""), LABELS[2 if doc["problem"] == "slow" else 1]
+        return MARK + "\n" + FIX[doc["problem"]] + ("\n\n" + table((), [[literal(s)] for s in said]) if said else ""), LABELS[2 if doc["problem"] in ("slow", "blind") else 1]
     if not doc["sources"]:
         return MARK + "\nShared files changed. Check the test results and read the diff.", LABELS[2 if success else 1]
     caution, stopped = len(doc["sources"]) > 1, False

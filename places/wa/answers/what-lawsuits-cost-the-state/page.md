@@ -210,6 +210,7 @@ Five quick questions. Every answer is on this page.
 - Payouts, claims and lawyers' costs come from the yearly reports of the state's Office of Risk Management. They go back to 2006.
 - For the {big} largest payouts, we read each description in the 2026 report and counted by the first date of harm and by whether it mentions sexual abuse. We keep no names.
 - The state received {all_claims} claims of every kind in 2026. Many were small, such as damage to cars from road work.
+- The state's yearly reports don't agree on three agencies in 2022. For prisons we use the newest report, because the five largest payments of that year add up to more than the older ones say.
 - The {owed} is what the state's audited financial report lists as owed on June 30, 2026, including the cost of defense. It leaves out the University of Washington.
 
 ## What we couldn't find

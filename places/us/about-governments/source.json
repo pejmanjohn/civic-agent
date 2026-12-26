@@ -20,7 +20,7 @@
       "unit": "count",
       "basis": "count",
       "topic": "general",
-      "definition": "The Census Bureau's own totals. They include the ones it calls dormant. It counts Washington, D.C. as a city."
+      "definition": "The Census Bureau's own totals. They include the ones it calls dormant. It counts Washington, D.C. as a city, and in many states places called town, such as all in North Carolina."
     },
     "in_county": {
       "record": "about",

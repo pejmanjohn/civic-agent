@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from engine import answers as A
+from engine.tests import built
 
 PAGE = """# Is my town growing?
 
@@ -49,6 +50,7 @@ def build(db):
 '''
 
 
+@built.small("us", "us/about-population")
 class NationalTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

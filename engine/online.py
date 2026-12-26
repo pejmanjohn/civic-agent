@@ -21,8 +21,8 @@ from threading import Lock
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
-from engine import check as rules, council, councils, documents, download, entries, headline, proof, records, registry, source
-from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, _host, _hosts_of, _is_official, _number, pairs, published_entries, published_votes
+from engine import council, councils, documents, download, entries, privacy, proof, records, registry, source, spots, taxrule
+from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, apart, _host, _hosts_of, _is_official, _number, is_published, pairs, published, published_entries, published_proof, published_votes
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
@@ -44,7 +44,7 @@ MEANS = {"enacted_budget": "approved", "proposed_budget": "proposed", "filed_act
 def check(result: Result) -> dict:
     """Add what the documents say to the result's findings. Returns the evidence for the report."""
     s = result.source
-    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0, "uncovered": 0, "linked": [],
+    evidence = {"lines": {}, "documents": {}, "opened": 0, "compared": 0, "replayed": 0, "uncovered": 0, "linked": [], "numbers": {"all": 0, "compared": 0, "of": "numbers"},
                 "entries": {"read": 0, "looked": 0, "found": 0, "rolls": 0, "sided": 0, "lines": {}}}
     if s is None:
         return evidence
@@ -53,8 +53,8 @@ def check(result: Result) -> dict:
     if not result.older and not result.id.startswith("us/"):
         table = source.shown(s.folder / "figures.csv")
         try:
-            for line, says, do in pairs(result, fetch=True):
-                say("look", "pairs", line, says, do, table)
+            for level, line, says, do in pairs(result, fetch=True):
+                say(level, "pairs", line, says, do, table)
         except source.SourceError as error:
             say("look", "pairs", None, f"Nobody could hold these numbers against the national ones. {error}", "Run it again later.", table)
     if councils.made(s):
@@ -96,12 +96,10 @@ def check(result: Result) -> dict:
                 loose = NOT_FINAL.search(evidence["lines"][n])
                 if loose and finals.get((want.place, want.measure, want.category, want.period)) == "final":
                     say("look", "status", want.line, f"The document calls this row \"{loose[0]}\", and the figure says final.", "Use the status provisional, unless the publisher has since closed that year.")
-        tables, slack, missed = {}, {}, {}
+        tables, slack = {}, {}
         for spec in _replays(s.proof):
             if spec.get("doc") in paths:
-                table = missed.setdefault(tuple(str(spec.get(k, "")) for k in ("doc", "file", "sheet", "id_column")), ([], set()))
-                table[0].append({})
-                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say, *table)
+                held = _replay(spec, paths[spec["doc"]], Path(folder), result, say, _codes(spec, paths, Path(folder), say))
                 if held is not None:
                     # Each table is compared by itself and keeps its own rounding, so a second one can't replace or loosen the first.
                     name = str(spec["doc"]) if str(spec["doc"]) not in tables else f"{spec['doc']}, table {len(tables) + 1}"
@@ -110,18 +108,32 @@ def check(result: Result) -> dict:
                 say("fix", "replay", '"replay"', f'"replay" names the document "{spec.get("doc")}", which isn\'t in this file.', "Use the id of a document in this file.")
         if tables:
             _compare(tables, slack, result, say, evidence)
-            _say_missing(missed, tables, result, say)
-            alone = result.figures - evidence["replayed"] - len(result.wants)
+        if (same := spots.lines(result.wants, evidence["lines"])) and not any(f.rule == "private" for f in result.findings):          # Said in other words in the proof, and the same line of the document.
+            said, before = {frozenset(x.figures) for x in spots.checks(result.wants) if x.differs}, published_proof(s.folder)
+            for shared in same:
+                if frozenset(shared.figures) not in said:
+                    say("fix" if shared.differs and not spots.standing(shared, before) else "look", "one-spot", shared.line, spots.says(shared), spots.DO)
+        if not tables and not any(f.rule == "private" for f in result.findings):
+            for shared in spots.echoes(read_whole(s), result.wants, evidence["lines"]):
+                one, two = (f"{s.measures.get(f.measure, {}).get('label', f.measure)}{', ' + f.category if f.category else ''}, {f.period}" for f in shared.figures)
+                say("look", "echo", shared.line, f"{shared.where}: the line has this number once, and the record gives it to {shown_name(one, 90)} and to {shown_name(two, 90)}.", "Read both in the document. If they are equal there, point a check at each.")
+        _numbers(result, paths, tables, say, evidence)
+        if tables:
+            alone = result.figures - max(evidence["replayed"] + len(result.wants), _agree(result, evidence))          # What the proof points to one by one is among those that agree.
             if alone > result.figures / 20 and not s.id.startswith("us/"):
                 say("look", "replay-some", '"replay"', f"\"replay\" compared {evidence['replayed']:,} of {result.figures:,} figures. Only their totals and the printed ones listed here speak for the rest.",
                     "Add the rest to replay.")
         _unproven(result, evidence, say)
-        counted = {w.doc for w in result.wants} | {str(r.get("doc")) for r in _replays(s.proof)} | {k[4] for k in result.values.values()}
-        stood = {}
+        counted = {w.doc for w in result.wants} | {str(d.get("doc")) for r in _replays(s.proof) for d in (r, r.get("codes")) if isinstance(d, dict)} | {k[4] for k in result.values.values()}
+        stood, every = {}, {}
+        if (paths or docs) and not (result.older or s.id.startswith("us/") or any(f.rule == "private" for f in result.findings)):
+            _counted(result, paths, Path(folder), say)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
-            quoted, stood = _printed_words(s, paths, say, evidence["entries"])
+            quoted, stood, every = _printed_words(s, paths, say, evidence["entries"])
             _entries(s, paths, say, evidence["entries"], quoted)
             _votes(s, paths, say, evidence["entries"])
+        if s.entries:
+            _dated(s, paths, say, evidence, every, _rows_of(docs, Path(folder)))
         for name, (says, do) in bare.items():
             if not stood.get(name) or name in counted:
                 say("look", "live", f'"{name}"', says, do)
@@ -130,6 +142,7 @@ def check(result: Result) -> dict:
     result.findings.sort(key=lambda f: f.level != "fix")
     _keep(result, evidence)
     settle(result, evidence)
+    result.numbers = evidence["numbers"]
     return evidence
 
 
@@ -143,8 +156,13 @@ def _system(s, result, say, evidence):
         say("look", "unread", None, f"The city's meeting system couldn't be asked again: {error}.", "Try later.", file)
     evidence["opened"] += again.compared > 0
     evidence["entries"].update(read=rows, looked=again.compared, found=again.compared - len(again.wrong))
+    whole = rows + len(council.votes(s.folder))
+    result.numbers = evidence["numbers"] = {"all": whole, "compared": min(whole, again.compared), "differ": len(again.wrong), "of": "rows and votes"}
     for what in again.wrong:
         say("fix", "votes", None, f"The city's system says something else. {what}.", f"Don't change these rows by hand. Run ./civic councils {s.place} --whole", file)
+    were, now = {(v[1], v[2]) for v in published_votes(s.folder)}, {(p["member"], p["name"]) for p in council.office(s.folder)}
+    if (new := now - were) and (again.unread or not again.compared):          # Until the city's system has said so, they are only names that somebody wrote.
+        say("fix", "votes", None, f"{len(new)} people in members.csv are new, and the city's system couldn't be asked about all of their votes.", "Try again when the city's system answers.", source.shown(s.folder / "members.csv"))
     if again.unread:
         say("look", "unread", None, f"{again.unread:,} new or changed rows weren't compared with the city's system, so only the folder speaks for them.", "Look at them on the city's page.", file)
     if again.retitled:
@@ -153,22 +171,33 @@ def _system(s, result, say, evidence):
     return evidence
 
 
+KEPT = 400
+
+
 class _Sayer:
     def __init__(self, result, file, path):
         self.result, self.file, self.path, self.count, self.told = result, file, path, {}, set()
+        self.named = set()          # The figures whose printed row has the name we give them, or a code of the publisher that we could look up.
+        self.unnamed = {}           # place -> what stands in its rows instead
+        self.misheaded = set()      # The figures that stand under a heading for another year or another group. No reader is shown those.
 
     def __call__(self, level, rule, line, says, do, file=None):
-        self.count.setdefault((level, rule), []).append(None)
-        if len(self.count[level, rule]) <= 8:
+        said = self.count.setdefault((level, rule), [])
+        said.append(None)
+        if len(said) <= KEPT:
             if isinstance(line, str):
                 line = source.line_of(self.path, line)
-            self.count[level, rule][-1] = Finding(level, "online-" + rule, file or self.file, line, says, do)
-            self.result.findings.append(self.count[level, rule][-1])
+            said[-1] = Finding(level, "online-" + rule, file or self.file, line, says, do)
+            self.result.findings.append(said[-1])
 
     def close(self):
         for said in self.count.values():
             if len(said) > 8:
-                said[0].says += f" ({len(said) - 8:,} more like this.)"
+                some = [f for f in said if f]
+                kept = apart(some, 8)
+                gone = {id(f) for f in some} - {id(f) for f in kept}
+                self.result.findings[:] = [f for f in self.result.findings if id(f) not in gone]
+                kept[0].says += f" ({len(said) - 8:,} more like this.)"
 
 
 MANY = 100
@@ -206,7 +235,7 @@ def _open(doc, folder, hosts=()):
     except download.CouldNotOpen as error:
         if "error 405" in str(error):
             return _archived(doc, folder, wanted, hosts) or (None, "look", f"{CANT_READ}. This address only answers a program that sends it a question.",
-                                                      "Nothing to do. The second agent runs extract.py, which holds the question, and compares.")
+                                                      "Nothing to do. If there is an extract.py, it holds the question, and GitHub runs it in a closed container.")
         return _archived(doc, folder, wanted, hosts) or (None, "look", f"{COULD_NOT}. {_sentence(error)}",
                                                   NO_PROGRAMS)
     except download.TooLarge as error:
@@ -318,7 +347,7 @@ def _headings(above):
 
 def _heading(want, words, s, say):
     """Does the column's own heading name only another year, or another kind of number?"""
-    wrong = _wrong_year(want, _years_in(words))
+    wrong = _wrong_year(want, _years_in(words), words)
     if wrong:
         say("fix", "column", want.line, f"{want.printed} is in the column for {wrong}, and the figure says {want.period}. The heading is \"{words[:80]}\".", "Read the next column.")
     _kind(want, words, s, say)
@@ -353,6 +382,14 @@ def _inside(path, spot, folder):
             name, spot = first, {**spot, "row": str(spot["row"])[len(first) + 1:]}
         return documents.unpack(path, name, folder), spot
     return path, spot
+
+
+def publishers_words(spec, given, path) -> str:
+    """What the publisher calls the file inside a ZIP and the sheet that a proof names. An author can write any "sheet" beside a CSV, so only names that are in the document count."""
+    said = [path.name[len(given.name) + 1:]] if path != given else []
+    if documents.kind(path) == "xlsx":
+        said += [name for name in documents.sheets(path) if _squeeze(name) == _squeeze(str(spec.get("sheet") or ""))]
+    return " ".join(said)
 
 
 def _spots(text, printed):
@@ -404,6 +441,10 @@ def _on_page(want, path, spot, s, say, evidence):
             "Open the document there and copy the number again.")
         return " ".join(rows[0].split())[:200] if rows else ""
     n, start, end = best
+    if own := _elsewhere(best, lines, near):
+        say("look" if want.spot in (published_proof(s.folder).get("checks") or []) else "fix", "own-line", want.line, f"{want.printed} is in the line \"{shown_name(' '.join(lines[n].split()), 120)}\", and \"{near}\" has a line of its own: \"{shown_name(own, 120)}\".",
+            "Copy the number from its own line. If ours is right, put more words of its line in \"near\".")
+        return ""
     bare = lines[n][start:end]
     unseen = documents.unseen(path, number, bare) if pdf else _unshown(path, bare)
     if unseen is None:
@@ -537,12 +578,31 @@ def _nearest(found, lines, near):
     if not near:
         return found[0] if found else None
     want = _squeeze(near)
+    # "Chester" is the line that begins so, before "Cheraw, Chesterfield".
+    best = max(((_own(want, lines[spot[0]]), -i, spot) for i, spot in enumerate(found)), default=(0, 0, None))
+    if best[0]:
+        return best[2]
     for reach in (0, 1, 2, 3):
         for spot in found:
             around = " ".join(lines[max(0, spot[0] - reach):spot[0] + reach + 1])
             if want in _squeeze(around):
                 return spot
     return None
+
+
+def _own(want, line) -> int:
+    """How well a line has these words: 4 when its label is just that, 3 when it begins with them, 2 when they stand in it, 0 when they don't, or only as a part of longer ones."""
+    said, label = f" {_squeeze(line)} ", re.split(r"\s{2,}|\t|\s(?=[$(]*\d)", line.strip(" \t*"), maxsplit=1)[0]
+    return 4 if _squeeze(label) == want else 3 if said.startswith(f" {want} ") else 2 if f" {want} " in said else 0
+
+
+def _elsewhere(spot, lines, near):
+    """The line that begins with these words and holds other numbers, when ours was found in a line that only mentions them. Then ours is a neighbor's."""
+    want = _squeeze(near)
+    if not want or _own(want, lines[spot[0]]) >= 3 or want not in _squeeze(lines[spot[0]]):          # A label can run over two lines.
+        return ""
+    mine = [line for line in lines if _own(want, line) >= 3 and re.search(r"\d", line[len(near):])]
+    return " ".join(mine[0].split())[:160] if mine else ""
 
 
 YEAR = re.compile(r"(?<![\d,.$])(?:FY\s?|')?((?:19|20)\d{2}|(?<=FY)\d{2}|(?<=FY )\d{2}|(?<=')\d{2})(?:\s?[-–/]\s?((?:19|20)?\d{2}))?(?![\d,.]\d|\d)", re.I)
@@ -559,6 +619,12 @@ def _years_in(text):
     return found
 
 
+def _in_fall(period, text) -> set:
+    """The school year 2024-25 began in the fall of 2024, and many call it 2025. So "Fall 2024" is a heading for FY2025, too."""
+    return {int(y) for y in re.findall(r"\b(?:fall|autumn)(?: of)? '?(20\d\d)\b", text, re.I) + re.findall(r"\b(20\d\d) (?:fall|autumn)\b", text, re.I)
+            if period in (f"FY{int(y) + 1}", f"SY{int(y) + 1}")}
+
+
 def _period_years(want):
     parts = [int(p) for p in re.findall(r"\d+", want.period)]
     first = parts[0]
@@ -567,9 +633,9 @@ def _period_years(want):
     return {first}
 
 
-def _wrong_year(want, headings):
+def _wrong_year(want, headings, text=""):
     """The heading of the column a number is in, when it names only other years."""
-    mine = _period_years(want)
+    mine = _period_years(want) | _in_fall(want.period, text)
     if headings and not any(mine & years for years, *_ in headings):
         return headings[-1][3]
     return None
@@ -584,6 +650,7 @@ def _column(want, lines, n, start, end, s, say):
         headings = _years_in(lines[up])
         if len(headings) < 2:
             continue
+        mine |= _in_fall(want.period, lines[up])
         nearest = min(headings, key=lambda h: min(abs((h[1] + h[2]) / 2 - middle), abs(h[2] - end)))
         gap = min(abs((nearest[1] + nearest[2]) / 2 - middle), abs(nearest[2] - end))
         if gap > 14:
@@ -677,31 +744,116 @@ def _whose_name(cell, place, kind):
     return next((p for p in near if p.id != place.id and _says_name(cell, p)), None)
 
 
-def _misnamed(matched):
-    """Rows that carry another government's name, and rows that only spell ours another way, or None when no column
-    names the governments. The column that names the most of them is the one to read."""
+NOT_PRINTED = "a name that isn't printed here"
+
+
+def _cell(text) -> str:
+    """What a row says, short enough to show. Looked at for a person's name before its capitals are gone, because that is how such a name is found."""
+    return NOT_PRINTED if privacy.text_problem(" ".join(str(text).split())) else _squeeze(text)[:40]
+
+
+def _names_column(matched) -> str:
+    """The column that names the most of the governments, or "" when none does."""
     some = matched[::len(matched) // 100 + 1]
     names = Counter(k for place, row in some for k, v in row.items() if k and re.search("[A-Za-z]{2}", str(v)) and _says_name(v, place))
     column, times = (names.most_common(1) or [("", 0)])[0]
-    if times * 2 < len(some):
+    return column if times * 2 >= len(some) else ""
+
+
+def _named_in(row, column, place) -> tuple[str, str, str]:
+    """("named", "spelled" another way or "wrong", what the row says there, the other government that it names)"""
+    cell = " ".join(str(row.get(column, "")).split())
+    kind = "school" if SCHOOL.search(cell) else place.kind
+    if kind == place.kind and _says_name(cell, place):
+        return "named", "", ""
+    other = _whose_name(cell, place, kind)
+    names = other.id if other else "a school district" if kind != place.kind else ""
+    return "wrong" if names else "spelled", _cell(cell), names
+
+
+def _misnamed(matched):
+    """Rows that carry another government's name, and rows that only spell ours another way, or None when no column names the governments."""
+    column = _names_column(matched)
+    if not column:
         return None
-    wrong, spelled = [], []
-    for place, row in matched:
-        cell = " ".join(str(row.get(column, "")).split())
-        kind = "school" if SCHOOL.search(cell) else place.kind
-        if kind != place.kind or not _says_name(cell, place):
-            other = _whose_name(cell, place, kind)
-            names = other.id if other else "a school district" if kind != place.kind else ""
-            (wrong if names else spelled).append((_squeeze(cell)[:40], place.id, names))
-    return wrong, spelled
+    found = [(*_named_in(row, column, place), place.id) for place, row in matched]
+    return tuple([(cell, id, names) for how, cell, names, id in found if how == state] for state in ("wrong", "spelled"))
 
 
-def _say_misnamed(matched, by_hand, say):
+def _is_code(said, place) -> bool:
+    """Is this the number that everybody knows this place by, such as the Census Bureau's?"""
+    known = {str(c) for c in (place.census_id, place.geoid, place.nces_id, *_geo_ids(place), *(a.split(":")[-1] for a in place.aka)) if c}
+    return said in known or said.isdigit() and len(said.lstrip("0")) > 3 and said.lstrip("0") in {c.lstrip("0") for c in known}
+
+
+def code_list(spec, file, folder) -> dict:
+    """The publisher's own list of its codes: code -> the name beside it there. A code with two names says nothing."""
+    about, found = spec.get("codes"), {}
+    path = file(str(about.get("doc"))) if isinstance(about, dict) and about.get("id_column") and about.get("name_column") else None
+    if path:
+        path, _ = _inside(path, about, folder)
+        for row in documents.table(path, about):
+            code, name = joined(row, about["id_column"]), joined(row, about["name_column"])
+            if code.strip("|") and name.strip("|"):
+                found.setdefault(code, set()).add(name)
+    return {code: next(iter(names)) for code, names in found.items() if len(names) == 1}
+
+
+def _codes(spec, paths, folder, say) -> dict:
+    if not spec.get("codes"):
+        return {}
+    try:
+        found = code_list(spec, paths.get, folder)
+        if found:
+            return found
+        why = "has no codes with names beside them there"
+    except documents.NotThere as error:
+        why = f"can't be used. {error}"
+    except (documents.CannotRead, ValueError) as error:
+        say("look", "replay", '"codes"', f"{CANT_READ}. {error}.", SECOND_AGENT)
+        return {}
+    say("fix", "replay", '"codes"', f"The document \"{shown_name(spec['codes'].get('doc') if isinstance(spec['codes'], dict) else '')}\" {why}.", 'Correct "codes" in proof.json. It needs "doc", "id_column" and "name_column".')
+    return {}
+
+
+def whose(matched, by_hand, codes, about="", headed=True) -> tuple[set, dict]:
+    """(the places whose every row has their name or a code that a program can look up, place -> what stands in each of its other rows).
+    `matched` is [(place, row, what the id column says)]. A list of codes that somebody made by hand is no proof, unless the publisher's own list has the same names. One good row of a place says nothing about the next one.
+    A name that is written another way, such as "Aberdeen twp", is one when ./civic match is sure of the same place by name, kind and county."""
+    from engine import counts          # It stands on this module.
+    column, left, loose = _names_column([m[:2] for m in matched]) if matched else "", {}, []
+    for place, row, said in matched:
+        listed = codes.get(said) if codes else None
+        sure = not by_hand or _is_code(said, place) or bool(listed) and _says_name(listed, place)
+        how, cell, _ = _named_in(row, column, place) if column else ("spelled", _cell(listed or said), "")
+        if listed and not _says_name(listed, place):
+            how, cell = "wrong", _cell(listed)
+        code = _cell(said)
+        if how == "wrong" or how == "spelled" and not sure:
+            loose.append((how, place, said, cell if code == cell else f"{cell} ({code})"))
+    known = counts.surely(matched, about, headed) if 0 < len({place.id for how, place, *_ in loose if how == "spelled"}) <= 3000 else {}          # With more than that a few seconds of matching settle nothing.
+    for how, place, said, cell in loose:
+        if how == "wrong" or known.get((place.id, said)) != place.id:
+            left.setdefault(place.id, set()).add(cell)
+    return {place.id for place, *_ in matched} - set(left), left
+
+
+def _heading_fits(column, spec, period, category, others) -> bool:
+    """Where a column or a sheet says a year or a group, is it ours? The group of columns beside the right one reads the same way."""
+    years = [y for text in (column, spec.get("sheet"), spec.get("file")) for ys, *_ in _years_in(str(text or "")) for y in ys]
+    ours = {int(y) for y in re.findall(r"(?:19|20)\d\d", period)} | {int(period[:2] + y) for y in re.findall(r"^\d{4}-(\d\d)$", period)} | {y for text in (column, spec.get("sheet"), spec.get("file")) for y in _in_fall(period, str(text or ""))}
+    said = _squeeze(str(column))
+    return not (years and ours and not ours & set(years)) and not (said != _squeeze(category) and said in {_squeeze(o) for o in others if o and o != category})
+
+
+def _say_misnamed(matched, by_hand, left, say):
     found = _misnamed(matched) if matched else ([], [])
     if found is None:
-        if by_hand:
-            say("look", "replay-names", '"replay"', 'No column of the official file names the governments in "places", so nothing shows that the list is right.', "Say in \"covers\" how you matched them.")
+        if by_hand and left:
+            say("look", "replay-names", '"replay"', f"No column of the official file names the governments in \"places\", so nothing shows that {len(left):,} of them are right.",
+                "Does the publisher have a list with each code and its name? Add it to the documents, and to that block of \"replay\" as \"codes\". docs/table.md says how.")
         return
+    found = found[0], [r for r in found[1] if not by_hand or r[1] in left]
     # Every block of "replay" reads the same names again, one for each year or measure, so each pair is said once.
     fresh = [[r for r in rows if r[:2] not in say.told] for rows in found]
     say.told.update(r[:2] for rows in found for r in rows)
@@ -709,6 +861,101 @@ def _say_misnamed(matched, by_hand, say):
         if rows:
             say("look", rule, '"replay"', f"{len(rows):,} row{'s are' if len(rows) != 1 else ' is'} {says}, such as "
                 + ", ".join(f'"{cell}" to {place}' + f", and that names {names}" * bool(names) for cell, place, names in rows[:3]) + ".", "Look at each of these.")
+
+
+def _names_row(first):
+    """(the row that says what each column is, the row above it), in a sheet whose columns only have letters: the one with the most words, and hardly anything else."""
+    words = lambda row: [bool(re.search("[A-Za-z]{3}", str(v))) for k, v in row.items() if k and str(v).strip()]
+    rows = [n for n, row in enumerate(first) if len(words(row)) > 3 and sum(words(row)) >= .8 * len(words(row))]
+    at = max(rows, key=lambda n: sum(words(first[n])), default=None)
+    return (first[at], first[at - 1] if at else {}) if at is not None else ({}, {})
+
+
+def _same_heading(columns, first, matched, say):
+    """New Jersey's sheet has "Local Tax for Municipal Purposes" three times. Two agents took the wrong one, because its name fits."""
+    if not matched:
+        return
+    row, above = _names_row(first)
+    letter = lambda k: re.fullmatch("[A-Z]{1,3}", k)
+    order = lambda k: (len(k), k)
+
+    def under(k):
+        """What a heading over several columns says above this one."""
+        over = [c for c, v in above.items() if letter(c) and str(v).strip() and order(c) <= order(k)]
+        return shown_name(" ".join(str(above[max(over, key=order)]).split()), 70) if over else ""
+
+    others = []
+    for column in dict.fromkeys(columns.values()):
+        name = re.sub(r" \([A-Z]{1,3}\)$", "", column)
+        called = " ".join(str(row.get(column, "")).split()) if letter(column) else name
+        if not re.search("[A-Za-z]{3}", called) or ("heading", column) in say.told:
+            continue
+        say.told.add(("heading", column))
+        twins = [k for k, v in row.items() if k and k != column and letter(k) and " ".join(str(v).split()) == called] if letter(column) else [
+            k for k in matched[0][1] if k != column and k.startswith(name + " (") and re.fullmatch(r" \([A-Z]{1,3}\)", k[len(name):])]
+        for twin in twins:
+            both = [(place, a, b) for place, r in matched for a, b in [(_loose(r.get(column, "")), _loose(r.get(twin, "")))] if a is not None and b is not None]
+            differ = sorted((x for x in both if x[1] != x[2]), key=lambda x: -abs(x[1] - x[2]))
+            if len(differ) > .7 * len(both):
+                others.append(f'{shown_name(column, 60)} and {shown_name(twin, 60)}, "{shown_name(called, 50)}"')            # Not the same thing at all. A few cells in "checks" show it.
+            elif differ:
+                place, a, b = differ[0]
+                stand = [f'{k} stands under "{under(k)}"' for k in (column, twin) if letter(k) and under(k)]
+                say("look", "replay-heading", '"replay"', f'Two columns of the official file are called "{shown_name(called, 60)}", and they are nearly the same. You took {shown_name(column, 60)}. {shown_name(twin, 60)} differs in {len(differ):,} of {len(both):,} rows, such as {place.id}: '
+                    + f"{a:,.10g} and {b:,.10g}." + (" " + ", and ".join(stand) + "." if stand else ""), "Hold a few of those rows against another official number, and say in the definition which one this is.")
+    if others and ("headings",) not in say.told:
+        say.told.add(("headings",))
+        say("look", "replay-headings", '"replay"', f"{len(others)} of your columns share{'s' * (len(others) == 1)} a name with another one: " + "; ".join(others[:4]) + ".", "Read what stands above each, and make sure that you took the right one.")
+
+
+def _other_rows(matched, rest, numbers, values, say):
+    """A place whose own row isn't in "places", and another one is. In Illinois a city's own row had a flag and no number, and its number
+    stood in a second file, so Pekin got the rate of its corner in the next county, and Glenview the rate of Glen View."""
+    from engine import match
+    cities = [(p, row) for p, row in matched if p.kind in ("city", "town")]
+    if not cities or not rest:
+        return
+    world, some = match._places(cities[0][0].state), cities[::len(cities) // 100 + 1]
+    names = Counter(k for p, row in some for k, v in row.items() if k and re.search("[A-Za-z]{2}", str(v)) and _says_name(str(v).split("\n")[0], p))
+    if not names:
+        return
+    name = names.most_common(1)[0][0]
+
+    def of(row):
+        """Its name, and the county that a column of its own or a line under the name says."""
+        said, *under = [" ".join(x.split()) for x in str(row.get(name, "")).split("\n")]
+        return said, next((c for c in map(world.county, [*under, *(str(row.get(k, "")) for k in lies)]) if c), "")
+
+    lies = []
+    counted = Counter(k for _, row in some for k, v in row.items() if k and k != name and world.county(str(v)))
+    lies = [k for k, n in counted.most_common(1) if n * 2 > len(some)]
+    key = lambda words, kind: match._key_of(match._core(words, kind))
+    open_rows = defaultdict(list)
+    for row in rest:
+        said, county = of(row)
+        if said and county:
+            open_rows[key(match._tokens(said), "city"), county].append((said, county, row))
+    parts = {k[0] for k in values if k[2].startswith("In ")}
+    found, told = [], set()
+    for place, row in cities:
+        said, county = of(row)
+        if place.id in parts or place.id in told or place.id not in world.words:
+            continue
+        for home in place.counties:
+            others = open_rows.get((key(world.words[place.id], place.kind), home), ())
+            if any(numbers(its) == numbers(row) for *_, its in others):
+                continue            # Both parts of the city pay the same, so one row stands for both.
+            for other, where, its in others:
+                theirs = numbers(its)
+                if place.id in told or match._tokens(other) == match._tokens(said) and where == county:
+                    continue
+                told.add(place.id)
+                blank = not any(theirs)
+                found.append(f"{place.id} has the row {shown_name(said, 60)} in {registry.place(county).name if county else 'no county'}, and {shown_name(other, 60)} in {registry.place(where).name} is left out" + (", which has no number" if blank else ""))
+    if found and ("rows", len(found)) not in say.told:
+        say.told.add(("rows", len(found)))
+        say("look", "replay-rows", '"replay"', f"{len(found):,} place{'s have' if len(found) != 1 else ' has'} another row of the official file: " + ". ".join(found[:4]) + ("…" if len(found) > 4 else "."),
+            "Give a place the row of its own county, or each part its own number. A row with a flag or a 0 often has its number in a second file or sheet.")
 
 
 def joined(row: dict, columns: str) -> str:
@@ -722,7 +969,7 @@ def _plain(name):
     return re.sub(r"^(city|town|village|county) of ", "", " ".join(re.sub(r"[^\w ]", " ", str(name).lower()).split()))
 
 
-def _replay(spec, path, folder, result, say, missed, found):
+def _replay(spec, path, folder, result, say, codes=()):
     """What the official table says, by place, measure, category and period, or None when it can't be read."""
     s = result.source
     line = '"replay"'
@@ -731,7 +978,9 @@ def _replay(spec, path, folder, result, say, missed, found):
         say("fix", "replay", line, '"replay" needs "id_column" and "columns".', "docs/format.md has an example.")
         return
     try:
+        given = path
         path, _ = _inside(path, spec, folder)
+        calls = publishers_words(spec, given, path)
         try:
             times = proof.scale(spec.get("times", 1))
         except ValueError:
@@ -739,9 +988,12 @@ def _replay(spec, path, folder, result, say, missed, found):
             return
         ids = _ids(spec, s)
         theirs, rows = {}, 0
-        labels, matched = {}, []
+        labels, matched, first, rest, apart = {}, [], [], [], {}
+        groups = [str(t).partition("/")[2] for t in columns]
         sorts, named = spec.get("category_column"), spec.get("categories")
         for row in documents.table(path, spec):
+            if len(first) < 12:
+                first.append(row)
             if any(str(row.get(k, "")).strip() != str(v) for k, v in (spec.get("where") or {}).items()):
                 continue
             if not rows:
@@ -758,13 +1010,11 @@ def _replay(spec, path, folder, result, say, missed, found):
             place = ids.get(_plain(said) if spec.get("matches") == "name" else said) or ids.get(said)
             label = _squeeze(" ".join(v for k, v in row.items() if k and str(v).strip() != said and re.search("[A-Za-z]", str(v))))
             labels.setdefault(label, {})[said] = place
-            if place:
-                found.add(said)
             if place not in (None, "us"):
-                matched.append((registry.place(place), row))
+                matched.append((registry.place(place), row, said))
             period = spec.get("period") or str(spec.get("period_as", "{}")).replace("{}", str(row.get(spec.get("period_column", ""), "")).strip())
             if not place:
-                _missed(missed[-1], period, said, row, {target.partition("/")[0]: _loose(row.get(column, "")) for target, column in columns.items() if "/" not in target and not sorts}, times, spec["id_column"])
+                rest.append(row)
                 continue
             for target, column in columns.items():
                 value = _loose(row.get(column, ""))
@@ -779,6 +1029,8 @@ def _replay(spec, path, folder, result, say, missed, found):
                 if key in theirs and not spec.get("adds"):
                     raise documents.NotThere(f"The official file has two rows for {place}, {period}. Say which with \"where\", or \"adds\": true to add them up")
                 theirs[key] = theirs.get(key, Decimal(0)) + value
+                if (column, period, category) not in apart:
+                    apart[column, period, category] = _heading_fits(column, spec, period, category, groups)
     except documents.NotThere as error:
         say("fix", "replay", line, f"{error}.", 'Correct "replay" in proof.json.')
         return
@@ -790,14 +1042,27 @@ def _replay(spec, path, folder, result, say, missed, found):
     if twice and len(twice) <= max(3, len(labels) / 10):
         say("look", "replay-twice", line, f"The official file lists {len(twice):,} name{'s' * (len(twice) != 1)} more than once, and only some are matched here: "
             + ", ".join(f"{label[:60]} ({', '.join(sorted(held)[:3])}{', …' * (len(held) > 3)})" for label, held in twice[:6]) + ".", "Make sure each is matched to the right government. If you can't tell, leave it out.")
+    mine, left = whose(matched, bool(spec.get("places")), codes or {}, calls, not spec.get("fixed"))
     if not s.id.startswith("us/"):
-        _say_misnamed(matched, bool(spec.get("places")), say)
+        named = [m[:2] for m in matched]
+        _say_misnamed(named, bool(spec.get("places")), left, say)
+        _same_heading(columns, first, named, say)
+        read = lambda row: [v and v * (1 if times == 100 and "%" in str(row.get(c, "")) else times) for c in columns.values() for v in [_loose(row.get(c, ""))]]
+        _other_rows(named, rest, read, result.values, say)
+    fits = {(measure, category, spec.get("period")): apart.get((column, spec.get("period"), category), True) for target, column in columns.items() for measure, _, category in [str(target).partition("/")]}
+    alone = {k[0] for k in theirs} == {s.place}
+    headed = {k for k in theirs if (fits.get((k[1], k[2], k[3]), True) if spec.get("period") else all(apart.values()))}
+    if hasattr(say, "named"):
+        say.misheaded |= set(theirs) - headed
+        say.named |= {k for k in headed if alone or k[0] in mine}
+        for id, cells in left.items() if not alone else ():
+            say.unnamed.setdefault(id, set()).update(cells)
     return theirs
 
 
 def _unproven(result, evidence, say):
     """A record may leave out printed totals when replay reads every figure. When it turns out that it didn't, whatever the reason, the totals are needed after all."""
-    s, left = result.source, result.figures - evidence["replayed"]
+    s, left = result.source, result.figures - max(evidence["replayed"], _agree(result, evidence))
     totals = {(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in result.wants if w.kind == "total"}
     if left <= 0 or result.older or not s.proof or len(totals) >= min(2, result.figures) or all(m.get("unit") in records.CANNOT_ADD for m in s.measures.values()):
         return
@@ -812,141 +1077,22 @@ FIRST_IS = re.compile(r"\b(?:first|most|largest|biggest|highest|top|leads?|more 
 def shown_name(text, most=80) -> str:
     """A name from somebody else's file, for an agent to read: only what names are written with, on one line, and never an order."""
     plain = unicodedata.normalize("NFKC", HIDDEN.sub("", str(text)))
-    plain = " ".join("".join(c if c.isalnum() or c in " .,'&()-/#" else " " for c in plain).split())[:most]
+    plain = " ".join("".join(c if c.isalnum() or c in " .,'&()-/#%$" else " " for c in plain).split())[:most]
     return "(a name that reads like an order)" if gives_orders(plain) else plain
 
 
-def _stem(column) -> str:
-    """What a column is about, without the words for a name or a number."""
-    words = [w for w in re.findall("[a-z]+", re.sub("(?<=[a-z])(?=[A-Z])", " ", str(column)).lower()) if w not in ("name", "code", "id", "no", "number", "num", "nbr", "cd", "of", "the")]
-    return re.sub("^name|(?:name|code|id|num|nbr|cd)$", "", "".join(words))
-
-
-def _same_thing(a, b) -> bool:
-    """DISTNAME is about the same as DISTRICT, and CNTYNAME as COUNTY."""
-    short, long = sorted((a, b), key=len)
-    bare, whole = (re.sub("[aeiou]", "", s) for s in (short, long))
-    return len(short) > 2 and long.startswith(short) or len(bare) > 2 and whole.startswith(bare)
-
-
-@lru_cache(maxsize=256)
-def _name_column(id_column, texts):
-    """The column with the name of what this number stands for: DISTNAME beside DISTRICT, and never CNTYNAME. "" when nothing says which."""
-    own, named = _stem(id_column), [c for c in texts if "name" in c.lower()]
-    alike = [c for c in named if _same_thing(own, _stem(c))]
-    plain = [c for c in named if not _stem(c)]
-    for found in (alike, plain, named if not own else [], texts if not named else []):
-        if found:
-            return found[0] if len(found) == 1 else ""
-    return ""
-
-
-def _missed(missed, period, said, row, values, times, id_column=""):
-    """Remember a name that no place here has, with its own numbers. A wrong name would be worse than none, so without a sure one it is only the file's own number."""
-    texts = {k: " ".join(str(v).split()) for k, v in row.items() if k and k != id_column and re.search("[A-Za-z]{3}", str(v))}
-    names = list(texts.values())
-    name = said if re.search("[A-Za-z]{3}", said) else texts.get(_name_column(id_column, tuple(texts)), said)
-    held = missed.setdefault(period, {}).setdefault(said, [shown_name(name), {}, any(map(ADDED_UP.search, [said, *names]))])
-    for measure, value in values.items():
-        if value is not None and value.is_finite():
-            held[1][measure] = held[1].get(measure, Decimal(0)) + value * times
-
-
-A_LOT = Decimal("0.05")          # Of the file's money. Less than that is named, and more has to stand in the record for its reader.
-
-
-def _says_so(text, amount, share) -> bool:
-    """Does "leaves_out" say how much is missing, as an amount or as a part of the whole? "321 districts with $3.9 billion" does."""
-    for m in headline.NUMBER.finditer(text):
-        number = Decimal(m[2].replace(",", "")) * {"thousand": 10**3, "million": 10**6, "billion": 10**9, "trillion": 10**12}.get((m[3] or "").lower(), 1)
-        if (m[4] or "").strip().lower() in ("%", "percent"):
-            if abs(number - share * 100) <= 2:
-                return True
-        elif abs(number - amount) <= amount * A_LOT:
-            return True
-    return False
-
-
-MISSED = {"city": "cities and villages", "town": "towns and townships", "county": "counties", "school": "school districts"}
-
-
-def _without(held, state):
-    """The kinds of places that a record is about, because it has most of them, and the ones it lacks when they are many: the largest first."""
-    here = [p for p in registry.places(state).values() if p.active] if "/" not in state and state != "us" else []
-    for kind, every in sorted(Counter(p.kind for p in here if p.kind in MISSED).items()):
-        lacking = sorted((p for p in here if p.kind == kind and p.id not in held), key=lambda p: (-(p.population or 0), p.id))
-        if 2 * A_LOT * every <= len(lacking) < every / 2:
-            yield kind, every, lacking
-
-
-def _part(share) -> str:
-    return "less than 1%" if 0 < share < Decimal("0.01") else f"{share:.0%}"
-
-
-def _together(read) -> dict:
-    """The names that no place here has, by period. One block may read the counties of a table and the next one its cities, so a name is only missing when no block of that table found it, and it counts once."""
-    missed = {}
-    for blocks, found in read.values():
-        for period, names in (item for block in blocks for item in block.items()):
-            for said, (name, values, adds_up) in names.items():
-                if said not in found:
-                    held = missed.setdefault(period, {}).setdefault(said, [name, {}, adds_up])
-                    held[1].update({m: max(v, held[1].get(m, v)) for m, v in values.items()})
-    return missed
-
-
-def _say_missing(read, tables, result, say):
-    """How much isn't here, and the largest of it by name. "Such as some lighting districts" hides a fire department with a billion dollars."""
-    s, missed, ours = result.source, _together(read), {}
-    for key, value in (item for table in tables.values() for item in table.items()):
-        ours[key] = max(value, ours.get(key, value))
-    known = {k[3] for k in ours}
-    if not any(missed.values()):
-        return
-    period = max((p for p, names in missed.items() if names), key=lambda p: (p in known, p))
-    names = {said: held for said, held in missed[period].items() if not held[2]}
-    if not names:
-        return
-    measure = next((m for m, about in s.measures.items() if about.get("unit") not in records.CANNOT_ADD and any(m in held[1] for held in names.values())), None)
-    says = f"{len(names):,} name{'s' * (len(names) != 1)} in the official file match{'es' * (len(names) == 1)} no place here" + f" for {shown_name(period, 20)}" * (len(missed) > 1)
-    # What is on the site already was judged by the rules of its day.
-    level, less = "look" if s.id.startswith("us/") or rules.is_published(s.folder) else "fix", str(s.meta.get("leaves_out") or "")
-    if measure is None:
-        there = {k[0] for k in ours if k[3] == period}
-        if all(about.get("unit") in records.CANNOT_ADD for about in s.measures.values()):
-            # A list of tax rates has codes for shopping districts and other states. What counts is which towns here have no rate.
-            say("look", "replay-unknown", '"replay"', f"{says}, such as \"{sorted(held[0] for held in names.values())[0][:60]}\".", "Look whether a town is among them.")
-            for kind, every, lacking in _without(there, s.place):
-                if not _says_so(less, Decimal(len(lacking)), Decimal(len(lacking)) / every):
-                    say(level, "replay-without", '"replay"', f"{len(lacking):,} of {every:,} {MISSED[kind]} here aren't in it. The largest is {lacking[0].name}. \"leaves_out\" doesn't say how many.",
-                        f'Match them, or say in "leaves_out" why they are missing and how many: "{len(lacking):,} {MISSED[kind]}".')
-            return
-        share = Decimal(len(names)) / (len(names) + len(there))
-        lots = share >= 2 * A_LOT and not _says_so(less, Decimal(len(names)), share)
-        say(level if lots else "look", "replay-unknown", '"replay"', f"{says}, {share:.0%} of them all, such as \"{sorted(held[0] for held in names.values())[0][:60]}\"." + ' "leaves_out" doesn\'t say how many.' * lots,
-            f'Match the ones that most people live in. Say in "leaves_out" how many are left, such as "{len(names):,} names we couldn\'t match".')
-        return
-    about = s.measures[measure]
-    show = lambda value: _big(float(value), about.get("unit", ""))
-    largest, held = max(names.items(), key=lambda item: item[1][1].get(measure, Decimal(0)))
-    most = held[1].get(measure, Decimal(0))
-    gone = sum(h[1].get(measure, Decimal(0)) for h in names.values())
-    totals = [v for k, v in ours.items() if k[1] == measure and not k[2] and k[3] == period]
-    there = sum(totals)
-    share = gone / (gone + there) if gone + there > 0 else Decimal(0)
-    lots = share >= A_LOT and not _says_so(less, gone, share)
-    say(level if lots else "look", "replay-unknown", '"replay"', f"{says}. Together: {show(gone)}, {str(about.get('label', measure)).rstrip('.')}. That is {_part(share)} of what the file has"
-        + ', and "leaves_out" doesn\'t say so' * lots + f". The largest: \"{held[0][:80]}\", {show(most)}.",
-        f'Match the largest first. What you can\'t match, say in "leaves_out" with its sum: "{len(names):,} names we couldn\'t match, with {show(gone)}, {share:.0%} of the whole. The largest is …"' if lots else
-        'Match it, or name it in "leaves_out" with its number. Small names hide a big one.')
-    answers = str((s.meta.get("headline") or {}).get("answers") or "")
-    if most > max(totals, default=0) > 0 and FIRST_IS.search(answers):
-        say("look", "headline-first", '"replay"', f"The headline says who comes first, and \"{held[0][:80]}\" has more, {show(most)}. It isn't in this record.", "Say in the headline what the order leaves out, or choose another headline.")
-
-
-def _big(value, unit):
-    from engine import show          # show reads the national files through this module's neighbors.
-    return show.big(value, unit)
+def _counted(result, paths, folder, say):
+    """What a program can count in the same files, said to the author first. Whoever reads the record later gets the ones that are left."""
+    from engine import read, tally, words      # They stand on this module.
+    papers = read.Papers(s := read.load(result.id), folder)
+    papers.opened = {name: (paths.get(name), "") for name in papers.docs}
+    for fact in tally.facts(s, papers, 12):
+        say("look", "count-" + fact.kind, '"replay"', fact.says, fact.do or fact.ask)
+    if s.figures:
+        ours = words.look_over(s, papers, lambda level, rule, line, says, do, file: say(level, rule, source.line_of(s.folder / file, line), says, do, source.shown(s.folder / file)))
+        for f in result.looks:      # A number that no figure has, and that the count has.
+            if f.rule == "headline" and any(f.says.startswith(f'The headline says "{number}"') for number in ours):
+                f.rule = "settled"
 
 
 def _compare(tables, slack, result, say, evidence):
@@ -991,6 +1137,104 @@ def _compare(tables, slack, result, say, evidence):
         say("look", "replay-left", '"replay"', f"The official file has {len(left):,} numbers that aren't in figures.csv, such as {left[0][0]}, {left[0][3]}.", 'Add them, or say why in "leaves_out".')
 
 
+def read_whole(s):
+    """The record with its rows. The check goes through them without keeping them."""
+    return s if s.figures else source.read(s.folder)
+
+
+def _agree(result, evidence) -> int:
+    """The figures that a program found in the document, and that are the same there."""
+    return max(0, evidence["numbers"]["compared"] - evidence["numbers"].get("differ", 0)) if result.figures else 0
+
+
+def _numbers(result, paths, tables, say, evidence):
+    """How many of its numbers a program has compared with the document: in a whole file, one by one, or in the printed table that the proof points to."""
+    s, at = result.source, {(k[0], k[1], k[2], k[4]): v[1] for k, v in result.values.items()}
+    known = set(at)
+    evidence["numbers"] = numbers = {"all": result.figures, "compared": min(result.figures, evidence["replayed"]), "of": "numbers"}
+    if not known:
+        return
+    done = known & {k for held in tables.values() for k in held}
+    alone = [(n, w) for n, w in enumerate(result.wants) if len(w.parts) == 1 and w.matches and evidence["lines"].get(n)]
+    single = known & {(w.parts[0][1], w.measure, w.parts[0][2], w.period) for _, w in alone}
+    from engine import compare, read      # They stand on this module.
+    found = compare.tables(read.load(s.id), paths.get, done) if paths and len(done) < len(known) else compare.Found()
+    numbers["named"] = 0
+    seen = done | single | (known & (set(found.same) | {k for k, o in found.other.items() if o.sure}))
+    printed = {n: _line_names(w, evidence["lines"][n], s) for n, w in alone}
+    named = say.named & done | known & set(found.same) - {k for k, o in found.other.items() if o.sure} | {(w.parts[0][1], w.measure, w.parts[0][2], w.period) for n, w in alone if printed[n]}
+    numbers.update(compared=len(seen), named=len(named & seen), differ=sum(o.sure and k not in single for k, o in found.other.items()))
+    # Those that a reader can look at one by one. When another number has no name, or a person's name stands in one of the rows, nobody can.
+    loose, cells = seen - named, [cell for held in say.unnamed.values() for cell in held]
+    if loose and loose <= done - say.misheaded and {k[0] for k in loose} <= set(say.unnamed) and not any(NOT_PRINTED in cell or gives_orders(cell) for cell in cells):
+        numbers["left"] = len(cells)
+    left = sorted(known - seen)
+    before = {(k[0], k[1], k[2], k[4]): v[0] for k, v in published(s.folder).items()} if found.other and is_published(s.folder) else {}
+    called = lambda k: f"{registry.place(k[0]).name if registry.place(k[0]) and k[0] != s.place else ''} {k[2] or s.measures.get(k[1], {}).get('label', k[1])}, {k[3]}".strip()
+    if left and seen:
+        say("look", "beside-left", '"checks"', f"No program found {len(left):,} of the {len(known):,} numbers in the document, such as {'; '.join(map(called, left[:4]))}.", "Give each one its page and the words of its line in \"checks\", or add \"replay\".")
+    for k, o in sorted(found.other.items()):
+        if k in single:
+            continue
+        unit = s.measures.get(k[1], {}).get("unit", "")
+        say("fix" if o.sure and before.get(k) != o.row["value"] else "look", "beside", at.get(k),
+            f"{called(k)}: the record says {proof.money(o.row['value'], unit)}. On {o.where} the document's line \"{o.says}\" has {proof.money(o.value, unit)} there." + (f" Ours stands {o.stands}." if o.stands else ""),
+            "Copy it again, and look at the numbers beside it. If ours is right, point a check at its line." if o.sure else "Is ours worked out from several lines? Then say so in a note.", source.shown(s.folder / "figures.csv"))
+
+
+def _line_names(want, line, s) -> bool:
+    """Does the printed line have the name of the place, and of the group, that we give its number? The author only pointed at it."""
+    from engine import compare
+    column = want.spot.get("column") if want.spot.get("row") and not want.spot.get("cell") else ""          # Then the column was found by this name. Beside a cell it is only the author's word.
+    said, place, category = compare._tokens(f"{line} {column or ''}"), want.parts[0][1], want.parts[0][2]
+    here, label = registry.place(place), re.split(r"\s[$(]*\d", f" {line}", maxsplit=1)[0].strip()
+    core = compare._core(place) if here else frozenset()
+    if not said or place != s.place and not (core and core <= said):
+        return False
+    if here and place == s.place and not category and not core <= said and _whose_name(label, here, here.kind):          # A line about somebody else.
+        return False
+    group = compare._tokens(category)
+    return not category or (group - compare.PLAIN or group) <= said
+
+
+def _dated(s, paths, say, evidence, quoted, row=None):
+    """The same for people and dated items: the names, counts and dates."""
+    from engine import compare
+    seen, days = evidence["entries"], compare.dates(s, paths, quoted, row)
+    unread = len(s.entries) - seen["read"]
+    by_number = 0 if any(e["record"] == "taxes" for e in s.entries) else seen["found"] + days.same          # A rule's author chose the words that it rests on.
+    evidence["numbers"] = {**evidence["numbers"], "named": evidence["numbers"].get("named", 0) + by_number, "all": evidence["numbers"]["all"] + seen["looked"] + unread + days.all, "compared": evidence["numbers"]["compared"] + seen["found"] + days.same + len(days.other),
+                           "of": "names, dates and numbers"}
+    if days.years:
+        say("look", "beside-left", None, f"Nobody has compared the tax year of {len(days.years):,} of the {len(s.entries):,} rules with a document, such as {', '.join(e['id'] for e in days.years[:5])}. Their pages don't say which year they are for.",
+            "Copy words that name the year into \"words\" for each rule, from any document of this record, such as this year's notice.", source.shown(s.folder / "entries.csv"))
+    for e, what, ours, theirs, whose in days.other[:8]:
+        say("look" if is_published(s.folder) else "fix", "date", e.line, f"{shown_name(e['text'] if whose else e['title'], 100)}: the record says {ours}, and the document gives {', '.join(theirs[:4])} for {'them' if whose else 'it'}." + (f" {ours} is {whose}'s." if whose else ""),
+            "Copy both dates again, by the person's number in the list." if whose else "Copy the day again, from the row with this number.", e.file)
+
+
+A_SERVICE = re.compile(r"https://webapi\.legistar\.com/v1/[\w-]+/events/?")
+ROWS = 60          # Each is one question to the publisher.
+
+
+def _rows_of(docs, folder):
+    """A council's service shows its first thousand meetings at the address in the proof, and those are the oldest. Each meeting has an address of its own."""
+    held = {}
+
+    def row(doc, e):
+        url, meeting = str((docs.get(doc) or {}).get("url") or ""), re.search(r"\bmeeting (\d+)", e["where"])
+        if not meeting or not A_SERVICE.fullmatch(url):
+            return None
+        url = f"{url.rstrip('/')}/{meeting[1]}"
+        if url not in held and len(held) < ROWS:
+            try:
+                held[url] = download.read(url, folder, limit=5_000_000, seconds=30).path
+            except download.DownloadError:
+                held[url] = None
+        return held.get(url)
+    return row
+
+
 def _same(ours, theirs, rate, times):
     """Equal, but for rounding. A rate has to be as exact as it is written, and never more than 1% off.
     A table in thousands may print less than it holds, so half a thousand is fine there."""
@@ -1029,9 +1273,9 @@ def _entries(s, paths, say, seen, quoted=()):
 
 def _printed_words(s, paths, say, seen):
     """The document's own words about an item. When a law changes, they are gone from its page. Returns the words that were found, by item,
-    when they are in the item's own document, and for each document whether all of its words were."""
+    when they are in the item's own document, for each document whether all of its words were, and all the words that were found, for the year they name."""
     file, home = s.folder / "proof.json", {row["id"]: row["doc"] for row in s.entries}
-    quoted, stood = defaultdict(str), {}
+    quoted, stood, every = defaultdict(str), {}, defaultdict(str)
     for item in s.proof.get("words") or []:
         doc, entry, said = str(item.get("doc")), item.get("entry"), str(item.get("as_printed") or "")
         line, path = source.line_of(file, json.dumps(said, ensure_ascii=False)[1:40]), paths.get(doc)
@@ -1048,12 +1292,13 @@ def _printed_words(s, paths, say, seen):
         if path:
             seen["looked"] += 1
             seen["found"] += found
+        every[entry] += f" {said}" * found
         if found and home.get(entry) == doc:
-            quoted[entry] += f" {said}"
+            quoted[entry] += f" {said} ."
         elif path and not found:
             say("fix", "words", line, f"{doc} no longer says \"{said[:120]}\", which \"{entry}\" rests on.",
                 "Read the page again. If the rule changed, change the entry and its words. If only the wording did, copy the new words.")
-    return quoted, stood
+    return quoted, stood, every
 
 
 def _entry_text(path, number):
@@ -1085,7 +1330,34 @@ def _seat(row, text, say, seen):
         say("fix", "entry", row.line, f"{row['doc']} doesn't have \"{row['text']}\" in it.", "Copy the name as the document prints it.", row.file)
 
 
+def _rule(row, text, say, seen, quoted):
+    """A tax rule: every amount, percent, age and day it says, beside the law's own words."""
+    whole = _whole(text)
+    spot = f"page {entries.page(row['where'])} of {row['doc']}" if entries.page(row["where"]) else row["doc"]
+    odd = entries.worked_out(row["text"])[1]
+    if odd:
+        say("look", "sum", row.line, f"The example says \"{odd[0]}\", and that doesn't follow from a percent or an amount in the same rule.", "Work it out again, or say the rule it comes from.", row.file)
+    stands = taxrule.look(row, quoted, lambda digits: _has(digits, whole) or _has(entries.spelled(digits), whole))
+    seen["found"] += len(stands["quoted"]) + len(stands["printed"])
+    seen["looked"] += len(stands["quoted"]) + len(stands["printed"]) + len(stands["left"])
+    gone, left = [n for n in stands["left"] if taxrule.long(n)], [n for n in stands["left"] if not taxrule.long(n)]
+    if gone:
+        say("look", "entry", row.line, f"Looked on {spot} for {', '.join(taxrule.digits(n) for n in gone)}, and didn't find {'it' if len(gone) == 1 else 'them'}.", "Read it again. If the document says it another way, say how in the pull request.", row.file)
+    if left:
+        near = next((f" {spot} has {n.text} in \"{shown_name(said, 160)}\"." for n in left if (said := taxrule.beside(n, text))), "")
+        say("look", "beside-left", row.line, f"Nobody has compared {', '.join(n.text for n in left)}. {'It isn' if len(left) == 1 else 'They aren'}'t in the words that \"{row['id']}\" rests on.{near}",
+            f"Copy the words of {row['doc']} with the number in them into \"words\". If it is your own sum, say what it is made of.", row.file)
+    if not quoted and not sum(map(len, stands.values())):
+        seen["looked"] += 1
+        found = any(w and _has(w, whole) for w in (row["id"], row["title"]))
+        seen["found"] += found
+        if not found:
+            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. The second agent reads both.", row.file)
+
+
 def _item(row, text, path, say, seen, quoted=""):
+    if row["record"] == "taxes":
+        return _rule(row, text, say, seen, quoted)
     number = entries.page(row["where"])
     spot = f"page {number} of {row['doc']}" if number else row["doc"]
     vote = entries.vote(row["text"])
@@ -1096,10 +1368,7 @@ def _item(row, text, path, say, seen, quoted=""):
     around = _squeeze(text[max(0, start - 600):end + 1500] if end else text)
     whole = _whole(text) + (f" {_squeeze(quoted)}" if quoted else "")
     missing = [name for _, name in names if not _has(name, around)]
-    sums, odd = entries.worked_out(row["text"]) if row["record"] == "taxes" else (set(), [])
-    if odd:
-        say("look", "sum", row.line, f"The example says \"{odd[0]}\", and that doesn't follow from a percent or an amount in the same rule.", "Work it out again, or say the rule it comes from.", row.file)
-    asked = [*entries.bills(row["title"]), *(n for n in entries.numbers(row["text"]) if n not in sums)]
+    asked = [*entries.bills(row["title"]), *entries.numbers(row["text"])]
     gone = [words for words in asked if not (_has(words, whole) or quoted and _has(entries.spelled(words), whole))]
     if vote and not end:
         gone.insert(0, f"{vote.yes} to {vote.no}")
@@ -1266,7 +1535,7 @@ def settle(result, evidence):
 
 def _mark(folder):
     """Exactly this record: its words, numbers and proof. Only the name of who added it can change without a new read."""
-    digest = hashlib.sha256(b"4" + source.source_id(folder).encode())
+    digest = hashlib.sha256(b"5" + source.source_id(folder).encode())
     try:
         meta = json.loads((folder / "source.json").read_text(encoding="utf-8"))
         words = json.dumps({k: v for k, v in meta.items() if k != "added_by"}, sort_keys=True)

@@ -1,0 +1,11 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date
+mo/appleton-city,total,In Cape Girardeau County,quarter,2026-Q4,5.725,,rates-2026-q4,01522-185-000,"This is the rate of Appleton, another place.",2026-12-25
+mo/appleton-city,total,In St. Clair County,quarter,2026-Q4,8.1,,rates-2026-q4,01522-185-000,"The city is in one county, so this is its total now.",2026-12-25
+mo/appleton-city,total,In Cape Girardeau County,quarter,2027-Q1,5.725,,rates-2027-q1,01522-185-000,"This is the rate of Appleton, another place.",2026-12-25
+mo/appleton-city,total,In St. Clair County,quarter,2027-Q1,8.1,,rates-2027-q1,01522-185-000,"The city is in one county, so this is its total now.",2026-12-25
+mo/golden-city,total,In Barry County,quarter,2026-Q4,6.725,,rates-2026-q4,27676-011-000,"This is the rate of Golden, another place.",2026-12-25
+mo/golden-city,total,In Barton County,quarter,2026-Q4,8.35,,rates-2026-q4,27676-011-000,"The city is in one county, so this is its total now.",2026-12-25
+mo/golden-city,total,In Barry County,quarter,2027-Q1,6.725,,rates-2027-q1,27676-011-000,"This is the rate of Golden, another place.",2026-12-25
+mo/golden-city,total,In Barton County,quarter,2027-Q1,8.35,,rates-2027-q1,27676-011-000,"The city is in one county, so this is its total now.",2026-12-25
+mo/prathersville,total,,quarter,2026-Q4,5.975,5.475,rates-2026-q4,59816-047-000,"This was the rate of Prathersville in Boone County, another place. The village in Clay County has its own row.",2026-12-25
+mo/prathersville,total,,quarter,2027-Q1,5.975,5.475,rates-2027-q1,59816-047-000,"This was the rate of Prathersville in Boone County, another place. The village in Clay County has its own row.",2026-12-25

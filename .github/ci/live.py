@@ -118,8 +118,14 @@ def fixed(folders, at):
             if not place or not (at - SHOWN).date().isoformat() <= row["date"] <= at.date().isoformat():
                 continue
             unit = s.measures.get(row["measure"], {}).get("unit", "")
-            was, now = (proof.money(row[k], unit) if row[k] else "nothing" for k in ("was", "now"))
-            found.append({"id": s.id, "name": named(place), "what": f"We had {was}. It is {now}.", "on": row["date"]})
+            if row["count"] and not row["period"]:
+                what = f"We took {int(row['count']):,} numbers out."
+            elif row["was"] == source.HIDDEN:
+                what = "We took a number out that may be the pay of one person."
+            else:
+                was, now = (proof.money(row[k], unit) if row[k] else "nothing" for k in ("was", "now"))
+                what = (f"{int(row['count']):,} numbers like this one were wrong. " if row["count"] else "") + f"We had {was}. It is {now}."
+            found.append({"id": s.id, "name": named(place), "what": what, "on": row["date"]})
     return sorted(found, key=lambda f: f["on"], reverse=True)[:50]
 
 
@@ -156,7 +162,7 @@ def build(at, before, history, state, merged, book, on):
                    "hours_to_merge": round(statistics.median(hours), 1) if hours else None},
         "now": being_added(pulls, at), "new": new, "fixed": fixed(folders, at),
         # What became of the official websites that people sent. The page shows a proven one from this minute on.
-        **sites.shown(state, book),
+        **sites.shown(state, book), "websites_lost": sites.lost(state), "names_lost": state.get("month", {}).get("names", []),
         # The pages that people sent with the form on GitHub, and which of those on another website civic.sh/send may take.
         **links.shown(state, down),
         "readers_wanted": sum(bool(standing.labels(p) & {"waiting for a reader", "disputed"}) for p in pulls if not p.draft),

@@ -34,13 +34,15 @@ Key: clean
 ## How do I find out about mine?
 Contents: Find out about yours
 
-1. Read your water system's yearly report. It says what was found in the water, and what was done about any broken rule. It's due by July 1 each year. If you never got one, call the number on your water bill.
+1. Look at your water bill. It says which water system you have.
 
-2. Ask your water system if the pipe into your home is lead.
+2. Read your water system's yearly report. It says what was found in the water, and what was done about any broken rule. It's due by July 1 each year. If you never got one, call the number on your water bill.
 
-3. If you're worried about lead, have your tap tested. The EPA says that's the only sure way to know.
+3. Ask your water system if the pipe into your home is lead.
 
-4. If you have your own well, none of this covers you. The EPA says to test it once a year.
+4. If you're worried about lead, have your tap tested. The EPA says that's the only sure way to know.
+
+5. If you have your own well, none of this covers you. The EPA says to test it once a year.
 
 If something in the water could hurt people right away, your system has 24 hours to tell you.
 
@@ -67,7 +69,8 @@ Other broken rules were about how to run a system, such as how to treat the wate
 - We sorted the systems by kind of rule ourselves, from the code on each violation. A list of pipes that is late, unfinished or not public has a code of its own.
 - When a violation is marked archived, the EPA doesn't say whether the problem was fixed. We don't count those as open, so the real number still open could be higher.
 - One problem can be entered many times. Some limits are a yearly average that is checked every three months, and each time it's over counts again. So we count systems, not violations.
-- We match a system to a city or town when the EPA's map of the area it serves covers a quarter of the place or more. That gives us {matched} of cities with 10,000 people or more. The numbers are for the whole system, which can reach past the city.
+- We match a system to a city or town by its name, or by the EPA's list of the cities it serves. The EPA's map of its area counts only with one more sign, such as an office in the city, because a neighbor's area can reach into a city that has a system of its own. That gives us {matched} of cities with 10,000 people or more. Where only the map gives a place a system, we say so. The numbers are for the whole system, which can reach past the city.
+- 745 of the systems are on tribal land. The EPA itself watches over most of them, and the Navajo Nation over its own. States watch over almost all the others.
 
 ## What we couldn't find
 
@@ -79,12 +82,12 @@ Other broken rules were about how to run a system, such as how to treat the wate
 ## What this leaves out
 
 - Private wells, and systems that only sell water to other systems.
-- Water systems on tribal land. The EPA lists 745 of them, and 256 broke a health rule in the same five years.
+- About 130 systems that no longer report to the EPA.
 - Schools, offices and campgrounds with a water system of their own.
 
 ## Sources
 
-- [EPA, drinking water data and what its words mean](https://echo.epa.gov/tools/data-downloads/sdwa-download-summary) The full file of violations, with a code for each rule, and what resolved, archived, addressed and unaddressed mean. We counted 4,673 systems with a pipe list violation, 3,404 of them with nothing else, and 1,556 still open. 3,567 systems went over a limit, 1,847 of them for disinfection byproducts. 1,338 have an archived case and none still open. The systems that broke a rule serve 58.6 million people, about 18% of everybody served. Of 2,609 systems with a case still open, 1,393 have only the list of pipes open. New York City's open case is for treated water kept in an open reservoir.
+- [EPA, drinking water data and what its words mean](https://echo.epa.gov/tools/data-downloads/sdwa-download-summary) The full file of violations, with a code for each rule, and what resolved, archived, addressed and unaddressed mean. We counted 4,731 systems with a pipe list violation, 3,428 of them with nothing else, and 1,577 still open. 3,645 systems went over a limit, 1,863 of them for disinfection byproducts. 1,359 have an archived case and none still open. The systems that broke a rule serve 59.0 million people, about 18% of everybody served. Of 2,732 systems with a case still open, 1,402 have only the list of pipes open. New York City's open case is for treated water kept in an open reservoir.
 - [EPA, guidance to states on the lead rule, October 2024](https://www.epa.gov/system/files/documents/2024-10/final-508-lcrr-state-implementation-guidance_10152024-1.pdf) A system breaks the rule if its first list of pipes wasn't ready by October 16, 2024, or if the public can't see it. Each pipe is marked lead, not lead, galvanized or unknown.
 
 ### What was wrong
@@ -132,7 +135,7 @@ Other broken rules were about how to run a system, such as how to treat the wate
 - 24 hours
 - 4,700
 - 745
-- 256
+- 130
 - 10%
 - 4 in 10
 - 1 in 6

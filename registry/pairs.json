@@ -148,5 +148,438 @@
     "mark": "context",
     "because": "The survey asks some homes, so a gap inside its margin says nothing. This is a note and not a mark: neither number leaves a comparison.",
     "source": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html"
+  },
+  {
+    "id": "property-tax",
+    "one": {
+      "held_by": {
+        "ny/taxes/levy": "",
+        "in/taxes/levy": "",
+        "il/taxes/billed": "",
+        "ri/spending/received": "Property tax",
+        "ct/taxes-who-gets-it/levied": "City or town, which runs the schools",
+        "nj/taxes/county_levy": "County tax",
+        "wi/spending/took_in": "Property taxes",
+        "wa/spending-cities-and-counties/sao_revenue": "Property tax",
+        "wa/taxes-property/property_tax_own_levy": "",
+        "nj/budget/levy": "",
+        "ny/taxes-schools/levy": "",
+        "ny/taxes-schools-planned/levy": ""
+      },
+      "same_as": "taxes/property",
+      "like": {"record": "taxes", "basis": "levy", "unit": "usd", "name": "levy"},
+      "category": "",
+      "least": 100000,
+      "says": "That is {share} the property tax that the Census Bureau counts for this government {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/spending-governments/revenue",
+      "category": "Property tax",
+      "least": 100000,
+      "says": "Another official count doesn't fit this. The {by} has {one} {one_when}. The two may not count the same taxes, or one of them is off. We don't know which."
+    },
+    "unit": "usd",
+    "when": "the Census Bureau's year",
+    "at_least": 0.5,
+    "at_most": 2,
+    "leave_out": {
+      "nj/taxes/levy": "It is the tax of the county, the schools and the town together.",
+      "nj/beverly": "It runs its schools itself, so the Bureau's number has the school tax in it.",
+      "nj/edison-township": "It runs its schools itself, so the Bureau's number has the school tax in it.",
+      "nj/linwood": "It runs its schools itself, so the Bureau's number has the school tax in it.",
+      "nj/margate": "It runs its schools itself, so the Bureau's number has the school tax in it.",
+      "nj/montclair-township": "It runs its schools itself, so the Bureau's number has the school tax in it.",
+      "nj/new-brunswick": "It runs its schools itself, so the Bureau's number has the school tax in it.",
+      "nj/port-republic": "It runs its schools itself, so the Bureau's number has the school tax in it.",
+      "nj/summit": "It runs its schools itself, so the Bureau's number has the school tax in it."
+    },
+    "mark": "contradicts",
+    "because": "In the states' tables the middle place is 0.99 to 1.14 times the Bureau's count. A state's table has what was billed or certified and the Bureau's what came in, so tax caps, unpaid bills and a year between the two make an honest gap, up to twice. Below a half, many towns in New Jersey reported the whole bill, with the county's and the schools' part. In Illinois we don't know why: Chicago has $4 billion by the Bureau's count and billed $1.9 billion by the state's.",
+    "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf",
+    "page": "Two official counts of this property tax don't fit together. The Census Bureau has {other} {other_when}. The {by} has {one} {one_when}. They may not count the same taxes, or one of them is off. We don't know which.",
+    "short": "in property tax, by one of two counts that don't fit together",
+    "total": {
+      "measure": "us/spending-governments/revenue",
+      "category": "",
+      "off": 1.5,
+      "not_in": [
+        "il"
+      ],
+      "bill": "nj/taxes/levy",
+      "says": "The Census Bureau's count doesn't fit another official count. It has {other} in property tax, and the {by} has {one} {one_when}. This total has the Bureau's number in it.",
+      "says_bill": "In the Census Bureau's count, the property tax for the county and the schools is in it, too. Without theirs, the property tax was {one} {one_when}, by the count of the {by}.",
+      "because": "Old Bridge, New Jersey has $303 million coming in and $87 million going out. $203 million of it is property tax, about the whole bill of the town, the county and the schools, and the town's own was $37 million. That is so for 9 of 10 marked towns there. Porter County, Indiana went from $47 million of property tax to $304 million in two years, and the state let it raise $52 million. Illinois is out: its table leaves out the tax from development areas, and what its marked places spent fits the Bureau's total."
+    }
+  },
+  {
+    "id": "school-tax-and-local-money",
+    "one": {
+      "held_by": {
+        "ny/taxes-schools/levy": "",
+        "ny/taxes-schools-planned/levy": "",
+        "il/taxes/billed": "",
+        "in/taxes/levy": "",
+        "ky/spending-schools/revenue": "Local taxes",
+        "tx/spending-schools/income": "Local property taxes",
+        "wa/taxes-property/property_tax_own_levy": "",
+        "ri/spending/school_received": "From cities and towns"
+      },
+      "like": {"record": "taxes", "basis": "levy", "unit": "usd", "name": "levy"},
+      "category": "",
+      "least": 100000,
+      "says": "That is {share} all the local money that the Census Bureau counts for this district {other_when}, {other}, and the tax is only a part of that."
+    },
+    "other": {
+      "measure": "us/spending-schools/local",
+      "category": "",
+      "least": 100000
+    },
+    "unit": "usd",
+    "when": "the same year",
+    "at_most": 1.7,
+    "mark": "ask",
+    "because": "Local money is property tax, fees and everything else from nearby, so the tax is a part of it. A bill can be above what came in, because of tax caps and unpaid bills: 1.6 times in Gary, Indiana. Eleven districts on Long Island with their high school district's tax on top of their own stood at 1.8 to 2.1 times.",
+    "source": "https://www.census.gov/data/tables/2024/econ/school-finances/secondary-education-finance.html"
+  },
+  {
+    "id": "students",
+    "one": {
+      "held_by": {
+        "nj/spending-schools/students": "",
+        "oh/spending-schools/students": "",
+        "ok/services-schools/students": "",
+        "wa/spending-schools/school_enrollment": "",
+        "ky/spending-schools/attendance": ""
+      },
+      "same_as": "services/students",
+      "category": "",
+      "least": 50,
+      "says": "That is {share} the students that the U.S. Department of Education counts here {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/services-schools/students",
+      "category": "",
+      "least": 50
+    },
+    "unit": "students",
+    "when": "the closest year",
+    "at_least": 0.67,
+    "at_most": 1.5,
+    "mark": "ask",
+    "because": "Both count students in the fall, and the middle district is at 0.95 to 1. Kentucky's is attendance, which is lower. A new charter school can grow by half in a year, so a year apart is the most.",
+    "source": "https://nces.ed.gov/ccd/files.asp"
+  },
+  {
+    "id": "teachers",
+    "one": {
+      "held_by": {
+        "wa/spending-schools/school_staff": "Teachers"
+      },
+      "same_as": "services/teachers",
+      "category": "",
+      "least": 5,
+      "says": "That is {share} the teachers that the U.S. Department of Education counts here {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/services-schools/teachers",
+      "category": "",
+      "least": 5
+    },
+    "unit": "people",
+    "when": "the closest year",
+    "at_least": 0.67,
+    "at_most": 1.5,
+    "mark": "ask",
+    "because": "Full-time jobs in both, and the middle district is at 1. Goldendale, Mary M. Knight and Quillayute Valley, Washington have two to three times as many in the national table, and we don't know why.",
+    "source": "https://nces.ed.gov/ccd/files.asp"
+  },
+  {
+    "id": "police-money",
+    "one": {
+      "held_by": {
+        "mi/spending/police": "",
+        "ri/spending/spent": "Police",
+        "wa/spending-cities-and-counties/sao_spending": "Police and sheriff",
+        "wi/spending/spent": "Police and sheriff"
+      },
+      "category": "",
+      "least": 100000,
+      "says": "That is {share} the spending on police that the Census Bureau counts here {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/spending-governments/spending",
+      "category": "Police",
+      "least": 100000
+    },
+    "unit": "usd",
+    "when": "the Census Bureau's year",
+    "at_least": 0.5,
+    "at_most": 2,
+    "mark": "ask",
+    "because": "The same purpose in both, so the middle place is at 0.99 to 1.1. A new station can double a year. In 2017 the Bureau had only a small part for eight Washington cities that pay the county's sheriff.",
+    "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf"
+  },
+  {
+    "id": "schools-state-money",
+    "one": {
+      "held_by": {
+        "ky/spending-schools/revenue": "State money",
+        "tx/spending-schools/income": "State",
+        "wa/spending-schools/school_revenue": "State",
+        "ri/spending/school_received": "State aid"
+      },
+      "category": "",
+      "least": 100000,
+      "says": "That is {share} the state money that the Census Bureau counts for this district {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/spending-schools/state",
+      "category": "",
+      "least": 100000
+    },
+    "unit": "usd",
+    "when": "the same year",
+    "at_least": 0.25,
+    "at_most": 1.5,
+    "mark": "ask",
+    "because": "A state's table for running schools can leave out building grants and pension payments that the Bureau counts, so half is honest and more isn't. Nearly all are at 0.5 to 1.",
+    "source": "https://www.census.gov/data/tables/2024/econ/school-finances/secondary-education-finance.html"
+  },
+  {
+    "id": "schools-federal-money",
+    "one": {
+      "held_by": {
+        "ky/spending-schools/revenue": "Federal money",
+        "tx/spending-schools/income": "Federal",
+        "wa/spending-schools/school_revenue": "Federal",
+        "ri/spending/school_received": "Federal aid"
+      },
+      "category": "",
+      "least": 100000,
+      "says": "That is {share} the federal money that the Census Bureau counts for this district {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/spending-schools/federal",
+      "category": "",
+      "least": 100000
+    },
+    "unit": "usd",
+    "when": "the same year",
+    "at_least": 0.2,
+    "at_most": 2,
+    "mark": "ask",
+    "because": "The same, and the middle district is at 1. Eleven Texas districts have more than twice as much in the state's table, and we don't know why.",
+    "source": "https://www.census.gov/data/tables/2024/econ/school-finances/secondary-education-finance.html"
+  },
+  {
+    "id": "schools-spending",
+    "one": {
+      "held_by": {
+        "nj/spending-schools/spent": "",
+        "ky/spending-schools/spent": "",
+        "tx/spending-schools/paid_out": "",
+        "wa/spending-schools/school_spending_all_funds": ""
+      },
+      "category": "",
+      "least": 100000,
+      "says": "That is {share} the spending that the Census Bureau counts for this district {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/spending-governments/spending",
+      "category": "",
+      "least": 100000
+    },
+    "unit": "usd",
+    "when": "the same year",
+    "at_least": 0.5,
+    "at_most": 2,
+    "mark": "ask",
+    "because": "The Bureau's total has no money for paying back debt, and a state's can have it. Texas is at 1.09 in the middle, and 1.4 for one district in a hundred.",
+    "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf",
+    "leave_out": {
+      "wa": "The Census Bureau's number is what the state itself spends, on everything."
+    }
+  },
+  {
+    "id": "schools-debt",
+    "one": {
+      "held_by": {
+        "tx/taxes-debt/owed": ""
+      },
+      "category": "",
+      "least": 1000000,
+      "says": "That is {share} the debt that the Census Bureau counts for this district {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/spending-schools/debt",
+      "category": "",
+      "least": 1000000
+    },
+    "unit": "usd",
+    "when": "the same year",
+    "at_least": 0.5,
+    "at_most": 2,
+    "mark": "ask",
+    "because": "The same bonds on the same day, so nearly all are equal to the dollar. Six in Texas weren't in 2024, such as Ysleta: $866 million in the state's table and $33 million in the Bureau's. Those six are taken out. The Bureau's count has short-term notes, too.",
+    "source": "https://www.census.gov/data/tables/2024/econ/school-finances/secondary-education-finance.html"
+  },
+  {
+    "id": "residents",
+    "one": {
+      "held_by": {
+        "wa/about-population/population": ""
+      },
+      "category": "",
+      "least": 100,
+      "says": "That is {share} the people that the Census Bureau estimates here for July {year}, {other}."
+    },
+    "other": {
+      "measure": "us/about-population/population",
+      "category": "",
+      "least": 100
+    },
+    "unit": "people",
+    "when": "the same year",
+    "at_least": 0.8,
+    "at_most": 1.25,
+    "mark": "ask",
+    "because": "Washington's estimate is for April, and the Bureau makes its estimate for July from the count of 2020. A town that burned that year, such as Malden, can stay far apart. Before 2020 the Bureau's numbers are inside later borders.",
+    "source": "https://www.census.gov/programs-surveys/popest/data/data-sets.html",
+    "since": 2020
+  },
+  {
+    "id": "violent-crimes",
+    "one": {
+      "held_by": {
+        "ca/results-safety/police_violent": "",
+        "wa/results-crime/crime_nibrs": "Violent crime"
+      },
+      "same_as": "results/police_violent",
+      "category": "",
+      "least": 50,
+      "says": "That is {share} the violent crimes that the FBI has from the same police {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/results-crime/police_violent",
+      "category": "",
+      "least": 50
+    },
+    "unit": "count",
+    "when": "the same year",
+    "at_least": 0.67,
+    "at_most": 1.5,
+    "mark": "ask",
+    "because": "The numbers come from the same police, and 99 in 100 California cities are equal. Washington's file counts every offense in an incident, which gives up to 1.4 times as many.",
+    "source": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads"
+  },
+  {
+    "id": "property-crimes",
+    "one": {
+      "held_by": {
+        "ca/results-safety/police_property": "",
+        "wa/results-crime/crime_nibrs": "Property crime"
+      },
+      "same_as": "results/police_property",
+      "category": "",
+      "least": 50,
+      "says": "That is {share} the property crimes that the FBI has from the same police {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/results-crime/police_property",
+      "category": "",
+      "least": 50
+    },
+    "unit": "count",
+    "when": "the same year",
+    "at_least": 0.67,
+    "at_most": 1.5,
+    "mark": "ask",
+    "because": "The same rule as for violent crimes. The FBI's table has 56,335 for Los Angeles in 2024, and the state's 102,289.",
+    "source": "https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads"
+  },
+  {
+    "id": "new-jersey-towns",
+    "one": {
+      "held_by": {
+        "nj/budget/levy": ""
+      },
+      "category": "",
+      "says": "That is {share} the town's part of the tax in the state treasury's table {other_when}, {other}."
+    },
+    "other": {
+      "measure": "nj/taxes/levy",
+      "category": "",
+      "share": {"measure": "nj/taxes/rate", "category": "Town: local purpose"}
+    },
+    "unit": "usd",
+    "when": "the same year",
+    "at_least": 0.95,
+    "at_most": 1.05,
+    "mark": "ask",
+    "because": "Both are the state's, and 986 of 991 are within 5%. The treasury has the tax of all governments together, so the town's part comes from its part of the rate. A wrong column in the budget file put 45 towns outside.",
+    "source": "https://www.nj.gov/treasury/taxation/lpt/statdata.shtml"
+  },
+  {
+    "id": "new-york-schools",
+    "one": {
+      "held_by": {
+        "ny/taxes-schools/levy": ""
+      },
+      "category": "",
+      "says": "That is {share} the levy that the district itself planned {other_when}, {other}."
+    },
+    "other": {
+      "measure": "ny/taxes-schools-planned/levy",
+      "category": ""
+    },
+    "unit": "usd",
+    "when": "the same year",
+    "at_least": 0.9,
+    "at_most": 1.1,
+    "mark": "ask",
+    "because": "What the district put to voters, and what was then billed. 649 of 650 are within 10%. The comptroller's table puts the tax of a high school district on top of that of each elementary district inside it, and that was 1.8 to 2.2 times.",
+    "source": "https://www.p12.nysed.gov/mgtserv/propertytax/"
+  },
+  {
+    "id": "voters-above-registered",
+    "one": {
+      "measure": "us/elections-run/voted",
+      "like": {"record": "elections", "unit": "people", "name": "voted"},
+      "category": "",
+      "says": "That is more than the {other} people registered to vote here for the same election."
+    },
+    "other": {
+      "measure": "us/elections-run/registered",
+      "like": {"record": "elections", "unit": "people", "name": "registered"},
+      "category": ""
+    },
+    "unit": "people",
+    "when": "the same period",
+    "at_most": 1,
+    "mark": "ask",
+    "refuse": true,
+    "because": "Only registered people vote. The federal file had 36,318 voters and 33,609 registered for East Hartford, Connecticut in 2024, because its rows were mixed up. Where people can register on election day the list can be older than the count, and a note says so.",
+    "source": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf"
+  },
+  {
+    "id": "low-income-students",
+    "one": {
+      "held_by": {
+        "wa/results-student-groups/student_low_income_share": ""
+      },
+      "category": "",
+      "says": "That is {share} the share of students that the federal count has as eligible for free or reduced-price lunch {other_when}, {other}."
+    },
+    "other": {
+      "measure": "us/services-schools/lunch",
+      "category": ""
+    },
+    "unit": "percent",
+    "when": "the same year",
+    "at_least": 0.5,
+    "at_most": 2,
+    "mark": "ask",
+    "because": "Both count students who qualify for free or reduced-price meals. 28 of 29 districts in Washington are between 0.8 and 1.3 times. The state's test file had 5.0% for Riverview, where the federal count has 19.7% and the state's own enrollment table 20.2%.",
+    "source": "https://nces.ed.gov/ccd/files.asp"
   }
 ]

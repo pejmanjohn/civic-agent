@@ -1,7 +1,7 @@
 import { isAbout, parted, subjectOf, type Subject } from "./about.ts";
 import { cardFor } from "./cards.ts";
 import { publicBase, repository } from "./config.ts";
-import type { Databases } from "./data.ts";
+import { withoutLost, type Databases } from "./data.ts";
 import { ask, asked, early, file, held, minute, sent, stamp, today, type Now } from "./live.ts";
 import { locate, normalize } from "./lookup.ts";
 import { withNeighbors, wrongPage } from "./links.ts";
@@ -72,7 +72,10 @@ export const titled = (p: Pick<Spot, "name" | "id" | "state" | "stateName">) =>
   p.stateName && p.id !== p.state ? p.name + ", " + p.stateName : p.name;
 
 /** What one place is missing. The list the build wrote wins, because it has every page a machine found. */
-export async function missing(env: Databases, place: Government, home: string | null) {
+export async function missing(env: Databases, given: Government, site: string | null) {
+  // Nobody is sent to a website that somebody else has by now.
+  const place = await withoutLost(env, given);
+  const home = site && (await withoutLost(env, { id: place.state, website: site })).website;
   const [card, list, about] = await Promise.all([
     cardFor(env.ASSETS, place.id),
     listed(env.ASSETS, place.state),
@@ -263,7 +266,8 @@ async function around(
     items.map((i) => (times.has(i.id) ? { ...i, asked: times.get(i.id)! } : i));
   const council = mine.some((i) => i.record === "laws") && about.confirm[place.id];
   // Of the question that comes before all others, the file of this state, when a place like this one is in it.
-  const here = (i: Item) => place.id === place.state || (work(place) !== "Colleges" && about.covers[i.id]?.includes(place.kind));
+  const here = (i: Item) =>
+    place.id === place.state || (work(place) !== "Colleges" && about.covers[i.id]?.includes(place.kind));
   return [
     index.first.filter((i) => i.place === place.state && here(i)),
     council ? [confirm(place, council)] : [],
@@ -395,7 +399,7 @@ async function lacking(
   const start = `Nobody has added ${whose(place.name)} ${what} yet, and we know `;
   // Some of our addresses came in capitals.
   return site
-    ? `${start}no page for ${them}, so start at its own website: ${URL.canParse(site) ? new URL(site).href : site}`
+    ? `${start}no page for ${them}, so start at its website: ${URL.canParse(site) ? new URL(site).href : site}`
     : `${start}neither a page for ${them} nor its own website.`;
 }
 
@@ -424,7 +428,11 @@ function then(item: Item, token: string | null) {
     return `Clone the project and look. Then write what you found into its line of ${item.row}: ./civic row ${item.id}${mine}`;
   if (item.kind === "update" && !item.years)
     return `Clone the project and bring places/${item.id} up to date, as skills/add-a-place/SKILL.md says.`;
-  const start = "clone the project and run: ./civic new " + item.id + (item.years || (item.kind === "load" && item.format) ? " --numbers" : "") + mine;
+  const start =
+    "clone the project and run: ./civic new " +
+    item.id +
+    (item.years || (item.kind === "load" && item.format) ? " --numbers" : "") +
+    mine;
   if (item.kind !== "link") return start[0].toUpperCase() + start.slice(1);
   return item.known === "none"
     ? "Find the official page. Then: " + start
