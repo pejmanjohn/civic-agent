@@ -12,12 +12,22 @@ export const day = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${
 
 /** "4,948 numbers like this", when one line of corrections.csv stands for a whole kind of mistake. */
 export const howMany = (c: Record<string, string>) => (Number(c.count) > 1 ? `${num(Number(c.count))} numbers${c.period ? ' like this' : ''}` : '');
+/** The corrections of one record, one line for each mistake: lines with the same reason and day are one, and its first number is the example. */
+export const mistakes = <T extends Record<string, string>>(lines: T[]): T[] => {
+  const kinds = new Map<string, T[]>();
+  for (const c of lines) {
+    const kind = [c.date, c.reason, c.now ? 'changed' : 'gone', c.period ? 'like this' : 'all'].join('|');
+    kinds.set(kind, [...(kinds.get(kind) ?? []), c]);
+  }
+  return [...kinds.values()].map((same) => ({ ...same[0]!, count: String(same.reduce((sum, c) => sum + Number(c.count || 1), 0)) }));
+};
 /** A correction in words. A number that was taken out has nothing in its place. One that may be a person's pay isn't said again. */
 export const corrected = (c: Record<string, string>, unit = '') => {
   const said = (n: string) => n.replace(/^(-?)(\d+)(\.\d+)?$/, (_, minus, whole: string, rest = '') => `${minus}${unit === 'usd' ? '$' : ''}${whole.replace(/\B(?=(\d{3})+$)/g, ',')}${rest}`);
   const why = c.reason + (/[.?!]$/.test(c.reason) ? '' : '.');
   if (howMany(c) && !c.period) return `we took them out. ${why}`;
   if (c.was === 'hidden') return `we took it out. ${why}`;
+  if (c.was && c.was === c.now) return `the number was right, and its name was wrong. ${why}`;
   return c.now ? `we had ${said(c.was)}. It is ${said(c.now)}. ${why}` : `we had ${said(c.was)}, and took it out. ${why}`;
 };
 

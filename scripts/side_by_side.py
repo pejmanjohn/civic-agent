@@ -40,5 +40,6 @@ there, ran = sum(map(len, parts)), sum(int(n) for d in done for n in re.findall(
 for d in done:
     if d.returncode:
         print(d.stdout)
-print(f"{folder}: {ran} of {there} tests ran, {sum(d.returncode != 0 for d in done)} of {len(done)} parts failed.")
+skipped = sum(int(n) for d in done for n in re.findall(r"^(?:OK|FAILED) \(.*?skipped=(\d+)", d.stdout, re.M))
+print(f"{folder}: {ran} of {there} tests ran, {skipped} of them skipped, {sum(d.returncode != 0 for d in done)} of {len(done)} parts failed.")
 sys.exit(ran != there or any(d.returncode for d in done))

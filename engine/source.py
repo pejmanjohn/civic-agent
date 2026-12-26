@@ -15,9 +15,11 @@ from itertools import groupby
 from pathlib import Path
 from typing import Iterator
 
+from engine import fence
+
 ROOT = Path(__file__).resolve().parent.parent
 PLACES = Path(os.environ.get("CIVIC_PLACES") or ROOT / "places").resolve()
-CACHE = Path(os.environ.get("CIVIC_CACHE") or Path.home() / ".cache" / "civic")
+CACHE = fence.cache()
 
 RECORDS = ("officials", "meetings", "laws", "elections", "budget", "spending", "taxes",
            "payments", "services", "results", "audits", "lawsuits")

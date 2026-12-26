@@ -278,6 +278,7 @@ us,payroll,,month,,hidden,,,the count of employees,The pay of one person could b
 ```
 
 - **Numbers that changed** need an example, as in the first line: one of them, with the old and the new number. It counts, too.
+- **Numbers that stay,** when only their name was wrong, need one, too. Write the same number for `was` and `now`.
 - **Numbers that are gone** can do without. Write the place of the record, and leave the period empty. Leave `measure` empty when several have the same mistake.
 - **Pay** never has an example, because it would say whose pay it was.
 

@@ -2,7 +2,8 @@
 
 It copies errors a tired person makes into real contributions, and runs the checks a pull request gets. It skips a
 source that isn't under places/, or whose documents aren't in the cache yet (./civic check --online keeps them).
-It fails when more than 5 in 100 get through, or when a correct source is refused. A script can repeat its own mistake.
+It fails when more than 5 in 100 get through, when a correct source is refused, and when nothing was planted. A script can
+repeat its own mistake.
 """
 import argparse
 import csv
@@ -353,6 +354,8 @@ def main():
         print(f"{kind:16} {sum(c.values()):7} {c['refused']:7} {c['warned']:6} {c['missed']:6}")
     print(f"{len(records)} checks including controls, 0 errors, seed {SEED}, {monotonic()-start:.1f} s")
     all_kinds = sum(counts.values(), Counter())
+    if not all_kinds:
+        sys.exit("Nothing was planted, so this says nothing about our checks. ./civic check --online tx/taxes fetches one document it can use.")
     if all_kinds["missed"] * 20 > sum(all_kinds.values()):
         sys.exit("More than 5 in 100 mistakes got through.")
 

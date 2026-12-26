@@ -128,7 +128,9 @@ jobs:
           CIVIC_SLOW: "1"
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-          python3 -m unittest discover -s engine/tests & tests=$!
+          # The planted mistakes need the official documents of real records. One publisher that doesn't answer isn't the pull request's fault. When none answers, nothing can be planted, and mutations.py stops.
+          for id in tx/taxes tx/marfa/taxes az/schools/maricopa-county-community-college/taxes; do env -u CIVIC_OFFLINE CIVIC_BASE=HEAD^1 ./civic check --online $id | sed -n 1p; done
+          python3 scripts/side_by_side.py engine/tests 3 & tests=$!
           python3 -I engine/tests/mutations.py & planted=$!
           wait $tests
           wait $planted

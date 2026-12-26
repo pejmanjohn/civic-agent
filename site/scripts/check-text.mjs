@@ -8,7 +8,7 @@ import { join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gzipSync } from 'node:zlib';
 
-const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), LIMIT = 150 * 1024;
+const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), LIMIT = 150 * 1024, WHOLE = 1024 * 1024;
 /* The old home page draws every bright county into itself, and there are more with each state. The new one weighs 54 KB. Take this out with it. */
 const files = (existsSync(root) ? readdirSync(root, { recursive: true }) : []).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
 if (!files.length) { console.error(`There are no pages in ${root}. Build the site first: npm run build`); process.exit(1); }
@@ -56,6 +56,8 @@ for (const file of files) {
   const size = gzipSync(html).length + [...assets].reduce((n, a) => n + weigh(join(root, a)), 0);
   if (size > heaviest[0]) heaviest = [size, page];
   if (size > LIMIT) say(`${Math.round(size / 1024)} KB compressed`);
+  /* Many lines that say the same thing hardly weigh anything compressed, and a phone still has to lay out every one. */
+  if (html.length > WHOLE) say(`${Math.round(html.length / 1024)} KB of page before it is compressed`);
 }
 for (const [page, href] of links) {
   const [path, hash] = href.replaceAll('&amp;', '&').split('?')[0].split('#'), at = path === '/' ? '/' : path.replace(/\/$/, '');

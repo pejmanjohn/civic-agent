@@ -4,7 +4,7 @@
     @whole("us")                          only the finished one will do. Without it the test is skipped, and the line that says so is printed
 
 On GitHub the build runs first. There a missing database is an error, so a test can't be left out without anybody noticing.
-What a large national file says is asked here too. ./civic keeps that file in .civic/cache on a new computer, and a test looks in ~/.cache/civic."""
+What a large national file says is asked here too, because a new computer may not have that file."""
 import atexit
 import os
 import shutil
@@ -86,13 +86,13 @@ def _made(home, names):
 def _write(home, folders):
     """The same tables from the same files, without the cards, the facts and the payments."""
     if home == "us":
-        with build.database("us", build.US_SCHEMA) as db:
+        with build.database(build.BUILD / "us.db", build.US_SCHEMA) as db:
             _, ids = build.directory(db)
             heads = {}
             for folder in folders:
                 build.catalog(db, source.read(folder, figures=False), ids, heads)
         return
-    with build.database(home, build.SCHEMA) as db:
+    with build.database(build.BUILD / f"{home}.db", build.SCHEMA) as db:
         db.executemany("INSERT INTO governments VALUES (?,?,?,?,?)", build.governments(home))
         for folder in folders:
             build.insert_source(db, source.read(folder, figures=False), home)

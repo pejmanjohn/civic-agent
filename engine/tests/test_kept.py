@@ -45,13 +45,17 @@ def with_parents(name):
 
 def strays(seen, *allowed):
     """What was read inside the repository, or among the downloads kept outside it, that no fingerprint covers."""
-    large = {str(source.cache_path(json.loads(p.read_text())["files"])) for p in (source.PLACES / "us").glob("*/source.json") if '"files"' in p.read_text()}
+    files = [json.loads(p.read_text())["files"] for p in (source.PLACES / "us").glob("*/source.json") if '"files"' in p.read_text()]
+    large = {str(source.cache_path(f)) for f in files}
+    # Before a large file is fetched, every folder there is asked for one with its name. It counts only with the right fingerprint.
+    asked = {Path(str(f["name"])).name for f in files if f.get("name")}
     fine = re.compile("|".join(allowed))
     found = set()
     for path in (os.path.abspath(re.sub(r"^file:|\?.*$", "", p)) for p in seen if p and not p.isdigit() and p != ":memory:"):
         inside = os.path.relpath(path, ROOT)
         if path.startswith(str(source.CACHE)):
-            found |= {path} - large - {str(source.CACHE)}
+            by_name = Path(path).name in asked and Path(path).parents[1] == source.CACHE
+            found |= set() if by_name else {path} - large - {str(source.CACHE)}
         elif not inside.startswith("..") and inside not in (".", "places", "build", "build/kept") and "__pycache__" not in inside and not fine.match(inside):
             found.add(inside)
     return sorted(found)

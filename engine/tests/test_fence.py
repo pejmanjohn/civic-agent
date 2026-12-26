@@ -124,6 +124,12 @@ class FenceTest(unittest.TestCase):
         self.assertEqual(where(), str(self.home / ".cache/civic"))
 
 
+    def test_a_program_without_civic_looks_where_civic_keeps_things(self):
+        """On a new computer the two had a folder each, so GitHub fetched three documents and planted no mistake in them."""
+        env = {**self.env, "PYTHONPATH": str(ROOT)}
+        said = subprocess.run([sys.executable, "-c", "from engine import fence, source; print(source.CACHE == fence.OURS / 'cache')"], cwd=ROOT, env=env, capture_output=True, text=True)
+        self.assertEqual(said.stdout, "True\n", said.stderr)
+
     def test_a_whole_record_in_a_fresh_copy(self):
         """The real program, as somebody has it a minute after cloning: no notes yet, no gh, and the git that is there."""
         if not self.held():
