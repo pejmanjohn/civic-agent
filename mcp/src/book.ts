@@ -136,6 +136,8 @@ export class Book {
   file?: MissingFile;
   /** The receipt of its county, when a town has none. Only the question about that asks. */
   county?: { name: string; fact: Fact };
+  /** The middle property tax rate of the places like it in its state, and how many they are. Only the question about its rate reads it. */
+  middle?: { n: number; middle: string };
   /** The property tax that a school district put to its voters. */
   plan?: Plan;
   /** What each one on the bill charges here, now and some years before. Only the question why it goes up reads it. */

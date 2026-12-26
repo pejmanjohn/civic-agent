@@ -67,6 +67,23 @@ The Washington crime series has 36,653 published notes, larger than the source r
 
 `build/cards/<state>/<nn>.json` holds every place's card, 64 files for each state. `<nn>` is the FNV-1a hash of the ID, modulo 64, in two digits. A new source changes only the files that hold its places, and that state's own database. The national database stays the same, so publishing a town's budget takes one small upload.
 
+## Answers for the pages of towns
+
+`site/scripts/homes.mjs` runs before each site build. It asks the code behind `/answer` for every short answer about each city, town, county, school district and tribe, and writes `site/.astro/homes/<state>/<nn>.json`, in the same 64 groups as the cards. The build copies them to `/homes`. The page of a town is drawn from these files, in the build and in the Worker, so it says what the answer says and reads no database. Without the file, the page is drawn from the tables. The same when the file is of another format, or when a line in it, or the line of its school district or its county, isn't complete. The format's name is made from the fields and questions that the reader in `site/src/country/home.ts` expects, so a change gives it a new one by itself.
+
+The answers change only with a site build. After a data publish, build the site again. `npm run check:homes` in `site/` compares 200 places picked by lot with `/answer`.
+
+A page can be read weeks after it was built. So every page about a place goes through `site/src/country/gate.ts` before it leaves the Worker, whether the build made it, the Worker drew it, or a copy was kept:
+
+- Two clocks decide what day it is. What ends at a place, such as a rate or a term on its council, ends at midnight there. A term in Congress ends at noon in Washington. A kept copy has both days in its name.
+- `data-until` on a line is the last day on which it holds, such as a rate. The day after, the line is gone. `data-here` and `data-from` name the day from which an element says what is in `data-then`: `data-here` by the clock of the place, `data-from` by the clock of Congress. `mcp/src/homes.ts` finds these days by asking each answer that looks at the clock what it says next January 1, and each rule of a state what it says on the first of each of the next twelve months. After its day, a rule or a rate leaves the way to its answer, which has the new one.
+- The street, its rows and its counts belong together. A built page has one version of them for each stretch of days, and the Worker sends the one for today.
+- The website of a place leaves only when somebody can say, within a second, that it is still theirs. The rule stands at the top of the gate, and `mcp/test/lost.test.mjs` holds each line of it on a drawn page, a finished one, a kept copy and the JSON. A finished page names in its head whose websites it can lead to (`site/src/country/websites.ts`), so nothing else has to be read for it, and that line never leaves.
+
+The Worker also answers 404 to anybody who asks for `/cards/…` or `/homes/…`. It draws pages from these files, and they are as old as the build.
+
+`npm run check:days` draws 200 pages as they will be on later days and looks for anything that is over. `TODAY=2027-01-04 node scripts/serve.mjs` serves the site as it will be on that day.
+
 ## Static files
 
 The site loads JSON from `build/site`. Each row below describes one file or family of files. The HTML build reads IDs as strings and never joins on a display name.

@@ -41,6 +41,15 @@ const named = (r: RecordId, { kind }: Pick<Card, 'kind'>) => (r === 'laws' && (k
 /** Most people who read about their town won't add to it, and six of six would skip this. So it is one closed line, for those who will. */
 export const helping = (says: string, first: RecordId | '', box: string, send: string, more = '') => `<details class="fold" data-give="${first}"><summary>${says}</summary>${box}<p class="ways" data-ways><a href="${send}" data-send-page>No agent? Send us the page</a></p>${more}</details>`;
 
+/** The closed line for somebody with an agent, alone: what to paste, without a page to send, and the other documents to pick from. */
+export function agents(v: Pick<View, 'card' | 'does' | 'stateName'>, says: string): string {
+  const { card } = v, o = offer(v), left = gone(v).filter((r) => r !== o?.record), all = o ? [o.record, ...left] : left, where = full(card, v.stateName);
+  if (!all.length) return '';
+  const to = (r: RecordId) => `/send?place=${esc(card.id)}&amp;record=${r}`, line = (r: RecordId) => (r === o?.record ? o.line : promptFor(where, asked(r)));
+  return helping(says, all[0]!, `${o ? `<p class="soon-how">${o.how}</p>` : ''}${oneBox({ id: 'line-first', tab: card.name, line: o?.line ?? promptFor(where) })}`, to(all[0]!), all.length > 1 ? others(all, to, line) : '');
+}
+const others = (all: RecordId[], to: (r: RecordId) => string, line: (r: RecordId) => string) => `<h3>Or another kind of document</h3><ul class="rows3">${all.map((r, i) => `<li${i ? '' : ' hidden'}><a href="${to(r)}" data-rec="${r}" data-line="${esc(line(r))}"><span class="a">${esc(record(r).name)}</span> <span class="q">${esc(record(r).line)}</span></a></li>`).join('')}</ul>`;
+
 export function missing(v: Pick<View, 'card' | 'does' | 'stateName' | 'hands' | 'facts'>): string {
   const { card } = v, o = offer(v), left = gone(v).filter((r) => r !== o?.record), all = o ? [o.record, ...left] : left, [first, second, ...rest] = left, name = card.name, where = full(card, v.stateName), by = credit(v);
   if (!first && !o) return by && `<h2>Who added this</h2>${by}`;
@@ -49,7 +58,7 @@ export function missing(v: Pick<View, 'card' | 'does' | 'stateName' | 'hands' | 
   const more = rest.length ? `${second && `, its ${named(second, card)}`} and ${inWords(rest.length)} other ${rest.length === 1 ? 'kind' : 'kinds'} of document` : second ? ` and its ${named(second, card)}` : '', many = !!second || (!!first && /s$/.test(bare(first)));
   const says = card.kind === 'tribe' ? 'If its documents are public, an AI agent can bring them here, with somebody who knows the tribe.' : first ? `${its(name)} own ${named(first, card)}${more} ${many ? 'aren’t' : 'isn’t'} here yet. ${many ? 'They are' : 'It is'} public.${owes ? ` ${its(name)} audit says what it owes.` : ''}` : '';
   const to = (r: RecordId) => `/send?place=${esc(card.id)}&amp;record=${r}`, line = (r: RecordId) => (r === o?.record ? o.line : promptFor(where, asked(r))), box = oneBox({ id: 'line-first', tab: name, line: o?.line ?? promptFor(where) });
-  return `<h2>Not here yet</h2>${by}<p>${o ? `<span data-soon>${o.says} </span>` : ''}<span data-says>${esc(says)}</span></p>${helping(all.length > 1 || many ? 'Help add them' : 'Help add it', all[0], `${o ? `<p class="soon-how">${o.how}</p>` : ''}${box}`, to(first ?? all[0]), all.length > 1 ? `<h3>Or another kind of document</h3><ul class="rows3">${all.map((r, i) => `<li${i ? '' : ' hidden'}><a href="${to(r)}" data-rec="${r}" data-line="${esc(line(r))}"><span class="a">${esc(record(r).name)}</span> <span class="q">${esc(record(r).line)}</span></a></li>`).join('')}</ul>` : '')}`;
+  return `<h2>Not here yet</h2>${by}<p>${o ? `<span data-soon>${o.says} </span>` : ''}<span data-says>${esc(says)}</span></p>${helping(all.length > 1 || many ? 'Help add them' : 'Help add it', all[0], `${o ? `<p class="soon-how">${o.how}</p>` : ''}${box}`, to(first ?? all[0]), all.length > 1 ? others(all, to, line) : '')}`;
 }
 
 /* ---------- the people behind what is here ---------- */

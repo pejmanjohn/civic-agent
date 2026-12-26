@@ -70,6 +70,8 @@ export function caution(kind: string, item: Item | undefined, far?: Far): string
   if (item === 'biggest' && mine) return `Where somebody checked, that count named the wrong one for ${often(kind, item)}.`;
   return mine ? `Where somebody checked, that count was off by a quarter or more for ${often(kind, item)}.` : `Where somebody checked, the totals of that count were off by a quarter or more for ${often(kind, 'spending')}.`;
 }
+/** How each of these cautions begins, for whoever puts it under its number and not behind it. */
+export const CAREFUL = 'For each resident that is at least (?:twice|10 times) |Where somebody checked,|Nobody has checked ';
 /** The same, where nothing before it has named the count. */
 export const cautionAlone = (kind: string, item: Item | undefined, far?: Far): string => caution(kind, item, far).replace(/\bthat count\b/, 'the Census Bureau’s count').replace(/(such numbers|totals this high) /, '$1 in the Census Bureau’s count ');
 export const DISAGREE = 'We can’t say. The Census Bureau’s count and the state’s own list don’t agree.';

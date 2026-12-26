@@ -1773,6 +1773,11 @@ answer tax-rate | It is only what the district itself charges.
 answer tax-rate | It is only what the place itself charges.
 answer tax-rate | It is only what the town itself charges.
 answer tax-rate | It is worked out on what homes sell for, so the rate on a bill can differ.
+answer tax-rate | Of # counties in X, the middle one charges # cents.
+answer tax-rate | Of # places like it in X, the middle one charges # cents.
+answer tax-rate | Of # places like it in X, the middle one has $#.
+answer tax-rate | Of # school districts in X, the middle one charges # cents.
+answer tax-rate | Of # school districts in X, the middle one charges $#.
 answer tax-rate | Property tax rate in X
 answer tax-rate | Schools and the county have rates of their own on the same bill.
 answer tax-rate | Schools have a rate of their own on the same bill.
@@ -1871,6 +1876,8 @@ answer water | Besides, # tests were missed or late.
 answer water | Has X' drinking water broken health rules?
 answer water | Has X's drinking water broken health rules?
 answer water | Has drinking water in X broken health rules?
+answer water | It missed a test, so nobody can be sure.
+answer water | Its one water system isn't listed with a broken health rule in five years.
 answer water | No broken health rule and no missed test in five years.
 answer water | No broken health rule in five years, but # test was missed or late, so nobody can be sure.
 answer water | No broken health rule in five years, but # tests were missed or late, so nobody can be sure.
@@ -1926,6 +1933,8 @@ answer water-over-time | Besides, # tests were missed or late.
 answer water-over-time | Has X' drinking water broken health rules?
 answer water-over-time | Has X's drinking water broken health rules?
 answer water-over-time | Has drinking water in X broken health rules?
+answer water-over-time | It missed a test, so nobody can be sure.
+answer water-over-time | Its one water system isn't listed with a broken health rule in five years.
 answer water-over-time | No broken health rule and no missed test in five years.
 answer water-over-time | No broken health rule in five years, but # test was missed or late, so nobody can be sure.
 answer water-over-time | No broken health rule in five years, but # tests were missed or late, so nobody can be sure.

@@ -43,6 +43,7 @@ const groups = [
     // Not in the next group, which already asks close to what one visitor may ask in a minute.
     "test/taxes.test.mjs",
     "test/tax-up.test.mjs",
+    "test/middle-rate.test.mjs",
     "test/my-bill.test.mjs",
     "test/evidence.test.mjs",
     "test/pay.test.mjs",
@@ -57,6 +58,8 @@ const groups = [
   ],
   [
     "test/grammar.test.mjs",
+    "test/town.test.mjs",
+    "test/gate.test.mjs",
     "test/places.test.mjs",
     "test/zips.test.mjs",
     "test/names.test.mjs",

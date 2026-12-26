@@ -11,7 +11,7 @@ import { brief } from "./brief.ts";
 import { changeAnything, findData } from "./find.ts";
 import { namesFor } from "./lookup.ts";
 import { zipAreas, zipIn } from "./zips.ts";
-import { site } from "./place-page.ts";
+import { plainPath, site } from "./place-page.ts";
 import { comparePlaces, figure, once } from "./national.ts";
 import { trouble } from "./trouble.ts";
 import { localPeers } from "./local-peers.ts";
@@ -382,6 +382,13 @@ async function handle(
     url.protocol = "https:";
     return Response.redirect(url.href, 308);
   }
+  const plain = ["GET", "HEAD"].includes(request.method) ? plainPath(url.pathname) : undefined;
+  if (plain) {
+    url.pathname = plain;
+    return new Response(null, { status: 307, headers: { Location: url.pathname + url.search } });
+  }
+  // The Worker's own files about places. They are as old as the build, and what is over or lost since leaves only on the way through a page.
+  if (/^\/(?:cards|homes)\//.test(url.pathname)) return new Response("Not found.", { status: 404 });
   const data = known(env, ctx);
   if (url.pathname === "/where") return where(request);
   if (url.pathname === "/live.json") return liveJson(data, ctx, url.searchParams.get("place") ?? "");

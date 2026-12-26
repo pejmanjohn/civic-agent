@@ -30,6 +30,9 @@ export const ENDS: Record<string, string> = {
 const LONGER = new Set(['pr']);
 export const NEW = "A new Congress began on January 3, 2027, and we don't have its members yet.";
 
+/** The same in a line. */
+export const NOBODY = 'A new Congress began on January 3, 2027. We don’t have its members yet.';
+
 /** The page with the whole list of members, from that day on. */
 export const CONGRESS = 'us/officials-congress';
 export const OLD_LIST = 'This is the list from before January 3, 2027. A new Congress began that day, and we don’t have its members yet. The official lists are at house.gov and senate.gov.';
@@ -59,3 +62,5 @@ export function seated<F extends Told>(f: F, state: string, day: string = termDa
   const said = [upper(house), NEW, senators].filter(Boolean).join(' ');
   return { ...f, say: said, short: alone || mute ? 'one seat' : / seats in the U\.S\. House\.$/.test(head) ? f.short : n > 1 ? `${n} U.S. House districts` : (districts[0] ?? /\d+(?:st|nd|rd|th)/.exec(house)?.[0] ?? f.short), label: 'since January 3, 2027' };
 }
+/** The last day on which the sentence names the right people, or "" when it goes on. */
+export const lastOf = (f: Told, state: string): string => (seated(f, state, NEXT.from) === f ? '' : EVE);

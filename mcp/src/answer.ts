@@ -64,6 +64,7 @@ import { nothingOn, unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
 import { owned } from "./used.ts";
 import { plainly } from "./wording.ts";
+import { spokenOf } from "./spoken.ts";
 import { AGAIN, LATER, nothing, slipped } from "./steady.ts";
 import { unsure } from "./unsure.ts";
 
@@ -157,21 +158,6 @@ const lacksIt = (t: Topic, place: string) =>
     ? `We don’t have a count of ${crimes[t.id]} for ${place}`
     : `We don’t have that for ${place} yet`;
 
-/** An agency as people say it: "How we know: FBI, 2025". An agent gets its full name from find_data. */
-const agencies: [RegExp, string][] = [
-  [
-    /^U\.S\. Census Bureau and National Center for Education Statistics$/,
-    "Census Bureau and U.S. Department of Education",
-  ],
-  [/^National Center for Education Statistics$/, "U.S. Department of Education"],
-  [/^Federal Bureau of Investigation$/, "FBI"],
-  [/^U\.S\. Environmental Protection Agency$/, "EPA"],
-  [/^U\.S\. Department of the Treasury\b.*$/, "U.S. Treasury"],
-  [/^Clerk of the U\.S\. House\b.*$/, "U.S. House and Senate"],
-  [/^U\.?S\.? (?=(?:Census )?Bureau\b|Election\b)/, ""],
-  [/ \([A-Z]+\)$/, ""],
-];
-const spokenOf = (name: string) => agencies.reduce((n, [from, to]) => n.replace(from, to), name);
 /** The Census Bureau's page that a person can read, for numbers that come from a file for programs. An agent gets the file. */
 const readable: [RegExp, string][] = [
   [

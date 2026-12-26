@@ -1,4 +1,5 @@
 ---
+import { websitesOf } from '../country/websites.ts';
 /* What goes in the head of every page. */
 import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url';
 import franklin from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
@@ -7,7 +8,10 @@ interface Props { title?: string; description: string; path: string; image?: str
 const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.tagline}`, listed = true, full = false, night = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
 const address = site.address + (path === '/' ? '/' : path);
+/* For the Worker, which takes a website out of the page when somebody else has it by now (country/gate.ts). This line itself never leaves. */
+const websites = websitesOf(Astro.props.path);
 ---
+{websites && <meta name="websites" content={websites} />}
 <meta charset="utf-8" />
 <meta name="viewport" content={`width=device-width, initial-scale=1${full ? ', viewport-fit=cover' : ''}`} />
 <title>{fullTitle}</title>

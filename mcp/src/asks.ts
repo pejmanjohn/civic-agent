@@ -14,6 +14,8 @@ import {
 } from "../../site/src/country/checked.ts";
 import { INSIDE, most, OTHER } from "../../site/src/country/most.ts";
 import { NEW } from "../../site/src/country/seats.ts";
+import type { Near } from "../../site/src/country/view.ts";
+import { keeping } from "./kept.ts";
 import { doubted as tooWrong, partOfIt, TOP } from "../../site/src/country/settled.ts";
 import type { Kind } from "../../site/src/country/types.ts";
 import { rated } from "../../site/src/lib/format.ts";
@@ -1274,6 +1276,16 @@ function rateOf(b: Book) {
       : county && "The county has a rate of its own on the same bill.",
   };
 }
+/** Every place's rate in a few states, from the state's own list. The site's build finds the middle one (site/src/country/near.ts), so nobody has to
+    read a thousand rows for it. */
+const middles = keeping<NonNullable<Near["peers"]>>();
+const rateLists = (env: Databases, state: string) =>
+  middles(state, async () => {
+    // The asset binding only uses the path.
+    const file = await env.ASSETS.fetch(`http://localhost/near/${state}.json`);
+    const { peers = {} } = file.ok ? await file.json<Near>() : {};
+    return Object.fromEntries(Object.entries(peers).filter(([question]) => question.startsWith("Property tax rate")));
+  });
 /** For each $100, as most states write it. New York and Washington write it for each $1,000. */
 const taxRate: Topic = {
   id: "tax-rate",
@@ -1284,18 +1296,31 @@ const taxRate: Topic = {
   fromState: "property tax rate",
   read: { wa: "where-property-tax-goes" },
   next: ["tax-bill", "property-tax", "biggest"],
+  async load(env, b) {
+    const { f } = rateOf(b) ?? {};
+    const state = b.id.split("/")[0];
+    b.middle = undefined;
+    if (!f?.value || f.measure !== `${state}/taxes/rate`) return;
+    const lists = await rateLists(env, state).catch(() => ({}) as NonNullable<Near["peers"]>);
+    // Of the same year only.
+    b.middle = Object.entries(lists).find(([question]) => question.endsWith(`, ${f.period}`))?.[1][b.kind as Kind];
+  },
   tell(b) {
     const got = rateOf(b);
     if (!got) return;
     const { f, together, others } = got;
     const of = `for each ${f.unit === "percent" ? "$100" : "$1,000"} of a home’s taxable value, ${when(f)}`;
     const rate = f.unit === "percent" ? rated(f.value) : "$" + f.value.toFixed(2);
+    const alike = { county: "counties", school: "school districts" }[b.kind as string] ?? "places like it";
+    // "Is that high?" is what people ask next.
+    const middle = b.middle && f.value > 0 && `Of ${count(b.middle.n)} ${alike} in ${b.place.stateName}, the middle one ${together ? "has" : "charges"} ${b.middle.middle}.`;
     return {
       question: `What is the property tax rate in ${b.name}?`,
       say: f.value ? `**${rate}** ${of}.` : `The ${noun(b)} itself charged **nothing** ${when(f)}.`,
       line: together
-        ? `That is for the county, the schools and ${b.name} together. Special districts, such as one for fire, can add their own.`
+        ? join(middle, `That is for the county, the schools and ${b.name} together. Special districts, such as one for fire, can add their own.`)
         : join(
+            middle,
             f.value > 0 && `It is only what the ${noun(b)} itself charges.`,
             others,
             f.measure.startsWith("ny/") &&
@@ -2207,14 +2232,18 @@ const water: Topic = {
             ? `Have the water systems of ${b.name} broken health rules?`
             : `Has drinking water in ${b.name} broken health rules?`,
         say: `${
-          broke.value
+          all.value === 1
+            ? `Its **one** water system ${broke.value ? "broke a health rule" : "isn’t listed with a broken health rule"} in five years.`
+            : broke.value
             ? `**${count(broke.value)}** of its ${count(all.value)} water systems broke a health rule in five years.`
             : `None of its **${count(all.value)}** water systems is listed with a broken health rule in five years.`
         } The records can’t say if it is safe today.`,
         line: join(
-          !!still?.value && `At ${count(still.value)}, one is still open.`,
+          !!still?.value && (all.value === 1 ? "One is still open." : `At ${count(still.value)}, one is still open.`),
           !!unsure?.value &&
-            `Another ${count(unsure.value)} missed a test, so nobody can be sure about those.`,
+            (all.value === 1
+              ? "It missed a test, so nobody can be sure."
+              : `Another ${count(unsure.value)} missed a test, so nobody can be sure about those.`),
           b.kind !== "tribe"
             ? "Ask about a town for its own system."
             : b.id === "tribes/navajo-nation"
@@ -2224,7 +2253,12 @@ const water: Topic = {
         as_of: "October 2021 to September 2026",
         f: broke,
         big: count(broke.value),
-        tells: `of ${count(all.value)} water systems broke a health rule in five years`,
+        tells:
+          all.value === 1
+            ? broke.value
+              ? "water system, and it broke a health rule in five years"
+              : "broken health rules listed for its one water system in five years"
+            : `of ${count(all.value)} water systems broke a health rule in five years`,
       };
     }
     const fact = b.fact("water");

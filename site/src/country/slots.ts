@@ -16,7 +16,7 @@ import type { Near, Peers } from './view.ts';
 export const REPO = 'https://github.com/pejmanjohn/civic-agent';
 /** The page in the order it is read. First what everybody sees: the receipt of the place's property tax, or whose page it
     is, a question, its answer, what to hold it against and where it comes from. And a button to send it. Then this week, what people ask, who decides, and what is missing. */
-export type Slots = Record<'title' | 'description' | 'ground' | 'trail' | 'name' | 'notice' | 'headline' | 'receipt' | 'against' | 'from' | 'send' | 'chart' | 'week' | 'asks' | 'here' | 'missing', string>;
+export type Slots = Record<'title' | 'description' | 'ground' | 'trail' | 'name' | 'notice' | 'headline' | 'receipt' | 'against' | 'from' | 'send' | 'chart' | 'week' | 'asks' | 'here' | 'missing', string> & { /** The page of a town, whole, from town.ts. Then nothing else of this is on it, and `plain` is empty. */ town?: string; plain?: string };
 
 const link = (id: string, name: string) => `<a href="/${esc(id)}">${esc(name)}</a>`;
 const web = (url: string) => (/^https?:\/\//.test(url) ? esc(url) : '#');
@@ -49,12 +49,15 @@ function bodies(all: Other[]): string {
   const left = new Set(all), groups = GROUPS.map(([name, fits]) => { const mine = [...left].filter(fits); mine.forEach((p) => left.delete(p)); return { name, mine }; }).filter((g) => g.mine.length);
   return `<div class="bodies">${groups.map((g) => `<section><h3>${esc(g.name)}</h3><ul>${g.mine.map((p) => `<li>${link(p.id, p.name)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 }
+/** The way to a place's own website, or to a search for it. The gate makes a search out of it where the website isn't known to be theirs (gate.ts). */
+export function ownSite(card: Card, stateName: string): string {
+  const sought = esc(search(`${full(card, stateName)} official website`)), theirs = `${esc(its(card.name))} ${card.website_unsure ? '' : 'own '}website`;
+  return card.website ? ` <a data-website="known" data-search="${sought}" href="${web(card.website)}" rel="nofollow">${theirs}</a>` : card.population || card.kind === 'school' ? ` <a data-website href="${sought}" rel="nofollow">Search the web for ${esc(its(card.name))} own website</a>` : '';
+}
 const SOME = 4;
 /** Who else decides things here: a sentence or two, with the way to each. On a county's page the map names its towns, and the closed list has everybody in it. */
-function here(v: View): string {
-  const { card, others, counties, schools, taught } = v, sought = esc(search(`${full(card, v.stateName)} official website`)), theirs = `${esc(its(card.name))} ${card.website_unsure ? '' : 'own '}website`;
-  /* For a lost one the words are those of scripts/place.ts. */
-  const site = card.website ? ` <a data-website="known" data-search="${sought}" href="${web(card.website)}" rel="nofollow">${theirs}</a>` : card.population || card.kind === 'school' || card.website_lost ? ` <a data-website href="${sought}" rel="nofollow">Search the web for ${card.website_lost ? theirs : `${esc(its(card.name))} own website`}</a>` : '';
+export function here(v: View): string {
+  const { card, others, counties, schools, taught } = v, site = ownSite(card, v.stateName);
   if (card.kind === 'tribe') return site && `<h2>Who decides here</h2><p>${site}</p>`;
   if (card.kind === 'county') {
     return `<h2>What is in ${esc(card.name)}</h2>${site && `<p>${site.trim()}</p>`}<div class="state-map" data-state="${card.state}" data-name="${esc(v.stateName)}" data-county="${esc(card.id.slice(card.id.indexOf('/') + 1))}"><div class="stage" style="aspect-ratio:1.16"></div></div>${others.length ? `<details class="fold"><summary>${others.length === 1 ? 'The one town, school or district in it' : `All ${num(others.length)} towns, schools and districts`}</summary>${bodies(others)}</details>` : ''}`;
@@ -133,7 +136,7 @@ const RATE = /own property tax rate\?$/;
 const rateOf = (v: View): News | undefined => { const n = v.news.find((x) => x.question.endsWith('?') && /\d/.test(x.answer)); return n && RATE.test(n.question) ? n : undefined; };
 const typical = (v: View): Num | undefined => (rateOf(v) ? numbers(v.card, v.facts, v.does).find((n) => n.id === 'tax-bill' && n.through >= '2020') : undefined);
 /** What the place's own newest document says, when it asks a question and answers it with a number. A label and an amount never open a page. */
-function byNews(v: View, near: Near): Lead | undefined {
+export function byNews(v: View, near: Near): Lead | undefined {
   for (const n of v.news) {
     const [heavy, rest] = lead(n.answer, 12), own = n.printed ?? '', peers = n.peers ?? (n.asked ? near.peers?.[n.asked]?.[v.card.kind] : undefined);
     if (!n.question.endsWith('?') || !/\d/.test(n.answer) || (!own && !peers)) continue;
@@ -159,9 +162,11 @@ export function opening(v: View, near: Near): Lead {
 /** Which of its numbers the page opens with, so that nothing stands on it twice. */
 const opened = (v: View, near: Near): string | undefined => { if (printed(v) || typical(v)) return 'tax-bill'; if (byNews(v, near)) return undefined; const quiet = { ...v, news: [] }, first = opens(quiet); return first ? { people: 'people', runs: 'biggest' }[first.rule ?? ''] : leading(quiet)?.id; };
 
+/** What the receipts need of a place. */
+export type Money = Pick<View, 'card' | 'facts' | 'stateName' | 'counties' | 'countySlips' | 'stateSlip'>;
 /** The receipt of its own, when it is printed from real figures. A blank one, or its county's, never opens a page. Nor does one with a
     single line: it says that everything goes to one place. */
-function printed(v: View): Slip | undefined { const s = slipOf(v); return s && !s.asked && s.receipt.lines.length > 1 ? s : undefined; }
+export function printed(v: Money): Slip | undefined { const s = slipOf(v); return s && !s.asked && s.receipt.lines.length > 1 ? s : undefined; }
 /** What comes after the slip for whoever wants more: their own bill, and who spends the money there. */
 function aboutBill(v: View, s: Slip): string {
   const more = spendsOf(v);
@@ -184,14 +189,14 @@ export const send = ({ question, answer, against }: Lead, id: string, name: stri
 /* ---------- what people ask ---------- */
 
 const SHOWN = 3;
-export const row = ({ question, answer, when, href, then }: Row) => `<li><a href="${esc(href)}"><span class="q">${esc(question)}</span> <span class="a"${then ? ` data-from="${esc(then.from)}" data-then="${esc(then.says)}"` : ''}>${marked(answer)}</span>${when && ` <small>${esc(when)}</small>`}</a></li>`;
+export const row = ({ question, answer, when, href, then, until }: Row) => `<li${until ? ` data-until="${esc(until)}"` : ''}><a href="${esc(href)}"><span class="q">${esc(question)}</span> <span class="a"${then ? ` data-from="${esc(then.from)}" data-then="${esc(then.says)}"` : ''}>${marked(answer)}</span>${when && ` <small>${esc(when)}</small>`}</a></li>`;
 /** The rate of a place whose typical bill opens the page, beside the middle one of its state. */
 function rateRow(v: View, near: Near): Row[] {
   const n = typical(v) && rateOf(v), peers = n && (n.peers ?? (n.asked ? near.peers?.[n.asked]?.[v.card.kind] : undefined)), when = n && / in (\d{4})\.$/.exec(n.answer)?.[1];
   return n ? [{ id: 'taxes', question: n.question, answer: `${n.answer.replace(/ in \d{4}\.$/, '.')}${peers ? ` ${middling(v, peers, n.question)}` : ''}`, when: when ?? '', href: n.href }] : [];
 }
 /** A town without a slip of its own still has its county's, on the county's page. One that gets every cent itself has a line. */
-function countySlip(v: View): Row[] {
+export function countySlip(v: Money): Row[] {
   const s = slipOf(v), r = s?.receipt, [county] = v.counties;
   if (s && r && !s.asked && r.lines.length === 1) return [{ id: 'receipt', question: `Who gets the property tax in ${s.name}?`, answer: r.foot.replace('every cent', '**$&**'), when: r.year, href: linkTo(v.card.id, 'receipt') }];
   return s?.asked && r?.of === 'county' && county ? [{ id: 'county-slip', question: `Who gets the property tax in ${s.name}?`, answer: r.foot.replace(/\d+ cents?|less than a cent|nothing/, '**$&**'), when: r.year, href: `/${county.id}` }] : [];
@@ -270,7 +275,7 @@ function whose(v: View): string {
 }
 
 /** When its council meets next, and the last vote that split. The full dates are right on any day, and scripts/week.ts says "Tuesday". */
-function week(facts?: Facts): string {
+export function week(facts?: Facts): string {
   const w = facts && thisWeek(facts);
   return w ? `<div data-week>${weekHtml(w)}</div><script type="application/json" data-council>${JSON.stringify(facts).replaceAll('<', '\\u003c')}</script>` : '';
 }
@@ -284,7 +289,7 @@ export function slots(v: View, near: Near): Slots {
     /* A page has one heading. Here the slip shows it, and this one is for those who listen. */
     ...(paper ? { name: '', headline: `<span class="sr">Property tax in <span data-name>${esc(card.name)}</span>. ${esc(says(paper))}</span>`, receipt: receipt(v, paper), against: '', from: '', send: '', chart: '' }
       : { name: whose(v), headline: headline(first), receipt: '', against: esc(first.against), from: first.from, send: send(first, card.id, card.name), chart: quiet?.picture ?? '' }),
-    week: week(v.council), asks: asks(v, near), here: here(v), missing: missing(v),
+    week: week(v.council), asks: asks(v, near), here: here(v), missing: missing(v), town: '',
   });
 }
 
@@ -293,6 +298,6 @@ export function nameOnly(id: string, registered: string, stateName: string): Slo
   const name = called(registered), card = { id, name, kind: 'city', state: id.split('/')[0] } as const, where = stateName && stateName !== name ? `${name}, ${stateName}` : name;
   return {
     title: where, description: `The numbers of ${where}, beside places like it.`, ground: 'night', trail: trail(card, stateName), name: `<b><span data-name>${esc(name)}</span>${esc(where.slice(name.length))}.</b>`, notice: 'The numbers for this place are not available right now. Please try again in a few minutes.',
-    headline: `<span class="q">${esc(`What is known about ${where}?`)}</span> <span class="a">We can’t show it right now.</span>`, receipt: '', against: '', from: '', send: '', chart: '', week: '', asks: '', here: '', missing: '',
+    headline: `<span class="q">${esc(`What is known about ${where}?`)}</span> <span class="a">We can’t show it right now.</span>`, receipt: '', against: '', from: '', send: '', chart: '', week: '', asks: '', here: '', missing: '', town: '',
   };
 }
