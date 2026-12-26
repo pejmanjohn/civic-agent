@@ -247,9 +247,11 @@ function screen(a: Answer, whole: boolean): string {
 /** The next questions: three at most, once on a page, at the end. After what we don't have, none, because the closest thing we
     do know is the way on. Without one, a single question. Those in `seen` come last, so nobody gets the same ones every time. */
 export function nextHtml(a: Answer, seen = new Set<string>()): string {
-  if (!a.more.length || a.kind === 'urgent' || a.near) return '';
-  const all = a.more.filter((m) => m.link !== a.link && m.question !== a.question), fresh = [...all.filter((m) => !seen.has(m.link)), ...all.filter((m) => seen.has(m.link))];
-  return `<nav class="ans-next night" aria-label="Ask next"><p class="ans-h">Ask next</p><ul>${fresh.slice(0, a.kind === 'missing' ? 1 : 3).map((m) => `<li><a href="${own(m.link)}" data-ask>${esc(m.question)}</a></li>`).join('')}</ul></nav>`;
+  if (a.kind === 'urgent' || a.near) return '';
+  const all = a.more.filter((m) => m.link !== a.link && m.question !== a.question), fresh = [...all.filter((m) => !seen.has(m.link)), ...all.filter((m) => seen.has(m.link))].slice(0, a.kind === 'missing' ? 1 : 3);
+  /* One answer isn't the town. The way to its own page stands last, on every answer about a place. */
+  const home = a.place && a.place.id !== 'us' && own(a.place.link) !== '#' ? `<p class="ans-all"><a href="${own(a.place.link)}">Everything about ${esc(a.place.name)}</a></p>` : '';
+  return fresh.length || home ? `<nav class="ans-next night" aria-label="Ask next">${fresh.length ? `<p class="ans-h">Ask next</p><ul>${fresh.map((m) => `<li><a href="${own(m.link)}" data-ask>${esc(m.question)}</a></li>`).join('')}</ul>` : ''}${home}</nav>` : '';
 }
 
 /** The place among places like it, the years, or the parts, as bars that start at zero. */

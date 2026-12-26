@@ -22,6 +22,7 @@ import {
 } from "../../site/src/country/help.ts";
 import { spanish, tokens } from "./evidence.ts";
 import {
+  begun as nameBegins,
   locate,
   normalize,
   SCHOOLS_OF,
@@ -758,6 +759,7 @@ async function careful(env: Databases, asked: Typed, analysis: () => Promise<boo
   // was wrong once in 900 ordinary questions.
   const tap = boxOf(env) === "tap";
   if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
+  if (!typed.typing && !typed.said && !typed.pick) typed.q = await finished(env, typed.q, typed.state);
   const terms: string[] = [];
   const got = await answered(env, typed, analysis, terms);
   if (typed.typing || got.kind === "urgent") return got;
@@ -1211,6 +1213,16 @@ async function inSpanish(env: Databases, id?: string): Promise<Answer> {
   };
 }
 
+/** Somebody pressed Enter before the name was finished: "mercer islan". Only a few words that are nothing but the beginning of a
+    name count, so "school b" and "help me" stay what they are. */
+async function finished(env: Databases, q: string, state?: string): Promise<string> {
+  const words = normalize(q).split(" ");
+  if (words.length < 2 || words.length > 4 || lettersIn(q) < 6 || /[?\d]/.test(q)) return q;
+  const { places, whole } = await nameBegins(env.DB_us, q, state), [first] = places;
+  if (whole || !first || !normalize(first.area?.name ?? first.name).startsWith(words.join(" "))) return q;
+  return `${first.area?.name ?? first.name}, ${first.id.slice(0, 2).toUpperCase()}`;
+}
+const lettersIn = (q: string) => q.replace(/[^\p{L}]/gu, "").length;
 /** Half a name or half a question. Nothing slow runs, and nothing is guessed. */
 async function whileTyping(env: Databases, q: string, hint: Hint): Promise<Answer> {
   // Only words about a council look there. Otherwise the box would say that we don't have what we have.
@@ -1223,12 +1235,22 @@ async function whileTyping(env: Databases, q: string, hint: Hint): Promise<Answe
   }
   // "Tole" is the beginning of a name. A sentence isn't.
   const words = tokens(q).length;
+  // "Mercer islan" has Mercer in it, and is the beginning of Mercer Island.
+  // "The co" and "why a" begin a question more often than a name, and "city" and "count" are no names at all.
+  const vague = /^(?:(?:the|why|what|who|how|is|are|my|our) \S{0,3}|city|coun\w*|town\w*)$/.test(normalize(q));
+  const starts = words > 4 || vague || at.by === "state" ? undefined : await nameBegins(env.DB_us, q, hint.state ?? hint.place?.split("/")[0]);
+  const towns = starts?.whole || lettersIn(q) < 4 ? [] : (starts?.places ?? []).filter((p) => p.kind !== "district");
+  // "Seattle public" can go on with schools, and with a library.
+  if (towns.length && towns[0].kind !== "school") {
+    const [first, ...more] = towns, own = await asTyped(env, [first], hint);
+    return aboutPlace(env, own[0], [...own.slice(1), ...more.filter((p) => !own.some((o) => o.id === p.id))]);
+  }
   const begun =
     at.places.length || words > 4 ? undefined : await locate(env.DB_us, q, true, hint).catch(() => undefined);
   const order = ["state", "city", "town", "county", "school"];
   const fits = ((begun ?? at).places ?? []).filter((p) => order.includes(p.kind));
   // Three letters are the beginning of too many names. A whole one counts, and so does one in the reader's state.
-  const short = q.replace(/[^\p{L}]/gu, "").length < 4;
+  const short = lettersIn(q) < 4;
   const shown = short
     ? fits.filter(
         (p) => normalize(p.name) === normalize(q) || (hint.state && p.id.startsWith(hint.state + "/")),
