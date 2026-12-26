@@ -4,6 +4,7 @@
    all use this, so people learn it once. */
 import { aim, away, REACH, sightOf, under, widen, type Around, type Sight } from '../country/aim.ts';
 import { back, between, css, fit, see, type Camera } from '../country/camera.ts';
+import { leave as goTo } from './screen.ts';
 import { ACROSS, besideOf, BOLD, drawing, LETTERS, named, ranked, roomAt, SOME, townsOf, type Close, type Town } from '../country/closeup.ts';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -101,7 +102,7 @@ export function closeup(stage: HTMLElement, state: string, c: Close, { group, ta
   const shown = () => (at < 0 && !spot0 ? all.filter((t) => !t.small) : all);
   const nearest = ([x, y]: readonly [number, number]) => { let best: Town | undefined, far = Infinity; for (const t of shown()) { const d = Math.hypot(t.x - x, t.y - y); if (d < far) { far = d; best = t; } } return best; };
   const sight = (): Sight => { const [wide, high] = size(); return { towns: shown(), placed: placed.filter((p) => p.county !== ACROSS), cam, wide, high, near: at >= 0 || !!spot0 }; };
-  const open = (id: string) => { location.href = `/${id}`; };
+  const open = (id: string) => { goTo(`/${id}`); };
   /** A mouse picks the county under it, and in a crowded one the nearest towns. */
   function closer(x: number, y: number, i: number) {
     const spot = back(cam, [x, y]), next = nearest(spot);

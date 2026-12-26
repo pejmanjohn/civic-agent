@@ -1,5 +1,7 @@
 /* Keeping a story's video. The link downloads it, which is right everywhere but on an iPhone, where a download ends up
    in Files. There the video goes to the share sheet, which can save it to Photos or hand it to an app. */
+import { leave, still } from './screen.ts';
+
 const phone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 export function keepVideo(link: HTMLAnchorElement, tell: (words: string) => void = () => {}) {
@@ -11,6 +13,7 @@ export function keepVideo(link: HTMLAnchorElement, tell: (words: string) => void
     e.preventDefault();
     if (busy) return;
     busy = true;
+    const now = still();
     try {
       if (!file) {
         word.textContent = 'Saving';
@@ -18,7 +21,7 @@ export function keepVideo(link: HTMLAnchorElement, tell: (words: string) => void
         if (!got.ok) throw new Error(String(got.status));
         file = new File([await got.blob()], link.download, { type: 'video/mp4' });
       }
-      if (!navigator.canShare({ files: [file] })) { location.href = link.href; return; }
+      if (!navigator.canShare({ files: [file] })) { if (now()) leave(link.href); return; }
       await navigator.share({ files: [file] });
       word.textContent = was;
     } catch (error) {

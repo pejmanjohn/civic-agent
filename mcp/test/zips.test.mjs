@@ -5,7 +5,17 @@ import { wentIn } from "../src/live.ts";
 import { zipIn, zipSomewhere } from "../src/zips.ts";
 
 const { call } = await connect();
-const find = async (q) => (await fetch(new URL("/find?q=" + encodeURIComponent(q), url))).json();
+/** As our own pages ask: the words are in the body, because an address stands in logs. */
+const find = async (q, more = {}) => (await fetch(new URL("/find", url), { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "10.7.0.1" }, body: JSON.stringify({ q, ...more }) })).json();
+
+test("a name finds the same in the body of a request as in an address, and nothing breaks it", async () => {
+  const there = async (q) => (await fetch(new URL("/find?" + q, url), { headers: { "CF-Connecting-IP": "10.7.0.2" } })).json();
+  assert.deepEqual(await find("King County"), await there("q=King+County"));
+  assert.deepEqual(await find("Auburn", { state: "me" }), await there("q=Auburn&state=me"));
+  assert.equal((await find("Auburn", { state: "me" })).places[0].id, "me/auburn");
+  for (const body of ["", "null", "[]", "{", '{"q":7}', JSON.stringify({ q: "x".repeat(4000) })])
+    assert.equal((await fetch(new URL("/find", url), { method: "POST", headers: { "CF-Connecting-IP": "10.7.0.2" }, body })).status, 400, body.slice(0, 20));
+});
 
 test("a ZIP code is told from a sum of money and a count", () => {
   for (const [text, zip] of [

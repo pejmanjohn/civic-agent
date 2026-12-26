@@ -10,10 +10,10 @@ import { rolldown } from 'rolldown';
 
 const here = import.meta.dirname, db = new DatabaseSync(resolve(process.env.US_DB ?? join(here, '../../build/us.db')), { readOnly: true });
 const out = join(mkdtempSync(join(tmpdir(), 'civic-place-')), 'place.mjs');
-const entry = `export { view, NOWHERE } from ${JSON.stringify(join(here, '../src/country/view.ts'))}; export { slots, pictured } from ${JSON.stringify(join(here, '../src/country/slots.ts'))}; export { sharePicture } from ${JSON.stringify(join(here, '../src/country/sharepic.ts'))}; export { answerSlots } from ${JSON.stringify(join(here, '../src/country/answer.ts'))}; export { answerPicture as drawAnswer } from ${JSON.stringify(join(here, '../src/country/answerpic.ts'))};`;
+const entry = `export { view, NOWHERE } from ${JSON.stringify(join(here, '../src/country/view.ts'))}; export { slots, pictured } from ${JSON.stringify(join(here, '../src/country/slots.ts'))}; export { sharePicture } from ${JSON.stringify(join(here, '../src/country/sharepic.ts'))}; export { answerSlots } from ${JSON.stringify(join(here, '../src/country/answer.ts'))}; export { answerPicture as drawAnswer } from ${JSON.stringify(join(here, '../src/country/answerpic.ts'))}; export { refusedSlots } from ${JSON.stringify(join(here, '../src/country/over.ts'))};`;
 const bundle = await rolldown({ input: 'entry', plugins: [{ name: 'entry', resolveId: (id) => (id === 'entry' ? id : null), load: (id) => (id === 'entry' ? entry : null) }] });
 await bundle.write({ file: out, format: 'esm' });
-const { view, slots, pictured, sharePicture, answerSlots, drawAnswer, NOWHERE } = await import(pathToFileURL(out));
+const { view, slots, pictured, sharePicture, answerSlots, drawAnswer, refusedSlots, NOWHERE } = await import(pathToFileURL(out));
 
 const sql = { all: async (text, ...values) => db.prepare(text).all(...values) };
 
@@ -39,6 +39,8 @@ export async function page(id, template, near = NOWHERE) {
 }
 /** The page of an answer, and its picture. What we don't have stays out of search engines. */
 export const answerPage = (a, template) => fill(template, answerSlots(a), a.link, a.picture, a.kind === 'missing');
+/** The page for one address, or why there is none. */
+export const whoPage = (r, template) => fill(template, refusedSlots(r), '/address', '/share/place.png', true);
 export const answerPicture = (a) => drawAnswer(a, (d) => deflateSync(d, { level: 6 }));
 
 const kinds = "CASE p.kind WHEN 'state' THEN 0 WHEN 'city' THEN 1 WHEN 'county' THEN 1 WHEN 'town' THEN 2 ELSE 3 END";

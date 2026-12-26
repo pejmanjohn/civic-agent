@@ -1,12 +1,14 @@
 /* What the box does with words before it sends any: which questions it offers, and that no street ever leaves the page. That
    no link in an answer holds a word somebody typed. And what the line to paste promises.
    npm run check:typed. Needs nothing built. */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { answerHtml, nextHtml } from '../src/country/answer.ts';
 import { holds, HOLDS } from '../src/country/holds.ts';
 import { oneBox } from '../src/country/onebox.ts';
-import { streetAddress, withoutStreet } from '../src/country/typed.ts';
+import { inSpanish } from '../src/country/help.ts';
+import { looksUp } from '../src/country/look.ts';
+import { besideStreet, isName, streetAddress, withoutStreet } from '../src/country/typed.ts';
 import { ADDS, ANY, KEEP, LOOKS } from '../src/country/words.ts';
 
 const bad = [], first = (typed) => holds(typed)[0]?.subject ?? '';
@@ -19,6 +21,21 @@ for (const [typed, want] of Object.entries({ '60614 library late fees': '60614 l
 for (const a of ['88 School St', '12 Home Ave', '1950 School Street', '4512 5th', '129 42nd', '12 Kids Court', '2024 Cops Way', '129 N 2nd St', '4512 Maple Avenue', '88 Oak Lane', 'W1234 County Road B', '200 The Embarcadero, San Francisco, CA', '12-34 Elm Ct, Fair Lawn, NJ']) for (const q of ['who fixes the road at', 'crime near', 'how much tax do i pay for', 'crime in', 'is it safe since', '']) for (const tail of ['', ', Yakima WA', ' apt 3, Yakima, WA 98901', ` and ${a}, Yakima WA`]) { const got = withoutStreet(`${q} ${a}${tail}`); if (got.words !== undefined && (streetAddress(got.words) || /\b(?:129|4512|88|1234|200|12-34|12|1950|2024)\b/.test(got.words))) bad.push(`"${q} ${a}${tail}" would be sent as "${got.words}"`); }
 /* A name after the number can be a street without its kind. Then the number never goes out, whatever is asked after it. */
 for (const a of ['10425 Maple crime rate', '10425 Maplewood permits', '10425 Oak trash pickup', '2027 Oak tax rate', '2027 Birch property taxes', '60614 Water Tower crime', '10425 Library Oaks hours', '2027 Park permits', '2010 Park crime rate', '1950 School permits', '10425 Park permits', '10425 School crime', '60614 Water taxes', '2027 Property Ln tax', '10425 Trash Can Alley permits']) { const got = withoutStreet(a), out = 'words' in got ? got.words : ''; if (/\d{4,}/.test(out)) bad.push(`"${a}": the number of a home is sent: ${out}`); }
+/* The screen shows an address from its number on, letter by letter, with whatever else stands in it. A question with a street in it is a
+   question. What is listened to has no number of a house in it. */
+for (const [typed, want] of Object.entries({ '84 Cedar Rd, child choking Toledo, OH 43604': '84 Cedar Rd, child choking Toledo, OH 43604', 'who decides at 84 Cedar Rd, Toledo, OH 43604?': '84 Cedar Rd, Toledo, OH 43604', '12  Oak\u00a0St,  Toledo': '12 Oak St, Toledo', 'someone fell at 12-B Maple St, Salem OR': undefined, 'what were the 2024 taxes in 98101': undefined, 'PO Box 12, Marfa TX': undefined, 'top 10 cities by police spending': undefined, '98101': undefined })) {
+  const look = looksUp(typed)?.look;
+  if (look !== want) bad.push(`The screen for "${typed}" shows ${JSON.stringify(look)}`);
+  if (want && /\b(?:84|12)\b/.test(besideStreet(typed))) bad.push(`The number of a house is still in what is listened to: ${besideStreet(typed)}`);
+}
+/* "Canóvanas" doesn't begin with "can", and "Doña Ana County" not with "do". */
+for (const name of ['Canóvanas, PR', 'Doña Ana County, NM', 'Boise']) if (!isName(name)) bad.push(`${name} is no name`);
+for (const asks of ['can i park here', 'do they plow', 'is it safe?']) if (isName(asks)) bad.push(`"${asks}" is taken for a name`);
+/* Whoever writes Spanish reads the numbers to call in Spanish. "Crime in detroit mi" does, too, and that harms nobody. */
+for (const typed of ['mi vecino bebe mucho', 'mi nieta llora', 'tengo miedo', 'no respira bien mi bebe', 'me sigue al trabajo mi ex', 'mejor sin mi', 'mi bebé no respira en Kansas City', 'mi bebé no respira en 84 Water St, Toledo OH']) if (!inSpanish(typed)) bad.push(`"${typed}" is not taken for Spanish`);
+/* One counter for the page. Only screen.ts opens another page, because a new turn has to be able to stop one that is on its way. A story
+   is a page without a box. */
+for (const file of globSync('src/scripts/**/*.ts', { cwd: join(import.meta.dirname, '..') })) if (!/(?:screen|story)\.ts$/.test(file) && /\blocation\.(?:href\s*=(?!=)|assign\(|replace\()/.test(readFileSync(join(import.meta.dirname, '..', file), 'utf8'))) bad.push(`${file} opens a page past screen.ts. Call leave()`);
 /* Only a look may promise that it runs nothing. */
 if (oneBox({ line: 'Help me add a budget' }).includes('runs nothing') || !oneBox().includes('runs nothing')) bad.push('The promise stands under the wrong line');
 if (/minute|hour/.test(ADDS)) bad.push('The sentence under a line that adds something names a time, and the heading over it can name another');

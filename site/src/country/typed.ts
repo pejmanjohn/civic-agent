@@ -1,5 +1,6 @@
 /* Is this somebody's street address? The question boxes ask before they send anything, because an address is a home. It
-   goes to POST /address and nowhere else. No Node, no page and no database here: the browser and the Worker both run it. */
+   goes to POST /address, after they saw it and tapped, and nowhere else. No Node, no page and no database here: the browser and
+   the Worker both run it. */
 
 const SURE = 'st|street|ave?|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|pl|ter|terrace|cir|circle|hwy|highway|pkwy|parkway|sq|trl|trail|plz|plaza|broadway|route|rte|pike|turnpike|tpke|alley|aly|xing|expy|fwy|cove|calle|cll|avenida|carr|carretera|camino|paseo';
 /** Also everyday words, so what comes after has to look like the rest of an address. */
@@ -46,6 +47,8 @@ export function streetAddress(text: string): string | undefined {
   }
   return undefined;
 }
+/** What an address is asked about, and nothing that somebody would have to hear: "who represents 12 Oak St". */
+export const LEAD = new Set('who what which where find look up lookup show tell me my our the a an home house address addresses is are i im we live lives living at in for on of to and do does decides decide decision makers represents represent representative representatives rep reps district districts congress congressman congresswoman senator senators council ward wards precinct county city town state school schools zoned assigned elected officials office offices government governments please pls thanks thank you hi hello hey usa us united states america'.split(' '));
 /** Words that ask who has the say at an address. The page of an address answers that. */
 const WHO = /\b(?:represent\w*|decides?|districts?|congress\w*|in charge|elected|precinct|wards?)\b/iu;
 /** Takes out every number that could be a house number: one with a name after it. A street without its number is nobody's home,
@@ -95,9 +98,19 @@ export function withoutStreet(text: string): { address: string } | { words: stri
 export function besideStreet(text: string): string {
   const address = streetAddress(text);
   if (!address) return startsLikeAddress(text) ? '' : withoutNumbers(text);
-  const street = PLACES.map((p) => p.exec(address)?.[0]).find(Boolean) ?? address, words = `${text.slice(0, text.indexOf(address))} . ${address.slice(street.length)}`.replace(/\d+/g, ' ').replace(/\s+/g, ' ').trim();
-  return streetAddress(words) || startsLikeAddress(words) ? '' : words;
+  const street = PLACES.map((p) => p.exec(address)?.[0]).find(Boolean) ?? address, around = `${text.slice(0, text.indexOf(address))} . ${address.slice(street.length)}`;
+  /* No number stays but the two that somebody calls. */
+  const words = around.replace(/\d+/g, (n, at: number) => (/^(?:911|988)$/.test(n) && around[at - 1] !== '-' && around[at + 3] !== '-' ? n : ' ')).replace(/\s+/g, ' ').trim();
+  return hasStreet(words) ? '' : words;
 }
 /** Whether it could become an address while somebody types. Until it is clear, a box sends nothing anywhere. */
 export const startsLikeAddress = (text: string) => !noHome(text) && /^\s*[nsew]?\d{1,6}[a-z]?(?:-\d{1,5})?\s+\S/iu.test(text) && !ASKS.test(text) && !TELLS.test(text) && !(COUNTED.test(/^\s*\d+\s+([\p{L}]+)\s+(?:in|near|a|per|of|for|on)\b/iu.exec(text)?.[1] ?? '') && !STREETY.test(text.trim()));
 export const postBox = (text: string) => BOX.test(text);
+/** Whether a street stands in it, or could while somebody types on. Then nothing is sent before Enter. */
+export const hasStreet = (text: string) => startsLikeAddress(text) || !!streetAddress(text);
+/** The letters as the Census Bureau gets them. The page and the Worker both use this, so what somebody sees is what is sent. */
+export const asSent = (text: string) => text.normalize('NFC').replace(/[\p{C}\p{Z}\s]+/gu, ' ').trim();
+/** No address is this long, so it is a message. */
+export const LONGEST = 200;
+/** Whether words can only be a name: short, and nothing that a question begins with or ends in. "Canóvanas" doesn't begin with "can". */
+export const isName = (typed: string) => typed.length <= 40 && !/[?!]|\d{3}|^(?:who|what|when|where|why|how|is|are|was|were|do|does|did|can|could|has|have|will|should|my|i|we)(?![\p{L}\p{M}\d])/iu.test(typed);

@@ -4,6 +4,7 @@
 import { between, css, fit, onto as after, see, undo, type Camera } from '../../country/camera.ts';
 import { roomAt, townsOf } from '../../country/closeup.ts';
 import { closeup, fly as run, moved, shapes, type Around, type Closeup } from '../closeup.ts';
+import { leave } from '../screen.ts';
 import { townBox } from '../town-box.ts';
 
 const box = document.querySelector<HTMLElement>('#usmap')!, board = box.querySelector<HTMLElement>('.board')!, stage = box.querySelector<HTMLElement>('.stage')!, ground = box.querySelector<HTMLElement>('.flatmap')!, tags = box.querySelector<HTMLElement>('.spots')!, tip = box.querySelector<HTMLElement>('.maptip')!, svg = box.querySelector('svg')!, land = svg.querySelector('g')!, view = { x: -60, y: 6, width: 1025, height: 604 };
@@ -64,7 +65,7 @@ stage.addEventListener('click', (e) => {
   if (close) step(close); else open(idOf(a));
 });
 /** A state with towns opens on the map. The District of Columbia and Guam have none to choose from, and open their page. */
-function open(state: string) { if ('alone' in of(state).dataset) location.href = `/${state}`; else step(state); }
+function open(state: string) { if ('alone' in of(state).dataset) leave(`/${state}`); else step(state); }
 
 /* One stop for the keyboard, and the arrows go from state to state. */
 const lies = JSON.parse(box.dataset.lies!) as Record<string, number[]>;
@@ -159,6 +160,7 @@ async function goIn(state: string, key: string, ms: number, around?: Around) {
   g.replaceChildren();
   zoom = closeup(stage, state, c, { group: g, tags: box.querySelector('.tags')!, tip, quiet: () => phone.matches, moved: (k) => { cam = after(up, k); }, stepped: (key, a) => { if (key) push(`${state}/${key}`, a); panel(state); title.focus({ preventScroll: true }); } });
   await zoom.state(0);
+  if (mine !== turn) return;
   box.classList.add('drawn');
   if (key) await zoom.to(key, around, ms);
   panel(state);
@@ -229,12 +231,12 @@ if (stateOf(asked()) || CORNERS[asked()]) {
   for (const e of ['pointerdown', 'wheel', 'keydown', 'touchmove'] as const) addEventListener(e, free, { once: true, passive: true });
 }
 
-/** Moves the map to a state, then calls back. */
-export function fly(state: string, then: () => void) {
+/** Moves the map to a state, then calls back. When somebody did something else by then, the map goes back as well. */
+export function fly(state: string, then: () => boolean) {
   if (!shape(state) || calm.matches || at) { then(); return; }
   loosen();
   const start = after(turned(state), cam), end = fit(lies[state].slice(4), stage.clientWidth, stage.clientHeight, [20, 20, 20, 20]), up = undo(turned(state));
-  run(700, (e) => lay(after(up, between(start, end, e)))).then(then);
+  run(700, (e) => lay(after(up, between(start, end, e)))).then(() => { if (!then()) settle(); });
 }
 /* A page kept by the browser comes back as it was before the flight. */
 addEventListener('pageshow', (e) => { if (e.persisted && !at && box.classList.contains('moving')) settle(); });

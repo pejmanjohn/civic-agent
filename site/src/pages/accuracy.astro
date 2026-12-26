@@ -8,7 +8,7 @@ import { rows } from '../country/db.ts';
 import { find, folders, yearly } from '../country/sources.ts';
 import { how, tally } from '../country/reads.ts';
 import { again, corrected as right, hard, latest, simple, worst } from '../country/tested.ts';
-import { called, corrected, day, howMany, mistakes, num, upper } from '../country/words.ts';
+import { called, corrected, day, howMany, inside, mistakes, num, upper } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 const t = tally();
@@ -39,7 +39,7 @@ const placeOf = (id: string) => called(rows<{ name: string }>('SELECT name FROM 
         {t && t.numbers > 0 && <><h3>What second agents found in the last 90 days</h3><p>{num(t.matched)} of {num(t.numbers)} numbers matched ours, in {num(t.records)} {t.records === 1 ? 'document' : 'documents'}.{t.labels > 0 && ` They also judged ${num(t.labels)} of our labels, and said ${num(t.misleading)} could mislead somebody.`}</p></>}
         <p class="gap">{how()}</p>
       </Fold>
-      {fixed.length > 0 && <Fold title="What we have corrected" held={`${num(fixed.length)} ${fixed.length === 1 ? 'correction' : 'corrections'}, the newest first`}><ul class="rows">{fixed.map((c) => <li><b>{day(c.date)}.</b> {howMany(c) && <b>{howMany(c)}. </b>}<a href={`/${c.id}`}>{c.period && placeOf(c.place) || c.title}</a>{c.label && `, ${c.label.toLowerCase()}`}{c.category && `, ${c.category}`}{c.period && `, ${yearly(c.period)}`}: {corrected(c, c.unit)}</li>)}</ul></Fold>}
+      {fixed.length > 0 && <Fold title="What we have corrected" held={`${num(fixed.length)} ${fixed.length === 1 ? 'correction' : 'corrections'}, the newest first`}><ul class="rows">{fixed.map((c) => <li><b>{day(c.date)}.</b> {howMany(c) && <b>{howMany(c)}. </b>}<a href={`/${c.id}`}>{c.period && placeOf(c.place) || c.title}</a>{c.label && `, ${inside(c.label)}`}{c.category && `, ${c.category}`}{c.period && `, ${yearly(c.period)}`}: {corrected(c, c.unit)}</li>)}</ul></Fold>}
     </div>
     <p class="dek"><a href={correctionUrl('/accuracy')}>Tell us what looks wrong</a></p>
   </div>

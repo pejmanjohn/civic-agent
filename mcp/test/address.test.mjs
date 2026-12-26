@@ -3,9 +3,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import { postBox, startsLikeAddress, streetAddress } from "../../site/src/country/typed.ts";
+import { asSent, postBox, startsLikeAddress, streetAddress } from "../../site/src/country/typed.ts";
 import { connect, url } from "./client.mjs";
 import { liveDb } from "./live-db.mjs";
+import { databases } from "./d1.mjs";
+import { onlyAddress } from "../src/only-address.ts";
 
 /* A pretend Census Bureau. Every address in here is a public building. */
 const area = (GEOID, NAME, FUNCSTAT = "A") => [{ GEOID, NAME, FUNCSTAT }];
@@ -266,6 +268,122 @@ test("the Bureau gets the address in a body, and nothing about who asked", async
   assert.equal(headers.cookie, undefined);
   assert.doesNotMatch(JSON.stringify(headers), /203\.0\.113|phone/);
   assert.deepEqual([...body.keys()].sort(), ["address", "benchmark", "format", "layers", "vintage"]);
+});
+
+/* The whole message is listened to first. Then it is only cut at its two ends, and when something is left that is no address, nothing goes out. */
+const read = (file) => readFileSync(`test/${file}`, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#")).map((l) => l.split("\t"));
+const official = read("official-addresses.tsv"), names = databases(process.env.MCP_LOCAL_STATE, ".local/assets").DB_us;
+const plain = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+test("the addresses of schools in every state go to the Bureau whole, however they are typed", async () => {
+  for (const form of [([st, a, c, z]) => `${a}, ${c}, ${st} ${z}`, ([st, a, c]) => `${a}, ${c}, ${st}`, ([st, a, c, z]) => `who represents ${a} ${c} ${st} ${z}?`]) {
+    const asked = [], wrong = [];
+    let whole = 0;
+    for (const row of official) {
+      const typed = form(row), from = streetAddress(typed), r = await onlyAddress(names, typed);
+      // "Ukudu Village Rt. 3" doesn't begin with a number, and after "who represents" nobody can tell that it is one.
+      if (!from || (/^who/.test(typed) && !/^\d/.test(row[1]))) continue;
+      whole++;
+      if (r?.danger) wrong.push(typed);
+      else if (r?.ask) asked.push(typed);
+      // From the number on, and in Puerto Rico from the road on that stands before it.
+      else if (!plain(r.address).endsWith(plain(from.replace(/\?$/, "")))) wrong.push(`${typed} -> ${r.address}`);
+    }
+    assert.ok(whole > 550, String(whole));
+    assert.deepEqual(wrong, []);
+    // The name of a school or a building stands in some, and those people are asked for the address alone.
+    assert.ok(asked.length <= 0.012 * whole, `${asked.length} of ${whole}: ${asked.slice(0, 8).join(" | ")}`);
+  }
+});
+test("no message from somebody in danger goes out, wherever the address stands in it", async () => {
+  const danger = read("alarm.tsv").filter(([is]) => is !== "harmless").map(([, q]) => q), sent = [];
+  for (const [i, q] of danger.entries()) {
+    const [st, a, c, z] = official[(i * 7) % official.length];
+    for (const typed of [`${a}, ${c}, ${st} ${z} ${q}`, `${q} ${a}, ${c}, ${st}`, `${a} ${q} ${c}, ${st} ${z}`, `${a}, ${q}, ${c}, ${st}`.toUpperCase(), `${a}, ${q}`]) if ((await onlyAddress(names, typed))?.address) sent.push(typed);
+  }
+  assert.deepEqual(sent, []);
+});
+test("whoever may be in danger gets the numbers to call, and other words are no address", async () => {
+  const before = heard.length;
+  for (const typed of ["12 Oak St, please send someone right now", "100 Example Rd, Columbus, OH 43235 please hurry he is outside", "he took my keys, im at 100 Example Rd Columbus OH", "12 Oak St, PLEASE HELP ME", "12 shots fired St, Columbus, OH", "12 Oak St call 911 Columbus OH", "12 Oak St me quiere matar Columbus OH", "12 Oak St, Toledo OH 911", "active shooter 12 Oak St Toledo OH", "he has a gun PO Box 12, Marfa TX"]) {
+    const r = await look(typed);
+    assert.deepEqual([r.ok, r.why, /911/.test(r.words)], [false, "help", true], typed);
+    assert.doesNotMatch(JSON.stringify(r), /oak|example rd|hurry|my keys/i, typed);
+  }
+  const page = async (typed) => (await post(typed, { accept: "text/html" })).text();
+  assert.match(await page("12 Oak St, please send someone right now"), /<p class="ans-calm">.*href="tel:911".*<\/p><h1/);
+  // Nobody has understood the other words, so the numbers stand there, too.
+  assert.match(await page("12 Oak St by the blue mailbox, Columbus OH"), /<p class="ans-calm">.*href="tel:911".*<\/p><h1[^>]*>.*Type only the address: number, street, town, state\./);
+  // A telephone number, somebody's number, words before the road and a long story are no part of an address.
+  for (const typed of ["12 Oak St 419-555-0123, Toledo, OH", "12 Oak St 5550123 Toledo OH", "12 Oak St 123-45-6789 Toledo OH", "12 Oak St 419.555.0123 Toledo OH", "12 Oak St (419) 555 0123, Toledo OH", "12 Oak St 419 555 0123 Toledo OH", "12 Oak St 123 45 6789 Toledo OH", "12 419-555-0123 Oak St, Toledo OH", "12 5550123 Oak St, Toledo OH", "555-0123 Oak St, Toledo OH", "road trip friends 12 Oak St, Toledo OH", "ave maria choir 12 Oak St, Toledo OH", `12 Oak St, Toledo OH ${"blue door ".repeat(30)}`])
+    // They get the same letters back, to look at them, unless it is as long as no address is.
+    assert.deepEqual([(await look(typed)).why, (await look(typed)).look], ["empty", typed.length > 200 ? undefined : typed], typed);
+  // One look at all of it catches every other way to write a number, too.
+  for (const typed of ["12 Oak St 419–555–0123 Toledo OH", "12 Oak St 419·555·0123 Toledo OH", "12 Oak St 419,555,0123 Toledo OH", "12 Oak St 419_555_0123 Toledo OH", "419-555-0123 Oak St, Toledo OH", "555 0123 Oak St, Toledo OH", "12 Oak St, 419 555 0123 Toledo OH", "Carr 4195550123 Km 9, San Juan PR"])
+    assert.equal((await look(typed)).why, "empty", typed);
+  assert.equal((await look("100 Example Rd")).why, "empty");
+  assert.equal(heard.length, before, "none of these goes to the Bureau");
+});
+const saw = (address, more) => post(address, more, JSON.stringify({ address, seen: "yes" })).then((r) => r.json());
+test("what somebody saw and tapped goes out as it stands, letter by letter, and danger still doesn't", async () => {
+  // A street that our lists don't know, and other words that they left in on purpose.
+  for (const typed of ["Residencial Las Flores 3, San Juan PR", "12 Oak St by the blue mailbox, Columbus OH", "  12 Oak   St by the\u00a0blue mailbox, Columbus OH ", "100 Example Rd"]) {
+    const before = heard.length, r = await saw(typed);
+    // A second time for the older districts, when it is found. The page shows what the server would send: both use one function for that.
+    const sent = new Set(heard.slice(before).map((h) => h.body.get("address")));
+    assert.deepEqual([...sent], [typed.replace(/\s+/g, " ").trim()], typed);
+    assert.deepEqual([...sent], [asSent(typed)], typed);
+    assert.deepEqual([r.ok, r.why], typed === "100 Example Rd" ? [true, undefined] : [false, "unknown"], typed);
+  }
+  assert.match((await saw("12 Oak St")).say, /town and its state are missing/);
+  const before = heard.length;
+  for (const typed of ["12 Oak St, please send someone right now", "12 Oak St, Columbus OH shots fired", "he took my keys, im at 100 Example Rd Columbus OH", "12 Oak St, Toledo OH 911"])
+    assert.equal((await saw(typed)).why, "help", typed);
+  assert.equal((await saw(`12 Oak St, Toledo OH ${"blue door ".repeat(30)}`)).why, "empty");
+  assert.equal((await saw("PO Box 12, Marfa, TX 79843")).why, "box");
+  assert.equal((await saw("")).why, "empty");
+  assert.equal(heard.length, before, "none of these goes to the Bureau");
+});
+test("a number to call stands over every reply that is no finished page for the address", async () => {
+  const form = (address, seen, ip) => post(address, { accept: "text/html", "Content-Type": "application/x-www-form-urlencoded", ...(ip && { ip }) }, new URLSearchParams({ address, ...(seen && { seen }) }).toString());
+  const calm = async (reply, what, says = /./) => { const text = await reply.text(), top = text.slice(text.indexOf('data-place="top"')); assert.match(top, /^[^>]*><p class="ans-calm"[^>]*>.{0,40}<a href="tel:911">.*?<\/p><h1/, what); assert.match(top, says, what); return text; };
+  for (const typed of ["", "Columbus, Ohio", "What did Columbus spend in 2024?", "PO Box 12, Marfa, TX 79843", "12345 New Rd, Columbus, OH 43215", "1 Main St, Columbus, OH", "100 Example Rd", "12 Oak St by the blue mailbox, Columbus OH", "12 Oak St, please send someone right now", "x".repeat(400)])
+    await calm(await form(typed), typed);
+  await calm(await form("¿quién decide en 12345 New Rd, Columbus, OH 43215?"), "Spanish", /lang="es"/);
+  await calm(await post("100 Example Rd, Columbus, OH", { accept: "text/html", Origin: "https://example.org" }), "from another website");
+  broken = (r) => r.writeHead(503).end("no");
+  await calm(await form("100 Example Rd, Columbus, OH 43235"), "the Bureau is down", /isn’t answering/);
+  broken = undefined;
+  const often = (await Promise.all(Array.from({ length: 9 }, () => form("100 Example Rd, Columbus, OH 43235", "", "10.22.0.1")))).filter((x) => x.status === 429);
+  assert.ok(often.length);
+  await calm(often[0], "too often", /That was quick/);
+  // What isn't sent by itself comes back whole, and one tap sends it. What the Bureau offers was seen, too.
+  const back = await calm(await form('12 Oak St by the "blue" mailbox, Columbus OH'), "other words");
+  assert.match(back, /<p class="look-at">12 Oak St by the &quot;blue&quot; mailbox, Columbus OH<\/p><form class="look" method="post" action="\/address"[^>]*><input type="hidden" name="address" value="12 Oak St by the &quot;blue&quot; mailbox, Columbus OH"><input type="hidden" name="seen" value="yes"><button class="btn">It is only an address\. Look it up as it stands/);
+  assert.match(await (await form("1 Main St, Columbus, OH")).text(), /<form class="pick"[^>]*><input type="hidden" name="seen" value="yes"><button name="address"/);
+  // The finished page has none, because it is what they asked for.
+  assert.doesNotMatch(await (await form("100 Example Rd, Columbus, OH 43235")).text(), /<p class="ans-calm">[^]*<h1/);
+});
+test("an odd name of a street is no emergency, and only the two ends are cut", async () => {
+  for (const [typed, sent] of [
+    ["527 St Charles Ave, New Orleans, LA"], ["12 Calle Luna, San Juan, PR"], ["4512 County Road 12 NE, Rochester, MN"], ["964 College Way Unit B, Dover, DE"], ["88 Gunshot Lane, Dover, DE"], ["12 Battle Road, Dover, DE"], ["5 Suicide Hill Rd, Dover, DE"], ["10 Paseo de Diego, San Juan, PR"], ["200 The Embarcadero, San Francisco, CA"], ["3 George Washington Highway, Clayville, RI"], ["911 Elm St, Toledo, OH"], ["1350 Pennsylvania Ave NW, Washington, DC 20004"],
+    // A name in the mail that is no place in our list.
+    ["4512 Maple Avenue, Van Nuys, CA"],
+    ["who represents 100 Example Rd, Columbus, OH 43235?", "100 Example Rd, Columbus, OH 43235"],
+    ["100 Example Rd, Columbus, OH 43235 gate code 4411", "100 Example Rd, Columbus, OH 43235"],
+    ["my address is 200 Elm Street, Toledo, OH", "200 Elm Street, Toledo, OH"],
+  ]) {
+    const before = heard.length;
+    await look(typed);
+    assert.equal(heard[before]?.body.get("address"), sent ?? typed, typed);
+  }
+});
+test("whoever asks too often is still listened to", async () => {
+  const ip = "10.20.9.9", hurry = () => post("12 Oak St, please send someone right now", { ip });
+  let busy;
+  for (let i = 0; i < 12 && busy !== 429; i++) busy = (await Promise.all(Array.from({ length: 20 }, () => post("100 Example Rd, Columbus, OH 43235", { ip })))).at(-1).status;
+  assert.equal(busy, 429);
+  const r = await hurry();
+  assert.deepEqual([r.status, (await r.json()).why], [200, "help"]);
 });
 
 test("nothing keeps the address: no cache, no database, no log, no link", async () => {

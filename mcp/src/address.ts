@@ -9,6 +9,8 @@ import finders from "./finders.json";
 import { holding, located, roster, whereIs, type Half, type Roster, type Seat } from "./legislature.ts";
 import { today } from "./live.ts";
 import { locate } from "./lookup.ts";
+import { alarm, inWords as helpInWords } from "./alarm.ts";
+import { onlyAddress, sounds } from "./only-address.ts";
 import { published } from "./wanted.ts";
 import {
   overSlots,
@@ -20,7 +22,9 @@ import {
   type Refused,
   type Reply,
 } from "../../site/src/country/over.ts";
-import { postBox, streetAddress } from "../../site/src/country/typed.ts";
+import { inSpanish } from "../../site/src/country/help.ts";
+import { SEEN } from "../../site/src/country/look.ts";
+import { asSent, LONGEST, postBox, streetAddress } from "../../site/src/country/typed.ts";
 import { sharePicture } from "../../site/src/country/sharepic.ts";
 import { called, inWords, list, month, noun } from "../../site/src/country/words.ts";
 import type { Kind } from "../../site/src/country/types.ts";
@@ -549,10 +553,18 @@ async function townIn(db: D1Database, address: string): Promise<Refused["town"]>
   return { id: p.id, name: `${called(p.name)}, ${row}` };
 }
 
-export type Allow = { key: string; connector: boolean; signal: AbortSignal };
+export type Allow = {
+  key: string;
+  connector: boolean;
+  signal: AbortSignal;
+  /** They asked too often. They are still listened to. */
+  busy?: true;
+  /** They saw this text on the screen, letter by letter, and tapped to send it. */
+  seen?: boolean;
+};
 /** Counts this lookup, or says no. The visitor's network meets Cloudflare's limiter and is never kept, so the day has one count for everybody. */
-async function allowed(env: Databases, { key, connector }: Allow): Promise<Refused | undefined> {
-  const mine = await (connector ? env.CONNECTOR_ADDRESSES : env.ADDRESSES).limit({ key });
+async function allowed(env: Databases, { key, connector, busy }: Allow): Promise<Refused | undefined> {
+  const mine = busy ? { success: false } : await (connector ? env.CONNECTOR_ADDRESSES : env.ADDRESSES).limit({ key });
   if (!mine.success || !(await env.EVERYBODY.limit({ key: "everybody" })).success)
     return refuse("often", "That was quick. Wait a minute, then try again.");
   const counted = await env.LIVE.prepare(
@@ -567,47 +579,74 @@ async function allowed(env: Databases, { key, connector }: Allow): Promise<Refus
     );
 }
 
+const TOWNLESS =
+  "The town and its state are missing, or the ZIP code. Type them after a comma: 12 Oak St, Toledo, OH 43604.";
 export async function lookUp(env: Databases, typed: string, allow: Allow, now = today()): Promise<Reply> {
-  const text = typed
-    .normalize("NFC")
-    .replace(/[\p{C}\p{Z}\s]+/gu, " ")
-    .trim()
-    .slice(0, 200);
-  if (postBox(text))
-    return refuse("box", "A post office box isn’t where you live. Try the street address of your home.");
-  const address = streetAddress(text);
-  if (!address)
-    return refuse(
+  // The page shows the same letters, so what somebody saw is what goes out.
+  const all = asSent(typed.slice(0, 2000)),
+    spanish = inSpanish(all),
+    es = spanish ? { es: true } : {};
+  const no = (why: Refused["why"], say: string, more: Partial<Refused> = {}) =>
+    refuse(why, say, { ...es, ...more });
+  // Whoever may be in danger gets a number to call, and nobody looks up where they are. That goes for whoever asks too often, too, and
+  // costs no question to the database.
+  const help = () =>
+    no("help", "We didn’t look up that address.", {
+      words: helpInWords(alarm(all) ?? { need: "danger", sure: true, es: spanish, p: 1 }),
+    });
+  if (allow.busy) return sounds(all) ? help() : { ...((await allowed(env, allow)) as Refused), ...es };
+  const long = all.length > LONGEST;
+  const only = !long ? await onlyAddress(env.DB_us, all) : sounds(all) ? { danger: true } : { ask: "words" };
+  if (only && "danger" in only) return help();
+  if (postBox(all))
+    return no("box", "A post office box isn’t where you live. Try the street address of your home.");
+  // Nobody can tell for sure which words belong to an address. So what doesn't look like one goes back to them, and it only goes out
+  // when they say that it is one. Then it goes as it stands, and nothing is cut.
+  const seen = !!allow.seen && !long && !!all;
+  if (!seen && (!only || "ask" in only)) {
+    const start = all.slice(0, LONGEST);
+    return no(
       "empty",
-      "That doesn’t look like a street address. Give the number, the street, the city and the state.",
-      { town: await townIn(env.DB_us, "," + text) },
+      !only
+        ? "That doesn’t look like a street address. Give the number, the street, the city and the state."
+        : only.ask === "words"
+          ? "Type only the address: number, street, town, state."
+          : TOWNLESS,
+      {
+        town: await townIn(env.DB_us, only ? (streetAddress(start) ?? start) : "," + start),
+        ...(!long && /\d/.test(all) && { look: all }),
+      },
     );
-  const no = await allowed(env, allow);
-  if (no) return no.why === "full" ? { ...no, town: await townIn(env.DB_us, address) } : no;
+  }
+  const address = !seen && only && "address" in only ? only.address : all;
+  const full = await allowed(env, allow);
+  if (full) return { ...full, ...es, ...(full.why === "full" && { town: await townIn(env.DB_us, address) }) };
   try {
     const matches = await bureau(env, address, "Current_Current", allow.signal);
     const kinds = matches.filter((m, i) => matches.findIndex((o) => same(o, m)) === i);
     const choose = [...new Set(matches.map((m) => m.matchedAddress))].slice(0, 6);
     if (kinds.length > 1 && choose.length > 1)
-      return refuse("which", "The Census Bureau has more than one address like that. Which one is it?", {
+      return no("which", "The Census Bureau has more than one address like that. Which one is it?", {
         choose,
       });
     if (kinds.length > 1)
-      return refuse(
+      return no(
         "unknown",
         "The Census Bureau has that address in two places, and we can’t tell which is yours.",
         { town: await townIn(env.DB_us, address) },
       );
     if (!kinds.length)
-      return refuse(
+      return no(
         "unknown",
-        "The Census Bureau doesn’t have that address. It often misses new houses and rural roads.",
+        only && "ask" in only && only.ask === "town"
+          ? TOWNLESS
+          : "The Census Bureau doesn’t have that address. It often misses new houses and rural roads.",
         { town: await townIn(env.DB_us, address) },
       );
     return await at(env, address, kinds[0], allow.signal, now);
   } catch (error) {
     if (!(error instanceof Silent)) throw error;
-    return refuse(
+    return no(
       "down",
       "The Census Bureau isn’t answering right now, and only it can look up an address. Try again in a few minutes.",
       { town: await townIn(env.DB_us, address) },
@@ -919,6 +958,7 @@ const STATUS: Record<Refused["why"], number> = {
   which: 200,
   unknown: 404,
   down: 503,
+  help: 200,
   often: 429,
   full: 429,
   origin: 403,
@@ -949,15 +989,17 @@ export async function address(
   )
     return reply(refuse("origin", "Addresses can only be looked up from civic.sh."));
   const type = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
-  let typed: unknown;
+  let typed: unknown, seen: unknown;
   try {
     const text = new TextDecoder("utf-8", { fatal: true }).decode(body ?? new Uint8Array());
-    typed =
+    const form =
       type === "application/json"
-        ? (JSON.parse(text) as { address?: unknown } | null)?.address
+        ? (JSON.parse(text) as Record<string, unknown> | null)
         : type === "application/x-www-form-urlencoded"
-          ? new URLSearchParams(text).get("address")
+          ? Object.fromEntries(new URLSearchParams(text))
           : undefined;
+    typed = form?.address;
+    seen = form?.[SEEN];
   } catch {
     // Not JSON, or not text.
   }
@@ -965,6 +1007,7 @@ export async function address(
     return await reply(
       await lookUp(env, typeof typed === "string" ? typed : "", {
         ...visitor,
+        seen: seen === "yes",
         signal: AbortSignal.timeout(7000),
       }),
     );
@@ -1035,7 +1078,7 @@ export async function placeAt(env: Databases, typed: string, visitor: Omit<Allow
   const r = await lookUp(env, typed, { ...visitor, signal: AbortSignal.timeout(3300) });
   if (!r.ok)
     return {
-      summary: r.say + (r.town ? ` We can answer for ${r.town.name}.` : ""),
+      summary: (r.words ? `${r.words} ` : "") + r.say + (r.town ? ` We can answer for ${r.town.name}.` : ""),
       why: r.why,
       ...(r.choose && { which: r.choose }),
       ...(r.town && { next: { name: "place", arguments: { place: r.town.id } } }),

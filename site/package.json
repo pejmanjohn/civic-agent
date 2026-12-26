@@ -36,6 +36,7 @@
     "check:coming": "node scripts/check-coming.mjs",
     "check:map": "node scripts/check-map.mjs",
     "check:leaving": "node scripts/check-leaving.mjs",
+    "check:asked": "node scripts/check-asked.mjs",
     "check:aim": "node scripts/check-aim.mjs",
     "check:paths": "scripts/check-paths.sh"
   },

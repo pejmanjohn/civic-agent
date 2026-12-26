@@ -1,13 +1,23 @@
-/* The form for an address. The page works without this. */
-/** For the question boxes: opens the list for an address. In the body of a form, so it is in nobody's history. */
-export function hand(address: string) {
-  const form = Object.assign(document.createElement('form'), { method: 'post', action: '/address', hidden: true });
-  form.append(Object.assign(document.createElement('input'), { name: 'address', value: address }));
-  document.body.append(form);
-  form.submit();
-}
-document.querySelectorAll<HTMLFormElement>('form[action="/address"]').forEach((form) => {
-  form.addEventListener('submit', (e) => { const button = (e.submitter ?? form.querySelector('button')) as HTMLButtonElement | null; if (button && !button.value) button.textContent = 'Looking it up'; form.classList.add('busy'); });
+/* The form for an address. The browser sends it by itself in the same moment, so nothing can change on the way, and the list is a page of
+   its own. The page works without this. */
+import { calmHtml, inSpanish } from '../country/help.ts';
+import { onScreen } from './here.ts';
+import { begin, onTurn, opens } from './screen.ts';
+
+/** Puts the form back as it was. */
+let back = () => {};
+onTurn(() => { back(); back = () => {}; });
+document.addEventListener('submit', (e) => {
+  const form = e.target as HTMLFormElement, button = (e.submitter ?? form.querySelector('button')) as HTMLButtonElement | null;
+  if (form.getAttribute('action') !== '/address' || !button) return;
+  begin();
+  opens();
+  /* The numbers to call stand there while it is looking. */
+  if (!onScreen()) form.insertAdjacentHTML('beforebegin', `<div class="look-says">${calmHtml(inSpanish(button.value || form.querySelector<HTMLInputElement>('[name=address]')!.value))}</div>`);
+  const said = button.textContent;
+  form.classList.add('busy');
+  if (!button.value) button.textContent = 'Looking it up';
+  back = () => { form.classList.remove('busy'); button.textContent = said; document.querySelectorAll('.look-says').forEach((x) => x.remove()); };
 });
 /* Back from the list, the browser shows the page as it was left. */
-addEventListener('pageshow', () => document.querySelectorAll('form.busy').forEach((f) => { f.classList.remove('busy'); const b = f.querySelector<HTMLButtonElement>('button:not([value])'); if (b) b.textContent = 'Look it up'; }));
+addEventListener('pageshow', () => back());

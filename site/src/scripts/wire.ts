@@ -1,6 +1,7 @@
 /* Exact values on hover, tap and arrow keys, for every chart on the page.
    A chart is any element with data-chart. Its marks are the elements inside with data-tip:
    "value|line|line". Marks that share a data-m light up together. data-href makes a mark a link. */
+import { leave } from './screen.ts';
 
 let box: HTMLElement | undefined, live: HTMLElement | undefined;
 
@@ -65,7 +66,7 @@ function wire(host: HTMLElement) {
   host.addEventListener('blur', off);
   host.addEventListener('click', (e) => {
     const href = under(e)?.dataset.href;
-    if (href && matchMedia('(hover: hover)').matches) location.href = href;
+    if (href && matchMedia('(hover: hover)').matches) leave(href);
   });
   host.addEventListener('keydown', (e) => {
     if (e.target !== host) return;
@@ -74,7 +75,7 @@ function wire(host: HTMLElement) {
     else if (e.key === 'Home' && all.length) { e.preventDefault(); on(all[0], true); }
     else if (e.key === 'End' && all.length) { e.preventDefault(); on(all.at(-1)!, true); }
     else if (e.key === 'Escape') off();
-    else if (e.key === 'Enter' && now) { const href = (now as HTMLElement).dataset.href ?? now.querySelector('a')?.href; if (href) location.href = href; }
+    else if (e.key === 'Enter' && now) { const href = (now as HTMLElement).dataset.href ?? now.querySelector('a')?.href; if (href) leave(href); }
   });
 }
 

@@ -1,16 +1,15 @@
-/* Any government in the country, asked of the server: /find?q=boise. */
+/* Any government in the country, asked of the server. The words go in the body of a request, because addresses are written into logs. */
 import { withoutStreet } from '../country/typed.ts';
 import type { Item } from './find.ts';
 
 const KIND: Record<string, string> = { state: 'State', county: 'County', city: 'City or town', town: 'Town or township', school: 'School district', district: 'Special district', tribe: 'Tribe' };
 export const words = (id: string) => id.split('-').map((w) => (w === 'of' || w === 'and' ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
 
-/** What the server said about the last ZIP code: why it has no area, for one that only serves post office boxes. */
-let zip = '';
-/** Beside the towns of one ZIP code. */
-let several = false;
-export const hint = (typed: string) => (several && /^\s*\d{5}/.test(typed) ? 'A ZIP code follows mail routes, not town lines. Pick the one you live in.' : '');
-export const none = (typed: string) => (/^\s*\d{5}/.test(typed) ? zip : /^\s*\d+\s*$/.test(typed) ? 'Type all five digits of the ZIP code.' : 'No match. Try fewer letters, or add the state.');
+/** What the server said about a ZIP code: why it has no area, for one that only serves post office boxes, and whether it touches several
+    towns. By its digits, so what is said about one never stands under another. */
+const zips = new Map<string, { say: string; several: boolean }>(), zipOf = (typed: string) => zips.get(typed.trim().slice(0, 5));
+export const hint = (typed: string) => (zipOf(typed)?.several ? 'A ZIP code follows mail routes, not town lines. Pick the one you live in.' : '');
+export const none = (typed: string) => (/^\s*\d{5}/.test(typed) ? zipOf(typed)?.say ?? '' : /^\s*\d+\s*$/.test(typed) ? 'Type all five digits of the ZIP code.' : 'No match. Try fewer letters, or add the state.');
 
 /* "Spokane police" is Spokane, and then police. Each word leads to one of the twelve records on the place's page. */
 const ABOUT: [RegExp, string, string][] = [
@@ -29,14 +28,18 @@ declare global { interface Window { where?: Promise<{ state?: string } | undefin
 interface Found { id: string; name: string; kind: string; county?: string }
 /** `alone` when nearly all of a ZIP code's area is in one town. */
 interface Reply { places: Found[]; zip?: { zip: string; alone: boolean; say: string } }
-/** The one way a name goes to /find, whose words stand in an address. A street never does. */
+/** The one way a name leaves a page. */
+export async function findPlaces<T>(q: string, state = ''): Promise<T> {
+  const got = await fetch('/find', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, ...(state && { state }) }) });
+  if (!got.ok) throw new Error(String(got.status));
+  return (await got.json()) as T;
+}
+/** What somebody typed, without a street. */
 async function reply(words: string, within = ''): Promise<Reply> {
   const safe = withoutStreet(words);
   if ('address' in safe && !/^\s*\d+(?:-\d*)?\s*$/.test(words)) return { places: [] };
   const typed = 'words' in safe ? safe.words : words;
-  const near = within || lives(), got = await fetch(`/find?q=${encodeURIComponent(typed)}${near && `&state=${near}`}`);
-  if (!got.ok) throw new Error(String(got.status));
-  return (await got.json()) as Reply;
+  return findPlaces<Reply>(typed, within || lives());
 }
 const ask = async (typed: string, within = '') => (await reply(typed, within)).places;
 /** The Census Bureau's word at the end of thirteen names in Massachusetts, which people there don't use. */
@@ -54,8 +57,7 @@ export async function places(typed: string, within = ''): Promise<Item[]> {
   if (/^\s*\d+/.test(typed)) {
     if (!/^\s*\d{5}(?:-\d{4})?\s*$/.test(typed)) return [];
     const got = await reply(typed);
-    zip = got.zip?.say ?? '';
-    several = got.places.length > 1;
+    zips.set(typed.trim().slice(0, 5), { say: got.zip?.say ?? '', several: got.places.length > 1 });
     return got.places.map((f) => ({ ...row(f), sub: got.zip?.alone ? `All of ${got.zip.zip}` : f.kind === 'county' ? `Outside a city or town` : `Part of ${got.zip?.zip}` }));
   }
   let about = topic(typed), found = await ask(about?.rest ?? typed, within);

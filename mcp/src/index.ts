@@ -336,6 +336,16 @@ async function named(data: Databases, ctx: ExecutionContext) {
   return [...kept, ...[...now.now, ...now.new].flatMap((n) => (n as { by?: string | null }).by ?? [])];
 }
 
+/** What /find is asked for, from the body of a request. */
+async function asked(request: Request): Promise<Record<string, unknown>> {
+  const body = request.body ? await atMost(request.body, 2048) : undefined;
+  try {
+    return (JSON.parse(new TextDecoder().decode(body)) as Record<string, unknown> | null) ?? {};
+  } catch {
+    return {};
+  }
+}
+
 /** A body up to a size, or nothing when it is bigger. */
 async function atMost(stream: ReadableStream<Uint8Array>, size: number) {
   const reader = stream.getReader();
@@ -409,7 +419,9 @@ async function handle(
     return site(request, data.ASSETS, data.DB_us, ctx);
   const question =
     asking && request.method === "POST" && request.body ? await atMost(request.body, 8192) : undefined;
+  const lookedFor = looking && request.body ? await atMost(request.body, 2048) : undefined;
   if (!(await mayAsk())) {
+    if (looking) return address(request, data, { key, connector, busy: true }, lookedFor);
     // Nobody in trouble is told to come back in a minute.
     const typed = asking ? typedIn(url, question) : undefined;
     const heard = typed && alarm(typed.all ?? typed.q);
@@ -439,22 +451,19 @@ async function handle(
   if (sending)
     return send(request, data, ctx, key, request.body ? await atMost(request.body, 4096) : undefined);
   if (looking)
-    return address(
-      request,
-      data,
-      { key, connector },
-      request.body ? await atMost(request.body, 2048) : undefined,
-    );
+    return address(request, data, { key, connector }, lookedFor);
   if (find) {
-    if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
-    const parsed = search.safeParse({ query: url.searchParams.get("q") });
+    if (!["GET", "POST"].includes(request.method)) return new Response(null, { status: 405, headers: { Allow: "GET, POST" } });
+    // Our own pages send the words in the body, because an address stands in logs. Whoever has only an address can still use one.
+    const given = request.method === "POST" ? await asked(request) : Object.fromEntries(url.searchParams);
+    const parsed = search.safeParse({ query: given.q });
     if (!parsed.success) return Response.json({ error: "Give q with 1 to 400 characters." }, { status: 400 });
     const zip = zipIn(parsed.data.query);
     if (zip === parsed.data.query.trim().slice(0, 5)) {
       const { places, ...area } = await zipAreas(data.DB_us, zip);
       return Response.json({ places: places.slice(0, 12), zip: area });
     }
-    const near = url.searchParams.get("state") ?? "";
+    const near = typeof given.state === "string" ? given.state : "";
     const places = await resolve(data.DB_us, parsed.data.query, true);
     // The ones in the reader's own state come first.
     if (/^[a-z]{2}$/.test(near))
