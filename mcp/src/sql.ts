@@ -5,6 +5,7 @@ import { dictionary, plan, tokenize } from "./plan.ts";
 import { Budget, exact, unquote } from "./slices.ts";
 import { suggestions } from "./suggestions.ts";
 import { invalidPeriod, sqlConflict } from "./comparability.ts";
+import { notInRows } from "./unsure.ts";
 export { dictionary } from "./plan.ts";
 export const queryInput = z.strictObject({
   state: z
@@ -129,6 +130,9 @@ export async function query(
     );
   }
   const warnings: string[] = input.hints;
+  const read = result.slice(1, 1 + input.metadata.length).flatMap((r) => r.results);
+  const no = notInRows(read.flatMap((m) => String(m.measures).split(",")));
+  if (no) throw new UserError(no);
   if (
     !warnings.length &&
     (!result[0].results.length ||

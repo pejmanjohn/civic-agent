@@ -17,3 +17,5 @@ export function money(value: number): string {
   return '$' + (n < 10_000 ? fixed(n) : fixed(Math.round(n / 1000) * 1000));
 }
 export const percent = (n: number): string => (n < 10 && +fixed(n, 1) % 1 ? fixed(n, 1) : fixed(n)) + '%';
+/** Dollars for one: $387, and $4.20. */
+export const usd = (n: number): string => '$' + (n >= 10 ? fixed(n) : fixed(n, 2));

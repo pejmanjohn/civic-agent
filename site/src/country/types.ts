@@ -43,6 +43,8 @@ export interface Fact {
   receipt?: Receipt;
   /** Another official number doesn't fit this one. It is told only with the sentence that says so. See registry/pairs.json. */
   apart?: true;
+  /** A number about spending that nobody has confirmed. It opens nothing and stands on no picture. See checked.ts. */
+  trust?: 'unchecked' | 'contradicted';
 }
 
 /** What is in a record that is here, and where it leads. */

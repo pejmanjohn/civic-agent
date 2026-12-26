@@ -1,6 +1,7 @@
 import type { Receipt } from "../../site/src/country/receipt.ts";
 import type { RiseFact } from "../../site/src/country/rise.ts";
-import { settled } from "../../site/src/country/most.ts";
+import { Amount, trust } from "../../site/src/country/checked.ts";
+import { lines, settled } from "../../site/src/country/settled.ts";
 import { withoutPayOfOne } from "./alone.ts";
 import { withoutLost, type Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
@@ -10,6 +11,8 @@ import type { Kind } from "./subjects.ts";
 import type { Laws, Plan } from "./taxes.ts";
 import type { Period } from "./wording.ts";
 import { nothing } from "./steady.ts";
+import type { Charges } from "./charged.ts";
+import { ownSpending } from "./own-spending.ts";
 
 /* Everything the records say about one place, read once, so that an answer, the next questions and every tool get the same
    numbers by the same rules. The rules for which year to trust are the ones of engine/facts.py, which writes the pages. */
@@ -25,6 +28,11 @@ export type Figure = {
   period_type: string;
   unit: string;
 };
+/** Everything about a number but the number. */
+export type Dated = Omit<Figure, "value">;
+/** A line of what a place spent. It has no `value`, because nobody reviews the national file for a single place: its Amount says what
+    may be told. See site/src/country/checked.ts. */
+export type Spent = Dated & { amount: Amount };
 export type Fact = {
   id: string;
   rule?: string;
@@ -58,12 +66,14 @@ export type Office = {
 /** `add` is true when one of the two years is here already, and `years` are those that aren't. */
 export type MissingFile = { id: string; publisher: string; years: number[]; add: boolean };
 type Note = { measure: string; category: string; period: string; kind: string; note: string };
-type Rows = { place: Office; figures: Map<string, Figure[]>; notes: Note[]; facts: Fact[] };
+type Rows = { place: Office; figures: Map<string, Figure[]>; spent: Map<string, Spent[]>; notes: Note[]; facts: Fact[] };
 export type Source = { id: string; publisher: string; title: string; url: string };
 
 const key = (measure: string, category = "") => measure + "|" + category;
 const money = "spending-governments/";
 const people = "about-population/population";
+/** What a place spent, and what of it went into buildings, equipment and land. */
+const SPENT = new Set([money + "spending", money + "capital"]);
 
 /** Washington's own files are newer than the national ones. Each stands for the national number that means the same. */
 const sao = "wa/spending-cities-and-counties/sao_spending";
@@ -110,6 +120,7 @@ const ofState = (state: string) => ({
   as: states[state]?.as ?? {},
   own: [
     ...(states[state]?.own ?? []),
+    ...ownSpending(state),
     ...["taxes", "taxes-who-gets-it", "taxes-schools"].map((file) => `${state}/${file}/rate`),
   ],
 });
@@ -126,6 +137,8 @@ export class Book {
   county?: { name: string; fact: Fact };
   /** The property tax that a school district put to its voters. */
   plan?: Plan;
+  /** What each one on the bill charges here, now and some years before. Only the question why it goes up reads it. */
+  charges?: Charges;
   readonly rows: Rows;
   readonly home: Rows | undefined;
   readonly country: Rows;
@@ -184,6 +197,7 @@ export class Book {
   }
   /** Every year we have, the oldest first. A number its own source note doubts isn't in it. */
   all(measure: string, category = "", of?: Rows): Figure[] {
+    if (SPENT.has(measure)) throw new Error("Spending has its own way out, with what is known about it: ask spent().");
     const from = of ?? (this.isLocal(measure, category) ? this.local! : this.rows);
     const kept =
       (this.schools && from === this.rows && !category && measure.includes("-schools/")
@@ -193,6 +207,29 @@ export class Book {
       [];
     const bad = this.doubts(measure, category, from);
     return bad.size ? kept.filter((f) => !bad.has(f.period)) : kept;
+  }
+  /** The same for what it spent, each with whether somebody has confirmed it. What a state's own office counts is confirmed. */
+  spent(category = "", name: "spending" | "capital" = "spending", of?: Rows): Spent[] {
+    const measure = money + name;
+    const from = of ?? (this.isLocal(measure, category) ? this.local! : this.rows);
+    const theirs = from.figures.get(key(measure, category));
+    const kept =
+      theirs?.map(({ value, ...f }) => ({ ...f, amount: new Amount(value, "confirmed") })) ??
+      from.spent.get(key(measure, category)) ??
+      [];
+    const bad = this.doubts(measure, category, from);
+    return bad.size ? kept.filter((f) => !bad.has(f.period)) : kept;
+  }
+  /** Every line of one year of the national file, the total too. */
+  spentIn(period: string): Spent[] {
+    return [...this.rows.spent]
+      .filter(([k]) => k.startsWith(money + "spending|"))
+      .flatMap(([, list]) => list.filter((f) => f.period === period));
+  }
+  /** The years that a number is here for. */
+  years({ measure, category }: Dated): Dated[] {
+    const id = measure.replace(/^us\//, "");
+    return SPENT.has(id) ? this.spent(category, id === money + "capital" ? "capital" : "spending") : this.all(id, category);
   }
   private doubts(measure: string, category: string, of: Rows) {
     // A year that is doubted in one of a department's two counts is out of both, as on the place's page.
@@ -213,7 +250,7 @@ export class Book {
   last(measure: string, category = "", of?: Rows) {
     return this.pick(this.all(measure, category, of));
   }
-  pick(list: Figure[]) {
+  pick<T extends Dated>(list: T[]): T | undefined {
     if (!this.asked || !list.length) return list.at(-1);
     const found = list.findLast((f) => inYear(f, this.asked!));
     if (!found) this.missed = true;
@@ -248,7 +285,7 @@ export class Book {
   }
   /** The people who lived there on the July 1 nearest the middle of the year that ended then. The rule of `people` in
       engine/facts.py and of populationSQL in national.ts. */
-  residents(f: Figure) {
+  residents(f: Dated) {
     if (this.parish(f)) return;
     const list = this.all(
       people,
@@ -266,12 +303,12 @@ export class Book {
     return !moved && best && Math.abs(+best.period - year) <= 2 && best.value >= 50 ? best.value : undefined;
   }
   /** The parish that a city's money is spent on, when the city governs all of it. */
-  parish(f: Figure) {
+  parish(f: Dated) {
     return parishOf(this.id, f.measure);
   }
   /** What another official number says against this one. Then it is told with that sentence, and never compared.
       registry/pairs.json has the pairs, and engine/contradict.py puts the note there. */
-  contradicted(f: Figure) {
+  contradicted(f: Dated) {
     return this.rows.notes
       .find(
         (n) =>
@@ -283,7 +320,7 @@ export class Book {
       ?.note.replaceAll("'", "’");
   }
   /** The people its police serve and what the source says of them, when they aren't the city's own. */
-  policed(f: Figure) {
+  policed(f: Dated) {
     return this.rows.notes
       .filter(
         (n) => n.kind === "context" && n.measure === f.measure.replace(/^us\//, "") && n.period === f.period,
@@ -311,7 +348,7 @@ export class Book {
     return { now, then, big, far: big || most > 0.1 || (most > 0.05 && most > 0.7 * whole) };
   }
   /** What the source says beside a number, such as who pays a debt back. */
-  beside(f: Figure) {
+  beside(f: Dated) {
     return this.rows.notes.find(
       (n) =>
         n.kind === "context" && n.measure === f.measure && n.category === f.category && n.period === f.period,
@@ -329,30 +366,29 @@ export class Book {
       County's property tax falls from $386 million to $14 million. The rule of `edition` in engine/facts.py. */
   edition(): string {
     if (this.kept !== undefined) return this.kept;
-    const raw = (m: string, c: string, p: string) =>
-      this.rows.figures.get(key(m, c))?.find((f) => f.period === p)?.value;
-    const jumps = (m: string, c: string, now: string, then: string) => {
-      const [after, before] = [raw(m, c, now), raw(m, c, then)];
-      if (!before || before < 1e6)
-        return !!after && after > 4e6 && !!before && before > 0 && after > 20 * before;
-      return !after || !(before / 4 <= after && after <= before * 4);
+    const spent = (category: string) => (period: string) =>
+      this.rows.spent.get(key(money + "spending", category))?.find((f) => f.period === period)?.amount;
+    const taxed = (period: string) => {
+      const f = this.rows.figures.get(key(money + "revenue", "Property tax"))?.find((x) => x.period === period);
+      return f && new Amount(f.value, "confirmed");
+    };
+    const jumps = (after?: Amount, before?: Amount) => {
+      const times = after && before?.some ? after.over(before) : 0;
+      if (!before?.above(999_999)) return !!after?.above(4e6) && times > 20;
+      return !after?.some || times < 0.25 || times > 4;
     };
     const periods = [
       ...new Set(
-        [...this.rows.figures]
+        [...this.rows.spent]
           .filter(([k]) => k.startsWith(money + "spending|"))
           .flatMap(([, l]) => l.map((f) => f.period)),
       ),
     ]
       .sort()
       .reverse();
-    const steady = [
-      [money + "spending", ""],
-      [money + "spending", "Police"],
-      [money + "revenue", "Property tax"],
-    ];
+    const steady = [spent(""), spent("Police"), taxed];
     const at = periods.findIndex(
-      (p, i) => i === periods.length - 1 || !steady.some(([m, c]) => jumps(m, c, p, periods[i + 1])),
+      (p, i) => i === periods.length - 1 || !steady.some((of) => jumps(of(p), of(periods[i + 1]))),
     );
     // A total the Census Bureau mostly filled in says little when the place reported the year before.
     const [now, then] = [periods[at], periods[at + 1]];
@@ -361,33 +397,43 @@ export class Book {
     return (this.kept = (reported ? then : now) ?? "");
   }
   /** Says that a newer total exists and that nobody reported it. */
-  skipped(f: Figure) {
+  skipped(f: Dated) {
     if (this.asked || !f.measure.startsWith("us/") || !this.guessed(this.newest, "Spending")) return;
     if (f.period >= this.newest) return;
     return `A number for ${this.newest.replace("FY", "")} exists, but the Census Bureau filled in most of it.`;
   }
   private newest = "";
-  /** One line of what a place collected or spent: the number, the number the Census Bureau filled in, or a hole. */
-  money(
+  /** One line of what a place collected: the number, the number the Census Bureau filled in, or a hole. */
+  took(category = "") {
+    return this.line("revenue", category, this.all(money + "revenue", category), (f) => f.value > 0);
+  }
+  /** The same for one line of what it spent. */
+  spends(category = "") {
+    // An amount below zero isn't a hole. The answer says what it can be.
+    return this.line("spending", category, this.spent(category), (f) => f.amount.some || f.amount.below);
+  }
+  private line<T extends Dated>(
     name: "spending" | "revenue",
-    category = "",
-  ): { f: Figure; soft?: true } | { hole: string } | undefined {
+    category: string,
+    all: T[],
+    some: (f: T) => boolean,
+  ): { f: T; soft?: true } | { hole: string } | undefined {
     const measure = money + name;
     if (this.isLocal(measure, category)) {
       // The newest year can still change, and many places haven't sent it yet. Washington's own pages wait for it, too.
-      const list = this.all(measure, category).filter((x) => x.status !== "partial");
+      const list = all.filter((x) => x.status !== "partial");
       const done = list.filter((x) => x.status !== "provisional");
       const f = this.asked ? this.pick(list) : (done.at(-1) ?? list.at(-1));
       return f && { f };
     }
     const what = name === "revenue" ? "Money in" : "Spending";
-    const list = this.all(measure, category);
+    const list = all;
     const asked = this.asked && list.findLast((f) => inYear(f, this.asked!));
     if (this.asked && !asked) this.missed = true;
     const year = asked?.period ?? this.edition();
     if (!year) return;
     const f = list.find((x) => x.period === year);
-    if (!f || f.value <= 0) return { hole: year };
+    if (!f || !some(f)) return { hole: year };
     // One line can be reported inside a total that mostly wasn't.
     return f.status === "estimated" && this.guessed(year, what) ? { f, soft: true } : { f };
   }
@@ -416,7 +462,7 @@ export class Book {
   }
 }
 /** "2024" is the year a fiscal year ended in, or a school year began or ended in. */
-export function inYear(f: Pick<Figure, "period" | "through">, asked: Period) {
+export function inYear(f: Pick<Dated, "period" | "through">, asked: Period) {
   if (asked.school) return f.period === asked.year;
   if (/^\d{4}-\d\d$/.test(f.period) && !f.through.startsWith(f.period))
     return f.period.startsWith(asked.year) || f.period.endsWith("-" + asked.year.slice(2));
@@ -434,11 +480,11 @@ const notesSQL = `SELECT substr(m.id,4) measure,n.category,n.period,n.kind,n.not
   WHERE n.place=(SELECT pk FROM places WHERE id=?) AND (n.kind<>'context' OR m.id='us/spending-governments/debt' OR m.id LIKE 'us/results-crime/police_%')`;
 const factsSQL = "SELECT json FROM facts WHERE place=(SELECT pk FROM places WHERE id=?)";
 
-function sorted(rows: (Figure & { k: string })[]) {
-  const held = new Map<string, Figure[]>();
+function sorted<T extends Dated>(rows: (T & { k: string })[]) {
+  const held = new Map<string, T[]>();
   for (const { k, ...f } of rows) {
     const at = key(k, f.category);
-    (held.get(at) ?? held.set(at, []).get(at)!).push(f);
+    (held.get(at) ?? held.set(at, []).get(at)!).push(f as unknown as T);
   }
   return held;
 }
@@ -447,12 +493,17 @@ async function rows(db: D1Database, id: string): Promise<Rows | undefined> {
     [placeSQL, figuresSQL, notesSQL, factsSQL].map((sql) => db.prepare(sql).bind(id)),
   );
   if (!place.results[0]) return;
+  const who = place.results[0];
   const spent = figures.results.filter((f) => f.k === money + "spending");
+  const built = figures.results
+    .filter((f) => f.k === money + "capital")
+    .map(({ value, ...f }) => ({ ...f, amount: new Amount(value, trust(who, undefined, f.period), who.kind) }));
   return {
-    place: place.results[0],
-    figures: sorted(withoutPayOfOne(figures.results, (f) => f.measure)),
+    place: who,
+    figures: sorted(withoutPayOfOne(figures.results.filter((f) => !SPENT.has(f.k)), (f) => f.measure)),
+    spent: sorted<Spent>([...lines(spent, who), ...built]),
     notes: notes.results,
-    facts: settled<Fact>(JSON.parse(facts.results[0]?.json ?? "[]"), spent, place.results[0].kind),
+    facts: settled<Fact>(JSON.parse(facts.results[0]?.json ?? "[]"), spent, who),
   };
 }
 /** The state's own numbers under the national names, and what only it has under its own. */
@@ -498,7 +549,7 @@ async function local(
         .map((n) => ({ ...n, measure, category })),
     );
   }
-  return { place, figures: held, notes: said, facts: [] };
+  return { place, figures: held, spent: new Map(), notes: said, facts: [] };
 }
 
 /** Washington's police also report to the state, which calls more kinds of crime violent and can count one crime twice. The

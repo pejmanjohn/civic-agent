@@ -8,7 +8,7 @@ import { pages } from "./routes.ts";
 import { nearest } from "./suggestions.ts";
 import { prices } from "./prices.ts";
 import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
-import { ownList, unsureLine } from "./unsure.ts";
+import { defined, ownList, unsureLine } from "./unsure.ts";
 
 export const ranking = lookup.omit({ government_id: true }).extend({
   kind: z.enum(["city", "county", "school", "special", "district", "state", "town", "tribe"]),
@@ -376,7 +376,7 @@ export async function rank(db: D1Database, input: Input, limit: RateLimit, clien
     inflation: price?.method,
     basis: info.basis,
     unit: per ? "usd_per_" + per : info.unit,
-    definition: info.definition,
+    definition: defined(info.definition),
     source: cite(info),
     ...(countSource ? { count_source: cite(countSource) } : {}),
     status: [...statuses],
@@ -426,7 +426,8 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
   if (off) {
     const own = measure_id.endsWith("/debt") && state ? ownList.debt[state] : undefined;
     throw new UserError(
-      `We don't rank this. ${off} The places at the top would mostly be mistakes.${own ? ` The state's own list is ${own}.` : ""}`,
+      // Even where nearly all were right, the largest numbers of a whole country are where the mistakes are.
+      `We don't rank this. ${off} ${/right for nearly all/.test(off) ? "Nobody has checked most of these numbers, and the ones at the top can be mistakes." : "The places at the top would mostly be mistakes."}${own ? ` The state's own list is ${own}.` : ""}`,
     );
   }
   if (per) checkResident(source.unit, measure_id);

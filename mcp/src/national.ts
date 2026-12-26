@@ -1,3 +1,4 @@
+import { defined, told as toldOf } from "./unsure.ts";
 import { z } from "zod";
 import { notOfOne, PAY, STAFF, unsaid } from "./alone.ts";
 import type { Databases } from "./data.ts";
@@ -63,16 +64,16 @@ export async function figure(env: Databases, k: Lookup) {
   if (rows.results.length !== 1) {
     // The number is here for other years: say which ones, not only the first and the last.
     const { results: held } = await env.DB_us.prepare(
-      `SELECT f.period,f.period_type,f.value,f.status FROM figures f WHERE f.place=(SELECT pk FROM places WHERE id=?)
+      `SELECT f.period,f.period_type FROM figures f WHERE f.place=(SELECT pk FROM places WHERE id=?)
       AND f.measure=(SELECT pk FROM measures WHERE id=?) AND f.category=? AND (? IS NULL OR f.period_type=?)${notOfOne(k.measure_id, "f")} ORDER BY f.through`,
     )
       .bind(k.government_id, k.measure_id, k.category, k.period_type ?? null, k.period_type ?? null)
-      .all<{ period: string; period_type: string; value: number; status: string }>();
+      .all<{ period: string; period_type: string }>();
     if (held.length && !held.some((f) => f.period === k.period))
       throw new UserError(
-        `We don't have ${k.period} here. We have ${heldYears(held.map((f) => f.period))}. The newest: ` +
-          JSON.stringify(held.slice(-5)) +
-          (held.length > 1 ? ". For the change between two of these years, use compare." : ""),
+        // The years and no amounts: each of them has its own caution, and this is an error.
+        `We don't have ${k.period} here. We have ${heldYears(held.map((f) => f.period))}. The newest: ${JSON.stringify(held.at(-1))}.` +
+          (held.length > 1 ? " For the change between two of these years, use compare." : ""),
       );
     const options = await env.DB_us.prepare(
       `SELECT m.id measure_id,f.category,f.period_type,min(f.period) first,max(f.period) latest
@@ -108,17 +109,12 @@ export async function figure(env: Databases, k: Lookup) {
           ? "Its police serve a different area than the place itself, or we have no count of its residents for that year. Omit per."
           : "No matching population within two years, or the place's borders have changed since. Omit per.",
       );
-    const per_resident = Number(point.value) / count.value;
-    perResident = {
-      per: "resident",
-      per_resident,
-      count,
-      ...(point.unit === "usd" && { usd_per: per_resident }),
-    };
+    const each = Number(point.value) / count.value;
+    perResident = { per: "resident", count, each };
   }
   const meta = await env.DB_us.prepare(
-    `SELECT p.name,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
-    (SELECT x.value FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<?${notOfOne(k.measure_id, "x")} ORDER BY x.period DESC LIMIT 1) previous,
+    `SELECT p.name,p.kind,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
+    (SELECT json_object('value',x.value,'period',x.period) FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<?${notOfOne(k.measure_id, "x")} ORDER BY x.period DESC LIMIT 1) before,
     (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes n WHERE ${everywhere} AND measure=m.pk AND category=? AND period=?) source_notes
     FROM measures m JOIN sources s ON s.pk=m.source JOIN places p ON p.id=? WHERE m.id=?`,
   )
@@ -131,19 +127,36 @@ export async function figure(env: Databases, k: Lookup) {
       k.government_id,
       k.measure_id,
     )
-    .first<{ previous: number | null; source_notes: string }>();
+    .first<{ kind: string; definition: string; before: string | null; source_notes: string }>();
+  const who = { id: k.government_id, kind: meta?.kind ?? "" };
+  // The year before has its own word: confirmed, about, or contradicted. A contradicted one isn't here.
+  const { before, ...about } = meta ?? { before: null };
+  const old = JSON.parse(before ?? "null") as { value: number; period: string } | null;
+  const was = old && toldOf({ value: old.value }, who, { ...k, period: old.period });
+  const previous = was && (was.value ?? (was.about === undefined ? undefined : { about: was.about, careful: was.careful }));
+  const point = { ...rows.results[0], unit: String(rows.results[0].unit), value: Number(rows.results[0].value) };
+  const { careful, ...number } = toldOf(point, who, k);
+  const { each, ...people } = perResident ?? {};
+  const one = each === undefined ? undefined : toldOf({ value: each }, who, k);
   const warning =
     [
-      changeWarning(Number(rows.results[0].value), meta?.previous ?? null),
+      careful,
+      changeWarning(Number(rows.results[0].value), old?.value ?? null),
       await untested(env.DB_us, k.government_id, k.measure_id, k.category, k.period),
     ]
       .filter(Boolean)
       .join(" ") || undefined;
   const { category, unit } = rows.results[0] as { category: string; unit: string };
   return {
-    ...rows.results[0],
-    ...meta,
-    ...perResident,
+    ...number,
+    ...about,
+    ...(meta && { definition: defined(meta.definition) }),
+    ...(old && previous !== undefined && previous !== null && { previous, previous_period: old.period }),
+    ...people,
+    ...(one && {
+      per_resident: one.value ?? one.about,
+      ...(point.unit === "usd" && one.value !== undefined && { usd_per: one.value }),
+    }),
     answers: inWords(category, k.per, unit),
     warning,
     how_known: await knownBy(env.DB_us, k.government_id, k.measure_id, k.category),
@@ -188,6 +201,14 @@ export async function comparePlaces(env: Databases, input: z.infer<typeof compar
       );
   }
   const figures = await Promise.all(items.map((k) => figure(env, { ...k, per: input.per })));
+  // A number that nobody has confirmed stands beside no other place. Two years of one place can, each with its caution, and
+  // never with one that another count contradicts.
+  const places = new Set(items.map((k) => k.government_id)).size;
+  for (const [i, k] of items.entries()) {
+    const f = figures[i] as { value?: number; about?: number; warning?: string };
+    if (k.measure_id.startsWith("us/") && f.value === undefined && (places > 1 || f.about === undefined))
+      throw new UserError(`We don’t set these side by side. ${k.government_id}, ${k.period}: ${f.warning}`);
+  }
   const recount = recounted(items);
   if (recount)
     throw new UserError(
@@ -196,7 +217,7 @@ export async function comparePlaces(env: Databases, input: z.infer<typeof compar
         (figures as Record<string, unknown>[])
           .map(
             (f, i) =>
-              `${items[i].government_id} ${items[i].period} ${Math.round(Number(f.per_resident ?? f.value))}`,
+              `${items[i].government_id} ${items[i].period} ${f.value === undefined && f.about !== undefined ? "about " : ""}${Math.round(Number(f.per_resident ?? f.value ?? f.about))}`,
           )
           .join(", ") +
         ".",

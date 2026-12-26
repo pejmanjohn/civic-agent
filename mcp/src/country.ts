@@ -76,10 +76,13 @@ export async function countryAnswer(assets: Fetcher, query: string, place?: Plac
     question,
     answer,
     page: pages.answer(slug.slice(3), "us"),
-    here: place && (await line(assets, here, place)),
+    here: place && !NOT_BY_PLACE.has(slug) ? await line(assets, here, place) : undefined,
   };
 }
 
+/** Its lines name what single places spent, from a file that nobody checks place by place. The answer about the place itself says what
+    is known, so that one comes instead. See site/src/country/unsettled.ts. */
+const NOT_BY_PLACE = new Set(["us/what-cities-spend-most-on"]);
 async function line(assets: Fetcher, blocks: Told["here"], place: Place) {
   const state = place.id.split("/")[0];
   for (const block of blocks) {

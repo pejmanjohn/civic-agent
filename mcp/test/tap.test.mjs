@@ -191,3 +191,15 @@ test("a cry for help is heard while a list of places is on the screen", async ()
   for (const said of ["Illinois", "the one in Ohio", "the other one in Maine", "no, the other one in Vermont", "62701", "Springfield, MO"])
     assert.notEqual((await ask("crime in springfield", { said })).kind, "urgent", said);
 });
+
+test("a cry for help is heard where the box knows the place, too", async () => {
+  for (const q of ["someone is breaking in right now", "lost my job lost my wife"]) {
+    const alone = await ask(q);
+    assert.equal(alone.kind, "urgent", q);
+    for (const more of [{ place: "or/bend" }, { place: "or/bend", last: "/or/bend/ask/crime" }, { last: "/or/bend/ask/police" }])
+      assert.deepEqual(await ask(q, more), alone, `${q} ${JSON.stringify(more)}`);
+  }
+  // Whoever asks about burglaries on a town's page gets no hotline.
+  for (const q of ["how many burglaries were there", "how many people work for the city", "is it safe to live here"])
+    assert.notEqual((await ask(q, { place: "or/bend", last: "/or/bend/ask/crime" })).kind, "urgent", q);
+});

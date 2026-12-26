@@ -1,7 +1,7 @@
 /* Everything the page of one place needs, from the national tables and one small file for its state.
    The site runs this while it is built. The Worker runs the same code when somebody opens a place that has no page of its own. */
-import { SPENT, settled } from './most.ts';
 import { order } from './records.ts';
+import { SPENT, settled } from './settled.ts';
 import type { Card, Fact, Hands, Held, Kind, Named, News, Other, Sql, Square, View } from './types.ts';
 import { blue, called, its, noun } from './words.ts';
 
@@ -37,7 +37,7 @@ export async function view(sql: Sql, id: string, near: Near, card: Card): Promis
     countySlips: theirs.filter((t) => t.kind === 'county').map((t) => JSON.parse(t.fact) as Fact), stateSlip: theirs.filter((t) => t.kind === 'state').map((t) => JSON.parse(t.fact) as Fact)[0],
     card: { ...card, name }, held, hands: handsOn(card, near.hands ?? {}), elsewhere: Object.fromEntries(jobs.map((j) => [j, nameOf(j)])), news: opening(name, held).map((n) => ({ ...n, peers: near.peers?.[n.asked ?? '']?.[card.kind] })), does: row?.does ?? '', stateName: ['state', 'tribe', 'country'].includes(card.kind) ? '' : nameOf(card.state),
     counties: inCounty.map((c) => ({ id: c, name: nameOf(c) })),
-    facts: [...(row?.facts ? settled(JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[], JSON.parse(row.spent ?? '[]'), card.kind) : []), ...(card.facts ?? [])], others: others.map((o) => ({ ...o, name: called(o.name) })),
+    facts: [...(row?.facts ? settled(JSON.parse(local(row.facts.replaceAll(card.name, name), noun(card, row.does), card.kind)) as Fact[], JSON.parse(row.spent ?? '[]'), card) : []), ...(card.facts ?? [])], others: others.map((o) => ({ ...o, name: called(o.name) })),
     schools: taught.flatMap((t) => { const n = nameOf(t); return n ? [{ id: t, name: n }] : []; }), taught: typeof serve === 'number' ? serve : 0,
   };
 }

@@ -106,7 +106,8 @@ export function next(
     // A subject with one year has no "over time" of its own.
     if (!told || told.lacks || told.aspect !== as || seen.has(told.link)) return;
     seen.add(told.link);
-    more.push({ question: told.question, say: told.say, link: told.link });
+    // "About 22% of its money" is no answer without the word before it.
+    more.push({ question: told.question, say: [told.word, told.say].filter(Boolean).join(" "), link: told.link });
   };
   const usual = (id: string): Aspect => (topicOf.get(id)?.overFirst ? "change" : "level");
   const mine = topic ? topicOf.get(topic) : undefined;
@@ -190,6 +191,7 @@ const forTold = (t: Told) => ({
   say: t.say,
   ...(t.line && { line: t.line }),
   ...(t.as_of && { as_of: t.as_of }),
+  ...(t.unchecked && { unchecked: true as const }),
   ...(t.source && { source: { ...t.source, name: spokenOf(t.source.name), url: pageFor(t.source.url) } }),
   ...(t.rise && { rise: t.rise }),
   ...(t.slip && { slip: t.slip }),
@@ -734,8 +736,14 @@ async function darkCouncil(
     "crime in springfield", half of the people in danger got no number of their own. So a reply is heard by itself, too, exactly as if
     it were a new question, and whatever help that brings goes out. A reply that is only the name of a place isn't a cry for help. */
 async function heardAlone(env: Databases, asked: Typed, analysis: () => Promise<boolean>): Promise<Answer | undefined> {
+  if (asked.typing) return;
+  // On a town's page and after an answer the box knows the place, and "someone is breaking in right now" looked like a question about its burglaries.
+  if (!asked.said) {
+    if ((!asked.place && !asked.last) || !alarm(asked.all ?? asked.q)) return;
+    const nowhere = await careful(env, { ...asked, place: undefined, last: undefined, pick: undefined }, analysis);
+    return nowhere.kind === "urgent" ? nowhere : undefined;
+  }
   // The page may send a place that it guessed from the words. A place that somebody tapped comes without any.
-  if (!asked.said || asked.typing) return;
   const alone = { q: asked.said, state: asked.state, helped: asked.helped, spoke: asked.spoke };
   if (!alarm(asked.said) && !rules(asked.said) && !plainNeed(asked.said)) return;
   // "The other one in Maine" only says where.

@@ -3,6 +3,7 @@ import type { Book, MissingFile } from "./book.ts";
 import { receiptTopic } from "./receipt-answer.ts";
 import { lawsOf, rulesOn } from "./taxes.ts";
 import { published } from "./wanted.ts";
+import { chargesOr, printed, rowsOf, told } from "./charged.ts";
 import type { Mine } from "../../site/src/country/my-bill.ts";
 import type { Rise } from "../../site/src/country/rise.ts";
 
@@ -63,15 +64,22 @@ const percent = (v: number) => `${Math.round(Math.abs(v) * 100)}%`;
 type Rates = NonNullable<NonNullable<ReturnType<Book["fact"]>>["rise"]>["rates"];
 /** What a home's value did to its bill. A bill is value times rate, so a rate that fell leaves room for the value to rise. */
 function worth(b: Book, r: Rates) {
-  if (r?.of !== "rate")
-    return "If your home’s value went up more than your neighbors’, your bill goes up more than theirs.";
+  const c = b.charges;
+  const neighbors =
+    "If your home’s value went up more than your neighbors’, your bill goes up more than theirs.";
+  if (r?.of !== "rate") return neighbors;
   const mine =
     r.whole !== undefined && r.whole <= -0.01
       ? `At the new rate, a bill goes up only where the home’s taxed value rose by more than ${percent(1 / (1 + r.whole) - 1)}.`
-      : "If it went up, your bill goes up with it.";
+      : r.rows.some((x) => x.change! <= -0.01) // With lower rates, a home that is worth a little more can still pay less.
+        ? neighbors
+        : "If it went up, your bill goes up with it.";
+  // Over the same years as the charges where the state prints both values. Otherwise the page's own, from last year to this one.
+  const own = c?.value !== undefined;
+  const value = own ? c.value : r.value;
   const all =
-    r.value !== undefined &&
-    `All taxed values in ${b.name} ${Math.abs(r.value) < 0.01 ? "stayed about the same" : `went ${r.value > 0 ? "up" : "down"} ${percent(r.value)}`}, new homes included.`;
+    value !== undefined &&
+    `All taxed values in ${b.name} ${Math.abs(value) < 0.01 ? "stayed about the same" : `went ${value > 0 ? "up" : "down"} ${percent(value)}`} from ${own ? `${c.was} to ${c.now}` : `${r.was} to ${r.now}`}, new homes included.`;
   return [mine, all].filter(Boolean).join(" ");
 }
 function home(b: Book, rates: Rates): Rise["home"] {
@@ -200,6 +208,17 @@ function counted(b: Book, { rates, bill, school }: NonNullable<ReturnType<Book["
     .join(" ");
 }
 
+/** The page's sentence for a rate that didn't go up. It is true, and it is no answer to "why". */
+const notTheRate = /^It’s not the tax rate/;
+/** The same as something to know: "The tax rates of Riverton, its schools and Oak County together went down 7% from 2025 to 2026." */
+const theRate = (lead: string) =>
+  lead
+    .replace(/^It’s not the tax rate\. In (.+?) that /, "The tax rate in $1 ")
+    .replace(/^It’s not the tax rate of (.+?)\. That /, "The tax rate of $1 ")
+    .replace(/^It’s not the tax rates of (.+) or (.+?)\. Together they /, "The tax rates of $1 and $2 together ");
+const LOWER = "A rate goes down when values rise faster than the charges, so a lower rate doesn’t mean a lower bill.";
+const CANT = "We can’t say why.";
+
 export const taxWhy: Omit<Topic, "words" | "parts"> & {
   tell: (b: Book) => Said | undefined;
 } = {
@@ -217,22 +236,39 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
     b.file = sets.find((s) => s.id === "tax-up")?.missing?.[b.id.split("/")[0]];
     // Whether "Where does property tax go?" can be offered next.
     await receiptTopic.load?.(env, b);
+    if (notTheRate.test(b.fact("tax-up")?.say ?? "")) b.charges = await chargesOr(env, b);
   },
   tell(b) {
     const f = b.fact("tax-up");
     if (!f?.rise) return;
     const { rates, bill } = f.rise;
-    const part = (from: number, to?: number) => f.say.slice(from, to).trim();
+    // The survey's highest answer is no bill. "The survey prints no exact bill above that" didn't tell anybody.
+    const part = (from: number, to?: number) =>
+      f.say
+        .slice(from, to)
+        .trim()
+        .replace(
+          /The survey prints no exact bill above that(?=[.,])/,
+          "The Census Bureau says no more than that",
+        );
     const [lead, note, then] = [part(0, f.rise.lead), part(f.rise.lead, f.rise.note), part(f.rise.note)];
     const s = f.rise.school;
-    const more = then
+    const c = b.charges;
+    const cpi = c && !rates?.later ? b.worth(c.was, c.now) : undefined;
+    const went = c && told(c, b.place.name, rates?.later, cpi && cpi - 1);
+    const rate = notTheRate.test(lead) ? theRate(lead) : undefined;
+    // The typical bill, or a rate that didn't go up, is no reason. So the answer says first that it has none.
+    const cant = !went?.up && (!!rate || (/^The typical bill/.test(lead) && /^Why/.test(f.question)));
+    const more = rate && went
+      ? { what: "The tax rates", say: [rate, went.up && /went down/.test(rate) && LOWER, then].filter(Boolean).join(" ") }
+      : then
       ? {
           what: f.source.includes("/taxes")
             ? "Over five years"
             : rates?.of === "rate"
               ? "The tax rates"
               : "What each one charges",
-          say: then,
+          say: theRate(then),
         }
       : s && { what: "What the schools took in", say: schools(s) };
     const own = [...home(b, rates), ...missing(b, f.rise)];
@@ -241,8 +277,11 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
     const ask =
       whole !== undefined && whole >= 0.01
         ? `Did yours go up by more than ${percent(whole)}? On your bills:`
-        : "On your bills:";
-    const how = counted(b, f.rise);
+        : cant
+          ? "Your last two bills can say it. Look for:"
+          : "On your bills:";
+    const how = [c && printed(c), counted(b, f.rise)].filter(Boolean).join(" ");
+    const under = went ? went.note : rate && !went ? "" : note;
     const rise: Rise = {
       ...(rates && {
         of: rates.of,
@@ -251,7 +290,9 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
         ...(rates.dollar && { dollar: rates.dollar }),
         rows: rates.rows,
       }),
-      ...(note && { note }),
+      // New Jersey prints no parts of what is charged, so its table keeps the rates.
+      ...(c && !c.whole && { of: "levy" as const, was: c.was, now: c.now, rows: rowsOf(c) }),
+      ...(under && { note: under }),
       ask,
       mine: mine(b, rates),
       home: own,
@@ -260,13 +301,13 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
     };
     return {
       question: f.question,
-      say: marked(lead),
+      say: went?.up ? went.say! : cant ? `${CANT} ${went?.say ?? marked(rate ?? lead)}` : marked(lead),
       // For an agent, and for whoever passes it on. The page draws the same from `rise`.
       line: [
-        note,
-        rates &&
-          rates.rows.length > 1 &&
-          `${rates.rows.map((r) => `${r.name}: ${r.change ? `${r.change > 0 ? "up" : "down"} ${(Math.abs(r.change) * 100).toFixed(1).replace(".0", "")}%` : "the same"}${r.cents ? `, ${r.cents} cents of each dollar${rates.dollar ? ` in ${rates.dollar}` : ""}` : ""}`).join(". ")}.`,
+        under,
+        rise.rows &&
+          rise.rows.length > 1 &&
+          `${went && rise.of === "rate" ? "Their tax rates: " : ""}${rise.rows.map((r) => `${r.name}: ${r.change === undefined ? "unknown" : r.change ? `${r.change > 0 ? "up" : "down"} ${(Math.abs(r.change) * 100).toFixed(1).replace(".0", "")}%` : "the same"}${r.cents ? `, ${r.cents} cents of each dollar${rise.dollar ? ` in ${rise.dollar}` : ""}` : ""}`).join(". ")}.`,
         more?.say,
         `${ask} ${own.map((h) => `${h.what} ${h.say}`).join(" ")}`,
       ]
@@ -277,10 +318,14 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
       // The years of what the answer leads with: the law, the rates, or the typical bill five years apart.
       as_of: f.source.endsWith("-rules")
         ? b.laws && rulesOn(b.laws, { about: ["yearly-rise"] })?.as_of
-        : rates && f.source.includes("/taxes")
-          ? yearsOf(rates).short
-          : "2019 to 2024",
-      ...(f.short && { big: f.short, tells: f.label }),
+        : went
+          ? rates!.later
+            ? `${c!.was} and ${c!.now} bills`
+            : `${c!.was} to ${c!.now}`
+          : rates && f.source.includes("/taxes")
+            ? yearsOf(rates).short
+            : "2019 to 2024",
+      ...(went?.up ? { big: went.big, tells: went.tells } : f.short && !rate && { big: f.short, tells: f.label }),
       source: { name: f.by, url: f.url, page: `https://civic.sh/${f.source}` },
       covers: bill?.of ? `the typical bill in all of ${bill.of}` : "the typical bill, and not one home’s",
     };

@@ -21,6 +21,7 @@ import { nothing } from "./steady.ts";
 import { partsOf, wordsOf } from "./listen.ts";
 import { agree, type Read } from "./sense.ts";
 import { unsure } from "./unsure.ts";
+import { Amount } from "../../site/src/country/checked.ts";
 
 /* A question has one meaning: a place, a subject, what is asked about it, a year and what it is counted for. It is worked
    out here once. find_data, compare and /answer all get their number from it, so the same question in other words gets the
@@ -40,6 +41,9 @@ export type Is = {
   period_asked?: string;
   per?: string;
   value?: number;
+  /** In the place of `value`, where nobody has confirmed what the place spent: two digits, and what has to be said with them. */
+  about?: number;
+  careful?: string;
   unit?: string;
   /** In words: "in all, for each student" or "only police, for each resident". */
   covers: string;
@@ -217,12 +221,17 @@ const words = (s: Said, whole: boolean) =>
     .filter(Boolean)
     .join(", ");
 
+/** The number for a program. One that nobody has confirmed goes out as two digits and with its caution. */
+function valueOf(told: number | Amount): Pick<Is, "value" | "about" | "careful"> {
+  const kept = typeof told === "number" ? told : told.toJSON();
+  return typeof kept === "number" ? { value: kept } : kept;
+}
 function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain): Told {
   const { f, shown, per, at, covers: _, ...s } = said;
   const source = f && !said.source && b.source(f.measure);
   const asked = b.asked?.said;
   // A year that was asked for and isn't there comes first.
-  const years = f ? b.all(f.measure.replace(/^us\//, ""), f.category).map((x) => plainYear(x)) : [];
+  const years = f ? b.years(f).map((x) => plainYear(x)) : [];
   const gone =
     b.missed && asked && said.as_of
       ? `${lacking(asked)}${
@@ -234,7 +243,8 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
   const instead = [s.instead ? "" : gone, s.instead, part, guess].filter(Boolean).join(" ");
   let line = s.line;
   let inflation = false;
-  if (plain?.inflation && f?.unit === "usd" && aspect === "level") {
+  const told = shown ?? (f && ("amount" in f ? f.amount : f.value));
+  if (plain?.inflation && f?.unit === "usd" && told !== undefined && aspect === "level") {
     const newest = b
       .all("about-inflation/cpi_us", "", b.country)
       .filter((x) => x.period_type === "calendar_year")
@@ -242,10 +252,10 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
     const year = /^\d{4}/.test(f.through) ? f.through.slice(0, 4) : f.period.replace("FY", "").slice(0, 4);
     const worth = newest && b.worth(year, newest.period);
     if (worth) {
-      const v = (shown ?? f.value) * worth;
-      line =
-        `In ${newest.period} dollars, that is $${v >= 1e6 ? (v / 1e6).toFixed(1) + " million" : Math.round(v).toLocaleString("en-US")}. ${line ?? ""}`.trim();
-      inflation = true;
+      const v = typeof told === "number" ? told * worth : told.exact === undefined ? undefined : told.exact * worth;
+      const says = v === undefined ? (told as Amount).times(worth).says : `$${v >= 1e6 ? (v / 1e6).toFixed(1) + " million" : Math.round(v).toLocaleString("en-US")}`;
+      line = [says && `In ${newest.period} dollars, that is ${says}.`, line].filter(Boolean).join(" ") || undefined;
+      inflation = !!says;
     }
   }
   return {
@@ -265,7 +275,7 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
         period: f.period,
         period_type: f.period_type,
         // Nobody reported it, or it is wrong too often, so it isn't a number about this place.
-        ...(!s.soft && !s.wrong && { value: shown ?? f.value }),
+        ...(!s.soft && !s.wrong && valueOf(told!)),
         unit: f.unit,
       }),
       ...(asked && { period_asked: asked }),

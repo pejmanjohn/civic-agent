@@ -1,0 +1,101 @@
+/* The facts of a place as they may be told. engine/facts.py writes them into the database, and those about spending are settled
+   again here when somebody reads them: the largest part by most.ts, and every number by whether somebody has confirmed it, by
+   checked.ts. Every reader comes through here: the page, the address comparison, the card for programs, the MCP. No database here,
+   because the Worker runs this too. */
+import { money } from './amounts.ts';
+import { Amount, amountOf, caution, DISAGREE, trust, type Item } from './checked.ts';
+import { INSIDE, most, OTHER, type Part } from './most.ts';
+import type { Card, Fact, Kind } from './types.ts';
+import { sentences } from './words.ts';
+
+/** The words of BIG in engine/facts.py, and the two that it leaves out. */
+const NAMES: Record<string, string> = {
+  Fire: 'fire protection', 'Water and sewer': 'water and sewers', 'Public assistance': 'help for people with low incomes', 'Payments to other governments': 'payments to other places',
+};
+const named = (category: string): string => NAMES[category] ?? category.toLowerCase();
+type Who = Pick<Card, 'id' | 'kind' | 'population'>;
+const DOUBTED: Partial<Record<Kind, string[]>> = { county: ['Fire', 'Roads'] };
+/** Is the number for this wrong too often to be named, in places like this one? One county in five has another amount for roads in its
+    state's list, and for fire only five counties could be compared. */
+export const doubted = (category: string, { kind }: Pick<Who, 'kind'>): boolean => !!DOUBTED[kind]?.includes(category);
+
+/** What a place spent by service and year, as one more column beside its facts. In that query the place is called p. */
+export const SPENT = `CASE WHEN p.kind<>'school' THEN (SELECT json_group_array(json_object('category',s.category,'value',s.value,'through',s.through,'period',s.period))
+  FROM figures s WHERE s.place=p.pk AND s.measure=(SELECT pk FROM measures WHERE id='us/spending-governments/spending')) END spent`;
+/** A line of the national file as the database has it. Nobody prints it: `lines` makes Amounts of it. */
+export type Raw = { category: string; value: number; period: string };
+type Line = Part & { through: string; period: string };
+type Told = Pick<Fact, 'id' | 'say' | 'through'> & Partial<Pick<Fact, 'short' | 'label' | 'rule' | 'bars' | 'apart' | 'trust'>>;
+
+/** Each line with what is known about it. */
+export const lines = <T extends Raw>(spent: T[], who: Pick<Who, 'id' | 'kind'>): (Omit<T, 'value'> & { amount: Amount })[] =>
+  spent.map(({ value, ...s }) => ({ ...s, amount: amountOf(value, who, s.category, s.period) }));
+
+const COUNT = 'by the Census Bureau’s count', upper = (s: string): string => s[0].toUpperCase() + s.slice(1);
+const none = { trust: 'contradicted' as const, say: DISAGREE, short: '', label: '', bars: undefined, apart: undefined };
+
+/** The largest part. Which one it is, how much it is, the total and what comes next are decided one by one. */
+function largest<F extends Told>(f: F, year: Line[], all: Line, who: Who): F {
+  const { parts: [first, second], rest, sure } = most(year);
+  if (!first) return f;
+  const known = trust(who, 'biggest', first.period);
+  if (known === 'contradicted') return { ...f, ...none };
+  if (rest && !sure) {
+    const share = rest.amount.of(all.amount), much = share.exact === undefined ? undefined : rest.amount.exact, then = first.amount.exact;
+    if (!share.says) return { ...f, ...none };
+    return { ...f, ...(much === undefined && { trust: 'unchecked' as const }), short: share.says, label: `of spending went to ${OTHER}, such as trash or an airport`,
+      say: `We can’t say, because the largest part, ${share.says}, is ${OTHER}, ${INSIDE}.${much === undefined ? '' : ` That is ${money(much)}.${then === undefined ? '' : ` Then came ${named(first.category)}, with ${money(then)}.`}`}` };
+  }
+  const share = first.amount.of(all.amount), name = named(first.category), much = first.amount.exact;
+  if (known === 'unchecked') {
+    const about = share.as('unchecked').says;
+    return share.says ? { ...f, trust: known, short: about, label: `of spending probably went to ${name}`, say: `Probably ${name}: ${about} of its spending, ${COUNT}. ${caution(who.kind, 'biggest')}` } : { ...f, ...none };
+  }
+  /* The winner is confirmed. A share needs its amount and the total, too. */
+  if (share.exact === undefined || much === undefined)
+    return { ...f, trust: 'unchecked', short: '', label: '', say: `${upper(name)}. ${much !== undefined ? `That was ${money(much)}${share.says ? `, ${share.says} of its spending. Nobody has confirmed the total.` : '. What share of its money that is we can’t say, because the state’s own list has another total.'}` : first.amount.trust === 'contradicted' ? 'The state’s own list says so, too. It has another amount, so we can’t say how much.' : 'The state’s own list says so, too.'}` };
+  const next = second && !doubted(second.category, who) ? second.amount.exact : undefined, between = rest && sure < 2 ? rest.amount.exact : undefined;
+  return { ...f, short: share.says!, label: `of spending went to ${name}`,
+    say: `The largest share of that spending, ${share.says}, went to ${name}: ${money(much)}.${next === undefined || (rest && sure < 2 && between === undefined) ? '' : ` Next came ${between === undefined ? '' : `${OTHER}, with ${money(between)}, and `}${named(second.category)}, with ${money(next)}.`}` };
+}
+
+/** What a sentence of engine/facts.py says beside its number: other places and other years, which nobody has checked either. */
+const BESIDE = /^(?:The middle among|This is far from|We don't know why yet)|^In [^,]*\d{4} it was /;
+const alone = (say: string) => sentences(say).filter((s) => !BESIDE.test(s)).join(' ');
+/** In all, or for police. */
+function amount<F extends Told>(f: F, { amount: a }: Line, item: Item): F {
+  const { bars: _, ...rest } = f;
+  if (a.trust === 'contradicted') return { ...f, ...none };
+  /* Two counts of the Bureau don't fit together. The sentence names both, and it may not sound surer than it is. */
+  if (f.apart) return a.exact !== undefined ? f : { ...f, say: f.say.replace(f.short ?? '', a.says!), short: a.says };
+  if (a.trust === 'confirmed') return { ...(rest as F), say: alone(f.say) };
+  /* Police are right more often, so they keep their digits. */
+  if (item === 'police') return { ...(rest as F), trust: a.trust, say: a.tell(() => alone(f.say))! };
+  const people = /^for each resident/.test(f.label ?? '') ? Number((f.short ?? '').replace(/[$,]/g, '')) : 0, each = people ? new Amount(people, a.trust, a.kind, a.item, 'each') : undefined;
+  const date = / (in (?:the year ending \w+ )?\d{4})/.exec(` ${(f.label ?? '').replace(/^for each resident(?: on police)?, |^spent (?:on police, )?/, '')}`)?.[1] ?? '', why = /^The Census Bureau's file for \d{4} .+?\.(?= In )/.exec(f.say)?.[0];
+  return { ...(rest as F), trust: a.trust, short: (each ?? a).says!, say: `${why ? `${why} ` : ''}${a.tell((says) => `${upper(says)}${each ? `, or ${each.says!.replace('about ', '')} for each resident` : ''}, ${date}, ${COUNT}.`)}` };
+}
+
+/** "It is one of 11 special districts in Walker County. It spent $971,000 in 2021." The second half only where it is confirmed. */
+function opened<F extends Told>(f: F, spent: Line[], who: Who): F {
+  const sure = (s: string) => !/^It spent \$/.test(s) || who.kind === 'state' || spent.some((x) => !x.category && x.amount.exact !== undefined && s.includes(money(x.amount.exact)));
+  return { ...f, say: sentences(f.say).filter(sure).join(' ') };
+}
+
+/** What the Census Bureau prints for the highest bills. It asks for the amount, and gives nothing closer. */
+export const TOP = 'The Census Bureau says only that it is $10,000 or more, so it can be much more.';
+export function settled<F extends Told>(facts: F[], raw: (Raw & { through: string })[], who: Who): F[] {
+  const spent = lines(raw, who);
+  return facts.flatMap((f) => {
+    /* These hold the place against others by what it spent. */
+    if (f.id === 'opening') return who.kind !== 'state' && (f.rule === 'runs' || f.rule === 'police') ? [] : [opened(f, spent, who)];
+    if (f.id === 'tax-bill' && /^\$10,000 or more/.test(f.short ?? '')) return [{ ...f, say: f.say.replace('The survey gives no closer number.', TOP) }];
+    if (!['spending', 'police', 'biggest'].includes(f.id)) return [f];
+    const year = spent.filter((s) => s.through === f.through), all = year.find((s) => !s.category), row = f.id === 'police' ? year.find((s) => s.category === 'Police') : all;
+    if (!all || !row) return [f];
+    if (f.id === 'biggest') return [largest(f, year, all, who)];
+    return [who.kind === 'state' ? f : amount(f, row, f.id === 'police' ? 'police' : 'spending')];
+  });
+}
+/** The facts of a row that was read with SPENT beside them. */
+export const factsOf = <F extends Told>(row: { facts: string | null; spent: string | null }, who: Who): F[] => settled(JSON.parse(row.facts ?? '[]') as F[], JSON.parse(row.spent ?? '[]') as (Raw & { through: string })[], who);

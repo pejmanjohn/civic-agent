@@ -1016,7 +1016,7 @@ export async function which(
         : p.value < points.at(Math.min(9, points.length - 1))!.value,
     )
     .sort((a, b) => b.size - a.size);
-  // The survey stops counting at $10,000, so Bergen County has no number and still comes before every county that has one.
+  // The Census Bureau prints nothing closer than $10,000 or more, so Bergen County has no number and still comes before every county that has one.
   const past = year.held.past.filter((p) => p.most === (order === "most")).sort((a, b) => b.size - a.size);
   const names = past.slice(0, 8).map((p) => (state ? p.name : titled(p)));
   return {
