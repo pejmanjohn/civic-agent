@@ -1,3 +1,4 @@
+import { dayAt, termDay } from "../../site/src/country/seats.ts";
 import { withoutPayOfOne } from "./alone.ts";
 import { cardFor } from "./cards.ts";
 import { immediate, paired, stateRank } from "./questions.ts";
@@ -481,6 +482,9 @@ async function entries(
       args.push(token);
     }
   }
+  // A term on a council has a last day. One in Congress ends at noon of the day that stands there.
+  const here = dayAt(id),
+    ended = (until: string) => (local ? until < here : until <= termDay());
   const offset = input.offset ?? 0;
   const { results } = await db
     .prepare(
@@ -489,14 +493,23 @@ async function entries(
     ORDER BY e.date DESC,s.id,e.id LIMIT 7 OFFSET ?`,
     )
     .bind(...args, offset)
-    .all<{ title: string; text: string }>();
+    .all<{ title: string; text: string; record: string; until: string }>();
   return {
     entry_coverage: range?.total
       ? { ...range, note: "These entries are a selection. Other votes or meetings may be missing." }
       : undefined,
     entries: results
       .slice(0, 6)
-      .map(({ title, text, ...item }) => ({ ...item, source_note: { title, text } })),
+      .map(({ title, text, ...item }) => ({
+        ...item,
+        // Who held the seat stays true, and that somebody holds it now doesn't.
+        ...(item.record === "officials" &&
+          item.until &&
+          ended(item.until) && {
+            ended: `This term ended on ${item.until}. The record doesn't say who holds the seat now.`,
+          }),
+        source_note: { title, text },
+      })),
     next_offset: results.length > 6 ? offset + 6 : undefined,
   };
 }

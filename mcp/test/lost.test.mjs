@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { createServer } from "vite";
+import { copyDay } from "../../site/src/country/seats.ts";
 import { databases } from "./d1.mjs";
 
 const store = new Map();
@@ -43,10 +44,10 @@ test("a website that is lost today leaves the copy that was kept yesterday", asy
   assert.equal(store.get([...store.keys()][0]), drawn);
   // The copy of another place stays as it is.
   assert.ok((await read("or/burns", none)).leads.some((l) => /example\.org/.test(l.url)));
-  const burns = store.get("https://civic.sh/_kept/test/or/burns.json");
+  const kept = `https://civic.sh/_kept/${copyDay("or/burns")}/test/or/burns.json`, burns = store.get(kept);
   await read("or/burns", condon);
-  assert.equal(store.get("https://civic.sh/_kept/test/or/burns.json"), burns);
+  assert.equal(store.get(kept), burns);
   // Its file leads to pages of its county, too, so that one counts as well.
   assert.ok(!(await read("or/burns", async () => ({ has: (id) => id === "or/harney-county" }))).leads.some((l) => /example\.org/.test(l.url)));
-  assert.notEqual(store.get("https://civic.sh/_kept/test/or/burns.json"), burns);
+  assert.notEqual(store.get(kept), burns);
 });

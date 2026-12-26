@@ -1,3 +1,4 @@
+import { copyDay, dayAt, termDay } from "../../site/src/country/seats.ts";
 import { gunzipSync } from "node:zlib";
 import { Buffer } from "node:buffer";
 import { bucket } from "./buckets.ts";
@@ -87,6 +88,33 @@ async function available<T>(operation: Promise<T>, most = 1800) {
     .finally(() => clearTimeout(timer));
 }
 
+/** A page that was finished before a term of office ended or a meeting was held still says what it said that day. Each such line stands
+    in an element that knows what comes after it, and from which day: `data-from` by the clock of Congress, `data-here` by the clock of
+    the place. */
+function turned(page: Response, path: string) {
+  const here = dayAt(path.slice(1));
+  if (!page.ok || !/\bhtml\b/.test(page.headers.get("content-type") ?? "")) return page;
+  const now = new HTMLRewriter()
+    .on("[data-then]", {
+      element(e) {
+        const from = e.getAttribute("data-from");
+        if (from ? termDay() >= from : here >= e.getAttribute("data-here")!)
+          e.setInnerContent(e.getAttribute("data-then")!);
+      },
+    })
+    .transform(page);
+  const response = new Response(now.body, now);
+  for (const name of ["ETag", "Last-Modified"]) response.headers.delete(name);
+  return response;
+}
+/** The browser's own copy may be from before that day too, so it isn't asked for. */
+async function finished(assets: Fetcher, request: Request, machine: boolean) {
+  if (machine) return assets.fetch(request);
+  const headers = new Headers(request.headers);
+  for (const name of ["If-None-Match", "If-Modified-Since"]) headers.delete(name);
+  return turned(await assets.fetch(new Request(request, { headers })), new URL(request.url).pathname);
+}
+
 /** On a copy: the places whose websites had to be theirs when it was drawn, and were. The place itself, its county and its state. */
 const THEIRS = "X-Websites";
 /** A copy lasts a day, and a website can be lost today. The list is kept for a minute, so asking it costs nothing. */
@@ -103,21 +131,22 @@ export async function site(request: Request, env: Databases, ctx: ExecutionConte
     (request.method === "GET" || request.method === "HEAD") &&
     Object.hasOwn(__INDEX_PAGES__, url.pathname)
   ) {
-    const page = gunzipSync(Buffer.from(__INDEX_PAGES__[url.pathname], "base64"));
-    return new Response(request.method === "GET" ? page : null, {
-      headers: { "Content-Type": "text/html; charset=utf-8" },
-    });
+    const page = new Response(
+      request.method === "GET" ? gunzipSync(Buffer.from(__INDEX_PAGES__[url.pathname], "base64")) : null,
+      { headers: { "Content-Type": "text/html; charset=utf-8" } },
+    );
+    return turned(page, url.pathname);
   }
   const machine = url.pathname.endsWith(".json");
   const path = machine ? url.pathname.slice(0, -5) : url.pathname;
   if (request.method !== "GET" || !/^\/(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}\/?$/.test(path))
     return assets.fetch(request);
   const id = path.slice(1).replace(/\/$/, "");
-  // A page names the style files it was built with, and a publish replaces those files.
-  const key = new Request(new URL("/_kept/" + __BUILD__ + "/" + id + (machine ? ".json" : ""), url.origin));
+  // A page names the style files it was built with, and a publish replaces those files. By day, because a term of office ends on one.
+  const key = new Request(new URL("/_kept/" + copyDay(id) + "/" + __BUILD__ + "/" + id + (machine ? ".json" : ""), url.origin));
   const cached = await caches.default.match(key);
   if (cached && (await stillRight(env, cached))) return cached;
-  const original = await assets.fetch(request);
+  const original = await finished(assets, request, machine);
   if (original.status !== 404 && (!machine || !original.ok)) return original;
   const registry = names(id);
   if (!Object.hasOwn(registry, id)) {

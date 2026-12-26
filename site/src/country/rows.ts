@@ -3,17 +3,20 @@
    come from engine/facts.py. No Node, no Astro and no database here, because the Worker runs this too. */
 import { numbers, told } from './numbers.ts';
 import { order, record } from './records.ts';
+import { NEXT, seated, termDay } from './seats.ts';
 import { linkTo } from './send.ts';
 import type { Fact, Kind, View } from './types.ts';
 import { inWords, list, sentences, upper } from './words.ts';
 
-export interface Row { id: string; question: string; /** The number is between ** marks. */ answer: string; /** "2025", small, after the answer. */ when: string; href: string; /** Two official numbers for it contradict each other. */ doubt?: true }
+export interface Row { id: string; question: string; /** The number is between ** marks. */ answer: string; /** "2025", small, after the answer. */ when: string; href: string; /** Two official numbers for it contradict each other. */ doubt?: true; /** What stands there from this day on, for a page that was finished before it. No number is marked in it. */ then?: { from: string; says: string } }
 
 const year = (through: string) => through.slice(0, 4);
 const whole = (say: string) => { const m = /For all of (.+?) it was (\$?[\d,.]*\d%?)/.exec(say); return m ? ` For all of ${m[1]} it was ${m[2]}.` : ''; };
+const NOBODY = 'A new Congress began on January 3, 2027. We don’t have its members yet.';
 /** Everybody a place has in the House. "The 9th (Marcy Kaptur)" names one, "with 69.6% of its land" doesn't. */
 function speaks(say: string): string | undefined {
-  const mute = /\d{4}, (.+?) speaks for .+? in the U\.S\. House, and can't vote/.exec(say)?.[1], all = /\d{4}, (.+?) represents all of/.exec(say)?.[1], senate = /senators are (.+?)\./.exec(say)?.[1], seats = /has (\d+) seats in the U\.S\. House/.exec(say)?.[1], house = say.split(/ That term| Those terms|'s senators|’s senators/)[0];
+  if (/we don't have its members yet/.test(say)) return NOBODY;
+  const mute = /\d{4}, (.+?) speaks for .+? in the U\.S\. House, and can't vote/.exec(say)?.[1], all = /\d{4}, (.+?) represents all of/.exec(say)?.[1], senate = / senators are (.+)\.$/.exec(sentences(say).find((s) => / senators are /.test(s)) ?? '')?.[1], seats = /has (\d+) seats in the U\.S\. House/.exec(say)?.[1], house = say.split(/ That term| Those terms|'s senators|’s senators/)[0];
   const names = all ? [all] : [...house.matchAll(/ the (?:\d+\w\w|at-large)[^(]*\(([^()]+)\)/g)].map((m) => m[1]).filter((n) => !/empty/.test(n));
   if (mute) return `**${mute}**, in the U.S. House, without a vote on bills.`;
   if (seats) return `**${senate}** in the Senate, and ${seats} members in the House.`;
@@ -102,7 +105,7 @@ export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Ro
     if (f.id === 'police') return [];
     const [question, answer] = MAKE[f.id]?.(f, card.id === 'dc' ? `the ${card.name}` : card.name, card.kind) ?? [f.question, undefined];
     /* A sentence nobody planned for is told as it is. */
-    return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href, ...(/^We can’t say/.test(f.say) && { doubt: true as const }) }];
+    return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href, ...(/^We can’t say/.test(f.say) && { doubt: true as const }), ...(f.id === 'congress' && termDay() < NEXT.from && seated(f, card.state || card.id, NEXT.from) !== f && { then: { from: NEXT.from, says: NOBODY } }) }];
   }).sort((a, b) => at(a.id) - at(b.id));
 }
 /** What people see before they open the rest. A number that another one contradicts is no first answer, and a broken rule for healthy water is always there. */

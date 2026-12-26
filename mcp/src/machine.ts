@@ -1,5 +1,6 @@
 import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 import type { Fact } from "../../site/src/country/types.ts";
+import { onItsDay } from "../../site/src/country/words.ts";
 import { cardFor } from "./cards.ts";
 import { stillTheirs, withoutLost, type Databases } from "./data.ts";
 
@@ -38,7 +39,14 @@ export async function machineCard(env: Databases, id: string) {
       .bind(JSON.stringify(sourceIds)),
   ]);
   // What a number is from stays named, also when its page is gone.
-  const from = await Promise.all([...card.sources, ...(sources.results as { url?: string }[])].map(async (s) => ((await theirs(s.url)) ? s : { ...s, url: "" })));
+  type From = { url?: string; covers?: string | null; retrieved?: string };
+  const from = await Promise.all(
+    [...(card.sources as From[]), ...(sources.results as From[])].map(async (s) => ({
+      ...s,
+      ...(s.covers && s.retrieved && { covers: onItsDay(s.covers, s.retrieved) }),
+      ...(!(await theirs(s.url)) && { url: "" }),
+    })),
+  );
   return {
     ...card,
     facts: factsOf<Fact>(row, card),

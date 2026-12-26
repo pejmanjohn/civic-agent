@@ -6,6 +6,7 @@ import { withoutPayOfOne } from "./alone.ts";
 import { withoutLost, type Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
 import { keeping } from "./kept.ts";
+import { termDay } from "../../site/src/country/seats.ts";
 import { parishOf, served } from "./parish.ts";
 import type { Kind } from "./subjects.ts";
 import type { Laws, Plan } from "./taxes.ts";
@@ -563,8 +564,9 @@ function countedByFbi(national: Rows, state: Rows) {
   }
 }
 
-// The states and the country are beside almost every answer. An isolate serves one release, so it can keep them.
-const wideRows = keeping<Rows | undefined>();
+// The states and the country are beside almost every answer. An isolate serves one release, so it can keep them for the day of
+// Congress, because their facts name its members.
+const wideRows = keeping<Rows | undefined>(termDay);
 const keep = (db: D1Database, id: string) => wideRows(id, () => rows(db, id));
 const sourceLists = keeping<Map<string, Source>>();
 const sourcesOf = (db: D1Database, state: string) =>

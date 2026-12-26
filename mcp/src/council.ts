@@ -57,7 +57,9 @@ export type CouncilAnswer = {
   happened?: true;
   /** We hold this council, and nothing like what was asked. */
   none?: true;
-  members?: { name: string; seat: string; term_ends?: string }[];
+  members?: { name: string; seat: string; term_ends?: string; over?: true }[];
+  /** How many terms on the list have ended since, and the last day of the newest of them. */
+  ended?: { terms: number; last: string };
   meetings?: {
     id: string;
     date: string;
@@ -819,14 +821,26 @@ const called = (p: Person) => p.name + (PLAIN.test(p.seat) || !p.seat ? "" : ` (
 function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
   const now = h.people.filter((p) => p.now);
   const source = h.source("officials");
-  if (!now.length || !source) return;
+  if (!source) return;
   const link = pageOf(h, source.url);
+  const gone = h.people.filter((p) => !p.now && p.until && p.until < h.today);
+  const ended = gone.length ? { ended: { terms: gone.length, last: gone.map((p) => p.until).sort().at(-1)! } } : {};
+  if (!now.length) {
+    if (!gone.length) return;
+    const over = `${gone.length > 1 ? "All the terms" : "The one term"} on the list of ${group(h)} ended by ${full(ended.ended!.last)}, and we don't know yet who came after.`;
+    return answer(h, "officials", `Who is on ${group(h)}?`, `${over}\n${link}`, source.url, ended);
+  }
   const asked = `Who is on ${group(h)}?`;
   const asOf = `That is the ${h.hall}'s own list as of ${full(source.retrieved_at)}.`;
   const members = (of: Person[]) => ({
     members: of
       .slice(0, 60)
-      .map((p) => ({ name: p.name, seat: p.seat, ...(p.until && { term_ends: p.until }) })),
+      .map((p) => ({
+        name: p.name,
+        seat: p.seat,
+        ...(p.until && { term_ends: p.until }),
+        ...(gone.includes(p) && { over: true as const }),
+      })),
   });
   const mayors = MAYOR.test(query) && !BODY.test(query);
   const mayor = now.find((p) => /^mayor$/i.test(p.seat));
@@ -863,7 +877,6 @@ function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
         const one = mine.length === 1 ? "Term ends" : "Terms end";
         return `${end ? `${one} ${full(end)}` : "No end of the term on the list"}: ${mine.map(called).join(", ")}.`;
       });
-  const gone = h.people.filter((p) => !p.now && p.until && p.until < h.today).length;
   return answer(
     h,
     "officials",
@@ -874,13 +887,13 @@ function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
         who.district ? "The list doesn't say who has which district." : "",
         h.seats > now.length
           ? `The ${h.hall}'s own list names ${now.length} of the ${h.seats} members of ${group(h)}${same ? ": " + groups[0] : "."} The other seats may be empty, or the list is behind.`
-          : `The list of ${group(h)} has ${now.length} people${same ? ": " + groups[0] : "."}`,
+          : `${gone.length ? `The records here know ${now.length} of the ${now.length + gone.length} people on ${group(h)}` : `The list of ${group(h)} has ${now.length} people`}${same ? ": " + groups[0] : "."}`,
         same && ends[0] ? `All of their terms end on ${full(ends[0])}.` : "",
       ],
       same ? [] : groups,
       (left) => [
         left ? "The others are in members." : "",
-        gone ? `${some(gone, "more term")} on it ended since, and we don't know yet who came after.` : "",
+        gone.length ? `${some(gone.length, "more term")} on it ended since, and we don't know yet who came after.` : "",
         districts && /\b(?:my|me|represents?|our)\b/i.test(query)
           ? "Which one is yours goes by your address."
           : "",
@@ -889,7 +902,7 @@ function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
       ],
     ),
     source.url,
-    { ...members(now), ...(h.seats > now.length && { seats: h.seats }) },
+    { ...members(now), ...ended, ...(h.seats > now.length && { seats: h.seats }) },
   );
 }
 
@@ -962,7 +975,7 @@ function coming(
       h,
       "meetings",
       `When does ${group(h)} meet next?`,
-      `No meeting of that body is on ${whose(h)} calendar for the 60 days after ${full(source.retrieved_at)}.\n${pageOf(h, source.url)}`,
+      `No coming meeting of that body is on ${whose(h)} calendar as of ${full(source.retrieved_at)}.\n${pageOf(h, source.url)}`,
       source.url,
     );
   const ahead = h.meetings.filter((m) => m.date >= today && m.status !== "done").toReversed();
@@ -1013,7 +1026,7 @@ function coming(
     if (items.length) first.push("On it, with nothing decided yet:");
   } else {
     first.push(
-      `${first.length ? "No other one" : `No meeting of ${who}`} is on the ${h.hall}'s calendar for the 60 days after ${full(source.retrieved_at)}.${last ? " " + last : ""}`,
+      `${first.length ? "No other one" : `No coming meeting of ${who}`} is on the ${h.hall}'s calendar as of ${full(source.retrieved_at)}.${last ? " " + last : ""}`,
     );
   }
   const others = ahead.filter((m) => !wanted(m) && m.status === "planned" && days && within(m));

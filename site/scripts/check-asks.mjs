@@ -18,7 +18,7 @@ const sql = { all: async (text, ...values) => (/FROM counties c/.test(text) ? []
 const places = KINDS.flatMap((kind) => db.prepare(`SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE p.active = 1 AND p.kind = ? ORDER BY (p.pk * 7919) % 100003 LIMIT ?`).all(kind, Math.ceil(many / KINDS.length)).map((r) => JSON.parse(r.json)));
 const bad = new Map(), apart = new Map(), started = performance.now(), note = (all, what, says) => { if (!all.has(what)) all.set(what, []); all.get(what).push(says); };
 /* Washington's pages are built ahead with numbers of their own, so there the finished page is read. */
-const plain = (html) => html.replace(/<span class="n">(.*?)<\/span>/g, '**$1**').replace(/<[^>]+>/g, '').replaceAll('&amp;', '&'), ROW = /<a href="([^"]+\/ask\/([a-z-]+))"><span class="q">.*?<\/span> <span class="a">(.*?)<\/span>(?: <small>|<\/a>)/g;
+const plain = (html) => html.replace(/<span class="n">(.*?)<\/span>/g, '**$1**').replace(/<[^>]+>/g, '').replaceAll('&amp;', '&'), ROW = /<a href="([^"]+\/ask\/([a-z-]+))"><span class="q">.*?<\/span> <span class="a"[^>]*>(.*?)<\/span>(?: <small>|<\/a>)/g;
 const built = (id) => { const file = resolve(here, '..', process.env.DIST ?? 'dist', `${id}.html`); return id.startsWith('wa/') && existsSync(file) ? [...readFileSync(file, 'utf8').matchAll(ROW)].map(([, href, name, answer]) => ({ id: name, href, answer: plain(answer) })) : undefined; };
 let opened = 0;
 for (const card of places) {
