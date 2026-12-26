@@ -1,7 +1,9 @@
 // Who has what we don't have. An office is named only by a row with a proof, and never by a guess.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { registerHooks } from "node:module";
 import test from "node:test";
+import { gzipSync } from "node:zlib";
 import { answerTo, typedIn } from "../src/answer.ts";
 import { topics } from "../src/asks.ts";
 import { offices } from "../src/offices.ts";
@@ -216,4 +218,50 @@ test("without the table of who teaches where, no district is guessed", async () 
     prepare: () => ({ bind: () => ({ first: async () => Promise.reject(new Error("busy")) }) }),
   };
   await assert.rejects(teachIn(broken, "or/bend"), /busy/);
+});
+
+/* The page that the Worker draws, without a Worker: the names it was built with, a cache that keeps nothing, and as much of HTMLRewriter as fills
+   the empty parts of the test's template. */
+test("when nobody can say which websites are lost, a page keeps its website for minutes, and its .json names none", async () => {
+  // The site's code is bundled, so its imports don't say which files are JSON.
+  registerHooks({ load: (at, context, next) => next(at, at.endsWith(".json") ? { ...context, importAttributes: { type: "json" } } : context) });
+  const { bucket } = await import("../src/buckets.ts");
+  const { site } = await import("../src/place-page.ts");
+  const names = Array.from({ length: 512 }, () => ({}));
+  for (const [id, name] of [["or", "Oregon"], ["or/burns", "Burns"]]) names[bucket(id)][id] = name;
+  const fakes = {
+    __BUILD__: "test",
+    __INDEX_PAGES__: {},
+    __PLACE_NAMES__: names.map((n) => gzipSync(JSON.stringify(n)).toString("base64")),
+    caches: { default: { match: async () => undefined, put: async (_, r) => { kept.push(r.headers.get("cache-control")); } } },
+    HTMLRewriter: class {
+      on(selector, { element }) { if (selector === "[data-place]") this.fill = element; return this; }
+      transform(page) {
+        const text = page.text().then((html) => html.replace(/(<(\w+) data-place="([^"]+)">)(<\/\2>)/g, (_, open, _tag, part, shut) => { let inner = ""; this.fill({ getAttribute: () => part, remove() {}, setInnerContent: (x) => { inner = x; } }); return open + inner + shut; }));
+        return new Response(new ReadableStream({ async start(c) { c.enqueue(new TextEncoder().encode(await text)); c.close(); } }), { status: page.status, headers: page.headers });
+      }
+    },
+  };
+  const before = Object.fromEntries(Object.keys(fakes).map((k) => [k, globalThis[k]])), kept = [];
+  Object.assign(globalThis, fakes);
+  // On the site a place's page is no file, and the template has a name without its ending.
+  const assets = { fetch: (at) => env.ASSETS.fetch(String(at.url ?? at).replace(/\/_place$/, "/_place.html")) };
+  const draw = async (path, lost) => { const r = await site(new Request("https://civic.sh/" + path), { ...env, ASSETS: assets, lost }, { waitUntil() {} }); return [r.status, r.headers.get("cache-control").split("s-maxage=")[1], await r.text()]; };
+  const host = "www.cityofburnsor.gov", unsure = async () => ({ has: () => true, unknown: true }), never = () => new Promise(() => {}), silent = async () => { throw new Error("D1 is busy"); };
+  try {
+    for (const [name, lost] of Object.entries({ unsure, never, silent }))
+      for (const path of ["or/burns", "or/burns.json"]) {
+        const [status, seconds, says] = await draw(path, lost);
+        // A script takes a stranger's address off the page. Nothing takes it out of the .json.
+        assert.deepEqual([status, seconds, says.includes(host)], [200, "300", !path.endsWith(".json")], `${name}: ${path}`);
+      }
+    for (const [has, there] of [[["or/burns"], false], [["or/bend"], true]])
+      for (const path of ["or/burns", "or/burns.json"]) {
+        const [status, seconds, says] = await draw(path, async () => new Set(has));
+        assert.deepEqual([status, seconds, says.includes(host)], [200, "86400", there], `${has}: ${path}`);
+      }
+    assert.deepEqual(kept.map((k) => k.split("s-maxage=")[1]), [...Array(6).fill("300"), ...Array(4).fill("86400")]);
+  } finally {
+    Object.assign(globalThis, before);
+  }
 });

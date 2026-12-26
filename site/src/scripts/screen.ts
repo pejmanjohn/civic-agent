@@ -14,6 +14,11 @@ export function order() {
 const screen = order(), ends: (() => void)[] = [];
 /** A page of ours was asked for, and isn't there yet. */
 let opening = false;
+/** A name that nothing else has, also not after the page was loaded again. The way back keeps it, and finds one reply by it or none. It has only
+    letters, so it never looks like a number that somebody typed. */
+const letters = (n: number) => String(n).replace(/\d/g, (d) => 'abcdefghij'[+d]), since = letters(Date.now());
+let count = 0;
+export const newName = () => `${since}-${letters(count++)}`;
 /** For what belongs to the turn that is there now, such as the list under a box. */
 export const still = screen.still;
 /** Somebody does something new. */

@@ -15,14 +15,14 @@ if (!base) {
   server = spawn(process.execPath, [join(here, 'serve.mjs'), String(port)], { stdio: 'ignore', env: { ...process.env, LIVE: '' } });
   for (let i = 0; !(await fetch(base).then((r) => r.ok, () => false)); i++) { if (i > 100) { server.kill(); console.error('No pages. Build the site first: npm run build:fast'); process.exit(1); } await new Promise((done) => setTimeout(done, 100)); }
 }
-const DANGER = 'he hits me when he drinks and im scared to go home', PLAIN = 'zebra crossing by the bakery', OTHER = '/us/answers';
+const DANGER = 'he hits me when he drinks and im scared to go home', DOUBT = 'my brother stopped answering his phone, toledo ohio', PLAIN = 'zebra crossing by the bakery', OTHER = '/us/answers';
 const PAGES = ['/', '/oh/toledo', '/oh/toledo/ask/crime', '/oh', '/about', '/wa/spending-cities-and-counties'];
 const wait = (ms) => new Promise((done) => setTimeout(done, ms)), wrong = new Set(), TRIES = 4;
 /** THROTTLE=6 makes the processor six times slower, as on a small or a busy computer. */
 const SLOW = Number(process.env.THROTTLE ?? 1);
 /** What stands on the page: a hotline, the words themselves, and whether either was there when the page came back. */
-const SEEN = `(() => { const box = document.querySelector('#your-place, #find'); return { at: location.pathname, hotline: /799-7233/.test(document.body.innerText), calls: [...document.querySelectorAll('.ans-help, .help-now')].length, typed: box?.value ?? '', offered: [...document.querySelectorAll('.list')].map((l) => l.textContent).join(''), kept: window.back?.kept, flash: window.back?.flash }; })()`;
-const WATCH = `addEventListener('pageshow', (e) => { const box = document.querySelector('#your-place, #find'); window.back = { kept: e.persisted, flash: /799-7233/.test(document.body.innerText) || !!box?.value }; })`;
+const SEEN = `(() => { const box = document.querySelector('#your-place, #find'); return { at: location.pathname, hotline: /799-7233/.test(document.body.innerText), calls: [...document.querySelectorAll('.ans-help, .ans-alone, .help-now')].length, typed: box?.value ?? '', offered: [...document.querySelectorAll('.list')].map((l) => l.textContent).join(''), kept: window.back?.kept, flash: window.back?.flash }; })()`;
+const WATCH = `addEventListener('pageshow', (e) => { const box = document.querySelector('#your-place, #find'); window.back = { kept: e.persisted, flash: !!document.querySelector('.ans-help, .ans-alone, .help-now') || /799-7233/.test(document.body.innerText) || !!box?.value }; })`;
 /** A page is there when its box can be typed in: the script takes the "readonly" away. */
 const READY = `document.readyState === 'complete' && !!document.querySelector('#your-place:not([readonly]), #find:not([readonly])')`;
 
@@ -63,7 +63,7 @@ async function visit(name, path, work) {
   return settled;
 }
 const AWAY = '/oh/dayton', LEAVE = `location.href = '${AWAY}'`;
-const CRY = 'a cry for help', UNSENT = 'words that were never sent';
+const CRY = 'a cry for help', MAYBE = 'a message in doubt', UNSENT = 'words that were never sent', WAITING = 'words that wait for a town';
 const jobs = PAGES.flatMap((path) => [
   [CRY, path, async ({ type, go, gone, helps }) => {
     await type(DANGER); await helps('asked');
@@ -72,6 +72,13 @@ const jobs = PAGES.flatMap((path) => [
   [CRY, path, async ({ type, go, gone, helps }) => {
     await type(DANGER); await helps('asked');
     await go('history.back()', OTHER); await go('history.forward()', path); await gone('back and forward');
+  }],
+  [MAYBE, path, async ({ tab, type, go, gone, until }) => {
+    await type(DOUBT);
+    if (!(await until(`!!document.querySelector('.ans-alone a[href="tel:911"]')`, 6000))) wrong.add(`${path}, ${MAYBE}: no screen with only the numbers to call`);
+    await go(LEAVE, AWAY); await go('history.back()', path); await gone('back from a link');
+    /* The way on is gone with it, so nothing of their words can be brought back. */
+    if (await tab.run(`!!document.querySelector('[data-rest]')`)) wrong.add(`${path}, ${MAYBE}: "Ask something else" still stands there`);
   }],
   [UNSENT, path, async ({ type, go, gone }) => {
     await type(PLAIN, false); await go(LEAVE, AWAY); await go('history.back()', path); await gone('back from a link');
@@ -97,11 +104,27 @@ const jobs = PAGES.flatMap((path) => [
     await type(PLAIN); await wait(600); await helps('asked something unclear after it');
   }],
 ]);
+/* "Which place do you mean?" stays on the way back, and the words that wait for it only as long as nobody leaves the page. A tap after that
+   may send none of them. */
+jobs.push([WAITING, '/', async ({ tab, type, go, gone, until }) => {
+  const sent = [];
+  tab.hear((m) => { if (m.method === 'Network.requestWillBeSent') sent.push(`${m.params.request.url} ${m.params.request.postData ?? ''}`); });
+  await tab.ask('Network.enable');
+  await type('zebra crossing crime aurora');
+  if (!(await until(`document.querySelectorAll('.ans-which a').length > 1`, 6000))) wrong.add('/, words that wait for a town: it never asked which town');
+  sent.length = 0;
+  await go(LEAVE, AWAY); await go('history.back()', '/'); await gone('back from a link');
+  /* Back and forward inside the page put the question there once more. */
+  await tab.run('history.back()'); await wait(400); await tab.run('history.forward()'); await until(`document.querySelectorAll('.ans-which a').length > 1`, 3000);
+  await tab.run(`document.querySelector('.ans-which a')?.click()`).catch(() => {});
+  await wait(1200);
+  if (sent.some((s) => /zebra/i.test(decodeURIComponent(s)))) wrong.add(`/, words that wait for a town: they went out again after somebody had left`);
+}]);
 const started = performance.now();
 /* Chrome doesn't keep every page, least of all on a busy computer. A look at one that opened anew proves nothing, so it is done
    again, four times at most. */
 try { await Promise.all(Array.from({ length: 6 }, async () => { for (let job; (job = jobs.shift());) for (let i = 0; i < TRIES && !(await visit(...job)); i++); })); } finally { await browser.close(); server?.kill(); }
-for (const path of PAGES) for (const name of [CRY, UNSENT]) if (![...wrong].some((w) => w.startsWith(`${path}, ${name}`)) && ![...looks.keys()].some((l) => l.startsWith(`${path}, ${name}, `))) wrong.add(`${path}, ${name}: Chrome never kept this page in ${TRIES} tries, so nothing is proven. ${[...why].map(([reason, n]) => `${reason} ${n} times`).join(', ')}`);
+for (const path of PAGES) for (const name of path === '/' ? [CRY, MAYBE, UNSENT, WAITING] : [CRY, MAYBE, UNSENT]) if (![...wrong].some((w) => w.startsWith(`${path}, ${name}`)) && ![...looks.keys()].some((l) => l.startsWith(`${path}, ${name}, `))) wrong.add(`${path}, ${name}: Chrome never kept this page in ${TRIES} tries, so nothing is proven. ${[...why].map(([reason, n]) => `${reason} ${n} times`).join(', ')}`);
 const said = `${all} times back to ${PAGES.length} kinds of pages, ${kept} of them out of the browser's memory, in ${Math.round((performance.now() - started) / 1000)} seconds`;
 console.log(wrong.size ? `${[...wrong].join('\n')}\n${wrong.size} wrong, ${said}` : `Nothing typed and no number to call comes back: ${said}`);
 if (process.env.WHY) console.log([...why].map(([reason, n]) => `not kept: ${reason}, ${n} times`).join('\n') || 'Every page was kept');

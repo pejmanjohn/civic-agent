@@ -82,6 +82,8 @@ const USES: Record<string, string> = {
   building:
     "construction capital projects project infrastructure building buildings budget",
   biggest: "biggest largest most money budget priorities tax taxes goes",
+  budget:
+    "budget budgets budgeted total overall government plan plans planned planning approved adopted fiscal big large size next coming upcoming biggest largest expense part breakdown",
   spending:
     "budget budgets budgeted money total overall government tax taxpayer taxpayers dollars expenses expenditures",
   interest: "interest debt debts bonds loans payments",
@@ -165,6 +167,7 @@ for (const id of [
   "building",
   "biggest",
   "spending",
+  "budget",
   "interest",
   "per-student",
 ])
@@ -212,6 +215,8 @@ for (const [id, more] of Object.entries({
   water: "watr okay",
 }))
   USES[id] += " " + more;
+for (const id of ["police", "fire", "parks", "libraries"])
+  USES["budget-" + id] = `${USES.budget} ${USES[id]}`;
 for (const id of [
   "share",
   "rise",
@@ -259,15 +264,22 @@ const stem = (w: string) =>
   w.length > 4 ? w.replace(/(?:ies|es|s|ing|ed)$/, "").slice(0, 7) : w;
 const stems = (words: Iterable<string>) => new Set([...words].map(stem));
 
-/** "What is Woodbine, NJ's budget": the state owns nothing there. */
+/** The question itself, without how somebody wants it said. And "what is Woodbine, NJ's budget": the state owns nothing there. */
 export const owned = (typed: string) =>
-  typed.replace(
+  withoutManner(typed).replace(
     /((?!(?:Is|Are|What|Whats|How|Does|Do|Did|Has|Was)\b)\b[A-Z][\w.’'-]+,?\s+|,\s*)([A-Z]{2}|[A-Z][a-z]+(?: [A-Z][a-z]+)?)['’]s?\b/g,
     (all, before: string, state: string) =>
       CODES.test(state) || (before.includes(",") && stateIn(state))
         ? before + state
         : all,
   );
+/** How somebody wants it said. "MPLS budget in plain English" asks for the city's budget, and "English" is no subject in school there. */
+const MANNER =
+  /,?\s*\b(?:(?:explain(?:ed)?|say it|put it)\s+(?:it\s+|that\s+|this\s+)?(?:to me\s+)?)?(?:in|with|using)\s+(?:very\s+)?(?:plain|simple|basic|normal|everyday|easy)\s+(?:english|words|terms|language)(?:\s+(?:please|pls|plz))?(?!\p{L})|,?\s*\benglish\s+(?:please|pls|plz)(?!\p{L})|,?\s*\b(?:explain(?:ed)?\s+(?:it\s+|that\s+|this\s+)?(?:to me\s+)?)?(?:like\s+i[\s'’]?a?m\s+(?:5|five|a kid|a child|dumb|stupid)|for\s+(?:a\s+)?dumm(?:y|ies))(?!\p{L})|\b(?:eli5|tl;?dr)\b/giu;
+const withoutManner = (typed: string) => {
+  const rest = typed.replace(MANNER, " ").replace(/\s+([,.;:!?])/g, "$1").replace(/\s+/g, " ").trim();
+  return /\p{L}{2}/u.test(rest) ? rest : typed;
+};
 /** What somebody says about themselves beside a whole question: "Mine just went up 300." It asks nothing. */
 export function core(typed: string): string {
   const text = typed

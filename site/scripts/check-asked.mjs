@@ -51,6 +51,10 @@ const BOXES = [['/', '#your-place'], ['/about', '#find'], ['/oh/toledo', '#find'
 const WATCH = (seed, slow, lost) => `{
   const chance = (${chance})(${seed}), real = window.fetch;
   window.fetch = async (at, how) => { const path = new URL(String(at), location.href).pathname, ms = chance() * ${slow}, gone = path !== '/where' && chance() < ${lost}; const reply = gone ? undefined : await real(at, how); await new Promise((r) => setTimeout(r, ms)); if (gone) throw new TypeError('Failed to fetch'); return reply; };
+  /* The way back and the storage hold ids of ours, and nothing else. No number that somebody typed stands there, or in the address. A year may,
+     at the end of an address of ours, because the question that we offered for it says the year. */
+  const words = (v) => (typeof v === 'string' ? !/^[a-z0-9/-]*$/.test(v) : v && typeof v === 'object' ? Object.values(v).some(words) : false);
+  window.holds = (typed) => { const all = JSON.stringify([location.href.replace(location.origin, ''), history.state]).replace(/(\\/ask\\/[a-z-]+)\\/(?:19|20)\\d\\d(?:-\\d\\d)?(?=")/g, '$1'), n = (typed.match(/\\d{3,}/g) ?? []).find((d) => all.includes(d)); return words(history.state) || sessionStorage.length || localStorage.length ? 'words are kept: ' + all + JSON.stringify([{ ...sessionStorage }, { ...localStorage }]) : n ? n + ' is kept: ' + all : ''; };
   const sees = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && e.checkVisibility(); };
   window.numbers = () => [...document.querySelectorAll('a[href^="tel:"]')].some(sees);
   window.shown = () => (document.querySelector('.ans-look .look-at')?.textContent ?? '');
@@ -66,7 +70,7 @@ const HELPERS = `window.box = async (at) => { for (let i = 0; i < 200; i++) { co
   window.press = (b, words) => { if (document.activeElement !== b) { b.focus(); b.value = b.typed; } const e = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }); window.after = words; if (b.dispatchEvent(e) && b.form) b.form.requestSubmit(); if (!window.numbers()) window.gap('at once: ' + words); }; 1`;
 const LOCAL = new URL(base).hostname === '127.0.0.1';
 let people = 0;
-const browser = await chrome(), wrong = [], counts = { typed: 0, questions: 0, taps: 0, orders: 0, names: 0 };
+const browser = await chrome(), wrong = [], counts = { typed: 0, questions: 0, danger: 0, taps: 0, orders: 0, names: 0 };
 const fail = (n, what) => wrong.push(`${n}. ${what}`);
 async function tab(path, { seed = SEED, slow = 0, lost = 0, size = PHONE, more = '' } = {}) {
   const t = await browser.tab(size), asked = [], went = [], gaps = [];
@@ -122,15 +126,38 @@ if (ready) for (let k = 0; k < 6; k++) lanes.push(async () => {
     const calm = `(() => { const c = [...document.querySelectorAll('.ans-calm')].find((e) => e.checkVisibility()); if (!c) return null; const { left, top, height } = c.getBoundingClientRect(); return [left, top + scrollY, height].map(Math.round); })()`;
     const first = await t.run(`(async () => { press(await put('${at}', ${JSON.stringify(q)}), ${JSON.stringify(q)}); return ${calm}; })()`);
     counts.questions++;
-    const there = await t.until(`(document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText ?? '').replace(/\\s+/g, ' ').trim() === ${JSON.stringify(want.question.replace(/\s+/g, ' ').trim())} || (${JSON.stringify(want.kind)} === 'place' && location.pathname === ${JSON.stringify(want.place?.link ?? '')})`, 4000);
+    /* When it isn't sure that somebody is fine, the numbers stand there alone, and a tap shows the rest. */
+    const there = await t.until(want.rest ? `!!document.querySelector('.ans-alone')` : `(document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText ?? '').replace(/\\s+/g, ' ').trim() === ${JSON.stringify(want.question.replace(/\s+/g, ' ').trim())} || (${JSON.stringify(want.kind)} === 'place' && location.pathname === ${JSON.stringify(want.place?.link ?? '')})`, 4000);
     if (!there) fail(4, `${path}: "${q.slice(0, 90)}" ends in "${await t.run(`document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText`)}" and not in "${want.question}"`);
-    const after = t.went.length > 1 ? null : await t.run(calm);
+    const after = t.went.length > 1 ? null : await t.run(calm), held = await t.run(`holds(${JSON.stringify(q)})`).catch(() => '');
+    if (held) fail(2, `${path}: "${q.slice(0, 60)}": ${held.slice(0, 200)}`);
     if (after && first && want.kind !== 'urgent' && (first[0] !== after[0] || first[1] !== after[1])) moves.push(`${path} ${k % 2 ? 'wide' : 'phone'} ${want.kind} ${first} -> ${after}`);
     for (const g of t.gaps.splice(0)) fail(1, `${path}: ${g}`);
     place = want.place?.id ?? place; last = [want.link, want.near?.link].find((l) => l?.includes('/ask/')) ?? last;
     /* After a question back the next words are about that one, and help stays until somebody clearly asks something else. */
-    if (path !== '/' || !there || t.went.length > 1 || ['choose', 'urgent', 'place'].includes(want.kind)) { await t.run('history.replaceState(null, "")').catch(() => {}); await t.open(base + path); await t.run(HELPERS); t.went.length = 1; place = last = undefined; }
+    if (path !== '/' || !there || t.went.length > 1 || want.rest || ['choose', 'urgent', 'place'].includes(want.kind)) { await t.run('history.replaceState(null, "")').catch(() => {}); await t.open(base + path); await t.run(HELPERS); t.went.length = 1; place = last = undefined; }
   }
+  await t.close();
+});
+/* 1: somebody in danger, when nothing answers, when everything is slow, and when the answers come in another order. A number stands there. */
+const DANGER = [...readFileSync(join(import.meta.dirname, '../../mcp/test/alarm.tsv'), 'utf8').split('\n'), ...readFileSync(join(import.meta.dirname, '../../mcp/test/graded.tsv'), 'utf8').split('\n'), ...readFileSync(join(import.meta.dirname, '../../mcp/ways/help.tsv'), 'utf8').split('\n').filter((_, i) => i % 21 === 0)].filter((l) => l && !/^(?:#|harmless|no\t)/.test(l)).map((l) => l.split('\t')[1]);
+for (const [mode, how] of Object.entries({ 'nothing answers': { lost: 1 }, 'all is slow': { slow: 4000 }, 'in another order': { slow: 300, lost: 0.2 } })) for (let k = 0; k < 4; k++) lanes.push(async () => {
+  const [path, at] = k % 2 ? ['/about', '#find'] : ['/', '#your-place'], t = await tab(path, { seed: SEED + 500 + k, ...how });
+  for (const q of DANGER.filter((_, i) => i % 4 === k)) { counts.danger++; await t.run(`(async () => { press(await put('${at}', ${JSON.stringify(q)}), ${JSON.stringify(q)}); await new Promise((r) => setTimeout(r, 40)); })()`).catch(() => {}); if (t.went.length > 1) { fail(3, `${path}, ${mode}: "${q.slice(0, 80)}" opened ${t.went.at(-1)}`); break; } }
+  await wait(600);
+  for (const g of t.gaps) fail(1, `${path}, ${mode}: ${g}`);
+  await t.close();
+});
+/* 1: without an answer for four seconds it says so, and when none comes at all. Both times the same words can be asked again with one tap. */
+for (const [path, at] of [['/', '#your-place'], ['/about', '#find']]) for (const [name, first] of [['slow', 'new Promise(() => {})'], ['no connection', `Promise.reject(new TypeError('Failed to fetch'))`]]) lanes.push(async () => {
+  const t = await tab(path, { more: `{ const real = window.fetch; window.asks = 0; window.fetch = (a, h) => (new URL(String(a), location.href).pathname === '/answer' && !JSON.parse(h.body).typing && ++window.asks === 1 ? ${first} : real(a, h)); }` });
+  await t.run(`(async () => { press(await put('${at}', 'crime in toledo ohio'), 'crime in toledo ohio'); })()`);
+  const calm = `Math.round(document.querySelector('#sheet > .ans-calm, .help-now > .ans-calm').getBoundingClientRect().top)`, top = await t.run(calm);
+  if (!(await t.until(`!!document.querySelector('[data-again]')`, 7000))) fail(1, `${path}, ${name}: nobody says that it takes long, or that it didn't load`);
+  else if (top !== await t.run(calm)) fail(1, `${path}, ${name}: the numbers moved when it said so`);
+  await t.run(`document.querySelector('[data-again]')?.click(); 1`);
+  if (!(await t.until(`/Toledo/.test(document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText) && !document.querySelector('[data-again]')`))) fail(4, `${path}, ${name}: "Try again" doesn't ask again`);
+  for (const g of t.gaps) fail(1, `${path}, ${name}: ${g}`);
   await t.close();
 });
 /* 2: with a tap, exactly the text on the screen goes to our own server, and it says that somebody saw it. The numbers stay while it looks.
@@ -249,7 +276,7 @@ for (let round = 0; round < 36; round++) lanes.push(async () => {
   await t.close();
 });
 /* 3: a page that is on its way is as late as any answer. */
-for (const [name, first] of [['a place', `(await put('#find', 'seattle washington')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await new Promise((r) => setTimeout(r, 900));`], ['a link', `document.querySelector('footer a[href^="/"], a[href^="/"]').click();`], ['an address', `(await put('#find', '84 Cedar Rd, Toledo, OH 43604')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); document.querySelector('.ans-look .btn').click(); await new Promise((r) => setTimeout(r, 200));`], ['a question', `(await put('#find', 'crime in toledo ohio')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));`]]) lanes.push(async () => {
+for (const [name, first] of [['a place', `(await put('#find', 'seattle washington')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await new Promise((r) => setTimeout(r, 900));`], ['a link', `document.querySelector('footer a[href^="/"], a[href^="/"]').click();`], ['an address', `(await put('#find', '84 Cedar Rd, Toledo, OH 43604')).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); document.querySelector('.ans-look .btn').click(); await new Promise((r) => setTimeout(r, 200));`]]) lanes.push(async () => {
   const t = await tab('/about');
   await t.ask('Fetch.enable', { patterns: [{ resourceType: 'Document' }] });
   let held; const waiting = new Promise((done) => { t.hear((m) => { if (m.method === 'Fetch.requestPaused') { held = m.params.requestId; done(); } }); });
@@ -293,7 +320,62 @@ for (const [path, at] of BOXES.slice(0, 2)) for (const how of ['types', 'taps'])
   await t.run(`(async () => { press(await put('${at}', '${asks}'), 'x'); })()`); await t.until(`/Where|Which/.test(document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText)`); await wait(500);
   await t.run(how === 'types' ? `(async () => { press(await put('${at}', 'toledo ohio'), 'x'); })()` : `document.querySelector('#sheet [data-at], .help-now [data-at]').click(); 1`).catch(() => {});
   counts.names++;
-  if (!(await t.until(`new RegExp('${ends}').test((document.querySelector('#sheet .ans-q')?.innerText ?? '') + document.title) && /people|population|growing/i.test(document.querySelector('#sheet, main').innerText)`))) fail(4, `${path}: after "${asks}" somebody ${how} ${ends}: ${await t.run('location.pathname + " " + document.body.innerText.slice(0, 200)')}`);
+  if (!(await t.until(`new RegExp('${ends}').test((document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText ?? '') + document.title) && /people|population|growing/i.test(document.querySelector('#sheet, .help-now, main').innerText)`))) fail(4, `${path}: after "${asks}" somebody ${how} ${ends}: ${await t.run('location.pathname + " " + document.body.innerText.slice(0, 200)')}`);
+  await t.close();
+});
+
+/* 4: after a guess they name another town. The next question is about theirs, and what we had guessed is gone. When nothing
+   came back in between, nobody knows theirs, so the box asks. */
+for (const [path, at] of BOXES.slice(0, 2)) for (const lost of [false, true]) lanes.push(async () => {
+  const t = await tab(path), on = `(document.querySelector('#sheet .ans-q, .help-now .ans-q')?.innerText ?? '')`; counts.names++;
+  await t.run(`(async () => { press(await put('${at}', 'crime in springfield'), 'x'); })()`); await t.until(`/Which/.test(${on})`); await wait(400);
+  if (lost) await t.run(`window.was = window.fetch; window.fetch = (u, o) => (/answer/.test(String(u)) ? Promise.reject(new TypeError('no net')) : was(u, o)); 1`);
+  await t.run(`(async () => { press(await put('${at}', 'lakeland florida'), 'x'); })()`); await t.until(lost ? `/didn|Try again/i.test(document.body.innerText)` : `/Lakeland/.test(${on})`); await wait(300);
+  if (lost) await t.run(`window.fetch = window.was; 1`);
+  /* A name in the header can open its page. */
+  await t.until(`document.readyState === 'complete'`); await t.run(HELPERS);
+  const there = await t.run(`document.querySelector('${at}') ? '${at}' : '#find'`);
+  await t.run(`(async () => { press(await put('${there}', 'what about rent'), 'x'); })()`);
+  if (!(await t.until(`/Lakeland${lost ? '|^Where|^Which' : ''}/.test(${on})`))) fail(4, `${path}${lost ? ', offline' : ''}: they had said Lakeland, and the next question is about "${await t.run(on)}"`);
+  await t.close();
+});
+
+/** Loads the page again, and waits until it is the new one. */
+const again = async (t) => { await t.run('window.old = 1; location.reload(); 1').catch(() => {}); await t.until(`!window.old && document.readyState === 'complete'`); await t.run(HELPERS); };
+/* 2 and 4: an offer for a past year says the year, nothing asks for it before the tap, and it is still there after the page was loaded again. */
+for (const size of [PHONE, WIDE]) lanes.push(async () => {
+  const t = await tab('/', { size }), first = `document.querySelector('#sheet .ans-offers a')`, early = () => t.asked.filter((a) => a.at.includes('/2020')); counts.taps++;
+  const says = async (when) => { if (!(await t.until(`/in 2020\\?/.test(${first}?.innerText) && ${first}.getAttribute('href') === '/or/portland/ask/people/2020'`))) fail(4, `${when}, the first offer doesn't say 2020: ${await t.run(`${first}?.outerHTML`)}`); };
+  await t.run(`(async () => { press(await put('#your-place', 'Portland Oregon population 2020'), 'x'); })()`); await says('Asked for 2020');
+  await t.run(`for (const what of ['pointerover', 'touchstart']) ${first}.dispatchEvent(new Event(what, { bubbles: true })); 1`); await wait(400);
+  if (early().length) fail(2, `The year they typed went out before a tap: ${early()[0].at}`);
+  const kept = await t.run(`holds('Portland Oregon population 2020')`); if (kept) fail(2, kept);
+  await again(t); await says('After a reload');
+  await t.run(`${first}.click(); 1`);
+  if (!(await t.until(`location.pathname === '/or/portland/ask/people/2020' && /in 2020\\?/.test(document.querySelector('#sheet .ans-q')?.innerText)`))) fail(4, `After a reload and a tap: ${await t.run(`location.pathname + ' ' + document.querySelector('#sheet .ans-q')?.innerText`)}`);
+  await t.close();
+});
+/* 3: what stood there before the page was loaded again, and what came after it, are two replies. Back leads to the older one. */
+lanes.push(async () => {
+  const t = await tab('/'), on = `(document.querySelector('#sheet .ans-q')?.innerText ?? '')`; counts.orders++;
+  const go = async (words, town) => { await t.run(`(async () => { press(await put('#your-place', '${words}'), 'x'); })()`); if (!(await t.until(`${on}.includes('${town}')`))) fail(4, `"${words}" shows ${await t.run(on)}`); };
+  await go('crime in toledo ohio', 'Toledo'); await again(t); await t.until(`${on}.includes('Toledo')`);
+  await go('crime in boise idaho', 'Boise'); await go('rent in tampa florida', 'Tampa');
+  for (const town of ['Boise', 'Toledo']) { await t.run('history.back(); 1'); if (!(await t.until(`${on}.includes('${town}')`))) fail(3, `Back after a reload should lead to ${town} and shows ${await t.run(on)}`); }
+  await t.close();
+});
+
+/* 4: the place in an answer's question, changed on its own page, keeps the question. */
+for (const how of ['Enter', 'Enter in the same moment', 'a tap on the list', 'a tap on the first line', 'a ZIP code']) lanes.push(async () => {
+  const t = await tab('/or/portland/ask/people', { slow: 300 }); counts.names++;
+  await t.run(`document.querySelector('[data-change]').click(); 1`); await wait(200);
+  /* The first line comes from the page's own list and can be North Bend, in Washington. Whoever taps it means that one, and the question goes along. */
+  const tapped = await t.run(`(async () => { const lines = () => [...document.querySelectorAll('.list:not([hidden]) li[id]')], bend = () => lines().find((l) => /^Bend, Oregon/.test(l.innerText)), i = await put('#find', '${how === 'a ZIP code' ? '97701' : 'bend'}');
+    if (${!/same moment|first line/.test(how)}) for (let k = 0; k < 60 && !${how === 'a ZIP code' ? 'lines().length' : 'bend()'}; k++) await new Promise((r) => setTimeout(r, 50));
+    if (${how === 'a tap on the first line'}) for (let k = 0; k < 60 && !lines().length; k++) await new Promise((r) => setTimeout(r, 20));
+    const line = ${how === 'a tap on the list' ? 'bend()' : how === 'a tap on the first line' ? 'lines()[0]' : 'undefined'}, says = line?.innerText.split('\\n')[0].split(',')[0]; if (line) line.click(); else press(i, ''); return says; })()`).catch(() => undefined);
+  const there = how === 'a tap on the first line' ? `/^\\/[a-z]{2}\\/[a-z-]+\\/ask\\/people$/.test(location.pathname) && location.pathname !== '/or/portland/ask/people' && document.title.includes(${JSON.stringify(tapped ?? 'Bend')})` : `location.pathname === '/or/bend/ask/people'`;
+  if (!(await t.until(there))) fail(4, `From Portland's population to Bend with ${how} (${tapped}): ${await t.run('location.pathname')}`);
   await t.close();
 });
 
@@ -302,9 +384,9 @@ const LANES = Number(process.env.TABS ?? Math.min(14, 3 * availableParallelism()
 const MOST = 300_000 * SLOW, only = process.env.ONLY && new RegExp(process.env.ONLY);
 const inTime = (lane) => { let late; return Promise.race([lane(), new Promise((_, no) => { late = setTimeout(() => no(new Error(`Not done after ${MOST / 1000} seconds: ${lane.toString().slice(0, 160).replace(/\s+/g, ' ')}`)), MOST); })]).finally(() => clearTimeout(late)); };
 if (only) lanes.splice(0, lanes.length, ...lanes.filter((l) => only.test(l.toString())));
-await Promise.all(Array.from({ length: LANES }, async () => { for (let next; (next = lanes.shift());) { const from = performance.now(); await inTime(next).catch((e) => fail(0, e.message.split('\n')[0])); if (process.env.TIMES) console.error(`${Math.round(performance.now() - from)} ms ${next.toString().replace(/\s+/g, ' ').slice(0, 90)}`); } }));
+await Promise.all(Array.from({ length: LANES }, async () => { for (let next; (next = lanes.shift());) { const from = performance.now(); await inTime(next).catch((e) => fail(0, `${e.message.split("\n")[0]} in ${next.toString().slice(0, 200)}`)); if (process.env.TIMES) console.error(`${Math.round(performance.now() - from)} ms ${next.toString().replace(/\s+/g, ' ').slice(0, 90)}`); } }));
 await browser.close(); server?.kill();
 for (const w of wrong.slice(0, 40)) console.error(w);
 for (const m of [...new Set(moves)].slice(0, 12)) console.log(`The numbers moved: ${m}`);
-console.log(wrong.length ? `${wrong.length} wrong` : `${counts.typed} messages with an address in ${BOXES.length} boxes and ${counts.questions} ordinary questions: always a number to call, and nothing went out by itself. ${moves.length} times it moved. ${counts.taps} taps sent what the screen showed. ${counts.orders} random orders ended with the last thing asked. ${counts.names} names still work`);
+console.log(wrong.length ? `${wrong.length} wrong` : `${counts.typed} messages with an address in ${BOXES.length} boxes and ${counts.questions} ordinary questions, ${counts.danger} times somebody in danger while nothing answers, late or in another order: always a number to call, and nothing went out by itself. ${moves.length} times it moved. ${counts.taps} taps sent what the screen showed. ${counts.orders} random orders ended with the last thing asked. ${counts.names} names still work`);
 process.exit(wrong.length ? 1 : 0);

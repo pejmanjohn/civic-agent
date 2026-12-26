@@ -233,6 +233,8 @@ for p in places:
     if p.kind == "school" and n:
         size = n // 6
         made += [(pk, 4, 1, 9, size, 50), (pk, 4, 1, 8, round(size * (0.8 + pk % 41 / 100)), 50), (pk, 5, 1, 10, 9000 + pk % 9000, 50)]
+# The country as a whole, because people ask about it, too.
+made += [(ids["us"], 2, 1, 3, 331_000_000, 50), (ids["us"], 2, 1, 5, 342_000_000, 50), (ids["us"], 6, 1, 11, 1300, 50)]
 # North Carolina's counties keep their schools under the system's own name, and Buncombe County has two.
 for place, category, size in [("nc/wake-county", 6, 160000), ("nc/buncombe-county", 7, 21000), ("nc/buncombe-county", 8, 4000)]:
     made += [(ids[place], 4, category, 9, size, 50), (ids[place], 4, category, 8, size * 0.9, 50), (ids[place], 9, category, 9, 15.2, 50), (ids[place], 5, category, 10, 11000, 50)]

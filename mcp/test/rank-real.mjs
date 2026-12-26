@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import assert from "node:assert/strict";
-import { connect } from "./client.mjs";
+import { listLater } from "../src/straight.ts";
+import { topicOf } from "../src/asks.ts";
+import { connect, url } from "./client.mjs";
 const { call } = await connect();
 const db = new DatabaseSync("../build/wa.db", { readOnly: true });
 const base = { kind: "city", measure_id: "wa/spending-cities-and-counties/sao_spending", period: "2024" };
@@ -96,4 +98,25 @@ test("a year that only the states have gives the latest one of the counties", as
   });
   assert.ok(r.rows.length && r.period < "2026");
   assert.match(r.warnings[0], /^No county here has a figure for 2026\. This ranks 20\d\d/);
+});
+// Each request is from somebody else, because one visitor can open only so many lists in a minute.
+let visitors = 0;
+const page = async (path) => { const r = await fetch(new URL(`${path}.json`, url), { headers: { "CF-Connecting-IP": `10.7.${++visitors >> 8}.${visitors & 255}` } }); return r.ok ? r.json() : undefined; };
+test("every list of the states that the box offers unread is there after the tap", async () => {
+  const lists = [...topicOf.values()].flatMap((t) => ["most", "least"].map((order) => listLater(t, `${order}-states`))).filter(Boolean);
+  assert.ok(lists.length > 50, String(lists.length));
+  for (const { link, question } of lists) {
+    const a = await page(link);
+    assert.deepEqual([a?.kind, a?.question, a?.link], ["answer", question, link], link);
+  }
+});
+test("an address with a year opens a question with that year, whatever it is about", async () => {
+  let years = 0;
+  for (const id of topicOf.keys()) for (const [place, year] of [["or/portland", "2023"], ["ok/tulsa-county", "2020"], ["oh", "2021"], ["oh/schools/akron-city", "2021"]]) {
+    const a = await page(`/${place}/ask/${id}/${year}`);
+    if (a?.kind !== "answer" || !a.link) continue;
+    assert.equal(/\/\d{4}(?:-\d\d)?$/.test(a.link), / in (?:fall |the )?(?:19|20)\d\d\b.*\?$/.test(a.question), `${a.link}: ${a.question}`);
+    if (/\/\d{4}$/.test(a.link)) years++;
+  }
+  assert.ok(years > 30, String(years));
 });

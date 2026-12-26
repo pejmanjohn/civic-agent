@@ -1,5 +1,6 @@
 /* One question, said five ways. All five have to mean the same thing. {p} is a place, as people call it. The first way is
-   plain, and the others use other words, no question mark, and the spelling mistakes that people make. */
+   plain, and the others use other words, no question mark, and the spelling mistakes that people make. "Budget" isn't among them:
+   it is what a place plans to spend, and test/budget.test.mjs holds it. */
 
 const cities =
   "Tulsa, Oklahoma=ok/tulsa|Butte, Montana=mt/butte-silver-bow|Tacoma, WA=wa/tacoma|NYC=ny/new-york|Haines, Alaska=ak/haines-borough|Philly=pa/philadelphia|Boise=id/boise|Columbus Ohio=oh/columbus|St. Louis=mo/st-louis|Anaconda, Montana=mt/anaconda-deer-lodge|Baton Rouge=la/baton-rouge|Fargo ND=nd/fargo|Cook County, Illinois=il/cook-county|King County, Washington=wa/king-county|Yakima=wa/yakima|Macon, Georgia=ga/macon-bibb|Marfa, Texas=tx/marfa|Buffalo, New York=ny/buffalo";
@@ -18,7 +19,7 @@ export const wordings = [
     says: [
       "How much does {p} spend on police?",
       "what do the cops cost in {p}",
-      "{p} police budget",
+      "{p} police spending",
       "price of policing per person in {p}",
       "how much money goes to law enforcment in {p}",
     ],
@@ -30,9 +31,9 @@ export const wordings = [
     says: [
       "Is {p} spending more or less on police?",
       "has police spending gone up in {p}",
-      "{p} cops budget over time",
+      "{p} cops spending over time",
       "are we paying more for police than before in {p}",
-      "is the polise budget growing in {p}?",
+      "is the polise spending growing in {p}?",
     ],
     places: some(cities, 0, 3, 6, 7, 11),
   },
@@ -41,7 +42,7 @@ export const wordings = [
     says: [
       "How much does {p} spend on fire protection?",
       "what does the fire department cost {p}",
-      "{p} firefighters budget",
+      "{p} firefighters spending",
       "cost of firefighting per resident {p}",
       "how much is spent on the fire deparment in {p}",
     ],
@@ -53,7 +54,7 @@ export const wordings = [
       "How much does {p} spend on roads?",
       "street spending in {p}",
       "what do streets cost {p} per person",
-      "{p} road budget",
+      "{p} road spending",
       "how much does {p} pay for its raods",
     ],
     places: some(cities, 0, 5, 7, 11, 12, 13),
@@ -63,7 +64,7 @@ export const wordings = [
     says: [
       "How much does {p} spend on libraries?",
       "what does the library cost in {p}",
-      "{p} library budget",
+      "{p} library spending",
       "cost of the public library per person, {p}",
       "money for the libary in {p}",
     ],
@@ -74,7 +75,7 @@ export const wordings = [
     says: [
       "How much does {p} spend on parks?",
       "what do parks and rec cost in {p}",
-      "{p} parks and recreation budget",
+      "{p} parks and recreation spending",
       "how much goes to parks per resident in {p}",
       "park spendng {p}",
     ],
@@ -84,7 +85,7 @@ export const wordings = [
     topic: "spending",
     says: [
       "How much does {p} spend?",
-      "what is the total budget of {p}",
+      "what is the total spending of {p}",
       "total spending in {p}",
       "how much money does {p} spend in all",
       "overall expenditures {p}",
@@ -97,7 +98,7 @@ export const wordings = [
       "What does {p} spend the most on?",
       "where does the money go in {p}",
       "{p} biggest expense",
-      "what is the largest part of the budget in {p}",
+      "what is the largest part of the spending in {p}",
       "where do our tax dollars go in {p}",
     ],
     places: some(cities, 0, 5, 6, 7, 12),

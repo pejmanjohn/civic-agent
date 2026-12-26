@@ -13,7 +13,8 @@ const PLACES = [
   new RegExp(String.raw`^${NUMBER}\s+(?:${WORD}\s+){1,5}?(?:${MAYBE})\b\.?${REST}`, 'iu'),
   /* No kind of street, but a ZIP code or a city and a state at the end: 200 The Embarcadero, San Francisco, CA */
   new RegExp(String.raw`^${NUMBER}\s+(?:${WORD},?\s+){1,9}\d{5}(?:-\d{4})?\s*$`, 'iu'),
-  new RegExp(String.raw`^${NUMBER}\s+(?:${WORD}\s+){0,5}${WORD},\s*[\p{L}.' -]+,?\s+[a-z]{2}\s*$`, 'iu'),
+  /* "School District 1 changed, beside others like it" ends in no state. */
+  new RegExp(String.raw`^${NUMBER}\s+(?:${WORD}\s+){0,5}${WORD},\s*[\p{L}.' -]+,?\s+(?!it\b)[a-z]{2}\s*$`, 'iu'),
 ];
 /** Words that a question has and a street doesn't: "2024 spending on road repairs", "3 people a day". */
 const ASKS = /\b(?:whats?|who|whos|hows?|wheres?|why|when|which|does|did|are|is|was|were|has|have|per|for|on|than|more|less|spen[dt]\w*|budget|tax(?:es)?|crimes?|people|residents|students|teachers|cities|towns|counties|states|years?|days?|months?|degrees|percent|million|billion|dollars|votes?|killed|largest|biggest|most|least)\b/iu;
@@ -93,12 +94,17 @@ export function withoutStreet(text: string): { address: string } | { words: stri
   const words = withoutNumbers(`${before.replace(/[\s,]*\b(?:at|in|for|near|on|of|by|outside|around)\s*$/iu, '')}${TOWN.test(rest) ? ` in ${rest}` : ''}`).trim();
   return streetAddress(words) || startsLikeAddress(words) ? { address } : { words };
 }
+/** The town and the state after a street. What comes then is a sentence of its own: "12 Oak St Toledo OH he took my keys". */
+const STATE = 'a[klrz]|c[aot]|d[ce]|fl|g[au]|hi|i[adln]|k[sy]|la|m[adeinost]|n[cdehjmvy]|o[hkr]|p[ar]|ri|s[cd]|t[nx]|ut|v[ait]|w[aivy]';
+const CITY = new RegExp(String.raw`^[\s,]*(?:\p{L}[\p{L}.'’-]*[\s,]+){1,3}?(?:${STATE})\b(?:[\s,]+\d{5}(?:-\d{4})?\b)?(?=[\s,]+\p{L})`, 'iu');
+/** "Toledo OH" and "Boise ID 83702", and nothing else. */
+export const isTownAlone = (text: string) => new RegExp(String.raw`^[\s,]*(?:\p{L}[\p{L}.'’-]*[\s,]+){1,3}?(?:${STATE})\b[\s,]*(?:\d{5}(?:-\d{4})?)?[\s.]*$`, 'iu').test(text) && !TELLS.test(`${text} `) && !/\b(?:help|let|get|follow\w*|hurt\w*|hit\w*|is|are|will|can|please|love\w*|hate\w*|talks?|me(?=\s+\S)|a(?= mi$))\b/iu.test(text);
 /** What stands around a street, without it and without any number, for the one question whether somebody needs help: "he took my
     keys im at 12 Oak St please". Nothing when a part of a street could be left. */
 export function besideStreet(text: string): string {
   const address = streetAddress(text);
   if (!address) return startsLikeAddress(text) ? '' : withoutNumbers(text);
-  const street = PLACES.map((p) => p.exec(address)?.[0]).find(Boolean) ?? address, around = `${text.slice(0, text.indexOf(address))} . ${address.slice(street.length)}`;
+  const street = PLACES.map((p) => p.exec(address)?.[0]).find(Boolean) ?? address, around = `${text.slice(0, text.indexOf(address))} . ${address.slice(street.length).replace(CITY, '$& . ')}`;
   /* No number stays but the two that somebody calls. */
   const words = around.replace(/\d+/g, (n, at: number) => (/^(?:911|988)$/.test(n) && around[at - 1] !== '-' && around[at + 3] !== '-' ? n : ' ')).replace(/\s+/g, ' ').trim();
   return hasStreet(words) ? '' : words;

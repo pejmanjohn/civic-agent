@@ -7,19 +7,20 @@ import { day } from "./congress.ts";
 import type { Databases } from "./data.ts";
 import { settled, type Loose } from "./find.ts";
 import { normalize } from "./lookup.ts";
-import { month } from "../../site/src/country/words.ts";
+import { its, month } from "../../site/src/country/words.ts";
 import { searched } from "./place.ts";
 import {
   bondVotes,
   byName,
   plannedFor,
+  type Plan,
   stateNumber,
   type StateNumber,
   type Votes,
 } from "./state-numbers.ts";
-import { linkTo } from "./straight.ts";
+import { askId, linkTo, tell } from "./straight.ts";
 import { oneTax } from "./taxes.ts";
-import { filler, lacking, type Period } from "./wording.ts";
+import { filler, lacking, spell, type Period } from "./wording.ts";
 import { nothing } from "./steady.ts";
 
 /* Some places have a file of their own, with more in it than the national records: Seattle's murders, a vote in Amherst. The
@@ -49,6 +50,7 @@ type Entry = {
   source_note: { title: string; text: string };
 };
 const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
 
 /** The kinds of record that can hold each thing. "How did Amherst vote on data centers" can be about its council. */
 const kinds: Record<string, string[]> = {
@@ -204,20 +206,28 @@ const titles: Record<string, (b: Book) => string> = {
   "school-deficit": (b) => `Do the schools in ${b.name} have a deficit?`,
   "crimes-solved": (b) => `Violent crimes solved in ${b.name}`,
 };
-/** "How much does Boise plan to spend on police in 2027?" is what somebody taps. "The police budget in Boise" is a heading. */
-function planned(b: Book, r: StateNumber, on = "") {
-  const year = /\d{4}/.exec(r.period)?.[0];
-  const past = year && +year < new Date().getFullYear();
-  return `How much ${past ? "did" : "does"} ${b.name} plan to spend${on && ` on ${on}`}${year ? ` in ${year}` : ""}?`;
+/** "How much does Boise plan to spend on police in 2027?" is what somebody taps. "The police budget in Boise" is a heading. One fund
+    of a city has the name that the city gives it: "How much is Portland’s General Fund budget for 2027?" */
+function planned(b: Book, r: StateNumber & { whole?: boolean }, on = "") {
+  const year = yearsIn(b)(r.period);
+  const now = new Date().getFullYear();
+  const past = +year.slice(0, 4) < now && +year.slice(-2) < now % 100;
+  const name = r.label.replace(/ by (?:area|agency|department)\b.*$/, "");
+  if (r.whole === false && !on)
+    return `How much ${past ? "was" : "is"} ${its(b.name)} ${/^[A-Z]\w* [A-Z]/.test(name) ? name : lower(name)} for ${year}?`;
+  return `How much ${past ? "did" : "does"} ${b.name} plan to spend${on && ` on ${on}`} in ${year}?`;
 }
+/** A school's money year 2027 is its school year 2026-27, and that is what people call it. */
+const yearsIn = (b: Book) => (period: string) =>
+  b.kind === "school" && /^FY\d{4}$/.test(period) ? `${+period.slice(2) - 1}-${period.slice(4)}` : yearOf(period);
 const THINGS: Record<string, string> = {
   police: "police",
   fire: "the fire department",
   parks: "parks",
   libraries: "libraries",
 };
-function told(id: string, r: StateNumber) {
-  const [now, when] = [shown(r, Math.abs(r.value)), yearOf(r.period)];
+function told(id: string, r: StateNumber, years = yearOf) {
+  const [now, when] = [shown(r, Math.abs(r.value)), years(r.period)];
   if (id === "school-deficit")
     return {
       word: r.value < 0 ? "Yes." : "No.",
@@ -225,7 +235,7 @@ function told(id: string, r: StateNumber) {
     };
   const before =
     r.before &&
-    `, and ${shown(r, r.before.value)} in ${yearOf(r.before.period)}`;
+    `, and ${shown(r, r.before.value)} in ${years(r.before.period)}`;
   return {
     say: `**${now}**${r.unit === "index" ? " out of 100" : ""} in ${when}${before ?? ""}.`,
   };
@@ -250,13 +260,15 @@ export async function stateFigure(
       : await stateNumber(env, b, id, missing.asked),
   );
 }
-function figure(b: Book, id: string, said: Answer, r?: StateNumber) {
+function figure(b: Book, id: string, said: Answer, r?: StateNumber | Plan) {
   const {
     definition: _,
     before: __,
     missed: ___,
+    whole: ____,
+    most: _____,
     ...row
-  } = r ?? ({} as Partial<StateNumber>);
+  } = (r ?? {}) as Partial<Plan>;
   return {
     subject: id,
     question: said.question,
@@ -286,27 +298,86 @@ function figure(b: Book, id: string, said: Answer, r?: StateNumber) {
   };
 }
 
+/* A budget is what a place plans to spend, and spending is what it spent. Whoever says "budget" gets the place's own newest one, and
+   whoever says "spent" gets what was spent. */
+
+/** Whether somebody says "budget" or asks what is planned. A budget hotel is a cheap one. */
+export function asksBudget(typed = "") {
+  const words = normalize(typed)
+    .split(" ")
+    .map((w) => spell(w, new Set()))
+    .join(" ");
+  return (
+    /\bbudget(?:s|ed|ing)?\b|\bspending plans?\b|\bappropriations?\b|\bplan(?:s|ned|ning)? (?:to|on) (?:spend|spending)\b/.test(words) &&
+    !/\bon an? (?:\w+ )?budget\b|\b(?:my|our|family|household|personal) budget\b|\bbudget (?:friendly|hotels?|motels?|inn|cars?|trucks?|rentals?|airlines?|travel|trip|wedding|meals?)\b/.test(words)
+  );
+}
+/** The subjects that a budget answers as a whole. A part of it, such as the police, has a line of its own or none. */
+const whole = new Set(["spending", "biggest", "budget"]);
+export const ofBudget = (b: Book, id: string) =>
+  whole.has(id) || (id === "per-student" && b.kind === "school") ? "budget" : Object.hasOwn(THINGS, id) ? `budget-${id}` : undefined;
+/** At /id/boise/ask/budget-police: what it is about. */
+export const budgetIn = (ask: string) =>
+  ask === "budget" ? "budget" : ask.startsWith("budget-") && Object.hasOwn(THINGS, ask.slice(7)) ? ask.slice(7) : undefined;
+/** What a definition says about the other numbers of its file, and nothing about this one. */
+const aside = /^(?:Same funds as|Latest enacted version|Total appropriations for)\b[^.]*\. /;
+/** The place's own newest budget, or the one of the year that somebody asked for. */
+export async function ownBudget(env: Databases, b: Book, id: string, asked?: Period) {
+  const ask = ofBudget(b, id);
+  if (!ask) return;
+  // Their school year 2026-27 is the money year 2027.
+  const want = asked?.school && b.kind === "school" ? { said: asked.said, year: asked.year.slice(0, 2) + asked.year.slice(-2) } : asked;
+  const then = want && (await plannedFor(env, b, id, want));
+  const r = then ?? (await plannedFor(env, b, id));
+  // What gets the most is only answered by a budget that lists its parts.
+  if (!r || (id === "biggest" && !r.most)) return;
+  const years = yearsIn(b);
+  const link = linkTo(b.id, ask, then ? years(r.period) : "");
+  const spent = tell(b, topicOf.get(ask === "budget" ? "spending" : id)!, "level");
+  const answer: Answer = {
+    ...baseFor(b, "budget", link),
+    more: [
+      ...(spent && !spent.lacks ? [{ question: spent.question, say: spent.say, link: spent.link }] : []),
+      ...next(b, ask === "budget" ? "spending" : id, undefined, { related: true }),
+    ],
+    ...(asked && !then && { instead: lacking(asked.said) }),
+    question: planned(b, r, r.category && (THINGS[id] ?? r.category.toLowerCase())),
+    ...told(id, r, years),
+    line: r.category
+      ? `Counted under “${r.label}”.`
+      : [r.most && `The largest part is “${r.most.name}”, with ${money(r.most.value)}.`, meant(r.definition.replace(aside, ""))].filter(Boolean).join(" "),
+    source: sourceOf(r),
+    as_of: years(r.period),
+  };
+  return { answer, figure: figure(b, "budget", answer, r), then: !!then };
+}
+/** Said over what was spent, when somebody asks for a budget that we don't have. The offers say it, too. */
+export const noBudget = (b: Book, id: string, year: string) =>
+  `We don’t have ${whole.has(id) ? `${its(b.name)} budget` : `what ${b.name} plans to spend on that`}. We have what was spent in ${year}.`;
+export const saysNoBudget = /We don’t have [^.]*(?:budget|plans to spend on that)\. We have what was spent in [^.]*\./;
+
 /** The number of exactly the year that somebody asked for, from the place's own budget or its state's file, when the country's
-    file has only other years. The address of its subject shows another year, so it leads to the place. */
+    file has only other years. A plan for a year that is over isn't what was spent in it. */
 export async function ofThatYear(
   env: Databases,
   b: Book,
   id: string,
   asked: Period,
+  typed?: string,
 ) {
-  const line = await plannedFor(env, b, id, asked);
-  const r = line ?? (await stateNumber(env, b, id, asked));
-  if (!r || r.missed) return;
-  const answer: Answer = {
-    ...numberFrom(b, id, r, `/${b.id}`),
-    ...(line?.category && {
-      question: planned(b, line, THINGS[id] ?? line.category.toLowerCase()),
-      line: `Counted under “${line.label}”.`,
-    }),
-  };
+  const coming = +asked.year.slice(0, 4) > new Date().getFullYear();
+  if (coming || asksBudget(typed)) {
+    const plan = await ownBudget(env, b, id, asked);
+    if (plan?.then) return plan;
+  }
+  const r = await stateNumber(env, b, id, asked);
+  if (!r || r.missed || isPlan(r)) return;
+  const answer = numberFrom(b, id, r, linkTo(b.id, askFor(id), yearOf(r.period)));
   return { answer, figure: figure(b, id, answer, r) };
 }
 
+/** "crime-rate" is the address of how much crime there is. A thing without a subject of its own has its own name. */
+const askFor = (id: string) => ((t) => (t ? askId(t, "level") : id))(topicOf.get(id));
 /** What a state's own file has for exactly this thing, in the box and at its address. */
 export async function fromState(
   env: Databases,
@@ -324,7 +395,7 @@ export async function fromState(
   const r = await stateNumber(env, b, id, missing.asked);
   return (
     r && {
-      ...numberFrom(b, id, r, linkTo(b.id, id)),
+      ...numberFrom(b, id, r, linkTo(b.id, id, missing.asked && !r.missed ? yearOf(r.period) : "")),
       ...(r.missed && { instead: lacking(missing.asked!.said) }),
     }
   );
@@ -345,8 +416,9 @@ function numberFrom(b: Book, id: string, r: StateNumber, link: string): Answer {
     ...baseFor(b, id, link),
     question:
       titles[id]?.(b) ??
-      (r.label === "Budgeted spending" ? planned(b, r) : `${r.label} in ${b.name}`),
+      (isPlan(r) ? planned(b, r) : `${r.label} in ${b.name}`),
     ...told(id, r),
+    ...(isPlan(r) && { instead: "We don’t have what was spent. This is what is planned." }),
     line: [
       r.reported &&
         `${count(r.reported)} were reported in ${yearOf(r.period)}.`,
@@ -356,14 +428,17 @@ function numberFrom(b: Book, id: string, r: StateNumber, link: string): Answer {
     ]
       .filter(Boolean)
       .join(" "),
-    source: {
-      name: r.publisher,
-      url: r.url,
-      page: `${publicBase}/${r.measure_id.split("/").slice(0, -1).join("/")}`,
-    },
+    source: sourceOf(r),
     as_of: yearOf(r.period),
   };
 }
+const sourceOf = (r: StateNumber) => ({
+  name: r.publisher,
+  url: r.url,
+  page: `${publicBase}/${r.measure_id.split("/").slice(0, -1).join("/")}`,
+});
+/** New Jersey's list has what its towns plan. Where nobody counted what one spent, that is the closest there is. */
+const isPlan = (r: StateNumber) => r.label === "Budgeted spending";
 /** "Last month" and "on Tuesday" are about one vote, and ours can be an older one. */
 const lately =
   /\b(?:last|this) (?:night|week|month|tuesday|spring|summer|fall|winter)\b|\byesterday\b|\btoday\b|\bjust (?:voted|passed|failed)\b|\bin (?:january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
@@ -438,13 +513,16 @@ export async function fromOwnFile(
   const { row, entry, named } = (await look(env, typed, b, missing)) ?? {};
   if (!row && !entry) return;
   const place = placeOf(b);
-  const at = (named && link) || place?.link;
+  // Without a name for it, the page of its record shows it: /ma/amherst-town/laws.
+  const record = row ? row.measure_id.split("/").slice(0, -1).join("/") : entry!.source_id;
+  const at = (named && link) || `/${record}`;
   const base = {
     kind: "answer" as const,
     about: missing.id,
     more: next(b, missing.id, undefined, { related: true }),
     ...(place && { place }),
-    ...(at && { link: at, picture: `/card${at}.png` }),
+    link: at,
+    picture: `/card${named && link ? link : (place?.link ?? "")}.png`,
   };
   if (row) {
     const value =

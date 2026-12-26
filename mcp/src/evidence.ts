@@ -1,4 +1,5 @@
-import { everyday, people } from "./everyday.ts";
+import { almost, everyday, people } from "./everyday.ts";
+import { isOrdinary } from "./ordinary.ts";
 import { normalize, weak, type Place } from "./lookup.ts";
 import { vocabulary } from "./vocabulary.ts";
 import { asksAbout } from "./wording.ts";
@@ -184,6 +185,8 @@ export type Spelled = {
   query: string;
   /** The names that have their state beside them, each with the places it can be in that state. */
   explicit: { term: string; state: string; full: string; places: Named[] }[];
+  /** A word with a state after it that has no such name: "Wooster mass", "berkley calif". It may be a misspelled town of that state. */
+  strange?: { word: string; state: string; full: string };
 };
 /** Before these, a word that is also a town stays a word: "a marathon in Florida", "how much energy Illinois uses". */
 const article =
@@ -294,6 +297,12 @@ export async function spelledOut(
           (o.m !== m && o.m.at < m.at && m.at < o.m.at + o.m.size),
       ),
   );
+  const [odd] = found.length ? [] : mentions.filter((m) => {
+    const at = m.at - (m.names[0]?.apart ? 2 : 1), word = all[at]?.word ?? "", back = all[at - 1]?.word ?? "";
+    // Where a town stands: at the beginning, after "in", or in a question of a few words. "Fireworks Ohio" is about a thing.
+    return /^[a-z]{5,32}$/.test(word) && !isWord(word) && !weak.has(word) && !asksAbout(word) && !vocabulary.has(word) && !people.has(word) && !almost.has(word) && !isOrdinary(word) && !forms.has(word) && (!at || before.has(back) || all.length < 6);
+  });
+  const strange = odd && { word: all[odd.at - (odd.names[0].apart ? 2 : 1)].word, state: odd.state, full: odd.full };
   const explicit = whole.map(({ m, best }) => ({
     term: best.term,
     state: m.state,
@@ -307,7 +316,7 @@ export async function spelledOut(
   let out = query;
   for (const c of cuts.sort((a, b) => b.start - a.start))
     out = out.slice(0, c.start) + c.text + out.slice(c.end);
-  return { query: out, explicit };
+  return { query: out, explicit, ...(strange && { strange }) };
 }
 const stateOf = (id: string) => id.split("/")[0];
 

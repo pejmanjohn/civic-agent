@@ -120,7 +120,7 @@ input:not(:placeholder-shown) ~ .hint { display: none; }
 .list li[aria-selected="true"] span:last-child { color: inherit; }
 /* A small heading in the list under a box */
 .list li[data-head] { flex-wrap: wrap; } .list li span:empty { display: none; } .list li[data-head]::before { content: attr(data-head); flex: 1 0 100%; margin: 2px 0 -6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); } .list li[data-head][aria-selected="true"]::before { color: inherit; }
-.list.over:not([hidden]) { display: flex; flex-direction: column; } .list.over li { flex: none; } .list.over li:last-child { order: -1; } .list li a { color: inherit; font-weight: 700; } .list .ans-calm { margin: 0; }
+.list.over:not([hidden]) { display: flex; flex-direction: column; } .list.over li { flex: none; } .list.over li:last-child { order: -1; } .list li a { color: inherit; font-weight: 700; } .list .ans-calm { margin: 0; } .list .ans-calm + p { margin-top: 10px; color: var(--ink); font-weight: 600; }
 .list li.none { cursor: default; color: var(--ink-2); display: block; font-weight: 400; }
 .mast .list { left: auto; right: 0; width: max(100%, 400px); }
 @media (max-width: 760px) { .mast .list { width: calc(100vw - 2 * var(--gut)); } }
@@ -239,7 +239,10 @@ button.mark:hover i { background: var(--ink); border-color: var(--ink); color: v
 /* Somebody needs help now: one number, large and one tap away. It can stand on every page, right under the header. */
 .ans-help .ans-say { font-size: clamp(32px, 4vw, 62px); } .ans-help .ans-say :is(b, strong, .n) { white-space: nowrap; } .ans-call { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; } .ans-call .btn { display: inline-block; padding: 15px 24px; font-size: 19px; text-decoration: none; }
 .ans-help .ans-line { margin-top: 16px; max-width: 36em; font-size: 17.5px; line-height: 1.45; } .ans-also { margin-top: 18px; padding: 0; list-style: none; max-width: 40em; font-size: 17px; line-height: 1.4; } .ans-also li { padding: 11px 0; border-top: 1px solid var(--line); } .ans-also a { font-weight: 700; white-space: nowrap; }
+.ans-alone { outline: 0; } .ans-alone .ans-calm { margin: 0; max-width: 24em; font-size: clamp(23px, 2.2vw, 31px); line-height: 1.42; } .ans-alone button { margin-top: 26px; padding: 8px 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 17px; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .ans-calm { margin-bottom: 18px; font-size: 15.5px; line-height: 1.5; } .ans-calm a { font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; }
+/* An answer that takes long, or didn't come. */
+.once-more { margin-block: 10px 16px; font-size: 16.5px; line-height: 1.45; } .once-more button { border: 0; background: none; padding: 6px 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 /* An address that somebody typed, before they send it. Every letter of it can be read. */
 .look-at { margin-top: 12px; border-left: 5px solid currentColor; padding: 2px 0 2px 14px; font-size: 20px; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; max-width: 34em; } .look { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; } .look .btn { font-size: 17px; font-weight: 700; padding: 13px 22px; } .look .plain { font-size: 17px; } .ans-look .ans-line { margin-top: 14px; font-size: 16px; line-height: 1.45; }
 .look-says { margin-top: 20px; font-size: 16px; line-height: 1.45; } .look-says + form { margin-top: 12px; } .look-says .ans-calm { margin: 0; } .look-says .ans-calm + p { margin-top: 8px; }

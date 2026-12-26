@@ -20,3 +20,31 @@ export function heldYears(periods: string[]): string {
 /** Is a year missing between the first and the last? Then the two ends don't say what is here. */
 export const gaps = (years: string[]) =>
   years.some((y, i) => i > 0 && +y.slice(0, 4) > +years[i - 1].slice(0, 4) + 1);
+
+/** Our questions in the past, each with the verb that turns. */
+const THEN: [RegExp, string][] = [
+  [/^(How much|How many .+?|How|What|Where) (?:does|do) /, "$1 did "],
+  [/^(How many .+?) are /, "$1 were "],
+  [/^(What|How old) (?:is|are) /, "$1 was "],
+  [/^(How many .+?) live in /, "$1 lived in "],
+  [/^(How many .+?) work in /, "$1 worked in "],
+  [/^(How many .+?) go to /, "$1 went to "],
+  [/^(How many .+?) vote in /, "$1 voted in "],
+  [/^(How many .+?) finish /, "$1 finished "],
+  [/^(How many .+?) own their /, "$1 owned their "],
+  [/^(How much .+?) comes to /, "$1 came to "],
+  [/^Who pays /, "Who paid "],
+  [/^(How many .+? were there .+)$/, "$1"],
+];
+/** "How many people lived in Portland in 2020?" An address with a year opens the number of that year, so its question says which one it is:
+    the year that the number has, "fall 2020" for whoever typed 2021 about a school. Nothing when the number is of another time, as the
+    members of Congress of today are, and then the address has no year either. */
+export function inThatYear(question: string, year: string, asOf = ""): string | undefined {
+  const [, fall, own] = /^(fall |class of )?(?:(?:January|February|March|April|May|June|July|August|September|October|November|December) )?(\d{4})$/.exec(asOf) ?? [];
+  const [, school] = /^(?:the )?(\d{4}-\d\d)(?: school year)?$/.exec(asOf) ?? [];
+  const near = Math.abs(Number((own ?? school ?? "0").slice(0, 4)) - Number(year.slice(0, 4)));
+  if (near > (fall || school ? 1 : 0)) return;
+  if (question.includes(` ${year}`)) return question;
+  const [was, by] = THEN.find(([was]) => was.test(question)) ?? [];
+  return was && `${question.replace(was, by!).replace(/\?$/, "")} in ${school ? `the ${school} school year` : `${fall === "fall " ? fall : ""}${own}`}?`;
+}

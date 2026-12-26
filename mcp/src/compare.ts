@@ -1090,7 +1090,8 @@ export function whichOnes(question: string): (Omit<Which, "state"> & { subject: 
   return {
     subject,
     kind,
-    order: fewest.test(said) && !/\bmost\b/.test(said) ? "least" : "most",
+    // "With at least 100,000 people" is no end of the list.
+    order: fewest.test(said.replace(/\bat least\b/g, " ")) && !/\bmost\b/.test(said) ? "least" : "most",
     min: over ? Number(over[1].replaceAll(",", "")) * times : undefined,
     big: /\b(?:big|bigger|biggest|large|larger|major)\b/.test(said),
     limit: top ? Math.max(3, Math.min(50, Number(top[1]))) : 10,

@@ -191,7 +191,7 @@ export function lostOf(env: Databases, said: Written): Lost {
     named by mistake. A server without a workflow to ask, as on a laptop, has none. */
 export async function lostWebsites(env: Databases, ctx: ExecutionContext): Promise<Lost> {
   const said = await file(env, ctx).catch(() => undefined);
-  if (env.LIVE_FILE && (!said || said.lost_unknown || !said.at)) return { has: () => true };
+  if (env.LIVE_FILE && (!said || said.lost_unknown || !said.at)) return { has: () => true, unknown: true };
   return lostOf(env, said ?? nothing);
 }
 

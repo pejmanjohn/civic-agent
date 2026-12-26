@@ -4,19 +4,30 @@ import { answerHtml, choices, nextHtml, type Answer } from '../../country/answer
 import { calmHtml, inSpanish } from '../../country/help.ts';
 import { HOLDS } from '../../country/holds.ts';
 import { esc } from '../../country/words.ts';
-import { answerAt, askbox, failed } from '../ask.ts';
+import { answerAt, askbox, failed, thread } from '../ask.ts';
 import { onScreen } from '../here.ts';
 import { onLeaving } from '../leaving.ts';
 import { locate } from '../places.ts';
-import { begin, leave, still } from '../screen.ts';
-import { fly, mark, outline } from './map.ts';
+import { begin, leave, newName, still } from '../screen.ts';
+import { fly, mark, onMap, outline } from './map.ts';
 
 const sheet = document.querySelector<HTMLElement>('#sheet')!, nexts = document.querySelector<HTMLElement>('#nexts')!, input = document.querySelector<HTMLInputElement>('#your-place')!, box = input.closest<HTMLElement>('.combo')!, hint = box.querySelector<HTMLElement>('.hint span')!;
 const phone = matchMedia('(max-width: 960px)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), title = document.title;
 
+/* ---------- the place on the map ---------- */
+let home: string | undefined, marked = false;
+/** Marks the place that the screen is about. When it is about none, the reader's own state has its outline again. */
+function point(id = '') { marked = onMap(id); if (marked) mark(id); else outline(home); }
+/* Only a guess, so it comes too late when somebody has done anything, or something stands there already. */
+const now = still();
+locate().then((state) => { home = state; if (now() && !marked && !shown) point(); });
+
 /* ---------- the answer on the sheet ---------- */
 const seen = new Set<string>();
-let /** What stands on the sheet. An offer brings its answer along. */ shown: Answer | undefined, /** The place of the last answer that somebody asked for. */ about: { id: string; name: string } | undefined, /** Its address. */ last: string | undefined;
+let /** What stands on the sheet. An offer brings its answer along. */ shown: Answer | undefined;
+const talk = thread();
+/** Replies that have no address, as long as this page is there. The way back holds their number here, and ids of ours for the time after. */
+const replies = new Map<string, Answer>(), held = (a: Answer) => { const n = newName(); replies.set(n, a); return n; };
 const opening = sheet.parentElement!, head = document.querySelector<HTMLElement>('#first')!, was0 = { sheet: sheet.innerHTML, head: head.textContent!, hint: hint.textContent! };
 /** On a phone the heading makes room for what stands on the sheet, so a question back stands there, too. */
 const asks = (q: string) => `<h2 class="ans-q asks">${esc(q)}</h2>`;
@@ -38,29 +49,37 @@ function fresh() {
   opening.classList.remove('which', 'several', 'unlit', 'answered');
   sheet.className = 'sheet lamplit';
   sheet.innerHTML = was0.sheet; nexts.replaceChildren(); head.textContent = was0.head; hint.textContent = was0.hint; document.title = title;
+  point();
 }
 /** Somebody chose a question, and all that is left to ask is the town. */
-function which(subject: string) {
+function which(subject: string, n: string, keep = true) {
   const h = HOLDS.find((x) => x.id === subject);
   if (!h) return;
+  sheet.innerHTML = was0.sheet; nexts.replaceChildren();
   onlyWhere('Which town?', `${h.here ?? h.asks.replace('{}', '')} `);
+  if (keep) stand({ which: subject, w: n });
 }
 /** Their own question needs a place. The words aren't on the screen, because we never print what somebody typed. */
-function where(a: Answer) {
+function where(a: Answer, n: string, keep = true) {
   input.value = '';
+  talk.among(a);
   onlyWhere(a.question);
+  /* Under it stand the places to tap, or else what to type, with an example. */
   opening.classList.add('several', 'answered');
   sheet.className = 'sheet lamplit';
-  sheet.innerHTML = `${calmHtml(a.es)}${asks(a.question)}<p class="or">${a.say.replace(/[&<>*]/g, '')}</p>${choices(a)}`;
+  if (keep) stand({ which: a.choose?.[0]?.link.split('/')[a.choose[0].link.split('/').indexOf('ask') + 1] ?? '', w: n, n: held(a) });
+  sheet.innerHTML = `${calmHtml(a.es)}${asks(a.question)}${a.say ? `<p class="or">${a.say.replace(/[&<>*]/g, '')}</p>` : ''}${choices(a)}`;
   nexts.replaceChildren();
 }
 function onlyWhere(asks: string, before = '') {
+  point();
   opening.classList.remove('several', 'answered');
   opening.classList.add('which');
   head.replaceChildren(before, Object.assign(document.createElement('b'), { textContent: asks }));
   if (phone.matches) scrollTo({ top: 0, behavior: 'instant' });
-  if (!(history.state as { which?: true } | null)?.which) history.pushState({ which: true }, '');
 }
+/** "Which town?" is one step on the way back, however often it is asked again. */
+const stand = (past: Past) => ((history.state as Past | null)?.which !== undefined ? history.replaceState(past, '') : history.pushState(past, '', '/'));
 /** Puts an answer on the sheet. The light comes on when it was dark before. */
 function put(a: Answer) {
   shown = a;
@@ -78,40 +97,62 @@ function put(a: Answer) {
   sheet.classList.add('came');
   if (lit && dark) sheet.classList.add('lights-on');
 }
-/** What the way back holds: the address of an answer, or a reply that has none. */
-type Past = { asked?: string; reply?: Answer };
-/** A number to call never stays in the way back. Whoever takes the phone next, and it can be the one somebody is afraid of, must
-    not find it there. */
-const stays = (a: Answer) => (a.kind === 'unsure' || a.kind === 'answer') && !a.help && !a.first && !a.below;
+/** What the way back holds: the address of an answer, or those of the questions we offered, or the subject that a town is missing for. Nothing
+    but ids of ours. A reply can repeat a year or a ZIP code that somebody typed, so it stays in this page's memory, and `n` and `w` are its
+    number there and that of the words that wait. */
+type Past = { asked?: string; /** Its town was guessed. */ guess?: boolean; offers?: string[]; which?: string; n?: string; w?: string };
+/** A number to call never stays in the way back, and neither does an address somebody typed. Whoever takes the phone next, and it can be
+    the one somebody is afraid of, must not find it there. */
+const stays = (a: Answer) => !a.look && a.link !== '/address' && a.kind !== 'urgent' && a.kind !== 'choose' && !a.help && !a.rest && !a.first && !a.below;
+/** Puts back what stood there. */
+function restore({ asked: link, guess, offers, which: subject, n = '', w = '' }: Past) {
+  const reply = replies.get(n);
+  if (subject !== undefined) {
+    if (reply) where(reply, w, false); else if (HOLDS.some((h) => h.id === subject)) which(subject, w, false); else return false;
+    asking.resume(w, subject);
+  } else if (reply && stays(reply)) { show(reply, false, true); talk.guess = !!guess; }
+  else if (link) open(link, false, !!guess);
+  else if (offers?.length) again(offers, !!guess);
+  else return false;
+  return true;
+}
+/** The questions we had offered, when only their addresses are left. */
+async function again(links: string[], guess: boolean) {
+  const now = begin(), all = (await Promise.all(links.slice(0, 4).map((l) => answerAt(l).catch(() => undefined)))).filter((a): a is Answer => !!a?.question);
+  if (!now()) return;
+  if (!all.length) { fresh(); return; }
+  const { place } = all[0];
+  show({ kind: 'unsure', question: place ? `About ${place.name}${place.id.includes('/') ? `, ${place.state}` : ''} we have:` : 'We have:', say: '', offers: all.map(({ question, link }) => ({ question, link: link! })), more: [], ...(place && { place }) }, false, true);
+  talk.guess = guess;
+}
 function look() {
   const { top, bottom } = sheet.getBoundingClientRect();
   /* On a phone the heading has made room, so the name of the site stays above the answer. */
   if (phone.matches) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
   else if (top < 0 || bottom > innerHeight + 160) box.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
-  sheet.querySelector<HTMLElement>('.ans-q')?.focus({ preventScroll: true });
+  sheet.querySelector<HTMLElement>('.ans-q, .ans-alone')?.focus({ preventScroll: true });
 }
 /** A number to call stays on the screen until somebody clearly asks something else. */
 let helped: Answer | undefined;
 /** An answer somebody asked for. Its address goes in the bar, so that it can be passed on and gone back from. */
-function show(a: Answer, keep = true, /** An offer brought it along, because its page has another year or there is none. */ brought = false) {
+function show(a: Answer, keep = true, /** An offer brought it along, because it says something that its address doesn't, or has none. */ brought = false, /** It came by a tap on one of our questions, and not by a question of their own. */ offered = brought, /** What was tapped. */ link = '') {
   helped = a.help ? a : undefined;
   input.value = '';
-  hint.textContent = 'Ask something else';
+  /* Under the numbers to call those words are the way on, so the box doesn't say them, too. */
+  hint.textContent = a.rest ? was0.hint : 'Ask something else';
   put(a);
   look();
-  about = a.place ?? about;
-  last = [a.link, a.near?.link].find((l) => l?.includes('/ask/')) ?? last;
-  if (a.place) mark(a.place.id);
-  if (a.place) fill(`${a.place.name}${a.place.id.includes('/') ? `, ${a.place.state}` : ''}`);
-  if (a.link?.includes('/ask/') && !brought) { if (keep) history.pushState({ asked: a.link }, '', a.link); document.title = `${a.question} | civic.sh`; return; }
+  talk.heard(a, offered, link);
+  point(a.place?.id);
+  if (a.place) fill(talk.guess ? '' : `${a.place.name}${a.place.id.includes('/') ? `, ${a.place.state}` : ''}`);
+  if (a.link?.includes('/ask/')) { if (keep) history.pushState({ asked: a.link, ...(talk.guess && { guess: true }), ...(brought && { n: held(a) }) } satisfies Past, '', a.link); document.title = `${a.question} | civic.sh`; return; }
   document.title = title;
   /* Over the address of another answer it would be that answer's page. */
-  if (keep && a.help && location.pathname !== '/') history.pushState(null, '', '/');
-  /* What has no address of its own stays in this browser's way back, so that Back leads from an answer to what was offered. It
-     holds our words only. */
-  if (keep && stays(a)) history.pushState({ reply: a }, '', '/');
+  if (keep && (a.help || a.rest) && location.pathname !== '/') history.pushState(null, '', '/');
+  /* Back leads from an answer to what was offered. A year stands in an address only when our own question names it. */
+  if (keep && stays(a)) history.pushState({ n: held(a), offers: (a.offers ?? []).flatMap((o) => { const [plain, year] = /^\/.+?\/ask\/[a-z-]+(?:\/(\d{4}(?:-\d\d)?)$)?/.exec(o.link) ?? []; return !plain ? [] : year && !named(o) ? plain.slice(0, -year.length - 1) : plain; }), ...(talk.guess && { guess: true }) } satisfies Past, '', '/');
 }
-async function open(link: string, keep = true) {
+async function open(link: string, keep = true, /** On the way back: whether its town was guessed then. */ guessed?: boolean) {
   /* The page of a place holds no answer to show here. */
   if (!link.includes('/ask/')) { leave(link); return; }
   const now = begin(), slow = setTimeout(() => { if (now()) sheet.classList.add('slow'); }, 200);
@@ -120,20 +161,29 @@ async function open(link: string, keep = true) {
   clearTimeout(slow);
   if (!now()) return;
   sheet.classList.remove('slow');
-  if (!(got instanceof Error)) show(got, keep); else show({ ...failed(got), kind: 'unsure', offers: [{ question: 'Try again', link }] }, false);
+  if (got instanceof Error) { show({ ...failed(got), kind: 'unsure', offers: [{ question: 'Try again', link }] }, false); return; }
+  show(got, keep, false, true, link);
+  if (guessed !== undefined) talk.guess = guessed;
 }
+/** An address with a year is asked for at the tap, and not before. */
+const YEAR = /\/\d{4}(?:-\d\d)?$/;
+/** Whether an offer says a year. It is the one that its number has: "in fall 2020" for the school year 2021. */
+const named = ({ question }: { question: string }) => /\b(?:19|20)\d\d\b/.test(question);
 /* A tap on a question asks it here. With a key held down it opens its own page, as any link does. */
 for (const part of [sheet, nexts]) {
   part.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-ask], a[data-offer]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const whole = a.dataset.offer && shown?.offers?.[+a.dataset.offer]?.answer; if (whole) show(whole, true, true); else open(a.getAttribute('href')!); });
-  for (const near of ['pointerover', 'touchstart'] as const) part.addEventListener(near, (e) => { const a = (e.target as Element).closest('a[data-ask]'); if (a) answerAt(a.getAttribute('href')!).catch(() => {}); }, { passive: true });
+  for (const near of ['pointerover', 'touchstart'] as const) part.addEventListener(near, (e) => { const link = (e.target as Element).closest('a[data-ask]')?.getAttribute('href'); if (link && !YEAR.test(link)) answerAt(link).catch(() => {}); }, { passive: true });
 }
-addEventListener('popstate', (e) => { const { asked: link, reply } = (e.state ?? {}) as Past; if (link) open(link, false); else if (reply && stays(reply)) show(reply, false, true); else if (!location.hash) fresh(); });
+addEventListener('popstate', (e) => { if (!restore((e.state ?? {}) as Past) && !location.hash) fresh(); });
 
-/* The browser keeps this page as it is when somebody leaves it. A number to call isn't on it any more by then. */
+/* The browser keeps this page as it is when somebody leaves it. A number to call isn't on it any more by then, no address, and no line that
+   repeats a year or a ZIP code of theirs. */
 onLeaving(() => {
-  if (!shown || stays(shown) || !(shown.help || shown.first || shown.below || shown.look)) return;
+  replies.clear();
+  sheet.querySelectorAll('.ans-instead, .asks + .or').forEach((x) => x.remove());
+  if (!shown || stays(shown) || !(shown.help || shown.rest || shown.first || shown.below || shown.look)) return;
   helped = undefined;
-  if (shown.help || shown.look) fresh(); else put({ ...shown, first: undefined, below: undefined });
+  if (shown.help || shown.rest || shown.look) fresh(); else put({ ...shown, first: undefined, below: undefined });
 });
 
 /* ---------- the box ---------- */
@@ -144,7 +194,7 @@ function fill(name: string) { line.textContent = was.replace('my town', name || 
 const idle = go.textContent!;
 const asking = askbox(input, {
   asked,
-  place: () => about, last: () => last, helped: () => helped, which, where,
+  place: talk.place, maybe: talk.maybe, last: talk.last, meant: talk.meant, helped: () => helped, which, where,
   open: (link) => { open(link); }, show,
   /* The words stay in the box, and the button says what is going on. */
   busy: (on) => { sheet.classList.toggle('slow', on); go.textContent = on ? 'Looking' : idle; if (on) go.setAttribute('aria-busy', 'true'); else go.removeAttribute('aria-busy'); },
@@ -160,11 +210,5 @@ const asking = askbox(input, {
 go.addEventListener('mousedown', (e) => e.preventDefault());
 go.addEventListener('click', () => { input.focus(); if (input.value.trim()) input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
 
-/* A question that was asked on another page, and that has no page of its own to go to. */
-if (location.hash === '#reply') try { const kept = sessionStorage.getItem('reply'); sessionStorage.removeItem('reply'); const reply = kept ? (JSON.parse(kept) as Answer) : undefined; history.replaceState(reply && stays(reply) ? { reply } : null, '', '/'); if (reply) show(reply, false); } catch { /* no storage, no reply */ }
 /* Back from a place's own page, when the browser didn't keep this one. */
-else { const { reply } = (history.state ?? {}) as Past; if (reply && stays(reply)) show(reply, false, true); }
-
-/* Only a guess, so it comes too late when somebody has done anything, or something stands there already. */
-const now = still();
-locate().then((state) => { if (state && now() && !shown) outline(state); });
+restore((history.state ?? {}) as Past);

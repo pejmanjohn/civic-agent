@@ -30,7 +30,7 @@ interface Found { id: string; name: string; kind: string; county?: string }
 interface Reply { places: Found[]; zip?: { zip: string; alone: boolean; say: string } }
 /** The one way a name leaves a page. */
 export async function findPlaces<T>(q: string, state = ''): Promise<T> {
-  const got = await fetch('/find', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, ...(state && { state }) }) });
+  const got = await fetch('/find', { signal: AbortSignal.timeout?.(20_000), method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q, ...(state && { state }) }) });
   if (!got.ok) throw new Error(String(got.status));
   return (await got.json()) as T;
 }

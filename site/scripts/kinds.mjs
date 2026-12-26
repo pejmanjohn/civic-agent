@@ -13,7 +13,7 @@ const here = import.meta.dirname, READ = join(here, 'kinds-read.txt'), build = r
 /** What each state takes off a home's tax was written and checked by hand, state by state. */
 const OWN = /\/home-tax-/;
 /** Places of each kind whose answers are opened. Their number doesn't grow with the country, and the same ones come every time. */
-const ASKED = { city: 72, town: 72, county: 72, school: 72, district: 32, state: 60 }, MOST = 40, EXTRA = ['tax-rate', 'property-tax-why', 'receipt', 'money-in', 'crime', 'property-crime', 'debt'];
+const ASKED = { city: 72, town: 72, county: 72, school: 72, district: 32, state: 60 }, MOST = 40, EXTRA = ['tax-rate', 'property-tax-why', 'receipt', 'money-in', 'crime', 'property-crime', 'debt', 'budget'];
 
 async function bundled() {
   const { rolldown } = await import('rolldown'), out = join(mkdtempSync(join(tmpdir(), 'civic-kinds-')), 'kinds.mjs'), src = (f) => JSON.stringify(join(here, '../src/country', f));

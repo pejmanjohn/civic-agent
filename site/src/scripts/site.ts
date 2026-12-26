@@ -1,9 +1,9 @@
 /* On every page: chart values, search, copy buttons and the theme switch. */
 import './my-bill.ts';
 import type { Answer } from '../country/answer.ts';
-import { askbox } from './ask.ts';
+import { askbox, thread } from './ask.ts';
 import type { Item } from './find.ts';
-import { calmHere, nothingHere, sayHere } from './here.ts';
+import { calmHere, leaveHere, nothingHere, sayHere } from './here.ts';
 import { onLeaving } from './leaving.ts';
 import { leave } from './screen.ts';
 import { wireCharts } from './wire.ts';
@@ -19,11 +19,15 @@ const here = /^\/((?:[a-z]{2}|tribes)(?:\/(?!(?:ask|answers|stories)(?:\/|$))[a-
 /** The number to call that stands on this page. It stays until somebody clearly asks something else. */
 let helped: Answer | undefined;
 if (search) {
-  onLeaving(() => { helped = undefined; nothingHere(); });
+  onLeaving(() => { helped = undefined; leaveHere(); });
+  /* The place this page is about, and from then on that of the last reply. */
+  const talk = thread(here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined, /\/ask\//.test(location.pathname) ? location.pathname : undefined);
+  const say = (reply: Answer, offered = false) => { if (reply.kind === 'choose' && reply.choose?.length) talk.among(reply); else talk.heard(reply, offered); sayHere(reply, (a) => say(a, true)); };
+  /* "Ask something else" takes the numbers away, before the box says what it has. */
+  document.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-rest]')) nothingHere(); }, true);
   askbox(search, {
     asked: calmHere,
-    place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
-    last: () => (/\/ask\//.test(location.pathname) ? location.pathname : undefined),
+    place: talk.place, maybe: talk.maybe, last: talk.last, meant: talk.meant,
     more: async () => {
       const reply = await fetch('/data/search.json');
       if (!reply.ok) throw new Error(String(reply.status));
@@ -33,22 +37,15 @@ if (search) {
     },
     helped: () => helped,
     open: leave,
-    /* An answer has a page. What has none, such as a question back, is said on the home page. It is in our words, not theirs. */
+    /* An answer has a page. What has none stands right here, on the page where somebody asked. */
     show: (reply) => {
       helped = reply.help ? reply : undefined;
       search.value = '';
-      /* A number to call never needs another page, and what didn't load has none. An address stays on the page where somebody typed it. */
-      if (reply.help || reply.look || reply.kind === 'choose' || reply.link === '/address') { sayHere(reply); return; }
-      if (reply.link?.includes('/ask/') && !reply.first) { leave(reply.link); return; }
-      try { sessionStorage.setItem('reply', JSON.stringify(reply)); } catch { sayHere(reply); return; }
-      leave('/#reply');
+      if (reply.link?.includes('/ask/') && !reply.first && !reply.rest) leave(reply.link); else say(reply);
     },
     go: (hit) => { leave(hit.href!); },
   });
 }
-
-/* A reply on its way to the home page, when somebody went back before that opened. */
-addEventListener('pageshow', () => { try { if (location.hash !== '#reply') sessionStorage.removeItem('reply'); } catch { /* no storage, no reply */ } });
 
 /* ---------- copy, send a line to a computer, and pass on an answer ----------
    One listener for all of them, because an answer brings its own buttons after the page is there. */
