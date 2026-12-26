@@ -332,6 +332,32 @@ class Walk(World):
         folder.mkdir()
         return branch.fetch(ledger.NAME, folder)
 
+    def test_what_is_merged_waits_for_a_publish_however_long_none_comes(self):
+        """Publishing was switched off for weeks. What went in meanwhile isn't forgotten after 30 days, or agents would be handed it again and nobody would be thanked."""
+        hub, owed = self.hub, lambda: [o["source"] for o in self.notes()["owed"]]
+        hub.pull(7, self.folder())
+        self.keep()
+        hub._merge(hub.pulls[7], {"sha": hub.pulls[7]["head"]["sha"], "commit_title": "x"})
+        self.keep()
+        hub.later(days=75)
+        self.keep()
+        self.assertEqual(owed(), [BOISE])
+        self.published()
+        self.assertEqual(owed(), [])
+        self.assertIn("is on the map", hub.last(7))
+        # One that a publish came by without bringing is forgotten as before.
+        hub.pull(8, self.folder("id/nampa/budget"))
+        self.keep()
+        hub._merge(hub.pulls[8], {"sha": hub.pulls[8]["head"]["sha"], "commit_title": "x"})
+        self.keep()
+        hub.later(days=2)
+        branch.add(ledger.NAME, "x", lambda folder: ledger.write(folder, "on.jsonl", {"commit": "x", "at": hub.now, "pulls": []}))
+        self.keep()
+        self.assertEqual(owed(), ["id/nampa/budget"])
+        hub.later(days=31)
+        self.keep()
+        self.assertEqual(owed(), [])
+
     def test_a_publish_stops_only_when_something_was_taken_away(self):
         import held
         self.hub.push(self.folder())

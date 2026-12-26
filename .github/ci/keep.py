@@ -39,6 +39,7 @@ LINE_IS_IN = "**`{0}` in the list is better now.** The next agent that takes it 
 USED = "https://civic.sh/served.json"
 FILES = 100                        # Small files opened in one run. The rest wait for the next.
 AN_HOUR, A_RUN = 380, 60           # GitHub allows 500 comments an hour and 80 a minute. The rest is for merges.
+OWED = 10_000                      # Records that wait for a publish.
 FULL_ROOM = 2000                   # GitHub closes an issue to comments at 2,500.
 ENOUGH = 100                       # Points of this hour that stay free, so a merge can always ask.
 fetched = {}
@@ -59,8 +60,9 @@ def newest():
         return notes(branch.files(branch.fetch("live", folder), [NOTES]))
 
 
-def bring(state, book_folder, at):
-    """Bring our picture of the pull requests up to date. Returns the ones that went in since the last time."""
+def bring(state, book_folder, at, shown=""):
+    """Bring our picture of the pull requests up to date. Returns the ones that went in since the last time. `shown` is the last publish that
+    everybody has heard about."""
     def count(day, what):
         state["days"].setdefault(day[:10], {"sent": 0, "merged": 0})[what] += 1
 
@@ -102,7 +104,9 @@ def bring(state, book_folder, at):
             if p.new and p.author_id and live.TEST not in p.labels and p.author_id not in state["people"]:
                 state["people"].append(p.author_id)
     state["days"] = dict(sorted(state["days"].items())[-9:])
-    state["owed"], state["rows"] = ([o for o in some if when(o["merged"]) > at - timedelta(days=30)] for some in (state["owed"], state["rows"]))
+    # Whatever a publish didn't bring to the site within 30 days won't come any more. While nothing is published, everything still can.
+    state["owed"] = [o for o in state["owed"] if o["merged"] > min(shown, stamp(at - timedelta(days=30)))][-OWED:]
+    state["rows"] = [r for r in state["rows"] if when(r["merged"]) > at - timedelta(days=30)]
     return merged
 
 
@@ -540,7 +544,7 @@ def main(at=None):
         branch.files(branch.fetch("live", notes_folder), [NOTES, "live.json", "history.csv"])
         state = notes(notes_folder)
         book = ledger.load(branch.fetch(ledger.NAME, book_folder), at)
-        merged = bring(state, book_folder, at)
+        merged = bring(state, book_folder, at, max((line["at"] for line in book["on"][:state["told"]]), default=""))
         results = {p.number: p.checked for p in state["pulls"].values()}
         if graph.left["points"] < ENOUGH:
             return print("GitHub's limit for this hour is close. The next run goes on from here.")

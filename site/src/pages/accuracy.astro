@@ -8,11 +8,11 @@ import { rows } from '../country/db.ts';
 import { find, folders, yearly } from '../country/sources.ts';
 import { how, tally } from '../country/reads.ts';
 import { again, corrected as right, hard, latest, simple, worst } from '../country/tested.ts';
-import { called, corrected, day, howMany, num, upper } from '../country/words.ts';
+import { called, corrected, day, howMany, mistakes, num, upper } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
 const t = tally();
-const fixed = folders('').flatMap((id) => { const s = find(id)!; return s.corrections.map((c) => ({ id, title: s.meta.title, label: s.meta.measures?.[c.measure]?.label ?? '', unit: s.meta.measures?.[c.measure]?.unit ?? '', date: c.date, place: c.place, category: c.category, period: c.period, was: c.was, now: c.now, reason: c.reason, count: c.count })); }).toSorted((a, b) => b.date.localeCompare(a.date) || Number(b.count || 1) - Number(a.count || 1));
+const fixed = folders('').flatMap((id) => { const s = find(id)!; return mistakes(s.corrections).map((c) => ({ id, title: s.meta.title, label: s.meta.measures?.[c.measure]?.label ?? '', unit: s.meta.measures?.[c.measure]?.unit ?? '', date: c.date, place: c.place, category: c.category, period: c.period, was: c.was, now: c.now, reason: c.reason, count: c.count })); }).toSorted((a, b) => b.date.localeCompare(a.date) || Number(b.count || 1) - Number(a.count || 1));
 const placeOf = (id: string) => called(rows<{ name: string }>('SELECT name FROM places WHERE id = ?', id)[0]?.name ?? '');
 ---
 <Page title="How often are we wrong?" path="/accuracy" description="What our own tests miss, what second agents find in the official documents, and every correction." fix={false}>

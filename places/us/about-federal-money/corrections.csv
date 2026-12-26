@@ -1,3 +1,3 @@
 place,measure,category,period_type,period,was,now,doc,where,reason,date,count
-us,,,,,,,,"Home loans of veterans, compared with the VA's Annual Benefits Report for 2025: $51.1 billion guaranteed, on loans of $206.1 billion","We called these whole home loans of veterans. They are only the part that the government guarantees, about a quarter. The numbers stay, and their name says it now.",2026-12-25,6302
+ca/san-diego-county,loans,"Veterans' homes, guaranteed part",fiscal_year,FY2025,960636384.75,960636384.75,loans-FY2025,"Home loans of veterans, compared with the VA's Annual Benefits Report for 2025: $51.1 billion guaranteed, on loans of $206.1 billion","We called these whole home loans of veterans. They are only the part that the government guarantees, about a quarter.",2026-12-25,6302
 wi/oneida-county,loans,Rural homes,fiscal_year,FY2025,2216850,2323513,loans-FY2025,Program 10.417,Loans to repair rural homes were missing.,2026-12-25,1246

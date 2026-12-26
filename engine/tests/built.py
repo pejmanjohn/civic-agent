@@ -86,13 +86,13 @@ def _made(home, names):
 def _write(home, folders):
     """The same tables from the same files, without the cards, the facts and the payments."""
     if home == "us":
-        with build.database("us", build.US_SCHEMA) as db:
+        with build.database(build.BUILD / "us.db", build.US_SCHEMA) as db:
             _, ids = build.directory(db)
             heads = {}
             for folder in folders:
                 build.catalog(db, source.read(folder, figures=False), ids, heads)
         return
-    with build.database(home, build.SCHEMA) as db:
+    with build.database(build.BUILD / f"{home}.db", build.SCHEMA) as db:
         db.executemany("INSERT INTO governments VALUES (?,?,?,?,?)", build.governments(home))
         for folder in folders:
             build.insert_source(db, source.read(folder, figures=False), home)
