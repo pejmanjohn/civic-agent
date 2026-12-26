@@ -258,7 +258,7 @@ export const LINES: Record<string, Line> = {
   "me own-home": {
     off: "value", from: "$10,000 of its value isn’t taxed, plus another $15,000",
     say: "$25,000 of your home’s value isn’t taxed if you live there. A $200,000 home is taxed on $175,000",
-    next: [{ day: "2027-04-01", say: "Up to $25,000 of your home’s value isn’t taxed if you live there" }],
+    next: [{ day: "2027-04-01", say: "Up to $25,000 of your home’s value isn’t taxed if you live there and have owned it for 12 months" }],
   },
   "mn own-home": { off: "value", from: "40% of the first $95,000 of its value isn’t taxed", say: "40% of the first $95,000 of your home’s value isn’t taxed if you live there" },
   "nm own-home": { off: "taxed value", from: "$2,000 of its taxable value isn’t taxed", say: "$2,000 of your home’s taxable value isn’t taxed if you head a family and live there" },

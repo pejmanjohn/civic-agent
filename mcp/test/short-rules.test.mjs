@@ -126,7 +126,7 @@ test("where a county or a town decides about the day, the sentence says so", () 
   assert.match(say("pa/erie", "appeal", "pa/erie-county"), /^Each county sets its last day to appeal, between August 1 and September 1\. Ask your county/);
   assert.match(say("ct/hartford", "appeal"), /ask yours which day counts/);
   assert.match(say("hi/hilo", "appeal", "hi/hawaii-county"), /^Your county has its own dates/);
-  assert.match(say("tx/dallas", "appeal", "tx/dallas-county"), /by May 15, or within 30 days/);
+  assert.match(say("tx/houston", "appeal", "tx/harris-county"), /by May 15, or within 30 days/);
   assert.equal(say("co/denver", "appeal", "co/denver-county", "city", "2027-01-01"), "Protest to your county assessor by June 1");
 });
 
@@ -199,9 +199,10 @@ test("what a rule says from a day on is made of the state's own words, and gives
     const [state, id] = key.split(" "), rule = states[state].find((r) => r.id === id), all = flat(states[state].map((r) => `${r.title} ${r.text}`).join(" "));
     for (const t of turns) {
       assert.ok(rule.text.includes(t.was), `${key}: “${t.was}” isn’t in the record any more, so this line can go`);
-      // North Carolina's 15 days are in the law, and its record leaves them out.
+      // North Carolina's 15 days are in the law, and its upper limit for 2027 is in the form. Its record leaves both out.
       if (key === "nc appeal") continue;
-      assert.deepEqual(factsOf(`${t.title ?? ""} ${t.text ?? ""}`).filter((x) => !all.includes(x)), [], key);
+      if (key === "nc over-65-delay") assert.equal(59850, 1.5 * 39900, "the law's 150%");
+      assert.deepEqual(factsOf(`${t.title ?? ""} ${t.text ?? ""}`).filter((x) => !all.includes(x) && !(key === "nc over-65-delay" && x === "$59,850")), [], key);
     }
   }
   const fresh = states.ky.map((r) => ({ ...r, text: r.text.replaceAll("$49,100", "$52,500") }));
@@ -230,11 +231,47 @@ test("a day to appeal is said only where it holds, and else the place's own or n
   for (const said of [phila, pitt]) assert.doesNotMatch(said.all, /September 1|August 1/);
   assert.match(appeal("wi/milwaukee", "wi/milwaukee-county").short, /third Monday in May/);
   assert.match(appeal("la/new-orleans").short, /July 15 to August 15/);
+  assert.match(appeal("tx/dallas", "tx/collin-county|tx/dallas-county").short, /by May 17 in 2027, or within 30 days/);
+  assert.match(appeal("tx/houston", "tx/harris-county").short, /by May 15, or within 30 days/);
+  assert.match(nyc.all, /raises the value, or lowers or takes away an exemption, you have 20 days/);
   assert.match(appeal("de/wilmington", "de/new-castle-county").short, /before March 15/);
   // A shorter time than the law gives costs somebody the appeal, too.
   assert.match(appeal("nc/raleigh", "nc/wake-county").all, /you have 15 days from the mailing/);
   assert.match(appeal("oh/columbus", "oh/franklin-county").short, /by March 31, or by the day the first half of the tax is due, if that is later/);
-  assert.deepEqual(Object.keys(OWN), ["ny appeal", "pa appeal", "wi appeal"]);
+  assert.deepEqual(Object.keys(OWN), ["ny appeal", "pa appeal", "tx appeal", "wi appeal"]);
+});
+
+test("a changed rule keeps every condition that the state hasn't dropped", () => {
+  const nc = answer("nc/raleigh", "over-65", "2027-01-02", "nc/wake-county").say;
+  assert.match(nc, /at most 4% of your income, or 5% if you made between \$39,900 and \$59,850/);
+  assert.doesNotMatch(nc, /\$58,200|don’t have that limit/);
+  const maine = (about) => answer("me/portland", about, "2027-04-02", "me/cumberland-county");
+  assert.match(maine("own-home").short, /if you live there and have owned it for 12 months/);
+  assert.match(maine("own-home").line, /have owned it for 12 months, .*Apply once to your town’s assessor by April 1/);
+  assert.match(maine("veterans").line, /With a federal grant for a specially adapted home, it is \$50,000/);
+  assert.match(maine("disability").line, /A doctor has to confirm it/);
+  assert.match(answer("ca/fresno", "veterans", "2027-01-02", "ca/fresno-county").line, /\$271,009 with household income of \$81,131 or less/);
+  // Each condition of the old text is in the new one: who it is for, what they have to do, and by when. Amounts and years may change,
+  // and so may what stands here with the reason why it is gone.
+  const DROPPED = {
+    "az veterans": /For 2026 both have an income limit/, // The limit ends with 2027 taxes.
+    "ga yearly-rise": /so ask yours/, // Nobody can stay out any more.
+    "me veterans": /in a war period|Any age counts|New rules start/, // The rating decides now, and war service isn't needed.
+  };
+  const COND = /\b(?:only|once|every year|unless|own(?:ed)?|months?|days?|apply|file|register|form|proof|doctor|spouse|widow|grant|disabled|blind|discharged|household|together|second home|rentals?|sell|die|(?:January|March|April|May|June|July|August|September|December) \d{1,2})\b/g;
+  const lost = [];
+  for (const [key, turns] of Object.entries(TURNED)) {
+    const [state, id] = key.split(" "), rule = states[state].find((r) => r.id === id);
+    for (const t of turns) {
+      if (!t.text) continue;
+      for (const s of rule.text.split(/(?<=[.!?]) /)) {
+        if (DROPPED[key]?.test(s) || /^(?:From|For|Until) 202[67]\b.*(?:the last day was|you had to ask|it is June 1)/.test(s)) continue;
+        const gone = (s.match(COND) ?? []).filter((w) => !t.text.toLowerCase().includes(w.toLowerCase().replace(/^owned$/, "own")));
+        if (gone.length) lost.push(`${key}: ${gone.join(", ")} | ${s}`);
+      }
+    }
+  }
+  assert.deepEqual(lost, []);
 });
 
 test("no state's few words about older owners hide a limit that its record knows", () => {
