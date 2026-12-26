@@ -16,6 +16,11 @@ const PLACES = [
 ];
 /** Words that a question has and a street doesn't: "2024 spending on road repairs", "3 people a day". */
 const ASKS = /\b(?:whats?|who|whos|hows?|wheres?|why|when|which|does|did|are|is|was|were|has|have|per|for|on|than|more|less|spen[dt]\w*|budget|tax(?:es)?|crimes?|people|residents|students|teachers|cities|towns|counties|states|years?|days?|months?|degrees|percent|million|billion|dollars|votes?|killed|largest|biggest|most|least)\b/iu;
+/** Words of somebody who tells something: "im 16 and my mom changed the locks, laredo tx". No street has them, so there is no
+    address there, and what they say is heard. Each needs a space after it, because "12 And" can become Andover Street. */
+const TELLS = /\b(?:and|but|im|i['’]m|ive|my|she|hes|shes|he|they|we|you|your|his|her|him|them|was|been|got|dont|cant|wont|didnt|had|having|with|without|after|before|because|since|yrs?|y\/?o|years?|months?|weeks?|days|hours?|hrs?|kids?|says?|said|keeps?|to|its|just|if|i (?!st\b|street\b|ave?\b|avenue\b|rd\b|road\b))[\s,]/iu;
+/** "Im 16", "she is 82" */
+const AGE = /\b(?:i['’]?m|i am|(?:she|he|who|son|daughter|kid|child|mom|dad|sister|brother) is|s?he['’]?s|aged?|turned|turning)\s*$/iu;
 /** Things that are counted and are street names as well: "911 calls", "40 schools" and 88 School St. They only count when no
     kind of street comes after them, so they stay out of the list above. */
 const COUNTED = /^(?:calls?|shootings?|murders?|homes?|houses?|schools?|kids?|cops?|times?|hours?|minutes?|miles?|dollars|bucks)$/iu;
@@ -35,8 +40,9 @@ const noHome = (text: string) => NUMBERED.some((n) => n.test(text)) && !STREETY.
 /** The address in what somebody typed, from its number on, or nothing: "who represents 129 N 2nd St, Yakima WA?" */
 export function streetAddress(text: string): string | undefined {
   for (const { index } of text.matchAll(/(?<![\p{L}\d$.,/-])[nsew]?\d{1,6}[a-z]?(?:-\d{1,5})?\s/giu)) {
+    if (AGE.test(text.slice(0, index)) && /^\d{1,2}\s/.test(text.slice(index))) continue;
     const from = text.slice(index).replace(/[?!.\s]+$/, ''), hit = PLACES.map((p) => p.exec(from)?.[0]).find(Boolean);
-    if (hit && !ASKS.test(hit)) return from;
+    if (hit && !ASKS.test(hit) && !TELLS.test(hit)) return from;
   }
   return undefined;
 }
@@ -73,7 +79,7 @@ export function withoutStreet(text: string): { address: string } | { words: stri
      goes, and the rest is the question. */
   if (!asks && !WHO.test(address)) {
     const street = PLACES[0].exec(address)?.[0] ?? '', after = address.slice(street.length).replace(/^[\s,]*(?:(?:apt|apartment|unit|suite|ste|floor|fl|#)\.?\s*[\w-]+[\s,]*)*/iu, '');
-    if (street && /\b(?:is|are|can|do|does|did|when|how|what|where|why|will|should|has|have)\b/iu.test(after)) {
+    if (street && (/\b(?:is|are|can|do|does|did|when|how|what|where|why|will|should|has|have)\b/iu.test(after) || TELLS.test(after))) {
       const words = withoutNumbers(after).trim();
       if (!streetAddress(words) && !startsLikeAddress(words)) return { words };
     }
@@ -93,5 +99,5 @@ export function besideStreet(text: string): string {
   return streetAddress(words) || startsLikeAddress(words) ? '' : words;
 }
 /** Whether it could become an address while somebody types. Until it is clear, a box sends nothing anywhere. */
-export const startsLikeAddress = (text: string) => !noHome(text) && /^\s*[nsew]?\d{1,6}[a-z]?(?:-\d{1,5})?\s+\S/iu.test(text) && !ASKS.test(text) && !(COUNTED.test(/^\s*\d+\s+([\p{L}]+)\s+(?:in|near|a|per|of|for|on)\b/iu.exec(text)?.[1] ?? '') && !STREETY.test(text.trim()));
+export const startsLikeAddress = (text: string) => !noHome(text) && /^\s*[nsew]?\d{1,6}[a-z]?(?:-\d{1,5})?\s+\S/iu.test(text) && !ASKS.test(text) && !TELLS.test(text) && !(COUNTED.test(/^\s*\d+\s+([\p{L}]+)\s+(?:in|near|a|per|of|for|on)\b/iu.exec(text)?.[1] ?? '') && !STREETY.test(text.trim()));
 export const postBox = (text: string) => BOX.test(text);

@@ -22,6 +22,8 @@ export function databases(
 ) {
   const folder = `${state}/v3/d1/miniflare-D1DatabaseObject/`;
   const env = {
+    // Which setting of the box is asked: BOX=careful for what gives an answer straight, and without it what is online.
+    BOX: process.env.BOX,
     lost: async () => new Set((process.env.LOST ?? "").split(",").filter(Boolean)),
     ASSETS: {
       fetch: async (url) => {

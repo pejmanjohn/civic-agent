@@ -4,7 +4,9 @@ import { test } from "node:test";
 import { answerAt, answerTo } from "../src/answer.ts";
 import { databases } from "./d1.mjs";
 
-const env = databases();
+// What the box hears, with the switch on free. What it does with a word that is left over is at the end.
+const held = databases();
+const env = { ...held, BOX: "free" };
 const ask = (q, more = {}) => answerTo(env, { q, ...more }, async () => true);
 /** What we don't have: a heading that is the thing itself, one plain sentence, and somebody to ask. */
 function dark(a, { heading, who, near }) {
@@ -206,5 +208,25 @@ test("a question about schools never gets a town's fire trucks, and its link ope
     if (!a.link) continue;
     const same = await answerAt(env, a.link, async () => true);
     assert.deepEqual([same.question, same.say], [a.question, a.say], q);
+  }
+});
+test("with the switch on careful, a word left over gives no number, and the right question is one tap away", async () => {
+  for (const [q, link, more] of [
+    ["how much do cops make in eugene oregon", "/or/eugene/ask/police-pay"],
+    ["how much does winneshiek county spend on gravel roads and bridges", "/ia/winneshiek-county/ask/roads"],
+    [
+      "why are my property taxes so high on my rental house in saginaw",
+      "/mi/saginaw/ask/property-tax-why",
+      { state: "mi" },
+    ],
+    ["Seattle homeless spending", "/wa/king-county/ask/homeless"],
+    ["mosquito control spending Monroe County, Florida", "/fl/monroe-county/ask/health"],
+  ]) {
+    const a = await answerTo({ ...held, BOX: "careful" }, { q, ...more }, async () => true);
+    assert.equal(a.kind, "unsure", q);
+    assert.ok(
+      a.offers.some((o) => o.link === link),
+      `${q}: ${a.offers.map((o) => o.link).join(" ")}`,
+    );
   }
 });

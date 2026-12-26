@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from engine import answers, facts, national, own, ruler, source
+from engine import facts, own, ruler, source
 from engine.tests import built
 
 spec = importlib.util.spec_from_file_location("local_money", source.PLACES / "us/spending-governments/extract.py")
@@ -43,15 +43,6 @@ class WholeYearTest(unittest.TestCase):
         """The Bureau's manual: a negative amount "is carried as a negative". """
         held = extract.summed({"E62": (100, False), "F44": (-30, False), "T01": (90, False), "29U": (5, False)})
         self.assertEqual((held["spent"], held["came"], held["borrowed"], held["services"]), (70, 90, 5, 2))
-
-    def test_no_year_stands_as_both(self):
-        for place in ("nc/boone", "il/st-charles-township", "tx/deaf-smith-county", "nj/carneys-point-township"):
-            held = {}
-            for measure in ("spending", "revenue", "capital", "not_whole"):
-                for r in national.of_places(f"{CENSUS}/{measure}", [place]):
-                    held.setdefault(r["period"], set()).add("not" if measure == "not_whole" else "whole")
-            self.assertTrue(any(v == {"not"} for v in held.values()), place)
-            self.assertFalse([p for p, v in held.items() if len(v) > 1], place)
 
 
 class OwnNumberTest(unittest.TestCase):
@@ -98,8 +89,7 @@ class LostTest(unittest.TestCase):
 class OnThePageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.db = sqlite3.connect(f"file:{answers.DB.with_name('us.db')}?mode=ro", uri=True)      # The kept national database has no sentences.
-        cls.addClassCleanup(cls.db.close)
+        cls.db = built.country(cls)
         cls.all = {id: (kind, {f["id"]: f for f in json.loads(held)}) for id, kind, held in cls.db.execute("SELECT p.id,p.kind,f.json FROM facts f JOIN places p ON p.pk=f.place")}
 
     def test_the_four_towns(self):
@@ -111,6 +101,14 @@ class OnThePageTest(unittest.TestCase):
         self.assertTrue(say("nj/mahwah-township", "property-tax").startswith("Mahwah Township budgeted $30.6 million in property tax for 2026"))
         self.assertEqual(self.all["tx/hereford"][1]["debt"]["by"], "Texas Bond Review Board")
         self.assertEqual(self.all["mn/duluth"][1]["property-tax"]["by"], "Minnesota Department of Revenue")
+
+    def test_no_year_stands_as_both(self):
+        years = lambda *names: {year for name in names for year in self.db.execute("SELECT DISTINCT place,period FROM observations WHERE measure=(SELECT pk FROM measures WHERE id=?)", (f"{CENSUS}/{name}",))}
+        part, whole = years("not_whole"), years("spending", "revenue", "capital")
+        self.assertGreater(len(whole), 100000)
+        said = {(id, period) for pk, when in part for id, period in self.db.execute("SELECT p.id,w.period FROM places p, periods w WHERE p.pk=? AND w.pk=?", (pk, when))}
+        self.assertLessEqual({("nc/boone", "FY2024"), ("il/st-charles-township", "FY2022"), ("tx/deaf-smith-county", "FY2022"), ("nj/carneys-point-township", "FY2024")}, said)
+        self.assertEqual(sorted(part & whole)[:3], [])
 
     def test_the_states_own_numbers_stand_on_the_pages(self):
         for id, office in (("tx/abilene", "Texas Bond Review Board"), ("tx/hereford", "Texas Bond Review Board"), ("tx/little-elm", "Texas Bond Review Board"), ("mn/duluth", "Minnesota")):

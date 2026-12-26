@@ -88,7 +88,9 @@ test("a read that fails once changes nothing", async () => {
 test("a read that fails each time never becomes “We don't have it”", async () => {
   for (const body of asked)
     await eachRead(real, body, true, (a, where) => {
-      if (a.status === 200) assert.equal(a.kind, "answer", where);
+      // What broke in the server is a screen of its own: it says so, and begins with the numbers to call.
+      if (a.question === "That didn’t work just now.") assert.deepEqual([a.kind, a.say, a.place], ["unsure", "Try again.", undefined], where);
+      else if (a.status === 200) assert.equal(a.kind, "answer", where);
       else assert.deepEqual([a.status >= 500, a.error], [true, AGAIN], where);
     });
 });

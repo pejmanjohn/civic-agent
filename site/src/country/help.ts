@@ -4,6 +4,8 @@
    server listens more closely (mcp/src/alarm.ts). When in doubt, help is shown: a line too many costs nothing.
    No Node and no database here. */
 
+import { esc, marked } from './words.ts';
+
 export type Need = 'house' | 'danger' | 'partner' | 'despair' | 'child' | 'old' | 'need';
 export type Way = { says: string; href: string };
 /** What stands on the screen. `call` is the first thing to tap. */
@@ -65,6 +67,27 @@ export const HELP_LINE: Record<'en' | 'es', { says: string; ways: Way[] }> = {
   en: { says: 'If you or somebody close to you needs help now, somebody is there day and night:', ways: [call('life', 'Talk to somebody: 988'), call('home', 'Afraid at home: 1-800-799-7233'), call('need', 'Bed, food, bills: 211'), call('now', 'In danger: 911')] },
   es: { says: 'Si tú o alguien cercano necesita ayuda ahora, hay alguien de día y de noche:', ways: [call('life', 'Hablar con alguien: 988, oprime 2'), call('home', 'Miedo en casa: 1-800-799-7233'), call('need', 'Cama, comida, recibos: 211'), call('now', 'En peligro: 911')] },
 };
+
+/** On top of every screen that has no answer. The ear can miss somebody, and this needs no ear. Always the same. */
+export const CALM: Record<'en' | 'es', { says: string; way: Way }[]> = {
+  en: [{ says: 'In danger?', way: call('now', 'Call 911.') }, { says: 'Need to talk to somebody?', way: call('life', '988.') }, { says: 'A safe place, food or heat?', way: call('need', '211.') }],
+  es: [{ says: '¿Hay peligro?', way: call('now', 'Llama al 911.') }, { says: '¿Necesitas hablar con alguien?', way: call('life', '988, oprime 2.') }, { says: '¿Un lugar seguro, comida o calefacción?', way: call('need', '211.') }],
+};
+export const calmHtml = (es = false) => {
+  const [danger, ...rest] = CALM[es ? 'es' : 'en'].map(({ says, way }) => `${says} <a href="${way.href}">${way.says}</a>`);
+  return `<p class="ans-calm"${es ? ' lang="es"' : ''}><b>${danger}</b> ${rest.join(' ')}</p>`;
+};
+
+/** A short number stays on one line with its unit: "25 cents", "27% fewer". */
+export const unbroken = (s: string) => s.replace(/\*\*([^*]{1,13})\*\*/g, (_, n: string) => `**${n.replaceAll(' ', '\u00a0')}**`);
+/** One thing to tap: a call or a text. */
+export const way = (w: Way, cls = '') => `<a${cls && ` class="${cls}"`} href="${/^(?:tel|sms):/.test(w.href) ? esc(w.href) : '#'}">${esc(w.says)}</a>`;
+/** One number to call, large, and one tap away. Then the ways on for anything else. Nothing about records. */
+export function helpHtml(a: { question: string; say: string; line?: string; lang?: string; help?: Help }, level: string): string {
+  const { ways, also } = a.help!;
+  return `<div class="ans ans-help" data-kind="urgent"${a.lang === 'es' ? ' lang="es"' : ''}><${level} class="ans-q" tabindex="-1">${esc(a.question)}</${level}><p class="ans-say short">${marked(unbroken(a.say))}</p>
+<p class="ans-call">${ways.map((w) => way(w, 'btn')).join(' ')}</p>${a.line ? `<p class="ans-line">${esc(a.line)}</p>` : ''}<ul class="ans-also">${also.map((o) => `<li>${esc(o.says)} ${o.ways.map((w) => way(w)).join(' · ')}</li>`).join('')}</ul></div>`;
+}
 
 /* ---------- what is plain ---------- */
 

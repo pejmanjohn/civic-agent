@@ -4,6 +4,7 @@ import { publicBase } from "./config.ts";
 import { councilPlace, councilRecord } from "./council.ts";
 import { councilAt, inCouncil } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
+import { toTap } from "./tap.ts";
 import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, townshipOrCounty, wider } from "./careful.ts";
 import { rules } from "./guard.ts";
 import { askLine } from "./help.ts";
@@ -736,6 +737,16 @@ export async function answerTo(
   asked: Typed,
   analysis: () => Promise<boolean>,
 ): Promise<Answer> {
+  const a = await careful(env, asked, analysis);
+  // Without an answer the screen begins with the numbers to call, in the language of the message.
+  return a.kind !== "answer" && !a.lang && spanishIn(asked.all ?? asked.q) ? { ...a, es: true } : a;
+}
+/** How much the box says by itself: "free", "careful" (careful.ts), and otherwise nothing but questions to tap (tap.ts). */
+const boxOf = (env: Databases) => {
+  const { BOX } = env as { BOX?: string };
+  return BOX === "free" || BOX === "careful" ? BOX : "tap";
+};
+async function careful(env: Databases, asked: Typed, analysis: () => Promise<boolean>): Promise<Answer> {
   const typed = { ...asked, q: owned(asked.q) };
   const words = typed.all ?? typed.q;
   const plain = plainNeed([words, typed.said].filter(Boolean).join(". "));
@@ -743,11 +754,15 @@ export async function answerTo(
   if (typed.helped && !plain && !asksAnew(typed.q))
     return helpNow(typed.helped, typed.spoke === "es" || spanishIn(words));
   const heard = alarm([words, typed.said].filter(Boolean).join(". "));
-  if (heard?.sure && (plain || heard.p >= 0.97 || typed.typing)) return helpNow(heard.need, heard.es);
+  // With questions to tap, every other screen begins with the calm line. So the ear speaks up only when it is sure: at 0.9 it
+  // was wrong once in 900 ordinary questions.
+  const tap = boxOf(env) === "tap";
+  if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
   const terms: string[] = [];
   const got = await answered(env, typed, analysis, terms);
   if (typed.typing || got.kind === "urgent") return got;
   const { a, clean } = await onlyUsed(env, typed, got, terms);
+  if (tap) return heard && !clean && heard.p >= 0.9 ? helpNow(heard.need, heard.es) : toTap(env, typed, a, terms);
   const es = heard?.es ?? spanishIn(words);
   if (clean) return heard ? { ...a, below: HELP_LINE[es ? "es" : "en"] } : a;
   if (heard && heard.p >= 0.9) return helpNow(heard.need, heard.es);
@@ -768,7 +783,7 @@ async function onlyUsed(
   terms: string[],
 ): Promise<{ a: Answer; clean: boolean }> {
   // BOX=free lets what the listener hears stand, though a word is left over. Anything else is careful.
-  if ((env as { BOX?: string }).BOX === "free") return { a, clean: false };
+  if (boxOf(env) === "free") return { a, clean: false };
   if (a.kind === "choose" || a.lang || !a.place) return { a, clean: false };
   const { left, place, topic } = await leftIn(env, q, a, terms, !!pick);
   const office = a.kind === "missing" && !!a.missing?.who;
@@ -1223,6 +1238,8 @@ async function whileTyping(env: Databases, q: string, hint: Hint): Promise<Answe
   return aboutPlace(env, largest, rest);
 }
 
+/** Whatever went wrong here, somebody gets a screen, and it begins with the numbers to call. */
+const BROKE: Answer = { kind: "unsure", question: "That didn’t work just now.", say: "Try again.", offers: [], more: [] };
 const headers = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff" };
 export const reply = (data: unknown, status: number, cache: string, more: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { ...headers, "Cache-Control": cache, ...more } });
@@ -1251,12 +1268,13 @@ export async function answer(
       return slip === "busy"
         ? reply({ error: LATER }, 429, "no-store", { "Retry-After": "60" })
         : reply({ error: AGAIN }, 503, "no-store");
-    if (a.kind === "missing" && a.missing?.record && a.place && !typed.typing)
-      ctx.waitUntil(ask(env, key, { place: a.place.id, record: a.missing.record }));
+    // What people ask for and nobody has is counted, also when it only stands under the questions to tap.
+    const record = a.kind === "missing" ? a.missing?.record : a.lacks?.record;
+    if (record && a.place && !typed.typing) ctx.waitUntil(ask(env, key, { place: a.place.id, record }));
     return reply(a, 200, "no-store", { "Referrer-Policy": "no-referrer" });
   } catch (error) {
     // Everything that came with the question can hold their words, so all of it is taken out of the message.
     ctx.waitUntil(trouble(env.LIVE, "answer", error, typed));
-    return reply({ error: AGAIN }, 500, "no-store");
+    return reply(BROKE, 200, "no-store", { "Referrer-Policy": "no-referrer" });
   }
 }

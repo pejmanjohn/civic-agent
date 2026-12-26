@@ -5,7 +5,6 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { alarm, inWords } from "../src/alarm.ts";
 import { answerTo, typedIn } from "../src/answer.ts";
-import { findData } from "../src/find.ts";
 import { alarmFrom } from "../scripts/listen.mjs";
 import {
   helpNow,
@@ -13,7 +12,8 @@ import {
   NUMBERS,
   plainly,
 } from "../../site/src/country/help.ts";
-import { answerHtml } from "../../site/src/country/answer.ts";
+import { answerHtml, answerSlots } from "../../site/src/country/answer.ts";
+import { findData } from "../src/find.ts";
 import { databases, visit } from "./d1.mjs";
 
 const env = databases(process.env.MCP_LOCAL_STATE, ".local/assets");
@@ -183,4 +183,53 @@ test("what it learned is as new as its lines", () => {
     alarmFrom(),
     "Run: npm run listen",
   );
+});
+
+/* The rule that needs no ear: no screen without an answer is without a number. */
+const CALLS = "In danger? Call 911. Need to talk to somebody? 988. A safe place, food or heat? 211.";
+const begins = (a) => text(a).trim().startsWith(CALLS);
+test("every screen without an answer begins with three numbers to call", async () => {
+  const seen = new Set();
+  for (const [q, more] of [
+    ["tuxedo rental in Bend, Oregon"],
+    ["Bend, Oregon police overtime spending"],
+    ["who is the mayor of Bend, Oregon"],
+    ["how much does it spend on police"],
+    ["springfield police"],
+    ["Bend, Oregon"],
+    ["purple monkey"],
+  ]) {
+    const a = await ask(q, more);
+    if (a.help) continue;
+    assert.notEqual(a.kind, "answer", q);
+    seen.add(a.kind);
+    assert.ok(begins(a), `${q}: ${text(a).slice(0, 120)}`);
+    // Its own page begins with them, too.
+    assert.match(answerSlots(a).answer, /^<p class="ans-calm"><b>In danger\? <a href="tel:911">Call 911\.<\/a><\/b>.*href="tel:988".*href="tel:211"/);
+  }
+  assert.deepEqual([...seen].sort(), ["choose", "missing", "place", "unsure"]);
+  // What the page says by itself when nothing came back.
+  assert.ok(begins({ kind: "choose", question: "That didn’t load.", say: "Check your connection, and ask again.", more: [] }));
+});
+test("an answer has no such line, and neither has a screen that already begins with a number", async () => {
+  const people = await ask("how many people live in Bend, Oregon");
+  assert.equal(people.kind, "answer");
+  assert.doesNotMatch(answerHtml(people), /ans-calm/);
+  assert.doesNotMatch(answerHtml({ ...people, first: HELP_LINE.en }), /ans-calm/);
+  assert.doesNotMatch(answerHtml(helpNow("partner")), /ans-calm/);
+  const none = await ask("tuxedo rental in Bend, Oregon");
+  assert.doesNotMatch(answerHtml({ ...none, first: HELP_LINE.en }), /ans-calm/);
+});
+test("the three numbers are said in the language of the message", async () => {
+  const a = await ask("donde esta mi perro, ya no lo veo en Bend, Oregon");
+  assert.notEqual(a.kind, "answer");
+  if (!a.help) assert.match(text(a), /^ ?¿Hay peligro\? Llama al 911\. .*988, oprime 2\. .*211\./);
+});
+test("an AI that finds nothing on somebody gets the three numbers to pass on", async () => {
+  const about = await findData(env, "my brother collects old radios in Bend, Oregon", visit);
+  assert.equal(about.if_somebody_needs_help, CALLS, JSON.stringify(about).slice(0, 300));
+  const thing = await findData(env, "tuxedo rental in Bend, Oregon", visit);
+  assert.equal(thing.if_somebody_needs_help, undefined);
+  const number = await findData(env, "how many people live in my town Bend, Oregon", visit);
+  assert.equal(number.if_somebody_needs_help, undefined);
 });

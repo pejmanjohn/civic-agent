@@ -35,6 +35,7 @@
     "check:council": "node scripts/check-council.mjs",
     "check:coming": "node scripts/check-coming.mjs",
     "check:map": "node scripts/check-map.mjs",
+    "check:leaving": "node scripts/check-leaving.mjs",
     "check:aim": "node scripts/check-aim.mjs",
     "check:paths": "scripts/check-paths.sh"
   },

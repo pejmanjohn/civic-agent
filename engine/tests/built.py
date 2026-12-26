@@ -3,10 +3,12 @@
     @small("us", "us/about-population")   the finished database when it is there, and otherwise a small copy with only these records in it, made in seconds
     @whole("us")                          only the finished one will do. Without it the test is skipped, and the line that says so is printed
 
-On GitHub the build runs first. There a missing database is an error, so a test can't be left out without anybody noticing."""
+On GitHub the build runs first. There a missing database is an error, so a test can't be left out without anybody noticing.
+What a large national file says is asked here too. ./civic keeps that file in .civic/cache on a new computer, and a test looks in ~/.cache/civic."""
 import atexit
 import os
 import shutil
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -30,6 +32,13 @@ def whole(*homes):
             return unittest.skip(why)(test)
         return test
     return mark
+
+
+def country(test):
+    """us.db, open until this class of tests is done."""
+    db = sqlite3.connect(f"file:{answers.DB.with_name('us.db')}?mode=ro", uri=True)      # The kept national database has no sentences.
+    test.addClassCleanup(db.close)
+    return db
 
 
 def small(home, *names):

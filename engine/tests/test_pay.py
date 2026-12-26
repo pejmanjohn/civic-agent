@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from unittest import mock
 
 from engine import national, source
+from engine.tests import built
 from engine.tests.sample import Case
 
 JOBS = "us/services-government-jobs"
@@ -107,19 +108,16 @@ class TheRule(unittest.TestCase):
         self.assertEqual(self.whole(Roads=(1, 4_000), Police=(2, 6_000)), {"Roads": True, "Police": False})
 
 
+@built.whole("us")
 class TheRealTable(unittest.TestCase):
     def test_no_pay_stands_beside_a_count_of_one(self):
         """62,424 did, on December 25, 2026."""
-        folder = source.PLACES / JOBS
-        meta = source.read(folder, figures=False).meta
-        if not source.cache_path(meta["files"]).is_file():
-            self.skipTest("The large table isn't on this computer.")
-        for state in ("wy", "ri", "de"):
-            count, pay = {}, {}
-            for r in source.public(folder, source.parse(source.cached_state(folder, meta["files"], state), "table")):
-                {"employees": count, "payroll": pay}.get(r["measure"], {})[r["place"], r["category"], r["period"]] = float(r["value"])
-            self.assertEqual([at for at, amount in pay.items() if amount and count[at] <= 1], [])
-            self.assertTrue([at for at, people in count.items() if people == 1], "The count stays.")
+        db = built.country(type(self))
+        count, pay = ({tuple(at): value for *at, value in db.execute("SELECT place,category,period,value FROM observations WHERE measure=(SELECT pk FROM measures WHERE id=?)", (f"{JOBS}/{name}",))}
+                      for name in ("employees", "payroll"))
+        self.assertGreater(len(pay), 500000)
+        self.assertEqual([at for at, amount in pay.items() if amount and count[at] <= 1][:3], [])
+        self.assertIn(1, count.values(), "The count stays.")
 
 
 class WhatSomebodySendsIn(Case):

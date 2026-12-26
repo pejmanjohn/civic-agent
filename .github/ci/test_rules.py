@@ -802,6 +802,25 @@ class Notes(World):
             keep.scripts(state)
             self.assertEqual((state["pulls"][7].ran, state["pulls"][7].made), (ran, made), (conclusion, left))
 
+    def test_the_same_commit_checked_again_hears_the_new_answer(self):
+        """A new title or a second try checks the same commit again. When it failed for another reason, its author kept reading the old one."""
+        hub = self.hub
+        sha = hub.pull(7, {f"places/{BOISE}/source.json": "{}"})["head"]["sha"]
+
+        def checked(problem):
+            hub.later(minutes=5)
+            hub.run(report.CHECK, "pull_request_target", sha, "failure", ("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": problem, "sources": []})}))
+            self.keep()
+            return hub.last(7).splitlines()[1]
+        self.assertEqual([checked(problem) for problem in ("missing", "conflict")], [report.FIX["missing"], report.FIX["conflict"]])
+        self.assertEqual((len(hub.comments[7]), hub.labels(7)), (1, {"waiting on contributor"}))              # The one comment says something else now.
+        wrote = len(self.notes()["wrote"])
+        self.assertEqual((checked("conflict"), len(self.notes()["wrote"])), (report.FIX["conflict"], wrote))
+        # Notes from before this rule don't have what a report says. Nobody's comment is written again for that.
+        p = keep.newest()["pulls"][7]
+        old = replace(p, says="", told=f"{p.sha}:{p.result}:{p.ran}")
+        self.assertEqual((keep.comments({"pulls": {7: old}}), keep.comments({"pulls": {7: p}})), ([], []))
+
     def test_a_hundred_files_with_the_same_name_hide_nothing(self):
         """Anybody may store small files, and only the newest hundred come in one answer."""
         hub, facts = self.hub, {**FACTS, "script": 1}

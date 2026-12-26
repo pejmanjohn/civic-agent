@@ -204,6 +204,12 @@ export type Resolution = {
   city?: string;
 };
 
+/** The county that a city is mostly in: the one of its name, as Durham's, and otherwise the first in the registry, which was the
+    main one for 9 of 10 cities that cross a line. The one with the most people was often next door. */
+export const mainCounty = (id: string, counties: string) => {
+  const all = counties.split("|").filter(Boolean);
+  return all.find((c) => c.startsWith(id + "-")) ?? all[0];
+};
 /** "Bethesda has no city government. Montgomery County runs it." Said before anything about Montgomery County. */
 export const ranBy = (found?: Resolution) =>
   [...new Set((found?.pair ?? found?.places.slice(0, 1) ?? []).map((p) => p.area?.say))]
@@ -599,7 +605,7 @@ async function districtsOf(
           OR ?4 AND p.id=home.id AND p.pk IN (SELECT place FROM counted)) ORDER BY p.id=?2 DESC,p.kind='school' DESC,p.population DESC LIMIT 1`,
       )
       .bind(
-        JSON.stringify((city.county ?? "").split("|")),
+        JSON.stringify([mainCounty(city.id, city.county ?? "") ?? ""]),
         city.area ? "" : city.id,
         home,
         runsSchools.has(home) ? 1 : 0,
@@ -1507,7 +1513,11 @@ export async function locate(
     };
   if (mentioned.length > 1 && meant.length === 1) {
     const others = new Set(mentioned.filter((m) => m !== meant[0]).map((m) => m.place.term));
-    const left = pool.filter((p) => ![...others].some((t) => p.term === t || p.term.startsWith(t + " ")));
+    // "warren buffett in warren county": the one that was meant can begin with the other word, and it always stays.
+    const left = pool.filter(
+      (p) =>
+        p.term === meant[0].place.term || ![...others].some((t) => p.term === t || p.term.startsWith(t + " ")),
+    );
     pool.splice(0, pool.length, ...left);
   }
   pool.sort((a, b) => score(b) - score(a) || b.population - a.population || a.id.localeCompare(b.id));

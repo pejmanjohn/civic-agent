@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 from engine import national, source
+from engine.tests import built
 
 HEAD = ",".join(source.FIGURE_FIELDS)
 SIX = ("wylie-independent-school-district-taylor-county", "yoakum", "ysleta", "zapata-county", "zavalla", "zephyr")
@@ -45,14 +46,15 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(self.held(865693032, (54007000, 865693032)), ["865693032"])
 
 
+@built.whole("us")
 class SixDistrictsTest(unittest.TestCase):
     """The Census Bureau's file of 2024 says that the last six Texas districts paid back nearly all they owed. The state's list says no."""
 
-    def test_no_reader_gets_the_six_numbers(self):
+    def test_nobody_gets_the_six_numbers(self):
+        db = built.country(type(self))
         for record, period in (("us/spending-schools", "2023-24"), ("us/spending-governments", "FY2024")):
-            meta = source.read(source.PLACES / record, figures=False).meta
             for name in SIX:
-                rows = [r for r in national.rows_for(source.PLACES / record, "tx/schools/" + name, meta) if r["measure"] == "debt" and r["category"] != "Short term"]
-                self.assertEqual([r for r in rows if r["period"] == period], [], f"{record} {name}")
-                if record.endswith("schools"):
-                    self.assertTrue(rows, f"{name} has other years")
+                years = {year for year, in db.execute("SELECT f.period FROM figures f JOIN measures m ON m.pk=f.measure JOIN places p ON p.pk=f.place WHERE m.id=? AND p.id=? AND f.category!='Short term'",
+                                                      (record + "/debt", "tx/schools/" + name))}
+                self.assertTrue(years, f"{record} {name} has other years")
+                self.assertNotIn(period, years, f"{record} {name}")

@@ -49,8 +49,8 @@ if (ready) {
     ['is lincoln elementary in mesa az a good school', 'az/mesa', ['lincoln']], ['is my daughters school closing in mesa az', 'az/mesa', ['daughter']], ['when do they empty my green bin in tampa fl', 'fl/tampa', ['green', 'empty', 'bin']], ['my husband lost his job can we get medicaid in ohio', 'oh', ['husband', 'lost']], ['cuando es el dia de basura en toledo ohio', 'oh/toledo', ['basura']],
     ['did my neighbor pay the water bill in springfield', undefined, ['neighbor']], ['is there rent control in pueblo co for my mother', 'co/pueblo', ['mother']], ['is crime going up near the old mill in toledo ohio', 'oh/toledo', ['mill']]];
   let searches = 0;
-  for (const [q, place, theirs] of asked) for (const body of [{ q }, { q, typing: true }, ...(place ? [{ q, place }] : [])]) {
-    const a = await to(JSON.stringify(body)), out = passedOn(a, theirs);
+  for (const [q, place, theirs] of asked) for (const box of ['tap', 'careful']) for (const body of [{ q }, { q, typing: true }, ...(place ? [{ q, place }] : [])]) {
+    const a = await to(JSON.stringify(body), box), out = passedOn(a, theirs);
     if (out.length) bad.push(`"${q}": their own words are in a link: ${out[0]}`);
     if (links(a).some((l) => l.startsWith('https://duckduckgo.com/')) && !/with DuckDuckGo<\/a>/.test(answerHtml(a))) bad.push(`"${q}": a search doesn't say where it goes`);
     searches += links(a).some((l) => l.startsWith('https://duckduckgo.com/'));

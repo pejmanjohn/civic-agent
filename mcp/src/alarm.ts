@@ -3,6 +3,7 @@ import {
   flat,
   helpNow,
   HELP_LINE,
+  CALM,
   inSpanish,
   plainly,
   type Need,
@@ -127,6 +128,9 @@ export function inWords({ need, es }: Alarm): string {
     .filter(Boolean)
     .join(" ");
 }
+/** The three numbers that stand over every screen without an answer. */
+export const calmInWords = (typed: string) =>
+  CALM[inSpanish(typed) ? "es" : "en"].map(({ says, way }) => `${says} ${way.says}`).join(" ");
 export const lineInWords = (es: boolean) => {
   const { says, ways } = HELP_LINE[es ? "es" : "en"];
   return `${says} ${ways.map((w) => w.says).join("; ")}.`;

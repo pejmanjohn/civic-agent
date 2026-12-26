@@ -8,7 +8,7 @@ import { against, compares, manyOf, one, together, which, whichOnes, type One } 
 import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
 import { guard, rules } from "./guard.ts";
-import { locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
+import { mainCounty, locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
 import { anywhere, doorOf, type Door } from "./offices.ts";
 import { subjects, type Kind, type Subject } from "./subjects.ts";
 import { asksPlan, itemOn, rateItem, planTopic, topicFor, type Asked as AboutTax } from "./taxes.ts";
@@ -783,13 +783,6 @@ export async function schools(
     return;
   return { id: first.id, city: found.runs?.city, say: found.runs?.say };
 }
-/** The county that a city is mostly in: the one of its name, as Durham's, and otherwise the first in the registry, which was the
-    main one for 9 of 10 cities that cross a line. The one with the most people was often next door. */
-const mainCounty = (id: string, counties: string) => {
-  const all = counties.split("|").filter(Boolean);
-  return all.find((c) => c.startsWith(id + "-")) ?? all[0];
-};
-
 /** Opens the place that holds the number: its own, the district that runs its schools, or its county. */
 export async function holding(env: Databases, id: string, topic: Topic, city = "", asked?: Plain["period"]) {
   const b = await open(env, id, city || (topic.up === "schools" ? "*" : ""), asked);

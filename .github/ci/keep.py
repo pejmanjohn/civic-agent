@@ -2,6 +2,7 @@
 and live.json, and answers everybody. What GitHub's limits don't allow now waits in keeper.json for the next run, and the most urgent goes first:
 agents that wait for an answer, then authors who have something to fix, then the rest."""
 import calendar
+import hashlib
 import io
 import json
 import os
@@ -206,7 +207,7 @@ def reports(state, book_folder, at, files):
         facts = {"sha": doc["sha"], "source": doc["sources"][0]["source"], **doc["sources"][0]["facts"]} if success and len(doc["sources"]) == 1 else {}
         if p.line and facts.get("kind") == "row" and facts["source"][:2] == p.files[0][-6:-4] and source.SOURCE_NAME.fullmatch(facts["source"].partition("/")[2]):
             p = replace(p, source=facts["source"])
-        p = replace(p, doc=number, sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
+        p = replace(p, doc=number, says=hashlib.sha256(report.about(doc, success)[0].encode()).hexdigest()[:12], sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
         if p.facts:
             p = replace(p, reads=standing.of(ledger.reads_of(book_folder, p.source), facts["tree"]))
         state["pulls"][p.number] = p
@@ -436,9 +437,14 @@ def ours(p):
     return bool(p.source) or p.line or p.author != os.environ.get("GITHUB_REPOSITORY_OWNER") and p.result == report.LABELS[1]
 
 
+def news(p):
+    """What our comment would say now, in short. As long as it is what it said last time, nothing is written."""
+    return ":".join([p.sha, p.result, p.ran, *([hashlib.sha256(json.dumps([p.says, *p.lines]).encode()).hexdigest()[:12]] if p.says else [])])
+
+
 def comments(state):
     """The reports that nobody has seen yet: those with something to fix first."""
-    due = [p for p in state["pulls"].values() if ours(p) and p.result and p.told != f"{p.sha}:{p.result}:{p.ran}"]
+    due = [p for p in state["pulls"].values() if ours(p) and p.result and p.told != news(p)]
     return sorted(due, key=lambda p: (p.result != report.LABELS[1], p.checked))
 
 
@@ -473,7 +479,7 @@ def speak(state, at):
             for p, answer in zip(some, said):
                 node = ((answer or {}).get("commentEdge") or {}).get("node") or (answer or {}).get("issueComment") or {}
                 if node.get("id"):
-                    state["pulls"][p.number] = replace(p, report=node["id"], told=f"{p.sha}:{p.result}:{p.ran}")
+                    state["pulls"][p.number] = replace(p, report=node["id"], told=news(p))
             state["wrote"] += [stamp(at)] * len(some)
         mark(state)
     except REFUSED as error:

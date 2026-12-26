@@ -36,8 +36,8 @@ async function open() {
 }
 /** The answer at an address such as /oh/toledo/ask/crime, or undefined for a made-up one. */
 export async function at(path) { const { answerAt } = await open(); return answerAt(env, path, async () => true); }
-/** The answer to what somebody typed: { q, place, typing }. */
-export async function to(body) { const { answerTo, typedIn } = await open(), typed = typedIn(new URL('http://x/answer'), new TextEncoder().encode(body)); return typed && answerTo(env, typed, async () => !typed.typing); }
+/** The answer to what somebody typed: { q, place, typing }. `box` is the setting of the question box, and without it what is online. */
+export async function to(body, box = process.env.BOX) { const { answerTo, typedIn } = await open(), typed = typedIn(new URL('http://x/answer'), new TextEncoder().encode(body)); return typed && answerTo({ ...env, BOX: box }, typed, async () => !typed.typing); }
 /** What an agent gets from find_data for the same words. The search for payments and vendors needs tables that only the loader makes, and
     find_data goes on without it, as it does on the site. */
 export async function find(query) {

@@ -195,7 +195,8 @@ export async function settle(
     by: "place",
   });
   const byId = (ids: string[]) => by(ids.flatMap((id) => choice.filter((p) => p.id === id)).slice(0, 1));
-  if (pick && offered.includes(pick)) return byId([pick]);
+  // A tap on a name is plainer than any words, also than two names that would be compared.
+  if (pick && offered.includes(pick)) return { ...byId([pick]), ...(!said && { pair: undefined }) };
   const heard = said && offered.length > 1 ? await among(env, offered, said) : undefined;
   if (heard) return byId(heard);
   // "Oxford rent", and then "the college one in ohio": the name was in the question and the state in the reply.
@@ -227,6 +228,9 @@ export async function settle(
   )
     return;
   if (offered.includes(given.id)) return byId([given.id]);
+  // "Jackson County" was once taken for the city of Jackson, which is in it.
+  if (pick && !said && given.kind !== "state")
+    return { ...by([{ id: given.id, name: given.name, kind: given.kind, county: given.county }]), pair: undefined };
   // "Wise County, VA" is that county, when the question named no place for sure.
   const within = (at.places.length || given.kind === "state" ? choice : []).filter(
     (p) =>

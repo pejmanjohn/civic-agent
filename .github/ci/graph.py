@@ -60,6 +60,7 @@ class Pull:
     lines: tuple = ()        # and what it said, or the numbers that differ
     tried: int = 0           # the small file that says so
     made: str = ""           # the commit whose script the closed container ran to the end, with the same tables coming out
+    says: str = ""           # a fingerprint of what that report says. The same commit can be checked again, and fail for another reason
     doc: int = 0             # the file with its report, as long as GitHub keeps it
     sure: bool = False       # that report came from the workflow on main
     report: str = ""         # our comment on it

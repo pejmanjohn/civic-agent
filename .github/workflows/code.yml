@@ -149,6 +149,7 @@ jobs:
           npm run check:asks
           npm run check:receipts
           npm run check:calm
+          npm run check:leaving
           npm run check:bills
 
   mcp:

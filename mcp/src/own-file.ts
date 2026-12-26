@@ -204,6 +204,18 @@ const titles: Record<string, (b: Book) => string> = {
   "school-deficit": (b) => `Do the schools in ${b.name} have a deficit?`,
   "crimes-solved": (b) => `Violent crimes solved in ${b.name}`,
 };
+/** "How much does Boise plan to spend on police in 2027?" is what somebody taps. "The police budget in Boise" is a heading. */
+function planned(b: Book, r: StateNumber, on = "") {
+  const year = /\d{4}/.exec(r.period)?.[0];
+  const past = year && +year < new Date().getFullYear();
+  return `How much ${past ? "did" : "does"} ${b.name} plan to spend${on && ` on ${on}`}${year ? ` in ${year}` : ""}?`;
+}
+const THINGS: Record<string, string> = {
+  police: "police",
+  fire: "the fire department",
+  parks: "parks",
+  libraries: "libraries",
+};
 function told(id: string, r: StateNumber) {
   const [now, when] = [shown(r, Math.abs(r.value)), yearOf(r.period)];
   if (id === "school-deficit")
@@ -282,15 +294,15 @@ export async function ofThatYear(
   id: string,
   asked: Period,
 ) {
-  const planned = await plannedFor(env, b, id, asked);
-  const r = planned ?? (await stateNumber(env, b, id, asked));
+  const line = await plannedFor(env, b, id, asked);
+  const r = line ?? (await stateNumber(env, b, id, asked));
   if (!r || r.missed) return;
   const answer: Answer = {
     ...numberFrom(b, id, r, `/${b.id}`),
-    ...(planned?.category && {
-      question: `The ${planned.category.toLowerCase()} budget in ${b.name}`,
+    ...(line?.category && {
+      question: planned(b, line, THINGS[id] ?? line.category.toLowerCase()),
+      line: `Counted under “${line.label}”.`,
     }),
-    ...(planned?.category && { line: `Counted under “${planned.label}”.` }),
   };
   return { answer, figure: figure(b, id, answer, r) };
 }
@@ -331,7 +343,9 @@ function baseFor(b: Book, id: string, link: string) {
 function numberFrom(b: Book, id: string, r: StateNumber, link: string): Answer {
   return {
     ...baseFor(b, id, link),
-    question: titles[id]?.(b) ?? `${r.label} in ${b.name}`,
+    question:
+      titles[id]?.(b) ??
+      (r.label === "Budgeted spending" ? planned(b, r) : `${r.label} in ${b.name}`),
     ...told(id, r),
     line: [
       r.reported &&

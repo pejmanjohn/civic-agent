@@ -9,7 +9,7 @@ import type { Databases } from "./data";
 import { normalize } from "./lookup.ts";
 import { askLine, notHere, type Visit } from "./help.ts";
 import { fits, spokenDoor } from "./offices.ts";
-import { alarm, inWords, lineInWords } from "./alarm.ts";
+import { alarm, calmInWords, inWords, lineInWords, personal } from "./alarm.ts";
 import { ask } from "./live.ts";
 import { foretold, ofThatYear, ownFigure, stateFigure } from "./own-file.ts";
 import { searched } from "./place.ts";
@@ -169,9 +169,13 @@ export async function findData(env: Databases, query: string, visit: Visit) {
   const heard = alarm(query);
   if (heard?.sure) return { summary: inWords(heard) };
   const found = await dataFor(env, owned(query), visit);
-  return heard ? { if_somebody_needs_help: lineInWords(heard.es), ...found } : found;
+  if (heard) return { if_somebody_needs_help: lineInWords(heard.es), ...found };
+  // The ear can miss somebody. So whoever writes about a person and gets nothing gets the numbers all the same.
+  return foundNothing(found) && personal(query) ? { if_somebody_needs_help: calmInWords(query), ...found } : found;
 }
-async function dataFor(env: Databases, query: string, visit: Visit) {
+const foundNothing = ({ meaning, answer, entries }: Loose) =>
+  (meaning as Is | undefined)?.value === undefined && !answer && !(entries as unknown[] | undefined)?.length;
+async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loose> {
   // A council's own record answers with names and dates, where the rest of this looks for one number.
   if (!immediate(query) && (!aboutCongress(query) || councilRecord(query) || bySeat(query))) {
     const council = await askCouncil(env, query).catch((error) => (visit.failed?.(error), undefined));

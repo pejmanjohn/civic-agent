@@ -1,7 +1,10 @@
 /* On every page: chart values, search, copy buttons and the theme switch. */
 import './my-bill.ts';
+import type { Answer } from '../country/answer.ts';
 import { askbox } from './ask.ts';
 import type { Item } from './find.ts';
+import { nothingHere, sayHere } from './here.ts';
+import { onLeaving } from './leaving.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
@@ -12,21 +15,37 @@ const search = document.querySelector<HTMLInputElement>('#find');
 const PAPER = /\/(?:officials|meetings|laws|elections|budget|spending|taxes|payments|services|results|audits|lawsuits)(?:-[a-z0-9-]+)?$/;
 /** The place this page is about, so that "police" is enough. The page of a document, /ma/rutland-town/meetings, is about its place. */
 const here = /^\/((?:[a-z]{2}|tribes)(?:\/(?!(?:ask|answers|stories)(?:\/|$))[a-z0-9-]+){0,2})(?:\/ask\/.+)?$/.exec(location.pathname.replace(PAPER, ''))?.[1];
-if (search) askbox(search, {
-  place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
-  last: () => (/\/ask\//.test(location.pathname) ? location.pathname : undefined),
-  more: async () => {
-    const reply = await fetch('/data/search.json');
-    if (!reply.ok) throw new Error(String(reply.status));
-    const rows = (await reply.json()) as [string, number, string, string, string[]][];
-    /* Washington has answers of its own. On another place's page "How much are we spending on police?" would lead away from it. */
-    return rows.filter(([, kind, href]) => !(here && kind === 3 && href.startsWith('/wa/') && !/^wa\b/.test(here))).map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
-  },
-  open: (link) => { location.href = link; },
-  /* An answer has a page. What has none, such as a question back, is said on the home page. It is in our words, not theirs. */
-  show: (reply) => { if (reply.link?.includes('/ask/') && !reply.first) { location.href = reply.link; return; } try { sessionStorage.setItem('reply', JSON.stringify(reply)); location.href = '/#reply'; } catch { location.href = reply.link ?? '/'; } },
-  go: (hit) => { location.href = hit.href!; },
-});
+/** The number to call that stands on this page. It stays until somebody clearly asks something else. */
+let helped: Answer | undefined;
+if (search) {
+  onLeaving(() => { helped = undefined; nothingHere(); });
+  askbox(search, {
+    place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
+    last: () => (/\/ask\//.test(location.pathname) ? location.pathname : undefined),
+    more: async () => {
+      const reply = await fetch('/data/search.json');
+      if (!reply.ok) throw new Error(String(reply.status));
+      const rows = (await reply.json()) as [string, number, string, string, string[]][];
+      /* Washington has answers of its own. On another place's page "How much are we spending on police?" would lead away from it. */
+      return rows.filter(([, kind, href]) => !(here && kind === 3 && href.startsWith('/wa/') && !/^wa\b/.test(here))).map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
+    },
+    helped: () => helped,
+    open: (link) => { location.href = link; },
+    /* An answer has a page. What has none, such as a question back, is said on the home page. It is in our words, not theirs. */
+    show: (reply) => {
+      helped = reply.help ? reply : undefined;
+      search.value = '';
+      /* A number to call never needs another page, and what didn't load has none. */
+      if (reply.help || reply.kind === 'choose') { sayHere(reply); return; }
+      if (reply.link?.includes('/ask/') && !reply.first) { location.href = reply.link; return; }
+      try { sessionStorage.setItem('reply', JSON.stringify(reply)); location.href = '/#reply'; } catch { location.href = reply.link ?? '/'; }
+    },
+    go: (hit) => { location.href = hit.href!; },
+  });
+}
+
+/* A reply on its way to the home page, when somebody went back before that opened. */
+addEventListener('pageshow', () => { try { if (location.hash !== '#reply') sessionStorage.removeItem('reply'); } catch { /* no storage, no reply */ } });
 
 /* ---------- copy, send a line to a computer, and pass on an answer ----------
    One listener for all of them, because an answer brings its own buttons after the page is there. */

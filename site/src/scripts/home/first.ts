@@ -1,8 +1,10 @@
 /* The home page: the box, the answer somebody asked for, and the reader's own state on the map. The state comes from /where,
    which reads what Cloudflare attached to the request. Nothing is kept, here or there. */
 import { answerHtml, choices, nextHtml, type Answer } from '../../country/answer.ts';
+import { calmHtml } from '../../country/help.ts';
 import { HOLDS } from '../../country/holds.ts';
 import { answerAt, askbox } from '../ask.ts';
+import { onLeaving } from '../leaving.ts';
 import { locate } from '../places.ts';
 import { fly, mark, outline } from './map.ts';
 
@@ -11,11 +13,18 @@ const phone = matchMedia('(max-width: 960px)'), calm = matchMedia('(prefers-redu
 
 /* ---------- the answer on the sheet ---------- */
 const seen = new Set<string>();
-let turn = 0, /** The place of the last answer that somebody asked for. */ about: { id: string; name: string } | undefined, /** Its address. */ last: string | undefined;
+let turn = 0, /** What stands on the sheet. An offer brings its answer along. */ shown: Answer | undefined, /** The place of the last answer that somebody asked for. */ about: { id: string; name: string } | undefined, /** Its address. */ last: string | undefined;
 const opening = sheet.parentElement!, head = document.querySelector<HTMLElement>('#first')!, was0 = { sheet: sheet.innerHTML, head: head.textContent!, hint: hint.textContent! };
+/** "Which town?" is no answer, so the numbers to call stand above it, too. */
+function calmly(a?: Answer) {
+  opening.querySelector('.lede > .ans-calm')?.remove();
+  if (a) head.insertAdjacentHTML('beforebegin', calmHtml(a.es));
+}
 /** The page as it opened. */
 function begin() {
   turn++;
+  shown = helped = undefined;
+  calmly();
   asking.forget();
   opening.classList.remove('which', 'several', 'unlit', 'answered');
   sheet.className = 'sheet lamplit';
@@ -32,12 +41,14 @@ function where(a: Answer) {
   turn++;
   input.value = '';
   onlyWhere(a.question);
+  calmly(a);
   opening.classList.toggle('several', !!a.choose?.length);
   sheet.className = 'sheet lamplit';
   sheet.innerHTML = a.choose?.length ? `<p class="or">${a.say.replace(/[&<>*]/g, '')}</p>${choices(a)}` : '';
   nexts.replaceChildren();
 }
 function onlyWhere(asks: string, before = '') {
+  calmly();
   opening.classList.remove('several', 'answered');
   opening.classList.add('which');
   head.replaceChildren(before, Object.assign(document.createElement('b'), { textContent: asks }));
@@ -46,7 +57,9 @@ function onlyWhere(asks: string, before = '') {
 }
 /** Puts an answer on the sheet. The light comes on when it was dark before. */
 function put(a: Answer) {
+  shown = a;
   const lit = a.kind === 'answer', dark = !sheet.classList.contains('lamplit');
+  calmly();
   sheet.className = `sheet ${lit ? 'lamplit' : 'night'}`;
   sheet.parentElement!.classList.toggle('unlit', a.kind === 'missing');
   opening.classList.remove('which', 'several');
@@ -60,6 +73,11 @@ function put(a: Answer) {
   sheet.classList.add('came');
   if (lit && dark) sheet.classList.add('lights-on');
 }
+/** What the way back holds: the address of an answer, or a reply that has none. */
+type Past = { asked?: string; reply?: Answer };
+/** A number to call never stays in the way back. Whoever takes the phone next, and it can be the one somebody is afraid of, must
+    not find it there. */
+const stays = (a: Answer) => (a.kind === 'unsure' || a.kind === 'answer') && !a.help && !a.first && !a.below;
 function look() {
   const { top, bottom } = sheet.getBoundingClientRect();
   /* On a phone the heading has made room, so the name of the site stays above the answer. */
@@ -70,7 +88,7 @@ function look() {
 /** A number to call stays on the screen until somebody clearly asks something else. */
 let helped: Answer | undefined;
 /** An answer somebody asked for. Its address goes in the bar, so that it can be passed on and gone back from. */
-function show(a: Answer, keep = true) {
+function show(a: Answer, keep = true, /** An offer brought it along, because its page has another year or there is none. */ brought = false) {
   helped = a.help ? a : undefined;
   input.value = '';
   hint.textContent = 'Ask something else';
@@ -81,21 +99,37 @@ function show(a: Answer, keep = true) {
   last = [a.link, a.near?.link].find((l) => l?.includes('/ask/')) ?? last;
   if (a.place) mark(a.place.id);
   if (a.place) fill(`${a.place.name}${a.place.id.includes('/') ? `, ${a.place.state}` : ''}`);
-  if (keep && a.link?.includes('/ask/')) { history.pushState({ asked: a.link }, '', a.link); document.title = `${a.question} | civic.sh`; }
+  if (a.link?.includes('/ask/') && !brought) { if (keep) history.pushState({ asked: a.link }, '', a.link); document.title = `${a.question} | civic.sh`; return; }
+  document.title = title;
+  /* Over the address of another answer it would be that answer's page. */
+  if (keep && a.help && location.pathname !== '/') history.pushState(null, '', '/');
+  /* What has no address of its own stays in this browser's way back, so that Back leads from an answer to what was offered. It
+     holds our words only. */
+  if (keep && stays(a)) history.pushState({ reply: a }, '', '/');
 }
 async function open(link: string, keep = true) {
   const mine = ++turn;
   const slow = setTimeout(() => sheet.classList.add('slow'), 200);
-  try { const a = await answerAt(link); if (mine === turn) show(a, keep); }
-  catch { if (mine === turn) location.href = link; }
-  finally { clearTimeout(slow); sheet.classList.remove('slow'); }
+  /* An address that isn't an answer's, such as /id/boise, gives something else, or nothing. Then its page opens, so no tap ends
+     in nothing. */
+  const a = await answerAt(link).catch(() => undefined);
+  clearTimeout(slow); sheet.classList.remove('slow');
+  if (mine !== turn) return;
+  try { if (!a?.kind || !a.question) throw new Error('No answer'); show(a, keep); } catch { location.href = link; }
 }
 /* A tap on a question asks it here. With a key held down it opens its own page, as any link does. */
 for (const part of [sheet, nexts]) {
-  part.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-ask]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a.getAttribute('href')!); });
+  part.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-ask], a[data-offer]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const whole = a.dataset.offer && shown?.offers?.[+a.dataset.offer]?.answer; if (whole) show(whole, true, true); else open(a.getAttribute('href')!); });
   for (const near of ['pointerover', 'touchstart'] as const) part.addEventListener(near, (e) => { const a = (e.target as Element).closest('a[data-ask]'); if (a) answerAt(a.getAttribute('href')!).catch(() => {}); }, { passive: true });
 }
-addEventListener('popstate', (e) => { const link = (e.state as { asked?: string } | null)?.asked; if (link) open(link, false); else if (!location.hash) begin(); });
+addEventListener('popstate', (e) => { const { asked: link, reply } = (e.state ?? {}) as Past; if (link) open(link, false); else if (reply && stays(reply)) show(reply, false, true); else if (!location.hash) begin(); });
+
+/* The browser keeps this page as it is when somebody leaves it. A number to call isn't on it any more by then. */
+onLeaving(() => {
+  if (!shown || stays(shown) || !(shown.help || shown.first || shown.below)) return;
+  helped = undefined;
+  if (shown.help) begin(); else put({ ...shown, first: undefined, below: undefined });
+});
 
 /* ---------- the box ---------- */
 const go = document.querySelector<HTMLButtonElement>('#go')!;
@@ -120,6 +154,8 @@ go.addEventListener('mousedown', (e) => e.preventDefault());
 go.addEventListener('click', () => { input.focus(); if (input.value.trim()) input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
 
 /* A question that was asked on another page, and that has no page of its own to go to. */
-if (location.hash === '#reply') try { const kept = sessionStorage.getItem('reply'); sessionStorage.removeItem('reply'); history.replaceState(null, '', '/'); if (kept) show(JSON.parse(kept) as Answer, false); } catch { /* no storage, no reply */ }
+if (location.hash === '#reply') try { const kept = sessionStorage.getItem('reply'); sessionStorage.removeItem('reply'); const reply = kept ? (JSON.parse(kept) as Answer) : undefined; history.replaceState(reply && stays(reply) ? { reply } : null, '', '/'); if (reply) show(reply, false); } catch { /* no storage, no reply */ }
+/* Back from a place's own page, when the browser didn't keep this one. */
+else { const { reply } = (history.state ?? {}) as Past; if (reply && stays(reply)) show(reply, false, true); }
 
 locate().then((state) => { if (state) outline(state); });

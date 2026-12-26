@@ -71,6 +71,8 @@ export async function offers(
   likely: (string | undefined)[],
   /** The last answer said how it changed. */
   changed = false,
+  /** Nothing in the words fits, so `likely` is all there is, in its own order. */
+  only = false,
 ): Promise<Offer[]> {
   const heard = listen(wordsOf(typed, names));
   const score = new Map<string, number>();
@@ -79,8 +81,8 @@ export async function offers(
   for (const { id: topic, sure } of heard)
     if (counted.has(topic)) add(topic, 3 * sure);
   for (const topic of topicOf.keys()) add(topic, 0.8 * shares(typed, topic));
-  likely.forEach((topic) => topic && add(topic, 1));
-  for (const [topic, more] of Object.entries(FAMILY)) {
+  likely.forEach((topic, i) => topic && add(topic, only ? 10 - i : 1));
+  for (const [topic, more] of only ? [] : Object.entries(FAMILY)) {
     const n = score.get(topic) ?? 0;
     if (n > 0.5) for (const other of more.split(" ")) add(other, 0.35 * n);
   }

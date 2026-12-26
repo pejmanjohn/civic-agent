@@ -34,9 +34,9 @@ export default defineConfig({
       LIVE: bindings.d1({ id: liveId }),
       // The fingerprint of each database this version was built to read. The publisher checks it before going back to a version.
       RELEASE: bindings.text(process.env.CIVIC_RELEASE ?? ""),
-      // How the question box answers. "careful" gives a number only when every word of a question is used (src/used.ts).
-      // "free" lets what the listener hears stand, too.
-      BOX: bindings.text(process.env.BOX ?? "careful"),
+      // How the question box answers. "tap" gives no number to typed words, only our own questions to tap (src/tap.ts).
+      // "careful" gives one when every word of a question is used (src/used.ts). "free" lets what the listener hears stand.
+      BOX: bindings.text(process.env.BOX ?? "tap"),
       // A workflow writes this file. A local server reads it only when told where it is.
       LIVE_FILE: bindings.text(
         process.env.CIVIC_LIVE === "1"

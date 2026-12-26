@@ -22,7 +22,8 @@ const wrong = [], asked = { receipt: 0, tax: 0 }, from = { receipt: new Set(), t
 /** Asks in the box, opens the page it leads to by its address, and lets an agent ask. `right` says what is wrong with one of them. */
 async function three(p, q, topic, right) {
   asked[topic === 'receipt' ? 'receipt' : 'tax']++;
-  const [box, page, agent] = [await to(JSON.stringify({ q })), await at(`/${p.id}/ask/${topic}`), await find(q)];
+  // The box gives no number from typed words where it is online. Asked to, it has to say the same one as the page.
+  const [box, page, agent] = [await to(JSON.stringify({ q }), 'careful'), await at(`/${p.id}/ask/${topic}`), await find(q)];
   const ways = { 'the box': box && { no: box.kind !== 'answer', says: [box.instead, box.say].join(' ') }, 'the page': page && { no: page.kind !== 'answer', says: [page.instead, page.say].join(' ') }, find_data: { no: !agent.meaning, says: agent.summary } };
   for (const [way, said] of Object.entries(ways)) { const problem = !said ? 'nothing' : right(said); if (problem) wrong.push(`${q}\n    ${way}: ${problem === true ? '' : `${problem}, `}"${plain(said?.says).slice(0, 170)}"`); }
 }
