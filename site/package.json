@@ -35,6 +35,7 @@
     "check:bills": "node scripts/check-bills.mjs",
     "check:homes": "node scripts/check-homes.mjs",
     "check:gaps": "node scripts/check-gaps.mjs",
+    "check:few": "node scripts/check-few.mjs",
     "check:street": "node scripts/check-street.mjs",
     "check:days": "node scripts/check-days.mjs",
     "check:clash": "scripts/check-clash.sh",
@@ -46,7 +47,7 @@
     "check:asked": "node scripts/check-asked.mjs",
     "check:aim": "node scripts/check-aim.mjs",
     "check:box": "node scripts/check-box.mjs",
-    "check:paths": "scripts/check-paths.sh"
+    "check:paths": "node scripts/check-paths.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

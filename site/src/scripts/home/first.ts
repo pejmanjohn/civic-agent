@@ -171,8 +171,9 @@ go.addEventListener('click', () => { input.focus(); if (input.value.trim()) inpu
 
 /* A question that was asked on another page, and that has no page of its own to go to. */
 if (location.hash === '#reply') try { const kept = sessionStorage.getItem('reply'); sessionStorage.removeItem('reply'); const reply = kept ? (JSON.parse(kept) as Answer) : undefined; history.replaceState(reply && stays(reply) ? { reply } : null, '', '/'); if (reply) show(reply, false); } catch { /* no storage, no reply */ }
-/* Back from a place's own page, when the browser didn't keep this one. */
-else { const { reply } = (history.state ?? {}) as Past; if (reply && stays(reply)) show(reply, false, true); }
+/* Back from a place's own page, when the browser didn't keep this one. A click on the name of the site opens the page as it is for everybody, and
+   there, too, the browser hands over the last reply. */
+else { const { reply } = (history.state ?? {}) as Past, [how] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]; if (reply && how?.type === 'navigate') history.replaceState(null, '', '/'); else if (reply && stays(reply)) show(reply, false, true); }
 
 /* Only a guess, so it comes too late when somebody has done anything, or something stands there already. */
 const now = still();

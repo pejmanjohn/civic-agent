@@ -1,5 +1,5 @@
 /* Walks through the site as a person takes them, in a real Chrome: a site to walk on, a few tabs side by side, and a keyboard. For
-   check-box.mjs. Needs a build, or BASE=<a running site>. ONLY=<a word> walks a part. */
+   check-box.mjs and check-paths.mjs. Needs a build, or BASE=<a running site>. ONLY=<a word> walks a part. */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
@@ -43,7 +43,7 @@ export async function go(walks, { base, close }) {
   try { await Promise.all(Array.from({ length: 4 }, async () => { for (let job; (job = jobs.shift());) await walk(job); })); } finally { await browser.close(); close(); }
   const time = Math.round((performance.now() - started) / 1000);
   console.log(wrong.length ? `${wrong.join('\n')}\n${wrong.length} of ${many} walks end at something wrong, in ${time} seconds` : `${many} walks, ${steps} screens looked at, and each is right, in ${time} seconds`);
-  process.exitCode = wrong.length ? 1 : 0;
+  if (wrong.length) process.exitCode = 1;
 }
 
 /** Everything that a page holds, its addresses and what the browser keeps for it, in small letters. No typed word may be in it. */

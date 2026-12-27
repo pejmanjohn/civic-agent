@@ -153,6 +153,7 @@ jobs:
           npm run check:asks
           npm run check:homes
           npm run check:gaps
+          npm run check:few
           npm run check:street
           npm run check:days
           npm run check:receipts
@@ -161,6 +162,7 @@ jobs:
           npm run check:leaving
           npm run check:asked
           npm run check:box
+          npm run check:paths
           npm run check:bills
 
   mcp:

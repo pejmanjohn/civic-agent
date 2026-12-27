@@ -41,6 +41,8 @@ async function open() {
 export async function at(path) { const { answerAt } = await open(); return answerAt(env, path, async () => true); }
 /** The answer to what somebody typed: { q, place, typing }. `box` is the setting of the question box, and without it what is online. */
 export async function to(body, box = process.env.BOX) { const { answerTo, typedIn } = await open(), typed = typedIn(new URL('http://x/answer'), new TextEncoder().encode(body)); return typed && answerTo({ ...env, BOX: box }, typed, async () => !typed.typing); }
+/** What an agent gets from compare: { place, with, question }. */
+export async function comparing(asked) { await open(); const { changeAnything } = await import('../../mcp/src/find.ts'); return changeAnything(env, asked); }
 /** What an agent gets from find_data for the same words. The search for payments and vendors needs tables that only the loader makes, and
     find_data goes on without it, as it does on the site. */
 export async function find(query) {

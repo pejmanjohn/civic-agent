@@ -117,7 +117,7 @@ Run this after a publish that adds a state or a file for many places, and whenev
 cd site && npm run build:fast && npm run readme-map
 ```
 
-It draws two files from the build in `site/dist`. `DIST` names another build.
+It draws two files from the build in `site/dist`, and writes the first line of the README, both in the words of `site.config.ts`. `DIST` names another build.
 
 | File | Where people see it |
 | --- | --- |

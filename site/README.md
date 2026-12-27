@@ -24,7 +24,7 @@ npm run check:clash    # whether a style of the country's pages lands on one of 
 npm run check:pickers  # every blank in a question: opens, picks, types and leaves. Needs agent-browser and npm run serve.
 npm run check:map      # presses the map with a thumb, a mouse and the keyboard: into a state, one step closer, a town, and Back. Needs a build and Chrome.
 npm run check:aim      # presses beside the 60 best known towns of every state, a finger's width off, and counts who finds theirs. Needs a build, no browser.
-npm run check:paths    # what people come to do: find a town, copy the words, change states, report a number. Needs agent-browser and npm run serve.
+npm run check:paths    # what people come to do: find a town, copy the words, change states, ask, come back, report a number. Needs a build and Chrome.
 DESIGN=1 npm run build:fast   # also makes /design (every component) and /design-deep (a long answer)
 ```
 

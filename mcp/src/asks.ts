@@ -2504,7 +2504,8 @@ const students: Topic = {
     return {
       question: `How many students ${isDistrict(b) ? `does ${b.name} have` : `go to school in ${b.name}`}?`,
       say: `**${count(f.value)}** in fall ${f.period.slice(0, 4)}${schools ? `, in ${many(schools, "public school")}` : ""}.`,
-      line: students.over!(b)?.say.replaceAll("**", ""),
+      // How the few schools that a county runs itself have changed says nothing about the county.
+      line: b.few ? undefined : students.over!(b)?.say.replaceAll("**", ""),
       as_of: "fall " + f.period.slice(0, 4),
       f,
       big: count(f.value),

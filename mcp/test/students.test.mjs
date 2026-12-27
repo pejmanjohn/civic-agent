@@ -77,3 +77,36 @@ test("a school that the national count leaves out has the state's average, also 
   }
   assert.match((await ask("wa/schools/chief-leschi", "change")).say, /^\*\*9\.2%\*\* more full-time students in the 2025-26 school year than in 2018-19\.$/);
 });
+
+// Harris County, Texas has 299 students of its own among five million people. Nobody may read that as the students of the county.
+us.exec(`INSERT INTO measures VALUES(3,'us/services-schools/teachers','count'),(4,'us/services-schools/students_per_teacher','count'),(5,'us/spending-schools/current','usd'),
+    (6,'us/spending-schools/state','usd'),(7,'us/spending-schools/local','usd'),(8,'us/spending-schools/federal','usd');
+  INSERT INTO places(pk,id,name,kind,state,population) VALUES(5,'tx','Texas','state','tx',31000000),(6,'tx/harris-county','Harris County','county','tx',5009302),(7,'tx/some-county','Some County','county','tx',20000);
+  INSERT INTO observations VALUES(6,1,0,1,1,527),(6,1,0,2,2,206),(6,1,0,3,3,299),(6,2,0,3,3,4),(6,3,0,3,3,33),(6,4,0,3,3,9.2),(6,5,0,2,2,20885),(6,5,0,3,3,21769),(6,6,0,3,3,62),(6,7,0,3,3,5),(6,8,0,3,3,33),
+    (7,1,0,1,1,3100),(7,1,0,3,3,3000),(7,2,0,3,3,6)`);
+test("a county that runs only a few schools itself doesn't speak for all of them", async () => {
+  const env = { DB_us: adapt(us) }, harris = await open(env, "tx/harris-county", "*"), some = await open(env, "tx/some-county", "*");
+  assert.deepEqual([harris.few, some.few], [true, false]);
+  const whose = "This is only about the few schools that Harris County runs itself. School districts run most of the others.";
+  const asks = {
+    students: "How many students go to the few schools that Harris County runs itself?",
+    schools: "How many public schools does Harris County run itself?",
+    teachers: "How many teachers work in the few schools that Harris County runs itself?",
+    "class-size": "How many students are there for each teacher in the few schools that Harris County runs itself?",
+    "per-student": "How much do the few schools that Harris County runs itself spend on each student?",
+    "school-money": "Who pays for the few schools that Harris County runs itself?",
+  };
+  for (const [id, question] of Object.entries(asks))
+    for (const aspect of ["level", "change"]) {
+      const said = tell(harris, topicOf.get(id), aspect);
+      assert.ok(said.instead.startsWith(whose), `${id} ${aspect}: ${said.instead}`);
+      assert.match(said.is.covers, /^only the few schools that Harris County runs itself/);
+      if (aspect === "level") assert.equal(said.question, question);
+      assert.doesNotMatch(said.question, /Harris County’s schools|(?:school|schools) in Harris County/);
+    }
+  assert.doesNotMatch(tell(harris, topicOf.get("students"), "level").line ?? "", /fewer|more/, "and no trend stands beside it");
+  // A county that runs its schools does speak for them.
+  const all = tell(some, topicOf.get("students"), "level");
+  assert.equal(all.question, "How many students go to school in Some County?");
+  assert.equal(all.instead, undefined);
+});
