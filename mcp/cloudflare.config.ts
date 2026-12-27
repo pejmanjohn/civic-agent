@@ -23,7 +23,7 @@ export default defineConfig({
       // Files that only a page asks for don't, so they cost nothing. An exception wins over "/*".
       runWorkerFirst: [
         "/*",
-        ...["_a", "video", "share", "map", "near", "data"].map((folder) => `!/${folder}/*`),
+        ...["_a", "video", "share", "map", "near", "data", "homes"].map((folder) => `!/${folder}/*`),
       ],
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",

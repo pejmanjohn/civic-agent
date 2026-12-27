@@ -3,6 +3,7 @@
    too: no Node, no Astro and no database here. */
 import { compose, type Gap, type Home, type Lit, type Paper, type Standing, type Town } from './home.ts';
 import { CAREFUL } from './checked.ts';
+import { explorer, FORMAT, type ExploreFile, type Pool } from './explore.ts';
 import { nextDay } from './gate.ts';
 import { against, MINE, passed, slip, spendsOf, spent, worked } from './receipt.ts';
 import { thing } from './records.ts';
@@ -17,7 +18,7 @@ import { holds } from './view.ts';
 import { day, esc, full, inWords, its, list, marked, noun, num, search, upper } from './words.ts';
 
 export interface TownView {
-  card: Card; own: Home; schools?: Home; county?: Home;
+  card: Card; own: Home; schools?: Home; county?: Home; /** The numbers of every place of its state. */ numbers?: ExploreFile;
   /** The day on which it is drawn, as 2026-12-26. */ today: string;
   /** Finished HTML: when its council meets, and the towns of a county. */ week?: string; inside?: string;
   /** What people brought for this place itself, what its newest document says, and who brought it (finished HTML). */ papers?: Paper[]; news?: One; credit?: string;
@@ -115,40 +116,42 @@ export function one(v: TownView): One | undefined {
 const brief = (n: string, from = 1e5) => { const x = value(n); if (/^[\d,]+$/.test(n) && x >= 1e6) return `${(x / 1e6).toFixed(1)}M`; return !/^\$[\d,]+$/.test(n) || x < from ? n : x >= 999_500 ? `$${(x / 1e6).toFixed(1)}M` : `$${Math.round(x / 1000)}K`; };
 /** What stands under the name of a building: a number, and in two lines what it counts and what to hold it against. On a phone there is room only for what it
     counts, and the bars of the open building hold it against the state. Without a number that can be stood behind, it is how much of the building is lit. */
-interface Sign { n: string; full: string[]; brief: string[] }
+interface Sign { n: string; full: string[]; brief: string[]; /** The answer that has it. */ ask?: string }
 /** On a phone there is room for two lines, and one of them says that a number is the county's. */
 const SHARED: Record<string, string> = { math: 'meet math', graduation: 'graduate', 'per-student': 'a student', 'class-size': 'a teacher', students: 'students' };
 function sign(v: TownView, t: Town, r: Standing): Sign {
-  for (const [id, counts, word] of r.b.sign) {
-    const l = t.lit.get(id), n = l && bold(l[1]), body = bodyOf(v, t, id), theirs = body && (body.id === v.own.c ? 'county' : 'town'), few = theirs && SHARED[id] ? [SHARED[id]!] : word.split('|');
-    if (!l || !n || t.far.has(id) || (r.b.id === 'schools' && id !== 'students' && v.own.few)) continue;
-    /* Nobody counts it for the town alone. */
-    const full = theirs ? `in the ${theirs}` : l[4] ? `state ${brief(l[4])}` : '';
-    if (id === 'water') {
-      const late = / but \*\*([\d,]+)\*\* tests? (?:was|were) missed/.exec(l[1])?.[1], of = / of its ([\d,]+) water systems/.exec(l[1])?.[1], in5 = 'in five years';
-      if (late) return { n: late, full: [late === '1' ? 'test missed or late' : 'tests missed or late', in5], brief: [late === '1' ? 'test' : 'tests', 'late'] };
-      if (/^\**No|^Its .+ isn’t/.test(l[1])) return { n: 'No', full: ['rule broken', in5], brief: ['rule', 'broken'] };
-      if (/^Its /.test(l[1])) return { n: '1 of 1', full: ['water system', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
-      if (of) return { n: `${n} of ${of}`, full: ['water systems', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
-      if (/^\*\*[\d,]+\*\* broken/.test(l[1])) return { n, full: [n === '1' ? 'rule broken' : counts, in5], brief: n === '1' ? ['rule', 'broken'] : few };
-      continue;
-    }
-    if (id === 'sales-tax' && !ownRate(l)) continue;
-    if (id === 'school-money') { const who = /state|federal/.exec(l[1])?.[0]; return { n, full: [who === 'state' ? counts : who ? 'federal money' : 'from people here'], brief: who === 'state' ? [word] : who ? ['federal', 'money'] : ['from here'] }; }
-    if (id === 'spending') { if (!l[5]) continue; const at = `in ${/\d{4}(?!.*\d{4})/.exec(l[2])?.[0] ?? l[2]}`; return { n: l[5], full: [counts, at], brief: few }; }
-    if (id === 'crime') { const then = /, and ([\d,]+) in (\d{4})/.exec(l[1]); if (!/^[\d,]+$/.test(n)) continue; const was = then ? [`${then[1]} in ${then[2]}`] : []; return { n, full: [n === '1' ? 'violent crime' : counts, ...was], brief: n === '1' ? ['violent', 'crime'] : few }; }
-    /* A sheriff's officers who work for a city are counted there, so what is left says nothing about the size of the sheriff's office. */
-    if ((/-rate$/.test(id) && !full) || (id === 'voted' && !n.endsWith('%')) || (id === 'police-staff' && v.card.kind === 'county')) continue;
-    if (/^\$?[\d,.]+%?$/.test(n)) { const officers = id === 'police-staff' && /officers/.test(l[1]); return { n: brief(n), full: [officers ? 'officers' : counts, full].filter(Boolean), brief: [...(officers ? ['officers'] : few), ...(theirs && few.length < 2 ? [`in ${theirs}`] : [])] }; }
-  }
+  for (const one of r.b.sign) { const made = written(v, t, r, one); if (made) return { ...made, ask: one[0] }; }
   return { n: `${r.on} of ${r.on + r.dark.length}`, full: ['answers'], brief: ['answers'] };
+}
+function written(v: TownView, t: Town, r: Standing, [id, counts, word]: Standing['b']['sign'][number]): Sign | undefined {
+  const l = t.lit.get(id), n = l && bold(l[1]), body = bodyOf(v, t, id), theirs = body && (body.id === v.own.c ? 'county' : 'town'), few = theirs && SHARED[id] ? [SHARED[id]!] : word.split('|');
+  if (!l || !n || t.far.has(id) || (r.b.id === 'schools' && id !== 'students' && v.own.few)) return undefined;
+  /* Nobody counts it for the town alone. */
+  const full = theirs ? `in the ${theirs}` : l[4] ? `state ${brief(l[4])}` : '';
+  if (id === 'water') {
+    const late = / but \*\*([\d,]+)\*\* tests? (?:was|were) missed/.exec(l[1])?.[1], of = / of its ([\d,]+) water systems/.exec(l[1])?.[1], in5 = 'in five years';
+    if (late) return { n: late, full: [late === '1' ? 'test missed or late' : 'tests missed or late', in5], brief: [late === '1' ? 'test' : 'tests', 'late'] };
+    if (/^\**No|^Its .+ isn’t/.test(l[1])) return { n: 'No', full: ['rule broken', in5], brief: ['rule', 'broken'] };
+    if (/^Its /.test(l[1])) return { n: '1 of 1', full: ['water system', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
+    if (of) return { n: `${n} of ${of}`, full: ['water systems', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
+    if (/^\*\*[\d,]+\*\* broken/.test(l[1])) return { n, full: [n === '1' ? 'rule broken' : counts, in5], brief: n === '1' ? ['rule', 'broken'] : few };
+    return undefined;
+  }
+  if (id === 'sales-tax' && !ownRate(l)) return undefined;
+  if (id === 'school-money') { const who = /state|federal/.exec(l[1])?.[0]; return { n, full: [who === 'state' ? counts : who ? 'federal money' : 'from people here'], brief: who === 'state' ? [word] : who ? ['federal', 'money'] : ['from here'] }; }
+  if (id === 'spending') { if (!l[5]) return undefined; const at = `in ${/\d{4}(?!.*\d{4})/.exec(l[2])?.[0] ?? l[2]}`; return { n: l[5], full: [counts, at], brief: few }; }
+  if (id === 'crime') { const then = /, and ([\d,]+) in (\d{4})/.exec(l[1]); if (!/^[\d,]+$/.test(n)) return undefined; const was = then ? [`${then[1]} in ${then[2]}`] : []; return { n, full: [n === '1' ? 'violent crime' : counts, ...was], brief: n === '1' ? ['violent', 'crime'] : few }; }
+  /* A sheriff's officers who work for a city are counted there, so what is left says nothing about the size of the sheriff's office. */
+  if ((/-rate$/.test(id) && !full) || (id === 'voted' && !n.endsWith('%')) || (id === 'police-staff' && v.card.kind === 'county')) return undefined;
+  if (/^\$?[\d,.]+%?$/.test(n)) { const officers = id === 'police-staff' && /officers/.test(l[1]); return { n: brief(n), full: [officers ? 'officers' : counts, full].filter(Boolean), brief: [...(officers ? ['officers'] : few), ...(theirs && few.length < 2 ? [`in ${theirs}`] : [])] }; }
+  return undefined;
 }
 const nameOf = (v: TownView, r: Standing) => { const what = kindOf(v); return r.b.id === 'hall' && r.b.name === 'City hall' ? (v.card.kind === 'county' ? 'County' : v.card.kind === 'tribe' ? 'Council' : /town/.test(what) ? 'Town hall' : what === 'village' ? 'Village hall' : what === 'city' ? 'City hall' : 'Council') : r.b.id === 'police' && v.card.kind === 'county' ? 'Sheriff' : r.b.name; };
 /** One for a wide screen, and a shorter one for a phone. */
 const both = (wide: string, phone: string) => (wide === phone ? esc(wide) : `<span class="lap">${esc(wide)}</span><span class="pho">${esc(phone)}</span>`);
 function picture(v: TownView, t: Town, open: string): string {
   const scene = { houses: t.rooms.map((r) => ({ id: r.b.id, lit: r.on, dark: r.dark.map((g) => g.id) })), people: v.card.population ?? 0, water: !!v.own.water, seed: v.card.id }, all = t.rooms.length, [first] = pieces(t.rooms);
-  const door = (r: Standing) => { const { n, full, brief: few } = sign(v, t, r), name = nameOf(v, r), lines = (some: string[], as: string) => some.map((x) => `<small class="${as}">${esc(x)}</small>`).join(' '); return `<label><input type="radio" name="room" value="${r.b.id}" aria-label="${esc(`${name}: ${n} ${full.join(', ')}`)}"${r.b.id === open ? ' checked' : ''}><span class="door"><b>${/^(?:Village|Town) hall$/.test(name) ? both(name, name.split(' ')[0]!) : esc(name)}</b> <span class="num1">${both(n, brief(n, 1e4))}</span> ${lines(few, 'pho')} ${lines(full, 'lap')}</span></label>`; };
+  const door = (r: Standing) => { const { n, full, brief: few, ask } = sign(v, t, r), name = nameOf(v, r), lines = (some: string[], as: string) => some.map((x) => `<small class="${as}">${esc(x)}</small>`).join(' '); return `<label><input type="radio" name="room" value="${r.b.id}"${ask ? ` data-ask="${ask}"` : ''} aria-label="${esc(`${name}: ${n} ${full.join(', ')}`)}"${r.b.id === open ? ' checked' : ''}><span class="door"><b>${/^(?:Village|Town) hall$/.test(name) ? both(name, name.split(' ')[0]!) : esc(name)}</b> <span class="num1">${both(n, brief(n, 1e4))}</span> ${lines(few, 'pho')} ${lines(full, 'lap')}</span></label>`; };
   /* One group of six doors for whoever listens or uses the keyboard: one stop, and the arrows go from door to door. */
   return `<div class="stage1" style="--n:${all};--first:${first!.length}" role="radiogroup" aria-label="What to look at" data-drawn data-one>${street(scene, 'broad')}${pieces(t.rooms).map((some, i) => `<div class="piece" style="--m:${some.length}">${street({ ...scene, houses: scene.houses.filter((h) => some.some((r) => r.b.id === h.id)), seed: `${scene.seed} ${i}` }, 'narrow', all)}${some.map(door).join('')}</div>`).join('')}</div>`;
 }
@@ -206,6 +209,17 @@ function room(v: TownView, t: Town, r: Standing, open: string): string {
   const own = b.id === 'taxes' ? printed(money(v)) : undefined, spends = b.id === 'hall' ? spendsOf(money(v)) : undefined, lot = own && against(own);
   const paper = own ? `<details class="fold"><summary>${own.receipt.of === 'town' ? 'See the receipt, and type in your own bill' : 'See the receipt for property tax'}</summary><div class="slip-in">${slip(own)}<div class="slip-beside">${own.receipt.of === 'town' ? MINE : ''}${lot ? `<div class="slip-lot">${lot}</div>` : ''}${sendThis({ link: `/${v.card.id}`, title: v.card.name, text: passed(own) })}${worked(own)}</div></div></details>` : '';
   return `<section class="room1" data-room="${b.id}"${b.id === open ? ' data-first' : ''}><div class="wrap"><div><h2>${esc(runs ? 'Who runs it, and who votes' : b.id === 'hall' ? hallTitle(v, r, what) : runner ? `${b.title} of ${runner.name}` : b.id === 'schools' && v.own.few ? 'The few schools that the county runs' : local(b.title, what))}</h2>${whose}${theirs}${none}${bars.length ? chart(v, bars) : ''}</div>${rows.length || paper || papers || more || spends ? `<div class="asks1">${papers}${paper}${rowsOf(rows.slice(0, many))}${rows.length > many ? `<details class="fold"><summary>${upper(inWords(rows.length - many))} more</summary>${rowsOf(rows.slice(many))}${more}</details>` : more}${spends ? spent(spends) : ''}</div>` : ''}${gone}</div></section>`;
+}
+
+/* ---------- the numbers beside others and over the years ---------- */
+
+const POOLS: Partial<Record<Kind, Pool>> = { city: 'city', town: 'town' };
+/** The explorer. A file of another format, or none, leaves it out, and the page is as it was. */
+function numbers(v: TownView, t: Town, open: string): string {
+  const { card, own, schools, county, numbers: file } = v, pool = POOLS[card.kind];
+  if (!pool || file?.v !== FORMAT) return '';
+  const lines: [string | undefined, Home | undefined][] = [[card.id, own], [own.s, schools], [own.c, county]];
+  return explorer(file, { id: card.id, pool, name: card.name, s: own.s, c: own.c ?? counties(v)[0]?.id }, v.today, (ask, id) => !!lines.find(([of]) => of === id)?.[1]?.a.some((l) => l[0] === ask), open, sign(v, t, t.rooms.find((r) => r.b.id === open)!).ask);
 }
 
 /* ---------- what we have, and what is missing ---------- */
@@ -266,7 +280,7 @@ export function townPage(v: TownView): string {
   const also = v.own.names.filter((p) => p.id !== county?.id), near = also.slice(0, also.length > 3 ? 2 : 3), rest = also.length - near.length, other = twin ? `This is the ${esc(what)}. The <a href="/${esc(twin.id)}">${esc(twin.name)}</a> has a page of its own. ` : '', decides = TWINS.includes(card.kind) ? ` <a href="/who/${esc(card.id)}">Who decides what here?</a>` : '';
   const site = v.inside ? '' : ownSite(card, v.own.state);
   const says = (o: One) => `<div class="one1"${o.until ? ` data-until="${o.until}"` : ''}><p class="say1"><a href="${esc(o.link)}">${o.ask ? `<span class="q">${esc(o.ask)}</span> ` : ''}${marked(o.say)}</a></p><div class="src1"><span>${o.from}</span>${sendThis({ link: `/${card.id}`, title: card.name, text: `${card.name}: ${o.ask ? `${o.ask} ` : ''}${o.say.replaceAll('**', '')}`, label: 'Send this' })}</div></div>`;
-  return `<div class="town1"><section class="sky1"><div class="wrap"><div><h1${card.name.length > LONG ? ' class="long"' : ''}><span data-name>${esc(card.name)}</span></h1><p class="is1">${line}</p></div>${first ? says(first) : ''}<p class="key1"><span><i class="on"></i><span>${num(t.count)} ${t.count === 1 ? 'question' : 'questions'} answered</span></span>${t.gaps.length ? `<a href="#add"><i></i><span>${num(t.gaps.length)} not yet</span></a>` : ''}</p></div>${picture(v, t, open)}</section>${t.rooms.map((r) => room(v, t, r, open)).join('')}<div class="wrap after1">${v.week ? `<section data-part="week">${v.week}</section>` : ''}<section>${have(v, t)}${near.length || decides || other || site || kept(t) ? `<p class="near1">${other}${kept(t)}${near.length ? `Also here: ${near.map((p) => way(p)).join(', ')}${rest ? ` and ${inWords(rest)} more` : ''}.` : ''}${decides}${site}</p>` : ''}</section>${t.gaps.length ? `<section id="add">${missing(v, t)}</section>` : ''}${v.inside ? `<section data-wide data-part="here">${v.inside}</section>` : ''}</div></div>`;
+  return `<div class="town1"><section class="sky1"><div class="wrap"><div><h1${card.name.length > LONG ? ' class="long"' : ''}><span data-name>${esc(card.name)}</span></h1><p class="is1">${line}</p></div>${first ? says(first) : ''}<p class="key1"><span><i class="on"></i><span>${num(t.count)} ${t.count === 1 ? 'question' : 'questions'} answered</span></span>${t.gaps.length ? `<a href="#add"><i></i><span>${num(t.gaps.length)} not yet</span></a>` : ''}</p></div>${picture(v, t, open)}</section>${numbers(v, t, open)}${t.rooms.map((r) => room(v, t, r, open)).join('')}<div class="wrap after1">${v.week ? `<section data-part="week">${v.week}</section>` : ''}<section>${have(v, t)}${near.length || decides || other || site || kept(t) ? `<p class="near1">${other}${kept(t)}${near.length ? `Also here: ${near.map((p) => way(p)).join(', ')}${rest ? ` and ${inWords(rest)} more` : ''}.` : ''}${decides}${site}</p>` : ''}</section>${t.gaps.length ? `<section id="add">${missing(v, t)}</section>` : ''}${v.inside ? `<section data-wide data-part="here">${v.inside}</section>` : ''}</div></div>`;
 }
 
 /* ---------- what a search engine and a message show ---------- */

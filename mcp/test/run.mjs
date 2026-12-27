@@ -62,6 +62,7 @@ const groups = [
   [
     "test/grammar.test.mjs",
     "test/town.test.mjs",
+    "test/explore.test.mjs",
     "test/gate.test.mjs",
     "test/places.test.mjs",
     "test/zips.test.mjs",

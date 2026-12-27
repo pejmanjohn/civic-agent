@@ -1,0 +1,235 @@
+// The explorer on the page of a place, from a made-up state. No server and no database.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { address, explorer, FORMAT, held, kept, middle, rank, says, sentence, source, under, view, wanted, wideFile } from "../../site/src/country/explore.ts";
+import { numbersFile } from "../../site/src/country/home.ts";
+import { townSlots } from "../../site/src/country/town.ts";
+
+/** Twenty cities, C0 to C19, each with 1,000 more people than the one before, in two counties. */
+const N = 20;
+const row = (of) => Object.fromEntries(Array.from({ length: N }, (_, i) => [i, of(i)]));
+const file = (rows) => ({
+  v: FORMAT,
+  state: "Somewhere",
+  places: {
+    city: Array.from({ length: N }, (_, i) => [`c${i}`, `C${i}`, 5000 + 1000 * i, i % 2]),
+    town: [],
+    county: [["north-county", "North County", 90_000, -1], ["south-county", "South County", 80_000, -1]],
+    schools: [["schools/c10", "C10 School District", 900, 0]],
+  },
+  rows,
+  wide: {},
+});
+const who = (i) => ({ id: `wa/c${i}`, pool: "city", name: `C${i}`, c: `wa/${i % 2 ? "south" : "north"}-county` });
+const by = "Office of Counting";
+const say = (f, i, want = {}, today = "2026-12-26") => sentence(view(f, who(i), want, today)).join("");
+const tax = file({ "tax.city": { y: ["2023", "2024", "2025"], by, r: row((i) => [100, 100 + i, 100 + 10 * i]) } });
+
+test("a sentence never says more than was counted", () => {
+  assert.equal(say(tax, 19), "C19’s own property tax is $290 for each resident, the highest of 20 cities in Somewhere.");
+  assert.equal(say(tax, 17), "C17’s own property tax is $270 for each resident, the third highest of 20 cities in Somewhere.");
+  // 16 of the 19 others have less: 84%.
+  assert.match(say(tax, 16), /, more than in 8 of 10 cities in Somewhere\.$/);
+  assert.match(say(tax, 10), /, close to the middle of 20 cities in Somewhere\.$/);
+  assert.match(say(tax, 4), /, less than in 7 of 10 cities in Somewhere\.$/);
+  assert.equal(say(tax, 0), "C0’s own property tax is $100 for each resident, the lowest of 20 cities in Somewhere.");
+  assert.match(say(tax, 9, { g: "south-county" }), /^C9’s own property tax is \$190 .* of the other 9 cities in South County\.$/);
+});
+
+test("what looks the same when it is printed is the same", () => {
+  const f = file({ "water.city": { y: ["2026"], by, r: row((i) => [i < 18 ? 0 : i]) } });
+  assert.equal(say(f, 3), "The water system of C3 broke no health rule in five years, as in 17 of the other 19 cities in Somewhere.");
+  const near = file({ "class.city": { y: ["2025-26"], by, r: {} }, "tax.city": { y: ["2025"], by, r: row((i) => [i === 5 ? 200.4 : 199.6 + (i % 2)]) } });
+  assert.equal(rank(view(near, who(5), {}, "2026-12-26")).same, 10, "every second one is $199.60, which is printed as $200");
+});
+
+test("a survey can't tell two places apart that are closer than its margin", () => {
+  const f = file({ "bill.city": { y: ["2019", "2024"], by, r: row((i) => [2000, 2000 + 20 * i]), m: row(() => [150, 150]) } });
+  assert.equal(say(f, 10), "The typical property tax bill in C10 is $2,200 a year. The survey can’t tell it from 19 of the other 19 cities in Somewhere.");
+  const top = file({ "bill.city": { y: ["2019", "2024"], by, r: row((i) => [9000, i > 16 ? 10_000 : 3000]), m: row(() => [50, null]) } });
+  assert.match(say(top, 18), /^The typical property tax bill in C18 is \$10,000 or more a year, more than in 8 of 10 /, "a limit is no number, so nobody is the highest");
+  assert.equal(say(top, 18, { mode: "years" }), "Since 2019, the typical property tax bill in C18 went from $9,000 to $10,000 or more.", "nobody knows how far a limit is from anything");
+});
+
+test("a survey says more or less only beyond its margins, and hardly a change only when they are small", () => {
+  const f = (now, margin, then = 2000) => file({ "bill.city": { y: ["2019", "2024"], by, worth: [1.25, 1], r: row(() => [then, now]), m: row(() => [margin, margin]) } });
+  assert.equal(say(f(4000, 50), 5, { mode: "years" }), "Since 2019, the typical property tax bill in C5 went from $2,000 to $4,000. After inflation, that is 60% more.");
+  assert.equal(say(f(2100, 50), 5, { mode: "years" }), "Since 2019, the typical property tax bill in C5 went from $2,000 to $2,100. After inflation, that is 16% less.");
+  assert.equal(say(f(2550, 60), 5, { mode: "years" }), "Since 2019, the typical property tax bill in C5 went from $2,000 to $2,550. After inflation, that is hardly a change.");
+  assert.equal(say(f(2900, 400), 5, { mode: "years" }), "Since 2019, the typical property tax bill in C5 went from $2,000 to $2,900. The survey can’t say if that is more or less than inflation.");
+  assert.equal(say(f(1793, 900, 881), 5, { mode: "years" }), "The survey has $881 for 2019 and $1,793 for 2024 as the typical property tax bill in C5. It is too rough here to say if anything changed.");
+});
+
+test("between a number and \"$10,000 or more\" there is no middle", () => {
+  const f = (high) => view(file({ "bill.city": { y: ["2024"], by, r: row((i) => [i < 10 ? 8423 : high]), m: row(() => [50]) } }), who(5), {}, "2026-12-26");
+  assert.equal(middle(f(10_000), 0), null);
+  assert.equal(middle(f(9000), 0), 8711.5);
+  const all = view(file({ "bill.city": { y: ["2024"], by, r: row(() => [10_000]), m: row(() => [50]) } }), who(5), {}, "2026-12-26");
+  assert.equal(says(all, middle(all, 0)), "$10,000 or more");
+});
+
+test("a rate turns on its day, without anybody building the page again", () => {
+  const f = file({ "sales.city": { y: ["2026-Q4", "2027-Q1"], by, r: row((i) => [i === 6 ? null : 8, i === 4 ? 8.5 : 8]) } });
+  assert.equal(say(f, 4), "The sales tax in C4 is 8%, as in 18 of the other 18 cities in Somewhere. On January 1 it goes to 8.5%.");
+  assert.equal(say(f, 4, {}, "2027-01-01"), "The sales tax in C4 is 8.5%, the highest of 20 cities in Somewhere. It was 8% until December 31.");
+  assert.equal(say(f, 4, { year: "2027-Q1" }), "On January 1, the sales tax in C4 goes from 8% to 8.5%, the highest of 20 cities in Somewhere.");
+  assert.equal(say(f, 4, { mode: "years" }), "On January 1, the sales tax in C4 goes up from 8% to 8.5%. It stays the same in 18 of 19 cities in Somewhere.");
+  assert.equal(say(f, 4, { mode: "years" }, "2027-02-10"), "On January 1, the sales tax in C4 went up from 8% to 8.5%. It stayed the same in 18 of 19 cities in Somewhere.");
+  assert.equal(say(f, 5), "The sales tax in C5 is 8%, as in 18 of the other 18 cities in Somewhere.");
+  assert.match(say(f, 6), /^From January 1, the sales tax in C6 is 8%, /, "it has none of its own today");
+  const tile = (i, day) => /<strong>([^<]*)<\/strong> <small>([^<]*)</.exec(explorer(f, who(i), day, () => false)).slice(1);
+  assert.deepEqual(tile(4, "2026-12-31"), ["8%", "8.5% on Jan 1"], "the tile says what holds today");
+  assert.deepEqual(tile(4, "2027-01-01"), ["8.5%", "in a shop"]);
+  assert.deepEqual(tile(6, "2026-12-31"), ["8%", "from Jan 1"]);
+});
+
+test("crime is never the highest or the lowest, a few crimes have no percent, and its changes have no order", () => {
+  const f = file({ "violent.city": { y: ["2022", "2025"], by, r: row((i) => [1, 1 + i]), c: row((i) => [5 + i, (5 + i) * (1 + i)]) }, "theft.city": { y: ["2022", "2025"], by, r: row((i) => [20, 10 + i]), c: row((i) => [100 + 20 * i, 50 + 15 * i]) } });
+  assert.match(say(f, 19, { m: "violent" }), /, more than in 9 of 10 cities in Somewhere\.$/);
+  assert.match(say(f, 0, { m: "violent" }), /, less than in 9 of 10 cities in Somewhere\.$/);
+  assert.equal(say(f, 1, { m: "violent", mode: "years" }), "Since 2022, violent crime in C1 went from 1.0 to 2.0 for every 1,000 people. With so few crimes, chance alone can do that.", "6, and then 12");
+  assert.equal(say(f, 19, { m: "violent", mode: "years" }), "Since 2022, violent crime in C19 went from 1.0 to 20.0 for every 1,000 people.", "24, and then 480: no chance, and no 1900% either");
+  assert.equal(say(f, 2, { m: "theft", mode: "years" }), "Since 2022, property crime in C2 has fallen 40% for each resident.");
+});
+
+test("a few officers more or less are no trend, and those with too few stand in no line of changes", () => {
+  const f = file({ "police.city": { y: ["2015", "2025"], by, officers: 1, r: row((i) => [2, 2 + (i % 5) / 10]), c: row((i) => [10 + i, 12 + i]) } });
+  assert.equal(say(f, 4, { mode: "years" }), "Since 2015, the number of police officers for every 1,000 people in C4 went from 2.0 to 2.4.");
+  assert.equal(say(f, 19, { mode: "years" }), "Since 2015, the number of police officers for every 1,000 people in C19 has grown 20%, more than in 8 of 10 cities in Somewhere that had 20 officers or more in 2015.");
+});
+
+test("a change is held against everybody who has both years, those with the same change, too", () => {
+  /* C0 fell by two, C6 to C9 by one, C1 to C5 not at all, and the others have only one year. */
+  const f = file({ "debt.city": { y: ["2015", "2025"], by, r: row((i) => (i > 9 ? [null, 15] : [15, i ? 15 - (i > 5) : 13])) } });
+  assert.match(say(f, 0, { mode: "years" }), /went from \$15\.00 to \$13\.00, a bigger drop than in all 9 other cities in Somewhere\.$/);
+  assert.match(say(f, 6, { mode: "years" }), /went from \$15\.00 to \$14\.00, close to the middle of 10 cities in Somewhere\.$/, "five fell less, three the same and one more");
+});
+
+test("what came back to where it began didn't stay there", () => {
+  const few = { ...file({}), places: { ...file({}).places, city: row((i) => [`c${i}`, `C${i}`, 900 + i, i % 2]) } };
+  few.places.city = Object.values(few.places.city);
+  few.rows = { "theft-few.city": { y: ["2022", "2023", "2024", "2025"], by, r: row((i) => (i ? [1, 1, 1, 1] : [1, 5, 10, 1])) } };
+  assert.equal(say(few, 0, { mode: "years" }), "Since 2022, the number of thefts and break-ins in C0 went from 1 to 10 in 2024, and back to 1.");
+  assert.equal(say(few, 1, { mode: "years" }), "Since 2022, the number of thefts and break-ins in C1 has stayed at 1.");
+  const f = file({ "debt.city": { y: ["2015", "2019", "2024"], by, r: row((i) => (i ? [1.6, 1.62, 1.6] : [1.6, 15.9, 1.6])) }, "tax.city": { y: ["2015", "2019", "2024"], by, worth: [1.3, 1.2, 1], r: row(() => [100, 250, 130]) } });
+  assert.match(say(f, 0, { m: "debt", mode: "years" }), / went from \$1\.60 to \$15\.90 in 2019, and back to \$1\.60\.$/);
+  assert.equal(say(f, 3, { m: "tax", mode: "years" }), "Since 2015, C3’s own property tax went from $100 to $250 in 2019, and then to $130 for each resident. After inflation, that is about as much as in 2015.");
+});
+
+test("an amount through the years is in the dollars that people paid, and less only after inflation", () => {
+  const f = file({ "tax.city": { y: ["2002", "2012", "2025"], by, worth: [1.8, 1.4, 1], r: row((i) => [423, 600, 700 + 20 * i]) } }), years = { mode: "years" };
+  assert.equal(say(f, 14, years), "Since 2002, C14’s own property tax went from $423 to $980 for each resident. After inflation, that is 29% more.");
+  assert.equal(say(f, 0, years), "Since 2002, C0’s own property tax went from $423 to $700 for each resident. After inflation, that is 8% less.");
+  assert.equal(say(f, 3, years), "Since 2002, C3’s own property tax went from $423 to $760 for each resident. After inflation, that is about as much as in 2002.", "the year between was a tenth higher");
+  assert.match(say(f, 14, { year: "2002" }), /^In 2002, C14’s own property tax was \$423 for each resident/, "a past year has what was really paid");
+  assert.equal(under(view(f, who(14), years, "2026-12-26")), "After inflation it rose more than in 7 of 10 cities in Somewhere.");
+  assert.equal(under(view(f, who(0), years, "2026-12-26")), "After inflation it fell more than in all 19 other cities in Somewhere.");
+  assert.deepEqual([0, 2].map((k) => Math.round(kept(view(f, who(14), years, "2026-12-26"), k))), [423, 761], "and the picture has what inflation alone would have made of it");
+  const big = file({ "spend.city": { y: ["2010", "2024"], by, worth: [1.5, 1], r: row(() => [100, 900]) } });
+  assert.match(say(big, 5, years), /went from \$100 to \$900 for each resident\. After inflation, that is 6 times as much\.$/);
+});
+
+test("a county with \"more\" in its name turns no comparison around", () => {
+  const f = file({ "tax.city": { y: ["2024", "2025"], by, worth: [1, 1], r: row((i) => [100, 110 + 2 * i]) } });
+  f.places.county = [["westmoreland-county", "Westmoreland County", 9e4, -1], ["lessing-county", "Lessing County", 8e4, -1]];
+  const of = (i, g) => under(view(f, { ...who(i), c: `wa/${g}` }, { mode: "years", g }, "2026-12-26"));
+  assert.match(of(2, "westmoreland-county"), /^After inflation it rose less than in 8 of 10 cities in Westmoreland County\./);
+  assert.match(of(17, "lessing-county"), /^After inflation it rose more than in 8 of 10 cities in Lessing County\./);
+});
+
+test("spending says in the sentence that construction isn't in it", () => {
+  const f = file({ "spend.city": { y: ["2023", "2024"], by, bare: 1, worth: [1, 1], r: row((i) => [2000, 1000 + 100 * i]) } });
+  assert.match(say(f, 5), /^Without construction, C5 spends \$1,500 a year for each resident/);
+  assert.equal(say(f, 5, { mode: "years" }), "Since 2023, what C5 spends, not counting construction, went from $2,000 to $1,500 for each resident. After inflation, that is 25% less.");
+  assert.match(say(f, 5, { year: "2023" }), /^In 2023, without construction, C5 spent \$2,000 a year/);
+  assert.deepEqual(source(view(f, who(5), {}, "2026-12-26")).map((s) => s.slice(0, 18)), ["Office of Counting", "What it builds and"]);
+});
+
+test("its size is from half as many people to twice as many, and where they are too few there is no such button", () => {
+  /* 5,000 to 24,000 people. C10 has 15,000, so everybody from C3 on is of its size, and C0 has only C0 to C5. */
+  assert.deepEqual(view(tax, who(10), { g: "its-size" }, "2026-12-26").g.idx, Array.from({ length: 17 }, (_, i) => i + 3));
+  assert.deepEqual(view(tax, who(0), {}, "2026-12-26").gs.map((g) => g.id), ["state", "county"], "five others are too few");
+  const far = { ...tax, rows: { "bill.city": { ...tax.rows["tax.city"], us: 1 }, "spend.city": { ...tax.rows["tax.city"], us: 1 } }, wide: { city: { 0: [97, "bill"] } } }, buttons = (m) => view(far, who(0), { m }, "2026-12-26").gs.map((g) => g.id);
+  assert.deepEqual(buttons("bill"), ["state", "county", "wide"]);
+  assert.deepEqual(buttons("spend"), ["state", "county"], "the file of its size has no spending, so no button leads there");
+  assert.equal(wideFile(view(far, who(0), { m: "bill" }, "2026-12-26"), far), "/homes/explore/city-97.json");
+});
+
+test("a number of another body says whose it is, also when both have one name", () => {
+  const f = file({ "tax.city": tax.rows["tax.city"], "student.schools": { y: ["2023-24"], by, r: { 0: [24_901], 1: [9000] } } });
+  f.places.schools = [["c10-town", "C10", 900, 0], ["schools/c11", "C11 School District", 900, 0]]; f.places.town = [["c10-town", "C10", 9000, 0]];
+  const at = (i, s) => view(f, { ...who(i), s }, { m: "student" }, "2026-12-26"), page = (i, s) => explorer(f, { ...who(i), s }, "2026-12-26", () => false, "schools");
+  assert.match(sentence(at(10, "wa/c10-town")).join(""), /^The Town of C10 spends \$24,901 a year on each student/);
+  assert.equal(at(10, "wa/c10-town").label, "Town of C10");
+  assert.match(page(10, "wa/c10-town"), /<p class="ex-whose">Town of C10<\/p>/);
+  assert.match(page(11, "wa/schools/c11"), /<p class="ex-whose">C11 School District<\/p>/);
+  assert.doesNotMatch(explorer(tax, who(3), "2026-12-26", () => false), /ex-whose/, "its own numbers need no name");
+});
+
+test("a line opens on the last year that most places have, and a gap stays a gap", () => {
+  const f = file({ "jobs.city": { y: ["2022", "2025"], by, r: row((i) => [5 + i, i < 6 ? 9 + i : null]) } });
+  assert.match(say(f, 3), /^In 2022, C3 had 8\.0 full-time workers/);
+  assert.equal(address(view(f, who(3), { mode: "years" }, "2026-12-26")), "public-jobs/since-2022/somewhere");
+  assert.equal(view(f, who(9), { mode: "years" }, "2026-12-26").mode, "line", "one year has no line through the years");
+});
+
+test("the address of a view opens the same view, and any other address nothing", () => {
+  for (const want of [{}, { mode: "years" }, { g: "its-size" }, { mode: "years", year: "2024", g: "north-county", pick: "c4" }]) {
+    const v = view(tax, who(10), want, "2026-12-26");
+    assert.equal(address(view(tax, who(10), wanted("#" + address(v)), "2026-12-26")), address(v));
+  }
+  assert.equal(address(view(tax, who(10), { mode: "years", year: "2024", g: "north-county", pick: "c4" }, "2026-12-26")), "property-tax/since-2023-to-2024/north-county/c4");
+  for (const other of ["", "#add", "#budget", "#no-crime", "#receipt", "#ask"]) assert.equal(wanted(other), undefined, other);
+  // It can count from a later year, and somebody can cut it off in the middle of a sign.
+  assert.match(sentence(view(tax, who(10), wanted("#property-tax/since-2024/somewhere"), "2026-12-26")).join(""), /^Since 2024, C10’s own property tax went from \$110 to \$200/);
+  assert.equal(address(view(tax, who(10), wanted("#property-tax/since-2024/somewhere"), "2026-12-26")), "property-tax/since-2024/somewhere");
+  assert.equal(wanted("#property-tax/in-2025/%").m, "tax");
+  // An old address with something that is gone still opens the number.
+  assert.equal(address(view(tax, who(10), wanted("#property-tax/in-1999/nowhere/nobody"), "2026-12-26")), "property-tax/in-2025/somewhere");
+});
+
+test("a number that a place doesn't have is its county's or its schools', by their name", () => {
+  const f = file({ "vote.county": { y: ["2020", "2024"], by, r: { 0: [80, 70], 1: [60, 65] } }, "student.schools": { y: ["2023-24"], by, r: { 0: [15_000] } } });
+  const w = { ...who(10), s: "wa/schools/c10" };
+  assert.deepEqual(held(f, w).map((m) => m.id), ["student", "vote"]);
+  assert.match(sentence(view(f, w, { m: "vote" }, "2026-12-26")).join(""), /^70% of registered voters in North County voted in 2024/);
+  assert.match(sentence(view(f, w, { m: "student" }, "2026-12-26")).join(""), /^C10 School District spends \$15,000 a year on each student/);
+  assert.deepEqual(held(f, { id: "wa/nowhere", pool: "city", name: "Nowhere" }), []);
+  assert.equal(explorer(f, { id: "wa/nowhere", pool: "city", name: "Nowhere" }, "2026-12-26", () => true), "", "nothing to show is no explorer");
+});
+
+test("a tile leads to its answer where there is one, and to its view where there is none", () => {
+  const link = (there) => /<a class="ex-tile"[^>]* href="([^"]*)"/.exec(explorer(tax, who(3), "2026-12-26", there))[1];
+  assert.equal(link((ask, id) => ask === "property-tax" && id === "wa/c3"), "/wa/c3/ask/property-tax");
+  assert.equal(link(() => false), "#property-tax");
+});
+
+test("the page of a town is as before without its file, or with one of another format", () => {
+  assert.equal(numbersFile("wa/c3"), "/homes/explore/wa.json");
+  const card = { id: "wa/c3", name: "C3", kind: "city", state: "wa", county: "wa/south-county", population: 8000, website: "", squares: { officials: {}, budget: {}, laws: {}, meetings: {}, spending: {}, audits: {}, elections: {} }, leads: [], lit: 0 };
+  const own = { a: [["people", "**8,000** in July 2025.", "July 2025", "Census Bureau", "", "", "", ""]], none: [], names: [{ id: "wa/south-county", name: "South County" }], state: "Washington", does: "City" };
+  const page = (numbers, more = {}) => townSlots({ card: { ...card, ...more }, own, today: "2026-12-26", numbers }).town;
+  const plain = page(undefined);
+  assert.doesNotMatch(plain, /id="numbers"/);
+  assert.equal(page({ ...tax, v: "another" }), plain);
+  assert.match(page(tax), /<\/section><section class="ex[^"]*" id="numbers"/, "right under the town at night");
+  assert.match(page(tax), /<p class="ex-say">C3’s own property tax is <span class="n">\$130<\/span>/);
+});
+
+test("the buildings are the tabs: each has its own numbers, and opens the one that stands on it", () => {
+  const rows = (id, n) => ({ [`${id}.city`]: { y: ["2023", "2024", "2025"], by, r: row((i) => [n, n, n + i]) } });
+  const f = file({ ...rows("tax", 500), ...rows("bill", 3000), ...rows("spend", 2000), ...rows("jobs", 9), ...rows("theft", 20) });
+  const html = (open, sign) => explorer(f, who(4), "2026-12-26", () => false, open, sign);
+  const groups = (h) => Object.fromEntries([...h.matchAll(/<div class="ex-what( solo)?" data-of="(\w+)">(.*?)<\/div>/g)].map(([, solo, of, tiles]) => [of, [!!solo, ...[...tiles.matchAll(/data-m="([\w-]+)"/g)].map(([, m]) => m)]]));
+  const now = (h) => /data-m="([\w-]+)"[^>]* aria-current="true"/.exec(h)[1];
+  assert.deepEqual(groups(html("hall")), { taxes: [false, "tax", "bill"], hall: [false, "spend", "jobs"], police: [true, "theft"] });
+  assert.equal(now(html("hall", "spending")), "spend");
+  assert.equal(now(html("taxes", "tax-bill")), "bill", "the building says the bill, so it opens the bill");
+  assert.equal(now(html("taxes", "sales-tax")), "tax", "it has no sales tax, so its first number opens");
+  assert.equal(now(html("police", "property-crime-rate")), "theft");
+  assert.equal(now(html("hall", "staff")), "spend", "how many work there is a count, and the explorer has a rate");
+  assert.match(html("hall", "spending"), /^<section class="ex tabbed" /);
+  assert.match(html("police"), /^<section class="ex" /, "one number has nothing to choose from");
+  // City hall is open and has none, so every number is in sight.
+  assert.match(html("water"), /^<section class="ex tabbed all" /);
+});
