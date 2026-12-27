@@ -125,8 +125,8 @@ test("a page on a website that we can't place yet waits, and no agent gets it be
   const page2 = `https://${site("or/ashland")}/audits`, came = db.prepare("INSERT INTO links VALUES('or/ashland','audits',?,?,0)");
   came.run(page2 + "$(id)", day);
   assert.notEqual((await get("/next/or/ashland/audits?look=1")).take?.where, page2 + "$(id)");
-  came.run(page2, day);
-  assert.equal((await get("/next/or/ashland/audits")).take?.where, page2);
+  came.run(page2 + "&reboot", day);
+  assert.equal((await get("/next/or/ashland/audits")).take?.where, page2 + "%26reboot", "What was read is what is handed on.");
   db.prepare("DELETE FROM links WHERE place='or/ashland'").run();
 });
 test("a .gov name that the federal list gives to the place is shown at once, and nobody opens anything", async () => {
@@ -266,6 +266,9 @@ test("an address that hides something, or sends people on, is no address for us"
     [at + "/budget%24(id)", "address"],
     [at + "/budget?a='$HOME'", "address"],
     [at + "/budget;reboot", "address"],
+    [at + "/budget?a=1&reboot", "address"],
+    [at + "/budget?a=1&(id)", "address"],
+    [at + "/budget?a=1&/usr/bin/id", "address"],
     [at + "/budget!!", "address"],
     [at + "/*", "address"],
     [`https://${"a".repeat(60)}.${"b".repeat(60)}.gov/budget`, "address"],
@@ -282,6 +285,14 @@ test("an address that hides something, or sends people on, is no address for us"
     "https://eugene.legistar.com/LegislationDetail.aspx?ID=7123456&GUID=0A1B2C3D-0000-1111-2222-333344445555",
   ])
     assert.ok(cleaned(fine) instanceof URL, fine);
+  // What a shell reads and an address may have is written as a number. The page is the same.
+  for (const [given, kept] of [
+    ["/parks-&-recreation/budget(final).pdf", "/parks-%26-recreation/budget%28final%29.pdf"],
+    ["/view.aspx?id=2&year=(2026)&", "/view.aspx?id=2&year=%282026%29"],
+    ["/view.php?12345", "/view.php?12345"],
+    ["/budget?", "/budget"],
+  ])
+    assert.equal(cleaned(at + given).href, at + kept);
 });
 test("nothing else gets in: other shapes, other websites, records nobody may send, places nobody knows", async () => {
   const link = "https://www.oregon.gov/budget";
