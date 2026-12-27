@@ -51,6 +51,8 @@ export type Subject = {
 export type Why = { why: string; few?: string; value?: number; beyond?: { most: boolean; say: string } };
 export const isWhy = (v: unknown): v is Why => typeof v === "object" && v !== null && "why" in v;
 
+/** The District of Columbia and the territories are kept beside the states, and are none. What is counted for them is told of them. */
+export const noState = new Set(["dc", "pr", "gu", "vi", "as", "mp"]);
 const local: Kind[] = ["city", "town", "county"];
 const all: Kind[] = [...local, "state"];
 const money = "spending-governments/";
@@ -362,8 +364,8 @@ export const subjects: Subject[] = [
       people?.value
         ? ((property?.value ?? 0) + (sales?.value ?? 0) + (income?.value ?? 0)) / people.value
         : undefined,
-    did: (v) =>
-      `state government collected ${dollars(v)} in property, sales and income tax for each resident`,
+    did: (v, _, state = "") =>
+      `${noState.has(state) ? "" : "state government "}collected ${dollars(v)} in property, sales and income tax for each resident`,
     short: (v) => "collected " + dollars(v),
     when: calendar,
     more: ["more", "less"],
@@ -750,7 +752,7 @@ export const subjects: Subject[] = [
       if (filled(got.filled)) return guessed(each);
       return each > 0 ? each : undefined;
     },
-    did: (v, kind) => `${kind === "state" ? "state government " : ""}spent ${dollars(v)} for each resident`,
+    did: (v, kind, state = "") => `${kind === "state" && !noState.has(state) ? "state government " : ""}spent ${dollars(v)} for each resident`,
     short: (v) => "spent " + dollars(v),
     when: calendar,
     more: ["more", "less"],

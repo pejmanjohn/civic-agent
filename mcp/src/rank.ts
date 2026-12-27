@@ -1,3 +1,4 @@
+import { fewAmong, theFew } from "./book.ts";
 import { notOfOne, PAY, STAFF } from "./alone.ts";
 import { untestedAll } from "./water.ts";
 import { populationSQL, checkResident } from "./national.ts";
@@ -533,6 +534,15 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
     );
   const missed = untestedAll(measure_id);
   if (missed) warnings.push(missed);
+  // A county that runs only a few schools itself stands at the top or the end of nearly every list of counties about schools.
+  const few =
+    kind === "county" && measure_id.includes("-schools/")
+      ? await fewAmong(db, rows.results.map((r) => String(r.government_id)))
+      : new Map<string, string>();
+  if (few.size)
+    warnings.unshift(
+      `${[...few.values()].slice(0, 3).join(", ")}${few.size > 3 ? ` and ${few.size - 3} more` : ""} ${few.size === 1 ? "runs" : "run"} only a few schools themselves, and school districts run most of the others. So ${few.size === 1 ? "its number isn’t" : "their numbers aren’t"} about the schools of the county. Each row says so under only_about.`.replace("runs only a few schools themselves", "runs only a few schools itself"),
+    );
   if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
     warnings.push("Reporting years end on different dates.");
   if (!included.length) {
@@ -561,6 +571,7 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
     warnings,
     rows: rows.results.map(({ population, score, base, ...r }) => ({
       ...r,
+      ...(few.has(String(r.government_id)) && { only_about: theFew(few.get(String(r.government_id))!) }),
       ...(since && { previous: base, change: score }),
       ...(per && {
         per_resident: Number(r.value) / JSON.parse(String(population)).value,

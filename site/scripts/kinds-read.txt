@@ -1936,7 +1936,9 @@ answer taxes | Property tax brought $#.
 answer taxes | Sales tax brought $#.
 answer taxes | The most came from income tax: $# in the year ending Month #.
 answer taxes | The most came from sales tax: $# in the year ending Month #.
+answer taxes | What X collected
 answer taxes | What the state collected
+answer taxes | Which taxes does X live on?
 answer taxes | Which taxes does X' state government live on?
 answer taxes | Which taxes does X's state government live on?
 answer unemployment | #% of people who want to work, on average, in #.

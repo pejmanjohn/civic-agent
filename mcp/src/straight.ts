@@ -1,7 +1,7 @@
 import { linkTo as pageLink } from "../../site/src/country/send.ts";
 import { whose } from "./also.ts";
 import { plainYear, topicOf, topics, first, spendingWithout, utilitySpending, whose as its, type Said, type Topic } from "./asks.ts";
-import { open, theFew, type Book } from "./book.ts";
+import { onlyTheFew, open, theFew, type Book } from "./book.ts";
 import { cardFor } from "./cards.ts";
 import { asksChange } from "./change.ts";
 import { against, compares, manyOf, one, together, which, whichOnes, type One } from "./compare.ts";
@@ -46,6 +46,8 @@ export type Is = {
   /** In the place of `value`, where nobody has confirmed what the place spent: two digits, and what has to be said with them. */
   about?: number;
   careful?: string;
+  /** What we noted when we marked it as a likely mistake in its file. */
+  may_be_wrong?: string;
   unit?: string;
   /** In words: "in all, for each student" or "only police, for each resident". */
   covers: string;
@@ -256,7 +258,7 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
       : "";
   const part = plain && topic.parts?.find(([words]) => words.test(plain.text))?.[1];
   const guess = plain?.guess && "We can’t say if that is the reason.";
-  const few = county && `This is only about ${theFew(county)}. School districts run most of the others.`;
+  const few = county && onlyTheFew(county);
   const instead = [few, s.instead ? "" : gone, s.instead, part, guess].filter(Boolean).join(" ");
   let line = s.line;
   let inflation = false;

@@ -22,7 +22,7 @@ import { rated } from "../../site/src/lib/format.ts";
 import type { Slip } from "../../site/src/country/receipt.ts";
 import type { Rise } from "../../site/src/country/rise.ts";
 import { ENOUGH, jumpIn, recordOf, wayOfCounts, wayOfPeople, type Way } from "../../site/src/country/sure.ts";
-import { extras } from "./subjects.ts";
+import { extras, noState } from "./subjects.ts";
 import { taxTopics } from "./taxes.ts";
 import { taxWhy as taxUp } from "./tax-up.ts";
 import { receiptTopic } from "./receipt-answer.ts";
@@ -295,7 +295,8 @@ const dated = (b: Book, question: string, what: string, f: Figure | Spent, recor
 };
 /** Is it a school district, or schools that a city or a county keeps under a name of their own? */
 const isDistrict = (b: Book) => b.kind === "school" || !!b.system;
-const spends = (b: Book) => (b.kind === "state" ? whose(b.name) + " state government" : b.name);
+const governs = ({ id, name }: { id: string; name: string }) => (noState.has(id) ? name : whose(name) + " state government");
+const spends = (b: Book) => (b.kind === "state" ? governs(b) : b.name);
 
 /* Spending that nobody reviews, by the three rules of site/src/country/checked.ts */
 
@@ -1430,18 +1431,18 @@ const stateTaxes: Topic = {
     if (!kinds.length) return;
     kinds.sort((a, b) => b.f.value - a.f.value);
     return {
-      question: `Which taxes does ${whose(b.name)} state government live on?`,
+      question: `Which taxes does ${governs(b)} live on?`,
       say: `The most came from ${kinds[0].c}: **${money(kinds[0].f.value)}** ${when(last)}.`,
       line:
         kinds
           .slice(1)
           .map((k) => `${cap(k.c)} brought ${money(k.f.value)}.`)
           .join(" ") || undefined,
-      cannot:
-        "It is only what the state government collects. Counties, cities and schools collect their own.",
+      // The District is its own city and county, and collects for its schools.
+      cannot: b.id === "dc" ? undefined : `It is only what ${noState.has(b.id) ? b.name : "the state government"} collects. Counties, cities and schools collect their own.`,
       draw: {
         as: "parts",
-        what: "What the state collected",
+        what: `What ${noState.has(b.id) ? b.name : "the state"} collected`,
         rows: kinds.map((k) => ({ name: cap(k.c), value: k.f.value, says: money(k.f.value) })),
       },
       as_of: bare(when(last)),
@@ -1756,7 +1757,7 @@ const jobs = "services-government-jobs/";
 /** The page asks "How many people work for Cazenovia?", and so does its answer. Cazenovia is a village, and "the city of" would be wrong. */
 const works = (b: Book) =>
   b.kind === "state"
-    ? `${whose(b.name)} state government`
+    ? governs(b)
     : b.name.replace(/^(?=(?:Town|Village|City) of )/, "the ");
 const staff: Topic = {
   id: "staff",

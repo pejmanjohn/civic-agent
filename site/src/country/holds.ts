@@ -51,7 +51,8 @@ export function exactly(typed: string, place = '', name = ''): string | undefine
   const said = clean(typed).join(' '), h = HOLDS.find((x) => [x.asks.replace('{}', ''), x.asks.replace('{}', name && ` in ${name}`), x.here ?? ''].some((q) => q && clean(q).join(' ') === said));
   return h && place ? `/${place}/ask/${h.id}` : undefined;
 }
-/** The questions that fit, best first. The last word may be half typed. With a place, they are about it. */
+/** The questions that fit, best first. The last word may be half typed. With a place, they are about it. The list is the same for every town and nobody has asked what this one
+    has, so its heading promises no answer: for a word like "parks", 4 in 10 towns have none. */
 export function holds(typed: string, name = '', place = '', most = 3): Item[] {
   const all = clean(typed), said = all.filter((w, i) => !SMALL.has(w) && (w.length > 2 || i === all.length - 1) && w.length > 1), last = all.at(-1);
   if (!said.length) return [];
@@ -60,5 +61,5 @@ export function holds(typed: string, name = '', place = '', most = 3): Item[] {
     const hits = said.map((w) => words.some((x) => x === w || x === `${w}s` || w === `${x}s` || (w === last ? w.length > 1 && x.startsWith(w) : x.length > 4 && w.length > 4 && (x.startsWith(w) || w.startsWith(x)))));
     return { h, first: hits.indexOf(true), many: hits.filter(Boolean).length, order };
   }).filter((f) => f.first >= 0).sort((a, b) => b.many - a.many || a.first - b.first || a.order - b.order);
-  return fits.slice(0, most).map(({ h }, i) => ({ head: i ? undefined : place ? 'What we can answer' : 'What we can answer about your town', label: h.asks.replace('{}', name && ` in ${name}`), sub: '', ...(place ? { href: `/${place}/ask/${h.id}` } : { subject: h.id, about: h.about }) }));
+  return fits.slice(0, most).map(({ h }, i) => ({ head: i ? undefined : `Ask about ${(place && name) || 'your town'}`, label: h.asks.replace('{}', name && ` in ${name}`), sub: '', ...(place ? { href: `/${place}/ask/${h.id}` } : { subject: h.id, about: h.about }) }));
 }
