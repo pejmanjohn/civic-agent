@@ -54,13 +54,35 @@ function show(e: Element) {
 /* An address such as /or/eugene#budget goes to that document: to its line when it isn't here. People have sent such addresses to each other, so each
    that ever worked still does. */
 const CALLED: Record<string, string> = { ask: '.stage1', receipt: '.slip', 'who-spends': '.slip-spent' };
+/** What follows the # of the address. Somebody can cut it off in the middle of a sign, and then it is read as it is. */
+const hash = () => { const text = location.hash.slice(1); try { return decodeURIComponent(text); } catch { return text; } };
 function arrive() {
-  const id = decodeURIComponent(location.hash.slice(1)), a = every.find((x) => x.dataset.rec === id), at = id && (document.getElementById(id) ?? document.querySelector(CALLED[id] ?? 'never'));
+  const id = hash(), a = every.find((x) => x.dataset.rec === id), at = id && (document.getElementById(id) ?? document.querySelector(CALLED[id] ?? 'never'));
   if (at) show(at);
   else if (a) { offer(a); show(line ?? a); }
 }
 arrive();
 addEventListener('hashchange', arrive);
+
+/* The explorer. Its numbers and its first sentence are in the page, and the picture comes when somebody is near it, opens a view by its address, or presses a
+   building or a number. */
+const numbers = document.querySelector<HTMLElement>('.ex');
+if (numbers) {
+  let loading: Promise<typeof import('./explore.ts')> | undefined;
+  const draw = (hash = '') => (loading ??= import('./explore.ts').then(async (x) => { await x.start(x.wanted(hash)); return x; }).then((x) => { numbers.classList.remove('off'); return x; }, (error) => { loading = undefined; numbers.classList.add('off'); throw error; }));
+  /* "#tax-bill/in-2024/ohio" is a view, and so is "#tax-bill" alone, unless something else on the page has that name. */
+  const asked = () => { const [key = '', span] = hash().split('/'), other = document.getElementById(key); return numbers.querySelector(`[data-key="${CSS.escape(key)}"]`) !== null && (span !== undefined || !other || numbers.contains(other)); }, go = () => numbers.scrollIntoView({ block: 'start' });
+  if (asked()) { go(); void draw(location.hash).then(go, () => {}); }
+  addEventListener('hashchange', () => { if (asked()) void draw(location.hash).then((x) => { go(); return x.open(x.wanted(location.hash) ?? {}, 700); }, () => {}); });
+  /* The room for the picture is what has to be near, because on a phone the numbers above it stand on the first screen, and most people go no further. Where only its upper
+     edge is on the first screen it waits, too, until somebody moves the page. */
+  const place = numbers.querySelector('.ex-room')!, near = new IntersectionObserver((all, me) => { if (all.some((x) => x.isIntersecting)) { me.disconnect(); draw().catch(() => {}); } }, { rootMargin: '100px' });
+  if (place.getBoundingClientRect().top < innerHeight - 200) near.observe(place); else addEventListener('scroll', () => near.observe(place), { once: true, passive: true });
+  /* The picture can come after somebody has pressed the next building already, and then that one stays open. */
+  for (const door of document.querySelectorAll<HTMLInputElement>('.stage1 input[name=room]')) door.addEventListener('change', () => { numbers.classList.remove('all'); void draw().then((x) => { const m = door.checked && x.inRoom(door.value, door.dataset.ask); if (m) return x.open({ m }); }, () => {}); });
+  /* A number opens its building, too. */
+  numbers.addEventListener('view', (e) => { const door = document.querySelector<HTMLInputElement>(`.stage1 input[value="${(e as CustomEvent<{ room: string }>).detail.room}"]`); if (door) { door.checked = true; numbers.classList.remove('all'); } });
+}
 /* A second press, after somebody has closed it again, doesn't change the address. */
 document.querySelector('[data-deeper]')?.addEventListener('click', () => setTimeout(arrive));
 

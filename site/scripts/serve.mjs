@@ -69,7 +69,7 @@ async function answer(req, res) {
   if (go) path = go.to;
   const proxied = FROM && await fetch(FROM + req.url, { headers: { accept: req.headers.accept ?? '*/*' } });
   if (proxied?.ok) { res.writeHead(200, { 'content-type': proxied.headers.get('content-type') ?? 'text/html' }).end(Buffer.from(await proxied.arrayBuffer())); return; }
-  const found = !FROM && [join(root, path), join(root, path ? `${path}.html` : 'index.html')].find((p) => p.startsWith(root) && file(p));
+  const found = FROM ? [join(import.meta.dirname, '../.astro', path)].find((p) => path.startsWith('/homes/') && file(p)) : [join(root, path), join(root, path ? `${path}.html` : 'index.html')].find((p) => p.startsWith(root) && file(p));
   if (!found && place.test(path)) {
     const filled = await page(path.slice(1), await text('/_place'), JSON.parse(await text(`/near/${path.split('/')[1]}.json`)), undefined, process.env.TODAY);
     if (filled) { res.writeHead(200, { 'content-type': types['.html'] }).end(filled); return; }

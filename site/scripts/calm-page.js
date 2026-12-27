@@ -26,7 +26,7 @@
   /* A receipt is made of numbers. */
   const paper = [...main.querySelectorAll('.slip')].filter(seen)[0], large = paper ? { y: top(paper) } : numbers.filter((n) => n.size >= 24)[0], lines = [...main.querySelectorAll('pre')].filter((e) => seen(e) && /civic\.sh\/start/.test(e.textContent)).length;
   return {
-    night: document.body.classList.contains('night'), map: !!main.querySelector('.state-map'), town: !!main.querySelector('.town1'), screens: one(document.documentElement.scrollHeight / tall), words: at.words, heads: heads.length, taps: taps.length,
+    night: document.body.classList.contains('night'), map: !!main.querySelector('.state-map'), town: !!main.querySelector('.town1'), numbers: !!main.querySelector('.ex.tabbed'), screens: one(document.documentElement.scrollHeight / tall), words: at.words, heads: heads.length, taps: taps.length,
     first: at.first, first_heads: heads.filter((e) => top(e) < tall).length, first_taps: taps.filter((e) => top(e) < tall).length,
     header: Math.round((100 * (document.querySelector('body > header')?.getBoundingClientRect().height ?? 0)) / tall), number_at: large ? one(large.y / tall) : 0, /* Where the answer itself ends. */ answer_at: one(((e) => (e ? top(e) + e.getBoundingClientRect().height : 0))(main.querySelector('.ans-say')) / tall), big_words: at.big, sizes: sizes.size, colors: colors.size, bands: bands.size,
     twice: [...said.values()].filter((n) => n > 1).length, lines, copies: [...main.querySelectorAll('[data-copy]')].filter(seen).length, folds: [...main.querySelectorAll('details:not([open])')].filter((e) => seen(e) && !e.closest('.fig')).length,

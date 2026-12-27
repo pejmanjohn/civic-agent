@@ -113,6 +113,7 @@ The same drawing stands on a state's page (`<StateMap id name />`) and on a coun
 | `state-lines.ts` | The questions a state's page opens with, from the national answers |
 | `sharepic.ts` `draw.ts` | The share picture of any place, painted without a browser. `/card/<id>.png` in the Worker, `npm run serve` and the build. `letters.json` holds the shapes of the letters, and `scripts/letters.mjs` makes it |
 | `over.ts` `typed.ts` | Everybody who decides something at an address: the shape and its HTML, and whether what somebody typed is an address. Run in both |
+| `explore.ts` | The explorer: which numbers there are, who stands beside whom, the sentence of a view and its address. Runs in the build, in the Worker and in the browser. `src/scripts/explore.ts` draws it |
 | `lit.ts` | The second line over the map, worked out from what is on |
 | `where.ts` | The trail in the header, worked out from the address |
 | `sources.ts` | Reads the folders in `places/` for source pages |
@@ -122,6 +123,7 @@ The same drawing stands on a state's page (`<StateMap id name />`) and on a coun
 **Things that must stay true**
 
 - A page stays calm. `npm run check:calm` opens every kind of page on a phone in a real Chrome, about 50 in 20 seconds, and stops when one goes over its limits in `scripts/calm.json`. What is over today stands there under `still`, and may only go down: `npm run check:calm -- --lower`. A story carries `data-telling` on its telling, and only what stands before and after it is measured.
+- The explorer under a town's street never says more than was counted. `npm run check:explore` says every view of every place in the country, about 1.6 million in a minute or two, reads each claim in it and holds it against the numbers, and the numbers against `/ask`. A claim that it doesn't know is wrong, so whoever writes a new kind of sentence teaches it that one, too. An amount through the years has the dollars that people really paid, and "less" only after "After inflation". `npm run check:thumb` touches everything in it on a phone in a real Chrome. [docs/explorer.md](../docs/explorer.md) has its files and rules.
 - On a wide screen the colors run to the edges and the words stay in a column in the middle. Everything keeps away from an edge by `--gut` in `tokens.css`, and by no other width. `npm run check:wide` looks at 24 pages at 1920, 2560 and 3440 wide.
 - Somebody has read every kind of sentence. `npm run kinds` writes them to `build/kinds.txt`, once each with a real example, the new ones first: a number is #, a name is X. A word that is right for one kind of number can be false for another, and no other check sees that. Read each new one as somebody who lives there, fix what is false or odd, and then store the list with `npm run kinds -- --read`. It takes about a minute.
 - A part of a place's page is there when a neighbor would want to know it. How we work, where numbers come from and what is missing is one line, or closed.
