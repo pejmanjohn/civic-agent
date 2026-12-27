@@ -264,6 +264,7 @@ class Answer:
     places: dict[str, Places] = field(default_factory=dict)
     how_we_know: list[str] = field(default_factory=list)
     not_found: list[str] = field(default_factory=list)
+    written: list[str] = field(default_factory=list)  # one day, such as "December 27, 2026". It stands at the top of the page
     story: dict = field(default_factory=dict)  # slides, from story.md. See story.py
 
 
@@ -454,6 +455,8 @@ def check(answer: Answer, source_ids: set[str]) -> None:
             errors.append(f"section {block['heading']!r}: its answer has no figure in it")
         if block.get("key") and "{" + block["key"] + "}" not in block.get("answer", ""):
             errors.append(f"section {block['heading']!r}: key {block['key']} is not in its answer")
+    if answer.written and (len(answer.written) > 1 or not DAY.fullmatch(answer.written[0])):
+        errors.append('under "When we wrote this" put one day, such as December 27, 2026')
     if not answer.leaves_out:
         errors.append("say what the answer leaves out")
     if errors:
@@ -701,6 +704,7 @@ class PageData:
 
 
 LISTS = {
+    "When we wrote this": "written",
     "How we know": "how_we_know",
     "What we couldn't find": "not_found",
     "What this leaves out": "leaves_out",
@@ -709,6 +713,7 @@ LISTS = {
     "Related pages": "related",
     "Dates and other fixed labels": "literals",
 }
+DAY = re.compile(r"(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d")
 SECTION_FIELDS = {"Contents: ": "contents", "Part: ": "part", "Key: ": "key", "> ": "answer"}
 
 
@@ -1027,7 +1032,7 @@ def page_json(answer: Answer, home: str = "wa") -> tuple[str, dict[str, dict]]:
         for block in page["places"].values():
             block["id"] = page["slug"]
             states |= by_state(block)
-    for name in ("places", "how_we_know", "not_found", "story"):
+    for name in ("places", "how_we_know", "not_found", "written", "story"):
         if not page[name]:
             del page[name]
     for source in page["outside"]:

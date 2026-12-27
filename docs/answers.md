@@ -5,6 +5,7 @@ Read [what makes an answer interesting](interesting.md) first. Answers are share
 Each question has a folder, `places/wa/answers/<slug>/`, with two files:
 
 - `page.md` holds the words. Figures appear as names in braces, such as `{total}`, and charts as `[chart: name]`. [Why Washington has a deficit](../places/wa/answers/why-washington-has-a-deficit/page.md) uses all of it.
+- Under `## When we wrote this`, `page.md` has one day, such as `- December 27, 2026`. It stands at the top of the page, beside the time that the number in the answer is from. Change it when you change what the page says. So far only the stories about the country have one.
 - `data.py` holds the queries behind those figures and the charts. `engine/answers.py` defines what it can return, and [site/README.md](../site/README.md) lists the charts.
 
 Run `python3 -m engine.answers <slug>`. It prints the page as a reader will see it. Read it aloud. Then look at it on the real site.

@@ -38,8 +38,8 @@ async function three(p, q, topic, right) {
   const ways = { 'the box': box && { no: box.kind !== 'answer', says: [box.instead, box.say].join(' ') }, 'the page': page && { no: page.kind !== 'answer', says: [page.instead, page.say].join(' ') }, find_data: { no: !agent.meaning, says: agent.summary } };
   for (const [way, said] of Object.entries(ways)) { const problem = !said ? 'nothing' : right(said); if (problem) wrong.push(`${q}\n    ${way}: ${problem === true ? '' : `${problem}, `}"${plain(said?.says).slice(0, 170)}"`); }
 }
-/* These two have 89% of the land of their towns, and the list wants 90%. */
-const NEARLY = new Set(['tn/mckenzie', 'ca/ceres']), HERE = 'The school districts here';
+/* Four with nobody in them, by the count of 2020. */
+const lived = new Set(table('evidence/town-districts.tsv').map((l) => l.split('\t')[0])), HERE = 'The school districts here';
 let named = 0;
 const off = JSON.parse(readFileSync(join(registry, 'receipts-off.json'), 'utf8'));
 let papers = 0;
@@ -57,8 +57,8 @@ const beside = new Map();
 for (const [id, held] of facts) { const r = held.get('receipt')?.receipt; if (r?.of === 'town' && r.beside) { const k = `${id.slice(0, 2)} ${r.beside.who}`, g = beside.get(k) ?? beside.set(k, { has: 0, says: new Set() }).get(k); g.has++; g.says.add(r.beside.n); } }
 for (const [who, { has, says }] of beside) if (says.size > 1 || !says.has(has)) wrong.push(`${who}: ${has} have a receipt, and it says ${[...says].join(' and ')}`);
 for (const [id, held] of facts) {
-  if (!['city', 'town'].includes(kind.get(id)) || NEARLY.has(id)) continue;
-  const { names = [], mark = '' } = covers.get(id) ?? {}, land = `the land says ${names.join(' and ') || 'nobody'}${mark && ` (${mark})`}`;
+  if (!['city', 'town'].includes(kind.get(id)) || !lived.has(id)) continue;
+  const { names = [], mark = '' } = covers.get(id) ?? {}, land = `the count of people says ${names.join(' and ') || 'nobody'}${mark && ` (${mark})`}`;
   const who = held.get('receipt')?.receipt.lines.find((l) => l.name === 'Schools')?.who.replace(/\. Some homes are in another district$/, '');
   if (who && who !== HERE && /District|Schools?\b/.test(who)) {
     named++;

@@ -151,8 +151,9 @@ class Rise:
         if place["kind"] in ("school", "county"):
             return [("Schools" if place["kind"] == "school" else "County", place["name"], [place["id"]])]
         found = [("City or town", place["name"], [place["id"]])]
-        # Not where a home has one of two, or where the state has the rates of a corner only: nobody can say then what homes here pay their schools.
-        ids = [] if {"or", "corner"} & set(self.made.schools.get(place["id"], [])) else [i for i in self.made.schools.get(place["id"], []) if i in self.places]
+        # Not where a home has one of two, where more than a tenth of the people have another one, or where the state has the rates of a part only: nobody can say then what homes here
+        # pay their schools.
+        ids = [] if {"or", "corner", "most"} & set(self.made.schools.get(place["id"], [])) else [i for i in self.made.schools.get(place["id"], []) if i in self.places]
         if ids:
             found.append(("Schools", self.places[ids[0]]["name"] if len(ids) == 1 and ids[0] in self.places else "The school districts", ids))
         county = self.places.get(receipts.most_live().get(place["id"]) or place["county"].split("|")[0])
@@ -298,7 +299,8 @@ class Rise:
 
     def school(self, place):
         """What the one school district here took in, from the national count. It is only for a place without any rate."""
-        ids = [place["id"]] if place["kind"] == "school" else self.made.schools.get(place["id"], [])
+        # It has the district's name, so it stays true where some homes are in another one.
+        ids = [place["id"]] if place["kind"] == "school" else [i for i in self.made.schools.get(place["id"], []) if i not in ("others", "most")]
         years = self.schools.get(ids[0], {}) if len(ids) == 1 else {}
         if not all(years.get(y, 0) > 0 for y in (2017, 2022, 2024)):
             return None

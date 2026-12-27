@@ -30,6 +30,8 @@ for (const row of rows) {
   if (row.kind === 'place' || !groups.length || groups.at(-1)![0].kind === 'place') groups.push([row]);
   else groups.at(-1)!.push(row);
 }
+/* Newspapers have a date on top, and people look for it. The numbers are those of the answer itself. */
+const [first] = [...a.answer.matchAll(/\{([a-z0-9_]+)\}/g)].map(([, k]) => a.figures[k!]?.period), [day] = a.written ?? [];
 const isQuestion = (t: string) => t.endsWith('?');
 /* Where the notes of each paragraph sit: from its own row to the row of the next paragraph that has some. */
 const noted = (words: Words[]) => words.some((w) => 'text' in w && w.notes);
@@ -48,6 +50,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
   <article>
     <div class="wrap ask">
       <QA as="h1" size="big" question={a.question} answer={quickParts(a)} />
+      {day && first && <p class="dated">Numbers from {first}. Written {day}.</p>}
       <div class="pass-on"><Fragment set:html={sendThis({ link: path, title: 'civic.sh', text: `${a.question} ${plain(quickParts(a))}` })} />{a.story && <a href={`/wa/stories/${a.slug}`}>See it in {a.story.slides.length} slides</a>}</div>
     </div>
     {bar && <MoneyBar bar={bar} />}
@@ -118,6 +121,7 @@ const contents = deep?.map(({ section }) => ({ id: section.id, label: section.co
   .ask :global(.qa) { max-width: 24em; }
   .ask :global(.longer) { max-width: 27em; }
   .ask :global(.longest) { max-width: 30em; }
+  .dated { margin-top: 14px; font-size: 16px; }
   .pass-on { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 18px; } .pass-on :global(.copied-words) { order: 1; flex-basis: 100%; }
   .pass-on :global(.btn) { padding: 7px 18px; border: 2px solid var(--ink); background: none; color: var(--ink); font-size: 16px; } .pass-on :global(.btn:hover) { background: var(--ink); color: var(--paper); }
   /* A whole sentence isn't a headline. On a phone it is set a little smaller, and the first chart comes sooner. */

@@ -11,7 +11,7 @@ export interface Line { slug: string; question: string; say: string }
 const ORDER = ['who-gets-my-property-tax', 'what-cities-spend-most-on', 'is-crime-going-up', 'are-students-doing-better', 'who-pays-for-schools', 'fewer-students', 'is-my-water-safe', 'what-my-city-owes', 'special-districts-where-i-live', 'is-my-town-shrinking'];
 const ASK: Record<string, string> = {
   'who-gets-my-property-tax': 'Where does property tax go?',
-  'are-students-doing-better': 'We spend more on schools. Are kids doing better?', 'is-crime-going-up': 'Is crime going up?', 'is-my-town-shrinking': 'Are its towns growing or shrinking?', 'who-pays-for-schools': 'Who pays for the schools?', 'fewer-students': 'Are its school districts losing students?',
+  'are-students-doing-better': 'Are kids doing better in school?', 'is-crime-going-up': 'Is crime going up?', 'is-my-town-shrinking': 'Are its towns growing or shrinking?', 'who-pays-for-schools': 'Who pays for the schools?', 'fewer-students': 'Are its school districts losing students?',
   'what-cities-spend-most-on': 'What do its cities spend the most on?', 'is-my-water-safe': 'What does the record say about the water?', 'what-my-city-owes': 'How much do its cities owe?', 'special-districts-where-i-live': 'How many special districts does it have?',
 };
 export function stateLines(id: string): Line[] {
@@ -22,16 +22,16 @@ export function stateLines(id: string): Line[] {
   });
 }
 
-/** Reading scores and dollars, when both are there: the thing most people would repeat. */
+/** Reading scores, and what schools spent in those years, when both are there. The scores come first: whoever opens with the money is heard as somebody who wants less of it. */
 export function schools(id: string, name: string): { question: string; answer: string; rest: string; picture: Pictured } | undefined {
-  const line = stateLines(id).find((l) => l.slug === 'are-students-doing-better'), say = line?.say.replaceAll('**', '') ?? '', m = /reading scores (fell|rose) (\d+) points?/.exec(say), money = /spending per student in .+? (rose|fell) (\d+%) after inflation, to (\$[\d,]+)/.exec(say), all = /spending rose (\d+%) and those scores fell (\d+)/.exec(say);
+  const line = stateLines(id).find((l) => l.slug === 'are-students-doing-better'), say = line?.say.replaceAll('**', '') ?? '', m = /reading scores in .+? (fell|rose) (\d+) points?/.exec(say), money = /spending on each student (rose|fell) (\d+%) after inflation, to (\$[\d,]+)/.exec(say), all = /Across the country they fell (\d+)\..+Across the country it rose (\d+%)\./.exec(say);
   if (!m || !money) return undefined;
   const way = m[1] === 'fell' ? 'lower' : 'higher';
   return {
-    question: `We spend ${money[1] === 'rose' ? 'more' : 'less'} on schools. Are kids doing better in ${name}?`,
+    question: `Are kids doing better in school in ${name}?`,
     answer: `Fourth-grade reading ${m[1]} **${m[2]} points** from 2015 to 2024.`,
-    rest: `In ten years, spending per student ${money[1]} ${money[2]} after inflation, to ${money[3]}.${all ? ` Across the country, spending rose ${all[1]} and those scores fell ${all[2]}.` : ''}`,
-    picture: { name, state: '', big: `${m[2]} points ${way}`, tells: 'in fourth-grade reading than in 2015', more: `Spending per student ${money[1]} ${money[2]} after inflation, to ${money[3]}.${all ? ` Across the country, those scores fell ${all[2]}.` : ''}`, source: '2015 to 2024. National Center for Education Statistics.' },
+    rest: `${all ? `Across the country it fell ${all[1]}. ` : ''}In ten years, spending on each student ${money[1]} ${money[2]} after inflation, to ${money[3]}.${all ? ` Across the country it rose ${all[2]}.` : ''}`,
+    picture: { name, state: '', big: `${m[2]} points ${way}`, tells: 'in fourth-grade reading than in 2015', more: `${all ? `Across the country it fell ${all[1]}. ` : ''}Spending on each student ${money[1]} ${money[2]} after inflation, to ${money[3]}.`, source: '2015 to 2024. National Center for Education Statistics.' },
   };
 }
 /** What the link to a state looks like in a message. */

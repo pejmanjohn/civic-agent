@@ -11,6 +11,7 @@ import { fixed } from '../src/country/amounts.ts';
 import { trust } from '../src/country/checked.ts';
 import { CLASS, FORMAT, MEASURES, MOST, PUPILS, when } from '../src/country/explore.ts';
 import { called, plainName } from '../src/country/words.ts';
+import { cutSays, cutYear } from '../../mcp/src/months.ts';
 import { policeCount, served } from '../../mcp/src/parish.ts';
 import { runsFew } from '../../mcp/src/book.ts';
 import { sharesStudents } from '../../mcp/src/subjects.ts';
@@ -20,7 +21,7 @@ import { begins, changes, comparable } from './since.mjs';
 const here = import.meta.dirname, root = resolve(here, '../..'), build = resolve(process.env.HOMES_BUILD ?? join(root, 'build')), homes = resolve(process.argv[2] ?? join(here, '../.astro/homes')), out = join(homes, 'explore'), only = process.env.ONLY?.split(',');
 const file = (name) => join(build, `${name}.db`), open = (name) => new DatabaseSync(file(name), { readOnly: true });
 if (!existsSync(file('us')) || !existsSync(join(homes, 'made'))) { console.log('No numbers here, so the pages of towns have no explorer.'); process.exit(0); }
-const code = ['site/scripts/explore.mjs', 'site/scripts/since.mjs', 'mcp/src/counted.ts', 'mcp/src/also.ts', 'registry/changes.csv', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'mcp/src/book.ts', 'mcp/src/subjects.ts', 'mcp/src/systems.ts', 'registry/system-names.json', 'registry/spending-checked.json', 'registry/rulers.json'];
+const code = ['site/scripts/explore.mjs', 'site/scripts/since.mjs', 'mcp/src/counted.ts', 'mcp/src/also.ts', 'mcp/src/months.ts', 'registry/crime-months.json', 'registry/changes.csv', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'mcp/src/book.ts', 'mcp/src/subjects.ts', 'mcp/src/systems.ts', 'registry/system-names.json', 'registry/spending-checked.json', 'registry/rulers.json'];
 const mark = createHash('sha256').update(`${readFileSync(join(homes, 'made'))} ${only ?? ''}`).update(code.map((f) => readFileSync(join(root, f))).join()).digest('hex');
 if (existsSync(join(out, 'made')) && readFileSync(join(out, 'made'), 'utf8') === mark) { console.log('The numbers of the explorer are here already.'); process.exit(0); }
 
@@ -64,6 +65,8 @@ const system = new Map(), SLUG = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '
 /** What a note says against a number, by place, measure, category and year. */
 const against = new Map();
 for (const n of us.prepare("SELECT n.place, m.id, n.category, n.period, n.kind, n.note FROM notes n JOIN measures m ON m.pk = n.measure WHERE n.kind IN ('likely_error', 'contradicts') OR (n.kind = 'context' AND m.id LIKE 'us/results-crime/police_%') OR (n.kind = 'restated' AND m.id = 'us/about-population/population')").iterate()) against.set([n.place, n.id, n.category, n.period, n.kind].join('|'), n.note);
+/* A year of crimes that the FBI's file has only in part stands beside nobody (mcp/src/months.ts). */
+for (const [k, measure] of [['violent', 'results-crime/police_violent'], ['theft', 'results-crime/police_property']]) for (const [pk, years] of N[k]) for (const [y, [v]] of years) { const cut = cutYear(places.get(pk).id, measure, y, v); if (cut) against.set([pk, `us/${measure}`, '', y, 'likely_error'].join('|'), cutSays(cut, places.get(pk).name)); }
 const noted = (pk, measure, period, kind, category = '') => against.get([pk, `us/${measure}`, category, period, kind].join('|'));
 
 /** The year whose residents a number is divided by: the one it ends in, or the one before when it ends in the first months. */

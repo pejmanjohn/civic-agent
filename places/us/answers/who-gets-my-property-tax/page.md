@@ -69,6 +69,10 @@ Find your town in the box at the top of this page. If its receipt is blank, the 
 
 ---
 
+## When we wrote this
+
+- December 25, 2026
+
 ## How we know
 
 - The split comes from each state's own table, in the newest year it has printed: bills for 2023 to 2026. For a town, it is what each body charged there, or the rate that each one charged a home.

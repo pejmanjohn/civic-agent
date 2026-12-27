@@ -39,9 +39,9 @@ Key: big
 
 This is not a share of Americans. Small places fill the list but hold few of the people.
 
-## Why do places shrink?
-Contents: Why
-> In Illinois, people moved away. In West Virginia, where {west_virginia} of places got smaller, more people died than were born.
+## Did people move away?
+Contents: People who left
+> In Illinois, yes. In West Virginia, where {west_virginia} of places got smaller, more people died than were born.
 Key: west_virginia
 
 Those are the two ways a place gets smaller, and often both happen at once. In more than four out of five counties that got smaller, more people died than were born. In most, people were moving away too.
@@ -49,6 +49,10 @@ Those are the two ways a place gets smaller, and often both happen at once. In m
 The records stop there. They don't say why people moved, or why there were more deaths than births. And they cover states and counties, not towns, so we can't tell you who left your town or who came. The next town numbers, for July 2026, come out in 2027.
 
 ---
+
+## When we wrote this
+
+- December 27, 2026
 
 ## How we know
 
@@ -82,7 +86,7 @@ The records stop there. They don't say why people moved, or why there were more 
 
 - [Census Bureau, how city and town estimates are made, 2025](https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/2025-subco-meth.pdf) The Bureau estimates each county from births, deaths and moves, divides its people among its towns by their homes, and adds dorms, prisons and nursing homes separately.
 
-### Why
+### People who left
 
 - [Census Bureau, births, deaths and moves for every county, 2020 to 2025](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv) We added up the five years from July 2020 to July 2025. Of the counties that got smaller, 84% had more deaths than births, and 68% had more people leave for the rest of the country than come from it. Illinois had 38,983 more births than deaths and lost 431,149 people to other states. Indiana had 25,844 more births than deaths and gained 40,333 from other states. West Virginia had 47,920 more deaths than births and gained 17,349 from other states.
 

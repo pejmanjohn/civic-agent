@@ -24,7 +24,7 @@ Key: few
 ## Why are there fewer students?
 Contents: Why
 
-This count doesn't give reasons, and we can't give one for your district. For the country, other federal records point to two.
+For the country, other federal records point to two reasons. This count itself doesn't give any, so we can't say which one it is in your district.
 
 **Fewer babies.** Children who turned five in 2015 were born in 2010, when 4.0 million babies were born. Children who turned five in 2025 were born in 2020, when 3.6 million were. Those smaller groups are moving up through the grades, and the latest federal forecast has public schools losing students through 2031.
 
@@ -48,6 +48,10 @@ The count doesn't say why. Part of it is simple: a class that goes from 25 stude
 One state's records go further. See [why Washington's schools spend more with fewer students](/wa/answers/fewer-students-more-spending).
 
 ---
+
+## When we wrote this
+
+- December 27, 2026
 
 ## How we know
 

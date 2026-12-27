@@ -1,10 +1,10 @@
-# We spend more on schools. Are students doing better?
+# Are students doing better in school?
 
-Not on the state's tests. From 2017-18 to 2025-26, spending on each student rose {spending_up} after inflation. The share of students who met the state's standard for their grade fell from {english_then} to {english_now} in English and from {math_then} to {math_now} in math.
+Not on the state's tests. In 2025-26, {english_now} of students met the state's standard for their grade in English, down from {english_then} in 2017-18. In math it was {math_now}, down from {math_then}.
 
 Scores were much lower when spring tests came back in 2022, after the pandemic closed schools. But Washington's scores were already falling on the national test, which is given in every state.
 
-Test scores and budgets can't show whether the money helped. Nobody knows what scores would have been without it.
+A lot changed in those years. The pandemic closed school buildings. Schools spent {spending_up} more on each student after inflation, and had fewer students. The tests show what happened to the scores. They don't show what any of this did to them.
 
 [chart: main]
 

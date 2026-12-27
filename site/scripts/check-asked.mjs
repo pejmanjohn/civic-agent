@@ -273,10 +273,20 @@ lanes.push(async () => {
   await t.close();
 });
 
+/* 3: nobody's town stands in the box of a story before somebody picked one, also when the reader's state is known. */
+lanes.push(async () => {
+  const t = await tab('/us/answers/is-my-town-shrinking'); await t.until(`document.querySelector('[data-state-say]').innerText`); await wait(500);
+  const box = await t.run(`(() => { const c = document.querySelector('[data-country-place]'); return [document.querySelector('#cp-place').value, c.querySelector('[data-say]').innerText.trim(), c.querySelector('.fig').offsetParent ? 'a picture' : ''].join('|'); })()`);
+  if (box !== 'your town||') fail(3, `The box about towns opens with "${box}"`);
+  await t.close();
+});
+
 /* 4: names that look like something else, and a ZIP code, with Enter. */
 const NAMES = [
   ['/us/answers/is-my-water-safe', '#cp-place', '98101', `/Seattle/.test(document.querySelector('[data-country-place]').innerText)`],
   ['/us/answers/is-my-water-safe', '#cp-place', 'Boise, ID', `/Boise/.test(document.querySelector('[data-country-place]').innerText)`],
+  /* The story has the towns of 20 states. For any other the answer comes from the place's own page: its county's, with its name. */
+  ['/us/answers/who-gets-my-property-tax', '#cp-place', 'Yakima, WA', `/Yakima County got/.test(document.querySelector('[data-country-place]').innerText)`],
   ['/us/answers/fewer-students', '#cp-place', 'Pasco County, FL', `/^Pasco County School/.test(document.querySelector('#cp-place').value) && !document.querySelector('.list:not([hidden])')`],
   ['/oh', '#your-place', '43604', `location.pathname === '/oh/toledo'`], ['/oh', '#your-place', 'toledo', `location.pathname === '/oh/toledo'`],
   ['/il', '#your-place', 'Will County', `location.pathname === '/il/will-county'`], ['/ia', '#your-place', 'What Cheer', `location.pathname === '/ia/what-cheer'`],

@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -48,6 +49,32 @@ def build(db):
             *db.place_rows(TOWNS.format("'state'", ""), say=say, **spec)]
     return PageData("people", figures, {}, {"mine": Places("Is {place} growing?", "", "or/eugene", {}, rows)})
 '''
+
+
+class WordsTest(unittest.TestCase):
+    """What test readers stumbled over in December 2026. No database."""
+
+    pages = {path.parent.name: path.read_text(encoding="utf-8") for path in sorted((A.ROOT / "places/us/answers").glob("*/page.md"))}
+    refuses = re.compile(r"(?:These|The|This|Our|We|Nobody|No one)\b[^.]*?\b(?:don't|doesn't|can't|couldn't|has proved|knows)\b")
+
+    def unanswered(self, text):
+        """Questions in large or bold type whose first words are that we don't know."""
+        found = []
+        for ask, then in re.findall(r"^## ([^\n]+\?)\n(.*?)(?=^## |\Z)", text.split("\n---\n")[0], re.S | re.M) + re.findall(r"^\*\*([^*\n]+\?)\*\* ([^\n]+)", text, re.M):
+            first = next((line for line in then.splitlines() if line.strip() and not re.match(r"(?:Contents|Part|Key): |\[|@ ", line)), "")
+            if not first or self.refuses.match(first.removeprefix("> ")):
+                found.append(ask)
+        return found
+
+    def test_no_story_asks_what_it_cannot_answer(self):
+        self.assertGreater(len(self.pages), 5)
+        self.assertEqual({name: asks for name, text in self.pages.items() if (asks := self.unanswered(text))}, {})
+        self.assertEqual(self.unanswered("## So why did it fall?\nContents: Why\n\nThese records don't say. They count crimes.\n\n## Is it down?\n> Almost.\n"), ["So why did it fall?"])
+
+    def test_every_story_says_when_it_was_written(self):
+        for name, text in self.pages.items():
+            day = re.search(r"^## When we wrote this\n\n- (.+)\n\n", text, re.M)
+            self.assertTrue(day and A.DAY.fullmatch(day[1]), name)
 
 
 @built.small("us", "us/about-population")

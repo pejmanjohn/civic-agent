@@ -42,7 +42,7 @@ test("the story and its lines about each state and town have it", () => {
   const slug = "us/is-my-water-safe", say = "In Illinois, **329** of 1,784 water systems broke a health rule in five years.";
   const story = { slug, answer: "No national record can say. But {clean} of water systems have no broken health rule on record in five years.", body: [{ text: "Even a clean record isn't proof. {unsure} of those missed a test." }, { text: "Second." }], places: { w: { rows: [{ id: "a", name: "A", say }], chart: {}, states: { il: { name: "Illinois", say } } } } };
   const told = unsettled(story);
-  assert.match(told.answer, /in five years, but too much lead isn’t counted as one\.$/);
+  assert.match(told.answer, /in five years, and too much lead isn’t counted as one\.$/);
   assert.equal(told.body[0].text, `Even a clean record isn't proof. ${LEAD} {unsure} of those missed a test.`);
   assert.equal(told.body[1], story.body[1]);
   assert.deepEqual([told.places.w.rows[0].say, told.places.w.states.il.say], [withLead(say), withLead(say)]);

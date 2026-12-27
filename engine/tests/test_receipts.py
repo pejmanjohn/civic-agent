@@ -303,6 +303,7 @@ class OneReceipt(unittest.TestCase):
         self.assertEqual(who(a), "Riverton School District 1")
         self.assertEqual(who(a, b), "Riverton School District 1 and Oak School District 2")
         self.assertEqual(who(a, "others"), "Riverton School District 1. Some homes are in another district")
+        self.assertEqual(who(a, "most"), "Riverton School District 1. Some homes are in another district")
         # Half of Excelsior Township in Michigan is in one district, and half in another. It said "and".
         self.assertEqual(who(a, b, "or"), "Riverton School District 1 or Oak School District 2, by address")
         # Illinois has the rate of a district with a corner of the city, or with none of it. Barrington's receipt had the name of Reavis Township's.
@@ -310,7 +311,7 @@ class OneReceipt(unittest.TestCase):
 
     def test_the_marks_of_the_list_come_through(self):
         held = receipts.main_schools()
-        self.assertEqual({m for ids in held.values() for m in ids if "/" not in m}, {"others", "or", "corner", "stranger"})
+        self.assertEqual({m for ids in held.values() for m in ids if "/" not in m}, {"others", "most", "or", "corner", "stranger"})
         self.assertEqual(held["il/barrington"], ["il/schools/barrington"])
         self.assertEqual(held["il/bolingbrook"][1:], ["corner"])
 

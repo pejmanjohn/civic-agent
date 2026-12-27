@@ -10,7 +10,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from legacy import tables
-from schools import CACHE, CENSUS, NCES, PLACES, STATES, districts, file, save, sheet
+from schools import CACHE, CENSUS, CROSSED, NCES, PLACES, STATES, districts, file, save, sheet
 
 measures = {
     "federal": ("Federal school revenue", "Money from federal sources, including money passed through the state."),
@@ -173,7 +173,7 @@ def inputs():
                 checks.append(dict(place=PLACES[lea][0], measure="construction", category="", period=period,
                                    doc=f"sdf{year}", row=lea, column="F12", as_printed=flag["F12"]))
             values = {key: r.get(names[col]) for key, col in columns.items()}
-            yield i, PLACES[lea], values, flag, flag, int(flag["F12"]), r[names["ENROLL"]]
+            yield i, PLACES[CROSSED.get(lea, lea)], values, flag, flag, int(flag["F12"]), r[names["ENROLL"]]
 
 
 def puerto_rico():
@@ -242,6 +242,19 @@ def surveys():
                 if r["LEAID"] in PLACES:
                     held.setdefault(PLACES[r["LEAID"]], {})[year] = int(r["V33"] or 0), r["SCHLEV"]
     return held
+
+
+def by_own_students(figures):
+    """Edgartown and Oak Bluffs: the survey divided the money of each by the students of the other (CROSSED in schools.py)."""
+    own = {}
+    for year in (14, 19, 24):
+        with (CACHE / f"sdf{year}").open("rb") as f:
+            raw = f if year == 24 else (z := zipfile.ZipFile(f)).open(z.namelist()[0])
+            held = {r["LEAID"]: r for r in csv.DictReader(io.TextIOWrapper(raw, encoding="latin1"), delimiter="\t") if r["LEAID"] in CROSSED}
+        for lea, other in CROSSED.items():      # The row with one town's number holds the other town's money.
+            for key, col in (("current", "TCURELSC"), ("instruction", "TCURINST")):
+                own[PLACES[lea][0], key, "", "school_year", f"20{year-1}-{year}"] = round(int(held[other][col]) / int(held[lea]["V33"]))
+    return [(*f[:5], own.get(tuple(f[:5]), f[5]), *f[6:]) for f in figures]
 
 
 def enrolled():
@@ -356,4 +369,4 @@ save(dict(title="Public school revenue, spending and debt",
                               **({"same_as": "spending/per_student"} if key == "current" else {}))
                     for key, (label, text) in measures.items()} | {
                         "estimated_share": dict(record="spending", label="Share Census estimated", unit="percent", basis="context", definition=SHARE)}),
-     without_doubtful(figures), totals, checks)
+     without_doubtful(by_own_students(figures)), totals, checks)

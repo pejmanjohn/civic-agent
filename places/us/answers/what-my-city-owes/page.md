@@ -56,6 +56,10 @@ We can't tell you yet how much of that is your city's. Its yearly financial repo
 
 ---
 
+## When we wrote this
+
+- December 25, 2026
+
 ## How we know
 
 - Every five years the Census Bureau asks every city, county and district what it borrowed, owes and takes in. We divided what each city owed at the end of its year by its income for that year. We left out cities where the bureau had to estimate most of either number itself.

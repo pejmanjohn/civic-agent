@@ -1,3 +1,4 @@
+import { CUT_FEW, cutWhy, cutYear } from "./months.ts";
 import { sameBorders } from "./borders.ts";
 import { runsFew, theFew } from "./book.ts";
 import type { Databases } from "./data.ts";
@@ -218,6 +219,8 @@ function valueOf(s: Subject, year: string, got: Record<string, Row> | undefined,
   if (off) return { why: off, few: "whose number is too often wrong" };
   if (!got) return;
   const mine = Object.fromEntries(Object.entries(s.series(year)).map(([k, one]) => [k, got[slot(one)]]));
+  const cut = Object.entries(s.series(year)).map(([k, [measure, , period]]) => cutYear(place.id, measure, period, mine[k]?.value)).find((x) => x);
+  if (cut) return { why: cutWhy(cut, place.name), few: CUT_FEW };
   if (Object.values(mine).some((row) => row?.status === "likely_error")) return doubted;
   if (Object.values(mine).some((row) => row?.status === "jumps")) return jumps;
   // The total beside one purpose only says if that purpose has a hole, so it doesn't count there.

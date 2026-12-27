@@ -117,9 +117,13 @@ def _by_program(place, record):
                  "Don't open attachments or agenda files. The website that holds them tells programs to stay out.", "", "Split votes first:"]
         said += [f"  line {rows.index(r) + 2}: {r['title']}  {r['url']}" for r in (split + named)[:25]]
     else:
-        said += [f"  {r['date']}  {r['title']}{': ' + r['text'] if record == 'officials' else ''}" for r in rows[:12]]
+        meta = json.loads((made.parent / "source.json").read_text(encoding="utf-8"))
+        agendas = meta["adapter"] == "agendacenter"         # There the words are short, and one of them can be that a meeting is off.
+        said += [f"  {r['date']}  {r['title']}{': ' + r['text'] if record == 'officials' or agendas else ''}" for r in rows[:12]]
         if record == "meetings" and not any(r["status"] == "planned" for r in rows):
-            said += ["", f"No meeting of {place.name} is on its calendar yet. The daily run adds one as soon as the city does. Tell them so."]
+            said += ["", f"No meeting of {place.name} is on its calendar yet. The daily run adds one as soon as the city does. Tell them so." if not agendas
+                     else f"No agenda for a coming meeting of {place.name} is out yet. The daily run adds one as soon as it is. Tell them so, and that nobody has looked at its calendar." if (meta.get("headline") or {}).get("answers", "").endswith(council.NOT_OUT)
+                     else f"{place.name} put something out for a later day that may not be an agenda. So nothing here says if one is out. Tell them so."]
         if record == "officials":
             said += ["", f"Hold these names against the list on {_its(place.name)} own website, one by one. Around an election, a meeting system can leave out somebody who was elected again, or give a member an end that isn't one.",
                      f"If a name is missing, too many or out of date, don't send it and don't correct it by hand: ./civic next --failed {name} \"its system and its website name different people\""]

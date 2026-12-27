@@ -14,6 +14,8 @@ export interface Facts {
   whose: string;
   zone: string;
   next: Next[];
+  /** We read only its agendas and no calendar. A sooner meeting may have no agenda yet, so none of these is called the next one. */
+  agendas?: true;
   /** The newest split vote, in our words. `id` is its line on /laws. */
   last?: { id: string; date: string; title: string; what: string; count: [yes: number, no: number] };
   /** Is there anything on /laws? */
@@ -69,7 +71,7 @@ export interface Week { heading: string; rows: Row[]; all: { says: string; href:
 /** At most two rows for the page of a place: when its council meets next, and the last vote that split. Nothing when there is neither. A meeting whose day has passed is never the next one. */
 export function thisWeek(f: Facts, today?: string): Week | undefined {
   const [next] = f.next.filter((n) => !today || n.date >= today), { last } = f, council = f.who.replace(/^.*?[’']s? /, ''), rows: Row[] = [];
-  if (next) rows.push({ kind: 'meeting', date: next.date, question: `When does the ${council} meet next?`, answer: `**${(today ? spoken(next.date, today, next.at) : inFull(next.date, next.at)).replace(/^t/, 'T')}.**`, more: agendaSays(next), href: `/${f.id}/ask/minutes`, ...(!today && { then: onceOver(f) }) });
+  if (next) rows.push({ kind: 'meeting', date: next.date, question: `When does the ${council} meet${f.agendas ? '' : ' next'}?`, answer: `**${(today ? spoken(next.date, today, next.at) : inFull(next.date, next.at)).replace(/^t/, 'T')}.**`, more: agendaSays(next), href: `/${f.id}/ask/minutes`, ...(!today && { then: onceOver(f) }) });
   if (last) rows.push({ kind: 'vote', date: last.date, question: `What did it split on last?`, answer: `${last.title}. ${last.what}, **${last.count.join(' to ')}**.`, more: `${plain(last.date)}${today && daysBetween(last.date, today) < 300 ? '' : `, ${last.date.slice(0, 4)}`}.`, href: `/${f.id}/ask/decisions/${last.id}` });
   if (!rows.length) return undefined;
   const near = !!today && rows.some((r) => Math.abs(daysBetween(today, r.date)) < 7);

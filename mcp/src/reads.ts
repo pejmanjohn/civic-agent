@@ -1,6 +1,7 @@
 import type { Topic } from "./asks.ts";
 import type { Databases } from "./data";
 import { keeping } from "./kept.ts";
+import { inNewWords } from "./new-words.ts";
 import { pages } from "./routes.ts";
 import { published } from "./wanted.ts";
 
@@ -13,7 +14,7 @@ const titles = (env: Databases) =>
       slug: string;
       summary: string;
     }>();
-    return new Map(results.map((a) => [a.slug, (JSON.parse(a.summary) as { question: string }).question]));
+    return new Map(results.map((a) => [a.slug, (JSON.parse(inNewWords(a.summary)) as { question: string }).question]));
   }).catch(() => new Map<string, string>());
 
 export async function reads(env: Databases, topic: Topic, place: string) {

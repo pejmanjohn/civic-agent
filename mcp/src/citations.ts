@@ -1,3 +1,4 @@
+import { inNewWords } from "./new-words.ts";
 import { z } from "zod";
 import { answerAt } from "./answer.ts";
 import { publicBase } from "./config.ts";
@@ -215,10 +216,10 @@ export async function fetchFigure(db: Databases, id: string, analysis: () => Pro
       .bind(slug)
       .first<{ document: string } & Record<Part, string | null>>();
     const pieces = parts.includes(part as Part) ? row?.[part as Part] : null;
-    const piece = pieces ? (JSON.parse(pieces) as unknown[][])[Number(number) - 1] : undefined;
+    const piece = pieces ? (JSON.parse(inNewWords(pieces)) as unknown[][])[Number(number) - 1] : undefined;
     if (!row || (part !== undefined && !piece))
       throw new UserError("Unknown answer. Use the exact id from search.");
-    const { summary, ...detail } = JSON.parse(row.document);
+    const { summary, ...detail } = JSON.parse(inNewWords(row.document));
     return {
       id,
       title: summary.question,

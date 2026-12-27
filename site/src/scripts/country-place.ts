@@ -1,5 +1,6 @@
 /* An answer about the country, for one state and one place. The state comes from /where, which reads what Cloudflare
    attached to the request. Nothing is stored, here or there. */
+import type { Answer } from '../country/answer.ts';
 import type { Item } from './find.ts';
 import { placeChart, sayParts, type PlaceBlock, type PlaceRow } from '../lib/place.ts';
 import { marked } from '../lib/text.ts';
@@ -37,7 +38,9 @@ function setUp(box: HTMLElement) {
   let picked = false, place: { set(value: string): void } | undefined;
   const example = async (state: string) => {
     const id = examples[state];
-    if (picked || !id) return;
+    if (picked) return;
+    /* A town in Illinois is no example for somebody in Hawaii. */
+    if (!id) { if (box.dataset.examples) blank(); return; }
     const now = turns.begin();
     const row = (await held(state, id).catch(() => [])).find((r) => r.id === id);
     if (!row || !now() || picked) return;
@@ -67,6 +70,26 @@ function setUp(box: HTMLElement) {
     json<{ state: string }>('/where').then(({ state }) => { if (now() && !select.value) { show(state); tell(STATE, state); } }, () => {});
   }
 
+  /** No place is picked, and none stands there. */
+  function blank() {
+    say(part('say'), []);
+    part('more').hidden = part('go').hidden = true;
+    const figure = box.querySelector<HTMLElement>('.fig'), note = box.querySelector('[data-example]');
+    if (figure) figure.hidden = true;
+    if (note) note.textContent = '';
+    place?.set(box.dataset.yours!);
+  }
+
+  /** What the page of the place itself says about its property tax: its own receipt, or its county's, or its state's, each with its name. The file behind this story has
+      the towns of a few states only, and "We don’t have that" was the answer for Yakima, whose county is on its page. */
+  const receipt = async (id: string, name: string): Promise<PlaceRow | undefined> => {
+    if (slug !== 'us/who-gets-my-property-tax') return undefined;
+    const a = await json<Pick<Answer, 'kind' | 'instead' | 'say' | 'line' | 'slip'>>(`/${id}/ask/receipt.json`).catch(() => undefined), r = a?.kind === 'answer' ? a.slip?.receipt : undefined;
+    if (!a || !r) return undefined;
+    const bars = r.lines.map((l, i) => ({ label: l.name, value: l.amount, size: l.cents, sub: l.who, note: i ? '' : r.each, highlight: !!l.hall, partial: false, link: '' }));
+    return { id, kind: 'county', name: a.slip!.name, say: [a.say, a.line, a.instead].filter(Boolean).join(' '), bars };
+  };
+
   /* Any place in the country. */
   function draw(id: string, name: string, row?: PlaceRow) {
     const { answer, more } = row ? sayParts(row.say) : { answer: `We don’t have that for ${name} yet.`, more: '' };
@@ -80,6 +103,7 @@ function setUp(box: HTMLElement) {
     if (chart && row && drawn) drawPlace(box, placeChart({ chart, rows: [row] } as PlaceBlock, row.id), row.name);
     go.href = row && SAME[slug] ? `/${id}/ask/${SAME[slug]}` : `/${id}`;
     go.textContent = `See more about ${name}`;
+    go.hidden = false;
     tell(TOWN, { id, name, at: row?.at, value: row?.value });
   }
   const item = ({ id, name, kind, county }: Found): Item => {
@@ -105,13 +129,13 @@ function setUp(box: HTMLElement) {
   };
   place = combo(box.querySelector<HTMLInputElement>('#cp-place')!, {
     /* The place that was here first stays in the list, whatever state the reader is in. */
-    items: async () => [item({ id: box.dataset.id!, name: box.dataset.name!, kind: box.dataset.kind! }), ...(await held(here)).filter((r) => r.id !== box.dataset.id).map((r) => ({ ...item({ id: r.id, name: r.name, kind: r.kind }), sub: r.sub || KIND[r.kind] || '' }))], keep: true, ask,
+    items: async () => [...(box.dataset.examples ? [item({ id: box.dataset.id!, name: box.dataset.name!, kind: box.dataset.kind! })] : []), ...(await held(here)).filter((r) => !box.dataset.examples || r.id !== box.dataset.id).map((r) => ({ ...item({ id: r.id, name: r.name, kind: r.kind }), sub: r.sub || KIND[r.kind] || '' }))], keep: true, ask,
     none: 'No place by that name. Try fewer letters, or add the state.', failed: 'The list did not load. Check your connection and try again.',
     pick: async (hit) => {
       const id = hit.href!.slice(1), name = hit.label.replace(/, [A-Z]{2}$/, ''), now = turns.begin();
       picked = true;
       box.querySelector('[data-example]')?.remove();
-      try { const row = (await held(st(id), id)).find((r) => r.id === id); if (now()) draw(id, row?.name ?? name, row); }
+      try { const row = (await held(st(id), id)).find((r) => r.id === id) ?? (await receipt(id, name)); if (now()) draw(id, name, row); }
       catch { if (now()) { say(part('say'), [{ text: 'That did not load. Check your connection and pick it again.' }]); part('more').hidden = true; } }
     },
   });

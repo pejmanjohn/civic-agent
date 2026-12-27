@@ -1,0 +1,4 @@
+place,measure,category,period_type,period,was,now,doc,where,reason,date,count
+ma/edgartown-town,students,,school_year,2025-26,390,355,lea26,LEAID 2509090,"Edgartown and Oak Bluffs had each other’s schools, because the Census Bureau’s table has their federal numbers the wrong way around.",2026-12-27,6
+ma/edgartown-town,teachers,,school_year,2025-26,50.82,49.22,staff26,LEAID 2509090,"Edgartown and Oak Bluffs had each other’s schools, because the Census Bureau’s table has their federal numbers the wrong way around.",2026-12-27,6
+ma/edgartown-town,students_per_teacher,,school_year,2025-26,7.67,7.21,staff26,LEAID 2509090,"Edgartown and Oak Bluffs had each other’s schools, because the Census Bureau’s table has their federal numbers the wrong way around.",2026-12-27,6

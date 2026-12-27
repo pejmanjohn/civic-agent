@@ -8,6 +8,7 @@ import { civicFirst } from '../../country/civic.ts';
 import { rows, states } from '../../country/db.ts';
 import { wayOfBoth, wayOfCounts, wayOfPeople, wordFor } from '../../country/sure.ts';
 import { called, its, num } from '../../country/words.ts';
+import { cutYear } from '../../../../mcp/src/months.ts';
 import { answer } from '../../data.ts';
 
 const LEAST = 20_000, DEFICIT = 'why-washington-has-a-deficit';
@@ -41,7 +42,8 @@ function choices(): Choice[] {
   const [usFirst, usLast] = [us[0], us.at(-1)!];
   for (const p of places.filter((x) => x.kind !== 'county')) {
     const v = violent.get(p.pk), t = theft.get(p.pk), n = people.get(p.pk), SPAN = ['2022', '2023', '2024', '2025'];
-    if (v && t && SPAN.every((y) => v.has(y) && t.has(y))) {
+    /* A year that the FBI's file has only in part is no end of a change. */
+    if (v && t && SPAN.every((y) => v.has(y) && t.has(y) && !cutYear(p.id, 'results-crime/police_violent', y, v.get(y)))) {
       const vs = SPAN.map((y) => v.get(y)!), ts = SPAN.map((y) => t.get(y)!), a = vs[0], b = vs[3], way = wayOfBoth(wayOfCounts(vs), wayOfCounts(ts)), grew = n?.get('2022') && n.get('2025') ? n.get('2025')! / n.get('2022')! : 1;
       /* A drop or a jump of more than a third in one year, or of half in all, can come from how crimes are counted. It is
          still true for each person. */

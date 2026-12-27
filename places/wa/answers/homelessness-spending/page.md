@@ -1,8 +1,10 @@
-# We spend more on homelessness. Are there fewer homeless people?
+# Are there fewer homeless people?
 
-No. From 2019 to 2026, spending on homelessness in Washington outside King County doubled, even after inflation. The number of people counted as homeless there on one January night rose {count_up}.
+No. On one January night in 2026, {outside_now} people were counted as homeless in Washington outside King County. That is {count_up} more than in 2019.
 
 The state also counts homeless people from its own records. Those show a much smaller rise, {records_up}, but not a drop.
+
+A lot changed in those years. Help during the pandemic came and ended, and rent went up faster than inflation. Spending on homelessness there doubled, even after inflation. The counts don't show what any of this did.
 
 Programs move thousands of people into housing every year. But every year, even more people come to them homeless for the first time.
 

@@ -61,6 +61,10 @@ Other broken rules were about how to run a system, such as how to treat the wate
 
 ---
 
+## When we wrote this
+
+- December 25, 2026
+
 ## How we know
 
 - Every number about water systems comes from the EPA's record of {systems} systems that serve homes all year, as of September 2026. A broken rule is what the EPA calls a health-based violation. We count those in effect at any time from October 2021 through September 2026, even if they began years earlier. New York City's has been open since 2017. {broke_count} systems have at least one, and {open_count} have one that the EPA lists as unresolved.

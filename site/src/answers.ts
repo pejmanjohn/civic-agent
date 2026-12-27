@@ -141,7 +141,7 @@ export const choices: Record<string, Choices> = {
     bar: (a) => part(f(a, 'collected').value, f(a, 'left').value, 'usd', 'Left for the city', 'What it cost to run', `The whole bar is **${f(a, 'collected').display}**, the state's estimate of what the average traffic camera collected in fines in ${f(a, 'collected').period}. It covers ${f(a, 'measured').display} cameras in ${f(a, 'sixteen').display} cities. The blue part is what was left after costs.`),
   },
   'are-students-doing-better': {
-    key: ['english_now', 'math_now'], quick: 'Spending per student rose {spending_up} after inflation, and state test scores fell.',
+    key: ['english_now', 'math_now'], quick: 'In math, {math_now} of students met the state’s standard, down from {math_then} in 2017-18.',
     bar: (a) => ({
       total: 100, rest: [words(100 - f(a, 'math_now').value, 'percent'), 'Did not meet the standard'],
       slices: [{ value: f(a, 'math_now').value, label: 'Met the standard', answer: true, tip: [f(a, 'math_now').display, 'Met the state math standard'] }],
@@ -287,7 +287,6 @@ export function drawn(a: Answer, id: string): Chart {
 const BRIEF: Record<string, string> = {
   'are-students-doing-better': 'Are students doing better?',
   'fewer-students-more-spending': 'Why spend more on fewer students?',
-  'homelessness-spending': 'Are there fewer homeless people?',
   'school-reserves': 'Why are school districts short of money?',
   'school-spending-per-student': 'Why do some school districts spend more?',
   'state-budget-what-it-pays-for': 'What does the state budget pay for?',
@@ -296,7 +295,6 @@ const BRIEF: Record<string, string> = {
   'what-the-state-spends-more-on': 'What is the state spending more on?',
   'why-road-projects-cost-more': 'Why do big road projects cost more?',
   'why-school-bonds-fail': 'Why do school bonds fail?',
-  'us/are-students-doing-better': 'Are kids doing better in school?',
 };
 /** The question of an answer, on one line. */
 export function asked(a: Answer): string {
@@ -308,8 +306,9 @@ export function asked(a: Answer): string {
 /** Related answers first, then others on the same topic, then the rest, so there are always three. */
 export function related(a: Answer, count = 3): Answer[] {
   const others = (isNational(a) ? nationalAnswers() : answers()).filter((b) => b.slug !== a.slug && !a.related.includes(b.slug));
+  /* "Is crime going up?" is a story about the country and one about Washington. Nobody who has just read the one wants to see its question again. */
   return [...a.related.map(answer), ...others.filter((b) => b.topic === a.topic), ...others.filter((b) => b.related.includes(a.slug)), ...others]
-    .filter((b, i, all) => all.findIndex((c) => c.slug === b.slug) === i).slice(0, count);
+    .filter((b, i, all) => b.question !== a.question && all.findIndex((c) => c.question === b.question) === i).slice(0, count);
 }
 
 /* A choice names figures and charts in an answer file. Those files change, so check every name before

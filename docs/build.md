@@ -86,9 +86,22 @@ The Worker also answers 404 to anybody who asks for `/cards/…` or `/homes/…`
 
 `npm run check:days` draws 200 pages as they will be on later days and looks for anything that is over. `TODAY=2027-01-04 node scripts/serve.mjs` serves the site as it will be on that day.
 
+## New words, and no new data
+
+When only the words of answers changed (`page.md`), two commands bring them into a build that is there:
+
+```
+python3 -m engine.answers         # build/answers
+python3 -m engine.export words    # build/site: answers, standouts, search.json and manifest.json
+```
+
+They read the databases and never write to them. `engine.export us` isn't enough, because the search box takes the questions from `search.json`. A new answer takes the whole export. Then build the site.
+
+Washington's stories are also in the Washington database, where agents read them. `mcp/src/new-words.ts` puts new words in front of the old ones until that database is loaded again.
+
 ## Before the next data publish
 
-Two files stand in front of the published data and put wrong answers right: `mcp/src/corrected.ts` for tax rates in Texas, and `mcp/src/bills.ts` for the receipts of towns. They should end by themselves when the right data is there. A reader from another company played such a publish in December 2026, and they didn't in every case. So do these first, in January 2027:
+Three files stand in front of the published data and put wrong answers right: `mcp/src/corrected.ts` for tax rates in Texas, `mcp/src/bills.ts` for the receipts of towns, and `mcp/src/months.ts` for years of crime. They should end by themselves when the right data is there. A reader from another company played such a publish in December 2026, and they didn't in every case. So do these first, in January 2027:
 
 1. **Each correction has to hang on the exact old amount, or on the version of the source it was made for.** Rounded words aren't enough. Today a new rate for Austin of 0.571 would still become "52 cents" on its card, because the old one, 0.574017, was "57 cents" as well (`correctCard`). A new amount for Cameron County of $153,001,000 would still be hidden, because "$153 million" is what the old one said (`heldBack`). This is about all 49 rates and all nine counties.
 2. **The 49 places skip the sentence "We haven't compared it with the county's own" in every year** (`nobodyCompared`). For the rates of 2026 they need it like all others.
@@ -97,6 +110,8 @@ Two files stand in front of the published data and put wrong answers right: `mcp
 5. **Publish the right records in the same step:** `tx/taxes` without the 49 rates, and `tx/taxes-corrected` with the 46 that have a paper. The nine counties stay held back until `us/taxes-who-gets-it` has their amounts right, and so does the receipt of all of Texas without them (`wholeState`).
 
 6. **Put the sentence about lead into the data as well.** Too much lead or copper isn't counted as a broken rule, and `site/src/country/lead.ts` says so in front of the published data. It belongs into `leaves_out` in `places/us/results-drinking-water/source.json` and into the first paragraphs of `places/us/answers/is-my-water-safe/page.md`. `npm run check:water` in `site/` asks about every place that has a water system, and looks for a claim about health rules without that sentence.
+
+7. **Put the notes on 268 years of crime into the data.** The FBI's yearly tables have counts that lack months, although its method asks for twelve: Fairfax County, Virginia has no December 2025. `registry/crime_months.py` finds them in the FBI's file of monthly reports, `registry/evidence/crime-months.tsv` has them with the reason, and `registry/crime_told.py` makes the small file that `mcp/src/months.ts` reads. The branch `data/crime-months` has the notes for `places/us/results-crime` as one commit. With them `engine/facts.py` leaves the ready sentence out, too. `months.ts` stays: it says how many months there are, and each of its years ends by itself when the FBI's next file brings another count. Run both programs again then.
 
 Then build the site, so that the middle rate and the number of places are counted anew (`site/src/country/near.ts`). Two parts look at exact amounts already: the rows of the database (`seen`) and the rows of the source's own page (`ownRows`).
 

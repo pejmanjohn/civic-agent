@@ -64,6 +64,8 @@ export interface Answer {
   how_we_know?: string[];
   /** What we looked for and could not find. */
   not_found?: string[];
+  /** The day on which the page was written, such as "December 27, 2026". */
+  written?: string[];
   /** The same answer told in slides. */
   story?: Story;
 }

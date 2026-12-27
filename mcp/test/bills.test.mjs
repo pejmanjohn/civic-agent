@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { billsRight } from "../src/bills.ts";
@@ -81,9 +81,9 @@ test("the page of a town, its answers and an address all read it so", async () =
 });
 
 test("each name that was put in is one of the town's own districts, and none that was taken out for its land came back", () => {
-  const names = new Map(read("il.csv").split("\n").map((l) => /^(il\/schools\/[^,]+),("[^"]*"|[^,]*)/.exec(l)).filter(Boolean).map(([, id, name]) => [id, name]));
+  const names = new Map(readdirSync(registry).filter((f) => /^[a-z]{2}\.csv$/.test(f)).flatMap((f) => read(f).split("\n")).map((l) => /^([a-z]{2}\/schools\/[^,]+),("[^"]*"|[^,]*)/.exec(l)).filter(Boolean).map(([, id, name]) => [id, name]));
   const main = new Map(read("main-schools.tsv").trimEnd().split("\n").map((l) => l.split("\t")).map(([town, ids, mark]) => [town, { ids: ids.split("|"), mark }]));
-  const words = (s) => s.replace(/\. Some homes are in another district$/, "").replace(/\b(?:Community (?:Unit|Consolidated)|Consolidated|Unified) (?=School|District)/g, "");
+  const words = (s) => s.replace(/\. Some homes are in another district$/, "").replace(/\b(?:Community (?:Unit|Consolidated)|Consolidated|Independent|Unified|Public|Local|City) (?=School|District)/g, "");
   let named = 0, none = 0, gone = 0;
   for (const [id, { receipt }] of Object.entries(list)) {
     if (typeof receipt === "string") { gone++; continue; }
@@ -93,7 +93,7 @@ test("each name that was put in is one of the town's own districts, and none tha
       if (now === "The school districts here") { none++; continue; }
       named++;
       const { ids, mark } = main.get(id);
-      assert.ok(["", "Y"].includes(mark), id);
+      assert.ok(["", "Y", "most"].includes(mark), id);
       assert.equal(words(now), ids.map((s) => words(names.get(s))).join(" and "), id);
     }
   }
@@ -149,6 +149,19 @@ test("Minnesota's column for cities and towns isn't called city halls, on the co
 test("a city in Illinois stands beside as many as still have a receipt", () => {
   const beside = (n) => ({ n, who: "Illinois cities and villages with 2,500 people or more", middle: 12 });
   const one = (id, n) => JSON.parse(billsRight(id, paper(id, "town", "City hall got 12 cents of every dollar of property tax in Tilton in 2025. Schools got 60.", ["Schools"], { beside: beside(n) })))[0].receipt.beside.n;
-  assert.deepEqual([one("il/tilton", 434), one("il/tilton", 832), one("il/tilton", 407), one("il/tilton", 451), one("oh/toledo", 434)], [407, 802, 407, 451, 434]);
-  assert.equal(434 + 832 - (407 + 802), Object.keys(JSON.parse(read("receipts-off.json"))).length);
+  assert.deepEqual([one("il/tilton", 434), one("il/tilton", 832), one("il/tilton", 407), one("il/tilton", 451), one("oh/toledo", 434)], [394, 798, 407, 451, 434]);
+  assert.equal(434 + 832 - (394 + 798), Object.keys(JSON.parse(read("receipts-off.json"))).length);
+});
+
+test("a receipt says that some homes are in another district, wherever somebody of the town lives in one", () => {
+  const who = (id, name) => JSON.parse(billsRight(id, paper(id, "town", "City hall got 20 cents of every dollar of property tax in X in 2023. Schools got 60.", ["Schools"], { lines: [{ name: "Schools", who: name, cents: 60 }] })))[0].receipt.lines[0].who;
+  const SOME = ". Some homes are in another district";
+  assert.equal(who("mi/lansing", "Lansing School District"), `Lansing School District${SOME}`);
+  assert.equal(who("mi/lansing", `Lansing School District${SOME}`), `Lansing School District${SOME}`);
+  // Two over the same homes aren't one for some, and in a town with one district there is no other.
+  assert.equal(who("il/mendota", "Mendota School District 289 and Mendota Township High School District 280"), "Mendota School District 289 and Mendota Township High School District 280");
+  assert.equal(who("il/peoria-heights", "The school districts here"), "The school districts here");
+  assert.equal(who("vt/barre", "A state tax. Each town has its own rate"), "A state tax. Each town has its own rate");
+  // Aurora's was made with the rate of a district where a quarter of its people live.
+  assert.equal(typeof list["il/aurora"].receipt, "string");
 });
