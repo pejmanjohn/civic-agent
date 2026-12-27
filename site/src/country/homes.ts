@@ -14,8 +14,8 @@ import { credit } from './twelve.ts';
 import type { View } from './types.ts';
 import type { Near } from './view.ts';
 
-const FOLDER = resolve(process.env.HOMES ?? '.astro/homes'), read = new Map<string, HomeFile | undefined>();
-const load = async (path: string) => { if (!read.has(path)) { const file = resolve(FOLDER, path.replace('/homes/', '')); read.set(path, existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as HomeFile) : undefined); } return read.get(path); };
+const FOLDER = resolve(process.env.HOMES ?? '.astro/homes'), read = new Map<string, unknown>();
+const load = async <T = HomeFile>(path: string): Promise<T | undefined> => { if (!read.has(path)) { const file = resolve(FOLDER, path.replace('/homes/', '')); read.set(path, existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined); } return read.get(path) as T | undefined; };
 /** The parts of a place's page, whichever way it can be drawn. */
 export async function parts(v: View, about: Near, today = dayAt(v.card.id)): Promise<Slots> {
   const { card } = v, lines = hasHome(card.kind) ? await linesOf(card.id, load) : undefined;

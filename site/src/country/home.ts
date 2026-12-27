@@ -3,6 +3,7 @@
    number. No Node, no Astro and no database, because the Worker runs this too. */
 import type { Row } from './rows.ts';
 import type { Card, Fact, Kind, Named, RecordId } from './types.ts';
+import type { ExploreFile } from './explore.ts';
 import { nextDay } from './gate.ts';
 import { day } from './words.ts';
 
@@ -182,12 +183,15 @@ export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools
   return { far, lit, rooms, count: rooms.reduce((n, r) => n + r.on, 0), gaps, keepers: keepersOf(card, own.run), whose: (id) => theirs.get(id) };
 }
 
+/** The numbers of all places of a state, for the explorer. Without it a page has none. */
+export const numbersFile = (id: string): string => `/homes/explore/${id.split('/')[0]}.json`;
+
 /** The lines that a page needs: the place's own, and those of its schools and its county, where it names them. `load` gives a file of /homes, or nothing. When one of
     them isn't there, there is no such page, and the caller draws the plain one from the tables. A page that is a dozen answers short doesn't say so. */
-export async function linesOf(id: string, load: (path: string) => Promise<HomeFile | undefined>): Promise<{ own: Home; schools?: Home; county?: Home } | undefined> {
-  const line = async (of?: string) => (of ? homeIn(await load(homeFile(of)).catch(() => undefined), of) : undefined), own = await line(id);
+export async function linesOf(id: string, load: <T = HomeFile>(path: string) => Promise<T | undefined>): Promise<{ own: Home; schools?: Home; county?: Home; numbers?: ExploreFile } | undefined> {
+  const line = async (of?: string) => (of ? homeIn(await load(homeFile(of)).catch(() => undefined), of) : undefined), [own, numbers] = await Promise.all([line(id), load<ExploreFile>(numbersFile(id)).catch(() => undefined)]);
   if (!own) return undefined;
   const [schools, county] = await Promise.all([line(own.s), line(own.c)]);
   if ((own.s && !schools) || (own.c && !county)) return undefined;
-  return { own, schools, county };
+  return { own, schools, county, numbers };
 }

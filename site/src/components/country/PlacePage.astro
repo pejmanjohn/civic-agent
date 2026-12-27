@@ -9,6 +9,7 @@ import Page from '../../layouts/Page.astro';
 import '../../styles/receipt.css';
 import '../../styles/place.css';
 import '../../styles/town.css';
+import '../../styles/explore.css';
 interface Props { parts?: Slots; id?: string; /** What its link looks like in a message. */ image?: string; title?: string; description?: string; bar?: Bar }
 const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.png` : '/share/place.png', title = p?.title ?? 'A place', description = p?.description ?? 'The numbers of this place, beside places like it.' } = Astro.props, has = (k: keyof Slots) => !p || p[k] !== '', mark = (k: keyof Slots) => (p ? undefined : k);
 ---

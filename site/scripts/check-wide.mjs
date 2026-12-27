@@ -7,9 +7,9 @@ import { join } from 'node:path';
 import { chrome } from './chrome.mjs';
 
 const WIDTHS = [1920, 2560, 3440], TABS = 6, asked = process.argv.slice(2).filter((a) => a.startsWith('/'));
-const pages = asked.length ? asked : ['/', '/about', '/ask', '/build', '/how', '/send', '/us', '/us/answers', '/us/answers/is-crime-going-up', '/wa', '/wa/spending', '/wa/compare', '/wa/payments', '/wa/places', '/wa/answers/why-washington-has-a-deficit', '/oh', '/id/boise', '/id/boise/budget', '/ca/fresno', '/ca/fresno/laws', '/il/chicago', '/vt/rutland', '/wa/seattle', '/no-such-page'];
-/** Words that belong to a picture as wide as the screen. */
-const MAY = { '/wa/spending': '.hero .in' };
+const pages = asked.length ? asked : ['/', '/about', '/ask', '/build', '/how', '/send', '/us', '/us/answers', '/us/answers/is-crime-going-up', '/wa', '/wa/spending', '/wa/compare', '/wa/payments', '/wa/places', '/wa/answers/why-washington-has-a-deficit', '/oh', '/id/boise', '/id/boise/budget', '/ca/fresno', '/ca/fresno/laws', '/il/chicago', '/vt/rutland', '/wa/seattle', '/oh/dayton', '/mo/lupus', '/no-such-page'];
+/** Words that belong to a picture as wide as the screen. The lights of the explorer run toward the edges on every town's page, and names stand at them. */
+const MAY = { '/wa/spending': '.hero .in' }, PICTURE = '.ex-stage, .ex-foot';
 
 let base = process.env.BASE, server;
 if (!base) {
@@ -44,7 +44,7 @@ await Promise.all(Array.from({ length: TABS }, async () => {
   for (let job; (job = jobs.shift());) {
     const [w, p] = job, t = await c.tab({ width: w, height: Math.round(w * 0.56), deviceScaleFactor: 1, mobile: false });
     await t.open(base + p); await new Promise((r) => setTimeout(r, 250));
-    for (const what of JSON.parse(await t.run(`(${look})(${JSON.stringify(MAY[p] ?? '')})`))) bad.push(`${p} at ${w}: ${what}`);
+    for (const what of JSON.parse(await t.run(`(${look})(${JSON.stringify([MAY[p], PICTURE].filter(Boolean).join())})`))) bad.push(`${p} at ${w}: ${what}`);
     await t.close();
   }
 }));

@@ -17,6 +17,8 @@ export const jumpIn = (years: number[]) => years.findIndex((y, i) => i > 0 && (y
 const STEP = 0.05;
 /** "About the same" is a claim, too. Beyond this, two counts that chance can explain are neither the same nor different. */
 const SAME = 0.15;
+/** Further apart than chance would bring two counts, and by a twentieth at least. */
+export const beyond = (a: number, b: number): boolean => Math.abs(apart(a, b)) >= 3 && Math.abs(b / a - 1) >= STEP;
 /** Counts of things that happen, such as crimes. The first and the last year have to differ by three times what chance does
     and by a twentieth, and no step in between may go the other way by half as much as the whole change. Memphis rose 6% once
     and then fell by a quarter, and that is down. Twice would do for one city, but we answer for
@@ -26,7 +28,6 @@ const SAME = 0.15;
 export function wayOfCounts(years: number[]): Way {
   const [first, last] = [years[0], years.at(-1)!];
   if (years.length < 3 || Math.max(...years) < ENOUGH || jumpIn(years) > 0) return '';
-  const beyond = (a: number, b: number) => Math.abs(apart(a, b)) >= 3 && Math.abs(b / a - 1) >= STEP;
   const way = Math.sign(last - first), back = years.slice(1).some((y, i) => beyond(years[i], y) && Math.sign(y - years[i]) === -way && Math.abs(y - years[i]) * 2 >= Math.abs(last - first));
   if (beyond(first, last) && !back) return way > 0 ? 'up' : 'down';
   /* Chicago went from 14,321 to 15,948, 14,245 and 11,417. It goes up and down, and what matters is that the last year is
