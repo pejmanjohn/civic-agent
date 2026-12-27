@@ -50,7 +50,16 @@ const ask = async ({ tab, open, type, tap, back, until, note }) => {
   await tap('Is violent crime going up'); await until('the answer, one tap on', `${AT} + ' ' + ${SHEET}`, has('/oh/toledo/ask/crime ', 'Police counted')); await until('the line to paste', text('#prompt'), has('Show me what Toledo, Ohio is missing on civic.sh.'));
   if ((await tab.run(EVERYWHERE)).includes('going up in toledo ohio')) note('what they typed is still on the page');
   await tab.run(`document.querySelector('#nexts a').click()`); await until('a second answer', AT, (s) => /^\/oh\/toledo\/ask\/(?!crime$)/.test(s)); await back(); await until('the first one again', AT, (s) => s === '/oh/toledo/ask/crime');
-  await open('/oh/toledo'); await type('police', { box: '#find' }); await until('what we know about its police', `${AT} + ' ' + ${SHEET}`, has('/ ', 'About Toledo we have:', 'police')); await tap('work in Toledo’s police'); await until('that answer', AT, (s) => s === '/oh/toledo/ask/police-staff');
+};
+/** The box on the page of a place never leaves that place. The list shows what Enter would, and Back goes one step at a time. */
+const HERE = `location.pathname + location.hash + ' ' + (document.querySelector('.help-now')?.innerText ?? '').replace(/\\s+/g, ' ')`;
+const stay = async ({ tab, open, type, key, tap, back, until, note }) => {
+  await open('/wa/mercer-island'); await type('who is on the council', { enter: false }); await until('its own council first', LIST, (s) => s.startsWith('People in office in Mercer Island'));
+  await key('Enter'); await until('what says that we don’t have it', `${AT} + ' ' + (document.querySelector('.ans-big')?.innerText ?? '').replace(/\\s+/g, ' ')`, has('/wa/mercer-island/ask/council ', 'We don’t have it')); await back(); await until('the way back', HERE, (s) => s.trim() === '/wa/mercer-island');
+  await type('police'); const reply = has('/wa/mercer-island#asked ', 'About Mercer Island we have:', 'spend on police?'); await until('the questions, under the box', HERE, reply); await tap('spend on police'); await until('the answer', AT, (s) => s === '/wa/mercer-island/ask/police');
+  await back(); await until('the questions again', HERE, reply); await back(); await until('the page without them', HERE, (s) => s.trim() === '/wa/mercer-island');
+  for (const [page, typed, at] of [['/wa/mercer-island', 'why is my tax going up', '/wa/mercer-island/ask/property-tax-why'], ['/il/cook-county', 'council', '/il/cook-county'], ['/wa/schools/seattle', 'when is the next election', '/wa/schools/seattle/ask/results'], ['/oh', 'is crime going up', '/oh/ask/crime'], ['/oh/toledo', 'marfa', '/tx/marfa']]) { await open(page); await type(typed, { box: '#find' }); await until(`${at} for "${typed}" on ${page}`, HERE, (s) => new RegExp(`^${at}(?:#asked)? `).test(s)); }
+  await open('/oh/toledo'); await type('potholes on my street', { box: '#find' }); await until('a reply about Toledo', HERE, (s) => /^\/oh\/toledo(?:#asked|\/ask\/)/.test(s)); if ((await tab.run(EVERYWHERE)).includes('potholes on my street')) note('what they typed is still on the page');
 };
 const missing = async ({ tab, open, type, tap, until, note }) => {
   await open('/ca/fresno/ask/homeless'); await until('that we don’t have it', `document.querySelector('.ans-big').innerText.replace(/\\s+/g, ' ') + ' ' + document.querySelector('.ans-add h3').innerText`, has('We don’t have it yet. Help us get the answer.'));
@@ -76,5 +85,5 @@ const quiet = async ({ open, type, until }) => {
   await open('/'); await type('eugene budget', { enter: false }); await until('Eugene in the list', LIST, has('Eugene')); await type('eugene budget'); await until('its line for a budget', `${AT} + ' ' + ${text('#line-first')}`, has('/or/eugene ', 'starting with the budget.'));
 };
 const on = await site(), both = (name, take) => [[`${name}, phone`, PHONE, take], [`${name}, computer`, WIDE, take]];
-await go([...both('a town', town), ['the list under the box', WIDE, search], ['a state and back', PHONE, state], ['a number', PHONE, number], ['helping', WIDE, help], ...both('one of our questions', blank), ...both('a question of their own', ask), ...both('what we don’t have', missing), ...both('a question without its place', where), ...both('the name of the site', home)], on);
+await go([...both('a town', town), ['the list under the box', WIDE, search], ['a state and back', PHONE, state], ['a number', PHONE, number], ['helping', WIDE, help], ...both('one of our questions', blank), ...both('a question of their own', ask), ...both('the box on the page of a place', stay), ...both('what we don’t have', missing), ...both('a question without its place', where), ...both('the name of the site', home)], on);
 if (!process.env.BASE) await go([['a site where nothing answers', WIDE, quiet]], await site({ SILENT: '1' }));

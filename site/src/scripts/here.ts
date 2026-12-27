@@ -25,8 +25,8 @@ function stand(html: string) {
   if (top) top.after(here); else document.body.prepend(here);
   return here;
 }
-/** The questions of an ordinary answer. It stands here only after a number to call, because its own page would take that away. */
-const offers = ({ offers = [] }: Answer) => (offers.length ? `<ul class="ans-which">${offers.map((o) => `<li><a href="${esc(o.link)}" data-ask>${esc(o.question)}</a></li>`).join('')}</ul>` : '');
+/** The questions we can answer, and what we know that we don't have. */
+const offers = ({ offers = [], lacks }: Answer) => `${offers.length ? `<ul class="ans-which">${offers.map((o) => `<li><a href="${esc(o.link)}" data-ask>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${lacks ? `<p class="ans-line">We don’t have this yet: <a href="${esc(lacks.link)}" data-ask>${esc(lacks.question)}</a></p>` : ''}`;
 /** Says what is on the screen then, because a number to call that stood here before stays. */
 export function sayHere(reply: Answer): Answer {
   const a = withStood(reply);

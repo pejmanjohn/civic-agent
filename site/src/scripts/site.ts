@@ -6,7 +6,7 @@ import type { Item } from './find.ts';
 import { calmHere, nothingHere, sayHere } from './here.ts';
 import { onLeaving } from './leaving.ts';
 import { begin, leave } from './screen.ts';
-import { forgetHelp, stood } from './stood.ts';
+import { forgetHelp, stays, stood } from './stood.ts';
 import { wireCharts } from './wire.ts';
 
 wireCharts();
@@ -21,20 +21,30 @@ const here = /^\/((?:[a-z]{2}|tribes)(?:\/(?!(?:ask|answers|stories)(?:\/|$))[a-
 let helped: Answer | undefined;
 if (search) {
   const say = (reply: Answer) => { const a = sayHere(reply); helped = a.help ? a : undefined; search.value = ''; };
+  /** The reply on the page of a place. It is in the way back, so that Back takes it away and leads to it again from an answer. */
+  const stay = (reply: Answer) => { if (stays(reply)) history.pushState({ reply }, '', '#asked'); say(reply); };
+  const again = () => { const { reply } = (history.state ?? {}) as { reply?: Answer }; if (reply && stays(reply)) say(reply); else { helped = undefined; forgetHelp(); nothingHere(); } };
+  if (here) {
+    addEventListener('popstate', again);
+    addEventListener('pageshow', (e) => { if (e.persisted && (history.state as { reply?: Answer } | null)?.reply) again(); });
+    /* A click on a link to this page, or an address that somebody was sent, opens it as it is for everybody. */
+    if (location.hash === '#asked') { const [how] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]; if (how?.type === 'navigate') history.replaceState(null, '', location.pathname); else again(); }
+  }
   onLeaving(() => { helped = undefined; forgetHelp(); nothingHere(); });
   /* Another page would take a number to call away, so an answer comes here, and when it doesn't come, that is said here. */
   const open = (link: string) => { if (!stood()) { leave(link); return; } const now = begin(); answerAt(link).then((a) => { if (now()) say(a); }, (error: Error) => { if (now()) say({ ...failed(error), kind: 'unsure', offers: [{ question: 'Try again', link }] }); }); };
   document.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('.help-now a[data-ask]'), link = a?.getAttribute('href'); if (!link?.includes('/ask/') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); open(link); });
   askbox(search, {
     asked: calmHere,
+    here: !!here,
     place: () => (here ? { id: here, name: (document.querySelector<HTMLElement>(':is(.whose, h1) [data-name]') ?? document.querySelector<HTMLElement>('.trail li:last-child a'))?.textContent?.trim() } : undefined),
     last: () => (/\/ask\//.test(location.pathname) ? location.pathname : undefined),
     more: async () => {
       const reply = await fetch('/data/search.json');
       if (!reply.ok) throw new Error(String(reply.status));
       const rows = (await reply.json()) as [string, number, string, string, string[]][];
-      /* Washington has answers of its own. On another place's page "How much are we spending on police?" would lead away from it. */
-      return rows.filter(([, kind, href]) => !(here && kind === 3 && href.startsWith('/wa/') && !/^wa\b/.test(here))).map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
+      /* These are Washington's names. On the page of a place an answer about another one would lead away from it, and so would whoever that state paid. */
+      return rows.filter(([, kind, href]) => !here || (kind === 3 ? href.startsWith(`/${here}/`) : /^wa\b/.test(here) && (kind !== 5 || here === 'wa'))).map(([label, kind, href, county, also]): Item => ({ label, href, also, rank: kind, sub: KINDS[kind] + (kind === 2 || kind === 6 ? (county ? `, ${county}` : '') : '') }));
     },
     helped: () => helped,
     open,
@@ -42,6 +52,9 @@ if (search) {
     show: (reply) => {
       /* A number to call never needs another page, and what didn't load has none. An address stays on the page where somebody typed it. */
       if (reply.help || reply.look || reply.kind === 'choose' || reply.link === '/address' || stood()) { say(reply); return; }
+      /* The page of a place keeps whoever asks there. Only what fits exactly opens its own page. */
+      const page = reply.kind === 'unsure' ? reply.fits : reply.link?.includes('/ask/') ? reply.link : undefined;
+      if (here) { if (page && !reply.first) leave(page); else stay(reply); return; }
       helped = undefined;
       search.value = '';
       if (reply.link?.includes('/ask/') && !reply.first) { leave(reply.link); return; }
