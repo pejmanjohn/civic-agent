@@ -34,6 +34,8 @@ export interface Rows {
 export interface ExploreFile {
   v: string; state: string;
   places: Record<Pool, One[]>; /** What each of them is, one letter for each. See KINDS. */ kinds?: Partial<Record<Pool, string>>; rows: Record<string, Rows>;
+  /** How many more have a number below all of these, by row: the Census Bureau says of them only that the typical bill is below $200. Whoever says what is usual counts them in. */ below?: Record<string, number>;
+  /** Whose number says nothing about anybody else, by row. The openings count without them. */ apart?: Record<string, number[]>;
   /** Who has too few of its size in this state: the file that has them from the whole country, and the numbers for which there are enough. */ wide: Partial<Record<Pool, Record<string, [file: number, numbers: string]>>>;
 }
 /** /homes/explore/city-12.json: places of nearly the same size, with their whole address. */
@@ -45,7 +47,7 @@ export interface Who { id: string; pool: Pool; name: string; s?: string; c?: str
 
 export interface Measure {
   id: string; /** Its name in an address. */ key: string;
-  name: string; /** Under the number on its tile. */ unit: (year: string) => string;
+  name: string; /** The years that one number covers, where it is more than its own. */ span?: (year: string) => string; /** Under the number on its tile. */ unit: (year: string) => string;
   /** The building of the street that opens it. */ room: Room;
   /** The answer that says the same. */ ask?: string;
   /** Whose it is where the place has none of its own. */ from?: 's' | 'c';
@@ -77,6 +79,7 @@ export const MEASURES: Measure[] = [
   { id: 'plan', key: 'yearly-budget', name: 'The budget', unit: person, room: 'hall', f: usd, how: '%', money: true, now: (n, v) => [`${n} plans to spend `, v, ' for each resident'], over: (n) => `what ${n} plans to spend`, each: ' for each resident', note: () => 'A plan, and not what was spent.' },
   { id: 'owe', key: 'debt', name: 'Debt', unit: person, room: 'hall', ask: 'debt', f: usd, how: '%', money: true, now: (n, v) => [`${n} owes `, v, ' for each resident'], over: (n) => `what ${n} owes`, each: ' for each resident', note: () => 'Bonds and similar debt, without future interest.' },
   { id: 'debt', key: 'debt-payments', name: 'Debt payments', unit: () => 'of every $100', room: 'hall', f: (n) => `$${fixed(n, 2)}`, how: 'to', now: (n, v) => [`Of every $100 ${n} takes in, `, v, ' goes to paying its debts'], over: (n) => `the part of every $100 that goes to paying debts in ${n}`, note: () => 'Without the debts of utilities that pay for themselves.' },
+  { id: 'pupils', key: 'students', name: 'Students', unit: () => 'students', room: 'schools', ask: 'students', from: 's', f: whole, how: '%', dated: true, now: (n, v, y) => [`${n} had `, v, ` ${v === '1' ? 'student' : 'students'} in fall ${y}`], over: (n) => `the number of students in ${n}`, note: () => 'Everybody enrolled in the fall, from the first to the last grade that is taught there.' },
   { id: 'student', key: 'school-spending', name: 'School money', unit: () => 'a student', room: 'schools', ask: 'per-student', from: 's', f: usd, how: '%', money: true, now: (n, v) => [`${n} spends `, v, ' a year on each student'], over: (n) => `what ${n} spends on each student`, note: () => `Day-to-day costs, without construction. ${LARGE}` },
   { id: 'class', key: 'students-per-teacher', name: 'Teachers', unit: () => 'students for each', room: 'schools', ask: 'class-size', from: 's', f: one, how: 'to', now: (n, v) => [`${n} has `, v, ' students for every teacher'], over: (n) => `the number of students for every teacher in ${n}`, note: () => `Classes can be larger or smaller than that. ${LARGE}` },
   { id: 'grad', key: 'graduation', name: 'Graduation', unit: () => 'in four years', room: 'schools', ask: 'graduation', from: 's', f: percent, how: 'to', near: true, now: (n, v) => ['', v, ` of students in ${n} finish high school in four years`], over: (n) => `the share of students who finish high school in four years in ${n}`, note: ({ least, hides }) => `Each state sets its own rules for a diploma.${least ? ` Classes of fewer than ${least} students aren’t in it.` : hides ? ' The state hides the rate of small classes.' : ''}` },
@@ -86,7 +89,7 @@ export const MEASURES: Measure[] = [
   { id: 'violent-few', key: 'violent-crimes', name: 'Violent crime', unit: (y) => `crimes in ${y}`, room: 'police', ask: 'crime', f: whole, how: 'to', few: true, crime: true, dated: true, now: (n, v, y) => [`Police in ${n} counted `, v, ` violent ${v === '1' ? 'crime' : 'crimes'} in ${y}`], over: (n) => `the number of violent crimes in ${n}`, note: () => 'A plain count, because in a place this small one crime changes a rate a lot.' },
   { id: 'theft-few', key: 'property-crimes', name: 'Property crime', unit: (y) => `crimes in ${y}`, room: 'police', ask: 'property-crime', f: whole, how: 'to', few: true, crime: true, dated: true, now: (n, v, y) => [`Police in ${n} counted `, v, ` ${v === '1' ? 'theft or break-in' : 'thefts and break-ins'} in ${y}`], over: (n) => `the number of thefts and break-ins in ${n}`, note: () => 'A plain count, because in a place this small one crime changes a rate a lot.' },
   { id: 'jobs', key: 'public-jobs', name: 'Public jobs', unit: people, room: 'hall', ask: 'staff', f: one, how: '%', rate: true, now: (n, v) => [`${n} has `, v, ` full-time workers ${thousand}`], over: (n) => `the number of full-time workers ${thousand} in ${n}`, note: () => 'Everybody who works full time for it, counted in March.' },
-  { id: 'water', key: 'water', name: 'Drinking water', unit: () => 'rules broken', room: 'water', ask: 'water', f: whole, how: 'to', now: (n, v) => [`The water system of ${n} broke `, v === '0' ? 'no' : v, ` health ${v === '0' || v === '1' ? 'rule' : 'rules'} in five years`], over: (n) => `the number of broken health rules in ${n}`, note: () => 'Limits and treatment rules, October 2021 to September 2026. Missed tests aren’t in this number.' },
+  { id: 'water', key: 'water', name: 'Drinking water', span: (y) => `${Number(y) - 5} to ${y}`, unit: () => 'rules broken', room: 'water', ask: 'water', f: whole, how: 'to', now: (n, v) => [`The water system of ${n} broke `, v === '0' ? 'no' : v, ` health ${v === '0' || v === '1' ? 'rule' : 'rules'} in five years`], over: (n) => `the number of broken health rules in ${n}`, note: () => 'Limits and treatment rules, October 2021 to September 2026. Missed tests aren’t in this number.' },
   { id: 'vote', key: 'voters', name: 'Registered voters', unit: (y) => `voted in ${y}`, room: 'hall', ask: 'voted', from: 'c', f: share, how: 'to', near: true, dated: true, now: (n, v, y, r) => ['', v, ` of ${listed(r)} voters in ${n} voted in ${y}`], over: (n, r) => `the share of ${listed(r)} voters who voted in ${n}`, note: ({ active }) => `The elections for president, in November. ${active ? 'Voters whose address the election office still has to check aren’t counted.' : 'Everybody on the list counts, also people who moved away and are still on it.'}` },
 ];
 const byId = new Map(MEASURES.map((m) => [m.id, m]));
@@ -108,7 +111,7 @@ export const called = (v: Pick<View, 'rows'>, k: number): string => { const y = 
 
 export type Mode = 'line' | 'years';
 export type GroupId = 'state' | 'county' | 'size' | 'wide';
-export interface Group { id: GroupId; key: string; name: string; /** "cities in Washington" */ of: string; /** One of them, for "Middle city". */ one: string; idx: number[] }
+export interface Group { id: GroupId; key: string; name: string; /** "cities in Washington" */ of: string; /** One of them, whatever it is: "city", "city or village". */ one: string; idx: number[] }
 /** What somebody wants to see. Whatever isn't there is left out, and the view takes the nearest that is. */
 export interface Want { m?: string; mode?: Mode; g?: GroupId | string; /** The year, and the one that a change is counted from. */ year?: string; from?: string; pick?: string }
 export interface View {
@@ -117,6 +120,8 @@ export interface View {
   gs: Group[]; g: Group; /** Everybody in the line, and one more that somebody chose from outside. */ all: number[];
   mode: Mode; /** The year. */ k: number; /** The years it has a number for, and the one that a change is counted from. */ ks: number[]; from: number; /** Two years are the line twice. */ two: boolean;
   pick: number; lo: number; hi: number; today: string;
+  /** Of a whole state: how many more have less than all of these, and who says nothing about the others. What is usual counts them in and out, as over the street (usualOf in lights.ts). */ below: number; apart: Set<number>;
+  /** What the middle one is called, on a door and in the picture: "typical Ohio town". */ usual: string;
 }
 
 const pools = new WeakMap<One[], Map<string, number>>();
@@ -170,10 +175,18 @@ function words(pool: Pool, list: One[], kinds: string | undefined, idx: number[]
   const usual = ORDERED[pool][0]!, of = (i: number) => kinds?.[i] ?? usual, count = new Map<string, number>();
   for (const i of idx) count.set(of(i), (count.get(of(i)) ?? 0) + 1);
   const some = [...ORDERED[pool]].filter((k) => (count.get(k) ?? 0) * 20 >= idx.length || k === of(me)), all = some.map((k) => KINDS[k]![1]);
-  return { one: some.length === 1 ? KINDS[some[0]!]![0] : 'place', many: all.length > 1 ? `${all.slice(0, -1).join(', ')} and ${all.at(-1)}` : all[0]! };
+  return { one: listOr(some.map((k) => KINDS[k]![0])), many: all.length > 1 ? `${all.slice(0, -1).join(', ')} and ${all.at(-1)}` : all[0]! };
 }
-/** One of them, for "Middle city". */
-export const single = (v: View) => v.g.one;
+const listOr = (all: string[]) => (all.length > 1 ? `${all.slice(0, -1).join(', ')} or ${all.at(-1)}` : all[0]!);
+/** The middle one of a group, in a reader's own words. "Middle town $2,442" was read as the name of a place by nine of nine, and near Dayton there is a Middletown (December 27, 2026). "Typical"
+    is always the middle one of all that the sentence beside it names: half have more, and half have less. Where a state has towns that are something else than its cities, as New York has,
+    each is called what it is. Nobody else tells a town from a village or a borough. */
+function typical(file: ExploreFile, pool: Pool, g: Group): string {
+  const towns = file.places.town.some((_, i) => (file.kinds?.town?.[i] ?? 't') === 't'), one = pool === 'schools' ? 'district' : pool === 'city' && !towns ? 'town' : pool === 'town' && / or /.test(g.one) ? 'town' : pool === 'county' && / or /.test(g.one) ? 'county' : g.one;
+  return g.id === 'state' ? `typical ${file.state} ${one}` : g.id === 'county' ? `typical ${one} in ${g.name}` : 'typical for its size';
+}
+/** "cities and towns": what these places of one kind are called together. */
+export const together = (file: ExploreFile, pool: Pool, idx: number[], me: number): string => words(pool, file.places[pool], file.kinds?.[pool], idx, me).many;
 /** So many of its size have to be there, itself among them. */
 const ENOUGH = 11, NEAR = 5;
 
@@ -199,6 +212,8 @@ function grouped(file: ExploreFile, m: Measure, { pool, me, rows }: { pool: Pool
   const size = idx.filter((i) => like(list[i]![2], mine[2])), county = pool === 'county' ? undefined : file.places.county[mine[3]], near = county ? idx.filter((i) => list[i]![3] === mine[3]) : [], wide = file.wide[pool]?.[me];
   if (!m.few) out.push({ id: 'state', key: SLUG(file.state), name: file.state, ...group(`in ${file.state}`, idx, all) });
   if (!m.few && sameYear(rows, me, near, NEAR)) out.push({ id: 'county', key: SLUG(county![1]), name: county![1], ...group(`in ${county![1]}`, near) });
+  /* Districts with as many students have as many students. */
+  if (m.id === 'pupils') return out;
   /* A plain count stands only beside places of its size. Where the state has too few of them, they come from the whole country. */
   if (sameYear(rows, me, size, ENOUGH)) out.push({ id: 'size', key: 'its-size', name: 'Its size', ...group(`of its size in ${file.state}`, size) });
   else if (rows.us && wide?.[1].split(' ').includes(m.id)) out.push({ id: 'wide', key: 'its-size-in-the-country', name: 'Its size', ...group('of its size in the country', [me]), idx: [] });
@@ -247,7 +262,7 @@ export function view(file: ExploreFile, who: Who, want: Want, today: string, wid
   const full = m.id === 'sales' ? holds(rows.y, ks, today) ?? ks[0]! : fullest(g.idx, rows, ks) ?? ks.at(-1)!, k = ks.includes(asked) ? asked : mode === 'line' ? full : ks.at(-1)!;
   const since = want.from ? rows.y.indexOf(want.from) : -1, from = since < k && ks.includes(since) ? since : ks[0]!;
   const chosen = want.pick ? at(places, want.pick) : -1, pick = chosen >= 0 && chosen !== me && has(rows, chosen) ? chosen : -1;
-  const v: View = { m, rows, places, pool: own.pool, me, ...named(file, who, own.pool, own.me), gs, g, all: pick >= 0 && !g.idx.includes(pick) ? [...g.idx, pick] : g.idx, mode, k, ks, from, two: rows.y.length === 2, pick, lo: 0, hi: 1, today };
+  const v: View = { m, rows, places, pool: own.pool, me, ...named(file, who, own.pool, own.me), gs, g, all: pick >= 0 && !g.idx.includes(pick) ? [...g.idx, pick] : g.idx, mode, k, ks, from, two: rows.y.length === 2, pick, lo: 0, hi: 1, today, below: (g.id === 'state' && file.below?.[`${m.id}.${own.pool}`]) || 0, apart: new Set(g.id === 'state' ? file.apart?.[`${m.id}.${own.pool}`] : []), usual: typical(file, own.pool, g) };
   return Object.assign(v, scale(v));
 }
 const read = (v: View, i: number, k: number): number | null => v.rows.r[i]?.[k] ?? null;
@@ -387,8 +402,9 @@ export function order(v: View, k = v.k): number[] {
 }
 /** What the middle one has, where enough have a number for that year. Between a number and "$10,000 or more" there is none. */
 export function middle(v: View, k: number): number | null {
-  const all = v.g.idx.map((i) => read(v, i, k)).filter((x) => x !== null).sort((a, b) => a - b), low = all[(all.length - 1) >> 1]!, high = all[all.length >> 1]!;
-  if (all.length < Math.max(NEAR, v.g.idx.length / 2)) return null;
+  /* The count of those below is of the newest year. */
+  const all = v.g.idx.filter((i) => !v.apart.has(i)).map((i) => read(v, i, k)).filter((x) => x !== null).sort((a, b) => a - b), below = k === v.rows.y.length - 1 ? v.below : 0, n = all.length + below, low = all[((n - 1) >> 1) - below], high = all[(n >> 1) - below];
+  if (all.length < Math.max(NEAR, v.g.idx.length / 2) || low === undefined || high === undefined) return null;
   return most(v, high) ? (most(v, low) ? MOST : null) : v.m.f === whole ? low : (low + high) / 2;
 }
 
@@ -411,6 +427,7 @@ const past = (t: string) => t.replace(/ is $/, ' was ').replace(/ has $/, ' had 
 export function sentence(v: View): Said {
   const { m, name, rows: r, k, from } = v, y = r.y[k]!, last = k === r.y.length - 1, now = read(v, v.me, k)!, then = read(v, v.me, from)!;
   if (m.id === 'sales') return rateOf(v);
+  if (m.id === 'pupils' && (v.mode === 'line' || k === from)) return enrolled(v);
   if (v.mode === 'line' || k === from) {
     const [a, n, b] = m.now(name, says(v, now), y, r), old = !last && !m.dated;
     return [old ? `In ${y}, ${/^(?:The|Of|Without) /.test(a) ? a[0]!.toLowerCase() + past(a).slice(1) : past(a)}` : upper(a), n, `${old ? past(b) : b}${place(v)}.`];
@@ -432,6 +449,12 @@ export function sentence(v: View): Said {
   if (more_ >= TIMES || (little && !stood)) return path;
   if (little) return [`${since}, ${over}${last ? ' has' : ''} `, 'hardly changed', `${m.each ?? ''}.`];
   return [`${since}, ${over} ${last ? (more_ > 0 ? 'has grown' : 'has fallen') : more_ > 0 ? 'grew' : 'fell'} `, `${Math.abs(more_)}%`, `${m.each ?? ''}.`];
+}
+/** How many students, and how many five years before: "Dayton City School District had 12,050 students in fall 2025, and 12,873 in fall 2020." Nobody is compared here, because a large district is
+    not more of anything. */
+function enrolled(v: View): Said {
+  const { m, name, rows: { y }, k } = v, [a, n, b] = m.now(name, says(v, read(v, v.me, k)!), y[k]!, v.rows), before = y.indexOf(String(Number(y[k]) - 5)), was = before < 0 ? null : read(v, v.me, before);
+  return [upper(a), n, `${b}${was === null ? '' : `, and ${says(v, was)} in fall ${y[before]}`}.`];
 }
 /** Both years have the same number. It stayed there, or close to it, only when every year between did. Otherwise the two years are named, and nothing is said about the others. */
 const same = (v: View, since: string, over: string, each: string, more = ''): Said => (steady(v) ? [`${since}, ${over} ${v.k === v.rows.y.length - 1 ? 'has stayed' : 'stayed'} ${steady(v)} `, says(v, read(v, v.me, v.k)!), `${each}.${more}`] : [`${upper(over)} was ${says(v, read(v, v.me, v.from)!)} in ${v.rows.y[v.from]} and `, says(v, read(v, v.me, v.k)!), ` in ${v.rows.y[v.k]}${each}.${more}`]);
@@ -482,7 +505,11 @@ export function under(v: View): string {
   if (m.id === 'water') out.push(LEAD);
   if (meanwhile(v)) out.push(meanwhile(v));
   if (m.rate) out.push('Only places with 2,500 people or more.'); else if (n < all * 0.9) out.push(`${num(n)} of ${num(all)} have this number.`);
-  if (far.length) { const top = far.reduce((a, i) => (read(v, i, k)! > read(v, a, k)! ? i : a)), x = read(v, top, k)!; out.push(`${far.length === 1 ? 'One is' : `${num(far.length)} are`} beyond the picture, up to ${says(v, x)}${most(v, x) ? '' : ` in ${v.places[top]![1]}`}.`); }
+  /* It opens at an older year than its newest where too few others have that one. Then the newest is said, too, because the answers below have it. Whoever chooses an older year by
+     themselves reads nothing of the kind: the others have the newest one. */
+  const last = v.ks.at(-1)!;
+  if (v.mode === 'line' && k < last && m.id !== 'sales' && k === fullest(g.idx, v.rows, v.ks)) out.push(`In ${v.rows.y[last]} it was ${says(v, read(v, v.me, last)!)}, and too few others were counted.`);
+  if (far.length) { const top = far.reduce((a, i) => (read(v, i, k)! > read(v, a, k)! ? i : a)), x = read(v, top, k)!; out.push(`${far.length === 1 ? 'One has' : `${num(far.length)} have`} more than the picture shows, up to ${says(v, x)}${most(v, x) ? '' : ` in ${v.places[top]![1]}`}.`); }
   return out.join(' ');
 }
 /** Who counted it, and what is in it. */
@@ -524,33 +551,54 @@ function spark(rows: Rows, me: number, how: Measure): string {
 }
 /** What a tile says is what the answer says today. A rate that is on its way stands beside it with its day. */
 function tile(file: ExploreFile, who: Who, m: Measure, today: string): { n: string; unit: string; day: string; rows: Rows; me: number; tail: string; whose: string } {
-  const { rows, me, pool } = body(file, who, m)!, { y } = rows, mine = rows.r[me]!, ks = mine.flatMap((x, i) => (x === null ? [] : [i])), here = m.id === 'sales' ? holds(y, ks, today) : undefined, k = here ?? ks.at(-1)!, x = mine[k]!, next = here === undefined ? null : mine[here + 1] ?? null, jan = (q: string) => first(q).replace('January', 'Jan'), day = dayOf(y, ks, k, today).replace('January', 'Jan');
-  const unit = m.id !== 'sales' ? m.unit(y[k]!) : day || (next !== null && next !== x ? `${m.f(next)} on ${jan(y[k + 1]!)}` : m.unit(y[k]!));
-  return { rows, me, day, tail: file.places[pool][me]![0], whose: named(file, who, pool, me).whose, n: m.id === 'bill' && x >= MOST ? '$10,000+' : m.f(x), unit };
+  const { rows, me, pool } = body(file, who, m)!, { y } = rows, mine = rows.r[me]!, ks = mine.flatMap((x, i) => (x === null ? [] : [i])), here = m.id === 'sales' ? holds(y, ks, today) : undefined, k = here ?? view(file, who, { m: m.id }, today)!.k, x = mine[k]!, next = here === undefined ? null : mine[here + 1] ?? null, jan = (q: string) => first(q).replace('January', 'Jan'), day = dayOf(y, ks, k, today).replace('January', 'Jan');
+  /* Where the line stands at an older year than the newest, its number says so. */
+  const unit = m.id !== 'sales' ? `${m.unit(y[k]!)}${k < ks.at(-1)! && !m.unit(y[k]!).includes(y[k]!) ? ` in ${y[k]}` : ''}` : day || (next !== null && next !== x ? `${m.f(next)} on ${jan(y[k + 1]!)}` : m.unit(y[k]!));
+  return { rows, me, day, tail: file.places[pool][me]![0], whose: named(file, who, pool, me).whose, n: m.id === 'bill' && x >= MOST ? '$10,000+' : m.f(x), unit: x === 1 ? unit.replace(/^(crime|rule)s/, '$1') : unit };
 }
+/** Whether /ask has this answer for that place itself. */
+export type Answered = (ask: string, id: string) => boolean;
+/** The numbers that its page shows. Where a town has an answer of its own, such as "less than $200", its county's number would only contradict it. */
+const here = (file: ExploreFile, who: Who, answered: Answered): Measure[] => held(file, who).filter((m) => !(m.ask && who.pool !== 'county' && body(file, who, m)!.pool === 'county' && answered(m.ask, who.id)));
+/** What stands on a building: the number that its press opens, as the explorer prints it, and from which row and year. Nothing where the explorer has none for this answer. */
+export function stands(file: ExploreFile, who: Who, room: string, ask: string, today: string, answered: Answered): { n: string; row: string; year: string; county: boolean; rows: Rows; /** There is a newer one. */ older: boolean; /** "typical Ohio town $1,652": the middle one of the group that the sentence under the building names. Nothing where it compares with nobody. */ typical?: string } | undefined {
+  const m = here(file, who, answered).find((x) => x.room === room && (x.rate && !COUNTED.has(x.id) ? `${x.ask}-rate` : x.ask) === ask);
+  if (!m) return undefined;
+  const t = tile(file, who, m, today), v = view(file, who, { m: m.id }, today)!, mid = (v.mode === 'line' || v.k === v.from) && place(v) ? middle(v, v.k) : null;
+  return { n: t.n, ...(mid !== null && { typical: `${v.usual} ${says(v, mid)}` }), row: `${m.id}.${v.pool}`, year: t.rows.y[v.k]!, county: v.pool === 'county' && who.pool !== 'county', rows: t.rows, older: t.rows.r[t.me]!.findLastIndex((x) => x !== null) > v.k };
+}
+/** The year on which it opens one of its numbers. */
+export function opensIn(file: ExploreFile, who: Who, id: string, today: string): string | undefined { const v = view(file, who, { m: id }, today); return v?.m.id === id ? v.rows.y[v.k] : undefined; }
+/** The answers that the explorer has on this page. The rest of the page doesn't say them again in another way: one number for one thing. */
+export const shows = (file: ExploreFile, who: Who, answered: Answered): Set<string> => new Set(here(file, who, answered).flatMap((m) => (m.ask && !COUNTED.has(m.id) ? [m.ask] : [])));
 /** The years behind a number, for the tile of the one that is open: its number stands in the sentence right under it. */
 function span({ y, r }: Rows, me: number, day: string): string {
   const all = y.filter((_, k) => r[me]![k] !== null), a = all[0]!, b = all.at(-1)!;
   return QUARTER.test(b) ? (all.length > 1 ? `before and after ${first(b).replace('January', 'Jan')}` : day || 'now') : all.length === 1 ? `in ${a}` : `${a} ${all.length === 2 ? 'and' : 'to'} ${b}`;
 }
-/** What a building opens: the number that stands on it, or else its first one. Who votes and who works there are counted in another way on a building, and two numbers
-    for one thing would only puzzle. */
-export const behind = <T extends Pick<Measure, 'id' | 'room' | 'ask'>>(all: T[], room: string, sign = ''): T | undefined => { const here = all.filter((m) => m.room === room); return here.find((m) => m.ask === sign.replace(/-rate$/, '') && !['vote', 'jobs', 'police'].includes(m.id)) ?? here[0]; };
+/** Who works there is a count in the answers and a rate here, so the answers say it, too. */
+const COUNTED = new Set(['jobs', 'police']);
+/** What a building opens: the number that stands on it, or else its first one. */
+export const behind = <T extends Pick<Measure, 'id' | 'room' | 'ask'>>(all: T[], room: string, sign = ''): T | undefined => { const here = all.filter((m) => m.room === room); return here.find((m) => m.ask === sign.replace(/-rate$/, '')) ?? here[0]; };
 /** The explorer, as finished HTML: for each building of the street its numbers, each with the way to its answer, the first sentence, and the room for the picture.
     `open` is the building that is open, and `sign` the answer on it. Its numbers are the ones in sight, and styles/explore.css goes on from there without a program. A building with one number has
     nothing to choose from. Where the open one has none, all of them are in sight. Nothing when there is no number at all.
     `answered` says if an answer of that name is there, for the place itself, its schools or its county. */
-export function explorer(file: ExploreFile, who: Who, today: string, answered: (ask: string, id: string) => boolean, open = '', sign?: string): string {
-  const all = held(file, who), v = view(file, who, { m: behind(all, open, sign)?.id }, today), state = who.id.split('/')[0]!;
+export function explorer(file: ExploreFile, who: Who, today: string, answered: Answered, open = '', sign: (room: string) => string | undefined = () => undefined): string {
+  const all = here(file, who, answered), first_ = (room: string) => view(file, who, { m: behind(all, room, sign(room))?.id }, today), v = first_(open), state = who.id.split('/')[0]!;
   if (!v) return '';
   const tiles = (m: Measure, once: string) => {
-    const t = tile(file, who, m, today), to = m.ask && answered(m.ask, `${state}/${t.tail}`) ? linkTo(`${state}/${t.tail}`, m.ask) : `#${m.key}`;
-    return `<a class="ex-tile"${to.startsWith('#') ? ` id="${m.key}"` : ''} href="${esc(to)}" data-m="${m.id}" data-key="${m.key}" data-room="${m.room}"${m === v.m ? ' aria-current="true"' : ''}><b>${esc(nameFor(m, t.rows))}</b> <span class="ex-what1"><strong>${esc(t.n)}</strong> <small>${esc(t.unit)}</small></span><small class="ex-span">${esc(span(t.rows, t.me, t.day))}</small>${t.whose && t.whose !== once ? ` <small class="ex-whose">${esc(t.whose)}</small>` : ''}<svg viewBox="0 0 ${W} ${H}" fill="currentColor" aria-hidden="true">${spark(t.rows, t.me, m)}</svg></a>`;
+    const t = tile(file, who, m, today), to = m.ask && answered(m.ask, `${state}/${t.tail}`) ? linkTo(`${state}/${t.tail}`, m.ask) : `#${m.key}`, years = esc(m.span?.(t.rows.y.at(-1)!) ?? span(t.rows, t.me, t.day));
+    /* "0 rules broken" reads as good water, and too much lead isn't counted as a broken rule (lead.ts). There is no room here to say so, so the tile says the years, and its press the rest. */
+    const says_ = m.id === 'water' && t.n === '0' ? `<small>${years}</small>` : `<span class="ex-what1"><strong>${esc(t.n)}</strong> <small>${esc(t.unit)}</small></span><small class="ex-span">${years}</small>`;
+    return `<a class="ex-tile"${to.startsWith('#') ? ` id="${m.key}"` : ''} href="${esc(to)}" data-m="${m.id}" data-key="${m.key}" data-room="${m.room}"${m === v.m ? ' aria-current="true"' : ''}><b>${esc(nameFor(m, t.rows))}</b> ${says_}${t.whose && t.whose !== once ? ` <small class="ex-whose">${esc(t.whose)}</small>` : ''}<svg viewBox="0 0 ${W} ${H}" fill="currentColor" aria-hidden="true">${spark(t.rows, t.me, m)}</svg></a>`;
   };
   /* Whose numbers they are stands over all of them, or under the one that isn't the place's own. */
   const whose = (m: Measure) => { const own = body(file, who, m)!; return named(file, who, own.pool, own.me).whose; };
-  const rows = [...new Set(all.map((m) => m.room))].map((room) => { const some = all.filter((m) => m.room === room), once = some.every((m) => whose(m) === whose(some[0]!)) ? whose(some[0]!) : ''; return `<div class="ex-what${some.length === 1 ? ' solo' : ''}" data-of="${room}">${once ? `<p class="ex-whose">${esc(once)}</p>` : ''}<div class="ex-line">${some.map((m) => tiles(m, once)).join('')}</div></div>`; }).join(''), [a, n, b] = sentence(v), [by, holds_] = source(v);
+  const rows = [...new Set(all.map((m) => m.room))].map((room) => { const some = all.filter((m) => m.room === room), once = some.every((m) => whose(m) === whose(some[0]!)) ? whose(some[0]!) : ''; return `<div class="ex-what${some.length === 1 ? ' solo' : ''}" data-of="${room}">${once ? `<p class="ex-whose">${esc(once)}</p>` : ''}<div class="ex-line">${some.map((m) => tiles(m, once)).join('')}</div></div>`; }).join(''), [by, holds_] = source(v);
+  /* Under each building stands its sentence at once, before the program and its numbers are there. The first one is the one that the program goes on with. */
+  const top = (w: View, of = '') => { const [a, n, b] = sentence(w); return `<div class="wrap ex-top${of && ' ex-first'}"${of && ` data-of="${of}"`}><p class="ex-say">${esc(a)}<span class="n">${esc(n)}</span>${esc(b)}</p><p class="ex-sub">${esc(under(w))}</p></div>`; }, tops = top(v) + [...new Set(all.map((m) => m.room))].filter((room) => room !== v.m.room).map((room) => top(first_(room)!, room)).join('');
   const mine = all.filter((m) => m.room === open), row = v.m.room !== open || mine.length > 1, tall = mine.some((m) => whose(m));
-  return `<section class="ex${row ? ' tabbed' : ''}${tall ? ' tall' : ''}${v.ks.length < 3 ? ` y${v.ks.length}` : ''}${v.m.room === open ? '' : ' all'}" id="numbers" aria-label="Key numbers" data-ex="${esc(who.id)}" data-pool="${who.pool}" data-name="${esc(who.name)}" data-open="${v.m.room}"${who.s ? ` data-s="${esc(who.s)}"` : ''}${who.c ? ` data-c="${esc(who.c)}"` : ''}><div class="ex-rows" data-drawn data-one>${rows}</div><div class="wrap ex-top"><p class="ex-say">${esc(a)}<span class="n">${esc(n)}</span>${esc(b)}</p><p class="ex-sub">${esc(under(v))}</p></div><p class="wrap ex-late" role="status">The picture didn’t load. Each number leads to its answer.</p><div class="ex-room" data-drawn data-one></div><div class="wrap ex-from"><p>${esc(by)}</p><details class="fold"><summary>What is in it, and all of them</summary><p>${esc(holds_)}</p></details></div></section>`;
+  return `<section class="ex${row ? ' tabbed' : ''}${tall ? ' tall' : ''}${v.ks.length < 3 ? ` y${v.ks.length}` : ''}${v.m.room === open ? '' : ' all'}" id="numbers" aria-label="Key numbers" data-ex="${esc(who.id)}" data-pool="${who.pool}" data-name="${esc(who.name)}" data-open="${v.m.room}"${who.s ? ` data-s="${esc(who.s)}"` : ''}${who.c ? ` data-c="${esc(who.c)}"` : ''}>${tops}<div class="ex-rows" data-drawn data-one>${rows}</div><p class="wrap ex-late" role="status">The picture didn’t load. Each number leads to its answer.</p><div class="ex-room" data-drawn data-one></div><div class="wrap ex-from"><p>${esc(by)}</p><details class="fold"><summary>What is in it, and all of them</summary><p>${esc(holds_)} “Typical” is the middle one: half have more, and half have less.</p></details></div></section>`;
 }
 export { byId as measures };

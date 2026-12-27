@@ -28,6 +28,8 @@ import {
 import { inSpanish } from "../../site/src/country/help.ts";
 import { SEEN } from "../../site/src/country/look.ts";
 import { asSent, LONGEST, postBox, streetAddress } from "../../site/src/country/typed.ts";
+import { asOnItsPage, type Each } from "./own-page.ts";
+import { type HomeFile, homeFile, homeIn } from "../../site/src/country/home.ts";
 import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 import { sharePicture } from "../../site/src/country/sharepic.ts";
 import { called, inWords, list, month, noun } from "../../site/src/country/words.ts";
@@ -152,8 +154,7 @@ type Row = {
   filled: string | null;
 };
 type Fact = Pick<PageFact, "id" | "say" | "short" | "label" | "through" | "trust" | "careful">;
-/** What one of them spends for each resident, and the day its year ended. */
-type Local = Body & { each?: { usd: number; through: string } };
+type Local = Body & Each;
 
 const COLUMNS = `p.pk,p.id,p.geoid,p.name,p.kind,p.function does,p.county,p.population,t.json facts,${SPENT} FROM places p LEFT JOIN facts t ON t.place=p.pk`;
 const when = (through: string) =>
@@ -204,6 +205,18 @@ function local(p: Row): Local {
       `The largest share, ${biggest.short}, ${biggest.label.replace(/^of spending /, "").replace(/ police$/, p.kind === "county" ? " the sheriff and police" : " police")}.`,
     );
   return body;
+}
+
+async function onTheirPages(env: Databases, bodies: Local[]) {
+  const homes = await Promise.all(
+    // These files are large and many, so none of them is kept.
+    bodies.map(async ({ id, one_of }) => {
+      if (!id || one_of) return;
+      const file = await env.ASSETS.fetch("http://localhost" + homeFile(id)).then((r) => (r.ok ? r.json<HomeFile>() : undefined), () => undefined).catch(() => undefined);
+      return homeIn(file, id);
+    }),
+  );
+  return bodies.map((b, i) => asOnItsPage(b, homes[i]));
 }
 
 /** Names the one that spends the most, and gives each a bar. Only when every one of them has a number of its own, for about
@@ -686,7 +699,7 @@ async function at(
     others = near.filter((p) => p.kind !== "school"),
     county = near.find((p) => p.kind === "county");
   const [districts, nation] = await Promise.all([districtsOf(db, county), tribe(db, m)]);
-  const bodies: Local[] = near.map(local),
+  const bodies: Local[] = await onTheirPages(env, near.map(local)),
     last = theState(state);
 
   // The schools the Bureau names and we have no page for.
@@ -769,7 +782,7 @@ async function withCouncils(env: Databases, bodies: Local[], on?: string) {
   for (const b of bodies) if (b.id && councils.has(b.id)) b.council = councils.get(b.id);
 }
 const sources = (seats: Seats) => [
-  "What each one spends is from the Census Bureau, which asks every one of them the same questions and doesn’t check a single place’s answers. Open a name to see the number’s source.",
+  "What each one spends is the number on its own page. Most are from the Census Bureau, which doesn’t check a single place’s answers. Open a name to see the source.",
   `Members of Congress are from the lists of the House and the Senate, as of ${day(seats.asOf)}.`,
 ];
 
@@ -865,11 +878,11 @@ export async function around(
     });
   const bodies: Local[] = alone
     ? []
-    : [
+    : await onTheirPages(env, [
         local(town),
         ...(one ? [local(one)] : counties.length ? [several("county", "The county", counties)] : []),
         ...(picked.length ? exact.map((s) => local(s)) : taught(exact.length ? exact : pool)),
-      ];
+      ]);
   const system = !exact.length && !pool.length ? await runs(db, [town, ...counties], state) : undefined;
   if (system)
     [...bodies, last]

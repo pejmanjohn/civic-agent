@@ -9,7 +9,8 @@ test("a new sales tax says what it is for", () => {
   assert.equal(whatFor("wa/kelso"), "Kelso and Cowlitz County each add 10 cents on $100 for local law enforcement.");
   assert.equal(whatFor("mo/columbia"), "Columbia adds $1 on $100 as a general tax.");
   assert.equal(whatFor("mo/grant-city"), "Worth County’s tax of 37.5 cents on $100 for building projects ends.");
-  assert.equal(whoAdded("mo/lupus"), "The Mid-MO Ambulance District added it.");
+  assert.equal(whoAdded("mo/lupus"), "The Mid-MO Ambulance District added this tax.");
+  assert.equal(whatFor("mo/lupus", undefined, true), "That was 50 cents more on $100, for the Mid-MO Ambulance District.");
   assert.match(noticesOf("mo/lupus")[0].url, /^https:\/\/dor\.mo\.gov\//);
 });
 test("a cent that the city and its county both have a notice for is told once", () => {

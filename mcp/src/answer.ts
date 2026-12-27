@@ -12,6 +12,7 @@ import { doorOf, website, countyOf } from "./offices.ts";
 import { askedOnce } from "./once.ts";
 import { ask } from "./live.ts";
 import { alarm, asksAnew, FIRST, troubled } from "./alarm.ts";
+import { officialPage } from "../../site/src/country/official.ts";
 import {
   asksCount,
   helpNow,
@@ -166,18 +167,8 @@ const lacksIt = (t: Topic, place: string) =>
     ? `We don’t have a count of ${crimes[t.id]} for ${place}`
     : `We don’t have that for ${place} yet`;
 
-/** The Census Bureau's page that a person can read, for numbers that come from a file for programs. An agent gets the file. */
-const readable: [RegExp, string][] = [
-  [
-    /census\.gov\/data\/datasets\/\d{4}\/econ\/local\//,
-    "https://www.census.gov/programs-surveys/gov-finances.html",
-  ],
-  [/census\.gov\/data\/datasets\/\d{4}\/econ\/gus\//, "https://www.census.gov/programs-surveys/gus.html"],
-  [/census\.gov\/programs-surveys\/(?:acs|popest)\/data\//, "https://data.census.gov/"],
-  [/census\.gov\/programs-surveys\/apes\/data/, "https://www.census.gov/programs-surveys/apes.html"],
-  [/nces\.ed\.gov\/ccd\/files/, "https://nces.ed.gov/ccd/districtsearch/"],
-];
-const pageFor = (url: string) => readable.find(([file]) => file.test(url))?.[1] ?? url;
+/** A person gets a page that they can read: the office's own, or else ours about the record. An agent gets the file. */
+const pageFor = (source: { url: string; page: string }) => officialPage(source.url) ?? source.page;
 const forTold = (t: Told) => ({
   question: t.question,
   ...(t.instead && { instead: t.instead }),
@@ -186,7 +177,7 @@ const forTold = (t: Told) => ({
   ...(t.line && { line: t.line }),
   ...(t.as_of && { as_of: t.as_of }),
   ...(t.unchecked && { unchecked: true as const }),
-  ...(t.source && { source: { ...t.source, name: spokenOf(t.source.name), url: pageFor(t.source.url) } }),
+  ...(t.source && { source: { ...t.source, name: spokenOf(t.source.name), url: pageFor(t.source) } }),
   ...(t.rise && { rise: t.rise }),
   ...(t.steps && { steps: t.steps }),
   ...(t.slip && { slip: t.slip }),

@@ -4,6 +4,8 @@
 import type { Row } from './rows.ts';
 import type { Card, Fact, Kind, Named, RecordId } from './types.ts';
 import type { ExploreFile } from './explore.ts';
+import { SCENES, scenesIn, type Scene, type ScenesFile } from './scenes.ts';
+import type { MoreFile } from './lights.ts';
 import { nextDay } from './gate.ts';
 import { day } from './words.ts';
 
@@ -117,7 +119,8 @@ export interface Gap { id: string; /** What it is called in its building, in a w
 const LOCAL: Kind[] = ['city', 'town'], RUN: Kind[] = ['city', 'town', 'county'];
 /** What people ask for first comes first, here and on the page. */
 export const GAPS: Gap[] = [
-  { id: 'council', name: 'the council', find: 'city council members', room: 'hall', record: 'officials', q: (w) => (w === 'school district' ? 'Who is on the school board?' : LOCAL.includes(w as Kind) || /village|borough|township/.test(w) ? `Who runs the ${w}, and who is on the council?` : w === 'tribe' ? 'Who is on the tribal council?' : `Who runs the ${w}?`), have: 'the names', by: 'held' },
+  /* Dayton has a commission, and others a board. Without its names here, nobody says what it is called. */
+  { id: 'council', name: 'the people in office', find: 'elected officials', room: 'hall', record: 'officials', q: (w) => (w === 'school district' ? 'Who is on the school board?' : w === 'tribe' ? 'Who is on the tribal council?' : `Who runs the ${w}?`), have: 'the names', by: 'held' },
   { id: 'tests', name: 'test results', find: 'state test results', room: 'schools', record: 'results', q: () => 'How do students do on tests?', have: 'the results', asks: ['math', 'reading'], by: 'brought' },
   { id: 'spending', name: 'spending', find: 'annual financial report', room: 'hall', record: 'spending', q: (w) => `What did the ${w} spend its money on?`, have: 'confirmed numbers', asks: ['spending', 'biggest'], by: 'brought', said: /^(?!Budgeted|Approved|Planned).*\bspen(?:t|ding)\b/i },
   { id: 'budget', name: 'the budget', find: 'adopted budget', room: 'hall', record: 'budget', q: (w) => `What does the ${w} plan to spend this year?`, have: 'the budget', by: 'held' },
@@ -148,7 +151,11 @@ const taughtThere = (g: Gap, does = '') => !(g.id === 'tests' && /Post-Secondary
 /** A line that isn't one of the answers: a document of its own that people `brought`, or what only its state's file or its county's receipt says. Each
     is a lit window, too. */
 export type Paper = Row & { record: RecordId; brought?: true };
-export interface Standing { b: Building; papers: Paper[]; lit: Lit[]; dark: Gap[]; /** How many windows are lit. */ on: number }
+export interface Standing { b: Building; papers: Paper[]; lit: Lit[]; dark: Gap[]; /** How many windows are lit. */ on: number; /** The districts that share the town, when no single one runs its schools. */ teach?: Teaches[] }
+/** A school district and what the page says about it: how many students it has, and what is spent on each. */
+export interface Teaches { of: Named; lit: Lit[] }
+/** So many of them stand with their numbers, and the others with their names. */
+export const TEACH = 3;
 /** The building of a line that isn't one of the answers, by its record, and where that says too little, by its words. */
 function roomOf(kind: Kind, { record: r, question: q }: Paper): Room {
   if (r === 'taxes') return 'taxes';
@@ -167,7 +174,7 @@ export const turns = (say: string): string => [...say.matchAll(DAY)].map(([, m, 
 /** An answer whose day is over, on a page that nobody has built again. A rule or a rate has a new one from that day on, and its answer at its own address knows it.
     Who sits in Congress changes at noon in Washington, so that line turns by itself (gate.ts). */
 const turned = (l: Lit): Lit | undefined => (/^(?:home-tax-|sales-tax$)/.test(l[0]) ? [l[0], `This changed on ${day(nextDay(l[7]))}. The answer says what holds now.`, '', '', '', '', '', ''] : undefined);
-export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools: Home | undefined, county: Home | undefined, today: string, papers: Paper[] = []): Town {
+export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools: Home | undefined, county: Home | undefined, today: string, papers: Paper[] = [], /** What a sentence on the page answers, although no answer does: "debt". */ told: string[] = [], teach?: Teaches[]): Town {
   const far = new Set<string>(), lit = new Map<string, Lit>(), theirs = new Map<string, 'c' | 's'>(), at = (h: Home | undefined, id: string) => { const l = h?.a.find((x) => x[0] === id); return l && l[7] && l[0] !== 'congress' && l[7] < today ? turned(l) : l; };
   const find = (x: Ask, id: string) => { const mine = at(own, id), l = mine ?? (x.from && at(x.from === 's' ? schools : county, id)); if (l) { lit.set(id, l); if (!mine) theirs.set(id, x.from!); if ((mine ? own : x.from === 's' ? schools : county)?.far?.includes(id)) far.add(id); } return l; };
   const built = new Set((ROOMS[card.kind] ?? []).map((b) => b.id)), all = (ROOMS[card.kind] ?? []).map((b): Standing => ({ b, papers: papers.filter((p) => { const to = roomOf(card.kind, p); return (built.has(to) ? to : 'hall') === b.id; }), on: 0, lit: b.asks.flatMap((x) => { if (x.rate) find(x, x.rate); const l = find(x, x.id); return l ? [l] : []; }), dark: [] }));
@@ -177,10 +184,11 @@ export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools
     const taught = g.room === 'schools', square = card.squares[g.record], { none } = (taught && schools) || own;
     if (!here(g, card.kind) || (taught && !(teaches && taughtThere(g, (card.kind === 'school' ? own : schools)?.does)))) return false;
     if (square?.elsewhere || (g.by === 'held' && square?.own === 'loaded') || papers.some((p) => (g.by && p.brought && p.record === g.record) || g.said?.test(p.question) || (p.question.length < 12 && g.said?.test(p.answer)))) return false;
-    return questions(g).every((id) => none.includes(id));
+    return questions(g).every((id) => none.includes(id)) && !questions(g).some((id) => told.includes(id));
   });
   for (const g of gaps) all.find((r) => r.b.id === g.room)!.dark.push(g);
-  for (const r of all) r.on = r.lit.length + r.papers.length;
+  if (teach?.length) all.find((r) => r.b.id === 'schools')!.teach = teach;
+  for (const r of all) r.on = r.lit.length + r.papers.length + (r.teach?.flatMap((d) => d.lit).length ?? 0);
   /* A building with nothing in it, not even something to ask for, isn't there. */
   const rooms = all.filter((r) => r.on + r.dark.length);
   return { far, lit, rooms, count: rooms.reduce((n, r) => n + r.on, 0), gaps, keepers: keepersOf(card, own.run), whose: (id) => theirs.get(id) };
@@ -191,10 +199,21 @@ export const numbersFile = (id: string): string => `/homes/explore/${id.split('/
 
 /** The lines that a page needs: the place's own, and those of its schools and its county, where it names them. `load` gives a file of /homes, or nothing. When one of
     them isn't there, there is no such page, and the caller draws the plain one from the tables. A page that is a dozen answers short doesn't say so. */
-export async function linesOf(id: string, load: <T = HomeFile>(path: string) => Promise<T | undefined>): Promise<{ own: Home; schools?: Home; county?: Home; numbers?: ExploreFile } | undefined> {
-  const line = async (of?: string) => (of ? homeIn(await load(homeFile(of)).catch(() => undefined), of) : undefined), [own, numbers] = await Promise.all([line(id), load<ExploreFile>(numbersFile(id)).catch(() => undefined)]);
+/** What is different at a place, in the same groups as its answers, and the files with the lights that prove it. */
+export const scenesFile = (id: string): string => homeFile(id).replace('/homes/', '/homes/scenes/');
+export interface Lights { scenes?: Scene[]; more?: Record<string, MoreFile | undefined> }
+async function lightsFor(id: string, load: <T = HomeFile>(path: string) => Promise<T | undefined>): Promise<Lights> {
+  const file = await load<ScenesFile>(scenesFile(id)).catch(() => undefined), scenes = file?.v === SCENES ? scenesIn(file, id) : undefined, need = [...new Set((scenes ?? []).map((s) => s.set[0]))].filter((f) => !f.startsWith('explore/'));
+  return { scenes, more: Object.fromEntries(await Promise.all(need.map(async (f) => [f, await load<MoreFile>(`/homes/${f}.json`).catch(() => undefined)] as const))) };
+}
+export async function linesOf(id: string, load: <T = HomeFile>(path: string) => Promise<T | undefined>): Promise<({ own: Home; schools?: Home; county?: Home; numbers?: ExploreFile; teach?: Teaches[] } & Lights) | undefined> {
+  const line = async (of?: string) => (of ? homeIn(await load(homeFile(of)).catch(() => undefined), of) : undefined), [own, numbers, lights] = await Promise.all([line(id), load<ExploreFile>(numbersFile(id)).catch(() => undefined), lightsFor(id, load)]);
   if (!own) return undefined;
   const [schools, county] = await Promise.all([line(own.s), line(own.c)]);
   if ((own.s && !schools) || (own.c && !county)) return undefined;
-  return { own, schools, county, numbers };
+  /* Where several districts teach and none of them for the whole town, each says for itself. */
+  const share = own.s ? [] : own.names.filter((n) => n.id.includes('/schools/')), theirs = share.length > 1 ? await Promise.all(share.slice(0, TEACH).map(async (of) => ({ of, home: await line(of.id) }))) : [];
+  if (theirs.some((d) => !d.home)) return undefined;
+  const teach = theirs.map(({ of, home }): Teaches => ({ of, lit: home!.a.filter((l) => /^(?:students|per-student)$/.test(l[0]) && !home!.far?.includes(l[0])) })).filter((d) => d.lit.length);
+  return { own, schools, county, numbers, ...(teach.length && { teach }), ...lights };
 }

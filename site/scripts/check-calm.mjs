@@ -48,7 +48,7 @@ const over = [], still = { ...book.still }, better = [];
 const rows = pages.filter((p) => found.has(p.path)).map(({ kind, path }) => {
   /* A place with nothing of its own has less to say. One with a map on its page also has to show the way into it. A town, a county, a school
      district and a tribe have the page that is drawn as a street, and most towns have a row of numbers under it, with a picture. */
-  const now = found.get(path), limits = book.limits[kind !== 'place' ? kind : now.numbers ? 'numbers' : now.town ? 'town' : now.night && !now.map ? 'nothing' : kind], was = book.still[path] ?? {}, left = {};
+  const now = found.get(path), limits = { ...book.limits[kind !== 'place' ? kind : now.numbers ? 'numbers' : now.town ? 'town' : now.night && !now.map ? 'nothing' : kind], ...(now.sky && book.limits.sky) }, was = book.still[path] ?? {}, left = {};
   if (kind === 'story' && now.after === undefined) over.push(`${path}: nothing says where its telling begins and ends. Put data-telling on it`);
   const cells = COLUMNS.map((c) => {
     if (now[c] === undefined) return '';

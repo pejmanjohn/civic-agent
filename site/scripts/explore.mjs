@@ -21,7 +21,7 @@ import { begins, changes, comparable } from './since.mjs';
 const here = import.meta.dirname, root = resolve(here, '../..'), build = resolve(process.env.HOMES_BUILD ?? join(root, 'build')), homes = resolve(process.argv[2] ?? join(here, '../.astro/homes')), out = join(homes, 'explore'), only = process.env.ONLY?.split(',');
 const file = (name) => join(build, `${name}.db`), open = (name) => new DatabaseSync(file(name), { readOnly: true });
 if (!existsSync(file('us')) || !existsSync(join(homes, 'made'))) { console.log('No numbers here, so the pages of towns have no explorer.'); process.exit(0); }
-const code = ['site/scripts/explore.mjs', 'site/scripts/since.mjs', 'mcp/src/counted.ts', 'mcp/src/also.ts', 'mcp/src/months.ts', 'registry/crime-months.json', 'registry/changes.csv', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'mcp/src/book.ts', 'mcp/src/subjects.ts', 'mcp/src/systems.ts', 'registry/system-names.json', 'registry/spending-checked.json', 'registry/rulers.json'];
+const code = ['site/scripts/explore.mjs', 'site/scripts/since.mjs', 'mcp/src/counted.ts', 'mcp/src/also.ts', 'mcp/src/months.ts', 'registry/crime-months.json', 'registry/changes.csv', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'mcp/src/book.ts', 'mcp/src/subjects.ts', 'mcp/src/systems.ts', 'registry/system-names.json', 'registry/spending-checked.json', 'registry/rulers.json', 'registry/evidence/teachers-doubted.tsv', 'registry/evidence/bills-below-200.tsv', 'registry/evidence/crime-months.tsv'];
 const mark = createHash('sha256').update(`${readFileSync(join(homes, 'made'))} ${only ?? ''}`).update(code.map((f) => readFileSync(join(root, f))).join()).digest('hex');
 if (existsSync(join(out, 'made')) && readFileSync(join(out, 'made'), 'utf8') === mark) { console.log('The numbers of the explorer are here already.'); process.exit(0); }
 
@@ -29,6 +29,11 @@ const from = performance.now(), us = open('us'), KINDS = "('city','town','county
 /** Rates are only for places where one more or less doesn't change them a lot. */
 const PEOPLE = 2500;
 const places = new Map(us.prepare(`SELECT pk, id, name, kind, state, county, population, function AS does FROM places WHERE active = 1 AND kind IN ${KINDS}`).all().map((p) => [p.pk, p])), pkOf = new Map([...places.values()].map((p) => [p.id, p.pk]));
+/** School systems with far more teachers than their schools together, or with many students who learn online. The openings count without them (scenes.mjs), so the lights beside a sentence do, too. */
+const LOW = readFileSync(join(root, 'registry/evidence/bills-below-200.tsv'), 'utf8').trim().split('\n').slice(1), KIND_OF = new Map([...places.values()].map((p) => [p.id, p.kind]));
+/** The FBI's count of a year lacks a month, or somebody else counted far more (registry/crime_months.py). */
+const SHORT = new Set(readFileSync(join(root, 'registry/evidence/crime-months.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t').slice(0, 2).join('|')));
+const DOUBTED = new Set(readFileSync(join(root, 'registry/evidence/teachers-doubted.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t').at(-1)).filter(Boolean));
 const publisher = (db, id) => plainName(db.prepare('SELECT publisher FROM sources WHERE id = ?').get(id)?.publisher ?? '').replace(/^National Center for Education Statistics$/, 'U.S. Department of Education');
 
 /** pk -> period -> [value, status, the day it goes to], of one number of the country. */
@@ -105,10 +110,11 @@ function counted(rows, pk, ask = () => true) {
   return all.at(-1)?.[1][1] === 'estimated' ? [] : all.filter(([, [, status]]) => status !== 'estimated');
 }
 /** Which count of the country a number is, for the days on which that count changed. */
-const COUNT = { class: 'services-schools/students_per_teacher', student: 'spending-schools/current', bill: 'about-people-and-homes/property_tax' }, SINCE = changes(us, root);
-/** Leaves out the years that can't stand beside the newest one, because the count changed or another place joined this one. `own_` has the days that a state's own file marks. */
+const COUNT = { pupils: 'services-schools/students', class: 'services-schools/students_per_teacher', student: 'spending-schools/current', bill: 'about-people-and-homes/property_tax' }, SINCE = changes(us, root);
+/** Leaves out the years that can't stand beside the newest one, because the count changed or another place joined this one. `own_` has the days that a state's own file marks. The students of fall
+    2025 are those of a school year that began in July, as the districts do that joined another one. */
 function settle(t, own_ = new Map()) {
-  for (const [id, rows] of t.rows) for (const [pk, r] of rows) { const { id: place } = places.get(pk), days = [...SINCE(COUNT[id] ?? '-', place), ...(own_.get(`${id}|${place}`) ?? [])]; if (!days.length) continue; const kept = new Set(comparable([...r.keys()], days)); for (const y of [...r.keys()]) if (!kept.has(y)) r.delete(y); }
+  for (const [id, rows] of t.rows) for (const [pk, r] of rows) { const { id: place } = places.get(pk), days = [...SINCE(COUNT[id] ?? '-', place), ...(own_.get(`${id}|${place}`) ?? [])]; if (!days.length) continue; const school = (y) => (id === 'pupils' ? `${y}-${String((Number(y) + 1) % 100).padStart(2, '0')}` : y), kept = new Set(comparable([...r.keys()].map(school), days)); for (const y of [...r.keys()]) if (!kept.has(school(y))) r.delete(y); }
 }
 /** What is counted the same way in the whole country. */
 function common(t, pks, all) {
@@ -125,7 +131,7 @@ function common(t, pks, all) {
         const counts = N[id].get(pk);
         /* What the FBI leaves out of its yearly tables isn't in a line, and a year in which one of the two counts can't be right says nothing about the other either. */
         const good = [...counts ?? []].filter(([, [, status]]) => status !== 'partial').sort(([a], [b]) => (a < b ? -1 : 1)).map(([y, [v, status, end]]) => {
-          if (y < '2022' || status === 'provisional' || noted(pk, 'results-crime/police_violent', y, 'likely_error') || noted(pk, 'results-crime/police_property', y, 'likely_error')) return undefined;
+          if (y < '2022' || status === 'provisional' || SHORT.has(`${places.get(pk).id}|${y}`) || noted(pk, 'results-crime/police_violent', y, 'likely_error') || noted(pk, 'results-crime/police_property', y, 'likely_error')) return undefined;
           const theirs = policeCount.test(`us/${measure}`) && served(noted(pk, measure, y, 'context') ?? '');
           const people = theirs ? theirs.people : at(pk, y, end);
           return few ? size && (() => t.put(`${id}-few`, BY.fbi, pk, y, v)) : people >= PEOPLE && (() => t.rate(id, BY.fbi, pk, y, v, people));
@@ -137,6 +143,7 @@ function common(t, pks, all) {
       for (const [y, [v]] of N.water.get(pk) ?? []) t.put('water', BY.epa, pk, y.slice(0, 4), v);
     }
     /* A county or a town that runs schools has these, too. */
+    for (const [y, [v]] of N.students.get(pk) ?? []) if (v) t.put('pupils', BY.schools, pk, y.slice(0, 4), v);
     for (const [y, [v]] of N.class.get(pk) ?? []) if (v >= 2 && v <= 60) t.put('class', BY.schools, pk, y, rate(v));
     for (const [y, [v]] of counted(N.student, pk)) t.put('student', BY.census, pk, y, money(v));
   }
@@ -144,7 +151,7 @@ function common(t, pks, all) {
 /** Which schools stand beside each other. A county that runs only a few of the schools in it, such as Harris County, Texas, never speaks for all of them, and what /ask doesn't compare
     isn't compared here: the rules are its own. */
 function fair(t) {
-  for (const id of ['class', 'student']) for (const pk of [...t.rows.get(id)?.keys() ?? []]) { const p = places.get(pk), pupils = newest(N.students, pk)?.[1] ?? 0; if (pupils < PUPILS || runsFew(p.kind, pupils, p.population) || (id === 'student' && sharesStudents(p.does))) t.drop(id, pk); }
+  for (const id of ['pupils', 'class', 'student']) for (const pk of [...t.rows.get(id)?.keys() ?? []]) { const p = places.get(pk), pupils = newest(N.students, pk)?.[1] ?? 0; if ((id !== 'pupils' && pupils < PUPILS) || runsFew(p.kind, pupils, p.population) || (id === 'student' && sharesStudents(p.does))) t.drop(id, pk); }
 }
 const newest = (rows, pk) => { const all = [...(rows.get(pk) ?? [])].sort(([a], [b]) => (a < b ? -1 : 1)).at(-1); return all && [all[0], all[1][0]]; };
 const at = (pk, period, end) => residents(N.people, yearOf(period, end), pk);
@@ -268,6 +275,10 @@ for (const state of states) {
       rowsMade += Object.keys(made.r).length; numbers += Object.values(made.r).flat().filter((x) => x !== null).length;
     }
   }
+  const apart = lists.schools.flatMap((pk, i) => (DOUBTED.has(places.get(pk).id) && file_.rows['class.schools']?.r[i] ? [i] : []));
+  if (apart.length) file_.apart = { 'class.schools': apart };
+  const below = Object.fromEntries(['city', 'town', 'county'].flatMap((pool) => { const n = LOW.filter((id) => id.startsWith(`${state}/`) && KIND_OF.get(id) === pool).length; return n && file_.rows[`bill.${pool}`] ? [[`bill.${pool}`, n]] : []; }));
+  if (Object.keys(below).length) file_.below = below;
   /* Who has too few of its size here. */
   for (const [pool, list] of Object.entries(lists)) for (const [i, pk] of list.entries()) {
     const n = sizeOf(pool, pk), like = n ? list.flatMap((o, k) => (sizeOf(pool, o) >= n / 2 && sizeOf(pool, o) <= n * 2 ? [k] : [])) : [], seat = ranked[pool].at.get(pk);

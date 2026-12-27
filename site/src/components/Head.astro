@@ -1,8 +1,7 @@
 ---
 import { websitesOf } from '../country/websites.ts';
 /* What goes in the head of every page. */
-import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.woff2?url';
-import franklin from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
+import letters from '../fonts/letters.js?url';
 import { site } from '../../site.config.ts';
 interface Props { title?: string; description: string; path: string; image?: string; imageAlt?: string; listed?: boolean; /** Runs under the phone's own bars. */ full?: boolean; /** On the night ground in both themes. */ night?: boolean }
 const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.mission} ${site.tagline}`, listed = true, full = false, night = false } = Astro.props;
@@ -17,8 +16,7 @@ const websites = websitesOf(Astro.props.path);
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 {listed ? <link rel="canonical" href={address} /> : <meta name="robots" content="noindex" />}
-<link rel="preload" href={besley} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={franklin} as="font" type="font/woff2" crossorigin />
+<script is:inline src={letters}></script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/share/icon.png" />
 <meta name="theme-color" content={night ? '#10231a' : '#dfe9da'} media="(prefers-color-scheme: light)" />

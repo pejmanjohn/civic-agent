@@ -18,7 +18,8 @@ export function gone({ card, does }: Pick<View, 'card' | 'does'>): RecordId[] {
 }
 /* ---------- the easiest good deed ---------- */
 
-/* Counties have boards, commissions, courts and councils. This is true of each. */
+/* Counties have boards, commissions, courts and councils, and a city can have a commission, as Dayton has. "Governing body" is true of each. The line to paste keeps the word that /next knows. */
+const body = (card: Pick<Card, 'kind'>) => (card.kind === 'county' ? 'governing board' : 'governing body');
 const board = (card: Pick<Card, 'kind'>) => (card.kind === 'county' ? 'governing board' : 'council'), home = (card: Pick<Card, 'kind'>) => (card.kind === 'county' ? 'county' : card.kind === 'town' ? 'town' : 'city');
 const EASY: Partial<Record<RecordId, { what: (whose: string) => string; ask: (who: string) => string; time: string }>> = {
   meetings: { what: (w) => `The meeting calendar of ${w}`, ask: (w) => `${w} meetings`, time: 'five minutes' },
@@ -29,14 +30,14 @@ const EASY: Partial<Record<RecordId, { what: (whose: string) => string; ask: (wh
     no program can, or where it is all here. `says` and `how` are finished HTML, and `line` is plain text. */
 export function offer(v: Pick<View, 'card' | 'stateName'>): { record: RecordId; says: string; how: string; line: string } | undefined {
   const { card } = v, r = card.easy?.[0], e = r && EASY[r];
-  return e && { record: r, says: `${esc(e.what(`${its(card.name)} ${board(card)}`))} can be here in ${e.time}.`, how: `A program reads it from the ${home(card)}’s own site, now and every day after that. An AI agent only has to start it once.`, line: promptFor(full(card, v.stateName), e.ask(board(card))) };
+  return e && { record: r, says: `${esc(e.what(`${its(card.name)} ${body(card)}`))} can be here in ${e.time}.`, how: `A program reads it from the ${home(card)}’s own site, now and every day after that. An AI agent only has to start it once.`, line: promptFor(full(card, v.stateName), e.ask(board(card))) };
 }
 
 /** What to call it when asking for it: "the budget", "council votes". */
 export const asked = (r: RecordId) => record(r).ask ?? thing(r);
 const bare = (r: RecordId) => asked(r).replace(/^the /, '');
-/** A school district and a county have no council. The line to paste keeps the word that /next knows. */
-const named = (r: RecordId, { kind }: Pick<Card, 'kind'>) => (r === 'laws' && (kind === 'school' || kind === 'county') ? 'board votes' : bare(r));
+/** A school district and a county have no council, and not every city has one. */
+const named = (r: RecordId, { kind }: Pick<Card, 'kind'>) => (r === 'laws' ? (kind === 'school' || kind === 'county' ? 'board votes' : 'votes in public meetings') : bare(r));
 
 /** Most people who read about their town won't add to it, and six of six would skip this. So it is one closed line, for those who will. */
 export const helping = (says: string, first: RecordId | '', box: string, send: string, more = '') => `<details class="fold" data-give="${first}"><summary>${says}</summary>${box}<p class="ways" data-ways><a href="${send}" data-send-page>No agent? Send us the page</a></p>${more}</details>`;

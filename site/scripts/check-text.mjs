@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { MEASURES } from '../src/country/explore.ts';
 import { gzipSync } from 'node:zlib';
 import { onDay, sitesIn, withoutSites } from '../src/country/gate.ts';
 import { termDay } from '../src/country/seats.ts';
@@ -23,6 +24,8 @@ const BAD = [
   [/\*\*|\]\(/, 'raw markup'], [/(?<![\d.,+\u2212])1 (cities|counties|places|years|districts|students|residents|days|months|sources)\b/, 'one of many'], [/\$-|--\d|\+\$0\b(?!\.\d)/, 'a badly signed amount'], [/[a-z] {2,}[a-z]|[a-z\d] +[.,;](?=\s)/, 'a stray space'],
 ];
 const drawn = new Set(new DatabaseSync(resolve(import.meta.dirname, '..', process.env.US_DB ?? '../build/us.db'), { readOnly: true }).prepare('SELECT id FROM places WHERE active = 1').all().map((p) => `/${p.id}`));
+/** The numbers of the explorer on each page. "#tax-bill/in-2024/ohio" is a view of one of them, and not a heading. */
+const views = new Map(), KEYS = new Map(MEASURES.map((m) => [m.id, m.key]));
 const problems = [], ids = new Map(), sizes = new Map(), links = [];
 /* Code keeps its own spacing. */
 const read = (html) => html.replace(/<(script|style|pre)\b[\s\S]*?<\/\1>/g, ' ');
@@ -63,10 +66,13 @@ for (const file of files) {
   const here = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]), twice = here.find((id, i) => here.indexOf(id) !== i);
   if (twice) say(`two things have the id ${twice}`);
   ids.set(page, new Set(here));
+  views.set(page, new Set([...html.matchAll(/class="ex-tile"[^>]*data-m="([a-z-]+)"/g)].map(([, m]) => KEYS.get(m))));
   for (const [, href] of body.matchAll(/\s(?:href|data-href)="(\/[^"]*|#[^"]*)"/g)) links.push([page, href.startsWith('#') ? page + href : href]);
   /* The page, its styles and its scripts, compressed, without fonts. */
   const assets = new Set([...html.matchAll(/(?:href|src)="(\/_a\/[^"]+\.(?:css|js))"/g)].map((m) => m[1]));
   for (const a of [...assets]) if (a.endsWith('.js')) for (const [, more] of readFileSync(join(root, a), 'utf8').matchAll(/from"\.\/([^"]+\.js)"/g)) assets.add(`/_a/${more}`);
+  /* The fonts have never counted here. They were two files of 66 KB, and now they are a script of 49 KB (scripts/fonts.py). */
+  for (const a of assets) if (/\/letters\.[^/]*js$/.test(a)) assets.delete(a);
   const size = gzipSync(html).length + [...assets].reduce((n, a) => n + weigh(join(root, a)), 0);
   if (size > heaviest[0]) heaviest = [size, page];
   if (size > LIMIT) say(`${Math.round(size / 1024)} KB compressed`);
@@ -83,7 +89,7 @@ for (const [page, href] of links) {
   /* The Worker draws who decides things in a town. */
   else if (at.startsWith('/who/')) { if (!drawn.has(at.slice(4))) problems.push(`${page}: no place at ${at}`); }
   else if (!ids.has(at)) { if (!existsSync(join(root, at)) || !statSync(join(root, at)).isFile()) problems.push(`${page}: no page at ${at}`); }
-  else if (hash && !ids.get(at).has(hash)) problems.push(`${page}: nothing called #${hash} on ${at}`);
+  else if (hash && !ids.get(at).has(hash) && !(hash.includes('/') && views.get(at)?.has(hash.split('/')[0]))) problems.push(`${page}: nothing called #${hash} on ${at}`);
 }
 const each = [...new Set(problems)];
 if (each.length) { console.error(each.slice(0, 80).join('\n')); if (each.length > 80) console.error(`and ${each.length - 80} more`); process.exit(1); }

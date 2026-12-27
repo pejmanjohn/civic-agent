@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ownRows } from '../../../mcp/src/corrected.ts';
+import { isCode } from './official.ts';
 import { rows } from './db.ts';
 import type { RecordId } from './types.ts';
 import { day, num } from './words.ts';
@@ -49,7 +50,7 @@ export const github = (name?: string) => (name && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0
 const KIND_OF: [RegExp, string][] = [[/minutes/, 'Minutes'], [/agenda/, 'Agenda'], [/book/, 'Budget book'], [/budget/, 'Budget'], [/audit|acfr|cafr|financial/, 'Financial report'], [/ordinance|resolution/, 'Ordinance'], [/report/, 'Report'], [/rates?/, 'Tax rates']];
 /** What a person would call a document: "Minutes, September 14, 2026" or "Budget book, 2027". Never the name of our own file. */
 export function docName(s: Source, id: string): string {
-  const what = KIND_OF.find(([test]) => test.test(id))?.[1] ?? 'Document', dates = [...new Set(s.entries.filter((e) => e.doc === id).map((e) => e.date).filter(Boolean))], [year] = /(?:19|20)\d\d(?:-\d\d(?!\d))?/.exec(id) ?? [];
+  const url = s.proof.documents?.find((d) => d.id === id)?.url ?? '', what = isCode(url) ? 'Data file' : KIND_OF.find(([test]) => test.test(id))?.[1] ?? 'Document', dates = [...new Set(s.entries.filter((e) => e.doc === id).map((e) => e.date).filter(Boolean))], [year] = /(?:19|20)\d\d(?:-\d\d(?!\d))?/.exec(id) ?? [];
   return dates.length === 1 ? `${what}, ${day(dates[0])}` : year ? `${what}, ${year}` : what;
 }
 

@@ -1,0 +1,890 @@
+town	inside
+in/aboite-township	city
+in/adams-township-allen-county	city city
+in/adams-township-decatur-county	town
+in/adams-township-madison-county	city town
+in/adams-township-parke-county	town
+in/adams-township-ripley-county	city town
+in/adams-township-warren-county	town
+in/addison-township	city
+in/albion-township	town
+in/allen-township-miami-county	town
+in/allen-township-noble-county	city town
+in/anderson-township-madison-county	city town town town town
+in/armstrong-township	town
+in/bainbridge-township	city
+in/barr-township	town town
+in/barton-township	town town
+in/baugo-township	city
+in/bean-blossom-township	town town
+in/bear-creek-township	town
+in/beaver-township-newton-county	town
+in/benton-township-elkhart-county	town
+in/bethel-township	town
+in/big-creek-township	town
+in/black-township	city
+in/bloomfield-township	town
+in/bloomington-township	city
+in/blue-river-township-harrison-county	town
+in/blue-river-township-henry-county	town
+in/blue-river-township-johnson-county	town
+in/bolivar-township	town
+in/boon-township	city town
+in/boone-township-cass-county	town
+in/boone-township-crawford-county	town
+in/boone-township-dubois-county	city
+in/boone-township-harrison-county	town
+in/boone-township-porter-county	town
+in/boston-township	town
+in/bourbon-township	town
+in/brandywine-civil-township	city town
+in/brazil-township	city
+in/brookville-township	town
+in/brown-township-hancock-county	town town
+in/brown-township-hendricks-county	town town
+in/brown-township-montgomery-county	town town
+in/brown-township-morgan-county	town town
+in/brown-township-washington-county	town town
+in/brownstown-township	town
+in/buck-creek-township	town town
+in/burlington-township	town
+in/busseron-township	town
+in/cain-township	town
+in/calumet-township	city town
+in/carpenter-township	town
+in/carr-township-clark-county	town
+in/carr-township-jackson-county	town
+in/carter-township	town town
+in/cass-township-dubois-county	town
+in/cass-township-greene-county	town
+in/cass-township-laporte-county	town
+in/cass-township-sullivan-county	town
+in/cedar-creek-township-allen-county	town town
+in/cedar-creek-township-lake-county	town town
+in/center-township-benton-county	town
+in/center-township-boone-county	city town
+in/center-township-clinton-county	city
+in/center-township-dearborn-county	city
+in/center-township-delaware-county	city
+in/center-township-gibson-county	town
+in/center-township-grant-county	city city
+in/center-township-hancock-county	city
+in/center-township-hendricks-county	town
+in/center-township-howard-county	city
+in/center-township-jennings-county	city
+in/center-township-lake-county	city town town
+in/center-township-laporte-county	city
+in/center-township-marion-county	city city
+in/center-township-marshall-county	city
+in/center-township-martin-county	town
+in/center-township-porter-county	city
+in/center-township-ripley-county	town
+in/center-township-starke-county	city
+in/center-township-union-county	town
+in/center-township-vanderburgh-county	city town
+in/center-township-wayne-county	city town
+in/centre-township	city
+in/charlestown-township	city city
+in/chester-township-wabash-county	town
+in/chester-township-wells-county	town
+in/cicero-township	city
+in/clark-township-johnson-county	city
+in/clark-township-montgomery-county	town
+in/clay-township-bartholomew-county	city
+in/clay-township-cass-county	city
+in/clay-township-dearborn-county	town
+in/clay-township-hamilton-county	city
+in/clay-township-hendricks-county	town town
+in/clay-township-howard-county	city
+in/clay-township-kosciusko-county	town
+in/clay-township-lagrange-county	town
+in/clay-township-morgan-county	town town
+in/clay-township-spencer-county	town
+in/clay-township-st-joseph-county	city city town town
+in/clay-township-wayne-county	town
+in/clear-lake-township	town
+in/clearspring-township	town
+in/cleveland-township-elkhart-county	city
+in/cleveland-township-whitley-county	town
+in/clinton-township-elkhart-county	town
+in/clinton-township-laporte-county	town
+in/clinton-township-vermillion-county	city town town
+in/cloverdale-township	town
+in/coal-creek-township	town town
+in/columbia-township-gibson-county	city town
+in/columbia-township-whitley-county	city
+in/columbus-township	city
+in/concord-township-dekalb-county	town
+in/concord-township-elkhart-county	city city
+in/connersville-township	city
+in/coolspring-township	city town
+in/curry-township	town town
+in/dallas-township	town
+in/davis-township-starke-county	town
+in/decatur-township	city
+in/deer-creek-township-carroll-county	city
+in/delaware-township-delaware-county	town
+in/delaware-township-hamilton-county	city city
+in/dewey-township	town
+in/dick-johnson-township	city
+in/duck-creek-township	city
+in/dudley-township	town
+in/eden-township	town
+in/eel-river-township-allen-county	town
+in/eel-river-township-hendricks-county	town town
+in/eel-township	city
+in/elkhart-township-elkhart-county	city
+in/elmore-township	town
+in/etna-township	town
+in/eugene-township	town
+in/fairfield-township-tippecanoe-county	city
+in/fairmount-township	town town
+in/fairplay-township	town
+in/fairview-township	town
+in/fall-creek-township-hamilton-county	city city
+in/fall-creek-township-henry-county	town
+in/fall-creek-township-madison-county	city town
+in/ferdinand-township	town
+in/flat-rock-township	town
+in/florida-township	town
+in/franklin-township-dekalb-county	town
+in/franklin-township-grant-county	city town
+in/franklin-township-harrison-county	town
+in/franklin-township-hendricks-county	town
+in/franklin-township-henry-county	town town
+in/franklin-township-johnson-county	city town
+in/franklin-township-kosciusko-county	town
+in/franklin-township-marion-county	city city
+in/franklin-township-montgomery-county	town
+in/franklin-township-putnam-county	town
+in/franklin-township-randolph-county	town
+in/franklin-township-ripley-county	town
+in/franklin-township-wayne-county	town
+in/fremont-township	town
+in/french-lick-township	town town
+in/georgetown-township	town
+in/german-township-bartholomew-county	town
+in/german-township-marshall-county	town
+in/german-township-st-joseph-county	city
+in/german-township-vanderburgh-county	town
+in/gibson-township	town
+in/gill-township	town
+in/grant-township-benton-county	town
+in/grant-township-dekalb-county	town
+in/grant-township-greene-county	town
+in/grant-township-newton-county	town
+in/grass-township	town
+in/green-township-madison-county	town town town
+in/green-township-marshall-county	town
+in/green-township-randolph-county	town
+in/greencastle-township	city
+in/greensboro-township	town town town
+in/greenville-township	town
+in/greer-township	town
+in/guilford-township	town
+in/haddon-township	town
+in/halbert-township	town
+in/hamilton-township-delaware-county	city town
+in/hamilton-township-sullivan-county	city
+in/hammond-township	town
+in/hanover-township-jefferson-county	town
+in/hanover-township-lake-county	town town
+in/hanover-township-shelby-county	town
+in/harmony-township-posey-county	town
+in/harris-township	city
+in/harrison-township-bartholomew-county	city
+in/harrison-township-blackford-county	city
+in/harrison-township-clay-county	town
+in/harrison-township-dearborn-county	town
+in/harrison-township-delaware-county	city
+in/harrison-township-elkhart-county	city town
+in/harrison-township-fayette-county	city
+in/harrison-township-harrison-county	town
+in/harrison-township-henry-county	town
+in/harrison-township-howard-county	city
+in/harrison-township-knox-county	town
+in/harrison-township-kosciusko-county	town
+in/harrison-township-spencer-county	town
+in/harrison-township-vigo-county	city
+in/harrison-township-wells-county	city town town
+in/hart-township	town
+in/haw-creek-township	town town
+in/helt-township	town
+in/henry-township-fulton-county	town
+in/henry-township-henry-county	city
+in/hensley-township	town
+in/heth-township	town
+in/hickory-grove-township	town
+in/highland-township-franklin-county	town
+in/highland-township-vermillion-county	town
+in/hobart-township	city city city town
+in/honey-creek-township-howard-county	town
+in/honey-creek-township-vigo-county	city
+in/honey-creek-township-white-county	town
+in/howard-township-howard-county	city
+in/huntington-township	city
+in/iroquois-township	town
+in/jackson-township-blackford-county	city
+in/jackson-township-boone-county	town town
+in/jackson-township-carroll-county	town
+in/jackson-township-cass-county	town
+in/jackson-township-clay-county	city
+in/jackson-township-dekalb-county	city
+in/jackson-township-fountain-county	town
+in/jackson-township-hamilton-county	town town town
+in/jackson-township-harrison-county	town
+in/jackson-township-huntington-county	town
+in/jackson-township-jackson-county	city
+in/jackson-township-kosciusko-county	town
+in/jackson-township-miami-county	town town
+in/jackson-township-morgan-county	town
+in/jackson-township-newton-county	town
+in/jackson-township-porter-county	town
+in/jackson-township-putnam-county	town
+in/jackson-township-ripley-county	town
+in/jackson-township-shelby-county	town
+in/jackson-township-spencer-county	town
+in/jackson-township-sullivan-county	town
+in/jackson-township-wayne-county	town town town town
+in/jackson-township-white-county	town
+in/jefferson-township-allen-county	city
+in/jefferson-township-boone-county	city
+in/jefferson-township-carroll-county	town
+in/jefferson-township-dubois-county	town
+in/jefferson-township-elkhart-county	city city
+in/jefferson-township-grant-county	town town
+in/jefferson-township-greene-county	town
+in/jefferson-township-henry-county	town
+in/jefferson-township-huntington-county	town
+in/jefferson-township-kosciusko-county	city
+in/jefferson-township-miami-county	town
+in/jefferson-township-newton-county	town
+in/jefferson-township-switzerland-county	town
+in/jefferson-township-tipton-county	town
+in/jefferson-township-wayne-county	town
+in/jefferson-township-wells-county	town
+in/jeffersonville-township	city town
+in/jennings-township-crawford-county	town
+in/jennings-township-scott-county	city
+in/johnson-township-gibson-county	town
+in/johnson-township-knox-county	town
+in/johnson-township-lagrange-county	town
+in/johnson-township-ripley-county	town
+in/kankakee-township-laporte-county	city
+in/keener-township	town
+in/kelso-township	town
+in/kent-township	town
+in/keyser-township	city city town
+in/kirklin-township	town
+in/knight-township	city
+in/lafayette-township-allen-county	town
+in/lafayette-township-madison-county	city town
+in/lagro-township	town
+in/lake-township-kosciusko-county	town
+in/lancaster-township-huntington-county	town
+in/lancaster-township-jefferson-county	town
+in/lancaster-township-wells-county	city
+in/laughery-township	city
+in/lauramie-township	town
+in/laurel-township	town
+in/lawrence-township	city city
+in/lawrenceburg-township	city city
+in/liberty-township-crawford-county	town
+in/liberty-township-delaware-county	town
+in/liberty-township-fulton-county	town
+in/liberty-township-hendricks-county	town town
+in/liberty-township-howard-county	town
+in/liberty-township-porter-county	town
+in/liberty-township-st-joseph-county	town
+in/liberty-township-tipton-county	town
+in/liberty-township-wabash-county	town
+in/liberty-township-warren-county	town
+in/liberty-township-wells-county	town
+in/licking-township	city town
+in/lincoln-township-hendricks-county	town
+in/lincoln-township-st-joseph-county	town
+in/locke-township	city
+in/logan-township-fountain-county	city
+in/lost-creek-township	city town
+in/luce-township	town
+in/madison-township-clinton-county	town
+in/madison-township-daviess-county	town
+in/madison-township-dubois-county	city
+in/madison-township-jay-county	town
+in/madison-township-jefferson-county	city
+in/madison-township-montgomery-county	town
+in/madison-township-tipton-county	city
+in/madison-township-washington-county	town
+in/marion-township-decatur-county	town
+in/marion-township-jasper-county	city
+in/marion-township-lawrence-county	city
+in/marion-township-putnam-county	town
+in/marion-township-shelby-county	city
+in/maumee-township	city
+in/michigan-township-clinton-county	town
+in/michigan-township-laporte-county	city town town town town
+in/middle-township	town town
+in/middlebury-township	town
+in/milan-township	city
+in/mill-township	city city city
+in/millcreek-township	town
+in/millgrove-township	town
+in/milton-township	town
+in/monon-township	town
+in/monroe-township-adams-county	city town
+in/monroe-township-allen-county	town
+in/monroe-township-carroll-county	town
+in/monroe-township-grant-county	city city
+in/monroe-township-madison-county	city town
+in/monroe-township-morgan-county	town
+in/monroe-township-pike-county	town
+in/monroe-township-pulaski-county	town
+in/monroe-township-putnam-county	town
+in/monroe-township-randolph-county	town town
+in/montgomery-township-gibson-county	town
+in/morgan-township-harrison-county	town
+in/needham-township	city
+in/new-albany-township	city
+in/new-durham-township	town
+in/new-garden-township	town
+in/newbury-township	town
+in/newton-township	city
+in/niles-township	town
+in/nineveh-township	town town
+in/noble-township-cass-county	city
+in/noble-township-shelby-county	town
+in/noble-township-wabash-county	city
+in/noblesville-township	city
+in/north-township-lake-county	city city city town town
+in/north-township-marshall-county	town
+in/oak-grove-township	town
+in/ohio-township-spencer-county	city
+in/ohio-township-warrick-county	town town
+in/olive-township-elkhart-county	town
+in/olive-township-st-joseph-county	town
+in/orange-township-fayette-county	town
+in/orange-township-noble-county	town town
+in/oregon-township-starke-county	town
+in/orleans-township	town
+in/osolo-township	city
+in/otsego-township	town
+in/otter-creek-township-ripley-county	town
+in/paoli-township	town
+in/patoka-township-dubois-county	city
+in/patoka-township-gibson-county	city
+in/patoka-township-pike-county	town
+in/paw-paw-township	town
+in/penn-township-jay-county	town
+in/penn-township-parke-county	town
+in/penn-township-st-joseph-county	city city town
+in/perry-township-allen-county	city town
+in/perry-township-clinton-county	town
+in/perry-township-marion-county	city city city town
+in/perry-township-martin-county	city town
+in/perry-township-monroe-county	city
+in/perry-township-noble-county	city
+in/perry-township-tippecanoe-county	city
+in/perry-township-vanderburgh-county	city
+in/perry-township-wayne-county	town
+in/peru-township	city
+in/pierce-township	town
+in/pigeon-township-vanderburgh-county	city
+in/pike-township-marion-county	city town
+in/pike-township-warren-county	town
+in/pine-township-porter-county	town town
+in/pipe-creek-township-madison-county	city town
+in/pipe-creek-township-miami-county	town
+in/plain-township	city town
+in/pleasant-township-allen-county	city
+in/pleasant-township-grant-county	city town
+in/pleasant-township-johnson-county	city city town town
+in/pleasant-township-laporte-county	city
+in/pleasant-township-porter-county	town
+in/pleasant-township-steuben-county	city
+in/polk-township-huntington-county	town
+in/polk-township-washington-county	town
+in/portage-township-porter-county	city town
+in/portage-township-st-joseph-county	city
+in/posey-township-clay-county	town
+in/posey-township-harrison-county	town
+in/posey-township-switzerland-county	town
+in/prairie-township-henry-county	town town
+in/prairie-township-white-county	town
+in/princeton-township	town
+in/randolph-township-ohio-county	city
+in/ray-township-franklin-county	city town
+in/ray-township-morgan-county	town
+in/redding-township	city
+in/reeve-township	town
+in/reserve-township	town
+in/richland-township-benton-county	town
+in/richland-township-dekalb-county	town
+in/richland-township-fountain-county	town town
+in/richland-township-grant-county	town
+in/richland-township-greene-county	town
+in/richland-township-jay-county	city town
+in/richland-township-madison-county	city
+in/richland-township-monroe-county	city town
+in/richland-township-whitley-county	town
+in/riley-township	city town
+in/ripley-township-montgomery-county	town
+in/ripley-township-rush-county	town
+in/robb-township	town
+in/rochester-township	city
+in/rock-creek-township-huntington-county	town
+in/rockcreek-township	town town
+in/root-township	city
+in/ross-township-clinton-county	town
+in/ross-township-lake-county	city city town
+in/rushville-township	city
+in/russell-township	town
+in/salamonie-township	town
+in/salem-township-delaware-county	town town
+in/salem-township-pulaski-county	town
+in/salem-township-steuben-county	town
+in/salt-creek-township-decatur-county	town
+in/sand-creek-township-bartholomew-county	town
+in/sand-creek-township-decatur-county	town
+in/scipio-township-laporte-county	city
+in/scott-township-montgomery-county	town town
+in/scott-township-steuben-county	city
+in/scott-township-vanderburgh-county	town
+in/seward-township	town
+in/shawswick-township	city town
+in/sheffield-township	city town
+in/shelby-township-shelby-county	city
+in/shelby-township-tippecanoe-county	town
+in/silver-creek-township	town town
+in/sims-township	town
+in/skelton-township	town
+in/smith-township-posey-county	town
+in/smith-township-whitley-county	town
+in/smithfield-township	town town
+in/sparta-township-dearborn-county	town
+in/sparta-township-noble-county	town
+in/spencer-township-harrison-county	town
+in/spiceland-township	town town
+in/springfield-township-franklin-county	town
+in/springfield-township-laporte-county	town
+in/st-john-township	city town town town town
+in/st-joseph-township	city city
+in/steele-township	town
+in/steen-township	town
+in/sterling-township	town
+in/steuben-township-steuben-county	town town
+in/stockton-township	city
+in/stoney-creek-township-henry-county	town
+in/stony-creek-township	town
+in/sugar-creek-township-boone-county	town
+in/sugar-creek-township-hancock-county	town town town
+in/sugar-creek-township-vigo-county	town
+in/sugar-ridge-township	town
+in/taylor-township-howard-county	city
+in/tippecanoe-township-kosciusko-county	town
+in/tippecanoe-township-pulaski-county	town
+in/tippecanoe-township-tippecanoe-county	city town
+in/tipton-township	town town
+in/troy-township-fountain-county	city
+in/troy-township-perry-county	city city town
+in/turkey-creek-township	town
+in/union-township-dekalb-county	city
+in/union-township-delaware-county	town
+in/union-township-elkhart-county	city
+in/union-township-fulton-county	town
+in/union-township-gibson-county	town
+in/union-township-hendricks-county	town
+in/union-township-huntington-county	town
+in/union-township-johnson-county	town
+in/union-township-laporte-county	town
+in/union-township-madison-county	city town
+in/union-township-marshall-county	town
+in/union-township-montgomery-county	city town
+in/union-township-randolph-county	town town
+in/union-township-rush-county	town
+in/union-township-st-joseph-county	town
+in/union-township-tippecanoe-county	town
+in/union-township-union-county	town
+in/union-township-wells-county	town town town
+in/union-township-white-county	city
+in/union-township-whitley-county	city
+in/utica-township	city town
+in/van-buren-township-clay-county	town town town
+in/van-buren-township-fountain-county	town
+in/van-buren-township-grant-county	town
+in/van-buren-township-kosciusko-county	town
+in/van-buren-township-madison-county	town
+in/van-buren-township-monroe-county	city
+in/van-buren-township-shelby-county	town
+in/vermillion-township	town
+in/vernon-township-hancock-county	town town
+in/vernon-township-jackson-county	town
+in/vernon-township-jennings-county	city town
+in/vienna-township	city
+in/vigo-township	city town town
+in/vincennes-township	city
+in/wabash-township-adams-county	city town
+in/wabash-township-parke-county	town town
+in/wabash-township-tippecanoe-county	city
+in/walnut-township-marshall-county	town
+in/walnut-township-montgomery-county	town
+in/ward-township	town
+in/warren-township-marion-county	city town town
+in/washington-township-adams-county	city town
+in/washington-township-allen-county	city
+in/washington-township-boone-county	city
+in/washington-township-brown-county	town
+in/washington-township-cass-county	city
+in/washington-township-clinton-county	city
+in/washington-township-daviess-county	city
+in/washington-township-decatur-county	city
+in/washington-township-delaware-county	town
+in/washington-township-elkhart-county	city town
+in/washington-township-grant-county	city
+in/washington-township-greene-county	town
+in/washington-township-harrison-county	town
+in/washington-township-hendricks-county	town town town town
+in/washington-township-knox-county	city town
+in/washington-township-kosciusko-county	town
+in/washington-township-laporte-county	town
+in/washington-township-marion-county	city town town town town town town town
+in/washington-township-miami-county	city
+in/washington-township-morgan-county	city
+in/washington-township-owen-county	town
+in/washington-township-parke-county	town
+in/washington-township-pike-county	city
+in/washington-township-porter-county	city
+in/washington-township-randolph-county	town
+in/washington-township-ripley-county	town
+in/washington-township-warren-county	town
+in/washington-township-washington-county	city
+in/washington-township-wayne-county	town
+in/wayne-township-allen-county	city
+in/wayne-township-bartholomew-county	city town
+in/wayne-township-hamilton-county	city
+in/wayne-township-henry-county	town
+in/wayne-township-huntington-county	town
+in/wayne-township-jay-county	city
+in/wayne-township-kosciusko-county	city town
+in/wayne-township-marion-county	city town town
+in/wayne-township-montgomery-county	town
+in/wayne-township-noble-county	city
+in/wayne-township-owen-county	town
+in/wayne-township-randolph-county	city
+in/wayne-township-starke-county	town
+in/wayne-township-wayne-county	city town
+in/wea-township	city
+in/webster-township-harrison-county	town
+in/west-creek-township	town town town
+in/westchester-township	city town town town town
+in/westfield-washington-township	city city
+in/wheatfield-township	town
+in/whiskey-run-township	town
+in/white-post-township	town
+in/white-river-township-gibson-county	town town
+in/white-river-township-johnson-county	city town
+in/white-river-township-randolph-county	city
+in/wildcat-township	town
+in/wilmington-township	city
+in/winfield-township	town
+in/wood-township	town
+in/worth-township	town
+in/wright-township	city
+mi/adams-township-hillsdale-county	village
+mi/adams-township-houghton-county	village
+mi/addison-township	village
+mi/aetna-township-mecosta-county	village
+mi/akron-township	village
+mi/allen-township	village
+mi/allouez-township	village
+mi/almira-township	village
+mi/almont-township	village
+mi/ann-arbor-township	village
+mi/antwerp-township	village village village
+mi/armada-township	village
+mi/ash-township	village
+mi/athens-township	village
+mi/atlas-township	village
+mi/banks-township	village
+mi/baraga-township	village
+mi/baroda-township	village
+mi/bear-lake-township-manistee-county	village
+mi/bellevue-township	village
+mi/benzonia-township	village village
+mi/berlin-township-monroe-county	village village
+mi/berrien-township	village village
+mi/bingham-township-huron-county	village
+mi/birch-run-township	village
+mi/blissfield-township	village
+mi/bloomingdale-township	village
+mi/blumfield-township	village
+mi/boon-township	village
+mi/boston-township	village
+mi/boyne-valley-township	village
+mi/brady-township-kalamazoo-county	village
+mi/brady-township-saginaw-county	village
+mi/brandon-township	village
+mi/brant-township	village
+mi/bridgehampton-township	village
+mi/brookfield-township-huron-county	village
+mi/broomfield-township	village
+mi/bruce-township-macomb-county	village
+mi/burdell-township	village
+mi/burlington-township-calhoun-county	village village
+mi/burlington-township-lapeer-county	village
+mi/burns-township	village
+mi/burr-oak-township	village
+mi/bushnell-township	village
+mi/caledonia-township-kent-county	village
+mi/calumet-township	village village village
+mi/cambridge-township	village
+mi/camden-township	village village
+mi/campbell-township	village
+mi/carlton-township	village
+mi/case-township	village
+mi/casnovia-township	village
+mi/castleton-township	village
+mi/cato-township	village
+mi/central-lake-township	village
+mi/charleston-township	village
+mi/chesaning-township	village
+mi/clayton-township-genesee-county	village
+mi/cleon-township	village
+mi/climax-township	village
+mi/clinton-township-lenawee-county	village
+mi/coe-township	village
+mi/colfax-township-benzie-county	village
+mi/colon-township	village
+mi/columbia-township-jackson-county	village village
+mi/columbia-township-tuscola-county	village
+mi/columbia-township-van-buren-county	village
+mi/commerce-township	village
+mi/concord-township	village
+mi/constantine-township	village
+mi/corwith-township	village
+mi/custer-township-mason-county	village
+mi/daggett-township	village
+mi/dallas-township	village
+mi/dalton-township	village
+mi/day-township	village
+mi/decatur-township	village
+mi/deep-river-township	village
+mi/deerfield-township-lenawee-county	village
+mi/deerfield-township-mecosta-county	village
+mi/delaware-township	village
+mi/denmark-township	village
+mi/denver-township-newaygo-county	village
+mi/detour-township	village
+mi/dover-township-lenawee-county	village
+mi/dryden-township	village
+mi/dundee-township	village
+mi/duplain-township	village
+mi/dwight-township	village
+mi/eagle-township	village
+mi/elba-township-gratiot-county	village
+mi/elk-rapids-township	village
+mi/elk-township-sanilac-county	village
+mi/elkland-township	village
+mi/ellsworth-township	village
+mi/elmwood-township-tuscola-county	village
+mi/emmett-township-st-clair-county	village
+mi/empire-township	village
+mi/essex-township	village
+mi/evergreen-township-montcalm-county	village
+mi/exeter-township	village
+mi/fairgrove-township	village village
+mi/fairplain-township	village
+mi/fife-lake-township	village
+mi/forest-home-township	village
+mi/forest-township-genesee-county	village village
+mi/fork-township	village
+mi/free-soil-township	village
+mi/fremont-township-tuscola-county	village
+mi/fruitport-township	village
+mi/fulton-township	village
+mi/gaines-township-genesee-county	village
+mi/galien-township	village
+mi/garden-township	village
+mi/gilmore-township-benzie-county	village
+mi/grant-township-oceana-county	village village
+mi/grass-lake-township	village
+mi/green-township-alpena-county	village
+mi/gustin-township	village
+mi/handy-township	village
+mi/hanover-township-jackson-county	village
+mi/hanover-township-wexford-county	village
+mi/hawes-township	village
+mi/hazelton-township	village
+mi/hersey-township	village
+mi/higgins-township	village
+mi/hillman-township	village
+mi/holly-township	village
+mi/home-township-montcalm-county	village
+mi/homer-township-calhoun-county	village
+mi/homestead-township	village
+mi/hopkins-township	village
+mi/hudson-township-lenawee-county	village
+mi/ingham-township	village
+mi/ionia-township	village
+mi/irving-township	village
+mi/isabella-township	village
+mi/jerome-township	village
+mi/jonesfield-township	village
+mi/kalkaska-township	village
+mi/kearney-township	village
+mi/kingston-township	village
+mi/koylton-township	village
+mi/la-grange-township	village
+mi/lanse-township	village
+mi/lawrence-township	village
+mi/le-roy-township	village
+mi/leavitt-township	village
+mi/lebanon-township	village
+mi/leelanau-township	village
+mi/lenox-township	village
+mi/leroy-township-ingham-county	village
+mi/lexington-township	village
+mi/lincoln-township-berrien-county	village
+mi/lincoln-township-huron-county	village
+mi/littlefield-township	village
+mi/lockport-township	village
+mi/lyons-township	village village village
+mi/mackinaw-township	village
+mi/mancelona-township	village
+mi/manchester-township	village
+mi/manistee-township	village
+mi/maple-grove-township-barry-county	village
+mi/maple-grove-township-manistee-county	village
+mi/maple-river-township	village
+mi/marathon-township	village village
+mi/marcellus-township	village
+mi/marion-township-osceola-county	village
+mi/marion-township-sanilac-county	village
+mi/martin-township	village
+mi/mason-township-arenac-county	village
+mi/mastodon-township	village
+mi/mckinley-township-emmet-county	village
+mi/mcmillan-township-luce-county	village
+mi/mecosta-township	village
+mi/mendon-township	village
+mi/metamora-township	village
+mi/milford-township	village
+mi/millington-township	village
+mi/minden-township	village
+mi/morton-township	village
+mi/mussey-township	village
+mi/nadeau-township	village
+mi/nelson-township	village
+mi/new-buffalo-township	village village
+mi/newfield-township	village
+mi/newkirk-township	village
+mi/north-branch-township	village
+mi/north-plains-township	village
+mi/nottawa-township-st-joseph-county	village
+mi/nunda-township	village
+mi/odessa-township	village
+mi/oliver-township-huron-county	village
+mi/onekama-township	village
+mi/ontonagon-township	village
+mi/ontwa-township	village
+mi/orion-township	village
+mi/oronoko-township	village
+mi/oxford-township	village
+mi/palmyra-township	village
+mi/paradise-township	village
+mi/parma-township	village
+mi/paw-paw-township	village
+mi/penn-township	village
+mi/pentwater-township	village
+mi/perry-township	village
+mi/pierson-township	village
+mi/pipestone-township	village
+mi/pleasant-plains-township	village
+mi/port-austin-township	village
+mi/posen-township	village
+mi/putnam-township	village
+mi/quincy-township-branch-county	village
+mi/ravenna-township	village
+mi/ray-township	village
+mi/reynolds-township	village
+mi/richland-township-kalamazoo-county	village
+mi/richland-township-ogemaw-county	village
+mi/ridgeway-township	village
+mi/riga-township	village
+mi/rock-river-township	village
+mi/rollin-township	village
+mi/ross-township	village
+mi/roxand-township	village
+mi/rubicon-township	village
+mi/sandstone-township	village
+mi/sanilac-township	village
+mi/schoolcraft-township-houghton-county	village
+mi/schoolcraft-township-kalamazoo-county	village village
+mi/sebewaing-township	village
+mi/shelby-township-oceana-county	village village
+mi/sherman-township-isabella-county	village
+mi/sherman-township-mason-county	village
+mi/sherwood-township	village
+mi/shiawassee-township	village
+mi/sidney-township	village
+mi/slagle-township	village
+mi/southfield-township	village village village
+mi/spalding-township	village
+mi/sparta-township	village
+mi/speaker-township	village
+mi/spring-lake-township	village
+mi/springport-township	village
+mi/springville-township	village
+mi/st-charles-township	village
+mi/st-joseph-township	village
+mi/stockbridge-township	village
+mi/sunfield-township	village
+mi/surrey-township	village
+mi/suttons-bay-township	village
+mi/swan-creek-township	village
+mi/tekonsha-township	village
+mi/thornapple-township	village
+mi/three-oaks-township	village
+mi/torch-lake-township-houghton-county	village
+mi/turner-township	village village
+mi/tyrone-township-kent-county	village village
+mi/union-township-branch-county	village
+mi/venice-township	village
+mi/vermontville-township	village
+mi/vernon-township-shiawassee-county	village
+mi/washington-township-macomb-county	village
+mi/washington-township-sanilac-county	village village
+mi/wawatam-township	village
+mi/webber-township	village
+mi/weldon-township	village
+mi/westphalia-township	village
+mi/wheeler-township	village
+mi/white-pigeon-township	village
+mi/wilmot-township	village
+mi/windsor-township	village
+mi/winsor-township	village
+mi/woodland-township	village
+mi/woodstock-township	village village
+mi/wright-township-hillsdale-county	village
+vt/albany-town	village
+vt/alburgh-town	village
+vt/barton-town	village village
+vt/bennington-town	village village
+vt/burke-town	village
+vt/cambridge-town	village village
+vt/derby-town	village village
+vt/enosburgh-town	village
+vt/hyde-park-town	village
+vt/johnson-town	village
+vt/ludlow-town	village
+vt/manchester-town	village
+vt/marshfield-town	village
+vt/morristown-town	village
+vt/newbury-town	village village
+vt/newfane-town	village
+vt/poultney-town	village
+vt/rockingham-town	village village
+vt/swanton-town	village
+vt/troy-town	village
+vt/westminster-town	village
+vt/whitingham-town	village
+vt/woodstock-town	village

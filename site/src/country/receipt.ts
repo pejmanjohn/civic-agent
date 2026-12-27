@@ -33,6 +33,15 @@ export function slipOf({ card, facts, stateName, counties, countySlips, stateSli
   return state && { ...theirs, name: stateName, state: '', receipt: state };
 }
 
+/** The same slip for the bill that its page calls typical. A few states print an average home's bill of their own, and beside "$2,988 for a typical homeowner" a total of
+    $3,239 is a second number for one thing. The shares stay, and the page says whose bill it is, as it does in every other state (engine/receipts.py). */
+export function forBill(s: Slip, say = '', years = ''): Slip {
+  const r = s.receipt, bill = Number(/^\*\*\$([\d,]+)\*\* a year/.exec(say)?.[1]?.replaceAll(',', ''));
+  if (r.of !== 'town' || r.estimate || r.total === 100 || !bill || bill === r.total) return s;
+  const lines = r.lines.map((l) => ({ ...l, amount: Math.round((l.amount * bill) / r.total) })), rest = bill - lines.reduce((n, l) => n + l.amount, 0), most = lines.reduce((a, l, i) => (l.amount > lines[a]!.amount ? i : a), 0);
+  return { ...s, receipt: { ...r, estimate: true, total: bill, each: 'a year, for the typical home', lines: lines.map((l, i) => (i === most ? { ...l, amount: l.amount + rest } : l)), foot: r.foot.replace(/ got (?=\d)/, ' gets about '), small: 'An estimate for a typical home. Yours can differ.', how: `The total is what the middle homeowner here told the Census Bureau they pay${years && `, in answers from ${years}`}. We divided it by the shares that each one had in ${r.year}. So the two are from different years.` } };
+}
+
 /** "2025", or "2023 taxes, due in 2024". */
 const when = (r: Receipt, what = '') => `${r.year}${what}${r.year && r.due ? `, due in ${r.due}` : ''}`;
 const hundred = (r: Receipt) => r.of !== 'town' && r.total === 100 && !r.spends;
@@ -80,18 +89,6 @@ export const ofThe = (by: string) => (/^(?:[A-Z]\w+ )+County(?: and|,|$)/.test(b
 export const passed = (s: Slip) => { const where = `${/^(Town|Village|City) of /.test(s.name) ? 'the ' : ''}${s.name}${s.state && `, ${s.state}`}`; return `Where does property tax go in ${where}? ${s.receipt.foot}`; };
 
 /** So many cents apart is about the same. */
-const CLOSE = 2;
-/** The part in blue, held against the middle one of the towns like it, or against all counties of the state. */
-export function against(s: Slip): string {
-  const r = s.receipt, b = r.beside, own = r.lines.find((l) => l.hall);
-  /* Where city hall charges the whole tax, it does so in nearly every town of the state. */
-  if (!b || !own || own.cents === 100) return '';
-  const all = 'whole' in b, other = all ? b.whole : b.middle, most = Math.max(own.cents, other, 1), cent = (n: number) => `${n} cent${n === 1 ? '' : 's'}`, row = (who: string, n: number, here: boolean) => `<li${here ? ' class="here"' : ''}><span class="who">${esc(who)}</span><i style="width:${((n / most) * 100).toFixed(1)}%"></i><b>${cent(n)}</b></li>`;
-  /* New York and Washington are cities, too. */
-  const place = all ? `${/^(?:New York|Washington)$/.test(s.state) ? `${s.state} State` : s.state} as a whole` : 'most';
-  return `<h2 class="qa m"><span class="q">Is that a lot for ${esc(own.name === s.name ? own.name : own.name[0].toLowerCase() + own.name.slice(1))}?</span> <span class="a">${Math.abs(own.cents - other) <= CLOSE ? (all ? `About the same as in ${place}.` : 'About the middle.') : `${own.cents > other ? 'More' : 'Less'} than in ${place}.`}</span></h2>
-<ul class="against">${row(s.name, own.cents, true)}${row(all ? b.who : `The middle of ${b.n.toLocaleString('en-US')} ${b.who}`, other, false)}</ul>`;
-}
 
 const link = (url: string, words: string) => `<a href="${/^(https:\/\/|\/)/.test(url) ? esc(url) : '#'}">${esc(words)}</a>`;
 /** Somebody's own bill, divided the same way, on their own screen. scripts/slip.ts does it, and sends it nowhere. */

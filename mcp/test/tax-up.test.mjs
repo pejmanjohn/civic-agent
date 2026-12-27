@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { LIMITED } from "../src/own-break.ts";
 import { OFFICE, taxWhy } from "../src/tax-up.ts";
 import { receiptTopic } from "../src/receipt-answer.ts";
-import { against, slip, slipOf, spendsOf, under } from "../../site/src/country/receipt.ts";
+import { slip, slipOf, spendsOf, under } from "../../site/src/country/receipt.ts";
 import { moved, riseHtml } from "../../site/src/country/rise.ts";
 
 // The page's code reads JSON files the way a bundler does.
@@ -178,7 +178,6 @@ test("on a town’s page the same slip of its county has the city halls in blue"
     /class="hall"><b>City halls.*In all of Oak County, city halls got <b>13 cents/s,
   );
   assert.deepEqual([blue(slipOf(county)), blue(spendsOf(county))], [["Oak County"], ["Oak County"]]);
-  assert.match(against(slipOf(county)), /Is that a lot for Oak County\?.*Less than in Zed as a whole\./);
   // The page chose, and the data stayed as it is. A county without cities has nothing to choose.
   assert.deepEqual(blue({ receipt: tax }), ["Oak County"]);
   const alone = { ...tax, lines: [line("Schools", 85), line("Oak County", 15, true)] };

@@ -156,6 +156,10 @@ jobs:
           npm run check:water
           npm run check:gaps
           npm run check:explore
+          npm run check:empty
+          npm run check:one
+          npm run check:scenes
+          npm run check:charged
           npm run check:estimates
           npm run check:beside
           npm run check:few
@@ -165,6 +169,7 @@ jobs:
           npm run check:calm
           npm run check:wide
           npm run check:thumb
+          npm run check:still
           npm run check:leaving
           npm run check:asked
           npm run check:box

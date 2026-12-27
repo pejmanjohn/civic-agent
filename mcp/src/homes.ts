@@ -27,6 +27,14 @@ const wide =
   /(?:For all of|Across) .+? it (?:is|was) (\$?\d[\d.,]*\d(?:%| minutes)?|\$?\d(?:%| minutes)?)(?=[.\s]|$)/;
 /** "That is $2,509 for each resident, and $1,753 without sewers, water and storm drains." */
 const divided = /That is (\$[\d,]+) for each resident(?=[.,])/;
+/** Of a year of crimes that the FBI's file has only in part, the answer says first how many months there are, and the count comes after it. A row with the first sentence
+    alone answers nothing. Where crimes are missing from a whole count, the row says that, too, or people take the number for all of them. See months.ts. */
+export function inPart(say: string, line = ""): string {
+  const all = sentences(line);
+  if (/^The FBI’s file has /.test(say)) return [say, all[0]].filter(Boolean).join(" ");
+  const gone = all.find((s) => /^Crimes of \d{4} are missing from the FBI’s file /.test(s));
+  return gone ? `${say} ${gone.replace(/, so we [^.]*\.$/, ".")}` : say;
+}
 /** As many whole sentences as fit under a number. */
 const inside = (line: string) => sentences(line).reduce((all, s) => (`${all} ${s}`.trim().length <= FITS ? `${all} ${s}`.trim() : all), "");
 /** "These records can’t say. It was **35** in 2025." has a number, and is one. */
@@ -221,7 +229,7 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
     a.push([
       ask,
       // "Adam Smith." and "Water and sewers." are the answer, and what comes after says more about it.
-      [told.word, told.say].filter(Boolean).join(" "),
+      [told.word, inPart(told.say, told.line)].filter(Boolean).join(" "),
       told.as_of ?? "",
       spokenOf(told.source?.name ?? ""),
       // An estimate describes places like this one, so it is held against nothing.

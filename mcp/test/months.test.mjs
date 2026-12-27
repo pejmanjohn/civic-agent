@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { cutFact, cutLine, cutsSay, cutSays, cutSQL, cutWhy, cutYear, mayBeCut } from "../src/months.ts";
 import { topicOf } from "../src/asks.ts";
 import { Book } from "../src/book.ts";
+import { inPart } from "../src/homes.ts";
 import { settled } from "../../site/src/country/settled.ts";
 import { lineOf } from "../../site/src/country/unsettled.ts";
 import file from "../../registry/crime-months.json" with { type: "json" };
@@ -111,4 +112,13 @@ test("a change neither begins nor ends with such a year, and says so", () => {
 
 test("who asks for that year gets the months of that year", () => {
   assert.equal(crime.tell(city("az/tucson", "Tucson", { 2022: [tucson, theft], 2024: [3231, 18182], 2025: [1976, 11319] }, "2022")).say, "The FBI’s file has crimes in only **8 months** of 2022 for Tucson.");
+});
+
+test("a row on a town's page has the count of those months, or says what is missing from it", () => {
+  const row = (b) => { const { say, line } = crime.tell(b); return inPart(say, line); };
+  const [, violent, thefts] = file["oh/strongsville"]["2025"], [, killed, stolen] = file["ms/jackson"]["2025"], [, none, nothing] = file["ca/dorris"]["2025"];
+  assert.equal(row(city("oh/strongsville", "Strongsville", { 2024: [300, 900], 2025: [violent, thefts] })), `The FBI’s file has crimes in only **11 months** of 2025 for Strongsville. In those months, police counted ${violent} violent crimes.`);
+  assert.equal(row(city("ms/jackson", "Jackson", { 2025: [killed, stolen] })), `**${killed} violent crimes** reported in 2025. Crimes of 2025 are missing from the FBI’s file for Jackson.`);
+  assert.equal(row(city("ca/dorris", "Dorris", { 2025: [none, nothing] })), "The FBI’s file has **no month** of 2025 for Dorris. So we can’t say how many there were.");
+  assert.equal(row(city("oh/strongsville", "Strongsville", { 2025: [violent + 1, thefts + 1] })), crime.tell(city("oh/strongsville", "Strongsville", { 2025: [violent + 1, thefts + 1] })).say, "a whole year stays as it is");
 });

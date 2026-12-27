@@ -6,7 +6,7 @@ import { receiptTopic } from "./receipt-answer.ts";
 import { onDay } from "./rule-years.ts";
 import { lawsOf, rulesOn } from "./taxes.ts";
 import { published } from "./wanted.ts";
-import { chargesOr, printed, rowsOf, told } from "./charged.ts";
+import { chargesOr, printed, rowsOf, taxed, told, yearlyOr } from "./charged.ts";
 import type { Mine } from "../../site/src/country/my-bill.ts";
 import type { Rise } from "../../site/src/country/rise.ts";
 
@@ -229,6 +229,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
     // Whether "Where does property tax go?" can be offered next.
     await receiptTopic.load?.(env, b);
     if (notTheRate.test(b.fact("tax-up")?.say ?? "")) b.charges = await chargesOr(env, b);
+    else if (b.fact("tax-up")?.rise?.rates?.of === "levy") b.charges = await yearlyOr(env, b);
   },
   tell(b) {
     const f = b.fact("tax-up");
@@ -246,8 +247,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
     const [lead, note, then] = [part(0, f.rise.lead), part(f.rise.lead, f.rise.note), part(f.rise.note)];
     const s = f.rise.school;
     const c = b.charges;
-    const cpi = c && !rates?.later ? b.worth(c.was, c.now) : undefined;
-    const went = c && told(c, b.place.name, rates?.later, cpi && cpi - 1);
+    const went = c && told(c, b.place.name, rates?.later, (from, to) => b.worth(from, to));
     const rate = notTheRate.test(lead) ? theRate(lead) : undefined;
     // The typical bill, or a rate that didn't go up, is no reason. So the answer says first that it has none.
     const cant = !went?.up && (!!rate || (/^The typical bill/.test(lead) && /^Why/.test(f.question)));
@@ -272,7 +272,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
         : cant
           ? "Your last two bills can say it. Look for:"
           : "On your bills:";
-    const how = [c && printed(c), counted(b, f.rise)].filter(Boolean).join(" ");
+    const how = [c && printed(c, rates?.later), counted(b, f.rise)].filter(Boolean).join(" ");
     const under = went ? went.note : rate && !went ? "" : note;
     const rise: Rise = {
       ...(rates && {
@@ -283,7 +283,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
         rows: rates.rows,
       }),
       // New Jersey prints no parts of what is charged, so its table keeps the rates.
-      ...(c && !c.whole && { of: "levy" as const, was: c.was, now: c.now, rows: rowsOf(c) }),
+      ...(c && !c.whole && { of: "levy" as const, was: taxed(c, rates?.later)[0], now: taxed(c, rates?.later)[1], rows: rowsOf(c) }),
       ...(under && { note: under }),
       ask,
       mine: mine(b, rates),
@@ -299,7 +299,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
         under,
         rise.rows &&
           rise.rows.length > 1 &&
-          `${went && rise.of === "rate" ? "Their tax rates: " : ""}${rise.rows.map((r) => `${r.name}: ${r.change === undefined ? "unknown" : r.change ? `${r.change > 0 ? "up" : "down"} ${(Math.abs(r.change) * 100).toFixed(1).replace(".0", "")}%` : "the same"}${r.cents ? `, ${r.cents} cents of each dollar${rise.dollar ? ` in ${rise.dollar}` : ""}` : ""}`).join(". ")}.`,
+          `${went && rise.of === "rate" ? "Their tax rates: " : ""}${rise.rows.map((r) => `${r.name}: ${r.change === undefined ? "unknown" : r.change ? `${r.change > 0 ? "up" : "down"} ${(Math.abs(r.change) * 100).toFixed(1).replace(".0", "")}%` : "the same"}${r.paid ? `, ${r.paid}` : ""}${r.cents ? `, ${r.cents} cents of each dollar${rise.dollar ? ` in ${rise.dollar}` : ""}` : ""}`).join(". ")}.`,
         more?.say,
         `${ask} ${own.map((h) => [h.what, h.say, h.see && `${h.see.say}: ${publicBase}${h.see.href}.`].filter(Boolean).join(" ")).join(" ")}`,
       ]
@@ -311,9 +311,7 @@ export const taxWhy: Omit<Topic, "words" | "parts"> & {
       as_of: f.source.endsWith("-rules")
         ? b.laws && rulesOn(b.laws, { about: ["yearly-rise"] })?.as_of
         : went
-          ? rates!.later
-            ? `${c!.was} and ${c!.now} bills`
-            : `${c!.was} to ${c!.now}`
+          ? went.when ?? (rates!.later ? `${c!.was} and ${c!.now} bills` : `${c!.was} to ${c!.now}`)
           : rates && f.source.includes("/taxes")
             ? yearsOf(rates).short
             : "2019 to 2024",
