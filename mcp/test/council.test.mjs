@@ -821,7 +821,7 @@ test("the box gives the same answers with a picture to draw, each at an address 
   }
   const none = await ask("When does the Tulsa, Oklahoma city council meet?");
   assert.deepEqual([none.kind, none.missing.record, none.place.id], ["missing", "meetings", "ok/tulsa"]);
-  assert.match(none.missing.ask, /^Show me what Tulsa, Oklahoma is missing on civic\.sh, starting with .+\. Just look/);
+  assert.match(none.missing.ask, /^Help build civic\.sh for Tulsa, Oklahoma\. Start here: https:/);
 });
 test("search and fetch know the council, and so does the page of the town", async () => {
   const { results } = await call("search", {

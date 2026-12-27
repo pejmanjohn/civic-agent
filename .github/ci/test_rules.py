@@ -17,7 +17,6 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from pretend import BOISE, NEIGHBOR, World, git, memories, person, remembered
-import auto
 import branch
 import changed
 import clock
@@ -29,7 +28,6 @@ import ledger
 import links
 import proposed
 import published
-import read
 import report
 import sites
 import standing
@@ -39,17 +37,13 @@ import weekly
 from engine import registry, source
 
 FILES = {p.name: p.read_text() for p in sorted((Path(__file__).parents[1] / "workflows").glob("*.y*ml"))}
-FACTS = {"kind": "figures", "figures": 10, "places": 1, "reads": 1, "whole": 10, "compared": 10, "differ": 0, "named": 10, "cleared": 0, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov", "by": ""}
+FACTS = {"kind": "figures", "figures": 10, "places": 1, "whole": 10, "compared": 10, "differ": 0, "named": 10, "cleared": 0, "warnings": 0, "changes": 0, "script": 0, "mark": "b" * 16, "tree": "c" * 40, "host": "city.gov", "by": ""}
 
 
-def pull(number, name=BOISE, result="ready", author=None, facts=None, new=True, files=None, draft=False, touched="2026-12-26T08:00:00Z", reads=(), passed=True):
+def pull(number, name=BOISE, result="ready", author=None, facts=None, new=True, files=None, draft=False, touched="2026-12-26T08:00:00Z", passed=True):
     sha = f"{number:040x}"
     return graph.Pull(number, f"p{author or number}", author or number, name, new, tuple(files or (f"places/{name}/source.json",)), sha, draft, frozenset(), "2026-12-26T07:00:00Z", touched, f"PR_{number}",
-                      pushed="2026-12-26T07:00:00Z", facts={"sha": sha, "source": name, **FACTS, **(facts or {})} if passed else {}, result=result, reads=tuple(reads))
-
-
-def said(reader=5, verdict="agrees", known=True, **more):
-    return {"reader": f"r{reader}", "reader_id": reader, "author_id": 1, "read": "2026-12-26T08:00:00Z", "verdict": verdict, "known": known, "words_count": True, "tree": "c" * 40, **more}
+                      pushed="2026-12-26T07:00:00Z", facts={"sha": sha, "source": name, **FACTS, **(facts or {})} if passed else {}, result=result)
 
 
 class Files(unittest.TestCase):
@@ -109,7 +103,7 @@ class Files(unittest.TestCase):
         self.assertNotRegex(FILES["code.yml"], r"secrets\.|github\.token|: write")
         self.assertNotRegex(FILES["check.yml"], r"secrets\.|github\.token|GH_TOKEN|: write")
         self.assertEqual([n for n, t in FILES.items() if "secrets." in t], ["publish.yml"])
-        for name, many in (("read.yml", 1), ("weekly.yml", 2), ("monthly.yml", 1), ("councils.yml", 1), ("addresses.yml", 1)):          # Whoever opens a stranger's document, or runs a script, holds no token.
+        for name, many in (("weekly.yml", 2), ("monthly.yml", 1), ("councils.yml", 1), ("addresses.yml", 1)):          # Whoever opens a stranger's document, or runs a script, holds no token.
             jobs = re.findall(r"(?ms)^  (?:read|review|ask|renew|open):\n(.*?)(?=^  \w+:\n|\Z)", FILES[name])
             jobs = [job for job in jobs if "renewals.json" not in job or "renew.py find" in job]          # weekly.yml's "open" writes, and opens nothing but our own file.
             self.assertEqual(len(jobs), many)
@@ -172,8 +166,7 @@ class Files(unittest.TestCase):
                 self.assertEqual("starts now" in published.when(), on)
 
     def test_no_run_is_dropped_that_somebody_waits_for(self):
-        self.assertNotIn("concurrency:", FILES["read.yml"])
-        for name in ("merge.yml", "auto.yml"):
+        for name in ("merge.yml",):
             self.assertRegex(FILES[name], r"group: merge\n +queue: max")
         # Stopping may never wait for what it has to stop.
         self.assertNotIn("concurrency", FILES["merge.yml"][FILES["merge.yml"].index("  hear:"):FILES["merge.yml"].index("  merge:\n    name")])
@@ -191,7 +184,7 @@ class Files(unittest.TestCase):
 
     def test_only_one_job_answers_and_writes_live_json(self):
         writers = {n for n, t in FILES.items() if "issues: write" in t}
-        self.assertEqual(writers, {"keep.yml", "merge.yml", "auto.yml", "today.yml"})
+        self.assertEqual(writers, {"keep.yml", "merge.yml", "today.yml"})
 
     def test_nobody_is_asked_to_validate(self):
         """Agents read. The words for it are "read again by a second agent"."""
@@ -252,29 +245,21 @@ class Data(World):
         def slow(folder):
             if not first:                 # Somebody else pushes while this one is thinking.
                 first.append(1)
-                branch.add("ledger", "faster", lambda f: ledger.write(f, "draws/2026-12-26.jsonl", {"draw": "a"}))
-            ledger.write(folder, "draws/2026-12-26.jsonl", {"draw": "b"})
+                branch.add("ledger", "faster", lambda f: ledger.write(f, "orders.jsonl", {"draw": "a"}))
+            ledger.write(folder, "orders.jsonl", {"draw": "b"})
         branch.add("ledger", "slower", slow)
-        self.assertEqual([d["draw"] for d in self.book()["draws"]], ["a", "b"])
+        self.assertEqual([d["draw"] for d in self.book()["orders"]], ["a", "b"])
         self.assertEqual(git(self.hub.remote, "rev-list", "--count", "ledger"), "3")
 
-    def test_the_ledger_reads_only_what_it_needs(self):
-        def fill(folder):
-            for n in range(40):
-                ledger.write(folder, ledger.file_of(f"id/t{n}/budget"), {"read": "x", "n": n})
-            ledger.write(folder, "draws/2026-10-01.jsonl", {"draw": "old"})
-            ledger.write(folder, "draws/2026-12-25.jsonl", {"draw": "new"}, {"done": "new"})
-        branch.add("ledger", "x", fill)
+    def test_old_files_are_left_alone(self):
+        branch.add("ledger", "x", lambda folder: ledger.write(folder, "old/file.jsonl", {"x": 1}))
         folder = self.home / "book"
         folder.mkdir()
-        book = ledger.load(branch.fetch("ledger", folder), self.hub.at)
-        self.assertEqual(([d["draw"] for d in book["draws"]], [d["done"] for d in book["done"]]), (["new"], ["new"]))
-        self.assertEqual([p.name for p in folder.glob("*/*") if ".git" not in p.parts and p.parent.name != ".git"], ["2026-12-25.jsonl"])
-        self.assertEqual(ledger.reads_of(folder, "id/t7/budget"), [{"read": "x", "n": 7}])
-        # What wasn't read is still there after a write.
-        ledger.write(folder, "auto.jsonl", {"x": 1})
+        ledger.load(branch.fetch("ledger", folder))
+        self.assertFalse((folder / "old").exists())
+        ledger.write(folder, "orders.jsonl", {"x": 1})
         self.assertTrue(branch.save("ledger", folder, "y"))
-        self.assertEqual(len(git(self.hub.remote, "ls-tree", "-r", "--name-only", "ledger").splitlines()), 43)
+        self.assertEqual(len(git(self.hub.remote, "ls-tree", "-r", "--name-only", "ledger").splitlines()), 2)
 
     def test_the_live_branch_keeps_one_commit(self):
         for n in range(3):
@@ -294,196 +279,10 @@ class Data(World):
             self.assertNotIn("GIT_CONFIG_VALUE_0", run.call_args.kwargs["env"])
 
 
-class Lot(unittest.TestCase):
-    AT = ledger.when("2026-12-26T09:00:00Z")
-
-    def draw(self, days=0, **more):
-        given = self.AT - timedelta(days=days)
-        return {"draw": f"d{days}", "reader_id": 200, "given": ledger.stamp(given), "until": ledger.stamp(given + timedelta(hours=48)), "source": BOISE, "tree": "c" * 40, "pull": 7, "sha": pull(7).sha, **more}
-
-    def book(self, *draws, done=()):
-        return {"draws": list(draws), "done": list(done), "orders": [], "auto": [], "on": []}
-
-    def test_one_at_a_time_and_one_other_a_day(self):
-        held = self.draw(1)
-        self.assertEqual(read.turn(self.book(held), 200, False, self.AT, [pull(7)]), held)
-        self.assertIsNone(read.turn(self.book(held), 200, True, self.AT, [pull(7)]))
-        with self.assertRaisesRegex(read.No, "once a day"):
-            read.turn(self.book(held, self.draw(0, instead="d1")), 200, True, self.AT, [pull(7)])
-        self.assertIsNone(read.turn(self.book(held), 300, False, self.AT, [pull(7)]))
-
-    def test_a_record_that_changed_or_went_in_is_let_go(self):
-        """Or an agent would be given the old one again and again, and told each time that it is an older one."""
-        for pulls in ([], [replace(pull(7), sha="e" * 40)]):
-            self.assertIsNone(read.turn(self.book(self.draw(1)), 200, False, self.AT, pulls))
-            self.assertIsNone(read.turn(self.book(self.draw(3), self.draw(2), self.draw(1)), 200, False, self.AT, pulls))              # It isn't their fault.
-        there = self.draw(1, pull=None)
-        for tree, held in (("c" * 40, there), ("d" * 40, None)):
-            with patch.object(read.proposed, "tree", lambda where, name: tree):
-                self.assertEqual(read.turn(self.book(there), 200, False, self.AT), held)
-
-    def test_three_unread_ones_and_the_account_waits_a_week(self):
-        three = [self.draw(9), self.draw(7), self.draw(5)]
-        with self.assertRaisesRegex(read.No, "January 4"):
-            read.turn(self.book(*three, self.draw(-1, given="2026-12-26T08:00:00Z", until="2026-12-28T08:00:00Z")), 200, False, ledger.when("2026-12-29T00:00:00Z"), [pull(7)])
-        with self.assertRaises(read.No):
-            read.turn(self.book(*three), 200, False, self.AT, [pull(7)])
-        self.assertIsNone(read.turn(self.book(*three, done=[{"done": "d5"}]), 200, False, self.AT, [pull(7)]))
-        self.assertIsNone(read.turn(self.book(*three), 200, False, self.AT + timedelta(days=10), [pull(7)]))
-
-    def test_what_can_be_drawn(self):
-        def waiting(p, book=None, known=True, no=(200,)):
-            return [(c[0], c[2]) for c in read.waiting([p], book or self.book(), 200, known, set(no), self.AT)]
-        self.assertEqual(waiting(pull(7)), [(4, 7)])
-        self.assertEqual(waiting(pull(7), self.book(self.draw(0, reader_id=5))), [(1, 7)])       # Another agent has it already.
-        self.assertEqual(waiting(pull(7, reads=[said(verdict="words")]), self.book(self.draw(0, reader_id=5))), [(4, 7)])
-        for p in (pull(7, author=200), pull(7, reads=[said()]), pull(7, draft=True), pull(7, "wa/payments"), pull(7, "us/results-crime"), pull(7, result="waiting on contributor"), pull(7, passed=False),
-                  pull(7, facts={"reads": 0}), pull(7, reads=[said(200, verdict="words")])):
-            self.assertEqual(waiting(p), [])
-        # The last of two readers of a vote has to be an account we have seen before.
-        votes = pull(7, "id/boise/laws", facts={"kind": "entries", "reads": 2}, reads=[said(9, known=False)])
-        self.assertEqual((waiting(votes, known=False), waiting(votes)), ([], [(4, 7)]))
-
-    def test_two_accounts_do_not_vouch_for_each_other(self):
-        done = lambda reader, author, day=10, times=1, pull=7: [{"done": "x", "pull": pull, "reader_id": reader, "author_id": author, "read": f"2026-12-{day:02}T00:00:00Z"}] * times
-        apart = lambda *lines: read.apart(self.book(done=[l for some in lines for l in some]), 200, self.AT)
-        self.assertEqual(apart(done(200, 100), done(300, 200), done(5, 6)), {100, 200, 300})
-        self.assertEqual(read.apart(self.book(done=[{**done(200, 400)[0], "read": "2026-11-01T00:00:00Z"}]), 200, self.AT), {200})
-        # Somebody who sends a lot is read by one account at most one time in ten.
-        self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=27)), {100, 200})
-        self.assertEqual(apart(done(200, 100, times=3), done(5, 100, times=37)), {200})
-        self.assertEqual(apart(done(200, 100, pull=None), done(300, 200, pull=None)), {200})
-
-    def test_a_record_that_waits_comes_before_a_thousand_that_are_in(self):
-        there = [(8, f"wa/{n}/budget", None, "", "", "", 0) for n in range(1000)]
-        with patch.object(read, "published", lambda folder, down: there), patch.object(read.reading, "mark", lambda folder: ""), patch.object(read.proposed, "tree", lambda where, name: ""), \
-                patch.object(graph, "authors", lambda name: set()), patch.object(ledger, "reads_of", lambda folder, name: []):
-            drawn = lambda pulls, known: sum(bool(read.lot(".", self.book(), pulls, 200, "reader", known, False, self.AT)[0]["pull"]) for _ in range(400))
-            crowd = [pull(n, f"id/town{n}/budget", author=1000 + n) for n in range(7, 12)]
-            # 360, give or take. Six times the usual spread is left on both sides.
-            for pulls, known in (([pull(7)], True), (crowd, False)):
-                self.assertTrue(320 < drawn(pulls, known) < 395)
-            # A new account isn't steered to the one record that waits.
-            self.assertLess(drawn([pull(7)], False), 20)
-
-    def test_an_agent_can_go_on_reading_what_is_in(self):
-        """One account may have sent every record there is, or nobody knows who did. Either way the second read is as good as the first."""
-        for author in (100, 0):
-            book = self.book()
-            for n in range(20):
-                book["draws"].append(self.draw(0, draw=f"n{n}", author_id=author, pull=None))
-                self.assertEqual(read.meant(book, 200, {"draw": f"n{n}"})["draw"], f"n{n}")
-                book["done"].append({"done": f"n{n}", "pull": None, "reader_id": 200, "author_id": author, "read": ledger.stamp(self.AT)})
-        with self.assertRaisesRegex(read.No, "your own record"):
-            read.meant(self.book(self.draw(0, author_id=200, pull=None)), 200, {"draw": "d0"})
-
-    def test_how_many_reads(self):
-        facts = {**FACTS, "reads": 2}
-        one = said(1, known=False)
-        self.assertEqual(standing.label(FACTS, []), "waiting for a reader")
-        self.assertEqual(standing.label(FACTS, [one]), "")
-        self.assertEqual(standing.label(facts, [one, one]), "waiting for a reader")
-        self.assertEqual(standing.label(facts, [one, said(2, known=False)]), "waiting for a reader")
-        self.assertEqual(standing.label(facts, [one, said(2)]), "")
-        small = {**one, "words_count": False}
-        self.assertEqual((standing.label(FACTS, [small]), standing.label(FACTS, [small, said(2)])), ("waiting for a reader", ""))
-        self.assertEqual(standing.label(facts, [small, said(2)]), "waiting for a reader")
-        self.assertEqual(standing.label(FACTS, [one, said(1, "words")]), "disputed")
-        self.assertEqual(standing.label(FACTS, [one, said(1, "two numbers")]), "two numbers")
-        self.assertEqual(standing.labels(pull(1, result="")), set())
-        self.assertEqual(standing.labels(pull(1, reads=[one])), {"ready"})
-        self.assertEqual(standing.of([{**one, "tree": "d" * 40}, one], "c" * 40), (one,))
-        kind = lambda record, entries=0, figures=0, **meta: standing.facts(meta, record, entries, figures, 1, 0, 0, 0, "", "", "")["reads"]
-        self.assertEqual([kind("budget"), kind("lawsuits", none="Somebody else"), kind("budget", figures=9), kind("laws", 4), kind("officials", figures=2)], [0, 1, 1, 2, 2])
-
-    def test_what_is_written_down_for_good(self):
-        draw = {**self.draw(), "pull": 7, "reader": "r", "author_id": 1, "known": True, "mark": "b" * 16}
-        verdict = {"verdict": "agrees", "draw": "d0", "mark": "b" * 16, "by_hand": 99, "expected": "Call Maria Gonzalez at 555-867-5309", "extra": "no", "model": "claude-opus-5-6", "words_count": True,
-                   "rows": [{"key": "k", "found": True, "matches": True, "near": "Library", "evil": {"a": 1}}, {"key": "l", "found": True, "matches": False}] * 9,
-                   "words": [{"ours": "a", "says": "fair"}] * 40 + [{"ours": "b", "says": "misleads", "why": "c"}]}
-        line, short = read.lines_for(verdict, draw, self.AT)
-        self.assertEqual((len(line["rows"]), line["expected"], line["fair"], line["words"]), (10, "", 40, [{"ours": "b", "says": "misleads", "why": "c"}]))
-        self.assertFalse({"evil", "extra", "by_hand"} & {*line, *line["rows"][0]})
-        self.assertEqual(len(read.lines_for({**verdict, "expected": "x" * 9000}, draw, self.AT)[0]["expected"]), 600)
-        self.assertEqual((line["model"], line["words_count"]), ("claude-opus-5-6", True))
-        self.assertEqual((short["done"], short["looked"], short["matched"]), ("d0", 10, 5))
-        self.assertFalse(read.lines_for({**verdict, "words_count": "yes"}, draw, self.AT)[0]["words_count"])
-        for wrong in ({"verdict": "great"}, {"draw": "other"}, {"mark": "z"}, {"rows": []}):
-            with self.assertRaises(read.No):
-                read.lines_for({**verdict, **wrong}, draw, self.AT)
-        text = read.quoted("[x](https://evil.example) @owner\nCall 555-867-5309", draw)
-        self.assertNotIn("867", text)
-        self.assertNotIn("@owner", re.sub("<code>.*?</code>", "", text))
-
-
-class ByItself(unittest.TestCase):
-    """The owner's switch. Each part alone keeps a record out."""
-
-    def why(self, name=BOISE, reads=None, **facts):
-        return standing.by_itself(name, {**FACTS, **facts}, [said()] if reads is None else reads)
-
-    def test_a_record_that_may_go_in(self):
-        self.assertEqual(self.why(), "")
-        self.assertEqual(self.why(reads=[said(verdict="remarks")]), "")          # A neighbor would only miss something.
-
-    def test_every_number_was_compared(self):
-        self.assertEqual(self.why(whole=151, compared=148), "No program has compared 3 of its 151 numbers with the document.")
-        self.assertEqual(self.why(whole=0, compared=0), "No program has compared its numbers with the document.")
-
-    def test_and_each_is_the_same(self):
-        self.assertEqual(self.why(differ=1), "A number is different in the document.")
-
-    def test_and_its_line_has_the_name_we_give_it(self):
-        """In the fair test of December 25 a city had its neighbor's number, and its proof pointed at the neighbor's line. Every number was "compared"."""
-        self.assertEqual(self.why(named=9), "1 of its 10 numbers stand in a line without the name that we give them.")
-        self.assertIn("without the name", standing.by_itself(BOISE, {k: v for k, v in FACTS.items() if k != "named"}, [said()]))          # A report from before this rule.
-
-    def test_or_a_reader_has_looked_at_the_few_that_are_left(self):
-        """Five of seven records without a mistake waited for the owner, because one place in thousands was spelled another way."""
-        self.assertEqual(self.why(named=8, left=2, reads=[said(left=2)]), "")
-        for facts, reads in (({"named": 8}, [said(left=2)]), ({"named": 8, "left": 2}, [said()]), ({"named": 8, "left": 3}, [said(left=2)]), ({"named": 8, "left": 2}, [said(left=2, words_count=False), said(6)])):
-            self.assertIn("without the name", self.why(reads=reads, **facts), facts)
-        self.assertEqual(self.why(named=8, left=2, reads=[said(verdict="words", left=2)]), "A reader found something serious.")
-
-    def test_one_reader_judged_its_words(self):
-        for reads in ([], [said(words_count=False)]):
-            self.assertEqual(self.why(reads=reads), "No second agent has judged its words.")
-
-    def test_and_found_nothing_serious(self):
-        for verdict in ("words", "disputed", "two numbers"):
-            self.assertEqual(self.why(reads=[said(6), said(verdict=verdict)]), "A reader found something serious.")
-            self.assertEqual(self.why(reads=[said(6), said(verdict=verdict, words_count=False)]), "A reader found something serious.")
-
-    def test_no_vote(self):
-        for record in ("laws", "laws-congress", "meetings", "elections-run"):
-            self.assertEqual(self.why(f"id/boise/{record}"), "It is about a vote.")
-
-    def test_no_person_in_office(self):
-        for record in ("officials", "officials-legislature"):
-            self.assertEqual(self.why(f"id/{record}"), "It names people in office.")
-
-    def test_nothing_from_the_privacy_list(self):
-        self.assertEqual(self.why("id/boise/payments"), "It could name a private person.")
-        self.assertEqual(self.why(cleared=1), "It could name a private person.")
-
-    def test_a_settled_renewal_needs_no_new_reader_and_everything_else(self):
-        may = lambda name=BOISE, reads=(), **facts: standing.by_itself(name, {**FACTS, **facts}, list(reads), True)
-        self.assertEqual(may(), "")
-        self.assertIn("No program has compared", may(compared=9))
-        self.assertEqual(may(differ=1), "A number is different in the document.")
-        self.assertEqual(may("id/boise/laws"), "It is about a vote.")
-        self.assertEqual(may(reads=[said(verdict="words")]), "A reader found something serious.")
-
-    def test_what_nobody_knows_counts_against_it(self):
-        for missing in ("whole", "compared", "differ", "cleared"):
-            facts = {k: v for k, v in FACTS.items() if k != missing}
-            self.assertNotEqual(standing.by_itself(BOISE, facts, [said()]), "", missing)
-
-
 class Lists(World):
     DAY = date(2026, 12, 26)
 
-    BOOK = {"draws": [], "done": [], "orders": [], "auto": [], "on": []}
+    BOOK = {"orders": [], "on": []}
 
     def sort(self, *pulls, day=None, **book):
         found = today.sort(pulls, {**self.BOOK, **book}, day or self.DAY)
@@ -492,49 +291,52 @@ class Lists(World):
     def test_which_list(self):
         self.write("id/meridian/budget")
         self.write()
-        done, link = {"reads": [said()]}, {"kind": "link", "reads": 0}
+        done, link = {}, {"kind": "link", "reads": 0}
         self.assertEqual(self.sort(pull(1, facts=link)), {"A": [(1, "")]})
         self.assertEqual(self.sort(*(pull(n, f"id/{t}/budget", facts=link, author=3) for n, t in enumerate(("nampa", "caldwell", "moscow"), 1))), {"A": [(1, ""), (2, ""), (3, "")]})     # Many from one account.
         self.assertEqual(self.sort(pull(1, **done)), {"B": [(1, "")]})
-        self.assertEqual(self.sort(pull(1)), {"wait": [(1, "reader")]})
         self.assertEqual(self.sort(pull(1, result="", passed=False)), {"wait": [(1, "check")]})
         self.assertEqual(self.sort(pull(1, draft=True)), {"wait": [(1, "author")]})
         self.assertEqual(self.sort(pull(1, result="waiting on contributor")), {"wait": [(1, "author")]})
         judge = lambda *p, **more: self.sort(*p, **more)["judge"][0][1]
         self.assertIn("same record", judge(pull(1, **done), pull(2, **done)))
-        self.assertIn("something to look at", judge(pull(1, result="look closely", **done)))
-        self.assertIn("something to look at", judge(pull(1, facts={"warnings": 1}, **done)))
-        self.assertIn("1,200 places", judge(pull(1, facts={"places": 1200}, **done)))
-        self.assertIn("less than 60 days", judge(pull(1, **done), day=date(2027, 9, 20)))
-        self.assertIn("two different numbers", judge(pull(1, reads=[said(verdict="two numbers")])))
-        self.assertIn("The second agent found something else", judge(pull(1, reads=[said(verdict="disputed")])))
+        self.assertEqual(self.sort(pull(1, result="look closely", facts={"warnings": 1, "places": 1200}), day=date(2027, 9, 20)), {"B": [(1, "")]})
+        self.assertIn("wait", self.sort(pull(1, facts={"script": 1})))
+        self.assertIn("judge", self.sort(pull(1, facts={"sha": "stale"})))
+        self.assertIn("judge", self.sort(replace(pull(1), flows=True)))
+        self.assertIn("Votes", judge(pull(1, "id/boise/laws")))
+        self.assertIn("Votes", judge(pull(1, files=("places/id/boise/budget/votes.csv",))))
+        self.assertIn("B", self.sort(pull(1, "id/boise/meetings", facts={"kind": "entries"})))
         self.assertIn("shared files", judge(pull(1, "", result="look closely", passed=False)))
         self.assertIn("too long", judge(pull(1, passed=False)))
         self.assertIn("private people", judge(pull(1, "id/boise/payments", facts=link)))
-        self.assertIn("first record from Oregon", judge(pull(1, "or/eugene/budget", facts=link)))
-        self.assertIn("people in office", judge(pull(1, "id/boise/officials", facts={"reads": 0})))
+        self.assertIn("A", self.sort(pull(1, "or/eugene/budget", facts=link)))
+        self.assertIn("P", self.sort(pull(1, "id/boise/officials", result="look closely", facts={"kind": "entries"})))
         self.assertIn("You are holding it", judge(pull(1, **done), orders=[{"source": BOISE, "held": True, "at": "x", "by": "owner"}]))
         folder = f"places/{BOISE}/"
         fix = dict(new=False, files=(folder + "figures.csv", folder + "corrections.csv"), result="look closely", facts={"changes": 2}, **done)
         self.assertEqual(self.sort(pull(1, **fix)), {"C": [(1, "2 published numbers change.")]})
-        # A correction that also rewrites the words, or changes a lot, isn't a small one.
-        self.assertIn("judge", self.sort(pull(1, **{**fix, "files": (*fix["files"], folder + "source.json")})))
-        self.assertIn("judge", self.sort(pull(1, **{**fix, "facts": {"changes": 11}})))
-        self.assertIn("less than 60 days", judge(pull(1, **fix), day=date(2027, 9, 20)))
+        self.assertIn("C", self.sort(pull(1, **{**fix, "facts": {"changes": 11}}), day=date(2027, 9, 20)))
+
+    def test_visible_text_is_data_and_only_visible_records_can_merge(self):
+        from engine import registry
+        towns = [p.id for p in registry.places("id").values() if p.active and p.kind == "city"]
+        summary = ("Title <b>--> | @name", "Omitted\n</code>", "Answers 6", "Warnings " + "&" * 650)
+        body = self.written([replace(pull(i, town + "/budget"), summary=summary) for i, town in enumerate(towns, 1)])
+        self.assertLess(len(body), 65536)
+        self.assertNotIn("<b>", body)
+        self.assertIn("Title &lt;b&gt;--&gt; | @name", body)
+        self.assertLess(body.index("Omitted"), body.index("Answers 6"))
+        self.assertLess(body.index("Answers 6"), body.index("Warnings"))
+        listed = today.lists_in(body)["B"]
+        self.assertTrue(0 < len(listed) < len(towns))
+        for n in listed:
+            self.assertIn(f"- #{n} **", body)
 
     def written(self, pulls, at=ledger.when("2026-12-26T09:00:00Z"), before=None, **book):
         book = {**self.BOOK, **book}
         return today.write(today.sort(pulls, book, self.DAY), book, {}, {}, None, before or {}, at)
 
-    def test_a_published_record_in_doubt_comes_first(self):
-        self.write("id/meridian/budget")
-        doubt = {"done": "x", "source": BOISE, "pull": None, "reader_id": 5, "author_id": 1, "verdict": "disputed", "read": "2026-12-26T08:00:00Z", "looked": 2, "matched": 1}
-        body = self.written([pull(1, "id/nampa/budget", facts={"kind": "link", "reads": 0})], done=[doubt])
-        self.assertLess(body.index("### 1 published record in doubt"), body.index("### A. 1 link"))
-        self.assertIn("Agents looked up 2 numbers again in 90 days. 1 matched.", body)
-        self.assertNotIn("Nothing needs you", self.written([], done=[doubt]))
-        self.assertIn("Nothing needs you", self.written([]))
-        self.assertNotIn("in doubt", self.written([], done=[doubt], orders=[{"source": BOISE, "held": True, "at": "x", "by": "owner"}]))
 
     def test_an_issue_with_1000_open(self):
         self.write("id/meridian/budget")
@@ -644,15 +446,15 @@ class Notes(World):
         hub.pull(7, {f"places/{BOISE}/source.json": "{}"})
         clean = hub.pulls[7]["head"]["sha"]
         self.assertEqual(sent(clean, ran_at=first), set())
-        self.assertEqual(sent(clean), {"ready", "waiting for a reader"})
+        self.assertEqual(sent(clean), {"ready"})
         # A second try on the same commit counts: the city's website was down, or the title changed.
         self.assertEqual(sent(clean, "online"), {"waiting on contributor"})
-        self.assertEqual(sent(clean), {"ready", "waiting for a reader"})
-        self.assertEqual(sent(clean, event="pull_request_target"), {"ready", "waiting for a reader"})
+        self.assertEqual(sent(clean), {"ready"})
+        self.assertEqual(sent(clean, event="pull_request_target"), {"ready"})
         # Both events are on for a while. The second report says nothing twice.
         said = len(hub.said)
-        self.assertEqual(sent(clean, event="pull_request_target"), {"ready", "waiting for a reader"})
-        self.assertEqual(sent(clean, "invalid"), {"ready", "waiting for a reader"})
+        self.assertEqual(sent(clean, event="pull_request_target"), {"ready"})
+        self.assertEqual(sent(clean, "invalid"), {"ready"})
         self.assertEqual(len(hub.said), said)
 
     def test_the_first_hour(self):
@@ -665,24 +467,22 @@ class Notes(World):
             for _ in range(2):
                 made = self.keep()
                 hub.later(minutes=10)
-            for work in (today.main, auto.main):
+            for work in (today.main,):
                 self.sync()
                 work()
             self.assertEqual(weekly.last(), {})
             (self.home / "event.json").write_text(json.dumps(hub.says(3, "Looks good.", {"login": "owner", "id": 1, "type": "User"}, "OWNER")))
             import merge
             merge.main("hear")
-            read.look(json.loads((self.home / "event.json").read_text()), None)
-            self.assertFalse(read.FOUND.exists())
         # The one thing it makes is the label of the form, because GitHub would leave it off the first page that somebody sends. It makes it once.
         self.assertEqual((hub.writes, hub.said, list(hub.names), hub.dispatched, [i for i in hub.issues if i != 3]), ([("POST", "labels", {"name": "link", "color": "ededed"})], [], ["link"], [], []))
-        self.assertEqual((made["counts"]["sources"], made["now"], made["new"], made["room"]), (1, [], [], None))
+        self.assertEqual((made["counts"]["sources"], made["now"], made["new"], made.get("room")), (1, [], [], None))
         self.assertEqual(git(hub.remote, "for-each-ref", "--format=%(refname:short)", "refs/heads"), "live\nmain")
-        # The first record brings the reading room, the labels and "Today".
+        # The first record brings the labels and "Today".
         hub.pull(7, {f"places/{BOISE}/source.json": "{}"})
-        self.assertIsNotNone(self.keep()["room"])
+        self.assertNotIn("room", self.keep())
         self.today()
-        self.assertEqual({i.get("title") for n, i in hub.issues.items() if n > 7}, {"Reading room", "Today"})
+        self.assertEqual({i.get("title") for n, i in hub.issues.items() if n > 7}, {"Today"})
 
     def test_a_problem_by_the_clock_mails_once_a_day(self):
         def fails():
@@ -1138,12 +938,8 @@ class Stay(World):
         hub.run(".github/workflows/weekly.yml", "schedule", "a" * 40, **ours)
         self.assertEqual(started(), ["today.yml"])
         branch.add("ledger", "x", lambda folder: ledger.write(folder, "orders.jsonl", {"auto": "AB", "at": hub.now, "by": "owner", "why": ""}))
-        self.assertEqual(started(), ["today.yml", "auto.yml"])
-        run = hub.run(".github/workflows/auto.yml", "workflow_dispatch", "a" * 40, None, status="in_progress", **ours)
-        self.assertEqual(started(), ["today.yml"])
-        run["status"] = "completed"
         hub.later(minutes=60 * 24 * 8 + 1)
-        self.assertEqual(started(), ["today.yml", "auto.yml", "weekly.yml"])
+        self.assertEqual(started(), ["today.yml", "weekly.yml"])
         Path(clock.DAILY).parent.mkdir(parents=True, exist_ok=True)
         Path(clock.DAILY).write_text("")
         self.assertIn("councils.yml", started())

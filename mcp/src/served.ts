@@ -1,5 +1,5 @@
 import type { Databases } from "./data.ts";
-import { ago, enough, minute, today } from "./live.ts";
+import { ago, enough, today } from "./live.ts";
 import { starting } from "./wanted.ts";
 
 /* How many answers each record was cited in. The question isn't here, nor who asked. */
@@ -22,17 +22,6 @@ export async function serve(env: Databases, text: string) {
       .run()
       .catch(() => {});
 }
-
-/** The last 30 days, for the order in which published records are read again. */
-export const used = (env: Databases, ctx: ExecutionContext) =>
-  minute(ctx, "served", async () => {
-    const { results } = await env.LIVE.prepare(
-      "SELECT source,sum(times) times FROM served WHERE day>? GROUP BY source",
-    )
-      .bind(ago(30))
-      .all<{ source: string; times: number }>();
-    return Object.fromEntries(results.map((r) => [r.source, r.times]));
-  }).catch((): Record<string, number> => ({}));
 
 /** GET /served.json?month=2027-01, for the comment that somebody gets once a month on their own pull request. A small count is left out. */
 export async function servedJson(request: Request, env: Databases) {

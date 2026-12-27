@@ -65,8 +65,8 @@ class Pull:
     sure: bool = False       # that report came from the workflow on main
     report: str = ""         # our comment on it
     told: str = ""           # what that comment is about
-    reads: tuple = ()        # the reads that still hold, in short
     flows: bool = False      # it changes a workflow, or so many files that GitHub doesn't show us all of them
+    summary: tuple = ()
 
     @property
     def line(self):
@@ -82,11 +82,12 @@ class Pull:
         return source.SOURCE_NAME.fullmatch(self.source.rpartition("/")[2])[1]
 
     def plain(self):
-        return {**asdict(self), "files": list(self.files), "labels": sorted(self.labels), "reads": list(self.reads), "lines": list(self.lines)}
+        return {**asdict(self), "files": list(self.files), "labels": sorted(self.labels), "lines": list(self.lines)}
 
 
 def from_plain(kept):
-    return Pull(**{**kept, "files": tuple(kept["files"]), "labels": frozenset(kept["labels"]), "reads": tuple(kept["reads"]), "lines": tuple(kept.get("lines", ()))})
+    kept = {k: v for k, v in kept.items() if k != "reads"}
+    return Pull(**{**kept, "files": tuple(kept["files"]), "labels": frozenset(kept["labels"]), "lines": tuple(kept.get("lines", ()))})
 
 
 def ask(query, **values):
@@ -158,18 +159,6 @@ def merged():
     return list(_pages(["MERGED"], {"field": "CREATED_AT", "direction": "ASC"}, False))
 
 
-def comments(ids):
-    """What was written and by whom, from GitHub itself, 100 comments at a time."""
-    found = {}
-    for n in range(0, len(ids), 100):
-        for c in ask(COMMENTS, ids=ids[n:n + 100])["nodes"]:
-            thread = re.search(r"/(pull|issues)/(\d+)#", c["url"]) if c and c.get("url") else None
-            if thread and c["author"] and c["author"]["__typename"] == "User":
-                found[c["id"]] = {"id": c["id"], "thread": int(thread[2]), "body": c["body"], "at": c["createdAt"], "login": c["author"]["login"], "user": c["author"]["databaseId"],
-                                  "pull": (c["pullRequest"] or {}).get("id")}
-    return found
-
-
 def heads(numbers):
     """What these pull requests are right now, in one question."""
     if not numbers:
@@ -177,15 +166,6 @@ def heads(numbers):
     each = " ".join(f"p{int(n)}: pullRequest(number: {int(n)}) {{ state isDraft headRefOid baseRefName }}" for n in numbers)
     said = ask("query($owner: String!, $name: String!) { rateLimit { remaining } repository(owner: $owner, name: $name) { %s } }" % each)["repository"]
     return {int(k[1:]): v for k, v in said.items() if v}
-
-
-def since(logins):
-    """When these accounts were made."""
-    if any(not re.fullmatch(r"[A-Za-z0-9-]{1,39}", l) for l in logins):
-        raise ValueError("That isn't a GitHub name.")
-    each = " ".join(f"u{n}: user(login: $l{n}) {{ createdAt }}" for n in range(len(logins)))
-    said = ask("query(%s) { %s }" % (", ".join(f"$l{n}: String!" for n in range(len(logins))), each), **{f"l{n}": l for n, l in enumerate(logins)}) if logins else {}
-    return {l: said[f"u{n}"]["createdAt"] for n, l in enumerate(logins) if said.get(f"u{n}")}
 
 
 def labels():

@@ -28,17 +28,15 @@ const loop = (w) => {
   return l;
 };
 
-test("200 agents until nothing is needed: nothing twice, and reading keeps up", async (t) => {
+test("200 agents until nothing is needed: nothing twice", async (t) => {
   t.after(back);
   const w = world({ first: true });
   let seed = 11;
   const draw = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-  const loops = Array.from({ length: 200 }, (_, n) => ({ ready: w.at + n * 3000, had: [], sent: 0, read: 0 }));
+  const loops = Array.from({ length: 200 }, (_, n) => ({ ready: w.at + n * 3000, had: [], sent: 0 }));
   const began = w.at;
   const out = new Map();
-  let number = 0;
   let twice = 0;
-  let most = 0;
   let polls = 0;
   const kinds = {};
   while (loops.some((l) => !l.over)) {
@@ -52,20 +50,13 @@ test("200 agents until nothing is needed: nothing twice, and reading keeps up", 
       l.doing = undefined;
       out.delete(key);
       if (draw() < 0.08) query = "&failed=" + id + "&word=unsure";
-      else if (kind === "check") {
-        l.read++;
-        if (w.pulls.has(id)) {
-          w.merged.set(id, { at: w.at, read: w.at });
-          w.pulls.delete(id);
-        }
-      } else {
+      else {
         l.sent++;
-        w.pulls.set(id, { step: "sent", at: w.at, number: ++number });
+        w.merged.set(id, { at: w.at });
       }
     }
     if (l.token) query += "&token=" + l.token;
-    let got = await w.ask(query + (l.sent > l.read ? "&kind=check" : ""));
-    if (!got.take && got.wait === 0) got = await w.ask(query);
+    const got = await w.ask(query);
     if (!got.take) {
       polls++;
       if (got.wait >= 3600) l.over = true;
@@ -75,31 +66,29 @@ test("200 agents until nothing is needed: nothing twice, and reading keeps up", 
     l.token = got.take.token;
     await w.begin(got.take);
     const { id, kind } = got.take;
-    const key = (kind !== "check" ? "" : got.take.pull ? "check:" : "again:") + id;
+    const key = id;
     assert.ok(!l.had.includes(key), "the same thing twice for one agent: " + key);
-    assert.ok(kind !== "check" || !l.had.includes(id), "an agent was handed its own record to read");
-    if (out.has(key) || (kind !== "check" && (w.pulls.has(key) || w.merged.has(key)))) twice++;
+    assert.notEqual(kind, "check");
+    if (out.has(key) || w.pulls.has(key) || w.merged.has(key)) twice++;
     out.set(key, l);
     kinds[kind] = (kinds[kind] ?? 0) + 1;
     l.had.push(key);
     l.doing = { id, kind, key };
     l.ready = w.at + (3 + draw() * 9) * minute;
-    most = Math.max(most, [...w.pulls.values()].filter((p) => p.step === "checked").length);
   }
   t.diagnostic(
     `${JSON.stringify(kinds)} over ${((w.at - began) / 3600000).toFixed(1)} pretend hours. ${twice} duplicates. ` +
-      `${w.merged.size} read, ${w.pulls.size} still waiting, ${most} at the worst moment. Told ${polls} times that there is nothing.`,
+      `${w.merged.size} done. Told ${polls} times that there is nothing.`,
   );
   assert.equal(twice, 0);
-  assert.ok(w.pulls.size < 40, "too many still wait for a reader: " + w.pulls.size);
   assert.ok(w.merged.size > 400);
 });
 
 test("the order is the one in registry/order.json, and moving a line there moves it here", async (t) => {
   t.after(back);
   const w = world();
-  assert.deepEqual([...order].sort(), ["again", "asked", "confirms", "due", "files", "finds", "first", "reads", "sets"]);
-  const { due, sets, files, finds } = w.index;
+  assert.deepEqual([...order].sort(), ["asked", "confirms", "due", "files", "finds", "first", "sets"]);
+  const { due, sets, files } = w.index;
   due.push({ ...files.at(-1), id: "id/boise/budget", kind: "update", set: undefined });
   const got = async (...gone) => {
     without(t, w, ...gone);
@@ -112,50 +101,6 @@ test("the order is the one in registry/order.json, and moving a line there moves
   order.splice(0, order.length, "files", ...was.filter((l) => l !== "files"));
   assert.equal(await got(), first(files)[0]);
   order.splice(0, order.length, ...was);
-  // Without sets and files there is nothing left whose file is hard to read, so the finds come.
-  const find = first(finds)[0];
-  assert.equal(await got("sets", "files"), find);
-});
-
-test("in eight minutes there is a council's calendar, and neither its members nor its votes", async (t) => {
-  t.after(back);
-  const w = world();
-  // A list from an older build says three minutes for votes.
-  const votes = { ...w.index.sets[0], id: "or/eugene/laws", place: "or/eugene", record: "laws", kind: "confirm", minutes: 3, file: "" };
-  without(t, w, "due", "sets", "files", "finds", "confirms", "reads");
-  const { confirm } = w.file("/wanted/about.json");
-  const pages = {
-    "or/eugene": "https://eugene-or.legistar.com/Calendar.aspx",
-    "tx/marfa": "https://www.cityofmarfa.example/AgendaCenter",
-    "or/lane-county": "https://pub-lanecounty.escribemeetings.com/",
-  };
-  Object.assign(confirm, pages);
-  w.index.confirms.push(...Object.keys(pages));
-  t.after(() => {
-    w.index.confirms.splice(0);
-    for (const id of Object.keys(pages)) delete confirm[id];
-  });
-  w.index.sets.push(votes);
-  t.after(() => w.index.sets.splice(w.index.sets.indexOf(votes), 1));
-  // Two newcomers at the same moment: the second gets another council while the first is at work.
-  const [early, late] = [loop(w), loop(w)];
-  assert.deepEqual([(await early.ask("&minutes=8")).id, (await late.ask("&minutes=8")).id], ["tx/marfa/meetings", "or/eugene/meetings"]);
-  assert.equal(await loop(w).ask("&minutes=8"), null);
-  for (const one of [early, late]) await w.next("token=" + one.token + "&stop=1");
-  const l = loop(w);
-  const got = [];
-  while (await l.ask("&minutes=8")) got.push(l.got.take);
-  assert.deepEqual(got.map((i) => i.id), ["tx/marfa/meetings", "or/eugene/meetings"]);
-  assert.ok(got.every((i) => i.kind === "confirm" && i.minutes === 3 && i.where === pages[i.place]));
-  assert.deepEqual([got[1].title, got[1].why], ["When Eugene’s council meets", "When does Eugene’s council meet next, and what is on its agenda?"]);
-  // With more time its members come, and the votes, and only where the system knows them. Nobody is told to believe the names unseen.
-  const all = loop(w);
-  const more = [];
-  while (await all.ask()) more.push(all.got.take);
-  assert.deepEqual(more.map((i) => i.id).sort(), ["or/eugene/laws", "or/eugene/officials"]);
-  const members = more.find((i) => i.record === "officials");
-  assert.deepEqual([members.minutes, members.title], [10, "Who sits on Eugene’s council"]);
-  assert.match(members.notes, /against the council's own page/);
 });
 
 test("which councils a program can bring in is told by the page", () => {
@@ -177,41 +122,40 @@ test("a set says how far it is, and the one nearest to its answer comes first", 
   assert.match(title, /\?$/);
   // Whoever comes back with a token gets the state's own list.
   const { set } = w.file(`/wanted/${got.take.place}.json`).find((i) => i.id === got.take.id);
-  const line = async (had, unread, all = of) => {
-    Object.assign(set, { have: had, unread, of: all });
+  const line = async (had, all = of) => {
+    Object.assign(set, { have: had, of: all });
     const again = await w.next("token=" + got.take.token);
-    Object.assign(set, { have, unread: got.take.set.unread, of });
+    Object.assign(set, { have, of });
     return again.set_line;
   };
   const start = `“${title}” We need ${of} states to answer that. `;
   const { name } = got.place;
-  assert.equal(await line(0, 0), start + `None is in yet, and ${name} is the first.`);
-  assert.equal(await line(1, 0), start + `1 is in, and ${name} makes 2.`);
-  assert.equal(await line(3, 1), start + `4 are in, and ${name} makes 5.`);
-  assert.match(await line(9, 0, 10), /9 are in, and .+ is the last\.$/);
+  assert.equal(await line(0), start + `None is in yet, and ${name} is the first.`);
+  assert.equal(await line(1), start + `1 is in, and ${name} makes 2.`);
+  assert.equal(await line(4), start + `4 are in, and ${name} makes 5.`);
+  assert.match(await line(9, 10), /9 are in, and .+ is the last\.$/);
   // What somebody sent is on the way, so the next one isn't told the same number.
   w.pulls.set(got.take.id, { step: "sent", at: w.at, number: 1 });
   w.at += 7 * minute;
   const soon = await w.ask();
   assert.equal(soon.take.set.coming, 1);
-  assert.match(soon.set_line, new RegExp(` ${have + got.take.set.unread} are in and 1 on the way, and .+ makes ${have + got.take.set.unread + 2}\\.$`));
+  assert.match(soon.set_line, new RegExp(` ${have} are in and 1 on the way, and .+ makes ${have + 2}\\.$`));
   w.pulls.clear();
-  // One that went in and was read counts at once, and not only after the next publish.
-  w.merged.set(got.take.id, { at: w.at, read: w.at });
+  // One that went in counts at once, and not only after the next publish.
+  w.merged.set(got.take.id, { at: w.at });
   w.at += 7 * minute;
   const next = await w.ask();
   assert.deepEqual([next.take.set.id, next.take.set.have], [got.take.set.id, have + 1]);
-  // One that nobody has read yet is in, and isn't done.
   w.merged.set(next.take.id, { at: w.at });
   w.at += 7 * minute;
   const third = (await w.ask()).take.set;
-  assert.deepEqual([third.have, third.unread], [have + 1, got.take.set.unread + 1]);
+  assert.equal(third.have, have + 2);
 });
 
 test("what fails rests for a day, never comes back to the same agent, and is a question after two with one word", async (t) => {
   t.after(back);
   const w = world();
-  without(t, w, "due", "finds", "confirms", "reads");
+  without(t, w, "due", "finds", "confirms");
   const id = "mn/spending-jobs";
   // Everything else is gone, so this one is what everybody would get.
   for (const list of ["sets", "files"]) {
@@ -270,30 +214,11 @@ test("what fails rests for a day, never comes back to the same agent, and is a q
   assert.deepEqual([fresh.id, fresh.kind, fresh.tried], [id, "load", undefined]);
 });
 
-test("a read that the lot replaced takes no room and rests for nobody", async (t) => {
-  t.after(back);
-  const w = world();
-  w.pulls.set("or/bend/budget", { step: "checked", at: w.at, number: 11 });
-  const l = loop(w);
-  await l.ask();
-  // A loop that reads one for each one it sends gives one back each time, because the lot chose another.
-  let query = "&kind=check";
-  for (let i = 0; i < 15; i++) {
-    const read = await l.ask(query);
-    assert.equal(read?.id, "or/bend/budget", "the " + (i + 1) + "th time");
-    await w.begin(read);
-    query = "&kind=check&drop=" + read.id;
-  }
-  assert.ok(await l.ask("&drop=or/bend/budget"));
-  assert.equal(w.live.prepare("SELECT count(*) n FROM tried").get().n, 0);
-  assert.equal((await w.ask("&kind=check")).take.id, "or/bend/budget");
-});
-
 test("a newer one that isn't out yet rests for a day, and for a week once two agents looked", async (t) => {
   t.after(back);
   const w = world();
   t.after(() => [w.index.due, w.index.dated].forEach((list) => list.splice(0)));
-  without(t, w, "sets", "files", "finds", "dated", "reads");
+  without(t, w, "sets", "files", "finds", "dated");
   const old = { id: "id/boise/budget", place: "id/boise", record: "budget", kind: "update", title: "Boise’s budget", why: "", notes: "", format: "" };
   w.index.dated.push({ ...old, next: "2026-12-01" });
   const tried = () => w.live.prepare("SELECT count(*) n FROM tried").get().n;
@@ -393,7 +318,7 @@ test("one patient person can hold back twenty things and no more, and nothing re
   const lists = async (sent) => {
     const said = { ...(await file(w.env, w.ctx)) };
     said.counts = { ...said.counts, sent_7d: sent };
-    const { lists } = await needed(w.env, w.ctx, said, [], []);
+    const { lists } = await needed(w.env, w.ctx, said, []);
     const files = [...lists.sets, ...lists.files].filter((i) => i.rev);
     assert.ok(files.every((i) => i.tried[0].times === 2));
     return ready.length - files.length;
@@ -413,14 +338,6 @@ test("a file that somebody added under another name is closed as soon as GitHub 
   add({ wanted: top.id });
   w.at += 100 * minute;
   assert.notEqual((await w.ask()).take.id, top.id);
-  // And the one who sent it isn't handed it to read.
-  const l = loop(w);
-  w.pulls.clear();
-  w.at += 100 * minute;
-  const mine = await l.ask();
-  w.pulls.set(mine.place + "/audits-other", { step: "checked", at: w.at, number: 2, wanted: mine.id });
-  w.at += 7 * minute;
-  assert.equal((await l.ask("&kind=check")).pull, null);
 });
 
 test("an agent that brings nothing back runs out of room, and bringing things back makes room", async (t) => {
@@ -447,21 +364,6 @@ test("an agent that brings nothing back runs out of room, and bringing things ba
   assert.equal(more, 6);
 });
 
-test("a line that somebody made better isn't asked for again, and the file it leads to is", async (t) => {
-  t.after(back);
-  const w = world();
-  without(t, w, "sets", "files");
-  const [a, b] = first(w.index.finds, 2);
-  assert.equal((await w.ask()).take.id, a);
-  w.rows.set(a, { at: w.at });
-  w.at += 100 * minute;
-  assert.equal((await w.ask()).take.id, b);
-  // The next publish has a file for it.
-  w.index.files.push({ ...w.index.finds[0], kind: "load", known: "opened", row: undefined, file: "https://x.gov/x.csv", format: "csv" });
-  const load = (await w.ask()).take;
-  w.index.files.splice(0);
-  assert.deepEqual([load.id, load.kind, load.row], [a, "load", undefined]);
-});
 
 test("when GitHub is silent, a copy from before this release still works", async (t) => {
   t.after(back);
@@ -516,7 +418,7 @@ test("what nobody begins is free for others after 15 minutes, and still counts f
 test("a town's own record is handed out when a neighbor sent its page, and what is closed is thrown out", async (t) => {
   t.after(back);
   const w = world();
-  without(t, w, "due", "sets", "files", "finds", "confirms", "reads");
+  without(t, w, "due", "sets", "files", "finds", "confirms");
   const [link, given] = ["links VALUES(?,?,?,'2026-12-25',0)", "given VALUES(?,?,?,'')"].map((into) => w.live.prepare("INSERT INTO " + into));
   const add = (place, page) => (link.run(place, "budget", page), given.run(place, "budget", w.at));
   // This one came in since, so nobody has to open the page.
@@ -528,32 +430,10 @@ test("a town's own record is handed out when a neighbor sent its page, and what 
   assert.equal(w.live.prepare("SELECT count(*) n FROM holds").get().n, 1);
 });
 
-test("a read that is owed comes first, and the answer says so when there is none", async (t) => {
-  t.after(back);
-  const w = world();
-  w.pulls.set("or/bend/budget", { step: "checked", at: w.at, number: 11 });
-  assert.notEqual((await w.ask()).take.kind, "check");
-  const read = await w.ask("&kind=check");
-  assert.deepEqual([read.take.id, read.take.kind, read.take.pull], ["or/bend/budget", "check", 11]);
-  assert.match(read.then, /\.\/civic read /);
-  // Then what is published and was never read, the most used first.
-  const [, , third] = w.index.reads;
-  w.live.prepare("INSERT INTO served VALUES(?,'2026-12-25',40)").run(third.id);
-  w.at += 2 * minute;
-  assert.equal((await w.ask("&kind=check")).take.id, w.index.reads.find((i) => i.set)?.id ?? third.id);
-  without(t, w, "reads");
-  assert.deepEqual(await w.ask("&kind=check"), {
-    take: null,
-    wait: 0,
-    reads: 0,
-    say: "Nothing waits for a reader right now.",
-  });
-});
-
 test("when everything is taken, or nothing is needed, an agent stops and hears of its person's town", async (t) => {
   t.after(back);
   const w = world();
-  without(t, w, "due", "sets", "finds", "confirms", "reads");
+  without(t, w, "due", "sets", "finds", "confirms");
   const files = w.index.files.splice(1);
   t.after(() => w.index.files.push(...files));
   const one = (await w.ask()).take;
@@ -565,25 +445,19 @@ test("when everything is taken, or nothing is needed, an agent stops and hears o
     return got.say;
   };
   assert.equal(await says(""), "Everything on the list is taken right now." + town);
-  assert.equal(await says("&minutes=5"), "Nothing that fits into the time you have is needed right now." + town);
+  assert.equal(await says("&minutes=5"), "Everything on the list is taken right now." + town);
   await w.next(`token=${one.token}&stop=1`);
   w.index.files.splice(0);
   assert.equal(await says(""), "Nothing is needed right now." + town);
   assert.equal((await w.next()).say, "Nothing is needed right now." + town);
 });
 
-test("asking many times at once, reading again and letting go don't make room", async (t) => {
+test("asking many times at once and letting go don't make room", async (t) => {
   t.after(back);
   const w = world();
   const { token } = (await w.ask("")).take;
   const many = await Promise.all(Array.from({ length: 20 }, () => w.ask("&token=" + token)));
   assert.equal(many.filter((g) => g.take).length, 4);
-  // A published record that somebody was given to read hasn't come back just because no pull request waits for it.
-  const reader = world();
-  const first = await reader.ask("&kind=check");
-  let got = 1;
-  while ((await reader.ask("&kind=check&token=" + first.take.token)).take) got++;
-  assert.equal(got, 5);
   // Going through the list by letting everything go ends soon, too. So does saying that everything failed.
   for (const say of ["skipped", "failed"]) {
     const w2 = world();
@@ -593,19 +467,6 @@ test("asking many times at once, reading again and letting go don't make room", 
     for (; last.take && seen < 100; seen++) last = await w2.ask(`&token=${loop}&${say}=${last.take.id}`);
     assert.ok(seen <= 12, `${say} ${seen} in a row`);
   }
-  // Nobody hears that a published record was read, so it isn't handed out again that day.
-  const began = world();
-  const held = (await began.ask("&kind=check")).take;
-  await began.begin(held);
-  const others = async () => {
-    const ids = [];
-    for (let i = 0; i < 60; i++) ids.push((await began.ask("&kind=check")).take?.id);
-    return ids.includes(held.id);
-  };
-  began.at += 3 * 60 * minute;
-  assert.equal(await others(), false);
-  began.at += day;
-  assert.equal(await others(), true);
   // With no word from GitHub, nothing has come back.
   const dark = world();
   dark.env.LIVE_FILE = "";
@@ -635,7 +496,7 @@ test("over the wire: one token all the way, and it says what it has again", asyn
   );
   db.close();
   const four = await get(`/next?keep=1&kind=check&token=${one.take.token}`);
-  assert.ok(four.take?.kind === "check" || four.wait === 0);
-  const held = four.take ? 3 : 2;
+  assert.equal(four.take, null);
+  const held = 2;
   assert.deepEqual(await get(`/next?token=${one.take.token}&stop=1`), { stopped: held });
 });

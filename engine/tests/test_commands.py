@@ -221,7 +221,7 @@ class Commands(Case):
                 self.assertIn(words, self.run_civic("show", "id/boise"))
         github.pulls.cache_clear()
         with mock.patch.object(github, "_json", return_value={"now": [{**item, "step": "ready"}, {**item, "id": "id/nampa/budget", "pull": 8}]}):
-            self.assertEqual(github.second_looks(), {7})
+            self.assertEqual([p["number"] for p in github.pulls() if p["step"] == "ready"], [7])
         github.pulls.cache_clear()
 
     def test_new_then_fill_in_then_check(self):
@@ -270,7 +270,7 @@ class Commands(Case):
         said = self.run_civic("report", "id/boise/budget")
         self.assertLess(len(said.splitlines()), 60)
         order = ["Adds Budget for", "What this changes in the published record", "What no program can judge", "Publisher: City of Boise", "Every sentence that is new",
-                 "Figures beside the document", "Machine checks", "Questions this answers"]
+                 "Figures beside the document", "Machine checks", "Neighbor questions"]
         places = [said.index(part) for part in order]
         self.assertEqual(places, sorted(places))
         self.assertIn("| Police, FY2027 | $105,117,980 | 105,117,980 | Police 91,771,413 96,175,698 101,433,245 105,117,980 |", said)

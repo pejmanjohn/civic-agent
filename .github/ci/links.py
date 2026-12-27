@@ -38,11 +38,11 @@ PLACE = re.compile(r"[a-z]{2,6}(?:/[a-z0-9-]{1,80}){0,3}")
 TIME = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
 LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 PRINT = re.compile("[0-9a-f]{16}")
-SETTLED = ("in", "wrong", "unusable", "unclear")
+SETTLED = ("retired", "in", "wrong", "unusable", "unclear")
 SHOWN = {"list": {}, **dict.fromkeys(("later", "strange", "linked", "waits"), {"needs": "website"})}
 # The words of WHY in engine/session.py, for the sender. An agent gives one of them and never a sentence.
 WRONG = {"closed": "it needs a login or refuses programs", "gone": "its address doesn't work", "unreadable": "it is a scan, an old .xls or a broken file", "unsure": "nobody could tell which place it is about, or what its numbers mean",
-         "unproven": "its numbers couldn't be proven", "time": "it was too big for one agent"}
+         "unproven": "its numbers couldn't be proven", "time": "it was too big for one agent", "preliminary": "only a draft was available", "absent": "there was no official list"}
 NOT_IT = "it wasn't the record"
 
 
@@ -115,7 +115,9 @@ def approved(number, one):
 def became(one, status, said, at):
     """Move an issue on by what the door answered. An answer we don't know changes nothing, because the website can be older or newer than this."""
     why, now, wait = said.get("why"), None, AGAIN
-    if status == 200 and said.get("ok") is True and said.get("needs") != "link":
+    if (status, why) == (410, "retired"):
+        now = "retired"
+    elif status == 200 and said.get("ok") is True and said.get("needs") != "link":
         now, one["refused"] = "later" if said.get("needs") == "website" else one["state"] if said.get("enough") else "list", 0
     elif (status, why) == (409, "here"):
         now = "in"
@@ -228,7 +230,9 @@ def words(one):
     place = registry.place(one["place"]) if one["place"] else None
     name, record = published.named(place) if place else "", one["record"]
     ends = "This closes when the record is in, or when an agent finds that the page isn't it."
-    again = f"Do you know another page? [Send it](https://github.com/{os.environ['GITHUB_REPOSITORY']}/issues/new?template=link.yml)."
+    again = "Give a coding agent this line to add a record: `Help build civic.sh. Start here: https://civic.sh/start`"
+    if one["state"] == "retired":
+        return f"Thank you. We no longer take links for local records. {again}"
     if one["state"] == "waits" and (record == "payments" or one["place"] == "us"):
         return "**Thank you.** Lists of payments can hold private people's names, and a national file reaches thousands of places. So only maintainers add those two, and this waits for them."
     if one["state"] == "waits":

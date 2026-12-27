@@ -226,7 +226,7 @@ test("each building says by name what isn't there, and the list below asks it in
   const v = { ...view("2026-12-26", { own: { s: "wa/schools/somewhere", names: [{ id: "wa/schools/somewhere", name: "Somewhere School District" }] } }), schools: taught };
   const with_ = townSlots(v).town;
   assert.match(with_, /Not here yet: test results, graduation, teacher pay and closings/);
-  assert.match(with_, /<li id="no-tests"><b>How do students do on tests\?<\/b> <p>We don’t have the results yet\. <a href="[^"]*Somewhere%20School%20District%2C%20Washington[^"]*" rel="nofollow noreferrer">Search the web<\/a> or <a href="\/send\?place=wa\/schools\/somewhere&amp;record=results">/);
+  assert.match(with_, /<li id="no-tests"><b>How do students do on tests\?<\/b> <p>We don’t have the results yet\. <a href="[^"]*Somewhere%20School%20District%2C%20Washington[^"]*" rel="nofollow noreferrer">Search the web<\/a>\./);
   // Nobody finishes high school in a district for young children.
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, does: "Elementary Only" } }).town, /no-graduation/);
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, none: taught.none.filter((q) => q !== "math") } }).town, /no-tests/, "one of the two results is enough");
@@ -302,7 +302,7 @@ test("where a county runs the schools, its name stands with every number, and wh
   assert.match(html, /<span class="bar-name">Spent on each student in Some County<\/span>/);
   assert.match(html, /aria-label="Schools: \$18,215 for each student, in the county"/);
   assert.match(html, /<small class="pho">a student<\/small> <small class="pho">in county<\/small>/);
-  assert.match(html, /<b>How do students do on tests in Some County\?<\/b> <p>We don’t have the results yet\. <a [^>]*href="[^"]*site%3Asomecounty\.example[^"]*"[^>]*>Search somecounty\.example<\/a> or <a href="\/send\?place=wa\/some-county&amp;record=results">/);
+  assert.match(html, /<b>How do students do on tests in Some County\?<\/b> <p>We don’t have the results yet\. <a [^>]*href="[^"]*site%3Asomecounty\.example[^"]*"[^>]*>Search somecounty\.example<\/a>\./);
   // Either website can be somebody else's by now, and only its own links go.
   const site = (id, website) => ({ id, website, lost: true }), searches = (page) => [...page.matchAll(/>(Search [^<]*)<\/a>/g)].map(([, says]) => says);
   assert.deepEqual([...new Set(searches(html))], ["Search somewhere.gov", "Search somecounty.example"]);

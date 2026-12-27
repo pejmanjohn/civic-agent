@@ -10,8 +10,6 @@ import { lineParts, asked } from '../../answers.ts';
 import { councilOf } from '../../country/council.ts';
 import { rows as query } from '../../country/db.ts';
 import { headlineOf, picture, printed, split, yearOf } from '../../country/news.ts';
-import { again as readAgain, how } from '../../country/reads.ts';
-import { readers } from '../../country/credits.ts';
 import { docName, github, said, web, yearly, type Shown } from '../../country/sources.ts';
 import { person } from '../../country/twelve.ts';
 import type { RecordId } from '../../country/types.ts';
@@ -29,7 +27,7 @@ import Figures from './Figures.astro';
 import Legislature from './Legislature.astro';
 interface Props { doc: Doc; image?: string }
 type Rule = Record<string, string> & { id: string; title: string; text: string };
-const { doc, image } = Astro.props, s = doc.folder, washington = doc.id.startsWith('wa/');
+const { doc, image } = Astro.props, s = doc.folder, washington = /^wa\/[^/]+$/.test(doc.id);
 
 /* ---------- what it says ---------- */
 const news = s && !washington ? headlineOf(s) : undefined, house = s?.id === `${s?.place}/officials-legislature`;
@@ -66,7 +64,7 @@ const largest = s && !washington && doc.places <= 1 ? Object.entries(s.meta.meas
 }).slice(0, 3) : [];
 
 /* ---------- who stands behind it ---------- */
-const by = github(s?.meta.added_by), read = s ? [...new Set(readers(s.id))].filter((n) => n !== by) : [], { documents = [], totals = [], checks = [] } = s?.proof ?? {}, found = totals.length + checks.length > 0;
+const by = github(s?.meta.added_by), { documents = [], totals = [], checks = [] } = s?.proof ?? {}, found = totals.length + checks.length > 0;
 const held = told.length || votes.length ? `${num(told.length + votes.length)} ${told.length + votes.length === 1 ? things.replace(/s$/, '') : things}.` : doc.places > 1 ? `Numbers for ${num(doc.places)} places.` : '';
 const where = (x: Shown) => [x.page && `page ${x.page}`, x.sheet && `sheet ${x.sheet.trim()}`, x.cell && `cell ${x.cell}`].filter(Boolean).join(', ');
 /* A PDF opens on the right page. */
@@ -85,7 +83,7 @@ const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(do
     {!council && <><p class="by small1">Published by {THE.test(doc.publisher) && 'the '}{doc.publisher}.</p>
     <p class="dek" {...s?.id === CONGRESS && { 'data-from': NEXT.from, 'data-then': OLD_LIST }}>{doc.what}</p>
     <p class="links">{doc.url && <a class="btn" href={doc.url}>Open the original{doc.file && ` (${doc.file})`}</a>}{doc.see && <a class="more" href={doc.see.href}>{doc.see.label}</a>}</p></>}
-    {(held || by || (!page && (found || read.length > 0))) && <p class="note"><Fragment set:html={[held, by && `Added by ${person(by)}.`, found && !page && 'Found on the page by a machine.', read.length && !page && 'Read again by a second agent.'].filter(Boolean).join(' ')} /></p>}
+    {(held || by || (!page && found)) && <p class="note"><Fragment set:html={[held, by && `Added by ${person(by)}.`, found && !page && 'Found on the page by a machine.'].filter(Boolean).join(' ')} /></p>}
   </div>
 
   {council ? <><Council c={council} only={s!.meta.records[0] as RecordId} />{others.length > 0 && <p class="wrap links also3">{others.map(([href, says]) => <a class="more" href={href}>{says}</a>)}</p>}</> : (news || votes.length > 0 || lines.length > 0) ? <section class="wrap part" aria-label="What it says">
@@ -122,8 +120,7 @@ const figures = s && !washington ? s.figures.length : 0, [leaves, rest] = fit(do
         {more.length > 0 && <section><h3>What else it leaves out</h3><ul class="rows">{more.map((t) => <li set:html={rich(t)} />)}</ul></section>}
         {doc.watch.map((w) => <section><h3>{w.title}</h3><ul class="rows">{w.items.map((p) => <li>{p.about && <b>{p.about}. </b>}<Fragment set:html={rich(p.text)} />{p.when && <span class="note">{p.when}</span>}</li>)}{w.others > 0 && <li class="note">And {num(w.others)} more like these. Each one is on the page of the place it is about.</li>}</ul></section>)}
         <section><h3>When</h3><dl class="rows facts">{doc.dates.map(([name, says]) => <div><dt>{name}</dt><dd>{says}</dd></div>)}</dl></section>
-        <section><h3>How it was checked</h3><div><p>{council ? `A program copies this from the ${council.whose}’s own website.${s!.name === 'laws' ? ' A vote counts once the minutes are final. Titles are shortened by fixed rules, and each one opens the original.' : ''}` : found ? how(doc.id) : washington ? 'We copied it, added it up again and compared our totals with the ones it prints. A number that is missing stays missing.' : `Every line links to the document it came from. ${readAgain(doc.id)}`}</p>
-          {read.length > 0 && <p set:html={`Read again by ${read.slice(0, 12).map(person).join(', ')}.`} />}
+        <section><h3>How it was checked</h3><div><p>{council ? `A program copies this from the ${council.whose}’s own website.${s!.name === 'laws' ? ' A vote counts once the minutes are final. Titles are shortened by fixed rules, and each one opens the original.' : ''}` : found ? 'A program checks the figures against the source. See what it compared below.' : washington ? 'We copied it, added it up again and compared our totals with the ones it prints. A number that is missing stays missing.' : `Every line links to the document it came from.`}</p>
           {totals.length > 0 && <ul class="rows">{totals.slice(0, 8).map((t) => <li><b>{t.as_printed}</b>{t.times && t.times > 1 ? ` (in ${t.times === 1000 ? 'thousands' : `units of ${num(t.times)}`})` : ''} as “{t.says}”{where(t) && `, ${where(t)}`} of <a href={open(t)}>{docName(s!, t.doc)}</a></li>)}</ul>}
           {checks.length > 0 && <ul class="rows">{checks.slice(0, 8).map((c) => <li><b>{c.as_printed}</b> for {inside(label(c.measure))}{c.category && `, ${c.category}`}, {yearly(c.period ?? '')}{where(c) && `: ${where(c)}`} of <a href={open(c)}>{docName(s!, c.doc)}</a></li>)}</ul>}</div></section>
         {documents.length > 0 && <section><h3>{documents.length === 1 ? 'The original' : 'The originals'}</h3><ul class="rows outside">{documents.slice(0, 12).map((d) => <li><a href={web(d.url)}>{docName(s!, d.id)}</a> <span class="note">{host(d.url)}{d.official && `. ${d.official}`}{web(d.archived) && <>. <a href={web(d.archived)}>Saved copy</a></>}</span></li>)}</ul></section>}

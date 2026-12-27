@@ -17,9 +17,9 @@ const receipt = process.env.RECEIPT ?? 'nc/surf-city', [known, knownName] = (pro
 const gave = (record, state, minutes, more = {}) => ({ record, state, since: ago(minutes), ...more });
 const sameTime = ago(2), its = `${name}’s taxes`, coming = `${its} are on their way in. Sent 12 minutes ago.`;
 
-/* The line to paste asks for the budget first, and never for what somebody has already. */
+/* Every state of a record leaves the same town prompt in place. */
 const TRIES = [
-  ['nothing', {}, { says: '', line: 'the budget' }],
+  ['nothing', {}, { says: '' }],
   ['held', { now: [now('held')] }, { says: `${its} are being added right now. An agent began 12 minutes ago. When it is done, a machine checks them against the official page.` }],
   ['sent', { now: [now('sent')] }, { says: `${coming} A machine is checking them against the official page.` }],
   ['sent-by', { now: [now('sent', 'taxes', { by: 'octocat' })] }, { says: `${coming.replace(/\.$/, ' by @octocat.')} A machine is checking them against the official page.` }],
@@ -28,11 +28,11 @@ const TRIES = [
   ['ready', { now: [now('ready')] }, { says: `${coming} The checks are done, and they go in next.` }],
   ['in', { new: [merged()] }, { says: `${its} are in. They show here with the next update.` }],
   ['here', { new: [merged(ago(2))] }, { says: `${its} are here. Load this page again to see them.` }],
-  ['here-long-ago', { new: [merged(ago(300))] }, { says: '', line: 'the budget' }],
-  ['budget', { now: [now('checked', 'budget')] }, { says: `${name}’s budget is on its way in. Sent 12 minutes ago. A machine found every number in the document.`, line: 'council votes' }],
+  ['here-long-ago', { new: [merged(ago(300))] }, { says: '' }],
+  ['budget', { now: [now('checked', 'budget')] }, { says: `${name}’s budget is on its way in. Sent 12 minutes ago. A machine found every number in the document.` }],
   ['two', { now: [now('sent', 'laws')], new: [merged()] }, { says: `${its} are in. They show here with the next update.` }],
   ['two-files-for-one-record', { now: [{ ...now('held'), id: `${dark}/taxes-values` }], new: [merged()] }, { says: `${its} are in. They show here with the next update.` }],
-  ['page-sent', { given: [gave('budget', 'waiting', 2)] }, { gave: [`Somebody sent a page for ${name}’s budget 2 minutes ago. An agent takes it from here.`], line: 'the budget' }],
+  ['page-sent', { given: [gave('budget', 'waiting', 2)] }, { gave: [`Somebody sent a page for ${name}’s budget 2 minutes ago. An agent takes it from here.`] }],
   ['two-sent', { given: [gave('website', 'waiting', 2), gave('budget', 'waiting', 9)] }, { gave: [`Two addresses came in, the last one 2 minutes ago: ${name}’s own website and a page for its budget. Each is checked before anything is shown here.`] }],
   /* Its address belongs to somebody else by now, and this page was written before. KNOWN is a place with a website in our list. */
   ['website-lost', { website_lost: true }, { gave: [], link: /^Search the web for .+ website$/, to: /duckduckgo\.com\/\?q=/, at: known }],
@@ -61,7 +61,7 @@ const TRIES = [
   ['website-proven', { given: [gave('website', 'shown', 60, { website: 'https://www.walkerville.example/', by: 'program' })] },
     { gave: [`${name}’s own website is here now, thanks to somebody who sent an address. A program could tell that it is theirs: walkerville.example`], link: /^[^ ]+’s own website$/, to: 'https://www.walkerville.example/' }],
   ['website-that-is-none', { given: [gave('website', 'shown', 60, { website: 'javascript:alert(1)', by: 'program' })] }, { gave: [], link: /^Search the web/ }],
-  ['another-place', { now: [{ ...now('sent'), id: 'mt/butte/taxes', place: 'mt/butte' }] }, { says: '', line: 'the budget' }],
+  ['another-place', { now: [{ ...now('sent'), id: 'mt/butte/taxes', place: 'mt/butte' }] }, { says: '' }],
 ];
 /* "2 minutes ago" counts from when a page opens, and not from when this began. */
 const began = Date.now(), write = (live) => { const late = Date.now() - began; /* Once for all of them: two addresses of one moment were a millisecond apart now and then, and the page spoke of two. */ writeFileSync(file, JSON.stringify(live, (_, v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT.*Z$/.test(v) ? new Date(Date.parse(v) + late).toISOString() : v))); };
@@ -79,12 +79,12 @@ try {
     for (const [step, live, want] of TRIES) {
       write({ now: [], new: [], ...live });
       await tab.open(`http://127.0.0.1:${port}/${want.at ?? dark}`);
-      const got = await tab.run(READ), line = `Show me what ${name}, Montana is missing on civic.sh${want.line && want.line !== 'the budget' ? `, starting with ${want.line}` : '. Just look'}`;
+      const got = await tab.run(READ), line = `Help build civic.sh for ${name}, Montana. Start here: https://civic.sh/start`;
       if (JSON.stringify(got.gave) !== JSON.stringify(want.gave ?? [])) { bad++; console.log(`FAIL ${step} at ${width}: it should say ${JSON.stringify(want.gave ?? [])} and says ${JSON.stringify(got.gave)}`); }
       if (got.top > 1) { bad++; console.log(`FAIL ${step} at ${width}: ${got.top} paragraphs stand above the place's own answer`); }
       if (want.link && !want.link.test(got.link) || want.to && !(want.to instanceof RegExp ? want.to.test(got.to) : got.to === want.to)) { bad++; console.log(`FAIL ${step} at ${width}: the link to its own website is "${got.link}", ${got.to}`); }
       if (got.says !== (want.says ?? '')) { bad++; console.log(`FAIL ${step} at ${width}: it should say "${want.says}" and says "${got.says}"`); }
-      if (!want.at && !got.line.startsWith(line)) { bad++; console.log(`FAIL ${step} at ${width}: the line should begin "${line}", and is "${got.line}"`); }
+      if (!want.at && got.line !== line) { bad++; console.log(`FAIL ${step} at ${width}: the line should begin "${line}", and is "${got.line}"`); }
       if (got.wide) { bad++; console.log(`FAIL ${step} at ${width}: the page is wider than the screen`); }
     }
     /* On a town with a receipt of its own, too, it stands above everything the page says. */

@@ -25,8 +25,7 @@ export interface Card {
   lit: number;
 }
 
-/** Who added a source and who read it again, by their GitHub names. */
-export interface Hands { added?: string; read?: string[] }
+export interface Hands { added: string }
 export interface Named { id: string; name: string }
 export interface Other extends Named { kind: Kind; function: string }
 
@@ -57,8 +56,8 @@ export interface News extends Held { /** The question as the card has it. */ ask
 export interface View {
   card: Card;
   held: Partial<Record<RecordId, Held>>;
-  /** For each record that is here, who added it and who read it. Records nobody put a name to are left out. */
-  hands: { record: RecordId; added: string[]; read: string[] }[];
+  /** For each record that is here, who added it. Records nobody put a name to are left out. */
+  hands: { record: RecordId; added: string[] }[];
   /** The names of places that do one of its jobs, by their addresses. */
   elsewhere: Record<string, string>;
   /** The best first. Nothing for a place that has no record of its own. */

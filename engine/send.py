@@ -24,7 +24,6 @@ QUIET = timedelta(days=3)
 WAITS = (1, 2, 3, 5, 5, 10, 10, 10, 10)
 BIGGEST = 50_000_000
 START, END = "<!-- civic send -->", "<!-- /civic send -->"
-SECOND = "<!-- civic second look -->"
 LINK_FORM = f"https://github.com/{github.REPO}/issues/new?template=link.yml"
 WRONG_FORM = f"https://github.com/{github.REPO}/issues/new?template=correction.yml"
 NAMELESS = "<!-- civic no name -->"
@@ -53,7 +52,7 @@ class Refused(Exception):
 
 @dataclass
 class Done:
-    """What sending came to. `what` is new, update, again, second look, line or here."""
+    """What sending came to. `what` is new, update, again, line or here."""
     says: str
     url: str
     what: str
@@ -245,15 +244,15 @@ def try_script(folder: Path) -> None:
                    "Nothing has been sent. Make it work alone, or take it out of the folder and say in \"covers\" how the numbers were read.")
 
 
-def send(result, seen, job: str = "", agent: str = "", named: bool = True, second: bool = False, also: bool = False, replace: bool = False,
+def send(result, seen, job: str = "", agent: str = "", named: bool = True, also: bool = False, replace: bool = False,
          alone: bool = False, yes: bool = False) -> Done:
     """Do whatever is left to do. Raises Stop when a person is needed. `alone` means nobody is asked while it runs. Without `yes` nothing is ever posted: it says what would be."""
     s = result.source
     job = re.sub(r'["`$\\\\]', "'", job)         # It goes back into the line to run again.
-    again = f"./civic send {s.id} --yes" + f' --job "{job or "no"}"' * (not second) + " --no-name" * (not named) + " --also" * also + " --replace" * replace + " --second-look" * second
+    again = f"./civic send {s.id} --yes" + f' --job "{job or "no"}"' + " --no-name" * (not named) + " --also" * also + " --replace" * replace
     name = registry.place(s.place).name if registry.place(s.place) else "this place"
-    asks = [f"Do you work for {name}, for a campaign, or for a company that sells to {name}? Any answer is fine. The reviewer will see it."] * (not job and not second)
-    told = (NAMED + " To leave it off, add --no-name." if named else UNNAMED) if not second else ""
+    asks = [f"Do you work for {name}, for a campaign, or for a company that sells to {name}? Any answer is fine. The reviewer will see it."] * (not job)
+    told = (NAMED + " To leave it off, add --no-name." if named else UNNAMED)
     if os.environ.get("CIVIC_OFFLINE"):
         raise Stop("CIVIC_OFFLINE is set, so nothing can be sent. Unset it, then run the same line again.")
     so_far = ["Nothing has been sent yet."]
@@ -267,15 +266,7 @@ def send(result, seen, job: str = "", agent: str = "", named: bool = True, secon
         mine = next((p for p in pulls if p.by == me["login"]), None)
         theirs = next((p for p in pulls if p.by != me["login"] and not p.quiet), None)
         if theirs and not mine and not also:
-            found = _compare(s, theirs)
-            second = second or alone and bool(found and found.total and found.theirs)
-            also = alone and not second and not (found and not found.total)
-            if second and yes:
-                return _second_look(s, theirs, found, me, agent)
-            if not also:
-                raise Stop(_offer(s, theirs, found, again))
-        if second:
-            raise Stop(f"Nobody else has open work on {s.id}, so there is nothing to compare. To send yours: ./civic send {s.id}")
+            raise Stop(_offer(s, theirs, _compare(s, theirs), again))
         if asks or not yes:
             raise Stop(_not_yet(s, _ready_words(result), [], asks, told, again, shown))
         return _deliver(result, seen, me, mine, job, agent, named, replace, again, so_far, alone)
@@ -432,7 +423,7 @@ def _already(s) -> list[str]:
     """Nobody should make an account first and only then hear that somebody was before them."""
     now = (hand.ask("live.json") or {}).get("now")
     sent = next((n for n in now if isinstance(n, dict) and n.get("id") == s.id and type(n.get("pull")) is int), None) if isinstance(now, list) else None
-    return [f"Somebody else sent this record {hand.ago(sent.get('since'))}: https://github.com/{github.REPO}/pull/{sent['pull']}. Yours can go beside it as a second look, and that needs an account too."] if sent else []
+    return [f"Somebody else sent this record {hand.ago(sent.get('since'))}: https://github.com/{github.REPO}/pull/{sent['pull']}. Yours can go beside it as a and that needs an account too."] if sent else []
 
 
 def _would(s, me, named) -> list[str]:
@@ -680,37 +671,19 @@ def _match_words(found, ours, theirs) -> str:
 
 def _offer(s, pull, found, again) -> str:
     lines = [f"Somebody sent this record {hand.ago(pull.sent)}: {pull.url}"]
-    check_it = f"Read theirs instead: follow skills/check-a-source/SKILL.md with pull request {pull.number}"
     also = f"Send yours as well, and a reviewer chooses: {again} --also"
     if found is None:
-        return "\n".join([*lines, "Theirs couldn't be read, so the two weren't compared. Nothing has been sent.", "", f"  {also}", f"  {check_it}"])
+        return "\n".join([*lines, "Theirs couldn't be read, so the two weren't compared. Nothing has been sent.", "", f"  {also}"])
     if not found.total:
-        return "\n".join([*lines, "Yours is only the link, so there is nothing to add. Nothing has been sent.", "", f"  {check_it}"])
+        return "\n".join([*lines, "Yours is only the link, so there is nothing to add. Nothing has been sent.", ""])
     if not found.theirs:
         return "\n".join([*lines, f"Theirs is only the link. Yours has {found.total:,} {found.noun}s, so it is worth sending. Nothing has been sent yet.", "", f"  {also}"])
     lines.append(_match_words(found, "your", "theirs"))
     lines += [f"  Different: {name}. Yours: {ours}. Theirs: {theirs}." for name, ours, theirs in found.different[:5]]
     lines += [f"  and {len(found.different) - 5:,} more that differ"] * (len(found.different) > 5)
     lines += [f"  Not in theirs: {', '.join(found.missing[:3])}" + (f", and {len(found.missing) - 3:,} more" if len(found.missing) > 3 else "")] * bool(found.missing)
-    return "\n".join([*lines, "", "Two agents who read the same document apart are the best check there is. Nothing has been sent yet.",
-                      f"  Post yours as a second look: ./civic send {s.id} --yes --second-look", f"  {also}"])
 
-
-def _second_look(s, pull, found, me, agent) -> Done:
-    if found is None or not found.total or not found.theirs:
-        raise Stop(_offer(s, pull, found, f"./civic send {s.id}"))
-    lines = [SECOND, "**I made this record too, and compared the two.** " + _match_words(found, "my", "this one"), ""]
-    if found.different:
-        lines += ["**Different**", ""] + [f"- {report._quote(name)}: here {theirs}, mine {ours}" for name, ours, theirs in found.different[:30]]
-        lines += [f"- and {len(found.different) - 30:,} more"] * (len(found.different) > 30) + [""]
-    if found.missing:
-        lines += ["**Only in mine:** " + "; ".join(report._quote(m) for m in found.missing[:10]) + (f"; and {len(found.missing) - 10:,} more" if len(found.missing) > 10 else ""), ""]
-    text = "\n".join([*lines, _made_with(agent)])
-    comments = f"repos/{github.REPO}/issues"
-    mine = next((c for c in _gh(f"{comments}/{pull.number}/comments?per_page=100") if str(c.get("body", "")).startswith(SECOND) and (c.get("user") or {}).get("login") == me["login"]), None)
-    posted = _gh(f"{comments}/comments/{mine['id']}", "PATCH", {"body": text}) if mine else _gh(f"{comments}/{pull.number}/comments", "POST", {"body": text})
-    hand.done_with(s.id)
-    return Done(f"Somebody sent {s.id} first, so yours is posted beside it as a second look. {posted['html_url']}\nThat helps it go in sooner. Next: ./civic next", posted["html_url"], "second look")
+    return "\n".join([*lines, "Nothing has been sent.", f"  {also}"])
 
 
 # The last words
@@ -724,12 +697,8 @@ def _ending(result, page, done, published) -> str:
     counts = live.get("counts") if isinstance(live.get("counts"), dict) else {}
     place = registry.place(s.place)
     lines = [f"{done}. {page}"]
-    if result.figures or s.entries:
-        lines += [f"The page changes when it goes in: {_page(s)}" if published else f"In a few minutes {place.name} shows on the map as being added: {_page(s)}",
-                  "Next a machine opens the document and looks for each number. Then another agent, picked by lot, reads the document cold. "
-                  + ("Votes and people in office go in one by one, so they can take longer." if s.entries else "What they clear goes in once a day.")]
-    else:
-        lines.append("Next a machine opens the link, and good links go in once a day. A link doesn't light the map. It gives the next person a head start.")
+    lines += [f"The page changes when it goes in: {_page(s)}" if published else f"In a few minutes {place.name} shows on the map as being added: {_page(s)}",
+              "Next a machine checks the record against its source. The owner decides whether to include it."]
     hours = counts.get("hours_to_merge")
     wait = f"Lately that has taken about {_long(hours)}. " if isinstance(hours, (int, float)) and hours > 0 else ""
     lines.append(f"{wait}GitHub will email you when it is in.")

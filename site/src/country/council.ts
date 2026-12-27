@@ -61,9 +61,15 @@ const GROUP: [RegExp, string][] = [[/council/i, 'council'], [/assembly/i, 'assem
 const BODY = /past meetings of the (.+?)\.(?:\s|$)|and the ([^,.]+?)['’]s last ones/;
 const made = new Map<string, Council | undefined>();
 /** The council of a place, or nothing when no program keeps one for it. */
+export function numbered(s: Source, now: Date): boolean {
+  const day = now.toISOString().slice(0, 10);
+  return s.entries.length > 1 && s.entries.every((e) => e.record === 'officials' && e.place === s.place && /\bcouncil\b/i.test(e.title)
+    && /\b(?:position|seat|ward|district|place)\s*(?:no\.?\s*|#)?\d+/i.test(e.title) && e.date <= day && (!e.until || e.until >= day))
+    && new Set(s.entries.map((e) => e.title)).size === s.entries.length;
+}
 export function councilOf(id: string, now = new Date()): Council | undefined {
   if (!made.has(id)) {
-    const has = Object.fromEntries((['officials', 'meetings', 'laws'] as const).flatMap((r) => { const s = find(`${id}/${r}`); return s?.meta.adapter ? [[r, s]] : []; })) as Council['has'];
+    const has = Object.fromEntries((['officials', 'meetings', 'laws'] as const).flatMap((r) => { const s = find(`${id}/${r}`); return s && (s.meta.adapter || (r === 'officials' && numbered(s, now))) ? [[r, s]] : []; })) as Council['has'];
     made.set(id, Object.keys(has).length ? make(card(id)!, has, now) : undefined);
   }
   return made.get(id);

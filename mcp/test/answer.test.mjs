@@ -88,7 +88,7 @@ test("the page for what isn't here says so and stays out of search engines", asy
   assert.match(html, /<body class="night">/);
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.ok(html.includes(`<link rel="canonical" href="https://civic.sh${a.link}">`));
-  assert.ok(html.includes("Show me what Marfa, Texas is missing on civic.sh, starting with the budget."));
+  assert.ok(html.includes("Help build civic.sh for Marfa, Texas. Start here: https://civic.sh/start"));
   assert.equal((await at(a.picture)).status, 200);
 });
 test("an address that is made up has no page and no picture", async () => {
@@ -122,7 +122,7 @@ test("who sits in the state's legislature, or who knows when we don't", async ()
   assert.equal(none.kind, "missing");
   assert.equal(none.missing.who, "The Oregon legislature");
   assert.match(none.missing.url, /^https:/);
-  assert.match(none.missing.ask, /^Show me what Oregon is missing on civic\.sh/);
+  assert.match(none.missing.ask, /^Help build civic\.sh for Oregon\. Start here: https:/);
   // On a place's own page, "my" is about that place.
   assert.equal((await ask("who is my state senator", { place: "or/bend" })).link, "/or/bend/ask/legislature");
   assert.equal((await ask("who is my state senator")).kind, "choose");
@@ -162,7 +162,7 @@ test("what isn't here is a plain no, with who has it and the line that adds it",
   assert.equal(a.missing.record, "budget");
   assert.match(
     a.missing.ask,
-    /^Show me what Marfa, Texas is missing on civic\.sh, starting with the budget\. Just look/,
+    /^Help build civic\.sh for Marfa, Texas\. Start here: https:/,
   );
   // Lists of payments can hold private names, so nobody is asked to add them.
   const paid = await ask("list of vendor payments in Marfa, Texas");

@@ -337,3 +337,19 @@ You can settle most doubts yourself:
 - A document on another website: put the government's own page that links to it in `official_url`.
 - Places that nothing checks: add `replay`.
 - `extract.py`: read only the documents' own websites, with Python's ordinary modules.
+
+## Questions a neighbor can ask
+
+For a new or changed record, say what is covered in `covers`, what remains open in `leaves_out`, when to look again in `updates` or `next`, and what might trip someone up in `watch`. These go in source.json. A partial list is fine. Name the missing seats or years.
+
+In proof.json give two or three questions with answers and one the record must leave unanswered. The check tries the exact lookups on this computer and on GitHub. Copy the value as it stands in the row. The wording of the question is for a person to judge.
+
+```json
+"examples": [
+  {"ask":"What was approved for police in 2026?","measure":"approved","period":"2026","category":"Police","answer":"9925207"},
+  {"ask":"What was approved for police in 2025?","measure":"approved","period":"2025","category":"Police","answer":"9491752"},
+  {"ask":"What was approved for police in 2027?","measure":"approved","period":"2027","category":"Police"}
+]
+```
+
+Give `place` for another place inside this one. Omit `category` for a total. For an entry use `{"ask":"When does Position 1 end?","entry":"seat-1","field":"until","answer":"2027-12-31"}`. Use `text`, `title`, `date`, `until` or `status`. Omit `answer` for an absent entry or blank field.

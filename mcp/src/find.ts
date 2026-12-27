@@ -11,7 +11,7 @@ import { askLine, notHere, type Visit } from "./help.ts";
 import { fits, spokenDoor } from "./offices.ts";
 import { alarm, calmInWords, inWords, lineInWords, personal } from "./alarm.ts";
 import { ask } from "./live.ts";
-import { foretold, ofThatYear, ownFigure, stateFigure } from "./own-file.ts";
+import { asksBudget, budgetOf, foretold, ofThatYear, ownFigure, stateFigure } from "./own-file.ts";
 import { fitsIn } from "./own-spending.ts";
 import { searched } from "./place.ts";
 import { immediate } from "./questions.ts";
@@ -221,6 +221,10 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
       ...before,
       ...(t && { question: t.question, meaning: t.is, ...(t.link && { answer_page: publicBase + t.link }) }),
     };
+  }
+  if (s.book && asksBudget(query) && ((s.topic?.id === "spending" && s.told?.aspect === "level") || s.missing?.id === "budget")) {
+    const budget = await budgetOf(env, s.book, s.plain?.period);
+    if (budget) return budget.figure;
   }
   // Washington's written answers were checked by people. They come first, and so does a question about two that fit.
   const page = before.answer as { id: string } | undefined;

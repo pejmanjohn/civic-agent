@@ -16,9 +16,8 @@ from unittest import mock
 from urllib.parse import urlsplit
 
 from engine.tests import sample            # First, because it drops the Git variables a hook sets.
-from engine import check, cli, download, read as reading, registry, source
+from engine import check, cli, download, registry, source
 from engine.tests.test_read import BOOK, ROWS, TOTALS, number
-import auto
 import branch
 import clock
 import contribution
@@ -29,7 +28,6 @@ import links
 import merge
 import proposed
 import published
-import read
 import report
 import stay
 import today
@@ -448,7 +446,7 @@ class World(sample.Case):
     def sync(self):
         """What actions/checkout does with ref: main."""
         os.chdir(self.home)
-        subprocess.run(["rm", "-rf", "trusted", "proposed", "report.json", "read.json"], check=True)
+        subprocess.run(["rm", "-rf", "trusted", "proposed", "report.json"], check=True)
         subprocess.run(["git", "clone", "-q", "--branch", "main", str(self.hub.remote), "trusted"], check=True)
         os.chdir("trusted")
         self.places = self.home / "trusted/places"
@@ -504,24 +502,8 @@ class World(sample.Case):
     def notes(self):
         return keep.newest()
 
-    def commented(self, *events):
-        """read.yml for each comment, then one run of keep.yml."""
-        for event in events:
-            self.sync()
-            out = io.StringIO()
-            read.look(event, out)
-            if "answer=yes" in out.getvalue():
-                read.judge(event)
-            if read.FOUND.is_file():
-                self.hub.run(".github/workflows/read.yml", "issue_comment", "", files=("read", {"read.json": read.FOUND.read_text()}))
-        self.keep()
-
     def book(self):
         return ledger.newest(self.hub.at)
-
-    def reads(self, name=BOISE):
-        with tempfile.TemporaryDirectory() as folder:
-            return ledger.reads_of(branch.fetch(ledger.NAME, folder), name)
 
     def today(self):
         """The owner's issue, freshly written."""
@@ -552,29 +534,3 @@ class World(sample.Case):
         published.main()
         self.hub.dispatched.clear()
         return self.keep()
-
-    def drawn(self, thread, user=READER, words="/read"):
-        # One draw in ten goes to any record at all. The tests want the other nine, or one of them fails by chance.
-        with mock.patch.object(read.secrets, "randbelow", return_value=1):
-            self.commented(self.hub.says(thread, words, user))
-        draws = self.book()["draws"]
-        if not draws:
-            raise AssertionError(f"Nobody was given anything to read. It said: {self.hub.last(thread)}")
-        return draws[-1]
-
-    def answer(self, draw, rows=None, words=None, **more):
-        """An honest answer to a draw for the Boise budget, unless the test changes it."""
-        self.write(draw["source"])
-        s = reading.load(draw["source"])
-        given = []
-        for q in reading.questions(s, draw["draw"]):
-            name, near, a, b = next(r for r in ROWS if r[0] == q.row["category"])
-            given.append({"key": q.key, "page": "2", "near": near, "as_printed": b if q.row["period"] == "FY2027" else a})
-        for n, change in (rows or {}).items():
-            given[n].update(change)
-        judged = [{"ours": item["ours"], "says": "fair"} for item in reading.statements(s)]
-        for n, change in (words or {}).items():
-            judged[n].update(change)
-        said = {"read": reading.VERSION, "source": s.id, "draw": draw["draw"], "practice": False, "model": "claude-opus-5-6", "mark": reading.mark(s.folder), "rows": given,
-                "expected": "What was spent", "words": judged, **more}
-        return f"Here it is.\n\n```json\n{json.dumps(said)}\n```\n"

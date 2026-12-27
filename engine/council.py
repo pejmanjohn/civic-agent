@@ -1231,7 +1231,7 @@ def write(place, system: dict, body: str, council: Council, found: Rows, today: 
         if away:        # Their names are in no line of votes.csv, because nobody opposed those votes.
             meta["not_private"] = {n: "On the city's own list of council members" for n in away}
         if before:
-            meta = {**meta, **{k: before[k] for k in ("title", "added_by", "beside", "publisher") if k in before}}
+            meta = {**meta, **{k: before[k] for k in ("title", "added_by", "beside", "publisher", "watch") if k in before}}
             said = NOT_READ.sub("", before.get("leaves_out", ""))
             hand = said[len(meta["leaves_out"]):] if said.startswith(meta["leaves_out"]) else ""         # What somebody added to it stays.
             meta |= {"not_private": {**before.get("not_private", {}), **meta.get("not_private", {})}} if before.get("not_private") or away else {}
@@ -1241,7 +1241,14 @@ def write(place, system: dict, body: str, council: Council, found: Rows, today: 
             continue
         folder.mkdir(parents=True, exist_ok=True)
         files["source.json"] = json.dumps(meta, indent=2, ensure_ascii=False) + "\n"
-        files["proof.json"] = json.dumps({"documents": [document(system, record)]}, indent=2, ensure_ascii=False) + "\n"
+        proof = {"documents": [document(system, record)]}
+        if before and (folder / "proof.json").is_file():
+            examples = json.loads((folder / "proof.json").read_text(encoding="utf-8")).get("examples")
+            # Calendar rows age out. Keep the questions only while their answers still hold.
+            entries = {r["id"]: r for r in kept}
+            if examples and all(entries.get(e["entry"], {}).get(e.get("field", "text")) == e.get("answer") for e in examples):
+                proof["examples"] = examples
+        files["proof.json"] = json.dumps(proof, indent=2, ensure_ascii=False) + "\n"
         for name, text in files.items():
             (folder / name).write_text(text, encoding="utf-8")
         changed.append(f"{place.id}/{record}")

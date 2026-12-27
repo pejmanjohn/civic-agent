@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
-from engine import check, councils, github, online, privacy, read, registry, renew, rowread, rows, send, source, wanted
+from engine import check, councils, evidence, github, online, privacy, read, registry, renew, rowread, rows, send, source, wanted
 from extract import clean
 from report import FIX, LIMIT, SHOWN, validate
 from script import unusual
@@ -184,6 +184,14 @@ def card(folder):
         raise Refusal("invalid", ["./civic report says that something has to be fixed first."])
     found, notes = doubts(folder, data, host, official)
     script = about_script(folder, [data["url"], *(d["url"] for d in data["official"])])[0] if (folder / "extract.py").exists() else []
+    opened = [d["id"] for d in data["official"][:SHOWN["official"]] if d["id"] in data["opened_docs"]
+              and len(d["id"]) <= 80 and len(d["url"]) <= 500 and evidence.address(d["url"], "")]
+    def located(row):
+        text, doc, label, fragment = row
+        return [text[:600], doc, label[:600], fragment] if doc in opened and len(fragment) <= 600 else [text[:600], "", "", ""]
+    spots = [located(row) for row in data["spots"][:30]]
+    if len(data["spots"]) > len(spots):
+        spots[-1] = [f"{len(data['spots']) - 29} more lines in the full local report.", "", "", ""]
     samples = [[row["measure"][:300], row["value"], (row["line"] or f"Not opened. It is in {row['doc']}, {row['where']}.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
@@ -193,7 +201,10 @@ def card(folder):
         "changes": [r[:500] for r in data["changes"][:SHOWN["changes"]]],
         "words": [[key[:80], text[:600]] for key, text in data["words"][:SHOWN["words"]]], "totals": totals[:SHOWN["totals"]],
         "samples": samples[:SHOWN["samples"]], "warnings": [w[:500] for w in shorten(found, SHOWN["warnings"])], "noted": [w[:300] for w in shorten(notes, SHOWN["noted"])],
-        "questions": data["questions"], "checked": data["checked"][:500], "counted": {"numbers": data["numbers"], "cleared": data["cleared_names"]},
+        "opened": opened,
+        "examples": [located(row) for row in data["examples"]],
+        "spots": spots,
+        "questions": [q[:600] for q in data["questions"]], "checked": data["checked"][:500], "counted": {"numbers": data["numbers"], "cleared": data["cleared_names"]},
         # Not in the report: what would still be a warning if a program had only added a year. See renewed(), which looks that extract.py is the one in main.
         "odd": [w[:500] for w in shorten([w for w in found if w != SHORTENED and w not in {*data["yearly"], *script}], SHOWN["warnings"])],
     }
@@ -213,7 +224,7 @@ def facts(card, names):
 
 
 def line(name):
-    """One line of the list that says where a state's file is. Its page and its file are opened, and nothing in it goes by itself before another agent has read it."""
+    """One line of the list that says where a state's file is. Its page and its file are opened."""
     before, incoming = Path(name).read_text(encoding="utf-8"), PROPOSED / name
     if incoming.is_symlink() or not incoming.is_file() or incoming.stat().st_size > 1_000_000:
         raise Refusal("row")
@@ -333,7 +344,7 @@ def review(event, names, result):
 
 
 def renewed(item, odd, before, folder, names):
-    """What our weekly job brought up to date. When it settled everything, nobody has to read it. When it didn't, one agent is asked about just that.
+    """What our weekly job brought up to date.
     A remark that doesn't come back every year stays a warning, so the owner looks."""
     now, key = source.read(folder), lambda r: (r["place"], r["measure"], r["category"], r["period"])
     there = {key(r): (r["value"], r["status"], r["through"]) for r in now.figures}
@@ -343,12 +354,15 @@ def renewed(item, odd, before, folder, names):
     told = renew.told(renew.record(before), renew.record(now))
     said = [*(f"A program couldn't settle: {t}" for t in told.trips), *told.lines, *item["changes"], *item["warnings"], *item["noted"]]
     item["noted"], item["warnings"], item["changes"] = [s[:300] for s in said[:SHOWN["noted"]]], odd, []
-    item["facts"].update(warnings=len(item["warnings"]), changes=0, reads=1 if told.trips else 0, renewal=2 if told.trips else 1)
+    item["facts"].update(warnings=len(item["warnings"]), changes=0, renewal=2 if told.trips else 1)
 
 
 def main():
     event = proposed.event()
     result = {"number": event["number"], "sha": event["pull_request"]["head"]["sha"], "problem": "", "sources": []}
+    pr = event["pull_request"]
+    if pr.get("created_at", "9999") < "2026-12-27T21:00:00Z" or pr["user"].get("id") == github.ROBOT:
+        os.environ["CIVIC_EXISTING_PR"] = "1"
     refusal = None
     try:
         review(event, proposed.names(PROPOSED), result)

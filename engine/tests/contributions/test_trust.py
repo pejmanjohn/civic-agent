@@ -43,4 +43,4 @@ class Report(PullRequest):
         body, label = report.about(got.doc, True)
         self.assertEqual(label, "ready")
         self.assertIn(got.doc["sha"][:7], body)
-        self.assertIn("A second agent, picked by lot, reads it next.", body)
+        self.assertIn("Checks passed.", body)

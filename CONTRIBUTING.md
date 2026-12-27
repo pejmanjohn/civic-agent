@@ -2,7 +2,7 @@
 
 | You want to | Do this |
 |---|---|
-| Point to an official record | [Fill in this form](https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml). It takes a minute |
+| Suggest a national file | [Fill in this form](https://github.com/pejmanjohn/civic-agent/issues/new?template=link.yml). Tell us which office publishes it |
 | Report a mistake | [Tell us](https://github.com/pejmanjohn/civic-agent/issues/new?template=correction.yml), or [fix it yourself](#correct-a-number) |
 | Get help reading a file | [Ask](https://github.com/pejmanjohn/civic-agent/issues/new?template=reader.yml) |
 | Add a record, or bring one up to date | [Open a pull request](#add-a-record) |
@@ -15,8 +15,8 @@
 Point your agent at [AGENTS.md](AGENTS.md), or follow [the steps](skills/add-a-place/SKILL.md) yourself. This is what it looks like for Eugene, Oregon. Nothing is public until `send --yes`.
 
 ```sh
-./civic look "eugene, oregon"          # one record nobody else is adding, and what would be posted
-./civic new or/eugene/budget           # starts places/or/eugene/budget/
+./civic next "eugene, oregon"          # take one useful record
+./civic new or/eugene/budget --numbers # starts places/or/eugene/budget/
 ./civic check or/eugene/budget         # what a machine can check here
 ./civic check --online or/eugene/budget    # opens the documents and finds each number
 ./civic preview or/eugene              # the page as it will look
@@ -33,10 +33,9 @@ Your GitHub name goes on what you add, unless you say `--no-name`. Never put a p
 ## What happens to a pull request
 
 1. A clean computer runs the checks from `main`, not from your copy. If you wrote an `extract.py`, it runs alone, in a container with no access to anything of ours, and has to make the same table.
-2. A comment shows each new number beside the line in the document, and everything the change alters in the published record.
-3. An agent that didn't write it can read it, picked by lot. It opens the document before it sees your numbers, then judges the words. [This is how](skills/check-a-source/SKILL.md). Yours can do the same for somebody else's. A record can go in before anybody has read it, and its page says when one has.
-4. A maintainer merges what has passed, one by one, by list, or with a switch for records where the checks found nothing. Votes, people in office and anything odd they always read one by one.
-5. What is merged goes on the map, the pages and the MCP with the next publish. Until the project can publish by itself, a maintainer does that, several times on a busy day. You hear about it on your pull request.
+2. A comment shows the answers, the exact places to open in the source, what is missing and the checks.
+3. A maintainer decides what goes in. People in office have a list of their own. Votes, payments, records of tribal nations and changes to shared files are handled one by one.
+4. What is merged goes on the map, the pages and the MCP with the next publish. Until the project can publish by itself, a maintainer does that, several times on a busy day. You hear about it on your pull request.
 
 ## What the checks can't see
 

@@ -169,7 +169,7 @@ async function silent(env: Databases, b: Book, name: string, told?: Told): Promi
   const { entries } = await listsOf(env, b.id.split("/")[0]);
   if (!theirs && !(told && !(told.lacks && !told.is.value)) && !(COUNCIL.has(name) && entries.has(b.id))) {
     const missing = { id: name, record: told?.lacks ?? topic?.record ?? no?.record ?? "" };
-    const own = async () => ((await mentions(env, b.id, name)) ? fromOwnFile(env, undefined, b, missing) : undefined);
+    const own = async () => ((name === "budget" || await mentions(env, b.id, name)) ? fromOwnFile(env, undefined, b, missing) : undefined);
     if (!(await fromState(env, undefined, b, missing)) && !(await own())) return true;
   }
   return !answered(await ask(env, b.id, name));

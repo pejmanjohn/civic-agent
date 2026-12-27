@@ -1,3 +1,4 @@
+import { cardFor } from "./cards.ts";
 import { inYear, type Book } from "./book.ts";
 import type { Databases } from "./data.ts";
 import type { Period } from "./wording.ts";
@@ -161,7 +162,7 @@ export async function plannedFor(
   env: Databases,
   b: Book,
   id: string,
-  asked: Period,
+  asked?: Period,
 ): Promise<StateNumber | undefined> {
   const db = dbOf(env, b);
   if (!db || !lines[id]) return;
@@ -170,10 +171,10 @@ export async function plannedFor(
       `SELECT f.measure_id,f.category,f.period,f.period_type,f.value,m.unit,m.label,m.definition,s.publisher,s.url
       FROM figures f JOIN measures m ON m.id=f.measure_id JOIN sources s ON s.id=m.source_id
       WHERE f.government_id=?1 AND (f.measure_id LIKE ?2 OR f.measure_id=?3) AND lower(f.category) IN (SELECT value FROM json_each(?4))
-        AND m.unit='usd' AND f.status<>'partial'
+        AND m.unit='usd' AND m.basis='enacted_budget' AND f.status<>'partial'
         AND NOT EXISTS (SELECT 1 FROM notes n WHERE n.government_id=f.government_id AND n.measure_id=f.measure_id
           AND n.category=f.category AND n.period=f.period AND n.kind IN ('likely_error','partial'))
-      ORDER BY f.measure_id NOT LIKE '%/approved',f.measure_id,f.period`,
+      ORDER BY s.id || '/' NOT LIKE ?2, f.measure_id NOT LIKE '%/approved',f.measure_id,f.period`,
     )
     .bind(
       b.id,
@@ -182,6 +183,14 @@ export async function plannedFor(
       JSON.stringify(lines[id]),
     )
     .all<StateNumber>();
+  // A fund and the whole city can both have a total. The place card names the source and measure chosen by the build.
+  if (lines[id][0] === "" && new Set(results.map((r) => r.measure_id)).size > 1) {
+    const say = (await cardFor(env.ASSETS, b.id).catch(() => undefined))?.squares.budget?.say;
+    if (say) {
+      const first = (r: StateNumber) => Number(r.measure_id.startsWith(say.source + "/") && say.question.startsWith(r.label + ","));
+      results.sort((a, b) => first(b) - first(a));
+    }
+  }
   for (const measure of new Set(results.map((r) => r.measure_id))) {
     const found = ofYear(
       results.filter((r) => r.measure_id === measure),

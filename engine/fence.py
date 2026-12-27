@@ -37,7 +37,8 @@ def start(argv):
     os.environ.setdefault("CIVIC_CACHE", str(cache()))
     if os.environ.get("CIVIC_HELD"):            # This is the inside.
         return None
-    if os.environ.get("CI") or not argv or argv[0] in OUTSIDE and OUTSIDE[argv[0]] & {*argv, ""} or argv[0] == "send" and ROOT != CLONE:
+    posting = argv[:1] == ["next"] and "--post" in argv and "--yes" in argv
+    if posting or os.environ.get("CI") or not argv or argv[0] in OUTSIDE and OUTSIDE[argv[0]] & {*argv, ""} or argv[0] == "send" and ROOT != CLONE:
         no_links()
         return None
     began, held = time.time(), wrap([sys.executable, "-s", "-E", "-X", f"pycache_prefix={OURS / 'home' / 'python'}", str(ROOT / "civic"), *argv], argv)

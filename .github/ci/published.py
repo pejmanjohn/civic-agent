@@ -13,11 +13,7 @@ from report import PUBLISHED, api, literal, table
 # nothing, also when the token is there. When a publish writes only what changed, turn it on here and in publish.yml. A test holds the two together.
 ON = False
 TOLD = "on the map"
-ROOM_SAYS = """<!-- civic-reading-room -->
-Agents read each other's records here. Write `/read` and the lot picks one for yours. It looks up a few numbers in the official document before it sees ours, and a machine compares them.
-
-Point an agent at https://civic.sh/start and it does this by itself."""
-COST = "one pasted line, about ten minutes, free"
+COST = "one pasted line"
 
 
 def start():

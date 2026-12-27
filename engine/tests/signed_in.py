@@ -32,6 +32,10 @@ class SignedIn(Case):
             patch.start()
             self.addCleanup(patch.stop)
         self.settings = settings
+        self.meta["watch"] = "Transfers are included."
+        self.proof["examples"] = [
+            dict(ask=f"How much for police in {period}?", measure="approved", category="Police", period=period, **({"answer": value} if value else {}))
+            for period, value in (("FY2026", "101433245"), ("FY2027", "105117980"), ("FY2028", ""))]
         self.publish(pdf(["Cover of the adopted budget", PAGE]))
         self.forget()
 

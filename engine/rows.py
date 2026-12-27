@@ -1,6 +1,6 @@
 """./civic row: one line of registry/wanted, which tells the next agent where a state's file is and how to read it.
 
-Every agent that takes the file acts on these words. So a program holds them to fixed forms, and another agent reads the line before it goes in."""
+Every agent that takes the file acts on these words. So a program holds them to fixed forms."""
 from __future__ import annotations
 
 import csv
@@ -297,5 +297,5 @@ def as_data(id: str, before: str = "", opened: bool = True) -> dict:
     wrong = problem or ([*problems(row), *missing(row)] if row else ["The line is gone."])
     seen, more = look(row) if opened and not wrong else ([], [])
     shown = fit(row) if row else {}
-    return {"row": id, "file": f"registry/wanted/{id[:2]}.csv", "ok": not wrong and not more, "columns": shown, "seen": seen, "fix": [*wrong, *more], "reads": 1,
+    return {"row": id, "file": f"registry/wanted/{id[:2]}.csv", "ok": not wrong and not more, "columns": shown, "seen": seen, "fix": [*wrong, *more],
             "title": f"How to read: {shown.get('title', '')}"[:200], "mark": wanted.mark(row) if row else "", "record": records.NAMES.get(row.get("record", ""), "")}

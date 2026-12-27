@@ -40,7 +40,7 @@ def where(name):
 
 def step(pull):
     want = standing.labels(pull)
-    if "ready" in want and not want & set(standing.READER):
+    if "ready" in want:
         return "ready"
     return "checked" if want & {"ready", "look closely"} else "sent"
 
@@ -98,9 +98,8 @@ def came_on(pulls, before, on, at):
         if s is None:
             continue
         said, point = where(pull.source)
-        read = min((r["read"] for r in pull.reads), default=None)
         found[pull.source] = {**said, **({"wanted": s.meta["wanted"]} if re.fullmatch(standing.WANTED, str(s.meta.get("wanted", ""))) else {}), "lights": len(lit), "says": says(s, lit), "by": s.meta.get("added_by") or None, "test": TEST in pull.labels,
-                              "steps": {"started": None, "sent": pull.sent, "checked": pull.checked or None, "read": read, "merged": pull.merged, "on": None}, **point}
+                              "steps": {"started": None, "sent": pull.sent, "checked": pull.checked or None, "merged": pull.merged, "on": None}, **point}
     for name, time in on.items():
         if name in found:
             found[name] = {**found[name], "steps": {**found[name]["steps"], "on": time}}
@@ -165,9 +164,7 @@ def build(at, before, history, state, merged, book, on):
         **sites.shown(state, book), **sites.lost(state), "names_lost": state.get("month", {}).get("names", []),
         # The pages that people sent with the form on GitHub, and which of those on another website civic.sh/send may take.
         **links.shown(state, down),
-        "readers_wanted": sum(bool(standing.labels(p) & {"waiting for a reader", "disputed"}) for p in pulls if not p.draft),
-        # Past this many, GitHub gets slow for everybody. Then agents are better given something to read.
-        "full": len(state["pulls"]) >= FULL, "room": state["room"].get("number"),
+        "full": len(state["pulls"]) >= FULL,
         # Single lines that the site and the MCP leave out from this minute on. The next publish has them out for good.
         "hidden": ledger.hidden(book),
         # For the list that hands out work: the lines that got better, and what the weekly job saw. Without that job the last three are absent.

@@ -1,5 +1,5 @@
-name: Point to a record
-description: Share the official page for a public record.
+name: Suggest a national file
+description: For a file covering the country, or a list of payments for a maintainer.
 title: "[link] "
 labels: [link]
 body:
@@ -12,7 +12,7 @@ body:
     id: place
     attributes:
       label: Place
-      placeholder: id/boise
+      placeholder: us
     validations:
       required: true
   - type: dropdown
@@ -26,7 +26,7 @@ body:
     id: link
     attributes:
       label: Link
-      description: The official page where the government publishes the record.
+      description: The official page where the responsible office publishes the record.
       placeholder: "https://"
     validations:
       required: true

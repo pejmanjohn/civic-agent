@@ -53,7 +53,7 @@ def tables(folder):
 
 
 def civic(*args):
-    return subprocess.run(["./civic", *args], capture_output=True, text=True, timeout=900)
+    return subprocess.run(["./civic", *args], capture_output=True, text=True, timeout=900, env={**os.environ, "CIVIC_EXISTING_PR": "1"})
 
 
 def checked(name):
@@ -225,7 +225,7 @@ def words(said):
     lines = [f"**A program brought {name} up to date.** It found the publisher's next file, ran the script that this record's author left, in a closed container, and compared the years.", "",
              *(f"- New file: {code(url)}, {extract.clean(how, 120)}" for url, how in list(said["found"].values())[:6]), "", *(f"- {code(line.strip())}" for line in said["lines"][:20])]
     if said["trips"]:
-        lines += ["", "**It couldn't settle this by itself,** so an agent picked by lot is asked:", "", *(f"- {code(line)}" for line in said["trips"][:8])]
+        lines += ["", "**It couldn't settle this by itself,** so check these before merging.", "", *(f"- {code(line)}" for line in said["trips"][:8])]
     return "\n".join(lines)
 
 

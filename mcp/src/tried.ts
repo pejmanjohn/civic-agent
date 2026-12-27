@@ -30,6 +30,8 @@ const looks = {
     "Two agents ran out of time. It is too big for one.",
     "Say how it can be split: by year, by sheet or by kind of place.",
   ],
+  preliminary: ["Only a draft was available.", "Look for the final document and the vote that adopted it."],
+  absent: ["No official list was found.", "Check the responsible office and its latest notices."],
   other: ["Two agents gave up on it.", "Open its page and its file, and say how to read them."],
   how: [
     "The next agent starts with what you find out, and doesn’t have to guess.",
@@ -41,7 +43,7 @@ export const wordOf = (said: string | null): Word =>
   said && said !== "how" && Object.hasOwn(looks, said) ? (said as Word) : "other";
 
 /** Each word as a number. Only add at the end, because the database has the old ones. */
-export const words: Word[] = ["other", "closed", "gone", "unreadable", "unsure", "unproven", "time"];
+export const words: Word[] = ["other", "closed", "gone", "unreadable", "unsure", "unproven", "time", "preliminary", "absent"];
 
 /** Days a failure is remembered. */
 const remembered = 90;
@@ -100,7 +102,7 @@ export const look = (item: Item, what: keyof typeof looks): Item => ({
     tell two people from one who comes on two days. */
 export function turn(item: Item, { rows, believed }: Tries): Item | undefined {
   const mine = rows.get(item.id);
-  if (item.kind === "check" || !mine) return item;
+  if (!mine) return item;
   // The next agent always hears what went wrong, also when it changes nothing.
   const tried = mine.map(({ word, times, last }) => ({ word, times, last }));
   if (!believed.has(item.id)) return { ...item, tried };

@@ -19,7 +19,7 @@ export interface Near {
   schools?: Record<string, string[] | number>;
   /** By the question on a card and the kind of place: how every place in the state answers it, so one can be held against the rest. */
   peers?: Record<string, Partial<Record<Kind, Peers>>>;
-  /** Who added each source in the state, and who read it again. */
+  /** Who added each source in the state. */
   hands?: Record<string, Hands>;
 }
 
@@ -83,7 +83,7 @@ function opening(name: string, held: View['held']): News[] {
 function handsOn(card: Card, known: Record<string, Hands>): View['hands'] {
   return order.flatMap((record) => {
     const s = card.squares[record], mine = s?.own === 'loaded' ? (s.sources ?? []).flatMap((id) => known[id] ?? []) : [];
-    const added = [...new Set(mine.flatMap((h) => h.added ?? []))], read = [...new Set(mine.flatMap((h) => h.read ?? []))].filter((n) => !added.includes(n));
-    return added.length || read.length ? [{ record, added, read }] : [];
+    const added = [...new Set(mine.map((h) => h.added))];
+    return added.length ? [{ record, added }] : [];
   });
 }

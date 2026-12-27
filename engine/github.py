@@ -56,11 +56,6 @@ def pulls() -> list[dict] | None:
     return listed
 
 
-def second_looks() -> set[int]:
-    """Pull requests that somebody picked by lot has read. What a comment claims doesn't count."""
-    return {p["number"] for p in pulls() or () if p["step"] == "ready"}
-
-
 def links() -> list[dict] | None:
     """Links people sent with the issue form: place, record and address."""
     found = _get("issues?labels=link&state=open&per_page=100")

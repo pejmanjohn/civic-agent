@@ -292,6 +292,17 @@ function figure(b: Book, id: string, said: Answer, r?: StateNumber) {
 
 /** The number of exactly the year that somebody asked for, from the place's own budget or its state's file, when the country's
     file has only other years. The address of its subject shows another year, so it leads to the place. */
+export async function budgetOf(env: Databases, b: Book, asked?: Period) {
+  const r = await plannedFor(env, b, "budget", asked);
+  if (!r || r.missed || !r.measure_id.startsWith(b.id + "/")) return;
+  const answer = numberFrom(b, "budget", r, linkTo(b.id, "budget"));
+  answer.line = [`Adopted budget. ${r.label}.`, answer.line].filter(Boolean).join(" ");
+  return { answer, figure: figure(b, "budget", answer, r) };
+}
+
+export const asksBudget = (query: string) =>
+  /\bbudget\b/i.test(query) && !/\b(?:proposed|draft|gap|deficit|cuts?|hearing|shortfall|per|versus|vs|compared|change|increase|decrease)\b/i.test(query);
+
 export async function ofThatYear(
   env: Databases,
   b: Book,
@@ -439,6 +450,10 @@ export async function fromOwnFile(
   /** Its own address, when we have a name for it. */
   link?: string,
 ): Promise<Answer | undefined> {
+  if (missing.id === "budget" && (!typed || asksBudget(typed))) {
+    const budget = await budgetOf(env, b, missing.asked);
+    if (budget) return budget.answer;
+  }
   const { row, entry, named } = (await look(env, typed, b, missing)) ?? {};
   if (!row && !entry) return;
   const place = placeOf(b);

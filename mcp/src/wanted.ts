@@ -19,7 +19,7 @@ export type Item = {
   place: string;
   record: string;
   /** "confirm" is a council on a system we already read. */
-  kind: "load" | "link" | "check" | "update" | "confirm";
+  kind: "load" | "link" | "update" | "confirm";
   title: string;
   why: string;
   lights: number;
@@ -59,10 +59,7 @@ export type Item = {
 export type Set = {
   id: string;
   title: string;
-  /** In, and read by a second agent. */
   have: number;
-  /** In, and not read yet. */
-  unread: number;
   /** Sent, and not in yet. Only the Worker knows, from GitHub. */
   coming?: number;
   of: number;
@@ -162,8 +159,6 @@ function starts(place: Government, squares: Squares) {
   return found;
 }
 
-/** The order in which a program's records are offered. A calendar asks nothing of its reader. */
-const easiest = ["meetings", "officials", "laws"];
 const known = { opened: 1, found: 0.5, none: 0.25 };
 const found = " A machine or a neighbor found this page. Open it first to see that it is the right one.";
 export const boost = (asked: number) => 1 + Math.min(asked, 90) / 10;
@@ -190,12 +185,10 @@ export function own(place: Government, card: Dark, lit: boolean, home = ""): Ite
       card.leads.find((l) => l.record === record)?.url ||
       "";
     const sure = page ? "found" : "none";
-    // Minutes of work, and right every day after that. So it comes before anything that takes an hour. engine/wanted.py makes the same.
     const easy = card.easy?.includes(record) ?? false;
-    const step = easiest.indexOf(record);
     const score =
-      ((place.population ?? 0) * (easy ? 1 : known[sure]) * 0.5 * (dark ? (lit ? 2 : 3) : 1)) /
-      (1 + (easy ? step / 10 : rank / 2));
+      ((place.population ?? 0) * (known[sure]) * 0.5 * (dark ? (lit ? 2 : 3) : 1)) /
+      (1 + (rank / 2));
     return {
       id: place.id + "/" + record,
       place: place.id,
@@ -215,7 +208,7 @@ export function own(place: Government, card: Dark, lit: boolean, home = ""): Ite
       ...(easy && { easy: true as const }),
       asked: 0,
       score: Math.round(score * 10) / 10,
-      minutes: easy ? (record === "laws" ? 15 : 5) : 10,
+      minutes: 10,
     };
   });
 }
@@ -232,8 +225,6 @@ export function brings(page: string): Council[] {
   if (/(?:^|\.)legistar\.com$/.test(hostname)) return ["meetings", "officials", "laws"];
   return /^\/agendacenter\b/i.test(pathname) ? ["meetings"] : [];
 }
-/** The minutes that it takes, whatever a list from an older build says. */
-export const councilMinutes = (record: string) => (record === "meetings" ? 3 : 10);
 function asks(place: Government, record: Council): Pick<Item, "title" | "why"> {
   const city = hasCouncil(place);
   const body = city ? whose(place.name) + " council" : "the board of " + place.name;
@@ -265,7 +256,6 @@ export const confirm = (place: Government, page: string, record: Council = "laws
         (record === "officials" ? " Hold the names against the council's own page: around an election, a system can leave out people who were elected again." : ""),
   asked: 0,
   score: place.population ?? 0,
-  minutes: councilMinutes(record),
 });
 
 /** What a program can read by itself, so that one agent brings it in. */
@@ -280,7 +270,7 @@ export const published = <T>(assets: Fetcher, path: string, empty: T) =>
     return r.ok ? r.json<T>() : empty;
   }) as Promise<T>;
 export const listed = (assets: Fetcher, state: string) =>
-  published<Item[]>(assets, "/wanted/" + state + ".json", []);
+  published<Item[]>(assets, "/wanted/" + state + ".json", []).then((items) => items.filter((i) => String(i.kind) !== "check"));
 /** The kinds of place each statewide file is for and its format, the states with a light, and the councils that a program can read, with their page. */
 export const aboutLists = (assets: Fetcher) =>
   published(assets, "/wanted/about.json", {

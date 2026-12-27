@@ -496,6 +496,8 @@ class Dates:
     all: int = 0
     same: int = 0
     other: list = field(default_factory=list)       # (entry, "date" or "until", ours, the document's dates for this person, whose ours is)
+    unchecked: int = 0
+    apart: list = field(default_factory=list)
     years: list = field(default_factory=list)       # tax rules whose own pages and words don't say which year they are for
 
 
@@ -513,6 +515,75 @@ def dates_in(text) -> set:
     return found
 
 
+POSITION = re.compile(r"\b(position|seat|district|ward|place|post|division)\s*(?:no\.?|number|#)?\s*([0-9]+[a-z]?|(?-i:[A-Z]))\b|\b(\d+)(?:st|nd|rd|th) (district|ward|position|seat)\b", re.I)
+
+
+OFFICE = re.compile(r"\b(?:(?:vice|deputy|assistant)[ -])?(?:mayor|clerk|treasurer|chair(?:man|woman|person)?|president|supervisor|trustee|alderman|commissioner|council ?member|at[ -]large)\b", re.I)
+
+
+def _office(text):
+    match = OFFICE.search(text)
+    return re.sub("[ -]", "", match[0].lower()) if match else ""
+
+
+def _positions(text):
+    return {(m[1] or m[4]).lower(): (m[2] or m[3]).lower() for m in POSITION.finditer(text)}
+
+
+def _profiles(path, rows):
+    """Keep a table row or list item intact. For continuous text, use the order the publisher uses, even if our rows are out of order."""
+    if documents.kind(path) in ("json", "xml"):
+        return _blocks(path)
+    text = documents.cells(path) if documents.kind(path) == "xlsx" else documents.text(path)
+    names = {" ".join(re.findall(r"[^\W\d_]+", e["text"].lower())) for e in rows}
+    names.discard("")
+    if not names:
+        return []
+    by_first = defaultdict(list)
+    for name in names:
+        by_first[name.split()[0]].append(name.split())
+    words = list(re.finditer(r"[^\W\d_]+", text.lower()))
+    plain = [w[0] for w in words]
+    heads = [w.start() for i, w in enumerate(words) if any(plain[i:i + len(n)] == n for n in by_first.get(w[0], ()))]
+    seats = list(POSITION.finditer(text))
+    if not seats:
+        seats = list(OFFICE.finditer(text))
+    if not heads or not seats:
+        return text.splitlines()
+    # A biography can repeat a former seat. Only the first position in the heading identifies its holder.
+    if heads[0] < seats[0].start():
+        cuts = []
+        for start in heads:
+            title = next((m for m in OFFICE.finditer(text, max(0, start - 30), start) if not text[m.end():start].strip()), None)
+            cuts.append(title.start() if title else start)
+    else:
+        cuts = [m.start() for m in seats]
+    return [text[a:b] for a, b in zip(cuts, cuts[1:] + [len(text)])]
+
+
+def _together(rows, path):
+    blocks = _profiles(path, rows)
+    indexed = [(set(entries.name_words(b)), set(online._squeeze(b).split()), list(POSITION.finditer(b)), dates_in(b), _office(b[:160])) for b in blocks]
+    for e in rows:
+        role = _office(e.get("title", ""))
+        seat = _positions(e.get("title", "")) or _positions(e["where"])
+        person = re.search(r"\bperson (\d+)\b", e["where"], re.I)
+        name = set(entries.name_words(e["text"]))
+        if not (seat or person or role) or name in ({"empty"}, {"vacant"}) or not name:
+            continue
+        days = {e.get(k) for k in ("date", "until") if e.get(k)}
+        for words, tokens, places, dates, office in indexed:
+            if not name <= words or person and person[1] not in tokens or role and role != office:
+                continue
+            if seat and not seat.items() <= _positions(" ".join(m[0] for m in places[:len(seat)])).items():
+                continue
+            if days <= dates or not (seat or person or dates):
+                yield e, dates
+                break
+        else:
+            yield e, None
+
+
 def dates(s, paths, quoted=None, row=None) -> Dates:
     """Each date of an entry beside the document. Somebody in office is found by their number in the publisher's list, or by their whole name. A vote or a meeting is
     found by its own number, too: a long file has every day in it somewhere, so that a day stands there proves nothing. `row` opens one row of a service that gives each its own address."""
@@ -520,17 +591,21 @@ def dates(s, paths, quoted=None, row=None) -> Dates:
     for e in s.entries:
         mine = [(k, e[k]) for k in ("date", "until") if e.get(k) and e[k] != s.meta.get("retrieved")]
         found.all += len(mine)
-        if mine and paths.get(e["doc"]):
-            by[e["doc"]].append((e, mine))
-    for doc, some in by.items():
+        if (mine or e["record"] == "officials") and paths.get(e["doc"]):
+            by[e["doc"], e["record"] == "officials"].append((e, mine))
+    for (doc, people), some in by.items():
         try:
-            people = some[0][0]["record"] == "officials"
+            together = {e["id"]: days for e, days in _together([e for e, _ in some], paths[doc])} if people else {}
             blocks = [(set(online._squeeze(b).split()), {str(w).strip(".,;") for w in b.split()}, dates_in(b)) for b in _blocks(paths[doc])] if people else []
         except (documents.CannotRead, documents.NotThere, OSError, ValueError, subprocess.SubprocessError):
             continue
         whose = {}
         for e, _ in some if people else ():
-            whose[e["id"]] = _theirs(e, blocks)
+            if e["id"] not in together:
+                found.unchecked += 1
+            elif together[e["id"]] is None:
+                found.apart.append(e)
+            whose[e["id"]] = together.get(e["id"]) or (_theirs(e, blocks) if e["id"] not in together or documents.kind(paths[doc]) == "json" else set())
         for e, mine in some:
             if not people and e["record"] != "taxes":
                 theirs = _own_days(e, paths[doc]) or (_own_days(e, page) if row and (page := row(doc, e)) else set())

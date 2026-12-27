@@ -41,7 +41,7 @@ class Sending(SignedIn):
             self.assertIn(words, pull["body"])
         self.assertIn(f"Sent, and it is there. https://github.com/{hub.REPO}/pull/1", said)
         self.assertIn("Boise shows on the map as being added: https://civic.sh/id/boise", said)
-        self.assertIn("another agent, picked by lot, reads the document cold", said)
+        self.assertIn("The owner decides", said)
         self.assertIn("./civic next --keep-going", said)
         self.assertNotRegex(said + pull["body"], r"(?i)by hand|a person read")
         self.assertEqual(json.loads(self.hub.show(f"add/{NAME}:places/{NAME}/source.json"))["added_by"], "sam")
@@ -74,26 +74,45 @@ class Sending(SignedIn):
         self.assertIn("What the council approved, 2026 and 2027.", self.pulls()[0]["body"])
         self.assertFalse(self.pulls()[0]["draft"])
 
-    def test_a_link_says_what_a_link_does(self):
+    def test_a_link_alone_cannot_be_sent(self):
         self.meta.pop("measures")
         self.write(**{"figures.csv": None, "proof.json": None})
-        said = self.send()
-        self.assertIn("A link doesn't light the map", said)
+        self.assertIn("A link alone", self.send(expect=1))
+        self.nothing_public()
+
+    def test_a_contribution_needs_a_warning_a_return_date_and_tested_answers(self):
+        self.meta.pop("watch")
+        self.meta.pop("updates")
+        self.meta.pop("next")
+        self.proof.pop("examples")
+        self.write()
+        said = self.send(expect=1)
+        self.assertIn("when to look again", said)
+        self.assertIn("two or three questions", said)
+        self.nothing_public()
+
+    def test_a_guess_at_another_year_is_not_an_answer(self):
+        self.proof["examples"][2].update(period="FY2025", answer="105117980")
+        self.proof["examples"][1].pop("answer")
+        self.write()
+        said = self.send(expect=1)
+        self.assertIn("Example 2", said)
+        self.assertIn("Example 3", said)
+        self.nothing_public()
 
     def test_two_records_go_in_two_pull_requests_with_one_folder_each(self):
         self.write()
         self.send()
-        self.meta.pop("measures")
-        self.meta.update(records=["audits"], title="Boise's audits", url="https://www.cityofboise.org/audits")
-        self.write("id/boise/audits", **{"figures.csv": None, "proof.json": None})
-        self.send(name="id/boise/audits")
-        self.assertEqual(self.hub.files_in(2), ["places/id/boise/audits/source.json"])
+        self.meta["beside"] = "A separate library account is included here beside id/boise/budget."
+        self.write("id/boise/budget-library")
+        self.send(name="id/boise/budget-library")
+        self.assertEqual(self.hub.files_in(2), ["places/id/boise/budget-library/" + f for f in ("figures.csv", "proof.json", "source.json")])
 
     def test_the_ending_has_the_real_wait_and_the_real_need(self):
         self.write()
         self.web["https://civic.sh/live.json"] = json.dumps({"counts": {"hours_to_merge": 19.6}, "readers_wanted": 14}).encode()
         said = self.send()
-        self.assertIn("What they clear goes in once a day.\nLately that has taken about 20 hours. GitHub will email you when it is in.", said)
+        self.assertIn("The owner decides whether to include it.\nLately that has taken about 20 hours. GitHub will email you when it is in.", said)
 
     def test_only_the_files_a_source_is_made_of_go_out(self):
         self.write()
@@ -255,7 +274,8 @@ class Sending(SignedIn):
         self.meta.update(records=["payments"])
         self.write("id/boise/payments", **{"figures.csv": None, "proof.json": None})
         self.hub.set(maintainer=True)
-        self.send(name="id/boise/payments")
+        with mock.patch.object(check.Result, "fixes", []):
+            self.send(name="id/boise/payments")
 
     # The person's copy on GitHub
 
@@ -509,14 +529,6 @@ class Sending(SignedIn):
         self.assertIn("Not in theirs: Police, FY2027", said)
         self.assertNotIn("15117980", said)
         self.assertEqual((len(self.pulls()), self.hub.state["comments"]), (1, []))
-        self.assertIn(f"./civic send {NAME} --yes --second-look", self.send("--second-look", answers=(), expect=2))
-        self.assertEqual(self.hub.state["comments"], [])
-        for _ in range(2):
-            self.assertIn("posted beside it as a second look", self.send("--second-look", answers=("--yes",)))
-        comment, = self.hub.state["comments"]
-        self.assertEqual((comment["on"], comment["user"]["login"]), (number, "sam"))
-        self.assertIn("7 of my 8 figures are in this one too", comment["body"])
-        self.assertEqual(len(self.pulls()), 1)
         self.send("--also")
         self.assertEqual(len(self.pulls()), 2)
 
@@ -530,6 +542,9 @@ class Sending(SignedIn):
         self.meta.update(records=["laws"], title="How the council voted")
         self.meta.pop("measures")
         self.proof = {"documents": self.proof["documents"]}
+        self.proof["examples"] = [dict(ask="When was the vote?", entry="130-5", field="date", answer="2026-09-28"),
+                                  dict(ask="What was up for a vote?", entry="130-5", field="title", answer="Pause data centers"),
+                                  dict(ask="Was there a second vote?", entry="130-6")]
         self.publish(pdf(["Minutes, September 28, 2026", "Item 8. Pause data centers. Failed 1 to 3. Yes: Hart. No: Lee, Diaz, Moss."]))
         item = lambda id, text: [id, "id/boise", "laws", "2026-09-28", "", "Pause data centers", text, "done", "https://www.cityofboise.org/minutes-130", "book", "page 2, item 8"]
         table = lambda *rows: "\n".join(",".join(f'"{c}"' for c in r) for r in [source.ENTRY_FIELDS, *rows]) + "\n"
@@ -557,7 +572,7 @@ class Sending(SignedIn):
 
     def test_a_second_look_needs_somebody_elses_work(self):
         self.write()
-        self.assertIn("nothing to compare", self.send("--second-look", expect=2))
+        self.assertIn("Nothing was posted", self.send("--second-look", expect=2))
 
     # Taking it back
 

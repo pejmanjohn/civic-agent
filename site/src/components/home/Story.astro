@@ -3,7 +3,6 @@
    Each picture follows the scroll through --p, from 0 to 1. Without a script or with motion off, --p is 1 and all five
    pictures are finished. The page is the city's own: https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf, page 53. */
 import { card } from '../../country/db.ts';
-import { again } from '../../country/reads.ts';
 import book24 from './boise/book-2024.webp';
 import book25 from './boise/book-2025.webp';
 import book26 from './boise/book-2026.webp';
@@ -15,8 +14,8 @@ import wideLit from './boise/page53-wide-lit.webp';
 
 /* Boise's budget went through a test before it went in. Until it is in, nobody can ask about it, and the page says so. */
 const here = card('id/boise')?.squares.budget?.own === 'loaded', PAPER = 'https://www.cityofboise.org/media/21519/fy-2027-adopted-budget.pdf#page=53';
-/* The line that was really pasted that day. The one people get now only looks first. */
-const PASTED = 'Help me add Boise, Idaho to civic.sh. Start here: https://civic.sh/start';
+import { promptFor } from '../../country/words.ts';
+const PASTED = promptFor('Boise, Idaho');
 const moments = [
   { when: '1:45 pm', says: 'Somebody pastes one line. An AI agent does the rest.' },
   { when: '1:46 pm', says: 'It finds the city’s own budget library. Four books.' },
@@ -52,7 +51,7 @@ const sheet = [{ of: 'dim', wide: wideDim, slim: slimDim }, { of: 'read', wide: 
         </div>
       </li>)}
     </ol>
-    <p class="note ownwords">This run was our own test, with both agents ours. The times are real. {again()}</p>
+    <p class="note ownwords">This was our test with two agents. The times are real. Today the agent that copies the figures checks them too.</p>
     <p class="links ownwords"><a class="btn" href="/build">Help add your town</a></p>
   </div>
 </section>

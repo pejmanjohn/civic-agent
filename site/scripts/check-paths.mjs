@@ -1,4 +1,4 @@
-/* What people come to do, in a real Chrome: find a town and copy the words for it, send a link, move between states, ask, come back, find where
+/* What people come to do, in a real Chrome: find a town and copy the words for it, move between states, ask, come back, find where
    a number came from, and say that one is wrong. Nothing typed gets a number straight (mcp/src/tap.ts), so a question is Enter and one tap.
    The map has check:map, and the numbers to call have check:box. Needs a build, or BASE=<a running site>.   npm run check:paths */
 import { EVERYWHERE, go, PHONE, site, WIDE } from './walk.mjs';
@@ -11,12 +11,9 @@ const text = (css) => `document.querySelector(${JSON.stringify(css)}).textConten
 const town = async ({ tab, open, type, until }) => {
   await open('/'); await type('marfa'); await until('the page of Marfa', AT, (s) => s === '/tx/marfa');
   await until('a button to send its number', `document.querySelector('[data-share]').dataset.share`, has('/tx/marfa'));
-  await until('the line for what is missing', text('#line-first'), has('Show me what Marfa, Texas is missing on civic.sh. Just look, and ask me before you send anything.'));
-  /* Before the page's script is there, a press goes to the page for sending a link. */
+  await until('the line for what is missing', text('#line-first'), has('Help build civic.sh for Marfa, Texas. Start here:'));
   await until('the script of the page', `[...document.querySelectorAll('.mast .hint span')].map((e) => e.textContent).join()`, has('Marfa'));
-  await tab.run(`document.querySelector('[data-rec=audits]').click()`); await until('the line with audits', text('#line-first'), has('missing on civic.sh, starting with audits.'));
-  await until('the way to send a link', `document.querySelector('[data-send-page]').getAttribute('href')`, has('/send?place=tx/marfa&record=audits'));
-  await open('/send?place=tx/marfa&record=budget&link=marfa.gov/budget'); await until('that page filled in', `['place', 'record', 'link'].map((x) => document.querySelector('#send-' + x).value).join(' ')`, has('Marfa, TX budget marfa.gov/budget'));
+  await open('/send?link=marfa.gov/budget'); await until('the retired form leads to the guide', text('#prompt'), has('Help build civic.sh. Start here: https://civic.sh/start'));
 };
 const search = async ({ open, type, until }) => {
   await open('/');
@@ -36,10 +33,10 @@ const number = async ({ tab, open, until }) => {
 const HEAR = 'navigator.clipboard.writeText = async (t) => { window.heard = t; }', SHOWN = `[...document.querySelectorAll('.onebox pre')].filter((p) => p.getClientRects().length).length + ' ' + window.heard`;
 const help = async ({ tab, open, type, until }) => {
   const take = (what, ...words) => tab.run(`window.heard = ''; document.querySelector('.ob-near').click()`).then(() => until(what, SHOWN, has('1 ', ...words)));
-  await open('/'); await tab.run(HEAR); await take('the line for my town', 'Show me what my town is missing on civic.sh. Just look, and ask me before you send anything. Start here: https://civic.sh/start');
+  await open('/'); await tab.run(HEAR); await take('the line for my town', 'Help build civic.sh. Start here: https://civic.sh/start');
   await tab.run(`document.querySelector('.ob-tabs [value=most]').click()`); await take('the other line', 'Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going');
-  await open('/build'); await tab.run(HEAR); await type('marfa', { enter: false, box: '#your-place' }); await until('Marfa in the list', LIST, has('Marfa')); await tab.run(`document.querySelector('#your-place').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`); await until('Marfa in the line', text('.onebox pre'), has('Marfa, TX')); await take('the line for Marfa', 'Show me what Marfa, TX is missing on civic.sh.');
-  await open('/ne/monowi'); await tab.run(HEAR); await tab.run(`document.querySelector('details:has(.onebox) > summary').click()`); await until('the box about Monowi', `document.querySelector('.ob-tabs span').innerText`, has('Monowi')); await take('the line for Monowi', 'Show me what Monowi, Nebraska is missing on civic.sh.');
+  await open('/build'); await tab.run(HEAR); await type('marfa', { enter: false, box: '#your-place' }); await until('Marfa in the list', LIST, has('Marfa')); await tab.run(`document.querySelector('#your-place').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`); await until('Marfa in the line', text('.onebox pre'), has('Marfa, TX')); await take('the line for Marfa', 'Help build civic.sh for Marfa, TX. Start here:');
+  await open('/ne/monowi'); await tab.run(HEAR); await tab.run(`document.querySelector('details:has(.onebox) > summary').click()`); await until('the box about Monowi', `document.querySelector('.ob-tabs span').innerText`, has('Monowi')); await take('the line for Monowi', 'Help build civic.sh for Monowi, Nebraska. Start here:');
 };
 const blank = async ({ tab, open, type, back, until }) => {
   await open('/'); await until('the page as it opens', FRESH, OPENS);
@@ -49,15 +46,17 @@ const blank = async ({ tab, open, type, back, until }) => {
 };
 const ask = async ({ tab, open, type, tap, back, until, note }) => {
   await open('/'); await type('is crime going up in toledo ohio'); await until('questions to tap, and no number', SHEET, (s) => has('About Toledo we have:', 'Is violent crime going up or down in Toledo?')(s) && !/\d%/.test(s));
-  await tap('Is violent crime going up'); await until('the answer, one tap on', `${AT} + ' ' + ${SHEET}`, has('/oh/toledo/ask/crime ', 'Police counted')); await until('the line to paste', text('#prompt'), has('Show me what Toledo, Ohio is missing on civic.sh.'));
+  await tap('Is violent crime going up'); await until('the answer, one tap on', `${AT} + ' ' + ${SHEET}`, has('/oh/toledo/ask/crime ', 'Police counted')); await until('the line to paste', text('#prompt'), has('Help build civic.sh for Toledo, Ohio. Start here:'));
   if ((await tab.run(EVERYWHERE)).includes('going up in toledo ohio')) note('what they typed is still on the page');
   await tab.run(`document.querySelector('#nexts a').click()`); await until('a second answer', AT, (s) => /^\/oh\/toledo\/ask\/(?!crime$)/.test(s)); await back(); await until('the first one again', AT, (s) => s === '/oh/toledo/ask/crime');
 };
 /** The box on the page of a place never leaves that place. The list shows what Enter would, and Back goes one step at a time. */
 const HERE = `location.pathname + location.hash + ' ' + (document.querySelector('.help-now')?.innerText ?? '').replace(/\\s+/g, ' ')`;
 const stay = async ({ tab, open, type, key, tap, back, until, note }) => {
-  await open('/wa/mercer-island'); await type('who is on the council', { enter: false }); await until('its own council first', LIST, (s) => s.startsWith('People in office in Mercer Island'));
-  await key('Enter'); await until('what says that we don’t have it', `${AT} + ' ' + (document.querySelector('.ans-big')?.innerText ?? '').replace(/\\s+/g, ' ')`, has('/wa/mercer-island/ask/council ', 'We don’t have it')); await back(); await until('the way back', HERE, (s) => s.trim() === '/wa/mercer-island');
+  await open('/wa/mercer-island');
+  const roster = await tab.run("!!document.querySelector('a[href*=\"mercer-island/officials\"]')");
+  await type('who is on the council', { enter: false }); await until('its own council first', LIST, (s) => s.startsWith(roster ? 'Who is on Mercer Island’s council?' : 'People in office in Mercer Island'));
+  await key('Enter'); await until('the council answer', `${AT} + ' ' + (document.querySelector('main')?.innerText ?? '').replace(/\\s+/g, ' ')`, has('/wa/mercer-island/ask/council ', roster ? 'David Rosenbaum' : 'We don’t have it')); await back(); await until('the way back', HERE, (s) => s.trim() === '/wa/mercer-island');
   await type('police'); const reply = has('/wa/mercer-island#asked ', 'About Mercer Island we have:', 'spend on police?'); await until('the questions, under the box', HERE, reply); await tap('spend on police'); await until('the answer', AT, (s) => s === '/wa/mercer-island/ask/police');
   await back(); await until('the questions again', HERE, reply); await back(); await until('the page without them', HERE, (s) => s.trim() === '/wa/mercer-island');
   for (const [page, typed, at] of [['/wa/mercer-island', 'why is my tax going up', '/wa/mercer-island/ask/property-tax-why'], ['/il/cook-county', 'council', '/il/cook-county'], ['/wa/schools/seattle', 'when is the next election', '/wa/schools/seattle/ask/results'], ['/oh', 'is crime going up', '/oh/ask/crime'], ['/oh/toledo', 'marfa', '/tx/marfa']]) { await open(page); await type(typed, { box: '#find' }); await until(`${at} for "${typed}" on ${page}`, HERE, (s) => new RegExp(`^${at}(?:#asked)? `).test(s)); }
@@ -84,7 +83,7 @@ const home = async ({ tab, open, type, until }) => {
 };
 const quiet = async ({ open, type, until }) => {
   await open('/wa/spokane'); await type('zzzzqq', { enter: false }); await until('that nothing matches', LIST, has('No match'));
-  await open('/'); await type('eugene budget', { enter: false }); await until('Eugene in the list', LIST, has('Eugene')); await type('eugene budget'); await until('its line for a budget', `${AT} + ' ' + ${text('#line-first')}`, has('/or/eugene ', 'starting with the budget.'));
+  await open('/'); await type('eugene budget', { enter: false }); await until('Eugene in the list', LIST, has('Eugene')); await type('eugene budget'); await until('its line for Eugene', `${AT} + ' ' + ${text('#line-first')}`, has('/or/eugene ', 'Help build civic.sh for Eugene, Oregon. Start here: https://civic.sh/start'));
 };
 const on = await site(), both = (name, take) => [[`${name}, phone`, PHONE, take], [`${name}, computer`, WIDE, take]];
 await go([...both('a town', town), ['the list under the box', WIDE, search], ['a state and back', PHONE, state], ['a number', PHONE, number], ['helping', WIDE, help], ...both('one of our questions', blank), ...both('a question of their own', ask), ...both('the box on the page of a place', stay), ...both('what we don’t have', missing), ...both('a question without its place', where), ...both('the name of the site', home)], on);

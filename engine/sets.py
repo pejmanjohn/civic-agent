@@ -1,6 +1,6 @@
 """Questions that need many records to answer. Each is a file in registry/sets, and a piece is one record, such as one state's tax rates.
 
-A piece counts once its record is in and a second agent has read it. Some questions need more than one year: "periods" in the set's file says how many in a row.
+A piece counts once its record is in. Some questions need more than one year: "periods" in the set's file says how many in a row.
 registry/order.json names the one question that comes before all others."""
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ from engine import records, registry, source
 FOLDER = registry.FOLDER / "sets"
 SYSTEMS = registry.FOLDER / "systems.tsv"          # Which website keeps each council's papers, and whether a program may read it.
 
-# What one costs an agent. A file, a read and a file's minutes are from our own test agents in December 2026. The others are guesses.
-TOKENS = {"file": 151_000, "read": 77_000, "confirm": 25_000, "document": 200_000}
+# What one costs an agent. A file, and a file's minutes are from our own test agents in December 2026. The others are guesses.
+TOKENS = {"file": 151_000, "confirm": 25_000, "document": 200_000}
 # As new agents took them on December 26, 2026: 7 and 16 minutes for a state's file, and 8 and 9 to add a year to one.
-MINUTES = {"load": 12, "years": 15, "update": 9, "check": 5, "link": 5, "document": 10, "confirm": 10}
+MINUTES = {"load": 12, "years": 15, "update": 9, "link": 5, "document": 10, "confirm": 10}
 
 
 @dataclass(frozen=True)
@@ -111,7 +111,7 @@ def advice(id: str) -> str:
 class Progress:
     """How far one set is. `made` says which folder holds each finished row, because a record can have another name than its row."""
 
-    def __init__(self, set: Set, made: dict[str, str], ledger=None, lines=None):
+    def __init__(self, set: Set, made: dict[str, str], lines=None):
         """`lines` are those of registry/wanted by their id."""
         self.set, self.inside, self.lines = set, {}, lines or {}
         for piece in set.pieces:
@@ -120,9 +120,7 @@ class Progress:
                 self.inside[piece] = folder
         # In, and with too few years for this question: the ones to add.
         self.short = {p: self._add(p, years(folder)) for p, folder in self.inside.items() if set.periods > 1 and p not in set.settled and not in_a_row(years(folder), set.periods)}
-        was_read = lambda folder: ledger is None or (ledger / "reads" / f"{folder.replace('/', '__')}.jsonl").is_file()
-        self.done = [p for p, folder in self.inside.items() if p not in self.short and was_read(folder)]
-        self.unread = [folder for p, folder in self.inside.items() if p not in self.short and p not in self.done]
+        self.done = [p for p in self.inside if p not in self.short]
         self.left = [p for p in set.pieces if p not in self.inside or p in self.short]
 
     def _add(self, piece, held) -> list[int]:
@@ -130,8 +128,8 @@ class Progress:
         return [y for y in out if y not in held] or [max(held) - 1] if held else out
 
     def says(self) -> dict:
-        """What an item says about the set it belongs to. `unread` are in, and wait for a second agent."""
-        return {"id": self.set.id, "title": self.set.title, "have": len(self.done), "unread": len(self.unread), "of": len(self.set.pieces), "each": self.set.each}
+        """What an item says about the set it belongs to."""
+        return {"id": self.set.id, "title": self.set.title, "have": len(self.done), "of": len(self.set.pieces), "each": self.set.each}
 
     def needs(self, piece: str) -> str:
         """What an agent has to know before it opens the first file."""
@@ -145,7 +143,7 @@ class Progress:
 
     def tokens_left(self) -> int:
         each = lambda piece: TOKENS["file" if piece.count("/") == 1 else "confirm" if piece.rpartition("/")[0] in confirmable() and piece.endswith("/laws") else "document"]
-        return sum(each(p) + TOKENS["read"] for p in self.left) + TOKENS["read"] * len(self.unread)
+        return sum(map(each, self.left))
 
     def comparable(self) -> int:
         """How many of its pieces can stand side by side, because they count the same thing. Without a shared measure nobody can say."""
@@ -155,7 +153,7 @@ class Progress:
     def site(self, offered) -> dict:
         """What the website shows. `offered` are the pieces an agent can take."""
         return {"id": self.set.id, "title": self.set.title, "asks": self.set.asks.replace("{place}", f"each {self.set.each}"), "opens": self.set.opens, "each": self.set.each,
-                "have": len(self.done), "of": len(self.set.pieces), "unread": len(self.unread), "comparable": self.comparable(),
+                "have": len(self.done), "of": len(self.set.pieces), "comparable": self.comparable(),
                 "tokens_left": self.tokens_left(), "next": [p for p in self.left if p in offered][:3], "periods": self.set.periods, "first": self.set.id == first(),
                 # What is missing, by the place it is about, so that the page of a town can say it. `short` are the years to add to what is there.
                 "missing": {p.rpartition("/")[0]: {"id": p, "publisher": self.lines.get(p, {}).get("publisher", ""), "years": self.short.get(p) or published(self.lines.get(p, {}), self.set.periods), "add": p in self.short}

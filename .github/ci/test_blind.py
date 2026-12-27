@@ -11,7 +11,6 @@ from unittest import mock
 
 import pretend
 from pretend import BOISE, OWNER, World, git
-import auto
 import contribution
 import report
 from engine import build, check, source
@@ -82,11 +81,11 @@ class Blind(World):
         self.hub.run(report.CHECK, "pull_request", held["head"]["sha"], "success", ("report", {"report.json": json.dumps(said)}))
         self.keep()
         p = self.pulled()
-        self.assertEqual((p.source, p.facts, p.result, self.by_itself(p)), ("", {}, "", []))
+        self.assertEqual((p.source, p.facts, p.result), ("", {}, ""))
         # The owner sees a green check on GitHub, so "Today" says what it is worth.
         body = self.today()["body"]
         self.assertIn("#7 **Shared files**. It changes something in .github, where the checks are", body)
-        self.assertIn('{"A":{},"B":{},"C":{}}', body)              # And no list has it.
+        self.assertIn('{"P":{},"B":{},"C":{},"A":{}}', body)              # And no list has it.
         # Our own check refuses it.
         self.refused(self.checked(7), "Keep one source folder under places/")
 
@@ -98,7 +97,7 @@ class Blind(World):
     def test_a_record_with_shared_files(self):
         """From a stranger it is refused as a whole. A maintainer may do that, and their published numbers are compared, too."""
         self.refused(self.sent({**self.record, "engine/x.py": "1\n"}), "Keep one source folder under places/")
-        self.assertEqual((self.pulled().source, self.by_itself(self.pulled())), ("", []))
+        self.assertEqual(self.pulled().source, "")
         ours = dict(author_association="OWNER", user=OWNER)
         self.refused(self.sent({**self.record, "engine/x.py": "1\n"}, **ours), "A published number changed here", CHANGED)
         self.refused(self.sent({**{f: None for f in self.record}, "engine/x.py": "1\n"}, **ours), "A published number changed here", "the whole record is gone, with 18 published numbers")
@@ -162,8 +161,6 @@ class Blind(World):
         import keep
         return keep.newest()["pulls"][7]
 
-    def by_itself(self, p):
-        return auto.candidates([p], {**self.book(), "orders": [{"auto": "AB", "at": self.hub.now, "by": "owner", "why": ""}]}, self.hub.at + timedelta(days=9))
 
 
 if __name__ == "__main__":

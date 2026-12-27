@@ -1,5 +1,5 @@
 """Start what the clock should have started. GitHub's own clock comes late or not at all, and on the first evening it never came. So when the writer leaves after
-it had something to do, this starts "Today", the switch when it is on, the daily run for councils, the look at websites that people sent, and the weekly look at every record when the last one is more than a week old."""
+it had something to do, this starts "Today", the daily run for councils, the look at websites that people sent, and the weekly look at every record when the last one is more than a week old."""
 import sys
 from datetime import timedelta
 from pathlib import Path
@@ -18,8 +18,6 @@ WEEK = timedelta(days=8)           # One day more than the clock's, so this only
 def due(at):
     """The workflows to start now."""
     yield "today.yml"
-    if ledger.switch(ledger.newest(at))["auto"] and all(r["status"] == "completed" for r in our_runs(".github/workflows/auto.yml")):
-        yield "auto.yml"
     if Path(DAILY).is_file() and not any(ledger.when(r["created_at"]) > at - DAY for r in our_runs(DAILY)):
         yield "councils.yml"
     # Somebody's town may wait for its own website. The clock never came for this one either, and it ends in seconds when there is nothing to open.

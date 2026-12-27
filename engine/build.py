@@ -715,7 +715,7 @@ def build(state=None, release=False):
     finally:
         pool.shutdown(cancel_futures=True)
     # The export removes files it didn't write, so these come last.
-    wanted.write(BUILD, os.environ.get("CIVIC_LEDGER"), os.environ.get("CIVIC_LIVE_JSON"))
+    wanted.write(BUILD, os.environ.get("CIVIC_LIVE_JSON"))
     said("Done")
 
 

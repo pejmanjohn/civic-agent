@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import textwrap
 
+from engine import evidence as locations
 from engine import check, compare, councils, entries, national, online, proof, records, registry, show, source
 
 
@@ -58,7 +59,9 @@ def data(result, evidence: dict | None) -> dict:
     named = councils.named(s, s.meta.get("not_private") or ())
     items = [{"id": e["id"], "title": named.get(e["id"], e["title"]), "date": e["date"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
              for e in s.entries]
+    examples, spots = locations.summary(result, evidence) if not result.fixes else ([], [])
     return {
+        "examples": examples, "spots": spots, "opened_docs": list((evidence or {}).get("opened_docs", {})),
         "source": result.id, "ok": not result.fixes, "adds": _adds(result, place),
         "changes": [_change(c, unit) for c in result.changes],
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
@@ -68,7 +71,7 @@ def data(result, evidence: dict | None) -> dict:
         "warnings": _few(_doubts(result), 3), "noted": _few([f for f in result.looks if f.rule in MILD], 1),
         "yearly": _few([f for f in _doubts(result) if f.rule in YEARLY], 3),
         "fixes": [f"{f.where}: {f.says}" for f in result.fixes],
-        "numbers": {k: (evidence or {}).get("numbers", {}).get(k, 0) for k in ("all", "compared", "differ", "named", "left")}, "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": answers(s)[:3],
+        "numbers": {k: (evidence or {}).get("numbers", {}).get(k, 0) for k in ("all", "compared", "differ", "named", "left")}, "checked": _checked(result, evidence), "not_checked": _not_checked(result, evidence), "questions": result.answers or answers(s)[:3],
     }
 
 
@@ -138,7 +141,7 @@ def _change(change, unit):
 
 def _words(s, result):
     said = [(f"headline, {part}", text) for part, text in (s.meta.get("headline") or {}).items() if text]
-    said += [(f, s.meta[f]) for f in ("leaves_out", "title", "body", "covers", "updates", "beside", "none", "license") if s.meta.get(f)]
+    said += [(f, s.meta[f]) for f in ("title", "leaves_out", "watch", "next", "body", "covers", "updates", "beside", "none", "license") if s.meta.get(f)]
     for name, m in s.measures.items():
         said += [(f"{name}, {part}", m[part]) for part in ("label", "definition") if m.get(part)]
     said += [("note", n["note"]) for n in s.notes if isinstance(n, dict) and n.get("note")]
@@ -196,19 +199,32 @@ def _quote(text, most=200):
 
 def text(d: dict) -> str:
     """Markdown that reads well in a terminal and in a pull request, in under 60 lines."""
-    lines = [f"### {d['source']}", "", d["adds"], ""]
-    if d["fixes"]:
-        lines += [f"**Not ready. {len(d['fixes'])} to fix first:** {_quote(d['fixes'][0], 240)}", ""]
+    urls = {doc["id"]: doc["url"] for doc in d["official"] if doc["id"] in d.get("opened_docs", ())}
+    lines = [f"**Not ready. {len(d['fixes'])} to fix first.** `{_quote(d['fixes'][0], 240)}`", ""] if d["fixes"] else []
+    lines += [f"### {d['source']}", "", f"`{_quote(d['adds'])} From {_quote(d['publisher'])}.`", ""]
+    for said, doc, label, fragment in d.get("examples", []) + d.get("spots", [])[:8]:
+        url = locations.address(urls.get(doc, ""), fragment)
+        link = f" [`{_quote(label)}`]({url})" if url else ""
+        lines.append(f"- `{_quote(said, 540)}`{link}")
+    words = dict(d["words"])
+    lines += ["", *[f"{label} | `{_quote(words[k], 600)}`" for k, label in (("title", "Title"), ("leaves_out", "What it leaves out")) if k in words]]
+    if d["warnings"] and not any(r[0] and d["warnings"][0].endswith(r[0]) for r in d.get("spots", [])[:8]):
+        lines += ["", f"**{len(d['warnings'])} to check.** `{_quote(d['warnings'][0], 120)}`"]
+    lines += ["", "<details><summary>Documents, changes and checks</summary>", ""]
+    for said, doc, label, fragment in d.get("spots", [])[8:]:
+        url = locations.address(urls.get(doc, ""), fragment)
+        lines.append(f"- `{_quote(said, 540)}`" + (f" [`{_quote(label)}`]({url})" if url else ""))
     if d["changes"]:
         lines += ["**What this changes in the published record**", ""] + [f"- {_quote(c)}" for c in d["changes"][:8]]
         lines += [f"- and {len(d['changes']) - 8} more"] * (len(d["changes"]) > 8) + [""]
     else:
         lines += ["**What this changes in the published record:** nothing.", ""]
-    lines += ["**What no program can judge**", "", f"- Publisher: {_quote(d['publisher'])}. {d['url']}"]
+    lines += ["**What no program can judge**", "", f"- Publisher: {_quote(d['publisher'])}. `{_quote(d['url'], 500)}`"]
     for doc in d["official"][:4]:
         why = f" The contributor says: \"{_quote(doc['why'])}\"" if doc["why"] else ""
         passed = f" Passed as: \"{_quote(doc['approved_by'])}\"" if doc["approved_by"] else ""
-        lines.append(f"- Document {_quote(doc['id'], 40)}: {doc['url']}{why}{passed} {_quote(doc['seen'])}".rstrip())
+        url = locations.address(urls.get(doc["id"], ""), "") or f"`{_quote(doc['url'], 500)}`"
+        lines.append(f"- Document {_quote(doc['id'], 40)}: {url}{why}{passed} {_quote(doc['seen'])}".rstrip())
     if len(d["official"]) > 4:
         lines.append(f"- and {len(d['official']) - 4} more documents in proof.json")
     for t in d["totals"][:4]:
@@ -241,7 +257,8 @@ def text(d: dict) -> str:
     if d["not_checked"]:
         lines.append(f"**Not checked by a machine:** {d['not_checked']}")
     if d["questions"]:
-        lines += ["", "**Questions this answers:** " + " ".join(_quote(q) for q in d["questions"])]
+        lines += ["", "**Neighbor questions** " + " ".join(_quote(q) for q in d["questions"])]
+    lines += ["", "</details>"]
     return "\n".join(lines)
 
 

@@ -46,7 +46,7 @@ test("schools in Oregon gives a school file there, and a town that has nothing a
   assert.equal(loop.take.place.split("/")[0], "or");
   // A subject anywhere.
   assert.equal((await w.next("for=elections")).take.record, "elections");
-  empty(t, w, "sets", "files", "finds", "reads", "dated");
+  empty(t, w, "sets", "files", "finds", "dated");
   const none = await w.next("about=elections");
   assert.equal(none.take ?? null, null);
   w.index.files.push({ ...got.take, held_until: undefined, token: undefined });
@@ -58,32 +58,17 @@ test("schools in Oregon gives a school file there, and a town that has nothing a
   w.index.files.splice(0);
 });
 
-test("with ten minutes somebody gets a council or a read, and never what doesn't fit", async (t) => {
+test("an older time estimate does not displace the most useful record", async (t) => {
   t.after(back);
   const w = world();
-  const { confirm } = w.file("/wanted/about.json");
-  const ten = (await w.next("minutes=10")).take;
-  assert.deepEqual([ten.kind, ten.minutes], ["check", 5]);
-  confirm["or/eugene"] = "https://eugene-or.legistar.com/Calendar.aspx";
-  t.after(() => delete confirm["or/eugene"]);
-  const council = await w.next("for=eugene,+oregon&minutes=10");
-  assert.deepEqual([council.take.id, council.take.kind], ["or/eugene/laws", "confirm"]);
-  assert.match(council.then, /^Clone the project and run: \.\/civic new or\/eugene\/laws --token /);
-  await w.next(`token=${council.take.token}&stop=1`);
-  // It comes before everything else for a town, however long somebody has.
-  assert.equal((await w.next("for=eugene,+oregon")).take.id, "or/eugene/laws");
-  // Whoever names one record gets that one.
-  assert.equal((await w.next("for=tx/marfa&record=budget&minutes=5")).take.id, "tx/marfa/budget");
-  const loop = await w.ask("&minutes=4");
-  assert.deepEqual([loop.take, loop.wait], [null, 86400]);
-  assert.match(loop.say, /^Nothing that fits into the time you have is needed right now\./);
-  for (let i = 0; i < 30; i++) {
-    const got = await w.ask("&minutes=5");
-    assert.ok(!got.take || got.take.minutes <= 5, got.take?.id);
+  for (const q of ["", "for=eugene,+oregon"]) {
+    const top = (await w.next(q + "&look=1")).take;
+    assert.equal((await w.next(q + "&look=1&minutes=1")).take.id, top.id);
   }
+  assert.equal((await w.next("for=tx/marfa&record=budget&minutes=1")).take.id, "tx/marfa/budget");
 });
 
-test("a loop is never handed what only a person can open, and a person is", async (t) => {
+test("no agent is handed a file that only a person can open", async (t) => {
   t.after(back);
   const w = world();
   const person = new Set();
@@ -94,8 +79,7 @@ test("a loop is never handed what only a person can open, and a person is", asyn
   }
   assert.ok(!person.has("mn/elections"));
   const list = w.file("/wanted/mn.json").find((i) => i.id === "mn/elections");
-  assert.deepEqual([list.kind, list.row], ["link", undefined]);
-  assert.match((await w.next("for=mn&record=elections")).then, /^A person has to open the page and save the file\./);
+  assert.notEqual((await w.next("for=mn&record=elections")).take.id, list.id);
 });
 
 test("somebody who asks for exactly one record gets it, and hears what went wrong before", async (t) => {
@@ -109,28 +93,6 @@ test("somebody who asks for exactly one record gets it, and hears what went wron
   assert.notEqual((await w.next("for=oregon")).take.id, first.id);
   const again = (await w.next("for=or&record=results-schools")).take;
   assert.deepEqual([again.id, again.tried], [first.id, [{ word: "closed", times: 1, last: "2026-12-26" }]]);
-});
-
-test("minutes are what agents really took, once ten have come back", async (t) => {
-  t.after(back);
-  const w = world();
-  const csv = w.index.sets.filter((i) => i.format === "xlsx").slice(0, 12);
-  const add = w.live.prepare("INSERT INTO holds VALUES(?,?,?)");
-  const begun = w.live.prepare("INSERT INTO begun VALUES(?,?)");
-  csv.forEach((i, n) => {
-    add.run("aaaaaaaa." + n, i.id, w.at);
-    begun.run("aaaaaaaa." + n, w.at);
-    if (n < 9) w.pulls.set(i.id, { step: "sent", at: w.at + (20 + n) * minute, number: n + 1 });
-  });
-  const minutes = async () => {
-    w.at += 40 * minute;
-    const got = [];
-    for (let i = 0; i < 60; i++) got.push((await w.ask()).take);
-    return got.find((i) => i?.format === "xlsx")?.minutes;
-  };
-  assert.equal(await minutes(), csv[0].minutes);
-  csv.slice(9).forEach((i, n) => w.pulls.set(i.id, { step: "sent", at: w.at - 5 * minute, number: 20 + n }));
-  assert.ok((await minutes()) >= 24);
 });
 
 test("an answer counts for each record it cites, and a small count is never shown", async (t) => {

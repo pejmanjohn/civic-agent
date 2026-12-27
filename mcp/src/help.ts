@@ -18,16 +18,13 @@ export type Visit = {
   failed?: (error: unknown) => void;
 };
 
-export const askLine = (id: string, name: string, record?: string, words?: string) =>
-  help(id, name, record, words);
-function help(id: string, name: string, record?: string, words?: string) {
-  const ask = words ?? (record ? askFor(record) : "");
+export const askLine = (id: string, name: string, record?: string) =>
+  help(id, name, record);
+function help(id: string, name: string, record?: string) {
   return {
-    // The site prints the same line. It only looks, and it asks before it sends anything.
-    paste: id === "us" ? ANY : promptFor(name, ask),
+    paste: id === "us" ? ANY : promptFor(name),
     keep_going: KEEP,
     next: `${publicBase}/next/${id}${record && record !== "payments" ? "/" + record : ""}`,
-    send: `${publicBase}/send?place=${id}&record=${record ?? "RECORD"}&link=OFFICIAL_ADDRESS`,
   };
 }
 
@@ -146,7 +143,7 @@ export async function notHere(env: Databases, { ctx, address }: Visit, miss: Mis
     miss.record === "payments"
       ? "Lists of payments can hold private names, so only maintainers add them."
       : item?.easy
-        ? "A program can bring it in from the place’s own meeting system, in minutes. An agent only has to start it. The line to paste is in help."
+        ? "An agent can check the meeting system against the place’s own records. The line to paste is in help."
         : "Anyone can add it. The line to paste is in help.";
   return {
     say: `${what} ${titled(place)}. ${await holder(env, place, miss.record, page, link, about)} ${add}`,

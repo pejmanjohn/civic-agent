@@ -25,7 +25,8 @@ import { clientLimit } from "./limits.ts";
 import { rank, ranking } from "./rank.ts";
 import { next, onlyLooks } from "./next.ts";
 import { serve, servedJson } from "./served.ts";
-import { giveUp, send, sentWebsites } from "./links.ts";
+import { ANY } from "../../site/src/country/words.ts";
+import { giveUp, sentWebsites } from "./links.ts";
 import { address, placeAt, who } from "./address.ts";
 import { file, liveJson, lostWebsites, tidy } from "./live.ts";
 import { person } from "./people.ts";
@@ -395,7 +396,7 @@ async function handle(
   if (url.pathname === "/live.json") return liveJson(data, ctx, url.searchParams.get("place") ?? "");
   if (url.pathname === "/served.json") return servedJson(request, data);
   if (/^(?:\/card)?\/who\//.test(url.pathname)) return who(request, data, ctx);
-  const { key, network, connector } = clientLimit(request.headers);
+  const { key, connector } = clientLimit(request.headers);
   const mayAsk = async () =>
     (await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success;
   // An answer at its own address: the page, its picture and the same as JSON.
@@ -410,7 +411,6 @@ async function handle(
     return person(url.pathname.slice(8), request.method, () => named(data, ctx), ctx);
   const find = ["/find", "/find/"].includes(url.pathname);
   const handsOut = /^\/next(?:\/|$)/.test(url.pathname);
-  // The page to send a link from has the same address.
   const sending = url.pathname === "/send" && request.method === "POST";
   // So has the page to type a street address on.
   const looking = url.pathname === "/address" && request.method === "POST";
@@ -456,8 +456,7 @@ async function handle(
     return said;
   }
   if (url.pathname === "/send/websites.json") return sentWebsites(data, url.searchParams.get("after") ?? "", url.searchParams.get("pages_after") ?? "");
-  if (sending)
-    return send(request, data, ctx, { key, network }, request.body ? await atMost(request.body, 4096) : undefined);
+  if (sending) return reply({ ok: false, why: "retired", say: ANY, paste: ANY }, 410, "no-store");
   if (looking)
     return address(request, data, { key, connector }, lookedFor);
   if (find) {

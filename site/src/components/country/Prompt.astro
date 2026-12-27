@@ -2,7 +2,7 @@
 /* The one box for helping, open on a place or on nobody's in particular. A script on the page can put a place into #prompt. */
 import { oneBox } from '../../country/onebox.ts';
 import { promptFor } from '../../country/words.ts';
-interface Props { /** Left out, the agent asks which town. */ place?: string; id?: string; /** The place has records already. */ on?: boolean }
-const { place, id, on = false } = Astro.props;
+interface Props { /** Left out, the agent takes the most useful record. */ place?: string; id?: string; /** The place has records already. */ on?: boolean }
+const { place, id } = Astro.props;
 ---
-<Fragment set:html={oneBox({ id, ...(place && { tab: place, line: promptFor(place, on ? 'a record' : '') }) })} />
+<Fragment set:html={oneBox({ id, ...(place && { tab: place, line: promptFor(place) }) })} />

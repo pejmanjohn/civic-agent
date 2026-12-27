@@ -1,4 +1,4 @@
-"""Around a publish. `out` puts the ledger beside the code, so the pages can say who read a record again, and takes the records the owner is holding back out of
+"""Around a publish. `out` takes the records the owner is holding back out of
 this copy before anything is built. `lines` takes the words out of single lines the owner hides, in every table that is here then. `still` asks, just before it goes live, whether
 anything was taken away since. Something new in main is no reason to stop, because on a busy day there always is."""
 import csv
@@ -14,19 +14,25 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import branch
 import ledger
 from engine import council, source
-from read import by_a_program
 
 SEEN = Path("build/held.json")
 LIVE = Path("build/live.json")         # What CIVIC_LIVE_JSON points to.
 NOT_SHOWN = "A line that isn't shown"
-LEDGER = Path("ledger")             # What CIVIC_LEDGER points to. Empty until the first record was read.
+LEDGER = Path("ledger")
+
+
+def by_a_program(folder):
+    """A council's folder is filled from its meeting system every day, so main's copy is an old one."""
+    try:
+        return bool(json.loads((folder / "source.json").read_text(encoding="utf-8")).get("adapter"))
+    except (OSError, ValueError, AttributeError):
+        return False
 
 
 def out():
     shutil.rmtree(LEDGER, ignore_errors=True)
     LEDGER.mkdir()
     branch.fetch(ledger.NAME, LEDGER)
-    branch.files(LEDGER, branch.listed(LEDGER))
     book = ledger.load(LEDGER)
     names = ledger.held(book)
     for name in names:

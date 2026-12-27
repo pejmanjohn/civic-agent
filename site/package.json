@@ -31,6 +31,7 @@
     "check:totals": "node scripts/check-totals.mjs",
     "kinds": "node scripts/kinds.mjs",
     "check:kinds": "node scripts/kinds.mjs --check",
+    "check:contributions": "node scripts/check-contributions.mjs",
     "check:places": "node scripts/check-places.mjs",
     "check:layout": "scripts/check-layout.sh",
     "check:asks": "node scripts/check-asks.mjs",
