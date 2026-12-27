@@ -139,7 +139,7 @@ function written(v: TownView, t: Town, r: Standing, [id, counts, word]: Standing
     return undefined;
   }
   if (id === 'sales-tax' && !ownRate(l)) return undefined;
-  if (id === 'school-money') { const who = /state|federal/.exec(l[1])?.[0]; return { n, full: [who === 'state' ? counts : who ? 'federal money' : 'from people here'], brief: who === 'state' ? [word] : who ? ['federal', 'money'] : ['from here'] }; }
+  if (id === 'school-money') { const who = /state|federal/.exec(l[1])?.[0]; return { n, full: [who === 'state' ? counts : who ? 'federal money' : 'local taxes and fees'], brief: who === 'state' ? [word] : who ? ['federal', 'money'] : ['local', 'money'] }; }
   if (id === 'spending') { if (!l[5]) return undefined; const at = `in ${/\d{4}(?!.*\d{4})/.exec(l[2])?.[0] ?? l[2]}`; return { n: l[5], full: [counts, at], brief: few }; }
   if (id === 'crime') { const then = /, and ([\d,]+) in (\d{4})/.exec(l[1]); if (!/^[\d,]+$/.test(n)) return undefined; const was = then ? [`${then[1]} in ${then[2]}`] : []; return { n, full: [n === '1' ? 'violent crime' : counts, ...was], brief: n === '1' ? ['violent', 'crime'] : few }; }
   /* A sheriff's officers who work for a city are counted there, so what is left says nothing about the size of the sheriff's office. */

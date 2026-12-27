@@ -2,6 +2,7 @@ import { unsaid } from "./alone.ts";
 import { inYear, type Book, type Dated, type Figure, type Spent } from "./book.ts";
 import { publicBase } from "./config.ts";
 import { instead, nobodyCompared } from "./corrected.ts";
+import { mostlyPropertyTax, schoolCents } from "./cents.ts";
 import type { Databases } from "./data.ts";
 import { fixed, money, percent, usd } from "../../site/src/country/amounts.ts";
 import {
@@ -2811,31 +2812,38 @@ const schoolMoney: Topic = {
     if (!y || !all || got.length < 3) return;
     const who = {
       state: "the state",
-      local: "people here, mostly with property tax",
+      local: "local taxes and fees",
       federal: "the federal government",
     };
     const label = { state: "The state", local: "Local taxes and fees", federal: "The federal government" };
     const [top, ...rest] = got.sort((a, b) => b.f.value - a.f.value);
-    const share = (v: number) => Math.round((100 * v) / all) + "%";
+    const paid = Object.fromEntries(got.map((g) => [g.k, g.f.value])) as { state: number; local: number; federal: number };
+    const part = schoolCents(paid);
+    const share = ({ k, f }: (typeof got)[number]) => (part[k] || !f.value ? `${part[k]}%` : "less than 1%");
+    // The Bureau's own count of the tax, also in Washington, where another office counts it for another year.
+    const tax = b.at(money_ + "revenue", `FY20${y.slice(5)}`, "Property tax", b.rows);
+    const mostly = b.kind === "school" && mostlyPropertyTax(tax && !filledIn(tax) ? tax.value : undefined, paid.local);
     const question = `Who pays for the schools in ${b.name}?`;
     const filled = got.find((g) => filledIn(g.f));
     if (filled)
       return estimate(b, question, `about ${Math.round((20 * top.f.value) / all) * 5}% from ${who[top.k]}`, filled.f);
     return {
       question,
-      say: `${2 * top.f.value > all ? "Mostly" : "The largest part comes from"} ${who[top.k]}: **${share(top.f.value)}** in ${y}.`,
-      line:
-        rest.map((r) => `${share(r.f.value)} came from ${who[r.k]}`).join(", and ") +
-        `. That is ${money(all)} in all.`,
+      say: `${2 * top.f.value > all ? "Mostly" : "The largest part comes from"} ${who[top.k]}: **${share(top)}** in ${y}.`,
+      line: join(
+        rest.map((r) => `${share(r)} came from ${who[r.k]}`).join(", and ") + ".",
+        `That is ${money(all)} in all.`,
+        mostly && "The local part was mostly property tax.",
+      ),
       draw: {
         as: "parts",
         what: "Where the schools’ money came from",
-        rows: got.map((g) => ({ name: label[g.k], value: g.f.value, says: share(g.f.value) })),
+        rows: got.map((g) => ({ name: label[g.k], value: g.f.value, says: share(g) })),
       },
       as_of: y,
       f: top.f,
       covers: `only what came from ${top.k === "local" ? "local taxes and fees" : who[top.k]}, the largest part`,
-      big: share(top.f.value),
+      big: share(top),
       tells: `of the schools’ money came from ${top.k === "local" ? "local taxes and fees" : who[top.k]}`,
     };
   },

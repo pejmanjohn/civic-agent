@@ -1636,17 +1636,18 @@ answer roads-over-time | It was about $# in the year ending Month #.
 answer roads-over-time | These records can't say.
 answer roads-over-time | Where a state counts it too, nearly all towns are right.
 answer roads-over-time | Where somebody checked, the Census Bureau's count was right for nearly all towns.
-answer school-money | #% came from people here, mostly with property tax, and #% came from the federal government.
-answer school-money | #% came from people here, mostly with property tax, and #% came from the state.
-answer school-money | #% came from the federal government, and #% came from people here, mostly with property tax.
-answer school-money | #% came from the state, and #% came from people here, mostly with property tax.
+answer school-money | #% came from local taxes and fees, and #% came from the federal government.
+answer school-money | #% came from local taxes and fees, and #% came from the state.
+answer school-money | #% came from the federal government, and #% came from local taxes and fees.
+answer school-money | #% came from the state, and #% came from local taxes and fees.
 answer school-money | #% came from the state, and #% came from the federal government.
-answer school-money | Mostly people here, mostly with property tax: #% in #-#.
+answer school-money | Mostly local taxes and fees: #% in #-#.
 answer school-money | Mostly the state: #% in #-#.
 answer school-money | That is $# in all.
-answer school-money | The largest part comes from people here, mostly with property tax: #% in #-#.
+answer school-money | The largest part comes from local taxes and fees: #% in #-#.
 answer school-money | The largest part comes from the federal government: #% in #-#.
 answer school-money | The largest part comes from the state: #% in #-#.
+answer school-money | The local part was mostly property tax.
 answer school-money | Where the schools' money came from
 answer school-money | Who pays for the schools in X?
 answer school-money-compared | #% came from the state, and #% came from the federal government.
@@ -1658,7 +1659,6 @@ answer school-money-compared | How does X compare on the state's share of school
 answer school-money-compared | In #-#.
 answer school-money-compared | Less than most.
 answer school-money-compared | More than most.
-answer school-money-compared | Mostly people here, mostly with property tax: #% in #-#.
 answer school-money-compared | That is $# in all.
 answer school-money-compared | That is close to the middle of # X places of similar size.
 answer school-money-compared | That is less than # of # U.S. places of similar size.
