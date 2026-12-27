@@ -2,17 +2,20 @@
 /* The page of any place: a city, a county, a school district, a special district or a tribe. With `parts` it is a finished
    page. Without them it is the template at /_place: when somebody opens /tx/marfa, the Worker puts Marfa in. Every element
    marked data-place gets the part with that name from slots.ts, and an element whose part is empty goes away. `ground` is
-   the class of the body: night, or nothing once the place has documents of its own. */
+   the class of the body: night, or nothing once the place has documents of its own. The page of a town comes whole, in the part called town. */
 import type { Slots } from '../../country/slots.ts';
 import type { MoneyBar as Bar } from '../../charts/index.ts';
 import Page from '../../layouts/Page.astro';
 import '../../styles/receipt.css';
 import '../../styles/place.css';
+import '../../styles/town.css';
 interface Props { parts?: Slots; id?: string; /** What its link looks like in a message. */ image?: string; title?: string; description?: string; bar?: Bar }
 const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.png` : '/share/place.png', title = p?.title ?? 'A place', description = p?.description ?? 'The numbers of this place, beside places like it.' } = Astro.props, has = (k: keyof Slots) => !p || p[k] !== '', mark = (k: keyof Slots) => (p ? undefined : k);
 ---
 <Page ground={p ? p.ground : 'night'} title={title} description={description} path={`/${id}`} listed={!!p} fix={false} trail={p?.trail ?? '<ol></ol>'} image={image} imageAlt={p && !/night/.test(p.ground) ? description : 'civic.sh. Every light is a place to look up.'}>
-  <div class="wrap place-top">
+  {p?.town ? <><div set:html={p.town} />{Astro.slots.has('deep') && <div class="wrap place-parts town-deep"><slot name="deep" /></div>}</> : <>
+  {!p && <div data-place="town" />}
+  <div class="wrap place-top" data-place={mark('plain')}>
     <div>
       <p class="whose" data-place={mark('name')} set:html={p?.name ?? ''} />
       {has('notice') && <p class="notice" data-place={mark('notice')} set:html={p?.notice ?? ''} />}
@@ -25,13 +28,13 @@ const { parts: p, id = '_place', image = p ? `/share/places/${id.split('/')[0]}.
     </div>
     {has('chart') && <div class="chart1" data-place={mark('chart')} set:html={p?.chart ?? ''} />}
   </div>
-  <div class="wrap place-parts">
+  <div class="wrap place-parts" data-place={mark('plain')}>
     {has('week') && <section data-part="week" data-place={mark('week')} set:html={p?.week ?? ''} />}
     <slot name="where" />
     {has('asks') && <section id="ask" data-part="asks" data-place={mark('asks')} set:html={p?.asks ?? ''} />}
     <slot name="deep" />
     {has('here') && <section data-part="here" data-place={mark('here')} set:html={p?.here ?? ''} />}
     {has('missing') && <section id="add" data-place={mark('missing')} set:html={p?.missing ?? ''} />}
-  </div>
+  </div></>}
 </Page>
 <script>import '../../scripts/place.ts'; import '../../scripts/state-map.ts'; import '../../scripts/slip.ts';</script>

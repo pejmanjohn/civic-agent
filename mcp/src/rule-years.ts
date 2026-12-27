@@ -9,8 +9,10 @@
    Every amount in TURNED stands in the state's records too. When new data has the new text, `was` isn't in it any more, and the record
    speaks for itself again. */
 
+import { countyOf, within, type Who } from "./counties.ts";
+export type { Who };
+
 export type Rule = { id: string; title: string; text: string; url?: string; date?: string; until?: string };
-export type Who = { id: string; kind: string; county: string };
 type Page = { url: string; by: string };
 
 type Turn = {
@@ -80,9 +82,9 @@ export const TURNED: Record<string, Turn[]> = {
   "ny over-65": [{ was: "the owners there made $110,750 or less", day: "2027-07-01", until: "2028-06-30", text: "If one owner who lives in the home is 65 by December 31, and the owners there made $113,550 or less, the state’s help with school tax is bigger. That limit is for the school year 2027-28. It only covers school tax. Register with the state’s tax department." }],
   "ny coming-over-65": gone("made $113,550 or less", "2027-07-01"),
   "oh own-home": [
-    { was: "gets 5.7% off for tax year 2026", ...Y27, title: "8.92% off for living in your own home", text: "The home you own and live in gets 8.92% off for tax year 2027, 12.15% for 2028 and 15.38% from 2029. It only comes off taxes that voters approved before late September 2013, their renewals, and taxes set without a vote. Ask the county auditor once, by December 31. Mobile homes count. Rentals don’t." },
-    { was: "gets 5.7% off for tax year 2026", day: "2028-01-01", until: "2028-12-31", title: "12.15% off for living in your own home", text: "The home you own and live in gets 12.15% off for tax year 2028, and 15.38% from 2029. It only comes off taxes that voters approved before late September 2013, their renewals, and taxes set without a vote. Ask the county auditor once, by December 31. Mobile homes count. Rentals don’t." },
-    { was: "gets 5.7% off for tax year 2026", day: "2029-01-01", title: "15.38% off for living in your own home", text: "The home you own and live in gets 15.38% off. It only comes off taxes that voters approved before late September 2013, their renewals, and taxes set without a vote. Ask the county auditor once, by December 31. Mobile homes count. Rentals don’t." },
+    { was: "gets 5.7% off for tax year 2026", ...Y27, title: "8.92% off a part of the bill for the home you live in", text: "The home you own and live in gets 8.92% off for tax year 2027, up from 5.7% for 2026. It is 12.15% for 2028 and 15.38% from 2029. It only comes off taxes that voters approved before late September 2013, their renewals, and taxes set without a vote. Ask the county auditor once, by December 31. Mobile homes count. Rentals don’t." },
+    { was: "gets 5.7% off for tax year 2026", day: "2028-01-01", until: "2028-12-31", title: "12.15% off a part of the bill for the home you live in", text: "The home you own and live in gets 12.15% off for tax year 2028, up from 8.92% for 2027. It is 15.38% from 2029. It only comes off taxes that voters approved before late September 2013, their renewals, and taxes set without a vote. Ask the county auditor once, by December 31. Mobile homes count. Rentals don’t." },
+    { was: "gets 5.7% off for tax year 2026", day: "2029-01-01", title: "15.38% off a part of the bill for the home you live in", text: "The home you own and live in gets 15.38% off from tax year 2029, up from 12.15% for 2028. It only comes off taxes that voters approved before late September 2013, their renewals, and taxes set without a vote. Ask the county auditor once, by December 31. Mobile homes count. Rentals don’t." },
   ],
   "oh coming-over-65": gone("goes up to 8.92% for tax year 2027"),
   "oh over-65": [{ was: "the first $29,700 of your home’s value for 2026", ...Y27, title: "Part of your home’s value isn’t taxed from 65, with an income limit", text: "If you are 65 or older, you pay no tax on a first part of your home’s value. For 2026 it was $29,700, and we don’t have the amount for 2027 yet. For 2027, your income in 2026, with your spouse’s, must have been $42,100 or less. It is only for the home you live in. Apply once to the county auditor, by December 31." }],
@@ -98,13 +100,6 @@ export const TURNED: Record<string, Turn[]> = {
 /* The day to appeal */
 
 type Own = { say: string; text: string; page: Page };
-const strip = (id: string) => id.replace(/^[a-z]{2}\/|-county$/g, "");
-const countiesOf = ({ id, kind, county }: Who) => (kind === "county" ? [id] : county.split("|")).filter(Boolean).map(strip);
-/** All of it lies in these counties. */
-const within = (who: Who, counties: string[]) => {
-  const own = countiesOf(who);
-  return own.length > 0 && own.every((c) => counties.includes(c));
-};
 /** The state's list of who has another day than most towns, read on December 26, 2026. */
 const NEW_YORK: Page = { url: "https://www.tax.ny.gov/pit/property/contest/grievproced.htm", by: "New York State Department of Taxation and Finance" };
 const COMPLAIN = "The assessor of your city or town values your home. To object, file a complaint by Grievance Day.";
@@ -136,9 +131,53 @@ const newYork = (who: Who): Own => {
   };
 };
 
+/* The break at 65 that a county, a town or a school district gives in New York. "In most places by March 1" is true of the towns, and most
+   people there don't live in one of them. The state's list, read on December 26, 2026: https://www.tax.ny.gov/pdf/current_forms/orpts/rp467i.pdf */
+const RP467: Page = { url: "https://www.tax.ny.gov/pdf/current_forms/orpts/rp467i.pdf", by: "New York State Department of Taxation and Finance" };
+/** "Exemption applications for the 2027-28 property tax year must be filed with the Nassau County Department of Assessment by January 4, 2027."
+    The county's website lets no program in, so this is what a search engine shows of its form. Its page for veterans says January 2. */
+const NASSAU: Page = { url: "https://www.nassaucountyny.gov/DocumentCenter/View/48752/2027-2028-Senior-New-Senior-Exemption-Application", by: "Nassau County Department of Assessment" };
+const AT65 = "Your county, town or school district may take up to 50% off your home’s taxed value at 65, and a few take off up to 65%. Each sets its own income limit, between $3,000 and $50,000. With a bit more income you may get a smaller cut.";
+const newYorkAt65 = (who: Who): Own | undefined => {
+  if (who.kind === "state") return;
+  if (who.id === "ny/new-york" || within(who, ["new-york", "kings", "queens", "bronx", "richmond"]))
+    return {
+      say: "At 65, up to 50% off the assessed value of your home in New York City, with an income of $58,399 or less",
+      text: "New York City takes part of a home’s assessed value off at 65. It is called SCHE. With an income of $50,000 or less it is 50%, and above that it gets smaller, up to $58,399. The owners’ and their spouses’ income counts together. You must have owned the home for 12 months. Apply by March 15 for the tax year that starts July 1, and renew every two years.",
+      page: { url: "https://www.nyc.gov/site/finance/property/landlords-sche.page", by: "New York City Department of Finance" },
+    };
+  const say = "At 65, up to 50% off your home’s taxed value, where your county, town or school district chose it, and up to the income it sets";
+  if (within(who, ["nassau"]))
+    return { say, text: `${AT65} In Nassau County the form for the tax year 2027-28 has to be there by January 4, 2027. In other years it is around January 2.`, page: NASSAU };
+  if (within(who, ["westchester"]))
+    return { say, text: `${AT65} In the towns of Westchester County the last day is May 1 or June 1, so ask your assessor which. A city there has a day of its own.`, page: RP467 };
+  if (who.kind === "city")
+    return { say, text: `${AT65} Cities have a day of their own, and in most villages with an assessor it is January 1. So ask your assessor or clerk early. In most towns it is March 1.`, page: RP467 };
+};
+/** Hawaii's counties make their own rules, and the state's records only have Oahu's. Nobody on Maui hears those as theirs. */
+const COUNTIES: Page = { url: "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-11-24-UHERO-Final-Report-2026-11-21.pdf", by: "Hawaii Tax Review Commission" };
+const notOahu = (what: string) => (who: Who): Own | undefined =>
+  who.kind === "state" || !["maui", "kauai", "hawaii"].includes(countyOf(who))
+    ? undefined
+    : {
+        say: `Your county has its own rule ${what}. We don’t have it, so ask the county`,
+        text: "In Hawaii each county decides about its own property tax. Ask your county’s real property tax office how much it is, who gets it, and what the last day for the form is.",
+        page: COUNTIES,
+      };
+
+/** One more sentence for a place, after what the state's record says. */
+export const ALSO: Record<string, (who: Who) => string | undefined> = {
+  "ny disability": (who) => (within(who, ["nassau"]) ? "In Nassau County the form for the tax year 2027-28 has to be there by January 4, 2027." : undefined),
+  "ny veterans": (who) => (within(who, ["nassau"]) ? "In Nassau County, hand in the form for the tax year 2027-28 by January 2, 2027. Its other forms have until January 4." : undefined),
+};
+
 /** The day of a place that has its own. A rule of the state isn't said there. */
 export const OWN: Record<string, (who: Who) => Own | undefined> = {
   "ny appeal": newYork,
+  "ny over-65-local": newYorkAt65,
+  "hi over-65": notOahu("for older owners"),
+  "hi disability": notOahu("for a disability"),
+  "hi veterans": notOahu("for veterans"),
   "pa appeal": (who) =>
     who.id === "pa/philadelphia" || within(who, ["philadelphia"])
       ? {

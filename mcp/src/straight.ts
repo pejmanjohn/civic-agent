@@ -1,6 +1,6 @@
 import { linkTo as pageLink } from "../../site/src/country/send.ts";
 import { whose } from "./also.ts";
-import { plainYear, topicOf, topics, first, type Said, type Topic } from "./asks.ts";
+import { plainYear, topicOf, topics, first, utilitySpending, type Said, type Topic } from "./asks.ts";
 import { open, type Book } from "./book.ts";
 import { cardFor } from "./cards.ts";
 import { asksChange } from "./change.ts";
@@ -10,6 +10,7 @@ import type { Databases } from "./data.ts";
 import { guard, rules } from "./guard.ts";
 import { mainCounty, locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
 import { anywhere, doorOf, type Door } from "./offices.ts";
+import { onUtilities, withoutThem } from "./own-spending.ts";
 import { subjects, type Kind, type Subject } from "./subjects.ts";
 import { asksPlan, itemOn, rateItem, planTopic, topicFor, type Asked as AboutTax } from "./taxes.ts";
 import { unheld, type Unheld } from "./unheld.ts";
@@ -782,15 +783,10 @@ export async function schools(
   const found = await locate(env.DB_us, `${b.place.name}, ${b.place.stateName} schools`);
   const [first] = found.places;
   if (!first || !first.id.startsWith(b.place.state + "/") || first.id === b.id || found.missing) return;
-  // The name can be another town's, in another corner of the state.
+  // The name can be another town's, in another corner of the state. Wisconsin has a Town of Franklin in several counties.
   const counties = (b.place.county ?? "").split("|").filter(Boolean);
-  if (
-    first.kind === "school" &&
-    counties.length &&
-    first.county &&
-    !counties.some((c) => first.county!.split("|").includes(c))
-  )
-    return;
+  const theirs = first.kind === "county" ? [first.id] : (first.county ?? "").split("|").filter(Boolean);
+  if (counties.length && theirs.length && !counties.some((c) => theirs.includes(c))) return;
   return { id: first.id, city: found.runs?.city, say: found.runs?.say };
 }
 /** Opens the place that holds the number: its own, the district that runs its schools, or its county. */
@@ -874,6 +870,8 @@ export type Asked = {
   /** The question box has no older search behind it, so it is told when a place's own page has the thing. */
   box?: true;
 };
+/** A levy is what the district itself decides to collect, and its plan says how much more that is. Why a bill rose is kept by town. */
+const asksLevy = (query: string) => /\blev(?:y|ies)\b/i.test(query) && asksPlan(query) && !/\bwhy\b/i.test(query);
 /** "Who represents Fargo in Washington DC" is about Fargo. */
 export const aboutWhere = (typed: string) => {
   // "For a school project" says nothing about schools.
@@ -891,7 +889,7 @@ export const aboutWhere = (typed: string) => {
   // "The college town" says which Athens, and asks about no degree.
   const wetter = wet.replace(/\bcollege town\b/gi, " ");
   const dry =
-    /\bschools?\b/i.test(wetter) && homeBill(wetter) ? wetter.replace(/\bschools?\b/gi, " ") : wetter;
+    /\bschools?\b/i.test(wetter) && homeBill(wetter) && !asksLevy(wetter) ? wetter.replace(/\bschools?\b/gi, " ") : wetter;
   return /\b(?:represent\w*|congress\w*|senators?)\b/i.test(dry)
     ? dry.replace(/(?<=\S )in (?:the )?(?:washington(?:,? d\.?c\.?)?|d\.?c\.?)(?![a-z])/i, " ")
     : dry;
@@ -1005,9 +1003,23 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
       : await locate(env.DB_us, there);
   const found = asked.id ? located : await inCounty(env, query, located);
   const sure = found.places[0];
+  const whole = sure?.id.startsWith("wa/") && ["city", "county", ""].includes(sure.kind) ? withoutThem(query) : undefined;
+  if (whole) return read(env, whole, asked);
+  if (sure?.id.startsWith("wa/") && onUtilities(query)) {
+    const told = await forPlace(env, sure.id, utilitySpending, "level", { plain: about(there, found).plain });
+    if (told?.told) return { ...told, others: othersOf(found), located: found, plain: about(there, found).plain };
+  }
   let meant = about(there, found);
   let { plain } = meant;
   const { names } = meant;
+  // "How much is the Wantagh school tax levy going up": the district's own plan says it, before the reasons why a bill can rise.
+  if (sure?.kind === "school" && asksLevy(query)) {
+    const told = await forPlace(env, sure.id, planTopic, "level");
+    if (told?.told) return { ...told, others: othersOf(found), located: found, plain };
+    // Without a plan it is about the bill, and that is kept by town.
+    const less = query.replace(/\bschools?\b/gi, " "), town = await locate(env.DB_us, aboutWhere(less));
+    if (homeBill(query) && town.places.length && town.places[0].kind !== "school" && !town.missing) return read(env, less, { ...asked, located: town });
+  }
   if (plain.law) {
     const told = await lawOf(env, query, plain.law, found);
     // What the law says now is known. Whether somebody raised it, or will, isn't.

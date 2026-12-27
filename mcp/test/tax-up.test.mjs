@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
+import { LIMITED } from "../src/own-break.ts";
 import { OFFICE, taxWhy } from "../src/tax-up.ts";
 import { receiptTopic } from "../src/receipt-answer.ts";
 import { against, slip, slipOf, spendsOf, under } from "../../site/src/country/receipt.ts";
@@ -89,7 +90,7 @@ test("a rate that fell leaves room for the value to rise, and the page says how 
   );
   assert.match(
     say(0.004, 0.027),
-    /^If it went up, your bill goes up with it\. All taxed values in Riverton went up 3%/,
+    /^If it went up, your bill can go up with it\. All taxed values in Riverton went up 3%/,
   );
   assert.match(say(0.14, -0.005), /stayed about the same from 2025 to 2026, new homes included/);
 });
@@ -363,7 +364,7 @@ test("the law speaks where it has a limit or a discount, and nobody is asked for
         book(
           {},
           {
-            id: "id/riverton",
+            id: "ok/riverton",
             rules: [
               ["yearly-rise", rise],
               ["own-home", own],
@@ -373,27 +374,77 @@ test("the law speaks where it has a limit or a discount, and nobody is asked for
       )
       .rise.home.slice(0, 2)
       .map((h) => h.say);
-  assert.deepEqual(home("The taxed value can rise 3% a year at most", "Half your home’s value isn’t taxed"), [
-    "The taxed value can rise 3% a year at most. Ask your county assessor.",
-    "Half your home’s value isn’t taxed. Make sure you get it.",
+  assert.deepEqual(home("The taxed value can rise 3% a year at most", "$1,000 off the assessed value of your own home"), [
+    "There is a limit on how fast its taxed value can rise, until the home is sold. New building isn’t in it. Ask your county assessor.",
+    "There is a break for the home you live in.",
   ]);
-  const [value, off] = home(
-    "We found no limit for one home",
-    "We found no break just for living in your own home",
-  );
-  assert.match(value, /^If your home’s value went up more than your neighbors’/);
-  assert.equal(off, "We found no break just for living in your own home.");
-  assert.match(
-    home("We found no limit", "$6,000 to $10,000 off the assessed value of the home you live in")[1],
-    /That isn’t money off the bill\. Make sure/,
-  );
   // With the rate known, a higher value is a higher bill, whatever the neighbors’ homes did.
   assert.match(
     taxWhy.tell(book(rates(0.004))).rise.home[0].say,
-    /^If it went up, your bill goes up with it\./,
+    /^If it went up, your bill can go up with it\./,
   );
 });
 const places = new URL("../../places/", import.meta.url);
+/** The rules of a state as its record has them. */
+const recorded = (state) => {
+  const file = new URL(`${state}/taxes-rules/entries.csv`, places);
+  if (!existsSync(file)) return [];
+  const cells = [...readFileSync(file, "utf8").matchAll(/(?:"((?:[^"]|"")*)"|([^,\r\n]*))(,|\r?\n|$)/g)];
+  const rows = [[]];
+  for (const [, quoted, plain, end] of cells) {
+    rows.at(-1).push(quoted?.replaceAll('""', '"') ?? plain);
+    if (end !== ",") rows.push([]);
+  }
+  const [head, ...all] = rows.filter((r) => r.length > 1);
+  return all.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+};
+// /oh/dayton/ask/property-tax-why said "5.7% off for living in your own home. Make sure you get it." A reader would have told a neighbor
+// that 5.7% comes off the bill. And "40% of the first $95,000" went to every home in Minnesota, though the largest ones get nothing.
+const lawsFor = (state) => ({ all: recorded(state), sales: [], stateName: "Zed" });
+const taxed = readdirSync(places).filter((s) => /^[a-z]{2}$/.test(s) && recorded(s).some((r) => r.id === "own-home"));
+const discount = (state, today, id = `${state}/riverton`, county = "", kind = "city") => {
+  const b = { ...book({}, { id, kind }), laws: { ...lawsFor(state), place: { id, kind, county }, today } };
+  const a = taxWhy.tell(b);
+  return { ...a.rise.home.find((h) => /^Discounts|^What you get back/.test(h.what)), line: a.line };
+};
+test("under Discounts no state has an amount, and every break leads to who gets it, how much, and until when", () => {
+  assert.equal(taxed.length, 52);
+  for (const today of ["2026-12-27", "2027-01-05", "2028-02-01"])
+    for (const state of taxed) {
+      const { say, see, line } = discount(state, today);
+      assert.ok(!/\$|\d|percent|Make sure/.test(say), `${state}: ${say}`);
+      if (/^We found no|^No general/.test(say)) assert.equal(see, undefined);
+      else {
+        assert.equal(see.href, `/${state}/riverton/ask/home-tax-own`);
+        assert.ok(line.includes(`https://civic.sh/${state}/riverton/ask/home-tax-own`), "whoever reads only the text gets there, too");
+      }
+    }
+  for (const state of ["oh", "mn", "ca", "tx", "az", "il", "dc"]) assert.equal(discount(state, "2026-12-27").say, "There is a break for the home you live in.", state);
+  assert.equal(discount("oh", "2026-12-27").see.say, "See who gets it, how much, and until when");
+  assert.equal(discount("wa", "2026-12-27").say, "We found no break just for living in your own home.");
+  assert.equal(discount("nj", "2026-12-27").what, "What you get back.");
+});
+test("a limit on the value says what ends it, and names no percent that a new owner would take for theirs", () => {
+  const says = (state) => {
+    const b = { ...book({}, { id: `${state}/riverton` }), laws: { ...lawsFor(state), place: { id: state, kind: "city", county: "" }, today: "2026-12-27" } };
+    return taxWhy.tell(b).rise.home[0].say;
+  };
+  for (const state of taxed) {
+    const rule = recorded(state).find((r) => r.id === "yearly-rise");
+    const say = says(state);
+    assert.doesNotMatch(say, /\d ?%| percent/, `${state}: ${say}`);
+    if (state === "ca" || !LIMITED[state]) continue;
+    assert.ok(rule && say.startsWith(LIMITED[state]), state);
+    // What the rule itself says about a sale. In Maryland the limit is off for one year, and asks for a form.
+    const sold = /\b(?:when|until|if|after)\b[^.]*\b(?:sold|sell|sales?)\b|bought the home last year/i.test(rule.text);
+    assert.equal(/until the home is sold/.test(say), sold, `${state}: ${rule.text}`);
+    // A new room isn't under the limit either, and whoever built one asks why the bill went up.
+    if (sold && state !== "la") assert.match(say, /New building isn’t in it/, state);
+  }
+  // A state that gets a limit, or loses it, has to be read again.
+  const none = /^(?:We found no|Nothing caps|There is no|Your bill is capped|The 1% limit isn|The 2\.5% limit|A limit only|A limit on two|New York City limits|Help if|In many places)/;
+  assert.deepEqual(taxed.filter((s) => { const r = recorded(s).find((x) => x.id === "yearly-rise"); return s !== "ca" && r && !none.test(r.title); }).sort(), Object.keys(LIMITED).sort());
+});
 test("whoever sets the value of a home is named as the state's own record names them", () => {
   const states = readdirSync(places).filter((s) =>
     existsSync(new URL(`${s}/taxes-rules/entries.csv`, places)),

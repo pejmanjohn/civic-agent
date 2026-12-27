@@ -12,6 +12,7 @@ import { fits, spokenDoor } from "./offices.ts";
 import { alarm, calmInWords, inWords, lineInWords, personal } from "./alarm.ts";
 import { ask } from "./live.ts";
 import { foretold, ofThatYear, ownFigure, stateFigure } from "./own-file.ts";
+import { tooWide, UTILITIES } from "./own-spending.ts";
 import { searched } from "./place.ts";
 import { immediate } from "./questions.ts";
 import { reads } from "./reads.ts";
@@ -219,7 +220,8 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
   const lists = s.told?.aspect === "list" || s.told?.aspect === "pair";
   if (page && !page.id.startsWith("answer:us/") && !lists) return before;
   // A place's own file can hold something narrower, a later year, or a thing that no national record has.
-  const own = settled(before, s.topic);
+  const narrow = (f: ReturnType<typeof settled>) => (tooWide(query, f) ? undefined : f);
+  const own = narrow(settled(before, s.topic));
   const its = own && !own.measure_id.startsWith("us/");
   if (
     s.kind === "missing" &&
@@ -244,7 +246,7 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
   // "Tacoma utility revenue": each word is in the name of that number, and only the listener heard something wider. And a
   // budget that was approved for next year is known already.
   // Buffalo's file has the property tax of its schools, and that is no income tax.
-  const exactly = settled(before);
+  const exactly = narrow(settled(before));
   const tax = oneTax(query);
   const named = ((before.reported ?? []) as { measure_id: string; label: string }[]).find(
     (r) => r.measure_id === exactly?.measure_id,
@@ -302,7 +304,8 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
     meaning: is,
     ...(told.link && { answer_page: publicBase + told.link }),
     ...(read && { longer_read: read }),
-    ...(next && next.name !== "place" && { next }),
+    // Its utilities are several lines of the file, added up here, so no one number can be looked up.
+    ...(next && next.name !== "place" && is.category !== UTILITIES && { next }),
     ...(told.source && { source: told.source }),
     ...around(before, s, is),
     ...(!here && {

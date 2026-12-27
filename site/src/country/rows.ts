@@ -3,16 +3,16 @@
    come from engine/facts.py. No Node, no Astro and no database here, because the Worker runs this too. */
 import { numbers, told } from './numbers.ts';
 import { order, record } from './records.ts';
-import { NEXT, seated, termDay } from './seats.ts';
+import { turns } from './home.ts';
+import { NEXT, NOBODY, seated, termDay } from './seats.ts';
 import { linkTo } from './send.ts';
 import type { Fact, Kind, View } from './types.ts';
 import { inWords, list, sentences, upper } from './words.ts';
 
-export interface Row { id: string; question: string; /** The number is between ** marks. */ answer: string; /** "2025", small, after the answer. */ when: string; href: string; /** Two official numbers for it contradict each other. */ doubt?: true; /** What stands there from this day on, for a page that was finished before it. No number is marked in it. */ then?: { from: string; says: string } }
+export interface Row { id: string; question: string; /** The number is between ** marks. */ answer: string; /** "2025", small, after the answer. */ when: string; href: string; /** Two official numbers for it contradict each other. */ doubt?: true; /** The last day on which it holds. */ until?: string; /** What stands there from this day on, for a page that was finished before it. No number is marked in it. */ then?: { from: string; says: string } }
 
 const year = (through: string) => through.slice(0, 4);
 const whole = (say: string) => { const m = /For all of (.+?) it was (\$?[\d,.]*\d%?)/.exec(say); return m ? ` For all of ${m[1]} it was ${m[2]}.` : ''; };
-const NOBODY = 'A new Congress began on January 3, 2027. We don’t have its members yet.';
 /** Everybody a place has in the House. "The 9th (Marcy Kaptur)" names one, "with 69.6% of its land" doesn't. */
 function speaks(say: string): string | undefined {
   if (/we don't have its members yet/.test(say)) return NOBODY;
@@ -79,6 +79,9 @@ const CALLED: Record<string, string> = { teachers: 'class-size', 'water-system':
 const DATES = new Set(['police', 'spending', 'biggest', 'property-tax']), LAST = '2020';
 /** The file for a newer year holds only part of the money, so an older year stands here, and the row says why. The words are from engine/facts.py. */
 const older = (f: Fact) => (f.id === 'spending' ? /^The Census Bureau's file for \d{4} .*?\.(?= (?:In|About) )/.exec(f.say)?.[0].replaceAll("'", '’') : undefined);
+/** Who sits in a state's legislature holds until the day their term ends. On that day it can be somebody else. For Congress seats.ts has the new words. */
+export const dayBefore = (day: string) => new Date(Date.parse(day) - 864e5).toISOString().slice(0, 10);
+const ends = (f: Fact) => (f.id === 'legislature' && /^\d{4}-\d\d-\d\d$/.test(f.through) ? { until: dayBefore(f.through) } : {});
 /** Without a year in the answer itself. */
 const undated = (when: string) => upper(when.replace(/^the (?=year|end)/, ''));
 
@@ -105,7 +108,7 @@ export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Ro
     if (f.id === 'police') return [];
     const [question, answer] = MAKE[f.id]?.(f, card.id === 'dc' ? `the ${card.name}` : card.name, card.kind) ?? [f.question, undefined];
     /* A sentence nobody planned for is told as it is. */
-    return [{ id: f.id, question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href, ...(/^We can’t say/.test(f.say) && { doubt: true as const }), ...(f.id === 'congress' && termDay() < NEXT.from && seated(f, card.state || card.id, NEXT.from) !== f && { then: { from: NEXT.from, says: NOBODY } }) }];
+    return [{ id: f.id, ...ends(f), question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href, ...(/^We can’t say/.test(f.say) && { doubt: true as const }), ...(f.id === 'congress' && termDay() < NEXT.from && seated(f, card.state || card.id, NEXT.from) !== f && { then: { from: NEXT.from, says: NOBODY } }) }];
   }).sort((a, b) => at(a.id) - at(b.id));
 }
 /** What people see before they open the rest. A number that another one contradicts is no first answer, and a broken rule for healthy water is always there. */
@@ -116,5 +119,5 @@ export function firstOf(all: Row[], many: number): Row[] {
 /** The documents a place has here, each as what its number is, and the way to it. */
 export const documents = ({ held }: Pick<View, 'held'>): Row[] => order.flatMap((r): Row[] => {
   const h = held[r];
-  return h ? [{ id: r, question: h.question === 'What is here:' ? record(r).name : h.question.replace(/:$/, ''), answer: h.answer, when: '', href: h.href }] : [];
+  return h ? [{ id: r, question: h.question === 'What is here:' ? record(r).name : h.question.replace(/:$/, ''), answer: h.answer, when: '', href: h.href, ...(r === 'meetings' && turns(h.answer) ? { until: turns(h.answer) } : {}) }] : [];
 });

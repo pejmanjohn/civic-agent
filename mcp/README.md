@@ -220,6 +220,8 @@ When a question names two places, the one after “in”, “at” or “to” c
 
 11,500 names belong to places without a government, such as Bethesda, Levittown and The Villages ([named-places.tsv](../registry/evidence/named-places.tsv)). Each opens whoever runs the ground there: the town in the twelve states where towns do that, and the county elsewhere. The reply says so first. They compete by size like a city, and a city or a town of the same name in the same state always wins. They are in a table of their own, `areas`, and have no page and no address.
 
+**Tried and dropped, December 2026.** A second set of rules read a first question in its own way: nicknames and misspelled names, “not Georgia”, tribal nations by their everyday names, “ID” as a card, and a place's newest budget. The widest version was better for 6 of 396 questions that testers had typed, and every review found ordinary ones that it made worse. “How much should I budget for rent in Boise” got the city's budget, “Washington tribes” a single tribe, and a list in place of a page changed what the box heard next. Cut down until nothing got worse, it changed 1 of 1,210 typed questions, so it went. What to keep from it: the answer of the rules above is the default. A change to it has to fit into one sentence, act only where they find nothing, and be measured on questions that people typed, not on sentences written for it.
+
 **Schools** belong to whichever district teaches in the town, and that is often one with another name. The table `town_schools` says which ones do, from [town-schools.tsv](../registry/evidence/town-schools.tsv). With several, the box asks which. A district that only shares the town’s name is never taken for it: the schools of Lakewood, Washington, are Clover Park’s.
 
 Five programs prove it, on real data. `npm run test:noplace` puts every such word into everyday sentences without a place, and none may get one. `npm run test:everyplace` puts every city, town, county and named place into everyday sentences with its state in every form (`EACH=20` for twenty each). `npm run test:districts` asks about the schools of every town, and opens each town’s own address. `npm run test:where` has questions with the place each person means. `npm run test:readers` has what readers asked.
@@ -355,7 +357,7 @@ The test runner loads an isolated fixture and starts seven servers from loopback
 | `npm run test:real` | Source values and five timed client calls per example |
 | `npm run test:answers` | Check every finished question against the loaded search and fetch results |
 | `npm run test:everyday` | Ask questions the way people do and check which page comes first |
-| `npm run test:taxes` | [60 questions](test/taxes.tsv) about home taxes and sales tax, one or more for each state, each with facts from a reader who didn't see our answers |
+| `npm run test:taxes` | [60 questions](test/taxes.tsv) about home taxes and sales tax, one or more for each state, each with facts from a reader who didn't see our answers. It and `test:meaning` ask with `BOX=free` by themselves, because only that box answers at once |
 | `npm run test:expanded` | Check comparison refusals, national pairs and unrounded calculations against Python |
 | `npm run test:questions` | Ten questions through the MCP SDK with checked follow-up calls |
 | `npm run test:links -- /path/to/build` | Verify every distinct local page against its built HTML, payee search strings and the 404 response. Start the server with `SITE_DIR=/path/to/build npm run dev`. |

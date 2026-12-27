@@ -65,7 +65,7 @@ const TRIES = [
 ];
 /* "2 minutes ago" counts from when a page opens, and not from when this began. */
 const began = Date.now(), write = (live) => writeFileSync(file, JSON.stringify(live, (_, v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT.*Z$/.test(v) ? new Date(Date.parse(v) + Date.now() - began).toISOString() : v)));
-const READ = `(async () => { await new Promise((r) => setTimeout(r, 200)); const site = document.querySelector('[data-website]'); return { says: document.querySelector('.now1')?.textContent ?? '', gave: [...document.querySelectorAll('.gave1')].map((p) => p.textContent), top: document.querySelectorAll('.place-top .gave1').length, link: site?.textContent ?? '', to: site?.href ?? '', line: document.getElementById('line-first').textContent, wide: document.documentElement.scrollWidth > innerWidth }; })()`;
+const READ = `(async () => { await new Promise((r) => setTimeout(r, 200)); const site = document.querySelector('[data-website]'); return { says: document.querySelector('.now1')?.textContent ?? '', gave: [...document.querySelectorAll('.gave1')].map((p) => p.textContent), top: document.querySelectorAll(':is(.place-top, .sky1) .gave1').length, link: site?.textContent ?? '', to: site?.href ?? '', line: document.getElementById('line-first').textContent, wide: document.documentElement.scrollWidth > innerWidth }; })()`;
 
 const server = spawn(process.execPath, ['scripts/serve.mjs', String(port)], { env: { ...process.env, LIVE: file }, stdio: 'ignore' });
 let bad = 0;
@@ -87,10 +87,10 @@ try {
       if (!want.at && !got.line.startsWith(line)) { bad++; console.log(`FAIL ${step} at ${width}: the line should begin "${line}", and is "${got.line}"`); }
       if (got.wide) { bad++; console.log(`FAIL ${step} at ${width}: the page is wider than the screen`); }
     }
-    /* A page that opens with the tax receipt has no line with its name. */
+    /* On a town with a receipt of its own, too, it stands above everything the page says. */
     write({ now: [], new: [], given: [gave('website', 'waiting', 2)] });
     await tab.open(`http://127.0.0.1:${port}/${receipt}`);
-    const above = await tab.run(`(async () => { await new Promise((r) => setTimeout(r, 200)); const says = document.querySelector('.gave1'), slip = document.querySelector('.slip'); return says && slip ? says.getBoundingClientRect().bottom <= slip.getBoundingClientRect().top : \`\${says ? '' : 'nothing is said'} \${slip ? '' : 'no receipt'}\`; })()`);
+    const above = await tab.run(`(async () => { await new Promise((r) => setTimeout(r, 200)); const says = document.querySelector('.gave1'), slip = document.querySelector('.slip'), first = document.querySelector('.town1 h1') ?? slip; return says && slip ? says.getBoundingClientRect().bottom <= first.getBoundingClientRect().top : \`\${says ? '' : 'nothing is said'} \${slip ? '' : 'no receipt'}\`; })()`);
     if (above !== true) { bad++; console.log(`FAIL ${receipt} at ${width}: what somebody sent should stand above the receipt. ${above}`); }
   }
 } finally { await browser.close(); server.kill(); rmSync(folder, { recursive: true }); }

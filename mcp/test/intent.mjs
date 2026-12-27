@@ -61,11 +61,11 @@ test("keep unaddressed words", async () => {
     ["memphis crime down cuz of the national guard?", "guard"],
   ])
     assert.ok((await find(q)).unmatched.includes(w), q);
-  // Clearing snow is inside the number for roads, and the reply says so before it gives that number.
-  assert.match(
-    (await find("what does buffalo spend on snow plows")).summary,
-    /^All roads, streets and bridges are one number here, with clearing snow\. \$/,
-  );
+  // Clearing snow is inside the number for roads, and the reply says so before it gives that number. Nobody has checked this one, so it is rounded,
+  // and the reply says whose count it is and how often such a count was wrong.
+  const { summary } = await find("what does buffalo spend on snow plows");
+  assert.match(summary, /^All roads, streets and bridges are one number here, with clearing snow\. About \$\d+0 for each resident\b/);
+  assert.match(summary, /, by the Census Bureau’s count\. Where somebody checked, that count was off by a quarter or more for about 1 city in \d+\./);
 });
 for (const [query, ids, measure] of [
   ["chandler or gilbert which has more crime", ["az/chandler", "az/gilbert"], "police_violent"],

@@ -7,6 +7,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gzipSync } from 'node:zlib';
+import { onDay, sitesIn, withoutSites } from '../src/country/gate.ts';
+import { termDay } from '../src/country/seats.ts';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), LIMIT = 150 * 1024, WHOLE = 1024 * 1024;
 /* The old home page draws every bright county into itself, and there are more with each state. The new one weighs 54 KB. Take this out with it. */
@@ -27,10 +29,22 @@ const read = (html) => html.replace(/<(script|style|pre)\b[\s\S]*?<\/\1>/g, ' ')
 const plain = (html) => html.replace(/<[^>"']*(?:"[^"]*"[^>"']*|'[^']*'[^>"']*)*>/g, (tag) => (/^<\/?(span|a|b|i|em|small|sup)\b/.test(tag) ? '' : '\n')).replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 const weigh = (path) => { if (!sizes.has(path)) sizes.set(path, existsSync(path) ? gzipSync(readFileSync(path)).length : 0); return sizes.get(path); };
 let heaviest = [0, ''];
+const hostOf = (url) => (URL.canParse(url) ? new URL(url).hostname.toLowerCase().replace(/^www\./, '') : ''), registry = new DatabaseSync(resolve(process.env.US_DB ?? join(root, '../../build/us.db')), { readOnly: true }), placed = registry.prepare('SELECT website, county FROM places WHERE id = ? AND active = 1');
+/** The websites of the place that a page is about, of its county and of its state. */
+function websitesOf(page) {
+  const parts = /^\/(?:[a-z]{2}|tribes)(?:\/|$)/.test(page) ? page.slice(1).split('/') : [], id = parts.map((_, i) => parts.slice(0, parts.length - i).join('/')).find((x) => placed.get(x));
+  return id ? [...new Set([id, id.split('/')[0], ...placed.get(id).county.split('|')])].flatMap((x) => { const website = x && placed.get(x)?.website; return website ? [{ id: x, website }] : []; }) : [];
+}
 
 for (const file of files) {
-  const html = readFileSync(file, 'utf8'), page = '/' + relative(root, file).replace(/^index\.html$|\.html$/, ''), body = read(html), text = plain(body.slice(body.indexOf('<body')));
+  /* As the Worker sends it today. */
+  const made = onDay(readFileSync(file, 'utf8'), new Date().toISOString().slice(0, 10), termDay()), html = withoutSites(made, []), page = '/' + relative(root, file).replace(/^index\.html$|\.html$/, ''), body = read(html), text = plain(body.slice(body.indexOf('<body')));
   const say = (what) => problems.push(`${page}: ${what}`);
+  /* When everybody around it has lost their website, no link leads there any more. The registry says whose it is, and not the page. */
+  const lost = withoutSites(made, sitesIn(made, page.slice(1)).map((s) => ({ ...s, lost: true })));
+  const theirs = websitesOf(page), named = sitesIn(made, page.slice(1));
+  for (const { id, website } of theirs) if (!named.some((s) => s.id === id && s.website === website)) say(`its head doesn't name ${website.slice(0, 60)} of ${id}, letter for letter`);
+  for (const website of theirs.map((s) => hostOf(s.website)).filter(Boolean)) for (const [link, to] of lost.matchAll(/<a\b[^<>]*\shref="(https?:[^"]*)"/g)) if (hostOf(to) === website || hostOf(to).endsWith(`.${website}`)) { if (/\sdata-(?:website="[^"]|look=)/.test(link) || !website.endsWith('.gov')) say(`a link to ${to.slice(0, 60)} stays when that website is lost`); }
   const about = /<meta name="description" content="([^"]*)"/.exec(html)?.[1].replaceAll('&#39;', "'").replaceAll('&#38;', '&').replaceAll('&amp;', '&') ?? '';
   if (page !== '/_place') {
     if (!/[.?!…]$/.test(about) || /\b(?:St|Mt|Ft|U\.S)\.$/.test(about)) say(`a description that is cut: "${about.slice(-60)}"`);

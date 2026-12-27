@@ -2,6 +2,8 @@
 /* The page of one official document: civic.sh/id/boise/budget, civic.sh/us/results-crime, civic.sh/wa/taxes-property. It shows
    that a number is in an official document, and says what that document leaves out. First the document and its original, then
    what it says and leaves out, then two closed lines. */
+import { onDay } from '../../../../mcp/src/rule-years.ts';
+import { shortOf } from '../../../../mcp/src/short-rules.ts';
 import { CONGRESS, NEXT, OLD_LIST } from '../../country/seats.ts';
 import { correctionUrl, site } from '../../../site.config.ts';
 import { lineParts, asked } from '../../answers.ts';
@@ -26,6 +28,7 @@ import Council from '../council/Council.astro';
 import Figures from './Figures.astro';
 import Legislature from './Legislature.astro';
 interface Props { doc: Doc; image?: string }
+type Rule = Record<string, string> & { id: string; title: string; text: string };
 const { doc, image } = Astro.props, s = doc.folder, washington = doc.id.startsWith('wa/');
 
 /* ---------- what it says ---------- */
@@ -41,8 +44,11 @@ const force = (e: Record<string, string>) => (e.status === 'planned' ? `From ${d
 /* A page can hold a few thousand lines. Past that it shows the newest, and the box finds a place. */
 const WHOLE = 2500;
 const original = (e: Record<string, string>) => web(e.url) ?? web(s?.proof.documents?.find((d) => d.id === e.doc)?.url) ?? doc.url ?? '#';
-/* Rules keep the order of the file, which is the order people ask in. */
-const lines: Row[] = (ruled ? told : told.toSorted((a, b) => (many && people ? (homes.get(b.place)?.population ?? 0) - (homes.get(a.place)?.population ?? 0) : b.date.localeCompare(a.date)) || a.id.localeCompare(b.id))).slice(0, told.length > WHOLE ? 10 : undefined).map((e) => {
+/* Rules keep the order of the file, which is the order people ask in. Each stands under the line that the answers have for it, as it holds
+   today: a title alone said "$4,000 off county taxes" where $4,000 of the assessed value is meant. Its first sentence, because the rule
+   itself comes right after it. */
+const today = new Date().toISOString().slice(0, 10), tax = !!s?.id.endsWith('/taxes-rules'), rules = tax ? onDay(told as Rule[], s!.place, today) : [];
+const lines: Row[] = (tax ? rules.map((r) => ({ ...r, title: sentences(shortOf(r, { id: s!.place, kind: 'state', county: '' }, told as Rule[], today))[0].replace(/\.$/, '') }) as Rule) : ruled ? told : told.toSorted((a, b) => (many && people ? (homes.get(b.place)?.population ?? 0) - (homes.get(a.place)?.population ?? 0) : b.date.localeCompare(a.date)) || a.id.localeCompare(b.id))).slice(0, told.length > WHOLE ? 10 : undefined).map((e) => {
   const home = many ? homes.get(e.place)?.name : undefined, at = many && home ? `/${e.place}` : original(e), when = e.date && !people ? day(e.date) : undefined;
   return people ? { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.text, says: [home, e.title.replace(/\.$/, '')].filter(Boolean).join('. ') }
     : ruled ? { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.title, when: [home, force(e)].filter(Boolean).join('. '), says: `${e.text}${quote(e.id) ? ` In the law’s own words: “${quote(e.id)}”` : ''}` }

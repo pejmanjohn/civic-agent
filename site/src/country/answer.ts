@@ -38,6 +38,8 @@ export interface Answer {
   slip?: Slip;
   /** Who is on a tax bill, what changed, and what to look for at home. It stands in the place of `line`. */
   rise?: Rise;
+  /** On which day to live there, until when to apply, and how often: one short line each, in the place of `line`. */
+  steps?: { rows: { what: string; say: string }[]; rest: string };
   /** What a council answers with: a day, a vote or names. */
   council?: CouncilDraw;
   more: More[];
@@ -246,10 +248,10 @@ function screen(a: Answer, whole: boolean): string {
   const drawn = whole ? a.draw?.rows.flatMap((r) => [r.says, r.name]) : undefined, inIt = (text: string) => !!drawn && (text.match(/\$?\d[\d,.]*\d|\d/g) ?? []).every((n) => drawn.includes(n));
   /* So does a list of places with their numbers. */
   const more = drawn && a.line ? sentences(a.line).filter((s) => !(s.includes('; ') && inIt(s))).join(' ') : a.line, said = !!more && more.length < 60 && inIt(more);
-  const line = missing || said || a.rise ? '' : more, where = a.choose?.length && a.place ? `This is ${a.place.name}, ${a.place.state}. ` : '';
+  const line = missing || said || a.rise ? '' : a.steps?.rest ?? more, where = a.choose?.length && a.place ? `This is ${a.place.name}, ${a.place.state}. ` : '';
   const [warning] = warns(a), does = a.kind === 'answer' ? `${warning && `<p class="ans-warn">${esc(warning)}</p>`}${how(a)}${a.link && own(a.link) !== '#' ? sendThis({ link: a.link, title: a.place?.name ?? 'civic.sh', text: curved(passed(a)) }) : ''}` : '';
   return `<div class="ans" data-kind="${a.kind}"${a.lang === 'es' ? ' lang="es"' : ''}>${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${asked(a)}</${level}>${told(a)}
-<div class="ans-side">${a.rise ? riseHtml(a.rise) : ''}${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}${on}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}<div class="ans-else">${keeps(a)}</div>${add(a)}` : ''}</div>`;
+<div class="ans-side">${a.rise ? riseHtml(a.rise) : ''}${a.steps && !missing ? `<div class="rise-home"><ul>${a.steps.rows.map((r) => `<li><b>${esc(r.what)}:</b> ${esc(r.say)}</li>`).join('')}</ul></div>` : ''}${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}${on}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}<div class="ans-else">${keeps(a)}</div>${add(a)}` : ''}</div>`;
 }
 
 /** The next questions: two and the way to the place, or three without a place, once on a page, at the end. After what we don't have, none, because the closest thing we

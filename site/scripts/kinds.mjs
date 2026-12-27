@@ -31,7 +31,8 @@ const NUMBER = /(?<!\d)-?\$?\d(?:[\d,]*\d)?(?:\.\d+)?(?:st|nd|rd|th)?(?: (?:thou
 const cap = (w) => /^[A-Z][\w.'&/-]*$/.test(w) && !OURS.has(w);
 /** `names` are those the sentence can hold, the longest first. What is left of other names is found by its capitals. */
 function kind(text, names) {
-  let t = String(text ?? '').replace(/<[^>]+>/g, ' ').replaceAll('&amp;', '&').replaceAll('’', "'").replaceAll('**', '').replace(/\s+/g, ' ').trim();
+  /* An address is a place's own, and the sentence around it is the same. */
+  let t = String(text ?? '').replace(/https:\/\/civic\.sh\/\S*[^\s.]/g, 'X').replace(/<[^>]+>/g, ' ').replaceAll('&amp;', '&').replaceAll('’', "'").replaceAll('**', '').replace(/\s+/g, ' ').trim();
   for (const n of names) if (t.includes(n)) t = t.replace(new RegExp(`(?<!\\w)${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`, 'g'), 'X');
   t = t.replace(/(?<=\bwater systems? called |The EPA's (?:map has|files point to) ).+?(?=\.(?: |$)(?!.*\bcalled\b)| for X\.|, and doesn't settle)/, 'X');     // The names are the EPA's.
   t = t.replace(MONTH, 'Month').replace(NUMBER, (n) => (n.includes('$') ? '$#' : '#'));

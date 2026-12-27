@@ -1,18 +1,18 @@
 /* The twelve kinds of record, straight from records/. Three questions, four records each. */
-import audits from '../../../records/audits.json';
-import budget from '../../../records/budget.json';
-import elections from '../../../records/elections.json';
-import firsts from '../../../records/first.json';
-import laws from '../../../records/laws.json';
-import lawsuits from '../../../records/lawsuits.json';
-import meetings from '../../../records/meetings.json';
-import officials from '../../../records/officials.json';
-import payments from '../../../records/payments.json';
-import questions from '../../../records/questions.json';
-import results from '../../../records/results.json';
-import services from '../../../records/services.json';
-import spending from '../../../records/spending.json';
-import taxes from '../../../records/taxes.json';
+import audits from '../../../records/audits.json' with { type: 'json' };
+import budget from '../../../records/budget.json' with { type: 'json' };
+import elections from '../../../records/elections.json' with { type: 'json' };
+import firsts from '../../../records/first.json' with { type: 'json' };
+import laws from '../../../records/laws.json' with { type: 'json' };
+import lawsuits from '../../../records/lawsuits.json' with { type: 'json' };
+import meetings from '../../../records/meetings.json' with { type: 'json' };
+import officials from '../../../records/officials.json' with { type: 'json' };
+import payments from '../../../records/payments.json' with { type: 'json' };
+import questions from '../../../records/questions.json' with { type: 'json' };
+import results from '../../../records/results.json' with { type: 'json' };
+import services from '../../../records/services.json' with { type: 'json' };
+import spending from '../../../records/spending.json' with { type: 'json' };
+import taxes from '../../../records/taxes.json' with { type: 'json' };
 import type { Kind, RecordId } from './types.ts';
 
 export interface Look { id: string; name: string; question: string; where_to_look: string; misleads: string }

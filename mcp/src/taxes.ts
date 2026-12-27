@@ -1,4 +1,4 @@
-import { pageOf, shortOf, textOf } from "./short-rules.ts";
+import { inOne, pageOf, shortOf, textOf, thenOf } from "./short-rules.ts";
 import { onDay, over } from "./rule-years.ts";
 import type { Said, Topic } from "./asks.ts";
 import { dayAt } from "../../site/src/country/seats.ts";
@@ -346,18 +346,22 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
     asked.about.some((id) => (r.date > today ? is(r, id) : false) || (r.id.startsWith("coming-" + id) && (!r.until || r.until >= today))),
   );
   // "… This isn't tax advice. Your county assessor takes the forms."
-  const advice = all.at(0)?.leaves_out.match(/This isn.t tax advice\..*/)?.[0] ?? "This isn’t tax advice.";
   const whole = place.kind === "state";
   const who = { id: place.id, kind: place.kind, county: place.county ?? "" };
+  // In Philadelphia it isn't the county's assessment office that takes the form. Washington's counties keep the state's rule and its offices.
+  const local = state !== "wa" && !!chosen[0] && !!pageOf(chosen[0], who);
+  const advice = (local ? undefined : all.at(0)?.leaves_out.match(/This isn.t tax advice\..*/)?.[0]) ?? "This isn’t tax advice.";
   const named = state === "dc" ? "Washington, D.C." : stateName;
   // The year of a rule that has run out stands in front of its text, when the text doesn't name it.
-  const lastYear = (r?: Rule) => (r && over(r, today) && !textOf(r, who).includes(r.until.slice(0, 4)) ? r.until.slice(0, 4) : "");
+  const lastYear = (r?: Rule) => (r && over(r, today) && !textOf(r, who, all, today).includes(r.until.slice(0, 4)) ? r.until.slice(0, 4) : "");
   const told = (r: Rule, i = 0, among: Rule[] = []) => {
     const year = lastYear(r);
-    return (year && year !== lastYear(among[i - 1]) ? `We last read this for ${year}. ` : "") + textOf(r, who);
+    return (year && year !== lastYear(among[i - 1]) ? `We last read this for ${year}. ` : "") + textOf(r, who, all, today);
   };
   const rate = spoken(found, place, stateName);
-  const law = [
+  // For the home somebody lives in there is a text for reading: who gets it, then what to do. The rules at length are in `rules`.
+  const home = chosen[0] && !found.length ? thenOf(chosen[0], who, all, today) : undefined;
+  const law = home ? inOne(home) : [
     ...chosen
       .slice(0, found.length ? 1 : 3)
       .map((r, i, among) => told(r, i, among) + (r.id === "sales-tax-look-up" ? ` It is at ${r.url}.` : "")),
@@ -377,7 +381,8 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
     id: `taxes:${place.id}:${asked.about.join("+")}`,
     say,
     short,
-    line: [
+    ...(home?.steps && { steps: { rows: home.steps, rest: home.then } }),
+    line: home ? (local ? "" : lead) + inOne(home) : [
       lead +
         chosen
           .slice(0, found.length ? 1 : 2)
@@ -449,6 +454,7 @@ const topic = (id: string, about: string[], question: (name: string) => string, 
       question: question(b.name),
       say: bold(law.short),
       line: law.line || undefined,
+      ...(law.steps && { steps: law.steps }),
       cannot: law.advice,
       as_of: law.as_of,
       covers: rate

@@ -1091,15 +1091,27 @@ answer property-tax-over-time | With inflation taken out, that is #% more.
 answer property-tax-over-time | With inflation taken out, that is about the same.
 answer property-tax-why | # percent off for the home you live in.
 answer property-tax-why | #% of the first $# isn't taxed if you live there.
+answer property-tax-why | #% of the first $# of your home's value isn't taxed if you live there.
+answer property-tax-why | #% of the value of the home you live in isn't taxed, with up to one acre of land.
+answer property-tax-why | #% of your home's market value isn't taxed if somebody lives there as their main home.
+answer property-tax-why | #% off a part of the bill for the home you live in, starting with the bill of Month # or Month #.
 answer property-tax-why | #% off for living in your own home.
+answer property-tax-why | $# comes off the assessed value of the home you live in.
 answer property-tax-why | $# in #.
 answer property-tax-why | $# of assessed value is free of state tax if you live there.
 answer property-tax-why | $# of assessed value isn't taxed if you live there.
+answer property-tax-why | $# of the assessed value of the home you live in isn't taxed in tax year #, which saves $#.
+answer property-tax-why | $# of the taxable value of the home you live in isn't taxed, which saves about $# a year.
+answer property-tax-why | $# of the value of the home you live in isn't taxed for schools.
 answer property-tax-why | $# of value isn't taxed.
+answer property-tax-why | $# of your home's taxable value isn't taxed if you head a family and live there.
+answer property-tax-why | $# of your home's value isn't taxed if you live there.
 answer property-tax-why | $# off for living in your own home.
 answer property-tax-why | $# off if you head a family.
 answer property-tax-why | $# off the assessed value of your own home.
 answer property-tax-why | $# to $# off the assessed value of the home you live in.
+answer property-tax-why | A $# home is taxed for schools on $#.
+answer property-tax-why | A $# home is taxed on $#.
 answer property-tax-why | A big jump is spread over four years.
 answer property-tax-why | A break in some cities and towns only.
 answer property-tax-why | A credit on the bill for the home you live in.
@@ -1109,6 +1121,7 @@ answer property-tax-why | A home's taxed value goes up #% a year at most, until 
 answer property-tax-why | A lower tax rate on the home you live in.
 answer property-tax-why | A rate goes down when values rise faster than the charges, so a lower rate doesn't mean a lower bill.
 answer property-tax-why | A revaluation can add at most #% in five years.
+answer property-tax-why | A very large jump in its value is spread over four years, until the home is sold.
 answer property-tax-why | All taxed values in X stayed about the same from # to #, new homes included.
 answer property-tax-why | All taxed values in X stayed about the same, new homes included.
 answer property-tax-why | All taxed values in X went up #% from # to #, new homes included.
@@ -1136,11 +1149,17 @@ answer property-tax-why | Ask your parish assessor.
 answer property-tax-why | Ask your town's listers.
 answer property-tax-why | At the new rate, a bill goes up only where the home's taxed value rose by more than #%.
 answer property-tax-why | Backed by property taxes in X
+answer property-tax-why | But every property gets a credit against its school tax, and it is on the bill by itself.
+answer property-tax-why | But the home you live in has a lower tax rate than other homes.
 answer property-tax-why | Counted under “X still to be repaid”.
 answer property-tax-why | Debts that voters approved, and fees for special districts, are added to the #%.
 answer property-tax-why | Did you?
 answer property-tax-why | Discounts.
+answer property-tax-why | Each school district has its own.
+answer property-tax-why | Every home gets a break on the statewide school tax, and nobody has to ask for it.
+answer property-tax-why | Every property gets a credit against its school tax, and nobody has to ask for it.
 answer property-tax-why | Every town has its own, so ask about yours.
+answer property-tax-why | For # you could get up to $# back, paid to you.
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X Department of X, hosted by X.
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X Department of X.
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X State Department of X.
@@ -1148,21 +1167,51 @@ answer property-tax-why | For X one file is missing: the tax rates of # and #, f
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X of X.
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X.
 answer property-tax-why | For X we have one year.
+answer property-tax-why | For school tax, a set amount comes off the taxed value of the home you live in.
+answer property-tax-why | From # it is the first $# outside school taxes.
+answer property-tax-why | From the bills of Month # on, #% of your home's taxable value isn't taxed if you live there, at most $#.
+answer property-tax-why | Half the value of the home you live in isn't taxed, up to $#.
 answer property-tax-why | Half your home's value isn't taxed, up to $#.
+answer property-tax-why | If it went up, your bill can go up with it.
 answer property-tax-why | If it went up, your bill goes up with it.
+answer property-tax-why | If you are under # and live there, up to $# a year off the bill.
+answer property-tax-why | If you live there, #% of your home's value isn't taxed.
+answer property-tax-why | If you live there, $# comes off your home's assessed value, the small share that is taxed.
+answer property-tax-why | If you live there, $# of your home's assessed value is free of most county and county school taxes.
+answer property-tax-why | If you live there, $# of your home's assessed value is free of state property tax, and up to $# of it is free of county tax.
+answer property-tax-why | If you live there, $# of your home's assessed value isn't taxed in tax year #.
+answer property-tax-why | If you live there, $# of your home's taxable value isn't taxed.
+answer property-tax-why | If you live there, $# of your home's value isn't taxed for schools.
+answer property-tax-why | If you live there, $# of your home's value isn't taxed, and up to $# more outside school taxes in #.
+answer property-tax-why | If you live there, half of your home's value isn't taxed, up to $#.
+answer property-tax-why | If you live there, the first $# of your home's assessed value isn't taxed on bills in #, and #% of the rest.
+answer property-tax-why | If you live there, the first $# of your home's assessed value, its value in #, isn't taxed.
+answer property-tax-why | If you live there, the first $# of your home's market value isn't taxed.
+answer property-tax-why | If you live there, the state pays part of your school tax, up to $# a year.
+answer property-tax-why | If you live there, up to $# comes off your home's assessed value in X, $# in counties that touch it, and $# elsewhere.
+answer property-tax-why | If you live there, up to $# comes off your home's assessed value.
+answer property-tax-why | If you lived there on Month #, #, you pay no school tax on up to $# of your home's value.
+answer property-tax-why | If your home's value went up more than your neighbors', your bill can go up more than theirs.
 answer property-tax-why | If your home's value went up more than your neighbors', your bill goes up more than theirs.
 answer property-tax-why | In X that is about the same in # as in #.
 answer property-tax-why | In X the basic property tax rate is #%, and it stays there.
 answer property-tax-why | In X the taxed value of everything together went up #%, and the tax rate went down #%, from # to #.
 answer property-tax-why | Inflation was #%.
 answer property-tax-why | Is property tax going up in X?
+answer property-tax-why | It comes as a check or a deposit.
+answer property-tax-why | It counts for the first $# of value.
 answer property-tax-why | It depends on your city or town.
+answer property-tax-why | It doesn't count for most city taxes.
+answer property-tax-why | It is a credit on the bill.
+answer property-tax-why | It is already taken off the bill.
+answer property-tax-why | It is called X, and it doesn't change the bill.
 answer property-tax-why | It is called X.
 answer property-tax-why | It's not the tax rate of X.
 answer property-tax-why | It's not the tax rate.
 answer property-tax-why | It's not the tax rates of X or X.
 answer property-tax-why | It's not the tax rates of X or its schools.
 answer property-tax-why | It's not the tax rates of X, its schools or X.
+answer property-tax-why | Its value stays at # costs, but rates can change.
 answer property-tax-why | Less school tax on the home you live in.
 answer property-tax-why | Live in your home and # percent of its value isn't taxed.
 answer property-tax-why | Live in your home and $# isn't taxed for schools.
@@ -1171,22 +1220,44 @@ answer property-tax-why | Look for: Your home's value.
 answer property-tax-why | Make sure you get it.
 answer property-tax-why | Most bills print it.
 answer property-tax-why | Most states take something off for the home you live in.
+answer property-tax-why | New building isn't in it.
 answer property-tax-why | New homes pay a part of that.
 answer property-tax-why | No general break for living in your own home.
 answer property-tax-why | No school operating tax on the home you live in.
 answer property-tax-why | No tax for running schools on the home you live in.
 answer property-tax-why | No tax on the first $# of the # value.
+answer property-tax-why | Nothing comes off, but the home you live in has its own school tax rate, and without it you can pay the higher one.
+answer property-tax-why | Nothing comes off.
 answer property-tax-why | On X $# of your home's value isn't taxed.
+answer property-tax-why | On X, $# of a home's value isn't taxed.
 answer property-tax-why | On your bills: A new owner.
 answer property-tax-why | On your bills: Your home's value.
 answer property-tax-why | Only for owners with a low income.
 answer property-tax-why | Only if your town has chosen to give one.
+answer property-tax-why | Only some cities and towns give a break for the home you live in.
+answer property-tax-why | Only some cities and towns give one.
+answer property-tax-why | Only some towns give a break for the home you live in.
+answer property-tax-why | Only some towns give one.
+answer property-tax-why | Other school tax stays.
+answer property-tax-why | Other taxes count all of it.
 answer property-tax-why | Others on the bill have charges of their own.
 answer property-tax-why | Others on the bill have rates of their own.
+answer property-tax-why | Owners whose income is under a limit can get money back, paid to them.
+answer property-tax-why | Owners with a low income can get part of the state's education tax back.
 answer property-tax-why | STAR covers the school tax on the first $# of value.
+answer property-tax-why | STAR covers the school tax on the first $# of your home's value, if you made $# or less.
+answer property-tax-why | See how much: X.
+answer property-tax-why | See how: X.
+answer property-tax-why | See who gets it, and how much: X.
+answer property-tax-why | See who gets it, how much, and until when: X.
 answer property-tax-why | Share of the basic #% property tax in X
+answer property-tax-why | Some cities and boroughs have a break for the home you live in.
+answer property-tax-why | Some cities and towns give a break for the home you live in, and some don't.
+answer property-tax-why | Some take part of your home's value off if you live there, or charge a lower rate, and some don't.
 answer property-tax-why | Taxable value goes up #% a year until it meets the market.
 answer property-tax-why | Tell the state each year that it is your main home.
+answer property-tax-why | Tell the state each year that you live there, or you can pay a higher school tax rate.
+answer property-tax-why | Tell the state each year that you live there.
 answer property-tax-why | That is about the same in the # bills as in the # bills.
 answer property-tax-why | That is from everybody each one serves, and new homes pay a part of it.
 answer property-tax-why | That is from everybody it serves, and new homes pay a part of it.
@@ -1194,6 +1265,7 @@ answer property-tax-why | That is from everybody together, and new homes pay a p
 answer property-tax-why | That isn't money off the bill.
 answer property-tax-why | That leaves the home's value, its discounts, and any extra charges on the bill.
 answer property-tax-why | That leaves the home's value, its discounts, and other districts on the bill.
+answer property-tax-why | That saves $#.
 answer property-tax-why | That saves about $# a year.
 answer property-tax-why | That went down #% from # to #.
 answer property-tax-why | That went down #% from the # to the # bills.
@@ -1209,13 +1281,21 @@ answer property-tax-why | The X by itself is too small for the survey to show a 
 answer property-tax-why | The first $# and #% of the rest aren't taxed.
 answer property-tax-why | The first $# is free of one school tax.
 answer property-tax-why | The first $# isn't taxed if you live there.
+answer property-tax-why | The first $# of every home's value is free of the statewide school tax.
 answer property-tax-why | The first $# of your home's value is free.
 answer property-tax-why | The first $#, and #% of the rest, isn't taxed.
+answer property-tax-why | The home you live in can get a lower rate for school tax.
+answer property-tax-why | The home you live in can get lower tax rates.
+answer property-tax-why | The home you live in is free of the local school tax that pays for running schools.
+answer property-tax-why | The home you live in is free of the school tax that pays for running schools.
 answer property-tax-why | The limit on the taxed value grows #% a year.
 answer property-tax-why | The property tax rate in X
 answer property-tax-why | The property tax rate of X went up #% from # to #.
 answer property-tax-why | The property tax rate of X went up #% from the # to the # bills.
 answer property-tax-why | The records say how much, and not why.
+answer property-tax-why | The rest of the bill stays.
+answer property-tax-why | The state can pay them back part of its education tax.
+answer property-tax-why | The state pays part of the school tax on the home you live in, up to $# a year.
 answer property-tax-why | The state pays part of your school tax.
 answer property-tax-why | The survey has no exact bill from five years before.
 answer property-tax-why | The survey prints no exact bill above that, so it doesn't say how much it changed.
@@ -1248,7 +1328,18 @@ answer property-tax-why | The typical bill in X went from $# to $# in the five y
 answer property-tax-why | The value rises about #% a year at most.
 answer property-tax-why | The value stays at # costs, but rates can change.
 answer property-tax-why | Then the taxed value starts again at the market value.
+answer property-tax-why | There is a break for the home you live in.
+answer property-tax-why | There is a limit on how fast its taxed value can rise, from your second year there until the home is sold.
+answer property-tax-why | There is a limit on how fast its taxed value can rise, if you live there.
+answer property-tax-why | There is a limit on how fast its taxed value can rise, once you have applied for it.
+answer property-tax-why | There is a limit on how fast its taxed value can rise, once you have the break for living there.
+answer property-tax-why | There is a limit on how fast its taxed value can rise, until the home is sold.
+answer property-tax-why | There is a limit on how fast its taxed value can rise.
+answer property-tax-why | There is a limit on how fast the highest value it can be taxed on goes up.
+answer property-tax-why | There is a limit on how fast the tax on it can rise, once you have claimed it.
+answer property-tax-why | There is a limit on how fast the tax on the home you live in can rise, if you claim it.
 answer property-tax-why | There is a lower rate if you live there, and you have to sign up.
+answer property-tax-why | There, part of your home's value isn't taxed if you live there.
 answer property-tax-why | Together they are about the same in # as in #.
 answer property-tax-why | Together they went down #% from # to #.
 answer property-tax-why | Together they went down #% from the # to the # bills.
@@ -1256,6 +1347,9 @@ answer property-tax-why | Together, the tax rates of X and its schools went up #
 answer property-tax-why | Together, the tax rates of X, its schools and X went up #% from # to #.
 answer property-tax-why | Together, the tax rates of X, its schools and X went up #% from the # to the # bills.
 answer property-tax-why | Up to $# a year, paid to you.
+answer property-tax-why | Up to $# comes off the assessed value of the home you live in.
+answer property-tax-why | Up to $# comes off the bill that you pay in # for the home you live in.
+answer property-tax-why | Up to $# off the bill for the home you live in, for the tax of # that you pay in #.
 answer property-tax-why | Up to $# off the bill for the home you live in.
 answer property-tax-why | Up to $# off the bill for your main home.
 answer property-tax-why | Up to $# off your tax bill.
@@ -1264,6 +1358,7 @@ answer property-tax-why | We can't say it for X #U.
 answer property-tax-why | We can't say why.
 answer property-tax-why | We can't see one home's bill, so what changed on yours stands only on your two bills.
 answer property-tax-why | We don't have it for X yet.
+answer property-tax-why | We don't have the numbers for # yet.
 answer property-tax-why | We don't have the others on the bill, and they may have gone up, too.
 answer property-tax-why | We don't have the property tax rate in X.
 answer property-tax-why | We found no break just for living in your own home.
@@ -1274,10 +1369,16 @@ answer property-tax-why | We found no cut, but there is the # percent limit.
 answer property-tax-why | We found no general break for living in your own home.
 answer property-tax-why | We found no statewide break for living in your own home.
 answer property-tax-why | We found none from the state.
+answer property-tax-why | We found none just for living there.
+answer property-tax-why | We found nothing that comes off.
 answer property-tax-why | What comes on top.
 answer property-tax-why | What is behind property tax in X?
 answer property-tax-why | What you get back.
+answer property-tax-why | What you get is a limit: the tax on the home you live in can't rise by more than #% a year.
+answer property-tax-why | What you get is that the taxed value can't rise by more than #% a year, and you have to apply for it once.
+answer property-tax-why | Where yours does, #% to #% of your home's assessed value isn't taxed if you live there.
 answer property-tax-why | Why is property tax going up in X?
+answer property-tax-why | With a tax rate of #%, that saves $# a year.
 answer property-tax-why | X #'s part grew the most: it charged owners in X $# on the # bills, #% more than on the # bills.
 answer property-tax-why | X #-# took in #% less property tax in # than in #, less than inflation.
 answer property-tax-why | X #-# took in #% more property tax in # than in #, less than inflation.
@@ -1321,7 +1422,11 @@ answer property-tax-why | X: the same, # cents of each dollar in #.
 answer property-tax-why | X: up #%, # cents of each dollar in #.
 answer property-tax-why | X: up #%, # cents of each dollar.
 answer property-tax-why | X: up #%.
+answer property-tax-why | You have to ask every year.
+answer property-tax-why | You have to ask for it.
+answer property-tax-why | You have to sign up for them.
 answer property-tax-why | Your city or borough may have a break.
+answer property-tax-why | Your county has its own amount for the home you live in, so ask it.
 answer property-tax-why | Your home's taxed value can go up # percent a year at most.
 answer property-tax-why | Your last two bills can say it.
 answer property-tax-why | Your taxable value can rise # percent a year at most.
@@ -1511,6 +1616,8 @@ answer spending | About $#, in #, by the Census Bureau's count.
 answer spending | About $#, in the year ending Month #, by the Census Bureau's count.
 answer spending | About $#, or $# for each resident, in #, by the Census Bureau's count.
 answer spending | About $#, or $# for each resident, in the year ending Month #, by the Census Bureau's count.
+answer spending | All accounts are in it, also debt payments and other bodies linked to the place.
+answer spending | Construction and debt payments aren't in it.
 answer spending | Day-to-day costs, construction, equipment, land and debt payments.
 answer spending | For each resident that is at least twice as much as in the middle city of its size in the state.
 answer spending | For each resident that is at least twice as much as in the middle county of its size in the state.
@@ -1538,6 +1645,7 @@ answer spending | That count is off by a quarter or more for about # city in #.
 answer spending | That count is off by a quarter or more for about # county in #.
 answer spending | That count is off by a quarter or more for about # district in #.
 answer spending | That count is off by a quarter or more for about # town in #.
+answer spending | That is $# for each resident, and $# without sewers and garbage.
 answer spending | That is $# for each resident.
 answer spending | That is too old to say what it spends now.
 answer spending | The Census Bureau's count of spending says $#, in #.
@@ -1606,6 +1714,7 @@ answer spending-over-time | About #% more in # than in #, by the Census Bureau's
 answer spending-over-time | About #% more in the year ending Month # than in the year ending Month #, by the Census Bureau's count.
 answer spending-over-time | About the same.
 answer spending-over-time | Between them: $# in #, $# in #, $# in #, $# in #, $# in #, $# in #, $# in # and $# in #.
+answer spending-over-time | Construction and debt payments aren't in it.
 answer spending-over-time | Inflation is taken out.
 answer spending-over-time | Is X spending more or less than before?
 answer spending-over-time | It goes up and down.
@@ -1626,6 +1735,7 @@ answer spending-over-time | Less.
 answer spending-over-time | More.
 answer spending-over-time | Nobody has checked that count for school districts.
 answer spending-over-time | Nobody has checked the Census Bureau's count for school districts.
+answer spending-over-time | Sewers and garbage are in it.
 answer spending-over-time | Spending includes pay, so at least one count is off, and we don't know which.
 answer spending-over-time | That count is off by a quarter or more for about # city in #.
 answer spending-over-time | That count is off by a quarter or more for about # county in #.
@@ -1773,6 +1883,11 @@ answer tax-rate | It is only what the district itself charges.
 answer tax-rate | It is only what the place itself charges.
 answer tax-rate | It is only what the town itself charges.
 answer tax-rate | It is worked out on what homes sell for, so the rate on a bill can differ.
+answer tax-rate | Of # counties in X, the middle one charges # cents.
+answer tax-rate | Of # places like it in X, the middle one charges # cents.
+answer tax-rate | Of # places like it in X, the middle one has $#.
+answer tax-rate | Of # school districts in X, the middle one charges # cents.
+answer tax-rate | Of # school districts in X, the middle one charges $#.
 answer tax-rate | Property tax rate in X
 answer tax-rate | Schools and the county have rates of their own on the same bill.
 answer tax-rate | Schools have a rate of their own on the same bill.
@@ -1871,6 +1986,8 @@ answer water | Besides, # tests were missed or late.
 answer water | Has X' drinking water broken health rules?
 answer water | Has X's drinking water broken health rules?
 answer water | Has drinking water in X broken health rules?
+answer water | It missed a test, so nobody can be sure.
+answer water | Its one water system isn't listed with a broken health rule in five years.
 answer water | No broken health rule and no missed test in five years.
 answer water | No broken health rule in five years, but # test was missed or late, so nobody can be sure.
 answer water | No broken health rule in five years, but # tests were missed or late, so nobody can be sure.
@@ -1926,6 +2043,8 @@ answer water-over-time | Besides, # tests were missed or late.
 answer water-over-time | Has X' drinking water broken health rules?
 answer water-over-time | Has X's drinking water broken health rules?
 answer water-over-time | Has drinking water in X broken health rules?
+answer water-over-time | It missed a test, so nobody can be sure.
+answer water-over-time | Its one water system isn't listed with a broken health rule in five years.
 answer water-over-time | No broken health rule and no missed test in five years.
 answer water-over-time | No broken health rule in five years, but # test was missed or late, so nobody can be sure.
 answer water-over-time | No broken health rule in five years, but # tests were missed or late, so nobody can be sure.
@@ -2110,18 +2229,22 @@ document services | Traffic tickets filed under the city's name, # #
 document services | Trooper jobs filled, # # full-time jobs
 document services | … On Month #, #, by the state's list.
 document spending | All spending reported, fiscal year # $#
+document spending | All spending reported, with money moved between accounts, fiscal year # $#
 document spending | Average classroom teacher salary, fiscal year # $#
 document spending | Homeless services and prevention by project type, fiscal year # $#
 document spending | Income for running the schools, fiscal year # $#
 document spending | Money spent, # $#
 document spending | Money spent, counted when it was paid, # $#
 document spending | Money spent, fiscal year # $#
+document spending | Money spent, without utilities, # $#
+document spending | Money spent, without utilities, counted when it was paid, # $#
 document spending | Money taken in, counted when it came in, # $#
 document spending | Money taken in, counted when it was earned, # $#
 document spending | Money taken in, fiscal year # $#
 document spending | Money the township took in, # $#
 document spending | School spending on special education, #-# $#
 document spending | Spending by the city or town, fiscal year # $#
+document spending | Spending by the city or town, with schools and debt payments, fiscal year # $#
 document spending | Spending by the public school district, fiscal year # $#
 document spending | Spending per student, #-# $#
 document spending | Spent by all X school districts together, fiscal year # $#
@@ -2133,6 +2256,8 @@ document spending | Surplus or shortfall in day-to-day school funds, fiscal year
 document spending | Total school spending, fiscal year # $#
 document spending | Total spending, # $#
 document spending | Total spending, fiscal year # $#
+document spending | Total spending, with any utilities, # $#
+document spending | … $#
 document spending | … What # of X's special districts took in and spent
 document taxes | Bonds still to be repaid, fiscal year # $#
 document taxes | City property tax rate, # # cents for each $# of taxable value
@@ -2715,12 +2840,15 @@ fact spending | For each resident that is at least twice as much as in the middl
 fact spending | For each resident that is at least twice as much as in the middle one of the state's towns with # people or more.
 fact spending | For each resident that is at least twice as much as in the middle town of its size in the state.
 fact spending | In # it was $# for each resident.
+fact spending | In #, X spent $#, by the Census Bureau's count.
+fact spending | In #, X spent $#, or $# for each resident, by the Census Bureau's count.
 fact spending | In #, X spent $#, or $# for each resident.
 fact spending | In #, X spent $#.
 fact spending | In the year ending Month # it was $# for each resident.
 fact spending | In the year ending Month #, X spent $#, or $# for each resident.
 fact spending | In the year ending Month #, X spent $#.
 fact spending | In the year ending Month #, X's state government spent $#, or $# for each resident.
+fact spending | It counts construction, which the state auditor's total doesn't.
 fact spending | Of # county totals this high that somebody checked, # were off by a quarter or more.
 fact spending | One says X spent $# in #.
 fact spending | One says X spent $# in the year ending Month #.
@@ -4331,6 +4459,7 @@ row reading | How well do children in X read? Fourth graders scored # out of # i
 row reading | How well do children in X read? Fourth graders scored # out of # in #. The national average was #.
 row rent | What does it cost to rent in X? $# a month, with utilities. # to #
 row run-by | Who runs things here? X does, for all five of its counties. #
+row spending | What does X spend in a year? $# for each resident, by the Census Bureau's count. #
 row spending | What does X spend in a year? $# for each resident. #
 row spending | What does X spend in a year? $# for each resident. Cities its size in X spend $#. #
 row spending | What does X spend in a year? $# for each resident. Cities its size in X spend $#. Year ending Month #

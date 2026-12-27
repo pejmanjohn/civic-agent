@@ -12,7 +12,7 @@ export interface Rise {
   /** Two boxes for two bills. What somebody types there stays on their screen. */
   mine?: Mine;
   /** What follows for one bill, or what somebody has to know about the number: right under the answer. */
-  note?: string; ask: string; home: { what: string; say: string; /** Our own page where somebody can help with what is missing. */ help?: string }[];
+  note?: string; ask: string; home: { what: string; say: string; /** Our own page where somebody can help with what is missing. */ help?: string; /** Our own page that says it at length. */ see?: { say: string; href: string } }[];
   /** One tap away: the five years before, or what little we know where the rates are missing. */
   more?: { what: string; say: string };
   /** Who counted each part of it, for "How we know". */
@@ -37,6 +37,6 @@ export function riseHtml(r: Rise): string {
   const head = `<tr><th scope="col">On the bill</th>${cents ? `<th scope="col">Of each tax dollar${r.dollar ? ` in ${esc(r.dollar)}` : ''}</th>` : ''}<th scope="col">${r.of === 'levy' ? 'Charges' : 'Tax rate'} since ${esc(r.was ?? '')}</th></tr>`;
   const row = (x: (typeof rows)[number]) => `<tr><th scope="row">${esc(x.name)}${x.some ? '<small>Not for every home</small>' : ''}</th>${cents ? `<td>${x.cents ? `${x.cents}¢` : ''}</td>` : ''}<td${Math.abs(x.change ?? 0) < 0.01 ? '' : ` class="${x.change! > 0 ? 'up' : 'down'}"`}>${moved(x.change)}</td></tr>`;
   const table = rows.length > 1 || cents ? `<table class="rise-who"><thead>${head}</thead><tbody>${rows.map(row).join('')}${cents && left > 0 ? `<tr class="rest"><th scope="row">Others</th><td>${left}¢</td><td>unknown</td></tr>` : ''}</tbody></table>` : '';
-  const home = `<div class="rise-home"><p class="ans-h">${esc(r.ask)}</p><ul>${r.home.map((h) => `<li><b>${esc(h.what)}</b> ${esc(h.say)}${h.help && /^\/(?!\/)/.test(h.help) ? ` <a href="${esc(h.help)}">Help us get the answer</a>` : ''}</li>`).join('')}</ul></div>`;
+  const home = `<div class="rise-home"><p class="ans-h">${esc(r.ask)}</p><ul>${r.home.map((h) => `<li><b>${esc(h.what)}</b> ${esc(h.say)}${h.help && /^\/(?!\/)/.test(h.help) ? ` <a href="${esc(h.help)}">Help us get the answer</a>` : ''}${h.see && /^\/(?!\/)/.test(h.see.href) ? ` <a href="${esc(h.see.href)}">${esc(h.see.say)}</a>` : ''}</li>`).join('')}</ul></div>`;
   return `<section class="rise">${r.note ? `<p>${marked(r.note)}</p>` : ''}${r.mine ? mineHtml(r.mine) : ''}${table}${home}${r.more ? `<details class="ans-how"><summary>${esc(r.more.what)}</summary><p>${marked(r.more.say)}</p></details>` : ''}</section>`;
 }

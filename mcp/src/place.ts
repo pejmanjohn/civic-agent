@@ -2,6 +2,7 @@ import { dayAt, termDay } from "../../site/src/country/seats.ts";
 import { withoutPayOfOne } from "./alone.ts";
 import { cardFor } from "./cards.ts";
 import { immediate, paired, stateRank } from "./questions.ts";
+import { early } from "./own-spending.ts";
 import { recordFor } from "./vocabulary.ts";
 import { z } from "zod";
 import { locate, normalize, weak, type Place, ranBy } from "./lookup.ts";
@@ -1278,7 +1279,7 @@ async function findRecords(env: Databases, query: string, visit: Visit) {
     !!(result.answer || result.figures?.length || result.payments || items.entries.length),
     query,
     nothing,
-    numbers?.[0] && counted(numbers[0], report.place.name),
+    numbers?.[0] && counted(numbers[0], report.place.name) + early(numbers[0]),
   );
   const nearby =
     record === "results" &&

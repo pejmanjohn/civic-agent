@@ -4,7 +4,9 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { DAYS, LINES, pageOf, shortOf, textOf, WASHINGTON } from "../src/short-rules.ts";
+import { OWN_HOME } from "../src/own-home.ts";
+import { DAYS, inOne, LINES, pageOf, shortOf, textOf, thenOf, WASHINGTON } from "../src/short-rules.ts";
+import { RETITLED, retitled } from "../../site/src/country/titles.ts";
 import { onDay, OWN, TURNED } from "../src/rule-years.ts";
 import { rulesOn } from "../src/taxes.ts";
 
@@ -42,7 +44,9 @@ test("every line says what its amount comes off, in words that the state's own r
     "income tax": /\bincome tax\b/,
     "put off": /\bloan\b/,
     frozen: /\bfrozen\b/,
+    "a rate or a limit": /\brates?\b|\bcan’t rise\b|\bcredit\b/,
     "a day": /./,
+    nothing: /found no|only|has a home exemption|some cities/i,
   };
   const who = { king: "wa/king-county", honolulu: "hi/honolulu-county" };
   for (const [key, line] of Object.entries(LINES)) {
@@ -60,17 +64,86 @@ test("every line says what its amount comes off, in words that the state's own r
   }
 });
 
+/** What an amount can come off, and a sentence that names an amount and nothing it comes off. */
+const BASE = /\bbills?\b|\bvalue\b|\btax(?:es)? on\b|\bof the tax\b|\b(?:income|property|school) tax\b|\buntaxed for a house\b/;
+const LOOSE = (sentence, s = sentence.replace(/(?:rated|rating of) \d+(?:%| percent)|before any other breaks/g, "")) => /\$\d|\d%| percent/.test(s) && /\b(?:off|free|untaxed|isn’t taxed|aren’t taxed|breaks?|cuts?|exemptions?|deductions?)\b/.test(s) && !BASE.test(s);
+
 test("no short sentence in the whole country names an amount off or free without saying of what", () => {
   const loose = [];
   for (const [state, all] of Object.entries(states))
-    for (const rule of all) {
-      if (/sales-tax|state-part/.test(rule.id)) continue;
-      const words = shortOf(rule, { id: state, kind: "state", county: "" }, all, TODAY);
-      for (const s of words.split(/(?<=[a-z.])\. /))
-        if (/\$\d|\d%| percent/.test(s) && /\b(?:off|free|untaxed|isn’t taxed|aren’t taxed)\b/.test(s) && !/\bbills?\b|\bvalue\b|\btax(?:es)? on\b|\bof the tax\b|\b(?:income|property|school) tax\b/.test(s))
-          loose.push(`${state} ${rule.id}: ${s}`);
+    for (const today of [TODAY, "2027-01-05", "2028-02-01", "2029-02-01"])
+      for (const rule of onDay(all, state, today)) {
+        if (/sales-tax|state-part/.test(rule.id)) continue;
+        const words = shortOf(rule, { id: state, kind: "state", county: "" }, all, today);
+        for (const s of words.split(/(?<=[a-z.])\. /))
+          if (LOOSE(s)) loose.push(`${state} ${rule.id}: ${s}`);
+      }
+  assert.deepEqual([...new Set(loose)], []);
+});
+
+// "40% of the first $95,000 of your home's value isn't taxed if you live there." The rule goes on: it shrinks above that, and is gone at
+// $517,200. Whoever reads only the headline has to hear who gets less, or nothing.
+test("a headline with an amount has the main limit of its rule, or the first sentence under it does", () => {
+  const LIMITS = {
+    income: [/\bincomes?\b|household resources|\bearned?\b/i, /income|household resources|you made|had less than|the income it sets/i],
+    shrinks: [/gets smaller|\bshrinks?\b|\bgone at\b|counts? only for the first/i, /gets smaller|less above that|of the first \$|the value above/i],
+    worth: [/\bworth (?:more than|at most|up to|far more)|be worth|home’s value and your income|income and home value/i, /\bworth\b|home’s value ha(?:s|ve)/i],
+    years: [/\b(?:owned|lived|years as|paid)\b[^.]{0,60}\b(?:\d+|two|three|five|ten|twelve|a) (?:months|years?)\b|\bfive years as\b|\bmonths a year\b/i, /\bmonths\b|\byears?\b/i],
+    age: [/\bare under \d\d\b/i, /\bunder \d\d\b|On Oahu/i],
+    savings: [/\bsavings\b/i, /\bsavings\b/i],
+    place: [/\bmost city taxes\b|\bone or two units\b|\bwhere the town\b/i, /most city taxes|one or two units|where the town/i],
+    after: [/changed owners|move to \w+ after/i, /sale|by the end of/i],
+  };
+  // What the headline leaves out on purpose, and why.
+  const LEFT = {
+    "hi over-65": ["age"], "hi own-home": ["age"], // At 65 one gets more, and the headline of 65 says so.
+    "wa over-65": ["years"], // More than six months a year is what "the home you live in" means.
+    "md own-home": ["after"], // One year after a sale the limit starts, and nothing is taken away before.
+    "md disability": ["income"], // That is another credit.
+  };
+  const lost = [];
+  for (const [state, all] of Object.entries(states))
+    for (const today of [TODAY, "2027-01-05"])
+      for (const rule of onDay(all, state, today)) {
+        const key = `${state} ${rule.id}`;
+        if (!LINES[key] || /-appeal|^\w\w (?:appeal|coming)/.test(key)) continue;
+        const words = shortOf(rule, { id: state, kind: "state", county: "" }, all, today);
+        if (!/\$\d|\d%| percent|\bhalf\b/.test(words)) continue;
+        const text = rule.text.replace(/[^.]*\b(?:no income limit|whatever your income|income doesn’t matter|income don’t matter|no .{0,20}income limitations?)\b[^.]*\./gi, "");
+        const first = text.split(/(?<=[a-z%)]|\d)\. /)[0];
+        for (const [name, [rules, says]] of Object.entries(LIMITS))
+          if (rules.test(text) && !says.test(words) && !(rules.test(first) && says.test(first)) && !LEFT[key]?.includes(name)) lost.push(`${key}, ${name}: ${words} | ${rule.text}`);
+      }
+  assert.deepEqual([...new Set(lost)], []);
+});
+
+test("a line never falls back to the title of the record, which is what it was written against", () => {
+  const back = [];
+  for (const key of Object.keys(LINES)) {
+    const [state, id] = key.split(" ");
+    for (const today of [TODAY, "2027-01-05", "2028-02-01"]) {
+      const rule = onDay(states[state], state, today).find((r) => r.id === id);
+      if (rule && shortOf(rule, { id: state, kind: "state", county: "" }, states[state], today) === rule.title && !/^(?:We found no|No general)\b/.test(rule.title)) back.push(`${today} ${key}: ${rule.title}`);
+    }
+  }
+  assert.deepEqual(back, []);
+});
+
+// /oh said "The cut for your own home grows to 15.38%", and nothing about the part of the bill it comes off.
+test("the rule that stands by itself on the page of a state says off what, too", () => {
+  for (const [key, { was }] of Object.entries(RETITLED)) {
+    const [state, id] = key.split(" ");
+    assert.equal(states[state].find((r) => r.id === id)?.title, was, `${key} has a new title, so nothing is replaced`);
+  }
+  const loose = [];
+  for (const [state, all] of Object.entries(states))
+    for (const r of all.filter((r) => r.status === "planned" && !/sales-tax/.test(r.id))) {
+      const title = retitled(`${state}/taxes-rules`, r.title);
+      if (LOOSE(title) && !BASE.test(r.text.split(/(?<=[a-z.])\. /)[0])) loose.push(`${state} ${r.id}: ${title}`);
+      if (/^The (?:exemption|cut)\b/.test(title)) loose.push(`${state} ${r.id}: ${title}`);
     }
   assert.deepEqual(loose, []);
+  assert.equal(retitled("ga/taxes-rules", "The exemption rises to $52,500"), "The exemption rises to $52,500", "another state's title stays");
 });
 
 test("Georgia's $4,000 comes off the assessed value, with what that is for one home", () => {
@@ -82,9 +155,20 @@ test("Georgia's $4,000 comes off the assessed value, with what that is for one h
   // What is worked out here comes from two amounts of the record.
   assert.deepEqual(
     Object.entries(LINES).filter(([, l]) => l.made).map(([k, l]) => [k, l.made]),
-    [["ga over-65", ["$76,000"]], ["ga over-65-school", ["$70,000"]], ["tx over-65", ["$100,000"]], ["wv over-65", ["$100,000"]]],
+    [["mn own-home", ["$300,000", "$19,550"]], ["ga over-65", ["$76,000"]], ["ga over-65-school", ["$70,000"]], ["tx over-65", ["$100,000"]], ["wv over-65", ["$100,000"]]],
   );
+  assert.equal(38000 - 0.09 * (300000 - 95000), 19550, "§273.13: $38,000 minus nine percent of the valuation over $95,000");
   assert.deepEqual([80000 - 4000, 80000 - 10000, 300000 - 140000 - 60000, 120000 - 20000], [76000, 70000, 100000, 100000]);
+});
+
+test("a home in Illinois hears the amount of its own county, and all three where it has no one county", () => {
+  const own = (id, county, kind = "city") => say(id, "own-home", county, kind);
+  assert.equal(own("il/belleville", "il/st-clair-county"), "If you live there, up to $6,000 comes off your home’s assessed value");
+  assert.match(own("il/chicago", "il/cook-county"), /up to \$10,000 comes off/);
+  assert.match(own("il/waukegan", "il/lake-county"), /up to \$8,000 comes off/);
+  assert.match(own("il/will-county", "", "county"), /up to \$8,000 comes off/);
+  for (const [id, county, kind] of [["il/barrington", "il/cook-county|il/lake-county", "city"], ["il", "", "state"], ["il/schools/cary", "il/mchenry-county", "school"]])
+    assert.match(own(id, county, kind), /\$10,000 .* in Cook County, \$8,000 in counties that touch it, and \$6,000 elsewhere$/);
 });
 
 test("Washington's limit has its county, its year and its name, and the day decides which one stands there", () => {
@@ -175,7 +259,7 @@ test("headline, text and example of a rule come from one year", () => {
   ]) {
     const said = answer(id, about, "2027-01-02", county);
     assert.doesNotMatch(`${said.short} ${said.line} ${said.say} ${JSON.stringify(said.rules)}`, old, id);
-    assert.match(said.line, now, id);
+    assert.match(`${said.short} ${said.line}`, now, id);
   }
   // Indiana's cap is about the bill of 2027, so its numbers are the ones of that year.
   const cap = answer("in/indianapolis", "over-65", "2027-01-02").rules.find((r) => /2% a year/.test(r.title));
@@ -238,7 +322,106 @@ test("a day to appeal is said only where it holds, and else the place's own or n
   // A shorter time than the law gives costs somebody the appeal, too.
   assert.match(appeal("nc/raleigh", "nc/wake-county").all, /you have 15 days from the mailing/);
   assert.match(appeal("oh/columbus", "oh/franklin-county").short, /by March 31, or by the day the first half of the tax is due, if that is later/);
-  assert.deepEqual(Object.keys(OWN), ["ny appeal", "pa appeal", "tx appeal", "wi appeal"]);
+  assert.deepEqual(Object.keys(OWN), ["ny appeal", "ny over-65-local", "hi over-65", "hi disability", "hi veterans", "pa appeal", "tx appeal", "wi appeal"]);
+});
+
+/* The home somebody lives in: own-home.ts */
+
+const proofOf = (state) => JSON.parse(readFileSync(`../places/${state}/taxes-rules/proof.json`, "utf8"));
+test("every state has a line for the home somebody lives in, with the law beside it, as its record has it", () => {
+  const taxed = Object.keys(states).filter((s) => states[s].some((r) => r.id === "own-home"));
+  assert.deepEqual(Object.keys(OWN_HOME).sort(), taxed.sort());
+  assert.equal(taxed.length, 52);
+  for (const [state, { law, at, read, more = [] }] of Object.entries(OWN_HOME)) {
+    assert.ok(law.length && /^https:/.test(at), state);
+    const { documents, words } = proofOf(state);
+    if (!read) {
+      assert.ok(documents.some((d) => d.url === at), `${state}: ${at}`);
+      for (const quote of law) assert.ok(words.some((w) => w.as_printed.includes(quote)), `${state}: “${quote}” isn't in the record`);
+    }
+    for (const l of more) assert.ok(l.law.length && l.read && /^https:/.test(l.at), `${state}: ${l.of}`);
+  }
+  // Whoever adds one that nobody can look up in a record says when it was read.
+  assert.deepEqual(Object.entries(OWN_HOME).filter(([, h]) => h.read).map(([s]) => s), ["ny"]);
+});
+
+test("under the headline stands who gets it and what to do, in few words, and every amount and day is in the record or the law", () => {
+  const long = [], odd = [];
+  for (const [state, home] of Object.entries(OWN_HOME))
+    for (const today of [TODAY, "2027-01-05", "2027-04-02", "2027-07-02", "2028-02-01", "2029-02-01"])
+      for (const county of state === "hi" ? ["", "hi/honolulu-county", "hi/maui-county", "hi/kauai-county", "hi/hawaii-county"] : state === "pa" ? ["", "pa/philadelphia-county"] : [""]) {
+        const who = { id: `${state}/x`, kind: "city", county }, [rule] = onDay(states[state], state, today).filter((r) => r.id === "own-home");
+        const say = shortOf(rule, who, states[state], today), under = thenOf(rule, who, states[state], today);
+        assert.ok(under, `${state} ${today}: the table's own words don't fit the record: ${say}`);
+        const then = inOne(under);
+        const known = flat([...states[state].map((r) => r.text), ...home.law, ...(home.more ?? []).flatMap((l) => l.law), ...(home.made ?? [])].join(" "));
+        for (const x of factsOf(then)) if (!known.includes(x)) odd.push(`${state} ${today}: ${x} in “${then}”`);
+        if (`${say} ${then}`.split(" ").length > 130) long.push(`${state} ${today}`);
+        // "A $240,000 home is taxed on $108,000" stood there twice.
+        const example = /A \$[\d,]+ home[^.]*/.exec(say)?.[0];
+        if (example) assert.ok(!then.includes(example), state);
+        assert.ok(!then.startsWith(say.slice(0, 40)), `${state} says its headline again`);
+      }
+  assert.deepEqual([long, odd], [[], []]);
+});
+
+// Whoever moved in on January 2, filed on April 2, or didn't know that it is every year, gets less, or nothing.
+test("whoever can get it reads on which day to live there, until when to apply, and if once or every year", () => {
+  const DAY = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d+\b|\b\d+ days\b|last business day|before the first late penalty/i;
+  const WHO = /\b(?:county|city|borough|town|parish|collector|assessors?|they|it) (?:names?|says?)\b|You don’t have to apply|names no last day|As soon as you live there|\bAsk your county assessor\b/i;
+  for (const [state, home] of Object.entries(OWN_HOME)) {
+    const none = /^We found no(?!thing)/.test(typeof home.say === "string" ? home.say : home.say({ id: state, kind: "state", county: "" }));
+    // Missouri found no break that everybody gets, and in some counties there is one.
+    if (none && state !== "mo") { assert.equal(home.steps, undefined, state); continue; }
+    for (const today of [TODAY, "2027-01-05", "2027-04-02", "2028-02-01"])
+      for (const county of state === "hi" ? ["", "hi/honolulu-county", "hi/maui-county", "hi/kauai-county"] : state === "pa" ? ["", "pa/philadelphia-county"] : [""]) {
+        const [rule] = onDay(states[state], state, today).filter((r) => r.id === "own-home");
+        const { steps } = thenOf(rule, { id: `${state}/x`, kind: "city", county }, states[state], today);
+        assert.deepEqual(steps.map((s) => s.what), ["Own it and live there", "Apply", "How often"], state);
+        const [lives, apply, again] = steps.map((s) => s.say);
+        assert.ok(lives.length > 5 && lives.endsWith("."), `${state}: ${lives}`);
+        // "When you apply" is a claim like any day. In Ohio it was wrong: there it is January 1 of the tax year.
+        if (/^(?:When|On the day) you\b/.test(lives)) assert.ok(home.more?.some((m) => m.of.startsWith("the day")), `${state} has nothing that shows it: ${lives}`);
+        assert.ok(DAY.test(apply) || WHO.test(apply), `${state}: until when? ${apply}`);
+        assert.match(again, /^(?:Once\b|Every year\b|Ask\b|It (?:comes off|is on) the bill by itself|The appraisal district says)/, state);
+        for (const line of [lives, apply, again]) assert.ok(line.split(" ").length <= 32, `${state}: one short line: ${line}`);
+      }
+  }
+  // The days that came first, in the last week of 2026.
+  const of = (id, county, kind) => answer(id, "own-home", TODAY, county, kind).steps.rows.map((r) => r.say);
+  assert.match(of("al/mobile", "al/mobile-county")[1], /^Between October 1 and December 31 for the tax of that year/);
+  assert.match(of("hi/kihei", "hi/maui-county")[1], /^By December 31,/);
+  assert.match(of("in/gary", "in/lake-county")[1], /January 15, 2027\.$/);
+  assert.match(of("ar/conway", "ar/faulkner-county")[0], /before January 1, 2027\.$/);
+  assert.equal(of("oh/dayton", "oh/montgomery-county")[0], "On January 1 of that tax year.");
+  assert.match(of("wy/casper", "wy/natrona-county")[2], /^Every year/);
+  assert.match(answer("ny/hempstead-town", "veterans", TODAY, "ny/nassau-county", "town").line, /by January 2, 2027/);
+});
+
+test("a place with a rule of its own hears that one, and nowhere the state's", () => {
+  const all = (said) => `${said.short} ${said.line} ${said.say} ${JSON.stringify(said.rules[0])}`;
+  const phila = answer("pa/philadelphia", "own-home", TODAY, "pa/philadelphia-county");
+  assert.match(phila.short, /^In Philadelphia, \$100,000 of your home’s taxable value isn’t taxed/);
+  assert.match(phila.line, /^Own it and live there: As your main home\. Apply: By December 1\. Do it by October 1 to have it on your first bill\./);
+  assert.doesNotMatch(all(phila), /March 1|school district/, "whoever waits for March 1 has lost a year");
+  assert.match(phila.rules[0].link, /phila\.gov/);
+  assert.equal(phila.advice, "This isn’t tax advice.", "the state's page names an office that doesn't take this form");
+  assert.match(answer("pa/erie", "own-home", TODAY, "pa/erie-county").line, /By March 1/);
+  const maui = answer("hi/kihei", "own-home", TODAY, "hi/maui-county");
+  assert.match(maui.short, /^In Maui County, \$300,000 of your home’s value isn’t taxed/);
+  assert.ok(`${maui.short} ${maui.line}`.split(" ").length < 125);
+  for (const [id, county] of [["hi/kihei", "hi/maui-county"], ["hi/hilo", "hi/hawaii-county"], ["hi/lihue", "hi/kauai-county"]])
+    for (const about of ["own-home", "over-65", "disability", "veterans"]) assert.doesNotMatch(all(answer(id, about, TODAY, county)), /Oahu|Honolulu|\$1[246]0,000|\$25,000|September 30/, `${id} ${about}`);
+  assert.match(answer("hi/honolulu", "over-65", TODAY, "hi/honolulu-county").short, /\$160,000/);
+  assert.match(answer("la/new-orleans", "own-home", TODAY, "la/orleans-parish").short, /isn’t taxed\.$/);
+  assert.match(answer("la/shreveport", "own-home", TODAY, "la/caddo-parish").short, /Most city taxes still count all of it/);
+  // "In most places by March 1" is right for the towns, and most people in New York don't live in one of them.
+  const at65 = (id, county, kind = "city") => { const { rules } = answer(id, "over-65", TODAY, county, kind); return rules.find((r) => /up to 50% off/.test(r.title)); };
+  assert.match(at65("ny/new-york", "ny/new-york-county").text, /by March 15 for the tax year that starts July 1/);
+  assert.match(at65("ny/hempstead-town", "ny/nassau-county", "town").text, /has to be there by January 4, 2027/);
+  assert.match(at65("ny/greenburgh-town", "ny/westchester-county", "town").text, /May 1 or June 1/);
+  assert.match(at65("ny/colonie-town", "ny/albany-county", "town").text, /in most places by March 1/);
+  for (const r of [at65("ny/new-york", "ny/new-york-county"), at65("ny/hempstead-town", "ny/nassau-county", "town"), at65("ny/greenburgh-town", "ny/westchester-county", "town")]) assert.doesNotMatch(r.text, /March 1\b/);
 });
 
 test("a changed rule keeps every condition that the state hasn't dropped", () => {
@@ -247,7 +430,7 @@ test("a changed rule keeps every condition that the state hasn't dropped", () =>
   assert.doesNotMatch(nc, /\$58,200|don’t have that limit/);
   const maine = (about) => answer("me/portland", about, "2027-04-02", "me/cumberland-county");
   assert.match(maine("own-home").short, /if you live there and have owned it for 12 months/);
-  assert.match(maine("own-home").line, /have owned it for 12 months, .*Apply once to your town’s assessor by April 1/);
+  assert.match(maine("own-home").line, /Apply: By April 1, with your town’s assessor\. How often: Once\./);
   assert.match(maine("veterans").line, /With a federal grant for a specially adapted home, it is \$50,000/);
   assert.match(maine("disability").line, /A doctor has to confirm it/);
   assert.match(answer("ca/fresno", "veterans", "2027-01-02", "ca/fresno-county").line, /\$271,009 with household income of \$81,131 or less/);

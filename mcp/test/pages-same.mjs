@@ -60,6 +60,7 @@ const ids = db
   .filter((_, i) => i % parts === part - 1);
 const numbers = (s) => (s.match(/\$?\d[\d,.]*\d|\$?\d/g) ?? []).map((n) => n.replace(/[$,]/g, ""));
 let checked = 0;
+let silent = 0;
 const off = {};
 for (const id of ids) {
   const b = await open(env, id);
@@ -88,8 +89,14 @@ for (const id of ids) {
     checked++;
     const ours = said && numbers(`${said.say} ${said.line ?? ""}`);
     const theirs = numbers(fact.short ?? "")[0];
+    // Two counts contradict each other. Then neither says a number, and the two have to say so in the same words.
+    if (theirs === undefined && /^We can’t say\. /.test(fact.say) && said?.say === fact.say) {
+      silent++;
+      continue;
+    }
     if (
       !ours ||
+      theirs === undefined ||
       said.soft ||
       !ours.some((n) => n === theirs || Math.abs(n - theirs) < 0.06 * (theirs.includes(".") ? 1 : 0))
     )
@@ -97,7 +104,7 @@ for (const id of ids) {
   }
 }
 console.log(
-  `${checked} numbers at ${ids.length} places. Not the same:`,
+  `${checked} numbers at ${ids.length} places. ${silent} times both say that we can’t say. Not the same:`,
   Object.fromEntries(Object.entries(off).map(([k, v]) => [k, v.length])),
 );
 for (const [k, v] of Object.entries(off)) for (const x of v.slice(0, 3)) console.log(k, JSON.stringify(x));

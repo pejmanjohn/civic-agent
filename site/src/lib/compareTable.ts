@@ -4,8 +4,9 @@ import { esc } from '../charts/base.ts';
 import type { Chart } from '../charts/types.ts';
 import { list, words, type Unit } from './format.ts';
 import type { Part } from './text.ts';
+import { PIPES } from './utilities.ts';
 
-export const UTILITIES = new Set(['Storm drainage', 'Cable and internet', 'Electric or gas utility', 'Water', 'Sewer and reclaimed water', 'Garbage and recycling', 'Combined utilities', 'Irrigation and reclamation']);
+export const UTILITIES = new Set(Object.keys(PIPES));
 
 export type CompareKind = 'city' | 'county' | 'school';
 export interface CompareYear {

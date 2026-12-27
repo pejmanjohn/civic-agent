@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { createGzip } from 'node:zlib';
 import * as answers from './answers.mjs';
-import { answerPage, answerPicture, find, page, picture, whoPage, zipCode } from './place.mjs';
+import { answerPage, answerPicture, built, find, page, picture, whoPage, zipCode } from './place.mjs';
 
 const root = resolve(import.meta.dirname, '..', process.env.DIST ?? 'dist'), port = Number(process.argv[2] ?? 4321);
 const types = { '.webp': 'image/webp', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.mp4': 'video/mp4' };
@@ -71,9 +71,11 @@ async function answer(req, res) {
   if (proxied?.ok) { res.writeHead(200, { 'content-type': proxied.headers.get('content-type') ?? 'text/html' }).end(Buffer.from(await proxied.arrayBuffer())); return; }
   const found = !FROM && [join(root, path), join(root, path ? `${path}.html` : 'index.html')].find((p) => p.startsWith(root) && file(p));
   if (!found && place.test(path)) {
-    const filled = await page(path.slice(1), await text('/_place'), JSON.parse(await text(`/near/${path.split('/')[1]}.json`)));
+    const filled = await page(path.slice(1), await text('/_place'), JSON.parse(await text(`/near/${path.split('/')[1]}.json`)), undefined, process.env.TODAY);
     if (filled) { res.writeHead(200, { 'content-type': types['.html'] }).end(filled); return; }
   }
+  /* TODAY=2027-01-04 is the site as it will be on that day, when nobody has built it again. */
+  if (found?.endsWith('.html') && place.test(path)) { res.writeHead(200, { 'content-type': types['.html'] }).end(built(readFileSync(found, 'utf8'), path.slice(1), process.env.TODAY)); return; }
   const target = found ?? join(root, '404.html'), type = types[extname(target)] ?? 'application/octet-stream';
   const zip = /text|json|xml|javascript|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'] ?? '');
   res.writeHead(found ? 200 : 404, { 'content-type': type, 'cache-control': 'public, max-age=0, must-revalidate', ...Object.assign({}, ...rules.filter((r) => r.test.test(path || '/')).map((r) => r.headers)), ...(zip && { 'content-encoding': 'gzip', vary: 'accept-encoding' }) });
