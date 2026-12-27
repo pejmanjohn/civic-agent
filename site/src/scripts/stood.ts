@@ -9,6 +9,9 @@ let needs: Need[] = [], /** Every way to call or write that stood here, with its
 export const stood = () => had.length > 0;
 export const forgetHelp = () => { needs = []; had = []; spanish = false; };
 const ways = () => had.flatMap((g) => g.ways);
+/** A number to call never stays in the way back. Whoever takes the phone next, and it can be the one somebody is afraid of, must
+    not find it there. */
+export const stays = (a: Answer) => (a.kind === 'unsure' || a.kind === 'answer') && !a.help && !a.first && !a.below && !a.stood;
 /** The line with everything that stood here, for the moment before a reply. */
 export const lineStood = () => (stood() ? stoodHtml(ways(), spanish) : '');
 /** A screen on its way to the page, with everything that stood there before. */

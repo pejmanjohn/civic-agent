@@ -105,6 +105,8 @@ export async function toTap(
   { q, pick }: { q: string; pick?: string },
   a: Answer,
   names: string[],
+  /** While somebody types, four questions that have nothing to do with their words would stand above the name they are typing. */
+  typing = false,
 ): Promise<Answer> {
   if (a.kind === "urgent" || a.lang) return a;
   if (a.kind === "choose") return bare(await besideTowns(env, q, a));
@@ -145,7 +147,7 @@ export async function toTap(
   const near =
     a.kind === "unsure" ? (a.offers ?? []) : await offers(env, p.id, q, [...names, p.name], [topic?.replace(/-(?:now|over-time)$/, "")]);
   let list = [...first, ...near.filter((o) => o.question !== top?.question && o.link !== top?.link)].slice(0, 4);
-  if (!list.length) list = await usual(env, p.id, row?.kind);
+  if (!list.length && !typing) list = await usual(env, p.id, row?.kind);
   // "Marion or Indianapolis?" becomes the question without the comparison, or Indianapolis would stand beside itself.
   const on = /\/ask\/[^/]+/.exec(first[0]?.link ?? list[0]?.link ?? "")?.[0] ?? "";
   const several = same.length ? same.map((r) => ({ ...asChoice(r), link: `/${r.id}${on}` })) : a.kind === "place" ? undefined : a.choose;

@@ -5,7 +5,7 @@ import { councilPlace, councilRecord } from "./council.ts";
 import { councilAt, inCouncil } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
 import { toTap } from "./tap.ts";
-import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, townshipOrCounty, wider } from "./careful.ts";
+import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, townshipOrCounty, usual, wider } from "./careful.ts";
 import { rules } from "./guard.ts";
 import { askLine } from "./help.ts";
 import { doorOf, website, countyOf } from "./offices.ts";
@@ -22,7 +22,7 @@ import {
   together,
   type Need,
 } from "../../site/src/country/help.ts";
-import { spanish, tokens } from "./evidence.ts";
+import { isWord, spanish, tokens } from "./evidence.ts";
 import {
   begun as nameBegins,
   locate,
@@ -60,13 +60,14 @@ import {
 import { subjects, type Kind } from "./subjects.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
 import { background, civicFirst } from "../../site/src/country/civic.ts";
+import { HOLDS } from "../../site/src/country/holds.ts";
 import { listen, wordsOf } from "./listen.ts";
 import { describes, follow, lastOf, settle, withoutAside, type Last } from "./follow.ts";
 import { trouble } from "./trouble.ts";
 import { nothingOn, unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
 import { owned } from "./used.ts";
-import { plainly } from "./wording.ts";
+import { periodOf, plainly } from "./wording.ts";
 import { spokenOf } from "./spoken.ts";
 import { AGAIN, LATER, nothing, slipped } from "./steady.ts";
 import { unsure } from "./unsure.ts";
@@ -639,6 +640,8 @@ type Typed = {
   /** The state somebody is in, as Cloudflare guesses it. It only decides between places of one name. */
   state?: string;
   typing?: boolean;
+  /** The box stands on the page of `place`, and the reply stays there. */
+  here?: boolean;
   /** What the help on their screen is for, and its language. */
   helped?: Need;
   spoke?: "es";
@@ -659,7 +662,7 @@ export function typedIn(url: URL, body?: Uint8Array): Typed | undefined {
     } catch {
       return;
     }
-  const { q, place, state, typing, pick, said, last, all, helped, spoke } = given ?? {};
+  const { q, place, state, typing, here, pick, said, last, all, helped, spoke } = given ?? {};
   if (typeof q !== "string" || !q.trim() || q.length > 300) return;
   const id = (v: unknown) => typeof v === "string" && /^(?:[a-z]{2}|tribes)(?:\/[a-z0-9-]+){0,2}$/.test(v);
   if ((place !== undefined && !id(place)) || (pick !== undefined && !id(pick))) return;
@@ -668,6 +671,7 @@ export function typedIn(url: URL, body?: Uint8Array): Typed | undefined {
     place: place as string | undefined,
     ...(typeof state === "string" && /^[a-z]{2}$/.test(state) && { state }),
     typing: [true, 1, "1"].includes(typing as never),
+    ...(here === true && place !== undefined && { here }),
     ...(typeof all === "string" && { all: all.slice(0, 2000) }),
     ...(isNeed(helped) && { helped }),
     ...(spoke === "es" && { spoke }),
@@ -786,6 +790,7 @@ async function careful(env: Databases, asked: Typed, analysis: () => Promise<boo
   if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
   if (!typed.typing && !typed.said && !typed.pick) typed.q = await finished(env, typed.q, typed.state);
   const terms: string[] = [];
+  if (typed.here && !(heard && heard.p >= 0.9)) return onItsPage(env, typed, analysis, !heard);
   const got = await answered(env, typed, analysis, terms);
   if (typed.typing || got.kind === "urgent") return got;
   const { a, clean } = await onlyUsed(env, typed, got, terms);
@@ -801,6 +806,59 @@ async function careful(env: Databases, asked: Typed, analysis: () => Promise<boo
   const line = HELP_LINE[es ? "es" : "en"];
   if ((heard && heard.p >= FIRST) || (empty && troubled(words) && !asksCount(words))) return { ...a, first: line };
   return heard ? { ...a, below: line } : a;
+}
+/** What half a word on the page of a place is the beginning of: "polic", "who is on the counc". */
+const SUBJECTS = [...new Set([...HOLDS.flatMap((h) => h.words.split(" ")), ..."council mayor elections trash garbage permits library minutes meetings debt graduation".split(" ")])];
+function whole(q: string): string {
+  const last = /[a-z]{3,}$/i.exec(q)?.[0].toLowerCase();
+  const word = last && !SUBJECTS.includes(last) && !isWord(last) && SUBJECTS.find((w) => w.startsWith(last));
+  return word ? q.slice(0, -last!.length) + word : q;
+}
+/** The reply for the box on the page of a place, which stays there: our own questions, what we don't have, and the one page that has exactly
+    what they asked. The list shows what Enter would, so the same reading makes both. */
+async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<boolean>, calm: boolean): Promise<Answer> {
+  const { typing } = typed, place = typed.place!, q = whole(typed.q);
+  const words = normalize(q).split(" "), terms: string[] = [], asked = { ...typed, q, typing: false }, { pick } = typed;
+  const names = typing && tokens(q).length < 5 ? whileTyping(env, typed.q, { state: place.split("/")[0] }) : undefined;
+  // "Council" is a town in Idaho, and "Parks" one in Arizona. Here they are the ones of this place.
+  const plain = about(q, { places: [] }, { few: true }), subject = plain.leftover.length ? undefined : (plain.topic ?? plain.no);
+  const bare = words.every((w) => SUBJECTS.includes(w) || /^(?:the|our|my|city|town|county|local)$/.test(w));
+  let a = await answered(env, asked, typing ? async () => false : analysis, terms), clean = false;
+  const ours = bare && subject && a.place?.id !== place && /^(?:place|choose)$/.test(a.kind) ? await answerAt(env, linkTo(place, subject.id)) : undefined;
+  if (ours && ours !== "busy") [a, clean] = [ours, true];
+  else if (a.kind !== "urgent") ({ a, clean } = await onlyUsed(env, asked, a, terms));
+  // "Schools" is a whole district, and its page would lead away from here.
+  const taught = a.kind === "place" && /^(?:the |our |my )?schools?$/i.test(q) ? a.place : undefined;
+  const shown: Answer = taught
+    ? { kind: "unsure", question: `About ${taught.name} we have:`, say: "", offers: await usual(env, taught.id, "school"), more: [], place: taught }
+    : await toTap(env, { q, pick }, a, terms, typing);
+  if (shown.kind !== "unsure" || !shown.place) return shown;
+  // "Police" by itself can be their number, their pay or what they cost, so it gets the questions. When there are none, it opens what says that.
+  const near = shown.offers?.length && !(shown.lacks && (await toTap(env, { q, pick }, a, terms, true)).offers?.length === 0);
+  const own = (link?: string) => (link?.includes("/ask/") && !periodOf(q) && (!near || tokens(q).length > 1) ? link : undefined);
+  let fits = calm && clean && (a.kind === "answer" || a.kind === "missing") ? own(a.link) : undefined;
+  let { lacks } = shown;
+  // "City council" on the page of a county that has the names of its board.
+  const held = lacks && (await answerAt(env, lacks.link));
+  if (held && held !== "busy" && held.kind === "answer") {
+    shown.offers = [{ question: held.question, link: lacks!.link }, ...(near ? shown.offers! : [])].slice(0, 4);
+    lacks = undefined;
+    if (calm) fits = own(held.link);
+  }
+  // "When is the next election": the ear heard voting, and the words themselves say what we don't have.
+  const no = a.kind === "unsure" && !lacks ? plain.no : undefined;
+  const gone = no && unheld.includes(no) ? await answerAt(env, linkTo(shown.place.id, no.id)) : undefined;
+  if (gone && gone !== "busy" && gone.kind === "missing" && gone.link) {
+    lacks = { question: gone.question, link: gone.link };
+    if (calm && !(await leftIn(env, q, gone, terms)).left.length) fits = own(gone.link);
+  }
+  // Nothing we have is near their words. What says that we don't have it claims nothing, so it opens.
+  if (!fits && calm && lacks && !near) fits = own(lacks.link);
+  const found = await names, begins = (name: string) => normalize(name).startsWith(normalize(typed.q));
+  const towns = (found?.kind === "place" && found.place ? [{ ...found.place, say: "" }, ...(found.choose ?? [])] : [])
+    .filter((p) => p.id !== place && begins(p.name) && !(bare && p.id.includes("/schools/")))
+    .slice(0, 4);
+  return { ...shown, lacks, ...(fits && { fits }), ...(towns.length && { towns }) };
 }
 /** Lets only an answer through that uses every word that carries a meaning. */
 async function onlyUsed(

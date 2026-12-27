@@ -9,7 +9,7 @@ import { onScreen } from '../here.ts';
 import { onLeaving } from '../leaving.ts';
 import { locate } from '../places.ts';
 import { begin, leave, still } from '../screen.ts';
-import { forgetHelp, lineStood, stood, withStood } from '../stood.ts';
+import { forgetHelp, lineStood, stays, stood, withStood } from '../stood.ts';
 import { fly, mark, outline } from './map.ts';
 
 const sheet = document.querySelector<HTMLElement>('#sheet')!, nexts = document.querySelector<HTMLElement>('#nexts')!, input = document.querySelector<HTMLInputElement>('#your-place')!, box = input.closest<HTMLElement>('.combo')!, hint = box.querySelector<HTMLElement>('.hint span')!;
@@ -87,9 +87,6 @@ function put(a: Answer) {
 }
 /** What the way back holds: the address of an answer, or a reply that has none. */
 type Past = { asked?: string; reply?: Answer };
-/** A number to call never stays in the way back. Whoever takes the phone next, and it can be the one somebody is afraid of, must
-    not find it there. */
-const stays = (a: Answer) => (a.kind === 'unsure' || a.kind === 'answer') && !a.help && !a.first && !a.below && !a.stood;
 function look() {
   const { top, bottom } = sheet.getBoundingClientRect();
   /* On a phone the heading has made room, so the name of the site stays above the answer. */

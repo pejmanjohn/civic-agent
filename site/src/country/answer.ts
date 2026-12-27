@@ -75,6 +75,10 @@ export interface Answer {
   };
   /** With `unsure`: what we know that we don't have, on its own page with who has it. */
   lacks?: { question: string; link: string; record?: string };
+  /** On the page of a place only: the one page that has exactly this, or that says we don't have exactly this. Every word was used, so Enter opens it. */
+  fits?: string;
+  /** While somebody types there: other places that begin with the same letters. */
+  towns?: { id: string; name: string; say?: string; link: string }[];
   /** With `unsure`: where the place itself is on the web. */
   site?: { name: string; url: string };
   /** The words were Spanish, so the numbers to call are said in Spanish. */

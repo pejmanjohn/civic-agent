@@ -19,6 +19,8 @@ interface Options {
   failed?: string;
   /** Also ask the server, once typing pauses. Its matches come first, and the list still works without them. */
   ask?: (typed: string) => Promise<Item[]>;
+  /** Nothing is shown before the server has said what is there. What it said last stays while somebody types on, and a question brings up no names. */
+  steady?: boolean;
   /** Lines that need no server, shown at the first letters and kept while the server is asked. */
   now?: (typed: string) => Item[];
   /** Somebody pressed Enter, whatever they typed. */
@@ -40,7 +42,7 @@ const make = (tag: string, props: Record<string, string> = {}, ...kids: (Node | 
 
 const flat = (text: string) => text.toLowerCase().normalize('NFD').replace(/[^\p{L}\d]+/gu, ' ').trim();
 
-export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, form = false, ask, now, asked, enter, hint }: Options) {
+export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Search did not load. Check your connection and try again.', keep = false, form = false, steady = false, ask, now, asked, enter, hint }: Options) {
   const box = input.closest<HTMLElement>('.combo')!, id = `${input.id}-list`, ghost = box.querySelector('.ghost');
   const list = make('ul', { class: 'list', role: 'listbox', id, 'aria-label': input.getAttribute('aria-label') ?? input.labels?.[0]?.textContent ?? 'Matches', hidden: '' });
   const status = make('span', { class: 'sr', role: 'status' });
@@ -120,10 +122,11 @@ export function combo(input: HTMLInputElement, { items, pick, none, failed = 'Se
   function open(everything = false) {
     whole = everything;
     if (everything) input.value = '';
-    const typed = input.value.trim(), first = answered.typed === typed ? answered.items : now?.(typed) ?? [], waiting = ask && answered.typed !== typed;
-    if (!all && !first.length) { hits = []; say(broken ? failed : 'Loading names'); }
+    const typed = input.value.trim(), waiting = ask && answered.typed !== typed, still = steady && waiting && typed.length > 1, was = still && answered.typed && (typed.startsWith(answered.typed) || answered.typed.startsWith(typed));
+    const first = !waiting || was ? answered.items : now?.(typed) ?? [];
+    if (!all && !first.length && !still) { hits = []; say(broken ? failed : 'Loading names'); }
     else {
-      const near = everything ? all! : find(all ?? [], input.value, keep ? 40 : 12);
+      const near = everything ? all! : still || (steady && !isName(typed)) ? [] : find(all ?? [], input.value, keep ? 40 : 12);
       hits = [...first, ...near.filter((n) => !first.some((f) => f.href === n.href))].slice(0, keep ? 40 : 14);
       if (hits.length) {
         list.replaceChildren(...hits.map((h, i) => {
