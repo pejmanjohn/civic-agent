@@ -2,6 +2,8 @@
    answer points at a place the search index does not know. Run after npm run build:fast.
    node scripts/check-data.mjs */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { asked, related } from '../src/answers.ts';
+import { answer } from '../src/data.ts';
 import { words } from '../src/lib/format.ts';
 
 const root = process.env.SITE_DATA ?? '../build/site', read = (p) => JSON.parse(readFileSync(`${root}/${p}`, 'utf8'));
@@ -11,6 +13,9 @@ let figures = 0; const wrong = [];
 const pages = ['answers', 'answers/us'].flatMap((folder) => (existsSync(`${root}/${folder}`) ? readdirSync(`${root}/${folder}`).filter((f) => f.endsWith('.json')).map((f) => `${folder}/${f}`) : [])).filter((f) => !/^answers\/us(-sources)?\.json$/.test(f));
 for (const file of pages) {
   const a = read(file), national = a.slug.startsWith('us/');
+  /* Under "Read next" stand other questions, and each of them once. */
+  const next = related(answer(a.slug)).map(asked);
+  if (next.length < 3 || new Set([a.question, asked(a), ...next]).size < (a.question === asked(a) ? 4 : 5)) wrong.push(`${a.slug} offers "${next.join('", "')}" next`);
   for (const [key, f] of Object.entries(a.figures)) {
     if (f.exact) continue;
     figures++;
@@ -27,4 +32,4 @@ for (const file of readdirSync(`${root}/places`)) {
   }
 }
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
-console.log(`${figures.toLocaleString('en-US')} figures match the engine's words. Every link in the answers has a page to go to.`);
+console.log(`${figures.toLocaleString('en-US')} figures match the engine's words. Every link in the answers has a page to go to, and each story offers three others.`);

@@ -66,6 +66,8 @@ const groups = [
     "test/town.test.mjs",
     "test/explore.test.mjs",
     "test/lead.test.mjs",
+    "test/new-words.test.mjs",
+    "test/months.test.mjs",
     "test/counted.test.mjs",
     "test/teach.test.mjs",
     "test/estimates.test.mjs",

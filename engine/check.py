@@ -992,6 +992,18 @@ class _Checker:
             known = system["bodies"].partition("|")[0].partition(":")[2] if system else ""
             if not councils.made(self.source) or body not in ({council.tidy(known)} if known else {row["title"] for row in self.source.entries}):
                 self.fix("adapter", *self.in_source('"body"'), "This isn't what the city calls its council.", "Take \"body\" out. The program fills it in.")
+        if councils.made(self.source) and system["system"] == "agendacenter":
+            self._agenda_headline()
+
+    def _agenda_headline(self):
+        """It says when a council meets, and only agendas stand behind it. So it may say what follows from the rows, and nothing about a calendar that nobody read."""
+        said, day = self.meta.get("headline"), str(self.meta.get("retrieved"))
+        try:
+            ours = council.by_agendas("", "", registry.place(self.source.place).name, self.source.entries, day)
+        except ValueError:
+            return          # A row without a real day has its own line.
+        if said and (not ours or said.get("answers") != ours["answers"]):
+            self.fix("adapter", *self.in_source('"answers"'), "The headline says something that these agendas don't.", f"Run ./civic councils {self.source.place}. It reads the page again and writes the headline.")
 
     def _same_site(self, row):
         """Does this item link to the website of its own document? On a website that many people share, that says nothing."""

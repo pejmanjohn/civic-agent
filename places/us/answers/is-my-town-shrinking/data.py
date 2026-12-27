@@ -50,6 +50,7 @@ def towns(db: Database):
     percent = dict(unit="percent", source_id=SOURCE, status="estimated")
     big, small = "y2020 >= 100000", "y2020 < 1000"
     illinois, indiana = "state = 'il'", "state = 'in'"
+    hidden = db.figure(TOWNS + "SELECT COUNT(*) FROM towns JOIN places p ON p.id = towns.id WHERE p.lat IS NULL", period="2025", **count)
     return {
         "added": db.figure(f"SELECT (({COUNTRY}) - ({COUNTRY})) / 1e6", "2025", "2020", unit="index", period=TOWN_YEARS, source_id=SOURCE, status="estimated"),
         "fewer": db.figure(share("y2025 < y2020"), period=TOWN_YEARS, **percent),
@@ -58,7 +59,7 @@ def towns(db: Database):
         "far": db.figure(TOWNS + f"SELECT COUNT(*) FROM towns WHERE ABS(y2025 / y2020 - 1) > {FAR / 100}", period=TOWN_YEARS, **count),
         "far_down": db.figure(TOWNS + f"SELECT COUNT(*) FROM towns WHERE y2025 / y2020 - 1 < -{FAR / 100}", period=TOWN_YEARS, **count),
         "without_far": db.figure(share("y2025 < y2020", f"ABS(y2025 / y2020 - 1) <= {FAR / 100}"), period=TOWN_YEARS, exact=True, **percent),
-        "no_dot": db.figure(TOWNS + "SELECT COUNT(*) FROM towns JOIN places p ON p.id = towns.id WHERE p.lat IS NULL", period="2025", **count),
+        **({"no_dot": hidden} if hidden.value else {}),
         "two_people": db.figure("SELECT 100.0 * SUM(CASE WHEN id IN ('tx', 'fl') THEN value END) / (" + COUNTRY + ") FROM f "
                                 "WHERE kind = 'state' AND measure = 'about-population/population' AND period = '2020'", "2020", period="July 2020", **percent),
         "two_growth": db.figure(f"SELECT 100.0 * SUM(CASE WHEN period = '2025' THEN value ELSE -value END) / (({COUNTRY}) - ({COUNTRY})) FROM f "
@@ -83,7 +84,7 @@ def towns(db: Database):
     }
 
 
-def charts(db: Database) -> dict[str, Chart]:
+def charts(db: Database, hidden: bool) -> dict[str, Chart]:
     parts = db.rows(TOWNS + "SELECT " + ", ".join(f"100.0 * SUM({where}) / COUNT(*) AS p{i}" for i, (_, where) in enumerate(PARTS)) + " FROM towns")[0]
     mapped = db.rows(TOWNS + "SELECT s.name, towns.state, SUM(y2025 < y2020) AS fewer, 100.0 * SUM(y2025 < y2020) / COUNT(*) AS share, COUNT(*) AS n FROM towns "
                      "JOIN places s ON s.id = towns.state GROUP BY towns.state ORDER BY s.name")
@@ -98,7 +99,7 @@ def charts(db: Database) -> dict[str, Chart]:
         "main": Chart("dotmap", "Every city and town, and whether it got smaller from 2020 to 2025", "percent",
                       [Series("Got smaller", [Point(r["name"], r["share"], link="/" + r["state"], more=[f"{r['fewer']:,} of {r['n']:,} cities and towns" if r["n"] > 1 else "It counts as one city"]) for r in mapped])], [SOURCE],
                       noun="State", sides=["Got smaller", "Same size or grew"], dots=dots,
-                      note="One dot for each place, whatever its size. We have no location for {no_dot} of them, so they aren't on the map."),
+                      note="One dot for each place, whatever its size." + (" We have no location for {no_dot} of them, so they aren't on the map." if hidden else "")),
         "amounts": Chart("shares", "How much each city and town changed from 2020 to 2025", "percent",
                       [Series("Share of cities and towns", [Point(name, parts[f"p{i}"], highlight=i < 3) for i, (name, _) in enumerate(PARTS)])], [SOURCE],
                       noun="Change", note="The blue parts are the places that got smaller. Each city or town counts once, whatever its size."),
@@ -210,4 +211,5 @@ def said_in_words(db: Database) -> None:
 
 def build(db: Database) -> PageData:
     said_in_words(db)
-    return PageData("people", towns(db), charts(db), {"my-town": my_town(db)})
+    figures = towns(db)
+    return PageData("people", figures, charts(db, "no_dot" in figures), {"my-town": my_town(db)})

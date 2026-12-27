@@ -160,11 +160,13 @@ def _council_of(read) -> str:
 
 
 def _agendas(place, system, today):
-    read = agendacenter.read(system["page"], today, today - timedelta(council.BACK), council.AHEAD)
+    read = agendacenter.read(system["page"], today, today - timedelta(council.BACK), council.AHEAD, here=place.name)
     rows = agendacenter.rows(place, read, today)
     body = _council_of(read)
     if not rows:
-        raise council.Stopped("nothing on its agenda page is from the last months or for the next ones")
+        raise council.Stopped("no agenda on its page is from the last months or for the next ones")
+    if not lit(place.id) and not any(council.is_council(r["title"], place.name) and r["status"] != "cancelled" for r in rows):
+        raise council.Stopped("no agenda on its page is surely one of the council's own")
     changed = council.write(place, system, body, read, council.Rows([], rows, [], [], council.Counter()), today, ("meetings",))
     return Day(place.id, changed, "", read.asked, {}, {"meetings": len(rows)})
 
@@ -222,11 +224,17 @@ def reread(folder, today: date, was: dict[str, dict], was_votes: set[tuple], mos
     new = {id: r for id, r in ours.items() if id in touched or any(r[k] != was.get(id, {}).get(k) for k in SAME)}
     since, unread = today - timedelta(council.BACK), 0
     if system["system"] == "agendacenter":
-        read = agendacenter.read(system["page"], today, since, council.AHEAD)
+        read = agendacenter.read(system["page"], today, since, council.AHEAD, here=place.name)
         theirs = {r["id"]: r for r in agendacenter.rows(place, read, today)}
+        meta = json.loads((folder / "source.json").read_text(encoding="utf-8"))
+        newest = max((int(id.removeprefix("meeting-")) for id in ours if id[8:].isdigit()), default=0)
         ask = {id: r for id, r in (new or ours).items() if r["date"] >= since.isoformat()}
-        calls, says = _council_of(read), json.loads((folder / "source.json").read_text(encoding="utf-8")).get("body", "")
+        calls, says = _council_of(read), meta.get("body", "")
         named = [f"source.json: the site calls its council \"{calls[:80]}\""] if says != council.tidy(calls) else []
+        week = (today + timedelta(council.AHEAD - 7)).isoformat()
+        named += [f"{id}: it is on the page and not here" for id in sorted(theirs.keys() - ours.keys()) if int(id[8:]) < newest and theirs[id]["date"] <= week]          # A higher number, or a later day, may have come since.
+        if (meta.get("headline") or {}).get("answers", "").endswith(council.NOT_OUT) and not (council.by_agendas("", "", place.name, list(theirs.values()), today.isoformat(), read.unsure) or {}).get("answers", "").endswith(council.NOT_OUT):
+            named.append("source.json: the headline says that no agenda is out, and one is there, or something that may be one")
         return Again(len(ask), named + _differ(ask, theirs, today, True), len(new) - len(new.keys() & ask.keys()))
     ids, body = [int(b.partition(":")[0]) for b in system["bodies"].split("|")], system["bodies"].split("|")[0].partition(":")[2]
     meeting = lambda r: r["where"].partition(",")[0].removeprefix("meeting ")

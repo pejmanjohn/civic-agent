@@ -584,7 +584,11 @@ async function districtsOf(
     };
   let known = false;
   if (lived && !teach?.length && !(await runsItsSchools(db, city.id)))
-    return { places: [], missing: `${toldAll(called!, lived)} We have no numbers for them yet.`, city: city.id };
+    return {
+      places: [],
+      missing: `${toldAll(called!, lived)} ${(await Promise.all(lived.map((d) => runsItsSchools(db, d.id)))).every(Boolean) ? `The numbers are those of ${lived.map((d) => d.name.replace(/[’']s? school system$/, "")).join(" and ")}, so ask for each of them by its name.` : "We have no numbers for them yet."}`,
+      city: city.id,
+    };
   if (teach?.length && !(await runsItsSchools(db, city.id))) {
     const near = named.filter((p) => p.id.startsWith(home + "/"));
     // Nobody counts the people in Billings's own district, so it isn't on the list.

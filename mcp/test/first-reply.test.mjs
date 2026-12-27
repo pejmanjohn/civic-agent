@@ -285,7 +285,7 @@ test("nobody's member of Congress, mayor or vote is guessed", async () => {
   assert.match(vote.summary, /^We don’t have the votes on bills in the legislature of New Mexico\./);
   assert.equal(vote.place.id, "nm");
   const council = await ask("how did the milwaukee common council vote on the city sales tax");
-  assert.match(council.summary, /^We don’t have council votes in Milwaukee, Wisconsin\./);
+  assert.match(council.summary, /^We don’t have votes in public meetings in Milwaukee, Wisconsin\./);
 });
 test("the place somebody means comes first, and two that fit are both offered", async () => {
   const first = async (query) => (await ask(query)).place?.id;

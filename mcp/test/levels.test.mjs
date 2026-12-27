@@ -116,22 +116,24 @@ test("no link that somebody passes on names a district with only a few homes of 
   assert.deepEqual(forLinks(teaching("az/parker")), ["az/schools/parker"]);
 });
 
-test("the land says the same: every town that lies in two districts is told both, and no other", () => {
-  // registry/main_schools.py knows it another way, for the receipts: by who has nine tenths of the town's land in each layer, or by Illinois's own tax rates.
+test("the receipts say the same: every town that lies in two districts is told both, and no other", () => {
+  // registry/main_schools.py knows it another way, for the receipts: by where more than half of the people live in each layer, or by Illinois's own tax rates.
   let both = 0, divided = 0;
   const odd = [];
   for (const line of read("main-schools.tsv").trimEnd().split("\n").slice(1)) {
     const [town, schools, mark] = line.split("\t"), pair = schools.split("|").map((id) => places.get(id));
     if (pair.length !== 2) continue;
     const is = lie(pair);
-    if (is.both && is.lower.length === 1) both++;
+    // Santa Cruz City's district has all grades at home, and only the upper ones for Capitola.
+    const roles = schools.split("|").map((id) => teaching(town).filter((r) => r.id === id).map((r) => r.grades)), layers = (a, b) => roles[a].includes("lower") && roles[b].includes("upper");
+    if ((is.both && is.lower.length === 1) || layers(0, 1) || layers(1, 0)) both++;
     // Two for all grades, and a home has one of them: half of Excelsior Township in Michigan is in each. A receipt says "or" there. Illinois's own table has two such numbers in one
     // row for a few cities, and those go without a name.
     else if (is.whole.length === 2 && ["or", "stranger"].includes(mark)) divided++;
     else odd.push(town);
   }
   assert.deepEqual(odd, []);
-  assert.ok(both > 500 && divided > 400, `${both} towns with both, and ${divided} that two districts divide`);
+  assert.ok(both > 900 && divided > 300, `${both} towns with both, and ${divided} that two districts divide`);
   // The number 203 was Naperville's for this list, and Elwood is forty miles away.
   assert.match(read("main-schools.tsv"), /^il\/elwood\til\/schools\/elwood\b/m);
 });
@@ -153,4 +155,11 @@ test("a school district that is named after a county is no county", () => {
 test("a district that has all grades for some homes is never said to have only the upper ones", () => {
   const all = livedOf("ca/santa-rosa", [{ id: "ca/schools/a", name: "", people: 178, grades: "upper" }, { id: "ca/schools/a", name: "", people: 70, grades: "lower" }, { id: "ca/schools/b", name: "", people: 108, grades: "lower" }], [{ id: "ca/schools/a", name: "Santa Rosa City Schools" }, { id: "ca/schools/b", name: "Rincon Valley School District" }]);
   assert.equal(theOthers("Santa Rosa", all, "ca/schools/a"), "Some people in Santa Rosa belong to Santa Rosa City Schools. Most live in two: Rincon Valley School District for the lower grades and Santa Rosa City Schools for the upper grades.");
+});
+
+test("a town whose children go to two other towns names both", () => {
+  // Monroe, Massachusetts, has 118 people and no school. Nobody was named there.
+  const all = lived("ma/monroe-town");
+  assert.deepEqual(all.map((d) => [d.id, d.level]).sort(), [["ma/florida-town", "lower"], ["ma/north-adams", "upper"]]);
+  assert.match(toldAll("Monroe", all), /^Every home in Monroe is in two school districts: Florida’s school system for the lower grades, and North Adams’ school system for the upper grades\.$/);
 });

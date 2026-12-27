@@ -10,7 +10,7 @@ Their questions are ordinary facts of life:
 - What is the state spending more on than it used to? What is rising faster than inflation?
 - How much are we spending on police? Is crime going up?
 - Are my taxes going up faster than my pay?
-- We spend more on schools. Are kids doing better? We spend more on homelessness. Are there fewer homeless people?
+- Are kids doing better in school? Are there fewer homeless people?
 
 So a question can be simple. What makes the page worth reading is an answer they could not get cleanly anywhere else. Every page about money over time follows these rules:
 
@@ -34,6 +34,20 @@ We hold data nobody else has put together: 7.8 million state payments since 2013
 3. **It is true, and we can prove it.** It survives a second calculation, the notes table, and an honest search for a boring explanation: a coding change, a merged agency, a missing filing, a tiny population, a one-time payment, a pass-through, inflation.
 4. **It leads somewhere.** It raises the next three questions, and our data can answer them. That is what makes a page worth ten minutes.
 5. **It is fair.** The people and places in it would call it accurate, even if they do not like it.
+
+**Listen to the first line as somebody from the other side.** "We spend more on schools. Are kids doing better?" was true, and in December 2026 six of six test readers took it for the work of a taxpayer group, whatever they vote themselves. The same facts with the score first, and the money as one of the things that changed, sounded like nobody. So open with the result, and put what may have caused it among the other things that may have.
+
+**Ask nothing in large type that the page can't answer.** "So why did it fall? These records don't say." A reader said: "OK, then why ask." Say what the records show, and where they stop. A test holds the stories about the country to that.
+
+## What our records can't answer, and one source that could
+
+Each is a job for somebody. Bring the source in first, with its page and its date, and then the sentence. Until then the story says where the records stop.
+
+| Story | Not answered | One source that would |
+|---|---|---|
+| [Is crime going up?](../places/us/answers/is-crime-going-up/page.md) | Why violent crime fell after 1991. For the rise in 2020 and the fall since, we know of no source that settles it | Steven Levitt, [Understanding Why Crime Fell in the 1990s](https://www.aeaweb.org/articles?id=10.1257/089533004773563485), Journal of Economic Perspectives, 2004. Other scholars doubt parts of it, so name what is disputed |
+| [Is my town growing or shrinking?](../places/us/answers/is-my-town-shrinking/page.md) | Why people leave places that shrink, and why deaths outnumber births there | U.S. Department of Agriculture, [Nonmetropolitan Outmigration Counties](https://www.ers.usda.gov/media/8541/err-107.pdf), 2010. It is about counties outside cities, from 1988 to 2008 |
+| [Are kids doing better in school?](../places/us/answers/are-students-doing-better/page.md) | How much of Mississippi's gain came from its reading law | Noah Spencer, [Comprehensive early literacy policy and the "Mississippi Miracle"](https://www.sciencedirect.com/science/article/abs/pii/S027277572400092X), Economics of Education Review, 2024. Others have doubts, too. Why scores slipped before the pandemic: we know of no source that settles it |
 
 ## Good hunting
 

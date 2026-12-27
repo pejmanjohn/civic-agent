@@ -1,6 +1,7 @@
 """A council read from its city's own meeting system: what may be said, what must be left out, and what stops the day."""
 import csv
 import gzip
+import html
 import io
 import json
 import shutil
@@ -784,15 +785,216 @@ class AgendaCenter(City):
         self.assertEqual(self.run_it().stopped, "")
         rows = [(r["date"], r["title"], r["text"], r["status"], r["url"]) for r in self.rows("meetings")]
         self.assertEqual(rows, [("2027-01-05", "Town Council", "A special meeting. The agenda is out.", "planned", "https://www.riverton.gov/AgendaCenter/ViewFile/Agenda/_01052027-9"),
-                                ("2026-12-01", "Town Council", "The agenda and the minutes are out.", "done", "https://www.riverton.gov/AgendaCenter/ViewFile/Minutes/_12012026-8")])
-        self.assertEqual(self.slept, [25.0])
+                                ("2026-12-01", "Town Council", "The agenda is out, with minutes beside it.", "done", "https://www.riverton.gov/AgendaCenter/ViewFile/Minutes/_12012026-8")])
+        self.assertEqual(self.slept, [25.0, 25.0])          # Before the page, and before a look at the agenda that is still to come.
         self.assertEqual(self.run_it().changed, [])
 
-    def test_two_agendas_for_one_evening_are_one_line(self):
-        place = mock.Mock(id="ct/ledyard-town")
-        meet = lambda id, day="2027-01-04", note="public hearing", body="Select Board": council.Meeting(id=id, body=body, council=True, date=day, time="", room="", note=note, agenda_out=True, url=f"https://www.riverton.gov/{id}")
-        read = council.Council([], [meet(1848), meet(1849), meet(1850, body="Planning Board"), meet(1851, note=""), meet(1852, day="2027-01-05")], [])
-        self.assertEqual([r["id"] for r in agendacenter.rows(place, read, TODAY)], ["meeting-1849", "meeting-1850", "meeting-1851", "meeting-1852"])
+    def page(self, *rows, board="County Council"):
+        """One board's part of the page. Each row is (number, day, what the clerk calls it), and "minutes" when they are out."""
+        link = lambda kind, id, day, words: f'<a href="/AgendaCenter/ViewFile/{kind}/_{day[5:7]}{day[8:]}{day[:4]}-{id}" aria-label="{html.escape(words)}. View {kind}">{html.escape(words)}</a>'
+        return f"<h2>{board}</h2><table>" + "".join(f'<tr class="catAgendaRow"><td><p>{link("Agenda", id, day, words)}</p></td><td class="minutes">{link("Minutes", id, day, words) if more else ""}</td></tr>' for id, day, words, *more in rows) + "</table>"
+
+    def read(self, *rows, board="County Council", here="Luzerne County"):
+        found, unsure = agendacenter.meetings(self.page(*rows, board=board), "https://x.gov", here)
+        return [(r["id"][8:], r["text"]) for r in agendacenter.rows(mock.Mock(id="pa/luzerne-county"), council.Council([], found, []), TODAY)], unsure
+
+    def test_two_meetings_on_one_day_are_two_lines_with_their_names(self):
+        day = "2026-12-15"
+        self.assertEqual(self.read((3047, day, "County Board Meeting - Additional Agenda Added"), (3048, day, "Commissioner Worksession"), board="Anoka County Board of Commissioners", here="Anoka County")[0],
+                         [("3047", "The agenda is out."), ("3048", "A work session. The agenda is out.")])
+        self.assertEqual(self.read((1979, day, "Regular City Council Meeting Agenda (6:00 PM)"), (1980, day, "City Council Clarification Meeting Agenda (5:30 PM)"), (1981, day, "Special City Council Meeting Agenda (4:00 PM)"), board="City Council", here="Pocatello")[0],
+                         [("1979", "The agenda is out."), ("1980", "A clarification meeting. The agenda is out."), ("1981", "A special meeting. The agenda is out.")])
+        self.assertEqual(len(self.read((5063, day, "Luzerne County Council Public Hearing (2026 Budget Amendment) 610"), (5064, day, "Luzerne County Council Public Hearing (2026 Budget Amendment) 605"))[0]), 2)
+
+    def test_a_newer_edition_of_one_agenda_stands_for_all_of_them(self):
+        day = "2026-12-08"
+        self.assertEqual(self.read((5062, day, "Luzerne County Council Voting Session"), (5069, day, "Luzerne County Council Voting Session UPDATED AGENDA and PACKET"))[0], [("5069", "A voting session. The agenda is out.")])
+        self.assertEqual(self.read((5010, day, "Work Session AGENDA ONLY"), (5011, day, "Work Session AGENDA and PACKET"), (5012, day, "Work Session (revised 12-7-26)"))[0], [("5012", "A work session. The agenda is out.")])
+        self.assertEqual(self.read((5010, day, "County Commission Meeting (PDF)"), (5011, day, "County Commission Meeting - Amendment 1 (PDF)"), (5012, day, "County Commission Meeting - Amendment 2 (PDF)"), board="County Commissioners")[0], [("5012", "The agenda is out.")])
+        self.assertEqual(self.read((1, day, "Board of Selectmen"), (2, day, "Board of Selectmen - Revised"), (3, day, "Board of Selectmen - 2nd Revision"), (4, day, "Board of Selectmen - 3rd Revision"), board="Select Board")[0], [("4", "The agenda is out.")])
+        self.assertEqual(self.read((5010, day, "Regular Meeting Agenda (PDF)"), (5011, day, "Regular Meeting Agenda Addendum"))[0], [("5010", "The agenda is out.")])          # The addendum alone isn't the agenda.
+        self.assertEqual(self.read((5, day, "Regular Meeting", "minutes"), (6, day, "Regular Meeting REVISED"))[0], [("5", "The agenda is out, with minutes beside it.")])
+        self.assertEqual(self.read((7, "2027-01-05", "Regular Meeting Agenda"), (8, "2027-01-05", "Regular Meeting Notice of Cancellation (PDF)"))[0], [("8", "The city says it won't take place as planned.")])
+
+    def test_only_an_agenda_is_called_one(self):
+        """All of these stood on a council's page. The first ones are from residents, and no link of ours may open them."""
+        day = "2026-12-17"
+        for words in ("PUBLIC COMMENT EMAIL Quellish", "PULIC COMMENT EMAIL Quellish", "PUBLIC COMMENT LETTER Quellish", "PUBLIC COMMENT HANDOUT Quellish", "PUBLIC COMMENT EMAIL AGENDA ITEM Quellish", "Council Work Session HANDOUT Quellish Photos",
+                      "Luzerne County Council Voting Session UPDATED DOCUMENT Proposed FY2027 Budget Amendments", "Luzerne County Council Work Session ADDITIONAL PROPOSED BUDGET AMENDMENTS (Quellish)", "Luzerne County Council Voting Session ADDED ITEM Ordinance",
+                      "Luzerne County Council Voting Session UPDATED Proclamations", "Committee Interview Session APPLICANT LIST with TIME SLOTS", "Meeting Documents_Revised", "Public Hearing Notice (PDF)", "Hybrid City Council Public Meeting Notice (with link)", "Notice of Potential Quorum",
+                      "Council Organizational Mtg Resolutions", "Operational and Organizational Efficiency Assessment (Joint Meeting/ County Council & School Board)", "Virtual Meeting Participation for the County Council Meeting",
+                      "County Council Agendas, Minutes and Packets are now available via Open Gov.", "County Council Meeting (DATE CHANGED)", "Non-Public", "Special Town Meeting and Public Hearing", "Quellish Town Hall Reception", "Meeting RESCHEDULED to June 25", "Council Meeting Minutes", "Joint Review Board Meeting", "Agenda - Meeting of Members of the Area Economic Development Corporation", "City Council Finance Committee Agenda", ""):
+            self.assertEqual(self.read((1, day, words))[0], [], words)
+
+    def test_an_agenda_with_something_from_residents_stays_out(self):
+        for words in ("Council Agenda and Public Comment Emails Quellish", "Council Agenda, Letter from Quellish", "Council Agenda & Written Testimony", "Council Agenda with Handouts", "Regular Meeting - AMENDED to include letter from Quellish", "Council Agenda + Applications", "Council_Agenda_and_Emails", "Council Agenda and E\u2011mails", "Council Agenda and Public Coment Quellish", "Council Agenda & Quellish", "Council Agenda + Quellish Variance",
+                      "Council Agenda / Statements of Residents", "Cancelled - Council Agenda and Petition of Quellish"):
+            for day in ("2026-12-17", "2027-01-05"):
+                self.assertEqual(self.read((1, day, words))[0], [], words)
+            self.assertEqual(self.read((1, "2026-12-17", words, "minutes"))[0], [], words)
+
+    def test_unusual_words_stand_only_where_a_topic_belongs(self):
+        for words in ("Special Meeting with Jane Doe", "Council Work Session - Boards & Commission Interviews", "Public Hearing (2026 Budget Amendment Sheriff) 555", "Rate Study Workshop Agenda", "Property Tax Increase Public Hearing", "Public Hearing Water Line Replacement",
+                      "Council Meeting Agenda, Bill List & Ordinances (PDF)", "Mayor and County Council Meeting", "The County Council will meet in Regular Session on Monday", "This is a Regular Meeting of Mayor and Council 12-17-2026", "Council Agenda (with zoom link)", "Agenda and Complete Packet for the Regular County Council Meeting", "Joint Meeting of the County Council & Orem City Council", "Meeting at the Aviation Center"):
+            self.assertEqual(len(self.read((1, "2026-12-17", words))[0]), 1, words)
+
+    def test_a_word_in_the_name_of_the_board_is_not_the_kind_of_meeting(self):
+        for board in ("Local Emergency Planning Committee", "Budget Committee", "Zoning Hearing Board", "Joint Law Enforcement Council", "Metropolitan Planning Organization"):
+            self.assertEqual(self.read((1, "2027-01-05", board + " Meeting"), board=board)[0], [("1", "The agenda is out.")], board)
+        self.assertEqual(self.read((1, "2027-01-05", "Regular Commission Meeting"), board="Commissioners")[0], [("1", "The agenda is out.")])
+        self.assertEqual(self.read((1, "2027-01-05", "1.5.2027 BOCC Special Meeting Agenda (PDF)"), board="Board of County Commissioners Regular and Special Meetings")[0], [("1", "A special meeting. The agenda is out.")])
+        self.assertEqual(self.read((1, "2027-01-05", "School Committee Negotiation Subcommittee Agenda"), board="School Committee")[0], [])
+        self.assertEqual(self.read((1, "2027-01-05", "MPIC Meeting"), board="Planning Board")[0], [])
+        self.assertEqual(len(self.read((1, "2027-01-05", "BOCC Work Session Agenda"), board="Board of County Commissioners Work Session")[0]), 1)
+        self.assertEqual(len(self.read((1, "2027-01-05", "Board of Selectmen - TAX CLASSIFICATION HEARING AGENDA"), board="Board of Selectmen")[0]), 1)
+        self.assertEqual(len(self.read((1, "2027-01-05", "PB Meeting"), (2, "2027-01-06", "Planning Board Meeting"), board="Planning Board")[0]), 2)
+        self.assertEqual(self.read((1, "2027-01-05", "Library Board of Trustees Meeting"), board="Public Library")[0], [])          # Nobody can say whose this is.
+
+    def test_what_may_be_an_agenda_leaves_the_question_open(self):
+        for words, unsure in (("Council Meeting Documents", True), ("Public Hearing Notice (PDF)", True), ("", True), ("PUBLIC COMMENT EMAIL Quellish", False), ("Notice of Possible Quorum - Christmas Party", False), ("2027 Meeting Dates (PDF)", False)):
+            self.assertEqual(self.read((1, "2026-12-17", words)), ([], "2026-12-17" * unsure), words)
+
+    def test_a_row_with_two_days_stays_out(self):
+        """Tuttle's page had its meeting of November 9 under November 6."""
+        for words in ("City Council Meeting Agenda Monday, November 9, 2026", "11-9-2026 Council Agenda", "Nov. 9 Council Agenda", "2026.11.09 Council Agenda", "11/09/26 Council Agenda"):
+            self.assertEqual(self.read((1, "2026-11-06", words)), ([], "2026-11-06"), words)
+            self.assertEqual(self.read((1, "2026-11-09", words)), ([("1", "The agenda is out.")], ""), words)
+        self.assertEqual(self.read((1, "2027-01-07", "County Council December 2026 Meeting"))[0], [])
+        self.assertEqual(len(self.read((1, "2026-12-07", "County Council December 2026 Meeting"))[0]), 1)
+        for words in ("Council Voting Session (revised 9-6-26)", "Council Meeting (formerly 2.24.26)", "Council Budget Meeting No. 5"):
+            self.assertEqual(len(self.read((1, "2026-11-09", words))[0]), 1, words)
+
+    def test_materials_are_the_agenda_only_where_the_site_made_one(self):
+        page = self.page((1, "2026-12-07", "City Council Regular Meeting Materials"), board="City Council")
+        self.assertEqual(agendacenter.meetings(page, "https://x.gov"), ([], "2026-12-07"))
+        self.assertEqual(len(agendacenter.meetings(page.replace('-1" aria', '-1?html=true" aria'), "https://x.gov")[0]), 1)
+
+    def test_an_empty_page_of_the_agenda_tool_is_no_agenda(self):
+        """Rahway, New Jersey made a page for every meeting of 2027 in advance. Until somebody writes on one it says "Agenda - 01/04/2027" and nothing else."""
+        built = lambda *rows, **more: self.page(*rows, **more).replace('" aria', '?html=true" aria')
+        rows = [(1, "2027-01-04", "Reorganization Meeting"), (2, "2027-01-11", "Regular Meeting"), (3, "2026-12-21", "Regular Meeting"), (4, "2026-12-01", "Regular Meeting")]
+        empty = "<html><head><title>Agenda - 01/04/2027</title><style>p {}</style></head><body><h1>Agenda - 01/04/2027</h1><script>go()</script></body></html>"
+        def get(address, most, wait=30):
+            self.opened.append(address)
+            return self.rules if address.endswith("robots.txt") else empty if "html=true" in address and "-2?" not in address else empty.replace("</h1>", "</h1>1. Call to order") if "html=true" in address else built(*rows)
+        with mock.patch.object(agendacenter, "_get", get):
+            read = agendacenter.read("https://www.riverton.gov/AgendaCenter", TODAY, date(2026, 10, 25))
+        made = {r["id"]: (r["text"], r["status"], r["url"]) for r in agendacenter.rows(mock.Mock(id="nj/rahway"), read, TODAY)}
+        self.assertEqual(made["meeting-1"], ("A reorganization meeting. The agenda isn't out yet.", "planned", "https://www.riverton.gov/AgendaCenter"))
+        self.assertEqual(made["meeting-2"][0], "The agenda is out.")
+        self.assertNotIn("meeting-3", made)             # Over for three days, no look left for it, and this town has empty ones.
+        self.assertIn("meeting-4", made)
+        self.assertEqual((read.asked, self.slept), (4, [25.0] * 3))          # Two looks, each after the pause that the site asks for.
+        self.assertEqual(council.by_agendas("Rahway", "council", "Rahway", [{"title": "City Council", **r} for r in ({"date": "2027-01-04", "status": "planned", "text": made["meeting-1"][0]}, {"date": "2027-01-11", "status": "planned", "text": made["meeting-2"][0]})], "2026-12-24")["answers"],
+                         "Monday, January 4. The agenda isn't out yet.")
+
+    def test_what_the_agenda_tool_says_when_there_is_none(self):
+        for page, there in (("Agenda - 12/17/2026", False), ("Agenda - 12/17/2026 1. There Is No Agenda Available For This Meeting. Please View Minutes.", False), ("Agenda - 12/17/2026 1. No Agenda There is no agenda available for this meeting. Please review the minutes.", False),
+                            ("Agenda - 12/17/2026 1. Agenda Documents: TB Agenda.pdf 2. No Agenda There is no agenda available for this meeting. Please review the minutes.", True), ("Agenda - 12/17/2026 1. Call to order", True)):
+            with mock.patch.object(agendacenter, "_get", lambda *_: f"<body>{page}</body>"):
+                self.assertEqual(agendacenter.written("https://x.gov/a"), there, page)
+
+    def test_a_site_that_stumbles_during_a_look_keeps_yesterdays_record(self):
+        for error in (urllib.error.HTTPError("https://x.gov", 500, "", {}, None), urllib.error.HTTPError("https://x.gov", 429, "", {}, None), TimeoutError(), ConnectionResetError()):
+            def get(address, *_):
+                if "html=true" in address:
+                    raise error
+                return self.rules if address.endswith("robots.txt") else PAGE
+            with mock.patch.object(agendacenter, "_get", get):
+                self.assertRegex(self.run_it().stopped, "the site (?:said|didn't answer)")
+        with mock.patch.object(agendacenter, "_get", mock.Mock(side_effect=urllib.error.HTTPError("https://x.gov", 404, "", {}, None))):
+            self.assertFalse(agendacenter.written("https://x.gov/a"))
+
+    def test_minutes_of_a_meeting_to_come_are_no_agenda(self):
+        """Inglewood, California had both for January 7, 2027, and the file said that there will be no meeting."""
+        page = self.page((1, "2027-01-07", "January 7, 2027", "minutes"), (2, "2026-12-15", "December 15, 2026", "minutes"))
+        with mock.patch.object(agendacenter, "_get", lambda address, *_: self.rules if address.endswith("robots.txt") else page):
+            read = agendacenter.read("https://www.riverton.gov/AgendaCenter", TODAY, date(2026, 10, 25), here="Luzerne County")
+        self.assertEqual(([m.id for m in read.meetings], read.unsure), ([2], "2027-01-07"))
+
+    def test_a_new_calendar_tells_the_agent_only_what_the_page_shows(self):
+        said = lambda *rows: "\n".join(self.told(*rows))
+        done, coming, odd = (1, "2026-12-15", "Council Meeting"), (2, "2027-01-05", "Council Meeting"), (3, "2027-01-12", "Public Hearing Notice")
+        self.assertRegex(said(done), "No agenda for a coming meeting of .+ is out yet")
+        self.assertNotRegex(said(done, coming), "No agenda for|isn't|not be an agenda")
+        self.assertIn("may not be an agenda", said(done, odd))
+        self.assertIn("2027-01-05  Town Council: The city says it won't take place as planned.", said(done, (2, "2027-01-05", "Council Meeting - Cancelled")))
+        for some in ((done,), (done, coming), (done, odd)):
+            self.assertNotRegex(said(*some), "on its calendar yet|next meeting")
+
+    def told(self, *rows):
+        from engine import new, registry
+        shutil.rmtree(self.places / "ct/ledyard-town", ignore_errors=True)
+        with mock.patch.object(agendacenter, "_get", lambda address, *_: self.rules if address.endswith("robots.txt") else self.page(*rows, board="Town Council")), mock.patch.object(new, "date", mock.Mock(today=lambda: TODAY)):
+            return new._by_program(registry.place("ct/ledyard-town"), "meetings")
+
+    def test_a_year_of_empty_pages_is_not_opened_page_by_page(self):
+        rows = [(n, f"2027-01-{n + 1:02}", f"Regular Meeting No. {n}") for n in range(1, 20)]
+        page = self.page(*rows).replace('" aria', '?html=true" aria')
+        with mock.patch.object(agendacenter, "_get", lambda address, *_: (self.opened.append(address), self.rules if address.endswith("robots.txt") else "Agenda - 01/04/2027" if "html=true" in address else page)[1]):
+            read = agendacenter.read("https://www.riverton.gov/AgendaCenter", TODAY, date(2026, 10, 25))
+        self.assertEqual((len(read.meetings), sum("html=true" in a for a in self.opened), read.unsure), (agendacenter.LOOKS, agendacenter.LOOKS, "2027-01-20"))
+
+    def test_a_page_without_the_council_makes_no_new_record(self):
+        with mock.patch.object(agendacenter, "_get", lambda address, *_: "" if address.endswith("robots.txt") else self.page((1, "2027-01-05", "Planning Board Agenda"), board="Planning Board")):
+            self.assertIn("surely one of the council's own", self.run_it().stopped)
+
+    def test_a_meeting_that_will_not_be_held_is_never_planned(self):
+        for words in ("There will not be a County Council Work Session Meeting", "Council Work Session <CANCELLED>", "NO COUNCIL MEETING", "County Council Meeting will not be held", "No County Council", "NO COUNTY COUNCIL - HOLIDAY", "Council Meeting HAS BEEN CANCELED"):
+            self.assertEqual(self.read((1, "2026-12-17", words))[0], [], words)
+            self.assertRegex(self.read((1, "2027-01-05", words))[0][0][1], r"^(?:A work session\. )?The city says it won't take place as planned\.$")
+
+        for words in ("No County Council action on Quellish", "NO on rezoning, County Council, Quellish", "Quellish: this is not a County Council matter", "Quellish appeal cancelled", "Cancelled - letter of Quellish to the County Council"):
+            self.assertNotIn("cancelled", [r["status"] for r in self.made((1, "2027-01-05", words))], words)
+        self.assertEqual([r["url"] for r in self.made((1, "2027-01-05", "County Council Meeting - Cancelled"))], ["https://x.gov/AgendaCenter"])          # Never the file.
+
+    def made(self, *rows):
+        found, _ = agendacenter.meetings(self.page(*rows), "https://x.gov", "Luzerne County")
+        return agendacenter.rows(mock.Mock(id="pa/luzerne-county"), council.Council([], found, []), TODAY)
+
+    def test_an_agenda_and_a_cancellation_of_one_meeting(self):
+        """Belen, New Mexico had a workshop called off, and beside it the agenda with a newer number."""
+        day, off, on = "2027-01-05", "County Council Workshop CANCELED", "County Council Workshop"
+        self.assertEqual(self.read((240, day, off), (241, day, on)), ([], day))
+        self.assertEqual(self.read((240, day, on), (241, day, off)), ([("241", "A workshop. The city says it won't take place as planned.")], ""))
+        self.assertEqual(self.read((240, day, off), (241, day, "County Council Regular Meeting"))[0], [("240", "A workshop. The city says it won't take place as planned."), ("241", "The agenda is out.")])
+
+    def test_which_board_decides_for_the_whole_place(self):
+        self.assertEqual([b for b in ("Quorum Court", "Common Council", "County Commissioners", "Select Board", "Municipal Board of Canvassers", "Community College Board of Trustees", "City Council Finance Committee", "Board of Zoning Appeals", "Ruth Town Council", "Explore Millburn-Short Hills Board of Trustees",
+                                      "Salary Board/Board of Commissioners", "Millburn Township Council", "Mayor & Board of Trustees", "Commissioners") if council.is_council(b, "Millburn Township")],
+                         ["Quorum Court", "Common Council", "County Commissioners", "Select Board", "Salary Board/Board of Commissioners", "Millburn Township Council", "Mayor & Board of Trustees", "Commissioners"])
+        self.assertEqual(self.read((1, "2026-12-14", "Quorum Court Packet for the upcoming meeting to be held on December 14, 2026."), board="Quorum Court")[0], [("1", "The agenda is out.")])
+
+    def test_what_the_clerk_calls_a_meeting_is_enough(self):
+        for words in ("Luzerne County Council", "Council Agenda", "December 17, 2026", "12-17-2026 Council Agenda Packet (PDF)", "Regular Council Meeting (PDF) - AMENDED to add a presentation regarding E-bikes", "Notice and Agenda of the Regular Meeting", "Regular meeeting of the County Council", "Council Meeting and Budget Workshop", "Council Meeting Agenda Packet, with Public Hearing Notice", "Council Worksession/Business Meeting", "County Council Agenda - Special Town Meeting"):
+            self.assertEqual(self.read((1, "2026-12-17", words)), ([("1", "The agenda is out.")], ""), words)
+        self.assertEqual(self.read((1, "2026-12-17", "Council Regular Meeting (No Agenda)", "minutes"))[0], [("1", "Minutes are out.")])
+        self.assertEqual(self.read((1, "2026-12-17", "Council Regular Meeting (No Agenda)")), ([], ""))
+        self.assertEqual(self.read((1, "2026-12-17", "Agenda & Packet (City staff responses to Council questions posted in the Minutes column)", "minutes"))[0], [("1", "The agenda is out.")])
+
+    def test_no_sentence_says_which_meeting_is_next(self):
+        done, coming = ({"title": "County Council", "status": s, "date": d, "text": "The agenda is out."} for s, d in (("done", "2026-12-17"), ("planned", "2027-01-13")))
+        said = lambda *rows, **more: (council.by_agendas("Luzerne County", "council", "Luzerne County", list(rows), "2026-12-24", **more) or {}).get("answers")
+        self.assertEqual(said(done), "Thursday, December 17. No agenda for its next meeting is out yet.")
+        self.assertEqual(said(done, coming), "Wednesday, January 13. The agenda is out.")
+        self.assertEqual(said(done, {**coming, "title": "Planning Board"}), said(done))
+        self.assertIsNone(said(done, unsure="2027-01-05"))          # Something is there for a later day, and it may be an agenda.
+
+    def test_the_check_refuses_what_the_agendas_do_not_say(self):
+        self.run_it()
+        path = self.places / "ct/ledyard-town/meetings/source.json"
+        found = lambda: [f.says for f in check.check(path.parent).fixes if f.rule == "adapter"]
+        meta = json.loads(path.read_text())
+        self.assertEqual((meta["headline"]["answers"], found()), ("Tuesday, January 5. The agenda is out.", []))
+        for answers in ("Tuesday, December 1. Its next meeting isn't on the town's calendar yet.", "Tuesday, December 1. No agenda for its next meeting is out yet."):
+            path.write_text(json.dumps({**meta, "headline": {**meta["headline"], "answers": answers}}, indent=2))
+            self.assertEqual(found(), ["The headline says something that these agendas don't."])
+
+    def test_asking_again_finds_a_meeting_that_is_missing(self):
+        self.run_it()
+        path = self.places / "ct/ledyard-town/meetings/entries.csv"
+        path.write_text("".join(line for line in path.read_text().splitlines(True) if not line.startswith("meeting-8,")))
+        self.assertEqual(councils.reread(path.parent, TODAY, {}, set()).wrong, ["meeting-8: it is on the page and not here"])
 
     def test_its_council_is_called_what_the_page_calls_it(self):
         self.run_it()
@@ -816,10 +1018,18 @@ class AgendaCenter(City):
     def test_a_strange_heading_is_read_at_once(self):
         self.assertEqual(agendacenter._board("Town Council - Agendas & Minutes"), "Town Council")
         self.assertEqual(agendacenter._board("Agendas"), "Agendas")
+        for heading in ("City Council Agendas 2026", "1 - City Council", "City Council Meeting(s)", "Regular Meetings of the City Council", "City Council Regular and Special Meetings"):
+            self.assertEqual(agendacenter._board(heading), "City Council")
+        self.assertEqual(agendacenter._board("2026"), "2026")
+        self.assertEqual(agendacenter._board("Board of Commissioners Meeting Information"), "Board of Commissioners")
+        self.assertEqual(agendacenter._board("Common Council (Meets 1st and 3rd Tuesday of each month at 6:30 p.m.)"), "Common Council")
         row = lambda words: f'<h2>Town Council</h2><table><tr class="catAgendaRow"><td><a href="/AgendaCenter/ViewFile/Agenda/_12012026-8">{words}</a></td></tr></table>'
-        self.assertEqual([agendacenter.meetings(row(w), "https://x.gov")[0].note for w in ("Special Meeting", "Special and Regular Meeting", "Regular Meeting", "Work Session and Council Meeting", "Work Session", "Workshop & Special Meeting")],
-                         ["special", "", "", "", "work session", "workshop"])
+        self.assertEqual([agendacenter.meetings(row(w), "https://x.gov")[0][0].note for w in ("Special Meeting", "Special and Regular Meeting", "Regular Meeting", "Work Session and Council Meeting", "Worksession", "Workshop & Special Meeting", "Budget Public Hearing", "Re-Organization Meeting",
+                                                                                                            "Special Meeting for the Purpose of Regular Business", "CLOSED Meeting Agenda", "Special Called Meeting - Public Hearing")],
+                         ["special", "", "", "", "work session", "workshop", "public hearing", "reorganization", "special", "closed session", "special"])
         self.assertLess(timeit.timeit(lambda: agendacenter._board("agenda" + "&/ " * 5000 + "!"), number=1), 1)
+        for words in ("<" * 19_000, '<a "' * 5000, "meeting a 1/1 " * 1400, "session and " * 1600, "quellish meeting " * 1100, "quellish " * 2100):          # A page of such rows would take minutes.
+            self.assertLess(timeit.timeit(lambda: agendacenter.meetings(row(words) * 20, "https://x.gov"), number=1), 2)
 
 
 class Folders(City):

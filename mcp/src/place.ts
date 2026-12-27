@@ -1,5 +1,6 @@
 import { dayAt, termDay } from "../../site/src/country/seats.ts";
 import { withoutPayOfOne } from "./alone.ts";
+import { cutNote, cutYear } from "./months.ts";
 import { heldRow } from "./corrected.ts";
 import { cardFor } from "./cards.ts";
 import { immediate, paired, stateRank } from "./questions.ts";
@@ -332,6 +333,8 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     theirs(official),
     theirs(card.leads.filter((l) => !record || l.record === record).slice(0, 4)),
   ]);
+  /** Of murders alone, the whole count of that year says which file it is. */
+  const wholeOf = (f: Pick<National, "measure_id" | "category" | "period" | "value">) => (f.category ? numbers.results.find((x) => x.measure_id === f.measure_id && !x.category && x.period === f.period)?.value : f.value);
   const evidence = (f: National) => [f.label, f.measure_id.split("/").at(-1), f.category].join(" ");
   const relevance = (f: National) =>
     score(evidence(f), f.record) +
@@ -359,10 +362,11 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     .slice(0, 4)
     .map(({ previous, ...f }) => {
       const { careful, ...number } = toldOf(f, card, f);
+      const cut = cutYear(id, f.measure_id, f.period, wholeOf(f));
       return {
         ...number,
         government_id: id,
-        warning: [careful, changeWarning(f.value, previous)].filter(Boolean).join(" ") || undefined,
+        warning: [cut ? cutNote(cut, card.name) : careful, !cut && changeWarning(f.value, previous)].filter(Boolean).join(" ") || undefined,
         how_known: undefined as string | undefined,
       };
     });

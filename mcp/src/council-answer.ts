@@ -113,7 +113,7 @@ function forMeeting(c: CouncilAnswer): Partial<Answer> {
   if (!m)
     return {
       say: `We don’t know of a coming meeting of ${whose(c)}.`,
-      line: `That is by its calendar as of ${full(c.as_of)}. New meetings are often posted only a few days ahead.`,
+      line: `That is by its ${c.by_agendas ? "agendas" : "calendar"} as of ${full(c.as_of)}. New ${c.by_agendas ? "ones" : "meetings"} are often posted only a few days ahead.`,
       link,
     };
   const where = m.room && m.room.length < 60 ? `, ${m.room}` : "";
@@ -122,8 +122,10 @@ function forMeeting(c: CouncilAnswer): Partial<Answer> {
     word: day(m.date) + ".",
     say: m.time
       ? `${whose(c)} meets at **${m.time}**${end(where)}`
-      : `That is the next meeting of ${end(whose(c))}`,
-    line: `${what}${m.items ? `, with ${m.items} items` : ""}.`,
+      : c.by_agendas
+        ? `${whose(c)} meets that day.`
+        : `That is the next meeting of ${end(whose(c))}`,
+    line: `${what}${m.items ? `, with ${m.items} items` : ""}.${c.by_agendas ? " A sooner meeting may not have one yet." : ""}`,
     council: {
       as: "meeting",
       body: m.body,
@@ -334,7 +336,7 @@ export async function councilsOf(env: Databases, places: { id: string; name: str
       const names = who?.members?.map(({ name, seat }) => ({ name, seat }));
       const ended = names?.length && who?.ended && { ended: who.ended.terms };
       if (!said || !(m || names?.length)) return;
-      const next = m && { date: m.date, agenda: m.agenda === "out", url: m.url, ...(m.time && { time: m.time }) };
+      const next = m && { date: m.date, agenda: m.agenda === "out", url: m.url, ...(m.time && { time: m.time }), ...(said.by_agendas && { by_agendas: true }) };
       return [
         place.id,
         { who: whose(said), ...(next && { meets: next }), ...(names?.length && { names }), ...ended },

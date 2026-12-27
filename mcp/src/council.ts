@@ -53,6 +53,8 @@ export type CouncilAnswer = {
   /** The council has this many, and the city's own list names fewer people. */
   seats?: number;
   exact?: true;
+  /** We read only its agendas and no calendar, so we know no day without one, and nobody can say which meeting is next. */
+  by_agendas?: true;
   /** It is about what a council did, though only its meetings are here. */
   happened?: true;
   /** We hold this council, and nothing like what was asked. */
@@ -403,7 +405,9 @@ async function load(db: D1Database, place: Place, today: string) {
       }),
     )
     .sort((a, b) => rank(a.seat) - rank(b.seat) || lastName(a).localeCompare(lastName(b)));
-  const meetings = of("meetings");
+  const byAgendas = / with an agenda on the /.test(sources.find((s) => s.id === `${place.id}/meetings`)?.covers ?? "");
+  // Of two on one day, the regular meeting stands for the council. The other one has a name, such as "A work session".
+  const meetings = of("meetings").sort((a, b) => b.date.localeCompare(a.date) || (byAgendas ? +!!when(a).sort - +!!when(b).sort : 0));
   const votes = meetings.filter(voted);
   // Where no meeting is past yet, the program's own sentence says whose meetings these are: "and the Select Board's last ones".
   const calls = /past meetings of the (.+?)\.(?:\s|$)|and the ([^,.]+?)['’]s last ones/.exec(
@@ -442,6 +446,7 @@ async function load(db: D1Database, place: Place, today: string) {
         sources.find((s) => s.id === `${place.id}/officials`)?.covers ?? "",
       )?.[1] ?? 0,
     ),
+    byAgendas,
     noun: noun(main ?? "", people, place.name),
     /** The first and the last day whose votes we hold. */
     covers: known.length ? { from: known[0], until: known.at(-1)! } : undefined,
@@ -761,6 +766,7 @@ const answer = (
       ...(h.source("laws") && h.decisions.length ? (["decisions"] as const) : []),
       ...(h.source("officials") ? (["council"] as const) : []),
     ],
+    ...(record === "meetings" && h.byAgendas && { by_agendas: true as const }),
     ...more,
   };
 };
@@ -908,19 +914,24 @@ function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
 
 /* What comes next */
 
-/** "9 am, Council Chambers. The agenda is out, with 14 items." */
+/** "A special meeting. 9 am, Council Chambers. The agenda is out, with 14 items." */
 function when(m: Row) {
+  const [kind = "", sort = ""] = /^(An? [a-z -]+)\. */.exec(m.text) ?? [];
+  const rest = m.text.slice(kind.length) + " ";
   const first =
-    /^(.*?)\.? (?=(?:The (?:agenda|city|county|council|minutes)|A list|We couldn't) )/.exec(m.text + " ")?.[1] ?? "";
+    /^(.*?)\.? (?=(?:The (?:agenda|city|county|council|minutes)|Minutes are|A list|We couldn't) )/.exec(rest)?.[1] ?? "";
   const [, time, room] = /^(\d[\d:]* [ap]m)?(?:, )?(.*)$/i.exec(first.replace(/\.+$/, ""))!;
   const [, items] = /\bwith (\d+) items\b/.exec(m.text) ?? [];
-  return { time, room, out: /\bagenda is out\b/.test(m.text), not: /\bagenda isn['’]t out\b/.test(m.text), items: items ? +items : 0 };
+  return { sort, time, room, out: /\bagenda is out\b/.test(m.text), not: /\bagenda isn['’]t out\b/.test(m.text), items: items ? +items : 0 };
 }
 const GENERIC = new Set(
   "advisory agency authority board city commission committee council county district joint local of on public regular special task force the town village and for".split(
     " ",
   ),
 );
+/** That we know of no meeting of theirs. A town that only puts out agendas has a calendar somewhere, and we haven't read it. */
+const noneThen = (h: Held, who: string, then: string) =>
+  h.byAgendas ? `We know of no agenda for a meeting of ${who} ${then}.` : `${who} has no meeting on the ${h.hall}'s calendar ${then}.`;
 /** Another body that a question names, by all the words that tell it from the others. */
 function bodies(h: Held, query: string, skip: Set<string>) {
   const asked = new Set(roots(query));
@@ -975,10 +986,11 @@ function coming(
       h,
       "meetings",
       `When does ${group(h)} meet next?`,
-      `No coming meeting of that body is on ${whose(h)} calendar as of ${full(source.retrieved_at)}.\n${pageOf(h, source.url)}`,
+      `${h.byAgendas ? "No agenda for a coming meeting of that body is out" : `No coming meeting of that body is on ${whose(h)} calendar`} as of ${full(source.retrieved_at)}.\n${pageOf(h, source.url)}`,
       source.url,
     );
-  const ahead = h.meetings.filter((m) => m.date >= today && m.status !== "done").toReversed();
+  const open = h.meetings.filter((m) => m.date >= today && m.status !== "done");
+  const ahead = h.byAgendas ? open.toSorted((a, b) => a.date.localeCompare(b.date)) : open.toReversed();
   const mine = ahead.filter(wanted);
   const planned = mine.filter((m) => m.status === "planned");
   const real = planned.some((m) => !LESSER.test(m.title))
@@ -1004,10 +1016,10 @@ function coming(
     days && h.meetings.find((m) => m.status === "done" && wanted(m) && within(m) && !LESSER.test(m.title));
   if (met)
     first.push(
-      `${who} met on ${told(met.date, today)}.${waiting(met) ? ` Its votes don't show until the ${h.hall} makes the minutes final.` : ""}`,
+      `${h.byAgendas ? `An agenda of ${who} is out for ${told(met.date, today)}` : `${who} met on ${told(met.date, today)}`}.${waiting(met) ? ` Its votes don't show until the ${h.hall} makes the minutes final.` : ""}`,
     );
   else if (days && !(next && within(next)))
-    first.push(`${who} has no meeting on the ${h.hall}'s calendar ${between(days, today)}.`);
+    first.push(noneThen(h, who, between(days, today)));
   const called = off
     .slice(0, 2)
     .map((m) => `The ${h.hall} says the meeting on ${told(m.date, today)} won't take place as planned.`);
@@ -1016,9 +1028,10 @@ function coming(
     const line = `${first.length && !within(next) ? `The next one is ${day(next)}` : `${who} meets ${day(next)}`}${said.time ? `, at ${said.time}` : ""}.`;
     first.push(
       line + (last && !agenda ? " " + last : ""),
+      said.sort && h.byAgendas ? `${said.sort}.` : "",
       said.room ? `Where: ${ended(said.room)}` : "",
       said.out
-        ? `The agenda is out${said.items ? `, with ${said.items} items` : ""}.`
+        ? `The agenda is out${said.items ? `, with ${said.items} items` : ""}.${h.byAgendas ? " A sooner meeting may not have one yet." : ""}`
         : said.not
           ? "The agenda isn't out yet."
           : "",
@@ -1026,7 +1039,11 @@ function coming(
     if (items.length) first.push("On it, with nothing decided yet:");
   } else {
     first.push(
-      `${first.length ? "No other one" : `No coming meeting of ${who}`} is on the ${h.hall}'s calendar as of ${full(source.retrieved_at)}.${last ? " " + last : ""}`,
+      `${
+        h.byAgendas
+          ? `No agenda for ${first.length ? "another one" : `a coming meeting of ${who}`} is out`
+          : `${first.length ? "No other one" : `No coming meeting of ${who}`} is on the ${h.hall}'s calendar`
+      } as of ${full(source.retrieved_at)}.${last ? " " + last : ""}`,
     );
   }
   const others = ahead.filter((m) => !wanted(m) && m.status === "planned" && days && within(m));

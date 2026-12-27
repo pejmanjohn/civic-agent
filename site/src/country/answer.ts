@@ -82,6 +82,8 @@ export interface Answer {
   fits?: string;
   /** While somebody types there: other places that begin with the same letters. */
   towns?: { id: string; name: string; say?: string; link: string }[];
+  /** With `unsure`: none of the questions below is what somebody asked, and the first line says so. */
+  none?: true;
   /** With `unsure`: where the place itself is on the web. */
   site?: { name: string; url: string };
   /** The words were Spanish, so the numbers to call are said in Spanish. */
@@ -230,15 +232,20 @@ function asked(a: Answer): string {
 export const choices = ({ choose = [] }: Answer) => (choose.length ? `<ul class="ans-which">${choose.slice(0, 7).map((c) => `<li><a href="${own(c.link)}" data-at="${esc(c.id)}">${esc(c.name)}${c.say ? `<small>${esc(plain(c.say))}</small>` : ''}</a></li>`).join('')}</ul>` : '');
 /** Nothing is claimed: up to four of our own questions, one tap each, and the ways on. */
 function unsure(a: Answer, level: string): string {
-  const list = a.offers ?? [], p = a.place;
-  return `<div class="ans ans-unsure" data-kind="unsure">${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${esc(a.question)}</${level}>${a.say ? `<p class="ans-say long">${esc(a.say)}</p>` : ''}
+  const list = a.offers ?? [], p = a.place, lacks = a.lacks ? `<p class="ans-who">We don’t have this yet: <a href="${own(a.lacks.link)}" data-ask>${esc(a.lacks.question)}</a></p>` : '';
+  return `<div class="ans ans-unsure" data-kind="unsure">${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${esc(a.question)}</${level}>${a.none ? lacks : ''}${a.say ? `<p class="ans-say long">${esc(a.say)}</p>` : ''}
 ${list.length ? `<ul class="ans-offers">${list.map((o, i) => `<li><a href="${own(o.link)}"${o.answer ? ` data-offer="${i}"` : o.link.includes('/ask/') ? ' data-ask' : ''}>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${a.choose?.length ? `<p class="ans-who">Not this one? ${a.choose.map((c) => `<a href="${own(c.link)}"${c.link.includes('/ask/') ? ' data-ask' : ''}>${esc(c.name)}</a>`).join(' · ')}</p>` : ''}
-${a.lacks ? `<p class="ans-who">We don’t have this yet: <a href="${own(a.lacks.link)}" data-ask>${esc(a.lacks.question)}</a></p>` : ''}${a.site ? `<p class="ans-who">Something else? Try <a href="${web(a.site.url)}">${esc(a.site.name)}</a>.</p>` : ''}${p ? `<p class="ans-who"><a href="${own(p.link)}">Everything about ${esc(p.name)}</a></p>` : ''}</div>`;
+${a.none ? '' : lacks}${a.site ? `<p class="ans-who">Something else? Try <a href="${web(a.site.url)}">${esc(a.site.name)}</a>.</p>` : ''}${p ? `<p class="ans-who"><a href="${own(p.link)}">Everything about ${esc(p.name)}</a></p>` : ''}</div>`;
 }
-/** The question, the answer and what to do with it. `whole` is its own page. Without an answer, the numbers to call are first. */
+/** Pages that somebody opens who needs help, for themselves or for somebody close. */
+const HELPS = /\/ask\/(?:homeless|food-help|housing-help|eviction|tenant|benefits|lost-work|elder-abuse)$/;
+/** The three numbers to call stand over every reply to somebody's words, because nobody can say who is asking. A page of its own is no such reply, so they
+    stand at its end, unless it is about help. */
+const calmFirst = (a: Answer, whole: boolean) => a.kind !== 'answer' && !a.first && !(whole && !HELPS.test(a.link ?? ''));
+/** The question, the answer and what to do with it. `whole` is its own page. */
 export function answerHtml(a: Answer, { whole = false } = {}): string {
   if (a.help) return helpHtml(a, whole ? 'h1' : 'h2');
-  return `${a.stood ? stoodHtml(a.stood, a.es ?? a.lang === 'es') : a.kind === 'answer' || a.first ? '' : calmHtml(a.es ?? a.lang === 'es')}${screen(a, whole)}`;
+  return `${a.stood ? stoodHtml(a.stood, a.es ?? a.lang === 'es') : calmFirst(a, whole) ? calmHtml(a.es ?? a.lang === 'es') : ''}${screen(a, whole)}`;
 }
 function screen(a: Answer, whole: boolean): string {
   if (a.below) { const { below, ...rest } = a; return `${screen(rest, whole)}<aside class="ans-below">${esc(below.says)} <span>${below.ways.map((w) => way(w)).join(' ')}</span></aside>`; }
@@ -301,6 +308,6 @@ export function answerSlots(a: Answer): AnswerSlots {
     trail: p ? `<ol><li>${COUNTRY}</li>${p.id.includes('/') ? `<li><a href="/${esc(p.id.split('/')[0])}">${esc(p.state)}</a></li>` : ''}<li class="here"><a href="${own(p.link)}">${esc(p.name)}</a></li></ol>` : '<ol><li class="here"><a href="/us/answers">United States</a></li></ol>',
     answer: answerHtml(a, { whole: true }),
     draw: drawHtml(a),
-    nexts: nextHtml(a),
+    nexts: nextHtml(a) + (a.kind === 'answer' || a.help || a.first || a.stood || calmFirst(a, true) ? '' : calmHtml(a.es ?? a.lang === 'es', true)),
   };
 }

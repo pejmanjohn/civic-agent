@@ -1,14 +1,14 @@
-# We spend more on schools. Are kids doing better?
+# Are kids doing better in school?
 
-Not on the national test. In ten years, spending per student rose {grew} after inflation, and scores fell.
+Not on the national test. From 2015 to 2024, fourth graders' reading fell {reading_down} points.
 
-Some fourth and eighth graders in every state take the same reading and math tests. From 2015 to 2024, eighth-grade math scores fell in all 50 states and Washington, D.C. Fourth-grade reading fell everywhere but Hawaii and Mississippi.^
+Some fourth and eighth graders in every state take the same reading and math tests, scored from 0 to 500. In those years eighth-grade math fell in all 50 states and Washington, D.C. Fourth-grade reading fell everywhere but Hawaii and Mississippi.^
 
 ^ Only some students take the test, so a small change can be chance. Hawaii's gain could be, and so could the drops in {reading_unclear} states.
 
 [chart: main]
 
-None of this shows whether the money helped. Nobody knows what scores would be without it.
+A lot changed in those years. The pandemic closed school buildings. Schools spent {grew} more on each student after inflation, and many had fewer students. The test shows that scores fell. It doesn't show what any of this did to them.
 
 [place: my-schools]
 
@@ -34,9 +34,9 @@ Schools spent {spent} on each student in 2023-24. Of every extra dollar, {teachi
 
 Spending rose faster than inflation everywhere but Alaska, Montana and Wyoming.
 
-## One state's scores went up. What happened in Mississippi?
+## Did any state's scores go up?
 Contents: Mississippi
-> Its fourth graders gained {ms_up} points in reading while the country lost {reading_down}. It spends {ms_spent} on each student. Only {ms_under} states spend less.
+> Mississippi's did. Its fourth graders gained {ms_up} points in reading while the country lost {reading_down}. It spends {ms_spent} on each student. Only {ms_under} states spend less.
 Key: ms_up
 
 [chart: mississippi]
@@ -58,7 +58,7 @@ Key: math_after
 
 On {below} of the {tests} tests, students in 2024 scored lower than students did in 2003. Only fourth-grade math is still ahead.
 
-Why were scores slipping before the pandemic? Nobody has proved it.
+The test doesn't show why scores were slipping before the pandemic, and nobody has proved it.
 
 ## Did states that raised spending the most do better?
 Contents: More money, better scores?
@@ -71,12 +71,16 @@ This doesn't prove that money does nothing. States with bigger problems may have
 
 So some people say scores would have fallen further without the money. Others say this much money should have done more. These records fit both.
 
-## How is my own school district doing?
+## Your own district's scores
 Contents: Your district
 
 For most districts we can't show test scores yet. The national test gives them only for some big cities. But school districts have to publish their state test results every year, in a report card. [You can help add yours](/build). If you live in Washington state, [yours is already here](/wa/answers/are-students-doing-better#how-is-my-district-doing).
 
 ---
+
+## When we wrote this
+
+- December 27, 2026
 
 ## How we know
 

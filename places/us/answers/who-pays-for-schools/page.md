@@ -12,7 +12,7 @@ Across the country it's close to even. States pay {us_state}, local money pays {
 
 [place: school-payers]
 
-**What about your own tax bill?** We can't tell you yet how much of it goes to schools, or what renters pay through their rent. Your school district's budget says how much it collects in local tax. [You can help add yours](/build).
+**Your own tax bill isn't in it.** We can't tell you yet how much of it goes to schools, or what renters pay through their rent. Your school district's budget says how much it collects in local tax. [You can help add yours](/build).
 
 ## How can property tax be state money?
 Contents: Follow the property tax
@@ -37,6 +37,10 @@ Key: id_spent
 New York's state government pays {ny_state}, and its schools spend the most, {ny_spent}. We compared money, not results.
 
 ---
+
+## When we wrote this
+
+- December 27, 2026
 
 ## How we know
 

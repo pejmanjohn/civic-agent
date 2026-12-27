@@ -4,6 +4,7 @@
    because the Worker runs this too. */
 import { billsRight } from '../../../mcp/src/bills.ts';
 import { heldBack } from '../../../mcp/src/corrected.ts';
+import { cutFact } from '../../../mcp/src/months.ts';
 import { money } from './amounts.ts';
 import { Amount, amountOf, caution, DISAGREE, HUGE, trust, type Item, type Sized } from './checked.ts';
 import { CLAIMS, withLead } from './lead.ts';
@@ -125,6 +126,7 @@ export function settled<F extends Told>(facts: F[], raw: (Raw & { through: strin
     if (heldBack(who.id, f)) return [];
     if (estimates.has(`${STANDS[f.id]}|${f.through}`)) return [];
     if (WET.has(f.id) && CLAIMS.test(f.say)) return [{ ...f, say: withLead(f.say) }];
+    if (f.id === 'crime') return [cutFact(who.id, f)];
     if (f.id === 'congress') return [seated(f, who.id.split('/')[0]!)];
     /* These hold the place against others by what it spent. */
     if (f.id === 'opening') return who.kind !== 'state' && (f.rule === 'runs' || f.rule === 'police') ? [] : [opened(f, spent, who)];

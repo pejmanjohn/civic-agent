@@ -74,9 +74,9 @@ def points(change: float) -> str:
 def say_state(r: dict) -> str:
     """The headline again, for one state and beside the country. A change that could be chance says so."""
     where, change = "Washington, D.C." if r["id"] == "dc" else "{place}", r["reading4"]
-    reading = "hardly moved" if round(abs(change)) == 0 else f"{'fell' if change < 0 else 'rose'} {{reading}} {points(change)}" + ("" if r["reading4_clear"] else ", which could be chance")
-    return (f"In ten years, spending per student in {where} {'fell' if r['less'] else 'rose'} {{grew}} after inflation, to **{{spent}}** in 2023-24. "
-            f"From 2015 to 2024 fourth-grade reading scores {reading}. Across the country, spending rose {{nation_grew}} and those scores fell {{nation}}.")
+    reading = "hardly moved" if round(abs(change)) == 0 else f"{'fell' if change < 0 else 'rose'} **{{reading}} {points(change)}**" + ("" if r["reading4_clear"] else ", which could be chance")
+    return (f"From 2015 to 2024, fourth-grade reading scores in {where} {reading}. Across the country they fell {{nation}}. "
+            f"In ten years, spending on each student {'fell' if r['less'] else 'rose'} {{grew}} after inflation, to {{spent}} in 2023-24. Across the country it rose {{nation_grew}}.")
 
 
 def say_district(year: str, years: str, why: str = ""):

@@ -66,8 +66,9 @@ export function forLinks(rows: Teaches[]): string[] {
 /** A town that runs its schools itself. */
 const OWN = "the town’s own school system";
 export const upper1 = (s: string) => s[0]!.toUpperCase() + s.slice(1);
-/** Whether these are for this file's words. Where a county runs the schools that most have, systems.ts has them. Geary County Schools in Kansas is a school district and no county. */
-export const ours = (rows: Teaches[]) => !!rows.length && (rows[0]!.id.includes("/schools/") || !/-(?:county|parish|borough)$/.test(rows[0]!.id)) && rows.some(({ id }) => !id || id.includes("/schools/"));
+/** Whether these are for this file's words. Where a county runs the schools that most have, systems.ts has them. Geary County Schools in Kansas is a school district and no county, and
+    the children of Monroe, Massachusetts, go to two other towns that run their schools themselves. */
+export const ours = (rows: Teaches[]) => !!rows.length && (rows[0]!.id.includes("/schools/") || !/-(?:county|parish|borough)$/.test(rows[0]!.id)) && (rows.some(({ id }) => !id || id.includes("/schools/")) || rows.every(({ id }) => !/-(?:county|parish|borough)$/.test(id)));
 
 /** The districts of a town by grades, the one with the most people first. `two`: how many live in two of them, one for the lower grades and one for the upper. `n`: all. */
 function by(all: Lived[]) {

@@ -42,6 +42,10 @@ Most are tiny. But {large} of them spent more than $100 million each, and that w
 
 ---
 
+## When we wrote this
+
+- December 25, 2026
+
 ## How we know
 
 - The counts for the country and each state are the Census Bureau's own totals from June 2026. They include {dormant} special districts that the bureau calls dormant. Our county counts come from the same list and leave those out.

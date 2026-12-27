@@ -60,6 +60,10 @@ And {no_police} of cities reported no police bill at all. Somebody else may do t
 
 ---
 
+## When we wrote this
+
+- December 25, 2026
+
 ## How we know
 
 - For a typical city its size, we take the hundred cities just larger and the hundred just smaller that pay for the same service, keep those with between half and twice as many people, and use the one in the middle. With fewer than ten such cities there is no comparison, so the very biggest cities have none. Towns are set beside towns, and counties beside counties.

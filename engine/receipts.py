@@ -323,7 +323,7 @@ class Receipts:
         if not named or len(" and ".join(short)) > 62 or {"corner", "stranger"} & set(ids):
             return "The school districts here"
         # Excelsior Township in Michigan is half in one district and half in another. A home there pays one of them.
-        return f"{short[0]} or {short[1]}, by address" if "or" in ids else " and ".join(short) + (". Some homes are in another district" if "others" in ids else "")
+        return f"{short[0]} or {short[1]}, by address" if "or" in ids else " and ".join(short) + (". Some homes are in another district" if {"others", "most"} & set(ids) else "")
 
     def line(self, place, category):
         """What a line is called, and who gets it."""

@@ -1,5 +1,6 @@
 import { fewAmong, theFew } from "./book.ts";
 import { notOfOne, PAY, STAFF } from "./alone.ts";
+import { CUT_FEW, cutSQL } from "./months.ts";
 import { heldSQL } from "./corrected.ts";
 import { untestedAll } from "./water.ts";
 import { populationSQL, checkResident } from "./national.ts";
@@ -454,9 +455,13 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
       : heldSQL(measure_id) && `WHEN ${heldSQL(measure_id)} THEN 'contradicts'`;
   // The count of a school district can change between the two years, with nothing changed in the schools. See counted.ts.
   const changed = since ? changedBetween(measure_id, since, period) : "";
+  // Crimes of a year that the FBI's file has only in part. See months.ts.
+  const whole = (year: string) =>
+    `(SELECT o5.value FROM observations o5 WHERE o5.place=o.place AND o5.measure=o.measure AND o5.category=(SELECT pk FROM categories WHERE category='') AND o5.period IN (SELECT pk FROM periods WHERE period=${year}) LIMIT 1)`;
+  const cut = cutSQL(measure_id, since ? ["d.period", "?6"] : ["d.period"], whole);
   const select = `WITH points AS MATERIALIZED (
     SELECT p.id government_id,p.name,p.state,o.value,e.through,d.period_type,p.pk,o.measure,
-      CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.period${since ? " IN (d.period,?6)" : "=d.period"}
+      CASE ${cut && `WHEN ${cut} THEN 'part_of_a_year'`} WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.period${since ? " IN (d.period,?6)" : "=d.period"}
         AND n.category IN ('',c.category) AND n.kind='likely_error') THEN 'likely_error'
         WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.category=c.category AND n.kind='contradicts'
         AND n.period${since ? " IN (d.period,?6)" : "=d.period"}) THEN 'contradicts'
@@ -534,6 +539,10 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
   if (excluded.likely_error)
     warnings.push(
       `The ranking leaves out ${excluded.likely_error} figures that are probably wrong. Their source notes say why.`,
+    );
+  if (excluded.part_of_a_year)
+    warnings.push(
+      `The ranking leaves out ${excluded.part_of_a_year} ${excluded.part_of_a_year === 1 ? "place" : "places"} ${CUT_FEW}, because the FBI's file lacks months or crimes there.`,
     );
   if (excluded.contradicts)
     warnings.push(

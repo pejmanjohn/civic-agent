@@ -813,7 +813,8 @@ def _show(item, made: str = "") -> str:
         lines = [f"FIND {item.id}", *about, "", f"1. cd {there} && ./civic row {item.id}", "2. Stay in that folder. It shows what our list says about this file, and what is missing. Find that out, and write it with the same command. There is no record to add."]
     elif made:
         lines = [f"ADD {item.id}", *about, "", "A program has made it. This is what it says:", "", *(f"  {line}".rstrip() for line in made.partition("\nIf they want to see it first")[0].splitlines()), "",
-                 f"1. cd {there}", "2. Open its page above once. Is this the council or board that decides for the whole place, and do the days agree? Then it is right. Nothing else has to be looked up."]
+                 f"1. cd {there}", "2. Open its page above once. Is this the council or board that decides for the whole place, and do the days agree? Then it is right.",
+                 "   Open its newest agenda. Is it for the day that the record says? Does it name a next meeting? Then tell them that day, because the record can't hold it. Nothing else has to be looked up."]
     elif item.kind == "confirm":
         lines = [f"ADD {item.id}", *about, "", f"1. cd {there} && ./civic new {item.id}", "2. Stay in that folder, and do what it says. Its meetings and votes are kept by a system we already read, so there is little to look for."]
     else:

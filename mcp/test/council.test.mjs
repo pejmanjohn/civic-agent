@@ -656,6 +656,35 @@ test("a town that only puts out agendas has its board's own name", async () => {
   assert.doesNotMatch(said.summary, /council/i);
 });
 
+test("where only agendas are read, nobody says which meeting is next or what is on a calendar", async () => {
+  const db = fairview();
+  db.exec("DELETE FROM sources WHERE id NOT LIKE '%/meetings'; DELETE FROM entries WHERE record != 'meetings'; DELETE FROM entries WHERE id NOT IN (SELECT id FROM entries WHERE status='planned' ORDER BY id LIMIT 2)");
+  const [work, regular] = db.prepare("SELECT id FROM entries ORDER BY id").all().map((r) => r.id);
+  const put = db.prepare("UPDATE entries SET date='2027-01-05',title='Board of Aldermen',text=?,url=? WHERE id=?");
+  put.run("A work session. The agenda is out.", "https://x.gov/work", work);
+  put.run("The agenda is out.", "https://x.gov/regular", regular);
+  db.prepare("UPDATE sources SET covers=? WHERE id='wi/fairview/meetings'").run(
+    "Every board's meetings for the next 60 days with an agenda on the city's own site, and the Board of Aldermen's last ones with their minutes.",
+  );
+  const place = { id: "wi/fairview", name: "Fairview", kind: "city" };
+  const at = (today, q = "When does the board meet next?") => council(wrap(db), place, q, today);
+  const coming = await at(TODAY);
+  assert.match(coming.summary, /^Fairview's Board of Aldermen meets Tuesday, January 5\.\nThe agenda is out\. A sooner meeting may not have one yet\./);
+  assert.equal(coming.link, "https://x.gov/regular", "of two on one day the regular meeting comes first");
+  assert.equal(coming.meetings.length, 2);
+  assert.ok(coming.meetings.every((m) => !m.room), "a work session isn't a room");
+  const none = await at("2027-01-06");
+  assert.match(none.summary, /^No agenda for a coming meeting of Fairview's Board of Aldermen is out as of /);
+  for (const said of [coming, none, await at(TODAY, "Is there a board of aldermen meeting tonight?")]) assert.doesNotMatch(said.summary, /'s calendar/);
+  db.exec("UPDATE entries SET date='2026-12-15',status='done',text=replace(text,'is out.','is out, with minutes beside it.')");
+  const over = await at("2026-12-15", "Is there a board of aldermen meeting today?");
+  assert.match(over.summary, /^An agenda of Fairview's Board of Aldermen is out for Tuesday, December 15\./);
+  assert.doesNotMatch(over.summary, / met on|'s calendar/);
+  db.exec("UPDATE entries SET date='2027-01-05',status='planned',text=replace(text,', with minutes beside it.','.')");
+  db.prepare("DELETE FROM entries WHERE id=?").run(regular);
+  assert.match((await at(TODAY)).summary, /January 5\.\nA work session\.\nThe agenda is out\./);
+});
+
 test("a vote on a motion never becomes the result of the thing itself", async () => {
   const db = fairview();
   const place = { id: "wi/fairview", name: "Fairview", kind: "city" };
@@ -731,12 +760,12 @@ test("the server answers in one call, and says so when a council isn't here", as
     [
       "How did Councilor Hart vote on the arena in Tulsa, Oklahoma?",
       "laws",
-      /^We don’t have council votes for Tulsa, Oklahoma\./,
+      /^We don’t have votes in public meetings in Tulsa, Oklahoma\./,
     ],
     [
       "What is on the city council agenda in Tulsa, Oklahoma next week?",
       "meetings",
-      /^We don’t have anything on council and board meetings in Tulsa, Oklahoma\./,
+      /^We don’t have anything on public meetings in Tulsa, Oklahoma\./,
     ],
   ]) {
     const none = await call("find_data", { query });

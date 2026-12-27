@@ -7,6 +7,7 @@ Vendor search routing and thresholds are in payments/search/index.json.
 
     python3 -m engine.export        everything
     python3 -m engine.export us     only the answers about the country, in the folder that is there
+    python3 -m engine.export words  all answers and their names in the search box, in the folder that is there: after new words in a page.md, without new data
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ import sqlite3
 import sys
 import tempfile
 from collections import Counter, defaultdict
+from contextlib import closing
 from pathlib import Path
 
 from engine.answers import DB, HOMES, OUT, PLACEHOLDER, Figure, display
@@ -78,16 +80,20 @@ class Files:
         target.write_bytes(contents)
         self.sizes[path] = len(contents)
 
+    def report(self, report):
+        """What is in the folder, with the length of each file, also its own."""
+        report["files"]["manifest.json"] = 0
+        while report["files"]["manifest.json"] != len(encode(report)):
+            report["files"]["manifest.json"] = len(encode(report))
+        self.write("manifest.json", report)
+
     def finish(self, date, counts, privacy):
         for path in self.root.rglob("*.json"):
             if path.relative_to(self.root).as_posix() not in self.sizes and path.name != "manifest.json":
                 path.unlink()
         report = dict(build_date=date, counts=counts, vendor_privacy=privacy,
                       files=dict(sorted(self.sizes.items())))
-        report["files"]["manifest.json"] = 0
-        while report["files"]["manifest.json"] != len(encode(report)):
-            report["files"]["manifest.json"] = len(encode(report))
-        self.write("manifest.json", report)
+        self.report(report)
         print(f"{len(self.sizes):,} files, {sum(self.sizes.values()):,} bytes")
         print(counts, privacy)
 
@@ -891,6 +897,23 @@ def only_country():
     print(f"{len(found)} answers about the country in {SITE}")
 
 
+def only_words():
+    """What a change of words in the answers changes in build/site. The databases are only read."""
+    kept = {name: json.loads((SITE / name).read_text(encoding="utf-8")) for name in ("manifest.json", "search.json")}
+    files = Files(SITE)
+    with closing(sqlite3.connect(f"file:{DB}?mode=ro", uri=True)) as db, closing(sqlite3.connect(f"file:{US}?mode=ro", uri=True)) as us:
+        for folder in ("answers", "standouts"):
+            shutil.rmtree(SITE / folder, ignore_errors=True)
+        found = {"/wa/answers/" + a["slug"]: a["question"] for a in answers(files, db)}
+        found |= {"/us/answers/" + a["slug"][3:]: a["question"] for a in country(files, us)}
+    if {row["path"] for row in kept["search.json"] if row["kind"] == "answer"} != set(found):
+        raise SystemExit("There is a new answer, or one is gone. That takes python3 -m engine.export.")
+    files.write("search.json", [row | {"name": found[row["path"]]} if row["kind"] == "answer" else row for row in kept["search.json"]])
+    others = {name: size for name, size in kept["manifest.json"]["files"].items() if name.split("/")[0] not in ("answers", "standouts")}
+    files.report(kept["manifest.json"] | {"files": dict(sorted((others | files.sizes).items()))})
+    print(f"{len(found)} answers in {SITE}")
+
+
 def main():
     SITE.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=SITE.parent) as temp:
@@ -908,4 +931,4 @@ def main():
 
 
 if __name__ == "__main__":
-    only_country() if sys.argv[1:] == ["us"] else main()
+    {("us",): only_country, ("words",): only_words}.get(tuple(sys.argv[1:]), main)()

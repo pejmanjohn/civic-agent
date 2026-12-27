@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import * as words from '../src/country/council-words.ts';
 import { calendarFile, utc } from '../src/country/council-ics.ts';
-import { decision, make, meant, meeting, wentBy } from '../src/country/council.ts';
+import { byDay, decision, make, meant, meeting, wentBy } from '../src/country/council.ts';
 import { find, folders } from '../src/country/sources.ts';
 
 const { nextUp, todayIn, zoneOf } = words;
@@ -61,6 +61,18 @@ const x = (day, more = {}) => make({ id: 'ca/x', name: 'X', kind: 'city', state:
 assert.equal(meets(x('2026-12-24').facts, '2026-12-24'), '**Tuesday at 9 am.**');
 assert.equal(meets(x('2027-01-02').facts, '2027-01-02'), undefined);
 assert.deepEqual(x('2027-01-02').past.map((m) => m.date), ['2026-12-29', '2026-12-17', '2026-12-03']);
+/* A town whose agendas we read, and no calendar. Nobody can say which meeting is next, and of two on one day the regular one comes first, with the other below. */
+{
+  const agenda = (id, date, text, status) => row(id, date, 'City Council', text, status), town = folder('meetings', [
+    agenda('meeting-8', '2027-01-05', 'A work session. The agenda is out.', 'planned'), agenda('meeting-7', '2027-01-05', 'The agenda is out.', 'planned'),
+    agenda('meeting-6', '2026-12-15', 'A work session. The agenda is out.', 'done'), agenda('meeting-5', '2026-12-15', 'The agenda is out, with minutes beside it.', 'done'),
+  ], [], "Every board's meetings for the next 60 days with an agenda on the city's own site, and the City Council's last ones with their minutes.");
+  town.meta.adapter = 'agendacenter';
+  const c = make({ id: 'ca/x', name: 'X', kind: 'city', state: 'ca' }, { meetings: town }, new Date('2026-12-24T20:00:00Z')), week = flat(words.thisWeek(c.facts, '2026-12-24'));
+  assert.deepEqual([week.rows[0].question, week.rows[0].answer, c.facts.next[0].url === c.coming.find((m) => m.id === 'meeting-7').url], ['When does the council meet?', '**Tuesday, January 5.**', true]);
+  assert.deepEqual([c.past.length, byDay(c).map((m) => m.id), wentBy(c.past.find((m) => m.id === 'meeting-6'))], [2, ['meeting-5'], 'A work session. The agenda is out.']);
+  assert.equal(wentBy(c.past.find((m) => m.id === 'meeting-5')), 'The agenda is out, with minutes beside it.');
+}
 /* "No vote was split" is said only where the city wrote down who voted how, and 0 to 7 is nobody's split. */
 const laws = folder('laws', [row('item-1', '2026-12-17', 'Buy a bus', "Passed. The city's record doesn't say how each member voted.", 'done', 'meeting 2, item 1'), row('item-2', '2026-12-03', 'Sell a bus', 'Failed, 0 to 2. No: A, B.', 'done', 'meeting 1, item 2'), row('item-3', '2026-12-03', 'Paint a bus', 'Passed, 1 to 1. No: B.', 'done', 'meeting 1, item 3')],
   [['item-2', '1', 'no'], ['item-2', '2', 'no'], ['item-3', '1', 'yes'], ['item-3', '2', 'no']].map(([entry, member, vote]) => ({ entry, member, vote, name: member === '1' ? 'A' : 'B' })));
@@ -71,7 +83,7 @@ assert.deepEqual(['Passed', 'Failed on its first vote', 'Turned down', 'Put off'
   ['', '', 'turning it down', 'putting it off', 'putting it off', 'changing it', 'taking it off the agenda', 'letting the veto stand', '']);
 
 /* ---------- every word the programs wrote ---------- */
-const KNOWN = /^(?:The agenda (?:is out|and the minutes are out)(?:, with \d+ items)?\.|The agenda isn.t out yet\.|The minutes (?:are out|aren.t final yet)\.|The city.s online list is final, and it shows no votes\.|We couldn.t see whether the agenda is out\.|None that we can read was split\.|How isn.t here, because the city.s own record of it doesn.t add up\.|(?:One vote is|\d+ votes are) left out here, because the city.s own record of (?:it|them) doesn.t add up\.|\d+ more things? (?:was|were) decided without a count of (?:its|their) own\.|The (?:council|board|commission) voted \d+ times?\.|The council decided \d+ things?\. The city.s record doesn.t say how each member voted\.|(?:No|One|\d+)(?: of the)? votes? (?:was|were) split\.|A list of \d+ items passed together, \d+ to \d+\.|(?:That vote is|One of these votes is|(?:\d+|All) of these votes are) from the clerk.s notes\.|The city says (?:this meeting|it) won.t take place as planned\.|\s)+$/;
+const KNOWN = /^(?:The agenda (?:is out|and the minutes are out)(?:, with (?:\d+ items|minutes beside it))?\.|Minutes are out\.|The agenda isn.t out yet\.|The minutes (?:are out|aren.t final yet)\.|The city.s online list is final, and it shows no votes\.|We couldn.t see whether the agenda is out\.|None that we can read was split\.|How isn.t here, because the city.s own record of it doesn.t add up\.|(?:One vote is|\d+ votes are) left out here, because the city.s own record of (?:it|them) doesn.t add up\.|\d+ more things? (?:was|were) decided without a count of (?:its|their) own\.|The (?:council|board|commission) voted \d+ times?\.|The council decided \d+ things?\. The city.s record doesn.t say how each member voted\.|(?:No|One|\d+)(?: of the)? votes? (?:was|were) split\.|A list of \d+ items passed together, \d+ to \d+\.|(?:That vote is|One of these votes is|(?:\d+|All) of these votes are) from the clerk.s notes\.|The city says (?:this meeting|it) won.t take place as planned\.|\s)+$/;
 assert.equal(wentBy(meeting({ id: 'm', date: '2026-12-01', title: 'City Council', text: "6 pm, City Hall. The council decided 12 things. The city's record doesn't say how each member voted.", status: 'done', url: '' }, true)), '12 decisions. The city’s record doesn’t say who voted how.');
 const strange = [], held = folders('').filter((id) => /\/(meetings|laws)$/.test(id)).map(find).filter((s) => s?.meta.adapter);
 for (const s of held) for (const e of s.entries) {

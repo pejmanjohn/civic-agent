@@ -31,6 +31,7 @@ import { taxTopics } from "./taxes.ts";
 import { taxWhy as taxUp } from "./tax-up.ts";
 import { receiptTopic } from "./receipt-answer.ts";
 import { EARLY, NOT_IN, ownCount, UTILITIES, utilities } from "./own-spending.ts";
+import { cutSays, cutsSay } from "./months.ts";
 import { filledIn, wrongTooOften as tooOften } from "./unsure.ts";
 import { sentences } from "../../site/src/country/words.ts";
 
@@ -1706,6 +1707,40 @@ function offense(
           : b.residents(f);
     return people && people >= 1000 ? (1000 * f.value) / people : undefined;
   };
+  const asks = (b: Book) =>
+    only ? `How many ${name} were there in ${b.name}?` : `How much ${plain} is there in ${b.name}?`;
+  const told = (n: number) => (n ? many(n, name.replace(/s$/, ""), name) : `no ${name}`);
+  /** A year that the FBI's file has only in part is told with its months, and with no rate. The last whole year comes after it. */
+  function partly(b: Book, { f, cut }: NonNullable<ReturnType<Book["cut"]>>): Said {
+    const whole = b.all(measure(b), only).findLast((x) => x.period >= "2022" && x.period < f.period);
+    const each = whole && whole.value >= 20 && !only ? rate(b, whole) : undefined;
+    const known = cut.months === undefined;
+    return {
+      question: asks(b),
+      say: known ? `**${told(f.value)}** reported in ${f.period}.` : cutSays(cut, b.name, (s) => `**${s}**`),
+      line: join(
+        known
+          ? `${cutSays(cut, b.name).replace(/\.$/, "")}, so we give no rate, and don’t compare it.`
+          : cut.months
+            ? `In those months, ${counts[force(b)].replace(/^The (.*) counted$/, "the $1").replace(/^Police counted$/, "police")} counted ${told(f.value)}. That isn’t the whole year, so we give no rate for it, and don’t compare it.`
+            : "So we can’t say how many there were.",
+        whole &&
+          `${known ? "The year before that is whole" : "The last whole year"} is ${whole.period}, with ${each ? `${number(each)} for every 1,000 people` : told(whole.value)}.`,
+        area(b),
+      ),
+      cannot: heard + " So a count can’t say how safe a place is.",
+      as_of: f.period,
+      f,
+      covers: `only ${name}${cut.months ? `, in ${cut.months} of 12 months` : ""}`,
+      big: known ? count(f.value) : `${cut.months} of 12`,
+      tells: known ? `${name} reported in ${f.period}` : `months of ${f.period} ${cut.none ? "have crimes" : "are"} in the FBI’s file`,
+    };
+  }
+  /** The years that aren't in a change, because the FBI's file has them only in part. */
+  const without = (b: Book) => {
+    const cuts = b.cuts(measure(b), only).filter(({ f }) => f.period >= "2022");
+    return cuts.length > 0 && cutsSay(cuts.map(({ cut }) => cut), b.name);
+  };
   return {
     id,
     record: "results",
@@ -1721,6 +1756,8 @@ function offense(
     next: ["police", what === "violent" ? "property-crime" : "crime", "police-staff"],
     ...more,
     tell(b) {
+      const part = b.cut(measure(b), only);
+      if (part) return partly(b, part);
       const f = b.last(measure(b), only);
       if (!f) return;
       const each = f.value >= 20 && !only ? rate(b, f) : undefined;
@@ -1730,9 +1767,7 @@ function offense(
       const all = b.isLocal(measure(b)) ? undefined : b.forState(`${crime}estimated_${what}`, f.period);
       const allPeople = b.home && b.forState(crime + "crime_population", f.period);
       return {
-        question: only
-          ? `How many ${name} were there in ${b.name}?`
-          : `How much ${plain} is there in ${b.name}?`,
+        question: asks(b),
         say: each
           ? `**${number(each)}** ${name} for every 1,000 people, reported in ${f.period}.`
           : `**${many(f.value, name.replace(/s$/, ""), name)}** reported in ${f.period}.`,
@@ -1787,6 +1822,7 @@ function offense(
             (counted.length < 3
               ? "Two years are too few to say which way it goes."
               : "A difference this size can be chance."),
+          without(b),
           area(b),
           others && !others.people && others.note,
           monthly(t.last),

@@ -85,6 +85,7 @@ class Meeting:
     url: str
     read: bool = False      # The minutes are final, so the city's page shows its votes.
     held: bool = False      # We already have it as it is now.
+    built: bool = False     # The site's agenda tool made its page, which can be empty until somebody writes on it.
 
 
 @dataclass
@@ -123,6 +124,7 @@ class Council:
     since: str = ""         # The first day that was asked about.
     motions: tuple[int, int] = (0, 0)       # In all past meetings of the answer, also those that we hold: how many motions, and how many of them we can't read.
     by_member: set[int] = field(default_factory=set)        # Items whose votes were gathered member by member. See legistar._votes().
+    unsure: str = ""        # The last day of something of the council's that we left out, because it may be an agenda and may not.
 
 
 # How a vote is written. "Absent" is filed as a no in some cities and as a yes in others, so only the word counts.
@@ -1111,10 +1113,40 @@ def not_read(place, hand: str) -> str:
             found.append(f"{'one' if some[1] in ('One', '1') else some[1]} on {day}")
     more = f", and more on {len(found) - 4} other day{'s' * (len(found) > 5)}" if len(found) > 4 else ""
     return f" Votes that we can't read, because the city's own record of them doesn't add up: {', '.join(found[:4])}{more}." if found else ""
+COUNCIL = re.compile(r"\b(?:city|town|village|township|borough|common|county|parish|metro\w*|municipal) (?:council|commission|board|assembly|committee of the whole)\b|\bboard of (?:county )?(?:commissioners|supervisors|alder\w+|select\w*|trustees|township trustees|mayor)\b|"
+                     r"\bselect ?board\b|\bcommissioner'?s'? court\b|^council(?: meetings?)?$|^council of the (?:city|town|village|township|borough|municipality)\b|\bcounty commissioners\b|^commission(?:ers)?$|\bfiscal court\b|\bquorum court\b|^mayor (?:and|&) (?:board|council|commissioners)\b", re.I)
+PART = re.compile(r"committee|sub-?|retirement|housing|authority|agency|adjustment|appeals|equalization|health|zoning|planning|library|parks|advisory|youth|corporation|successor|finance|school|commission on|public works|safety|assessors|canvass|registrars|licens|aging|elections?|review|ethics|water|sewer|college|universit|hospital|vocational|cemeter|trust funds?|museum|airport|fire|police|utilit|electric", re.I)
+
+
+def is_council(board: str, here: str) -> bool:
+    """Does this board of an agenda page decide for the whole place? `here` is the place's name. A county's page can hold the councils of small towns, and a town's page the trustees of a club:
+    "Ruth Town Council", "Explore Millburn Board of Trustees". So a name right before the word for a council has to be this place's own."""
+    found = COUNCIL.search(board)
+    if not found or PART.search(board):
+        return False
+    before = re.search(r"([\w'’.]+) $", board[:found.start()])
+    return not before or before[1].lower().strip(".'’") in {"the", "of", "for", "and", "joint", "special", "regular", "mayor", *re.findall(r"[\w'’]+", here.lower()), *("city", "town", "county", "parish", "village", "township", "borough")}
+
+
+NOT_OUT = " No agenda for its next meeting is out yet."
+
+
+def by_agendas(whose: str, group: str, here: str, rows: list[dict], day: str, unsure: str = "") -> dict | None:
+    """The headline of a calendar that is made of agendas. They don't say which meeting comes next, or which one was the last: another may have no agenda yet.
+    `unsure` is the last day of something that we left out. After it, nobody can say that no agenda is out."""
+    ahead = [r for r in rows if r["status"] == "planned" and r["date"] >= day and is_council(r["title"], here)]
+    coming = min((r["date"] for r in ahead), default="")
+    last = max((r["date"] for r in rows if r["status"] == "done" and r["date"] <= day), default="")
+    if coming:
+        out = any(r["date"] == coming and "The agenda is out" in r["text"] for r in ahead)
+        return {"asks": f"When does {whose}'s {group} meet?", "answers": told(coming) + (". The agenda is out." if out else ". The agenda isn't out yet.")}
+    return {"asks": f"When did {whose}'s {group} last meet, by its agendas?", "answers": f"{told(last)}.{NOT_OUT}"} if last and last >= unsure else None
+
+
 DAILY = ("covers", "headline", "updates", "retrieved")       # What about() writes that can be different tomorrow. The rest of source.json was settled when it went in.
 
 
-def about(place, record: str, system: dict, body: str, kept: list[dict], today: date) -> dict:
+def about(place, record: str, system: dict, body: str, kept: list[dict], today: date, unsure: str = "") -> dict:
     """source.json. The headline is worked out again each time, from the rows."""
     whose, council = of(place), re.sub(rf"^{re.escape(of(place))} ", "", tidy(body))
     ours = "county" if place.kind == "county" else "town" if publisher_is_town(place) else "city"
@@ -1122,21 +1154,24 @@ def about(place, record: str, system: dict, body: str, kept: list[dict], today: 
     publisher = place.name if re.match(r"(?:Town|City|Village) of |.*(?:County|Parish)$", place.name) else f"{'Town' if place.kind == 'town' else 'City'} of {place.name}"
     meta = {"title": {"officials": f"Who sits on {whose}'s {group}", "meetings": f"{whose}'s next meetings, and the last ones", "laws": f"What {whose}'s {group} decided, and who voted no"}[record],
             "publisher": publisher, "url": system["page"], "records": [record]}
-    day = today.isoformat()
+    day, agendas = today.isoformat(), system["system"] == "agendacenter"
     if record == "officials":
         told_ = [w for w, there in (("the seat", sum(bool(re.search(r"\d|at.large", r["title"], re.I)) for r in kept) * 2 >= len(kept)), ("the term", any(r["until"] for r in kept))) if there]
         meta |= {"covers": f"Everyone the {council} lists as a member today" + (f", with {' and '.join(told_)}" if told_ else "") + "." + (f" It has {seats} seats, and the list names {len(kept)} people." if (seats := int(system.get("seats") or 0)) > len(kept) else ""), "leaves_out": "Other elected offices. How each person was chosen. The list may be a few days behind after an election."}
     elif record == "meetings":
         meta |= {"covers": f"Every meeting on the {ours}'s calendar for the next {AHEAD} days, and past meetings of the {council}.", "leaves_out": f"Meetings the {ours} keeps on another website. What was said. Past meetings of committees."}
-        if system["system"] == "agendacenter":
-            meta |= {"covers": f"Every board's meetings for the next {AHEAD} days with an agenda on the {ours}'s own site" + (f", and the {council}'s last ones with their minutes." if body else "."),
-                     "leaves_out": "Meetings whose agenda isn't out yet. The hour and the place, which are on the agenda. How anybody voted, which is in the minutes."}
+        if agendas:
+            meta |= {"title": f"{whose}'s meetings, by the agendas that are out",
+                     "covers": f"Every board's meetings for the next {AHEAD} days with an agenda on the {ours}'s own site" + (f", and the {council}'s last ones with their minutes." if body else "."),
+                     "leaves_out": "Meetings whose agenda isn't out yet, and files that may not be an agenda. The hour and the place, which are on the agenda. How anybody voted, which is in the minutes."}
     else:
         first = min((r["date"] for r in kept if r["status"] == "done"), default=day)
         meta |= {"covers": f"What the {council} voted on since {told(first).partition(', ')[2]}, {first[:4]}, and what is on its next agendas. Every vote where somebody said no, with each member's vote. A vote can be on the item or on a motion about it, and each line says which.",
                  "leaves_out": "Everyday business that nobody voted against, such as licenses, honors and lists passed together. A no against a whole list stands with the meeting. Votes in committees, votes from meetings whose record isn't final, and votes where the city's own record contradicts itself."}
     headline, kept = None, [r for r in kept if r["title"] != NOT_SHOWN]
-    if record == "meetings":
+    if record == "meetings" and agendas:
+        headline = by_agendas(whose, group, place.name, kept, day, unsure)
+    elif record == "meetings":
         coming = sorted((r for r in kept if r["status"] == "planned" and r["date"] >= day), key=lambda r: (r["title"] != tidy(body)[:120], r["date"]))
         if coming and coming[0]["title"] == tidy(body)[:120]:
             at = re.match(r"\d[\d:]* [ap]m", coming[0]["text"], re.I)
@@ -1187,7 +1222,7 @@ def write(place, system: dict, body: str, council: Council, found: Rows, today: 
             mine = {v["entry"] for v in found.votes}
             cast = [v for v in votes(folder) if v["entry"] in ids and v["entry"] not in mine] + [v for v in found.votes if v["entry"] in ids]
             files |= vote_files(cast)
-        meta, hand = about(place, record, system, body, kept, today), ""
+        meta, hand = about(place, record, system, body, kept, today, council.unsure), ""
         voters = {v["name"] for v in cast} if record == "laws" else set()
         if record == "laws" and any(r["status"] == "done" and (c := re.match(r".+?, (\d+) to (\d+)\.", r["text"])) and int(c[1]) and int(c[2]) and r["id"] not in {v["entry"] for v in cast} for r in kept):
             meta["covers"] = meta["covers"].replace("with each member's vote.", "with each member's vote where the city's record has it.")

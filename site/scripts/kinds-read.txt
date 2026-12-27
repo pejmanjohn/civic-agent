@@ -254,6 +254,7 @@ answer crime | Police departments change how they count, and the FBI's file does
 answer crime | So a count can't say how safe a place is.
 answer crime | The FBI counted # violent crimes in #, and # in #.
 answer crime | The FBI counted #% fewer violent crimes in # than in #.
+answer crime | The FBI's file has crimes in only # months of # for X, so that year isn't in it.
 answer crime | The FBI's yearly tables leave this department out, so this comes from its file of monthly reports.
 answer crime | The count went from # in # to # in #.
 answer crime | The county's police counted #% fewer violent crimes in # than in #.
@@ -989,6 +990,7 @@ answer property-crime | Property crimes reported to police
 answer property-crime | So a count can't say how safe a place is.
 answer property-crime | The FBI counted # property crimes in #, and # in #.
 answer property-crime | The FBI counted #% fewer property crimes in # than in #.
+answer property-crime | The FBI's file has crimes in only # months of # for X, so that year isn't in it.
 answer property-crime | The FBI's yearly tables leave this department out, so this comes from its file of monthly reports.
 answer property-crime | The count went from # in # to # in #.
 answer property-crime | The county's police counted # property crimes in #, and # in #.
@@ -1426,10 +1428,12 @@ answer property-tax-why | X #U: down #%.
 answer property-tax-why | X #U: unknown.
 answer property-tax-why | X #U: up #%.
 answer property-tax-why | X Center X took in #% more property tax in # than in #, more than inflation.
+answer property-tax-why | X RE#J took in #% more property tax in # than in #, more than inflation.
 answer property-tax-why | X by itself is too small for the survey to show a change.
 answer property-tax-why | X charged #% less in # than in #.
 answer property-tax-why | X charged #% more for # than the year before, X charged #% more for #-# than the year before and X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for # than the year before, X charged #% more for #-# than the year before and X charged about the same for # as the year before.
+answer property-tax-why | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for #-# than the year before.
 answer property-tax-why | X charged #% more in # than in #, X #% more and X #%.
@@ -1451,6 +1455,7 @@ answer property-tax-why | X: down #%, # cents of each dollar in #.
 answer property-tax-why | X: down #%, # cents of each dollar.
 answer property-tax-why | X: down #%.
 answer property-tax-why | X: the same, # cents of each dollar in #.
+answer property-tax-why | X: the same, # cents of each dollar.
 answer property-tax-why | X: up #%, # cents of each dollar in #.
 answer property-tax-why | X: up #%, # cents of each dollar.
 answer property-tax-why | X: up #%.
@@ -2496,6 +2501,7 @@ fact congress | X senators are X
 fact crime | A difference this size can be chance.
 fact crime | At its highest since #, in #, it was #.
 fact crime | Cities with their own police aren't in it.
+fact crime | Crimes of # are missing from the FBI's file for X.
 fact crime | In # there was # violent crime.
 fact crime | In # there were # violent crimes.
 fact crime | In # there were no violent crimes.
@@ -2519,13 +2525,18 @@ fact crime | Police counted no murders, and no vehicle thefts.
 fact crime | Police departments change how they count, and the FBI's file doesn't say if this one did.
 fact crime | Police in X reported # violent crime and # property crime in #.
 fact crime | Police in X reported # violent crime and # property crimes in #.
+fact crime | Police in X reported # violent crime and # property crimes in those months.
 fact crime | Police in X reported # violent crime and no property crimes in #.
 fact crime | Police in X reported # violent crimes and # property crime in #.
 fact crime | Police in X reported # violent crimes and # property crimes in #.
+fact crime | Police in X reported # violent crimes and # property crimes in those months.
 fact crime | Police in X reported # violent crimes and no property crimes in #.
 fact crime | Police in X reported no violent crimes and # property crime in #.
 fact crime | Police in X reported no violent crimes and # property crimes in #.
+fact crime | Police in X reported no violent crimes and # property crimes in those months.
 fact crime | Police in X reported no violent crimes and no property crimes in #.
+fact crime | So there is no rate for the year.
+fact crime | So we can't say how many there were.
 fact crime | That is # violent crimes for every # people in the area they serve.
 fact crime | That is # violent crimes for every # people.
 fact crime | That is # violent crimes for every # residents.
@@ -2533,6 +2544,9 @@ fact crime | The FBI estimates that police across the country heard about # viol
 fact crime | The FBI estimates that police in X heard about # violent crimes and # property crimes in #.
 fact crime | The FBI lists it for the city of X.
 fact crime | The FBI lists the sheriff's office as the police here.
+fact crime | The FBI's file has crimes in only # months of # for X.
+fact crime | The FBI's file has no month of # for X.
+fact crime | The FBI's file has only # months of # for X.
 fact crime | The FBI's yearly tables leave this department out, so this comes from its file of monthly reports.
 fact crime | The count of violent crimes went from # in # to # in #.
 fact crime | The number of violent crimes goes up and down: # in #, # in # and # in #.
@@ -2548,6 +2562,7 @@ fact crime | X runs this department.
 fact crime | X's police department reported # violent crime and # property crimes in #.
 fact crime | X's police department reported # violent crimes and # property crime in #.
 fact crime | X's police department reported # violent crimes and # property crimes in #.
+fact crime | X's police department reported # violent crimes and # property crimes in those months.
 fact crime | X's police department reported no violent crimes and no property crimes in #.
 fact debt | It borrowed for property owners in certain neighborhoods, and they repay it.
 fact debt | Most of the debt may have been paid back that year, the two may not count the same loans, or one of them is off.
@@ -3109,6 +3124,7 @@ fact tax-up | X charged #% more for # than the year before, X charged #% more fo
 fact tax-up | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged #% less for # than the year before.
 fact tax-up | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged #% more for # than the year before.
 fact tax-up | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged about the same for # as the year before.
+fact tax-up | X charged #% more for # than the year before, X of X charged #% more for #-# than the year before and X charged #% more for # than the year before.
 fact tax-up | X charged #% more for # than the year before, X school districts charged #% more for #-# than the year before and X charged about the same for # as the year before.
 fact tax-up | X charged #% more for # than the year before.
 fact tax-up | X charged #% more for #-# than the year before and X charged #% less for # than the year before.
@@ -3116,6 +3132,7 @@ fact tax-up | X charged #% more for #-# than the year before and X charged #% mo
 fact tax-up | X charged #% more for #-# than the year before and X charged about the same for # as the year before.
 fact tax-up | X charged #% more for #-# than the year before.
 fact tax-up | X charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.
+fact tax-up | X charged #% more in the # bills than the year before and X charged about the same in the # bills as the year before.
 fact tax-up | X charged #% more in the # bills than the year before, X U# charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.
 fact tax-up | X charged #% more in the # bills than the year before, X U# charged #% more in the # bills than the year before and X charged about the same in the # bills as the year before.
 fact tax-up | X charged #% more in the # bills than the year before, X charged #% more in the # bills than the year before and X charged #% less in the # bills than the year before.
@@ -4438,6 +4455,7 @@ row crime | How much violent crime is there in X? # crime reported in #. In # th
 row crime | How much violent crime is there in X? # crime reported in #. In # there were none.
 row crime | How much violent crime is there in X? # crime reported in #. In # there were none. Cities with their own police aren't in it.
 row crime | How much violent crime is there in X? # crimes reported in #.
+row crime | How much violent crime is there in X? # crimes reported in #. Cities with their own police aren't in it.
 row crime | How much violent crime is there in X? # crimes reported in #. In # there was #.
 row crime | How much violent crime is there in X? # crimes reported in #. In # there was #. Cities with their own police aren't in it.
 row crime | How much violent crime is there in X? # crimes reported in #. In # there were #.
@@ -4455,6 +4473,9 @@ row crime | How much violent crime is there in X? None reported in #. In # there
 row crime | How much violent crime is there in X? The FBI estimates # crimes in #. In # there were #.
 row crime | How much violent crime is there in X? The FBI estimates # crimes in #. It goes up and down.
 row crime | How much violent crime is there in X? The FBI estimates # crimes in #. The lowest in four years.
+row crime | How much violent crime is there in X? The FBI's file has crimes in only # months of # for X. #
+row crime | How much violent crime is there in X? The FBI's file has no month of # for X. #
+row crime | How much violent crime is there in X? The FBI's file has only # months of # for X. #
 row debt | What does X owe? $#, or $# for each resident. End of Month #
 row debt | What does X owe? $#. #
 row debt | What does X owe? $#. End of Month #

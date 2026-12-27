@@ -1,3 +1,4 @@
+import { inNewWords } from "./new-words.ts";
 import { figurePages, pages, vendorPaths } from "./routes.ts";
 import { starting } from "./like.ts";
 import { weak } from "./lookup.ts";
@@ -334,7 +335,11 @@ export async function stateSearch(db: D1Database, query: string, place?: Gov): P
       !!broad?.measure.startsWith("student_")) &&
     !has("state");
   const subject = topic(query, local);
-  const answer = local ? undefined : matchAnswer(query, answers.results as { summary: string }[], false);
+  const answer = local ? undefined : matchAnswer(
+    query,
+    (answers.results as { summary: string }[]).map((a) => ({ ...a, summary: inNewWords(a.summary) })),
+    false,
+  );
   const result: Result = { answer, unmatched: [] };
   const state = { id: "wa", name: "Washington", kind: "state" };
   const locations = place

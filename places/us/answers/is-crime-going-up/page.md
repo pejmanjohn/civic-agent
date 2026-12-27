@@ -52,14 +52,18 @@ Cities are more mixed. Of {cities} with full reports, {cities_violent} had fewer
 
 ^ These are cities and towns with at least 10,000 people.
 
-## So why did it fall?
-Contents: Why
+## Was it only some states?
+Contents: How wide it was
+> No. From 1991 to 2000, violent crime fell in all but {nineties} states. In 2020, murder rose in all but {murder_states}.
+Key: nineties
 
-These records don't say. They count crimes, not causes.
-
-They do show how wide the changes were. From 1991 to 2000, violent crime fell in all but {nineties} states. In 2020, murder rose in all but {murder_states}. So what one city or state did can't be the whole reason.
+So what one city or state did can't be the whole reason. The records stop there. They count crimes, not causes.
 
 ---
+
+## When we wrote this
+
+- December 27, 2026
 
 ## How we know
 
@@ -99,7 +103,6 @@ They do show how wide the changes were. From 1991 to 2000, violent crime fell in
 
 ## Related pages
 
-- wa/is-crime-going-up
 - what-cities-spend-most-on
 
 ## Dates and other fixed labels

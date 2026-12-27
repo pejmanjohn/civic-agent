@@ -60,6 +60,11 @@ def sheet(path, n=1):
                 row.clear()
 
 
+# Edgartown and Oak Bluffs, Massachusetts. In every table of the Census Bureau's survey each of them has the other one's federal number, and with
+# it the other one's students. The money follows the name. The Department of Education's directory and the state have the numbers right.
+CROSSED = {"2504650": "2509090", "2509090": "2504650"}
+
+
 def registry():
     pids = {}
     for path in sorted((HERE.parents[2] / "registry").glob("??.csv")):
@@ -99,7 +104,7 @@ def districts():
     head = next(rows)[1]
     assert (head["B"], head["J"]) == ("PID6", "NCESID")
     for i, row in rows:
-        pid, lea = row["B"], row.get("J", "")
+        pid, lea = row["B"], CROSSED.get(row.get("J", ""), row.get("J", ""))
         if pid in PARENTS and re.fullmatch(r"\d{7}", lea):
             # A district that a state has taken over is on the Bureau's list under the state, and has an address of its own here.
             PARENTS[pid] = PLACES.setdefault(lea, PARENTS[pid])

@@ -28,7 +28,7 @@ export interface Council {
 const SORT = /^(An? [a-z -]+)\.\s*/;
 const TIME = /^(\d{1,2}(?::\d\d)? [ap]m)\b[,.]?\s*/i, NUMBER: Record<string, number> = { no: 0, one: 1 };
 /** Where the room ends and what the program says about the meeting begins. */
-const SENTENCE = /\b(?:The (?:agenda|minutes|council voted|council decided|city says|city.s online)|No vote was|None that we|How isn.t here|A list of \d|We couldn.t)/;
+const SENTENCE = /\b(?:Minutes are out|The (?:agenda|minutes|council voted|council decided|city says|city.s online)|No vote was|None that we|How isn.t here|A list of \d|We couldn.t)/;
 export function meeting(e: Record<string, string>, own: boolean): Meeting {
   const sort = SORT.exec(e.text)?.[1] ?? '', at = TIME.exec(e.text)?.[1] ?? '', rest = e.text.replace(SORT, '').replace(TIME, ''), cut = rest.search(SENTENCE), room = (cut < 0 ? rest : rest.slice(0, cut)).replace(/[\s.,]+$/, ''), says = cut < 0 ? '' : rest.slice(cut);
   const voted = /voted (\d+) times?/.exec(says), told = /decided (\d+) things?\. The city.s record doesn.t say/.exec(says), split = /\b(No|One|\d+)(?: of the)? votes? (?:was|were) split/.exec(says), list = /list of (\d+) items passed together, (\d+) to (\d+)/.exec(says), items = /agenda is out, with (\d+) items/.exec(says);
@@ -36,7 +36,7 @@ export function meeting(e: Record<string, string>, own: boolean): Meeting {
     id: e.id, date: e.date, body: curl(e.title), own, sort, state: e.status as Meeting['state'], at, room: curl(room), url: web(e.url) ?? '',
     agenda: /The agenda (?:is out|and the minutes are out)/.test(says) ? 'out' : /agenda isn.t out/.test(says) ? 'not yet' : undefined, items: items ? Number(items[1]) : undefined,
     votes: voted ? Number(voted[1]) : undefined, split: split ? NUMBER[split[1].toLowerCase()] ?? Number(split[1]) : undefined, list: list ? { items: Number(list[1]), yes: Number(list[2]), no: Number(list[3]) } : undefined,
-    after: voted ? '' : told ? `${told[1]} ${told[1] === '1' ? 'decision' : 'decisions'}. The city’s record doesn’t say who voted how.` : /minutes aren.t final/.test(says) ? 'The minutes aren’t final yet.' : /shows no votes/.test(says) ? 'The city’s online list shows no votes.' : /minutes are out/.test(says) ? 'The minutes are out.' : e.status === 'done' && /agenda is out/.test(says) ? 'The agenda is out.' : '',
+    after: voted ? '' : told ? `${told[1]} ${told[1] === '1' ? 'decision' : 'decisions'}. The city’s record doesn’t say who voted how.` : /minutes aren.t final/.test(says) ? 'The minutes aren’t final yet.' : /shows no votes/.test(says) ? 'The city’s online list shows no votes.' : /with minutes beside it/.test(says) ? 'The agenda is out, with minutes beside it.' : /[Mm]inutes are out/.test(says) ? 'Minutes are out.' : e.status === 'done' && /agenda is out/.test(says) ? 'The agenda is out.' : '',
   };
 }
 
@@ -92,7 +92,7 @@ export function make(c: Pick<Card, 'id' | 'kind' | 'name' | 'state'>, has: Counc
     others: done.filter((d) => !split.includes(d)).sort(newest), planned: laws.filter((l) => l.status === 'planned' && !off.has(l.d.at)).map((l) => l.d).sort((a, b) => a.date.localeCompare(b.date)),
     facts: {
       id, name, who, whose, zone,
-      next: coming.filter((m) => m.own && m.state === 'planned').sort((a, b) => a.date.localeCompare(b.date) || first(a) - first(b)).map(({ date, at, room, agenda, items, url }) => ({ date, at, room, agenda, items, url })),
+      next: coming.filter((m) => m.own && m.state === 'planned').sort((a, b) => a.date.localeCompare(b.date) || first(a) - first(b) || (from === 'agendas' ? Number(!!a.sort) - Number(!!b.sort) : 0)).map(({ date, at, room, agenda, items, url }) => ({ date, at, room, agenda, items, url })), ...(from === 'agendas' && { agendas: true as const }),
       last: split[0] && { id: split[0].id, date: split[0].date, title: split[0].title, what: split[0].what, count: split[0].count! }, laws: done.length > 0,
     },
   };
@@ -106,8 +106,8 @@ export const monthOf = (date: string, brief = false) => day(date).replace(/ \d+,
 /** One line when every term ends together. */
 export const sameEnd = (members: Member[]) => { const ends = new Set(members.map((m) => m.until)); return members.length > 1 && ends.size === 1 ? [...ends][0] : ''; };
 
-/** One line for each day. A council can meet twice in a day, and the meeting that voted is the one to show. */
-export const byDay = (c: Council) => [...Map.groupBy(c.past, (m) => m.date).values()].map((day) => day.toSorted((a, b) => Number(b.votes !== undefined) - Number(a.votes !== undefined) || Number(b.body === c.main) - Number(a.body === c.main))[0]);
+/** One line for each day. A council can meet twice in a day, and the meeting that voted is the one to show, or else the regular one before a work session. */
+export const byDay = (c: Council) => [...Map.groupBy(c.past, (m) => m.date).values()].map((day) => day.toSorted((a, b) => Number(b.votes !== undefined) - Number(a.votes !== undefined) || Number(b.body === c.main) - Number(a.body === c.main) || Number(!!a.sort) - Number(!!b.sort))[0]);
 
 export const facts = (c: Council) => `<script type="application/json" data-council>${JSON.stringify(c.facts).replaceAll('<', '\\u003c')}</script>`;
 /** What the three lit records say in the list of twelve. Nothing in them depends on the day. */

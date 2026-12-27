@@ -1,3 +1,4 @@
+import { cutYear, type Cut } from "./months.ts";
 import type { Receipt } from "../../site/src/country/receipt.ts";
 import type { RiseFact } from "../../site/src/country/rise.ts";
 import { Amount, trust } from "../../site/src/country/checked.ts";
@@ -274,8 +275,11 @@ export class Book {
     // A year that is doubted in one of a department's two counts is out of both, as on the place's page.
     const crimes = /^(results-crime\/\w+_)(?:violent|property)$/.exec(measure)?.[1];
     const doubted = crimes ? [crimes + "violent", crimes + "property"] : [measure];
-    return new Set(
-      of.notes
+    // So is one that the FBI's file has only in part. It has a way out of its own: ask cut().
+    const parts = crimes ? doubted.flatMap((m) => (of.figures.get(key(m)) ?? []).filter((f) => cutYear(of.place.id, m, f.period, f.value))) : [];
+    return new Set([
+      ...parts.map((f) => f.period),
+      ...of.notes
         .filter(
           (n) =>
             n.kind === "likely_error" &&
@@ -283,7 +287,21 @@ export class Book {
             (n.category === category || !n.category),
         )
         .map((n) => n.period),
-    );
+    ]);
+  }
+  /** The years of crimes that the FBI's file has only in part, the oldest first, each with its count. See months.ts. */
+  cuts(measure: string, category = ""): { f: Figure; cut: Cut }[] {
+    if (this.isLocal(measure, category)) return [];
+    const whole = this.rows.figures.get(key(measure)) ?? [];
+    return (this.rows.figures.get(key(measure, category)) ?? []).flatMap((f) => {
+      const cut = cutYear(this.id, measure, f.period, whole.find((x) => x.period === f.period)?.value);
+      return cut ? [{ f, cut }] : [];
+    });
+  }
+  /** Such a year, where it is the newest one or the one that was asked for. */
+  cut(measure: string, category = "") {
+    const newest = this.all(measure, category).at(-1)?.period ?? "";
+    return this.cuts(measure, category).findLast(({ f }) => (this.asked ? inYear(f, this.asked) : f.period > newest));
   }
   /** The newest, or the year that was asked for. */
   last(measure: string, category = "", of?: Rows) {

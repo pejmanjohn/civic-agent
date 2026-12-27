@@ -6,14 +6,14 @@
     "meetings"
   ],
   "covers": "Every board's meetings for the next 60 days with an agenda on the town's own site, and the Township Council's last ones with their minutes.",
-  "leaves_out": "Meetings whose agenda isn't out yet. The hour and the place, which are on the agenda. How anybody voted, which is in the minutes.",
+  "leaves_out": "Meetings whose agenda isn't out yet, and files that may not be an agenda. The hour and the place, which are on the agenda. How anybody voted, which is in the minutes.",
   "headline": {
-    "asks": "When did West Orange Township's council last meet?",
-    "answers": "Monday, December 7. Its next meeting isn't on the town's calendar yet."
+    "asks": "When did West Orange Township's council last meet, by its agendas?",
+    "answers": "Monday, December 7. No agenda for its next meeting is out yet."
   },
   "updates": "every day",
   "license": "public record",
-  "retrieved": "2026-12-24",
+  "retrieved": "2026-12-27",
   "adapter": "agendacenter",
   "body": "Township Council"
 }

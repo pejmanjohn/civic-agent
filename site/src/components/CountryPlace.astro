@@ -9,15 +9,17 @@ import { marked, rich } from '../lib/text.ts';
 import Blank from './Blank.astro';
 import From from './From.astro';
 interface Props { block: PlaceBlock }
-const { block } = Astro.props, row = block.rows[0], named = `${row.name}, ${row.id.slice(0, 2).toUpperCase()}`;
+const { block } = Astro.props, row = block.rows[0], empty = !block.examples;
 const [before, after] = block.question.split('{place}'), { answer, more } = sayParts(row.say);
 const KIND: Record<string, string> = { city: 'city', town: 'town', county: 'county', school: 'school district', district: 'special district' };
 /* A kind with only a few places is found by name, but it isn't what the question is about. */
 const main = (block.kinds ?? []).filter((k) => !block.few?.[k]), what = list([...new Set((main.length ? main : block.kinds ?? []).map((k) => KIND[k]))]).replace(' and ', ' or ');
+/* Nobody has picked a place yet, so none stands there. "Is your town growing or shrinking?" */
+const alone = main.length === 1 ? main[0] : undefined, yours = `your ${alone === 'county' ? 'county' : alone === 'school' ? 'school district' : 'town'}`, named = empty ? yours : `${row.name}, ${row.id.slice(0, 2).toUpperCase()}`;
 const states = Object.entries(block.states ?? {}).toSorted(([, a], [, b]) => a.name.localeCompare(b.name));
 const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (chart?.source_ids ?? []).map(source);
 ---
-<div class="country-place" data-country-place={block.id} data-id={row.id} data-kinds={(block.kinds ?? []).join(' ')} data-held={JSON.stringify(block.held ?? {})} data-few={block.few && Object.keys(block.few).length ? JSON.stringify(block.few) : undefined} data-name={row.name} data-kind={row.kind} data-chart-of={chart && JSON.stringify(block.chart)} data-examples={block.examples && JSON.stringify(block.examples)}>
+<div class="country-place" data-country-place={block.id} data-yours={yours} data-id={row.id} data-kinds={(block.kinds ?? []).join(' ')} data-held={JSON.stringify(block.held ?? {})} data-few={block.few && Object.keys(block.few).length ? JSON.stringify(block.few) : undefined} data-name={row.name} data-kind={row.kind} data-chart-of={chart && JSON.stringify(block.chart)} data-examples={block.examples && JSON.stringify(block.examples)}>
   {states.length > 0 && <div class="state" data-state-line>
     <script type="application/json" data-states set:html={JSON.stringify(Object.fromEntries(states.map(([id, s]) => [id, s.say]))).replaceAll('<', '\\u003c')} />
     <div class="qa m">
@@ -29,10 +31,10 @@ const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (
   {block.examples && <p class="note eg" data-example>An example. Tap its name to pick your own {what}.</p>}
   <div class="qa l fill">
     <p class="q">{before}<Blank id="cp-place" value={named} label={what[0].toUpperCase() + what.slice(1)} />{after}</p>
-    <p class="a" data-say aria-live="polite">{marked(answer).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</p>
+    <p class="a" data-say aria-live="polite">{!empty && marked(answer).map((p) => (p.n ? <span class="n">{p.text}</span> : p.text))}</p>
   </div>
-  <p class="more-say" data-more hidden={!more}>{more}</p>
-  {chart && <figure class="fig">
+  <p class="more-say" data-more hidden={empty || !more}>{more}</p>
+  {chart && <figure class="fig" hidden={empty}>
     <figcaption data-title>{chart.title}</figcaption>
     <div class="plot" data-chart={chart.kind} role="group" aria-label={describe(chart)} set:html={chartHtml(chart)} />
     <div class="src">
@@ -41,7 +43,7 @@ const chart = block.chart.kind ? placeChart(block, row.id) : undefined, from = (
       <details><summary>See the numbers</summary><div class="tbl" data-table role="region" tabindex="0" aria-label={`Table: ${chart.title}`} set:html={tableHtml(chartTable(chart))} /></details>
     </div>
   </figure>}
-  <p class="links"><a class="btn" data-go href={`/${row.id}`}>See more about {row.name}</a><span class="note">Pick your own {what} above. We don't store your choice.</span></p>
+  <p class="links"><a class="btn" data-go href={`/${row.id}`} hidden={empty}>See more about {row.name}</a><span class="note">{empty ? `Tap “${yours}” and type its name.` : `Pick your own ${what} above.`} We don't store your choice.</span></p>
 </div>
 <noscript><style is:inline>.country-place .state { display: none; }</style></noscript>
 <script>import '../scripts/country-place.ts';</script>

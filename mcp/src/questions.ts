@@ -1,5 +1,6 @@
 import type { Databases } from "./data.ts";
 import { fileOf } from "./files.ts";
+import { cutYear } from "./months.ts";
 import type { Place } from "./lookup.ts";
 
 export function immediate(query: string) {
@@ -123,8 +124,10 @@ export async function paired(env: Databases, query: string, places: [Place, Plac
         .bind(p.id, measure, category, year, year),
     ),
   );
+  // A year of crimes that the FBI's file has only in part stands beside nobody.
+  const fair = (f: { government_id: string; period: string; value?: number }) => !cutYear(f.government_id, measure, f.period, f.value);
   const first = one.results.find((f) =>
-    two.results.some((g) => g.period === f.period && g.period_type === f.period_type),
+    fair(f) && two.results.some((g) => fair(g) && g.period === f.period && g.period_type === f.period_type),
   );
   if (!first)
     return {

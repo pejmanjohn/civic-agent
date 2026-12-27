@@ -255,7 +255,7 @@ class TheTypicalBill(unittest.TestCase):
         names = lambda *main: {x["name"] for x in (told(rows=rows, split=SPLIT, main=main, **BILLS)["rise"].get("rates") or {"rows": []})["rows"]}
         self.assertIn("Riverton Schools", names("zz/schools/riverton"))
         self.assertIn("Riverton Schools", names("zz/schools/riverton", "stranger"))         # The land says that it is theirs. Only the state's row about the city has another one's rate.
-        for mark in ("or", "corner"):
+        for mark in ("or", "corner", "most"):
             self.assertNotIn("Riverton Schools", names("zz/schools/riverton", mark), mark)
         good = {2017: 100, 2022: 130, 2024: 150}
         self.assertNotIn("school", told(schools={"zz/schools/riverton": good}, main=("zz/schools/riverton", "corner"), **BILLS)["rise"])

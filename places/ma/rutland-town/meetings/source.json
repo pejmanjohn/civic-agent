@@ -6,14 +6,14 @@
     "meetings"
   ],
   "covers": "Every board's meetings for the next 60 days with an agenda on the town's own site, and the Select Board's last ones with their minutes.",
-  "leaves_out": "Meetings whose agenda isn't out yet. The hour and the place, which are on the agenda. How anybody voted, which is in the minutes.",
+  "leaves_out": "Meetings whose agenda isn't out yet, and files that may not be an agenda. The hour and the place, which are on the agenda. How anybody voted, which is in the minutes.",
   "headline": {
-    "asks": "When does Rutland's board meet next?",
+    "asks": "When does Rutland's board meet?",
     "answers": "Monday, January 4. The agenda is out."
   },
   "updates": "every day",
   "license": "public record",
-  "retrieved": "2026-12-24",
+  "retrieved": "2026-12-27",
   "adapter": "agendacenter",
   "body": "Select Board"
 }

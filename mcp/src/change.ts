@@ -1,3 +1,4 @@
+import { cutSays, cutYear } from "./months.ts";
 import type { Databases } from "./data.ts";
 import { studentsOf, type One } from "./compare.ts";
 import { schooling, subjectsFor, dollars, recounted } from "./subjects.ts";
@@ -130,6 +131,10 @@ export async function overTime(env: Databases, place: One, question: string) {
   const left = new Map([
     ...estimates.map((f) => [f.period, "The Census Bureau estimated most of this number itself."] as const),
     ...notes.results.filter((n) => n.kind !== "series_break").map((n) => [n.period, n.note] as const),
+    ...figures.results.flatMap((f) => {
+      const cut = cutYear(place.id, id, f.period, f.value);
+      return cut ? [[f.period, cutSays(cut, place.name)] as const] : [];
+    }),
   ]);
   const asked = question.match(/\bsince ((?:19|20)\d\d)\b/)?.[1];
   let points = figures.results.filter((f) => !left.has(f.period));

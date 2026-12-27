@@ -2,6 +2,7 @@ import { fewAmong, onlyTheFew, theFew } from "./book.ts";
 import { defined, told as toldOf } from "./unsure.ts";
 import { z } from "zod";
 import { notOfOne, PAY, STAFF, unsaid } from "./alone.ts";
+import { cutNote, cutSays, cutYear, mayBeCut } from "./months.ts";
 import { HELD_BACK, heldRow } from "./corrected.ts";
 import type { Databases } from "./data.ts";
 import { database } from "./data.ts";
@@ -39,6 +40,20 @@ export function checkResident(unit: string, id: string) {
     /_rate$|_per_|about-people|spending-schools|about-jobs/.test(id)
   )
     throw new UserError("This is not a total. Omit per to read the published unit.");
+}
+
+/** Whether the FBI's file has this year of crimes only in part. Of murders alone, the whole count says which file it is. */
+export async function cutOf(db: D1Database, id: string, measure: string, category: string, period: string, value: number) {
+  if (!mayBeCut(id, measure, period)) return;
+  const whole = category
+    ? await db
+        .prepare(
+          "SELECT value FROM figures WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id=?) AND category='' AND period=?",
+        )
+        .bind(id, measure, period)
+        .first<number>("value")
+    : value;
+  return cutYear(id, measure, period, whole ?? undefined);
 }
 
 type Lookup = z.infer<typeof lookup>;
@@ -94,6 +109,8 @@ export async function figure(env: Databases, k: Lookup) {
     );
   }
   if (heldRow(k.government_id, rows.results[0] as Parameters<typeof heldRow>[1])) throw new UserError(HELD_BACK);
+  const cut = await cutOf(env.DB_us, k.government_id, k.measure_id, k.category, k.period, Number(rows.results[0].value));
+  if (cut && k.per) throw new UserError(`${cutSays(cut, "this place")} So there is no rate for the year. Omit per.`);
   let perResident;
   if (k.per) {
     const point = rows.results[0];
@@ -133,7 +150,9 @@ export async function figure(env: Databases, k: Lookup) {
   const who = { id: k.government_id, kind: meta?.kind ?? "", population: meta?.population };
   // The year before has its own word: confirmed, about, or contradicted. A contradicted one isn't here.
   const { before, population: _, ...about } = meta ?? { before: null, population: null };
-  const old = JSON.parse(before ?? "null") as { value: number; period: string; status: string } | null;
+  const earlier = JSON.parse(before ?? "null") as { value: number; period: string; status: string } | null;
+  // Neither a year that is there in part nor the one before it says anything about the other.
+  const old = earlier && !cut && !(await cutOf(env.DB_us, k.government_id, k.measure_id, k.category, earlier.period, earlier.value)) ? earlier : null;
   const was = old && toldOf({ value: old.value, status: old.status }, who, { ...k, period: old.period });
   const previous = was && (was.value ?? (was.about === undefined ? undefined : { about: was.about, careful: was.careful }));
   const point = { ...rows.results[0], unit: String(rows.results[0].unit), value: Number(rows.results[0].value) };
@@ -143,6 +162,7 @@ export async function figure(env: Databases, k: Lookup) {
   const one = perResident && toldOf({ value: point.value, status: String(rows.results[0].status) }, who, k, perResident.count.value);
   const warning =
     [
+      cut && cutNote(cut, (meta as { name?: string } | null)?.name ?? "this place"),
       county && onlyTheFew(county),
       one?.careful ?? careful,
       changeWarning(Number(rows.results[0].value), old?.value ?? null),
@@ -161,10 +181,10 @@ export async function figure(env: Databases, k: Lookup) {
       per_resident: one.value ?? one.about,
       ...(point.unit === "usd" && one.value !== undefined && { usd_per: one.value }),
     }),
-    answers: county ? `only ${theFew(county)}` : inWords(category, k.per, unit),
+    answers: county ? `only ${theFew(county)}` : cut?.months !== undefined ? `only ${cut.months} of 12 months${category ? `, and only ${category}` : ""}` : inWords(category, k.per, unit),
     warning,
     how_known: await knownBy(env.DB_us, k.government_id, k.measure_id, k.category),
-    source_notes: JSON.parse(meta?.source_notes ?? "[]"),
+    source_notes: [...JSON.parse(meta?.source_notes ?? "[]"), ...(cut ? [{ kind: "likely_error", note: cutSays(cut, (meta as { name?: string } | null)?.name ?? "this place") }] : [])],
     government_id: k.government_id,
     measure_id: k.measure_id,
     period: k.period,
