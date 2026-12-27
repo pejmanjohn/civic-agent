@@ -4,7 +4,8 @@
 import { order, thing } from './records.ts';
 import { against, alike, answered, best, dated, numbers, type Num } from './numbers.ts';
 import { documents, firstOf, rows, type Row } from './rows.ts';
-import { against as beside, MINE, ofThe, passed, slip, slipOf, spendsOf, spent, whose as says, worked, type Slip } from './receipt.ts';
+import { isSheet, officialPage } from './official.ts';
+import { MINE, ofThe, passed, slip, slipOf, spendsOf, spent, whose as says, worked, type Slip } from './receipt.ts';
 import { background, civicFirst } from './civic.ts';
 import { linkTo, sendThis } from './send.ts';
 import type { Pictured } from './sharepic.ts';
@@ -101,7 +102,7 @@ const NOTHING = 'Nothing yet.';
 /** A tribal nation, or Guam, has no number that could open its page, and still has an answer further down. Then "Nothing yet" would be wrong. */
 const HAS: [id: string, says: string][] = [['water-systems', 'Its drinking water.'], ['voted', 'How many people vote.'], ['congress', 'Who speaks for it in Congress.']];
 export interface Lead { question: string; /** The number is between ** marks. */ answer: string; against: string; /** Finished HTML. */ from: string }
-const page = (url: string) => (url ? ` <a href="${web(url)}">Official page</a>` : '');
+const page = (url: string) => { const to = officialPage(url); return to ? ` <a href="${web(to)}">Official ${isSheet(to) ? 'file' : 'page'}</a>` : ''; };
 /** The county's list and the Census Bureau's name for what it does are all that is known about most special districts. */
 const FOR: [RegExp, string][] = [[/fire protection and water/i, 'fires and water'], [/fire/i, 'fires'], [/sewerage and water|water\/sewer/i, 'water and sewers'], [/natural resources and water/i, 'land and water'], [/water supply/i, 'water'], [/sewer/i, 'sewers'], [/housing/i, 'housing'], [/soil and water|conservation/i, 'soil and water'], [/drainage|diking/i, 'draining land'], [/cemeter/i, 'cemeteries'], [/librar/i, 'libraries'], [/park(?!ing)/i, 'parks'], [/highway/i, 'roads'], [/irrigation/i, 'irrigation'], [/hospital/i, 'hospitals'], [/^health/i, 'health'], [/flood/i, 'floods'], [/solid waste/i, 'trash'], [/air transport/i, 'airports'], [/transit/i, 'buses and trains'], [/electric/i, 'electricity'], [/gas supply/i, 'gas'], [/port facilities/i, 'ports'], [/parking/i, 'parking'], [/police|law enforcement/i, 'police'], [/correction/i, 'jails']];
 /** "A special district for water." and "One of 55 in Lane County." */
@@ -174,12 +175,11 @@ function aboutBill(v: View, s: Slip): string {
   const more = spendsOf(v);
   return `${s.receipt.of === 'town' ? MINE : ''}${more ? spent(more) : ''}`;
 }
-/** The slip says whose it is, what it is and what it comes to, so nothing beside it says so again. It makes people ask if
-    that is a lot, so the answer is open: on a laptop it stands first, and on a phone after the button. A county's has no
-    bill of one's own to type in. */
+/** The slip says whose it is, what it is and what it comes to, so nothing beside it says so again. "Is that a lot for city hall?" stood here, and nothing like it beside the
+    schools, who take the larger part. That leans, so it is asked about no part. A county's has no bill of one's own to type in. */
 function receipt(v: View, s: Slip): string {
-  const r = s.receipt, lot = beside(s);
-  return `<div class="slip-in">${slip(s)}<div class="slip-beside"><div>${sendThis({ link: `/${v.card.id}`, title: v.card.name, text: passed(s) })}<p class="from1">${esc(r.by)}, ${esc(r.year)}.${page(r.url)}</p></div>${lot && `<div class="slip-lot">${lot}</div>`}${worked(s)}${r.of === 'town' ? `<details class="slip-how"><summary>Type in my own bill</summary>${aboutBill(v, s)}</details>` : ''}</div></div>`;
+  const r = s.receipt;
+  return `<div class="slip-in">${slip(s)}<div class="slip-beside"><div>${sendThis({ link: `/${v.card.id}`, title: v.card.name, text: passed(s) })}<p class="from1">${esc(r.by)}, ${esc(r.year)}.${page(r.url)}</p></div>${worked(s)}${r.of === 'town' ? `<details class="slip-how"><summary>Type in my own bill</summary>${aboutBill(v, s)}</details>` : ''}</div></div>`;
 }
 
 /** A short answer stands larger. One with more words than these is no headline, and stands smaller. */

@@ -1101,8 +1101,10 @@ answer property-tax-over-time | $# in the year ending Month #, and $# in the yea
 answer property-tax-over-time | $# in the year ending Month #, and $# in the year ending Month #.
 answer property-tax-over-time | A change this big in one step can be one project, a loan or a new way of counting.
 answer property-tax-over-time | About the same.
-answer property-tax-over-time | Is X billing more or less property tax?
-answer property-tax-over-time | Is X collecting more or less property tax?
+answer property-tax-over-time | Is X billing more or less property tax than in #?
+answer property-tax-over-time | Is X billing more or less property tax than in the year ending Month #?
+answer property-tax-over-time | Is X collecting more or less property tax than in #?
+answer property-tax-over-time | Is X collecting more or less property tax than in the year ending Month #?
 answer property-tax-over-time | It goes up and down.
 answer property-tax-over-time | It is only what the city itself collects.
 answer property-tax-over-time | It is only what the county itself bills.
@@ -1183,6 +1185,7 @@ answer property-tax-why | Ask your parish assessor.
 answer property-tax-why | Ask your town's listers.
 answer property-tax-why | At the new rate, a bill goes up only where the home's taxed value rose by more than #%.
 answer property-tax-why | Backed by property taxes in X
+answer property-tax-why | Both others we know charged more, too.
 answer property-tax-why | But every property gets a credit against its school tax, and it is on the bill by itself.
 answer property-tax-why | But the home you live in has a lower tax rate than other homes.
 answer property-tax-why | Counted under “X still to be repaid”.
@@ -1193,6 +1196,7 @@ answer property-tax-why | Each school district has its own.
 answer property-tax-why | Every home gets a break on the statewide school tax, and nobody has to ask for it.
 answer property-tax-why | Every property gets a credit against its school tax, and nobody has to ask for it.
 answer property-tax-why | Every town has its own, so ask about yours.
+answer property-tax-why | Everybody they serve pays that, new homes too.
 answer property-tax-why | For # you could get up to $# back, paid to you.
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X Department of X, hosted by X.
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X Department of X.
@@ -1230,6 +1234,7 @@ answer property-tax-why | If your home's value went up more than your neighbors'
 answer property-tax-why | In X that is about the same in # as in #.
 answer property-tax-why | In X the basic property tax rate is #%, and it stays there.
 answer property-tax-why | In X the taxed value of everything together went up #%, and the tax rate went down #%, from # to #.
+answer property-tax-why | Inflation isn't known yet for # to #.
 answer property-tax-why | Inflation was #%.
 answer property-tax-why | Is property tax going up in X?
 answer property-tax-why | It comes as a check or a deposit.
@@ -1267,6 +1272,7 @@ answer property-tax-why | On X $# of your home's value isn't taxed.
 answer property-tax-why | On X, $# of a home's value isn't taxed.
 answer property-tax-why | On your bills: A new owner.
 answer property-tax-why | On your bills: Your home's value.
+answer property-tax-why | One of the two others we know charged more, too.
 answer property-tax-why | Only for owners with a low income.
 answer property-tax-why | Only if your town has chosen to give one.
 answer property-tax-why | Only some cities and towns give a break for the home you live in.
@@ -1293,6 +1299,7 @@ answer property-tax-why | Taxable value goes up #% a year until it meets the mar
 answer property-tax-why | Tell the state each year that it is your main home.
 answer property-tax-why | Tell the state each year that you live there, or you can pay a higher school tax rate.
 answer property-tax-why | Tell the state each year that you live there.
+answer property-tax-why | That is #% more, and inflation was #%.
 answer property-tax-why | That is about the same in the # bills as in the # bills.
 answer property-tax-why | That is from everybody each one serves, and new homes pay a part of it.
 answer property-tax-why | That is from everybody it serves, and new homes pay a part of it.
@@ -1332,6 +1339,7 @@ answer property-tax-why | The rest of the bill stays.
 answer property-tax-why | The state can pay them back part of its education tax.
 answer property-tax-why | The state pays part of the school tax on the home you live in, up to $# a year.
 answer property-tax-why | The state pays part of your school tax.
+answer property-tax-why | The state's record doesn't say why.
 answer property-tax-why | The survey has no exact bill from five years before.
 answer property-tax-why | The survey prints no exact bill above that, so it doesn't say how much it changed.
 answer property-tax-why | The survey prints no exact bill above that.
@@ -1420,9 +1428,11 @@ answer property-tax-why | X #-# took in #% more property tax in # than in #, les
 answer property-tax-why | X #-# took in #% more property tax in # than in #, more than inflation.
 answer property-tax-why | X #: down #%.
 answer property-tax-why | X #: up #%, # cents of each dollar.
+answer property-tax-why | X #: up #%, $# and then $#.
 answer property-tax-why | X #: up #%.
 answer property-tax-why | X #C's part grew the most: it charged owners in X $# on the # bills, #% more than on the # bills.
 answer property-tax-why | X #C: down #%.
+answer property-tax-why | X #C: up #%, $# and then $#.
 answer property-tax-why | X #C: up #%.
 answer property-tax-why | X #U's part grew the most: it charged owners in X $# on the # bills, #% more than on the # bills.
 answer property-tax-why | X #U: down #%.
@@ -1442,8 +1452,11 @@ answer property-tax-why | X charged #% more in # than in #, and X #% more.
 answer property-tax-why | X charged #% more in the # bills than the year before.
 answer property-tax-why | X charged #% more on the # bills than on the # bills, X #% more and X #%.
 answer property-tax-why | X charged #% more on the # bills than on the # bills, and X #% more.
+answer property-tax-why | X charged $# for #, after $# for #.
+answer property-tax-why | X charged $# for #-#, after $# for #-#.
 answer property-tax-why | X charged $# in #, #% more than in #.
 answer property-tax-why | X charged $# on the # bills, #% more than on the # bills.
+answer property-tax-why | X charged more, too.
 answer property-tax-why | X took in #% less property tax in # than in #, less than inflation.
 answer property-tax-why | X took in #% more property tax in # than in #, about as much as inflation.
 answer property-tax-why | X took in #% more property tax in # than in #, less than inflation.
@@ -1454,11 +1467,15 @@ answer property-tax-why | X's part grew the most: it charged owners in X $# in #
 answer property-tax-why | X.
 answer property-tax-why | X: down #%, # cents of each dollar in #.
 answer property-tax-why | X: down #%, # cents of each dollar.
+answer property-tax-why | X: down #%, $# and then $#, # cents of each dollar in #.
 answer property-tax-why | X: down #%.
 answer property-tax-why | X: the same, # cents of each dollar in #.
 answer property-tax-why | X: the same, # cents of each dollar.
 answer property-tax-why | X: up #%, # cents of each dollar in #.
 answer property-tax-why | X: up #%, # cents of each dollar.
+answer property-tax-why | X: up #%, $# and then $#, # cents of each dollar in #.
+answer property-tax-why | X: up #%, $# and then $#, # cents of each dollar.
+answer property-tax-why | X: up #%, $# and then $#.
 answer property-tax-why | X: up #%.
 answer property-tax-why | You have to ask every year.
 answer property-tax-why | You have to ask for it.
@@ -2047,6 +2064,7 @@ answer water | # broken health rule in five years.
 answer water | # broken health rules in five years, and # are still open.
 answer water | # broken health rules in five years.
 answer water | # of its # water systems broke a health rule in five years.
+answer water | Another # missed a test or sent it late.
 answer water | Another # missed a test or sent the result late.
 answer water | Ask about a town for its own system.
 answer water | At #, one is still open.
@@ -2054,7 +2072,10 @@ answer water | Besides, # tests were missed or late.
 answer water | Has X' drinking water broken health rules?
 answer water | Has X's drinking water broken health rules?
 answer water | Has drinking water in X broken health rules?
+answer water | It missed a test or sent it late.
 answer water | It missed a test or sent the result late.
+answer water | Its list doesn't say what the test found.
+answer water | Its list doesn't say what these tests found.
 answer water | Its one water system isn't listed with a broken health rule in five years.
 answer water | No broken health rule and no missed test in five years.
 answer water | No broken health rule in five years.
@@ -2062,12 +2083,26 @@ answer water | None of its # water systems is listed with a broken health rule i
 answer water | Nothing else in its files says that.
 answer water | On X's map, it is in the area of a water system called X.
 answer water | On X's map, most of it is in the area of a water system called X.
+answer water | Tests for bacteria and germs in the source water were missed or late, twice in all, the last time in Month #.
+answer water | Tests for bacteria and nitrate were missed or late, # times in all, the last time in Month #.
+answer water | Tests for bacteria and the treatment of the water were missed or late, twice in all, the last time in Month #.
+answer water | Tests for bacteria, and chlorine or another disinfectant were missed or late, twice in all, the last time in Month #.
+answer water | Tests for bacteria, chlorine or another disinfectant, and lead and copper were missed or late, # times in all, the last time in Month #.
+answer water | Tests for bacteria, radioactivity, and lead and copper were missed or late, # times in all, the last time in Month #.
+answer water | Tests for chlorine or another disinfectant, and lead and copper were missed or late, twice in all, the last time in Month #.
+answer water | Tests for chlorine or another disinfectant, germs in the source water, and lead and copper were missed or late, # times in all, the last time in Month #.
+answer water | Tests for five things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
+answer water | Tests for four things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
+answer water | Tests for seven things, bacteria among them, were missed or late, # times in all, the last time in Month #.
+answer water | Tests for seven things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
+answer water | Tests for six things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
 answer water | That is all # systems that serve the city.
 answer water | That is all # systems that serve the town.
 answer water | The X also lists # violation of another kind: …
 answer water | The X also lists # violations of another kind: …
 answer water | The X also lists # violations of other kinds: …
 answer water | The X lists # of those tests as “archived”, and not as “resolved”.
+answer water | The X lists all of them as resolved.
 answer water | The X lists all of those tests as “resolved”, which says that the cases are closed.
 answer water | The X lists both tests as “archived”, and not as “resolved”.
 answer water | The X lists both tests as “resolved”, which says that the cases are closed.
@@ -2075,6 +2110,7 @@ answer water | The X lists it from Month # to Month #.
 answer water | The X lists it from Month to Month #.
 answer water | The X lists it in Month #.
 answer water | The X lists no broken health rule and no missed test there in five years.
+answer water | The X lists that test as resolved.
 answer water | The X lists that test as “archived”, and not as “resolved”.
 answer water | The X lists that test as “resolved”, which says that the case is closed.
 answer water | The X lists the last one from Month # on.
@@ -2083,8 +2119,12 @@ answer water | The X lists the last one from Month to Month #.
 answer water | The X lists the last one in Month #.
 answer water | The X lists this for the system that serves X.
 answer water | The X still lists # of those tests as open.
+answer water | The X still lists all of them as open.
 answer water | The X still lists both tests as open.
+answer water | The X still lists one of them as open.
 answer water | The X still lists that test as open.
+answer water | The X's list doesn't say if all of them were done later.
+answer water | The X's list doesn't say if that test was done later.
 answer water | The X's record points to water systems called X, and doesn't settle which one it is.
 answer water | The name on a water bill says which one is whose.
 answer water | The records can't say if it is safe today, or for sure which water system serves X.
@@ -2092,6 +2132,12 @@ answer water | The records can't say if it is safe today.
 answer water | The samples for lead and copper can be from the months before X's dates.
 answer water | The test X was missed or late once.
 answer water | The test X was missed or late twice.
+answer water | The test for bacteria was missed or late once, in Month #.
+answer water | The test for byproducts of disinfecting was missed or late once, from Month to Month #.
+answer water | The test for byproducts of disinfecting was missed or late twice, the last time in Month #.
+answer water | The test for lead and copper was missed or late once, from Month # to Month #.
+answer water | The test for lead and copper was missed or late twice, the last time in Month #.
+answer water | The test for radioactivity was missed or late once, from Month to Month #.
 answer water | They show # broken health rule in five years, and it is still open.
 answer water | They show # broken health rule in five years.
 answer water | They show # broken health rules in five years, and # are still open.
@@ -2125,6 +2171,7 @@ answer water-over-time | # broken health rule in five years.
 answer water-over-time | # broken health rules in five years, and # are still open.
 answer water-over-time | # broken health rules in five years.
 answer water-over-time | # of its # water systems broke a health rule in five years.
+answer water-over-time | Another # missed a test or sent it late.
 answer water-over-time | Another # missed a test or sent the result late.
 answer water-over-time | Ask about a town for its own system.
 answer water-over-time | At #, one is still open.
@@ -2132,7 +2179,10 @@ answer water-over-time | Besides, # tests were missed or late.
 answer water-over-time | Has X' drinking water broken health rules?
 answer water-over-time | Has X's drinking water broken health rules?
 answer water-over-time | Has drinking water in X broken health rules?
+answer water-over-time | It missed a test or sent it late.
 answer water-over-time | It missed a test or sent the result late.
+answer water-over-time | Its list doesn't say what the test found.
+answer water-over-time | Its list doesn't say what these tests found.
 answer water-over-time | Its one water system isn't listed with a broken health rule in five years.
 answer water-over-time | No broken health rule and no missed test in five years.
 answer water-over-time | No broken health rule in five years.
@@ -2140,12 +2190,26 @@ answer water-over-time | None of its # water systems is listed with a broken hea
 answer water-over-time | Nothing else in its files says that.
 answer water-over-time | On X's map, it is in the area of a water system called X.
 answer water-over-time | On X's map, most of it is in the area of a water system called X.
+answer water-over-time | Tests for bacteria and germs in the source water were missed or late, twice in all, the last time in Month #.
+answer water-over-time | Tests for bacteria and nitrate were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for bacteria and the treatment of the water were missed or late, twice in all, the last time in Month #.
+answer water-over-time | Tests for bacteria, and chlorine or another disinfectant were missed or late, twice in all, the last time in Month #.
+answer water-over-time | Tests for bacteria, chlorine or another disinfectant, and lead and copper were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for bacteria, radioactivity, and lead and copper were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for chlorine or another disinfectant, and lead and copper were missed or late, twice in all, the last time in Month #.
+answer water-over-time | Tests for chlorine or another disinfectant, germs in the source water, and lead and copper were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for five things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for four things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for seven things, bacteria among them, were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for seven things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
+answer water-over-time | Tests for six things, lead and copper among them, were missed or late, # times in all, the last time in Month #.
 answer water-over-time | That is all # systems that serve the city.
 answer water-over-time | That is all # systems that serve the town.
 answer water-over-time | The X also lists # violation of another kind: …
 answer water-over-time | The X also lists # violations of another kind: …
 answer water-over-time | The X also lists # violations of other kinds: …
 answer water-over-time | The X lists # of those tests as “archived”, and not as “resolved”.
+answer water-over-time | The X lists all of them as resolved.
 answer water-over-time | The X lists all of those tests as “resolved”, which says that the cases are closed.
 answer water-over-time | The X lists both tests as “archived”, and not as “resolved”.
 answer water-over-time | The X lists both tests as “resolved”, which says that the cases are closed.
@@ -2153,6 +2217,7 @@ answer water-over-time | The X lists it from Month # to Month #.
 answer water-over-time | The X lists it from Month to Month #.
 answer water-over-time | The X lists it in Month #.
 answer water-over-time | The X lists no broken health rule and no missed test there in five years.
+answer water-over-time | The X lists that test as resolved.
 answer water-over-time | The X lists that test as “archived”, and not as “resolved”.
 answer water-over-time | The X lists that test as “resolved”, which says that the case is closed.
 answer water-over-time | The X lists the last one from Month # on.
@@ -2161,8 +2226,12 @@ answer water-over-time | The X lists the last one from Month to Month #.
 answer water-over-time | The X lists the last one in Month #.
 answer water-over-time | The X lists this for the system that serves X.
 answer water-over-time | The X still lists # of those tests as open.
+answer water-over-time | The X still lists all of them as open.
 answer water-over-time | The X still lists both tests as open.
+answer water-over-time | The X still lists one of them as open.
 answer water-over-time | The X still lists that test as open.
+answer water-over-time | The X's list doesn't say if all of them were done later.
+answer water-over-time | The X's list doesn't say if that test was done later.
 answer water-over-time | The X's record points to water systems called X, and doesn't settle which one it is.
 answer water-over-time | The name on a water bill says which one is whose.
 answer water-over-time | The records can't say if it is safe today, or for sure which water system serves X.
@@ -2170,6 +2239,12 @@ answer water-over-time | The records can't say if it is safe today.
 answer water-over-time | The samples for lead and copper can be from the months before X's dates.
 answer water-over-time | The test X was missed or late once.
 answer water-over-time | The test X was missed or late twice.
+answer water-over-time | The test for bacteria was missed or late once, in Month #.
+answer water-over-time | The test for byproducts of disinfecting was missed or late once, from Month to Month #.
+answer water-over-time | The test for byproducts of disinfecting was missed or late twice, the last time in Month #.
+answer water-over-time | The test for lead and copper was missed or late once, from Month # to Month #.
+answer water-over-time | The test for lead and copper was missed or late twice, the last time in Month #.
+answer water-over-time | The test for radioactivity was missed or late once, from Month to Month #.
 answer water-over-time | They show # broken health rule in five years, and it is still open.
 answer water-over-time | They show # broken health rule in five years.
 answer water-over-time | They show # broken health rules in five years, and # are still open.

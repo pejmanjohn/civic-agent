@@ -1,5 +1,6 @@
 /* On a wide screen the colors run to the edges and the words stay in a column in the middle (--gut in tokens.css). Opens every kind of page at 1920, 2560 and
    3440 wide in a real Chrome and stops when a word stands outside of the column, is cut or squeezed, or the page can be pushed sideways.
+   Then it makes a window lower and looks whether the explorer draws its picture again.
    Needs a build.   npm run check:wide [-- /oh /tx/marfa]      BASE=https://civic.sh looks at a site that is up already */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
@@ -29,6 +30,8 @@ const look = (may) => {
     const n = walk.currentNode, e = n.parentElement;
     /* What only a screen reader gets is a pixel wide. */
     const seen = (x) => { for (; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).clipPath === 'inset(50%)') return false; return true; };
+    /* A picture goes on to the edges of the screen, and a word on it has to stand inside of them. */
+    if (n.data.trim() && e.closest('.band2') && e.checkVisibility()) { range.selectNodeContents(n); const cut = [...range.getClientRects()].find((r) => r.width > 2 && (r.left < 0 || r.right > W)); if (cut) bad.push(`"${n.data.trim().slice(0, 50)}" is cut at the edge of the screen: ${Math.round(cut.left)} to ${Math.round(cut.right)}`); continue; }
     if (!n.data.trim() || !seen(e) || e.closest(`svg, script, style, noscript, .sr${may ? `, ${may}` : ''}`) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     range.selectNodeContents(n);
     const all = [...range.getClientRects()].filter((r) => r.width > 2), out = all.find((r) => r.left < gut - 3 || r.right > W - gut + 18);
@@ -48,6 +51,14 @@ await Promise.all(Array.from({ length: TABS }, async () => {
     await t.close();
   }
 }));
+/* The explorer's picture is as tall as the window allows. Somebody makes theirs lower with the page open: is it drawn again, so that each number stands beside its line? */
+if (pages.includes('/wa/seattle')) {
+  const size = { width: 1440, height: 1300, deviceScaleFactor: 1, mobile: false }, t = await c.tab(size), high = () => t.run(`(() => { const s = document.querySelector('.ex-stage'); return [Math.round(s.getBoundingClientRect().height), s.querySelector('canvas').height]; })()`), until = async (js) => { for (let i = 0; i < 100 && !(await t.run(js)); i++) await new Promise((r) => setTimeout(r, 100)); };
+  await t.open(`${base}/wa/seattle`); await t.run(`document.querySelector('.ex').scrollIntoView()`); await until(`document.querySelector('.ex.on') !== null`);
+  const [before] = await high(); await t.resize({ ...size, height: 1000 }); await until(`document.querySelector('.ex-stage').getBoundingClientRect().height < ${before - 50}`); await new Promise((r) => setTimeout(r, 300));
+  const [room, drawn] = await high(); if (room >= before - 50) bad.push(`/wa/seattle: its picture stays ${room} high in a lower window, so nothing was tried`); if (Math.abs(room - drawn) > 1) bad.push(`/wa/seattle: in a lower window its picture is ${room} high and was drawn for ${drawn}, so its numbers stand beside the wrong lines`);
+  await t.close();
+}
 await c.close(); server?.kill();
 for (const b of bad) console.error(b);
 console.log(`${pages.length} pages at ${WIDTHS.join(', ')} wide in ${Math.round((performance.now() - started) / 1000)} seconds. ${bad.length ? `${bad.length} wrong.` : 'Every word stands in the column.'}`);

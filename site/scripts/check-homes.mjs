@@ -16,11 +16,16 @@ const template = readFileSync(join(dist, '_place.html'), 'utf8'), db = new Datab
 /* A tribe has one or two answers, so most of the lot goes to where people live. */
 const SHARE = { city: 0.4, town: 0.2, county: 0.15, school: 0.2, tribe: 0.05 };
 const lot = Object.entries(SHARE).flatMap(([kind, share]) => db.prepare('SELECT id FROM places WHERE active = 1 AND kind = ? ORDER BY ((pk + ?) * 7919) % 100003 LIMIT ?').all(kind, seed, Math.ceil(many * share)).map((p) => p.id));
+/* Few places have such a year, so some of them are always looked at, and Jackson, whose whole count lacks crimes. */
+const partly = Object.entries(JSON.parse(readFileSync(resolve(here, '../../registry/crime-months.json'), 'utf8'))).filter(([, years]) => Object.keys(years).some((y) => y >= '2025')).map(([id]) => id);
+lot.push(...partly.filter((id, i) => !lot.includes(id) && (id === 'ms/jackson' || (i + seed) % Math.ceil(partly.length / 20) === 0)));
 
 const plain = (html) => html.replace(/<span class="n">(.*?)<\/span>/g, '**$1**').replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 const ROW = /<a href="([^"]+\/ask\/[a-z-]+)"><span class="q">.*?<\/span> <span class="a"[^>]*>(.*?)<\/span> <small[^>]*>([^<]*)/g, BAR = /<a href="([^"]+\/ask\/[a-z-]+)"><span class="bar-top"><span class="bar-name">.*?<b class="bar-here">(.*?)<\/b>.*?<small class="bar-state[^>]*>[^<]*? (\$?[\d][^<]*)<\/small>/g, TOP = /<p class="say1"><a href="([^"]+)">(.*?)<\/a>/g;
+/** Of a year of crimes that the FBI's file has only in part, a row has to go on: with the count of those months, or with what is missing from the count. */
+const goesOn = (a) => { const all = (a.line ?? '').split(/(?<=\.) (?=[A-Z])/), gone = all.find((s) => /^Crimes of \d{4} are missing from /.test(s)); return /^The FBI’s file has /.test(a.say) ? [all[0]] : gone ? [gone.replace(/, so we .*/, '.')] : []; };
 /** The one thing that the page leaves out of an answer: when a term in Congress ends. */
-const told = (a) => [a.word, a.say].filter(Boolean).join(' ').replace(/ (?:That term ends|Those terms end) on [^.]+\.$/, '');
+const told = (a) => [a.word, a.say, ...goesOn(a)].filter(Boolean).join(' ').replace(/ (?:That term ends|Those terms end) on [^.]+\.$/, '');
 const digits = (s) => s.match(/\d[\d,.]*\d|\d/g) ?? [], bad = [], kept = new Map(), ask = async (path) => { if (!kept.has(path)) kept.set(path, await at(path)); return kept.get(path); };
 /** The state's number is in the answer itself, or, where the answer doesn't say it, in the same file of the state and the same year. */
 const files = new Map(), fileOf = (st) => { const path = resolve(here, '../../build', `${st}.db`); if (!files.has(st)) files.set(st, existsSync(path) ? new DatabaseSync(path, { readOnly: true }) : undefined); return files.get(st); };

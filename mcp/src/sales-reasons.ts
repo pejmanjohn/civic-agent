@@ -31,24 +31,25 @@ export function noticesOf(place: string, period = QUARTER): Notice[] {
   return all.map((n) => (own && n.kind === "county" ? { ...n, parts: n.parts.filter((p) => p.for !== CHILDREN) } : n));
 }
 const ending = (all: Notice[]) => all.some((n) => n.parts.some((p) => p.points.startsWith("-")));
-/** "King County added it." It is said before the day and after it. */
+/** "King County added this tax." It is said before the day and after it, and by name: on the page "it" would be the light over it. */
 export function whoAdded(place: string, period?: string): string | undefined {
   const all = noticesOf(place, period);
   if (!all.length) return;
-  return ending(all) ? endsAt(all) : `${upper(and(all.map(named)))} added it.`;
+  return ending(all) ? endsAt(all) : `${upper(and(all.map(named)))} added this tax.`;
 }
-const endsAt = (all: Notice[], much = "") => {
+const endsAt = (all: Notice[], much = "", past = false) => {
   const [{ parts }] = all;
-  if (all.length === 1 && parts.length === 1 && parts[0].for) return `${upper(named(all[0]))}’s tax${much} for ${parts[0].for} ends.`;
+  if (all.length === 1 && parts.length === 1 && parts[0].for) return `${upper(named(all[0]))}’s tax${much} for ${parts[0].for} ${past ? "ended" : "ends"}.`;
 };
-/** "Kelso and Cowlitz County each add 10 cents on $100 for local law enforcement." It is said before the day. */
-export function whatFor(place: string, period?: string): string | undefined {
+/** "Kelso and Cowlitz County each add 10 cents on $100 for local law enforcement." With `past`, it is said after the day. */
+export function whatFor(place: string, period?: string, past = false): string | undefined {
+  const [is, adds, add] = past ? ["was", "added", "added"] : ["is", "adds", "add"];
   const all = noticesOf(place, period);
   if (!all.length) return;
-  if (ending(all)) return endsAt(all, ` of ${cents(all[0].parts[0])} on $100`);
+  if (ending(all)) return endsAt(all, ` of ${cents(all[0].parts[0])} on $100`, past);
   const one = all[0];
-  if (all.length === 1 && one.kind === "district") return `That is ${cents(one.parts[0])} more on $100, for ${named(one)}.`;
-  if (all.length === 1) return `${upper(named(one))} adds ${told(one.parts)}.`;
-  if (new Set(all.map((n) => told(n.parts))).size === 1) return `${upper(and(all.map(named)))} each add ${told(one.parts)}.`;
-  return `${all.map((n, i) => `${i ? named(n) : upper(named(n))} adds ${told(n.parts, !i)}`).join(", and ")}.`;
+  if (all.length === 1 && one.kind === "district") return `That ${is} ${cents(one.parts[0])} more on $100, for ${named(one)}.`;
+  if (all.length === 1) return `${upper(named(one))} ${adds} ${told(one.parts)}.`;
+  if (new Set(all.map((n) => told(n.parts))).size === 1) return `${upper(and(all.map(named)))} each ${add} ${told(one.parts)}.`;
+  return `${all.map((n, i) => `${i ? named(n) : upper(named(n))} ${adds} ${told(n.parts, !i)}`).join(", and ")}.`;
 }

@@ -9,7 +9,7 @@ import { townBox } from './town-box.ts';
 const add = document.getElementById('add'), line = document.getElementById('line-first'), page = document.querySelector<HTMLAnchorElement>('[data-send-page]'), every = [...document.querySelectorAll<HTMLAnchorElement>('[data-rec]')];
 /* The Worker sends the page of today (country/gate.ts). A tab that was left open, or comes back, can be older than its day. */
 const today = todayIn(zoneOf(location.pathname.slice(1, 3)));
-for (const e of document.querySelectorAll<HTMLElement>('[data-until]')) if (e.dataset.until! < today) e.remove();
+for (const e of document.querySelectorAll<HTMLElement>('[data-until]')) if (e.dataset.until! < today || Date.parse(e.dataset.begins ?? '') <= Date.now()) e.remove();
 
 /** Does a word or a number stick out of its own box? */
 const over = (all: Iterable<HTMLElement>) => [...all].some((e) => e.offsetParent && e.scrollWidth > Math.ceil(e.getBoundingClientRect().width));
@@ -21,9 +21,10 @@ function fit() {
     const room = words.closest('.combo')!.querySelector('input')!.getBoundingClientRect().right - 14;
     for (const says of [`Ask about ${its}`, 'Ask about this place', 'Ask a question', 'Ask', '']) { words.textContent = says; if (words.getBoundingClientRect().right <= room) break; }
   }
-  /* Large letters: three buildings in a row, and then one. */
+  /* Large letters: three buildings in a row, and then one. The line about the windows has a strip of one height between the houses and the doors, and must not grow over the doors. */
   stage?.classList.remove('rows1', 'ones1');
-  for (const as of ['rows1', 'ones1']) if (stage && over(stage.querySelectorAll<HTMLElement>('.door b, .door .num1, .door small'))) stage.classList.add(as);
+  const lit = stage?.querySelector<HTMLElement>('.lit1');
+  for (const as of ['rows1', 'ones1']) if (stage && (over(stage.querySelectorAll<HTMLElement>('.door b, .door .num1, .door small')) || (lit && lit.scrollHeight > lit.clientHeight + 1))) stage.classList.add(as);
 }
 if (its) { fit(); void document.fonts.ready.then(fit); addEventListener('resize', fit); }
 
@@ -64,6 +65,23 @@ function arrive() {
 arrive();
 addEventListener('hashchange', arrive);
 
+/* A press on a building opens its answer right under the street. Where that lies below the edge of the screen, the street goes to the top, so both are in sight. The building
+   that is open already does the same. */
+for (const door of document.querySelectorAll<HTMLInputElement>('.stage1 input[name=room]')) door.addEventListener('click', () => {
+  const answer = [...document.querySelectorAll<HTMLElement>('.ex-top, .room1')].find((e) => e.offsetParent), top = Math.min(...[...stage!.querySelectorAll('.st-flag, .st-roof')].map((e) => e.getBoundingClientRect()).filter((r) => r.height).map((r) => r.top)) - 10;
+  if (answer && (top < 0 || answer.getBoundingClientRect().top + Math.min(answer.offsetHeight, 320) > innerHeight)) scrollBy({ top, behavior: calm ? 'auto' : 'smooth' });
+});
+
+/* A part of the dollar over the street, for whoever touches it. */
+for (const part of document.querySelectorAll<HTMLButtonElement>('.names3 button')) part.addEventListener('click', () => void import('./dollar.ts').then((d) => d.open(part)).catch(() => {}));
+/* The lights over the street. */
+const lights = document.querySelector<HTMLElement>('.sky2');
+if (lights) {
+  let who: Promise<(x: number, y: number) => void> | undefined;
+  const say = ({ clientX: x, clientY: y }: MouseEvent) => (who ??= import('./sky.ts').then((s) => s.ready(lights))).then((tell) => tell(x, y)).catch(() => { who = undefined; });
+  for (const svg of lights.querySelectorAll('.band2 svg')) { svg.addEventListener('click', (e) => void say(e as MouseEvent)); svg.addEventListener('pointermove', (e) => { if ((e as PointerEvent).pointerType === 'mouse') void say(e as PointerEvent); }); }
+}
+
 /* The explorer. Its numbers and its first sentence are in the page, and the picture comes when somebody is near it, opens a view by its address, or presses a
    building or a number. */
 const numbers = document.querySelector<HTMLElement>('.ex');
@@ -79,9 +97,9 @@ if (numbers) {
   const place = numbers.querySelector('.ex-room')!, near = new IntersectionObserver((all, me) => { if (all.some((x) => x.isIntersecting)) { me.disconnect(); draw().catch(() => {}); } }, { rootMargin: '100px' });
   if (place.getBoundingClientRect().top < innerHeight - 200) near.observe(place); else addEventListener('scroll', () => near.observe(place), { once: true, passive: true });
   /* The picture can come after somebody has pressed the next building already, and then that one stays open. */
-  for (const door of document.querySelectorAll<HTMLInputElement>('.stage1 input[name=room]')) door.addEventListener('change', () => { numbers.classList.remove('all'); void draw().then((x) => { const m = door.checked && x.inRoom(door.value, door.dataset.ask); if (m) return x.open({ m }); }, () => {}); });
+  for (const door of document.querySelectorAll<HTMLInputElement>('.stage1 input[name=room]')) door.addEventListener('change', () => { numbers.classList.remove('all', 'live'); void draw().then(async (x) => { const m = door.checked && x.inRoom(door.value, door.dataset.ask); if (!m) return; await x.open({ m }); if (door.checked) numbers.classList.add('live'); }, () => {}); });
   /* A number opens its building, too. */
-  numbers.addEventListener('view', (e) => { const door = document.querySelector<HTMLInputElement>(`.stage1 input[value="${(e as CustomEvent<{ room: string }>).detail.room}"]`); if (door) { door.checked = true; numbers.classList.remove('all'); } });
+  numbers.addEventListener('view', (e) => { const door = document.querySelector<HTMLInputElement>(`.stage1 input[value="${(e as CustomEvent<{ room: string }>).detail.room}"]`); if (door) { door.checked = true; numbers.classList.remove('all'); numbers.classList.add('live'); } });
 }
 /* A second press, after somebody has closed it again, doesn't change the address. */
 document.querySelector('[data-deeper]')?.addEventListener('click', () => setTimeout(arrive));

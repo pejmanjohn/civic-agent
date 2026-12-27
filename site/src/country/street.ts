@@ -4,7 +4,7 @@
 import type { Room } from './home.ts';
 
 export interface House { id: Room; lit: number; /** The address of each thing that is missing. */ dark: string[] }
-export interface Scene { houses: House[]; people: number; water: boolean; /** Any text. The same one always gives the same picture. */ seed: string }
+export interface Scene { houses: House[]; people: number; water: boolean; /** Off where the lights of the other towns are its stars. */ stars?: boolean; /** Any text. The same one always gives the same picture. */ seed: string }
 /** `whole` is how many buildings the street has, when this is only a piece of it. On a phone a street of more than three comes in two pieces: beside each other they are
     one street, and on a very narrow phone the second stands under the first. */
 const WIDE = { narrow: { width: 402, height: 142, k: 1 }, broad: { width: 1280, height: 236, k: 1.72 } };
@@ -21,7 +21,7 @@ const chance = (seed: string) => { let s = 7; for (const c of seed) s = (s * 31 
 /** From a handful of people to a big city. */
 const size = (people: number) => [150, 1500, 12_000, 60_000, 300_000].filter((n) => people >= n).length;
 
-export function street({ houses, people, water, seed }: Scene, as: keyof typeof WIDE, whole = houses.length): string {
+export function street({ houses, people, water, seed, stars: own = true }: Scene, as: keyof typeof WIDE, whole = houses.length): string {
   const { height, k } = WIDE[as], width = as === 'narrow' ? Math.round((WIDE.narrow.width / whole) * houses.length) : WIDE[as].width, any = chance(seed), many = size(people), wide = width / k / 402, ground = height - (water ? 25 : 9) * k, slot = width / houses.length;
   const W = 5.4 * k, H = 7 * k, X = 8.3 * k, Y = 10.2 * k, far: string[] = [], near: string[] = [], trees: string[] = [], main: string[] = [], links: string[] = [], below: string[] = [];
   const all = houses.reduce((n, h) => n + h.lit + h.dark.length, 0), dark = houses.reduce((n, h) => n + h.dark.length, 0) / Math.max(1, all);
@@ -53,5 +53,5 @@ export function street({ houses, people, water, seed }: Scene, as: keyof typeof 
     if (lit && water) for (let s = 0; s < 4; s++) { const l = w * (0.74 - s * 0.15) * (0.7 + any() * 0.5); below.push(`<path class="st-glint" opacity="${f(0.55 - s * 0.12)}" d="M${f(cx - l / 2 + (any() - 0.5) * 5 * k)} ${f(ground + (5 + s * 4.6) * k)}h${f(l)}"/>`); }
     else if (lit) below.push(`<ellipse class="st-pool" cx="${f(cx)}" cy="${f(ground + 2.4 * k)}" rx="${f(w * 0.62)}" ry="${f(2.4 * k)}"/>`);
   });
-  return `<svg class="street st-${as}" viewBox="0 0 ${width} ${height}" aria-hidden="true"><defs><radialGradient id="${glow}"><stop offset="0" stop-color="#ffe29a" stop-opacity=".36"/><stop offset=".55" stop-color="#ffe29a" stop-opacity=".1"/><stop offset="1" stop-color="#ffe29a" stop-opacity="0"/></radialGradient></defs><g class="st-stars">${stars}</g><path class="st-far" d="${far.join('')}"/><path class="st-near" d="${near.join('')}"/><path class="st-tree" d="${trees.join('')}"/>${main.join('')}<path class="${water ? 'st-sea' : 'st-road'}" d="M0 ${f(ground)}h${width}V${height}H0z"/>${below.join('')}<g class="st-gone">${links.join('')}</g></svg>`;
+  return `<svg class="street st-${as}" viewBox="0 0 ${width} ${height}" aria-hidden="true"><defs><radialGradient id="${glow}"><stop offset="0" stop-color="#ffe29a" stop-opacity=".36"/><stop offset=".55" stop-color="#ffe29a" stop-opacity=".1"/><stop offset="1" stop-color="#ffe29a" stop-opacity="0"/></radialGradient></defs>${own ? `<g class="st-stars">${stars}</g>` : ''}<path class="st-far" d="${far.join('')}"/><path class="st-near" d="${near.join('')}"/><path class="st-tree" d="${trees.join('')}"/>${main.join('')}<path class="${water ? 'st-sea' : 'st-road'}" d="M0 ${f(ground)}h${width}V${height}H0z"/>${below.join('')}<g class="st-gone">${links.join('')}</g></svg>`;
 }

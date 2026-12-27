@@ -1344,7 +1344,8 @@ const propertyTax: Topic = {
     const real = t.real ?? t.change;
     const way = wayOfMoney(b, t);
     return {
-      question: `Is ${b.name} ${takes(b)}ing more or less property tax?`,
+      // Two answers about the same tax can have two bases, so the question says which one this is.
+      question: `Is ${b.name} ${takes(b)}ing more or less property tax than ${when(t.first)}?`,
       word: wordOf(way, "More.", "Less."),
       say:
         way === "same" || t.real === undefined

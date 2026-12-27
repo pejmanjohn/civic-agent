@@ -1,0 +1,73 @@
+/* The sky over the town's street: one sentence, and the lights that prove it. They come on once, in under a second, and then stand still. */
+.sky1:has(.sky2) h1 { font-size: clamp(30px, 3.2vw, 58px); padding-block: 6px .06em; } .sky1:has(.sky2) h1.long { font-size: clamp(25px, 2.8vw, 50px); } .sky1:has(.sky2) .is1 { margin-top: 2px; font-size: 15px; color: var(--ink-2); }
+.told2 { display: block !important; }
+.head2 { font: 850 38px/1.06 var(--head); letter-spacing: -.032em; text-wrap: balance; margin-top: 12px; } .head2 .n { color: var(--lamp); } .head2.long2 { font-size: 33px; }
+.line2 { font: 430 17px/1.38 var(--head); letter-spacing: -.008em; margin-top: 8px; text-wrap: pretty; max-width: 40em; } .line2 :is(b, .n) { font-weight: 800; color: inherit; } .line2 .w2 { color: #b3bdff; } .lap2 { display: none; }
+.who2 { font-size: 15px; line-height: 1.4; color: var(--ink-2); margin-top: 6px; max-width: 62em; text-wrap: pretty; } .who2 a { color: var(--ink); text-underline-offset: .2em; }
+.sky2 { margin: 5px 0 0; position: relative; overflow-x: clip; } .sky2 figcaption { font-size: 15px; line-height: 1.4; color: var(--ink-2); } .go2 :is(.send-this, a) { margin-right: 14px; } .go2 a { color: var(--ink); font-weight: 700; text-underline-offset: .2em; white-space: nowrap; } .sky2 .send-this { display: inline; } .sky2 .send-this .btn { padding: 0; min-height: 0; min-width: 0; width: auto; background: none; color: var(--ink); font-size: 15px; line-height: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.band2 { position: relative; margin-top: 16px; } .far2 { display: none; } .band2 svg { display: block; width: 100%; height: auto; overflow: visible; } .band2.is-wide { display: none; }
+.band2 p { position: relative; margin: 0; } .band2 p > span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+.own2 { height: 27px; font-size: 22px; } .own2 > span { bottom: 2px; } .own2 b { font: 850 1em/1.1 var(--head); letter-spacing: -.025em; color: var(--lamp); } .own2 small { font: 700 .73em/1.1 var(--text); color: #fff3d0; margin-left: 3px; }
+.names2 { height: 19px; font-size: 14px; line-height: 19px; color: #d5e2d2; } .names2 i { font-style: normal; color: var(--ink-2); } .names2 .w2, .names2 .w2 i { color: #b3bdff; font-weight: 700; }
+.band2 svg { cursor: pointer; } .tip2 { position: absolute; z-index: 4; padding: 7px 11px; background: #f0f6ec; color: #10231a; font-size: 15px; line-height: 1.25; font-weight: 600; white-space: nowrap; max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; } .tip2 b { font-weight: 800; }
+.ticks2 { height: 21px; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+.lights2 { fill: none; stroke-linecap: round; } .heart2 { stroke: #fffaf0; stroke-opacity: .85; } .to2 { fill: none; stroke: #9db9a7; stroke-opacity: .55; stroke-width: 1.6; } .to2.mine { stroke: var(--lamp); } .mark2 { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 9 8; }
+/* The street stands close under its sky. Its picture has room for stars that it doesn't need now. */
+.sky1:has(.sky2) .stage1 { margin-top: -16px; }
+/* The explorer pushes the street to the foot of a phone's first screen, so that its row fits under it. Under a sky there is no room to give away, and on a tall narrow window it
+   would tear the two apart. */
+@media (max-width: 760px) { .town1:has(> .ex.tabbed):has(.sky2) > .sky1 { display: block; min-height: 0; } .town1:has(> .ex.tabbed):has(.sky2) .stage1 { margin-top: -16px; } }
+@media (prefers-reduced-motion: no-preference) { .sky1 .sky2 svg, .sky1 .sky2 .band2 p { animation: on2 .7s ease-out; } @keyframes on2 { from { opacity: 0; } } }
+
+/* A whole dollar: a cluster of lights for each part, and its light falls on the building that gets it. It stands over the street, in the same columns. */
+.sum2 { z-index: 2; pointer-events: none; } .sum2 :is(a, button) { pointer-events: auto; } .cents3 { position: relative; margin: 14px auto 0; } .cents3.is-wide { display: none; } .cents3 svg { display: block; width: 100%; height: auto; overflow: visible; }
+.names3 { position: absolute; inset: 0; z-index: 1; } .names3 > * { position: absolute; top: 0; bottom: 0; padding: 0; margin: 0; background: none; border: 0; color: inherit; font: inherit; white-space: nowrap; text-align: center; display: flex; flex-direction: column; align-items: center; } .names3 button { cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; } .names3 button:is(:hover, :focus-visible) small { text-decoration: underline; text-underline-offset: .2em; } .cents3 { --one: 42px; } .cents3.tall3 { --one: 60px; } .cents3 svg { padding-top: var(--one); box-sizing: content-box; } .steps3 svg { padding-top: calc(2 * var(--one)); } .names3 .low3 { top: var(--one); }
+.cents3 b { display: block; font: 850 22px/23px var(--head); letter-spacing: -.02em; color: var(--lamp); } .cents3 small { display: block; font: 500 14px/18px var(--text); color: #e6efdf; }
+/* One part among the others, for whoever touched it. It lies over the dollar and goes with the next touch. */
+.tap3 { position: absolute; z-index: 5; left: 0; right: 0; top: -6px; min-height: calc(100% + 12px); padding: 10px 0 8px; background: #14302a; border-block: 2px solid var(--lamp); pointer-events: auto; } .tap3 > p:first-child { padding: 0 52px 6px var(--gut); font: 600 16px/1.35 var(--text); color: var(--slab-ink); } .tap3 > p:first-child b { all: unset; font-weight: 800; color: var(--lamp); } .tap3 svg { padding: 0 !important; } .tap3:not(:has(svg)) { display: grid; align-content: center; } .tap3:not(:has(svg)) > p:first-child { font-size: 20px; } .tap3 .shut3 { position: absolute; right: 4px; top: 2px; width: 44px; height: 44px; background: none; border: 0; color: var(--slab-ink); font-size: 24px; cursor: pointer; }
+.cents3 :is(.glow3, .cent3, .heart3) { fill: none; stroke-linecap: round; } .glow3 { stroke: #ffd884; opacity: .5; } .cent3 { stroke: #ffe9b4; } .heart3 { stroke: #fffaf0; } .new3 { fill: none; stroke: #fff; stroke-linecap: round; }
+/* One short line over the dollar, and the rest behind a press. */
+.how3 { display: inline-block; margin-right: 16px; } .how3 summary { cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; list-style: none; } .how3 summary::-webkit-details-marker { display: none; } .how3[open] { display: block; margin: 0 0 8px; } .how3 > div { max-width: 44em; padding: 6px 0 4px; font-size: 16px; line-height: 1.45; color: var(--ink-2); } .how3 p { margin: 0 0 6px; }
+.sky1:has(.sum2) :is(h1, h1.long) { font: 700 23px/1.25 var(--text); letter-spacing: 0; } .told3 .line2 { margin-top: 10px; } .told3 .go2 > :last-child { margin-right: 0; } .told3 .line2 a { color: inherit; text-underline-offset: .2em; } .told3 .go2 { margin-top: 6px; font-size: 15px; line-height: 1.5; } .told3 .go2 .send-this { display: inline; } .told3 .go2 .send-this .btn { padding: 0; min-height: 0; min-width: 0; width: auto; background: none; color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+/* A second dollar stands in the building of its subject, on its own piece of night. */
+.whole3 .ask3 { padding-top: 12px; font: 700 19px/1.3 var(--head) !important; } .alone3 { --ink: var(--slab-ink); --ink-2: var(--slab-ink-2); color: var(--slab-ink); background: var(--slab); padding: 4px 0 14px; margin: 6px 0 10px; max-width: 460px; } .alone3 .cents3.is-phone { display: block; --one: 42px; margin-top: 10px; } .alone3 .cents3.is-phone.tall3 { --one: 60px; } .alone3 .cents3 b { font-size: 22px; line-height: 23px; } .alone3 .cents3 small { font-size: 14px; line-height: 18px; }
+/* The usual one in the middle, and one color for all others. */
+.same3 { fill: none; stroke: #dbe8cf; stroke-linecap: round; } .mid3 { fill: none; stroke: #9db9a7; stroke-opacity: .6; stroke-width: 2; stroke-dasharray: 3 9; }
+:is(.own3, .ends3) { position: relative; margin: 0; } :is(.own3, .ends3) > span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; } .own3 { height: 24px; font: 600 15px/22px var(--text); color: #fff3d0; } .own3 :is(b, i) { font: 850 20px/22px var(--head); letter-spacing: -.02em; color: var(--lamp); } .own3 i { font-weight: 700; color: #d5e2d2; } .ends3 { height: 20px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+/* Where the street stands in two rows, no light can fall on its building. */
+@media (max-width: 359px) { .fall3 { display: none; } } .sky1:has(.rows1, .ones1) .fall3 { display: none; }
+
+/* The other things that are different here: one line each in the building of their subject, and what stands behind it opens. */
+.also2 { margin-top: 14px; border-top: 1px solid var(--line); } .also2 + .also2 { margin-top: 0; } .also2 summary { cursor: pointer; padding: 12px 0; font: 700 17px/1.38 var(--text); text-wrap: pretty; } .also2 summary .n { color: var(--blue); } .also2 summary:hover { text-decoration: underline; text-underline-offset: .2em; } .also2 p { font-size: 17px; line-height: 1.4; margin: 0 0 8px; } .also2 .lap2 { display: inline; } .also2 :is(.more2, .who2) { font-size: 15px; color: var(--ink-2); } .also2 a { font-weight: 600; color: inherit; }
+
+@media (min-width: 761px) {
+  .own3 { height: 32px; font-size: 17px; line-height: 30px; } .own3 :is(b, i) { font-size: 27px; line-height: 30px; } .ends3 { height: 24px; font-size: 15px; line-height: 24px; }
+  .cents3.is-wide { display: block; width: var(--street); margin-top: 0; } .cents3.is-phone { display: none; } .cents3 { --one: 58px; } .cents3.tall3 { --one: 79px; } .tap3 { top: 2px; min-height: calc(100% + 8px); } .cents3 b { font-size: 32px; line-height: 34px; } .cents3 small { font-size: 16px; line-height: 21px; }
+  .lap2 { display: inline; } .band2.is-wide { display: block; } .band2.is-phone { display: none; }
+  .sky1:has(.sky2) .is1 { font-size: 17px; } .head2 { font-size: clamp(44px, 3.7vw, 104px); max-width: 15.5em; margin-top: 14px; } .line2 { font-size: clamp(18px, 1.15vw, 30px); max-width: 46em; margin-top: 14px; } .who2 { font-size: clamp(15px, .8vw, 20px); }
+  .own2 { height: 40px; font-size: clamp(28px, 1.6vw, 52px); } .own2 small { font-size: .66em; } .names2, .ticks2, .sky2 figcaption, .sky2 .send-this .btn { font-size: 15px; } .names2 { height: 22px; } .ticks2 { height: 24px; }
+  .head2.long2 { font-size: clamp(40px, 3.4vw, 94px); }
+  .sky1:has(.sky2) .stage1 { margin-top: -26px; }
+}
+@media (min-width: 1290px) { .far2 { display: inline; } }
+@media (min-width: 2000px) { .sky1:has(.sky2) .stage1 { margin-top: -28px; } .own2 { height: 66px; } .names2, .ticks2, .sky2 figcaption, .sky2 .send-this .btn { font-size: 19px; } .names2 { height: 28px; line-height: 28px; } .ticks2 { height: 28px; line-height: 28px; } }
+/* A window that is wide and not tall: the town is a little smaller, so that its doors and their numbers stand on the first screen, too. */
+@media (min-width: 761px) and (max-height: 940px) {
+  .town1:has(.sky2) { --street: min(100vw, calc(var(--page) + 96px), 112vh); } .sky1:has(.sky2) h1 { font-size: clamp(28px, 2.6vw, 40px); padding-top: 0; } .sky1:has(.sky2) h1.long { font-size: 28px; } .sky1:has(.sky2) .is1 { margin-top: 0; font-size: 15px; }
+  .head2, .head2.long2 { font-size: clamp(34px, 3vw, 46px); margin-top: 8px; } .line2 { font-size: 17px; margin-top: 7px; } .who2 { margin-top: 4px; } .band2 { margin-top: 2px; } .own2 { height: 34px; font-size: 26px; }
+}
+/* A dollar on a wide screen: the question in one line over the middle, as large as the line allows, and under it the town with its lights over the whole column. On a low
+   window the town is a little smaller, so that its doors stand on the first screen, too. */
+@media (min-width: 761px) {
+  .town1:has(.sum2) { --street: min(100vw - 2 * var(--gut), 152vh); } .sky1:has(.sum2) > .wrap { display: block; text-align: center; } /* The question is what stands first. The name of the town is a quiet line over it, in other letters. */
+  .sky1:has(.sum2) > .wrap:first-child > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 14px; } .sky1:has(.sum2) :is(h1, h1.long) { font: 700 clamp(22px, 1.7vw, 30px)/1.2 var(--text); letter-spacing: 0; padding-block: 10px 0; } .sky1:has(.sum2) .is1 { font-size: clamp(16px, 1.15vw, 20px); margin: 0; }
+  /* What somebody has sent for this town stands over its name, on a line of its own. */
+  .sky1:has(.sum2) .gave1 { width: 100%; max-width: none; margin: 0 0 4px; padding: 0; border: 0; }
+  .sky1:has(.sum2) .head2 { font-size: clamp(38px, min(5.2vw, 9.6vh, (100vw - 2 * var(--gut)) / var(--long) * .98), 100px); max-width: none; margin: 10px auto 0; line-height: 1.02; }
+  .told3 .line2 { margin: 14px auto 0; font-size: clamp(18px, 1.35vw, 25px); } .told3 .go2 { margin-top: 8px; } .told3 .go2, .told3 .go2 .send-this .btn { font-size: 16px; } .how3 > div { margin-inline: auto; } .sum2 { margin-top: 18px; } .sky1:has(.sum2) .stage1 { margin-top: calc(var(--street) * -.045); }
+}
+/* So does what a press opens: the pressed part, and how we know. */
+@media (min-width: 761px) { .sum2 .tap3 { display: grid; align-content: center; } .sum2 .tap3 > p:first-child { text-align: center; text-wrap: balance; padding-inline: 60px; font-size: 18px; } }
+/* What the open building says goes on in the middle, under its door and its picture. */
+@media (min-width: 761px) { .town1:has(.sum2) > .ex :is(.ex-say, .ex-sub) { text-align: center; text-wrap: balance; margin-inline: auto; } .town1:has(.sum2) > .ex .ex-line { justify-content: safe center; } .town1:has(.sum2) > .ex .ex-what { margin-inline: auto; } }
+@media (min-width: 761px) and (max-height: 940px) { .sum2 { margin-top: 8px; } .told3 .line2 { margin-top: 8px; } .told3 .go2 { margin-top: 4px; } }

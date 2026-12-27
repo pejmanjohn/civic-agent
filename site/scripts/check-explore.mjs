@@ -20,7 +20,7 @@ const first = (say) => Number(/\*\*[^\d*]*?\$?([\d,]*\.?\d+)/.exec(say)?.[1].rep
 /** The answer's number as the explorer would have it, and its year, or nothing where the answer has another kind of number: a count where there is a rate. */
 const SAYS = {
   tax: (say, when_, each) => ({ n: each || /or \$([\d,.]*\d) for each resident/.exec(say)?.[1], y: yearIn(when_) }), spend: (say, w, each) => ({ n: /^\*\*About|says \*\*about/.test(say) ? undefined : each || /^\*\*\$([\d,.]*\d)\*\* for each/.exec(say)?.[1], y: yearIn(w) }),
-  owe: (say, w) => ({ n: /or \$([\d,.]*\d) for each resident/.exec(say)?.[1], y: yearIn(w) }), bill: (say) => ({ n: /\$([\d,]+)/.exec(say)?.[1], y: '2024' }), student: (say, w) => ({ n: String(first(say)), y: /(\d{4}-\d\d)/.exec(w)?.[1] }), class: (say, w) => ({ n: String(first(say)), y: yearIn(w) }),
+  owe: (say, w) => ({ n: /or \$([\d,.]*\d) for each resident/.exec(say)?.[1], y: yearIn(w) }), bill: (say) => ({ n: /\$([\d,]+)/.exec(say)?.[1], y: '2024' }), student: (say, w) => ({ n: String(first(say)), y: /(\d{4}-\d\d)/.exec(w)?.[1] }), pupils: (say, w) => ({ n: String(first(say)), y: yearIn(w) }), class: (say, w) => ({ n: String(first(say)), y: yearIn(w) }),
   grad: (say, w) => ({ n: String(first(say)), y: /class of (\d{4})/.exec(w) ? `${Number(/class of (\d{4})/.exec(w)[1]) - 1}` : /(\d{4})/.exec(w)?.[1] }), violent: (say, w) => ({ n: / for every 1,000/.test(say) ? String(first(say)) : undefined, y: yearIn(w) }), 'violent-few': (say, w) => ({ n: / for every 1,000/.test(say) ? undefined : String(first(say)), y: yearIn(w) }),
   water: (say) => ({ n: /^\*\*No broken|^Its (?:drinking )?water (?:system )?(?:hasn|didn)/.test(say) ? '0' : /^\*\*([\d,]+)\*\* broken/.exec(say)?.[1], y: undefined }), sales: (say) => ({ n: /, is \*\*([\d.]+)%/.exec(say)?.[1], y: undefined }),
 };
@@ -47,8 +47,8 @@ if (!process.send && states.length > RUN) {
 /** No line goes over a year in which the count changed, or another place joined this one. Read again here from the marks: the notes of the data, and registry/changes.csv. */
 function crossed(add) {
   const root = join(import.meta.dirname, '../..'), us = new DatabaseSync(join(build, 'us.db'), { readOnly: true }), year = (p) => Number(p.replace('FY', '').slice(0, 4)), days = [];
-  for (const [m, measure] of [['class', 'services-schools/students'], ['student', 'spending-schools/current'], ['bill', 'about-people-and-homes/property_tax']]) for (const n of us.prepare("SELECT p.id, n.period FROM notes n JOIN places p ON p.pk = n.place WHERE n.kind = 'series_break' AND n.category = '' AND n.measure = (SELECT pk FROM measures WHERE id = ?)").all(`us/${measure}`)) { days.push([n.id, m, year(n.period)]); /* California's spending is divided by a count that was the new one two years earlier. */ if (m === 'class' && n.id.startsWith('ca/')) days.push([n.id, 'student', 2018]); }
-  for (const line of readFileSync(join(root, 'registry/changes.csv'), 'utf8').trim().split('\n').slice(1)) { const [day, what, , into] = line.trim().split(','); if (what === 'merge' && into) for (const m of ['class', 'student', 'grad', 'bill', 'tax', 'jobs', 'police']) days.push([into, m, year(day)]); }
+  for (const [m, measure] of [['class', 'services-schools/students'], ['pupils', 'services-schools/students'], ['student', 'spending-schools/current'], ['bill', 'about-people-and-homes/property_tax']]) for (const n of us.prepare("SELECT p.id, n.period FROM notes n JOIN places p ON p.pk = n.place WHERE n.kind = 'series_break' AND n.category = '' AND n.measure = (SELECT pk FROM measures WHERE id = ?)").all(`us/${measure}`)) { days.push([n.id, m, year(n.period)]); /* California's spending is divided by a count that was the new one two years earlier. */ if (m === 'class' && n.id.startsWith('ca/')) days.push([n.id, 'student', 2018]); }
+  for (const line of readFileSync(join(root, 'registry/changes.csv'), 'utf8').trim().split('\n').slice(1)) { const [day, what, , into] = line.trim().split(','); if (what === 'merge' && into) for (const m of ['pupils', 'class', 'student', 'grad', 'bill', 'tax', 'jobs', 'police']) days.push([into, m, year(day)]); }
   const both = (r, y, from) => r?.some((x, k) => x !== null && year(y[k]) < from) && r.some((x, k) => x !== null && year(y[k]) >= from), files = readdirSync(join(homes, 'explore')).filter((f) => /-\d+\.json$/.test(f)).map((f) => { const d = read(`explore/${f}`); return { f, d, at: new Map(d.places.map((o, i) => [o[0], i])) }; });
   for (const [id, m, from] of days) {
     const st = id.slice(0, 2); if (!states.includes(st)) continue;
@@ -220,7 +220,7 @@ function one(v, who, size, wide, file) {
   if ((g.id === 'wide' || g.id === 'size') && !g.idx.some((i) => i !== me && x(i) !== null)) no('a year without anybody else of its size');
   const other = (wide ? v.places[me][0].slice(3) : v.places[me][0]) !== who.id.slice(3);
   if (other && !(v.whose && v.label === v.whose && text.toLowerCase().includes(v.whose.toLowerCase().replace(/, ([^,]+)$/, ' in $1')) && v.whose.toLowerCase() !== who.name.toLowerCase())) no('somebody else’s number under this name');
-  if (m.id === 'bill') { const all = g.idx.map((i) => x(i)).filter((q) => q !== null).sort((p, q) => p - q), pair = [all[(all.length - 1) >> 1], all[all.length >> 1]], mid = middle(v, k); if (mid !== null && (pair[0] >= MOST) !== (pair[1] >= MOST)) no('a middle that nobody counted', `${mid} between ${pair}`); }
+  if (m.id === 'bill') { const all = g.idx.map((i) => x(i)).filter((q) => q !== null).sort((p, q) => p - q), low = k === rows.y.length - 1 ? v.below : 0, pair = [all[((all.length + low - 1) >> 1) - low], all[((all.length + low) >> 1) - low]], mid = middle(v, k); if (mid !== null && (pair[0] >= MOST) !== (pair[1] >= MOST)) no('a middle that nobody counted', `${mid} between ${pair}`); }
   /* Everybody else with a number for this year: below, above, or the same. */
   let less = 0, more = 0, same = 0; const shown = paid(mine), off = (i) => (rows.m ? Math.hypot(rows.m[i]?.[k] ?? 0, rows.m[me]?.[k] ?? 0) : 0);
   for (const i of g.idx) { const q = x(i); if (i === me || q === null) continue; if (Math.abs(q - mine) <= off(i) || (Math.abs(q - mine) <= 1 && print(m, rows, i, k) === shown) || (q >= MOST && mine >= MOST && m.id === 'bill')) same++; else if (q < mine) less++; else more++; }
@@ -256,7 +256,11 @@ function one(v, who, size, wide, file) {
   }
   if (mode === 'line' || k === from) {
     if (!text.includes(m.id === 'water' && !mine ? 'broke no health rule' : paid(mine)) || (k < y.length - 1 ? !text.includes(y[k]) : false)) no('another number, or no year');
-    const end = m.now(v.name, paid(mine), y[k], rows)[2], then_ = [end, end.replace(/ goes to /, ' went to ').replace(/ finish /, ' finished ')].find((e) => b.startsWith(e)); rest = sign(then_ === undefined ? b : b.slice(then_.length)); line(); if (rest) no('words that nobody checks', rest);
+    const end = m.now(v.name, paid(mine), y[k], rows)[2], then_ = [end, end.replace(/ goes to /, ' went to ').replace(/ finish /, ' finished ')].find((e) => b.startsWith(e)); rest = sign(then_ === undefined ? b : b.slice(then_.length));
+    /* How many students there are stands beside how many there were five years before, and beside nobody else. */
+    if (m.id === 'pupils') { const q = y.indexOf(String(Number(y[k]) - 5)), was = q < 0 ? null : x(me, q), c = eat(`, and ${N} in fall (\\d{4})`); if (was === null ? c : !c || c[1] !== paid(was) || c[2] !== y[q]) no('another count of five years before', `${was}`); if (!eat('\\.')) no('words that nobody checks', rest); }
+    else line();
+    if (rest) no('words that nobody checks', rest);
   } else {
     /* What became of it. Amounts are held against each other in the dollars of the last of the two years. */
     const worth = (q) => (m.money ? rows.worth[q] / rows.worth[k] : 1), before = then * worth(from), percent_ = Math.round((100 * (mine - before)) / before), limit = m.id === 'bill' && (mine >= MOST || then >= MOST), count = (q) => (m.few ? x(me, q) : rows.c?.[me]?.[q] ?? 0), [A, B] = [esc_(y[from]), esc_(y[k])];
@@ -295,7 +299,14 @@ function one(v, who, size, wide, file) {
   }
   if (eat('Only places with 2,500 people or more\\.')) { if (!m.rate || g.idx.some((i) => x(i) && rows.c[i][k] !== null && (1000 * rows.c[i][k]) / x(i) < 2400)) no('a rate of fewer than 2,500 people'); eat(' '); }
   if ((c = eat('([\\d,]+) of ([\\d,]+) have this number\\.'))) { if (n(c[1]) !== others + 1 || n(c[2]) !== (g.id === 'state' ? v.places.length : g.idx.length)) no('another number of places'); eat(' '); }
-  if ((c = eat('(One is|[\\d,]+ are) beyond the picture, up to '))) { const far = v.all.filter((i) => i !== me && x(i) > v.hi), top = Math.max(...far.map((i) => x(i))); if (mode !== 'line' || (c[1] === 'One is' ? 1 : n(c[1].slice(0, -4))) !== far.length || !rest.startsWith(paid(top)) || !(top >= MOST && m.id === 'bill' ? rest === '$10,000 or more.' : far.some((i) => x(i) === top && rest === `${paid(top)} in ${v.places[i][1]}.`))) no('who stands beyond the picture', rest); rest = ''; }
+  { /* The newest number stands beside an older one only where fewer than half as many others have it as in the best year, and there it does. */
+    const last = ks.at(-1), have = rows.y.map((_, q) => g.idx.filter((i) => x(i, q) !== null).length), few = have[last] * 2 < Math.max(...have), falls = mode === 'line' && m.id !== 'sales' && k < last && few && k === ks.findLast((q) => have[q] * 2 >= Math.max(...have));
+    c = eat('In ([\\d-]+) it was (.+?), and too few others were counted\\.');
+    if (!!c !== falls) no(c ? 'too few others, and there are enough' : 'an older year, and not a word about the newest', `${have[last]} of ${Math.max(...have)}`);
+    else if (c && (rows.y[last] !== c[1] || paid(x(me, last)) !== c[2])) no('another newest number', c[0]);
+    if (c) eat(' ');
+  }
+  if ((c = eat('(One has|[\\d,]+ have) more than the picture shows, up to '))) { const far = v.all.filter((i) => i !== me && x(i) > v.hi), top = Math.max(...far.map((i) => x(i))); if (mode !== 'line' || (c[1] === 'One has' ? 1 : n(c[1].slice(0, -4))) !== far.length || !rest.startsWith(paid(top)) || !(top >= MOST && m.id === 'bill' ? rest === '$10,000 or more.' : far.some((i) => x(i) === top && rest === `${paid(top)} in ${v.places[i][1]}.`))) no('who stands beyond the picture', rest); rest = ''; }
   if (rest) no('words that nobody checks', rest);
 }
 if (process.env.ALONE) for (const [m, list] of alone) console.log(`only /ask has ${m}: ${list.length}, such as ${list.slice(0, 5).join(', ')}`);

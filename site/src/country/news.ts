@@ -88,7 +88,7 @@ export function printed(s: Source, measure = headlineOf(s)?.measure, category = 
   const c = (s.proof.checks ?? []).find((x) => x.measure === measure && (x.category ?? '') === category && x.period === last) ?? (category ? undefined : (s.proof.totals ?? []).find((x) => x.adds_up?.measure === measure && x.adds_up?.period === last)), url = c && open(c.doc, c.page);
   if (!c || !url) return '';
   const [kind, year] = docName(s, c.doc).split(', ');
-  return say(url, c.page, kind === 'Document' ? 'the official document' : `${whose} ${year ? `${year} ` : ''}${kind.toLowerCase()}`, 'Found there by a machine');
+  return say(url, c.page, /^(?:Document|Data file)$/.test(kind!) ? `the official ${kind!.toLowerCase()}` : `${whose} ${year ? `${year} ` : ''}${kind.toLowerCase()}`, 'Found there by a machine');
 }
 
 /** Who added each record that is here, and a picture of its document when there is one in public/covers. */

@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { charges } from "../src/charged.ts";
+import { charges, yearly } from "../src/charged.ts";
 import { taxWhy } from "../src/tax-up.ts";
 
 const adapt = (db) => {
@@ -78,7 +78,8 @@ const book = (id, name, county, say, rise, question = `Why is property tax going
   return {
     ...{ id, kind: "city", name, rows: { facts: [fact] }, place: { id, name, county, stateName: "Washington" } },
     fact: (x) => (x === "tax-up" ? fact : undefined),
-    worth: (a, b) => (a === "2020" && b === "2025" ? 1.24 : undefined),
+    // Known for whole years that are over. Nobody knows the inflation of 2026 yet.
+    worth: (a, b) => ({ "2020 2025": 1.24, "2023 2025": 1.0566, "2024-25 2025-26": 1.0317 })[`${a} ${b}`],
   };
 };
 const rates = (was, now, rows, more = {}) => ({ rates: { of: "rate", was, now, rows, by: "Department of Revenue", ...more } });
@@ -94,10 +95,10 @@ const bill = (id, name, county, rows) => book(id, name, county, down, { lead: do
 
 test("Mercer Island hears what each one charged, one by one, and never first what it isn't", async () => {
   const a = await ask(mercer());
-  assert.equal(a.say, "King County charged **39% more** in 2025 than in 2020, Mercer Island School District 16% more and Mercer Island 8%.");
+  assert.equal(a.say, "King County charged **$1.1 billion**, not counting its road tax, for 2025, after $800 million for 2020. That is 39% more, and inflation was 24%. Two of the three others we know charged more, too. The state’s record doesn’t say why.");
   assert.equal(
     a.rise.note,
-    "That is from everybody each one serves, and new homes pay a part of it. Inflation was 24%. Voters approve what the schools charge, such as the enrichment levy in February 2022.",
+    "Everybody they serve pays that, new homes too. Voters approve what the schools charge, such as the enrichment levy in February 2022.",
   );
   assert.deepEqual([a.rise.of, a.rise.was, a.rise.now], ["levy", "2020", "2025"]);
   assert.deepEqual(
@@ -119,17 +120,18 @@ test("every amount is one that the state printed for that body, and nobody is av
   // A county's own page has its whole levy, with the roads.
   const king = book("wa/king-county", "King County", "", lead, { lead: lead.length, note: lead.length, ...rates("2024", "2025", [row("King County", -0.05)]) });
   king.kind = "county";
-  assert.equal((await ask(king)).say, "King County charged $1.2 billion in 2025, **33% more** than in 2020.");
+  assert.equal((await ask(king)).say, "King County charged **$1.2 billion** for 2025, after $900 million for 2020. That is 33% more, and inflation was 24%. The state’s record doesn’t say why.");
 });
 
 test("two school districts are told one by one, and more of them are missing, in the answer itself", async () => {
   const cary = await ask(bill("il/cary", "Cary", "il/mchenry-county", [row("The school districts", -0.02, { cents: 67 }), row("McHenry County", -0.05, { cents: 6 })]));
-  assert.equal(cary.say, "High School District 155 charged **8% more** on the 2026 bills than on the 2024 bills, Cary 7% more and Cary District 26 4%.");
+  assert.equal(cary.say, "High School District 155 charged **$94.2 million** for 2025, after $87.5 million for 2023. That is 8% more, and inflation was 6%. Two of the three others we know charged more, too. The state’s record doesn’t say why.");
   const skokie = await ask(bill("il/skokie", "Skokie", "il/cook-county", [row("The school districts", -0.02, { cents: 71, some: true }), row("Cook County", -0.01, { cents: 5 })]));
-  assert.equal(skokie.say, "Skokie charged **5% more** on the 2026 bills than on the 2024 bills, and Cook County 2% more. We can’t say it for the schools, because three school districts share Skokie.");
+  assert.equal(skokie.say, "Skokie charged **$34.7 million** for 2025, after $33 million for 2023. That is 5% more, and inflation was 6%. Cook County charged more, too. We can’t say it for the schools. The state’s record doesn’t say why.");
   // They keep their row, with their cents, so that nobody takes the others for all of it.
   assert.deepEqual(skokie.rise.rows.at(-1), { name: "The school districts", change: undefined, cents: 71, some: undefined });
   assert.match(skokie.line, /The school districts: unknown, 71 cents of each dollar/);
+  assert.match(skokie.rise.how, /^We can’t say it for the schools, because three school districts share Skokie\. Everybody they serve pays that, new homes too\./, "why, one tap away");
 });
 
 test("a district that every home has isn't one for some, and two that divide a town are", async () => {
@@ -141,14 +143,14 @@ test("a district that every home has isn't one for some, and two that divide a t
 
 test("a city in two counties, and one without schools in the table, says who is missing", async () => {
   const b = book("wa/auburn", "Auburn", "wa/king-county|wa/pierce-county", lead, { lead: lead.length, note: lead.length, ...rates("2024", "2025", [row("Auburn", -0.03)]) });
-  assert.equal((await ask(b)).say, "Auburn charged $25.6 million in 2025, **14% more** than in 2020. We can’t say it for the schools and the county.");
+  assert.equal((await ask(b)).say, "Auburn charged **$25.6 million** for 2025, after $22.4 million for 2020. That is 14% more, and inflation was 24%. We can’t say it for the schools and the county. The state’s record doesn’t say why.");
 });
 
 test("New Jersey prints one amount for everybody on the bill, and that one is told", async () => {
   const say = "It’s not the tax rate. In Maywood that went down 1.3% from 2025 to 2026.";
   const b = book("nj/maywood", "Maywood", "nj/bergen-county", say, { lead: say.length, note: say.length, ...rates("2025", "2026", [row("Maywood Borough School District", -0.02), row("Maywood", -0.001)]) });
   const a = await ask(b);
-  assert.equal(a.say, "The county, the schools and Maywood together charged $44.7 million in 2026, **6% more** than in 2024.");
+  assert.equal(a.say, "The county, the schools and Maywood together charged **$44.7 million** for 2026, after $42 million for 2024. The state’s record doesn’t say why.");
   assert.match(a.rise.note, /^That is from all owners in Maywood.* A fire district’s tax isn’t in it\./);
   assert.equal(a.rise.of, "rate", "its table keeps the rates, because nobody prints the parts");
   assert.match(a.line, /Their tax rates: Maywood Borough School District: down 2%/);
@@ -189,11 +191,43 @@ test("a township without a levy of its own hears the others, and a strange jump 
     b.kind = "town";
     return b;
   };
-  assert.equal((await ask(milan())).say, "East Allen County Schools charged **5% more** in 2026 than in 2024. We can’t say it for Milan Township.");
+  assert.equal((await ask(milan())).say, "East Allen County Schools charged **$30 million** for 2026, after $28.6 million for 2024. Allen County charged about the same. We can’t say it for Milan Township. The state’s record doesn’t say why.");
   // More than twice as much is another way of counting. Without the schools and the town, the county alone explains no bill.
   assert.equal(await charges({ ...env, DB_in: state(indiana(90_000_000)) }, milan()), undefined);
   // Nobody asks about a bill of ten years ago.
   const old = milan();
   old.fact("tax-up").rise.rates.now = "2016";
   assert.equal(await charges(env, old), undefined);
+});
+
+test("a percentage stands only beside the inflation of the same years, and never without the dollars", async () => {
+  const all = [mercer(), bill("il/cary", "Cary", "il/mchenry-county", [row("McHenry County", -0.05)]), bill("il/mendota", "Mendota", "il/mchenry-county", [row("McHenry County", -0.05)])];
+  for (const b of all) assert.match((await ask(b)).say, /^.+ charged \*\*\$[\d.]+ \w+\*\*.* for 2025, after \$[\d.]+ \w+ for 20\d\d\. That is \d+% more.*[Ii]nflation was \d+%\..* The state’s record doesn’t say why\.$/, b.id);
+  // The year isn't over, so nobody knows its inflation: the dollars alone, and the note says what is missing.
+  const say = "It’s not the tax rate. In Maywood that went down 1.3% from 2025 to 2026.";
+  const a = await ask(book("nj/maywood", "Maywood", "nj/bergen-county", say, { lead: say.length, note: say.length, ...rates("2025", "2026", [row("Maywood", -0.001)]) }));
+  assert.doesNotMatch(a.say, /%/);
+  assert.match(a.rise.note, /Inflation isn’t known yet for 2024 to 2026\./);
+});
+
+test("what the state charged is said of the one county that it is of", async () => {
+  const less = washington.map(([id, m, c, y, v]) => [id, m, c, y, y === "2025" ? (c === "State schools" ? v * 1.31 : v * 0.7) : v]);
+  assert.match((await ask(mercer(), { ...env, DB_wa: state(less) })).say, /^The state charged \*\*\$2\.6 billion\*\* in King County for 2025, after \$2 billion for 2020\. That is 32% more, and inflation was 24%\. None of the three others we know charged more\./);
+});
+
+test("against the year before, the page's own names and changes get their dollars, or the sentence stays as it is", async () => {
+  const levies = [["ny/schools/canaseraga", "ny/taxes-schools/levy", "", "2024-25", 2_298_007], ["ny/schools/canaseraga", "ny/taxes-schools/levy", "", "2025-26", 2_432_439], ["ny/burns-town", "ny/taxes/levy", "", "2025", 621_353], ["ny/burns-town", "ny/taxes/levy", "", "2026", 633_800]];
+  const say = "Town of Burns charged 2% more for 2026 than the year before and Canaseraga Central School District charged 5.8% more for 2025-26 than the year before.", rows = [row("Canaseraga Central School District", 0.0585, { year: "2025-26" }), row("Town of Burns", 0.02)];
+  const burns = (id = "ny/burns-town", kind = "town", list = rows, lead = say) => Object.assign(book(id, "Burns", "", lead, { lead: lead.length, note: lead.length, rates: { ...rates("2025", "2026", list).rates, of: "levy" } }), { kind });
+  us.exec("INSERT INTO places(id,name,kind) VALUES('ny/burns-town','Burns','town'),('ny/schools/canaseraga','Canaseraga Central School District','school'); INSERT INTO town_schools VALUES('ny/burns-town','canaseraga')");
+  const on = { ...env, DB_ny: state(levies) }, tell = async (b, e = on) => ((b.charges = await yearly(e, b)), taxWhy.tell(b));
+  const a = await tell(burns());
+  assert.equal(a.say, "Canaseraga Central School District charged **$2.4 million** for 2025-26, after $2.3 million for 2024-25. That is 6% more, and inflation was 3%. Town of Burns charged more, too. The state’s record doesn’t say why.");
+  assert.equal(a.as_of, "2024-25 to 2026");
+  assert.match(a.line, /Canaseraga Central School District: up 5\.8%, \$2\.3 million and then \$2\.4 million\. Town of Burns: up 2%, \$621,000 and then \$634,000\./, "an agent gets everybody's amounts");
+  // A school year that is over has its inflation.
+  assert.equal((await tell(burns("ny/schools/canaseraga", "school", [rows[0]]))).say, "Canaseraga Central School District charged **$2.4 million** for 2025-26, after $2.3 million for 2024-25. That is 6% more, and inflation was 3%. The state’s record doesn’t say why.");
+  // An amount that comes to another change is somebody else's, or another year's. Then nobody's dollars are said.
+  const off = { ...env, DB_ny: state(levies.map((l) => (l[3] === "2026" ? [...l.slice(0, 4), 700_000] : l))) };
+  assert.match((await tell(burns(), off)).say, /^Town of Burns charged \*\*2%\*\* more for 2026 than the year before/);
 });

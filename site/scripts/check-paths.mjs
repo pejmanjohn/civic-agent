@@ -12,6 +12,8 @@ const town = async ({ tab, open, type, until }) => {
   await open('/'); await type('marfa'); await until('the page of Marfa', AT, (s) => s === '/tx/marfa');
   await until('a button to send its number', `document.querySelector('[data-share]').dataset.share`, has('/tx/marfa'));
   await until('the line for what is missing', text('#line-first'), has('Show me what Marfa, Texas is missing on civic.sh. Just look, and ask me before you send anything.'));
+  /* Before the page's script is there, a press goes to the page for sending a link. */
+  await until('the script of the page', `[...document.querySelectorAll('.mast .hint span')].map((e) => e.textContent).join()`, has('Marfa'));
   await tab.run(`document.querySelector('[data-rec=audits]').click()`); await until('the line with audits', text('#line-first'), has('missing on civic.sh, starting with audits.'));
   await until('the way to send a link', `document.querySelector('[data-send-page]').getAttribute('href')`, has('/send?place=tx/marfa&record=audits'));
   await open('/send?place=tx/marfa&record=budget&link=marfa.gov/budget'); await until('that page filled in', `['place', 'record', 'link'].map((x) => document.querySelector('#send-' + x).value).join(' ')`, has('Marfa, TX budget marfa.gov/budget'));

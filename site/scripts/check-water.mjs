@@ -1,7 +1,7 @@
 /* Our record of drinking water has the rules that were broken, and too much lead isn't one of them. So whoever says that no health rule was broken, or how many
    were, says where the lead results are, too (src/country/lead.ts). This asks about every place that has a water system in the record, in every way there is, and
    looks for a claim without that sentence: the answer, what other answers say of it, the facts for programs, the words of the pictures, the story with its lines, the
-   explorer, and the pages of places picked by lot. No page may open with it, no building may say "No rule broken", and nobody may call water safe.
+   explorer, and the pages of places picked by lot. No page may open with it, no building and no small number may say "No rule broken" or "0", and nobody may call water safe.
    Needs build/*.db, the packages in mcp/, a build in dist and the answers in .astro/homes.
    npm run check:water [-- <how many pages>]      SEED=<number> draws another lot */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { at, ready } from './answers.mjs';
 import { page } from './place.mjs';
-import { sentence, under, view } from '../src/country/explore.ts';
+import { explorer, sentence, under, view } from '../src/country/explore.ts';
 import { CLAIMS, LEAD } from '../src/country/lead.ts';
 import { factsOf, SPENT } from '../src/country/settled.ts';
 import { lineOf, unsettled } from '../src/country/unsettled.ts';
@@ -60,6 +60,9 @@ for (const f of existsSync(maps) ? readdirSync(maps).filter((x) => /^[a-z]{2}\.j
     if (v?.m.id !== 'water') continue;
     const said = sentence(v).join('');
     look('the explorer', `${f.slice(0, 2)}/${tail}`, `${said} ${under(v)}`);
+    /* A small number has no room for the sentence, so at zero there is none, and one is one rule. */
+    const tile = plain(/<a class="ex-tile"[^>]*data-m="water"[\s\S]*?<\/a>/.exec(explorer(file, { id: `${f.slice(0, 2)}/${tail}`, pool, name }, today, () => false))?.[0] ?? '');
+    if (!/Drinking water .*\b20\d\d to 20\d\d\b/.test(tile) || /\b0\b|\bno\b|\b1 rules/i.test(tile) || /broke no health rule/.test(said) === /broken/.test(tile)) bad.push(`the small number, ${f.slice(0, 2)}/${tail}: ${tile}`); else n['a small number'] = (n['a small number'] ?? 0) + 1;
     if (/broke no health rule/.test(said) && /, (?:less|more|the )/.test(said)) bad.push(`the explorer, ${f.slice(0, 2)}/${tail}, ranks no broken rule: ${said}`);
   }
 }
@@ -81,5 +84,5 @@ for (const { id } of template ? drawable.toSorted((a, b) => ((a.population * 791
 }
 for (const b of bad.slice(0, 15)) console.error(b);
 console.log(`${wet.length.toLocaleString('en-US')} places with a water system, in ${Math.round((performance.now() - started) / 1000)} seconds. Claims about health rules: ${Object.entries(n).map(([k, v]) => `${v.toLocaleString('en-US')} in ${k}`).join(', ')}. ${bad.length ? `${bad.length} are wrong.` : 'All of them say where lead is.'}`);
-for (const way of ['the answer', 'another answer', 'a fact', 'a state', 'a line of the story', 'the explorer', 'a page']) if (!n[way]) { console.error(`Nothing was found for: ${way}.`); process.exit(1); }
+for (const way of ['the answer', 'another answer', 'a fact', 'a state', 'a line of the story', 'the explorer', 'a small number', 'a page']) if (!n[way]) { console.error(`Nothing was found for: ${way}.`); process.exit(1); }
 process.exit(bad.length ? 1 : 0);

@@ -1,0 +1,370 @@
+{
+ "read_on": "2026-12-26",
+ "pages": {
+  "census": "https://www.census.gov/content/dam/Census/library/publications/2024/econ/2022ISD.pdf",
+  "mn-meeting": "https://www.revisor.mn.gov/statutes/cite/365.10",
+  "wi-meeting": "https://docs.legis.wisconsin.gov/statutes/statutes/60/iii/10/2",
+  "nd-meeting": "https://ndlegis.gov/cencode/t57c15.pdf",
+  "mn-sales": "https://www.revisor.mn.gov/statutes/cite/297A.99",
+  "mo-county": "https://revisor.mo.gov/main/OneSection.aspx?section=67.547",
+  "oh-sales": "https://codes.ohio.gov/ohio-revised-code/section-5739.021",
+  "ca-sales": "https://www.cdtfa.ca.gov/taxes-and-fees/sut-rates-description.htm",
+  "nc-sales": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_105/Article_39.html",
+  "oh-bus": "https://codes.ohio.gov/ohio-revised-code/section-3327.01",
+  "epa-systems": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
+  "epa": "https://www.epa.gov/dwreginfo/public-water-system-supervision-pwss-grant-program",
+  "ny-budget": "https://www.osc.ny.gov/files/local-government/publications/pdf/understanding-the-budget-process.pdf"
+ },
+ "county": {
+  "al": {
+   "name": "the county commission",
+   "page": "census",
+   "words": "The county governing body is called the county commission."
+  },
+  "ar": {
+   "name": "the quorum court",
+   "page": "census",
+   "words": "The county governing body is Quorum Court"
+  },
+  "az": {
+   "name": "the county’s board of supervisors",
+   "page": "census",
+   "words": "The county governing body is called the board of supervisors."
+  },
+  "ca": {
+   "name": "the county’s board of supervisors",
+   "page": "census",
+   "words": "The county governing body is called the board of supervisors."
+  },
+  "ia": {
+   "name": "the county’s board of supervisors",
+   "page": "census",
+   "words": "The county governing body is called the county board of supervisors."
+  },
+  "ms": {
+   "name": "the county’s board of supervisors",
+   "page": "census",
+   "words": "The county governing body is called the county board of supervisors."
+  },
+  "id": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is called the board of county commissioners."
+  },
+  "ks": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is called the board of county commissioners."
+  },
+  "nc": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is called the board of county commissioners."
+  },
+  "nd": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is called the board of county commissioners."
+  },
+  "nj": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is called the board of county commissioners."
+  },
+  "nv": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "the county governing body is called the board of county commissioners."
+  },
+  "ok": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is called the board of county commissioners."
+  },
+  "sd": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is known as the board of commissioners."
+  },
+  "wy": {
+   "name": "the county commissioners",
+   "page": "census",
+   "words": "The county governing body is called the county board of commissioners."
+  },
+  "il": {
+   "name": "the county board",
+   "page": "census",
+   "words": "The county governing board is the county board except in Cook County"
+  },
+  "mn": {
+   "name": "the county board",
+   "page": "census",
+   "words": "The county governing body is called the County Board of Commissioners."
+  },
+  "wi": {
+   "name": "the county board",
+   "page": "census",
+   "words": "The county governing body is called the county board of supervisors."
+  },
+  "in": {
+   "name": "the county council",
+   "page": "census",
+   "words": "an elected county council (the county legislative and fiscal board)"
+  },
+  "ky": {
+   "name": "the fiscal court",
+   "page": "census",
+   "words": "Counties are governed by a fiscal court"
+  },
+  "tx": {
+   "name": "the commissioners court",
+   "page": "census",
+   "words": "The county governing body is called the commissioners court."
+  }
+ },
+ "town": {
+  "in": {
+   "name": "the township’s trustee and board",
+   "page": "census",
+   "words": "An elected trustee and township board govern townships."
+  },
+  "mn": {
+   "name": "the township’s board of supervisors",
+   "page": "census",
+   "words": "The township governing body is the board of supervisors."
+  },
+  "nd": {
+   "name": "the township’s board of supervisors",
+   "page": "census",
+   "words": "The governing body is an elected board of township supervisors."
+  },
+  "oh": {
+   "name": "the township trustees",
+   "page": "census",
+   "words": "Township governments are governed by boards of township trustees."
+  },
+  "sd": {
+   "name": "the township’s board of supervisors",
+   "page": "census",
+   "words": "The governing body of township governments is the board of supervisors."
+  },
+  "wi": {
+   "name": "the town board",
+   "page": "census",
+   "words": "Each town is governed by a town board of supervisors."
+  }
+ },
+ "meeting": {
+  "mn": {
+   "kind": "voters",
+   "page": "mn-meeting",
+   "words": "The electors of a town, at their annual town meeting, may do what is in this section."
+  },
+  "wi": {
+   "kind": "or board",
+   "page": "wi-meeting",
+   "words": "Raise money, including levying taxes, to pay for expenses of the town, unless the authority has been delegated to the town board"
+  },
+  "nd": {
+   "kind": "voters",
+   "page": "nd-meeting",
+   "words": "The electors of each township have power at the annual meeting to vote to raise such sums"
+  },
+  "ma": {
+   "kind": "or people",
+   "page": "census",
+   "words": "Most towns have either an open town meeting or a representative town meeting form of government."
+  },
+  "me": {
+   "kind": "or people",
+   "page": "census",
+   "words": "The town executive body is known as the select board"
+  },
+  "nh": {
+   "kind": "or people",
+   "page": "census",
+   "words": "cities are former towns that dropped the town meeting form of government"
+  },
+  "ri": {
+   "kind": "or people",
+   "page": "census",
+   "words": "All taxes must be approved at a town meeting, except in those towns which have abolished their financial town meeting."
+  },
+  "vt": {
+   "kind": "or people",
+   "page": "census",
+   "words": "The town governing body is called the selectboard."
+  }
+ },
+ "schools": {
+  "nc": {
+   "page": "census",
+   "words": "The units administer their own budgets within the county appropriations."
+  },
+  "md": {
+   "page": "census",
+   "words": "County school fiscal requirements are determined and provided for by the county governing body."
+  },
+  "va": {
+   "page": "census",
+   "words": "The county and municipal governing bodies set the budgets for their public school systems."
+  },
+  "tn": {
+   "page": "census",
+   "words": "The fiscal requirements of the county school systems are provided by the county legislative body."
+  },
+  "ma": {
+   "page": "census",
+   "words": "their fiscal requirements are determined and provided for by the respective city and town governments"
+  },
+  "ri": {
+   "page": "census",
+   "words": "their fiscal requirements are determined and met by the sponsoring cities or towns"
+  },
+  "ct": {
+   "page": "census",
+   "words": "their budgets are subject to review and change by the city or town budget-making authority and governing body"
+  },
+  "ak": {
+   "page": "census",
+   "words": "they depend on the general purpose government for access to local tax revenue"
+  }
+ },
+ "bill": {
+  "ca": {
+   "say": "State law sets the main part, and voters can add to it.",
+   "record": "ca/taxes-rules"
+  },
+  "pr": {
+   "say": "The town gets a part, and Puerto Rico one for its debt.",
+   "record": "pr/taxes-rules"
+  }
+ },
+ "state_part": {
+  "al": "al/taxes-rules",
+  "ky": "ky/taxes-rules",
+  "md": "md/taxes-rules",
+  "mi": "mi/taxes-rules",
+  "mt": "mt/taxes-rules",
+  "nm": "nm/taxes-rules",
+  "nv": "nv/taxes-rules",
+  "wa": "wa/taxes-rules"
+ },
+ "sales": {
+  "ca": {
+   "say": "The state sets a part, and cities, counties and districts can add.",
+   "page": "ca-sales",
+   "words": "Counties, cities, and towns in California may impose one or more district taxes."
+  },
+  "fl": {
+   "say": "The state sets a part, and the county can add.",
+   "record": "fl/taxes-rules"
+  },
+  "ga": {
+   "say": "The state sets a part, and local taxes come on top.",
+   "record": "ga/taxes-rules"
+  },
+  "il": {
+   "say": "The state sets a part, and cities, counties and districts can add.",
+   "record": "il/taxes-rules"
+  },
+  "ks": {
+   "say": "The state sets a part. Local voters can add to it.",
+   "record": "ks/taxes-rules"
+  },
+  "mn": {
+   "say": "The state sets a part. Local voters can add to it, with a state law.",
+   "page": "mn-sales",
+   "words": "Imposition of a local sales tax is subject to approval by voters of the political subdivision"
+  },
+  "mo": {
+   "say": "The state sets a part. Local voters can add to it.",
+   "page": "mo-county",
+   "words": "submits to the voters of the county"
+  },
+  "nc": {
+   "say": "The state sets a part, and the county commissioners add the county’s.",
+   "page": "nc-sales",
+   "words": "the board of county commissioners may, by resolution, proceed to levy the tax"
+  },
+  "ne": {
+   "say": "The state sets a part. City voters can add to it.",
+   "record": "ne/taxes-rules"
+  },
+  "ny": {
+   "say": "The state sets a part, and the county adds one. Some cities do, too.",
+   "record": "ny/taxes-rules"
+  },
+  "oh": {
+   "say": "The state sets a part, and the county adds one.",
+   "page": "oh-sales",
+   "words": "pursuant to a resolution of the board of county commissioners"
+  },
+  "sc": {
+   "say": "The state sets a part. County voters can add to it.",
+   "record": "sc/taxes-rules"
+  },
+  "tx": {
+   "say": "The state sets a part, and cities, counties and districts can add.",
+   "record": "tx/taxes-rules"
+  },
+  "ut": {
+   "say": "The state sets a part, and cities, counties and districts add theirs.",
+   "record": "ut/taxes-rules"
+  },
+  "va": {
+   "say": "The state sets most of it. Voters can agree to 1% more for school buildings.",
+   "record": "va/taxes-rules"
+  },
+  "wa": {
+   "say": "The state sets a part, and cities, counties and districts add theirs.",
+   "record": "wa/taxes-rules"
+  }
+ },
+  "other": {
+  "water": {
+   "say": "The state enforces the EPA’s rules.",
+   "page": "epa",
+   "words": "Currently, all states and territories have primacy, with the exception of Wyoming and the District of Columbia"
+  },
+  "water.epa": {
+   "say": "The EPA sets and enforces these rules.",
+   "page": "epa-systems",
+   "words": "EPA direct implementation programs, except for Wyoming, are tribal primacy programs",
+   "and": {
+    "page": "epa",
+    "words": "with the exception of Wyoming and the District of Columbia"
+   }
+  },
+  "bus.oh": {
+   "say": "Ohio law has districts bus private schools’ students, too, with exceptions.",
+   "page": "oh-bus",
+   "words": "A board of education shall provide transportation to students enrolled in a community school or nonpublic school"
+  }
+ },
+ "school_joint": {
+  "va/greensville-county": {
+   "page": "census",
+   "words": "schools in Greensville County and the city of Emporia"
+  },
+  "va/williamsburg": {
+   "page": "census",
+   "words": "The public schools in James City County and the city of Williamsburg are jointly operated"
+  },
+  "va/james-city-county": {
+   "page": "census",
+   "words": "The public schools in James City County and the city of Williamsburg are jointly operated"
+  },
+  "va/alleghany-county": {
+   "page": "census",
+   "words": "and in Alleghany County and the town of Clifton Forge"
+  }
+ },
+ "school_vote": {
+  "ny": {
+   "say": "In New York, voters decide on most school budgets.",
+   "page": "ny-budget",
+   "words": "In most school districts, the budget is subject to voter approval."
+  }
+ }
+}

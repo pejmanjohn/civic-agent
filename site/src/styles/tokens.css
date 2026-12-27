@@ -2,15 +2,17 @@
    Two inks on green newsprint. Black-green ink says everything. Blue ink is only ever the answer.
    Besley, a Clarendon, asks and answers. Libre Franklin does everything else. */
 
+/* The whole files, for a letter that src/fonts/letters.js doesn't have, and for a browser without scripts. That small file is there before the first word is
+   drawn, so nothing moves (scripts/fonts.py). The weights have to be the same in both, or a browser takes them for different fonts. */
 @font-face {
   font-family: "Besley"; font-weight: 400 900; font-display: swap;
   src: url("@fontsource-variable/besley/files/besley-latin-wght-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Libre Franklin"; font-weight: 100 900; font-display: swap;
+  font-family: "Libre Franklin"; font-weight: 400 900; font-display: swap;
   src: url("@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2") format("woff2");
 }
-/* System fonts resized to the same width and height, so nothing moves when the real ones arrive. */
+/* System fonts resized to the same width and height, until the real ones are there in a browser without scripts. */
 @font-face { font-family: "Besley Stand-in"; font-weight: 400; src: local("Georgia"), local("Noto Serif"); size-adjust: 112.6%; ascent-override: 111.0124%; descent-override: 37.7442%; line-gap-override: 0%; }
 @font-face { font-family: "Besley Stand-in"; font-weight: 800; src: local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"); size-adjust: 109.7%; ascent-override: 113.9471%; descent-override: 38.7420%; line-gap-override: 0%; }
 @font-face { font-family: "Franklin Stand-in"; font-weight: 400 500; src: local("Arial"), local("Roboto"); size-adjust: 104.3%; ascent-override: 92.6174%; descent-override: 23.5858%; line-gap-override: 0%; }

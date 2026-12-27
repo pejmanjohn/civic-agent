@@ -1,6 +1,7 @@
 /* One answer, from GET /answer and at its own address. The shape the Worker sends, and the same answer as finished
    HTML. The home page draws it in the browser and the Worker puts it in the template at /_answer, so an answer looks the
    same in both. No Node, no Astro and no database here. */
+import { isSheet } from './official.ts';
 import { councilHtml, type CouncilDraw } from './council-votes.ts';
 import { calmHtml, helpHtml, stoodHtml, unbroken, way, type Help, type Way } from './help.ts';
 import type { Report } from './lead.ts';
@@ -155,7 +156,7 @@ function warns({ cannot = '' }: Answer): [string, string] {
 function how(a: Answer): string {
   const s = a.source, page = s && ours(s.page), [, more] = warns(a), worked = a.slip?.receipt.how ?? a.rise?.how;
   if (!s && !more) return '';
-  return `<details class="ans-how"><summary>How we know${s ? `: ${esc(s.name)}${a.as_of ? `, ${esc(a.as_of)}` : ''}` : ''}</summary>${s ? `<p><a href="${web(s.url)}">The official page</a>${/^\/(?!\/)/.test(page!) ? ` and <a href="${own(page!)}">everything we have from it</a>` : ''}</p>` : ''}${worked ? `<p>${esc(worked)}</p>` : ''}${more && `<p>${esc(more)}</p>`}</details>`;
+  return `<details class="ans-how"><summary>How we know${s ? `: ${esc(s.name)}${a.as_of ? `, ${esc(a.as_of)}` : ''}` : ''}</summary>${s ? `<p>${ours(s.url) === page ? `<a href="${own(page!)}">Everything we have from it</a>` : `<a href="${web(s.url)}">The official ${isSheet(s.url) ? 'file, a spreadsheet' : 'page'}</a>${/^\/(?!\/)/.test(page!) ? ` and <a href="${own(page!)}">everything we have from it</a>` : ''}`}</p>` : ''}${worked ? `<p>${esc(worked)}</p>` : ''}${more && `<p>${esc(more)}</p>`}</details>`;
 }
 /** What belongs to a number and isn't the answer: how sure it is, and what a rule makes of one home. It is said with it wherever the
     answer goes. On the page it stands right under it, in the size of a sentence. */

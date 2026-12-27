@@ -1,9 +1,9 @@
 /* The picture of the explorer: every place is a light in a line from least to most, and yours is the bright one. When somebody asks for the years, each light
    keeps its height and draws its line back through time. Two years are the line twice, side by side. country/explore.ts knows the numbers and the words, and
    the tiles and the first sentence are in the page already. scripts/place.ts loads this when somebody comes near. */
-import { address, behind, called, dayOf, inOrder, kept, linked, measures, middle, most, order, rank, says, sentence, single, source, ticks, under, value, view, wanted, when, wideFile, type ExploreFile, type Mode, type Pool, type View, type Want, type Who, type WideFile } from '../country/explore.ts';
+import { address, behind, called, dayOf, inOrder, kept, linked, measures, middle, most, order, rank, says, sentence, source, ticks, under, value, view, wanted, when, wideFile, type ExploreFile, type Mode, type Pool, type View, type Want, type Who, type WideFile } from '../country/explore.ts';
 import { todayIn, zoneOf } from '../country/council-words.ts';
-import { num } from '../country/words.ts';
+import { num, upper } from '../country/words.ts';
 
 const root = document.querySelector<HTMLElement>('.ex')!, room = root.querySelector<HTMLElement>('.ex-room')!, still = matchMedia('(prefers-reduced-motion: reduce)').matches, state = root.dataset.ex!.split('/')[0]!;
 const who: Who = { id: root.dataset.ex!, pool: root.dataset.pool as Pool, name: root.dataset.name!, ...(root.dataset.s && { s: root.dataset.s }), ...(root.dataset.c && { c: root.dataset.c }) };
@@ -224,13 +224,15 @@ function label() {
   const m = mids[k] ?? null, my = m === null ? -99 : Y(m), size = line1.length;
   if (v.pick >= 0 && at(v.pick, k) !== null) spot(`${brief(v.pick)} ${says(v, at(v.pick, k)!)}`, now.x[v.pick]!, now.y[v.pick]!, 'other');
   if (m !== null && size > 8) {
-    if (my > by - 8 && my < by + h + 8 && bx < (x0 + x1) / 2) { midless = true; draw(); } else { const t = `Middle ${single(v)} ${says(v, m)}`, b = { x: small ? 52 : x0, y: my - 24, w: wideOf(t, ''), h: 20 }; if (!hit(b)) put(b, '', t); }
+    if (my > by - 8 && my < by + h + 8 && bx < (x0 + x1) / 2) { midless = true; draw(); } else { const left0 = small ? 52 : x0, t = middle1(m, W - left0), b = { x: left0, y: my - 24, w: wideOf(t, ''), h: 20 }; if (!hit(b)) put(b, '', t); }
   }
   /* The highest, the lowest where they are few, and the largest ones, that people know. */
   const line = line1.filter((i) => i !== me && i !== v.pick), some = new Set([line.at(-1), ...(size < 40 ? [line[0]] : []), ...line.toSorted((a, b) => v.places[b]![2] - v.places[a]![2]).slice(0, small ? 5 : 16)]);
   let left = small ? 3 : 14;
   for (const i of some) if (i !== undefined && left && spot((small ? brief(i) : `${brief(i)} ${says(v, at(i, k)!)}`) + (at(i, k)! > v.hi ? ' ↑' : ''), now.x[i]!, now.y[i]!, '')) left--;
 }
+/** "Typical district in Montgomery County $15,578", and "Typical district $15,578" where a phone has no room for that. The sentence over the picture names the group. */
+const middle1 = (n: number, room: number) => { const say = (who: string) => `${upper(who)} ${says(v, n)}`, full = say(v.usual); return wideOf(full, '') <= room ? full : say(v.usual.replace(`${file.state} `, '').replace(/ in .+$/, '')); };
 /** The middle one's name stands where your line doesn't run through it: at the end, or farther back. */
 function middleName() {
   const money = alone.length > 0, all: (number | null)[] = money ? alone : mids, last = money ? v.ks.at(-1)! : mids.findLastIndex((n) => n !== null), kind = money ? 'pale' : '', h = tall(kind);
@@ -238,7 +240,7 @@ function middleName() {
   for (const part of [1, 0.62, 0.4]) {
     const begin = money ? v.from : 0; let k = begin + Math.round((last - begin) * part); while (k > begin && all[k] === null) k--;
     const n = all[k]; if (n === null || n === undefined) continue;
-    const t = money ? `with inflation alone ${v.m.f(n)}` : `Middle ${single(v)} ${says(v, n)}`, w = wideOf(t, kind), x = Math.min(Math.max(X(k) - w + 6, phone() ? 52 : L), W - w), near = all.flatMap((q, j) => (q !== null && X(j) >= x - 20 && X(j) <= x + w + 20 ? [Y(q)] : [])), [top, low] = reach(x, x + w);
+    const t = money ? `with inflation alone ${v.m.f(n)}` : middle1(n, W - (phone() ? 52 : L)), w = wideOf(t, kind), x = Math.min(Math.max(X(k) - w + 6, phone() ? 52 : L), W - w), near = all.flatMap((q, j) => (q !== null && X(j) >= x - 20 && X(j) <= x + w + 20 ? [Y(q)] : [])), [top, low] = reach(x, x + w);
     for (const y of [Math.max(...near) + 6, Math.min(...near) - h - 5, Math.max(...near) + 28, Math.min(...near) - h - 28]) { const b = { x, y, w, h }; if (y < 0 || y + h > H || hit(b) || (y < low + 9 && y + h > top - 9)) continue; put(b, kind, t); return; }
   }
 }
@@ -262,7 +264,7 @@ function write() {
   if (v.mode === 'line') {
     const part = (q: number, words: string) => [el('b', { textContent: num(q) }), ` ${words}`];
     stand(part(r.less, 'lower'), `left:${x0 > L + 1 ? x0 : 0}px`); stand(part(r.more, 'higher'), `right:${x1 < R - 1 ? W - x1 : 0}px`);
-    if (r.same) stand(part(r.same, v.rows.m ? 'too close to tell' : 'the same'), 'left:50%;transform:translateX(-50%)');
+    if (r.same) stand(part(r.same, v.rows.m ? 'about the same' : 'the same'), 'left:50%;transform:translateX(-50%)');
   } else {
     const word = (q: number) => { const t = called(v, q), ww = w(t); return { t, l: Math.min(Math.max(X(q) - ww / 2, 0), W - ww), w: ww }; }, gap = phone() ? 16 : 26, A = word(0), Z = word(y.length - 1), span = when(y.at(-1)!) - when(y[0]!), every = [1, 2, 5, 10].find((q) => ((R - L) / (span || 1)) * q > A.w + gap) ?? 10;
     let end = A.l + A.w;
@@ -357,7 +359,7 @@ function tell() {
   else {
     px = X(k); tip.replaceChildren(el('div', { textContent: v.rows.y[k]! }), row(v.me, '#a87a00'));
     if (v.pick >= 0 && at(v.pick, k) !== null) tip.append(row(v.pick, DARK));
-    if (i >= 0 && i !== v.pick) tip.append(row(i, DARK)); else if (alone.length && k >= v.from) { const key = el('u'); key.style.setProperty('--c', '#d3bd7e'); tip.append(el('div', {}, key, el('b', { textContent: v.m.f(alone[k]!) }), 'with inflation alone')); } else if (mids[k] !== null && v.g.idx.length > 8) { const key = el('u'); key.style.setProperty('--c', '#7d9786'); tip.append(el('div', {}, key, el('b', { textContent: says(v, mids[k]!) }), `Middle ${single(v)}`)); }
+    if (i >= 0 && i !== v.pick) tip.append(row(i, DARK)); else if (alone.length && k >= v.from) { const key = el('u'); key.style.setProperty('--c', '#d3bd7e'); tip.append(el('div', {}, key, el('b', { textContent: v.m.f(alone[k]!) }), 'with inflation alone')); } else if (mids[k] !== null && v.g.idx.length > 8) { const key = el('u'); key.style.setProperty('--c', '#7d9786'); tip.append(el('div', {}, key, el('b', { textContent: says(v, mids[k]!) }), upper(v.usual))); }
   }
   tip.hidden = false;
   const w = tip.offsetWidth, h = tip.offsetHeight, over = v.mode === 'line' || v.two, left = over ? px - w / 2 : px + 14 + w > W ? px - w - 14 : px + 14;
@@ -400,8 +402,11 @@ export async function start(first?: Want) {
   const row = root.querySelector<HTMLElement>('.ex-rows')!, tile = tiles.find((t) => t.hasAttribute('aria-current'));
   if (tile) row.scrollLeft = tile.offsetLeft - (row.clientWidth - tile.offsetWidth) / 2;
   for (const t of tiles) t.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const m = t.dataset.m!; void open({ m, pick: measures.get(m)!.room === 'schools' === (v.pool === 'schools') ? want.pick : '' }); t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still ? 'auto' : 'smooth' }); });
-  let was = innerWidth;
-  addEventListener('resize', () => { if (innerWidth === was) return; was = innerWidth; size(); now.pool = ''; now.seen = false; void show({}, 0, {}, false); });
+  /* The picture is drawn for the room it has. A wide window's is taller in a taller one. While a building without numbers is open, the explorer is hidden and has none:
+     it can even come at that moment, and then it is drawn once somebody opens another building. */
+  let sharp = devicePixelRatio;
+  const fit = () => { const { width, height } = stage.getBoundingClientRect(); if (!height || (width === W && height === H && sharp === devicePixelRatio)) return; sharp = devicePixelRatio; size(); now.pool = ''; now.seen = false; void show({}, 0, {}, false); };
+  new ResizeObserver(fit).observe(stage); addEventListener('resize', fit);
   if (first || still || v.ks.length < LONG) return;
   const seen = new IntersectionObserver((all) => { if (!all.some((x) => x.isIntersecting)) return; seen.disconnect(); setTimeout(() => { if (!spoken && !timer) void show({ mode: 'years' as Mode }, 1700, { wave: 0.3 }, false); }, 1200); }, { threshold: 0.5 });
   seen.observe(stage);

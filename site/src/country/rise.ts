@@ -7,7 +7,7 @@ export interface Rise {
   /** What the changes are of: the tax rate, or all that is charged, where the state prints no rate that stands on a bill. */
   of?: 'rate' | 'levy'; was?: string; now?: string; dollar?: string;
   /** `change` is 0.14 for 14% more, and nothing where nobody can say it. `cents` is the part of each dollar. */
-  rows?: { name: string; change?: number; cents?: number; /** When it isn't everybody's: "2025-26". */ year?: string; /** Some homes here pay another district. */ some?: true; /** Its own rate for each $100, last year and this year, where it is a part of a printed one. */ rate?: [number, number] }[];
+  rows?: { name: string; change?: number; cents?: number; /** When it isn't everybody's: "2025-26". */ year?: string; /** Some homes here pay another district. */ some?: true; /** Its own rate for each $100, last year and this year, where it is a part of a printed one. */ rate?: [number, number]; /** What it charged in both years: "$8.1 million and then $10.3 million". */ paid?: string }[];
   /** What somebody asks themselves with two bills on the table, and the two things to look for. */
   /** Two boxes for two bills. What somebody types there stays on their screen. */
   mine?: Mine;

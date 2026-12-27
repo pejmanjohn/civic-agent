@@ -47,7 +47,7 @@ const byId = new Map(GAPS.map((g) => [g.id, g]));
 
 /** What is wrong on one page, and what it calls missing. `system` is the school system that has the numbers, where its county has several: there the county's name would be the wrong one. */
 function read(id, html, counts, wrong, system) {
-  const add = html.slice(html.search(/<section id="add">/)), missing = [...add.matchAll(/<li id="no-([a-z-]+)">/g)].map(([, g]) => byId.get(g)), over = number(/<a href="#add"><i><\/i><span>([\d,]+) not yet/.exec(html)?.[1] ?? '0') || 0;
+  const add = html.slice(html.search(/<section id="add">/)), missing = [...add.matchAll(/<li id="no-([a-z-]+)">/g)].map(([, g]) => byId.get(g)), over = number(/<a href="#add">([\d,]+) dark<\/a>/.exec(html)?.[1] ?? '0') || 0;
   const rooms = [...html.matchAll(/<section class="room1" data-room="([a-z]+)"[^>]*>(.*?)<\/section>/gs)], said = [];
   for (const [, room, body] of rooms) {
     const here = missing.filter((g) => g.room === room), line = plain(/<p class="none1">(.*?)<\/p>/s.exec(body)?.[1] ?? ''), want = here.length ? `Not here yet: ${list(here.map((g) => g.name))}` : '';
@@ -67,7 +67,7 @@ function read(id, html, counts, wrong, system) {
   for (const [, room, label] of html.matchAll(/<input type="radio" name="room" value="([a-z]+)" aria-label="([^"]*)"/g)) {
     const body = rooms.find(([, r]) => r === room)?.[2] ?? '', [, n] = /: (\S+) /.exec(plain(label)) ?? [], from = [...body.matchAll(/<a href="\/([^"]+)\/ask\//g)].map(([, x]) => x);
     if (/ spent for each resident/.test(label) && !plain(body).includes(n)) wrong(`${n} stands under the ${room} and not in it`);
-    if (/of adult citizens voted|have no job/.test(label) && !from.includes(id) && from.length && !/ in the /.test(label)) wrong(`"${plain(label)}" doesn't say whose number that is`);
+    if (/(?:citizens|voters) voted|have no job/.test(label) && !from.includes(id) && from.length && !/ in the /.test(label)) wrong(`"${plain(label)}" doesn't say whose number that is`);
     if (room === 'schools' && from.length && !/ answers$/.test(label) && from.every((x) => x !== id && !x.includes('/schools/')) && !/ in the /.test(label)) wrong(`"${plain(label)}" doesn't say whose number that is`);
   }
   const [, from, says] = /<p class="say1"><a href="\/([^"]+)\/ask\/[^"]+">(.*?)<\/a>/.exec(html) ?? [];

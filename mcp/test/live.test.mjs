@@ -138,8 +138,8 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
     assert.deepEqual([r.status, r.headers.get("location")], [307, "/or/burns" + new URL(path, url).search], path);
   }
   // The files that the Worker draws from still have the old address, and nobody gets in there.
-  for (const path of [cardFile("or/burns"), homeFile("or/burns"), "/homes/zz/00.json"]) assert.equal((await fetch(new URL(path, url))).status, 404, path);
-  assert.deepEqual(await (await fetch(new URL("/homes/explore/zz.json", url))).json(), { v: "test" }, "the explorer's numbers are for everybody");
+  for (const path of [cardFile("or/burns"), homeFile("or/burns"), "/homes/zz/00.json", "/homes/scenes/zz/00.json"]) assert.equal((await fetch(new URL(path, url))).status, 404, path);
+  for (const path of ["/homes/explore/zz.json", "/homes/scenes/numbers/zz.json"]) assert.deepEqual(await (await fetch(new URL(path, url))).json(), { v: "test" }, `${path} is for everybody`);
   const bend = live.now.find((n) => n.id === "or/bend/budget");
   assert.deepEqual(
     [bend.name, bend.place, bend.record, bend.pull],

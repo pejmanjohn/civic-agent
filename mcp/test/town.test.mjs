@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { asked, behind, FORMAT, homeFile, linesOf } from "../../site/src/country/home.ts";
 import { inTime, onDay, withoutSites } from "../../site/src/country/gate.ts";
 import { caution, cautionAlone } from "../../site/src/country/checked.ts";
+import { forBill } from "../../site/src/country/receipt.ts";
 import { ends, one, townSlots } from "../../site/src/country/town.ts";
 import { askOf } from "../src/straight.ts";
 import { unheld } from "../src/unheld.ts";
@@ -59,7 +60,7 @@ test("a change opens the page until the day before it, as its row does", () => {
 test("a page that was built ahead is on every later day what it would be when drawn on it: its first line, rows, windows and counts", () => {
   const v = view("2026-12-26"),
     built = `<main>${inTime(v.today, ends(v), (today) => page(today))}</main>`;
-  const answered = (html) => /<\/i><span>([\d,]+) questions answered/.exec(html)[1];
+  const answered = (html) => /question we can answer: <b>([\d,]+)<\/b> lit/.exec(html)[1];
   assert.deepEqual(ends(v).toSorted(), ["2026-09-30", "2026-12-31", "2026-12-31"]);
   for (const today of ["2026-12-26", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-02-01", "2028-06-01"])
     assert.equal(onDay(built, today), onDay(`<main>${page(today)}</main>`, today), today);
@@ -96,7 +97,7 @@ test("the picture can be counted, and each dark window leads to what is missing"
     street = html.match(/<svg class="street st-narrow".*?<\/svg>/gs).join("");
   const panes = (kind) =>
     [...street.matchAll(new RegExp(`class="${kind}" d="([^"]+)"`, "g"))].reduce((n, [, d]) => n + d.split("M").length - 1, 0);
-  const [, answered, not] = /<\/i><span>([\d,]+) questions answered<\/span><\/span><a href="#add"><i><\/i><span>([\d,]+) not yet/.exec(html);
+  const [, answered, not] = /A lit window is a question we can answer: <b>([\d,]+)<\/b> lit, <a href="#add">([\d,]+) dark<\/a>\./.exec(html);
   assert.equal(panes("st-lit"), Number(answered));
   assert.equal(panes("st-dim"), Number(not));
   const links = [...street.matchAll(/href="#(no-[a-z-]+)"/g)].map(([, id]) => id);
@@ -214,12 +215,12 @@ test("a damaged line is no line, and the page is drawn from the tables", async (
 
 test("each building says by name what isn't there, and the list below asks it in full", () => {
   const html = page("2026-12-26"), line = (room) => /<p class="none1"><i><\/i><span>([^<]*)/.exec(new RegExp(`data-room="${room}".*?</section>`, "s").exec(html)[0])?.[1];
-  assert.equal(line("hall"), "Not here yet: the council, spending, the budget, meetings, votes, debt, election results and building permits");
+  assert.equal(line("hall"), "Not here yet: the people in office, spending, the budget, meetings, votes, debt, election results and building permits");
   assert.equal(line("taxes"), undefined);
   assert.match(html, /<li id="no-council">/);
   const loud = view("2026-12-26");
   assert.match(townSlots({ ...loud, card: { ...loud.card, website: "HTTPS://WWW.SOMEWHERE.ORG/" } }).town, />Search somewhere\.org</);
-  assert.match(html, /<p class="key1">.*?<a href="#add">.*? not yet<.*?<section id="add">/s, "what looks like a button over the street is one");
+  assert.match(html, /<p class="lit1">.*?<a href="#add">[\d,]+ dark<\/a>.*?<section id="add">/s, "what looks like a button over the street is one");
   // The schools are the district's: its results aren't looked for on the town's website, and what somebody sends goes to it.
   const taught = { a: [["students", "**900** in fall 2025.", "fall 2025", by, "", "", "", ""]], none: empty([], "school"), names: [], state: "Washington", does: "Elementary and Secondary" };
   const v = { ...view("2026-12-26", { own: { s: "wa/schools/somewhere", names: [{ id: "wa/schools/somewhere", name: "Somewhere School District" }] } }), schools: taught };
@@ -332,4 +333,50 @@ test("a share stands on a bar from 0 to 100, and the upright line at the state's
   assert.deepEqual(bar("0.7%", "7.1%"), [0.7, 7.1, false], "hardly a line, and true");
   for (const [here, state] of [["120%", "83%"], ["12%", "101%"]]) assert.doesNotMatch(page("2026-12-26", { own: { a: [["own-home", `**${here}** of them.`, span, by, state, ""]] } }), /bar-row/, "more than all of them stays in words");
   assert.deepEqual([...page("2026-12-26").matchAll(/--at:([\d.]+)%"><i/g)].map(([, at]) => at), ["44.0", "44.0"], "a sum has no end, so there the state stands at one place");
+});
+
+test("where several districts share a town, the school building stands and each says for itself", async () => {
+  const place = (a, more = {}) => ({ n: a.length, a, none: "", names: [], state: "Washington", ...more }), taught = (n, spent) => place([["students", `**${n}** in fall 2025, in 3 public schools.`, "fall 2025", 1], ["per-student", `**${spent}** in the 2023-24 school year.`, "2023-24", 0]]);
+  const names = ["East", "West", "North", "South"].map((n) => ({ id: `wa/schools/${n.toLowerCase()}`, name: `${n} School District` })), people = ["people", "**20,000** in July 2025.", "July 2025", 0];
+  const read = (share, lost) => linesOf("wa/somewhere", async (path) => {
+    const all = { "wa/somewhere": place([people], { names: share }), "wa/schools/east": taught("1,006", "$15,892"), "wa/schools/west": taught("509", "$21,043"), "wa/schools/north": taught("88", "$30,000"), "wa/schools/south": taught("70", "$31,000") };
+    delete all[lost];
+    const places = Object.fromEntries(Object.entries(all).filter(([id]) => homeFile(id) === path));
+    return Object.keys(places).length ? { v: FORMAT, by: ["Census Bureau and U.S. Department of Education", "U.S. Department of Education"], places } : undefined;
+  });
+  const draw = async (share) => townSlots({ card: card(), ...(await read(share)), today: "2026-12-26" }).town, two = await draw(names.slice(0, 2)), four = await draw(names);
+  assert.match(two, /<b>Schools<\/b> <span class="num1">2<\/span>/);
+  assert.match(two, /Two districts teach here\./);
+  assert.match(two, /<a href="\/wa\/schools\/east"><span class="q">East School District<\/span> <span class="a"><span class="n">1,006<\/span> students in fall 2025\. <span class="n">\$15,892<\/span> was spent on each in the 2023-24 school year\.<\/span> <small>Census Bureau and U\.S\. Department of Education<\/small>/);
+  assert.match(two, /question we can answer: <b>5<\/b> lit/, "its own answer, and two of each district");
+  assert.match(four, /Four districts teach here\./);
+  assert.match(four, /<summary>One more<\/summary><p><a href="\/wa\/schools\/south">South School District<\/a><\/p>/);
+  assert.doesNotMatch(await draw([]), /<b>Schools<\/b>/);
+  assert.equal(await read(names, "wa/schools/west"), undefined, "without one of them there is no such page");
+});
+
+test("a receipt adds up to the bill that the page calls typical", () => {
+  const line = (name, amount, cents) => ({ name, who: "", amount, cents }), s = { name: "Mendota", state: "Illinois", question: "?", receipt: { of: "town", total: 3239, each: "a year, for an average home in this area", lines: [line("Schools", 1897, 59), line("City hall", 718, 22), line("LaSalle County", 624, 19)], foot: "City hall got 22 cents of every dollar.", small: "", by: "The state", year: "2025", url: "" } };
+  const { receipt: r } = forBill(s, "**$2,988** a year, for a typical homeowner.", "2020 to 2024");
+  assert.equal(r.total, 2988);
+  assert.equal(r.lines.reduce((n, l) => n + l.amount, 0), 2988, "to the dollar");
+  assert.deepEqual(r.lines.map((l) => l.cents), [59, 22, 19], "the shares stay");
+  assert.match(r.foot, /^City hall gets about 22 cents/);
+  assert.match(r.how, /in answers from 2020 to 2024\. .* in 2025\./);
+  for (const say of ["**$10,000 or more** a year, for a typical homeowner.", "Less than **$200** a year.", undefined, "**$3,239** a year, for a typical homeowner."]) assert.equal(forBill(s, say), s, String(say));
+  const own = { ...s, receipt: { ...s.receipt, estimate: true } };
+  assert.equal(forBill(own, "**$2,988** a year, for a typical homeowner."), own);
+});
+
+test("the sentence about shared schools is short where each district has a row, and whole where one hasn't", async () => {
+  const place = (a, more = {}) => ({ n: a.length, a, none: "", names: [], state: "Illinois", ...more }), taught = (n) => place([["students", `**${n}** in fall 2025, in 3 public schools.`, "fall 2025", 0]]);
+  const names = [{ id: "wa/schools/east", name: "East School District 289" }, { id: "wa/schools/west", name: "West High School District 280" }];
+  const draw = async (shared) => townSlots({ card: card(), ...(await linesOf("wa/somewhere", async (path) => { const places = Object.fromEntries(Object.entries({ "wa/somewhere": place([["people", "**20,000** in July 2025.", "July 2025", 0]], { names, shared }), "wa/schools/east": taught("1,006"), "wa/schools/west": taught("509") }).filter(([id]) => homeFile(id) === path)); return Object.keys(places).length ? { v: FORMAT, by: ["The state"], places } : undefined; })), today: "2026-12-27" }).town;
+  const plain = await draw("Every home in Somewhere is in two school districts: East School District 289 for the lower grades, and West High School District 280 for the upper grades.");
+  assert.match(plain, /<p class="of1">Every home in Somewhere is in two school districts\.<\/p>/);
+  assert.match(plain, /East School District 289, for the lower grades<\/span>/);
+  assert.match(plain, /West High School District 280, for the upper grades<\/span>/);
+  assert.match(await draw("More than one school district teaches in Somewhere: East School District 289 and West High School District 280."), /<p class="of1">More than one school district teaches in Somewhere\.<\/p>/);
+  const third = await draw("More than one school district teaches in Somewhere: East School District 289, North School District and West High School District 280.");
+  assert.match(third, /North School District/, "the one without a row is still named");
 });
