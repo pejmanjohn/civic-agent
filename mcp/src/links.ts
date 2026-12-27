@@ -104,7 +104,9 @@ export function cleaned(text: string): URL | Refusal {
   if (url.protocol !== "https:" || url.username || url.password || url.port) return "address";
   if (
     !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z-]*[a-z]$/.test(url.hostname) ||
-    /(?:^|\.)xn--/.test(url.hostname)
+    /(?:^|\.)xn--/.test(url.hostname) ||
+    // The program that looks at websites reads no longer name, so a longer one would wait for ever.
+    url.hostname.length > 120
   )
     return "address";
   url.hash = "";
@@ -119,7 +121,8 @@ export function cleaned(text: string): URL | Refusal {
     } catch {
       return "address";
     }
-  if (/[\u0000-\u001f\u007f<>"`{}|^\\]/.test(said)) return "address";
+  // Somebody's agent may put it into a command, so nothing that a shell reads goes on: $(…) runs also between double quotes.
+  if (/[\u0000-\u001f\u007f<>"'`$;!*{}|^\\]/.test(said)) return "address";
   // An official site can have a door that sends people anywhere.
   if (
     /:\/\/|\/\/|https?:|javascript:|data:|www\./i.test(said) ||
@@ -131,6 +134,7 @@ export function cleaned(text: string): URL | Refusal {
   // An address is where something is, not a letter to whoever opens it.
   if (
     url.href.length > 500 ||
+    (said.match(/[a-z]{2,}/gi) ?? []).length > 35 ||
     said.split(/[/?&=]/).some((part) => (part.match(/[a-z]{2,}/gi) ?? []).length > 14)
   )
     return "long";
@@ -447,8 +451,8 @@ async function lookAgain(env: Databases, ctx: ExecutionContext, wanted: string) 
   }
 }
 
-/** The pages that an agent can get for these records, the first that came first. Each was fine when it came. The owner can hold back a website
-    since, and then no agent gets a page that only it spoke for. */
+/** The pages that an agent can get for these records, the first that came first. Each was fine when it came. Since then the owner can have held back a
+    website, and then no agent gets a page that only it spoke for. And the rules for an address can have become stricter, so each is read again. */
 async function offered(env: Databases, ctx: ExecutionContext, open: string[][]) {
   const { results } = await env.LIVE.prepare(
     `SELECT l.rowid n,l.place,l.record,l.url FROM json_each(?) w JOIN links l ON l.place=json_extract(w.value,'$[0]') AND l.record=json_extract(w.value,'$[1]')
@@ -463,7 +467,7 @@ async function offered(env: Databases, ctx: ExecutionContext, open: string[][]) 
   const fine = await Promise.all(
     results.map(async (r) => {
       const place = places.get(r.place);
-      return !!place && spokenFor(env, ctx, place, new URL(r.url), hosts).catch(() => false);
+      return !!place && cleaned(r.url) instanceof URL && spokenFor(env, ctx, place, new URL(r.url), hosts).catch(() => false);
     }),
   );
   return results.filter((_, i) => fine[i]);
