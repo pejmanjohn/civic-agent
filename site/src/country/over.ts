@@ -27,7 +27,7 @@ export interface Body {
   /** The official page that knows more. */
   see?: { says: string; url: string };
   /** Which one it is depends on the address: these are the ones it can be. */
-  one_of?: { id: string; name: string }[];
+  one_of?: { id: string; name: string; /** "for the lower grades" */ grades?: string }[];
 }
 export interface Over {
   ok: true;
@@ -100,7 +100,7 @@ function council({ who, meets, names = [], ended }: NonNullable<Body['council']>
 function row(b: Body, n: number): string {
   const far = ['legislature', 'state', 'house', 'senate'].includes(b.kind);
   const name = b.id && !b.one_of ? own(b.id, b.name) : esc(b.name);
-  const which = b.one_of?.length ? `<details><summary>See all ${num(b.one_of.length)}</summary><ul>${b.one_of.map((p) => `<li>${own(p.id, p.name)}</li>`).join('')}</ul></details>` : '';
+  const which = b.one_of?.length ? `<details><summary>See all ${num(b.one_of.length)}</summary><ul>${b.one_of.map((p) => `<li>${own(p.id, p.name)}${p.grades ? `, ${esc(p.grades)}` : ''}</li>`).join('')}</ul></details>` : '';
   const people = b.people?.length ? `<ul class="who">${b.people.map((p) => `<li><a href="${web(p.url)}">${esc(p.name)}</a> <span>${esc(p.about)}</span></li>`).join('')}</ul>` : '';
   return `<li class="${far ? 'night ' : ''}by-${b.kind}"><b class="no" aria-hidden="true">${n}</b><div><p class="kind">${esc(b.what)}</p><h2>${name}</h2></div><div>${b.big ? `<p class="worth"><span class="n">${esc(b.big)}</span> ${esc(b.says ?? '')}</p>${b.bar ? `<i class="bar" style="width:${b.bar}%"></i>` : ''}` : ''}${people}${b.lines.map((l) => `<p>${marked(l)}</p>`).join('')}${b.council ? council(b.council) : ''}${which}${b.id && !b.one_of ? `<p><a href="/${esc(b.id)}">See its page</a></p>` : ''}${b.see ? `<p><a href="${web(b.see.url)}">${esc(b.see.says)}</a></p>` : ''}</div></li>`;
 }

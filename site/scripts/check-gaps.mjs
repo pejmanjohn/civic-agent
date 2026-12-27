@@ -45,8 +45,8 @@ const places = new DatabaseSync(join(build, 'us.db'), { readOnly: true }).prepar
 const plain = (html) => html.replace(/<[^>]+>/g, '').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'), number = (s) => Number(/[\d,]*\.?\d+/.exec(s)?.[0].replaceAll(',', ''));
 const byId = new Map(GAPS.map((g) => [g.id, g]));
 
-/** What is wrong on one page, and what it calls missing. */
-function read(id, html, counts, wrong) {
+/** What is wrong on one page, and what it calls missing. `system` is the school system that has the numbers, where its county has several: there the county's name would be the wrong one. */
+function read(id, html, counts, wrong, system) {
   const add = html.slice(html.search(/<section id="add">/)), missing = [...add.matchAll(/<li id="no-([a-z-]+)">/g)].map(([, g]) => byId.get(g)), over = number(/<a href="#add"><i><\/i><span>([\d,]+) not yet/.exec(html)?.[1] ?? '0') || 0;
   const rooms = [...html.matchAll(/<section class="room1" data-room="([a-z]+)"[^>]*>(.*?)<\/section>/gs)], said = [];
   for (const [, room, body] of rooms) {
@@ -57,7 +57,8 @@ function read(id, html, counts, wrong) {
       counts[kind === 'q' ? 'answers' : 'bars']++;
       const gap = missing.find((g) => questions(g).some((q) => ask === q || ask === `${q}-rate`));
       if (gap) wrong(`"${gap.name}" is called missing, and /${from}/ask/${ask} stands there`);
-      if (from !== id && !plain(text).includes(names.get(from)) && !(from.includes('/schools/') && plain(/<p class="of1">(.*?)<\/p>/s.exec(body)?.[1] ?? '').includes(names.get(from)))) wrong(`"${plain(text)}" is ${names.get(from)}'s and doesn't say so`);
+      const whose = (room === 'schools' && system) || names.get(from);
+      if (from !== id && !plain(text).includes(whose) && !(from.includes('/schools/') && plain(/<p class="of1">(.*?)<\/p>/s.exec(body)?.[1] ?? '').includes(names.get(from)))) wrong(`"${plain(text)}" is ${whose}'s and doesn't say so`);
     }
     for (const [, href, q, a] of body.matchAll(/<a href="([^"]+)"[^>]*><span class="q">([^<]*)<\/span> <span class="a"[^>]*>(.*?)<\/span>/g)) if (!href.includes('/ask/')) for (const g of missing) if (g.said?.test(plain(q))) wrong(`"${g.name}" is called missing, and it says "${plain(q)}: ${plain(a)}"`);
     for (const [, here, width] of body.matchAll(/<b class="bar-here">([\d.]+)%<\/b><\/span><span class="bar-row[^>]*><i style="width:([\d.]+)%">/g)) if (Number(here) > 100 || Number(here) !== Number(width)) wrong(`a bar for ${here}% is ${width}% long`);
@@ -70,7 +71,7 @@ function read(id, html, counts, wrong) {
     if (room === 'schools' && from.length && !/ answers$/.test(label) && from.every((x) => x !== id && !x.includes('/schools/')) && !/ in the /.test(label)) wrong(`"${plain(label)}" doesn't say whose number that is`);
   }
   const [, from, says] = /<p class="say1"><a href="\/([^"]+)\/ask\/[^"]+">(.*?)<\/a>/.exec(html) ?? [];
-  if (from && from !== id && !plain(says).toLowerCase().includes(names.get(from).toLowerCase())) wrong(`it opens with "${plain(says)}", which is ${names.get(from)}'s and doesn't say so`);
+  if (from && from !== id && ![names.get(from), system].some((x) => x && plain(says).toLowerCase().includes(x.toLowerCase()))) wrong(`it opens with "${plain(says)}", which is ${names.get(from)}'s and doesn't say so`);
   if (/\/ask\/(?:rent|home-value|own-home|income|commute)"/.test(/<p class="say1">.*?<\/p>/s.exec(html)?.[0] ?? '')) wrong(`it opens with "${plain(says)}", which nobody in office decided`);
   counts.names += missing.length;
   return missing;
@@ -97,7 +98,7 @@ async function work(state) {
       if (near?.length && its?.length && !its.some((c) => near.includes(c))) wrong(`its schools are said to be run by /${lines.own.s}, in another county`);
       const path = join(dist, `${id}.html`), finished = existsSync(path) ? onDay(readFileSync(path, 'utf8'), today) : '', built = finished.includes('class="town1"');
       if (built) counts.built++;
-      const missing = read(id, built ? finished : townSlots({ card: { ...card, name: called(card.name) }, ...lines, today }).town, counts, wrong);
+      const missing = read(id, built ? finished : townSlots({ card: { ...card, name: called(card.name) }, ...lines, today }).town, counts, wrong, lines.schools?.system);
       const fifth = ++lot % 5 === 0;
       if (!everywhere && !fifth) continue;
       /* The schools are the district's, or the county's, and so is the address. A town's own leads there, so every fifth town is asked at both. */

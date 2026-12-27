@@ -23,6 +23,8 @@ export interface Home {
   /** Its receipt for property tax, and for a county who spends all the money there, as the tables have them. */ money?: Fact[];
   /** Who keeps some of its records, or all of them: New York City runs the Bronx. The card says which records (`elsewhere`), and this is what they are called. */ run?: Named[];
   soon?: Soon; /** The name of its state, and what it is in the Census Bureau's words. */ state: string; does?: string;
+  /** The name of the school system that its answers about schools are from, where the county has two or three: "Asheville City Schools" on the page of Asheville, and the largest on
+      the page of the county. */ system?: string; /** Who else teaches there: "Buncombe County Schools". */ others?: string;
   /** A county that runs only a few of the schools there (runsFew in mcp/src/book.ts). */ few?: true;
   /** Of a county that runs schools, its website: what a town's page has nothing on, it looks for there. */ web?: string;
   /** Answers whose number lies far from those of places like it, of the same kind and about its size. They never stand under a building. */ far?: string[];
@@ -82,7 +84,7 @@ export const asked = [...new Set([...TOWN, OFFICE].flatMap((b) => b.asks.flatMap
    name by itself. So does a new question. A file of another format goes unread, and the page is drawn from the tables. */
 const LIT = ['id', 'say', 'when', 'by', 'state', 'each', 'under', 'until'] as const satisfies { readonly length: Lit['length'] };
 type Check = 'true?' | 'told' | 'text' | 'text?' | 'number?' | 'list' | 'list?' | 'names' | 'names?' | 'name?' | 'soon?';
-const LINE = { n: 'number?', a: 'list', none: 'told', names: 'names', state: 'text', s: 'text?', c: 'text?', twin: 'name?', run: 'names?', money: 'list?', soon: 'soon?', does: 'text?', web: 'text?', few: 'true?', far: 'list?', water: 'number?' } as const satisfies Record<keyof Home | 'n', Check>;
+const LINE = { n: 'number?', a: 'list', none: 'told', names: 'names', state: 'text', s: 'text?', c: 'text?', twin: 'name?', run: 'names?', money: 'list?', soon: 'soon?', does: 'text?', web: 'text?', few: 'true?', system: 'text?', others: 'text?', far: 'list?', water: 'number?' } as const satisfies Record<keyof Home | 'n', Check>;
 const named = (x: unknown) => typeof (x as Named | null)?.id === 'string' && typeof (x as Named).name === 'string', soonIs = (x: unknown) => ['id', 'now', 'then', 'day'].every((k) => typeof (x as Record<string, unknown> | null)?.[k] === 'string');
 const IS: Record<string, (x: unknown) => boolean> = { true: (x) => x === true, told: (x) => typeof x === 'string' || typeof x === 'number', text: (x) => typeof x === 'string', number: (x) => typeof x === 'number', list: Array.isArray, names: (x) => Array.isArray(x) && x.every(named), name: named, soon: soonIs };
 const known = new Set(asked);

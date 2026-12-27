@@ -71,6 +71,14 @@ python3 -I registry/named_places.py --cache "$HOME/.cache/government-roster"
 python3 -I registry/town_schools.py "$HOME/.cache/government-roster"
 ```
 
+[town_systems.py](town_systems.py) writes [town-systems.json](town-systems.json) from the same file: which school system teaches in each town of the twelve counties of North Carolina that have several. The national files count all of them under the county. `/ask`, a town's page and its explorer read it (`mcp/src/systems.ts`).
+
+```sh
+python3 -I registry/town_systems.py "$HOME/.cache/government-roster"
+```
+
+[school_levels.py](school_levels.py) writes [school-levels.json](school-levels.json) from the same folder: which districts have only the lower or only the upper grades, where that isn't what `function` says. Two such districts lie on top of each other, and every home has both. In December 2026 that was so in 942 of the 2,085 towns that `town-schools.tsv` gives several districts: 485 in Illinois, 179 in New Jersey, 152 in California, 54 in Wisconsin, 27 in New Hampshire, 23 in Arizona, and 22 in New York, Massachusetts, Montana and Maine. The grades come from the Census Bureau's gazetteer, and the program holds them against the land of every town: no town may have a grade twice. Run it after `town_schools.py`.
+
 ## When a district started
 
 When school districts merge, the Census Bureau can keep the number of one old district for the new one. Henry Hudson, New Jersey is three districts that became one in July 2024, and its spending of 2017 was one old district's. [district-starts.tsv](evidence/district-starts.tsv) has the day each of our districts started, for those since July 2014, from the federal directory of each school year. The national records leave out what is older. [district_starts.py](district_starts.py) makes it. Add each new directory to its list and run it after a rebuild.
@@ -118,7 +126,9 @@ Neither file has the name or the address of a person.
 
 ## Which schools and counties a place belongs to
 
-* `main-schools.tsv` names the one school district that a home in a city or town pays, for its receipt: one with nine tenths of its land, or the one that Illinois's own rate table names. `python3 registry/main_schools.py` makes it from the same map as the list above, which has every district that reaches in.
+* `main-schools.tsv` names the school district that a home in a city or town pays, for its receipt, or the two of them, one for the lower grades and one for the upper: those with nine tenths of its land, or those that Illinois's own rate table has for it. `python3 registry/main_schools.py <folder>` makes it from the same folder as `school-levels.json`, with Illinois's table as `il-cities`. That table has a district only by its number, and 220 is Barrington's and Reavis Township's. So the district also has to have land in the city, and the rate in the table has to be its own. `others` says what else a receipt has to know: `Y` for some homes in another district, `or` for two that divide the town, `corner` where the table only has the rate of a district with a small part of it, and `stranger` where it has the rate of a district with none. On a receipt the last two go without a name.
+* `receipts-off.json` comes from the same run: the cities whose row in that table has the school rate of another district, with the cents that schools get by the row and by the rate of the district that has the most of the city. A receipt that would be off by two cents or more isn't made, and the city has its county's. The figures in `places/us/taxes-who-gets-it` are read for it, so once they have the right rates the list is empty.
+* `bills-right.json` has the answers of 152 towns that were published with a wrong district or its cents in December 2026, and what is right. The Worker puts them in front of the data until the next publish ([mcp/src/bills.ts](../mcp/src/bills.ts)). `bills_right.py` made it and can go with it.
 * `county-shares.tsv` says how a city or a school district that crosses a county line divides between its counties: a city by its residents, a school district by the value of homes. `python3 registry/county_shares.py` makes it.
 
 ## Names and addresses

@@ -36,6 +36,8 @@
     "check:bills": "node scripts/check-bills.mjs",
     "check:homes": "node scripts/check-homes.mjs",
     "check:explore": "node scripts/check-explore.mjs",
+    "check:estimates": "node scripts/check-estimates.mjs",
+    "check:beside": "node scripts/check-beside.mjs",
     "check:thumb": "node scripts/check-thumb.mjs",
     "check:gaps": "node scripts/check-gaps.mjs",
     "check:few": "node scripts/check-few.mjs",

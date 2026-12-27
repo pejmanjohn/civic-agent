@@ -1,5 +1,8 @@
+import { billsRight } from "./bills.ts";
+import { mainCounty } from "./lookup.ts";
 import type { Topic } from "./asks.ts";
 import type { Fact } from "./book.ts";
+import { heldBack } from "./corrected.ts";
 import type { Slip } from "../../site/src/country/receipt.ts";
 
 /* "Where does my property tax go?" The receipt that opens a place's page, from engine/receipts.py, as an answer. The page prints
@@ -17,13 +20,14 @@ export const receiptTopic: Topic = {
   next: ["property-tax-why", "home-tax-own", "tax-bill"],
   async load(env, b) {
     if (b.fact("receipt") || !["city", "town"].includes(b.kind)) return;
-    // Its county comes before its state.
+    // Its county comes before its state: the one that most of its people live in, as on its page.
     const county = await env.DB_us.prepare(
-      "SELECT p.name,j.value fact FROM places p JOIN facts f ON f.place=p.pk, json_each(f.json) j WHERE p.id IN (SELECT value FROM json_each(?)) AND json_extract(j.value,'$.id')='receipt' ORDER BY p.population DESC LIMIT 1",
+      "SELECT p.id,p.name,j.value fact FROM places p JOIN facts f ON f.place=p.pk, json_each(f.json) j WHERE p.id IN (SELECT value FROM json_each(?)) AND json_extract(j.value,'$.id')='receipt' ORDER BY p.id=? DESC,p.population DESC LIMIT 1",
     )
-      .bind(JSON.stringify(b.place.county.split("|")))
-      .first<{ name: string; fact: string }>();
-    if (county) b.county = { name: county.name, fact: JSON.parse(county.fact) as Fact };
+      .bind(JSON.stringify(b.place.county.split("|")), mainCounty(b.id, b.place.county) ?? "")
+      .first<{ id: string; name: string; fact: string }>();
+    const [fact] = county ? (JSON.parse(billsRight(county.id, `[${county.fact}]`)) as Fact[]) : [];
+    if (fact && !heldBack(county!.id, fact)) b.county = { name: county!.name, fact };
   },
   tell(b) {
     const own = b.fact("receipt");

@@ -119,6 +119,7 @@ answer biggest | Then come jails and courts, with $#.
 answer biggest | Then come jails and courts, with about $#, and health and hospitals, with about $#.
 answer biggest | Then come jails and courts, with about $#, and housing, with about $#.
 answer biggest | Then come jails and courts, with about $#, and police, with about $#.
+answer biggest | Then come jails and courts, with about $#, and running the offices, with about $#.
 answer biggest | Then come jails and courts, with about $#.
 answer biggest | Then come payments to other places, with $#, and running the offices, with $#.
 answer biggest | Then come payments to other places, with about $#, and running the offices, with about $#.
@@ -334,7 +335,9 @@ answer debt | The Census Bureau's file has $# in #.
 answer debt | The Census Bureau's file has $# in the year ending Month #.
 answer debt | The Census Bureau's file has no debt for X in #.
 answer debt | The Census Bureau's own estimate in # is $#.
+answer debt | The Census Bureau's own estimate in # is about $#.
 answer debt | The Census Bureau's own estimate in the year ending Month # is $#.
+answer debt | The Census Bureau's own estimate in the year ending Month # is about $#.
 answer debt | The amount borrowed and not yet repaid on Month #, without future interest.
 answer debt | The count before had $# of debt.
 answer debt | The interest and the debt may not count the same loans, or one of them is off.
@@ -666,8 +669,12 @@ answer money-in | The Census Bureau's file for # seems to have only part of the 
 answer money-in | The Census Bureau's file has no money coming in for X in #.
 answer money-in | The Census Bureau's own estimate in # is $# for each resident.
 answer money-in | The Census Bureau's own estimate in # is $#.
+answer money-in | The Census Bureau's own estimate in # is about $# for each resident.
+answer money-in | The Census Bureau's own estimate in # is about $#.
 answer money-in | The Census Bureau's own estimate in the year ending Month # is $# for each resident.
 answer money-in | The Census Bureau's own estimate in the year ending Month # is $#.
+answer money-in | The Census Bureau's own estimate in the year ending Month # is about $# for each resident.
+answer money-in | The Census Bureau's own estimate in the year ending Month # is about $#.
 answer money-in | The X charged $# in property tax for #, or $# for each resident.
 answer money-in | The X took in $# in property tax in #, or $# for each resident.
 answer money-in | The newest numbers in the Census Bureau's file jump too much to trust.
@@ -763,14 +770,18 @@ answer per-student | For all of X it was $#.
 answer per-student | How much do X' schools spend on each student?
 answer per-student | How much do X's schools spend on each student?
 answer per-student | How much does X spend on each student?
+answer per-student | It describes places like X, not X.
+answer per-student | Most of that number wasn't reported, as far as the file shows.
 answer per-student | That is day-to-day spending.
 answer per-student | The Census Bureau filled in part of this number itself.
+answer per-student | The Census Bureau's own estimate is about $# in the #-# school year.
 answer per-student-compared | $#, and $# is the middle of # like it.
 answer per-student-compared | Buildings and debt are left out.
 answer per-student-compared | Close to the middle.
 answer per-student-compared | Far less than most.
 answer per-student-compared | Far more than most.
 answer per-student-compared | How does X compare on spending for each student?
+answer per-student-compared | In #-#, by the Census Bureau's own estimate, X spent about $# on each student.
 answer per-student-compared | In #-#.
 answer per-student-compared | Less than most.
 answer per-student-compared | More than most.
@@ -790,8 +801,10 @@ answer per-student-compared | That is more than # of # U.S. places of similar si
 answer per-student-compared | That is more than # of # X places of similar size.
 answer per-student-compared | That is more than # of the other # states.
 answer per-student-compared | That is more than all of the other # states.
+answer per-student-compared | The Census Bureau filled in most of this number itself, so it describes places like this one, not this one.
 answer per-student-compared | The Census Bureau fills in part of some districts' numbers itself.
 answer per-student-compared | This is day-to-day spending.
+answer per-student-compared | We can't compare it fairly.
 answer per-student-over-time | #% less than in #-#, with inflation taken out.
 answer per-student-over-time | #% more than in #-#, with inflation taken out.
 answer per-student-over-time | $# in the #-# school year, and $# in the #-# school year.
@@ -807,6 +820,8 @@ answer per-student-over-time | Spending for each student
 answer per-student-over-time | Spending for each student, in #-# dollars
 answer per-student-over-time | That is $#, from $# in the same dollars.
 answer per-student-over-time | The Census Bureau filled in part of these numbers itself.
+answer per-student-over-time | The newest number, in the #-# school year, is mostly the Census Bureau's own estimate.
+answer per-student-over-time | We can't say.
 answer police | $# for each resident, or $#, in #.
 answer police | $# for each resident, or $#, in the year ending Month #.
 answer police | $#, in the year ending Month #.
@@ -814,7 +829,9 @@ answer police | A number for # exists, but the Census Bureau filled in most of i
 answer police | How much does X spend on police?
 answer police | How much does X' state government spend on police?
 answer police | How much does X's state government spend on police?
+answer police | It describes places like X, not X.
 answer police | Its count of jobs doesn't fit this: $# of pay for police in Month #, which would be $# a year.
+answer police | Nobody reported it for X, as far as the file shows.
 answer police | Spending includes pay, so at least one count is off, and we don't know which.
 answer police | That is very little, and we don't know why.
 answer police | The Census Bureau's count is off by a quarter or more for about # city in #.
@@ -824,11 +841,13 @@ answer police | The Census Bureau's count of spending says $# on police, in #.
 answer police | The Census Bureau's count of spending says $# on police, in the year ending Month #.
 answer police | The Census Bureau's count of spending says about $# on police, in #.
 answer police | The Census Bureau's count of spending says about $# on police, in the year ending Month #.
+answer police | The Census Bureau's own estimate in the year ending Month # is about $# for each resident.
 answer police | The middle among X cities of similar size was $#.
 answer police | The middle among X counties of similar size was $#.
 answer police | The middle among X places of similar size was $#.
 answer police | The middle among X towns of similar size was $#.
 answer police | The middle among X townships of similar size was $#.
+answer police | We don't know.
 answer police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # city in #.
 answer police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # county in #.
 answer police | Where somebody checked, the Census Bureau's count was off by a quarter or more for about # town in #.
@@ -944,6 +963,7 @@ answer poverty-compared | That is a higher share than # of # X places of similar
 answer poverty-compared | That is a higher share than all # X places of similar size.
 answer poverty-compared | That is a lower share than # of # U.S. places of similar size.
 answer poverty-compared | That is a lower share than # of # X places of similar size.
+answer poverty-compared | That is a lower share than all # X places of similar size.
 answer poverty-compared | That is close to the middle of # U.S. places of similar size.
 answer poverty-compared | That is close to the middle of # X places of similar size.
 answer poverty-compared | The survey can't tell it apart from the middle one.
@@ -1480,9 +1500,11 @@ answer receipt | All property tax in the county, not one home's bill.
 answer receipt | All property tax in the state.
 answer receipt | An average home in this area.
 answer receipt | An estimate for a typical home.
+answer receipt | An estimate if the owner lives there.
 answer receipt | At #, half off your property tax
 answer receipt | Borough hall got # cents of every dollar of property tax in X in #.
 answer receipt | City X may.
+answer receipt | City and town halls got # cents of every dollar of property tax in X for #, due in #.
 answer receipt | City and town halls got # cents of every dollar of property tax in X in #.
 answer receipt | City hall gets about # cents of every dollar of property tax in X, going by what was charged in #.
 answer receipt | City hall got # cents of every dollar of property tax in X in #.
@@ -1502,10 +1524,13 @@ answer receipt | The district may.
 answer receipt | The state may.
 answer receipt | The township gets about # cent of every dollar of property tax in X, by the rates of #.
 answer receipt | The township gets about # cent of every dollar of property tax in X, going by what was charged in #.
+answer receipt | The township gets about # cents of every dollar of a homeowner's property tax in X, by the rates of #.
 answer receipt | The township gets about # cents of every dollar of property tax in X, by the rates of #.
 answer receipt | The township gets about # cents of every dollar of property tax in X, going by what was charged in #.
 answer receipt | The township got # cent of every dollar of property tax in X in #.
 answer receipt | The township got # cents of every dollar of property tax in X in #.
+answer receipt | Town hall gets about # cents of every dollar of a homeowner's property tax in X, by the rates of # for the tax due in #.
+answer receipt | Town hall gets about # cents of every dollar of a homeowner's property tax in X, by the rates of #.
 answer receipt | Town hall gets about # cents of every dollar of property tax in X, by the rates of #.
 answer receipt | Town hall gets about # cents of every dollar of property tax in X, going by what was charged in #-#, and it runs the schools too.
 answer receipt | Town hall gets about # cents of every dollar of property tax in X, going by what was charged in #-#.
@@ -1523,6 +1548,7 @@ answer receipt | Where does property tax go in X?
 answer receipt | Who gets the property tax in X
 answer receipt | X gets #.
 answer receipt | X got # cents of every dollar of property tax charged in X in #.
+answer receipt | X got # cents of every dollar of property tax charged there for #, due in #.
 answer receipt | X got # cents of every dollar of property tax charged there in #.
 answer receipt | X, Month #, #.
 answer receipt | Yours can differ.
@@ -1926,8 +1952,10 @@ answer tax-rate | That is for the county, the schools and X together.
 answer tax-rate | The city and the county have rates of their own on the same bill.
 answer tax-rate | The county has a rate of its own on the same bill.
 answer tax-rate | The property tax rate in X
+answer tax-rate | This is the state's list.
 answer tax-rate | We don't have that for X yet.
 answer tax-rate | We don't have the property tax rate in X.
+answer tax-rate | We haven't compared it with the county's own.
 answer tax-rate | What is the property tax rate in X?
 answer taxes | Counties, cities and schools collect their own.
 answer taxes | Income tax brought $#.
@@ -2786,7 +2814,10 @@ fact reading | Fourth graders in X scored # out of # in reading on the national 
 fact reading | The national average was #.
 fact receipt | Borough hall gets every cent of the property tax in X, going by what was charged in #-#, and it runs the schools too.
 fact receipt | Borough hall got # cents of every dollar of property tax in X in #.
+fact receipt | City and town halls got # cents of every dollar of property tax in X for #, due in #.
 fact receipt | City and town halls got # cents of every dollar of property tax in X in #.
+fact receipt | City hall gets about # cents of every dollar of a homeowner's property tax in X, by the rates of # for the tax due in #.
+fact receipt | City hall gets about # cents of every dollar of a homeowner's property tax in X, by the rates of #.
 fact receipt | City hall gets about # cents of every dollar of property tax in X, by the rates of #, and it runs the schools too.
 fact receipt | City hall gets about # cents of every dollar of property tax in X, by the rates of #.
 fact receipt | City hall gets about # cents of every dollar of property tax in X, going by what was charged in #-#, and it runs the schools too.
@@ -2795,8 +2826,11 @@ fact receipt | City hall gets every cent of the property tax in X, by the rates 
 fact receipt | City hall gets every cent of the property tax in X, going by what was charged in #-#, and it runs the schools too.
 fact receipt | City hall gets less than a cent of every dollar of the property tax in X, by the rates of #.
 fact receipt | City hall gets nearly every cent of property tax in X, going by what was charged in #-#, and it runs the schools too.
+fact receipt | City hall gets nothing of a homeowner's property tax in X, by the rates of #.
 fact receipt | City hall gets nothing of the property tax in X, by the rates of #.
 fact receipt | City hall got # cent of every dollar of property tax in X in #.
+fact receipt | City hall got # cents of every dollar of a homeowner's property tax in X for #, due in #.
+fact receipt | City hall got # cents of every dollar of a homeowner's property tax in X in #.
 fact receipt | City hall got # cents of every dollar of property tax in X in #.
 fact receipt | City hall got nothing of the property tax in X in #.
 fact receipt | City halls got # cents of every dollar of property tax in X in #.
@@ -2806,34 +2840,46 @@ fact receipt | Schools got #.
 fact receipt | Special districts get #.
 fact receipt | Special districts got #.
 fact receipt | The state gets #.
+fact receipt | The township gets about # cent of every dollar of a homeowner's property tax in X, by the rates of #.
 fact receipt | The township gets about # cent of every dollar of property tax in X, by the rates of #.
 fact receipt | The township gets about # cent of every dollar of property tax in X, going by what was charged in #.
+fact receipt | The township gets about # cents of every dollar of a homeowner's property tax in X, by the rates of #.
 fact receipt | The township gets about # cents of every dollar of property tax in X, by the rates of #.
 fact receipt | The township gets about # cents of every dollar of property tax in X, going by what was charged in #.
 fact receipt | The township gets less than a cent of every dollar of property tax in X, by the rates of #.
+fact receipt | The township gets nothing of a homeowner's property tax in X, by the rates of #.
 fact receipt | The township gets nothing of the property tax in X, by the rates of #.
 fact receipt | The township gets nothing of the property tax in X, going by what was charged in #.
 fact receipt | The township got # cent of every dollar of property tax in X in #.
+fact receipt | The township got # cents of every dollar of a homeowner's property tax in X in #.
 fact receipt | The township got # cents of every dollar of property tax in X in #.
 fact receipt | The township got nothing of the property tax in X in #.
+fact receipt | Town hall gets about # cent of every dollar of a homeowner's property tax in X, by the rates of # for the tax due in #.
 fact receipt | Town hall gets about # cent of every dollar of property tax in X, by the rates of #.
 fact receipt | Town hall gets about # cent of every dollar of property tax in X, going by what was charged in #.
+fact receipt | Town hall gets about # cents of every dollar of a homeowner's property tax in X, by the rates of # for the tax due in #.
+fact receipt | Town hall gets about # cents of every dollar of a homeowner's property tax in X, by the rates of #.
 fact receipt | Town hall gets about # cents of every dollar of property tax in X, by the rates of #.
 fact receipt | Town hall gets about # cents of every dollar of property tax in X, going by what was charged in #-#, and it runs the schools too.
 fact receipt | Town hall gets about # cents of every dollar of property tax in X, going by what was charged in #.
 fact receipt | Town hall gets every cent of the property tax in X, going by what was charged in #-#, and it runs the schools too.
+fact receipt | Town hall gets less than a cent of every dollar of a homeowner's property tax in X, by the rates of #.
 fact receipt | Town hall gets less than a cent of every dollar of property tax in X, by the rates of #.
 fact receipt | Town hall gets less than a cent of every dollar of property tax in X, going by what was charged in #.
 fact receipt | Town hall gets nearly every cent of property tax in X, going by what was charged in #-#, and it runs the schools too.
+fact receipt | Town hall gets nothing of a homeowner's property tax in X, by the rates of #.
 fact receipt | Town hall gets nothing of the property tax in X, by the rates of #.
 fact receipt | Town hall gets nothing of the property tax in X, going by what was charged in #.
 fact receipt | Town hall got # cent of every dollar of property tax in X in #.
+fact receipt | Town hall got # cents of every dollar of a homeowner's property tax in X for #, due in #.
+fact receipt | Town hall got # cents of every dollar of a homeowner's property tax in X in #.
 fact receipt | Town hall got # cents of every dollar of property tax in X in #-#, and it runs the schools too.
 fact receipt | Town hall got # cents of every dollar of property tax in X in #.
 fact receipt | Town hall got every cent of the property tax in X in #-#, and it runs the schools too.
 fact receipt | Town hall got nearly every cent of property tax in X in #-#, and it runs the schools too.
 fact receipt | Town hall got nothing of the property tax in X in #.
 fact receipt | Village hall gets about # cent of every dollar of property tax in X, by the rates of #.
+fact receipt | Village hall gets about # cents of every dollar of a homeowner's property tax in X, by the rates of #.
 fact receipt | Village hall gets about # cents of every dollar of property tax in X, by the rates of #.
 fact receipt | Village hall gets about # cents of every dollar of property tax in X, going by what was charged in #.
 fact receipt | Village hall gets less than a cent of every dollar of property tax in X, by the rates of #.
@@ -2841,11 +2887,13 @@ fact receipt | Village hall gets less than a cent of every dollar of the propert
 fact receipt | Village hall gets nothing of the property tax in X, by the rates of #.
 fact receipt | Village hall gets nothing of the property tax in X, going by what was charged in #.
 fact receipt | Village hall got # cent of every dollar of property tax in X in #.
+fact receipt | Village hall got # cents of every dollar of a homeowner's property tax in X in #.
 fact receipt | Village hall got # cents of every dollar of property tax in X in #.
 fact receipt | Village hall got less than a cent of every dollar of property tax in X in #.
 fact receipt | Village hall got less than a cent of every dollar of the property tax in X in #.
 fact receipt | Village hall got nothing of the property tax in X in #.
 fact receipt | X gets #.
+fact receipt | X got # cents of every dollar of property tax charged there for #, due in #.
 fact receipt | X got # cents of every dollar of property tax charged there in #.
 fact receipt | X got #.
 fact receipt | … gets #, … and … gets #.
@@ -3086,6 +3134,7 @@ fact tax-up | X charged about the same for #-# as the year before.
 fact tax-up | X charged about the same in the # bills as the year before, X charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.
 fact tax-up | X charged about the same in the # bills as the year before, X school districts charged #% more in the # bills than the year before and X charged about the same in the # bills as the year before.
 fact tax-up | X charged about the same in the # bills as the year before.
+fact tax-up | X each charged about the same in the # bills as the year before.
 fact teachers | Classes can be larger or smaller.
 fact teachers | The X had one full-time teacher for every # students in the fall of #.
 fact teachers | X had one full-time teacher for every # students in the fall of #.

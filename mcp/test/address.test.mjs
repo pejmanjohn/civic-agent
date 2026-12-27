@@ -493,6 +493,12 @@ test("the page to pass on is about the town", async () => {
   assert.match(page, /One of 2/);
   assert.match(page, /href="\/oh\/schools\/worthington-city"/);
   assert.match(await (await get("/who/oh/columbus/schools/worthington-city")).text(), /Worthington City/);
+  // Everybody in Mendota has both, the grade school district and the high school district. The page said "One of 2" until people there read it.
+  const mendota = (await (await get("/who/il/mendota")).text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(mendota, /One of 2/);
+  assert.match(mendota, /The school district, for the lower grades Mendota Community Consolidated School District 289 .*Every home here is in two school districts, one for the lower grades and one for the upper\. .*The school district, for the upper grades Mendota Township High School District 280/);
+  // Tempe has five. Some homes are in one of them, and others in two.
+  assert.match((await (await get("/who/az/tempe")).text()).replace(/<[^>]+>/g, " "), /One or two of 5[\s\S]*Tempe Union High School District\s*, for the upper grades/);
   for (const path of [
     "/who/oh",
     "/who/zz/nowhere",

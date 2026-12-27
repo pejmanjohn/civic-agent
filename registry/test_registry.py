@@ -178,6 +178,23 @@ class Registry(unittest.TestCase):
             self.assertEqual((known[name, state]["county"], known[name, state]["town"]), (county, town), name)
         self.assertEqual(known["Paradise", "ca"]["same_name"], "ca/paradise")
 
+    def test_a_town_gets_the_district_that_has_its_land(self):
+        held = {r["place"]: (r["schools"].split("|"), r["others"]) for r in read(ROOT / "main-schools.tsv", "\t")}
+        # The same number as another district of the county: Reavis Township's 220, Joliet's 204, Waverly's 6 and Naperville's 203.
+        self.assertEqual(held["il/barrington"], (["il/schools/barrington"], ""))
+        self.assertEqual(held["il/staunton"][0], ["il/schools/staunton"])
+        self.assertEqual(held["il/elwood"][0], ["il/schools/elwood", "il/schools/joliet-township"])
+        self.assertEqual(held["il/bolingbrook"][1], "corner")
+        self.assertEqual(held["il/virden"][1], "stranger")
+        # The district of Muskegon Heights is on no list of governments, and its neighbor's has a hundredth of the city.
+        self.assertNotIn("mi/muskegon-heights", held)
+        # The army runs schools on its bases, and Fort Bragg in California is a town.
+        self.assertEqual([held[t][0] for t in ("ga/columbus", "az/sierra-vista", "ca/fort-bragg")], [["ga/schools/muscogee-county"], ["az/schools/sierra-vista"], ["ca/schools/fort-bragg"]])
+        for town, (schools, others) in held.items():
+            self.assertTrue(schools and all(self.ids[s]["active"] == "Y" for s in schools) and len(set(schools)) == len(schools) <= 2, town)
+            self.assertIn(others, ("", "Y", "or", "corner", "stranger"), town)
+            self.assertTrue(others != "or" or len(schools) == 2, town)
+
     def test_a_place_that_ended(self):
         for r in read(ROOT / "changes.csv"):
             if r["action"] in ("merge", "end"):

@@ -116,6 +116,13 @@ class Weekly(World):
 
 
 class Renewal(Weekly):
+    def test_what_waits_is_brought_in_by_no_program(self):
+        """The state's list for Texas keeps rates that voters turned down. Its script would have brought in the next year's by itself."""
+        names = lambda: {source.source_id(f) for f in job.scripted()}
+        self.assertIn(NAME, names())
+        with mock.patch.object(wanted, "waits", lambda: {NAME: "Because."}):
+            self.assertNotIn(NAME, names())
+
     def test_a_year_that_brings_itself_in(self):
         hub = self.hub
         self.assertIn(f"{NAME}: nothing", self.week())

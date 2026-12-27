@@ -1,5 +1,6 @@
 import { fewAmong, theFew } from "./book.ts";
 import { notOfOne, PAY, STAFF } from "./alone.ts";
+import { heldSQL } from "./corrected.ts";
 import { untestedAll } from "./water.ts";
 import { populationSQL, checkResident } from "./national.ts";
 import { z } from "zod";
@@ -9,7 +10,8 @@ import { pages } from "./routes.ts";
 import { nearest } from "./suggestions.ts";
 import { prices } from "./prices.ts";
 import { invalidPeriod, prohibitedBreak, recounted } from "./comparability.ts";
-import { defined, ownList, unsureLine } from "./unsure.ts";
+import { changedBetween, countedAnew } from "./counted.ts";
+import { defined, filledIn, ownList, unsureLine } from "./unsure.ts";
 
 export const ranking = lookup.omit({ government_id: true }).extend({
   kind: z.enum(["city", "county", "school", "special", "district", "state", "town", "tribe"]),
@@ -449,14 +451,16 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
     : measure_id === PAY
       ? `WHEN EXISTS (SELECT 1 FROM observations o4 JOIN periods d4 ON d4.pk=o4.period WHERE o4.place=o.place AND o4.measure=(SELECT pk FROM measures WHERE id='${STAFF}')
         AND o4.category=o.category AND d4.period${since ? " IN (d.period,?6)" : "=d.period"} AND o4.value<=1) THEN 'one_person'`
-      : "";
+      : heldSQL(measure_id) && `WHEN ${heldSQL(measure_id)} THEN 'contradicts'`;
+  // The count of a school district can change between the two years, with nothing changed in the schools. See counted.ts.
+  const changed = since ? changedBetween(measure_id, since, period) : "";
   const select = `WITH points AS MATERIALIZED (
     SELECT p.id government_id,p.name,p.state,o.value,e.through,d.period_type,p.pk,o.measure,
       CASE WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.period${since ? " IN (d.period,?6)" : "=d.period"}
         AND n.category IN ('',c.category) AND n.kind='likely_error') THEN 'likely_error'
         WHEN EXISTS (SELECT 1 FROM notes n WHERE n.place=o.place AND n.measure=o.measure AND n.category=c.category AND n.kind='contradicts'
         AND n.period${since ? " IN (d.period,?6)" : "=d.period"}) THEN 'contradicts'
-        ${unfit} ELSE e.status END status,
+        ${unfit} ${changed && `WHEN ${changed} THEN 'recounted'`} ELSE e.status END status,
       ${people("coalesce(nullif(e.through,''),replace(d.period,'FY','')||'-12-31')")} population,
       ${since ? "(SELECT o2.value FROM observations o2 JOIN periods d2 ON d2.pk=o2.period WHERE o2.place=p.pk AND o2.measure=o.measure AND o2.category=o.category AND d2.period=?6 AND d2.period_type=d.period_type)" : "NULL"} base,
       ${since ? people("(replace(?6,'FY','')||'-12-31')") : "NULL"} base_population
@@ -479,8 +483,10 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
     input.min_enrollment ?? null,
   ];
   const direction = order === "top" ? "DESC" : "ASC";
-  // Some publishers only make estimates, such as each July's population. Leave them out only where others are final.
-  const keep = `(status='final' OR (status IN ('estimated','provisional') AND (?4='state' OR NOT EXISTS (SELECT 1 FROM scored WHERE status='final'))))`;
+  // Some publishers only make estimates, such as each July's population. Leave them out only where others are final. What the Census Bureau filled in itself describes
+  // places like the one it stands for, and has no place in any order.
+  const estimates = filledIn({ measure: measure_id, status: "estimated" });
+  const keep = `(status='final' OR (status IN (${estimates ? "" : "'estimated',"}'provisional') AND (?4='state' OR NOT EXISTS (SELECT 1 FROM scored WHERE status='final'))))`;
   const [summary, rows] = await db.batch<Record<string, unknown>>([
     db
       .prepare(
@@ -519,7 +525,12 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
   if (missing) excluded[since ? "no_earlier_figure" : "no_population"] = missing;
   if (included.some((r) => r.status !== "final"))
     warnings.push("Some figures are the publisher's own estimates or provisional. Check each row's status.");
-  if (excluded.estimated) warnings.push("The ranking leaves out estimated figures.");
+  if (excluded.estimated)
+    warnings.push(
+      estimates
+        ? `The ranking leaves out ${excluded.estimated} ${excluded.estimated === 1 ? "place" : "places"} whose number the Census Bureau mostly estimated itself.`
+        : "The ranking leaves out estimated figures.",
+    );
   if (excluded.likely_error)
     warnings.push(
       `The ranking leaves out ${excluded.likely_error} figures that are probably wrong. Their source notes say why.`,
@@ -527,6 +538,10 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
   if (excluded.contradicts)
     warnings.push(
       `The ranking leaves out ${excluded.contradicts} figures that don't fit another official number for the same place. Their source notes say how.`,
+    );
+  if (excluded.recounted)
+    warnings.push(
+      `The ranking leaves out ${excluded.recounted} ${excluded.recounted === 1 ? "place" : "places"} that ${excluded.recounted === 1 ? "was" : "were"} counted another way in between, such as California’s school districts, or that took in another district.${state === "ca" ? ` ${countedAnew("ca/", measure_id)!.why}` : ""}`,
     );
   if (excluded.jumps)
     warnings.push(
@@ -546,7 +561,8 @@ async function nationalRank(db: D1Database, input: Input, asked?: string) {
   if (new Set(included.flatMap((r) => [r.first, r.last])).size > 1)
     warnings.push("Reporting years end on different dates.");
   if (!included.length) {
-    const latest = asked ? undefined : await latestOf(db, input);
+    // Another year doesn't help where the count changed in between. The warning says which years can be compared.
+    const latest = asked || excluded.recounted ? undefined : await latestOf(db, input);
     if (latest && latest.period !== since) return nationalRank(db, { ...input, ...latest } as Input, period);
     warnings.push("No eligible figures for this period, category and kind of place.");
   }

@@ -2,6 +2,7 @@ import { fewAmong, onlyTheFew, theFew } from "./book.ts";
 import { defined, told as toldOf } from "./unsure.ts";
 import { z } from "zod";
 import { notOfOne, PAY, STAFF, unsaid } from "./alone.ts";
+import { HELD_BACK, heldRow } from "./corrected.ts";
 import type { Databases } from "./data.ts";
 import { database } from "./data.ts";
 import { comparison, lookup, compare, getFigures, UserError } from "./figures.ts";
@@ -92,6 +93,7 @@ export async function figure(env: Databases, k: Lookup) {
         : "We hold no national numbers for this place.",
     );
   }
+  if (heldRow(k.government_id, rows.results[0] as Parameters<typeof heldRow>[1])) throw new UserError(HELD_BACK);
   let perResident;
   if (k.per) {
     const point = rows.results[0];
@@ -114,7 +116,7 @@ export async function figure(env: Databases, k: Lookup) {
   }
   const meta = await env.DB_us.prepare(
     `SELECT p.name,p.kind,p.population,m.definition,m.same_as,s.title,s.retrieved,s.covers,s.leaves_out,
-    (SELECT json_object('value',x.value,'period',x.period) FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<?${notOfOne(k.measure_id, "x")} ORDER BY x.period DESC LIMIT 1) before,
+    (SELECT json_object('value',x.value,'period',x.period,'status',x.status) FROM figures x WHERE x.place=p.pk AND x.measure=m.pk AND x.category=? AND x.period_type=? AND x.period<?${notOfOne(k.measure_id, "x")} ORDER BY x.period DESC LIMIT 1) before,
     (SELECT json_group_array(json_object('kind',kind,'note',note)) FROM notes n WHERE ${everywhere} AND measure=m.pk AND category=? AND period=?) source_notes
     FROM measures m JOIN sources s ON s.pk=m.source JOIN places p ON p.id=? WHERE m.id=?`,
   )
@@ -131,14 +133,14 @@ export async function figure(env: Databases, k: Lookup) {
   const who = { id: k.government_id, kind: meta?.kind ?? "", population: meta?.population };
   // The year before has its own word: confirmed, about, or contradicted. A contradicted one isn't here.
   const { before, population: _, ...about } = meta ?? { before: null, population: null };
-  const old = JSON.parse(before ?? "null") as { value: number; period: string } | null;
-  const was = old && toldOf({ value: old.value }, who, { ...k, period: old.period });
+  const old = JSON.parse(before ?? "null") as { value: number; period: string; status: string } | null;
+  const was = old && toldOf({ value: old.value, status: old.status }, who, { ...k, period: old.period });
   const previous = was && (was.value ?? (was.about === undefined ? undefined : { about: was.about, careful: was.careful }));
   const point = { ...rows.results[0], unit: String(rows.results[0].unit), value: Number(rows.results[0].value) };
   const { careful, ...number } = toldOf(point, who, k);
   // Its own few schools aren't the schools of the county.
   const county = k.measure_id.includes("-schools/") && who.kind === "county" ? (await fewAmong(env.DB_us, [k.government_id])).get(k.government_id) : undefined;
-  const one = perResident && toldOf({ value: point.value }, who, k, perResident.count.value);
+  const one = perResident && toldOf({ value: point.value, status: String(rows.results[0].status) }, who, k, perResident.count.value);
   const warning =
     [
       county && onlyTheFew(county),

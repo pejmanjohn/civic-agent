@@ -1,0 +1,279 @@
+{
+ "nc/buncombe-county": {
+  "Asheville": [
+   "Asheville City Schools",
+   "Buncombe County Schools"
+  ],
+  "Biltmore Forest": [
+   "Buncombe County Schools"
+  ],
+  "Black Mountain": [
+   "Buncombe County Schools"
+  ],
+  "Montreat": [
+   "Buncombe County Schools"
+  ],
+  "Weaverville": [
+   "Buncombe County Schools"
+  ],
+  "Woodfin": [
+   "Buncombe County Schools"
+  ]
+ },
+ "nc/cabarrus-county": {
+  "Concord": [
+   "Cabarrus County School"
+  ],
+  "Harrisburg": [
+   "Cabarrus County School"
+  ],
+  "Kannapolis": [
+   "Kannapolis City School",
+   "Cabarrus County School"
+  ],
+  "Midland": [
+   "Cabarrus County School"
+  ],
+  "Mount Pleasant": [
+   "Cabarrus County School"
+  ]
+ },
+ "nc/catawba-county": {
+  "Brookford": [
+   "Hickory Public Schools",
+   "Catawba County School"
+  ],
+  "Catawba": [
+   "Catawba County School"
+  ],
+  "Claremont": [
+   "Catawba County School"
+  ],
+  "Conover": [
+   "Newton Conover City Schools",
+   "Catawba County School"
+  ],
+  "Hickory": [
+   "Hickory Public Schools",
+   "Catawba County School"
+  ],
+  "Long View": [
+   "Hickory Public Schools"
+  ],
+  "Maiden": [
+   "Catawba County School"
+  ],
+  "Newton": [
+   "Newton Conover City Schools",
+   "Catawba County School"
+  ]
+ },
+ "nc/columbus-county": {
+  "Boardman": [
+   "Columbus County School"
+  ],
+  "Bolton": [
+   "Columbus County School"
+  ],
+  "Brunswick": [
+   "Whiteville City Schools"
+  ],
+  "Cerro Gordo": [
+   "Columbus County School"
+  ],
+  "Chadbourn": [
+   "Columbus County School"
+  ],
+  "Fair Bluff": [
+   "Columbus County School"
+  ],
+  "Lake Waccamaw": [
+   "Columbus County School"
+  ],
+  "Sandyfield": [
+   "Columbus County School"
+  ],
+  "Tabor City": [
+   "Columbus County School"
+  ],
+  "Whiteville": [
+   "Whiteville City Schools"
+  ]
+ },
+ "nc/davidson-county": {
+  "Denton": [
+   "Davidson County Schools"
+  ],
+  "Lexington": [
+   "Lexington City Schools",
+   "Davidson County Schools"
+  ],
+  "Midway": [
+   "Davidson County Schools"
+  ],
+  "Thomasville": [
+   "Thomasville City Schools",
+   "Davidson County Schools"
+  ],
+  "Wallburg": [
+   "Davidson County Schools"
+  ]
+ },
+ "nc/halifax-county": {
+  "Enfield": [
+   "Halifax County School"
+  ],
+  "Halifax": [
+   "Weldon City Schools"
+  ],
+  "Hobgood": [
+   "Halifax County School"
+  ],
+  "Littleton": [
+   "Halifax County School"
+  ],
+  "Roanoke Rapids": [
+   "Roanoke Rapids City Schools",
+   "Weldon City Schools",
+   "Halifax County School"
+  ],
+  "Scotland Neck": [
+   "Halifax County School"
+  ],
+  "Weldon": [
+   "Weldon City Schools"
+  ]
+ },
+ "nc/iredell-county": {
+  "Harmony": [
+   "Iredell-Statesville Schools"
+  ],
+  "Love Valley": [
+   "Iredell-Statesville Schools"
+  ],
+  "Mooresville": [
+   "Mooresville City Schools",
+   "Iredell-Statesville Schools"
+  ],
+  "Statesville": [
+   "Iredell-Statesville Schools"
+  ],
+  "Troutman": [
+   "Iredell-Statesville Schools"
+  ]
+ },
+ "nc/orange-county": {
+  "Carrboro": [
+   "Chapel Hill-Carrboro City Schools"
+  ],
+  "Chapel Hill": [
+   "Chapel Hill-Carrboro City Schools"
+  ],
+  "Hillsborough": [
+   "Orange County Schools"
+  ]
+ },
+ "nc/pitt-county": {
+  "Ayden": [
+   "Pitt County School"
+  ],
+  "Bethel": [
+   "Pitt County School"
+  ],
+  "Falkland": [
+   "Pitt County School"
+  ],
+  "Farmville": [
+   "Pitt County School"
+  ],
+  "Fountain": [
+   "Pitt County School"
+  ],
+  "Greenville": [
+   "Pitt County School"
+  ],
+  "Grifton": [
+   "Pitt County School"
+  ],
+  "Grimesland": [
+   "Pitt County School"
+  ],
+  "Simpson": [
+   "Pitt County School"
+  ],
+  "Winterville": [
+   "Pitt County School"
+  ]
+ },
+ "nc/randolph-county": {
+  "Archdale": [
+   "Randolph County School"
+  ],
+  "Asheboro": [
+   "Asheboro City Schools",
+   "Randolph County School"
+  ],
+  "Franklinville": [
+   "Randolph County School"
+  ],
+  "Liberty": [
+   "Randolph County School"
+  ],
+  "Ramseur": [
+   "Randolph County School"
+  ],
+  "Randleman": [
+   "Randolph County School"
+  ],
+  "Seagrove": [
+   "Randolph County School"
+  ],
+  "Staley": [
+   "Randolph County School"
+  ],
+  "Trinity": [
+   "Randolph County School"
+  ]
+ },
+ "nc/sampson-county": {
+  "Autryville": [
+   "Sampson County School"
+  ],
+  "Clinton": [
+   "Clinton City Schools"
+  ],
+  "Garland": [
+   "Sampson County School"
+  ],
+  "Harrells": [
+   "Sampson County School"
+  ],
+  "Newton Grove": [
+   "Sampson County School"
+  ],
+  "Roseboro": [
+   "Sampson County School"
+  ],
+  "Salemburg": [
+   "Sampson County School"
+  ],
+  "Turkey": [
+   "Sampson County School"
+  ]
+ },
+ "nc/surry-county": {
+  "Dobson": [
+   "Surry County School"
+  ],
+  "Elkin": [
+   "Elkin City Schools"
+  ],
+  "Mount Airy": [
+   "Mt Airy City Schools",
+   "Surry County School"
+  ],
+  "Pilot Mountain": [
+   "Surry County School"
+  ]
+ }
+}

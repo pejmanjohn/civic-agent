@@ -37,6 +37,8 @@ async function open() {
   env = await (env ??= make());
   return import('../../mcp/src/answer.ts');
 }
+/** The databases, as the Worker has them. */
+export async function databases() { await open(); return env; }
 /** The answer at an address such as /oh/toledo/ask/crime, or undefined for a made-up one. */
 export async function at(path) { const { answerAt } = await open(); return answerAt(env, path, async () => true); }
 /** The answer to what somebody typed: { q, place, typing }. `box` is the setting of the question box, and without it what is online. */

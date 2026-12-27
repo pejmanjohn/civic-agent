@@ -13,7 +13,9 @@ import {
   type Named,
 } from "./evidence.ts";
 import { almost, people } from "./everyday.ts";
+import { lie, someOther } from "./levels.ts";
 import { starting } from "./like.ts";
+import { alsoThere, hasOwnName, spoken, systemOf } from "./systems.ts";
 import { unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
 import { asksAbout } from "./wording.ts";
@@ -22,7 +24,7 @@ import { zipAreas, zipIn, zipSomewhere } from "./zips.ts";
     there. `say` is "Bethesda has no city government. Montgomery County runs it." */
 export type Area = { name: string; people: number; say: string };
 export type Place = { id: string; name: string; kind: string; county?: string; area?: Area };
-type Match = Named & { really?: string };
+type Match = Named & { really?: string; /** What a school district teaches. Only from teachIn. */ does?: string | null };
 
 export function normalize(text: string) {
   return text
@@ -216,6 +218,24 @@ export const ranBy = (found?: Resolution) =>
     .filter(Boolean)
     .join(" ");
 
+/** Towns that are on no list of who teaches where (registry/evidence/town-schools.tsv), and whose name leads to somebody else's schools: Rutland Town's to the City of Rutland, and
+    McKenzie's to the few that Carroll County runs. That list wants nine tenths of a town's land, or a thousand people by a careful estimate. McKenzie's own district has 89%, and the rest lies in two other
+    counties. In Vermont the file has each town twice, once for its district and once for the supervisory union, so no district there gets more than half. registry/main-schools.tsv
+    has the one district of each of these towns. */
+export const DISTRICT_OF: Record<string, string> = {
+  "tn/mckenzie": "tn/schools/mckenzie-special",
+  "vt/addison-town": "vt/schools/addison-northwest",
+  "vt/barre-town": "vt/schools/barre-unified-union",
+  "vt/ludlow": "vt/schools/ludlow-mt-holly-unified-union",
+  "vt/manchester": "vt/schools/taconic-and-green",
+  "vt/marshfield": "vt/schools/twinfield",
+  "vt/newbury": "vt/schools/oxbow-unified-union",
+  "vt/poultney": "vt/schools/quarry-valley-unified-union",
+  "vt/rutland-town": "vt/schools/rutland-town",
+  "vt/st-albans": "vt/schools/maple-run",
+  "vt/swanton": "vt/schools/missisquoi-valley",
+  "vt/woodstock": "vt/schools/mountain-views-unified-union",
+};
 /** Cities that became one with their county or parish. The school district kept the old name, and no file says so. */
 export const SCHOOLS_OF: Record<string, string> = {
   "fl/jacksonville": "fl/schools/duval-county",
@@ -463,7 +483,7 @@ export async function teachIn(db: D1Database, town: string): Promise<Match[] | u
   const ids = list.split(" ").map((s) => `${town.split("/")[0]}/schools/${s}`);
   const { results } = await db
     .prepare(
-      "SELECT '' term,id,name,kind,population,county FROM places WHERE id IN (SELECT value FROM json_each(?)) AND active=1",
+      "SELECT '' term,id,name,kind,population,county,function does FROM places WHERE id IN (SELECT value FROM json_each(?)) AND active=1",
     )
     .bind(JSON.stringify(ids))
     .all<Match>();
@@ -572,13 +592,16 @@ async function districtsOf(
     }
     if (!known) {
       const all = [...teach, ...(namesake ? strangers : [])].slice(0, 6);
+      const { lower, upper, both } = lie(teach);
       const names = (list: Match[], or: string) =>
         list.map((p, i) => (i ? (i < list.length - 1 ? ", " : ` ${or} `) : "") + p.name).join("");
       return {
         places: all.map(short),
         missing: all.some((p) => strangers.includes(p))
-          ? `${names(strangers, "and")} ${strangers.length > 1 ? "have" : "has"} that name. The schools in the city of ${called} are part of ${names(teach, "or")}. Which one do you mean?`
-          : `More than one school district teaches in ${called}: ${names(all, "and")}. Which one do you mean?`,
+          ? `${names(strangers, "and")} ${strangers.length > 1 ? "have" : "has"} that name. The schools in the city of ${called} are part of ${names(teach, both && teach.length === 2 ? "and" : "or")}. Which one do you mean?`
+          : both && all.length === teach.length
+            ? `${someOther(city.id) ? "Homes" : "Every home"} in ${called} ${someOther(city.id) ? "are" : "is"} in two school districts: ${names(lower, "or")} for the lower grades, and ${names(upper, "or")} for the upper grades.${someOther(city.id) ? " Some are in others." : ""} Which one do you mean?`
+            : `More than one school district teaches in ${called}: ${names(all, "and")}. Which one do you mean?`,
         city: city.id,
       };
     }
@@ -595,7 +618,7 @@ async function districtsOf(
     )
   ) {
     // Las Vegas goes to Clark County's schools, Charlotte's are the county's own, and Richmond runs its schools itself.
-    const system = await db
+    const system = !DISTRICT_OF[city.id] && await db
       .prepare(
         `WITH home AS (SELECT id,population FROM places WHERE id IN (SELECT value FROM json_each(?1)) ORDER BY population DESC LIMIT 1),
         counted AS (SELECT DISTINCT place FROM figures WHERE measure=(SELECT pk FROM measures WHERE id='us/services-schools/students') AND place IN (SELECT pk FROM places WHERE id=?2 OR id=(SELECT id FROM home)))
@@ -615,15 +638,19 @@ async function districtsOf(
       .first<Match>();
     if (system) {
       // Asheville's own schools are counted inside Buncombe County's.
-      const own =
+      const counted =
         system.kind === "county"
           ? await db
               .prepare(
-                `SELECT DISTINCT category FROM figures WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id='us/services-schools/students') AND category LIKE ? LIMIT 1`,
+                `SELECT DISTINCT category FROM figures WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id='us/services-schools/students') AND category<>''`,
               )
-              .bind(system.id, starting(called))
-              .first<string>("category")
+              .bind(system.id)
+              .all<{ category: string }>()
           : undefined;
+      const systems = counted?.results.map((r) => r.category) ?? [];
+      const theirs = systemOf(systems, called, system.id);
+      const own = theirs && hasOwnName(theirs, systems, called, system.id) ? spoken(theirs) : undefined;
+      const all = [...(theirs ? [spoken(theirs)] : []), ...alsoThere(called, system.id)];
       return {
         places: [system, ...places].slice(0, 4).map(short),
         sure: true,
@@ -631,7 +658,9 @@ async function districtsOf(
           runs: {
             city: best.term,
             id: city.id,
-            say: own
+            say: all.length > 1
+              ? `${all.length > 2 ? "Three" : "Two"} school systems teach in ${called}: ${all.slice(0, -1).join(", ")} and ${all.at(-1)}.`
+              : own
               ? `The schools in ${called} are ${own}.`
               : system.kind === "school"
                 ? `The schools in ${called} are part of ${system.name}.`
@@ -640,7 +669,7 @@ async function districtsOf(
         }),
       };
     }
-    const known = SCHOOLS_OF[city.id];
+    const known = SCHOOLS_OF[city.id] ?? DISTRICT_OF[city.id];
     const district =
       known &&
       (await db

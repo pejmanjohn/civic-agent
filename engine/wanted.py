@@ -87,6 +87,11 @@ def unfilled() -> list[str]:
     return [r["source"] for state in registry.states() for r in left(state) if r["access"] == "open" and r["file"] and not all(r[k] for k in ("key", "totals", "like"))]
 
 
+def waits() -> dict[str, str]:
+    """The files that nobody brings in or up to date yet, neither an agent nor our weekly program, and why: registry/waits.json."""
+    return json.loads((registry.FOLDER / "waits.json").read_text(encoding="utf-8"))
+
+
 PAUSE = re.compile(r"\bwait (\d{1,3}) (second|minute)s? (?:each time|between)")
 
 
@@ -104,7 +109,7 @@ def waiting(row: dict) -> int:
 def left(state: str, seen=()) -> list[dict]:
     """The files of one state that nobody has added, the ones that light the most places first."""
     done = closed(state, seen)
-    found = [r for r in rows(state) if r["source"] not in done and r["record"] != "payments" and r["access"] != "none"]
+    found = [r for r in rows(state) if r["source"] not in done and r["record"] != "payments" and r["access"] != "none" and r["source"] not in waits()]
     return sorted(found, key=lambda r: (r["access"] != "open", EASY.get(r["format"], 3) > 1, -int(r["places"] or 0), r["source"]))
 
 
@@ -421,7 +426,7 @@ def loop(lit: Lit, files: list[dict], progress: list[sets.Progress], missing=(),
             ordered += found
     finds = sorted([*(i for i in files if i.get("row")), *missing], key=lambda i: ("set" not in i, -i["people"], i["id"]))          # What a set waits for is found first.
     unread = {folder: p.says() for p in reversed(near) for folder in p.unread}
-    updates = due(lit, newer)
+    updates = [i for i in due(lit, newer) if i["id"] not in waits()]
     return {"first": before_all, "sets": ordered, "files": sorted((i for i in ready.values() if i["id"] not in taken), key=wide), "finds": finds,
             # A date alone isn't a reason to come before a question that is almost answered.
             "due": [i for i in updates if not i["next"]], "dated": [i for i in updates if i["next"]],
@@ -492,7 +497,7 @@ def write(build: Path, ledger=None, live=None) -> None:
     count, files, missing = 0, [], []
     for state in registry.states():
         if state != "us":
-            short = [longer(id, p, lit) for id, p in pieces.items() if id in p.short and p.inside[id].partition("/")[0] == state]
+            short = [longer(id, p, lit) for id, p in pieces.items() if id in p.short and p.inside[id].partition("/")[0] == state and p.inside[id] not in waits()]
             found = [in_set(i, pieces.get(i["id"])) for i in [*short, *items(state, lit, ledger, said, pieces)]]
             missing += unlisted(state, {p.set.id: p for p in progress}) if state != "tribes" else []
             (folder / f"{state}.json").write_text(encode(found), encoding="utf-8")

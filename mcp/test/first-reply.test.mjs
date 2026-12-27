@@ -328,11 +328,16 @@ test("a city's schools are found under whatever name they have", async () => {
   const asheville = await ask("is Asheville schools enrollment growing");
   assert.match(
     asheville.summary,
-    /^The schools in Asheville are Asheville City Schools\. Gaining\. 11% more students in fall 2025 than in 2015\./,
+    /^Two school systems teach in Asheville: Asheville City Schools and Buncombe County Schools\. Gaining\. 11% more students in fall 2025 than in 2015\./,
   );
   assert.match(
     (await ask("Phoenix schools spending per student")).summary,
     /^More than one school district teaches in Phoenix: Phoenix Union High School District, .* Which one do you mean\?/,
+  );
+  // Two that lie on top of each other are no choice between two parts of a town.
+  assert.match(
+    (await ask("Montclair, California schools spending per student")).summary,
+    /^Every home in Montclair is in two school districts: Ontario-Montclair School District for the lower grades, and Chaffey Joint Union High School District for the upper grades\. Which one do you mean\?/,
   );
   const list = await ask("which North Carolina school districts have the most students per teacher");
   assert.match(list.summary, /Among 2 North Carolina school districts/);

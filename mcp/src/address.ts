@@ -6,6 +6,7 @@ import { deflateSync } from "node:zlib";
 import { LOOK_UP, day, members, nth, seatId, vacant } from "./congress.ts";
 import { councilsOf } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
+import { grades, groups } from "./levels.ts";
 import finders from "./finders.json";
 import { holding, located, roster, whereIs, type Half, type Roster, type Seat } from "./legislature.ts";
 import { today } from "./live.ts";
@@ -147,6 +148,7 @@ type Row = {
   population: number | null;
   facts: string | null;
   spent: string | null;
+  filled: string | null;
 };
 type Fact = Pick<PageFact, "id" | "say" | "short" | "label" | "through" | "trust" | "careful">;
 /** What one of them spends for each resident, and the day its year ended. */
@@ -170,7 +172,7 @@ function local(p: Row): Local {
     lines,
     what:
       p.kind === "school"
-        ? `The school district${p.does === "Elementary Only" ? ", for the lower grades" : p.does === "Secondary Only" ? ", for the upper grades" : ""}`
+        ? ["The school district", grades(p)].filter(Boolean).join(", ")
         : "The " + noun({ id: p.id, kind: p.kind, name: p.name }, p.does),
   };
   if (p.kind === "school") {
@@ -807,11 +809,11 @@ export async function around(
       )
       .all<Row>(),
     members(db, town, now),
-    // A county's districts are the ones in our list that touch it.
+    // A county's districts are the ones in our list that touch it, and that teach.
     town.kind === "county"
       ? db
           .prepare(
-            `SELECT ${COLUMNS} JOIN counties c ON c.place=p.pk WHERE c.county=? AND p.kind='school' AND p.active=1 AND p.function LIKE 'Elementary%' ORDER BY p.name`,
+            `SELECT ${COLUMNS} JOIN counties c ON c.place=p.pk WHERE c.county=? AND p.kind='school' AND p.active=1 AND p.function IN ('Elementary Only','Secondary Only','Elementary and Secondary') ORDER BY p.name`,
           )
           .bind(town.pk)
           .all<Row>()
@@ -836,19 +838,21 @@ export async function around(
     name: `One of ${all.length.toLocaleString("en-US")}`,
     what,
     lines: ["Which one it is depends on the address."],
-    one_of: all.map((p) => ({ id: p.id, name: called(p.name) })),
+    one_of: all.map((p) => ({ id: p.id, name: called(p.name), ...(grades(p) && { grades: grades(p) }) })),
   });
+  const taught = (all: Row[]): Local[] =>
+    groups(id, all).map(({ of, what, name, lines }) => {
+      const [only] = of;
+      if (of.length > 1) return { ...several("school", what, of), ...(name && { name }), lines };
+      const body = local(only);
+      return { ...body, lines: [...body.lines, ...lines] };
+    });
   const bodies: Local[] = alone
     ? []
     : [
         local(town),
         ...(one ? [local(one)] : counties.length ? [several("county", "The county", counties)] : []),
-        ...exact.map((s) => local(s)),
-        ...(pool.length === 1
-          ? [local(pool[0])]
-          : pool.length
-            ? [several("school", "The school district", pool)]
-            : []),
+        ...(picked.length ? exact.map((s) => local(s)) : taught(exact.length ? exact : pool)),
       ];
   const system = !exact.length && !pool.length ? await runs(db, [town, ...counties], state) : undefined;
   if (system)

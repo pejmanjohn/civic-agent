@@ -21,7 +21,9 @@ import {
   type Subject,
   type Why,
 } from "./subjects.ts";
+import { systemOf } from "./systems.ts";
 import { unsure } from "./unsure.ts";
+import { twoDigits } from "../../site/src/country/checked.ts";
 
 export type One = {
   pk: number;
@@ -80,6 +82,10 @@ const noun: Record<Kind, string> = {
   school: "school district",
 };
 const count = (n: number) => n.toLocaleString("en-US");
+/** Hardly anybody in a state has a number that somebody counted, so it has no list. */
+export class OnlyEstimates extends UserError {}
+const mostlyEstimated = (s: Subject, stateName?: string | null) =>
+  `The Census Bureau filled in most of the numbers for ${s.name}${stateName ? " in " + stateName : ""} itself, so we don’t rank them.`;
 export const titled = (p: One) => (p.kind === "state" || !p.stateName ? p.name : p.name + ", " + p.stateName);
 
 /** Every number the subjects need, for the places a query chooses. `chosen` is SQL that gives `pk`. */
@@ -303,7 +309,7 @@ function fair(s: Subject, year: string, list: One[], values: Values, beside?: On
     if (typeof value === "number") points.push({ ...p, value });
     else if (isWhy(value) && value.few) {
       left.set(value.few, (left.get(value.few) ?? 0) + 1);
-      if (value.value !== undefined) guesses.push({ ...p, value: value.value });
+      if (value.value !== undefined) guesses.push({ ...p, value: value.estimate ? twoDigits(value.value) : value.value });
       if (value.beyond) past.push({ ...p, ...value.beyond });
     }
   }
@@ -371,8 +377,12 @@ const show = (list: Point[], most: number, s: Subject) =>
     [s.size === "students" && p.kind !== "state" ? "students" : "people"]: Math.round(p.size),
     value: round(p.value),
   })) as { id: string; name: string; people?: number; students?: number; value: number }[];
-const line = (s: Subject, p: One, value: number, year: string, name = p.name) =>
-  `${s.when(year)}, ${name} ${s.did(value, p.kind, p.state)}.`;
+/** "spent about $29,000 on each student" */
+const about = (words: string) => words.replace(/\$?\d/, "about $&");
+const line = (s: Subject, p: One, value: number, year: string, name = p.name, estimate = false) =>
+  estimate
+    ? `${s.when(year)}, by the Census Bureau’s own estimate, ${name} ${about(s.did(twoDigits(value), p.kind, p.state))}.`
+    : `${s.when(year)}, ${name} ${s.did(value, p.kind, p.state)}.`;
 
 /** Crimes are counted, so a rate moves by chance alone, and the more so the smaller the place. Two rates for every 1,000
     people are apart when that isn't enough to explain them. */
@@ -607,7 +617,7 @@ async function standings(db: D1Database, home: One, list: Subject[], wants: Want
     if (years.length) return [{ s, years }];
     const at = mine.find((m) => isWhy(m.value));
     const why = at && (at.value as Why);
-    const said = why?.value ? `${line(s, home, why.value, at!.y)} ` : "";
+    const said = why?.value ? `${line(s, home, why.value, at!.y, home.name, why.estimate)} ` : "";
     cannot.push({
       what: title(s),
       why: said + (why?.why ?? `No national record has this number for ${home.name}.`),
@@ -709,10 +719,7 @@ export async function studentsOf(db: D1Database, place: One): Promise<One | unde
     .all<{ name: string; size: number }>();
   const mine =
     results.find((r) => !r.name) ??
-    (place.city
-      ? results.find((r) => r.name.toLowerCase().startsWith(place.city!.toLowerCase()))
-      : undefined) ??
-    results[0];
+    results.find((r) => r.name === systemOf(results.map((x) => x.name), place.city ?? "", place.id));
   if (results.length && runsFew(place.kind, results.reduce((n, r) => n + r.size, 0), place.size))
     return { ...place, size: mine?.size ?? 0, system: true, few: true, name: theFew(place.name), ...(mine?.name && { schools: mine.name }) };
   if (!mine?.size) return;
@@ -744,7 +751,7 @@ export async function justThis(env: Databases, place: One, question: string, bri
       return [line(s, home, value, y), s.rest?.(parts), careful].filter(Boolean).join(" ");
     }
   for (const [y, value] of values)
-    if (isWhy(value) && value.value) return `${line(s, home, value.value, y)} ${value.why}`;
+    if (isWhy(value) && value.value) return `${line(s, home, value.value, y, home.name, value.estimate)} ${value.why}`;
   // Better to say that the file has a hole than to give the next number that looks alike.
   const gap = values.find(([, value]) => isWhy(value))?.[1];
   if (isWhy(gap)) return gap.why;
@@ -868,6 +875,7 @@ export async function together(env: Databases, places: One[], question: string, 
     const why = (p: One) => valueOf(s, year, values.get(p.pk), p);
     const filled = places.filter((p) => isWhy(why(p)) && s.id !== "growth");
     const moved = places.filter((p) => isWhy(why(p)) && s.id === "growth");
+    const guess = (p: One) => filled.some((f) => f.id === p.id);
     const [most, ...rest] = points;
     const margins = points.map((p) => values.get(p.pk)?.["margin|" + s.id]?.value ?? 0);
     const close =
@@ -890,8 +898,8 @@ export async function together(env: Databases, places: One[], question: string, 
       {
         what: s.name,
         say: [
-          line(s, most, most.value, year, titled(most)),
-          ...rest.map((p) => `${titled(p)} ${s.short(p.value)}.`),
+          line(s, most, most.value, year, titled(most), guess(most)),
+          ...rest.map((p) => `${titled(p)} ${guess(p) ? about(s.short(twoDigits(p.value))) : s.short(p.value)}.`),
         ].join(" "),
         when: `${s.when(year)}.`,
         filled: filled.map((p) => ({ id: p.id, name: titled(p) })),
@@ -1014,12 +1022,10 @@ export async function which(
   const points = year.held.points
     .filter((p) => !(s.id === "growth" && min === undefined && p.size < 1000))
     .sort((a, b) => (order === "most" ? b.value - a.value : a.value - b.value) || b.size - a.size);
+  // One district that reported its own number, among hundreds that didn’t, is no list.
+  if (points.length < 5 && year.held.guesses.length > points.length) throw new OnlyEstimates(mostlyEstimated(s, stateName));
   if (!points.length)
-    throw new UserError(
-      year.held.guesses.length
-        ? `The Census Bureau filled in most of the numbers for ${s.name}${stateName ? " in " + stateName : ""} itself, so we don’t rank them.`
-        : `No ${plural[kind]}${stateName ? " in " + stateName : ""} have a fair number for ${s.name}.`,
-    );
+    throw new UserError(`No ${plural[kind]}${stateName ? " in " + stateName : ""} have a fair number for ${s.name}.`);
   const where = stateName ? `${stateName} ${called({ kind }, state!)}` : `U.S. ${called({ kind }, "")}`;
   const those = `${count(points.length)} ${where}${floor ? ` with at least ${count(floor)} ${bySchool ? "students" : "people"}` : ""}`;
   const short = (p: Point) => (state ? p.name : titled(p));
@@ -1043,7 +1049,7 @@ export async function which(
             .map((p) => `${short(p)} ${s.short(p.value)}`)
             .join(", and ")}.`
         : ""
-    }${guesses.length ? ` The Census Bureau estimates that ${short(guesses[0])} ${s.short(guesses[0].value)}, so it isn't in this list.` : ""}`.trim(),
+    }${guesses.length ? ` The Census Bureau estimates that ${short(guesses[0])} ${s.id === "growth" ? s.short(guesses[0].value) : about(s.short(guesses[0].value))}, so it isn't in this list.` : ""}`.trim(),
     what: s.name,
     order,
     among: `Among ${past.length ? "the other " : ""}${those}.`.replace(

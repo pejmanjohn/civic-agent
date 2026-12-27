@@ -1,3 +1,5 @@
+import { crosses } from "./counted.ts";
+
 type Point = { measure_id: string; period: string; status: string; government_id: string; category: string };
 
 export function series(id: string) {
@@ -41,11 +43,15 @@ export function invalidPeriod(f: Point, start: string, end: string) {
   }
 }
 
-/** From 2022 on, what a place spent includes what it paid into its own pension fund. */
-export function recounted(items: { measure_id: string; period: string }[]) {
+/** From 2022 on, what a place spent includes what it paid into its own pension fund. The other changes are in counted.ts, each for its own places. */
+export function recounted(items: { measure_id: string; period: string; government_id?: string }[]) {
   const years = items.filter((i) => i.measure_id === "us/spending-governments/spending").map((i) => i.period);
   if (years.some((y) => y < "FY2022") && years.some((y) => y >= "FY2022"))
     return "The Census Bureau changed what it counts as spending in 2022. It now adds payments into a place's own pension fund.";
+  for (const { government_id: id, measure_id } of items) {
+    const anew = id && crosses(id, measure_id, items.filter((i) => i.government_id === id && i.measure_id === measure_id).map((i) => i.period));
+    if (anew) return anew.why;
+  }
 }
 
 export function prohibitedBreak(note: string) {

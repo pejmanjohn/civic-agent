@@ -1,6 +1,7 @@
 /** What can be compared across places, and how to say it. Each one turns published totals into something two places can
     share, such as dollars for each resident, and knows which places it isn't fair to. */
 import { runsFew } from "./book.ts";
+import { filledIn } from "./unsure.ts";
 
 export type Kind = "state" | "county" | "city" | "town" | "school";
 /** measure without "us/", category, period */
@@ -48,7 +49,7 @@ export type Subject = {
 /** `few` says how to put the places left out: "that leave policing to somebody else". `value` is a number that exists and
     isn't fair to compare. `beyond` is a number past the end of the scale: nobody knows it, and it still stands above or
     below all the others. */
-export type Why = { why: string; few?: string; value?: number; beyond?: { most: boolean; say: string } };
+export type Why = { why: string; few?: string; value?: number; /** It is an estimate of the Census Bureau, and is told with two digits. */ estimate?: true; beyond?: { most: boolean; say: string } };
 export const isWhy = (v: unknown): v is Why => typeof v === "object" && v !== null && "why" in v;
 
 /** The District of Columbia and the territories are kept beside the states, and are none. What is counted for them is told of them. */
@@ -76,6 +77,7 @@ const survey = () => "In a survey from 2020 to 2024";
 const guess: Why = {
   why: "The Census Bureau filled in most of this number itself, so it describes places like this one, not this one.",
   few: "whose number the Census Bureau mostly filled in",
+  estimate: true,
 };
 const guessed = (value: number): Why => ({ ...guess, value });
 const filled = (share: Row | undefined) => (share?.value ?? 0) > 50;
@@ -154,6 +156,9 @@ function service(
 
 /** California's change in students starts in another year, so only its own districts stand beside each other. */
 export const recounted = (state: string) => state === "ca";
+
+/** A school that mostly teaches students of other districts, who are counted there. A number for each student says little about it, here and in the explorer. */
+export const sharesStudents = (does: string) => does === "Special Or Vocational Education";
 
 /** Services that one city runs and the next one leaves to somebody else. With them, totals can't be compared. */
 export const extras: Record<string, string> = {
@@ -388,18 +393,19 @@ export const subjects: Subject[] = [
           }
         : beside && beside.size >= 300 && people < 300
         ? undefined
-        : each && does === "Special Or Vocational Education"
+        : each && sharesStudents(does)
           ? {
               why: "It mostly teaches students of other districts, who are counted there. So a number for each student says little here.",
               few: "that mostly teach students of other districts",
             }
-          : each?.value,
+          : each && filledIn({ measure: "spending-schools/current", ...each })
+            ? guessed(each.value)
+            : each?.value,
     did: (v) => `spent ${dollars(v)} on each student`,
     short: (v) => "spent " + dollars(v),
     when: (y) => "In " + y,
     more: ["more", "less"],
     careful:
-      // The mark in the file means any part, and for most districts that is under a tenth.
       "This is day-to-day spending. Buildings and debt are left out. Pay and living costs differ from one region to the next. The Census Bureau fills in part of some districts’ numbers itself.",
     size: "students",
     strange: half,
@@ -468,10 +474,13 @@ export const subjects: Subject[] = [
       local: ["spending-schools/local", "", y],
       federal: ["spending-schools/federal", "", y],
     }),
-    value: ({ state, local, federal }) =>
-      state && local && federal && state.value + local.value + federal.value > 0
-        ? (100 * state.value) / (state.value + local.value + federal.value)
-        : undefined,
+    value: ({ state, local, federal }) => {
+      if (!state || !local || !federal || state.value + local.value + federal.value <= 0) return;
+      const share = (100 * state.value) / (state.value + local.value + federal.value);
+      return [state, local, federal].some((f) => filledIn({ measure: "spending-schools/", ...f }))
+        ? guessed(share)
+        : share;
+    },
     rest: ({ state, local, federal }) => {
       const all = (state?.value ?? 0) + (local?.value ?? 0) + (federal?.value ?? 0);
       return all
@@ -713,10 +722,9 @@ export const subjects: Subject[] = [
     series: (y) => ({
       jobs: ["services-government-jobs/fte", "", y],
       people: [people, "", "2022"],
-      filled: ["services-government-jobs/estimated_share", "", y],
     }),
-    value: ({ jobs, people, filled: share }) =>
-      filled(share) && jobs && people?.value
+    value: ({ jobs, people }) =>
+      jobs && people?.value && filledIn({ measure: "services-government-jobs/fte", ...jobs })
         ? guessed((1000 * jobs.value) / people.value)
         : jobs?.value && people?.value
           ? (1000 * jobs.value) / people.value

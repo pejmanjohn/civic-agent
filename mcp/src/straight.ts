@@ -4,11 +4,12 @@ import { plainYear, topicOf, topics, first, spendingWithout, utilitySpending, wh
 import { onlyTheFew, open, theFew, type Book } from "./book.ts";
 import { cardFor } from "./cards.ts";
 import { asksChange } from "./change.ts";
-import { against, compares, manyOf, one, together, which, whichOnes, type One } from "./compare.ts";
+import { against, compares, manyOf, one, OnlyEstimates, together, which, whichOnes, type One } from "./compare.ts";
 import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
 import { guard, rules } from "./guard.ts";
-import { mainCounty, locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
+import { theOther } from "./levels.ts";
+import { DISTRICT_OF, mainCounty, locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
 import { anywhere, doorOf, type Door } from "./offices.ts";
 import { onlyUtilities, onPower, onUtilities, stillIn, withoutThem } from "./own-spending.ts";
 import { subjects, type Kind, type Subject } from "./subjects.ts";
@@ -23,7 +24,7 @@ import { nothing } from "./steady.ts";
 import { partsOf, wordsOf } from "./listen.ts";
 import { agree, type Read } from "./sense.ts";
 import { unsure } from "./unsure.ts";
-import { Amount } from "../../site/src/country/checked.ts";
+import { Amount, twoDigits } from "../../site/src/country/checked.ts";
 
 /* A question has one meaning: a place, a subject, what is asked about it, a year and what it is counted for. It is worked
    out here once. find_data, compare and /answer all get their number from it, so the same question in other words gets the
@@ -377,7 +378,7 @@ export async function beside(env: Databases, b: Book, topic: Topic): Promise<Tol
   const subject = subjects.find((s) => s.id === topic.subject);
   const place = subject && (await one(env.DB_us, b.id));
   if (!place) return;
-  const got = await against(env, { ...place, city: b.system.split(" ")[0] }, subject.id);
+  const got = await against(env, { ...place, city: b.system }, subject.id);
   if (!got) return;
   const question = subject.change
     ? `How has the number of ${subject.change.of} in ${got.name} changed, beside others like it?`
@@ -560,25 +561,29 @@ export async function pairOf(
     line: soft
       ? `${c.when.replace(/\.$/, "")}, the Census Bureau’s own estimate is ${c.places
           .filter((p) => c.filled.some((f) => f.id === p.id))
-          .map((p) => `${amount(subject, p.value)} in ${at(p.id)}`)
+          .map((p) => `about ${amount(subject, twoDigits(p.value))} in ${at(p.id)}`)
           .join(" and ")}${c.places
           .filter((p) => !c.filled.some((f) => f.id === p.id))
           .map((p) => `. ${at(p.id)} reported ${amount(subject, p.value)}`)
           .join("")}${each}.`
       : [c.when, ...(c.careful ?? [])].filter(Boolean).join(" ") || undefined,
-    ...(soft && { soft: true as const }),
-    draw: {
-      as: "places",
-      what: drawn(subject),
-      rows: c.places.map((p) => ({
-        id: p.id,
-        name: at(p.id),
-        value: p.value,
-        says: bar(subject, p.value),
-      })),
-    },
-    big: a,
-    tells: `${subject.name} in ${at(top.id)}`,
+    // An estimate is told, and never drawn beside another number.
+    ...(soft
+      ? { soft: true as const }
+      : {
+          draw: {
+            as: "places" as const,
+            what: drawn(subject),
+            rows: c.places.map((p) => ({
+              id: p.id,
+              name: at(p.id),
+              value: p.value,
+              says: bar(subject, p.value),
+            })),
+          },
+          big: a,
+          tells: `${subject.name} in ${at(top.id)}`,
+        }),
     topic,
     aspect: "pair",
     is: {
@@ -586,7 +591,7 @@ export async function pairOf(
       measure_id: c.source.measure_id,
       category: c.source.category,
       period: c.source.period,
-      value: top.value,
+      ...(!soft && { value: top.value }),
     },
     link,
     ...(source && {
@@ -619,7 +624,9 @@ export async function listOf(
   const kind = many[kinds];
   if (!subject || !kind || !subject.kinds.includes(kind) || (kind === "state") !== (place === "us")) return;
   const off = unsure(subject.id, kind);
-  if (off) return noList(env, place, topic, kinds, order as "most" | "least", off);
+  const none = (why: string) => noList(env, place, topic, kinds, order as "most" | "least", why);
+  if (off) return none(`${off} So the first places on such a list would mostly be mistakes.`);
+  let estimates: string | undefined;
   const listed = await which(env, subject, {
     kind,
     state: place === "us" ? undefined : place,
@@ -627,7 +634,11 @@ export async function listOf(
     min,
     big: !!big,
     limit: size?.limit,
-  }).catch(nothing);
+  }).catch((error: unknown) => {
+    if (!(error instanceof OnlyEstimates)) return nothing(error);
+    estimates = error.message;
+  });
+  if (estimates) return none(estimates);
   // Three places that happen to have a number aren't a list of the state.
   if (!listed || (listed.places.length < 5 && !listed.past?.length && !size?.limit)) return;
   const state = place === "us" ? undefined : await one(env.DB_us, place);
@@ -698,17 +709,17 @@ async function noList(
   topic: Topic,
   kinds: string,
   order: "most" | "least",
-  off: string,
+  why: string,
 ): Promise<Told> {
   const state = place === "us" ? undefined : await one(env.DB_us, place);
   return {
     question: `Which ${kinds === "districts" ? "school districts" : kinds}${state ? ` in ${state.name}` : ""} ${topic.which?.[order === "most" ? 1 : 2]}?`,
     say: "We can’t say.",
-    line: `${off} So the first places on such a list would mostly be mistakes.`,
+    line: why,
     unfair: true,
     topic,
     aspect: "list",
-    is: { place, subject: topic.id, asks: "list", covers: "nothing, because the count is too often wrong" },
+    is: { place, subject: topic.id, asks: "list", covers: "nothing, because the count is too often wrong or an estimate" },
     link: linkTo(place, topic.id, `${order}-${kinds}`),
   };
 }
@@ -789,6 +800,11 @@ export async function schools(
   // Ohio has many Jackson Townships, so this goes by the place and not by its name.
   const teach = await teachIn(env.DB_us, b.id);
   if (!teach) return;
+  const whole = !teach.length && DISTRICT_OF[b.id];
+  if (whole) {
+    const [name, theirs] = [b.place.name, (await env.DB_us.prepare("SELECT name FROM places WHERE id=? AND active=1").bind(whole).first<string>("name")) ?? ""];
+    if (theirs) return { id: whole, ...(!normalize(theirs).startsWith(normalize(name) + " ") && { say: `The schools in ${b.name} are part of ${theirs}.` }) };
+  }
   if (teach.length) {
     const name = normalize(b.place.name).replace(/ (?:charter )?township$/, "");
     const named = teach.filter((d) => normalize(d.name).startsWith(name + " "));
@@ -796,7 +812,7 @@ export async function schools(
     if (!one) return;
     return {
       id: one.id,
-      ...(!named.includes(one) && { say: `The schools in ${b.name} are part of ${one.name}.` }),
+      say: named.includes(one) ? theOther({ id: b.id, name: b.name }, teach, one) : `The schools in ${b.name} are part of ${one.name}.`,
     };
   }
   const found = await locate(env.DB_us, `${b.place.name}, ${b.place.stateName} schools`);
@@ -807,6 +823,21 @@ export async function schools(
   const theirs = first.kind === "county" ? [first.id] : (first.county ?? "").split("|").filter(Boolean);
   if (counties.length && theirs.length && !counties.some((c) => theirs.includes(c))) return;
   return { id: first.id, city: found.runs?.city, say: found.runs?.say };
+}
+/** "Mendota schools" is taken for the district of that name. Every home there is in a second one, and whoever asked by the town's name hears which. */
+async function besides(env: Databases, district: Place, query: string): Promise<string | undefined> {
+  const name = normalize(district.name), said = ` ${normalize(query)} `, words = name.split(" ").slice(0, 4);
+  if (district.kind !== "school" || said.includes(` ${name} `)) return;
+  const ids = words.flatMap((_, i) => ["", "-town", "-township"].map((kind) => `${district.id.split("/")[0]}/${words.slice(0, i + 1).join("-")}${kind}`));
+  const { results } = await env.DB_us.prepare(
+    "SELECT id,name FROM places WHERE id IN (SELECT value FROM json_each(?)) AND kind IN ('city','town') AND active=1",
+  )
+    .bind(JSON.stringify(ids))
+    .all<{ id: string; name: string }>();
+  for (const town of results.filter((t) => said.includes(` ${normalize(t.name)} `)).sort((a, b) => b.id.length - a.id.length)) {
+    const teach = (await teachIn(env.DB_us, town.id)) ?? [], one = teach.find((d) => d.id === district.id);
+    if (one) return theOther(town, teach, one);
+  }
 }
 /** Opens the place that holds the number: its own, the district that runs its schools, or its county. */
 export async function holding(env: Databases, id: string, topic: Topic, city = "", asked?: Plain["period"]) {
@@ -1199,7 +1230,7 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
   if (!topic)
     return leftover.length
       ? undefined
-      : { kind: "place", located: found, plain, others, runs: found.runs?.say };
+      : { kind: "place", located: found, plain, others, runs: found.runs?.say ?? (await besides(env, sure, query)) };
 
   const told = await forPlace(env, sure.id, topic, aspectOf(query, plain, topic, names), {
     city: found.runs?.city,
@@ -1213,7 +1244,7 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
   return (
     told && {
       ...told,
-      runs: found.runs?.say ?? told.runs ?? whose(sure, query, topic),
+      runs: found.runs?.say ?? told.runs ?? whose(sure, query, topic) ?? (topic.up === "schools" ? await besides(env, sure, query) : undefined),
       others,
       located: found,
       plain,
@@ -1355,7 +1386,7 @@ export async function notHeld(env: Databases, given: Book, no: Unheld, text = ""
     ["minutes", "decisions", "council"].includes(no.id) && /\bschool (?:board|committee)\b/.test(text);
   const taught =
     (no.schools || board) && given.kind !== "state"
-      ? await holding(env, given.id, topicOf.get("students")!, given.system.split(" ")[0])
+      ? await holding(env, given.id, topicOf.get("students")!, given.system)
       : undefined;
   // A state's law is the state's, also when somebody asks in a town of it.
   const lawful =

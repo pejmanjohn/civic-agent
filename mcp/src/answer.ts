@@ -63,6 +63,7 @@ import { background, civicFirst } from "../../site/src/country/civic.ts";
 import { HOLDS } from "../../site/src/country/holds.ts";
 import { listen, wordsOf } from "./listen.ts";
 import { describes, follow, lastOf, settle, withoutAside, type Last } from "./follow.ts";
+import { grades, lie } from "./levels.ts";
 import { trouble } from "./trouble.ts";
 import { nothingOn, unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
@@ -240,7 +241,7 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
     const narrow = ["narrower", "everyday"].includes(m.id);
     const later = m.says && topic ? labelOf(topic) : undefined;
     const fits = !narrow || (!!topic && (m.fits || typed === undefined || askedFor(topic, typed)));
-    const near = b && m.near && fits ? await closest(env, b.id, m.near, b.system.split(" ")[0]) : undefined;
+    const near = b && m.near && fits ? await closest(env, b.id, m.near, b.system) : undefined;
     const link =
       !b?.main || narrow || m.says
         ? undefined
@@ -440,7 +441,7 @@ export async function options(
       ];
     const name = p.state ? `${p.name}, ${p.state}` : p.name;
     const twice = results.some((r) => r !== p && r.name === p.name && r.state === p.state);
-    const kind = KIND[p.kind] ?? (/^[A-Z][a-z]+(?: Township)?$/.test(p.does) ? p.does : "City");
+    const kind = p.kind === "school" ? ["School district", grades(p)].filter(Boolean).join(" ") : KIND[p.kind] ?? (/^[A-Z][a-z]+(?: Township)?$/.test(p.does) ? p.does : "City");
     const where = p.county && (twice || p.kind === "school") ? ` in ${p.county}` : "";
     const people =
       p.people && p.kind !== "school"
@@ -453,7 +454,7 @@ export async function options(
 /** The subject is clear and the place isn't: the places it could be, or the whole country while they type one. */
 async function choose(env: Databases, s: Straight): Promise<Answer> {
   const city = s.located?.city;
-  const near = (city && (await teachIn(env.DB_us, city))) || [];
+  const near = (city && (await teachIn(env.DB_us, city))) || [], homes = lie(near);
   const places = (near.length ? near : (s.located?.places ?? []))
     .filter((p) => p.kind !== "country")
     .slice(0, 6);
@@ -465,7 +466,7 @@ async function choose(env: Databases, s: Straight): Promise<Answer> {
     return {
       kind: "choose",
       question: near.length ? "Which school district do you mean?" : "Which place do you mean?",
-      say: near.length ? "Each of these teaches in a part of it." : "More than one fits.",
+      say: !near.length ? "More than one fits." : homes.both ? "Homes there are in two, one for the lower grades and one for the upper." : homes.mixed ? "Some homes there are in one of these, and others in two." : "Each of these teaches in a part of it.",
       choose: list,
       more: [],
     };

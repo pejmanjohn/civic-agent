@@ -1,8 +1,13 @@
-/* "57 cents" stood on Austin's page. The council wanted it, voters turned it down on November 4, 2025, and the state's list still had it. */
+/* "57 cents" stood on Austin's page. The council wanted it, voters turned it down on November 4, 2025, and the state's list still had it. Then all 254
+   counties' own lists were held against the state's, and more came out. */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { correctCard, corrected, noteOn, seen, turnedDown } from "../src/corrected.ts";
+import { topicOf } from "../src/asks.ts";
+import { correctCard, corrected, heldBack, heldRow, heldSQL, instead, nobodyCompared, noteOn, seen } from "../src/corrected.ts";
+import { settled } from "../../site/src/country/settled.ts";
+import compared from "../../registry/compared/tx-taxes-2025.json" with { type: "json" };
 
 const RATE = "tx/taxes/rate";
 /** `loaded`: with the column that only the loader adds. */
@@ -16,12 +21,12 @@ function texas({ austin = 0.574017, loaded = true } = {}) {
     "INSERT INTO figures (government_id,measure_id,category,period_type,period,value,status,data_through) VALUES (?,?,'','tax_year',?,?,'provisional','')",
   );
   for (const row of [
-    ["tx/austin", RATE, "2025", austin],
+    ...(austin === null ? [] : [["tx/austin", RATE, "2025", austin]]),
     ["tx/austin", RATE, "2024", 0.574017],
     ["tx/austin", "tx/taxes-sales-rates/rate", "2025", 0.574017],
     ["tx/anna", RATE, "2025", 0.574017],
     ["tx/schools/coupland", RATE, "2025", 1.1922],
-    ["tx/schools/la-vernia", RATE, "2025", 1.0519],
+    ["tx/schools/shamrock", RATE, "2025", 0.7352],
     ["tx/schools/aransas-pass", RATE, "2025", 0.8088],
   ])
     add.run(...row);
@@ -78,15 +83,46 @@ test("every way to write a question works, also somebody's own", () => {
 
 test("whoever asks for the number gets the reason with it", () => {
   const [{ note }] = noteOn("tx/austin", RATE, "2025", 0.524017);
-  assert.match(note, /^Voters turned down 0\.574017 on November 4, 2025, .* Ordinance 20251120-006/);
-  assert.equal(turnedDown("tx/austin", RATE, "2025", 0.524017).was, 0.574017);
+  assert.equal(
+    note,
+    "Voters turned down $0.574017 on November 4, 2025. The state’s own list still has that rate. Source: City of Austin, Ordinance 20251120-006, https://services.austintexas.gov/edims/document.cfm?id=463632",
+  );
+  assert.equal(instead("tx/austin", RATE, "2025", 0.524017).was, 0.574017);
   for (const other of [
     ["tx/austin", RATE, "2025", 0.6],
     ["tx/austin", RATE, "2026", 0.524017],
     ["tx/anna", RATE, "2025", 0.574017],
-    ["tx/schools/la-vernia", RATE, "2025", 1.0519],
+    ["tx/schools/shamrock", RATE, "2025", 0.7352],
   ])
     assert.deepEqual(noteOn(...other), [], other.join());
+});
+
+test("voters are only named where they voted, and a reason only where a paper has it", () => {
+  const said = (id, value) => instead(id, RATE, "2025", value).said;
+  assert.equal(said("tx/cameron-county", 0.424393), "The state’s own list has $0.474158. This one is from the Cameron Appraisal District.");
+  assert.equal(said("tx/schools/huffman", 1.0637), "The state’s own list has $1.0737, the rate of 2024. This one is from the Harris County Tax Office.");
+  assert.equal(said("tx/silsbee", 0.449171), "The state’s own list has $0.309006, which is Kountze’s rate. This one is from the Hardin County Appraisal District.");
+  assert.match(said("tx/hardin-county", 0.496965), / This one is from Hardin County, order of August 26, 2025\.$/);
+  assert.match(said("tx/live-oak-county", 0.55474), / This one is from Live Oak County, order of September 26, 2025\.$/);
+  assert.equal(said("tx/schools/maypearl", 0.9403), "Voters turned down $0.9698 on November 4, 2025. The state’s own list still has that rate.");
+});
+
+/** The live record, so that a slip of the finger here can't pass: each number we replace is the one that the record has. */
+test("what is replaced is what the record says, and every new rate has its paper", () => {
+  const record = new Map(readFileSync("../places/tx/taxes/figures.csv", "utf8").split("\n").map((line) => line.split(",")).map((r) => [r[0], Number(r[5])]));
+  const db = texas({ austin: null });
+  const add = db.prepare("INSERT INTO figures (government_id,measure_id,category,period_type,period,value,status,data_through) VALUES (?,?,'','tax_year','2025',?,'provisional','')");
+  db.exec("DELETE FROM figures");
+  for (const [id, value] of record) if (value && id.startsWith("tx/")) add.run(id, RATE, value);
+  const now = new Map(all(db, "SELECT government_id id,value FROM figures WHERE measure_id=? AND period='2025'", RATE).map((r) => [r.id, r.value]));
+  const changed = [...record].filter(([id, value]) => value && now.get(id) !== value);
+  const gone = changed.filter(([id]) => !now.has(id)).map(([id]) => id);
+  assert.equal(changed.length, 49);
+  assert.deepEqual(gone.sort(), ["aransas-pass", "presidio", "shamrock"].map((s) => "tx/schools/" + s));
+  for (const [id, was] of changed.filter(([id]) => now.has(id))) {
+    const found = instead(id, RATE, "2025", now.get(id));
+    assert.ok(found.was === was && /^https:\/\/\S+$/.test(found.source.url) && found.source.name, id);
+  }
 });
 
 test("the database is asked no harder than before", () => {
@@ -122,7 +158,7 @@ test("the line on a place's card is right, too", () => {
   });
   assert.equal(correctCard(card("tx/austin", "57 cents" + TAIL)).squares.taxes.say.answer, "52 cents" + TAIL);
   assert.equal(correctCard(card("tx/schools/coupland", "$1.19" + TAIL)).squares.taxes.say.answer, "$1.16" + TAIL);
-  assert.deepEqual(correctCard(card("tx/schools/la-vernia", "$1.05" + TAIL)).squares.taxes, { own: "loaded" });
+  assert.deepEqual(correctCard(card("tx/schools/shamrock", "74 cents" + TAIL)).squares.taxes, { own: "loaded" });
   for (const same of [
     card("tx/anna", "57 cents" + TAIL),
     card("tx/austin", "58 cents" + TAIL),
@@ -130,4 +166,65 @@ test("the line on a place's card is right, too", () => {
     { id: "tx/austin", squares: {} },
   ])
     assert.equal(correctCard(same), same);
+});
+
+const NOBODY = "This is the state’s list. We haven’t compared it with the county’s own.";
+test("a rate that nobody held against the county's paper says so, and stops when somebody did", async () => {
+  const record = new Map(readFileSync("../places/tx/taxes/figures.csv", "utf8").split("\n").map((line) => line.split(",")).map((r) => [r[0], Number(r[5])]));
+  const [one] = compared.ids, open = [...record.keys()].filter((id) => /^tx\/(?!schools\/)/.test(id) && nobodyCompared(id, RATE, "2025"));
+  assert.equal(new Set(compared.ids).size, compared.ids.length);
+  for (const id of compared.ids) assert.ok(record.get(id) >= 0 && !id.startsWith("tx/schools/") && !instead(id, RATE, "2025", record.get(id)), id);
+  assert.ok(open.length > 1000 && !open.includes(one));
+  assert.equal(nobodyCompared(open[0], RATE, "2025"), NOBODY);
+  assert.equal(nobodyCompared(one, RATE, "2025"), undefined);
+  // Next year's list is another one, and nobody has looked at it.
+  assert.equal(nobodyCompared(one, RATE, "2026"), NOBODY);
+  // These have their own sentence or were held against another office's list.
+  for (const id of ["tx/austin", "tx/schools/dallas"]) assert.equal(nobodyCompared(id, RATE, "2025"), undefined, id);
+  assert.equal(nobodyCompared(open[0], "tx/taxes-sales-rates/rate", "2025"), undefined);
+  assert.equal(nobodyCompared("nj/newark", "nj/taxes/rate", "2025"), undefined);
+  assert.deepEqual(noteOn(open[0], RATE, "2025", record.get(open[0])), [{ kind: "context", note: NOBODY }]);
+  assert.deepEqual(noteOn(one, RATE, "2025", record.get(one)), []);
+  const answer = async (id) => {
+    const f = { measure: RATE, category: "", unit: "percent", value: record.get(id), period: "2025", period_type: "tax_year" };
+    const b = { id, kind: id.endsWith("-county") ? "county" : "city", name: "Here", place: { stateName: "Texas" }, all: (m) => (m === RATE ? [f] : []), last: () => f, at: () => undefined };
+    return topicOf.get("tax-rate").tell(b).line;
+  };
+  const county = open.find((id) => id.endsWith("-county"));
+  assert.ok((await answer(county)).startsWith(`${NOBODY} It is only what the county itself charges.`));
+  assert.doesNotMatch(await answer("tx/travis-county"), /compared/);
+});
+
+/** Nine counties charged less or more in 2024 than the state's list makes of their rate. */
+test("an amount that the county's own rate contradicts is told by nobody", () => {
+  const facts = (id, amount, share, through = "2024-12-31") => [
+    { id: "opening", say: "Who taxes people here?", through: "2026-06-30" },
+    { id: "property-tax", say: `It charged ${amount}.`, short: amount, through },
+    { id: "receipt", say: `It got ${share}.`, short: share, through },
+  ];
+  const left = (id, ...f) => settled(facts(id, ...f), [], { id, kind: "county", population: 57000 }).map((f) => f.id);
+  assert.deepEqual(left("tx/hardin-county", "$29.8 million", "37 cents"), ["opening"]);
+  assert.deepEqual(left("tx/cameron-county", "$153 million", "26 cents"), ["opening"]);
+  // Another county, the right amount once it is there, or another year.
+  const every = ["opening", "property-tax", "receipt"];
+  assert.deepEqual(left("tx/baylor-county", "$29.8 million", "37 cents"), every);
+  assert.deepEqual(left("tx/hardin-county", "$26 million", "34 cents"), every);
+  assert.deepEqual(left("tx/hardin-county", "$29.8 million", "37 cents", "2025-12-31"), every);
+  assert.ok(heldBack("tx/webb-county", { id: "receipt", short: "24 cents", through: "2024-12-31" }));
+});
+
+test("the same amounts are in no list and no ranking, and the others stay", () => {
+  const LEVIED = "us/taxes-who-gets-it/levied", row = { measure_id: LEVIED, category: "County", period: "2024", value: 29837053 };
+  assert.ok(heldRow("tx/hardin-county", row));
+  for (const other of [{ category: "Schools" }, { period: "2025" }, { value: 26045000 }, { measure_id: "us/spending-governments/revenue" }])
+    assert.ok(!heldRow("tx/hardin-county", { ...row, ...other }), JSON.stringify(other));
+  assert.ok(!heldRow("tx/harris-county", row));
+  assert.equal(heldSQL("us/spending-governments/revenue"), "");
+  const db = new DatabaseSync(":memory:");
+  db.exec(`CREATE TABLE p (id TEXT); CREATE TABLE o (value REAL); CREATE TABLE c (category TEXT); CREATE TABLE d (period TEXT);
+    INSERT INTO p VALUES ('tx/hardin-county'); INSERT INTO o VALUES (29837053),(26045000); INSERT INTO c VALUES ('County'),('Schools'); INSERT INTO d VALUES ('2024'),('2025')`);
+  assert.deepEqual(
+    db.prepare(`SELECT o.value,c.category,d.period FROM p,o,c,d WHERE ${heldSQL(LEVIED)}`).all().map((r) => Object.values(r)),
+    [[29837053, "County", "2024"]],
+  );
 });

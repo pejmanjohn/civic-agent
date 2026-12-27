@@ -6,7 +6,7 @@ import { esc } from './words.ts';
 export interface Line { name: string; who: string; amount: number; cents: number; /** The one in blue: city hall's, or the county's own on its slip. */ hall?: true }
 export interface Receipt {
   /** A town divides its own bill. A county divides $100, and never says "your bill". */
-  of: 'town' | 'county' | 'state'; /** Dollars spent for each resident, in place of tax. */ spends?: true; /** The bill is what homeowners told the Census Bureau, not the state's own average. */ estimate?: true; total: number; each: string; lines: Line[]; foot: string; /** One line at the foot of the paper. */ small: string; /** How the numbers were worked out, behind one tap. */ how?: string; by: string; year: string; url: string;
+  of: 'town' | 'county' | 'state'; /** Dollars spent for each resident, in place of tax. */ spends?: true; /** The bill is what homeowners told the Census Bureau, not the state's own average. */ estimate?: true; total: number; each: string; lines: Line[]; foot: string; /** One line at the foot of the paper. */ small: string; /** How the numbers were worked out, behind one tap. */ how?: string; by: string; /** The year in which it is due, where that is another one. */ due?: string; year: string; url: string;
   /** For a town, the middle one of the towns like it in its state. For a county, all of its state together. */
   beside?: { who: string; n: number; middle: number } | { who: string; whole: number };
 }
@@ -18,10 +18,10 @@ const paper = (facts: Fact[], id: 'receipt' | 'who-spends') => facts.find((f) =>
 /** A county's slip on the page of one of its towns. Somebody who opens their town asks what city hall gets, so there that line is
     the one in blue, with the sentence about it. The data has the county's own page in mind. */
 function forTown(r: Receipt): Receipt {
-  const halls = r.lines.find((l) => l.name === 'City halls');
+  const halls = r.lines.find((l) => l.name === 'City halls' || l.name === 'Cities and towns');
   if (!halls) return r;
   const much = halls.cents ? `${halls.cents} cent${halls.cents === 1 ? '' : 's'}` : 'less than a cent';
-  return { ...r, beside: undefined, foot: `City halls ${r.spends ? 'spent' : 'got'} ${much} of every dollar.`, lines: r.lines.map((l) => ({ ...l, hall: l === halls || undefined })) };
+  return { ...r, beside: undefined, foot: `${halls.name} ${r.spends ? 'spent' : 'got'} ${much} of every dollar.`, lines: r.lines.map((l) => ({ ...l, hall: l === halls || undefined })) };
 }
 
 /** The slip of a city, a town or a county: its own, or else its county's, or else its state's. Other kinds of places have none. */
@@ -33,10 +33,12 @@ export function slipOf({ card, facts, stateName, counties, countySlips, stateSli
   return state && { ...theirs, name: stateName, state: '', receipt: state };
 }
 
+/** "2025", or "2023 taxes, due in 2024". */
+const when = (r: Receipt, what = '') => `${r.year}${what}${r.year && r.due ? `, due in ${r.due}` : ''}`;
 const hundred = (r: Receipt) => r.of !== 'town' && r.total === 100 && !r.spends;
 export const money = (r: Receipt, v: number) => (r.total === 100 && !r.spends ? `$${v.toFixed(2)}` : `$${v.toLocaleString('en-US')}`);
 /** A state's number is easily quoted as its largest city's, so the slip says whose it is. A county's begins with its name. */
-export const whose = (s: Slip) => (s.receipt.of !== 'town' && !s.receipt.spends && !s.receipt.foot.startsWith(s.name) ? `In all of ${s.name}, ${/^City /.test(s.receipt.foot) ? 'c' + s.receipt.foot.slice(1) : s.receipt.foot}` : s.receipt.foot);
+export const whose = (s: Slip) => (s.receipt.of !== 'town' && !s.receipt.spends && !s.receipt.foot.startsWith(s.name) ? `In all of ${s.name}, ${/^Cit(?:y|ies) /.test(s.receipt.foot) ? 'c' + s.receipt.foot.slice(1) : s.receipt.foot}` : s.receipt.foot);
 /** "City hall got **11 cents** of every dollar." */
 const footed = (foot: string) => esc(foot).replace(/less than a cent|every cent|nothing|\d+ cents?/, '<b>$&</b>');
 /** One bar for each cent, in the order of the lines. True is the one in blue. */
@@ -69,7 +71,7 @@ export function slip(s: Slip): string {
 }
 
 /** "Illinois. 2025 taxes", under the name. A county's slip comes to $100, and without a word on top that looks like somebody's bill. */
-export const under = (s: Slip) => [s.asked ? `The whole ${s.receipt.of}, not only ${s.asked}` : s.state, hundred(s.receipt) ? `Of every $100 of property tax${s.receipt.year && `, ${s.receipt.year}`}` : s.receipt.year && (s.receipt.spends ? `Spent in ${s.receipt.year}, for each resident` : `${s.receipt.estimate ? 'Estimate, ' : ''}${s.receipt.year}${s.asked ? '' : ' taxes'}`)].filter(Boolean).join('. ');
+export const under = (s: Slip) => [s.asked ? `The whole ${s.receipt.of}, not only ${s.asked}` : s.state, hundred(s.receipt) ? `Of every $100 of property tax${s.receipt.year && `, ${when(s.receipt)}`}` : s.receipt.year && (s.receipt.spends ? `Spent in ${s.receipt.year}, for each resident` : `${s.receipt.estimate ? 'Estimate, ' : ''}${when(s.receipt, s.asked ? '' : ' taxes')}`)].filter(Boolean).join('. ');
 
 /** "the State Comptroller", and "Maricopa County and Pima County" without it. */
 export const ofThe = (by: string) => (/^(?:[A-Z]\w+ )+County(?: and|,|$)/.test(by) ? '' : 'the ');

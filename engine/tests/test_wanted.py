@@ -251,6 +251,28 @@ class Wanted(unittest.TestCase):
         self.assertEqual(says[0], "Boise’s council: who sits on it, and how each one voted")
         self.assertTrue(len(says) > 1 and all(s.startswith("Who decides for ") for s in says[1:]), says)
 
+    def test_what_waits_is_handed_to_nobody(self):
+        """The state's list for Texas keeps rates that voters turned down, so the job "add 2024" would have brought in more of them."""
+        rates, records_ = {**ROW, "source": "id/taxes", "record": "taxes", "years": "2024-2025"}, dict(loaded=[("id/taxes", "id", "taxes")])
+        questions = [dict(id="up", pieces=("id/taxes",), periods=2)]
+        self.folder("id/taxes", [("id/boise", 2025, 1)], next="2027-01-01")
+        jobs = lambda made: {i["id"] for name in ("first", "sets", "files", "due", "dated") for i in made["keep/index"][name]} | {i["id"] for i in made["id"] if i["kind"] == "update"}
+        self.assertIn("id/taxes", jobs(self.build([rates], questions=questions, **records_)))
+        with mock.patch.object(wanted, "waits", lambda: {"id/taxes": "Because."}):
+            made = self.build([rates], questions=questions, live={"newer": [{"id": "id/taxes", "file": "https://tax.idaho.gov/2026.xlsx"}]}, **records_)
+        self.assertNotIn("id/taxes", jobs(made))
+        self.assertEqual([s["have"] for s in made["sets"]], [0], "And the question still says that it isn't answered.")
+        # A file that nobody has brought in yet waits in the same way.
+        with mock.patch.object(wanted, "waits", lambda: {"id/spending": "Because."}):
+            made = self.build([{**ROW, "source": "id/spending", "record": "spending"}, {**ROW, "source": "id/audits", "record": "audits"}])
+        found = {i["id"] for name in ("first", "sets", "files", "finds") for i in made["keep/index"][name]} | {i["id"] for i in made["id"]}
+        self.assertTrue("id/audits" in found and "id/spending" not in {i["id"] for i in made["id"] if i["file"]}, found)
+
+    def test_each_record_that_waits_is_there_and_says_why(self):
+        for id, why in wanted.waits().items():
+            self.assertTrue(wanted.named(id) or (source.PLACES / id / "source.json").is_file(), id)
+            self.assertTrue(why.endswith(".") and len(why) > 40, id)
+
     def test_what_the_weekly_job_left_open_is_due_now(self):
         loaded = [("id/boise/budget", "id/boise", "budget"), ("id/nampa/budget", "id/nampa", "budget")]
         made = self.build(loaded=loaded, live={"newer": [{"id": "id/nampa/budget", "file": "https://nampa.example/2028.pdf"}]})["keep/index"]

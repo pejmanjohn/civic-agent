@@ -1,0 +1,4 @@
+{
+  "tx/taxes": "The state’s list keeps rates that voters turned down in November, and it can differ from what a county’s own list says. Hold a new year against the counties’ lists and the Texas Education Agency before it comes in.",
+  "tx/taxes-who-gets-it": "It is made from the same list as tx/taxes, so it waits for the same reason. For 2024 nine counties have another rate there than in their own paper, most of them because a part such as the road rate is counted twice. The nine are in mcp/src/corrected.ts."
+}

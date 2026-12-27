@@ -3,8 +3,10 @@ import type { RiseFact } from "../../site/src/country/rise.ts";
 import { Amount, trust } from "../../site/src/country/checked.ts";
 import { lines, settled } from "../../site/src/country/settled.ts";
 import { withoutPayOfOne } from "./alone.ts";
+import { billsRight } from "./bills.ts";
 import { withoutLost, type Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
+import { systemOf } from "./systems.ts";
 import { keeping } from "./kept.ts";
 import { termDay } from "../../site/src/country/seats.ts";
 import { parishOf, served } from "./parish.ts";
@@ -12,6 +14,8 @@ import type { Kind } from "./subjects.ts";
 import type { Laws, Plan } from "./taxes.ts";
 import type { Period } from "./wording.ts";
 import { nothing } from "./steady.ts";
+import { countedAnew } from "./counted.ts";
+import { filledIn } from "./unsure.ts";
 import type { Charges } from "./charged.ts";
 import { ownSpending } from "./own-spending.ts";
 
@@ -307,6 +311,9 @@ export class Book {
       .filter((n) => n.kind === "series_break" && n.measure === measure && n.category === category)
       .sort((a, b) => a.period.localeCompare(b.period))
       .at(-1);
+    // Two marks can be on one count: the publisher's, and the day on which another district joined. One after the newest number changes nothing yet.
+    const anew = countedAnew(this.id, measure);
+    if (anew && anew.from > (last?.period ?? "") && this.all(measure, category).some((f) => f.period >= anew.from)) return anew;
     return { from: last?.period ?? "", why: last?.note ?? "" };
   }
   fact(id: string) {
@@ -461,7 +468,6 @@ export class Book {
       const f = this.asked ? this.pick(list) : (done.at(-1) ?? list.at(-1));
       return f && { f };
     }
-    const what = name === "revenue" ? "Money in" : "Spending";
     const list = all;
     const asked = this.asked && list.findLast((f) => inYear(f, this.asked!));
     if (this.asked && !asked) this.missed = true;
@@ -469,8 +475,8 @@ export class Book {
     if (!year) return;
     const f = list.find((x) => x.period === year);
     if (!f || !some(f)) return { hole: year };
-    // One line can be reported inside a total that mostly wasn't.
-    return f.status === "estimated" && this.guessed(year, what) ? { f, soft: true } : { f };
+    // One line can be reported inside a total that mostly wasn't, and the other way around. Each has its own mark.
+    return filledIn(f) ? { f, soft: true } : { f };
   }
   debt(): { f: Figure; soft?: true } | { hole: string } | undefined {
     const measure = money + "debt";
@@ -489,7 +495,7 @@ export class Book {
     const year = f?.period ?? this.edition();
     if (!year) return;
     if (!f || f.value < 1000) return { hole: year };
-    return this.guessed(f.period, "Debt") ? { f, soft: true } : { f };
+    return filledIn(f) ? { f, soft: true } : { f };
   }
   source(measure: string): Source | undefined {
     const id = measure.split("/").slice(0, 2).join("/");
@@ -538,7 +544,12 @@ async function rows(db: D1Database, id: string): Promise<Rows | undefined> {
     figures: sorted(withoutPayOfOne(figures.results.filter((f) => !SPENT.has(f.k)), (f) => f.measure)),
     spent: sorted<Spent>([...lines(spent, who), ...built]),
     notes: notes.results,
-    facts: settled<Fact>(JSON.parse(facts.results[0]?.json ?? "[]"), spent, who),
+    facts: settled<Fact>(
+      JSON.parse(billsRight(id, facts.results[0]?.json ?? "[]")),
+      spent,
+      who,
+      figures.results.filter(filledIn).map((f) => `${f.measure}|${f.category}|${f.through}`),
+    ),
   };
 }
 /** The state's own numbers under the national names, and what only it has under its own. */
@@ -642,8 +653,7 @@ export async function open(env: Databases, id: string, city = "", asked?: Period
   const system =
     mine.figures.has("services-schools/students|") || wide
       ? undefined
-      : ((city ? systems.find((s) => s.name.toLowerCase().startsWith(city.toLowerCase())) : undefined) ??
-        systems[0]);
+      : systems.find((s) => s.name === systemOf(systems.map((x) => x.name), city, here.place.id));
   const book = new Book(
     here,
     home,
