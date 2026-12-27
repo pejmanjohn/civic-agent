@@ -136,9 +136,9 @@ if (process.env.WIDE) {
     /* 2. Nobody is the only one who isn't, and everybody is named. */
     if (/\bruns the schools (?:here|in )|^The schools in .* are /.test(`${sentence_} ${plainly}`) && several) wrong('the only one, and it isn’t', `${id}: ${sentence_} (${districts})`);
     if (several) for (const [who_, , name = ''] of names_[id] ?? []) { const title = name || (who_ && plain(who_)); if (!info.has(who_) && who_) continue; if (!sentence_.includes(title)) wrong('somebody teaches there and isn’t named', `${id}: ${title}, and /ask says "${sentence_}"`); if (!plainly.includes(title)) wrong('somebody teaches there and isn’t named', `${id}: ${title}, and not on its page`); }
-    /* 3. "Most homes" only when it is more than half of the people. */
-    const most = /^Most homes in .+? are in (.+?)\. Some/.exec(sentence_)?.[1], people = theirs.reduce((n, [, x]) => n + Number(x), 0);
-    if (most && theirs[0][1] * 2 <= people && !theirs.slice(1).every(([lea]) => runner.get(lea) === top)) wrong('most homes, and it isn’t', `${id}: ${sentence_} (${districts})`);
+    /* 3. "Most people" only when it is more than half of the people. */
+    const most = /^Most people in .+? belong to (.+?)\. Some/.exec(sentence_)?.[1], people = theirs.reduce((n, [, x]) => n + Number(x), 0);
+    if (most && theirs[0][1] * 2 <= people && !theirs.slice(1).every(([lea]) => runner.get(lea) === top)) wrong('most people, and it isn’t', `${id}: ${sentence_} (${districts})`);
   }
 
   /* Every town of the state in which people live in more than one district: its page names each of them, in sight or one touch away, and calls none the only one. */
@@ -150,11 +150,11 @@ if (process.env.WIDE) {
     if (!room) { seen.silent++; continue; }
     seen.shared++;
     for (const [who_, , name = ''] of parts) { const title = who_ === id ? 'own school system' : name ? (who_ ? name : unlisted(name)) : info.has(who_) ? plain(who_) : undefined; if (title && !text.includes(title)) wrong('somebody teaches there and isn’t named', `${id}: ${title}, and not on its page (${lines(id).shared ?? 'nothing'})`.slice(0, 400)); }
-    /* What the sentence says of each: which grades it has, and whether most homes are in it. */
+    /* What the sentence says of each: which grades it has, and whether most people live in it. */
     const say = lines(id).shared ?? '', grades_ = (title, g) => parts.filter(([w, , x = '', y]) => (x || (info.has(w) ? plain(w) : '')) === title && (!y || y === g)).reduce((n, [, x]) => n + x, 0), all_ = Math.max(...['lower', 'upper'].map((g) => parts.filter(([, , , y]) => !y || y === 'all' || y === g).reduce((n, [, x]) => n + x, 0)));
-    const only_ = /^(.+?) has only the (lower|upper) grades\./.exec(say), most_ = /^(Most|Some) homes in .+? are in (.+?)\.(?: |$)/.exec(say);
+    const only_ = /^(.+?) has only the (lower|upper) grades\./.exec(say), most_ = /^(Most|Some) people in .+? belong to (.+?)\.(?: |$)/.exec(say);
     if (only_ && grades_(only_[1], only_[2] === 'lower' ? 'upper' : 'lower')) wrong('has only these grades, and it has more', `${id}: ${say.slice(0, 300)}`);
-    if (most_ && !/ or | and [A-Z]/.test(most_[2])) { const n_ = Math.min(grades_(most_[2], 'lower'), grades_(most_[2], 'upper')); if (n_ && n_ * 2 > all_ !== (most_[1] === 'Most')) wrong('most homes, and it isn’t', `${id}: ${say.slice(0, 200)} (${n_} of ${all_})`); }
+    if (most_ && !/ or | and [A-Z]/.test(most_[2])) { const n_ = Math.min(grades_(most_[2], 'lower'), grades_(most_[2], 'upper')); if (n_ && n_ * 2 > all_ !== (most_[1] === 'Most')) wrong('most people, and it isn’t', `${id}: ${say.slice(0, 200)} (${n_} of ${all_})`); }
     if (/\bruns the schools here|\bEvery home here\b/.test(room.replace(/<[^>]+>/g, '')) && parts.every(([, , , g]) => !g)) wrong('the only one, and it isn’t', id);
   }
 

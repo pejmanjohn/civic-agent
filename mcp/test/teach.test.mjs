@@ -23,12 +23,12 @@ const of = (id, name) => runByCounty(db, { id, name });
 
 test("a town that several school systems share has all of them named, and none is called the only one", async () => {
   const say = async (id, name) => (await of(id, name)).say;
-  assert.equal(await say("nc/long-view", "Long View"), "Most homes in Long View are in Hickory Public Schools. Some are in Burke County Schools.");
-  assert.equal(await say("nc/kannapolis", "Kannapolis"), "Most homes in Kannapolis are in Kannapolis City Schools. Some are in Cabarrus County Schools and Rowan-Salisbury Schools.");
+  assert.equal(await say("nc/long-view", "Long View"), "Most people in Long View belong to Hickory Public Schools. Some belong to Burke County Schools.");
+  assert.equal(await say("nc/kannapolis", "Kannapolis"), "Most people in Kannapolis belong to Kannapolis City Schools. Some belong to Cabarrus County Schools and Rowan-Salisbury Schools.");
   // The city's own system comes first, though more people live in the county's.
   assert.equal(await say("nc/asheville", "Asheville"), "Homes in Asheville are in two school systems: Buncombe County Schools and Asheville City Schools. This is about Asheville City Schools.");
-  assert.equal(await say("nc/jacksonville", "Jacksonville"), "Most homes in Jacksonville are in Onslow County Schools. Some are in Camp Lejeune Schools.");
-  assert.equal(await say("tn/south-pittsburg", "South Pittsburg"), "Most homes in South Pittsburg are in Marion County’s school system. Some are in Richard City Special School District.");
+  assert.equal(await say("nc/jacksonville", "Jacksonville"), "Most people in Jacksonville belong to Onslow County Schools. Some belong to Camp Lejeune Schools.");
+  assert.equal(await say("tn/south-pittsburg", "South Pittsburg"), "Most people in South Pittsburg belong to Marion County’s school system. Some belong to Richard City Special School District.");
   assert.match(await say("tn/franklin", "Franklin"), /^Homes in Franklin are in two school systems: Williamson County’s school system and Franklin Special School District, which has only the lower grades\. This is about Franklin/);
   assert.deepEqual([(await of("nc/asheville", "Asheville")).shared, (await of("nc/asheville", "Asheville")).city], [true, "Asheville City Schools"]);
 });

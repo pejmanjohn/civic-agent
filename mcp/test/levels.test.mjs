@@ -38,24 +38,24 @@ test("a grade school district and a high school district over the same homes are
 
 test("where most people live comes first, and everybody else's district has its name", () => {
   // Parker's page named the two districts of six people, and not the one of 3,414.
-  assert.deepEqual(told("az/parker"), [["", "Parker Unified School District", "Most homes here are in this one.", "Some are in two: Bouse Elementary District for the lower grades and Bicentennial Union High School District for the upper grades."]]);
+  assert.deepEqual(told("az/parker"), [["", "Parker Unified School District", "Most people here belong to this one.", "Some live in two: Bouse Elementary District for the lower grades and Bicentennial Union High School District for the upper grades."]]);
   assert.deepEqual(mainOnes(lived("az/parker")).map((d) => d.id), ["az/schools/parker"]);
   // 1,405 people of Downers Grove live in two districts for all grades that have a twentieth of its land.
   const [lower, upper] = told("il/downers-grove");
-  assert.deepEqual(lower.slice(0, 4), ["for the lower grades", NAME.d58, `Most homes here are ${TWO}`, "Some are in Lisle Community Unit School District 202 or Westmont Community Unit School District 201, for all grades."]);
-  assert.match(lower[4], /^For these grades, some homes here are in Darien School District 61, Woodridge School District 68, .+ or Lombard School District 44\.$/);
-  assert.deepEqual(upper, ["for the upper grades", NAME.d99, "For these grades, some homes here are in Glenbard Township High School District 87."]);
-  assert.match(theOthers("Downers Grove", lived("il/downers-grove"), "il/schools/downers-grove-grade"), new RegExp(`^${NAME.d58} has only the lower grades\\. For the upper grades, most homes in Downers Grove are in ${NAME.d99}, and some in Glenbard.* Some homes are in Lisle .+ or Westmont .+, for all grades\\.$`));
+  assert.deepEqual(lower.slice(0, 4), ["for the lower grades", NAME.d58, `Most people here live ${TWO}`, "Some belong to Lisle Community Unit School District 202 or Westmont Community Unit School District 201, for all grades."]);
+  assert.match(lower[4], /^For these grades, some people here belong to Darien School District 61, Woodridge School District 68, .+ or Lombard School District 44\.$/);
+  assert.deepEqual(upper, ["for the upper grades", NAME.d99, "For these grades, some people here belong to Glenbard Township High School District 87."]);
+  assert.match(theOthers("Downers Grove", lived("il/downers-grove"), "il/schools/downers-grove-grade"), new RegExp(`^${NAME.d58} has only the lower grades\\. For the upper grades, most people in Downers Grove belong to ${NAME.d99}, and some to Glenbard.* Some people belong to Lisle .+ or Westmont .+, for all grades\\.$`));
   assert.equal(everyHomes(lived("il/downers-grove"), "il/schools/community-high-school-district-99"), false);
-  assert.equal(toldShort(lived("il/downers-grove")), "Most homes there are in two, one for the lower grades and one for the upper. Some are in one for all grades.");
+  assert.equal(toldShort(lived("il/downers-grove")), "Most people there live in two, one for the lower grades and one for the upper. Some live in one for all grades.");
 });
 
 test("one office with both kinds of grades is one district for whoever has both from it", () => {
   // Santa Cruz's two are one office on the map of 2026. Billings teaches the upper grades of homes whose lower ones are Elysian's.
   assert.equal(lived("ca/santa-cruz").length, 1);
   const [billings] = told("mt/billings");
-  assert.deepEqual(billings.slice(0, 3), ["", "Billings Public Schools", "Most homes here are in this one."]);
-  assert.match(billings[3], /^Some are in two: Elysian Elementary School District, .+ for the lower grades and Billings Public Schools for the upper grades\.$/);
+  assert.deepEqual(billings.slice(0, 3), ["", "Billings Public Schools", "Most people here belong to this one."]);
+  assert.match(billings[3], /^Some live in two: Elysian Elementary School District, .+ for the lower grades and Billings Public Schools for the upper grades\.$/);
   // Halifax in Massachusetts runs its own up to the 6th grade.
   assert.equal(theOthers("Halifax", lived("ma/halifax-town"), "ma/halifax-town"), "The town’s own school system has only the lower grades. For the upper grades, homes in Halifax are in Silver Lake School District.");
 });
@@ -81,7 +81,7 @@ test("in every town each district is named, and \"every home\" stands only where
     }
     // "Most" is more than half.
     const top = groups_[0];
-    if (/^Most homes here are in this one/.test(top.lines[0] ?? "")) {
+    if (/^Most people here belong to this one/.test(top.lines[0] ?? "")) {
       most++;
       const people = (ds) => ds.reduce((n, d) => n + d.people, 0), of = (level) => people(here.filter((d) => d.level === level));
       assert.ok(2 * top.of[0].people > of("all") + Math.max(of("lower"), of("upper")), town);
@@ -94,8 +94,8 @@ test("in every town each district is named, and \"every home\" stands only where
 test("a district whose number ends in a letter ends its sentence", () => {
   // Crete's page said "Several school districts teach here" over the numbers of one, because the first sentence never ended.
   const [first, second] = sentences(toldAll("Crete", lived("il/crete")));
-  assert.equal(first, "Most homes in Crete are in Crete-Monee Community Unit School District 201-U, for all grades.");
-  assert.match(second, /^Some are in two school districts: /);
+  assert.equal(first, "Most people in Crete belong to Crete-Monee Community Unit School District 201-U, for all grades.");
+  assert.match(second, /^Some live in two school districts: /);
   assert.deepEqual(sentences("Homes are in District 201-U. Some are in St. Paul. John F. Kennedy lived in the U.S. Senate."), ["Homes are in District 201-U.", "Some are in St. Paul.", "John F. Kennedy lived in the U.S. Senate."]);
 });
 
@@ -152,5 +152,5 @@ test("a school district that is named after a county is no county", () => {
 
 test("a district that has all grades for some homes is never said to have only the upper ones", () => {
   const all = livedOf("ca/santa-rosa", [{ id: "ca/schools/a", name: "", people: 178, grades: "upper" }, { id: "ca/schools/a", name: "", people: 70, grades: "lower" }, { id: "ca/schools/b", name: "", people: 108, grades: "lower" }], [{ id: "ca/schools/a", name: "Santa Rosa City Schools" }, { id: "ca/schools/b", name: "Rincon Valley School District" }]);
-  assert.equal(theOthers("Santa Rosa", all, "ca/schools/a"), "Some homes in Santa Rosa are in Santa Rosa City Schools. Most are in two: Rincon Valley School District for the lower grades and Santa Rosa City Schools for the upper grades.");
+  assert.equal(theOthers("Santa Rosa", all, "ca/schools/a"), "Some people in Santa Rosa belong to Santa Rosa City Schools. Most live in two: Rincon Valley School District for the lower grades and Santa Rosa City Schools for the upper grades.");
 });

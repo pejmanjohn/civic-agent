@@ -63,7 +63,7 @@ export async function runByCounty(db: D1Database, town: { id: string; name: stri
     shared: true,
     say:
       main.people * 2 > everybody(all) && !main.part
-        ? `Most homes in ${here} are in ${main.name}. Some are in ${inWords(few)}.`
+        ? `Most people in ${here} belong to ${main.name}. Some belong to ${inWords(few)}.`
         : `Homes in ${here} are in ${NUMBER[each.length]} school systems: ${inWords(each.map(full))}. This is about ${main.name}.`,
   };
 }

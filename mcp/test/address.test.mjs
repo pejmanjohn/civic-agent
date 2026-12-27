@@ -490,7 +490,7 @@ test("the page to pass on is about the town", async () => {
   assert.equal(one.headers.get("x-robots-tag"), "noindex");
   const page = await one.text();
   assert.match(page, /at every front door in Columbus/);
-  assert.match(page.replace(/<[^>]+>/g, ""), /Most homes here are in this one\.\s*Some are in [^.]*Worthington City/);
+  assert.match(page.replace(/<[^>]+>/g, ""), /Most people here belong to this one\.\s*Some belong to [^.]*Worthington City/);
   assert.match(page, /href="\/oh\/schools\/worthington-city"/);
   assert.match(await (await get("/who/oh/columbus/schools/worthington-city")).text(), /Worthington City/);
   // Everybody in Mendota has both, the grade school district and the high school district. The page said "One of 2" until people there read it.
@@ -499,7 +499,7 @@ test("the page to pass on is about the town", async () => {
   assert.match(mendota, /The school district, for the lower grades Mendota Community Consolidated School District 289 .*Every home here is in two school districts, one for the lower grades and one for the upper\. .*The school district, for the upper grades Mendota Township High School District 280/);
   // In Tempe most homes are in two, and the page names the ones for everybody else.
   const tempe = (await (await get("/who/az/tempe")).text()).replace(/<\/?a\b[^>]*>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  assert.match(tempe, /for the lower grades Tempe School District Most homes here are in two school districts, .+ Some are in [^.]*Mesa Unified District[^.]*, for all grades\. .+for the upper grades Tempe Union High School District/);
+  assert.match(tempe, /for the lower grades Tempe School District Most people here live in two school districts, .+ Some belong to [^.]*Mesa Unified District[^.]*, for all grades\. .+for the upper grades Tempe Union High School District/);
   for (const path of [
     "/who/oh",
     "/who/zz/nowhere",

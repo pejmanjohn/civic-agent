@@ -25,7 +25,7 @@ export interface Home {
   soon?: Soon; /** The name of its state, and what it is in the Census Bureau's words. */ state: string; does?: string;
   /** The name of the school system that its answers about schools are from, where the county has two or three: "Asheville City Schools" on the page of Asheville, and the largest on
       the page of the county. */ system?: string; /** Where people of this town live in more than one school district, who
-      teaches there, in the words of /ask: "Most homes in Long View are in Hickory Public Schools. Some are in Burke County Schools." */ shared?: string;
+      teaches there, in the words of /ask: "Most people in Long View belong to Hickory Public Schools. Some belong to Burke County Schools." */ shared?: string;
   /** A county that runs only a few of the schools there (runsFew in mcp/src/book.ts). */ few?: true;
   /** Of a county that runs schools, its website: what a town's page has nothing on, it looks for there. */ web?: string;
   /** Answers whose number lies far from those of places like it, of the same kind and about its size. They never stand under a building. */ far?: string[];

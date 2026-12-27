@@ -1,6 +1,7 @@
 /* Which grades a school district has on its land, and who lives in which. Two districts can divide a town, and then a home has one of them. Or they lie on top of each other, one for
    the lower grades and one for the upper, and then every home has both and pays both. And some homes in the same town can be in a third one that has all grades. In December 2026 our
-   pages said "One of 2" for all of that, and then "every home" where 1,405 people of Downers Grove live in other districts. So people decide here, and never land: see teach.ts. */
+   pages said "One of 2" for all of that, and then "every home" where 1,405 people of Downers Grove live in other districts. So people decide here, and never land: see teach.ts.
+   And the words say "people", because that is what was counted: a prison can be most of a township's people and none of its homes. */
 import held from "../../registry/school-levels.json" with { type: "json" };
 import type { Teaches } from "./teach.ts";
 
@@ -117,15 +118,15 @@ export function toldAll(town: string, all: Lived[]): string {
   const both = inTwo(lower, upper, ",");
   if (!whole.length) return `${every ? `Every home in ${town} is` : `Homes in ${town} are`} in two school districts: ${both}.`;
   return most(...whole)
-    ? `Most homes in ${town} are in ${named(whole)}, for all grades. Some are in two school districts: ${both}.`
-    : `Most homes in ${town} are in two school districts: ${both}. Some are in ${named(whole)}, for all grades.`;
+    ? `Most people in ${town} belong to ${named(whole)}, for all grades. Some live in two school districts: ${both}.`
+    : `Most people in ${town} live in two school districts: ${both}. Some belong to ${named(whole)}, for all grades.`;
 }
 /** The same in one line, over a list of their names. */
 export function toldShort(all: Lived[]): string {
   const { lower, upper, whole, two, most, every } = by(all), PAIR = "one for the lower grades and one for the upper";
   if (!two || !lower.length || !upper.length) return "Each of these teaches in a part of it.";
   if (!whole.length) return `${every ? "Every home there is" : "Homes there are"} in two, ${PAIR}.`;
-  return most(...whole) ? `Most homes there are in one district for all grades. Some are in two, ${PAIR}.` : `Most homes there are in two, ${PAIR}. Some are in one for all grades.`;
+  return most(...whole) ? `Most people there live in one district for all grades. Some live in two, ${PAIR}.` : `Most people there live in two, ${PAIR}. Some live in one for all grades.`;
 }
 
 /** Somebody asked about the schools of a town and hears about one of its districts. This says who lives in it and names every other one: "Mendota Community Consolidated School District
@@ -138,9 +139,9 @@ export function theOthers(town: string, all: Lived[], id: string): string | unde
   if (!level) {
     const others = rest(whole), pair = two ? inTwo(lower, upper) : "";
     return [
-      `${most(one) ? "Most" : "Some"} homes in ${town} are in ${one.name}.`,
-      others.length && `${most(others[0]!) ? "Most" : "Some"} are in ${named(others)}.`,
-      pair && `${2 * two > two + whole.reduce((n, d) => n + d.people, 0) ? "Most" : "Some"} are in ${lower.length && upper.length ? "two: " : ""}${pair}.`,
+      `${most(one) ? "Most" : "Some"} people in ${town} belong to ${one.name}.`,
+      others.length && `${most(others[0]!) ? "Most" : "Some"} belong to ${named(others)}.`,
+      pair && `${2 * two > two + whole.reduce((n, d) => n + d.people, 0) ? "Most" : "Some"} ${lower.length && upper.length ? "live in two:" : "belong to"} ${pair}.`,
     ].filter(Boolean).join(" ");
   }
   const [theirs, other] = level === "lower" ? [upper, "upper" as const] : [lower, "lower" as const], same = rest(level === "lower" ? lower : upper), [first, ...more] = theirs;
@@ -148,13 +149,13 @@ export function theOthers(town: string, all: Lived[], id: string): string | unde
   if (first)
     say.push(
       !more.length
-        ? `For the ${other} grades, ${whole.length ? (most(first) ? "most homes" : "some homes") : "homes"} in ${town} are in ${first.name}.`
+        ? `For the ${other} grades, ${whole.length ? `${most(first) ? "most" : "some"} people in ${town} belong to` : `homes in ${town} are in`} ${first.name}.`
         : most(first)
-          ? `For the ${other} grades, most homes in ${town} are in ${first.name}, and some in ${named(more)}.`
+          ? `For the ${other} grades, most people in ${town} belong to ${first.name}, and some to ${named(more)}.`
           : `For the ${other} grades, homes in ${town} are in ${named(theirs)}, by address.`,
     );
-  if (same.length) say.push(most(same[0]!) ? `For the ${level} grades, most homes are in ${same[0]!.name}${same.length > 1 ? `, and some in ${named(same.slice(1))}` : ""}.` : `For the ${level} grades, some homes are in ${named(same)}.`);
-  if (whole.length) say.push(`${most(...whole) ? "Most" : "Some"} homes are in ${named(whole)}, for all grades.`);
+  if (same.length) say.push(most(same[0]!) ? `For the ${level} grades, most people belong to ${same[0]!.name}${same.length > 1 ? `, and some to ${named(same.slice(1))}` : ""}.` : `For the ${level} grades, some people belong to ${named(same)}.`);
+  if (whole.length) say.push(`${most(...whole) ? "Most" : "Some"} people belong to ${named(whole)}, for all grades.`);
   return say.join(" ");
 }
 
@@ -170,11 +171,11 @@ export function homesOf<T extends Lived>(all: T[]): Group<T>[] {
       if (!of.length) return [];
       const what = `The school district, ${forThe(level)}`, [first, ...more] = of as [T, ...T[]];
       if (more.length && !most(first)) return [{ what, of, lines: [BY_ADDRESS] }];
-      return [{ what, of: [first], lines: more.length ? [`For these grades, some homes here are in ${named(more)}.`] : [] }];
+      return [{ what, of: [first], lines: more.length ? [`For these grades, some people here belong to ${named(more)}.`] : [] }];
     });
     now[0]!.lines.unshift(
-      ...(pair ? [whole.length ? `Most homes here are ${TWO}` : every ? `Every home here is ${TWO}` : `Homes here are ${TWO}`] : whole.length ? ["Most homes here are in this one."] : []),
-      ...(whole.length ? [`Some are in ${named(whole)}, for all grades.`] : []),
+      ...(pair ? [whole.length ? `Most people here live ${TWO}` : every ? `Every home here is ${TWO}` : `Homes here are ${TWO}`] : whole.length ? ["Most people here belong to this one."] : []),
+      ...(whole.length ? [`Some belong to ${named(whole)}, for all grades.`] : []),
     );
     return now;
   }
@@ -183,7 +184,7 @@ export function homesOf<T extends Lived>(all: T[]): Group<T>[] {
     return [{
       what: "The school district",
       of: [first],
-      lines: all.length === 1 ? [] : ["Most homes here are in this one.", ...(more.length ? [`Some are in ${named(more)}.`] : []), ...(two ? [`Some are in ${pair ? "two: " : ""}${inTwo(lower, upper)}.`] : [])],
+      lines: all.length === 1 ? [] : ["Most people here belong to this one.", ...(more.length ? [`Some belong to ${named(more)}.`] : []), ...(two ? [`Some ${pair ? "live in two:" : "belong to"} ${inTwo(lower, upper)}.`] : [])],
     }];
   return two
     ? [{ what: "The school district", name: `One or two of ${all.length.toLocaleString("en-US")}`, of: [...whole, ...lower, ...upper] as T[], lines: [MIXED] }]

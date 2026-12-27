@@ -323,7 +323,7 @@ test("a city's schools are found under whatever name they have", async () => {
   const raleigh = await ask("students per teacher in Raleigh schools");
   assert.match(
     raleigh.summary,
-    /^Most homes in Raleigh are in Wake County Schools\. Some are in Durham Public Schools\. 15 for each full-time teacher, in fall 2025\./,
+    /^Most people in Raleigh belong to Wake County Schools\. Some belong to Durham Public Schools\. 15 for each full-time teacher, in fall 2025\./,
   );
   const asheville = await ask("is Asheville schools enrollment growing");
   assert.match(
@@ -332,7 +332,7 @@ test("a city's schools are found under whatever name they have", async () => {
   );
   assert.match(
     (await ask("Phoenix schools spending per student")).summary,
-    /^Most homes in Phoenix are in two school districts: Washington Elementary District, .* for the lower grades, and Phoenix Union High School District.* for the upper grades\. Some are in Paradise Valley Unified District, .* for all grades\. Which one do you mean\?/,
+    /^Most people in Phoenix live in two school districts: Washington Elementary District, .* for the lower grades, and Phoenix Union High School District.* for the upper grades\. Some belong to Paradise Valley Unified District, .* for all grades\. Which one do you mean\?/,
   );
   // Two that lie on top of each other are no choice between two parts of a town.
   assert.match(

@@ -112,7 +112,7 @@ test("a town's schools are the ones that teach there, and a name with Township i
   // The district called Lakewood is in another corner of Washington.
   const lakewood = await schools("Lakewood, Washington");
   assert.deepEqual([lakewood.ids, lakewood.runs.id], [["wa clover-park"], "wa/lakewood"]);
-  assert.equal(lakewood.runs.say, "Most homes in Lakewood are in Clover Park School District. Some are in Steilacoom Historical School District or Tacoma Public Schools.");
+  assert.equal(lakewood.runs.say, "Most people in Lakewood belong to Clover Park School District. Some belong to Steilacoom Historical School District or Tacoma Public Schools.");
   assert.equal(
     (await locate(DB_us, "Lakewood School District, Washington")).places[0].id,
     "wa/schools/lakewood",
