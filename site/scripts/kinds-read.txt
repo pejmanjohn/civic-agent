@@ -1496,6 +1496,7 @@ answer reading-over-time | No district or school gets a score from it.
 answer reading-over-time | The country's average was #.
 answer reading-over-time | The scale ends at #.
 answer reading-over-time | Worse.
+answer receipt | All property tax in # of the state's # counties.
 answer receipt | All property tax in the county, not one home's bill.
 answer receipt | All property tax in the state.
 answer receipt | An average home in this area.
@@ -2073,6 +2074,7 @@ answer water | They show # broken health rules in five years.
 answer water | They show no broken health rule and no missed test in five years.
 answer water | They show no broken health rule, but # test was missed or late, so nobody can be sure.
 answer water | They show no broken health rule, but # tests were missed or late, so nobody can be sure.
+answer water | Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report.
 answer water | What was wrong: …
 answer water | Your water bill says which system you have.
 answer water | … a defect that could let contamination in, not fixed by the deadline
@@ -2130,6 +2132,7 @@ answer water-over-time | They show # broken health rules in five years.
 answer water-over-time | They show no broken health rule and no missed test in five years.
 answer water-over-time | They show no broken health rule, but # test was missed or late, so nobody can be sure.
 answer water-over-time | They show no broken health rule, but # tests were missed or late, so nobody can be sure.
+answer water-over-time | Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report.
 answer water-over-time | What was wrong: …
 answer water-over-time | Your water bill says which system you have.
 answer water-over-time | … a defect that could let contamination in, not fixed by the deadline
@@ -3014,6 +3017,7 @@ fact tax-up | In X that went down #% from # to #.
 fact tax-up | In X the basic property tax rate is #%, and it stays there.
 fact tax-up | In X the taxed value of everything together went up #%, and the tax rate went down #%, from # to #.
 fact tax-up | It did in # of # states.
+fact tax-up | It's not the tax rate of X #-J.
 fact tax-up | It's not the tax rate of X #-J. That is about the same in the # bills as in the # bills.
 fact tax-up | It's not the tax rate of X #.
 fact tax-up | It's not the tax rate of X.
@@ -3174,6 +3178,7 @@ fact water | The X's map also puts part of X in the area of a water system calle
 fact water | The X's map also puts part of X in the area of water systems called X.
 fact water | The first began Month #, #, and the last ended Month #, #.
 fact water | The first began Month #, #.
+fact water | Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report.
 fact water | What was wrong: …
 fact water | Where a test was missed, the record can't say if the water met the limit.
 fact water | … # other kind
@@ -3266,6 +3271,7 @@ fact water-system | The X's files point to X.
 fact water-system | The X's map puts X in the area of a water system called X.
 fact water-system | The X's map puts X in the area of a water system called X. Nothing else in its files says that.
 fact water-system | The X's map puts X in the area of water systems called X.
+fact water-system | Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report.
 fact water-system | Where a test was missed, the record can't say if the water met the limit.
 fact water-systems | # of them broke a health rule from Month # to Month #, and # still has one open.
 fact water-systems | # of them broke a health rule from Month # to Month #, and # still have one open.
@@ -3285,6 +3291,7 @@ fact water-systems | One more missed a test or reported it late, so nobody can b
 fact water-systems | The X itself watches over it, and not a state.
 fact water-systems | The X itself watches over them, and not a state.
 fact water-systems | The X watches over most of them itself, and X over the rest.
+fact water-systems | Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report.
 fact water-systems | X has # water system for homes on X's record.
 fact water-systems | X has # water systems for homes on X's record.
 fact who-spends | City halls spent # and schools spent #.
@@ -4733,40 +4740,73 @@ row voted | How many people in X vote? #% of adult citizens. For all of X State 
 row voted | How many people in X vote? #% of adult citizens. For all of X it is #%. Month #
 row voted | How many people in X vote? #% of adult citizens. Month #
 row water | Has the drinking water in X broken health rules? # times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? # times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? # times in five years. To Month #
+row water | Has the drinking water in X broken health rules? # times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Eight times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Eight times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Eight times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Eight times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Eleven times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Eleven times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Eleven times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Eleven times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Five times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Five times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Five times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Five times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Four times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Four times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Four times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Four times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Nine times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Nine times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Nine times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Nine times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. But # test was missed or late. To Month #
+row water | Has the drinking water in X broken health rules? No, none in five years. But # test was missed or late. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. But # tests were missed or late. To Month #
+row water | Has the drinking water in X broken health rules? No, none in five years. But # tests were missed or late. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. To Month #
+row water | Has the drinking water in X broken health rules? No, none in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Once in five years, and it isn't settled yet. To Month #
+row water | Has the drinking water in X broken health rules? Once in five years, and it isn't settled yet. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Once in five years. To Month #
+row water | Has the drinking water in X broken health rules? Once in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Seven times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Seven times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Seven times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Seven times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Six times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Six times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Six times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Six times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Ten times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Ten times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Ten times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Ten times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Three times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Three times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Three times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Three times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Twelve times in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Twelve times in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Twelve times in five years. To Month #
+row water | Has the drinking water in X broken health rules? Twelve times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Twice in five years, and not all of them are settled. To Month #
+row water | Has the drinking water in X broken health rules? Twice in five years, and not all of them are settled. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Twice in five years. To Month #
+row water | Has the drinking water in X broken health rules? Twice in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water-system | Which water system serves X? The record doesn't say for sure. The X's files point to X. To Month #
 row water-system | Which water system serves X? The record doesn't say for sure. The X's map has X. To Month #
 row water-systems | Have the water systems of X broken health rules? # of # did in five years. To Month #
+row water-systems | Have the water systems of X broken health rules? # of # did in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water-systems | Have the water systems of X broken health rules? No, none of # in five years. To Month #
+row water-systems | Have the water systems of X broken health rules? No, none of # in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water-systems | Have the water systems of X broken health rules? No. It has one, and it didn't in five years. To Month #
+row water-systems | Have the water systems of X broken health rules? No. It has one, and it didn't in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water-systems | Have the water systems of X broken health rules? Yes. It has one, and it did in five years. To Month #
+row water-systems | Have the water systems of X broken health rules? Yes. It has one, and it did in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 search result | # full time in Month #.
 search result | # people in Month #.
 search result | # people lived in X, a town in X, in #.

@@ -6,6 +6,7 @@ import { billsRight } from '../../../mcp/src/bills.ts';
 import { heldBack } from '../../../mcp/src/corrected.ts';
 import { money } from './amounts.ts';
 import { Amount, amountOf, caution, DISAGREE, HUGE, trust, type Item, type Sized } from './checked.ts';
+import { CLAIMS, withLead } from './lead.ts';
 import { INSIDE, most, OTHER, type Part } from './most.ts';
 import { seated } from './seats.ts';
 import type { Card, Fact, Kind } from './types.ts';
@@ -109,6 +110,8 @@ function whose<F extends Told>(f: F, { id, kind }: Who): F {
   return { ...f, label: `${f.label}, ${COUNT}`, say: [first.replace(/\.$/, `, ${COUNT}.`), ...rest, BUILT].join(' ') };
 }
 
+/** The facts about drinking water. */
+const WET = new Set(['water', 'water-system', 'water-systems']);
 /** What the Census Bureau prints for the highest bills. It asks for the amount, and gives nothing closer. */
 export const TOP = 'The Census Bureau says only that it is $10,000 or more, so it can be much more.';
 /** The number that a fact stands on. An estimate of the Census Bureau is told as one in the answer, and is no fact about the place. engine/facts.py leaves it out since December 26,
@@ -121,6 +124,7 @@ export function settled<F extends Told>(facts: F[], raw: (Raw & { through: strin
   return facts.flatMap((f) => {
     if (heldBack(who.id, f)) return [];
     if (estimates.has(`${STANDS[f.id]}|${f.through}`)) return [];
+    if (WET.has(f.id) && CLAIMS.test(f.say)) return [{ ...f, say: withLead(f.say) }];
     if (f.id === 'congress') return [seated(f, who.id.split('/')[0]!)];
     /* These hold the place against others by what it spent. */
     if (f.id === 'opening') return who.kind !== 'state' && (f.rule === 'runs' || f.rule === 'police') ? [] : [opened(f, spent, who)];

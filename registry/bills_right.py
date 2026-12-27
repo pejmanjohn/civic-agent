@@ -48,8 +48,8 @@ def differ(was, now, path=()):
         return [d for k in {**was, **now} for d in differ(was.get(k), now.get(k), (*path, k))]
     if path[-1:] == ("lines",) and len(was) == len(now):
         return [d for i, (a, b) in enumerate(zip(was, now)) for d in differ(a, b, (*path, i))]
-    # The middle one of the towns like it moves a little with the receipts that go. That can wait.
-    return [] if was == now or path[-1:] == ("beside",) else [[list(path), was, now]]
+    # How many towns like it there are is the same for all of them, and changes with the receipts that go: COUNTED in mcp/src/bills.ts.
+    return [] if was == now or "beside" in path else [[list(path), was, now]]
 
 
 def main(folder, old):

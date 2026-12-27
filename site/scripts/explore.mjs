@@ -14,12 +14,13 @@ import { called, plainName } from '../src/country/words.ts';
 import { policeCount, served } from '../../mcp/src/parish.ts';
 import { runsFew } from '../../mcp/src/book.ts';
 import { sharesStudents } from '../../mcp/src/subjects.ts';
+import { spoken } from '../../mcp/src/systems.ts';
 import { begins, changes, comparable } from './since.mjs';
 
 const here = import.meta.dirname, root = resolve(here, '../..'), build = resolve(process.env.HOMES_BUILD ?? join(root, 'build')), homes = resolve(process.argv[2] ?? join(here, '../.astro/homes')), out = join(homes, 'explore'), only = process.env.ONLY?.split(',');
 const file = (name) => join(build, `${name}.db`), open = (name) => new DatabaseSync(file(name), { readOnly: true });
 if (!existsSync(file('us')) || !existsSync(join(homes, 'made'))) { console.log('No numbers here, so the pages of towns have no explorer.'); process.exit(0); }
-const code = ['site/scripts/explore.mjs', 'site/scripts/since.mjs', 'mcp/src/counted.ts', 'mcp/src/also.ts', 'registry/changes.csv', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'mcp/src/book.ts', 'mcp/src/subjects.ts', 'registry/spending-checked.json', 'registry/rulers.json'];
+const code = ['site/scripts/explore.mjs', 'site/scripts/since.mjs', 'mcp/src/counted.ts', 'mcp/src/also.ts', 'registry/changes.csv', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'mcp/src/book.ts', 'mcp/src/subjects.ts', 'mcp/src/systems.ts', 'registry/system-names.json', 'registry/spending-checked.json', 'registry/rulers.json'];
 const mark = createHash('sha256').update(`${readFileSync(join(homes, 'made'))} ${only ?? ''}`).update(code.map((f) => readFileSync(join(root, f))).join()).digest('hex');
 if (existsSync(join(out, 'made')) && readFileSync(join(out, 'made'), 'utf8') === mark) { console.log('The numbers of the explorer are here already.'); process.exit(0); }
 
@@ -54,7 +55,7 @@ const system = new Map(), SLUG = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '
     const list = [...systems].map(([name, rows]) => [name, [...rows.values()].at(-1)[0]]).sort(([, a], [, b]) => b - a);
     if (runsFew(p.kind, list.reduce((n, [, x]) => n + x, 0), p.population)) continue;
     for (const [n, [name]] of list.entries()) {
-      const here = pk + n * 1e9, called_ = name.replace(/ School$/, ' Schools');
+      const here = pk + n * 1e9, called_ = spoken(name);
       if (n) places.set(here, { pk: here, id: `${p.id}/${SLUG(called_)}`, name: called_, kind: 'school', state: p.state, county: p.id, population: 0, does: '' }); else system.set(pk, called_);
       for (const k of Object.keys(all)) { const rows = all[k].get(pk)?.get(name); if (rows) N[k].set(here, rows); }
     }

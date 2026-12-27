@@ -50,7 +50,7 @@ export function fromFolder(s: Folder): Doc {
     watch: notes.length ? [{ title: 'Before you use a number', items: notes.slice(0, 12), others: Math.max(0, notes.length - 12) }] : [],
     dates: [...(meta.updates ? [['New data comes', upper(meta.updates.replace(/\.$/, ''))] as [string, string]] : []), [meta.adapter ? 'Last change' : 'We copied it on', dateWords(meta.retrieved)]],
     measures: Object.values(meta.measures ?? {}).filter((m) => !/margin/i.test(m.label)).map((m) => ({ label: m.label, says: m.definition })),
-    places: covered(s.id), uses: usedIn(s.id), see: instead && { href: `/${instead.id}`, label: `See ${instead.name}` }, folder: s,
+    places: covered(s.id) - s.withheld, uses: usedIn(s.id), see: instead && { href: `/${instead.id}`, label: `See ${instead.name}` }, folder: s,
   };
 }
 

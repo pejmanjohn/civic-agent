@@ -60,7 +60,7 @@ export const receiptTopic: Topic = {
       line: [rest, r.small].filter(Boolean).join(" "),
       slip,
       as_of: r.year,
-      covers: r.of === "town" ? "a bill here" : `all property tax charged in ${slip.name}`,
+      covers: r.of === "town" ? "a bill here" : `all property tax charged in ${r.within ?? slip.name}`,
       big: f.short,
       tells: f.label,
       source: { name: f.by, url: f.url, page: `https://civic.sh/${f.source}` },

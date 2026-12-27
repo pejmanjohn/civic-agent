@@ -86,6 +86,19 @@ for (const [measure_id, category, period, of] of [['us/spending-schools/current'
   const got = await rank(env.DB_us, { measure_id, category, period, kind, state, order: 'top', limit: 50 }, always, 'check').catch(() => undefined);
   for (const r of got?.rows ?? got?.results ?? got?.ranked ?? []) { seen.ranked++; if (marks.get(r.government_id)?.has(`${measure_id}|${category}|${got.period}`)) wrong('an estimate in a ranking', `${state} ${measure_id} ${kind} ${got.period}: ${r.government_id}`); }
 }
+/* The tool that sets places beside each other for a program leaves out who has an estimate, and says so. Every twentieth of them stands beside a place that reported. */
+const { answerFor, one: placeOf } = await import('../../mcp/src/compare.ts');
+for (const [question, key] of [['spending per student', 'us/spending-schools/current||2023-24'], ['staff', 'us/services-government-jobs/fte||2022-03']]) {
+  const guessed = [...marks].filter(([id, m]) => kinds.has(id) && m.has(key)).map(([id]) => id), [measure, , period] = key.split('|'), real = us.prepare("SELECT p.id, p.kind FROM figures f JOIN places p ON p.pk = f.place WHERE p.state = ? AND p.active = 1 AND f.measure = (SELECT pk FROM measures WHERE id = ?) AND f.category = '' AND f.period = ? AND f.status = 'final' AND f.value > 0").all(state, measure, period);
+  for (const [i, id] of guessed.entries()) {
+    const other = i % 20 ? undefined : real.find((r) => r.kind === kinds.get(id));
+    if (!other) continue;
+    const got = await answerFor(env, await Promise.all([other.id, id].map((x) => placeOf(env.DB_us, x))), question), c = got.compared?.find((x) => `${x.source.measure_id}||${x.source.period}` === key);
+    seen.exact++;
+    if (c?.places.some((p) => p.id === id)) wrong('an estimate beside a number that somebody reported', `${id} and ${other.id}: ${c.say}`);
+    else if (!c && !got.cannot.some((x) => /Census Bureau (?:estimated|filled in)|runs only a few schools itself/.test(x.why))) wrong('a comparison without an estimate, and not a word about it', `${id} and ${other.id}: ${got.summary}`);
+  }
+}
 /* A program gets two digits, and whose they are. */
 const all = [...marks].flatMap(([id, m]) => [...m].map(([key, value]) => ({ id, key, value }))), step = Math.max(1, Math.floor(all.length / 30));
 for (const [i, { id, key }] of all.entries()) {

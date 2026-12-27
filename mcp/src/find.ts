@@ -313,6 +313,7 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
     ...(read && { longer_read: read }),
     ...(next && next.name !== "place" && { next }),
     ...(told.source && { source: told.source }),
+    ...(told.report && { report: told.report }),
     ...around(before, s, is),
     ...(!here && {
       place: s.book && {

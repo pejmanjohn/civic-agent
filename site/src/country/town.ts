@@ -5,6 +5,7 @@ import { compose, type Gap, type Home, type Lit, type Paper, type Standing, type
 import { CAREFUL } from './checked.ts';
 import { explorer, FORMAT, PAGES, type ExploreFile, type Pool } from './explore.ts';
 import { nextDay } from './gate.ts';
+import { LEAD } from './lead.ts';
 import { against, MINE, passed, slip, spendsOf, spent, worked } from './receipt.ts';
 import { thing } from './records.ts';
 import { documents, rows as factRows } from './rows.ts';
@@ -15,7 +16,7 @@ import { pieces, street } from './street.ts';
 import { agents } from './twelve.ts';
 import type { Card, Kind, Named } from './types.ts';
 import { holds } from './view.ts';
-import { day, esc, full, inWords, its, list, marked, noun, num, search, upper } from './words.ts';
+import { day, esc, full, inWords, its, list, marked, noun, num, search, sentences, upper } from './words.ts';
 
 export interface TownView {
   card: Card; own: Home; schools?: Home; county?: Home; /** The numbers of every place of its state. */ numbers?: ExploreFile;
@@ -100,9 +101,8 @@ export function one(v: TownView): One | undefined {
   /* "$10,000 or more" is more than the state's, and nobody knows by how much. Any other tax bill can be told, too, but one like the state's comes after everything else. */
   const best = all.filter(({ l, of }) => !(v.own.few && !of && /^(?:per-student|math|reading|graduation)$/.test(l[0])) && l[4] && fair(l) && !wild(l) && (!/ or more/.test(l[1]) || (l[0] === 'tax-bill' && value(bold(l[1])) > value(l[4]))) && (apart(l) >= 0.03 || l[0] === 'tax-bill')).toSorted((p, q) => weight(q) - weight(p) || order.indexOf(p.l[0]) - order.indexOf(q.l[0]))[0];
   if (best) return { ...said(words[best.l[0]]!(bold(best.l[1]), best.l[4], state, best.of?.name, best.l[2]), best.l), link: linkTo(best.of?.id ?? card.id, best.l[0]) };
-  const clean = at('water'), sales = at('sales-tax');
+  const sales = at('sales-tax');
   if (card.kind !== 'school') {
-    if (clean && /^\*\*No broken health rule\*\* and no missed test/.test(clean[1])) return said('The drinking water here broke **no health rule** in five years, and no test was missed.', clean);
     if (sales && ownRate(sales)) return said(`The sales tax here is **${bold(sales[1])}**.`, sales);
   }
   const many = (card.kind === 'school' && at('students')) || at('people'), n = many && bold(many[1]);
@@ -131,7 +131,8 @@ function written(v: TownView, t: Town, r: Standing, [id, counts, word]: Standing
   if (id === 'water') {
     const late = / but \*\*([\d,]+)\*\* tests? (?:was|were) missed/.exec(l[1])?.[1], of = / of its ([\d,]+) water systems/.exec(l[1])?.[1], in5 = 'in five years';
     if (late) return { n: late, full: [late === '1' ? 'test missed or late' : 'tests missed or late', in5], brief: [late === '1' ? 'test' : 'tests', 'late'] };
-    if (/^\**No|^Its .+ isn’t/.test(l[1])) return { n: 'No', full: ['rule broken', in5], brief: ['rule', 'broken'] };
+    /* "No rule broken" alone reads like "safe to drink", and too much lead isn't a broken rule. There is no room for that here, so the building says how many answers it has. */
+    if (/^\**No|^Its .+ isn’t/.test(l[1])) return undefined;
     if (/^Its /.test(l[1])) return { n: '1 of 1', full: ['water system', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
     if (of) return { n: `${n} of ${of}`, full: ['water systems', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
     if (/^\*\*[\d,]+\*\* broken/.test(l[1])) return { n, full: [n === '1' ? 'rule broken' : counts, in5], brief: n === '1' ? ['rule', 'broken'] : few };
@@ -158,7 +159,7 @@ function picture(v: TownView, t: Town, open: string): string {
 
 /* ---------- the building that is open ---------- */
 
-const BARS = 4, ROWS = 4, CARE = new RegExp(`^(.+?\\.) ((?:${CAREFUL}).+)$`);
+const BARS = 4, ROWS = 4, CARE = new RegExp(`^(.+?\\.) ((?:${CAREFUL}|${LEAD}).*)$`);
 /** Where the bars say a lot already, fewer questions follow at once, and so where people brought a council and its votes. City hall has one less, because its answers are longer. */
 const shown = (bars: number, room: Standing['b']['id'], brought: number) => Math.max(1, Math.min(ROWS - (room === 'hall' ? 1 : 0) - Math.max(0, bars - 2), ROWS - brought));
 /** An answer that has to say first which number we don't use comes after those that say something. */
@@ -185,6 +186,14 @@ function hallTitle(v: TownView, r: Standing, what: string): string {
   if (moneyIn(r)) return local(votes || v.card.kind === 'school' ? r.b.title : 'The city’s money', what);
   return votes ? `Who votes${has('staff') ? ', and who works here' : ''}` : has('staff') ? `Who works for the ${what}` : `Who runs the ${what}`;
 }
+/** Who teaches in a town that several school districts share, in the words of /ask, with the way to each. Houston has 21: then the first sentence is in sight, and all the names are one
+    touch away. */
+function shares(say: string, by: Named[]): string {
+  const linked = (text: string) => by.toSorted((a, b) => b.name.length - a.name.length).reduce((all, n) => all.replace(esc(n.name), (name, at: number) => (/<a [^>]*>[^<]*$/.test(all.slice(0, at)) ? name : way(n))), esc(text));
+  const all = say.length > SHARES ? sentences(say) : [say], [first, ...rest] = all[0]!.length > SHARES ? ['Several school districts teach here.', ...all] : all as [string, ...string[]];
+  return `<p class="of1">${linked(first)}</p>${rest.length ? `<details class="fold"><summary>${first === 'Several school districts teach here.' ? 'All of them' : 'Who else teaches here'}</summary><p>${linked(rest.join(' '))}</p></details>` : ''}`;
+}
+const SHARES = 170;
 function room(v: TownView, t: Town, r: Standing, open: string): string {
   const { b, lit } = r, what = kindOf(v), asks = new Map(b.asks.map((x) => [x.id, x])), at = (id: string) => (t.whose(id) === 's' ? v.own.s! : t.whose(id) === 'c' ? v.own.c! : v.card.id), taught = districts(v), runner = b.id === 'schools' ? system(v) : undefined, school = taught.find((d) => d.id === v.own.s);
   /* A bar stands only where it says something, and the furthest from the state comes first. */
@@ -200,7 +209,7 @@ function room(v: TownView, t: Town, r: Standing, open: string): string {
   /* What people brought for this place itself stands first, and what only another file says comes last. */
   const lines = (some: Paper[]) => (some.length ? `<ul class="rows3">${some.map(line).join('')}</ul>` : ''), papers = lines(r.papers.filter((p) => p.brought)), more = lines(r.papers.filter((p) => !p.brought));
   const rowsOf = (some: Lit[]) => `<ul class="rows3">${some.map(row).join('')}</ul>`;
-  const others = taught.filter((d) => d !== school).slice(0, 3), whose = b.id === 'schools' && v.own.few ? '<p class="of1">School districts run most of the others.</p>' : b.id === 'schools' && (v.own.system || (v.own.others && runner)) ? `<p class="of1">${v.own.others ? `These are the numbers of ${esc(v.own.system ?? runner!.name)}. ${esc(v.own.others)} ${/ and /.test(v.own.others) ? 'teach' : 'teaches'} here, too.` : `${esc(v.own.system!)} ${v.card.kind === 'county' ? 'is the largest school system in the county. It isn’t the only one.' : 'runs the schools here.'}`}</p>` : runner ? `<p class="of1">${way(runner, upper(runner.name))} runs the schools here.</p>` : b.id === 'schools' && school ? `<p class="of1">${way(school)}${others.length ? `. ${list(others.map((d) => way(d)))} ${others.length > 1 ? 'teach' : 'teaches'} here, too.` : ''}</p>` : b.id === 'schools' && !r.on && taught.length ? `<p class="of1">${upper(inWords(taught.length))} districts teach here: ${taught.map((d) => `<a href="/${esc(d.id)}">${esc(d.name)}</a>`).join(', ')}.</p>` : '';
+  const others = taught.filter((d) => d !== school), whose = b.id === 'schools' && v.own.few ? '<p class="of1">School districts run most of the others.</p>' : b.id === 'schools' && v.own.shared ? shares(v.own.shared, [...taught, ...(runner ? [runner] : [])]) : b.id === 'schools' && v.own.system ? `<p class="of1">${esc(v.own.system)} ${v.card.kind === 'county' ? 'is the largest school system in the county. It isn’t the only one.' : 'runs the schools here.'}</p>` : runner ? `<p class="of1">${way(runner, upper(runner.name))} runs the schools here.</p>` : b.id === 'schools' && school ? `<p class="of1">${way(school)}${others.length ? `. ${list(others.map((d) => way(d)))} ${others.length > 1 ? 'teach' : 'teaches'} here, too.` : ''}</p>` : b.id === 'schools' && !r.on && taught.length ? `<p class="of1">${upper(inWords(taught.length))} districts teach here: ${taught.map((d) => `<a href="/${esc(d.id)}">${esc(d.name)}</a>`).join(', ')}.</p>` : '';
   const runs = b.id === 'hall' ? t.keepers.find((k) => k.all) : undefined, theirs = runs ? `<p class="of1">${way(runs.by)} runs this ${esc(what)}. What it decides, plans and spends is on ${way(runs.by, `${its(runs.by.name)} page`)}.</p>` : '';
   const none = r.on ? '' : '<p class="of1">We can’t answer anything about this yet.</p>';
   /* What people look for in this building and we don't have, by name. City hall is open first, and in most towns it has more of these than answers, so they come after. */

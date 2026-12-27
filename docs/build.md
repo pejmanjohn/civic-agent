@@ -86,6 +86,20 @@ The Worker also answers 404 to anybody who asks for `/cards/…` or `/homes/…`
 
 `npm run check:days` draws 200 pages as they will be on later days and looks for anything that is over. `TODAY=2027-01-04 node scripts/serve.mjs` serves the site as it will be on that day.
 
+## Before the next data publish
+
+Two files stand in front of the published data and put wrong answers right: `mcp/src/corrected.ts` for tax rates in Texas, and `mcp/src/bills.ts` for the receipts of towns. They should end by themselves when the right data is there. A reader from another company played such a publish in December 2026, and they didn't in every case. So do these first, in January 2027:
+
+1. **Each correction has to hang on the exact old amount, or on the version of the source it was made for.** Rounded words aren't enough. Today a new rate for Austin of 0.571 would still become "52 cents" on its card, because the old one, 0.574017, was "57 cents" as well (`correctCard`). A new amount for Cameron County of $153,001,000 would still be hidden, because "$153 million" is what the old one said (`heldBack`). This is about all 49 rates and all nine counties.
+2. **The 49 places skip the sentence "We haven't compared it with the county's own" in every year** (`nobodyCompared`). For the rates of 2026 they need it like all others.
+3. **The page of the national answer has the year 2024 written into it** (`held` in `site/src/pages/data/your-place/us/[slug]/[part].json.ts`).
+4. **`billsRight` still changes receipts of another year.** With the year set to 2029 it changed 49 receipts in Illinois, and all 57 that are taken away went although their schools were other ones. The words about homeowners and about the year in which a tax is due (`worded`) don't look at the data at all.
+5. **Publish the right records in the same step:** `tx/taxes` without the 49 rates, and `tx/taxes-corrected` with the 46 that have a paper. The nine counties stay held back until `us/taxes-who-gets-it` has their amounts right, and so does the receipt of all of Texas without them (`wholeState`).
+
+6. **Put the sentence about lead into the data as well.** Too much lead or copper isn't counted as a broken rule, and `site/src/country/lead.ts` says so in front of the published data. It belongs into `leaves_out` in `places/us/results-drinking-water/source.json` and into the first paragraphs of `places/us/answers/is-my-water-safe/page.md`. `npm run check:water` in `site/` asks about every place that has a water system, and looks for a claim about health rules without that sentence.
+
+Then build the site, so that the middle rate and the number of places are counted anew (`site/src/country/near.ts`). Two parts look at exact amounts already: the rows of the database (`seen`) and the rows of the source's own page (`ownRows`).
+
 ## Static files
 
 The site loads JSON from `build/site`. Each row below describes one file or family of files. The HTML build reads IDs as strings and never joins on a display name.

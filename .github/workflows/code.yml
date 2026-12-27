@@ -153,6 +153,7 @@ jobs:
           npm run check:kinds
           npm run check:asks
           npm run check:homes
+          npm run check:water
           npm run check:gaps
           npm run check:explore
           npm run check:estimates

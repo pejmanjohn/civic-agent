@@ -183,6 +183,28 @@ export const heldSQL = (measure: string) =>
         .join()})`
     : "";
 
+/** The receipt of all of Texas is what stands in a town where neither the town nor its county has one. It was added up from 243 of the 254 counties, with
+    those nine in it. Here it is without them, by the same table and the same rule (whole_states in engine/receipts.py). No whole cent changes. It has the
+    form of registry/bills-right.json, and bills.ts puts it in the same way: all of it, or nothing where one part isn't the old one any more. */
+const covers = "234 of the state’s 254 counties";
+const before = "All property tax charged in the state in 2024, cut down to $100. Homes, stores and farms all pay it.";
+const after = " Part of the value of a home you live in isn’t taxed for schools, so a home pays the schools less than this.";
+export const wholeState = {
+  tx: {
+    receipt: [
+      [["receipt", "lines", 0, "amount"], 48.53, 48.61],
+      [["receipt", "lines", 1, "amount"], 18.7, 18.71],
+      [["receipt", "lines", 2, "amount"], 17.46, 17.26],
+      [["receipt", "lines", 3, "amount"], 10.91, 11.04],
+      [["receipt", "lines", 4, "amount"], 4.4, 4.38],
+      [["receipt", "lines", 2, "who"], "All of them", "The 234 counted here"],
+      [["receipt", "small"], "All property tax in the state. One town can be very different.", `All property tax in ${covers}. One town can be very different.`],
+      [["receipt", "how"], before + after, `All property tax charged in ${covers} in 2024, cut down to $100. For the other 20 we have no number we can be sure of. Homes, stores and farms all pay it.${after}`],
+      [["receipt", "within"], undefined, covers],
+    ] as [path: (string | number)[], was: unknown, now: unknown][],
+  },
+};
+
 const text = (s: string) => `'${s.replaceAll("'", "''")}'`;
 const rows = Object.entries(fixes);
 const ours = `measure_id=${text(MEASURE)} AND period=${text(YEAR)} AND category=''`;
@@ -210,6 +232,17 @@ export function corrected<E extends object>(env: E, from?: keyof typeof views): 
   const prepare = (sql: string) => db.prepare(seen(sql, from));
   return { ...env, DB_tx: { prepare, batch: (list: D1PreparedStatement[]) => db.batch(list) } };
 }
+
+/** The rows of a source's own file, for its page and for what the site counts from them: how many places there are, and which is the middle one. A row
+    that was put right has the state's old number as `was`, and one that nobody can settle is left out. */
+export const ownRows = <R extends Record<string, string>>(source: string, all: R[]): (R & { was?: string })[] =>
+  `${source}/rate` !== MEASURE
+    ? all
+    : all.flatMap((r) => {
+        const f = r.measure === "rate" && r.period === YEAR && !r.category ? fixes[r.place] : undefined;
+        if (!f || Number(r.value) !== f.was) return [r];
+        return f.now === undefined ? [] : [{ ...r, value: String(f.now), was: r.value }];
+      });
 
 const cents = (v: number) => (v < 1 ? `${Math.round(v * 100)} cents` : `$${v.toFixed(2)}`);
 const TAIL = " for each $100 of taxable value";

@@ -104,7 +104,7 @@ test("a town's schools are the ones that teach there, and a name with Township i
   const naperville = await schools("Naperville, Illinois");
   assert.deepEqual(
     [naperville.city, naperville.ids.slice(0, 2)],
-    ["il/naperville", ["il indian-prairie", "il naperville"]],
+    ["il/naperville", ["il naperville", "il indian-prairie"]],
   );
   assert.ok(!naperville.ids.includes("il chicago"));
   const gresham = await schools("Gresham, Oregon");
@@ -112,7 +112,7 @@ test("a town's schools are the ones that teach there, and a name with Township i
   // The district called Lakewood is in another corner of Washington.
   const lakewood = await schools("Lakewood, Washington");
   assert.deepEqual([lakewood.ids, lakewood.runs.id], [["wa clover-park"], "wa/lakewood"]);
-  assert.match(lakewood.runs.say, /^The schools in Lakewood are part of Clover Park School District\.$/);
+  assert.equal(lakewood.runs.say, "Most homes in Lakewood are in Clover Park School District. Some are in Steilacoom Historical School District or Tacoma Public Schools.");
   assert.equal(
     (await locate(DB_us, "Lakewood School District, Washington")).places[0].id,
     "wa/schools/lakewood",
@@ -120,7 +120,7 @@ test("a town's schools are the ones that teach there, and a name with Township i
   const both = await locate(DB_us, "lakewood schools washington");
   assert.match(
     both.missing,
-    /^Lakewood School District has that name\. The schools in the city of Lakewood are part of Clover Park/,
+    /^Lakewood School District has that name\. More than one school district teaches in Lakewood: Clover Park School District, .+ Which one do you mean\?$/,
   );
   assert.equal((await schools("Austin, Texas")).ids[0], "tx austin");
   // Shelby Charter Township has 80,000 people, and the only plain Shelby Township has 4,000.

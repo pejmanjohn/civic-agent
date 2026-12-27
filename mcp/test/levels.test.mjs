@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { url } from "./client.mjs";
-import { grades, groups, lie, theOther } from "../src/levels.ts";
+import { everyHomes, forLinks, grades, groups, homesOf, lie, livedOf, mainOnes, ours, theOthers, toldAll, toldShort } from "../src/levels.ts";
+import { teaching } from "../src/teach.ts";
+import { sentences } from "../../site/src/country/words.ts";
 
 /* Two school districts can divide a town, or every home there has both. These go through all towns that we list districts for, with the real registry. */
 
@@ -15,38 +17,103 @@ const places = new Map(
     return lines.map(cells).map((c) => Object.fromEntries(names.map((n, i) => [n, c[i]])));
   }).map((p) => [p.id, { ...p, does: p.function }]),
 );
-const towns = new Map(
-  read("evidence/town-schools.tsv").trimEnd().split("\n").slice(1).map((l) => l.split("\t")).map(([town, all]) => [town, all.split(" ").map((s) => places.get(`${town.slice(0, 2)}/schools/${s}`)).filter((p) => p && p.active !== "N")]),
-);
-const told = (town) => groups(town, towns.get(town)).map((g) => [g.what.replace(/^The school district,? ?/, ""), g.of.length > 1 ? (g.name ?? `One of ${g.of.length}`) : g.of[0].name, ...g.lines]);
-const BOTH = "Every home here is in two school districts, one for the lower grades and one for the upper.", ADDRESS = "Which one it is depends on the address.";
+/** Who lives where in a town, with the names, as the Worker reads it. */
+const lived = (town) => {
+  const rows = teaching(town);
+  return ours(rows) ? livedOf(town, rows, rows.map((r) => places.get(r.id)).filter(Boolean)) : undefined;
+};
+const told = (town) => homesOf(lived(town)).map((g) => [g.what.replace(/^The school district,? ?/, ""), g.of.length > 1 ? (g.name ?? `One of ${g.of.length}`) : g.of[0].name, ...g.lines]);
+const TWO = "in two school districts, one for the lower grades and one for the upper.", NAME = { d99: "Community High School District 99", d58: "Downers Grove Grade School District 58" };
 
 test("a grade school district and a high school district over the same homes are never one of two", () => {
   assert.deepEqual(told("il/mendota"), [
-    ["for the lower grades", "Mendota Community Consolidated School District 289", BOTH],
+    ["for the lower grades", "Mendota Community Consolidated School District 289", `Every home here is ${TWO}`],
     ["for the upper grades", "Mendota Township High School District 280"],
   ]);
-  // The other districts for the lower grades have half of Ottawa's land, and too few people to be on its list.
-  assert.deepEqual(told("il/ottawa")[0], ["for the lower grades", "Ottawa Elementary School District 141", BOTH, "For these grades, some homes here are in another one."]);
-  assert.deepEqual(told("il/ottawa")[1], ["for the upper grades", "Ottawa Township High School District 140"]);
-  // One of these, and the same one above it for everybody.
-  assert.deepEqual(told("il/deerfield"), [["for the lower grades", "Deerfield School District 109", BOTH, "For these grades, some homes here are in another one."], ["for the upper grades", "One of 2", ADDRESS]]);
-  // Three that divide the city between them.
-  assert.deepEqual(told("mi/lansing"), [["", "One of 3", ADDRESS]]);
-  // Mesa and Scottsdale have all grades, and the others are for some. The Bureau's list of governments says that Tempe's teaches all of them, and its map doesn't.
+  assert.equal(toldAll("Mendota", lived("il/mendota")), "Every home in Mendota is in two school districts: Mendota Community Consolidated School District 289 for the lower grades, and Mendota Township High School District 280 for the upper grades.");
+  assert.equal(theOthers("Mendota", lived("il/mendota"), "il/schools/mendota"), "Mendota Community Consolidated School District 289 has only the lower grades. For the upper grades, homes in Mendota are in Mendota Township High School District 280.");
+  // The Bureau's list of governments says that Tempe's teaches all grades, and its map doesn't.
   assert.equal(grades(places.get("az/schools/tempe")), "for the lower grades");
-  assert.match(told("az/tempe")[0].join(" "), /^ One or two of 5 It depends on the address\. Some homes are in one district for all grades\. Others are in two,/);
 });
 
-test("whoever hears about one of a town's two districts hears the name of the other", () => {
-  const other = (town, id) => theOther(places.get(town), towns.get(town), places.get(id));
-  assert.equal(other("il/mendota", "il/schools/mendota"), "Mendota Community Consolidated School District 289 has only the lower grades. For the upper grades, homes in Mendota are in Mendota Township High School District 280.");
-  // Some homes have another one for the lower grades, and too few people live in them for the list.
-  assert.match(other("il/ottawa", "il/schools/ottawa-township"), /has only the upper grades\. For the lower grades, most homes in Ottawa are in Ottawa Elementary School District 141\.$/);
-  assert.match(other("il/deerfield", "il/schools/deerfield"), /^Deerfield School District 109 has only the lower grades\. For the upper grades, homes in Deerfield are in .+ or .+, by address\.$/);
-  // One district for everybody, and a town that several divide.
-  assert.equal(other("mi/lansing", "mi/schools/lansing"), undefined);
-  assert.equal(other("az/tempe", "az/schools/tempe"), undefined);
+test("where most people live comes first, and everybody else's district has its name", () => {
+  // Parker's page named the two districts of six people, and not the one of 3,414.
+  assert.deepEqual(told("az/parker"), [["", "Parker Unified School District", "Most homes here are in this one.", "Some are in two: Bouse Elementary District for the lower grades and Bicentennial Union High School District for the upper grades."]]);
+  assert.deepEqual(mainOnes(lived("az/parker")).map((d) => d.id), ["az/schools/parker"]);
+  // 1,405 people of Downers Grove live in two districts for all grades that have a twentieth of its land.
+  const [lower, upper] = told("il/downers-grove");
+  assert.deepEqual(lower.slice(0, 4), ["for the lower grades", NAME.d58, `Most homes here are ${TWO}`, "Some are in Lisle Community Unit School District 202 or Westmont Community Unit School District 201, for all grades."]);
+  assert.match(lower[4], /^For these grades, some homes here are in Darien School District 61, Woodridge School District 68, .+ or Lombard School District 44\.$/);
+  assert.deepEqual(upper, ["for the upper grades", NAME.d99, "For these grades, some homes here are in Glenbard Township High School District 87."]);
+  assert.match(theOthers("Downers Grove", lived("il/downers-grove"), "il/schools/downers-grove-grade"), new RegExp(`^${NAME.d58} has only the lower grades\\. For the upper grades, most homes in Downers Grove are in ${NAME.d99}, and some in Glenbard.* Some homes are in Lisle .+ or Westmont .+, for all grades\\.$`));
+  assert.equal(everyHomes(lived("il/downers-grove"), "il/schools/community-high-school-district-99"), false);
+  assert.equal(toldShort(lived("il/downers-grove")), "Most homes there are in two, one for the lower grades and one for the upper. Some are in one for all grades.");
+});
+
+test("one office with both kinds of grades is one district for whoever has both from it", () => {
+  // Santa Cruz's two are one office on the map of 2026. Billings teaches the upper grades of homes whose lower ones are Elysian's.
+  assert.equal(lived("ca/santa-cruz").length, 1);
+  const [billings] = told("mt/billings");
+  assert.deepEqual(billings.slice(0, 3), ["", "Billings Public Schools", "Most homes here are in this one."]);
+  assert.match(billings[3], /^Some are in two: Elysian Elementary School District, .+ for the lower grades and Billings Public Schools for the upper grades\.$/);
+  // Halifax in Massachusetts runs its own up to the 6th grade.
+  assert.equal(theOthers("Halifax", lived("ma/halifax-town"), "ma/halifax-town"), "The town’s own school system has only the lower grades. For the upper grades, homes in Halifax are in Silver Lake School District.");
+});
+
+test("in every town each district is named, and \"every home\" stands only where there is no third one", () => {
+  // The federal numbers, from the longer list that the short one is made of.
+  const numbers = new Map(read("evidence/town-districts.tsv").trimEnd().split("\n").slice(1).map((l) => l.split("\t")).map(([town, ...all]) => [town, all.join(" ").match(/\b\d{7}(?=:)/g) ?? []]));
+  let every = 0, most = 0, looked = 0;
+  for (const [town, all] of Object.entries(JSON.parse(read("town-districts.json")))) {
+    for (const [id] of all) assert.ok(!id || places.get(id)?.active === "Y", `${town}: ${id}`);
+    const here = lived(town);
+    if (!here || here.length < 2) continue;
+    looked++;
+    const groups_ = homesOf(here), page = groups_.flatMap((g) => [...g.of.map((d) => d.name), ...g.lines]).join(" "), agent = toldAll("X", here), one = mainOnes(here)[0], ask = theOthers("X", here, one.id) ?? "";
+    for (const { name } of here) {
+      assert.ok(page.includes(name), `${town}: who decides doesn’t name ${name}`);
+      assert.ok(agent.includes(name), `${town}: an agent isn’t told of ${name}`);
+      assert.ok(ask.toLowerCase().includes(name.toLowerCase()), `${town}: the answer doesn’t name ${name}`);
+    }
+    if (/Every home/.test(page + agent + toldShort(here))) {
+      every++;
+      assert.equal(numbers.get(town).length, 2, `${town}: every home, and people live in ${numbers.get(town)}`);
+    }
+    // "Most" is more than half.
+    const top = groups_[0];
+    if (/^Most homes here are in this one/.test(top.lines[0] ?? "")) {
+      most++;
+      const people = (ds) => ds.reduce((n, d) => n + d.people, 0), of = (level) => people(here.filter((d) => d.level === level));
+      assert.ok(2 * top.of[0].people > of("all") + Math.max(of("lower"), of("upper")), town);
+    }
+  }
+  console.log(`${looked} towns with people in several districts: every home is in the same two in ${every}, and most are in one for all grades in ${most}`);
+  assert.ok(looked > 9000 && every > 500 && most > 5000);
+});
+
+test("a district whose number ends in a letter ends its sentence", () => {
+  // Crete's page said "Several school districts teach here" over the numbers of one, because the first sentence never ended.
+  const [first, second] = sentences(toldAll("Crete", lived("il/crete")));
+  assert.equal(first, "Most homes in Crete are in Crete-Monee Community Unit School District 201-U, for all grades.");
+  assert.match(second, /^Some are in two school districts: /);
+  assert.deepEqual(sentences("Homes are in District 201-U. Some are in St. Paul. John F. Kennedy lived in the U.S. Senate."), ["Homes are in District 201-U.", "Some are in St. Paul.", "John F. Kennedy lived in the U.S. Senate."]);
+});
+
+test("no link that somebody passes on names a district with only a few homes of the town", () => {
+  let named = 0;
+  for (const [town, all] of Object.entries(JSON.parse(read("town-districts.json")))) {
+    const rows = teaching(town), of = (level) => rows.filter((r) => r.grades === level).reduce((n, r) => n + r.people, 0), people = of("all") + Math.max(of("lower"), of("upper"));
+    for (const id of forLinks(rows)) {
+      const most = Math.max(...rows.filter((r) => r.id === id).map((r) => r.people));
+      assert.ok(most >= 1000 || most >= 0.9 * people, `${town}: ${id} has ${most} of ${people}`);
+      named++;
+    }
+    assert.ok(all.length);
+  }
+  assert.ok(named > 5000);
+  // 60 of 100 people are a few homes.
+  assert.deepEqual(forLinks([{ id: "oh/schools/a", people: 60, name: "", grades: "all" }, { id: "oh/schools/b", people: 40, name: "", grades: "all" }]), []);
+  assert.deepEqual(forLinks(teaching("az/parker")), ["az/schools/parker"]);
 });
 
 test("the land says the same: every town that lies in two districts is told both, and no other", () => {
@@ -69,18 +136,21 @@ test("the land says the same: every town that lies in two districts is told both
   assert.match(read("main-schools.tsv"), /^il\/elwood\til\/schools\/elwood\b/m);
 });
 
-test("how many towns it is, by state", () => {
-  const by = {};
-  let several = 0;
-  for (const [town, all] of towns) {
-    if (all.length < 2) continue;
-    several++;
-    const { lower, upper } = lie(all);
-    if (lower.length && upper.length) by[town.slice(0, 2)] = (by[town.slice(0, 2)] ?? 0) + 1;
-    // Nobody hears "one of" about districts that lie on top of each other.
-    for (const g of groups(town, all)) if (/^One of/.test(g.name ?? `One of ${g.of.length}`) && g.of.length > 1) assert.equal(new Set(g.of.map(grades)).size, 1, town);
+test("nobody hears \"one of\" about districts that lie on top of each other, also in a county or where nobody counted", () => {
+  const list = read("evidence/town-schools.tsv").trimEnd().split("\n").slice(1).map((l) => l.split("\t")).map(([town, all]) => [town, all.split(" ").map((s) => places.get(`${town.slice(0, 2)}/schools/${s}`)).filter((p) => p && p.active !== "N")]);
+  for (const [town, all] of list) for (const g of groups(all)) {
+    if (g.of.length > 1 && !g.name) assert.equal(new Set(g.of.map(grades)).size, 1, town);
+    assert.doesNotMatch(g.lines.join(" "), /[Ee]very home/, town);
   }
-  const sum = Object.values(by).reduce((a, b) => a + b, 0);
-  console.log(`${sum} of ${several} towns with several districts have homes in two:`, JSON.stringify(by));
-  assert.ok(sum > 900 && by.il > 450 && by.nj > 150 && by.ca > 140, JSON.stringify(by));
+});
+
+test("a school district that is named after a county is no county", () => {
+  // Midway's address ends in mclennan-county. For a day Hewitt had only one district, and nine of its people live in another.
+  assert.equal(teaching("tx/hewitt")[0].id, "tx/schools/midway-independent-school-district-mclennan-county");
+  assert.deepEqual(["tx/hewitt", "nc/long-view", "tn/south-pittsburg"].map((town) => ours(teaching(town))), [true, false, false]);
+});
+
+test("a district that has all grades for some homes is never said to have only the upper ones", () => {
+  const all = livedOf("ca/santa-rosa", [{ id: "ca/schools/a", name: "", people: 178, grades: "upper" }, { id: "ca/schools/a", name: "", people: 70, grades: "lower" }, { id: "ca/schools/b", name: "", people: 108, grades: "lower" }], [{ id: "ca/schools/a", name: "Santa Rosa City Schools" }, { id: "ca/schools/b", name: "Rincon Valley School District" }]);
+  assert.equal(theOthers("Santa Rosa", all, "ca/schools/a"), "Some homes in Santa Rosa are in Santa Rosa City Schools. Most are in two: Rincon Valley School District for the lower grades and Santa Rosa City Schools for the upper grades.");
 });

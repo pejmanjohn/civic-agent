@@ -7,6 +7,7 @@ import { fork } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { LEAD } from '../src/country/lead.ts';
 import { fixed } from '../src/country/amounts.ts';
 import { address, dayOf, explorer, held, inOrder, linked, measures, middle, MOST, PAGES, sentence, source, ticks, under, view, wanted, when, wideFile } from '../src/country/explore.ts';
 import { homeFile, homeIn } from '../src/country/home.ts';
@@ -238,7 +239,8 @@ function one(v, who, size, wide, file) {
     else if ((c = eat(`, (more|less) than in (\\d) of 10 ${of}\\.`))) { if (others < 10 || !share(c[1] === 'more' ? less : more, c[2])) no('more than was counted', `${less} less, ${same} the same, ${more} more`); }
     else if ((c = eat(`, (more|less) than in (\\d+) of the other (\\d+) ${of}\\.`))) { if (Number(c[2]) !== (c[1] === 'more' ? less : more) || Number(c[3]) !== others) no('more than was counted', `${less} less, ${same} the same, ${more} more`); }
     else if ((c = eat(`, close to the middle of ([\\d,]+) ${of}\\.`))) { if (n(c[1]) !== others + 1 || share(less, 6) || share(more, 6)) no('the middle, and it isn’t', `${less} less, ${same} the same, ${more} more`); }
-    else if (!eat('\\.') || others) no('words that nobody checks', rest);
+    /* Nobody is told that no broken rule is less than elsewhere. See src/country/lead.ts. */
+    else if (!eat('\\.') || (others && !(m.id === 'water' && mine === 0))) no('words that nobody checks', rest);
   };
   if (m.id === 'sales') {
     const from_ = (q) => `${q.slice(0, 4)}-${String(Number(q.slice(6)) * 3 - 2).padStart(2, '0')}-01`, now = y.findLastIndex((q, j) => x(me, j) !== null && from_(q) <= today), coming = from_(y[k]) > today, day = dayOf(y, ks, k, today), jan = 'January 1|April 1|July 1|October 1', the = '¤';
@@ -282,6 +284,7 @@ function one(v, who, size, wide, file) {
   }
   /* What stands under it. Who rose less has to have risen, and who fell less has to have fallen. */
   rest = below.replaceAll(g.of, '§'); let c;
+  if (m.id === 'water') { if (!rest.startsWith(LEAD)) no('broken rules without a word about lead'); rest = rest.slice(LEAD.length).trimStart(); }
   if ((c = eat(`(After inflation, it|It) ((?:rose|fell)[a-z, ]*?|stayed the same[a-z, ]*?) in (?:all ([\\d,]+) other|(\\d) of 10|(\\d) of the other (\\d)) ${of}(?: that had 20 (?:workers|officers|police jobs) or more in ${esc_(y[from])})?\\.`)) || (c = eat(`That is an ordinary change among ([\\d,]+) ${of}(?: that had 20 (?:workers|officers|police jobs) or more in ${esc_(y[from])})?\\.`))) {
     const change = (i) => { const p = x(i, from), q = x(i); return p === null || q === null || (m.rate && (rows.c[i][from] ?? 0) < 20) || (m.how === '%' && p <= 0) ? undefined : !m.money && print(m, rows, i, from) === print(m, rows, i, k) ? 0 : m.how === 'to' ? q - p : (q * rows_worth(rows, k)) / (p * rows_worth(rows, from)) - 1; }, me_ = change(me), all = g.idx.filter((i) => i !== me).map(change).filter((q) => q !== undefined);
     /* Two changes that differ only in how a computer rounds are the same one. */ const over_ = (p, q) => p - q > 1e-9, IS = { 'rose more': (q) => me_ > 0 && over_(q, me_), 'rose less': (q) => over_(q, 0) && over_(me_, q), rose: (q) => over_(q, 0) && me_ <= 0, 'fell more': (q) => me_ < 0 && over_(me_, q), 'fell less': (q) => over_(0, q) && over_(q, me_), fell: (q) => over_(0, q) && me_ >= 0, 'stayed the same': (q) => Math.abs(q) < 1e-9 };

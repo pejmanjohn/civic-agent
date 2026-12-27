@@ -145,3 +145,10 @@ test("Minnesota's column for cities and towns isn't called city halls, on the co
   assert.equal(whose(slip), "In all of Aitkin County, cities and towns got 20 cents of every dollar.");
   assert.match(under({ ...slip, asked: undefined, receipt: { ...slip.receipt, due: "2024", total: 100 } }), /2023, due in 2024$/);
 });
+
+test("a city in Illinois stands beside as many as still have a receipt", () => {
+  const beside = (n) => ({ n, who: "Illinois cities and villages with 2,500 people or more", middle: 12 });
+  const one = (id, n) => JSON.parse(billsRight(id, paper(id, "town", "City hall got 12 cents of every dollar of property tax in Tilton in 2025. Schools got 60.", ["Schools"], { beside: beside(n) })))[0].receipt.beside.n;
+  assert.deepEqual([one("il/tilton", 434), one("il/tilton", 832), one("il/tilton", 407), one("il/tilton", 451), one("oh/toledo", 434)], [407, 802, 407, 451, 434]);
+  assert.equal(434 + 832 - (407 + 802), Object.keys(JSON.parse(read("receipts-off.json"))).length);
+});

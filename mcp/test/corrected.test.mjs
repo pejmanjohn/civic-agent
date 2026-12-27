@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { topicOf } from "../src/asks.ts";
-import { correctCard, corrected, heldBack, heldRow, heldSQL, instead, nobodyCompared, noteOn, seen } from "../src/corrected.ts";
+import { billsRight } from "../src/bills.ts";
+import { correctCard, corrected, heldBack, heldRow, heldSQL, instead, nobodyCompared, noteOn, ownRows, seen, wholeState } from "../src/corrected.ts";
 import { settled } from "../../site/src/country/settled.ts";
 import compared from "../../registry/compared/tx-taxes-2025.json" with { type: "json" };
 
@@ -227,4 +228,59 @@ test("the same amounts are in no list and no ranking, and the others stay", () =
     db.prepare(`SELECT o.value,c.category,d.period FROM p,o,c,d WHERE ${heldSQL(LEVIED)}`).all().map((r) => Object.values(r)),
     [[29837053, "County", "2024"]],
   );
+});
+
+/** "The middle one charges 48 cents" stood under all 247 counties, counted from the state's list as it was. */
+test("what the site counts from the rates is counted from the right ones", () => {
+  const [head, ...lines] = readFileSync("../places/tx/taxes/figures.csv", "utf8").trim().split("\n").map((l) => l.split(","));
+  const all = lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i]]))), mine = ownRows("tx/taxes", all);
+  // Some special districts have a county's name in their address, so the registry says what each place is.
+  const [names, ...places] = readFileSync("../registry/tx.csv", "utf8").trim().split("\n").map((l) => l.split(","));
+  const kinds = new Map(places.map((l) => [l[names.indexOf("id")], l[names.indexOf("kind")]]));
+  const middle = (rows, kind) => {
+    const v = rows.filter((r) => kinds.get(r.place) === kind).map((r) => Number(r.value)).sort((a, b) => a - b);
+    return [v.length, v[Math.round((v.length - 1) / 2)]];
+  };
+  assert.deepEqual(middle(all, "county"), [247, 0.483735]);
+  assert.deepEqual(middle(mine, "county"), [247, 0.49]);
+  assert.deepEqual([middle(all, "school")[0], middle(mine, "school")[0]], [1007, 1004]);
+  // The same rows as the database gives.
+  const db = texas({ austin: null }), add = db.prepare("INSERT INTO figures (government_id,measure_id,category,period_type,period,value,status,data_through) VALUES (?,?,'','tax_year','2025',?,'provisional','')");
+  db.exec("DELETE FROM figures");
+  for (const r of all) add.run(r.place, RATE, Number(r.value));
+  const right = new Map(db.prepare(seen("SELECT government_id id,value FROM figures")).all().map((r) => [r.id, r.value]));
+  assert.deepEqual(new Map(mine.map((r) => [r.place, Number(r.value)])), right);
+  // Each one that was put right says what the state's list has.
+  assert.equal(mine.filter((r) => r.was).length, 46);
+  assert.deepEqual(mine.filter((r) => r.place === "tx/austin").map((r) => [r.value, r.was]), [["0.524017", "0.574017"]]);
+  // Close to the old one isn't the old one, another file has its own rates, and a second time nothing happens.
+  const [austin] = all.filter((r) => r.place === "tx/austin");
+  assert.deepEqual(ownRows("tx/taxes", [{ ...austin, value: "0.571" }]), [{ ...austin, value: "0.571" }]);
+  assert.deepEqual(ownRows("tx/taxes", [{ ...austin, period: "2026" }]), [{ ...austin, period: "2026" }]);
+  assert.equal(ownRows("tx/taxes-debt", all), all);
+  assert.equal(ownRows("tx/taxes", mine).filter((r) => r.was).length, 46);
+});
+
+test("the receipt of all of Texas is without the nine counties, and says how many it has", () => {
+  const amounts = [48.53, 18.7, 17.46, 10.91, 4.4], names = ["Schools", "City halls", "Counties", "Special districts", "Community colleges"];
+  const old = (first = 48.53) => ({
+    id: "receipt",
+    say: "City halls got 19 cents of every dollar of property tax in Texas in 2024.",
+    receipt: {
+      of: "state",
+      lines: names.map((name, i) => ({ name, who: name === "Counties" ? "All of them" : "", amount: i ? amounts[i] : first, cents: [49, 19, 17, 11, 4][i] })),
+      small: "All property tax in the state. One town can be very different.",
+      how: wholeState.tx.receipt.find(([path]) => path[1] === "how")[1],
+    },
+  });
+  const turn = (fact, id = "tx") => JSON.parse(billsRight(id, JSON.stringify([fact])))[0];
+  const now = turn(old());
+  assert.match(now.receipt.small, /^All property tax in 234 of the state’s 254 counties\./);
+  assert.doesNotMatch(JSON.stringify(now), /17\.46|charged in the state/);
+  // It still adds up to $100, and every line still has the cents that are said.
+  assert.equal(now.receipt.lines.reduce((a, l) => a + Math.round(l.amount * 100), 0), 10000);
+  assert.deepEqual(now.receipt.lines.map((l) => Math.round(l.amount)), now.receipt.lines.map((l) => l.cents));
+  assert.deepEqual(turn(now), now);
+  assert.deepEqual(turn(old(48.55)), old(48.55), "New amounts are left alone.");
+  assert.deepEqual(turn(old(), "ok"), old());
 });

@@ -20,7 +20,7 @@ import { called, plainName } from '../src/country/words.ts';
 const root = join(import.meta.dirname, '../..'), build = resolve(process.env.HOMES_BUILD ?? join(root, 'build')), homes = resolve(process.env.HOMES ?? join(root, 'site/.astro/homes')), dir = join(homes, 'explore'), only = process.env.ONLY?.split(','), started = performance.now(), today = new Date().toISOString().slice(0, 10);
 const states = (existsSync(dir) ? readdirSync(dir) : []).filter((f) => /^\w\w\.json$/.test(f)).map((f) => f.slice(0, 2)).filter((s) => !only || only.includes(s));
 if (!states.length) { console.error('No numbers here. Run node scripts/homes.mjs and node scripts/explore.mjs first.'); process.exit(1); }
-const bad = new Map(), seen = { counties: 0, towns: 0, systems: 0, marked: 0, twins: 0, asked: 0, groups: 0, links: 0, unlinked: 0, classes: 0 }, wrong = (what, line) => (bad.get(what) ?? bad.set(what, []).get(what)).push(line);
+const bad = new Map(), seen = { counties: 0, towns: 0, shared: 0, silent: 0, systems: 0, marked: 0, twins: 0, asked: 0, groups: 0, links: 0, unlinked: 0, classes: 0 }, wrong = (what, line) => (bad.get(what) ?? bad.set(what, []).get(what)).push(line);
 
 /* Four at once, the largest states first. The files of the whole country are read by the first of them. */
 if (!process.send) {
@@ -28,14 +28,14 @@ if (!process.send) {
   await Promise.all(Array.from({ length: 4 }, async () => { for (let next; (next = jobs.shift());) { const got = await new Promise((done, fail) => { let m_; const c = fork(import.meta.filename, [], { env: { ...process.env, ...next } }); c.on('message', (m) => { m_ = m; }); c.once('exit', () => (m_ ? done(m_) : fail(new Error(`${Object.values(next)} stopped`)))); }); for (const k of Object.keys(seen)) seen[k] += got.seen[k]; for (const [what, list] of got.bad) for (const line of list) wrong(what, line); } }));
   for (const [what, list] of bad) { console.error(`${what}: ${list.length.toLocaleString('en-US')}`); for (const line of list.slice(0, Number(process.env.SHOW ?? 5))) console.error(`   ${line}`); }
   const n = (k) => seen[k].toLocaleString('en-US'), total = [...bad.values()].reduce((a, x) => a + x.length, 0);
-  console.log(`${n('counties')} numbers of counties that run schools, on their pages and on ${n('towns')} of towns, and ${n('systems')} systems without a page, ${n('marked')} answers of places whose count changed, ${n('twins')} places that share their name, ${n('asked')} numbers that /ask compares, ${n('groups')} groups, ${n('links')} links to another state and ${n('unlinked')} places without one, and ${n('classes')} graduating classes were looked at in ${Math.round((performance.now() - started) / 1000)} seconds. ${total ? `${total.toLocaleString('en-US')} are wrong.` : 'None is wrong.'}`);
+  console.log(`${n('counties')} numbers of counties that run schools, on their pages and on ${n('towns')} of towns, ${n('shared')} pages of towns that several districts share (${n('silent')} more have no building for schools), and ${n('systems')} systems without a page, ${n('marked')} answers of places whose count changed, ${n('twins')} places that share their name, ${n('asked')} numbers that /ask compares, ${n('groups')} groups, ${n('links')} links to another state and ${n('unlinked')} places without one, and ${n('classes')} graduating classes were looked at in ${Math.round((performance.now() - started) / 1000)} seconds. ${total ? `${total.toLocaleString('en-US')} are wrong.` : 'None is wrong.'}`);
   if (!seen.groups || (!only && (!seen.twins || !seen.marked || !seen.unlinked || !seen.classes))) { console.error('That is too little to say anything.'); process.exit(1); }
   process.exit(total ? 1 : 0);
 }
 
 const us = new DatabaseSync(join(build, 'us.db'), { readOnly: true }), kept = new Map(), read = (f) => kept.get(f) ?? kept.set(f, JSON.parse(readFileSync(join(homes, f), 'utf8'))).get(f), stateOf = (s) => read(`explore/${s}.json`), of = (id) => id.slice(0, 2), tail = (id) => id.slice(3);
 const tails = new WeakMap(), seat = (list, end) => (tails.get(list) ?? tails.set(list, new Map(list.map((p, i) => [p[0], i]))).get(list)).get(end);
-const { subjects, isWhy } = await import('../../mcp/src/subjects.ts');
+const { spoken } = await import('../../mcp/src/systems.ts'), { subjects, isWhy } = await import('../../mcp/src/subjects.ts');
 /* Every number of one kind at once, for this state or for the country. One by one they would take minutes. */
 const loaded = new Map(), load = (measure) => { const got = new Map(); for (const { id, ...f } of us.prepare(`SELECT p.id, f.value, f.status, f.period, f.category FROM figures f JOIN places p ON p.pk = f.place WHERE f.measure = (SELECT pk FROM measures WHERE id = ?) AND p.kind != 'state' ${process.env.STATE ? 'AND p.state = ?' : ''} ORDER BY f.period`).iterate(`us/${measure}`, ...(process.env.STATE ? [process.env.STATE] : []))) (got.get(id) ?? got.set(id, []).get(id)).push(f); return got; };
 const all = (id, measure) => (loaded.get(measure) ?? loaded.set(measure, load(measure)).get(measure)).get(id) ?? [], one = (id, [measure, category, period]) => all(id, measure).find((f) => f.category === category && f.period === period);
@@ -90,7 +90,7 @@ if (process.env.WIDE) {
     if (p?.kind !== 'county') continue;
     const i = seat(file.places.schools, tail(id)), sum = [...by.values()].reduce((a, b) => a + b, 0), systems = [...by].filter(([name]) => name).sort(([, a], [, b]) => b - a);
     if (few(sum, p.people)) { if (i !== undefined) wrong('a county that runs only a few schools', id); continue; }
-    const named = systems.length ? systems[0][0].replace(/ School$/, ' Schools') : others.has(id) ? `${plain(id)} school system` : '';
+    const named = systems.length ? spoken(systems[0][0]) : others.has(id) ? `${plain(id)} school system` : '';
     runs.set(id, named);
     for (const m of ['student', 'class']) {
       const v = view(file, who(id), { m }, today);
@@ -104,7 +104,7 @@ if (process.env.WIDE) {
     for (const [name, n] of systems.slice(1)) {
       if (n < 50) continue;
       seen.systems++;
-      const at = file.places.schools.findIndex((x) => x[1].replace(/, [^,]+ County$/, '') === name.replace(/ School$/, ' Schools') && x[0].startsWith(`${tail(id)}/`));
+      const at = file.places.schools.findIndex((x) => x[1].replace(/, [^,]+ County$/, '') === spoken(name) && x[0].startsWith(`${tail(id)}/`));
       if (at < 0) { wrong('a school system that isn’t in the line', `${id}: ${name}`); continue; }
       for (const [m, measure] of [['student', 'spending-schools/current'], ['class', 'services-schools/students_per_teacher']]) { const real = all(id, measure).filter((f) => f.category === name && f.status !== 'estimated').at(-1), ours = file.rows[`${m}.schools`]?.r[at]?.findLast((x) => x !== null); if (real && (ours == null || !same(m, real.value, ours))) wrong('the number of another system', `${id} ${name} ${m}: ${ours}, and it is ${real.value}`); }
     }
@@ -119,30 +119,53 @@ if (process.env.WIDE) {
   }
 
   const cards = us.prepare('SELECT json FROM cards WHERE id = ?'), pageOf = (id) => { const own = lines(id), card = JSON.parse(cards.get(id).json); return townSlots({ card: { ...card, name: called(card.name) }, own, schools: own.s && lines(own.s), county: own.c && lines(own.c), numbers: file, today }).town; };
-  /* Where a county has several systems, the page of a town, its explorer and /ask have the same one, and each of them says which. */
-  const listed = JSON.parse(readFileSync(join(root, 'registry/town-systems.json'), 'utf8')), { at, ready } = await import('./answers.mjs'), several = new Set([...students].filter(([id, by]) => info.get(id)?.kind === 'county' && runs.has(id) && [...by.keys()].filter(Boolean).length > 1).map(([id]) => id)), count_ = (h) => /\*\*([\d,]+)\*\*/.exec(h?.a.find((l) => l[0] === 'students')?.[1] ?? '')?.[1];
-  if (ready) for (const [id, p] of info) {
-    if (!['city', 'town'].includes(p.kind) || seat(file.places[POOL[p.kind]], tail(id)) === undefined) continue;
-    const home = lines(id), county = home?.s ?? (home?.system && home.c);
-    if (!several.has(county)) continue;
+  /* Where a county runs the schools of most people: the page of a town, its explorer and /ask have the same system, each of them says which, and names everybody else in whose
+     schools somebody lives. Who that is comes from the count of people (registry/evidence/town-districts.tsv), and their names from the Census Bureau's map by way of the registry. */
+  const { at, ready } = await import('./answers.mjs'), rows_ = (f) => readFileSync(join(root, 'registry/evidence', f), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t')), count_ = (h) => /\*\*([\d,]+)\*\*/.exec(h?.a.find((l) => l[0] === 'students')?.[1] ?? '')?.[1];
+  const runner = new Map(rows_('school-systems.tsv').map(([lea, id]) => [lea, id])), number = new Map(us.prepare("SELECT nces_id AS lea, id FROM places WHERE kind = 'school' AND nces_id != ''").all().map((r) => [r.lea, r.id])), names_ = JSON.parse(readFileSync(join(root, 'registry/town-districts.json'), 'utf8'));
+  if (ready && ['ak', 'md', 'nc', 'tn', 'va'].includes(st)) for (const [id, , districts] of rows_('town-districts.tsv').filter(([t]) => t.startsWith(`${st}/`))) {
+    const p = info.get(id), theirs = (districts ?? '').split(' ').filter(Boolean).map((d) => d.split(':')), top = runner.get(theirs[0]?.[0]);
+    if (!p || seat(file.places[POOL[p.kind]], tail(id)) === undefined || !top || top === id || number.has(theirs[0][0])) continue;
+    const home = lines(id), a = await at(`/${id}/ask/students`), html = pageOf(id), sentence_ = a?.instead ?? '', plainly = html.replace(/<[^>]+>/g, ''), several = new Set(theirs.map(([lea]) => number.get(lea) ?? runner.get(lea) ?? lea)).size > 1 || theirs.length > 1;
+    if (!home || !a) continue;
     seen.towns++;
-    const a = await at(`/${id}/ask/students`), theirs = home.s ? lines(home.s) : home, name = theirs?.system, said = /^How many students does (.+) have\?$/.exec(a?.question ?? '')?.[1], real = [...students.get(county)].find(([x]) => x.replace(/ School$/, ' Schools') === said), v = view(file, { ...who(id), s: home.s ?? `${st}/${file.places.schools.find((x) => x[1] === name)?.[0]}` }, { m: 'class' }, today);
-    if (!real || real[1].toLocaleString('en-US') !== count_(theirs) || name !== said || (v?.m.id === 'class' && v.whose !== said)) wrong('another school system than the one in /ask', `${id}: the page has ${name} with ${count_(theirs)}, the explorer ${v?.whose}, and /ask ${said} with ${real?.[1]}`);
-    /* The Department of Education's file of the land that towns and districts share says who that is. */
-    const [first, ...more] = Object.entries(listed[county] ?? {}).find(([name]) => name === p.name)?.[1] ?? [];
-    const html = pageOf(id);
-    if (more.length && !(html.includes(`These are the numbers of ${said}.`) && more.every((x) => html.includes(x.replace(/ School$/, ' Schools'))))) wrong('a town that several systems teach in, and its page has one', `${id}: ${[first, ...more].join(', ')}`);
-    if (!first || first !== real?.[0] || (home.others ?? '') !== more.map((x) => x.replace(/ School$/, ' Schools')).join(' and ')) wrong('the school system of another place', `${id}: ${said}${home.others ? ` and ${home.others}` : ''}, and the list has ${[first, ...more].join(', ')}`);
+    /* 1. The same system everywhere. */
+    const said = /^How many students does (.+) have\?$/.exec(a.question)?.[1], shown = home.s ? lines(home.s) : home, v = view(file, { ...who(id), s: home.s ?? `${st}/${file.places.schools.find((x) => x[1] === home.system)?.[0]}` }, { m: 'class' }, today);
+    if (/\*\*([\d,]+)\*\*/.exec(a.say)?.[1] !== count_(shown)) wrong('another school system than the one in /ask', `${id}: the page has ${count_(shown)} students, and /ask ${a.question} ${a.say}`);
+    if (said && v?.m.id === 'class' && v.whose && v.whose !== said && !v.whose.startsWith(said)) wrong('another school system than the one in /ask', `${id}: the explorer has ${v.whose}, and /ask ${said}`);
+    /* 2. Nobody is the only one who isn't, and everybody is named. */
+    if (/\bruns the schools (?:here|in )|^The schools in .* are /.test(`${sentence_} ${plainly}`) && several) wrong('the only one, and it isn’t', `${id}: ${sentence_} (${districts})`);
+    if (several) for (const [who_, , name = ''] of names_[id] ?? []) { const title = name || (who_ && plain(who_)); if (!info.has(who_) && who_) continue; if (!sentence_.includes(title)) wrong('somebody teaches there and isn’t named', `${id}: ${title}, and /ask says "${sentence_}"`); if (!plainly.includes(title)) wrong('somebody teaches there and isn’t named', `${id}: ${title}, and not on its page`); }
+    /* 3. "Most homes" only when it is more than half of the people. */
+    const most = /^Most homes in .+? are in (.+?)\. Some/.exec(sentence_)?.[1], people = theirs.reduce((n, [, x]) => n + Number(x), 0);
+    if (most && theirs[0][1] * 2 <= people && !theirs.slice(1).every(([lea]) => runner.get(lea) === top)) wrong('most homes, and it isn’t', `${id}: ${sentence_} (${districts})`);
   }
 
-  /* Where one district has nine tenths of a town, no page has somebody else's schools: registry/main-schools.tsv. A district of the town's own name is its own. In South Pittsburg,
-     Tennessee that list and the names of the schools don't agree, and nobody has settled it yet. */
+  /* Every town of the state in which people live in more than one district: its page names each of them, in sight or one touch away, and calls none the only one. */
+  const { unlisted } = await import('../../mcp/src/levels.ts');
+  for (const [id, parts] of Object.entries(names_)) {
+    if (parts.length < 2 || !id.startsWith(`${st}/`) || !info.has(id) || !lines(id)) continue;
+    const html = pageOf(id), text = html.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replaceAll('&#39;', "'"), room = /<section class="room1" data-room="schools".*?<\/section>/s.exec(html)?.[0] ?? '';
+    /* A page without a building for the schools says nothing about them. */
+    if (!room) { seen.silent++; continue; }
+    seen.shared++;
+    for (const [who_, , name = ''] of parts) { const title = who_ === id ? 'own school system' : name ? (who_ ? name : unlisted(name)) : info.has(who_) ? plain(who_) : undefined; if (title && !text.includes(title)) wrong('somebody teaches there and isn’t named', `${id}: ${title}, and not on its page (${lines(id).shared ?? 'nothing'})`.slice(0, 400)); }
+    /* What the sentence says of each: which grades it has, and whether most homes are in it. */
+    const say = lines(id).shared ?? '', grades_ = (title, g) => parts.filter(([w, , x = '', y]) => (x || (info.has(w) ? plain(w) : '')) === title && (!y || y === g)).reduce((n, [, x]) => n + x, 0), all_ = Math.max(...['lower', 'upper'].map((g) => parts.filter(([, , , y]) => !y || y === 'all' || y === g).reduce((n, [, x]) => n + x, 0)));
+    const only_ = /^(.+?) has only the (lower|upper) grades\./.exec(say), most_ = /^(Most|Some) homes in .+? are in (.+?)\.(?: |$)/.exec(say);
+    if (only_ && grades_(only_[1], only_[2] === 'lower' ? 'upper' : 'lower')) wrong('has only these grades, and it has more', `${id}: ${say.slice(0, 300)}`);
+    if (most_ && !/ or | and [A-Z]/.test(most_[2])) { const n_ = Math.min(grades_(most_[2], 'lower'), grades_(most_[2], 'upper')); if (n_ && n_ * 2 > all_ !== (most_[1] === 'Most')) wrong('most homes, and it isn’t', `${id}: ${say.slice(0, 200)} (${n_} of ${all_})`); }
+    if (/\bruns the schools here|\bEvery home here\b/.test(room.replace(/<[^>]+>/g, '')) && parts.every(([, , , g]) => !g)) wrong('the only one, and it isn’t', id);
+  }
+
+  /* Where one district has nine tenths of a town, no page has somebody else's schools: registry/main-schools.tsv. A district of the town's own name is its own. */
   const words = (t) => ` ${t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
   for (const line of readFileSync(join(root, 'registry/main-schools.tsv'), 'utf8').split('\n')) {
     const [id, one, more] = line.trimEnd().split('\t');
-    if (!info.has(id) || !one || /[ ,|]/.test(one) || more || id === 'tn/south-pittsburg') continue;
+    if (!info.has(id) || !one || /[ ,|]/.test(one) || more) continue;
     const { s } = about(id);
-    if (!s) continue;
+    /* In a town that several share, people decide and not land, and that is read above. */
+    if (!s || s === names_[id]?.[0]?.[0] || (runner.has(names_[id]?.[0]?.[0]) || (names_[id]?.[0]?.[0] && !names_[id][0][0].includes('/schools/')))) continue;
     seen.towns++;
     if (s !== one && !(s.includes('/schools/') && words(info.get(s)?.name ?? '').includes(words(plain(id))))) wrong('the schools of somebody else', `${id}: its page has ${s}, and ${one} covers it`);
   }

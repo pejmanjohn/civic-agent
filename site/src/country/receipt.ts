@@ -6,7 +6,7 @@ import { esc } from './words.ts';
 export interface Line { name: string; who: string; amount: number; cents: number; /** The one in blue: city hall's, or the county's own on its slip. */ hall?: true }
 export interface Receipt {
   /** A town divides its own bill. A county divides $100, and never says "your bill". */
-  of: 'town' | 'county' | 'state'; /** Dollars spent for each resident, in place of tax. */ spends?: true; /** The bill is what homeowners told the Census Bureau, not the state's own average. */ estimate?: true; total: number; each: string; lines: Line[]; foot: string; /** One line at the foot of the paper. */ small: string; /** How the numbers were worked out, behind one tap. */ how?: string; by: string; /** The year in which it is due, where that is another one. */ due?: string; year: string; url: string;
+  of: 'town' | 'county' | 'state'; /** Dollars spent for each resident, in place of tax. */ spends?: true; /** The bill is what homeowners told the Census Bureau, not the state's own average. */ estimate?: true; total: number; each: string; lines: Line[]; foot: string; /** One line at the foot of the paper. */ small: string; /** What it is about, where that isn't all of the state. */ within?: string; /** How the numbers were worked out, behind one tap. */ how?: string; by: string; /** The year in which it is due, where that is another one. */ due?: string; year: string; url: string;
   /** For a town, the middle one of the towns like it in its state. For a county, all of its state together. */
   beside?: { who: string; n: number; middle: number } | { who: string; whole: number };
 }

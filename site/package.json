@@ -35,6 +35,7 @@
     "check:wide": "node scripts/check-wide.mjs",
     "check:bills": "node scripts/check-bills.mjs",
     "check:homes": "node scripts/check-homes.mjs",
+    "check:water": "node scripts/check-water.mjs",
     "check:explore": "node scripts/check-explore.mjs",
     "check:estimates": "node scripts/check-estimates.mjs",
     "check:beside": "node scripts/check-beside.mjs",

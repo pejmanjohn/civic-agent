@@ -303,6 +303,28 @@ class Registry(unittest.TestCase):
         # A district that its county or town runs is on that government's page, whatever the federal list calls it.
         self.assertFalse({"tn/schools/anderson-county", "me/schools/richmond", "ma/schools/warwick"} & self.ids.keys())
 
+    def test_people_live_in_the_districts_of_a_town(self):
+        towns = json.loads((ROOT / "town-districts.json").read_text(encoding="utf-8"))
+        every = {r["town"]: r for r in read(ROOT / "evidence/town-districts.tsv", "\t")}
+        self.assertGreater(len(every), 35_000)
+        for town, parts in towns.items():
+            self.assertIn(self.ids[town]["kind"], ("city", "town"), town)
+            people = [p[1] for p in parts]
+            self.assertEqual((people, min(people) > 0), (sorted(people, reverse=True), True), town)
+            self.assertEqual(sum(people), sum(int(d.split(":")[1]) for d in every[town]["districts"].split()), town)
+            self.assertEqual(len({(p[0], *p[2:]) for p in parts}), len(parts), town)
+            for id, _, *rest in parts:                       # An address of ours, or else a name and its grades.
+                self.assertTrue(self.ids[id]["active"] != "N" if id else rest[0] and rest[1] in ("lower", "upper", "all"), (town, id, rest))
+        for town, r in every.items():
+            if len(r["districts"].split()) > 1:
+                self.assertIn(town, towns)
+        # Counted by an outside reader from the same blocks: these were missing on our pages, because they have little of the land.
+        self.assertIn(["nc/burke-county", 735, "Burke County Schools"], towns["nc/long-view"])
+        self.assertLessEqual({"il/schools/lisle", "il/schools/westmont"}, {p[0] for p in towns["il/downers-grove"]})
+        self.assertEqual(towns["az/parker"][0][0], "az/schools/parker")
+        self.assertEqual({t: towns[t][0][2] for t in ("nc/halifax", "nc/carrboro", "nc/enfield")}, {"nc/halifax": "Weldon City Schools", "nc/carrboro": "Chapel Hill-Carrboro City Schools", "nc/enfield": "Halifax County Schools"})
+        self.assertIn(["ma/edgartown-town", 5168, "", "lower"], towns["ma/edgartown-town"])
+
     def test_newcomer_cannot_take_an_address(self):
         before = [{"id": "wa/schools/seattle", "census_id": "183396"}]
         after = [dict(before[0], id="wa/schools/seattle-1"), dict(before[0], census_id="999999")]

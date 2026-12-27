@@ -64,8 +64,8 @@ export const blue = (answer: string) => (answer.includes('**') ? answer : answer
 
 /** A title that was cut inside a quote, without the mark that nothing closes. */
 export const closed = (title: string) => (title.split('"').length % 2 ? title : title.replace('"', ''));
-/** A text as its sentences. The full stop in St. Paul, Mt. Vernon, U.S. or No. 5 ends none of them. */
-export const sentences = (text: string) => text.trim().split(/(?<=(?<!\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs|Ave|Assn|Cen|Co|Comp|Coord|Ctr|Dist|Fac|Haz|Improv|Ins|Metro|Mun|Mut|Oper|Own|Prop|Purp|Reg|San|Svc|Vly)\.)(?<=[.!?]))\s+(?=["“(]?[A-Z0-9*$])/);
+/** A text as its sentences. The full stop in St. Paul, Mt. Vernon, U.S. or No. 5 ends none of them. The one after "School District 201-U" does. */
+export const sentences = (text: string) => text.trim().split(/(?<=(?<!(?<!\d-)\b(?:[A-Z]|St|Ste|Mt|Ft|Dr|Jr|Sr|No|Mr|Ms|Mrs|Ave|Assn|Cen|Co|Comp|Coord|Ctr|Dist|Fac|Haz|Improv|Ins|Metro|Mun|Mut|Oper|Own|Prop|Purp|Reg|San|Svc|Vly)\.)(?<=[.!?]))\s+(?=["“(]?[A-Z0-9*$])/);
 /** A text that can stand in front of another sentence. */
 export const whole = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 

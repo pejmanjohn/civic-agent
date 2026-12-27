@@ -7,8 +7,7 @@ on its land. By the word 168 towns have a grade twice, and by the gazetteer none
     python3 -I registry/school_levels.py <folder with elsd26.zip, scsd26.zip, unsd26.zip, place26.zip, cousubs26.zip and grf.zip>
 
 `levels` has only the districts where the grades and the word (`function` in the lists here) don't agree: {"lower": [ids], "upper": [ids], "all": [ids]}.
-`partly` is about the towns where town_schools.py lists districts for the lower and for the upper grades, and none for all of them. A home can still have another one, with too
-little of the town to be on that list: {"il/ottawa": "lower"} when it is one for the lower grades, "upper", "both", or "all" when some homes have one district for all grades."""
+Who lives in which of them is in town-districts.json, by people: see town_districts.py. Until December 27, 2026 it was here, by land."""
 import csv
 import io
 import json
@@ -22,7 +21,7 @@ sys.path.insert(0, str(HERE))
 from main_schools import sheet  # noqa: E402
 
 SAYS = {"Elementary Only": "lower", "Secondary Only": "upper"}
-NEARLY_ALL, ROUGHLY = 0.95, 1.05            # The two maps were drawn at different times, so their land isn't the same to the acre.
+ROUGHLY = 1.05            # The two maps were drawn at different times, so their land isn't the same to the acre.
 
 
 def gazetteer(folder, name):
@@ -67,22 +66,9 @@ def main(folder):
     for lea, id in sorted(ours.items(), key=lambda x: x[1]):
         if lea in grades and grades[lea] != SAYS.get(rows[id]["function"], "all"):
             levels[grades[lea]].append(id)
-    partly = {}
-    for line in (HERE / "evidence" / "town-schools.tsv").read_text(encoding="utf-8").splitlines()[1:]:
-        town, schools = line.split("\t")
-        have, whole = defaultdict(list), size.get(rows[town]["geoid"], 0)
-        for s in schools.split():
-            if row := rows.get(f"{town[:2]}/schools/{s}"):
-                have[grades.get(row["nces_id"]) or SAYS.get(row["function"], "all")].append(row["nces_id"])
-        if set(have) == {"lower", "upper"}:
-            short = [one for one in ("lower", "upper") if sum(land[town].get(lea, 0) for lea in have[one]) < NEARLY_ALL * whole]
-            if sum(v for lea, v in land[town].items() if grades.get(lea) == "all") > (1 - NEARLY_ALL) * whole:
-                partly[town] = "all"
-            elif short:
-                partly[town] = "both" if len(short) == 2 else short[0]
-    text = json.dumps({"levels": dict(sorted(levels.items())), "partly": partly}, ensure_ascii=False, indent=0)
+    text = json.dumps({"levels": dict(sorted(levels.items()))}, ensure_ascii=False, indent=0)
     (HERE / "school-levels.json").write_text(text + "\n", encoding="utf-8")
-    print(f"{len(land):,} towns, and none has a grade twice.", {k: len(v) for k, v in levels.items()}, f"{len(partly)} towns where some homes have another one:", {v: list(partly.values()).count(v) for v in set(partly.values())})
+    print(f"{len(land):,} towns, and none has a grade twice.", {k: len(v) for k, v in levels.items()})
 
 
 if __name__ == "__main__":

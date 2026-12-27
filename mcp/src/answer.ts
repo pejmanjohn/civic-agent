@@ -28,6 +28,7 @@ import {
   locate,
   normalize,
   SCHOOLS_OF,
+  livedIn,
   teachIn,
   type Hint,
   type Place,
@@ -63,7 +64,7 @@ import { background, civicFirst } from "../../site/src/country/civic.ts";
 import { HOLDS } from "../../site/src/country/holds.ts";
 import { listen, wordsOf } from "./listen.ts";
 import { describes, follow, lastOf, settle, withoutAside, type Last } from "./follow.ts";
-import { grades, lie } from "./levels.ts";
+import { grades, toldNames, toldShort } from "./levels.ts";
 import { trouble } from "./trouble.ts";
 import { nothingOn, unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
@@ -189,6 +190,7 @@ const forTold = (t: Told) => ({
   ...(t.rise && { rise: t.rise }),
   ...(t.steps && { steps: t.steps }),
   ...(t.slip && { slip: t.slip }),
+  ...(t.report && { report: t.report }),
 });
 
 /** Whether somebody asked about a subject or only used a word of it. A skate rental isn't rent, the court in a park isn't a
@@ -451,13 +453,15 @@ export async function options(
   });
 }
 
+/** Those that have a page here, each once. */
+const withPage = <T extends { id: string }>(lived: T[]) => lived.filter((d, i) => d.id.includes("/schools/") && lived.findIndex((o) => o.id === d.id) === i);
 /** The subject is clear and the place isn't: the places it could be, or the whole country while they type one. */
 async function choose(env: Databases, s: Straight): Promise<Answer> {
   const city = s.located?.city;
-  const near = (city && (await teachIn(env.DB_us, city))) || [], homes = lie(near);
-  const places = (near.length ? near : (s.located?.places ?? []))
-    .filter((p) => p.kind !== "country")
-    .slice(0, 6);
+  const lived = city ? await livedIn(env.DB_us, city) : undefined, main = (city && (await teachIn(env.DB_us, city))) || [];
+  // Every one in which somebody of the town lives. A family in a small one would call the wrong office.
+  const near = lived ? withPage(lived) : main, without = lived?.filter((d) => !d.id.includes("/schools/")) ?? [];
+  const places = near.length ? near : (s.located?.places ?? []).filter((p) => p.kind !== "country").slice(0, 6);
   const aspect = s.topic?.overFirst ? "change" : "level";
   const list = await options(env, places, (id) =>
     s.topic ? linkTo(id, askId(s.topic, aspect)) : s.no ? linkTo(id, s.no.id) : "/" + id,
@@ -466,10 +470,13 @@ async function choose(env: Databases, s: Straight): Promise<Answer> {
     return {
       kind: "choose",
       question: near.length ? "Which school district do you mean?" : "Which place do you mean?",
-      say: !near.length ? "More than one fits." : homes.both ? "Homes there are in two, one for the lower grades and one for the upper." : homes.mixed ? "Some homes there are in one of these, and others in two." : "Each of these teaches in a part of it.",
+      say: !near.length ? "More than one fits." : lived ? toldShort(lived) : "Each of these teaches in a part of it.",
+      ...(without.length && { line: `Some homes are in ${toldNames(without, "or")}, which ${without.length > 1 ? "have" : "has"} no page here.` }),
       choose: list,
       more: [],
     };
+  if (lived)
+    return { kind: "choose", question: "Which school district is it?", say: toldShort(lived), line: `They are ${toldNames(lived)}. We have no numbers for them yet.`, choose: [], more: [] };
   // A town that we don't know isn't the whole country.
   if (s.located?.missing)
     return {
@@ -1232,6 +1239,10 @@ async function where(env: Databases, q: string, at: Resolution): Promise<Answer>
 }
 /** Several places have the name, and nothing says which. Each leads to the same question there. */
 async function which(env: Databases, q: string, at: Resolution): Promise<Answer> {
+  // The schools of a town that several districts share: all of them, and who lives in which in one line.
+  const lived = at.city ? await livedIn(env.DB_us, at.city) : undefined, near = lived && withPage(lived);
+  if (lived && near?.length)
+    return { kind: "choose", question: "Which school district do you mean?", say: toldShort(lived), choose: await options(env, near, sameThere(q, at)), more: [] };
   return {
     kind: "choose",
     question: "Which place do you mean?",

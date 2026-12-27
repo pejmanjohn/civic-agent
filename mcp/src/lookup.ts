@@ -13,9 +13,10 @@ import {
   type Named,
 } from "./evidence.ts";
 import { almost, people } from "./everyday.ts";
-import { lie, someOther } from "./levels.ts";
+import { behindUnlisted, livedOf, mainOnes, ours, theOthers, toldAll, type Lived } from "./levels.ts";
+import { teaching } from "./teach.ts";
 import { starting } from "./like.ts";
-import { alsoThere, hasOwnName, spoken, systemOf } from "./systems.ts";
+import { runByCounty, spoken, systemOf } from "./systems.ts";
 import { unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
 import { asksAbout } from "./wording.ts";
@@ -466,10 +467,27 @@ async function similar(
   }
 }
 
-/** The districts that cover nearly all of a town, or share about 1,000 people or more with it. The one with the most of its
-    land comes first. From registry/evidence/town-schools.tsv. Nothing at all means that the table isn't here, and then nobody
-    knows who teaches in any town. Any other trouble is an error. */
+/** Every school district in which people of this town live, with how many. Nothing where everybody has the same one, or where a county runs the schools of most: systems.ts has those.
+    With `itself` a town that runs some grades is here in any case, as Murfreesboro, Tennessee, whose older students go to the county's schools. */
+export async function livedIn(db: D1Database, town: string, itself = false): Promise<(Match & Lived)[] | undefined> {
+  const rows = teaching(town);
+  if (!ours(rows) && !(itself && rows.some((r) => r.id === town))) return;
+  const { results } = await db
+    .prepare(
+      "SELECT '' term,id,name,kind,population,county,function does FROM places WHERE id IN (SELECT value FROM json_each(?)) AND active=1",
+    )
+    .bind(JSON.stringify([...new Set(rows.map((r) => r.id).filter(Boolean))]))
+    .all<Match>();
+  const all = livedOf(town, rows, results);
+  return all && all.length > 1 ? all : undefined;
+}
+/** The districts that a question about a town's schools can mean, by who lives in them. Where that is one for everybody, it is on the list of registry/evidence/town-schools.tsv. That
+    one is an estimate by land, and in 16 towns it lacks the district where most people live. Nothing at all means that the table isn't here, and then nobody knows who teaches in any
+    town. Any other trouble is an error. */
 export async function teachIn(db: D1Database, town: string): Promise<Match[] | undefined> {
+  const lived = await livedIn(db, town);
+  // The city of Santa Cruz has two that aren't in the registry, and the list has a neighbor's.
+  if (lived) return mainOnes(lived).filter((d, i, all) => d.id.includes("/schools/") && all.findIndex((o) => o.id === d.id) === i);
   const list = await db
     .prepare("SELECT schools FROM town_schools WHERE id=?")
     .bind(town)
@@ -556,6 +574,7 @@ async function districtsOf(
     named.some((p) => said.includes(` ${normalize(p.name)} `)) ||
     new RegExp(` ${best.term} (?:\\w+ ){0,3}(?:school district|isd|usd) `).test(said);
   const teach = city && !city.area && !byName ? await teachIn(db, city.id) : [];
+  const lived = city && !city.area && !byName ? await livedIn(db, city.id) : undefined;
   // Without the table there is no other rule. The largest district of a county once gave Naperville the schools of Chicago.
   if (!teach && !(await runsItsSchools(db, city.id)))
     return {
@@ -564,6 +583,8 @@ async function districtsOf(
       city: city.id,
     };
   let known = false;
+  if (lived && !teach?.length && !(await runsItsSchools(db, city.id)))
+    return { places: [], missing: `${toldAll(called!, lived)} We have no numbers for them yet.`, city: city.id };
   if (teach?.length && !(await runsItsSchools(db, city.id))) {
     const near = named.filter((p) => p.id.startsWith(home + "/"));
     // Nobody counts the people in Billings's own district, so it isn't on the list.
@@ -576,8 +597,11 @@ async function districtsOf(
     const namesake =
       said.includes(` ${best.term} schools `) || said.includes(` ${best.term} public schools `);
     const strangers = near.filter((p) => !theirs.includes(p) && !teach.some((t) => t.id === p.id));
-    known = theirs.length > 0 && !strangers.length;
-    if (!known && (theirs.length || (teach.length === 1 && !(namesake && strangers.length)))) {
+    // Two can have the town's name, and the high school's hasn't: Dolton. Then the choice is between all of them.
+    const twice = !!lived && theirs.length > 1;
+    known = theirs.length > 0 && !strangers.length && !twice;
+    const hidden = !theirs.length && teach.length === 1 && !!lived && behindUnlisted(lived, teach[0].id);
+    if (!known && !hidden && !twice && (theirs.length || (teach.length === 1 && !(namesake && strangers.length)))) {
       const [one, ...more] = theirs.length ? theirs : teach;
       return {
         places: [one, ...more, ...(namesake ? strangers : [])].slice(0, 6).map(short),
@@ -586,22 +610,18 @@ async function districtsOf(
           !(namesake && strangers.length) &&
           (state || city.population >= 25_000) && { sure: true }),
         ...(!theirs.length && {
-          runs: { city: best.term, id: city.id, say: `The schools in ${called} are part of ${one.name}.` },
+          runs: { city: best.term, id: city.id, say: (lived && theOthers(called!, lived, one.id)) ?? `The schools in ${called} are part of ${one.name}.` },
         }),
       };
     }
     if (!known) {
-      const all = [...teach, ...(namesake ? strangers : [])].slice(0, 6);
-      const { lower, upper, both } = lie(teach);
+      const some = namesake ? strangers : [];
+      const all = [...teach, ...(lived?.filter((d) => d.id && !teach.some((t) => t.id === d.id)) ?? []), ...some];
       const names = (list: Match[], or: string) =>
         list.map((p, i) => (i ? (i < list.length - 1 ? ", " : ` ${or} `) : "") + p.name).join("");
       return {
         places: all.map(short),
-        missing: all.some((p) => strangers.includes(p))
-          ? `${names(strangers, "and")} ${strangers.length > 1 ? "have" : "has"} that name. The schools in the city of ${called} are part of ${names(teach, both && teach.length === 2 ? "and" : "or")}. Which one do you mean?`
-          : both && all.length === teach.length
-            ? `${someOther(city.id) ? "Homes" : "Every home"} in ${called} ${someOther(city.id) ? "are" : "is"} in two school districts: ${names(lower, "or")} for the lower grades, and ${names(upper, "or")} for the upper grades.${someOther(city.id) ? " Some are in others." : ""} Which one do you mean?`
-            : `More than one school district teaches in ${called}: ${names(all, "and")}. Which one do you mean?`,
+        missing: `${some.length ? `${names(some, "and")} ${some.length > 1 ? "have" : "has"} that name. ` : ""}${lived ? toldAll(called!, lived) : `More than one school district teaches in ${called}: ${names(teach, "and")}.`} Which one do you mean?`,
         city: city.id,
       };
     }
@@ -617,6 +637,10 @@ async function districtsOf(
         (p.population * 3 > city.population || (!p.population && p.term === best.term)),
     )
   ) {
+    // Long View is Hickory's and Burke County's, and nobody can tell it from its name.
+    const shared = city && !city.area ? await runByCounty(db, city) : undefined;
+    const theirs = shared && (await db.prepare(columns.replace("n.term,", "'' term,").replace("name_index n JOIN places p ON p.id=n.id", "places p") + "p.id=?").bind(shared.id).first<Match>());
+    if (shared && theirs) return { places: [short(theirs)], sure: true, runs: { city: shared.city ?? best.term, id: city.id, say: shared.say } };
     // Las Vegas goes to Clark County's schools, Charlotte's are the county's own, and Richmond runs its schools itself.
     const system = !DISTRICT_OF[city.id] && await db
       .prepare(
@@ -648,9 +672,9 @@ async function districtsOf(
               .all<{ category: string }>()
           : undefined;
       const systems = counted?.results.map((r) => r.category) ?? [];
-      const theirs = systemOf(systems, called, system.id);
-      const own = theirs && hasOwnName(theirs, systems, called, system.id) ? spoken(theirs) : undefined;
-      const all = [...(theirs ? [spoken(theirs)] : []), ...alsoThere(called, system.id)];
+      // Fort Liberty and other names without a government are in no count, so these go by the name.
+      const theirs = systems.length ? systemOf(systems, called, system.id) : undefined;
+      const own = theirs && ` ${normalize(theirs)} `.includes(` ${normalize(called)} `) && !normalize(theirs).startsWith(normalize(system.name)) ? spoken(theirs) : undefined;
       return {
         places: [system, ...places].slice(0, 4).map(short),
         sure: true,
@@ -658,9 +682,7 @@ async function districtsOf(
           runs: {
             city: best.term,
             id: city.id,
-            say: all.length > 1
-              ? `${all.length > 2 ? "Three" : "Two"} school systems teach in ${called}: ${all.slice(0, -1).join(", ")} and ${all.at(-1)}.`
-              : own
+            say: own
               ? `The schools in ${called} are ${own}.`
               : system.kind === "school"
                 ? `The schools in ${called} are part of ${system.name}.`

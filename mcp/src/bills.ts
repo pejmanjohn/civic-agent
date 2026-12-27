@@ -2,15 +2,17 @@
    through this.
    1. A wrong school district. The list behind them found a district by its number, and Barrington, Illinois got the 220 of Reavis Township, which has no land there.
    2. The cents of another district. For some cities Illinois's table has the school rate of a corner, or of the town next to it. Their receipt goes, and the page has the county's.
-   3. A homeowner's tax that was told as everybody's, a tax without the year in which it is due, and Minnesota's towns under "City halls".
+   3. How many cities stand beside one in Illinois, without those.
+   4. A homeowner's tax that was told as everybody's, a tax without the year in which it is due, and Minnesota's towns under "City halls".
    What isn't the published answer any more is left alone, so the next publish ends this by itself, and then this file can go. registry/bills_right.py makes the list for 1 and 2. */
 import list from "../../registry/bills-right.json" with { type: "json" };
+import { wholeState } from "./corrected.ts";
 
 /** Where it is in the answer, what was published there, and what is right. `null` for a part that isn't there. */
 type Part = [path: (string | number)[], was: unknown, now: unknown];
 type Node = Record<string | number, unknown>;
 /** For each answer its parts, or what it said when all of it goes. */
-const RIGHT = new Map(Object.entries(list as unknown as Record<string, Record<string, Part[] | string>>));
+const RIGHT = new Map<string, Record<string, Part[] | string>>(Object.entries({ ...(list as unknown as Record<string, Record<string, Part[] | string>>), ...wholeState }));
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 /** What holds the last step of a path, and that step. */
@@ -22,10 +24,13 @@ function reach(from: Node, path: Part[0]): [Node | undefined, string | number] {
 
 /** In these states a town's rates are those of a home with its owner in it, and in South Dakota "2023" is due in 2024. The same words as in engine/receipts.py. */
 const OWNED = new Set(["az", "mi", "sd", "vt"]);
-type Slip = { of: string; year: string; due?: string; small: string; how: string; estimate?: true; lines: { name: string; who: string }[] };
+/** How many stand beside a city in Illinois, by the count before the 57 receipts went. The middle ones stay at 12 and 8 cents. */
+const COUNTED: Record<number, number> = { 434: 407, 832: 802 };
+type Slip = { beside?: { n?: number }; of: string; year: string; due?: string; small: string; how: string; estimate?: true; lines: { name: string; who: string }[] };
 function worded(id: string, fact: Node) {
   const slip = fact.receipt as Slip | undefined, state = id.slice(0, 2), [say, label] = [fact.say, fact.label] as [string, string];
   if (fact.id !== "receipt" || !slip) return;
+  if (state === "il" && slip.of === "town" && slip.beside?.n) slip.beside.n = COUNTED[slip.beside.n] ?? slip.beside.n;
   // Where the first sentence ends. A state's receipt has no mark for it.
   const lead = typeof fact.lead === "number" ? fact.lead : say.length;
   let [first, rest] = [say.slice(0, lead), say.slice(lead)];
@@ -54,7 +59,7 @@ function worded(id: string, fact: Node) {
 /** The facts of a place as they are in the database, with these answers put right. */
 export function billsRight(id: string, facts: string): string {
   const wrong = RIGHT.get(id), state = id.slice(0, 2);
-  if (!wrong && !(OWNED.has(state) || state === "mn")) return facts;
+  if (!wrong && !(OWNED.has(state) || state === "mn" || state === "il")) return facts;
   const all = JSON.parse(facts) as (Node & { id: string })[];
   const kept = all.filter((fact) => {
     const how = wrong?.[fact.id];

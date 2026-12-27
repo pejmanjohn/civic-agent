@@ -23,6 +23,7 @@ import { doubted as tooWrong, partOfIt, TOP } from "../../site/src/country/settl
 import type { Kind } from "../../site/src/country/types.ts";
 import { rated } from "../../site/src/lib/format.ts";
 import type { Slip } from "../../site/src/country/receipt.ts";
+import { LEAD, REPORT, type Report } from "../../site/src/country/lead.ts";
 import type { Rise } from "../../site/src/country/rise.ts";
 import { ENOUGH, jumpIn, recordOf, wayOfCounts, wayOfPeople, type Way } from "../../site/src/country/sure.ts";
 import { extras, noState } from "./subjects.ts";
@@ -79,6 +80,8 @@ export type Said = {
   lacks?: string;
   /** The place the number is kept for, when it isn't this one: the county that a town's sales tax comes from. */
   at?: string;
+  /** Where the answer is that these records can't give. See site/src/country/lead.ts. */
+  report?: Report;
   /** Where it was read, when that isn't the file of its number. */
   source?: { name: string; url: string; page: string };
   /** What decides if somebody gets a break, one short line each. The page draws them in the place of `line`, which has them, too. */
@@ -2351,7 +2354,8 @@ function mayServe(b: Book) {
     missed && `${many(missed.value, "test")} ${missed.value === 1 ? "was" : "were"} missed or late`;
   return {
     question: `Has ${whose(b.name)} drinking water broken health rules?`,
-    say: `The records can’t say if it is safe today, or for sure which water system serves ${b.name}.`,
+    say: `The records can’t say if it is safe today, or for sure which water system serves ${b.name}. ${LEAD}`,
+    report: REPORT,
     line: join(
       broke
         ? `On the EPA’s map, most of it is in the area of a water system called ${at({ ...first, category: broke.category })}.`
@@ -2404,7 +2408,8 @@ const water: Topic = {
             : broke.value
             ? `**${count(broke.value)}** of its ${count(all.value)} water systems broke a health rule in five years.`
             : `None of its **${count(all.value)}** water systems is listed with a broken health rule in five years.`
-        } The records can’t say if it is safe today.`,
+        } The records can’t say if it is safe today. ${LEAD}`,
+        report: REPORT,
         line: join(
           !!still?.value && (all.value === 1 ? "One is still open." : `At ${count(still.value)}, one is still open.`),
           !!unsure?.value &&
@@ -2459,7 +2464,8 @@ const water: Topic = {
           : missed
             ? `No broken health rule in five years, but ${tests.replace(/^[\d,]+/, "**$&**")}, so nobody can be sure.`
             : "**No broken health rule** and no missed test in five years."
-      } The records can’t say if it is safe today.`,
+      } The records can’t say if it is safe today. ${LEAD}`,
+      report: REPORT,
       line: join(
         wrong,
         n > 0 && missed > 0 && `Besides, ${tests}.`,

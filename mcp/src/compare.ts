@@ -21,7 +21,7 @@ import {
   type Subject,
   type Why,
 } from "./subjects.ts";
-import { systemOf } from "./systems.ts";
+import { spoken, systemOf } from "./systems.ts";
 import { unsure } from "./unsure.ts";
 import { twoDigits } from "../../site/src/country/checked.ts";
 
@@ -727,7 +727,7 @@ export async function studentsOf(db: D1Database, place: One): Promise<One | unde
     ...place,
     size: mine.size,
     system: place.kind !== "school",
-    ...(mine.name && { schools: mine.name, name: /schools$/i.test(mine.name) ? mine.name : place.name }),
+    ...(mine.name && { schools: mine.name, name: /schools$/i.test(spoken(mine.name)) ? spoken(mine.name) : place.name }),
   };
 }
 
@@ -831,7 +831,9 @@ export async function against(env: Databases, place: One, id: string) {
 }
 
 /** Up to eight places that somebody named, side by side. */
-export async function together(env: Databases, places: One[], question: string, only?: Subject[]) {
+/** Some places beside each other. `apart` is for whoever works with the numbers: a number that the Census Bureau estimated itself is told as one, with two digits, and stands in no
+    order and beside nobody. The answer for people says the same in its own words (pairOf). */
+export async function together(env: Databases, places: One[], question: string, only?: Subject[], apart = false) {
   const shared = new Set(places.map((p) => p.kind));
   const fits = (s: Subject) => [...shared].every((k) => s.kinds.includes(k));
   const asked = (only ?? subjectsFor(question, places[0].kind)).filter(fits);
@@ -871,10 +873,25 @@ export async function together(env: Databases, places: One[], question: string, 
       }
       return [];
     }
-    const points = places.map((p) => ({ ...p, value: at(p, year)! })).sort((a, b) => b.value - a.value);
     const why = (p: One) => valueOf(s, year, values.get(p.pk), p);
-    const filled = places.filter((p) => isWhy(why(p)) && s.id !== "growth");
-    const moved = places.filter((p) => isWhy(why(p)) && s.id === "growth");
+    const estimated = apart ? places.filter((p) => ((w) => isWhy(w) && w.estimate)(why(p))) : [];
+    const here = places.filter((p) => !estimated.includes(p));
+    for (const p of estimated)
+      cannot.push({
+        what: `${s.name[0].toUpperCase()}${s.name.slice(1)} in ${titled(p)}`,
+        why: [
+          `The Census Bureau estimated most of this number itself, so we don’t set it beside others.`,
+          `${s.when(year)}, by that estimate, ${p.name} ${about(s.short(twoDigits(at(p, year)!)))}.`,
+          here.length === 1 && `${titled(here[0])} ${s.short(at(here[0], year)!)}, as it reported.`,
+        ]
+          .filter(Boolean)
+          .join(" "),
+        add: s.record,
+      });
+    if (here.length < 2) return [];
+    const points = here.map((p) => ({ ...p, value: at(p, year)! })).sort((a, b) => b.value - a.value);
+    const filled = here.filter((p) => isWhy(why(p)) && s.id !== "growth");
+    const moved = here.filter((p) => isWhy(why(p)) && s.id === "growth");
     const guess = (p: One) => filled.some((f) => f.id === p.id);
     const [most, ...rest] = points;
     const margins = points.map((p) => values.get(p.pk)?.["margin|" + s.id]?.value ?? 0);
@@ -900,6 +917,7 @@ export async function together(env: Databases, places: One[], question: string, 
         say: [
           line(s, most, most.value, year, titled(most), guess(most)),
           ...rest.map((p) => `${titled(p)} ${guess(p) ? about(s.short(twoDigits(p.value))) : s.short(p.value)}.`),
+          ...(estimated.length ? [`${estimated.map(titled).join(" and ")} ${estimated.length > 1 ? "aren’t" : "isn’t"} in this, because the Census Bureau estimated most of that number itself.`] : []),
         ].join(" "),
         when: `${s.when(year)}.`,
         filled: filled.map((p) => ({ id: p.id, name: titled(p) })),
@@ -1213,7 +1231,7 @@ export async function answerFor(
     };
   }
   if (chosen.length > 1) {
-    const { compared, cannot } = await together(env, chosen, question, only);
+    const { compared, cannot } = await together(env, chosen, question, only, true);
     return {
       summary: compared.length
         ? compared

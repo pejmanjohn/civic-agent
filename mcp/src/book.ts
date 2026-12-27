@@ -6,7 +6,7 @@ import { withoutPayOfOne } from "./alone.ts";
 import { billsRight } from "./bills.ts";
 import { withoutLost, type Databases } from "./data.ts";
 import { called } from "../../site/src/country/words.ts";
-import { systemOf } from "./systems.ts";
+import { spoken, systemOf } from "./systems.ts";
 import { keeping } from "./kept.ts";
 import { termDay } from "../../site/src/country/seats.ts";
 import { parishOf, served } from "./parish.ts";
@@ -228,7 +228,7 @@ export class Book {
   get name() {
     // "Crime in United States" is nobody's sentence.
     const the = ["us", "dc"].includes(this.id) ? "the " : "";
-    return this.system.replace(/ School$/, " Schools") || the + called(this.rows.place.name);
+    return spoken(this.system) || the + called(this.rows.place.name);
   }
   /** Says if a number comes from the state's own file. */
   isLocal(measure: string, category = "") {

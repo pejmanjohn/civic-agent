@@ -186,7 +186,7 @@ test("a clean water record never stands alone when tests were missed", async () 
   const county = await ask("is the drinking water safe in Ada County, Idaho?");
   assert.match(
     county.summary,
-    /^2 of its 37 water systems broke a health rule in five years\. The records can’t say if it is safe today\. Another 5 missed a test, so nobody can be sure about those\./,
+    /^2 of its 37 water systems broke a health rule in five years\. The records can’t say if it is safe today\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. Another 5 missed a test, so nobody can be sure about those\./,
   );
   const list = await call("rank", { ...key, kind: "city", order: "bottom" });
   assert.match(list.warnings.join(" "), /a zero doesn't show clean water/);
@@ -201,7 +201,7 @@ test("what only a map says about a city's water is said about the system, and ev
   const large = await ask("is the tap water in Post Falls Idaho safe?");
   assert.match(
     large.summary,
-    /^The records can’t say if it is safe today, or for sure which water system serves Post Falls\. On the EPA’s map, most of it is in the area of a water system called Upper Valley Water District\. The EPA lists 3 broken health rules there in five years, and 1 is still open\./,
+    /^The records can’t say if it is safe today, or for sure which water system serves Post Falls\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. On the EPA’s map, most of it is in the area of a water system called Upper Valley Water District\. The EPA lists 3 broken health rules there in five years, and 1 is still open\./,
   );
   assert.match(large.summary, /Your water bill says which system you have\./);
   const small = (await ask("has the drinking water in Kellogg, Idaho broken any rules")).summary;
@@ -323,16 +323,16 @@ test("a city's schools are found under whatever name they have", async () => {
   const raleigh = await ask("students per teacher in Raleigh schools");
   assert.match(
     raleigh.summary,
-    /^Wake County runs the schools in Raleigh\. 15 for each full-time teacher, in fall 2025\./,
+    /^Most homes in Raleigh are in Wake County Schools\. Some are in Durham Public Schools\. 15 for each full-time teacher, in fall 2025\./,
   );
   const asheville = await ask("is Asheville schools enrollment growing");
   assert.match(
     asheville.summary,
-    /^Two school systems teach in Asheville: Asheville City Schools and Buncombe County Schools\. Gaining\. 11% more students in fall 2025 than in 2015\./,
+    /^Homes in Asheville are in two school systems: Buncombe County Schools and Asheville City Schools\. This is about Asheville City Schools\. Gaining\. 11% more students in fall 2025 than in 2015\./,
   );
   assert.match(
     (await ask("Phoenix schools spending per student")).summary,
-    /^More than one school district teaches in Phoenix: Phoenix Union High School District, .* Which one do you mean\?/,
+    /^Most homes in Phoenix are in two school districts: Washington Elementary District, .* for the lower grades, and Phoenix Union High School District.* for the upper grades\. Some are in Paradise Valley Unified District, .* for all grades\. Which one do you mean\?/,
   );
   // Two that lie on top of each other are no choice between two parts of a town.
   assert.match(

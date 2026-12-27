@@ -1,10 +1,11 @@
 import { percent, usd } from "./asks.ts";
 import { open, type Book } from "./book.ts";
 import type { Databases } from "./data.ts";
-import { mainCounty, normalize, teachIn } from "./lookup.ts";
+import { toldAll } from "./levels.ts";
+import { livedIn, mainCounty, normalize, teachIn } from "./lookup.ts";
 import { spokenOf } from "./spoken.ts";
-import { alsoThere } from "./systems.ts";
-import { askOf, schools, tell, type Told } from "./straight.ts";
+import { teaching } from "./teach.ts";
+import { askOf, besideItsOwn, schools, tell, type Told } from "./straight.ts";
 import { CAREFUL } from "../../site/src/country/checked.ts";
 import { lastOf } from "../../site/src/country/seats.ts";
 import { answerAt, type Answer } from "./answer.ts";
@@ -182,7 +183,9 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
   const theirs = town && run && run.id !== id && run.city ? await open(env, run.id, run.city) : undefined;
   const apart = theirs && !theirs.main ? theirs : undefined;
   const taught = apart ?? (systems(b) ? await open(env, id, "*") : undefined);
-  const others = town && run && run.id !== id ? alsoThere(b.place.name, run.id) : [];
+  // Where people live in more than one district, the page says it in the words of /ask, and names them all.
+  const lived = town && teaching(id).length && !run ? await livedIn(env.DB_us, id) : undefined;
+  const shared = lived ? toldAll(called(b.place.name), lived) : town && teaching(id).length ? (run?.id === id ? await besideItsOwn(env, b) : run?.say) : undefined;
   const whole = b.kind === "county" && systems(b) > 1 && !b.few ? taught : undefined;
   const a: Lit[] = [];
   const first = new Map<string, Told | undefined>();
@@ -257,7 +260,7 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
     names: names.filter((n) => n.id !== id),
     ...(run && run.id !== id && !apart && { s: run.id }),
     ...((apart ?? whole) && { system: (apart ?? whole)!.name }),
-    ...(others.length && { others: others.join(" and ") }),
+    ...(shared && { shared }),
     ...(town && county && { c: county }),
     ...(soon && { soon }),
     ...(money.length && { money }),

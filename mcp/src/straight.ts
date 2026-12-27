@@ -8,8 +8,9 @@ import { against, compares, manyOf, one, OnlyEstimates, together, which, whichOn
 import { publicBase } from "./config.ts";
 import type { Databases } from "./data.ts";
 import { guard, rules } from "./guard.ts";
-import { theOther } from "./levels.ts";
-import { DISTRICT_OF, mainCounty, locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
+import { behindUnlisted, theOthers, toldAll } from "./levels.ts";
+import { DISTRICT_OF, livedIn, mainCounty, locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
+import { runByCounty } from "./systems.ts";
 import { anywhere, doorOf, type Door } from "./offices.ts";
 import { onlyUtilities, onPower, onUtilities, stillIn, withoutThem } from "./own-spending.ts";
 import { subjects, type Kind, type Subject } from "./subjects.ts";
@@ -795,8 +796,10 @@ const superl = (word: string) =>
 export async function schools(
   env: Databases,
   b: Book,
-): Promise<{ id: string; city?: string; say?: string } | undefined> {
+): Promise<{ id: string; city?: string; say?: string; shared?: true } | undefined> {
   if (b.all("services-schools/students").length || b.system) return { id: b.id };
+  const county = await runByCounty(env.DB_us, b.place);
+  if (county) return county;
   // Ohio has many Jackson Townships, so this goes by the place and not by its name.
   const teach = await teachIn(env.DB_us, b.id);
   if (!teach) return;
@@ -810,9 +813,11 @@ export async function schools(
     const named = teach.filter((d) => normalize(d.name).startsWith(name + " "));
     const one = teach.length === 1 ? teach[0] : named.length === 1 ? named[0] : undefined;
     if (!one) return;
+    const lived = await livedIn(env.DB_us, b.id);
+    if (lived && behindUnlisted(lived, one.id)) return;
     return {
       id: one.id,
-      say: named.includes(one) ? theOther({ id: b.id, name: b.name }, teach, one) : `The schools in ${b.name} are part of ${one.name}.`,
+      say: lived ? theOthers(b.name, lived, one.id) : named.includes(one) ? undefined : `The schools in ${b.name} are part of ${one.name}.`,
     };
   }
   const found = await locate(env.DB_us, `${b.place.name}, ${b.place.stateName} schools`);
@@ -824,7 +829,7 @@ export async function schools(
   if (counties.length && theirs.length && !counties.some((c) => theirs.includes(c))) return;
   return { id: first.id, city: found.runs?.city, say: found.runs?.say };
 }
-/** "Mendota schools" is taken for the district of that name. Every home there is in a second one, and whoever asked by the town's name hears which. */
+/** "Mendota schools" is taken for the district of that name. Whoever asked by the town's name hears in which other ones its people live. */
 async function besides(env: Databases, district: Place, query: string): Promise<string | undefined> {
   const name = normalize(district.name), said = ` ${normalize(query)} `, words = name.split(" ").slice(0, 4);
   if (district.kind !== "school" || said.includes(` ${name} `)) return;
@@ -835,9 +840,16 @@ async function besides(env: Databases, district: Place, query: string): Promise<
     .bind(JSON.stringify(ids))
     .all<{ id: string; name: string }>();
   for (const town of results.filter((t) => said.includes(` ${normalize(t.name)} `)).sort((a, b) => b.id.length - a.id.length)) {
-    const teach = (await teachIn(env.DB_us, town.id)) ?? [], one = teach.find((d) => d.id === district.id);
-    if (one) return theOther(town, teach, one);
+    const say = theOthers(town.name, (await livedIn(env.DB_us, town.id)) ?? [], district.id);
+    if (say) return say;
   }
+}
+/** A town in New England can run its own schools up to the 6th or 8th grade, and belong to a district with its neighbors for the rest. */
+export async function besideItsOwn(env: Databases, b: Book): Promise<string | undefined> {
+  if (!["city", "town"].includes(b.kind) || b.system) return;
+  const lived = await livedIn(env.DB_us, b.id, true);
+  // Westlake in Texas has one school of its own, and its homes are in three districts.
+  return lived && (lived.some((d) => d.id === b.id) ? theOthers(b.name, lived, b.id) : toldAll(b.name, lived))?.replace(/(?<=\b[Tt]he )town(?=’s own school system)/g, b.kind);
 }
 /** Opens the place that holds the number: its own, the district that runs its schools, or its county. */
 export async function holding(env: Databases, id: string, topic: Topic, city = "", asked?: Plain["period"]) {
@@ -847,7 +859,7 @@ export async function holding(env: Databases, id: string, topic: Topic, city = "
   // One of New York City's five counties. The city runs nearly everything there, and it reports for all five at once.
   const own = tell(b, topic, "level");
   const run = b.fact("run-by");
-  if (own && !(own.lacks && run)) return { b };
+  if (own && !(own.lacks && run)) return { b, runs: topic.up === "schools" ? await besideItsOwn(env, b) : undefined };
   b.missed = false;
   const runner = run && (await open(env, "ny/new-york", topic.up === "schools" ? "*" : "", asked));
   if (runner) await topic.load?.(env, runner);
@@ -1436,7 +1448,7 @@ export async function forPlace(
   const base = { book: b, topic, aspect, runs };
   if (!told && topic.up === "schools" && ["city", "town"].includes(b.kind) && !b.system) {
     const teach = await teachIn(env.DB_us, b.id);
-    if (teach && teach.length > 1) return { kind: "choose", topic, located: { places: teach, city: b.id } };
+    if (teach && (teach.length > 1 || (await livedIn(env.DB_us, b.id)))) return { kind: "choose", topic, located: { places: teach, city: b.id } };
   }
   if (!told && topic.law)
     return notHeld(

@@ -1,4 +1,5 @@
 import type { Databases } from "./data.ts";
+import { opening, stateSays, storySays } from "../../site/src/country/unsettled.ts";
 import { UserError } from "./errors.ts";
 import { normalize, weak, type Place } from "./lookup.ts";
 import { pages } from "./routes.ts";
@@ -74,7 +75,7 @@ export async function countryAnswer(assets: Fetcher, query: string, place?: Plac
     id: "answer:" + slug,
     slug,
     question,
-    answer,
+    answer: storySays(slug, answer),
     page: pages.answer(slug.slice(3), "us"),
     here: place && !NOT_BY_PLACE.has(slug) ? await line(assets, here, place) : undefined,
   };
@@ -87,7 +88,7 @@ async function line(assets: Fetcher, blocks: Told["here"], place: Place) {
   const state = place.id.split("/")[0];
   for (const block of blocks) {
     if (place.id === state) {
-      if (block.states[state]) return plain(block, place, block.states[state]);
+      if (block.states[state]) return plain(block, place, stateSays(block.id, block.states[state]));
       continue;
     }
     const firsts = block.held[state];
@@ -123,6 +124,8 @@ export async function countryDocument(env: Databases, slug: string, part?: strin
   if (!kept || (part !== undefined && !piece))
     throw new UserError("Unknown answer. Use the exact id from search.");
   const { summary, ...detail } = kept.document;
+  summary.answer = storySays(slug, String(summary.answer));
+  if (Array.isArray(detail.body)) detail.body = opening(slug, detail.body);
   return {
     title: String(summary.question),
     url: pages.answer(slug.slice(3), "us"),

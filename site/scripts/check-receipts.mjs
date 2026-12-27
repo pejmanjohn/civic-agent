@@ -52,6 +52,10 @@ for (const [id, held] of facts) {
   if ((st === 'sd') !== (f.receipt.due === String(Number(f.receipt.year) + 1) && f.say.includes(`due in ${f.receipt.due}`))) wrong.push(`${title.get(id)}, ${id}: when is it due? "${f.say.slice(0, 120)}"`);
   if (st === 'mn' && of === 'county' && /city halls/i.test(JSON.stringify(f))) wrong.push(`${title.get(id)}, ${id}: towns are counted as city halls`);
 }
+/* "The middle of 407 Illinois cities": as many as have a receipt of their own in that group. */
+const beside = new Map();
+for (const [id, held] of facts) { const r = held.get('receipt')?.receipt; if (r?.of === 'town' && r.beside) { const k = `${id.slice(0, 2)} ${r.beside.who}`, g = beside.get(k) ?? beside.set(k, { has: 0, says: new Set() }).get(k); g.has++; g.says.add(r.beside.n); } }
+for (const [who, { has, says }] of beside) if (says.size > 1 || !says.has(has)) wrong.push(`${who}: ${has} have a receipt, and it says ${[...says].join(' and ')}`);
 for (const [id, held] of facts) {
   if (!['city', 'town'].includes(kind.get(id)) || NEARLY.has(id)) continue;
   const { names = [], mark = '' } = covers.get(id) ?? {}, land = `the land says ${names.join(' and ') || 'nobody'}${mark && ` (${mark})`}`;

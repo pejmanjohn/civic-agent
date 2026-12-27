@@ -4,6 +4,7 @@
    (scripts/explore.ts). All three run this. No Node, no Astro and no database. */
 import { fixed, percent, usd } from './amounts.ts';
 import type { Room } from './home.ts';
+import { LEAD } from './lead.ts';
 import { linkTo } from './send.ts';
 import { beyond, ENOUGH as HUNDRED } from './sure.ts';
 import { esc, its, num, upper } from './words.ts';
@@ -313,6 +314,8 @@ function place(v: View): string {
   const r = rank(v), { of } = v.g, n = r.n + 1;
   if (!r.n) return '';
   if (r.same > r.n / 2) return v.rows.m ? `. The survey can’t tell it from ${num(r.same)} of the other ${num(r.n)} ${of}` : `, as in ${num(r.same)} of the other ${num(r.n)} ${of}`;
+  /* "No broken rule, less than in 7 of 10 cities" sounds like better water, and nobody can say that. */
+  if (v.m.id === 'water' && !read(v, v.me, v.k)) return '';
   const a = tenths(r.less, r.n), b = tenths(r.more, r.n), nth = !r.same && !v.m.crime;
   if (nth && (r.more < 3 && n > 6 || !r.more)) return `, the ${ORDER[r.more]}highest of ${num(n)} ${of}`;
   if (nth && (r.less < 3 && n > 6 || !r.less)) return `, the ${ORDER[r.less]}lowest of ${num(n)} ${of}`;
@@ -476,6 +479,7 @@ function rateOf(v: View): Said {
     picture. */
 export function under(v: View): string {
   const { m, g, k } = v, n = rank(v).n + 1, all = g.id === 'state' ? v.places.length : g.idx.length, out: string[] = [], far = v.mode === 'line' ? v.all.filter((i) => i !== v.me && (read(v, i, k) ?? 0) > v.hi) : [];
+  if (m.id === 'water') out.push(LEAD);
   if (meanwhile(v)) out.push(meanwhile(v));
   if (m.rate) out.push('Only places with 2,500 people or more.'); else if (n < all * 0.9) out.push(`${num(n)} of ${num(all)} have this number.`);
   if (far.length) { const top = far.reduce((a, i) => (read(v, i, k)! > read(v, a, k)! ? i : a)), x = read(v, top, k)!; out.push(`${far.length === 1 ? 'One is' : `${num(far.length)} are`} beyond the picture, up to ${says(v, x)}${most(v, x) ? '' : ` in ${v.places[top]![1]}`}.`); }
