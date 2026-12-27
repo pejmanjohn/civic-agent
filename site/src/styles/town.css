@@ -15,6 +15,8 @@ body.at-night > .mast, .sky1 { --bg: var(--slab); --paper: var(--slab); --ink: v
 /* A door reaches up over its building, so a press on either opens it. */
 .piece label { cursor: pointer; position: relative; min-width: 0; grid-row: 3; -webkit-tap-highlight-color: transparent; } .piece label::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 400px; } .piece input { position: absolute; opacity: 0; }
 .door { display: block; height: 100%; padding: 8px 0 9px; text-align: center; font-size: 15px; line-height: 1.22; overflow-wrap: normal; } .door b, .door .num1, .door small { display: block; } .door .lap { display: none; } .door :is(b, .num1, .pho) { white-space: nowrap; } .door b { font-weight: 700; letter-spacing: -.02em; } .door .num1 { color: var(--lamp); font-weight: 700; letter-spacing: -.03em; } .door small { font-size: 15px; line-height: 1.12; letter-spacing: -.035em; }
+/* On a phone of 360 a door is 60 wide, and "a teacher" and "a student" were 61. One of them put the whole street into two rows. */
+@media (max-width: 389px) { .door small { letter-spacing: -.05em; } }
 .piece :checked + .door { background: var(--lamp); color: var(--lamp-ink); } .piece :checked + .door :is(span, small) { color: inherit; } .piece :focus-visible + .door { outline: 3px solid var(--lamp-ink); outline-offset: -6px; } .piece label:hover b { text-decoration: underline; text-underline-offset: .2em; }
 /* Where six words don't fit beside each other, three stand in a row, with their buildings above them: on the narrowest phones, and with large letters, which
    scripts/place.ts measures. With the largest, each building has a line of its own. */

@@ -1,6 +1,38 @@
 # What a place's page opens with
 
-The page of a city, town, county or school district opens with one sentence about what is different there, and up to three more follow. A rule picks them for every place, and nobody writes any by hand. `site/scripts/scenes.mjs` works them out at each build, right after `explore.mjs`. No database has them.
+The page of a city, town, county or school district opens with something whole: a sales tax that is about to change, where a property tax dollar goes, or who pays for the schools. Where we know none of these, it opens with one sentence about what is different there. Programs pick the opening for every place at each build, and nobody writes any by hand. No database has them.
+
+## Something whole comes first
+
+Readers taught us why: one surprising number sounds like a complaint, even when it is true. A whole dollar with all of its parts names nobody as high or low. `site/scripts/dollars.mjs` runs last of the five programs in `site/astro.config.mjs` (`homes`, `explore`, `scenes`, `parts`, `dollars`) and puts one or two openings in front of the sentences of a place. It takes the first of these that a place has:
+
+| | What opens the page | Only where | Pages, December 27, 2026 |
+|---|---|---|---|
+| 1 | A sales tax that changes on a day, and what the new tax is for | from 90 days before the day until 30 days after it, and not where only a part of the city pays it | 222 |
+| 2 | Where the place's own property tax dollar goes | its receipt has at least two lines, is at most three years old and isn't in `registry/receipts-off.json` | 12,648 |
+| 3 | Who pays for its schools: the state, local taxes and fees, the federal government | at least three of four people of the town live in the one school system | 33,050 |
+| 4 | The property tax dollar of its county | a city or town without 2 and 3 | 1,537 |
+| 5 | What is different there, by the rule further down | | 3,819 |
+
+A page with a tax that changes has its dollar, too: it stands in the building of its subject.
+
+- **The words:** `site/src/country/whole.ts` makes them out of numbers alone, for the page and for the check. Every part is named with its cents, the largest first, and what is left for "others" is never larger than a part with a name. It says how sure the cents are: as charged, by the rates of a year, or going by how all of it was divided.
+- **What a new sales tax is for:** `registry/sales-reasons.json`, with the state's notice for each.
+- **The lights:** `site/src/country/dollar.ts`. One light is one cent and hangs over the building that gets it. For a sales tax it is ten cents of the tax on $100. No part is brighter than another, except what is new.
+- **A press on a part** sets it among the same part elsewhere, and names the group: `site/src/country/middle.ts`. One number has one yardstick on the whole site. A tax dollar stands beside places on the same side of 2,500 people, as on the receipt. A school dollar stands beside all districts of the state, as on the doors.
+- **"Typical"** is the middle one: "typical Ohio town $1,652". Not "usual", which sounded like a judgment, and not "middle town", which readers took for the name of a place.
+- **What stands under it** doesn't say the same again. Under who pays for the schools it is how many students there are, and under a tax it is the bill of a home (`begins` in `site/src/country/town.ts`). It goes by the kind of opening, and never by whether a number looks good or bad.
+
+Checks:
+
+- `npm run check:dollars` reads the finished sentences back into numbers and holds them against the receipts, the Census Bureau's school money, the states' lists of rates and the map of who lives in which district. It uses nothing of the program that made them.
+- `npm run check:charged` does the same with every "charged 26% more". Those words never stand without the dollars of both years, the inflation, and that the record doesn't say why.
+- `check:one` holds that one thing has one number on the whole page, `check:empty` that no picture is empty, `check:street` that the doors fit, and `check:coming` what the page says while a record is on its way.
+- `TODAY=2027-02-01 node scripts/dollars.mjs <folder>` shows the openings of another day.
+
+## What is different there
+
+One sentence opens the page where there is nothing whole, and up to three more follow. On all other pages they stand in their buildings. `site/scripts/scenes.mjs` works them out, right after `explore.mjs`.
 
 - The words: `site/src/country/scenes.ts`, a few forms for each kind, so that neighbors don't read the same sentence.
 - Who decides it: `site/src/country/deciders.ts`, with the names of boards and the rules of each state in `registry/deciders.json`. Each has the page and the words that prove it. `python3 -I registry/deciders.py --check` opens every page and looks for them.
@@ -115,7 +147,7 @@ Amounts through the years come from `explore/<state>.json` as they were paid, wi
 
 ## The sky over the street
 
-The first scene opens the page, and its lights hang over the town's street. The others are one line each in the building of their subject, and what stands behind each opens with a press (`also` in `site/src/country/sky.ts`). One whose number an answer in the same building says already is left out.
+The first scene opens the page, and its lights hang over the town's street. For something whole they are cents, and what follows here is about the lights of other places. The others are one line each in the building of their subject, and what stands behind each opens with a press (`also` in `site/src/country/sky.ts`). One whose number an answer in the same building says already is left out.
 
 - `site/src/country/lights.ts` works out where each light stands. Left and right is its number and never anything else. Up and down is only room. Its size says how many people live there, or how many students a district has.
 - `site/src/country/sky.ts` draws it as finished HTML, once for a phone and once for a wide screen. The build and the Worker run the same lines, so the page needs no script for it.
