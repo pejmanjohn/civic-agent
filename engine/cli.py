@@ -39,7 +39,7 @@ def parser() -> argparse.ArgumentParser:
         prog="civic", formatter_class=argparse.RawDescriptionHelpFormatter,
         description="Find, add and check official records for any city, county, school district or state in the United States.",
         epilog="Start with: ./civic look \"your town\"\n\nlook, next and show ask civic.sh, and show asks GitHub's public list, with no sign-in. open and links ask GitHub.\n"
-               "check --online, report and send open the official documents. Only send --yes, read --send and next --keep-going make anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
+               "get, check --online, report and send open the official documents. Only send --yes, read --send and next --keep-going make anything public. Set CIVIC_OFFLINE=1 to ask neither civic.sh nor GitHub.")
     sub = parser.add_subparsers(dest="command", metavar="command")
 
     def add(command, run, help, *places, **more):
@@ -100,6 +100,8 @@ def parser() -> argparse.ArgumentParser:
         find={"nargs": "+", "default": [], "metavar": "WORDS", "help": "lines of the documents that say this, with their columns' headings. Several at once: \"a; b\""},
         page={"default": "", "help": "one or a few pages of the document, such as 48 or 48,50-52, or a sheet's name"}, doc={"default": "", "help": "which document, for --find and --page"},
         send={**yes, "help": "post the finished read, under your person's GitHub name"})
+    add("get", get, "save the official files of a record on this computer, with their fingerprints. It waits by itself when the site asks for it", one,
+        ("urls", {"nargs": "*", "metavar": "address", "help": "the document's own address. With none, the files that our list knows"}))
     add("fingerprint", fingerprint, "the sha256 of a file you saved", ("file", {}))
     add("preview", preview, "the place's page as it will look, on this computer", ("text", {"nargs": "+"}), quiet={**yes, "help": "write it without opening a browser"})
     add("open", open_pulls, "pull requests waiting for a second look", json=yes)
@@ -593,6 +595,16 @@ def read(args):
             hand.begin(args.name, args.token)
         return 0
     except (reading.Refused, rowread.Refused, source.SourceError) as error:
+        return _stop(str(error))
+
+
+def get(args):
+    from engine import get as getter, registry, source
+    if not source.SOURCE_NAME.fullmatch(args.name.rpartition("/")[2]) or not registry.place(args.name.rpartition("/")[0]):
+        return _stop("Give one record, such as id/taxes, and then the document's address if our list has none.")
+    try:
+        print(getter.run(args.name, args.urls))
+    except getter.Refused as error:
         return _stop(str(error))
 
 

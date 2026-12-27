@@ -3,7 +3,7 @@ import { early, held, sent, today, type Written } from "./live.ts";
 import { neighborly, settled } from "./links.ts";
 import { look, notYet, resting, tries, turn, type Tries } from "./tried.ts";
 import { used } from "./served.ts";
-import { published, type Item } from "./wanted.ts";
+import { aboutLists, brings, published, type Council, type Item } from "./wanted.ts";
 // What comes first. Somebody who wants another order moves a line there.
 import table from "../../registry/order.json" with { type: "json" };
 
@@ -137,7 +137,15 @@ export async function needed(
   waiting: Item[],
   sought: Item[],
 ): Promise<{ lists: Lists; counted: (items: Item[]) => Item[]; all: Tries }> {
-  const index = await published(env.ASSETS, "/wanted/keep/index.json", none);
+  const [index, { confirm: pages }] = await Promise.all([
+    published(env.ASSETS, "/wanted/keep/index.json", none),
+    aboutLists(env.ASSETS),
+  ]);
+  const programs = new Map(index.confirms.map((id) => [id, brings(pages[id] ?? "")]));
+  const councils = (record: Council): Offer[] =>
+    index.confirms.filter((id) => programs.get(id)!.includes(record)).map((id) => ({ id: `${id}/${record}`, kind: "confirm" }));
+  // A page that has only the calendar has the simpler one, so those come first.
+  const alone = (i: Offer) => Number(programs.get(i.id.slice(0, i.id.lastIndexOf("/")))!.length > 1);
   const revs = new Map([...index.first, ...index.sets, ...index.files, ...index.finds].map((i) => [i.id, i.rev]));
   const [all, times, links] = await Promise.all([
     tries(env, ctx, said.counts.sent_7d, revs),
@@ -180,7 +188,7 @@ export async function needed(
     due: turned(index.due),
     sets: counted(adds(index.sets)),
     files: [...adds(index.files), ...turned(index.dated.filter((i) => i.next <= today()))],
-    confirms: index.confirms.map((id) => ({ id: id + "/laws", kind: "confirm" })),
+    confirms: [...councils("meetings").sort((a, b) => alone(a) - alone(b)), ...councils("officials"), ...councils("laws")],
     // What two agents couldn't read comes first, because somebody needs it. How to read what nobody has tried is last: whoever takes the file finds that out as well.
     finds: counted([
       ...turned(ready).filter((i) => i.row),

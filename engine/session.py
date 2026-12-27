@@ -11,6 +11,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from contextlib import contextmanager
@@ -24,6 +25,8 @@ from engine import github, next as hand, records, registry, send, site, source
 MOST_OPEN = 20               # Open pull requests from one account. After that, only reading.
 FAILURES = 3
 AT_ONCE = 5
+LOOKING, ONE_TRY = 40, 40    # Seconds: after the first, no program begins on another calendar, and somebody gets one that it hasn't tried. The second is for one of them.
+SMALL = 8                    # Minutes that the first one may take. In December 2026 new agents got a state's file first, and 3 of 5 weren't done in 8.
 AGAIN = timedelta(days=7)    # What didn't work here isn't tried again sooner.
 FIXES = 2
 PATIENCE = (5, 15, 30)       # Seconds between tries when GitHub is gone. An agent's own limit is often two minutes.
@@ -44,10 +47,13 @@ DRAWN = re.compile(r"\./civic read (\d{1,9}|[a-z0-9-]+(?:/[a-z0-9-]+)+) --draw (
 
 # Tokens measured on our own test agents in December 2026: 90 that read a record, and 40 that added one. The 30 questions come from
 # Claude Code's manual mode, which asked 33 times for one record, and only 10 of those could be answered for good.
-ASK = ("How long? Until you stop it, for an hour, or for five records. It uses only your own agent's tokens, about 250,000 to add a record and 60,000 to check one. For each one it sends, it checks one that somebody else sent.",
-       "You see the first record before it goes out. After your yes, each next one goes out as soon as it is ready, under your GitHub name. At the end you get the list, and how to take one back. Is that all right? If you're leaving now, say \"don't wait\", and the first one goes out, too.",
-       "Do you work for a city, county, school district or state, for a campaign, or for a company that sells to one? Any answer is fine. It stands beside what you send.",
-       "Does your agent ask before it runs a command? Then it asks about 30 times for each record, and stands still while you're away. Claude Code's auto mode (Shift+Tab) and Codex's automatic review don't. That is yours to choose.")
+TELL = ("It goes on until you stop it. It uses only your own agent's tokens, about 250,000 to add a large record and 60,000 to check one. The first one is usually small. For each one it sends, it checks one that somebody else sent.",
+        "You see the first record before it goes out. After your yes, each next one goes out as soon as it is ready, under your GitHub name. At the end you get the list, and how to take one back.")
+ASK = ("Is that all right?",
+       "Do you work for a city, county, school district or state, for a campaign, or for a company that sells to one? Any answer is fine. It stands beside what you send.")
+# In December 2026 an agent asked its person about its own settings and their account, twice, and never began. So these are no questions.
+KNOW = ("Ask nothing else. Whether they are signed in to GitHub is found out here, and it says so when something is missing.",
+        "Do you have to ask them before you run a command? Then say this, too, and go on: you'll ask about 30 times for each record, and stand still while they're away. Claude Code's auto mode (Shift+Tab) and Codex's automatic review don't. That is theirs to choose.")
 
 
 @dataclass
@@ -130,7 +136,7 @@ def load() -> Run:
     run = Run()
     for event in _lines():
         do, key, run.last = event["do"], event.get("key"), event["at"]
-        if do in ("take", "asked", "skipped", "failed") and run.handed and run.handed.get("id") in (event.get("id"), event.get("instead")):
+        if do in ("take", "asked", "skipped", "failed", "nothing there") and run.handed and run.handed.get("id") in (event.get("id"), event.get("instead")):
             run.handed = {}
         if do == "start":
             run = Run(True, event["at"], event["job"], event["named"], event["at_once"], event.get("lasts", 0), event.get("records", 0), last=event["at"], loop=run.loop, let_go=run.let_go, handed=run.handed, shows=event.get("shows", False))
@@ -152,6 +158,9 @@ def load() -> Run:
             run.in_a_row = 0
         elif do == "told":
             run.let_go.pop(event["id"], None)
+        elif do == "nothing there":          # A program looked, so nobody spent anything on it, and it is nobody's failure.
+            run.open.pop(key, None)
+            run.let_go[event["id"]] = event["word"]
         elif do in ("failed", "skipped"):
             run.open.pop(key, None)
             if event.get("kind") not in ("read", "fix"):
@@ -179,7 +188,7 @@ def _older(at, than) -> bool:
 
 def _avoid(run) -> set[str]:
     """What is open here, and what this clone has done, or tried without luck, in the last week."""
-    tried = {e["id"] for e in _lines() if e["do"] in ("failed", "skipped", "done") and e.get("id") and e.get("kind") not in ("read", "fix") and not _older(e["at"], AGAIN)}
+    tried = {e["id"] for e in _lines() if e["do"] in ("failed", "skipped", "done", "nothing there") and e.get("id") and e.get("kind") not in ("read", "fix") and not _older(e["at"], AGAIN)}
     return tried | {i.id for i in run.open.values()}
 
 
@@ -257,7 +266,17 @@ def _go(yes, job, named, at_once, lasts, records, shows):
     last = bool(over) or bool(run.records) and _tried(run) + len(run.open) >= run.records
     if len(run.open) >= run.at_once or last:
         return "\n\n".join([_so_far(run) + (" Nothing new comes after this." if last else "") + " Still open:", *(_show(i) for i in run.open.values())]), 0
-    item, wait, why = _pick(run, me, pulls)
+    began, made = time.monotonic(), ""
+    while True:
+        item, wait, why = _pick(run, me, pulls)
+        if item is None:
+            break
+        _take(item)
+        made, word = _made(item) if _program_makes(item) and time.monotonic() - began < LOOKING else ("", "")
+        if not word:
+            break
+        note("nothing there", key=item.key, id=item.id, word=word)
+        run = load()
     if item is None and wait >= NOTHING:
         return stop(why), 0
     if item is None and not run.open and run.lasts and _left(run) <= wait:
@@ -265,15 +284,37 @@ def _go(yes, job, named, at_once, lasts, records, shows):
     if item is None:
         others = f" Still open here: {', '.join(i.id for i in run.open.values())}." if run.open else ""
         return f"{_so_far(run)} {why}{others} Wait {_count(max(1, round(wait / 60)), 'minute')}, then: ./civic next --keep-going", 3
-    _take(item)
     run = load()
     others = [i.id for i in run.open.values() if i.key != item.key]
-    return "\n".join([_so_far(run) + (f" Also open: {', '.join(others)}." if others else ""), "", _show(run.open[item.key])]), 0
+    return "\n".join([_so_far(run) + (f" Also open: {', '.join(others)}." if others else ""), "", _show(run.open[item.key], made)]), 0
+
+
+def _program_makes(item) -> bool:
+    """A council's calendar is made by a program from beginning to end. The rest of what is on its system needs somebody who reads."""
+    return item.kind == "confirm" and item.id.endswith("/meetings")
+
+
+NOT_THERE = re.compile(r"^A program reads this council's meeting system, and today it can't: |own meeting system has no ")
+REFUSES = re.compile(r"the site said 4|robots\.txt|the site asks for")
+
+
+def _made(item) -> tuple[str, str]:
+    """What our own program says about the calendar that it has just made, in its own copy and behind the same fence as every record, or the word
+    for why there is none. One system in six has nothing that it can read, and an agent took half a minute and a thousand words to find that out.
+    Only what the program says in so many words takes a council off the list. When it crashed or ran out of time, somebody gets the job as before."""
+    try:
+        done = subprocess.run([sys.executable, "civic", "new", item.id], cwd=item.folder, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=ONE_TRY)
+    except (OSError, subprocess.SubprocessError):
+        return "", ""
+    if done.returncode == 2 and NOT_THERE.search(done.stderr):
+        return "", "closed" if REFUSES.search(done.stderr) else "other" if "didn't answer" in done.stderr else "gone"
+    return ("" if done.returncode else done.stdout.strip()), ""
 
 
 def _first(run, missing) -> str:
     lines = [] if run.on else ["This adds public records to civic.sh, one after another, until it is stopped. Each one is a document that a city, county, school district or state published. Your agent finds it, copies its numbers and proves them.", "",
-                               "Ask all of this at once. After that nobody is asked again:", *(f"  {n}. {a}" for n, a in enumerate(ASK, 1))]
+                               "Say this to them and ask both questions, in one message. After that nobody is asked again:", *(f"  {t}" for t in TELL), *(f"  {n}. {a}" for n, a in enumerate(ASK, 1)),
+                               "", "For you:", *(f"  {k}" for k in KNOW)]
     if missing:
         lines += [""] * bool(lines) + ["This computer needs:"]
         for n, (what, fixes) in enumerate(missing, 1):
@@ -281,7 +322,7 @@ def _first(run, missing) -> str:
     if run.on:
         return "\n".join([*lines, "", "Then:", "  ./civic next --keep-going"])
     return "\n".join([*lines, "", "When they say yes, with their answer about work:", '  ./civic next --keep-going --yes --job "no"',
-                      "Add --for 1h for an hour, --records 5 for five records, --no-name to keep their name off civic.sh, and --dont-wait when they won't be there to see the first one. A plain yes means until they stop it."])
+                      "A plain yes means until they stop it. If they said something else, add --for 1h for an hour, --records 5 for five records, --no-name to keep their name off civic.sh, or --dont-wait when they won't be there to see the first one."])
 
 
 def _tried(run) -> int:
@@ -346,13 +387,13 @@ def _pick(run, me, pulls) -> tuple[Item | None, int, str]:
     started = None if full else _started(avoid)
     if started:
         return started, 0, ""
-    no_reads = False
-    for _ in range(5):
+    no_reads, small = False, SMALL
+    for _ in range(6):
         run = load()
         # What was handed over just before something stopped us is still ours, and civic.sh won't give it again.
         owes = not no_reads and not run.no_reading and _sent_and_read(run)[0] > _sent_and_read(run)[1]
         given = {"take": run.handed} if run.handed and (run.handed.get("kind") == "check" or not full) else \
-            hand.ask("next", keep="1", token=run.loop, **_let_go(run), kind="check" if full or owes else "", minutes=max(1, round(_left(run) / 60)) if run.lasts else "")
+            hand.ask("next", keep="1", token=run.loop, **_let_go(run), kind="check" if full or owes else "", minutes=_minutes(run, small) or "")
         if owes and not full and given is not None and "take" in given and not hand._item(given["take"]):            # Nothing waits for a reader, so it goes on.
             _heard(run)
             no_reads = True
@@ -360,6 +401,10 @@ def _pick(run, me, pulls) -> tuple[Item | None, int, str]:
         if given is None or "take" not in given:           # Silent, or not the answer to this question. The clone has a list, too.
             break
         take = hand._item(given["take"])
+        if not take and _minutes(run, small) != _minutes(run, 0):          # Nothing small is left, so the first one is a larger one.
+            _heard(run)
+            small = 0
+            continue
         if not take:
             wait = given.get("wait")
             if wait == 300 and run.done and not run.open:
@@ -386,6 +431,13 @@ def _pick(run, me, pulls) -> tuple[Item | None, int, str]:
         return None, 300, "civic.sh didn't answer."
     here = hand._from_here(None, avoid=avoid)
     return (_item(here["take"]), 0, "") if here else (None, NOTHING, "There is nothing left to hand out right now.")
+
+
+def _minutes(run, small) -> int:
+    """How long the next one may take, and 0 for as long as it needs. Until something of theirs is out, it is something small: whoever pastes the
+    line sees within minutes that it works, and a state's largest file comes after that."""
+    limits = [max(1, round(_left(run) / 60))] * bool(run.lasts) + [small] * bool(small and not run.done)
+    return min(limits, default=0)
 
 
 def _let_go(run) -> dict:
@@ -548,6 +600,7 @@ def _take(item) -> None:
     """Make the copy first and write it down after, so what the journal says is open can always be worked on."""
     _fetch()
     folder = hand.notebook() / hand.COPIES / _slug(item.key)
+    item.folder = str(folder)
     _throw_away(folder)
     send._git("update-ref", f"refs/civic/from/{folder.name}", "refs/civic/main")
     send._git("worktree", "add", "--quiet", "--force", "--detach", str(folder), _with_the_newest(item.id))
@@ -556,7 +609,7 @@ def _take(item) -> None:
         _bring_back(item, here)
     elif item.kind != "read" and before.is_dir():
         shutil.copytree(before, here, symlinks=True, dirs_exist_ok=True)
-    note("take", **{**{k: v for k, v in item.__dict__.items() if k != "at"}, "folder": str(folder)})
+    note("take", **{k: v for k, v in item.__dict__.items() if k != "at"})
     if item.kind == "update":          # Its folder is there already, so nobody runs ./civic new for it.
         hand.begin(item.id)
 
@@ -734,7 +787,7 @@ def give_up(id: str, why: str, failed: bool) -> str | None:
 
 # What to say
 
-def _show(item) -> str:
+def _show(item, made: str = "") -> str:
     folder = Path(item.folder)
     there, back = (shlex.quote(str(f)) for f in (folder, hand.notebook().parent))
     title = f"  {item.title}"
@@ -758,6 +811,9 @@ def _show(item) -> str:
             lines[-2:] = [f"1. cd {there} && ./civic new {item.id} --numbers", f"2. Stay in that folder. The file above has {' and '.join(map(str, years))}. Add it to the record that is there, as in docs/table.md."]
     elif item.row.get("row"):
         lines = [f"FIND {item.id}", *about, "", f"1. cd {there} && ./civic row {item.id}", "2. Stay in that folder. It shows what our list says about this file, and what is missing. Find that out, and write it with the same command. There is no record to add."]
+    elif made:
+        lines = [f"ADD {item.id}", *about, "", "A program has made it. This is what it says:", "", *(f"  {line}".rstrip() for line in made.partition("\nIf they want to see it first")[0].splitlines()), "",
+                 f"1. cd {there}", "2. Open its page above once. Is this the council or board that decides for the whole place, and do the days agree? Then it is right. Nothing else has to be looked up."]
     elif item.kind == "confirm":
         lines = [f"ADD {item.id}", *about, "", f"1. cd {there} && ./civic new {item.id}", "2. Stay in that folder, and do what it says. Its meetings and votes are kept by a system we already read, so there is little to look for."]
     else:

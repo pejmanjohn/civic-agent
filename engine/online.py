@@ -231,7 +231,7 @@ def _open(doc, folder, hosts=()):
     if kept and kept.is_file():      # GitHub starts with nothing kept. A file kept here before .from existed says nothing about its way here.
         return kept, *_away(doc["url"], came.read_text() if came.is_file() else doc["url"], hosts)
     try:
-        got = download.read(doc["url"], folder)
+        got = download.read(doc["url"], folder, waits=0 if os.environ.get("CI") else 1)          # On GitHub nobody has the time, and a person's computer has the file already.
     except download.CouldNotOpen as error:
         if "error 405" in str(error):
             return _archived(doc, folder, wanted, hosts) or (None, "look", f"{CANT_READ}. This address only answers a program that sends it a question.",

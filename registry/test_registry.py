@@ -28,7 +28,9 @@ class Registry(unittest.TestCase):
             rows = list(csv.DictReader(stream, delimiter="\t"))
         known = {row["id"] for rows_ in self.files.values() for row in rows_}
         self.assertEqual([r["place"] for r in rows if r["place"] not in known], [])
-        self.assertEqual({r["may_read"] for r in rows} - {"yes", "no", "ask", "unknown"}, set())
+        self.assertEqual({r["may_read"] for r in rows} - {"yes", "no", "ask", "unknown", "ended"}, set())
+        ended = [r for r in rows if r["may_read"] == "ended"]
+        self.assertEqual([r["place"] for r in ended if not re.search(r"; (?:its newest meeting was in [A-Z][a-z]+ 20\d\d|it has no meeting)$", r["how"])], [])
         self.assertEqual([r["place"] for r in rows if not r["how"] or not r["page"].startswith("https://") or not r["checked"]], [])
         self.assertEqual([r["place"] for r in rows if r["system"] == "legistar" and r["may_read"] == "yes" and not re.fullmatch(r"\d+:[^|]+(\|\d+:[^|]+)*", r["bodies"])], [])
         twice = [k for k, n in Counter((r["place"], r["system"]) for r in rows).items() if n > 1]

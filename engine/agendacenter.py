@@ -18,6 +18,7 @@ COUNCIL = re.compile(r"\b(?:city|town|village|township|borough|common|county|met
 PART = re.compile(r"committee|sub-?|retirement|housing|authority|agency|adjustment|appeals|health|zoning|planning|library|parks|advisory|youth|corporation|successor|finance|school|commission on|public works|safety|assessors|registrars|licens|aging|elections?|review|ethics|water|sewer", re.I)
 EXTRA = frozenset("meeting meetings agenda agendas minutes material materials packet packets archive archives document documents video videos current and".split())
 SORT = re.compile(r"\b(special|joint|emergency|work ?shop|work session|study session|budget|public hearing|retreat|organizational|executive session)\b", re.I)
+REGULAR = re.compile(r"\bregular\b|\b(?:session|work ?shop) ?(?:and|&|/|,) ?(?!special|joint)(?:\w+ ){0,2}(?:meeting|mtg)\b", re.I)     # Work goes before many a council's meeting, on one agenda.
 CANCELLED = re.compile(r"cancel\w*|postponed|no meeting|rescheduled", re.I)
 HEAD = re.compile(r"<h2[^>]{0,300}>(.{0,600}?)</h2>", re.S | re.I)
 ROW = re.compile(r'<tr[^>]{0,200}class="catAgendaRow"', re.I)
@@ -82,7 +83,7 @@ def meetings(text: str, site: str) -> list[Meeting]:
         if not day or not body:
             continue
         said = _plain(row)
-        kind = None if re.search(r"\bregular\b", said, re.I) else SORT.search(said)      # "Special and Regular Meeting" is the regular one, with more to it.
+        kind = None if REGULAR.search(said) else SORT.search(said)      # "Special and Regular Meeting" is the regular one, with more to it.
         found[one[4]] = Meeting(id=int(one[4]), body=body[:120], council=bool(COUNCIL.search(body) and not PART.search(body)), date=day, time="", room="",
                                 note=("Cancelled. " if CANCELLED.search(said) else "") + (kind[1].lower() if kind else ""), agenda_out="agenda" in files,
                                 url=site + (files.get("minutes") or one)[1], read="minutes" in files)

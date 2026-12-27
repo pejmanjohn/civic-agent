@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      found: ${{ steps.open.outputs.found || steps.linked.outputs.found }}
+      found: ${{ steps.open.outputs.found || steps.linked.outputs.found || steps.sent.outputs.found }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -63,8 +63,11 @@ jobs:
       # Opens the place's own front page, and never the address that somebody sent.
       - id: linked
         run: python3 -I .github/ci/linked.py look "$RUNNER_TEMP/pages.json" addresses.json
+      # The same for a page that somebody's agent sent to civic.sh, when we don't know the website it is on.
+      - id: sent
+        run: python3 -I .github/ci/linked.py sent addresses.json
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        if: steps.open.outputs.found == 'yes' || steps.linked.outputs.found == 'yes'
+        if: steps.open.outputs.found == 'yes' || steps.linked.outputs.found == 'yes' || steps.sent.outputs.found == 'yes'
         with:
           name: addresses
           path: addresses.json

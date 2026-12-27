@@ -171,7 +171,9 @@ class Wanted(unittest.TestCase):
         made = self.build([row], questions=[dict(id="up", pieces=("id/taxes",), periods=2)])
         item, = made["keep/index"]["sets"]
         self.assertTrue(item["notes"].startswith("Bring 2025 and 2026 in one go. One year alone"), item["notes"])
-        self.assertEqual((item["kind"], item["minutes"]), ("load", 9))
+        self.assertEqual((item["kind"], item["minutes"]), ("load", 15))
+        slow = self.build([{**row, "notes": "The site wants us to wait 2 minutes each time"}], questions=[dict(id="up", pieces=("id/taxes",), periods=2)])["keep/index"]["sets"]
+        self.assertEqual(slow[0]["minutes"], 17)
         self.assertEqual((item["kind"], item["also"], item["file"]), ("load", "https://tax.idaho.gov/before.xlsx", ROW["file"]))
         # A question that takes one year says nothing about it.
         self.assertNotIn("in one go", self.build([row], questions=[dict(id="q", pieces=("id/taxes",))])["keep/index"]["sets"][0]["notes"])
@@ -234,7 +236,14 @@ class Wanted(unittest.TestCase):
         made = self.build(confirm=["id/boise", "id/nampa"], loaded=[("id/nampa/laws", "id/nampa", "laws")], questions=[dict(id="c", pieces=("id/boise/laws", "id/nampa/laws"), each="city")])
         self.assertEqual(made["about"]["confirm"], {"id/boise": "https://boise.legistar.com/Calendar.aspx", "id/nampa": "https://nampa.legistar.com/Calendar.aspx"})
         self.assertEqual(made["keep/index"]["confirms"], ["id/boise"])
-        self.assertEqual([(i["id"], i["kind"], i["minutes"], i["where"]) for i in made["keep/index"]["sets"]], [("id/boise/laws", "confirm", 3, "https://boise.legistar.com/Calendar.aspx")])
+        self.assertEqual([(i["id"], i["kind"], i["minutes"], i["where"]) for i in made["keep/index"]["sets"]], [("id/boise/laws", "confirm", 10, "https://boise.legistar.com/Calendar.aspx")])
+
+    def test_the_form_knows_whose_a_council_system_is(self):
+        """civic.sh/send turned away Lansing's own website and Atlanta's portal, after somebody had said yes. Both stand in registry/systems.tsv."""
+        whose, services = wanted.council_systems()
+        self.assertEqual((whose["lansingks.org"], whose["atlantacityga.iqm2.com"]), ("ks/lansing", "ga/atlanta"))
+        self.assertTrue({"iqm2.com", "legistar.com", "primegov.com"} <= services)
+        self.assertFalse(any(wanted.rules._is_official(host, {}) or wanted.rules._is_shared(host) for host in [*whose, *services]))
 
     def test_only_a_city_has_a_council(self):
         with mock.patch.object(sets, "confirmable", lambda: dict.fromkeys(("id/boise", "id/ada-county", "id/schools/boise"), "https://x.gov/")):

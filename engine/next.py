@@ -172,10 +172,19 @@ def row_says(name: str, row: dict) -> list[str]:
         if re.search(r"\bone sheet (?:for|per)\b", rows, re.I) and table.get("sheet"):
             table["sheet"] = "each"
         said = [f"--{FLAGS.get(k, k)} {shlex.quote(v)}" for k, v in {**key, **table}.items()]
-        lines += ["", "Save the file outside the project. Then this finds which place each row is about:", f"  ./civic match {name} <the file> {' '.join(said)}"]
+        lines += ["", *_save(name), "Then this finds which place each row is about:", f"  ./civic match {name} <the file> {' '.join(said)}"]
     elif not alone:
-        lines += ["", "Save the file outside the project. Then this shows its columns, and finds which place each row is about:", f"  ./civic match {name} <the file>"]
+        lines += ["", *_save(name), "Then this shows its columns, and finds which place each row is about:", f"  ./civic match {name} <the file>"]
     return ["", "What is known about the file:", *lines] if lines else []
+
+
+def _save(name) -> list[str]:
+    from engine import get
+    files, minutes = get.addresses(name), wanted.waiting(wanted.named(name) or {})
+    if not files:
+        return [f"Save the file: ./civic get {name} <its address>"]
+    slow = f" Its site wants a pause between them, so this takes about {minutes} minutes. Run it in the background, and go on with step 1 of docs/table.md meanwhile." if minutes else ""
+    return [f"This saves {'the file' if len(files) == 1 else f'all {len(files)} files'}: ./civic get {name}{slow}"]
 
 
 def done_with(id: str) -> None:

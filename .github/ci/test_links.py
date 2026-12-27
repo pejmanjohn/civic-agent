@@ -18,7 +18,7 @@ import linked
 import report
 import sites
 import websites
-from engine import check, registry, renew, session
+from engine import check, registry, session
 
 FORM = (Path(__file__).parents[1] / "ISSUE_TEMPLATE/link.yml").read_text(encoding="utf-8")
 KEEP = (Path(__file__).parents[1] / "workflows/keep.yml").read_text(encoding="utf-8")
@@ -53,11 +53,12 @@ class Links(World):
     def sent(self, number, user=OCTO, place="id/boise", record="budget", link=OWN, box=YES, **more):
         return self.hub.filled(number, user, Place=place, Record=record, Link=link, Your_name=box, **more)
 
-    def front(self, url, hosts, words="City Council. Agendas and minutes. City Clerk. Utility billing. Public works. Permits."):
-        """The front page of a town, as registry/websites.py reads it. `words` are what else stands on it."""
+    def front(self, url, leads_to, words="City Council. Agendas and minutes. City Clerk. Utility billing. Public works. Permits."):
+        """The front page of a town that links to these addresses, as registry/websites.py reads it. `words` are what else stands on it."""
         name = next((n for n in ("Marfa, Texas", "Nampa, Idaho") if n[:5].lower() in url), "Boise, Idaho")
-        page = f"<title>City of {name}</title><h1>{name}</h1><p>{words}</p>".encode()
-        return {**websites.reads(dict(url=url, body=page)), "state": websites.OPENS, "safe": True, "url": url, "links": hosts}
+        its_links = "".join(f"<a href='{to}'>Here</a>" for to in leads_to)
+        page = f"<title>City of {name}</title><h1>{name}</h1><p>{words}</p>{its_links}".encode()
+        return {**websites.reads(dict(url=url, body=page)), "state": websites.OPENS, "safe": True, "url": url}
 
     def look(self, times=1):
         """The writer comes by, as often as it does while something is going on."""
@@ -76,13 +77,12 @@ class Links(World):
         """One run of addresses.yml, both jobs. `homes` is what each place's own front page links to, or the state that a visit ends in."""
         def look(site):
             said = homes[check._host(site)]
-            return {"state": said, "url": site} if type(said) is str else self.front("https://" + check._host(site) + "/", [check._host(u) for u in said])
+            return {"state": said, "url": site} if type(said) is str else self.front("https://" + check._host(site) + "/", said)
         pages, out, opened = self.home / "pages.json", self.home / "addresses.json", []
         for old in (pages, out):
             old.unlink(missing_ok=True)
         self.sync()
-        with mock.patch.object(websites, "look", side_effect=lambda site: opened.append(site) or look(site)), mock.patch.object(renew, "links", lambda url, into: [(u, "") for u in homes[check._host(url)]]), \
-                redirect_stdout(io.StringIO()) as said:
+        with mock.patch.object(websites, "look", side_effect=lambda site: opened.append(site) or look(site)), redirect_stdout(io.StringIO()) as said:
             linked.main("asked", str(pages))
             linked.main("look", str(pages), str(out))
         if out.exists():
@@ -182,6 +182,38 @@ class Links(World):
         self.hub.later(hours=7)
         self.assertEqual(len([one for one in self.told(4) if not one[3]]), 2)
 
+    def test_a_page_that_an_agent_sent_with_no_issue(self):
+        """It waits at civic.sh/send, which gives our program a fingerprint and no address. The town's own front page says the rest."""
+        boise, exact, other = "https://meetings.example/PublishPage?cid=BOISE", "https://papers.example/id/boise/", "https://elsewhere.example/boise"
+        for record, link in (("budget", boise), ("taxes", exact), ("audits", other)):
+            self.assertEqual(self.door.send("id/boise", record, link)[1]["needs"], "link")
+        self.assertEqual(self.door.handed(), [])
+        def program(homes):
+            out, opened = self.home / "addresses.json", []
+            out.unlink(missing_ok=True)
+            front = lambda site: opened.append(site) or ({"state": homes, "url": site} if type(homes) is str else self.front("https://" + check._host(site) + "/", homes))
+            with mock.patch.object(linked.addresses, "ask", lambda url: {"pages": list(self.door.asks.values())} if "send" in url else self.look()), mock.patch.object(websites, "look", side_effect=front), \
+                    redirect_stdout(io.StringIO()):
+                linked.main("sent", str(out))
+            if out.exists():
+                self.assertNotIn("BOISE", out.read_text())
+                self.hub.run(sites.FLOW, "workflow_dispatch", "a" * 40, files=("addresses", {"addresses.json": out.read_text()}), head_repository={"id": 77}, head_branch="main")
+            return opened
+        self.assertEqual(len(program(websites.SILENT)), 1, "One visit for all three.")
+        self.assertEqual({tries for tries, _ in self.look()["pages_tried"].values()}, {1})
+        self.assertEqual(program(websites.SILENT), [], "Not twice on one day.")
+        self.hub.later(hours=21)
+        self.assertEqual(len(program([boise, "http://www.papers.example/id/boise#top"])), 1)
+        made = self.look()
+        self.assertEqual((sorted(made["pages_proven"]), {n: t for n, (t, _) in made["pages_tried"].items()}), (sorted(self.door.print("id/boise", u) for u in (boise, exact)), {self.door.print("id/boise", other): 3}))
+        self.hub.later(hours=21)
+        self.assertEqual(program([]), [], "What is decided isn't opened again.")
+        self.assertEqual([self.door.send("id/boise", record, link)[1].get("needs") for record, link in (("budget", boise), ("taxes", exact), ("audits", other))], [None, None, None])
+        self.assertEqual(self.door.send("id/boise", "audits", other)[1]["why"], "official", "Boise's website doesn't lead there, and whoever sends it again hears that.")
+        # Somebody else's file can't speak for a town by another website than its own.
+        before = self.notes()
+        self.assertFalse(links.looked(before, [{"print": "b" * 16, "place": "id/boise", "site": "https://evil.example/", "state": "linked"}, {"print": "b" * 16, "place": "no/where", "site": "", "state": "linked"}], set(), self.hub.at))
+
     def test_a_town_page_that_cannot_be_read_today_is_tried_three_times(self):
         self.sent(20, link=FAKE)
         self.look()
@@ -194,10 +226,10 @@ class Links(World):
 
     def test_whose_word_counts(self):
         boise = registry.place("id/boise")
-        page = lambda words=None, **more: {**self.front("https://www.cityofboise.org/", ["boise.example", "news.example", "facebook.com"], *filter(None, [words])), **more}
+        page = lambda exact, words=None, **more: {**self.front("https://www.cityofboise.org/", ["https://boise.example/", "https://news.example/", *exact], *filter(None, [words])), **more}
         def speaks(link, site="http://www.cityofboise.org/", exact=(), **more):
-            with mock.patch.object(websites, "look", lambda url: page(**more)), mock.patch.object(renew, "links", lambda url, into: [(u, "") for u in exact]):
-                return linked.speaks(site, link, boise)
+            with mock.patch.object(websites, "look", lambda url: page(exact, **more)):
+                return linked.look([{"print": "a" * 16, "place": boise.id, "site": site, "link": link}])[0]["state"]
         self.assertEqual(speaks("https://boise.example/x"), "linked")
         self.assertEqual(speaks("https://news.example/boise-budget"), "not-linked")              # The town links to its newspaper, and not to this page of it.
         self.assertEqual(speaks("https://news.example/a/", exact=["https://www.news.example/a"]), "linked")
@@ -213,6 +245,42 @@ class Links(World):
         self.assertEqual(speaks("https://boise.example/x", state=websites.NO_ANSWER), "not-opened")
         self.assertEqual(speaks("http://boise.example/x"), "not-linked")
         self.assertEqual(speaks("https://boise.example/x", site=""), "not-linked")
+
+    def test_a_comment_on_the_towns_front_page_vouches_for_nobody(self):
+        """Anybody can leave one, and a name such as boise.junk-seller.example would have been enough."""
+        mine, shop = "https://boise.junk-seller.example/any/page", "https://shop.example/pills"
+        def said(rel):
+            comments = f"<a {rel} href='https://boise.junk-seller.example/'>Bob</a> on Welcome <a href='{shop}' {rel}>Al</a>"
+            with mock.patch.object(websites, "look", lambda url: self.front("https://www.cityofboise.org/", [], "City Council. Agendas and minutes. City Clerk. Utility billing. Public works. Permits." + comments)):
+                return [one["state"] for one in linked.look([{"print": "a" * 16, "place": "id/boise", "site": BOISE_SITE, "link": link} for link in (mine, shop)])]
+        for rel in ("rel='external nofollow ugc'", 'rel="nofollow"', "REL = UGC", "rel=nofollow", 'rel="noopener sponsored"'):
+            self.assertEqual(said(rel), ["not-linked", "not-linked"], rel)
+        self.assertEqual(said("rel='noopener'"), ["linked", "linked"], "The town's own links do.")
+
+    def test_one_visit_for_each_town_however_many_pages_wait(self):
+        """Twenty made-up pages for Boise were twenty visits to Boise's website, and took the whole round from every other town."""
+        page = lambda place, n: {"place": place, "host": f"h{n}.example", "print": sites.fingerprint(place, f"https://h{n}.example/")}
+        waits, opened = [page("id/boise", n) for n in range(40)] + [page("id/nampa", 1)], []
+        with mock.patch.object(websites, "look", lambda site: opened.append(site) or self.front(site.replace("http:", "https:"), ["https://h7.example/", "https://h1.example/"])):
+            made = linked.look(linked.brought(waits, {}, self.hub.at))
+        self.assertEqual((len(made), len(opened), len(set(opened))), (41, 2, 2))
+        self.assertEqual([n for n, one in enumerate(made) if one["state"] == "linked"], [1, 7, 40])
+        # Another round takes the next towns.
+        towns = list({p.website: p.id for p in registry.places("id").values() if p.website and p.kind == "city"}.values())[:30]
+        self.assertEqual([one["place"] for one in linked.brought([page(t, 1) for t in towns], {}, self.hub.at)], towns[:linked.MOST])
+
+    def test_made_up_pages_never_make_us_forget_one_that_a_town_links_to(self):
+        state, at = {}, self.hub.at
+        said = lambda n, word: {"print": f"{n:016x}", "place": "id/boise", "site": links.vouches({}, "id/boise", set()), "state": word}
+        self.assertTrue(links.looked(state, [said(1, "linked")], set(), at))
+        for run in range(1, 4):              # Three rounds, each with as much as a round can bring, and more.
+            links.looked(state, [said(run * 10_000 + n, "not-linked") for n in range(3000)], set(), at + timedelta(hours=run))
+            self.assertLessEqual(len(state["pages"]), min(links.MOST_CAME, run * links.MOST_SAID + 1))
+        self.assertEqual((len(state["pages"]), links.shown(state, set())["pages_proven"]), (links.MOST_CAME, [f"{1:016x}"]))
+        # One town can't take a whole round either.
+        many = [{"place": "id/boise", "host": "h.example", "print": f"{n:016x}"} for n in range(500)]
+        self.assertEqual(len(linked.brought(many, {}, at)), linked.EACH)
+        self.assertEqual(links.MOST_SAID, 2 * linked.MOST * linked.EACH)
 
     def test_a_website_the_owner_holds_back_speaks_for_nobody(self):
         notes = {"links": {"held": {"20": {"state": "strange", "place": "tx/marfa", "mark": links.read(self.sent(20, place="tx/marfa", link=FAKE))[0]["mark"]}}},
@@ -343,7 +411,7 @@ class Links(World):
             self.assertEqual((one["state"], links.shown(state, set())["pages_proven"], len(asked)), ("list", ["a" * 16], 1))
             down = {"tx/marfa/website"}
             links.collect(state, down, self.hub.at)
-            self.assertEqual((one["state"], links.shown(state, down), len(asked)), ("new", {"links": [], "pages_proven": []}, 1))
+            self.assertEqual((one["state"], links.shown(state, down), len(asked)), ("new", {"links": [], "pages_proven": [], "pages_tried": {}}, 1))
             # The door hears it once more, or the page would stay on the list that agents get.
             links.collect(state, down, self.hub.at + timedelta(minutes=6))
             self.assertEqual((one["state"], len(asked)), ("strange", 2))
@@ -491,9 +559,29 @@ class Links(World):
         self.sent(30, box=NO)              # Somebody takes their name off again. It stays on the list, and nobody hears it twice.
         self.assertEqual((self.told(), len(self.hub.comments[30]), len(self.door.asked)), ([("id/boise", "budget", None, False)], 1, 1))
 
+    def test_an_address_with_signs_that_a_shell_reads(self):
+        """cleaned() in mcp/src/links.ts writes them as numbers, and the town's own page has them as they are."""
+        boise, link = registry.place("id/boise"), "http://www.papers.example/(S(1))/R&D/list?year=(2027)&id=2"
+        for kept in ("https://papers.example/%28S%281%29%29/R%26D/list?year=%282027%29&id=2", "https://www.papers.example/(S(1))/R&D/list?year=(2027)&id=2"):
+            self.assertTrue(linked.printed(sites.fingerprint("id/boise", kept), boise)([link]), kept)
+        self.assertFalse(linked.printed(sites.fingerprint("id/boise", "https://papers.example/other"), boise)([link]))
+
+    def test_nobody_can_bury_a_page_under_many_others(self):
+        given = {"": {"pages": [{"print": str(n)} for n in range(200)], "pages_after": "2026-12-26.200"}, "?pages_after=2026-12-26.200": {"pages": [{"print": "last"}], "pages_after": None}}
+        with mock.patch.object(linked.addresses, "ask", lambda url: given[url.removeprefix(linked.addresses.SENT)]):
+            self.assertEqual([one["print"] for one in linked.waiting()][-2:], ["199", "last"])
+        with mock.patch.object(linked.addresses, "ask", lambda url: {"pages": [], "pages_after": "&evil=1"} if url == linked.addresses.SENT else self.fail(url)):
+            self.assertEqual(list(linked.waiting()), [])
+
+    def test_an_address_with_http_is_the_same_one_with_https(self):
+        self.sent(20, link=OWN.replace("https://", "http://"))
+        self.look(2)
+        self.assertIn("An agent takes it from here", self.hub.last(20))
+        self.assertEqual([link for _, _, link in self.door.rows], [OWN])
+
     def test_what_nobody_can_use_is_answered_and_closed(self):
         for n, (change, says) in enumerate(((dict(place="id/no-such-town"), "which place"), (dict(place="zz/boise"), "which place"), (dict(place="../id"), "which place"), (dict(place=""), "which place"), (dict(record="gossip"), "which place"),
-                                            (dict(link=""), "We can't use this address"), (dict(link=OWN + "\n\n### Place\n\nid/nampa"), "which place"), (dict(link="http://www.cityofboise.org/x"), "We can't use this address"), (dict(link="see my blog"), "We can't use this address")), 20):
+                                            (dict(link=""), "We can't use this address"), (dict(link=OWN + "\n\n### Place\n\nid/nampa"), "which place"), (dict(link="ftp://www.cityofboise.org/x"), "We can't use this address"), (dict(link="see my blog"), "We can't use this address")), 20):
             with self.subTest(change=change):
                 self.sent(n, person(f"p{n}", n), **change)
                 self.look(2)

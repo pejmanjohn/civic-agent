@@ -4,7 +4,7 @@ on the website: that one knows the official websites, keeps the limits, and hand
 new         not sent there yet, or there was no room
 list        on the work list. An agent takes it from here
 later       we don't know the place's own website yet, and a program looks for that first (addresses.py)
-strange     on another website. A program looks if the place's own website links to it (linked.py)
+strange     on another website. A program looks if the place's own website links to it (linked.py). It does the same for what waits at civic.sh/send and has no issue
 linked      it does, so civic.sh/send takes it, as soon as live.json says so
 waits       it doesn't, or only maintainers add such a file. "Today" says how many there are
 in, wrong, unusable, unclear       settled. The sender hears why, and the issue is closed
@@ -31,6 +31,8 @@ BOX = "- [x] show my github name there"
 RECORDS = frozenset(source.RECORDS) - {"payments"}
 MOST, EACH = 200, 5                      # Open issues that are read, and pages of one account that are under way at a time.
 AGAIN, TRIES, REFUSED = timedelta(hours=6), 3, 12
+WAITS, MOST_CAME = timedelta(days=90), 2000              # As long as civic.sh/send keeps one, and how many we remember.
+MOST_SAID = 1600              # What linked.py can say in one run: 20 websites with 40 pages each, from the form on GitHub and again from civic.sh/send.
 SEEN = timedelta(minutes=10)              # As for `merge A`: what changed a moment ago wasn't seen yet.
 PLACE = re.compile(r"[a-z]{2,6}(?:/[a-z0-9-]{1,80}){0,3}")
 TIME = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
@@ -113,19 +115,19 @@ def approved(number, one):
 def became(one, status, said, at):
     """Move an issue on by what the door answered. An answer we don't know changes nothing, because the website can be older or newer than this."""
     why, now, wait = said.get("why"), None, AGAIN
-    if status == 200 and said.get("ok") is True:
+    if status == 200 and said.get("ok") is True and said.get("needs") != "link":
         now, one["refused"] = "later" if said.get("needs") == "website" else one["state"] if said.get("enough") else "list", 0
     elif (status, why) == (409, "here"):
         now = "in"
     elif (status, why) == (409, "opened"):
         now, one["word"] = "wrong", said["word"] if said.get("word") in WRONG else ""
-    elif (status, why) == (422, "official"):
+    elif status == 200 and said.get("needs") == "link" or (status, why) == (422, "official"):
         now, wait = ("linked", timedelta(minutes=5)) if one.get("proven") else ("strange", AGAIN)
         one["refused"] = one.get("refused", 0) + (now == "linked")
         if one["refused"] >= REFUSED:              # A website where anybody can have a page is never taken, whoever links to it.
             now, one["proven"] = "waits", False
         one["print"] = said["print"] if PRINT.fullmatch(str(said.get("print"))) else one.get("print", "")
-    elif status == 422 and why in ("address", "secure", "forwards", "long"):
+    elif status == 422 and why in ("address", "forwards", "long"):
         now = "unusable"
     elif status in (400, 404) and why in ("place", "record"):
         now = "unclear"
@@ -193,7 +195,7 @@ def looked(state, pages, down, at):
     """What linked.py saw on the places' own websites: [{"print", "state", "site"}], with our own mark of the issue. It had visited strangers, so only these words count, and
     only when `site` is still the website that speaks for the place."""
     moved = False
-    for said in pages if type(pages) is list else ():
+    for said in pages[:MOST_SAID] if type(pages) is list else ():
         if type(said) is not dict or said.get("state") not in ("linked", "not-linked", "not-opened"):
             continue
         for one in state.get("links", {}).get("held", {}).values():
@@ -202,7 +204,21 @@ def looked(state, pages, down, at):
                 now = "linked" if said["state"] == "linked" else "waits" if said["state"] == "not-linked" or one["tries"] >= TRIES else "strange"
                 moved |= now != "strange"
                 one.update(state=now, next="", proven=now == "linked", voucher=said["site"] if now == "linked" else "", at=stamp(at) if now != "strange" else one["at"])
+        moved |= came(state.setdefault("pages", {}), said, state, down, at)
     return moved
+
+
+def came(held, said, state, down, at):
+    """The same for a page that waits at civic.sh/send, where nobody opened an issue. We only have its fingerprint, and a word of "no" is one for as long as the page waits there."""
+    place = registry.place(said["place"]) if type(said.get("place")) is str else None
+    if place is None or not place.active or not PRINT.fullmatch(str(said.get("print"))) or said.get("site") != vouches(state, place.id, down):
+        return False
+    tries = held.get(said["print"], {}).get("tries", 0) + 1 if said["state"] == "not-opened" else TRIES
+    held[said["print"]] = {"place": place.id, "state": said["state"], "site": said["site"], "tries": tries, "at": stamp(at)}
+    # A page that a town's own website links to is the last to go. Otherwise whoever sends 2,000 made-up ones could make us forget it, and no agent would get it any more.
+    for old in [n for n, one in held.items() if when(one["at"]) < at - WAITS] + sorted(held, key=lambda n: (held[n]["state"] == "linked", held[n]["at"]))[:-MOST_CAME]:
+        held.pop(old, None)
+    return True
 
 
 # What people hear
@@ -223,7 +239,7 @@ def words(one):
             "later": f"**Thank you.** We don't know {name}'s own website yet, so a program looks for that first. Then an agent takes it from there. {ends}",
             "in": f"**{name}: the {record} record is in.** It goes on the site {published.when()}: https://civic.sh/{one['place']}. Thank you for the page.",
             "wrong": f"**An agent opened this page, and {WRONG.get(one.get('word')) or NOT_IT}.** Thank you for sending it. {again}",
-            "unusable": f"**We can't use this address.** It has to start with https:// and be the page itself, not one that sends people on to another website. Thank you for trying. {again}",
+            "unusable": f"**We can't use this address.** It has to be the web address of the page itself, not one that sends people on to another website. Thank you for trying. {again}",
             "unclear": f"**We can't tell which place or record this is for.** Write the place the way civic.sh does, such as `id/boise`. Thank you for trying. {again}"}.get(one["state"], "")
 
 
@@ -252,10 +268,14 @@ def answer(state, at, room):
 
 def shown(state, down):
     """For live.json. `links` are the lines for the towns' pages, the newest first: `needs` stands on one while nobody can say whose website it is on. `pages_proven` tells
-    civic.sh/send which pages on another website it may take, by the fingerprint that it gave us itself."""
+    civic.sh/send which pages on another website it may take, by the fingerprint that it gave us itself. `pages_tried` are the others of those that wait there: how often we
+    looked, and when last."""
     held = [one for one in state.get("links", {}).get("held", {}).values() if f"{one['place']}/{one['record']}" not in down]
     lines = [{**{k: one[k] for k in ("place", "record", "since", "by")}, **SHOWN[one["state"]]} for one in held if one["state"] in SHOWN and one["record"] in RECORDS and one["place"] != "us"]
-    return {"links": sorted(lines, key=lambda one: one["since"], reverse=True)[:MOST], "pages_proven": sorted({one["print"] for one in held if one.get("proven") and one.get("print")})}
+    sent = state.get("pages", {})
+    proven = {one["print"] for one in held if one.get("proven") and one.get("print")} | {n for n, one in sent.items() if one["state"] == "linked" and one["site"] == vouches(state, one["place"], down)}
+    return {"links": sorted(lines, key=lambda one: one["since"], reverse=True)[:MOST], "pages_proven": sorted(proven),
+            "pages_tried": {n: [one["tries"], one["at"]] for n, one in sorted(sent.items()) if one["state"] != "linked"}}
 
 
 def waiting(state):

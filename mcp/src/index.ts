@@ -25,7 +25,7 @@ import { clientLimit } from "./limits.ts";
 import { rank, ranking } from "./rank.ts";
 import { next, onlyLooks } from "./next.ts";
 import { serve, servedJson } from "./served.ts";
-import { send, sentWebsites } from "./links.ts";
+import { giveUp, send, sentWebsites } from "./links.ts";
 import { address, placeAt, who } from "./address.ts";
 import { file, liveJson, lostWebsites, tidy } from "./live.ts";
 import { person } from "./people.ts";
@@ -395,7 +395,7 @@ async function handle(
   if (url.pathname === "/live.json") return liveJson(data, ctx, url.searchParams.get("place") ?? "");
   if (url.pathname === "/served.json") return servedJson(request, data);
   if (/^(?:\/card)?\/who\//.test(url.pathname)) return who(request, data, ctx);
-  const { key, connector } = clientLimit(request.headers);
+  const { key, network, connector } = clientLimit(request.headers);
   const mayAsk = async () =>
     (await (connector ? env.CONNECTOR_REQUESTS : env.REQUESTS).limit({ key })).success;
   // An answer at its own address: the page, its picture and the same as JSON.
@@ -455,9 +455,9 @@ async function handle(
       );
     return said;
   }
-  if (url.pathname === "/send/websites.json") return sentWebsites(data, url.searchParams.get("after") ?? "");
+  if (url.pathname === "/send/websites.json") return sentWebsites(data, url.searchParams.get("after") ?? "", url.searchParams.get("pages_after") ?? "");
   if (sending)
-    return send(request, data, ctx, key, request.body ? await atMost(request.body, 4096) : undefined);
+    return send(request, data, ctx, { key, network }, request.body ? await atMost(request.body, 4096) : undefined);
   if (looking)
     return address(request, data, { key, connector }, lookedFor);
   if (find) {
@@ -526,7 +526,8 @@ export default {
       return new Response("Request failed", { status: 500 });
     }
   },
-  async scheduled(_, env) {
+  async scheduled(_, env, ctx) {
     await tidy(env.LIVE);
+    await giveUp(known(env, ctx), ctx);
   },
 } satisfies ExportedHandler<Env>;

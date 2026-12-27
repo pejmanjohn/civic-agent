@@ -12,8 +12,9 @@ import Page from '../layouts/Page.astro';
     <form class="fields" id="send-form">
       <label class="wide">Which place?<span class="combo find"><input id="send-place" type="text" autocomplete="off" placeholder=" " readonly /><span class="hint" aria-hidden="true">City, county, school district or state</span></span></label>
       <input type="hidden" name="place" id="send-id" />
-      <label>Which record?<select id="send-record" name="record" required>{order.filter((r) => r !== 'payments').map((r) => <option value={r} selected={r === 'budget'}>{record(r).name}</option>)}</select></label>
+      <label>Which record?<select id="send-record" name="record" required>{order.filter((r) => r !== 'payments').map((r) => <option value={r} selected={r === 'budget'}>{record(r).name}</option>)}<option value="website">Its own website</option></select></label>
       <label>Address of the page<input id="send-link" name="link" type="text" required inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://" /></label>
+      <p class="wide seen">Everybody sees the website at once, and the whole address when it’s clear whose it is. Look at it first: it can hold something private, such as your email address. A page waits for up to 91 days, and a website for 8. One that didn’t fit stays for up to 366 days, so that nobody opens it twice.</p>
       <p class="wide"><button class="btn" type="submit">Send</button></p>
       <p class="wide said" id="send-said" role="status"></p>
     </form>
@@ -65,7 +66,7 @@ import Page from '../layouts/Page.astro';
   .top { padding-block: clamp(26px, 3.2vw, 46px) clamp(44px, 6vw, 90px); } .top .qa { max-width: 20em; } .dek { margin-top: 18px; }
   .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; max-width: 720px; margin-top: 30px; } .fields .wide { grid-column: 1 / -1; margin: 0; }
   .fields label { display: grid; gap: 6px; font-weight: 700; align-content: start; } .fields input, .fields select { height: 52px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 0; background: var(--lift); color: var(--ink); font: 400 17px/1 var(--text); min-width: 0; width: 100%; }
-  .fields .btn { font-size: 19px; padding: 13px 30px; } .said { font-size: 18px; font-weight: 600; min-height: 1.5em; }
+  .fields .seen { font-size: 16px; max-width: 44em; } .fields .btn { font-size: 19px; padding: 13px 30px; } .said { font-size: 18px; font-weight: 600; min-height: 1.5em; }
   #send-next { max-width: 720px; border-top: 5px solid var(--ink); margin-top: 26px; padding-top: 16px; } #send-next ol { margin: 14px 0 20px; } .or { margin-top: 34px; max-width: 44em; }
   @media (max-width: 560px) { .fields { grid-template-columns: minmax(0, 1fr); } .fields .btn { width: 100%; } }
 </style>

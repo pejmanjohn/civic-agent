@@ -470,6 +470,16 @@ class Motions(City):
         self.assertIn("we can't read what 18 of 28 motions were about", self.run_it().stopped)
         self.assertEqual((self.places / "ct/ledyard-town/laws/entries.csv").read_text(), before)
 
+    def test_a_system_that_has_nothing_is_said_in_plain_words(self):
+        """Charlotte's system has no list of its members, and Phoenix's no votes. An agent that was handed one got a crash, or "Made it: 0 dated items"."""
+        from engine import new
+        self.seats, self.events = [], []
+        for record, lacks in (("officials", "no list of its members"), ("meetings", "no meetings"), ("laws", "no votes")):
+            with self.assertRaisesRegex(new.Refused, f"own meeting system has {lacks} that a program can read right now. Nothing was made") as said:
+                new.make(f"ct/ledyard-town/{record}")
+            self.assertIn(f'./civic next --failed ct/ledyard-town/{record} "gone: {lacks} in its system"', str(said.exception))
+            self.assertFalse((self.places / "ct/ledyard-town" / record).exists())
+
     def test_the_first_day_of_the_votes_is_a_first_day(self):
         """A place can have only its meetings. When its votes come, nobody has read its motions yet."""
         self.run_it()
@@ -807,7 +817,8 @@ class AgendaCenter(City):
         self.assertEqual(agendacenter._board("Town Council - Agendas & Minutes"), "Town Council")
         self.assertEqual(agendacenter._board("Agendas"), "Agendas")
         row = lambda words: f'<h2>Town Council</h2><table><tr class="catAgendaRow"><td><a href="/AgendaCenter/ViewFile/Agenda/_12012026-8">{words}</a></td></tr></table>'
-        self.assertEqual([agendacenter.meetings(row(w), "https://x.gov")[0].note for w in ("Special Meeting", "Special and Regular Meeting", "Regular Meeting")], ["special", "", ""])
+        self.assertEqual([agendacenter.meetings(row(w), "https://x.gov")[0].note for w in ("Special Meeting", "Special and Regular Meeting", "Regular Meeting", "Work Session and Council Meeting", "Work Session", "Workshop & Special Meeting")],
+                         ["special", "", "", "", "work session", "workshop"])
         self.assertLess(timeit.timeit(lambda: agendacenter._board("agenda" + "&/ " * 5000 + "!"), number=1), 1)
 
 
@@ -833,6 +844,17 @@ class Folders(City):
         for elsewhere in ("", no["page"], "https://other.primegov.com/portal"):
             with mock.patch.object(councils, "systems", lambda: {"ct/ledyard-town": [{**no, "found_on": elsewhere}]}):
                 self.assertEqual(councils.leads(), [])
+
+    def test_nobody_is_sent_to_a_calendar_that_ended(self):
+        """Atlanta's ended in July 2022. An agent of somebody there found the new one, and we named the old one."""
+        old = {**SYSTEM, "may_read": "ended", "how": "the place's own site links to it; its newest meeting was in July 2022"}
+        with mock.patch.object(councils, "systems", lambda: {"ct/ledyard-town": [old]}):
+            councils._shut.cache_clear()
+            self.assertIsNone(councils.adapter("ct/ledyard-town"))
+            self.assertNotIn(old["page"], [lead["url"] for lead in councils.leads()])
+            self.assertIn("has ended", councils.where("ct/ledyard-town", "laws")[0])
+            self.assertFalse(councils.shut(old["page"]), "Its old votes can still be read there.")
+        councils._shut.cache_clear()
 
     def test_a_changed_vote_is_refused(self):
         self.run_it()

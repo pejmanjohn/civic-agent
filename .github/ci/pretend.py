@@ -96,6 +96,7 @@ def refuse(status, message):
 class Door:
     """civic.sh/send, with the rules of mcp/src/links.ts. The official websites are asked of engine/check.py, which keeps the same rule."""
     def __init__(self, live):
+        self.asks = {}              # What waits for a program to see if the town's own website leads there. No agent gets those.
         self.live, self.rows, self.asked, self.down = live, {}, [], ""          # {(place, record, link): "" on the list, "waits" for the town's website, or why an agent gave it up}
 
     def _whose(self, place, link):
@@ -114,16 +115,22 @@ class Door:
         return [row for row, state in self.rows.items() if state == "" and self._whose(row[0], row[2])[0]]
 
     def send(self, place, record, link):
+        link = re.sub(r"^http:", "https:", link)
         row = place, record, link
         self.asked.append(row)
         if self.down:
             return self.down
         if not link.startswith("https://") or re.search(r"\s", link):
-            return 422, {"ok": False, "why": "secure" if link.startswith("http://") else "address"}
+            return 422, {"ok": False, "why": "address"}
         good, own = self._whose(place, link)
         if not good and (own or check._is_shared(urlsplit(link).hostname)):
             if self.rows.get(row) in ("", "waits"):              # Nothing speaks for it any more, so no agent gets it.
                 del self.rows[row]
+            tried = self.live().get("pages_tried", {}).get(self.print(place, link), [0])[0]
+            if own and tried < 3 and not check._is_shared(urlsplit(link).hostname) and not re.search(r"\.(?:gov|mil)\.", urlsplit(link).hostname):
+                self.asks[row] = {"place": place, "host": urlsplit(link).hostname, "print": self.print(place, link)}
+                return 200, {"ok": True, "needs": "link", "print": self.print(place, link)}
+            self.asks.pop(row, None)
             return 422, {"ok": False, "why": "official", "print": self.print(place, link)}
         state = "" if good else "waits"
         if row not in self.rows and sum(r[:2] == (place, record) and s == state for r, s in self.rows.items()) >= 3:

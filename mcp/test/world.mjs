@@ -94,6 +94,8 @@ export function world({ assets = ".local/assets", us = ".local/us.db", reads = 4
     },
     HOLDS: { limit: async () => ({ success: true }) },
     ASKS: { limit: async () => ({ success: true }) },
+    LINKS: { limit: async () => ({ success: true }) },
+    LINK_NETWORKS: { limit: async () => ({ success: true }) },
   };
   w.ctx = { waitUntil: () => {} };
   const cache = new Map();

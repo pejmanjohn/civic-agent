@@ -223,6 +223,25 @@ class WhoseTest(unittest.TestCase):
         page = b"<a href='https://a.example/'>Marfa <a href='/x'>City of Marfa</a> <a href='https://b.example/'><b>Our</b> sponsor</a> <a href='https://b.example/'>Marfa</a>"
         self.assertEqual(websites.reads(dict(url="https://x.example/", body=page))["called"], {"a.example": ["Marfa"], "b.example": ["Our sponsor", "Marfa"]})
 
+    def test_a_link_that_a_website_does_not_answer_for(self):
+        """In a comment anybody can write "Marfa" over an address of theirs. The rest of the page still counts how many websites it links to."""
+        page = b"""<a href='https://a.example/x#top'>Marfa</a> <a rel="external nofollow ugc" href="https://b.example/">Marfa</a> <a href="https://c.example/" rel=nofollow>Marfa</a>
+            <a href="https://d.example/" REL='Sponsored'>Marfa</a> <a href="https://e.example/" rel="noopener external" data-rel="nofollow">Marfa</a> <a href="/own">Ours</a>"""
+        said = websites.reads(dict(url="https://x.example/", body=page))
+        self.assertEqual((sorted(said["called"]), said["vouches"]), (["a.example", "e.example"], ["https://a.example/x", "https://e.example/"]))
+        self.assertEqual(len(said["links"]), 5)
+
+    def test_a_comment_cannot_hide_what_it_is(self):
+        """Whoever comments chooses the address, and often a title. A mark that stands inside a value is no mark, and a tag that can't be read to its end speaks for nobody."""
+        said = lambda tag: websites.reads(dict(url="https://town.example/", body=f"<p>{tag}Marfa</a></p>".encode()))
+        for tag in ("<a href='https://x.example/?rel=' rel='nofollow'>", '<a title="x rel=" rel="nofollow ugc" href="https://x.example/">', f'<a href="https://x.example/" title="{"x" * 7000}" rel="nofollow">',
+                    '<a href="https://x.example/" title="a > b" rel="nofollow">', '<a rel="nofollow" rel="noopener" href="https://x.example/">', '<a href="https://x.example/" rel="nofollow&#32;ugc">',
+                    '<a href="/ours" href="https://x.example/">', '<a data-href="https://x.example/" href="javascript:;">', "<a href='https://x.example/' rel = \n UGC>"):
+            self.assertEqual((said(tag)["vouches"], said(tag)["called"]), ([], {}), tag[:90])
+        for tag, to in (('<a class="btn"href="https://x.example/" rel="noopener" target=_blank>', "https://x.example/"), ("<A HREF='https://x.example/a?b=1&amp;copy=2' title='rel=\"nofollow\"'>", "https://x.example/a?b=1&copy=2"),
+                        ('<a href="https://x.example/" disabled rel="">', "https://x.example/")):
+            self.assertEqual((said(tag)["vouches"], said(tag)["called"]), ([to], {"x.example": ["Marfa"]}), tag)
+
     def test_an_address_that_leads_elsewhere_is_judged_by_where_it_ends(self):
         county = "https://www.co.presidio.tx.us"
         (one,), _ = self.sent({"https://marfa.example/": ("https://www.txdot.tx.us/deep/marfa", self.OWN), "https://www.txdot.tx.us/": b"<title>Roads of Texas</title>", county: b""}, ("tx/marfa", "marfa.example", {}))

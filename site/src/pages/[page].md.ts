@@ -4,10 +4,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { APIRoute } from 'astro';
-import { load } from '../data.ts';
+import { program } from '../../scripts/program.mjs';
 
-const { program } = load<{ program?: { commit?: string; date?: string } }>('manifest.json');
-const day = new Date((program?.date ?? new Date().toISOString().slice(0, 10)) + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const { commit, date } = program(resolve('..'));            // Said here, because the build puts this code into a file somewhere else.
+const day = new Date((date ?? new Date().toISOString().slice(0, 10)) + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export const getStaticPaths = () => ['start', 'keep-going'].map((page) => ({ params: { page } }));
-export const GET: APIRoute = ({ params }) => new Response(readFileSync(resolve(`../docs/${params.page}.md`), 'utf8').replaceAll('{commit}', program?.commit ?? 'main').replaceAll('{date}', day));
+export const GET: APIRoute = ({ params }) => new Response(readFileSync(resolve(`../docs/${params.page}.md`), 'utf8').replaceAll('{commit}', commit ?? 'main').replaceAll('{date}', day));

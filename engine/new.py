@@ -100,7 +100,12 @@ def _by_program(place, record):
     name = f"{place.id}/{record}"
     if day.stopped:
         raise Refused(f"A program reads this council's meeting system, and today it can't: {day.stopped}. Try again tomorrow, or take another record.")
-    rows = council.load(source.PLACES / name, "entries.csv", source.ENTRY_FIELDS)
+    made = source.PLACES / name / "entries.csv"
+    rows = council.load(made.parent, made.name, source.ENTRY_FIELDS) if made.is_file() else []
+    if not rows:
+        lacks = {"officials": "no list of its members", "meetings": "no meetings", "laws": "no votes"}[record]
+        raise Refused(f"{_its(place.name)} own meeting system has {lacks} that a program can read right now. Nothing was made, and nobody did anything wrong. "
+                      f'If you were handed this one: ./civic next --failed {name} "gone: {lacks} in its system"')
     said = [f"Made places/{name}/ from {_its(place.name)} own meeting system: {len(rows)} dated items. A program did it, and brings it up to date every day."]
     if record == "laws":
         split = [r for r in rows if re.search(r"\d+ to [1-9]|failed", r["text"], re.I)]
@@ -115,7 +120,11 @@ def _by_program(place, record):
         said += [f"  {r['date']}  {r['title']}{': ' + r['text'] if record == 'officials' else ''}" for r in rows[:12]]
         if record == "meetings" and not any(r["status"] == "planned" for r in rows):
             said += ["", f"No meeting of {place.name} is on its calendar yet. The daily run adds one as soon as the city does. Tell them so."]
-        said += ["", "Nothing here was typed by hand, so there is nothing to look up. To see the city's own page, open this one. If it turns you away, that is fine: go on.", f"  {rows[0]['url']}"]
+        if record == "officials":
+            said += ["", f"Hold these names against the list on {_its(place.name)} own website, one by one. Around an election, a meeting system can leave out somebody who was elected again, or give a member an end that isn't one.",
+                     f"If a name is missing, too many or out of date, don't send it and don't correct it by hand: ./civic next --failed {name} \"its system and its website name different people\""]
+        else:
+            said += ["", "Nothing here was typed by hand, so there is nothing to look up. To see the city's own page, open this one. If it turns you away, that is fine: go on.", f"  {rows[0]['url']}"]
     if record == "laws":
         return said + ["", f"If you changed a title, put it in the headline too: ./civic councils {place.id}", f"Next: ./civic check --online {name}", f"Then: {_send(name)}"]
     result = check.check(source.PLACES / name)
@@ -124,7 +133,8 @@ def _by_program(place, record):
     if result.fixes:
         return said + ["", *(f"  {f.says} {f.do}" for f in result.fixes[:5]), "", "A program made this, so the mistake is ours. Tell your person, and take another record."]
     more = next((r for r in councils.EASIEST if r != record and councils.fills(place.id, r) and not (source.PLACES / place.id / r).exists()), None)
-    return said + ["", "Checked: nothing to fix.", f"If they want to see it first: ./civic preview {place.id}", f"Then the last step: {_send(name)}", 'In place of "no", say who they work for if it is one of those three.',
+    checked = "Checked: nothing to fix." if record == "meetings" else "The program's own check has nothing to fix. It can't know who was left out."
+    return said + ["", checked, f"If they want to see it first: ./civic preview {place.id}", f"Then the last step: {_send(name)}", 'In place of "no", say who they work for if it is one of those three.',
                    *([f"Only if they ask for more: {'who is on the council' if more == 'officials' else 'how it voted'} can come the same way, with ./civic new {place.id}/{more}"] if more else [])]
 
 

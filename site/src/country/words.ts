@@ -96,18 +96,19 @@ export function noun({ id, kind, name }: Who, does = ''): string {
 /** "Portland, Oregon". A state is only its own name. */
 export const full = ({ kind, name }: Who, stateName: string) => (['state', 'country', 'tribe'].includes(kind) || !stateName ? name : `${name}, ${stateName}`);
 
-/** The line to give an agent. It only looks, runs nothing and posts nothing, and it asks before anything more: of nine new
-    readers all would paste it, and none would paste "Help me add …". With `what`, the look begins with one document. */
-export const promptFor = (place: string, what = '') => `Show me what ${place} is missing on civic.sh${what && `, starting with ${what}`}. Just look, and post nothing. Start here: https://civic.sh/start`;
+/** The line to give an agent. It only looks, runs nothing, and asks before it sends anything. Nine new readers all said that they would paste the
+    line before this one, and none "Help me add …". That one ended with "and post nothing", and so agents didn't offer to send what they had
+    found. It changed on December 26, 2026. With `what`, the look begins with one document. */
+export const promptFor = (place: string, what = '') => `Show me what ${place} is missing on civic.sh${what && `, starting with ${what}`}. Just look, and ask me before you send anything. Start here: https://civic.sh/start`;
 /** The line everywhere but on a place's own page, exactly as the README has it. The agent asks which town. */
 export const ANY = promptFor('my town');
 /** The line for anybody with tokens to spare. Their agent takes one thing after another. */
 export const KEEP = 'Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going';
 /** What it takes, beside every "Light up your town". */
-export const TAKES = 'One pasted line. It takes a minute or two, and posts nothing.';
-/** Under the line. docs/start.md has to keep this true: the first look runs no program and needs no account. */
-export const LOOKS = 'Paste it into Claude Code or Codex. A look takes a minute or two, runs nothing on your computer and posts nothing.';
-/** Under a line that asks to add something at once. Only a look may promise that it runs nothing. It names no time, because
+export const TAKES = 'One pasted line. It takes a few minutes, and nothing is sent before you say yes.';
+/** Under the line, which says itself that nothing is sent. docs/start.md has to keep this true: the first look installs nothing and needs no account. */
+export const LOOKS = 'Paste it into Claude Code or Codex. It takes a few minutes and installs nothing.';
+/** Under a line that asks to add something at once. Only a look may promise that it installs nothing. It names no time, because
     the heading above it can say five minutes. */
 export const ADDS = 'Paste it into Claude Code or Codex. You see it before anything is sent.';
 export const AGENT = 'An AI agent is a program like Claude Code or Codex that can read websites and work with files for you.';

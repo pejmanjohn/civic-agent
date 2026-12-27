@@ -128,7 +128,7 @@ test("minutes are what agents really took, once ten have come back", async (t) =
     for (let i = 0; i < 60; i++) got.push((await w.ask()).take);
     return got.find((i) => i?.format === "xlsx")?.minutes;
   };
-  assert.equal(await minutes(), 6);
+  assert.equal(await minutes(), csv[0].minutes);
   csv.slice(9).forEach((i, n) => w.pulls.set(i.id, { step: "sent", at: w.at - 5 * minute, number: 20 + n }));
   assert.ok((await minutes()) >= 24);
 });

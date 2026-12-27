@@ -23,7 +23,7 @@ export const askLine = (id: string, name: string, record?: string, words?: strin
 function help(id: string, name: string, record?: string, words?: string) {
   const ask = words ?? (record ? askFor(record) : "");
   return {
-    // The site prints the same line. It only looks, and it posts nothing.
+    // The site prints the same line. It only looks, and it asks before it sends anything.
     paste: id === "us" ? ANY : promptFor(name, ask),
     keep_going: KEEP,
     next: `${publicBase}/next/${id}${record && record !== "payments" ? "/" + record : ""}`,
