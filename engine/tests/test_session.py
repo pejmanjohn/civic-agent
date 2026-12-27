@@ -4,6 +4,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -53,6 +54,8 @@ class Worker:
         reading = query.get("kind") == "check"
         held = {id for loop in self.loops.values() for id, state in loop.items() if state == "out"}
         line = sorted(self.list, key=lambda i: i["kind"] != "check") if self.waiting > 10 else self.list
+        time = int(query.get("minutes") or 0)
+        line = [i for i in line if not time or i.get("minutes", 5) <= time]
         free = [i for i in line if i["id"] not in held and i["id"] not in mine and (i["kind"] == "check" or not reading) and (i["kind"] != "check" or reading or self.waiting > 10)]
         if not free:
             return {"take": None, "wait": 3600, "say": "Nothing is left that nobody has right now."}
@@ -147,7 +150,7 @@ class KeepGoing(Work):
     def test_it_asks_once_and_then_never_again(self):
         self.hand(self.item("id/boise/audits"), self.item("id/nampa/audits"))
         said = self.go(expect=2)
-        for words in ("Ask all of this at once. After that nobody is asked again", "Until you stop it, for an hour, or for five records", "for a campaign, or for a company that sells to one", './civic next --keep-going --yes --job "no"', "--no-name"):
+        for words in ("ask both questions, in one message. After that nobody is asked again", "It goes on until you stop it", "for a campaign, or for a company that sells to one", './civic next --keep-going --yes --job "no"', "--no-name"):
             self.assertIn(words, said)
         self.nothing_public()
         said = self.go("--yes", "--job", "I sit on a library board", "--dont-wait")
@@ -160,6 +163,29 @@ class KeepGoing(Work):
         self.assertIn("So far: 1 sent.", said)
         self.assertIn("ADD id/nampa/audits", said)
         self.assertEqual(self.hub.files_in(1), ["places/id/boise/audits/source.json"])
+
+    def test_the_first_one_is_small_and_the_largest_comes_after_it(self):
+        """Five new agents got a state's whole file first, and three weren't done in eight minutes."""
+        self.hand(self.item("id/taxes", "load", minutes=49), self.item("id/spending", "load", minutes=9), self.item("id/boise/audits", minutes=5), self.item("id/nampa/audits", minutes=3))
+        folder = self.copy(self.go(*YES))
+        self.assertEqual(self.worker.asked[0].get("minutes"), "8")
+        self.assertTrue((folder / "places").is_dir() and "boise" in folder.name)
+        self.assertIn("ADD id/nampa/audits", self.give_up("--failed", "id/boise/audits", "gone: no page"), "One that didn't work out isn't a first one.")
+        folder = Path(self.events("take")[-1]["folder"])
+        self.link("id/nampa/audits", folder)
+        self.send("id/nampa/audits", folder)
+        self.assertIn("ADD id/taxes", self.go())
+        self.assertNotIn("minutes", self.worker.asked[-1])
+
+    def test_with_nothing_small_the_first_one_is_as_large_as_it_has_to_be(self):
+        self.hand(self.item("id/taxes", "load", minutes=49))
+        self.assertIn("ADD id/taxes", self.go(*YES))
+        self.assertEqual([q.get("minutes") for q in self.worker.asked if "keep" in q], ["8", None])
+
+    def test_an_hour_holds_for_the_first_one_too(self):
+        self.hand(self.item("id/taxes", "load", minutes=49), self.item("id/spending", "load", minutes=90))
+        self.assertIn("ADD id/taxes", self.go(*YES, "--for", "1h"))
+        self.assertEqual([q.get("minutes") for q in self.worker.asked if "keep" in q], ["8", "60"])
 
     def test_they_see_the_first_one_and_the_rest_go_by_themselves(self):
         self.hand(self.item("id/boise/audits"), self.item("id/nampa/audits"), self.item("id/star/audits"))
@@ -209,15 +235,18 @@ class KeepGoing(Work):
 
     def test_the_question_says_what_it_costs_and_how_long(self):
         said = self.go(expect=2)
-        for words in ("only your own agent's tokens", "about 250,000 to add a record and 60,000 to check one", "Until you stop it, for an hour, or for five records", "For each one it sends, it checks one that somebody else sent",
+        for words in ("only your own agent's tokens", "about 250,000 to add a large record and 60,000 to check one", "It goes on until you stop it", "For each one it sends, it checks one that somebody else sent",
                       "under your GitHub name", "you get the list, and how to take one back",
                       "--for 1h for an hour", "--records 5 for five records", "A plain yes means until they stop it."):
             self.assertIn(words, said)
+        told = said[said.index("Say this to them"):said.index("For you:")]
+        self.assertEqual(told.count("?"), 2)            # More than that, and an agent never began: it wanted every answer.
+        self.assertIn("Ask nothing else.", said)
 
     def test_it_says_what_happens_when_the_agent_asks_before_each_command(self):
         """A person who walks away from an agent in manual mode comes back to its first question."""
         said = self.go(expect=2)
-        for words in ("stands still while you're away", "about 30 times for each record", "auto mode", "That is yours to choose"):
+        for words in ("stand still while they're away", "about 30 times for each record", "auto mode", "That is theirs to choose"):
             self.assertIn(words, said)
         for never in ("bypass", "dangerously", "danger-full-access", "settings.json"):
             self.assertNotIn(never, said)
@@ -299,7 +328,7 @@ class KeepGoing(Work):
         self.hub.set(me=None)
         said = self.go(expect=2)
         self.assertIn("gh auth login --hostname github.com --web", said)
-        self.assertIn("Until you stop it, for an hour, or for five records", said)
+        self.assertIn("It goes on until you stop it", said)
         self.go(*YES, expect=2)
         self.assertFalse(session.load().on)
 
@@ -347,6 +376,61 @@ class KeepGoing(Work):
         said = self.civic("next", "--stop")
         self.assertIn("  How to read: Jobs in every city\n    sent as https://github.com/x/pull/1\n", said)
 
+    def looks(self, *says):
+        """Our program, trying one calendar after another: what it prints, or why there is nothing."""
+        real, says, self.looked = subprocess.run, iter(says), []
+
+        def run(command, *args, **more):
+            if command[1:3] != ["civic", "new"]:
+                return real(command, *args, **more)
+            self.looked.append(command[3])
+            self.assertEqual(Path(more["cwd"]), self.clone / ".civic/work" / command[3].replace("/", "__"))
+            self.assertTrue((Path(more["cwd"]) / ".git").exists())
+            said = next(says)
+            if isinstance(said, Exception):
+                raise said
+            return subprocess.CompletedProcess(command, 0, said, "") if said.startswith("Made") else subprocess.CompletedProcess(command, 2 if "system" in said else 1, "", said)
+        return mock.patch.object(subprocess, "run", run)
+
+    def test_a_program_looks_for_a_calendar_before_anybody_gets_one(self):
+        """In December 2026 the calendars of the two largest counties couldn't be read. Every new agent found that out by itself, and after a third one it would have stopped."""
+        ids = [f"id/{c}/meetings" for c in CITIES[:5]]
+        self.hand(*[self.item(id, "confirm") for id in ids])
+        cant = "A program reads this council's meeting system, and today it can't: {}. Try again tomorrow, or take another record."
+        with self.looks(cant.format("nothing on its agenda page is from the last months or for the next ones"), cant.format("the site said 403"), cant.format("the site didn't answer (TimeoutError)"),
+                        "Boise's own meeting system has no meetings that a program can read right now.", "Made places/id/there/meetings/: 5 dated items.\n  2026-12-21  City Council\n\nChecked: nothing to fix.\nIf they want to see it first: ./civic preview id/there\nThen the last step: ./civic send x"):
+            said = self.go(*YES)
+        self.assertEqual(self.looked, ids)
+        for words in (f"ADD {ids[4]}", "A program has made it.", "  Made places/id/there/meetings/: 5 dated items.", "Open its page above once.", f"3. When it is ready: ./civic send {ids[4]}"):
+            self.assertIn(words, said)
+        for words in ("./civic new", "Then the last step", "didn't work out"):            # Nobody spent anything on the four, so they aren't theirs and don't stop them.
+            self.assertNotIn(words, said)
+        self.assertIn("  Checked: nothing to fix.\n\n1. cd ", said)
+        run = session.load()
+        self.assertEqual((run.in_a_row, run.failed, list(run.open)), (0, [], [ids[4]]))
+        self.assertEqual([self.worker.failed.get(id) for id in ids], ["gone", "closed", "other", "gone", None])            # And civic.sh gives them to nobody else.
+        self.assertIn(f"&& ./civic new {ids[4]}", self.go())            # After a crash the program makes it again.
+
+    def test_only_its_own_words_take_a_council_off_the_list(self):
+        """In the first try at this the program itself crashed, and ten good calendars were reported as gone."""
+        for wrong in ("Traceback (most recent call last):", FileNotFoundError("civic"), subprocess.TimeoutExpired("civic", session.ONE_TRY)):
+            with self.subTest(wrong=wrong):
+                self.civic("next", "--stop")
+                self.hand(self.item(f"id/{CITIES[0]}/meetings", "confirm"))
+                self.worker.loops.clear()
+                with self.looks(wrong):
+                    self.assertIn(f"&& ./civic new id/{CITIES[0]}/meetings", self.go(*YES))
+                self.assertEqual(self.worker.failed, {})
+
+    def test_it_doesnt_look_for_longer_than_an_agent_waits(self):
+        self.assertLess(session.LOOKING + session.ONE_TRY, 100)            # Many an agent stops a command after two minutes, and GitHub needs its part.
+        self.hand(*[self.item(f"id/{c}/meetings", "confirm") for c in CITIES[:3]])
+        clock = iter(range(0, 10_000, session.LOOKING - 1))
+        with self.looks("Boise's own meeting system has no meetings that a program can read right now."), mock.patch.object(session.time, "monotonic", lambda: next(clock)):
+            said = self.go(*YES)
+        self.assertEqual(len(self.looked), 1)
+        self.assertRegex(said, rf"ADD id/{CITIES[1]}/meetings\n[^$]*&& \./civic new id/{CITIES[1]}/meetings\n")
+
     def test_one_token_all_the_way_and_what_failed_is_let_go(self):
         self.hand(*[self.item(f"id/{c}/audits") for c in CITIES[:4]])
         self.go(*YES)
@@ -354,7 +438,7 @@ class KeepGoing(Work):
         self.link("id/meridian/audits", folder)
         self.send("id/meridian/audits", folder)
         self.go()
-        self.assertEqual(self.worker.asked, [{"keep": "1"}, {"keep": "1", "token": "loop00000", "drop": "id/boise/audits", "failed": "id/boise/audits", "word": "other"},
+        self.assertEqual(self.worker.asked, [{"keep": "1", "minutes": "8"}, {"keep": "1", "token": "loop00000", "drop": "id/boise/audits", "failed": "id/boise/audits", "word": "other", "minutes": "8"},
                                              {"keep": "1", "token": "loop00000", "kind": "check"}, {"keep": "1", "token": "loop00000"}])
         self.assertEqual(self.worker.loops["loop00000"], {"id/boise/audits": "let go", "id/meridian/audits": "back", "id/nampa/audits": "out"})
         self.civic("next", "--stop")
@@ -390,7 +474,7 @@ class KeepGoing(Work):
             self.give_up("--failed", id, why)
         self.give_up("--skip", "id/nampa/audits", "not out yet")
         self.assertEqual(self.worker.failed, {"id/boise/audits": "closed", "id/meridian/audits": "other", "id/nampa/audits": None})
-        self.assertIn({"keep": "1", "token": "loop00000", "drop": "id/nampa/audits", "skipped": "id/nampa/audits"}, self.worker.asked)
+        self.assertIn({"keep": "1", "token": "loop00000", "drop": "id/nampa/audits", "skipped": "id/nampa/audits", "minutes": "8"}, self.worker.asked)
         self.assertNotIn("Sam", json.dumps(self.worker.asked))
         said = self.civic("next", "--stop")
         self.assertIn("Sam Example's password doesn't work;", said)
@@ -720,7 +804,7 @@ class KeepGoing(Work):
         self.assertIn("Nothing went out this time.", said)
         self.assertFalse(session.load().on)
         self.assertEqual(self.civic("next", "--stop"), said)                 # The last words can be asked for again.
-        self.assertIn("Until you stop it, for an hour, or for five records", self.go(expect=2))
+        self.assertIn("It goes on until you stop it", self.go(expect=2))
         self.assertIn(f"ADD id/{CITIES[3]}/audits", self.go(*YES))         # What failed isn't tried again this week.
 
     def test_a_record_that_isnt_open(self):
@@ -813,7 +897,7 @@ class KeepGoing(Work):
         self.go(*YES)
         old = (datetime.now(timezone.utc) - timedelta(hours=13)).strftime("%Y-%m-%dT%H:%M:%SZ")
         session._journal().write_text(re.sub(r'"at": "[^"]+", "do"', f'"at": "{old}", "do"', session._journal().read_text()))
-        self.assertIn("Until you stop it, for an hour, or for five records", self.go(expect=2))
+        self.assertIn("It goes on until you stop it", self.go(expect=2))
 
     def test_a_full_disk_stops_it(self):
         self.hand(self.item("id/boise/audits"))

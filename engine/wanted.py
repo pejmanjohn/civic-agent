@@ -87,6 +87,20 @@ def unfilled() -> list[str]:
     return [r["source"] for state in registry.states() for r in left(state) if r["access"] == "open" and r["file"] and not all(r[k] for k in ("key", "totals", "like"))]
 
 
+PAUSE = re.compile(r"\bwait (\d{1,3}) (second|minute)s? (?:each time|between)")
+
+
+def pause(row: dict) -> int:
+    """The seconds that the site of a file wants between two visits, when our list says so."""
+    said = PAUSE.search(row.get("notes") or "")
+    return int(said[1]) * (60 if said[2] == "minute" else 1) if said else 0
+
+
+def waiting(row: dict) -> int:
+    """The minutes that go by with waiting before all of its files are there."""
+    return -(-pause(row) * len(row.get("also", "").split()) // 60)
+
+
 def left(state: str, seen=()) -> list[dict]:
     """The files of one state that nobody has added, the ones that light the most places first."""
     done = closed(state, seen)
@@ -212,7 +226,7 @@ def statewide(state: str, lit: Lit, asked: dict, pieces=(), live=None) -> list[d
                     "where": row["url"], "file": row["file"], "format": row["format"], "known": known, "asked": times,
                     "notes": row["notes"] + (f" Copy places/id/{legislature.NAME}, as docs/legislatures.md says." if row["source"].endswith("/" + legislature.NAME) else ""),
                     "score": score(people, known, row["format"], 1 if state in lit.states else 3, times, share)},
-                   topic=row["topic"], minutes=sets.MINUTES["load"], rev=mark(row), **{k: row[k] for k in (*HOW, "also")})
+                   topic=row["topic"], minutes=sets.MINUTES["load"] + waiting(row), rev=mark(row), **{k: row[k] for k in (*HOW, "also")})
         what = "gone" if row["source"] in gone else "file" if not row["file"] or row["format"] == "portal" else "old" if row["format"] == "xls" else ""
         found.append(look(item, what) if what and row["access"] == "open" else item)
     return found
@@ -358,9 +372,10 @@ def in_set(item: dict, progress) -> dict:
         return item
     asks = {} if item["kind"] == "link" or "/" in item["place"] else {"why": progress.set.asks.replace("{place}", registry.place(item["place"]).name)}
     needs = progress.needs(item["id"]) if item["kind"] != "link" else ""
-    notes = item["notes"] if item["notes"].startswith(needs) else f"{needs} {item['notes']}".strip()
-    # Several years in one go are several files. An agent that had never seen Florida's took nine minutes for three.
-    longer = {"minutes": sets.MINUTES["years"]} if needs and item["kind"] == "load" else {}
+    told = item["notes"].startswith(needs)          # An item can come through here twice.
+    notes = item["notes"] if told else f"{needs} {item['notes']}".strip()
+    # Several years in one go are several files.
+    longer = {"minutes": item["minutes"] - sets.MINUTES["load"] + sets.MINUTES["years"]} if not told and item["kind"] == "load" else {}
     return {**item, **asks, **longer, "notes": notes, "set": progress.says()}
 
 
@@ -374,7 +389,7 @@ def longer(id: str, progress, lit: Lit) -> dict:
     return add({"id": folder, "place": s.place, "record": s.record, "kind": "update", "title": f"Add {' and '.join(map(str, years))}: {s.meta['title']}", "why": "", "lights": lights,
                 "people": home.population or 0, "where": s.meta["url"], "file": files[0], "format": line["format"], "known": "opened", "notes": line["notes"], "asked": 0,
                 "score": score(home.population, "opened", line["format"])},
-               topic=line["topic"] or "general", minutes=sets.MINUTES["update"], rev=mark(line), years=years, also=" ".join(files[1:]), **{k: line[k] for k in HOW})
+               topic=line["topic"] or "general", minutes=sets.MINUTES["update"] + waiting(line), rev=mark(line), years=years, also=" ".join(files[1:]), **{k: line[k] for k in HOW})
 
 
 def piece(id: str, lit: Lit) -> dict | None:
@@ -445,6 +460,20 @@ def document_hosts() -> list[str]:
     return sorted(found)
 
 
+def council_systems() -> tuple[dict[str, str], set[str]]:
+    """From registry/systems.tsv: whose each website is that no address says by itself, and the services where every council has a name of its own."""
+    whose, services = {}, set()
+    for id, found in councils.systems().items():
+        place = registry.place(id)
+        for row in found:
+            host = rules._host(row["page"])
+            if place and place.active and host and not rules._is_official(host, {}) and not rules._is_shared(host):
+                whose[host] = place.id
+                if row["system"] != "agendacenter" and host.count(".") > 1:
+                    services.add(".".join(host.split(".")[-2:]))
+    return whose, services
+
+
 def write(build: Path, ledger=None, live=None) -> None:
     """`ledger` is a folder with the reads people did. `live` is a saved copy of civic.sh/live.json, for what is waiting and what people asked for."""
     said, best = _live(live), []
@@ -471,7 +500,9 @@ def write(build: Path, ledger=None, live=None) -> None:
             best += found[:BEST]
             files += [i for i in found if i["id"] in lines or i["kind"] in ("check", "update")]
     # What POST /send needs to tell a place's own website from anybody's. engine/check.py keeps the same rule.
-    (folder / "hosts.json").write_text(encode({"shared": sorted(rules.shared_hosts()), "documents": document_hosts()}), encoding="utf-8")
+    whose, services = council_systems()
+    (folder / "hosts.json").write_text(encode({"shared": sorted(rules.shared_hosts()), "documents": sorted({*document_hosts(), *services})}), encoding="utf-8")
+    (folder / "systems.json").write_text(encode(dict(sorted(whose.items()))), encoding="utf-8")
     (folder / "about.json").write_text(encode({"covers": {r["source"]: r["covers"].split("|") for r in listed}, "formats": {r["source"]: r["format"] for r in listed}, "lit": sorted(lit.states),
                                                "confirm": dict(sorted(sets.confirmable().items()))}), encoding="utf-8")
     best.sort(key=lambda i: (-i["score"], i["kind"], i["id"]))

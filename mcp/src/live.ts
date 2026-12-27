@@ -87,6 +87,8 @@ const shape = z.object({
   links: some(z.object({ place: z.string().max(120), record: z.string().regex(/^[a-z]{2,20}$/), since: words, by, needs: z.literal("website").optional() })),
   /** Pages on a strange website that the front page of the town's own links to, by their fingerprint. Then /send takes them. */
   pages_proven: some(z.string().regex(/^[0-9a-f]{16}$/)),
+  /** The other pages that waited at /send, by their fingerprint: how often our program looked at the town's own front page, and when last. */
+  pages_tried: z.record(z.string().regex(/^[0-9a-f]{16}$/), z.tuple([z.number().int().nonnegative(), words])).catch({}),
   /** Places with an address that leads nowhere by now, or to a stranger. */
   websites_lost: some(z.string().max(120)),
   /** Which address that is, by its fingerprint. An older workflow writes none. One odd line, and it is as if there were none, so that nothing lost is ever shown. */
@@ -112,6 +114,7 @@ const nothing: Written = {
   websites: [],
   links: [],
   pages_proven: [],
+  pages_tried: {},
   websites_lost: [],
   websites_held: [],
   rows: [],

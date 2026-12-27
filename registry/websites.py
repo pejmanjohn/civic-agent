@@ -197,6 +197,26 @@ SKIPPED = ("script", "style", "noscript", "template", "svg")
 ATTRIBUTE = re.compile(r"""\b(name|property|content|alt|href)\s{0,5}=\s{0,5}(?:"([^"]{0,2000})"|'([^']{0,2000})')""", re.I)
 
 
+# A website writes this on a link that it doesn't answer for, most often one in a comment.
+STRANGERS = {"nofollow", "ugc", "sponsored"}
+# One attribute after the other, as a browser takes them. So nothing that stands inside a value can pass for one, such as an address that ends with "?rel=".
+ONE = re.compile(r"""[\s/]*([^\s/>=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>][^\s>]*)))?""")
+
+
+def attributes(tag):
+    """{"href": …, "rel": …} of the inside of one tag, or None when it can't be read to its end. The first of two with one name counts, as in a browser."""
+    found, at = {}, len(re.match(r"/?[a-zA-Z0-9]*", tag)[0])
+    if len(tag) > 6000:
+        return None
+    while tag[at:].strip(" \t\r\n\f/"):
+        one = ONE.match(tag, at)
+        if not one or not one[1] or tag[one.end():].lstrip().startswith("="):              # What follows belongs to it, and isn't a value.
+            return None
+        found.setdefault(one[1].lower(), plain(next((v for v in one.groups()[1:] if v is not None), "")))
+        at = one.end()
+    return found
+
+
 def pieces(page):
     """The tags and the words of a page, in one pass: a stranger's page can be written to make a pattern take hours."""
     at, low = 0, page.lower()
@@ -241,6 +261,7 @@ def reads(got):
     pages, here = {}, (urlsplit(got["url"]).hostname or "").lower().removeprefix("www.")            # Where the site's own links lead, with their words.
     under = defaultdict(list)            # How many headings stood above each link to another site.
     led = None            # The words of the link that we are in.
+    vouches = {}            # Every address on another site that it links to in its own name.
     for name, held in pieces(page):
         if not name:
             text.append(held)
@@ -271,6 +292,11 @@ def reads(got):
                     to, far = (urlsplit(whole).hostname or "").lower().removeprefix("www."), said["href"].startswith(("http://", "https://"))
                     if far:
                         links.setdefault(to, [])
+                    whole_tag = attributes(held) if name == "a" and far else {}
+                    if whole_tag is None or STRANGERS & set(whole_tag.get("rel", "").lower().split()) or whole_tag and whole_tag.get("href") != said["href"]:
+                        continue
+                    if name == "a" and far and to != here and len(vouches) < 2000 and len(whole) <= 2000:
+                        vouches[whole.partition("#")[0]] = True
                     if name == "a" and whole.startswith("http") and len(pages) < 600:
                         led = links[to] if far and to != here else pages.setdefault(whole.partition("#")[0], [])
                         led = led if len(led) < 20 else None
@@ -293,7 +319,7 @@ def reads(got):
                 offices=sorted({(a and "council or hall" or b).lower() for a, b in OFFICES.findall(text)})[:12],
                 platform=sorted({m.lower() for m in GOVERNMENT_ONLY.findall(page)})[:3],
                 own_mail=bool(host and re.search(rf"@(?:[\w-]{{1,60}}\.){{0,4}}{re.escape(host)}\b", page, re.I)),
-                links=sorted(h for h in links if h and h != host)[:300], called={h: [plain(s)[:120] for s in said if s.strip()] for h, said in sorted(links.items())[:300] if h and h != host and any(s.strip() for s in said)}, sale=bool(SALE.search(page[:60_000])) and len(text) < 4000, bets=len(BETS.findall(text[:40_000])))
+                links=sorted(h for h in links if h and h != host)[:300], called={h: [plain(s)[:120] for s in said if s.strip()] for h, said in sorted(links.items())[:300] if h and h != host and any(s.strip() for s in said)}, vouches=list(vouches), sale=bool(SALE.search(page[:60_000])) and len(text) < 4000, bets=len(BETS.findall(text[:40_000])))
 
 
 def look(url):

@@ -42,7 +42,7 @@ A source is official when the city, county, district or state that made the reco
 
 For `officials`, `meetings` and `laws`, run `./civic new <place>/<record>` before you look for any document. If it says a program made the folder, do what it says and go on to step 6.
 
-Save the official file outside the project. Then start the folder. Name it after the record, `budget`, not `adopted-budget-2027`. Next year's numbers go in the same one.
+`./civic get <place>/<record> <address>` saves the official file on this computer, and says its fingerprint. Then start the folder. Name it after the record, `budget`, not `adopted-budget-2027`. Next year's numbers go in the same one.
 
 To bring a record up to date, do the same with the newer document. `./civic show` says which folder is there. Open the page behind its `url` and look for the newest edition that is final. Put the page that lists every year in `official_url`, so that the next one finds it at once. Keep the older years, and add the new one. Hold the new numbers against the old ones, and look at each that moved a lot. When the old numbers come from a national folder, such as `us/taxes-who-gets-it`, put the new ones in a folder of the state's own: it takes over.
 
@@ -66,13 +66,13 @@ For everything else, answer the questions in `source.json`. [docs/format.md](../
 
 ## 5. Prove
 
-Fill in `proof.json`: the document, its fingerprint (`./civic fingerprint <file>`), at least two totals the document prints, and five single figures from different parts of it. Dated items need only the documents, and the page of each in `where`.
+Fill in `proof.json`: the document and its fingerprint, as `./civic get` said them, at least two totals the document prints, and five single figures from different parts of it. Dated items need only the documents, and the page of each in `where`.
 
 ```
 ./civic check --online <place>/<record>
 ```
 
-It says how many of your numbers it compared with the document, and names the others. Point a check at each of those, so that the record can say "all". Fix what it finds in your folder. If totals don't match and the document doesn't explain why, stop and say so. That is a finding, not a failure. One bad year doesn't stop the good ones: leave it out, and say so in `leaves_out`.
+It says how many of your numbers it compared with the document, and names the others. Point a check at each of those, so that the record can say "all". It opens the documents each time, so fix everything it names, and then run it once more. In between, `./civic check <place>/<record>` takes a second. If totals don't match and the document doesn't explain why, stop and say so. That is a finding, not a failure. One bad year doesn't stop the good ones: leave it out, and say so in `leaves_out`.
 
 **Let a program count, and write it yourself.** `./civic words <place>/<record>` counts what the headline and `leaves_out` have to say, and puts a "!" before what a neighbor gets wrong without it. Write both the way you'd tell a neighbor, with its numbers. Run it again until it has nothing to fix.
 

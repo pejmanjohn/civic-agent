@@ -19,7 +19,6 @@ import math
 import re
 import shutil
 import sqlite3
-import subprocess
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -65,16 +64,6 @@ def encode(data):
     return (json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n").encode()
 
 
-def program() -> dict:
-    """The newest commit in this build that everybody can get from GitHub, and its day. https://civic.sh/start names it.
-    {} without Git, and when that commit is from before the page's own command, ./civic look."""
-    def git(*args):
-        done = subprocess.run(["git", "-C", str(PLACES.parent), *args], capture_output=True, text=True)
-        return done.stdout.strip() if done.returncode == 0 else ""
-    commit = git("merge-base", "origin/main", "HEAD") or git("rev-parse", "--verify", "HEAD")
-    return {"commit": commit, "date": git("show", "--no-patch", "--format=%cs", commit)} if commit and git("ls-tree", "--name-only", commit, "--", "docs/start.md") else {}
-
-
 class Files:
     def __init__(self, root):
         self.root = root
@@ -93,7 +82,7 @@ class Files:
         for path in self.root.rglob("*.json"):
             if path.relative_to(self.root).as_posix() not in self.sizes and path.name != "manifest.json":
                 path.unlink()
-        report = dict(build_date=date, counts=counts, vendor_privacy=privacy, program=program(),
+        report = dict(build_date=date, counts=counts, vendor_privacy=privacy,
                       files=dict(sorted(self.sizes.items())))
         report["files"]["manifest.json"] = 0
         while report["files"]["manifest.json"] != len(encode(report)):

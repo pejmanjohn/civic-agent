@@ -112,6 +112,25 @@ class Numbers(Case):
         self.row("Police")[5], self.row("Police", "FY2026")[5] = "101433245", "105117980"
         self.refused(self.check(), "the one you have for FY2026", "Two years' columns may be swapped")
 
+    def test_a_document_that_calls_itself_by_two_years(self):
+        """Every rate of North Carolina's was right, and every year one too early."""
+        self.proof["documents"][0]["url"] = "https://www.cityofboise.org/2026-2027taxrates-0/open"
+        self.assertNotIn("is about 2026-27", self.says(self.check()))
+        self.rows = [r for r in self.rows if r[4] == "FY2026"]
+        self.refused(self.check(), 'The document "book" is about 2026-27, and its numbers are called FY2026.', "the year in which it ends, so that is FY2027")
+        self.proof["documents"][0].update(id="book-2026-27", url=PDF)
+        for r in self.rows:
+            r[8] = "book-2026-27"
+        self.assertIn("is about 2026-27", self.says(self.check()))
+        for r in self.rows:
+            r[7] = "2026-09-30"
+        self.assertNotIn("is about 2026-27", self.says(self.check()), "The last day says it better than any name.")
+        for name in ("fy-2027-adopted-budget.pdf", "rates-2020-2026.xlsx", "2026-05-14-minutes.pdf", "120262027.pdf"):
+            self.proof["documents"][0].update(id="book", url="https://www.cityofboise.org/" + name)
+            for r in self.rows:
+                r[7:9] = "", "book"
+            self.assertNotIn("A fiscal year has the name", self.says(self.check()), name)
+
     def test_two_years_that_are_the_same_everywhere(self):
         for r in self.rows:
             if r[4] == "FY2027":

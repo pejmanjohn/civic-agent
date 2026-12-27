@@ -5,7 +5,7 @@ ak/kenai-peninsula-borough	legistar	kpb	138:Assembly		yes	the place's own site l
 ak/kodiak-island-borough	civicweb	kodiakak			no	the place's own site links to it, under a name that is not the place's	https://kodiakak.civicweb.net/portal/	https://www.kodiakak.us/	2026-12-24
 ak/lake-and-peninsula-borough	civicweb	lakeandpen			no	the place's own site links to it, under a name that is not the place's	https://lakeandpen.civicweb.net/filepro/documents	https://lakeandpen.com/	2026-12-24
 ak/matanuska-susitna-borough	legistar	matanuska			unknown	the place's own site links to it; it links to the place's own site; we could not tell which body is the council	https://matanuska.legistar.com/Calendar.aspx		2026-12-24
-ak/petersburg-borough	legistar	petersburg	138:Borough Assembly		yes	it links to the place's own site	https://petersburg.legistar.com/Calendar.aspx		2026-12-24
+ak/petersburg-borough	legistar	petersburg	138:Borough Assembly		ended	it links to the place's own site; its newest meeting was in June 2021	https://petersburg.legistar.com/Calendar.aspx		2026-12-26
 ak/sitka	legistar	sitka	138:City and Borough Assembly		yes	the place's own site links to it; it links to the place's own site	https://sitka.legistar.com/Calendar.aspx		2026-12-24
 ak/wasilla	civicweb	cityofwasilla			no	the place's own site links to it	https://cityofwasilla.civicweb.net/Portal/	https://www.cityofwasilla.gov/	2026-12-24
 al/athens	agendacenter				yes	it is a page of the place's own site	https://www.athensalabama.us/AgendaCenter		2026-12-24
@@ -64,7 +64,7 @@ az/cottonwood	granicus	cottonwoodaz			no	the place's own site links to it	https:
 az/cottonwood	novusagenda	cottonwood			unknown	the place's own site links to it	https://cottonwood.novusagenda.com/agendapublic/	https://cottonwoodaz.gov/129/Agendas-Minutes	2026-12-24
 az/el-mirage	granicus	elmirageaz			no	the place's own site links to it	https://elmirageaz.granicus.com/ViewPublisher.php?view_id=1	https://elmirageaz.gov/	2026-12-24
 az/fountain-hills	civicclerk	fountainhillsaz			ask	the place's own site links to it	https://fountainhillsaz.portal.civicclerk.com/	https://www.fountainhillsaz.gov/	2026-12-24
-az/goodyear	legistar	goodyear	138:City Council Regular Meeting|156:City Council Special Meeting|174:City Council Work Session|201:City Council Retreat	7	yes	it links to the place's own site; its addresses are in AZ	https://goodyear.legistar.com/Calendar.aspx		2026-12-24
+az/goodyear	legistar	goodyear	138:City Council Regular Meeting|156:City Council Special Meeting|174:City Council Work Session|201:City Council Retreat	7	ended	it links to the place's own site; its addresses are in AZ; its newest meeting was in February 2021	https://goodyear.legistar.com/Calendar.aspx		2026-12-26
 az/guadalupe	agendacenter				yes	it is a page of the place's own site	https://www.guadalupeaz.org/AgendaCenter		2026-12-24
 az/la-paz-county	agendacenter				yes	it is a page of the place's own site	https://www.lapaz.gov/AgendaCenter		2026-12-24
 az/lake-havasu-city	legistar	lakehavasucity	138:City Council|171:City Council Work Session|172:City Council Special Meeting|181:Tri-City Council		yes	the place's own site links to it; it links to the place's own site	https://lakehavasucity.legistar.com/Calendar.aspx		2026-12-24
@@ -108,7 +108,7 @@ ca/barstow	iqm2	barstowcityca			yes	the place's own site links to it	https://bar
 ca/benicia	granicus	benicia			no	the place's own site links to it	https://benicia.granicus.com/ViewPublisher.php?view_id=1	https://www.ci.benicia.ca.us/agendas	2026-12-24
 ca/berkeley	granicus	berkeley			no	the place's own site links to it	https://berkeley.granicus.com/ViewPublisher.php?view_id=5	https://berkeleyca.gov/your-government/city-council/city-council-agendas	2026-12-24
 ca/beverly-hills	granicus	beverlyhills			no	the place's own site links to it	https://beverlyhills.granicus.com/ViewPublisher.php?view_id=49	https://www.beverlyhills.org/851/City-Council-Meetings-Agendas	2026-12-24
-ca/beverly-hills	legistar	beverlyhills	138:City Council Formal Meeting|172:City Council Study Session		yes	it links to the place's own site; its addresses are in CA	https://beverlyhills.legistar.com/Calendar.aspx		2026-12-24
+ca/beverly-hills	legistar	beverlyhills	138:City Council Formal Meeting|172:City Council Study Session		ended	it links to the place's own site; its addresses are in CA; its newest meeting was in August 2017	https://beverlyhills.legistar.com/Calendar.aspx		2026-12-26
 ca/bishop	granicus	bishop-ca			no	the place's own site links to it	https://bishop-ca.granicus.com/ViewPublisher.php?view_id=8	https://cityofbishop.ca.gov/	2026-12-24
 ca/blythe	agendacenter				yes	it is a page of the place's own site	https://www.cityofblythe.ca.gov/AgendaCenter		2026-12-24
 ca/brawley	granicus	brawley-ca			no	the place's own site links to it	https://brawley-ca.granicus.com/ViewPublisher.php?view_id=1	https://www.brawley-ca.gov/	2026-12-24
@@ -124,12 +124,12 @@ ca/campbell	granicus	cityofcampbell			no	the place's own site links to it	https:
 ca/capitola	iqm2	capitolaca			yes	the place's own site links to it	https://capitolaca.iqm2.com/	https://www.cityofcapitola.gov/164/City-Council	2026-12-24
 ca/carlsbad	legistar	carlsbad			no	it links to the place's own site; its service refuses programs	https://carlsbad.legistar.com/Calendar.aspx		2026-12-24
 ca/carmel-by-the-sea	civicclerk	carmelbytheseaca			ask	the place's own site links to it, under a name that is not the place's	https://carmelbytheseaca.portal.civicclerk.com/	https://ci.carmel.ca.us/	2026-12-24
-ca/carson	legistar	carson	138:City Council	6	yes	it links to the place's own site	https://carson.legistar.com/Calendar.aspx		2026-12-24
+ca/carson	legistar	carson	138:City Council	6	ended	it links to the place's own site; its newest meeting was in September 2024	https://carson.legistar.com/Calendar.aspx		2026-12-26
 ca/cathedral	primegov	cathedralcity			no	the place's own site links to it	https://cathedralcity.primegov.com/public/portal?fromiframe=true	https://www.cathedralcity.gov/	2026-12-24
 ca/cerritos	granicus	cerritos			no	the place's own site links to it	https://cerritos.granicus.com/ViewPublisher.php?view_id=15	https://www.cerritos.gov/city-government/agendas-minutes-and-videos/	2026-12-24
 ca/chico	granicus	chico-ca			no	the place's own site links to it	https://chico-ca.granicus.com/ViewPublisher.php?view_id=2	https://chicoca.gov/	2026-12-24
 ca/chino	legistar	chino	138:City Council		yes	the place's own site links to it; its addresses are in CA	https://chino.legistar.com/Calendar.aspx		2026-12-24
-ca/chula-vista	legistar	chulavista	138:City Council		yes	it links to the place's own site; its addresses are in CA	https://chulavista.legistar.com/Calendar.aspx		2026-12-24
+ca/chula-vista	legistar	chulavista	138:City Council		ended	it links to the place's own site; its addresses are in CA; its newest meeting was in May 2021	https://chulavista.legistar.com/Calendar.aspx		2026-12-26
 ca/citrus-heights	agendacenter				yes	it is a page of the place's own site	https://www.citrusheights.net/AgendaCenter		2026-12-24
 ca/claremont	legistar	claremontca	138:City Council		yes	it links to the place's own site; its page names the place and the state	https://claremontca.legistar.com/Calendar.aspx		2026-12-24
 ca/clayton	civicclerk	claytonca			ask	the place's own site links to it	https://claytonca.portal.civicclerk.com/	https://www.claytonca.gov/	2026-12-24
@@ -222,7 +222,7 @@ ca/lodi	agendacenter				yes	it is a page of the place's own site	https://www.lod
 ca/lodi	granicus	lodica			no	the place's own site links to it	https://lodica.granicus.com/player/clip/2662?view_id=2&redirect=true	https://www.lodi.gov/AgendaCenter	2026-12-24
 ca/lodi	legistar	lodica	138:City Council|139:City Council - Shirtsleeve|187:City Council - Special		yes	it links to the place's own site; its page names the place and the state	https://lodica.legistar.com/Calendar.aspx		2026-12-24
 ca/lomita	primegov	lomitacity			no	the place's own site links to it	https://lomitacity.primegov.com/public/portal?fromiframe=true	https://lomitacity.com/agendas-minutes/	2026-12-24
-ca/long-beach	legistar	longbeach	1:City Council	9	yes	it links to the place's own site	https://longbeach.legistar.com/Calendar.aspx		2026-12-24
+ca/long-beach	legistar	longbeach	1:City Council	9	ended	it links to the place's own site; its newest meeting was in October 2023	https://longbeach.legistar.com/Calendar.aspx		2026-12-26
 ca/long-beach	primegov	longbeach			no	the place's own site links to it	https://longbeach.primegov.com/public/portal?fromiframe=true	https://www.longbeach.gov/	2026-12-24
 ca/los-alamitos	civicclerk	losalamitosca			ask	the place's own site links to it	https://losalamitosca.portal.civicclerk.com/	https://cityoflosalamitos.org/129/Public-Meetings-Agendas	2026-12-24
 ca/los-altos-hills	agendacenter				yes	it is a page of the place's own site	https://www.losaltoshills.ca.gov/AgendaCenter		2026-12-24
@@ -272,7 +272,7 @@ ca/orange	legistar	cityoforange	138:Orange City Council	7	yes	the place's own si
 ca/orange-county	granicus	ocgov			no	the place's own site links to it, under a name that is not the place's	https://ocgov.granicus.com/ViewPublisher.php?view_id=3	https://www.ocgov.com/	2026-12-24
 ca/pacifica	iqm2	pacificacityca			yes	the place's own site links to it	https://pacificacityca.iqm2.com/	https://www.cityofpacifica.org/government/city-council/city-council-agendas	2026-12-24
 ca/pacifica	primegov	pacificacityca			no	the place's own site links to it	https://pacificacityca.primegov.com/public/portal?fromiframe=true	https://www.cityofpacifica.org/government/city-council/city-council-agendas	2026-12-24
-ca/palm-springs	legistar	palmsprings	138:City Council		yes	it links to the place's own site	https://palmsprings.legistar.com/Calendar.aspx		2026-12-24
+ca/palm-springs	legistar	palmsprings	138:City Council		ended	it links to the place's own site; it has no meeting	https://palmsprings.legistar.com/Calendar.aspx		2026-12-26
 ca/palmdale	granicus	palmdale			no	the place's own site links to it	https://palmdale.granicus.com/ViewPublisher.php?view_id=22	https://www.cityofpalmdaleca.gov/955/Agendas-and-Meetings	2026-12-24
 ca/palo-alto	primegov	cityofpaloalto			no	the place's own site links to it	https://cityofpaloalto.primegov.com/public/portal?fromiframe=1	https://www.paloalto.gov/Departments/City-Clerk/City-Meeting-Groups/Meeting-Agendas-and-Minutes	2026-12-24
 ca/palos-verdes-estates	granicus	pvestates			no	the place's own site links to it, under a name that is not the place's	https://pvestates.granicus.com/MetaViewer.php?view_id=1&clip_id=2320&meta_id=111146	https://www.pvestates.org/	2026-12-24
@@ -295,7 +295,7 @@ ca/richmond	escribe	richmond			yes	the place's own site links to it	https://pub-
 ca/ridgecrest	agendacenter				yes	it is a page of the place's own site	https://www.ridgecrest-ca.gov/AgendaCenter		2026-12-24
 ca/ripon	agendacenter				yes	it is a page of the place's own site	https://www.cityofripon.org/AgendaCenter		2026-12-24
 ca/ripon	iqm2	riponcityca			yes	the place's own site links to it	https://riponcityca.iqm2.com/	https://www.cityofripon.org/	2026-12-24
-ca/riverbank	agendacenter				yes	it is a page of the place's own site	https://www.riverbank.org/AgendaCenter		2026-12-24
+ca/riverbank	agendacenter				ended	it is a page of the place's own site; its newest meeting was in March 2026	https://www.riverbank.org/AgendaCenter		2026-12-26
 ca/riverbank	civicclerk	riverbankca			ask	the place's own site links to it	https://riverbankca.portal.civicclerk.com/	https://www.riverbank.org/	2026-12-24
 ca/riverside	legistar	riversideca	138:City Council|194:City Council Special Meeting	7	yes	the place's own site links to it; it links to the place's own site	https://riversideca.legistar.com/Calendar.aspx		2026-12-24
 ca/riverside-county	iqm2	riversidecountyca			yes	the place's own site links to it	https://riversidecountyca.iqm2.com/	https://rivco.gov/	2026-12-24
@@ -374,7 +374,7 @@ ca/wasco	agendacenter				yes	it is a page of the place's own site	https://www.ci
 ca/watsonville	escribe	cityofwatsonville			yes	the place's own site links to it	https://pub-cityofwatsonville.escribemeetings.com/	https://www.watsonville.gov/2123/City-Council-Agendas-Minutes	2026-12-24
 ca/west-covina	swagit	westcovinaca			unknown	the place's own site links to it	https://westcovinaca.new.swagit.com/views/1006/	https://www.westcovina.gov/193/Current-Meetings-Agendas	2026-12-24
 ca/west-hollywood	granicus	weho			no	the place's own site links to it, under a name that is not the place's	https://weho.granicus.com/GeneratedAgendaViewer.php?event_id=88fcb454-4042-4469-aec7-1403e2ebb7a1	https://www.weho.org/city-government/city-council/council-agendas	2026-12-24
-ca/west-sacramento	legistar	westsacramento	138:Council		yes	it links to the place's own site	https://westsacramento.legistar.com/Calendar.aspx		2026-12-24
+ca/west-sacramento	legistar	westsacramento	138:Council		ended	it links to the place's own site; its newest meeting was in August 2019	https://westsacramento.legistar.com/Calendar.aspx		2026-12-26
 ca/westlake-village	agendacenter				yes	it is a page of the place's own site	https://www.westlakevillage.gov/AgendaCenter		2026-12-24
 ca/westlake-village	granicus	westlakevillage			no	the place's own site links to it	https://westlakevillage.granicus.com/ViewPublisher.php?view_id=16	https://www.westlakevillage.gov/	2026-12-24
 ca/westminster	granicus	westminsterca			no	the place's own site links to it	https://westminsterca.granicus.com/ViewPublisher.php?view_id=2&quot;,&quot;LinkTarget&quot;:&quot;2&quot;,&quot;PublishDate&quot;:&quot;01/26/2026&quot;,&quot;ExpirationDate&quot;:&quot;08/13/2026&quo	https://www.westminster-ca.gov/	2026-12-24
@@ -442,7 +442,7 @@ co/ouray-county	agendacenter				yes	it is a page of the place's own site	https:/
 co/parachute	granicus	parachute			no	the place's own site links to it	https://parachute.granicus.com/ViewPublisher.php?view_id=1\\\	https://www.parachute.gov/page/town-council-meetings	2026-12-24
 co/park-county	agendacenter				yes	it is a page of the place's own site	https://www.parkcountyco.gov/AgendaCenter		2026-12-24
 co/parker	civicclerk	parkerco			ask	the place's own site links to it	https://parkerco.portal.civicclerk.com/	https://www.parkerco.gov/	2026-12-24
-co/pueblo-county	legistar	pueblocounty	138:Board of County Commissioners|187:Board of County Commissioners Land Use		yes	its page names the place and the state	https://pueblocounty.legistar.com/Calendar.aspx		2026-12-24
+co/pueblo-county	legistar	pueblocounty	138:Board of County Commissioners|187:Board of County Commissioners Land Use		ended	its page names the place and the state; its newest meeting was in October 2021	https://pueblocounty.legistar.com/Calendar.aspx		2026-12-26
 co/routt-county	agendacenter				yes	it is a page of the place's own site	https://www.co.routt.co.us/AgendaCenter		2026-12-24
 co/sheridan	agendacenter				yes	it is a page of the place's own site	https://WWW.CI.SHERIDAN.CO.US/AgendaCenter		2026-12-24
 co/silver-cliff	agendacenter				yes	it is a page of the place's own site	https://www.silvercliffco.com/AgendaCenter		2026-12-24
@@ -516,7 +516,7 @@ de/kent-county	granicus	kentcountyde			no	the place's own site links to it	https
 de/lewes	civicweb	lewes			no	the place's own site links to it	https://lewes.civicweb.net/Portal/MeetingSchedule.aspx	https://www.ci.lewes.de.us/	2026-12-24
 de/rehoboth-beach	civicweb	cityofrehoboth			no	the place's own site links to it, under a name that is not the place's	https://cityofrehoboth.civicweb.net/portal/default.aspx		2026-12-24
 fl/alachua	civicclerk	alachuafl			ask	the place's own site links to it	https://alachuafl.portal.civicclerk.com/	https://www.cityofalachua.com/	2026-12-24
-fl/alachua-county	legistar	alachua	138:Board of County Commissioners		yes	its page names the place and the state	https://alachua.legistar.com/Calendar.aspx		2026-12-24
+fl/alachua-county	legistar	alachua	138:Board of County Commissioners		ended	its page names the place and the state; its newest meeting was in May 2023	https://alachua.legistar.com/Calendar.aspx		2026-12-26
 fl/altamonte-springs	agendacenter				yes	it is a page of the place's own site	https://www.altamonte.org/AgendaCenter		2026-12-24
 fl/anna-maria	agendacenter				yes	it is a page of the place's own site	https://www.cityofannamaria.com/AgendaCenter		2026-12-24
 fl/apopka	civicclerk	apopkafl			ask	the place's own site links to it	https://apopkafl.portal.civicclerk.com/	https://apopka.gov/129/Agendas-Minutes	2026-12-24
@@ -545,7 +545,7 @@ fl/chipley	municode-meetings	chipley-fl			yes	the place's own site links to it	h
 fl/citrus-county	civicclerk	citrusclerk			ask	the place's own site links to it	https://citrusclerk.portal.civicclerk.com/	https://www.citruscounty.gov/	2026-12-24
 fl/clearwater	legistar	clearwater	138:City Council	5	yes	it links to the place's own site; its addresses are in FL	https://clearwater.legistar.com/Calendar.aspx		2026-12-24
 fl/clermont	civicclerk	clermontfl			ask	the place's own site links to it	https://clermontfl.civicclerk.com/	https://www.clermontfl.gov/	2026-12-24
-fl/cocoa	legistar	cocoa	138:City Council		yes	the place's own site links to it; it links to the place's own site	https://cocoa.legistar.com/Calendar.aspx		2026-12-24
+fl/cocoa	legistar	cocoa	138:City Council		ended	the place's own site links to it; it links to the place's own site; its newest meeting was in December 2024	https://cocoa.legistar.com/Calendar.aspx		2026-12-26
 fl/cocoa-beach	granicus	cocoabeach			no	the place's own site links to it	https://cocoabeach.granicus.com/ViewPublisher.php?view_id=2	https://www.cityofcocoabeach.com/449/Watch-Recorded-Meetings	2026-12-24
 fl/coconut-creek	granicus	coconutcreek			no	the place's own site links to it	https://coconutcreek.granicus.com/player/camera/3?publish_id=6&amp;redirect=true	https://www.coconutcreek.gov/government/city-directory/city-clerk/agendas-minutes	2026-12-24
 fl/coconut-creek	legistar	coconutcreek	138:City Commission|182:Special City Commission Meeting|183:City Commission Workshop	5	yes	the place's own site links to it; it links to the place's own site; its addresses are in FL	https://coconutcreek.legistar.com/Calendar.aspx		2026-12-24
@@ -576,7 +576,7 @@ fl/florida-city	agendacenter				yes	it is a page of the place's own site	https:/
 fl/fort-myers-beach	civicclerk	fortmyersbeachfl			ask	the place's own site links to it	https://fortmyersbeachfl.portal.civicclerk.com/	https://www.fortmyersbeachfl.gov/209/Meetings-Agendas	2026-12-24
 fl/fort-myers-beach	iqm2	fortmyersbeachtownfl			yes	the place's own site links to it	https://fortmyersbeachtownfl.iqm2.com/	https://www.fortmyersbeachfl.gov/209/Meetings-Agendas	2026-12-24
 fl/fort-walton-beach	iqm2	fortwaltonbeachcityfl			yes	the place's own site links to it	https://fortwaltonbeachcityfl.iqm2.com/	https://www.fwb.org	2026-12-24
-fl/gainesville	legistar	gainesville	58:City Commission|178:City Commission Special Meeting		yes	it links to the place's own site; its addresses are in FL	https://gainesville.legistar.com/Calendar.aspx		2026-12-24
+fl/gainesville	legistar	gainesville	58:City Commission|178:City Commission Special Meeting		ended	it links to the place's own site; its addresses are in FL; its newest meeting was in August 2022	https://gainesville.legistar.com/Calendar.aspx		2026-12-26
 fl/groveland	agendacenter				yes	it is a page of the place's own site	https://groveland-fl.gov/AgendaCenter		2026-12-24
 fl/gulf-breeze	civicweb	cityofgulfbreeze			no	the place's own site links to it	https://cityofgulfbreeze.civicweb.net/Portal/MeetingSchedule.aspx	https://cityofgulfbreeze.us/	2026-12-24
 fl/gulfport	granicus	gulfport			no	the place's own site links to it	https://gulfport.granicus.com/ViewPublisher.php?view_id=18	https://mygulfport.us/city-council/city-council-meetings/	2026-12-24
@@ -628,7 +628,7 @@ fl/melbourne-village	agendacenter				yes	it is a page of the place's own site	ht
 fl/miami	granicus	miamifl			no	the place's own site links to it	https://miamifl.granicus.com/MediaPlayer.php?publish_id=2	https://www.miami.gov/Home	2026-12-24
 fl/miami	iqm2	miamifl			yes	the place's own site links to it	https://miamifl.iqm2.com/	https://www.miami.gov/Home	2026-12-24
 fl/miami-beach	primegov	portal-miamibeachfl			no	the place's own site links to it	https://portal-miamibeachfl.primegov.com/	https://www.miamibeachfl.gov/city-hall/city-clerk/meetings-and-agendas/	2026-12-24
-fl/miami-dade-county	legistar	miamidade	138:BOARD OF COUNTY COMMISSIONERS		yes	it links to the place's own site	https://miamidade.legistar.com/Calendar.aspx		2026-12-24
+fl/miami-dade-county	legistar	miamidade	138:BOARD OF COUNTY COMMISSIONERS		ended	it links to the place's own site; its newest meeting was in June 2018	https://miamidade.legistar.com/Calendar.aspx		2026-12-26
 fl/miami-gardens	civicweb	miamigardens			no	the place's own site links to it	https://miamigardens.civicweb.net/Portal/MeetingInformation.aspx?Id=313	https://www.miamigardens-fl.gov/	2026-12-24
 fl/miramar	legistar	miramar	138:CITY COMMISSION REGULAR MEETING|185:BUDGET PUBLIC HEARING|186:CITY COMMISSION SPECIAL MEETING		yes	it links to the place's own site; its page names the place and the state	https://miramar.legistar.com/Calendar.aspx		2026-12-24
 fl/monroe-county	granicus	monroecounty-fl			no	the place's own site links to it	https://monroecounty-fl.granicus.com/ViewPublisher.php?view_id=1	https://www.monroecounty-fl.gov/meetings	2026-12-24
@@ -649,11 +649,11 @@ fl/oldsmar	civicweb	myoldsmar			no	the place's own site links to it	https://myol
 fl/orange-county	legistar	occompt	138:Board of County Commissioners		yes	the place's own site links to it	https://occompt.legistar.com/Calendar.aspx		2026-12-24
 fl/ormond-beach	civicclerk	ormondbeachfl			ask	the place's own site links to it	https://ormondbeachfl.v8.civicclerk.com/	https://www.ormondbeach.org/122/Agendas-Minutes-Audio	2026-12-24
 fl/palatka	civicclerk	palatkafl			ask	the place's own site links to it	https://palatkafl.portal.civicclerk.com/	https://palatka-fl.gov/	2026-12-24
-fl/palmetto-bay	agendacenter				yes	it is a page of the place's own site	https://www.palmettobay-fl.gov/AgendaCenter		2026-12-24
+fl/palmetto-bay	agendacenter				ended	it is a page of the place's own site; its newest meeting was in December 2022	https://www.palmettobay-fl.gov/AgendaCenter		2026-12-26
 fl/palmetto-bay	granicus	palmettobay			no	the place's own site links to it	https://palmettobay.granicus.com/ViewPublisher.php?view_id=3	https://www.palmettobay-fl.gov/1419/Meeting-Central-Agendas-Minutes-Videos	2026-12-24
 fl/panama-city	agendacenter				yes	it is a page of the place's own site	https://www.panamacity.gov/AgendaCenter		2026-12-24
 fl/pensacola	agendacenter				yes	it is a page of the place's own site	https://www.cityofpensacola.com/AgendaCenter		2026-12-24
-fl/pensacola	legistar	pensacola	138:City Council|199:City Council Workshop|213:City Council Special Meeting	7	yes	the place's own site links to it; it links to the place's own site	https://pensacola.legistar.com/Calendar.aspx		2026-12-24
+fl/pensacola	legistar	pensacola	138:City Council|199:City Council Workshop|213:City Council Special Meeting	7	ended	the place's own site links to it; it links to the place's own site; its newest meeting was in November 2023	https://pensacola.legistar.com/Calendar.aspx		2026-12-26
 fl/pinecrest	granicus	pinecrest			no	the place's own site links to it	https://pinecrest.granicus.com/ViewPublisher.php?view_id=2	https://www.pinecrest-fl.gov/Government/Council/Streaming-Video	2026-12-24
 fl/pinellas-county	legistar	pinellas			no	the place's own site links to it; its addresses are in FL; its service refuses programs	https://pinellas.legistar.com/Calendar.aspx		2026-12-24
 fl/plant-city	legistar	plantcity	138:City Commission		yes	it links to the place's own site	https://plantcity.legistar.com/Calendar.aspx		2026-12-24
@@ -708,7 +708,8 @@ fl/winter-springs	granicus	winterspringsfl			no	the place's own site links to it
 ga/alpharetta	civicclerk	alpharettaga			ask	the place's own site links to it	https://alpharettaga.portal.civicclerk.com/	https://www.alpharetta.ga.us/	2026-12-24
 ga/alpharetta	swagit	alpharettaga			unknown	the place's own site links to it	https://alpharettaga.new.swagit.com/views/871/	https://www.alpharetta.ga.us/	2026-12-24
 ga/athens	agendacenter				yes	it is a page of the place's own site	https://www.accgov.com/AgendaCenter		2026-12-24
-ga/atlanta	legistar	atlantaga	138:Atlanta City Council	16	yes	its page names the place and the state	https://atlantaga.legistar.com/Calendar.aspx		2026-12-24
+ga/atlanta	iqm2	atlantacityga			yes	its page names the place and the state; the calendar it replaced links to it	https://atlantacityga.iqm2.com/Citizens/Calendar.aspx	https://atlantaga.legistar.com/Calendar.aspx	2026-12-26
+ga/atlanta	legistar	atlantaga	138:Atlanta City Council	16	ended	its page names the place and the state; its newest meeting was in July 2022	https://atlantaga.legistar.com/Calendar.aspx		2026-12-26
 ga/austell	civicclerk	austellga			ask	the place's own site links to it	https://austellga.portal.civicclerk.com/	https://www.austellga.gov/AgendasandMinutes.aspx	2026-12-24
 ga/banks-county	civicclerk	bankscoga			ask	the place's own site links to it	https://bankscoga.portal.civicclerk.com/	https://www.bankscountyga.org/	2026-12-24
 ga/blue-ridge	agendacenter				yes	it is a page of the place's own site	https://www.cityofblueridgega.gov/AgendaCenter		2026-12-24
@@ -778,7 +779,7 @@ ga/roswell	iqm2	roswellcityga			yes	the place's own site links to it	https://ros
 ga/sandy-springs	civicclerk	sandyspringsga			ask	the place's own site links to it	https://sandyspringsga.civicclerk.com/	https://www.sandyspringsga.gov/	2026-12-24
 ga/savannah	agendacenter				yes	it is a page of the place's own site	https://www.savannahga.gov/AgendaCenter		2026-12-24
 ga/savannah	granicus	savannahga			no	the place's own site links to it	https://savannahga.granicus.com/boards/w/3ca01a86cc7be274	https://www.savannahga.gov/457/Agendas-Minutes	2026-12-24
-ga/smyrna	legistar	smyrnacity	138:City Council|194:Special Called City Council		yes	it links to the place's own site	https://smyrnacity.legistar.com/Calendar.aspx		2026-12-24
+ga/smyrna	legistar	smyrnacity	138:City Council|194:Special Called City Council		ended	it links to the place's own site; its newest meeting was in December 2022	https://smyrnacity.legistar.com/Calendar.aspx		2026-12-26
 ga/spalding-county	granicus	spaldingcounty			no	the place's own site links to it	https://spaldingcounty.granicus.com/ViewPublisher.php?view_id=1	https://www.spaldingcounty.com/	2026-12-24
 ga/spalding-county	novusagenda	spaldingcounty			unknown	the place's own site links to it	https://spaldingcounty.novusagenda.com/agendapublic/	https://www.spaldingcounty.com/	2026-12-24
 ga/stone-mountain	municode-meetings	stonemountain-ga			yes	the place's own site links to it	https://stonemountain-ga.municodemeetings.com/	https://www.stonemountaincity.org/	2026-12-24
@@ -969,7 +970,7 @@ il/palos-township	civicclerk	palostwpil			ask	the place's own site links to it	h
 il/park-forest	agendacenter				yes	it is a page of the place's own site	https://www.villageofparkforest.com/AgendaCenter		2026-12-24
 il/pekin	civicclerk	pekinil			ask	the place's own site links to it	https://pekinil.portal.civicclerk.com/	https://www.ci.pekin.il.us/	2026-12-24
 il/peoria	civicclerk	peoriail			ask	the place's own site links to it	https://peoriail.portal.civicclerk.com/	https://www.peoriagov.org/562/Agendas-Minutes-Video	2026-12-24
-il/peoria	legistar	peoriail	138:City Council		yes	it links to the place's own site; its addresses are in IL	https://peoriail.legistar.com/Calendar.aspx		2026-12-24
+il/peoria	legistar	peoriail	138:City Council		ended	it links to the place's own site; its addresses are in IL; its newest meeting was in August 2023	https://peoriail.legistar.com/Calendar.aspx		2026-12-26
 il/peoria-county	agendacenter				yes	it is a page of the place's own site	https://www.peoriacounty.gov/AgendaCenter		2026-12-24
 il/pingree-grove	agendacenter				yes	it is a page of the place's own site	https://www.villageofpingreegrove.org/AgendaCenter		2026-12-24
 il/plano	agendacenter				yes	it is a page of the place's own site	https://www.cityofplanoil.com/AgendaCenter		2026-12-24
@@ -1013,7 +1014,7 @@ il/woodford-county	agendacenter				yes	it is a page of the place's own site	http
 il/woodridge	iqm2	woodridgevillageil			yes	the place's own site links to it	https://woodridgevillageil.iqm2.com/	https://www.woodridgeil.gov/	2026-12-24
 il/woodstock	agendacenter				yes	it is a page of the place's own site	https://www.woodstockil.gov/AgendaCenter		2026-12-24
 il/worth	agendacenter				yes	it is a page of the place's own site	https://www.villageofworth.com/AgendaCenter		2026-12-24
-in/auburn	agendacenter				yes	it is a page of the place's own site	https://www.ci.auburn.in.us/AgendaCenter		2026-12-24
+in/auburn	agendacenter				ended	it is a page of the place's own site; its newest meeting was in May 2025	https://www.ci.auburn.in.us/AgendaCenter		2026-12-26
 in/avon	agendacenter				yes	it is a page of the place's own site	https://www.avonindiana.gov/AgendaCenter		2026-12-24
 in/bluffton	civicclerk	blufftonin			ask	the place's own site links to it	https://blufftonin.portal.civicclerk.com/	https://www.blufftonindiana.net/Calendar.aspx?EID=883	2026-12-24
 in/brownsburg	agendacenter				yes	it is a page of the place's own site	https://www.brownsburg.org/AgendaCenter		2026-12-24
@@ -1313,7 +1314,7 @@ md/hyattsville	civicclerk	hyattsvillemd			ask	the place's own site links to it	h
 md/kent-county	civicclerk	kentcountymd			ask	the place's own site links to it	https://kentcountymd.portal.civicclerk.com/	https://www.kentcounty.com/	2026-12-24
 md/laplata	civicclerk	laplatamd			ask	the place's own site links to it	https://laplatamd.portal.civicclerk.com/	https://www.townoflaplata.org/	2026-12-24
 md/montgomery-county	granicus	montgomerycountymd			no	the place's own site links to it	https://montgomerycountymd.granicus.com/ViewPublisher.php?view_id=169	https://www.montgomerycountymd.gov/government/legislative-branch/county-council/council-meetings-agendas	2026-12-24
-md/montgomery-county	legistar	montgomerycountymd	222:County Council|223:County Council at the Request of the County Executive|226:County Council President at the Request of the County Attorney		yes	it links to the place's own site; its page names the place and the state	https://montgomerycountymd.legistar.com/Calendar.aspx		2026-12-24
+md/montgomery-county	legistar	montgomerycountymd	222:County Council|223:County Council at the Request of the County Executive|226:County Council President at the Request of the County Attorney		ended	it links to the place's own site; its page names the place and the state; its newest meeting was in February 2023	https://montgomerycountymd.legistar.com/Calendar.aspx		2026-12-26
 md/mount-rainier	agendacenter				yes	it is a page of the place's own site	https://www.mountrainiermd.org/AgendaCenter		2026-12-24
 md/oxford	agendacenter				yes	it is a page of the place's own site	https://www.oxfordmd.gov/AgendaCenter		2026-12-24
 md/poolesville	agendacenter				yes	it is a page of the place's own site	https://www.poolesvillemd.gov/AgendaCenter		2026-12-24
@@ -1415,7 +1416,7 @@ mi/macomb-township	agendacenter				yes	it is a page of the place's own site	http
 mi/manchester	agendacenter				yes	it is a page of the place's own site	https://www.city-manchester.org/AgendaCenter		2026-12-24
 mi/manistee-county	agendacenter				yes	it is a page of the place's own site	https://www.manisteecountymi.gov/AgendaCenter		2026-12-24
 mi/marquette	civicclerk	marquettemi			ask	the place's own site links to it	https://marquettemi.portal.civicclerk.com/	https://marquettemi.gov/	2026-12-24
-mi/marshall	agendacenter				yes	it is a page of the place's own site	https://www.cityofmarshall.com/AgendaCenter		2026-12-24
+mi/marshall	agendacenter				ended	it is a page of the place's own site; its newest meeting was in January 2023	https://www.cityofmarshall.com/AgendaCenter		2026-12-26
 mi/monroe	iqm2	monroecitymi			yes	the place's own site links to it	https://monroecitymi.iqm2.com/	https://www.monroemi.gov/	2026-12-24
 mi/monroe-county	civicclerk	monroecomi			ask	the place's own site links to it	https://monroecomi.portal.civicclerk.com/	https://www.co.monroe.mi.us/	2026-12-24
 mi/nelson-township	agendacenter				yes	it is a page of the place's own site	https://www.nelsontownship.org/AgendaCenter		2026-12-24
@@ -1458,7 +1459,7 @@ mn/bemidji	civicclerk	bemidjimn			ask	the place's own site links to it	https://b
 mn/benton-county	agendacenter				yes	it is a page of the place's own site	https://www.bentoncountymn.gov/AgendaCenter		2026-12-24
 mn/benton-county	civicclerk	bentoncomn			ask	the place's own site links to it	https://bentoncomn.portal.civicclerk.com/	https://www.bentoncountymn.gov/	2026-12-24
 mn/big-lake	agendacenter				yes	it is a page of the place's own site	https://www.biglakemn.org/AgendaCenter		2026-12-24
-mn/blaine	legistar	blaine	138:City Council|187:City Council Workshop	7	yes	it links to the place's own site	https://blaine.legistar.com/Calendar.aspx		2026-12-24
+mn/blaine	legistar	blaine	138:City Council|187:City Council Workshop	7	ended	it links to the place's own site; its newest meeting was in March 2023	https://blaine.legistar.com/Calendar.aspx		2026-12-26
 mn/bloomington	granicus	blmmn			no	the place's own site links to it, under a name that is not the place's	https://blmmn.granicus.com/ViewPublisher.php?view_id=13	https://www.bloomingtonmn.gov/cob/city-meetings-agendas-webcasts-and-documents	2026-12-24
 mn/buffalo	agendacenter				yes	it is a page of the place's own site	https://www.ci.buffalo.mn.us/AgendaCenter		2026-12-24
 mn/byron	diligent	byronmn			no	the place's own site links to it	https://byronmn.community.diligentoneplatform.com/Portal/	https://cityofbyronmn.gov/	2026-12-24
@@ -1510,7 +1511,7 @@ mn/maple-grove	agendacenter				yes	it is a page of the place's own site	https://
 mn/mayer	agendacenter				yes	it is a page of the place's own site	https://www.mayermn.gov/AgendaCenter		2026-12-24
 mn/mendota-heights	agendacenter				yes	it is a page of the place's own site	https://mendotaheightsmn.gov/AgendaCenter		2026-12-24
 mn/mille-lacs-county	agendacenter				yes	it is a page of the place's own site	https://www.millelacs.mn.gov/AgendaCenter		2026-12-24
-mn/minneapolis	legistar	minneapolismn	138:City Council	13	yes	it links to the place's own site; its page names the place and the state	https://minneapolismn.legistar.com/Calendar.aspx		2026-12-24
+mn/minneapolis	legistar	minneapolismn	138:City Council	13	ended	it links to the place's own site; its page names the place and the state; it has no meeting	https://minneapolismn.legistar.com/Calendar.aspx		2026-12-26
 mn/monticello	agendacenter				yes	it is a page of the place's own site	https://www.monticellomn.gov/AgendaCenter		2026-12-24
 mn/morrison-county	agendacenter				yes	it is a page of the place's own site	https://morrisoncountymn.gov/AgendaCenter		2026-12-24
 mn/new-prague	civicclerk	newpraguemn			ask	the place's own site links to it	https://newpraguemn.portal.civicclerk.com/	https://newpraguemn.gov/	2026-12-24
@@ -1760,7 +1761,7 @@ nc/sanford	agendacenter				yes	it is a page of the place's own site	https://www.
 nc/sanford	civicclerk	sanfordnc			ask	the place's own site links to it	https://sanfordnc.portal.civicclerk.com/	https://www.sanfordnc.net/agendacenter	2026-12-24
 nc/selma	civicweb	selma			no	the place's own site links to it	https://selma.civicweb.net/Portal/	https://selma-nc.com/	2026-12-24
 nc/siler-city	agendacenter				yes	it is a page of the place's own site	https://www.silercity.gov/AgendaCenter		2026-12-24
-nc/southern-pines	agendacenter				yes	it is a page of the place's own site	https://www.southernpines.net/AgendaCenter		2026-12-24
+nc/southern-pines	agendacenter				ended	it is a page of the place's own site; its newest meeting was in November 2024	https://www.southernpines.net/AgendaCenter		2026-12-26
 nc/southern-pines	civicclerk	southernpinesnc			ask	the place's own site links to it	https://southernpinesnc.portal.civicclerk.com/	https://www.southernpines.net/235/Council-Agendas	2026-12-24
 nc/sylva	municode-meetings	sylva-nc			yes	the place's own site links to it	https://sylva-nc.municodemeetings.com/	https://townofsylva.org/	2026-12-24
 nc/topsail-beach	granicus	topsail			no	the place's own site links to it, under a name that is not the place's	https://topsail.granicus.com/ViewPublisher.php?view_id=2	https://topsailbeachnc.gov/Government/Agenda-Minutes	2026-12-24
@@ -2077,7 +2078,7 @@ ny/rye-town	civicweb	townofryeny			no	the place's own site links to it, under a 
 ny/sag-harbor	granicus	sagharborny			no	the place's own site links to it	https://sagharborny.granicus.com/ViewPublisher.php?view_id=1	https://www.sagharborny.gov	2026-12-24
 ny/sag-harbor	iqm2	sagharborny			yes	the place's own site links to it	https://sagharborny.iqm2.com/	https://www.sagharborny.gov	2026-12-24
 ny/sagaponack	agendacenter				yes	it is a page of the place's own site	https://www.sagaponackvillageny.gov/AgendaCenter		2026-12-24
-ny/saratoga-county	legistar	saratogacountyny	138:Board of Supervisors		yes	it links to the place's own site; its page names the place and the state	https://saratogacountyny.legistar.com/Calendar.aspx		2026-12-24
+ny/saratoga-county	legistar	saratogacountyny	138:Board of Supervisors		ended	it links to the place's own site; its page names the place and the state; its newest meeting was in February 2024	https://saratogacountyny.legistar.com/Calendar.aspx		2026-12-26
 ny/scarsdale	agendacenter				yes	it is a page of the place's own site	https://www.scarsdale.gov/AgendaCenter		2026-12-24
 ny/scarsdale	diligent	scarsdale			no	the place's own site links to it	https://scarsdale.community.diligentoneplatform.com/Portal/	https://www.scarsdale.gov/129/Agendas-Minutes	2026-12-24
 ny/schenectady	agendacenter				yes	it is a page of the place's own site	https://www.cityofschenectady.gov/AgendaCenter		2026-12-24
@@ -2226,7 +2227,7 @@ ok/glenpool	civicweb	glenpoolonline			no	the place's own site links to it	https:
 ok/hennessey	diligent	hennesseyok			no	the place's own site links to it	https://hennesseyok.community.diligentoneplatform.com/Portal/Default.aspx	https://hennesseyok.org/	2026-12-24
 ok/jenks	agendacenter				yes	it is a page of the place's own site	https://www.jenks.com/AgendaCenter		2026-12-24
 ok/kingfisher	diligent	kingfisher			no	the place's own site links to it	https://kingfisher.community.diligentoneplatform.com/Portal/	https://www.kingfisher.org/	2026-12-24
-ok/lawton	legistar	lawtonok	138:City Council		yes	it links to the place's own site; its page names the place and the state	https://lawtonok.legistar.com/Calendar.aspx		2026-12-24
+ok/lawton	legistar	lawtonok	138:City Council		ended	it links to the place's own site; its page names the place and the state; its newest meeting was in March 2025	https://lawtonok.legistar.com/Calendar.aspx		2026-12-26
 ok/logan-county	agendacenter				yes	it is a page of the place's own site	https://www.logancountyok.com/AgendaCenter		2026-12-24
 ok/mcalester	civicclerk	mcalesterok			ask	the place's own site links to it	https://mcalesterok.portal.civicclerk.com/	https://www.cityofmcalester.com/	2026-12-24
 ok/midwest-city	civicclerk	midwestcityok			ask	the place's own site links to it	https://midwestcityok.portal.civicclerk.com/	https://www.midwestcityok.org/129/Agendas-Minutes	2026-12-24
@@ -2440,7 +2441,7 @@ tn/coffee-county	agendacenter				yes	it is a page of the place's own site	https:
 tn/cookeville	agendacenter				yes	it is a page of the place's own site	https://www.cookeville-tn.gov/AgendaCenter		2026-12-24
 tn/crossville	legistar	crossvilletn	138:City Council	5	yes	the place's own site links to it; it links to the place's own site	https://crossvilletn.legistar.com/Calendar.aspx		2026-12-24
 tn/fayette-county	civicclerk	fayettecotn			ask	the place's own site links to it	https://fayettecotn.portal.civicclerk.com/	https://fayettetn.us/	2026-12-24
-tn/franklin	legistar	franklintn	138:Board of Mayor & Aldermen		yes	it links to the place's own site; its page names the place and the state	https://franklintn.legistar.com/Calendar.aspx		2026-12-24
+tn/franklin	legistar	franklintn	138:Board of Mayor & Aldermen		ended	it links to the place's own site; its page names the place and the state; its newest meeting was in March 2020	https://franklintn.legistar.com/Calendar.aspx		2026-12-26
 tn/gallatin	agendacenter				yes	it is a page of the place's own site	https://www.gallatintn.gov/AgendaCenter		2026-12-24
 tn/greenbrier	agendacenter				yes	it is a page of the place's own site	https://www.greenbriertn.org/AgendaCenter		2026-12-24
 tn/hendersonville	agendacenter				yes	it is a page of the place's own site	https://www.hvilletn.org/AgendaCenter		2026-12-24
@@ -2605,7 +2606,7 @@ tx/luling	agendacenter				yes	it is a page of the place's own site	https://www.c
 tx/lytle	agendacenter				yes	it is a page of the place's own site	https://www.lytletx.org/AgendaCenter		2026-12-24
 tx/mabank	agendacenter				yes	it is a page of the place's own site	https://www.cityofmabanktx.org/AgendaCenter		2026-12-24
 tx/madison-county	civicclerk	madisoncotx			ask	the place's own site links to it	https://madisoncotx.portal.civicclerk.com/	https://www.co.madison.tx.us/	2026-12-24
-tx/mansfield	legistar	mansfield	138:City Council		yes	it links to the place's own site; its addresses are in TX	https://mansfield.legistar.com/Calendar.aspx		2026-12-24
+tx/mansfield	legistar	mansfield	138:City Council		ended	it links to the place's own site; its addresses are in TX; its newest meeting was in March 2025	https://mansfield.legistar.com/Calendar.aspx		2026-12-26
 tx/manvel	agendacenter				yes	it is a page of the place's own site	https://www.cityofmanvel.com/AgendaCenter		2026-12-24
 tx/marble-falls	agendacenter				yes	it is a page of the place's own site	https://marblefallstx.gov/AgendaCenter		2026-12-24
 tx/marshall	civicclerk	marshalltx			ask	the place's own site links to it	https://marshalltx.portal.civicclerk.com/	https://www.marshalltexas.net/	2026-12-24
@@ -2675,7 +2676,7 @@ tx/royse-city	agendacenter				yes	it is a page of the place's own site	https://w
 tx/sachse	civicclerk	sachsetx			ask	the place's own site links to it	https://sachsetx.portal.civicclerk.com/	https://www.cityofsachse.com/328/Agendas-Minutes-and-Videos	2026-12-24
 tx/sachse	swagit	sachsetx			unknown	the place's own site links to it	https://sachsetx.swagit.com/live	https://www.cityofsachse.com/328/Agendas-Minutes-and-Videos	2026-12-24
 tx/saginaw	granicus	saginaw			no	the place's own site links to it	https://saginaw.granicus.com/ViewPublisher.php?view_id=1	https://www.ci.saginaw.tx.us/	2026-12-24
-tx/san-antonio	legistar	sanantonio	138:City Council A Session|170:City Council B Session|308:City Council Special Session|345:City Council Special Meeting|357:Quorum of the City Council of San Antonio|399:Sesión B del Consejo Municipal (City Council B Session - Spanish translation)		yes	it links to the place's own site; its addresses are in TX	https://sanantonio.legistar.com/Calendar.aspx		2026-12-24
+tx/san-antonio	legistar	sanantonio	138:City Council A Session|170:City Council B Session|308:City Council Special Session|345:City Council Special Meeting|357:Quorum of the City Council of San Antonio|399:Sesión B del Consejo Municipal (City Council B Session - Spanish translation)		ended	it links to the place's own site; its addresses are in TX; its newest meeting was in September 2021	https://sanantonio.legistar.com/Calendar.aspx		2026-12-26
 tx/san-benito	agendacenter				yes	it is a page of the place's own site	https://www.cityofsanbenito.com/AgendaCenter		2026-12-24
 tx/san-benito	swagit	sanbenitotx			unknown	the place's own site links to it	https://sanbenitotx.new.swagit.com/views/322/commission-meetings	https://www.cityofsanbenito.com/agendacenter	2026-12-24
 tx/san-marcos	agendacenter				yes	it is a page of the place's own site	https://www.sanmarcostx.gov/AgendaCenter		2026-12-24
@@ -2925,7 +2926,7 @@ wa/stanwood	civicclerk	stanwoodwa			ask	the place's own site links to it	https:/
 wa/sultan	diligent	sultan			no	the place's own site links to it	https://sultan.diligent.community/Portal/MeetingTypeList.aspx	https://www.sultanwa.gov/	2026-12-24
 wa/sunnyside	primegov	sunnyside			no	the place's own site links to it	https://sunnyside.primegov.com/public/portal?fromiframe=true.	https://www.sunnyside-wa.gov/	2026-12-24
 wa/tacoma	legistar	cityoftacoma	138:City Council|170:City Council Study Session		yes	it links to the place's own site	https://cityoftacoma.legistar.com/Calendar.aspx		2026-12-24
-wa/thurston-county	legistar	thurstoncountywa	138:Board of County Commissioners		yes	its page names the place and the state	https://thurstoncountywa.legistar.com/Calendar.aspx		2026-12-24
+wa/thurston-county	legistar	thurstoncountywa	138:Board of County Commissioners		ended	its page names the place and the state; its newest meeting was in May 2024	https://thurstoncountywa.legistar.com/Calendar.aspx		2026-12-26
 wa/university-place	agendacenter				yes	it is a page of the place's own site	https://www.cityofup.com/AgendaCenter		2026-12-24
 wa/vancouver	civicclerk	vancouverwa			ask	the place's own site links to it	https://vancouverwa.portal.civicclerk.com/	https://www.cityofvancouver.us/	2026-12-24
 wa/wahkiakum-county	agendacenter				yes	it is a page of the place's own site	https://www.co.wahkiakum.wa.us/AgendaCenter		2026-12-24

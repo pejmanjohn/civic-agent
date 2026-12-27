@@ -45,6 +45,8 @@ def where(place_id: str, record: str) -> list[str]:
     for row in rows:
         if row["system"] == "agendacenter":
             said.append(f"The agendas and minutes are on its own site, {row['page']}. Votes are in the minutes. The newest ones are the place to start.")
+        elif row["may_read"] == "ended":
+            said.append(f"Its old calendar, {row['page']}, has ended. Look for the new one on the place's own site.")
         elif row["may_read"] == "no":
             said.append(f"Its meetings are on {row['page']}. That site tells programs to stay out, so don't open it with one. Look for the minutes on the place's own site" + (f", starting at {row['found_on']}." if row["found_on"] and not shut(row["found_on"]) else "."))
         elif row["may_read"] == "ask":
@@ -79,7 +81,7 @@ def easy(place_id: str, squares: dict) -> list[str]:
 
 @lru_cache(maxsize=1)
 def _shut() -> frozenset[str]:
-    return frozenset(urlsplit(r["page"]).hostname or "" for rows in systems().values() for r in rows if r["may_read"] != "yes")
+    return frozenset(urlsplit(r["page"]).hostname or "" for rows in systems().values() for r in rows if r["may_read"] not in ("yes", "ended"))
 
 
 def shut(address: str) -> bool:

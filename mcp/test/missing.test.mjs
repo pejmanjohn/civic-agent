@@ -16,7 +16,7 @@ test("what isn't here is said first, then who has it, and only then how to add i
   assert.equal(found.not_here, "budget");
   assert.equal(
     found.help.paste,
-    "Show me what Marfa, Texas is missing on civic.sh, starting with the budget. Just look, and post nothing. Start here: https://civic.sh/start",
+    "Show me what Marfa, Texas is missing on civic.sh, starting with the budget. Just look, and ask me before you send anything. Start here: https://civic.sh/start",
   );
   assert.match(
     found.help.keep_going,
@@ -47,7 +47,7 @@ test("a place shows three things it needs and how to help", async () => {
   assert.ok(place.wanted.every((i) => i.title && i.why && !("asked_in_30_days" in i)));
   assert.equal(
     place.help.paste,
-    "Show me what Eugene, Oregon is missing on civic.sh. Just look, and post nothing. Start here: https://civic.sh/start",
+    "Show me what Eugene, Oregon is missing on civic.sh. Just look, and ask me before you send anything. Start here: https://civic.sh/start",
   );
 });
 test("a question we can't answer counts the place, the record and the day, once a minute for each address", async () => {

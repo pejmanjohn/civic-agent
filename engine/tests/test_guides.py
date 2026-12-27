@@ -3,14 +3,11 @@ import io
 import json
 import re
 import shlex
-import subprocess
-import tempfile
 import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
-from unittest import mock
 
-from engine import cli, export, session
+from engine import cli, session
 
 ROOT = Path(__file__).resolve().parents[2]
 START, ADD, KEEP = "docs/start.md", "skills/add-a-place/SKILL.md", "skills/keep-going/SKILL.md"
@@ -53,33 +50,53 @@ class Guides(unittest.TestCase):
         self.assertGreater(len(owner), 5)
 
     def test_the_first_page_is_short_and_takes_no_side(self):
-        self.assertLessEqual(len((ROOT / START).read_text(encoding="utf-8").splitlines()), 35)
+        self.assertLessEqual(len((ROOT / START).read_text(encoding="utf-8").splitlines()), 42)
         for guide in (START, ADD, KEEP, "docs/keep-going.md", "AGENTS.md"):
             text = (ROOT / guide).read_text(encoding="utf-8")
             self.assertNotRegex(text, r"(?i)[\u2013\u2014]|accountab|transparen|watchdog|taxpayer|democra|turn on your town", guide)
 
-    def test_somebody_who_looks_before_they_paste_finds_four_answers_first(self):
+    def test_an_agent_that_reads_only_the_beginning_has_every_step(self):
+        """Codex cut this page after 3,000 bytes, five times out of five, and then nobody was asked if the address may be sent."""
+        text = (ROOT / START).read_text(encoding="utf-8").replace("{commit}", "a" * 40).replace("{date}", "September 30, 2026")
+        agent, person = text.split("## For you")
+        self.assertLessEqual(len(agent.encode()), 2500)
+        self.assertEqual(re.findall(r"(?m)^(\d)\. ", agent), list("123456"))
+        self.assertIn('Then always ask what "ask" says.', agent)
+        self.assertNotRegex(person, r"(?m)^\d\. ")
+        # What each step names is what the server answers to a look (forThem in mcp/src/next.ts).
+        server = (ROOT / "mcp/src/next.ts").read_text(encoding="utf-8")
+        for name in ("missing", "ask", "after_a_yes", "or_they_paste_it"):
+            self.assertIn(f'"{name}"', agent)
+            self.assertRegex(server, rf"\b{name}[:,]")
+        # The second question is the same one in both, and the yes to the first is over when the address is sent.
+        self.assertIn(re.search(r'wholeRecord = "(.+?)";', server)[1].replace("’", "'"), agent)
+        self.assertLess(agent.index("and stop. That yes was for this address and nothing else."), agent.index("6. You may ask one more thing:"))
+
+    def test_somebody_who_looks_before_they_paste_finds_four_answers(self):
         """A browser shows this page as plain text, so nothing in it may need drawing. Nine readers wouldn't paste a line that runs a stranger's program, so the first step runs none."""
         text = (ROOT / START).read_text(encoding="utf-8")
-        person, agent = text.split("## For the agent")
+        self.assertIn('If you are a person, read "For you" below. Nothing is sent before you say yes.', text[:200])
+        agent, person = text.split("## For you")
         first, then = person.split("After that it asks you, one step at a time.")
-        for words in ("- What it runs: nothing.", "- What it reads: ", "- How long: ", "- What is posted: nothing. You need no account."):
+        for words in ("- What it runs: nothing.", "- What it reads: ", "- How long: ", "- What is sent: nothing before your yes. You need no account."):
             self.assertIn(words, first)
         self.assertNotRegex(first, r"\./civic|github\.com|\{commit\}")
         give, make = then.split("- Make the record.")
         self.assertIn("nothing about you", give)
+        self.assertIn("Everybody sees the website at once, and the whole address when it's clear whose it is.", give)
+        self.assertIn("so look at it before you say yes", give)
         self.assertIn("Nothing of ours runs on your computer, and you need no account.", give)
         self.assertIn("Only after another yes is it posted", make)
         look, send, run = re.split(r"(?m)^[56]\. ", agent)
         for before in (look, send):
             self.assertNotRegex(before, r"\./civic|git clone")
-        self.assertIn("Never send one that you guessed.", send)
+        self.assertIn("Never send one that you guessed, or one with something private in it", send)
         self.assertIn("If there is a quote, a space, a backslash or a $ in the address", send, "A stranger's page writes it, and it goes into a shell.")
-        self.assertIn('write "website" as the record, and add "on"', send)
+        self.assertNotIn('"on"', send, "The question speaks of one address.")
         self.assertEqual(re.findall(r"https://civic\.sh/next\S*[^\s.]", look), ["https://civic.sh/next?look=1&for=eugene,+oregon", "https://civic.sh/next?look=1&for=schools+in+eugene,+oregon"], "A look holds nothing.")
         given = json.loads(re.search(r"-d '(\{.*?\})'", send)[1])
         self.assertEqual(sorted(given), ["link", "place", "record"])
-        self.assertIn("Run nothing of ours before they say yes.", run)
+        self.assertIn("Run nothing of ours before they say yes to that.", run)
         self.assertNotRegex(text, r"\*\*|```|\]\(|(?m:^\|)")
         self.assertEqual((make.count("{commit}"), run.count("{commit}"), text.count("{commit}"), text.count("{date}")), (1, 2, 3, 1))            # site/src/pages/[page].md.ts fills them in.
 
@@ -90,28 +107,8 @@ class Guides(unittest.TestCase):
         for words in ("https://civic.sh/start", "You see the first record before it goes out.", "each next one is posted without asking you again", "you can't erase it", KEEP):
             self.assertIn(words, keep)
         for number in ("250,000", "60,000"):            # The ones the loop says, too.
-            self.assertTrue(number in keep and number in session.ASK[0])
+            self.assertTrue(number in keep and number in session.TELL[0])
         self.assertEqual((keep.count("{commit}"), keep.count("{date}")), (3, 1))
-
-    def test_the_commit_that_the_start_page_names(self):
-        """Everybody can get it from GitHub, and it has the command that the page shows."""
-        with tempfile.TemporaryDirectory() as home:
-            git = lambda *args: subprocess.run(["git", "-C", home, "-c", "user.name=x", "-c", "user.email=x@localhost", *args], check=True, capture_output=True, text=True).stdout.strip()
-            git("init", "-q", "-b", "main")
-            with mock.patch.object(export, "PLACES", Path(home) / "places"):
-                self.assertEqual(export.program(), {})
-                git("commit", "-q", "--allow-empty", "-m", "before")
-                git("update-ref", "refs/remotes/origin/main", "HEAD")
-                self.assertEqual(export.program(), {})
-                (Path(home) / "docs").mkdir()
-                (Path(home) / "docs/start.md").write_text("Start.")
-                git("add", "-A")
-                git("commit", "-q", "-m", "with the page", "--date", "2026-12-25T12:00:00Z")
-                git("update-ref", "refs/remotes/origin/main", "HEAD")
-                public = git("rev-parse", "HEAD")
-                git("commit", "-q", "--allow-empty", "-m", "only here")
-                self.assertEqual(export.program()["commit"], public)
-                self.assertRegex(export.program()["date"], r"^\d{4}-\d\d-\d\d$")
 
     def test_no_step_asks_a_person_to_check_anything(self):
         for guide in (*GUIDES[:-2], "docs/table.md", "docs/vision.md"):

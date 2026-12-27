@@ -47,6 +47,8 @@ export const liveTables = [
   "CREATE TABLE IF NOT EXISTS served(source TEXT NOT NULL, day TEXT NOT NULL, times INTEGER NOT NULL, PRIMARY KEY(source, day)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS links(place TEXT NOT NULL, record TEXT NOT NULL, url TEXT NOT NULL, day TEXT NOT NULL, gone INTEGER NOT NULL, UNIQUE(place, record, url))",
   "CREATE INDEX IF NOT EXISTS links_by_day ON links(day)",
+  // Pages on a website that we don't know, for the program that looks if the place's own website leads there. See links.ts.
+  "CREATE INDEX IF NOT EXISTS links_asked ON links(day) WHERE gone=3",
   // One row for each thing that people gave, so that a page can say so and a loop can take the oldest without reading all links. `at` is a minute, and nothing says who.
   // `said` is empty while it waits. For a town's own website it can be the address, when the federal list of .gov names says that it is theirs.
   "CREATE TABLE IF NOT EXISTS given(place TEXT NOT NULL, record TEXT NOT NULL, at INTEGER NOT NULL, said TEXT NOT NULL, PRIMARY KEY(place, record)) WITHOUT ROWID",

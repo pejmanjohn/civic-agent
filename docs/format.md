@@ -129,6 +129,7 @@ id/riverton,approved,Police,fiscal_year,FY2027,12000000,final,,book-2027
 | `measure` | A name from `source.json` |
 | `category` | Blank for the total. Otherwise the publisher's own words, made plain |
 | `period_type`, `period` | `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25 (the class of 2025), `biennium` 2025-27 or 2025-26, as the publisher writes it, `tax_year` 2025, `quarter` 2026-Q2, `month` 2026-11 |
+| | **A fiscal year has the name of the year in which it ends.** July 2026 to June 2027, which many offices write as 2026-27, is FY2027 |
 | `value` | A plain number, as printed, cents included. No commas. "In thousands" is multiplied out. Leave the row out if there is no value |
 | `status` | `final`, `partial`, `provisional`, `proposed`, or `estimated` if the publisher filled in more than half of it. "Working", "preliminary", "unaudited" and "subject to change" all mean `provisional` |
 | `through` | The last day the number covers. Only when it is partial, or when rows close their year on different days. Otherwise `year_ends` says it once |

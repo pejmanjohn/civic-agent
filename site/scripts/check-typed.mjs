@@ -37,18 +37,18 @@ for (const typed of ['mi vecino bebe mucho', 'mi nieta llora', 'tengo miedo', 'n
    is a page without a box. */
 for (const file of globSync('src/scripts/**/*.ts', { cwd: join(import.meta.dirname, '..') })) if (!/(?:screen|story)\.ts$/.test(file) && /\blocation\.(?:href\s*=(?!=)|assign\(|replace\()/.test(readFileSync(join(import.meta.dirname, '..', file), 'utf8'))) bad.push(`${file} opens a page past screen.ts. Call leave()`);
 /* Only a look may promise that it runs nothing. */
-if (oneBox({ line: 'Help me add a budget' }).includes('runs nothing') || !oneBox().includes('runs nothing')) bad.push('The promise stands under the wrong line');
+if (oneBox({ line: 'Help me add a budget' }).includes('installs nothing') || !oneBox().includes('installs nothing')) bad.push('The promise stands under the wrong line');
 if (/minute|hour/.test(ADDS)) bad.push('The sentence under a line that adds something names a time, and the heading over it can name another');
-/* The box says that a look runs nothing and posts nothing. The page it sends an agent to has to say the same, or the box
+/* The line says that a look asks before it sends anything, and the box that it installs nothing. The page it sends an agent to has to say the same, or the box
    may not go out. */
 const start = ['../../docs/start.md', '../public/start.md'].map((f) => join(import.meta.dirname, f)).find(existsSync), says = start ? readFileSync(start, 'utf8') : '';
-if (!/^Show me what my town is missing on civic\.sh\. Just look, and post nothing\./.test(ANY) || !/runs nothing on your computer and posts nothing/.test(LOOKS)) bad.push('The line to paste or its promise has changed. Read docs/start.md again, and then this check');
-for (const [must, why] of [[/Show me what my town is missing/, 'does not know the line that people paste'], [/What it runs: nothing/, 'does not say that a look runs nothing'], [/What is posted: nothing/, 'does not say that a look posts nothing'], [/Run nothing (?:of ours )?before they say yes/, 'does not tell the agent to wait for a yes']]) if (!must.test(says)) bad.push(`${start ? 'start.md' : 'There is no start.md, so it'} ${why}`);
+if (!/^Show me what my town is missing on civic\.sh\. Just look, and ask me before you send anything\./.test(ANY) || !/installs nothing/.test(LOOKS)) bad.push('The line to paste or its promise has changed. Read docs/start.md again, and then this check');
+for (const [must, why] of [[/Show me what my town is missing/, 'does not know the line that people paste'], [/What it runs: nothing/, 'does not say that a look runs nothing'], [/What is sent: nothing before your yes/, 'does not say that a look sends nothing before a yes'], [/always ask what "ask" says/, 'does not tell the agent to make the offer'], [/Run nothing of ours before they say yes to that/, 'does not tell the agent to wait for a second yes'], [/and stop\. That yes was for this address and nothing else/, 'lets one yes mean two things']]) if (!must.test(says)) bad.push(`${start ? 'start.md' : 'There is no start.md, so it'} ${why}`);
 /* It can offer to send us an address. That is no look any more, so it needs a yes of its own. */
 if (/civic\.sh\/send"? -H|curl[^\n]*civic\.sh\/send/.test(says) && !/After their yes/.test(says)) bad.push('start.md sends us an address without asking first');
 /* The other line has a page of its own, because its one yes counts for every record that follows. */
 const page = /civic\.sh\/([a-z-]+)$/.exec(KEEP)?.[1], file = join(import.meta.dirname, `../../docs/${page}.md`), goes = existsSync(file) ? readFileSync(file, 'utf8') : '';
-if (!goes) bad.push(`"Whatever is needed most" sends an agent to /${page}, and there is no docs/${page}.md`);
+if (!goes) bad.push(`"What’s needed most" sends an agent to /${page}, and there is no docs/${page}.md`);
 else for (const [must, why] of [[/You see the first record before it goes out/, 'that people see the first record'], [/each next one is posted without asking you again/, 'that one yes counts for all that follow'], [/your GitHub user name/, 'whose name is on it']]) if (!must.test(goes)) bad.push(`The box and docs/${page}.md disagree on ${why}`);
 if (new Set(HOLDS.map((h) => h.id)).size !== HOLDS.length) bad.push('A subject is on the list twice');
 /* Every subject has to be something we answer, for towns of every size. Without the packages in mcp/ this is left out. */

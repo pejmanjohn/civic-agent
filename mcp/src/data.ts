@@ -9,6 +9,7 @@ export type Databases = Record<`DB_${string}` | `ANALYTICS_${string}`, D1Databas
   HOLDS: RateLimit;
   ASKS: RateLimit;
   LINKS: RateLimit;
+  LINK_NETWORKS: RateLimit;
   ADDRESSES: RateLimit;
   CONNECTOR_ADDRESSES: RateLimit;
   EVERYBODY: RateLimit;

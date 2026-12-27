@@ -18,7 +18,8 @@ SYSTEMS = registry.FOLDER / "systems.tsv"          # Which website keeps each co
 
 # What one costs an agent. A file, a read and a file's minutes are from our own test agents in December 2026. The others are guesses.
 TOKENS = {"file": 151_000, "read": 77_000, "confirm": 25_000, "document": 200_000}
-MINUTES = {"load": 6, "years": 9, "update": 6, "check": 5, "link": 5, "document": 10, "confirm": 3}
+# As new agents took them on December 26, 2026: 7 and 16 minutes for a state's file, and 8 and 9 to add a year to one.
+MINUTES = {"load": 12, "years": 15, "update": 9, "check": 5, "link": 5, "document": 10, "confirm": 10}
 
 
 @dataclass(frozen=True)

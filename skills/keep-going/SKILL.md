@@ -9,7 +9,7 @@ description: Build civic.sh for as long as the person likes, one public record a
 ./civic next --keep-going
 ```
 
-It prints what to ask the person, and what this computer lacks. Ask all of it in one message, once. Run the line it gives you with their answer. The first record waits until they have seen it and said yes. From then on nobody is asked anything. Which commands may run without asking is theirs to choose: never change that setting for them, and never suggest one that turns all checks off.
+It prints what to tell the person, two questions for them, and what this computer lacks. Put all of it in one message, once, and ask nothing else. Run the line it gives you with their answer. The first record waits until they have seen it and said yes. From then on nobody is asked anything. Which commands may run without asking is theirs to choose: never change that setting for them, and never suggest one that turns all checks off.
 
 ## Each one
 

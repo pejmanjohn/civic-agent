@@ -6,6 +6,7 @@ import { back, day, minute, world } from "./world.mjs";
 import { needed, order } from "../src/keep.ts";
 import { file } from "../src/live.ts";
 import { resting } from "../src/tried.ts";
+import { brings } from "../src/wanted.ts";
 
 const first = (list, n = 1) => list.slice(0, n).map((i) => i.id);
 /** Every loop starts with this one gone, so the next one is what a test is about. */
@@ -114,6 +115,49 @@ test("the order is the one in registry/order.json, and moving a line there moves
   // Without sets and files there is nothing left whose file is hard to read, so the finds come.
   const find = first(finds)[0];
   assert.equal(await got("sets", "files"), find);
+});
+
+test("in eight minutes there is a council's calendar, and neither its members nor its votes", async (t) => {
+  t.after(back);
+  const w = world();
+  // A list from an older build says three minutes for votes.
+  const votes = { ...w.index.sets[0], id: "or/eugene/laws", place: "or/eugene", record: "laws", kind: "confirm", minutes: 3, file: "" };
+  without(t, w, "due", "sets", "files", "finds", "confirms", "reads");
+  const { confirm } = w.file("/wanted/about.json");
+  const pages = {
+    "or/eugene": "https://eugene-or.legistar.com/Calendar.aspx",
+    "tx/marfa": "https://www.cityofmarfa.example/AgendaCenter",
+    "or/lane-county": "https://pub-lanecounty.escribemeetings.com/",
+  };
+  Object.assign(confirm, pages);
+  w.index.confirms.push(...Object.keys(pages));
+  t.after(() => {
+    w.index.confirms.splice(0);
+    for (const id of Object.keys(pages)) delete confirm[id];
+  });
+  w.index.sets.push(votes);
+  t.after(() => w.index.sets.splice(w.index.sets.indexOf(votes), 1));
+  const l = loop(w);
+  const got = [];
+  while (await l.ask("&minutes=8")) got.push(l.got.take);
+  assert.deepEqual(got.map((i) => i.id), ["tx/marfa/meetings", "or/eugene/meetings"]);
+  assert.ok(got.every((i) => i.kind === "confirm" && i.minutes === 3 && i.where === pages[i.place]));
+  assert.deepEqual([got[1].title, got[1].why], ["When Eugene’s council meets", "When does Eugene’s council meet next, and what is on its agenda?"]);
+  // With more time its members come, and the votes, and only where the system knows them. Nobody is told to believe the names unseen.
+  const all = loop(w);
+  const more = [];
+  while (await all.ask()) more.push(all.got.take);
+  assert.deepEqual(more.map((i) => i.id).sort(), ["or/eugene/laws", "or/eugene/officials"]);
+  const members = more.find((i) => i.record === "officials");
+  assert.deepEqual([members.minutes, members.title], [10, "Who sits on Eugene’s council"]);
+  assert.match(members.notes, /against the council's own page/);
+});
+
+test("which councils a program can bring in is told by the page", () => {
+  assert.deepEqual(brings("https://phoenix.legistar.com/Calendar.aspx"), ["meetings", "officials", "laws"]);
+  assert.deepEqual(brings("https://www.co.pierce.wa.us/AgendaCenter"), ["meetings"]);
+  for (const page of ["", "no address", "https://pub-x.escribemeetings.com/", "https://legistar.com.example.org/x", "https://x.gov/AgendaCenters"])
+    assert.deepEqual(brings(page), [], page);
 });
 
 test("a set says how far it is, and the one nearest to its answer comes first", async (t) => {

@@ -15,7 +15,9 @@ What to do with a file that has a row for each city, county, town or district of
 
 ## 1. Start
 
-Save the official file outside the project. `./civic new` makes the folder and prints what is known about the file. Answer the questions in `source.json` for somebody who lives there and has never read a budget: short, plain words, and no reasons why something happened. Open the page the file comes from. See what the numbers count and what they don't, and take the years before, too, when they are there in the same form. Two good years beat one, and beat ten doubtful ones. When each year has its own file, `replay` in `proof.json` is a list with one block for each, and `./civic match` fills them all. With a sheet for each county, fill in one block, and `./civic match id/taxes rates.xlsx --sheet each` makes the others.
+`./civic new` makes the folder and prints what is known about the file. `./civic get id/taxes` saves the official files, says their fingerprints, and waits by itself when their website asks for it. For a file that our list doesn't have, add its address. Answer the questions in `source.json` for somebody who lives there and has never read a budget: short, plain words, and no reasons why something happened. Open the page the file comes from. See what the numbers count and what they don't, and take the years before, too, when they are there in the same form. Two good years beat one, and beat ten doubtful ones. When each year has its own file, `replay` in `proof.json` is a list with one block for each, and `./civic match` fills them all. With a sheet for each county, fill in one block, and `./civic match id/taxes rates.xlsx --sheet each` makes the others.
+
+**Call yourself `civic-data-client/1.0`** wherever a program of yours opens an office's website, in `curl -A` as in `extract.py`. Never use this project's name there, or a person's.
 
 ## 2. Match
 
@@ -23,7 +25,7 @@ Don't write a matcher. `./civic match` puts every place it is sure of into `proo
 
 ## 3. Copy
 
-Write `extract.py`. It downloads the file, reads `places` from the `proof.json` beside it, and writes `figures.csv`. It runs alone, with Python's standard library, no arguments, and nothing outside its folder. A site that answers 429 wants fewer visits: let the script wait a minute, and ask once more.
+Write `extract.py`. It downloads the file, reads `places` from the `proof.json` beside it, and writes `figures.csv`. It runs alone, with Python's standard library, no arguments, and nothing outside its folder. A site that answers 429 wants fewer visits: let the script wait as long as the site says, and ask once more.
 
 ```
 place,measure,category,period_type,period,value,status,through,doc
@@ -31,7 +33,7 @@ id/riverton,rate,,tax_year,2025,0.55,final,,rates-2025
 ```
 
 - `category` is blank for the total. Otherwise it is the publisher's own words, made plain.
-- `period_type` and `period`: `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25 (the class of 2025), `tax_year` 2025.
+- `period_type` and `period`: `calendar_year` 2025, `fiscal_year` FY2025, `school_year` 2024-25 (the class of 2025), `tax_year` 2025. **A fiscal year has the name of the year in which it ends:** what an office calls 2026-27 is FY2027.
 - `value` is a plain number, cents included. "In thousands" is multiplied out. With no number there is no row. A blank is not a zero.
 - `status` is `final`, unless the publisher says working, preliminary or unaudited: `provisional`.
 
@@ -81,7 +83,7 @@ This is everything the checker does with it. You don't have to open our code.
 - **Two columns with one heading.** The checker calls them `Local Tax (AR)` and `Local Tax (BH)`. Read what stands above each, and hold five of the rows where they differ against another official number.
 - **A total with somebody else's part in it.** New York's table adds the high school district's tax to that of the elementary districts under it. One levy with two codes in two counties is still one levy. If some of your totals are about twice what another official source says, read how the table is made.
 
-Then `./civic check --online <place>/<record>`. Fix what it finds in your folder. An official file can be wrong, too: look at the years on both sides and at anything the check calls worth a look. Leave out what the publisher's own files contradict, keep what only looks odd, with a note in `notes.json`, and never type in a number that no document has.
+Then `./civic check --online <place>/<record>`. It opens the documents each time, so **fix everything it names, and then run it once more.** In between, `./civic check <place>/<record>` takes a second. An official file can be wrong, too: look at the years on both sides and at anything the check calls worth a look. Leave out what the publisher's own files contradict, keep what only looks odd, with a note in `notes.json`, and never type in a number that no document has.
 
 ## 5. Read your own words
 

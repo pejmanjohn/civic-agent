@@ -189,6 +189,9 @@ function keeps(a: Answer): string {
   if (a.lang) return m.url ? `<p class="ans-who"><a href="${web(m.url)}">Sitio web de ${esc(a.place?.name ?? host(m.url))}</a></p>` : '';
   /* "Fresno’s website" says already whose that is. Without somebody to name, it is only where the town is on the web. */
   const link = m.url && `<a href="${web(m.url)}">${esc(m.page ?? host(m.url))}</a>`, who = esc(m.who.replace(/^The /, 'the ')), note = m.note && !m.easy ? `${esc(m.note)} ` : '';
+  /* "Florida has one page for the whole state. Ask Florida’s tax office: …" is one sentence for somebody who reads it here. */
+  const whole = ' has one page for the whole state';
+  if (who && link && note.endsWith(`${whole}. `)) return `<p class="ans-who">${who.replace(/^the /, 'The ')}${whole}: ${link}</p>${search(a)}`;
   const ask = !m.who || (link && OWN.test(m.page ?? '')) ? link && `Try ${link}.` : `Ask ${who}${link ? `: ${link}` : '.'}`;
   return `${note || ask ? `<p class="ans-who">${note}${ask}</p>` : ''}${search(a)}`;
 }

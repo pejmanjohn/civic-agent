@@ -13,7 +13,10 @@ import sys
 import tempfile
 import time
 import zlib
+from collections import Counter
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlsplit
@@ -25,6 +28,8 @@ SECONDS = 90
 HOPS = 6
 PATIENCE = 600          # Seconds for a large document,
 SLOWEST = 100_000       # as long as this many bytes arrive each second.
+LONGEST_WAIT = 180      # Seconds that we wait when a site asks for it,
+MOST_WAITING = 900      # and for one site altogether. A read says how often it may.
 
 
 class DownloadError(Exception):
@@ -33,6 +38,14 @@ class DownloadError(Exception):
 
 class CouldNotOpen(DownloadError):
     """The address is fine and the site didn't give us the document. A person may still be able to open it."""
+
+
+class Busy(CouldNotOpen):
+    """The site asks for a pause, and says how long."""
+
+    def __init__(self, says, seconds):
+        self.seconds = seconds
+        super().__init__(says)
 
 
 class TooLarge(DownloadError):
@@ -102,13 +115,46 @@ def _robots(host):
     return rules
 
 
-def read(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS) -> Opened:
+def read(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS, waits: int = 0) -> Opened:
     """fetch(), for a page somebody named in a source. A site that asks programs to stay away is left alone,
-    and a large document may take longer, as long as it keeps arriving."""
+    and a large document may take longer, as long as it keeps arriving. `waits` is how often we may do as a site says that wants a pause."""
     rules = None if address_problem(url) else _robots(urlsplit(url).hostname)
     if rules and not rules.can_fetch(AGENT, url):
         raise CouldNotOpen("this site asks programs not to read it")
+    host = urlsplit(url).hostname
+    for _ in range(waits):
+        try:
+            return fetch(url, into, limit, seconds, patient=True)
+        except Busy as busy:
+            wait_for(host, busy.seconds, busy)
     return fetch(url, into, limit, seconds, patient=True)
+
+
+_waited: Counter = Counter()
+
+
+def wait_for(host: str, seconds: int, busy: Busy | None = None) -> None:
+    """Does what a site asks for. An agent hears that it can go on with something else, and doesn't try again on its own."""
+    if seconds > LONGEST_WAIT or _waited[host] + seconds > MOST_WAITING:
+        raise busy or CouldNotOpen(f"{host} asks for longer waits than we have time for")
+    _waited[host] += seconds
+    print(f"{host} asks programs to wait {seconds} seconds between two files. This waits by itself and then goes on. Leave it running, and do another step meanwhile.", file=sys.stderr, flush=True)
+    time.sleep(seconds + 1)
+
+
+ASKS_TO_WAIT = re.compile(r"\b(?:retry|try again|wait)\b[^0-9]{0,24}([0-9]{1,4})\s*(second|minute)s?\b", re.I)
+
+
+def _pause(answer) -> int:
+    """The seconds that a site asks us to stay away, from its header or in its own words, and 0 when it doesn't say."""
+    said = (answer.getheader("Retry-After") or "").strip()
+    if re.fullmatch(r"[0-9]{1,9}", said):
+        return int(said)
+    try:
+        return max(1, round((parsedate_to_datetime(said) - datetime.now(timezone.utc)).total_seconds()))
+    except (TypeError, ValueError, OverflowError):
+        words = ASKS_TO_WAIT.search(answer.read(2000).decode("utf-8", "replace"))
+        return int(words[1]) * (60 if words[2].lower() == "minute" else 1) if words else 0
 
 
 def fetch(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS, patient: bool = False) -> Opened:
@@ -125,6 +171,9 @@ def fetch(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS, 
             if answer.status in (301, 302, 303, 307, 308):
                 url = urljoin(url, quote(answer.getheader("Location") or "", safe="%/:=&?~#+!$,;'@()*[]"))
                 continue
+            pause = _pause(answer) if answer.status in (429, 503) else 0
+            if pause:
+                raise Busy(f"{first} answered with error {answer.status} and asks for {pause} seconds without us", pause)
             if answer.status != 200:
                 raise CouldNotOpen(f"{first} answered with error {answer.status}")
             return _save(answer, url, Path(into), limit, ends, patient)

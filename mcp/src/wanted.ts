@@ -222,16 +222,36 @@ export function own(place: Government, card: Dark, lit: boolean, home = ""): Ite
 
 /** A county has commissioners, a township trustees and a school district a board. */
 const hasCouncil = ({ kind }: Pick<Government, "kind">) => kind === "city" || kind === "tribe";
+/** What a program brings in from a council's own meeting system. Only the calendar is done in minutes: on December 26, 2026, it came in from 17 councils
+    in 20. A list of members has to be held against the council's own page, because around an election a system leaves out people who were elected
+    again. Few systems have votes in a form that a program can read. */
+export type Council = "meetings" | "officials" | "laws";
+export function brings(page: string): Council[] {
+  if (!URL.canParse(page)) return [];
+  const { hostname, pathname } = new URL(page);
+  if (/(?:^|\.)legistar\.com$/.test(hostname)) return ["meetings", "officials", "laws"];
+  return /^\/agendacenter\b/i.test(pathname) ? ["meetings"] : [];
+}
+/** The minutes that it takes, whatever a list from an older build says. */
+export const councilMinutes = (record: string) => (record === "meetings" ? 3 : 10);
+function asks(place: Government, record: Council): Pick<Item, "title" | "why"> {
+  const city = hasCouncil(place);
+  const body = city ? whose(place.name) + " council" : "the board of " + place.name;
+  if (record === "officials") return { title: `Who sits on ${body}`, why: `Who sits on ${body}, and since when?` };
+  if (record === "meetings")
+    return { title: `When ${body} meets`, why: `When does ${body} meet next, and what is on its agenda?` };
+  return {
+    title: city ? `${body}: who sits on it, and how each one voted` : `Who decides for ${place.name}, and how each one voted`,
+    why: `What will ${city ? body : place.name} decide next, and how did each member vote?`,
+  };
+}
 /** A council whose papers are on a system we already read. The same as `confirm` in engine/wanted.py. */
-export const confirm = (place: Government, page: string): Item => ({
-  id: place.id + "/laws",
+export const confirm = (place: Government, page: string, record: Council = "laws"): Item => ({
+  id: `${place.id}/${record}`,
   place: place.id,
-  record: "laws",
+  record,
   kind: "confirm",
-  title: hasCouncil(place)
-    ? whose(place.name) + " council: who sits on it, and how each one voted"
-    : `Who decides for ${place.name}, and how each one voted`,
-  why: `What will ${hasCouncil(place) ? whose(place.name) + " council" : place.name} decide next, and how did each member vote?`,
+  ...asks(place, record),
   lights: 1,
   people: place.population ?? 0,
   where: page,
@@ -239,10 +259,13 @@ export const confirm = (place: Government, page: string): Item => ({
   format: "",
   known: "opened",
   notes:
-    "Its papers are on a system we already read. Check that it is the right council, and the program does the rest.",
+    record === "laws"
+      ? "Its papers are on a system we already read. Check that it is the right council, and the program does the rest."
+      : "A program makes the whole record from its own meeting system, checks it, and brings it up to date every day. If it finds nothing there, let this one go." +
+        (record === "officials" ? " Hold the names against the council's own page: around an election, a system can leave out people who were elected again." : ""),
   asked: 0,
   score: place.population ?? 0,
-  minutes: 3,
+  minutes: councilMinutes(record),
 });
 
 /** What a program can read by itself, so that one agent brings it in. */

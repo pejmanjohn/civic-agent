@@ -53,6 +53,8 @@ export default defineConfig({
       HOLDS: bindings.rateLimit({ namespace: "82607", simple: { limit: 2, period: 60 } }),
       ASKS: bindings.rateLimit({ namespace: "82609", simple: { limit: 1, period: 60 } }),
       LINKS: bindings.rateLimit({ namespace: "82610", simple: { limit: 2, period: 60 } }),
+      // The same form, from one whole network. That is 8,640 a day, and a day has room for more.
+      LINK_NETWORKS: bindings.rateLimit({ namespace: "82614", simple: { limit: 6, period: 60 } }),
       // Street addresses: from one visitor, from one network of an AI company, and from everybody in one location.
       ADDRESSES: bindings.rateLimit({ namespace: "82611", simple: { limit: 5, period: 60 } }),
       CONNECTOR_ADDRESSES: bindings.rateLimit({ namespace: "82612", simple: { limit: 60, period: 60 } }),

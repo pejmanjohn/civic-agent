@@ -29,6 +29,7 @@ FILES = {"source.json", "figures.csv", "figures.csv.gz", "entries.csv", "proof.j
          "notes.json", "extract.py", ".DS_Store"}
 NEEDED = ("title", "publisher", "url", "records", "covers", "leaves_out", "retrieved")
 LENGTHS = {"title": 120, "publisher": 120, "covers": 300, "leaves_out": 600}
+SPAN = re.compile(r"(?<!\d)((?:19|20)\d\d)[-–_/ ]((?:20)?\d\d)(?!\d)")          # 2026-27, 2026-2027 or 2026_27.
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\u00ad\U000e0000-\U000e007f\x00-\x08\x0b\x0c\x0e-\x1f]")
 MARKUP = re.compile(r"</?[a-zA-Z!]|\]\(|https?:|javascript:", re.I)
 TO_A_MACHINE = re.compile(
@@ -583,6 +584,7 @@ class _Checker:
             self._coverage(periods)
             self._rate_parts(keep)
             self._same_years(keep)
+            self._named_years(keep)
             self._shared_rates(keep)
             self._gaps(keep)
             self._per_person(totals, parts)
@@ -593,6 +595,25 @@ class _Checker:
                 if not any("fiscal_year" == k[3] and self._has_through for k in keep):
                     self.look("year-ends", *self.in_source('"measures"'), "Nothing says when the fiscal year ends.",
                               'Add "year_ends" to source.json, such as "09-30".')
+
+    def _named_years(self, keep):
+        """A document that calls itself 2026-27 is about the fiscal year 2027. A new agent copied 1,068 of North Carolina's rates right and called every year
+        one too early, and our site then showed them as those of 2025-26."""
+        said = defaultdict(set)
+        for key, (_, line, _, through, doc) in keep.items():
+            if key[3] == "fiscal_year" and not through and re.fullmatch(r"FY\d{4}", key[4]):
+                said[doc].add(int(key[4][2:]))
+        alone = next(iter(self.documents)) if len(self.documents) == 1 else ""
+        for doc, years in said.items():
+            d = self.documents.get(doc or alone) or {}
+            spans = SPAN.findall(f"{d.get('id')} {str(d.get('url')).rpartition('://')[2].partition('/')[2]}")
+            ends = {int(a) + 1 for a, b in spans if int(b) % 100 == (int(a) + 1) % 100}
+            if len(ends) == 1 and not ends & years and min(ends) - 1 in years:
+                end = min(ends)
+                path = self.folder / "proof.json"
+                self.fix("year-name", source.shown(path), source.line_of(path, f'"{doc or alone}"'), f'The document "{self._safe(doc or alone)}" is about {end - 1}-{end % 100:02}, and its numbers are called FY{end - 1}.',
+                         f"A fiscal year has the name of the year in which it ends, so that is FY{end}, in figures.csv and in proof.json. If they really are about the year before, "
+                         'put its last day in "through".')
 
     _has_through = False
 

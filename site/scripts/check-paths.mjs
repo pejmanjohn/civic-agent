@@ -11,7 +11,7 @@ const text = (css) => `document.querySelector(${JSON.stringify(css)}).textConten
 const town = async ({ tab, open, type, until }) => {
   await open('/'); await type('marfa'); await until('the page of Marfa', AT, (s) => s === '/tx/marfa');
   await until('a button to send its number', `document.querySelector('[data-share]').dataset.share`, has('/tx/marfa'));
-  await until('the line for what is missing', text('#line-first'), has('Show me what Marfa, Texas is missing on civic.sh. Just look, and post nothing.'));
+  await until('the line for what is missing', text('#line-first'), has('Show me what Marfa, Texas is missing on civic.sh. Just look, and ask me before you send anything.'));
   await tab.run(`document.querySelector('[data-rec=audits]').click()`); await until('the line with audits', text('#line-first'), has('missing on civic.sh, starting with audits.'));
   await until('the way to send a link', `document.querySelector('[data-send-page]').getAttribute('href')`, has('/send?place=tx/marfa&record=audits'));
   await open('/send?place=tx/marfa&record=budget&link=marfa.gov/budget'); await until('that page filled in', `['place', 'record', 'link'].map((x) => document.querySelector('#send-' + x).value).join(' ')`, has('Marfa, TX budget marfa.gov/budget'));
@@ -34,7 +34,7 @@ const number = async ({ tab, open, until }) => {
 const HEAR = 'navigator.clipboard.writeText = async (t) => { window.heard = t; }', SHOWN = `[...document.querySelectorAll('.onebox pre')].filter((p) => p.getClientRects().length).length + ' ' + window.heard`;
 const help = async ({ tab, open, type, until }) => {
   const take = (what, ...words) => tab.run(`window.heard = ''; document.querySelector('.ob-near').click()`).then(() => until(what, SHOWN, has('1 ', ...words)));
-  await open('/'); await tab.run(HEAR); await take('the line for my town', 'Show me what my town is missing on civic.sh. Just look, and post nothing. Start here: https://civic.sh/start');
+  await open('/'); await tab.run(HEAR); await take('the line for my town', 'Show me what my town is missing on civic.sh. Just look, and ask me before you send anything. Start here: https://civic.sh/start');
   await tab.run(`document.querySelector('.ob-tabs [value=most]').click()`); await take('the other line', 'Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going');
   await open('/build'); await tab.run(HEAR); await type('marfa', { enter: false, box: '#your-place' }); await until('Marfa in the list', LIST, has('Marfa')); await tab.run(`document.querySelector('#your-place').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`); await until('Marfa in the line', text('.onebox pre'), has('Marfa, TX')); await take('the line for Marfa', 'Show me what Marfa, TX is missing on civic.sh.');
   await open('/ne/monowi'); await tab.run(HEAR); await tab.run(`document.querySelector('details:has(.onebox) > summary').click()`); await until('the box about Monowi', `document.querySelector('.ob-tabs span').innerText`, has('Monowi')); await take('the line for Monowi', 'Show me what Monowi, Nebraska is missing on civic.sh.');

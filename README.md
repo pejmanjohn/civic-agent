@@ -10,13 +10,13 @@ A bright light means that at least one of that place's own records is here. Ever
 
 ## Light up your town
 
-Paste this into Claude Code, Codex or any other AI agent. It only looks: it reads a few web pages, runs nothing and posts nothing.
+Paste this into Claude Code, Codex or any other AI agent. It only looks: it reads a few web pages, runs nothing, and asks you before it sends anything.
 
 ```
-Show me what my town is missing on civic.sh. Just look, and post nothing. Start here: https://civic.sh/start
+Show me what my town is missing on civic.sh. Just look, and ask me before you send anything. Start here: https://civic.sh/start
 ```
 
-It tells you something true about your town and shows you one record that nobody else is adding. If you want it, your agent makes it on your computer, in about ten minutes, and shows it to you. Only a second yes sends it. You don't need to know how to code. For that last step you need a free GitHub account, and your GitHub name goes on what you add.
+It tells you something true about your town, what is missing here, and which official page it found. Say yes, and it sends us the address of that page. For that you need no account. If you want more, your agent makes the whole record on your computer, in about ten minutes, and shows it to you. Only another yes posts it. You don't need to know how to code. For that last step you need a free GitHub account, and your GitHub name goes on what you add.
 
 ## Tokens to spare?
 
