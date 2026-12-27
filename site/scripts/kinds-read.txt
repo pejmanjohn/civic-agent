@@ -3021,6 +3021,7 @@ fact tax-up | It's not the tax rate of X. That is about the same in the # bills 
 fact tax-up | It's not the tax rate of X. That went down #% from the # to the # bills.
 fact tax-up | It's not the tax rate of the school districts.
 fact tax-up | It's not the tax rate.
+fact tax-up | It's not the tax rates of X #-U or X.
 fact tax-up | It's not the tax rates of X or X.
 fact tax-up | It's not the tax rates of X or its schools.
 fact tax-up | It's not the tax rates of X or the state.
@@ -3113,6 +3114,7 @@ fact tax-up | X charged #% more for #-# than the year before.
 fact tax-up | X charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.
 fact tax-up | X charged #% more in the # bills than the year before, X U# charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.
 fact tax-up | X charged #% more in the # bills than the year before, X U# charged #% more in the # bills than the year before and X charged about the same in the # bills as the year before.
+fact tax-up | X charged #% more in the # bills than the year before, X charged #% more in the # bills than the year before and X charged #% less in the # bills than the year before.
 fact tax-up | X charged #% more in the # bills than the year before, X charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.
 fact tax-up | X charged #% more in the # bills than the year before, X school districts charged #% more in the # bills than the year before and X charged about the same in the # bills as the year before.
 fact tax-up | X charged #% more in the # bills than the year before.
@@ -3134,6 +3136,7 @@ fact tax-up | X charged about the same for #-# as the year before.
 fact tax-up | X charged about the same in the # bills as the year before, X charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.
 fact tax-up | X charged about the same in the # bills as the year before, X school districts charged #% more in the # bills than the year before and X charged about the same in the # bills as the year before.
 fact tax-up | X charged about the same in the # bills as the year before.
+fact tax-up | X each charged about the same for # as the year before.
 fact tax-up | X each charged about the same in the # bills as the year before.
 fact teachers | Classes can be larger or smaller.
 fact teachers | The X had one full-time teacher for every # students in the fall of #.
