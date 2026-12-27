@@ -1,4 +1,4 @@
-import { offers, placeRow } from "./careful.ts";
+import { offers, placeRow, usual } from "./careful.ts";
 import { locate, normalize } from "./lookup.ts";
 import { shortNames } from "./evidence.ts";
 import type { Databases } from "./data.ts";
@@ -10,15 +10,6 @@ type Offer = NonNullable<Answer["offers"]>[number];
 
 /* BOX=tap: nothing that somebody typed gets a number straight. What would have been the answer is the first of up to four of
    our own questions, and a tap opens it. So a sentence that was read wrongly costs a tap and never tells anybody a wrong thing. */
-
-/** What people ask most about such a place, in this order. The first four that have an answer are shown when nothing fits. */
-const MOST: Record<string, string> = {
-  school: "per-student class-size students graduation reading math school-money",
-  state: "biggest crime people taxes per-student home-value unemployment",
-  county: "tax-bill crime biggest people unemployment home-value rent",
-  town: "tax-bill crime students biggest home-value rent people water income",
-};
-const most = (kind = "") => (MOST[kind] ?? MOST.town).split(" ");
 
 /** A name alone opens its page, as it always did. A sentence with nothing in it but the name doesn't. */
 const nameAlone = (q: string) =>
@@ -154,7 +145,7 @@ export async function toTap(
   const near =
     a.kind === "unsure" ? (a.offers ?? []) : await offers(env, p.id, q, [...names, p.name], [topic?.replace(/-(?:now|over-time)$/, "")]);
   let list = [...first, ...near.filter((o) => o.question !== top?.question && o.link !== top?.link)].slice(0, 4);
-  if (!list.length) list = await offers(env, p.id, "", [], most(row?.kind), false, true);
+  if (!list.length) list = await usual(env, p.id, row?.kind);
   // "Marion or Indianapolis?" becomes the question without the comparison, or Indianapolis would stand beside itself.
   const on = /\/ask\/[^/]+/.exec(first[0]?.link ?? list[0]?.link ?? "")?.[0] ?? "";
   const several = same.length ? same.map((r) => ({ ...asChoice(r), link: `/${r.id}${on}` })) : a.kind === "place" ? undefined : a.choose;

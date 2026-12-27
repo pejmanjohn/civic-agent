@@ -59,6 +59,7 @@ import {
 } from "./straight.ts";
 import { subjects, type Kind } from "./subjects.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
+import { background, civicFirst } from "../../site/src/country/civic.ts";
 import { listen, wordsOf } from "./listen.ts";
 import { describes, follow, lastOf, settle, withoutAside, type Last } from "./follow.ts";
 import { trouble } from "./trouble.ts";
@@ -114,7 +115,13 @@ export function next(
   };
   const usual = (id: string): Aspect => (topicOf.get(id)?.overFirst ? "change" : "level");
   const mine = topic ? topicOf.get(topic) : undefined;
+  // After a question about schools, schools come first. Charlotte's are run by its county.
+  const taught = b.kind !== "school" && !!b.system && (schools || mine?.up === "schools");
+  const usually = related ? [] : [...(taught ? first.school : []), ...(first[b.kind] ?? first.city)];
   if (mine) {
+    // Nobody in office decides the rent, so the way on from it leads to what somebody does decide.
+    if (background(mine.id))
+      for (const id of [...(mine.next ?? []), ...usually]) if (!more.length && !background(id)) add(id, usual(id));
     // "Is that a lot?" is what people ask next, so that comes first. The page shows three.
     const subject = subjects.find((s) => s.id === mine.subject);
     if (subject?.kinds.includes(b.kind as Kind) && !unsure(subject.id, b.kind) && aspect !== "compared")
@@ -124,12 +131,8 @@ export function next(
       });
     for (const id of (mine.next ?? []).slice(0, 2)) add(id, usual(id));
     add(mine.id, aspect === "change" ? "level" : "change");
-    for (const id of (mine.next ?? []).slice(2)) add(id, usual(id));
   }
-  // After a question about schools, schools come first. Charlotte's are run by its county.
-  const taught = b.kind !== "school" && !!b.system && (schools || mine?.up === "schools");
-  if (!related)
-    for (const id of [...(taught ? first.school : []), ...(first[b.kind] ?? first.city)]) add(id, usual(id));
+  for (const id of civicFirst([...(mine?.next ?? []).slice(2), ...usually], (id) => id)) add(id, usual(id));
   b.asked = asked;
   return more;
 }

@@ -19,7 +19,7 @@ const phone = matchMedia('(max-width: 960px)'), calm = matchMedia('(prefers-redu
 const seen = new Set<string>();
 let /** What stands on the sheet. An offer brings its answer along. */ shown: Answer | undefined, /** The place of the last answer that somebody asked for. */ about: { id: string; name: string } | undefined, /** Its address. */ last: string | undefined;
 const opening = sheet.parentElement!, head = document.querySelector<HTMLElement>('#first')!, was0 = { sheet: sheet.innerHTML, head: head.textContent!, hint: hint.textContent! };
-/** On a phone the heading makes room for what stands on the sheet, so a question back stands there, too. */
+/** The heading makes room for what stands on the sheet, so a question back stands there, too. */
 const asks = (q: string) => `<h2 class="ans-q asks">${esc(q)}</h2>`;
 /** The numbers to call, from the moment somebody presses Enter. Every answer that has them has them right here, so nothing moves under a
     finger when it comes. */

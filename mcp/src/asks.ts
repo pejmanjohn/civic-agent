@@ -60,6 +60,8 @@ export type Said = {
   shown?: number | Amount;
   /** What the number covers, when that isn't exactly what was asked: "jails and courts together". */
   covers?: string;
+  /** How it comes from more than one line of the file: "The state’s file has $5,053,461 in all. The answer leaves out $620,000 of …" */
+  worked_out?: string;
   /** What the picture shows large, and what that is. */
   big?: string;
   tells?: string;
@@ -316,7 +318,7 @@ function disagree(b: Book, question: string, item: Item | undefined, what = ""):
   const theirs = ownCount(b, item);
   if (!theirs)
     return { question, say: DISAGREE, covers: "nothing, because two counts don’t agree", lacks: "budget" };
-  const { f, by, holds } = theirs;
+  const { f, by, holds, worked_out } = theirs;
   const people = b.residents(f);
   const each = people ? f.value / people : undefined;
   return {
@@ -326,6 +328,7 @@ function disagree(b: Book, question: string, item: Item | undefined, what = ""):
     as_of: bare(when(f)),
     f,
     covers: what ? `only ${what}, by the state’s own count` : "in all, by the state’s own count",
+    worked_out,
     ...(each && { per: "resident" as const, shown: each }),
     big: each ? usd(each) : money(f.value),
     tells: `spent${what && ` on ${what}`}${each ? " for each resident" : ""}, by the state’s own count`,
@@ -672,28 +675,61 @@ const spending: Topic = {
 
 /** The same page of the auditor's file, only for what people pay for by a bill of their own. No subject of its own: the answer about
     spending has the same two amounts, and it is where this one leads. */
-export const utilitySpending: Topic = {
+export const utilitySpending = (lines?: string[]): Topic => ({
   ...spending,
   over: undefined,
   tell(b) {
     const got = b.spends();
     if (!got || !("f" in got) || !b.isLocal(money_ + "spending") || got.f.amount.exact === undefined) return;
     const { f } = got;
-    const u = utilities(b, f, got.f.amount.exact, b.residents(f));
+    const u = utilities(b, f, got.f.amount.exact, b.residents(f), lines);
     if (!u) return;
     const { amount: _, ...rest } = f;
+    const what = lines ? u.names : "utilities";
     return {
-      question: `How much does ${b.name} spend on utilities?`,
+      question: `How much does ${b.name} spend on ${what}?`,
       say: `**${u.each}** for each resident, or ${money(u.value)}, ${when(f)}.`,
       line: join(`That is for ${u.names}.`, NOT_IN, f.status === "provisional" && EARLY),
       as_of: bare(when(f)),
-      f: { ...rest, value: u.value, category: UTILITIES },
+      f: { ...rest, value: u.value, category: lines?.length === 1 ? lines[0] : UTILITIES },
       covers: `only ${u.names}`,
+      worked_out: lines?.length === 1 ? undefined : `The state auditor’s file has a line for each: ${u.names}. The answer adds them up.`,
       big: u.each,
-      tells: "spent on utilities for each resident",
+      tells: `spent on ${what} for each resident`,
     };
   },
-};
+});
+
+/** What a place in Washington spent without the lines that somebody named, and nothing else left out. */
+export const spendingWithout = (lines: string[]): Topic => ({
+  ...spending,
+  over: undefined,
+  tell(b) {
+    const got = b.spends();
+    const total = got && "f" in got ? got.f.amount.exact : undefined;
+    if (!got || !("f" in got) || !b.isLocal(money_ + "spending") || total === undefined) return;
+    const { amount: _, ...f } = got.f;
+    const people = b.residents(got.f);
+    const u = utilities(b, f, total, people, lines);
+    if (!u || !people) return;
+    return {
+      question: `How much does ${b.name} spend without ${u.names}?`,
+      say: `**${u.without}** for each resident, or ${money(total - u.value)}, ${when(f)}, without ${u.names}.`,
+      line: join(
+        `With ${/ and /.test(u.names) ? "them" : u.names} it is ${usd(total / people)}, or ${money(total)}.`,
+        u.mixed && "One line of its file holds several utilities together, and that one is still in here.",
+        NOT_IN,
+        f.status === "provisional" && EARLY,
+      ),
+      as_of: bare(when(f)),
+      f: { ...f, value: total - u.value },
+      covers: `in all, without ${u.names}`,
+      worked_out: `The state auditor’s file has $${Math.round(total).toLocaleString("en-US")} in all. The answer leaves out ${u.parts}.`,
+      big: u.without,
+      tells: `spent for each resident, without ${u.names}`,
+    };
+  },
+});
 
 const income: Record<string, string> = {
   "Property tax": "property tax",
@@ -1471,7 +1507,7 @@ const people: Topic = {
   with: "live lives living population big large size grow growing growth grown grew shrink shrinking shrank losing lost lose gaining gained leaving dying booming just",
   subject: "growth",
   read: { us: "is-my-town-shrinking" },
-  next: ["income", "rent", "tax-bill"],
+  next: ["biggest", "tax-bill", "income", "rent"],
   tell(b) {
     const lived = b.lived();
     if (!lived) return;
@@ -1921,7 +1957,7 @@ const unemployment: Topic = {
   with: "rate jobs job lose losing lost find economy work looking",
   subject: "unemployment",
   up: "county",
-  next: ["income", "weekly-pay", "poverty"],
+  next: ["biggest", "tax-bill", "income", "weekly-pay", "poverty"],
   tell(b) {
     const f = b.last(work + "unemployment_rate");
     if (!f) return;
@@ -1968,7 +2004,7 @@ const weeklyPay: Topic = {
   with: "pay wage wages salary average weekly job jobs week",
   up: "county",
   read: { wa: "taxes-and-paychecks" },
-  next: ["income", "unemployment", "rent"],
+  next: ["pay", "tax-bill", "income", "unemployment", "rent"],
   tell(b) {
     const f = b.last(work + "weekly_pay");
     if (!f) return;
@@ -2803,7 +2839,7 @@ const federal: Topic = {
   not: /\b(?:schools?|students?)\b/,
   with: "federal money funding grant grants aid dollars get receive receives social security spending",
   up: "county",
-  next: ["spending", "income", "poverty"],
+  next: ["spending", "congress", "income", "poverty"],
   tell(b) {
     const m = "about-federal-money/money";
     const kinds = [...b.rows.figures]
@@ -2844,7 +2880,7 @@ const homeless: Topic = {
   with: "homeless homelessness people unsheltered unhoused count counted street sleeping",
   up: "county",
   read: { wa: "homelessness-spending" },
-  next: ["rent", "poverty", "income"],
+  next: ["health", "biggest", "rent", "poverty", "income"],
   tell(b) {
     const list = b.all("wa/results-homelessness/homeless_pit");
     const f = b.pick(list);
@@ -2935,7 +2971,7 @@ export const topics: Topic[] = [
     {
       subject: undefined,
       with: "student students poor poverty live living in",
-      next: ["poverty", "income", "students"],
+      next: ["students", "per-student", "poverty", "income"],
     },
   ),
   perStudent,
@@ -3033,7 +3069,7 @@ export const topics: Topic[] = [
     {
       with: "home homes house houses housing value values price prices worth cost buy buying expensive spending median",
       not: /\brent\b|\btax/,
-      next: ["rent", "tax-bill", "income"],
+      next: ["tax-bill", "property-tax", "rent", "income"],
     },
   ),
   home(
@@ -3053,7 +3089,7 @@ export const topics: Topic[] = [
       ],
       with: "rent renter renters apartment apartments cost month monthly spending pay paying median expensive utilities place afford",
       not: /\b(?:control|relief|help|assistance|raise|increase limit|vacan\w*)\b/,
-      next: ["income", "home-value", "people"],
+      next: ["tax-bill", "biggest", "income", "home-value", "people"],
     },
     (b) => {
       const f = b.last(homes + "rent_burden");
@@ -3071,7 +3107,7 @@ export const topics: Topic[] = [
     {
       which: ["has more poverty", "have the most poverty", "have the least poverty"],
       with: "poverty poor people live living line below rate",
-      next: ["income", "rent", "child-poverty"],
+      next: ["biggest", "per-student", "income", "rent", "child-poverty"],
     },
   ),
   weeklyPay,
@@ -3087,7 +3123,7 @@ export const topics: Topic[] = [
       which: ["has higher incomes", "have the highest incomes", "have the lowest incomes"],
       with: "income incomes earn earns earning people make household households median middle rich richer richest wealthy wealth affluent salary family families money",
       not: /\b(?:mayor|council|superintendent|teachers?|police|tax\w*|minimum|chief)\b/,
-      next: ["rent", "poverty", "unemployment"],
+      next: ["tax-bill", "biggest", "rent", "poverty", "unemployment"],
     },
   ),
   unemployment,
@@ -3107,7 +3143,7 @@ export const topics: Topic[] = [
       ],
       subject: "uninsured",
       with: "uninsured insured health insurance people without no have coverage",
-      next: ["income", "poverty"],
+      next: ["health", "biggest", "income", "poverty"],
     },
   ),
   home(
@@ -3126,7 +3162,7 @@ export const topics: Topic[] = [
       ],
       subject: "homeownership",
       with: "homeowners homeowner homeownership own owns home homes their households rent rate people",
-      next: ["home-value", "rent"],
+      next: ["tax-bill", "property-tax", "home-value", "rent"],
     },
   ),
   home(
@@ -3145,7 +3181,7 @@ export const topics: Topic[] = [
       ],
       subject: "bachelors",
       with: "college degree degrees bachelor bachelors educated education level people adults finished have",
-      next: ["income", "unemployment"],
+      next: ["graduation", "per-student", "income", "unemployment"],
     },
   ),
   home(
@@ -3164,7 +3200,7 @@ export const topics: Topic[] = [
       ],
       subject: "broadband",
       with: "broadband internet wifi homes home access have households",
-      next: ["income", "commute"],
+      next: ["libraries", "biggest", "income", "commute"],
     },
   ),
   home(
@@ -3183,7 +3219,7 @@ export const topics: Topic[] = [
       ],
       subject: "commute",
       with: "commute commuting commuters trip drive work time long minutes people take takes travel ride",
-      next: ["income", "rent", "roads"],
+      next: ["roads", "transit", "income", "rent"],
     },
   ),
   home(
@@ -3197,7 +3233,7 @@ export const topics: Topic[] = [
     {
       subject: undefined,
       with: "immigrant immigrants born abroad foreign foreigners people immigration",
-      next: ["people", "income"],
+      next: ["biggest", "tax-bill", "people", "income"],
     },
   ),
   home(
@@ -3211,7 +3247,7 @@ export const topics: Topic[] = [
     {
       subject: undefined,
       with: "age old older median people seniors senior elderly retirees retiree young population live",
-      next: ["people", "income"],
+      next: ["home-tax-seniors", "voted", "people", "income"],
     },
     (b) => {
       const [young, old] = ["under_18", "age_65_plus"].map((k) => b.last(homes + k));
@@ -3226,7 +3262,6 @@ export const topics: Topic[] = [
 ];
 export const topicOf = new Map([...topics, ...taxTopics].map((t) => [t.id, t]));
 
-/** What is worth asking first about a place, by its kind. */
 /** What a subject is called in a heading when we don't have it, and no table in subjects.ts names it. */
 export const called: Record<string, string> = {
   "property-tax-why": "the property tax rate",
@@ -3263,47 +3298,51 @@ export const called: Record<string, string> = {
   "vehicle-theft": "the number of vehicle thefts",
   schools: "the number of schools",
 };
+/** What is worth asking first about a place, by its kind, in the order of what people ask for: money, taxes, crime, schools, water and who
+    decides. What is background stands last (site/src/country/civic.ts). */
 export const first: Record<string, string[]> = {
   city: [
+    "biggest",
     "tax-bill",
     "crime",
-    "water",
     "police",
-    "rent",
-    "people",
-    "debt",
-    "biggest",
-    "income",
-    "staff",
-    "unemployment",
+    "per-student",
+    "water",
     "congress",
+    "debt",
+    "staff",
+    "people",
+    "rent",
+    "income",
+    "unemployment",
   ],
   town: [
+    "biggest",
     "tax-bill",
     "crime",
-    "water",
-    "people",
     "roads",
+    "per-student",
+    "water",
+    "congress",
     "debt",
-    "biggest",
+    "staff",
+    "people",
     "income",
     "rent",
-    "staff",
-    "congress",
   ],
   county: [
+    "biggest",
     "tax-bill",
     "property-tax",
-    "biggest",
-    "people",
-    "debt",
     "police",
-    "income",
-    "unemployment",
-    "voted",
     "water",
+    "voted",
+    "debt",
     "governments",
     "staff",
+    "people",
+    "income",
+    "unemployment",
   ],
   school: [
     "students",
@@ -3317,18 +3356,18 @@ export const first: Record<string, string[]> = {
     "debt",
   ],
   state: [
-    "reading",
-    "crime",
-    "graduation",
+    "biggest",
     "tax-bill",
     "taxes",
-    "people",
+    "crime",
+    "reading",
+    "graduation",
     "per-student",
-    "unemployment",
-    "debt",
-    "biggest",
     "water",
+    "debt",
+    "people",
+    "unemployment",
   ],
   district: ["spending", "debt", "staff", "property-tax"],
-  country: ["crime", "reading", "math", "people", "tax-bill", "income", "water"],
+  country: ["crime", "reading", "math", "tax-bill", "water", "people", "income"],
 };

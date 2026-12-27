@@ -8,9 +8,11 @@ const repo = 'https://github.com/pejmanjohn/civic-agent';
 export const site = {
   name: 'civic.sh',
   address: (env.SITE_ADDRESS ?? 'https://civic.sh').replace(/\/$/, ''),
-  /** The mission, under the name on the home page. That this is no government website stands at the foot of every page. */
-  mission: 'An open record of how America is run, built by all of us.',
-  tagline: 'What your city, county, school district and state decide, spend and get done, from their own records.',
+  /** The mission: the headline of the home page, the line beside the name on the others, the title of the tab and the picture of a link.
+      That this is no government website stands at the foot of every page. */
+  mission: 'America, on the record.',
+  /** The one line under it, about what is in there. */
+  tagline: 'What your state, county, city and schools spend, who decides, and how it’s going.',
   description: 'See what your city, county, school district and state decided, what it cost and what came of it, from the official record.',
   repo,
   /** Who signs the site, and one line on why they made it and who pays. Both come from the owner. While they are empty,

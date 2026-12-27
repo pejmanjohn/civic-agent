@@ -201,7 +201,7 @@ function server(env: Env, key: string, connector: boolean, ctx: ExecutionContext
     {
       title: "Compare reported figures",
       description:
-        "Is that a lot? How do we compare? Give place and question, such as {place:'Eugene, Oregon', question:'police spending'}. Finds places like it and says where it stands, who is closest in size, and what can't be compared and why. Add with:[names] to set named places side by side. For the most or least in a state or the country, give question alone, such as 'which Montana counties grew fastest', or kind, state, order and min_size. For exact figures you already have, give items instead: 2 to 8 keys with one measure and category, or measures linked by same_as. With items, inflation:true gives real dollars, per:'resident' divides by people, and keep_up adds ending prices and population.",
+        "Is that a lot? How do we compare? Give place and question, such as {place:'Eugene, Oregon', question:'police spending'}. Finds places like it and says where it stands, who is closest in size, and what can't be compared and why. Add with:[names] to set named places side by side. For the most or least in a state or the country, give question alone, such as 'which Montana counties pay the highest property tax bills', or kind, state, order and min_size. For exact figures you already have, give items instead: 2 to 8 keys with one measure and category, or measures linked by same_as. With items, inflation:true gives real dollars, per:'resident' divides by people, and keep_up adds ending prices and population.",
       annotations,
       inputSchema: compareInput,
     },

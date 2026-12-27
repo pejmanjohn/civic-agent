@@ -34,6 +34,7 @@ import { itemOn, taxQuestion, taxRules } from "./taxes.ts";
 import { both, inLegislature, legislature } from "./legislature.ts";
 import { nothing as gone } from "./steady.ts";
 import { told as toldOf, unsureLine } from "./unsure.ts";
+import { background, factId } from "../../site/src/country/civic.ts";
 import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 
 const records = [
@@ -88,6 +89,7 @@ type SourceNote = { measure: string; category: string; period: string; note: str
 type Fact = {
   topic?: string;
   id: string;
+  rule?: string;
   record: string;
   question: string;
   say: string;
@@ -266,7 +268,15 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
     /capital|spen[dt]|revenue|income|street|road|highway|hospital|construction|rent|average|avg|crime|shooting|murder|homicide|fees|jail|insurance|poverty|mortgage|rent burden|rent and|housing|broadband|birth|abroad|commute|transit|trip to work|instruction|margin|uninsured|homeowners/i.test(
       query,
     );
-  const facts = [...factsOf<Fact>(row, card), ...((card.facts ?? []) as Fact[])]
+  const fits = [...factsOf<Fact>(row, card), ...((card.facts ?? []) as Fact[])]
+    .filter((f) => !filter || !record || f.record === record)
+    .filter((f) => f.id !== "congress" || !query || aboutCongress(query))
+    .filter((f) => !year || f.say.includes(year.replace("FY", "")))
+    .sort((a, b) => factScore(b) - factScore(a));
+  // Without a question nothing is nearer than the rest, so something civic is said first, and then what the page is known by.
+  const civic = query ? undefined : fits.find((f) => !background(factId(f)));
+  const facts = [...(civic ? [civic] : []), ...fits.filter((f) => f !== civic)]
+    .slice(0, 2)
     .map(({ id, record, topic, question, say, through, source, by, url, label, beside, unknown, add }) => ({
       id,
       record,
@@ -281,12 +291,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
       beside,
       unknown,
       add,
-    }))
-    .filter((f) => !filter || !record || f.record === record)
-    .filter((f) => f.id !== "congress" || !query || aboutCongress(query))
-    .filter((f) => !year || f.say.includes(year.replace("FY", "")))
-    .sort((a, b) => factScore(b) - factScore(a))
-    .slice(0, 2);
+    }));
   const covered =
     facts.length > 0 &&
     (!query ||

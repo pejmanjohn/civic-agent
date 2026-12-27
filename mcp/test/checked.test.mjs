@@ -7,6 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { topicOf } from "../src/asks.ts";
 import { open } from "../src/book.ts";
+import { lookUp } from "../src/find.ts";
 import { tell } from "../src/straight.ts";
 import { defined, notInRows, told as toldTo, unsure, unsureLine } from "../src/unsure.ts";
 import { Amount, amountOf, caution, middleOf, rough, trust, weaker } from "../../site/src/country/checked.ts";
@@ -140,6 +141,14 @@ test("where another count disagrees, ours goes: the state's own number stands th
   assert.equal(total.say, "**$1,500** for each resident, or $60 million, in the year ending June 2025, by the state’s own count.");
   assert.match(total.line, /the one of the Michigan Department of Treasury\.$/);
   assert.equal(total.is.measure_id, "mi/spending/spending");
+  // The reply holds the state's own $64,000,000, too. Two totals for one year need a word on why, and no single figure is ours.
+  assert.equal(total.is.worked_out, "The state’s file has $64,000,000 in all. The answer leaves out $4,000,000 of money moved to other accounts.");
+  assert.equal(lookUp(total.is), undefined);
+  // Michigan's file doesn't count people, so nobody is sent to divide by them there.
+  const flint = await ask("mi/flint", "police");
+  assert.equal(flint.is.per, "resident");
+  assert.deepEqual(lookUp(flint.is).arguments, { government_id: "mi/flint", measure_id: "mi/spending/police", category: "", period_type: "fiscal_year", period: "FY2025" });
+  assert.equal(lookUp((await ask("mi/allen-park", "parks")).is).arguments.per, "resident");
   // "What does Albion spend the most on?" got everything it spent, by the state's count. That answers another question.
   assert.match((await ask("mi/albion", "spending")).say, /by the state’s own count\.$/);
   const albion = await ask("mi/albion", "biggest");

@@ -129,14 +129,16 @@ test("a change in how everybody is counted comes with every place, and 2017 is n
   const found = await call("find_data", { query: "How much does Medford, Oregon spend on police?" });
   assert.ok(found.source_notes.some((n) => n.kind === "series_break"));
 });
-test("a place's first fact is the one its page opens with", async () => {
+test("a place's facts have the sentence that its page is known by, and what is civic before it", async () => {
   const { facts } = await call("place", { place: "or/bend" });
-  assert.equal(facts[0].id, "opening");
-  assert.deepEqual([facts[0].add, facts[0].unknown], ["budget", "What the change means for its budget."]);
+  // It says how many people came, and nobody in office decides that.
+  assert.deepEqual(facts.map((f) => f.id), ["police", "opening"]);
+  const [, opening] = facts;
+  assert.deepEqual([opening.add, opening.unknown], ["budget", "What the change means for its budget."]);
   const next = await (
     await fetch(new URL("/next/or/bend?look=1", url), { headers: { "CF-Connecting-IP": "10.4.1.1" } })
   ).json();
-  assert.equal(next.say, facts[0].say);
+  assert.equal(next.say, opening.say);
 });
 test("nobody is told that a city, county or school district is a government", async () => {
   const said = [];

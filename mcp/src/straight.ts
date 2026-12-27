@@ -1,6 +1,6 @@
 import { linkTo as pageLink } from "../../site/src/country/send.ts";
 import { whose } from "./also.ts";
-import { plainYear, topicOf, topics, first, utilitySpending, type Said, type Topic } from "./asks.ts";
+import { plainYear, topicOf, topics, first, spendingWithout, utilitySpending, type Said, type Topic } from "./asks.ts";
 import { open, type Book } from "./book.ts";
 import { cardFor } from "./cards.ts";
 import { asksChange } from "./change.ts";
@@ -10,7 +10,7 @@ import type { Databases } from "./data.ts";
 import { guard, rules } from "./guard.ts";
 import { mainCounty, locate, normalize, teachIn, type Place, type Resolution, ranBy } from "./lookup.ts";
 import { anywhere, doorOf, type Door } from "./offices.ts";
-import { onUtilities, withoutThem } from "./own-spending.ts";
+import { onlyUtilities, onPower, onUtilities, stillIn, withoutThem } from "./own-spending.ts";
 import { subjects, type Kind, type Subject } from "./subjects.ts";
 import { asksPlan, itemOn, rateItem, planTopic, topicFor, type Asked as AboutTax } from "./taxes.ts";
 import { unheld, type Unheld } from "./unheld.ts";
@@ -48,6 +48,8 @@ export type Is = {
   unit?: string;
   /** In words: "in all, for each student" or "only police, for each resident". */
   covers: string;
+  /** How it comes from more than one line of the file. Then no single figure is this number. */
+  worked_out?: string;
   inflation?: boolean;
 };
 export type Told = Omit<Said, "f" | "shown" | "per" | "covers" | "at"> & {
@@ -228,7 +230,7 @@ function valueOf(told: number | Amount): Pick<Is, "value" | "about" | "careful">
   return typeof kept === "number" ? { value: kept } : kept;
 }
 function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain): Told {
-  const { f, shown, per, at, covers: _, ...s } = said;
+  const { f, shown, per, at, covers: _, worked_out, ...s } = said;
   const source = f && !said.source && b.source(f.measure);
   const asked = b.asked?.said;
   // A year that was asked for and isn't there comes first.
@@ -284,6 +286,7 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
       ...(plain?.inflation && { inflation }),
       // New York City's schools are a line of their own in the file, and all of what was asked.
       covers: words(said, !f?.category || f.category === b.system),
+      ...(worked_out && { worked_out }),
     },
     link: b.main ? linkTo(b.id, askId(topic, aspect)) : "",
     ...(source && {
@@ -974,12 +977,22 @@ export function about(query: string, found: Resolution, { law = true, few = fals
     ? { names, plain, ...read }
     : { names, plain, ...read, topic: undefined, leftover: [], no: oneSchools };
 }
+/** What a school district plans to raise is for one school year. Somebody who asks about 2024 or 2029 hears that first, and got the plan
+    for 2026-27 without a word. Here, because a question gets to that plan in more than one way. */
+export function ofItsYear(s: Straight | undefined): Straight | undefined {
+  const [t, asked] = [s?.told, s?.plain?.period];
+  if (!s || !t?.as_of || !asked || t.topic.id !== planTopic.id) return s;
+  const [first, last] = t.as_of.split("-");
+  if ([t.as_of, first, last && first.slice(0, 2) + last].includes(asked.year)) return s;
+  const instead = `We don’t have a plan for ${asked.said}. This one is for ${t.as_of}.`;
+  return { ...s, told: { ...t, instead: [instead, t.instead].filter(Boolean).join(" "), is: { ...t.is, period_asked: asked.said } } };
+}
 export async function straight(
   env: Databases,
   query: string,
   asked: Asked = {},
 ): Promise<Straight | undefined> {
-  const s = await read(env, query, asked);
+  const s = ofItsYear(await read(env, query, asked));
   const runs = [ranBy(s?.located), s?.runs].filter(Boolean).join(" ");
   return s && { ...s, ...(runs && { runs }) };
 }
@@ -1003,13 +1016,25 @@ async function read(env: Databases, query: string, asked: Asked): Promise<Straig
       : await locate(env.DB_us, there);
   const found = asked.id ? located : await inCounty(env, query, located);
   const sure = found.places[0];
-  const whole = sure?.id.startsWith("wa/") && ["city", "county", ""].includes(sure.kind) ? withoutThem(query) : undefined;
-  if (whole) return read(env, whole, asked);
-  if (sure?.id.startsWith("wa/") && onUtilities(query)) {
-    const told = await forPlace(env, sure.id, utilitySpending, "level", { plain: about(there, found).plain });
-    if (told?.told) return { ...told, others: othersOf(found), located: found, plain: about(there, found).plain };
+  const less = sure && !sure.id.includes("/schools/") ? withoutThem(query) : undefined;
+  if (less) {
+    if (sure.id.startsWith("wa/")) {
+      const { plain } = about(aboutWhere(less.rest), found);
+      const told = await forPlace(env, sure.id, spendingWithout(less.lines), "level", { plain });
+      if (told?.told) return { ...told, others: othersOf(found), located: found, plain };
+    }
+    const s = await read(env, less.rest, asked);
+    const { value, about: roughly, careful } = s?.told?.is ?? {};
+    const still = (value !== undefined || roughly || careful) && stillIn(less.names, s!.told!.line);
+    return still ? { ...s!, told: { ...s!.told!, instead: [still, s!.told!.instead].filter(Boolean).join(" ") } } : s;
   }
   let meant = about(there, found);
+  // "Seattle utilities" is only the name and the word.
+  const power = onPower(query);
+  if (sure?.id.startsWith("wa/") && (power || onUtilities(query) || onlyUtilities(meant.text))) {
+    const told = await forPlace(env, sure.id, utilitySpending(power), "level", { plain: meant.plain });
+    if (told?.told) return { ...told, others: othersOf(found), located: found, plain: meant.plain };
+  }
   let { plain } = meant;
   const { names } = meant;
   // "How much is the Wantagh school tax levy going up": the district's own plan says it, before the reasons why a bill can rise.

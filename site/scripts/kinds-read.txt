@@ -369,14 +369,19 @@ answer debt-compared | More than most.
 answer debt-compared | No national record has this number for X.
 answer debt-compared | That is close to the middle of # U.S. places of similar size.
 answer debt-compared | That is close to the middle of # X places of similar size.
+answer debt-compared | That is close to the middle of the other # states.
 answer debt-compared | That is less than # of # U.S. places of similar size.
 answer debt-compared | That is less than # of # X places of similar size.
 answer debt-compared | That is less than # of the # U.S. places closest in size.
+answer debt-compared | That is less than # of the other # states.
 answer debt-compared | That is less than all # X places of similar size.
+answer debt-compared | That is less than all of the other # states.
 answer debt-compared | That is more than # of # U.S. places of similar size.
 answer debt-compared | That is more than # of # X places of similar size.
+answer debt-compared | That is more than # of the other # states.
 answer debt-compared | That is more than all # U.S. places of similar size.
 answer debt-compared | That is more than all # X places of similar size.
+answer debt-compared | That is more than all of the other # states.
 answer debt-compared | The Census Bureau counts residents inside today's borders, so the money of that year can't be divided by them.
 answer debt-compared | The Census Bureau filled in most of this number itself, so it describes places like this one, not this one.
 answer debt-compared | The Census Bureau's file for that year and the one before it don't fit together here, so we don't compare it.
@@ -397,6 +402,8 @@ answer debt-over-time | Between them: $# in #.
 answer debt-over-time | Debt at the end of the year
 answer debt-over-time | Debt at the end of the year, in # dollars
 answer debt-over-time | Does X owe more or less than before?
+answer debt-over-time | Does X' state government owe more or less than before?
+answer debt-over-time | Does X's state government owe more or less than before?
 answer debt-over-time | It goes up and down.
 answer debt-over-time | It was $#, and $# before.
 answer debt-over-time | Less.
@@ -418,6 +425,7 @@ answer governments | How many public bodies tax or serve people in X?
 answer governments | That is # cities, villages and boroughs and # special districts.
 answer governments | That is # cities, villages and boroughs, # school and college districts and # special districts.
 answer governments | That is # cities, villages and boroughs, # school and college districts, # special districts and # towns and townships.
+answer governments | That is # school and college districts and # special districts.
 answer graduation | #% graduated in four years, in the class of #.
 answer graduation | Each state sets its own rules for a diploma.
 answer graduation | How many students in X finish high school?
@@ -432,12 +440,14 @@ answer graduation-compared | Close to the middle.
 answer graduation-compared | Each state sets its own rules for a diploma.
 answer graduation-compared | How does X compare on graduation?
 answer graduation-compared | In the class of #.
+answer graduation-compared | No national record has this number for X.
 answer graduation-compared | Students who graduate in four years
 answer graduation-compared | That is a higher share than # of the other # states.
 answer graduation-compared | That is a higher share than all of the other # states.
 answer graduation-compared | That is a lower share than # of the other # states.
 answer graduation-compared | That is a lower share than all of the other # states.
 answer graduation-compared | That is close to the middle of the other # states.
+answer graduation-compared | We can't compare it fairly.
 answer home-value | $#, for the middle home, by what owners think.
 answer home-value | For all of X it is $#.
 answer home-value | People told a survey from # to #.
@@ -768,9 +778,11 @@ answer per-student-compared | Pay and living costs differ from one region to the
 answer per-student-compared | Spending for each student
 answer per-student-compared | That is close to the middle of # U.S. places of similar size.
 answer per-student-compared | That is close to the middle of # X places of similar size.
+answer per-student-compared | That is close to the middle of # X school systems of similar size.
 answer per-student-compared | That is close to the middle of the other # states.
 answer per-student-compared | That is less than # of # U.S. places of similar size.
 answer per-student-compared | That is less than # of # X places of similar size.
+answer per-student-compared | That is less than # of # X school systems of similar size.
 answer per-student-compared | That is less than # of the other # states.
 answer per-student-compared | That is less than all # X places of similar size.
 answer per-student-compared | That is less than all of the other # states.
@@ -1447,6 +1459,23 @@ answer reading | Tests before that can't stand beside these.
 answer reading | The country's average was #.
 answer reading | The scale ends at #.
 answer reading | Worse.
+answer reading-compared | #, and # is the middle of # like it.
+answer reading-compared | A gap of two or three points can be chance.
+answer reading-compared | Close to the middle.
+answer reading-compared | Fourth-grade reading scores
+answer reading-compared | How does X compare on fourth-grade reading scores?
+answer reading-compared | In #.
+answer reading-compared | That is close to the middle of the other # states.
+answer reading-compared | That is higher than # of the other # states.
+answer reading-compared | The survey can't tell it apart from the middle one.
+answer reading-over-time | Are students in X doing better in reading?
+answer reading-over-time | Fourth graders scored # in #, and # in #.
+answer reading-over-time | Fourth-grade reading score
+answer reading-over-time | It is a test that a sample of students takes.
+answer reading-over-time | No district or school gets a score from it.
+answer reading-over-time | The country's average was #.
+answer reading-over-time | The scale ends at #.
+answer reading-over-time | Worse.
 answer receipt | All property tax in the county, not one home's bill.
 answer receipt | All property tax in the state.
 answer receipt | An average home in this area.
@@ -1637,6 +1666,7 @@ answer spending | It includes schools and hospitals and health care, which many 
 answer spending | It includes schools, which many places don't pay for.
 answer spending | Its count of jobs doesn't fit this: $# of pay in Month #, which would be $# a year.
 answer spending | Leaves out transfers between funds, and water, sewer and other services run on fees.
+answer spending | Money moved between accounts isn't.
 answer spending | Money the township spent in X
 answer spending | Nobody has checked that count for school districts.
 answer spending | Of # county totals this high that somebody checked, # were off by a quarter or more.

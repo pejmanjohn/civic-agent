@@ -5,6 +5,7 @@ import { order, thing } from './records.ts';
 import { against, alike, answered, best, dated, numbers, type Num } from './numbers.ts';
 import { documents, firstOf, rows, type Row } from './rows.ts';
 import { against as beside, MINE, ofThe, passed, slip, slipOf, spendsOf, spent, whose as says, worked, type Slip } from './receipt.ts';
+import { background, civicFirst } from './civic.ts';
 import { linkTo, sendThis } from './send.ts';
 import type { Pictured } from './sharepic.ts';
 import { thisWeek, weekHtml, type Facts } from './council-words.ts';
@@ -72,13 +73,14 @@ const listed = (all: Named[]) => { const each = all.map((p) => link(p.id, p.name
 
 /* How a page without records opens. Where something stands out that people wouldn't guess, with that sentence, from
    engine/opening.py. Everywhere else with the number that is furthest from places like it. With no number at all, with
-   the question its own records would answer. */
-const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/, STANDS_OUT = new Set(['people', 'runs']), MUCH = 10;
+   the question its own records would answer. How many people came or left opens a page only where nothing civic can. */
+const YEAR = / in the year ending (\w+ \d{4})(?=[.,])/, MUCH = 10;
 function opens(v: View): Fact | undefined {
   const first = v.news.length ? undefined : v.facts.find((f) => f.id === 'opening');
   /* A few percent more or fewer people is no news to the people who live there. */
   if (first?.rule === 'people' && Number.parseFloat(first.short) < MUCH) return undefined;
-  return first && (STANDS_OUT.has(first.rule ?? '') || !best(numbers(v.card, v.facts, v.does))) && first.through >= '2020' ? first : undefined;
+  const n = best(numbers(v.card, v.facts, v.does));
+  return first && (first.rule === 'runs' || !n || (first.rule === 'people' && background(n.id))) && first.through >= '2020' ? first : undefined;
 }
 const leading = (v: View): Num | undefined => (v.news.length || opens(v) ? undefined : best(numbers(v.card, v.facts, v.does)));
 /** "It spent 36 cents of every dollar on electricity or gas": the name is in the question already. A long sentence stops at its first turn, and the rest goes under it. */
@@ -212,7 +214,7 @@ function asks(v: View, near: Near): string {
   const lead = opened(v, near), quiet = { ...v, news: [] }, next = printed(v) && !opens(quiet) ? leading(quiet)?.id : undefined, told = every(v, lead).filter((r) => lead !== 'spending' || r.id !== 'biggest'), all = [...documents(v), ...every(v)];
   if (!told.length && !all.length) return '';
   /* The number that would open the page without a receipt stands first. */
-  const rate = rateRow(v, near), shown = [...rate, ...firstOf(told.toSorted((a, b) => Number(b.id === next) - Number(a.id === next)), SHOWN - rate.length)], seen = new Set(shown.map((r) => r.id)), others = all.filter((r) => !seen.has(r.id)), more = others.length > Number(!!lead);
+  const rate = rateRow(v, near), shown = [...rate, ...firstOf(civicFirst(told.toSorted((a, b) => Number(b.id === next) - Number(a.id === next)), (r) => r.id), SHOWN - rate.length)], seen = new Set(shown.map((r) => r.id)), others = all.filter((r) => !seen.has(r.id)), more = others.length > Number(!!lead);
   return `${shown.length ? `<h2>Ask about ${esc(v.card.name)}</h2><ul class="rows3">${shown.map(row).join('')}</ul>` : ''}${more ? `<details class="fold"><summary>More about ${esc(v.card.name)} (${others.length})</summary><ul class="rows3">${others.map(row).join('')}</ul>${paper && paper.receipt.of !== 'town' ? `<div class="about-bill">${aboutBill(v, paper)}</div>` : ''}</details>` : ''}`;
 }
 

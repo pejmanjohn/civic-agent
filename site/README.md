@@ -100,6 +100,7 @@ The same drawing stands on a state's page (`<StateMap id name />`) and on a coun
 | `votes.ts` | Who voted how, read out of an entry's words, and the grid every vote record has |
 | `council.ts` | A council from its three folders: meetings, votes and members, and the pictures and lines made of them. Not for the Worker |
 | `council-words.ts` | The sentences about a council that depend on the day. Runs in the build and in the browser |
+| `civic.ts` | Which subjects are background, such as rent, income and how many people there are. They never stand before something civic, on a page, in the box or in the MCP, unless somebody asks for them. `mcp/test/civic.test.mjs` holds that. Runs in both |
 | `rows.ts` | The questions people ask about a place, each answered in a line, and the way to the page of its answer. Runs in both |
 | `twelve.ts` | What isn't here yet, the one line that asks for it, and the people behind what is. Runs in both |
 | `credits.ts` `reads.ts` | Who added and who read each record, from `added_by` and from the `ledger` branch. Set `CIVIC_LEDGER` to its folder |

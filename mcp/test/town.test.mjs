@@ -106,7 +106,7 @@ test("the picture can be counted, and each dark window leads to what is missing"
 
 test("a building stands without its spending, and asks for it", () => {
   const html = page("2026-12-26");
-  assert.match(html, /<b>City hall<\/b> <span class="num1">1 of 8<\/span> <small class="pho">answers<\/small>/);
+  assert.match(html, /<b>City hall<\/b> <span class="num1">1 of 9<\/span> <small class="pho">answers<\/small>/);
   assert.match(html, /id="no-spending"><b>What did the city spend its money on\?/);
   const spent = page("2026-12-26", {
     own: { a: [...own().a, ["spending", "**$64.8 million** in 2024.", "2024", "The auditor", "", "$2,509"]] },
@@ -172,7 +172,7 @@ test("what people brought for a place stands first, and its own news opens the p
   assert.match(html, /Brought by @a\./);
   assert.match(html, /<b>Money<\/b> <span>Its own budget<\/span>/);
   assert.doesNotMatch(html, /id="no-budget"/);
-  assert.match(html, /<b>City hall<\/b> <span class="num1">2 of 8<\/span>/);
+  assert.match(html, /<b>City hall<\/b> <span class="num1">2 of 9<\/span>/);
 });
 
 test("nobody is asked for what somebody else keeps, and the page leads there", () => {
@@ -213,9 +213,9 @@ test("a damaged line is no line, and the page is drawn from the tables", async (
 });
 
 test("each building says by name what isn't there, and the list below asks it in full", () => {
-  const html = page("2026-12-26"), line = (room) => new RegExp(`data-room="${room}".*?<p class="none1"><i></i><span>([^<]*)`, "s").exec(html)?.[1];
-  assert.equal(line("hall"), "Not here yet: the council, spending, the budget, meetings, votes, debt and election results");
-  assert.equal(line("homes"), "Not here yet: building permits");
+  const html = page("2026-12-26"), line = (room) => /<p class="none1"><i><\/i><span>([^<]*)/.exec(new RegExp(`data-room="${room}".*?</section>`, "s").exec(html)[0])?.[1];
+  assert.equal(line("hall"), "Not here yet: the council, spending, the budget, meetings, votes, debt, election results and building permits");
+  assert.equal(line("taxes"), undefined);
   assert.match(html, /<li id="no-council">/);
   const loud = view("2026-12-26");
   assert.match(townSlots({ ...loud, card: { ...loud.card, website: "HTTPS://WWW.SOMEWHERE.ORG/" } }).town, />Search somewhere\.org</);
@@ -229,6 +229,52 @@ test("each building says by name what isn't there, and the list below asks it in
   // Nobody finishes high school in a district for young children.
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, does: "Elementary Only" } }).town, /no-graduation/);
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, none: taught.none.filter((q) => q !== "math") } }).town, /no-tests/, "one of the two results is enough");
+});
+
+test("who decides stands first and is open, then what they charge, and what the market decides stands last", () => {
+  const rooms = (html) => [...html.matchAll(/<input type="radio" name="room" value="([a-z]+)"[^>]*?( checked)?>/g)].map(([, id, open]) => id + (open ? " open" : ""));
+  const more = [["voted", "**70%** of adult citizens voted in November 2024.", "November 2024", by, "65%", "", "", ""], ["tax-bill", "**$4,880** a year, for a typical homeowner.", span, by, "$4,093", "", "", ""]];
+  const html = page("2026-12-26", { own: { a: [...own().a, ...more] } }), room = (id) => new RegExp(`data-room="${id}".*?</section>`, "s").exec(html)[0];
+  assert.deepEqual(rooms(html), ["hall open", "taxes", "police", "water", "people"]);
+  assert.match(html, /<b>Taxes<\/b> <span class="num1">\$4,880<\/span> <small class="pho">property<\/small> <small class="pho">tax<\/small>/);
+  assert.match(html, /<b>People<\/b> <span class="num1">20,000<\/span> <small class="pho">live here<\/small>/);
+  for (const id of ["rent", "home-value", "own-home"]) { assert.ok(room("people").includes(`/ask/${id}"`), id); assert.ok(!room("taxes").includes(`/ask/${id}"`), id); }
+  assert.ok(room("taxes").includes('/ask/sales-tax"'));
+  assert.ok(room("hall").indexOf("/ask/voted") < room("hall").indexOf("Not here yet"), "the answers come before what isn't there");
+  // A school district is about its schools.
+  const school = townSlots({ card: card({ id: "wa/schools/somewhere", kind: "school" }), today: "2026-12-26", own: own({ c: undefined, a: [["students", "**900** in fall 2025.", "fall 2025", by, "", "", "", ""], ["schools", "**3** in fall 2025.", "fall 2025", by, "", "", "", ""], ["people", "**9,000** in July 2025.", "July 2025", by, "", "", "", ""], more[1]], none: [] }) }).town;
+  assert.deepEqual(rooms(school), ["schools open", "taxes", "people"]);
+});
+
+test("the line on top is what somebody in office answers for, fair to the town, and says whose number it is", () => {
+  const none = { soon: undefined }, line = (id, here, state, until = "") => [id, `**${here}** of something.`, "2025", by, state, "", "", until];
+  const top = (a, more = {}, day = "2026-12-26") => one({ ...view(day, { own: { ...none, a: [...own().a.filter((l) => l[0] !== "sales-tax"), ...a], ...more.own } }), ...more.lines })?.say;
+  assert.equal(top([]), "**20,000** people live here.", "never the rent or what a home is worth");
+  assert.equal(top([line("tax-bill", "$1,673", "$2,822")]), "The typical property tax here is **$1,673** a year. In all of Washington it is $2,822.");
+  assert.match(top([line("tax-bill", "$10,000 or more", "$4,556")]), /is \*\*\$10,000 or more\*\* a year/);
+  assert.match(top([line("tax-bill", "$2,900", "$2,822"), line("crime-rate", "1.9", "3.1")]), /^There were \*\*1\.9\*\* violent crimes here/);
+  assert.match(top([line("tax-bill", "$2,900", "$2,822"), line("crime-rate", "12.2", "2.8"), line("property-crime-rate", "39", "14")]), /property tax/, "more crime than elsewhere doesn't open a page");
+  // What is the district's or the county's has their name.
+  const names = [{ id: "wa/some-county", name: "Some County" }, { id: "wa/schools/somewhere", name: "Somewhere Schools" }], far = (a) => ({ a, none: [], names: [], state: "Washington" });
+  const lines = { schools: far([line("per-student", "$20,000", "$10,000"), line("math", "20%", "43%")]), county: far([line("voted", "76%", "69%"), line("tax-bill", "$9,000", "$4,000")]) };
+  assert.match(top([], { own: { s: "wa/schools/somewhere", names }, lines }), /^Somewhere Schools spend \*\*\$20,000\*\* on each student\./);
+  assert.match(top([], { own: { names }, lines: { county: lines.county } }), /^\*\*76%\*\* of adult citizens in Some County voted in 2025\./, "and the county's tax bill isn't the town's");
+  // A rate that is over isn't told any more.
+  const rate = ["sales-tax", "The sales tax in Somewhere, Washington, state and local together, is **10.3%**. It goes to 10.41% on January 1, 2027.", "2026", "The state", "", "", "", "2026-12-31"];
+  assert.equal(top([rate]), "The sales tax here is **10.3%**.");
+  assert.equal(top([rate], {}, "2027-01-01"), "**20,000** people live here.");
+  assert.equal(top([["sales-tax", "**5.5%**, and cities can add up to 2%.", "2026", "The state", "", "", "", ""]]), "**20,000** people live here.", "the state's rate isn't the town's");
+});
+
+test("a county that runs a few schools itself doesn't speak for all of them", () => {
+  const line = (id, say, state = "") => [id, say, "fall 2025", by, state, "", "", ""];
+  const v = (students) => ({ card: card({ id: "wa/some-county", kind: "county", name: "Some County" }), today: "2026-12-26", own: own({ c: undefined, soon: undefined, names: [], a: [line("people", "**5,000,000** in July 2025."), line("students", `**${students}** in fall 2025, in 4 public schools.`), line("per-student", "**$21,769** in the 2023-24 school year.", "$12,895")] }) });
+  const few = townSlots(v("299")).town, all = townSlots(v("800,000")).town;
+  assert.match(few, /<h2>The few schools that the county runs<\/h2><p class="of1">School districts run most of the others\.<\/p>/);
+  assert.match(few, /<b>Schools<\/b> <span class="num1">299<\/span> <small class="pho">students<\/small>/);
+  assert.match(one(v("299")).say, /people live here/);
+  assert.match(all, /<h2>The schools<\/h2>/);
+  assert.match(one(v("800,000")).say, /^The schools here spend \*\*\$21,769\*\* on each student\./);
 });
 
 test("a name is missing only where /ask was asked and had no answer", () => {

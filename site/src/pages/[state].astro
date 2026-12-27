@@ -3,6 +3,7 @@
 import { grouped, quickParts } from '../answers.ts';
 import PlacePage from '../components/country/PlacePage.astro';
 import StateMap from '../components/country/StateMap.astro';
+import { civicFirst } from '../country/civic.ts';
 import { card as cardOf, db, dots, rows, states, type Dot } from '../country/db.ts';
 import { near } from '../country/near.ts';
 import { order, thing } from '../country/records.ts';
@@ -38,9 +39,8 @@ const big = (cities.length ? cities : towns).slice(0, own ? 3 : 4), what = count
 
 /* ---------- what people ask ---------- */
 const lines = stateLines(id).filter((l) => l.slug !== 'are-students-doing-better' || !kids).map((l): Row => ({ id: l.slug, question: l.question, answer: lead(l.say, 14)[0], when: '', href: `/us/answers/${l.slug}` }));
-/* Whether its towns grow is told by a national answer and by no fact, so it stands among the three. */
-const told = facts(v), growing = lines.find((l) => l.id === 'is-my-town-shrinking'), crime = told.find((r) => r.id === 'crime'), spends = told.find((r) => r.id === 'spending');
-const three = own ? own.next.map(said) : [crime, growing, spends, ...told].filter((r, i, a): r is Row => !!r && a.indexOf(r) === i).slice(0, 3), all = [...documents(v), ...told, ...lines].filter((r) => !three.includes(r)), answers = own ? grouped().reduce((n, g) => n + g.answers.length, 0) : 0;
+const told = civicFirst([...facts(v), ...lines], (r) => r.id);
+const three = own ? own.next.map(said) : told.slice(0, 3), all = [...documents(v), ...told].filter((r) => !three.includes(r)), answers = own ? grouped().reduce((n, g) => n + g.answers.length, 0) : 0;
 const asks = `<h2>Ask about ${esc(name)}</h2><ul class="rows3">${three.map(row).join('')}</ul>${own ? `<p class="ways"><a href="/${id}/answers">All ${answers} answers about ${esc(name)}</a></p>` : ''}<details class="fold"><summary>More about ${esc(name)} (${all.length})</summary><ul class="rows3">${all.map(row).join('')}${own ? own.more.map((m) => `<li><a href="${m.href}"><span class="a">${m.label}</span></a></li>`).join('') : ''}</ul></details>`;
 
 /* ---------- what is missing ---------- */

@@ -4,6 +4,7 @@
    2. No answer, no bar and no line of a state's file on the page says what the page calls missing.
    3. An answer or a bar that comes from another body has its name in it. Only a school district stands once, over its building. And whoever runs the schools
       is in one of the place's counties: a state can have five towns of one name.
+      The line on top has the name, too, and is about something that somebody in office decided, pays for or answers for.
    4. The number under City hall stands in the open building, too, with what is in it.
    5. A bar for a share is as long as the share, and none is over 100%.
    Then it asks /ask, at its own address, for what the pages call missing. No answer may come. It asks for every fifth place, which finds whatever is wrong in a
@@ -68,6 +69,9 @@ function read(id, html, counts, wrong) {
     if (/of adult citizens voted|have no job/.test(label) && !from.includes(id) && from.length && !/ in the /.test(label)) wrong(`"${plain(label)}" doesn't say whose number that is`);
     if (room === 'schools' && from.length && !/ answers$/.test(label) && from.every((x) => x !== id && !x.includes('/schools/')) && !/ in the /.test(label)) wrong(`"${plain(label)}" doesn't say whose number that is`);
   }
+  const [, from, says] = /<p class="say1"><a href="\/([^"]+)\/ask\/[^"]+">(.*?)<\/a>/.exec(html) ?? [];
+  if (from && from !== id && !plain(says).toLowerCase().includes(names.get(from).toLowerCase())) wrong(`it opens with "${plain(says)}", which is ${names.get(from)}'s and doesn't say so`);
+  if (/\/ask\/(?:rent|home-value|own-home|income|commute)"/.test(/<p class="say1">.*?<\/p>/s.exec(html)?.[0] ?? '')) wrong(`it opens with "${plain(says)}", which nobody in office decided`);
   counts.names += missing.length;
   return missing;
 }
@@ -104,7 +108,7 @@ async function work(state) {
     const a = await at(path);
     counts.asked++;
     if (a === undefined || a === 'busy') bad.push(`${path}: there is no such address`);
-    else if (a.kind === 'answer' && !/^We (?:can’t say|don’t (?:know|have))/.test(a.say)) bad.push(`${path} is called missing and says "${a.say.slice(0, 90)}"`);
+    else if (a.kind === 'answer' && !/^We (?:can’t say|don’t (?:know|have))|^These records can’t say\.$/.test(a.say)) bad.push(`${path} is called missing and says "${a.say.slice(0, 90)}"`);
   }
   process.send({ counts, bad });
 }

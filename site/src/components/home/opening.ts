@@ -4,6 +4,7 @@
    scripts/check-first.mjs reads every one. */
 import { quickParts } from '../../answers.ts';
 import type { Answer } from '../../country/answer.ts';
+import { civicFirst } from '../../country/civic.ts';
 import { rows, states } from '../../country/db.ts';
 import { wayOfBoth, wayOfCounts, wayOfPeople, wordFor } from '../../country/sure.ts';
 import { called, its, num } from '../../country/words.ts';
@@ -80,8 +81,8 @@ export function worth(): Record<string, { say: string; link: string }> {
     const [then, now] = [...c.line!.matchAll(/([\d,]+) (?:then|now)/g)].map((m) => Number(m[1].replaceAll(',', '')));
     return c.subject === 'crime' ? `${its(name)} violent crime is ${way === 'more' ? 'up' : 'down'} ${n}% since ${since}.` : c.subject === 'people-over-time' ? `${name} has ${num(Math.abs(now - then))} ${way} people than in ${since}.` : `${its(name)} ${c.place.id === 'dc' ? 'public schools have' : 'school district has'} ${n}% ${way} students than in ${since}.`;
   };
-  const fair = (c: Choice) => !c.jumped && !c.place.id.startsWith('wa/');
-  const lines = states().flatMap((s) => { const c = choices().find((x) => x.place.id.split('/')[0] === s.id && fair(x)); return c ? [[s.id, { say: short(c), link: c.link }]] : []; });
+  const fair = (c: Choice) => !c.jumped && !c.place.id.startsWith('wa/'), ranked = civicFirst(choices(), (c) => c.subject.replace('-over-time', ''));
+  const lines = states().flatMap((s) => { const c = ranked.find((x) => x.place.id.split('/')[0] === s.id && fair(x)); return c ? [[s.id, { say: short(c), link: c.link }]] : []; });
   /* The answers about Washington use the state's own counts and not the national ones above. It has the line its own page
      leads with. */
   const deficit = quickParts(answer(DEFICIT)).map((p) => p.text).join('').replace(/^It /, 'The state ');

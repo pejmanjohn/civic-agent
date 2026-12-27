@@ -32,6 +32,9 @@ export const short = (l: Lit) => l[1].replace(/ (?:That term ends|Those terms en
 const counties = (v: TownView) => v.own.names.filter((n) => !n.id.includes('/schools/')), districts = (v: TownView) => v.own.names.filter((n) => n.id.includes('/schools/'));
 /** Who runs its schools, when that is no school district: a county, in Maryland and four other states. Its numbers are for all of it, so its name stands with every one of them. */
 const system = (v: TownView): Named | undefined => (v.own.s && !v.own.s.includes('/schools/') ? v.own.names.find((n) => n.id === v.own.s) : undefined);
+/** A county that runs only a few schools itself: Harris County, Texas has 299 students of its own among five million people, and districts have all the others. What it
+    spends on each says nothing about the schools there. In the counties that do run the schools, 4 in 100 people or more are students. */
+const runsFew = ({ card, own }: TownView): boolean => { const [students, people] = ['students', 'people'].map((id) => value(bold(own.a.find((l) => l[0] === id)?.[1] ?? ''))); return card.kind === 'county' && !!students && !!people && students / people < 0.03; };
 /** The body that an answer is from, when it isn't the place itself and has no line of its own over the building, as a school district has. */
 const bodyOf = (v: TownView, t: Town, id: string): Named | undefined => (t.whose(id) === 'c' ? counties(v).find((c) => c.id === v.own.c) : t.whose(id) === 's' ? system(v) : undefined);
 /** The same view of its receipts that the plain page has, so both print the same. */
@@ -59,27 +62,51 @@ const kept = (t: Town) => t.keepers.filter((k) => !k.all).map((k) => `${way(k.by
 
 /** So many days before a change it opens the page. */
 const SOON = 92, daysTo = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 864e5;
-/** How each number is said about the people who live there. Only what nobody has to be ashamed of opens a page. */
-const TOLD: Record<string, (here: string, all: string, state: string) => string> = {
-  'home-value': (a, b, s) => `The middle home here is worth **${a}**. In all of ${s} it is ${b}.`, rent: (a, b, s) => `The middle renter here pays **${a}** a month. In all of ${s} it is ${b}.`,
-  commute: (a, b, s) => `The trip to work takes **${a}** from here. In all of ${s} it takes ${b}.`, age: (a, b, s) => `Half of the people here are older than **${a}**. In all of ${s} it is ${b}.`,
-  'own-home': (a, b, s) => `**${a}** of the households here own their home. In all of ${s} it is ${b}.`, college: (a, b, s) => `**${a}** of the adults here finished college. In all of ${s} it is ${b}.`,
+/** How a number is said that somebody in office decided, pays for or answers for. What the market decides, such as rent, doesn't open the page of a town. `body` is whose number it
+    is, when it isn't the place's own. */
+type Say = (here: string, all: string, state: string, body?: string, when?: string) => string;
+const TOLD: Record<string, Say> = {
+  'tax-bill': (a, b, s) => `The typical property tax here is **${a}** a year. In all of ${s} it is ${b}.`,
+  'crime-rate': (a, b, s) => `There were **${a}** violent crimes here for every 1,000 people. In all of ${s} there were ${b}.`, 'property-crime-rate': (a, b, s) => `There were **${a}** property crimes here for every 1,000 people. In all of ${s} there were ${b}.`,
+  math: (a, b, s, d) => `**${a}** of the students tested ${d ? `in ${d}` : 'here'} meet the standard in math. In all of ${s} it is ${b}.`, reading: (a, b, s, d) => `**${a}** of the students tested ${d ? `in ${d}` : 'here'} meet the standard in reading. In all of ${s} it is ${b}.`,
+  graduation: (a, b, s, d) => `**${a}** of the students ${d ? `in ${d}` : 'here'} finish high school in four years. In all of ${s} it is ${b}.`, voted: (a, b, s, d, when) => `**${a}** of adult citizens ${d ? `in ${d}` : 'here'} voted in ${when}. In all of ${s} it was ${b}.`,
+  'per-student': (a, b, s, d) => `${d ? `${upper(d)} ${/schools$/i.test(d) ? 'spend' : 'spends'}` : 'The schools here spend'} **${a}** on each student. In all of ${s} it is ${b}.`,
 };
-const TAUGHT: typeof TOLD = {
+/** Only what nobody has to be ashamed of opens a page: less crime than in the state, better results, more voters. What is charged and spent may be either. */
+const LESS = new Set(['crime-rate', 'property-crime-rate']), MORE = new Set(['math', 'reading', 'graduation', 'voted']);
+const fair = (l: Lit) => (LESS.has(l[0]) ? value(bold(l[1])) < value(l[4]) : !MORE.has(l[0]) || value(bold(l[1])) > value(l[4]));
+/** Four times what the state spends on a student, or a fourth, can be true, or a slip in the file. It stands in the building, and doesn't open a page. */
+const wild = (l: Lit) => /^(?:per-student|class-size)$/.test(l[0]) && apart(l) > Math.log(4);
+/** Twice as much or half is far enough. Beyond that the first in TOLD wins, or a town with hardly any crime would never say anything else. */
+const FAR = Math.log(2);
+/** The town's own rate, and not what its state charges before the town adds something. */
+const ownRate = (l: Lit) => /^The sales tax(?: in [^.]+, state and local together,)? is \*\*[\d.]+%\*\*(?! outside|, and)/.test(l[1]) && !/The sales tax.+The sales tax/.test(l[1]);
+const TAUGHT: Record<string, Say> = {
   math: (a, b, s) => `**${a}** of the students tested here meet the standard in math. In all of ${s} it is ${b}.`, reading: (a, b, s) => `**${a}** of the students tested here meet the standard in reading. In all of ${s} it is ${b}.`, graduation: (a, b, s) => `**${a}** of the students here finish high school in four years. In all of ${s} it is ${b}.`,
   'per-student': (a, b, s) => `The schools spend **${a}** on each student. In all of ${s} it is ${b}.`, 'class-size': (a, b, s) => `There are **${a}** students here for each teacher. In all of ${s} there are ${b}.`,
 };
-/** How far a number is from the one of the state, in either direction. */
 /** A share is a bar between 0 and 100. More than that stays in words. */
 const drawn = (l: Lit) => ![bold(l[1]), l[4]].some((s) => /%$/.test(s) && value(s) > 100);
+/** How far a number is from the one of the state, in either direction. */
 const apart = (l: Lit) => { const x = value(bold(l[1])), y = value(l[4]); return x && y ? Math.abs(Math.log(x / y)) : 0; };
 export interface One { /** What it answers, when it isn't clear without. */ ask?: string; say: string; /** Finished HTML. */ from: string; link: string; /** The last day on which it is news. */ until?: string }
-export function one({ own: { a, soon, state }, card, today, news }: TownView): One | undefined {
-  const at = (id: string) => a.find((l) => l[0] === id), away = soon ? daysTo(today, soon.day) : -1, change = soon && at(soon.id), said = (say: string, l: Lit) => ({ say, from: esc(from(l)), link: linkTo(card.id, l[0]) });
+export function one(v: TownView): One | undefined {
+  const { own: { soon, state, names }, card, today, news } = v, now = (h: Home | undefined) => (h?.a ?? []).filter((l) => !l[7] || l[7] >= today), a = now(v.own), at = (id: string) => a.find((l) => l[0] === id), away = soon ? daysTo(today, soon.day) : -1, change = soon && at(soon.id), said = (say: string, l: Lit) => ({ say, from: esc(from(l)), link: linkTo(card.id, l[0]) });
   if (soon && change && away > 0 && away <= SOON) return { ...said(`On ${day(soon.day).replace(/, \d{4}$/, '')}, the sales tax here goes from ${soon.now} to **${soon.then}**.`, change), until: change[7] };
   if (news) return news;
-  const words = card.kind === 'school' ? TAUGHT : TOLD, fair = (l: Lit) => !/^(?:college|math|reading|graduation)$/.test(l[0]) || value(bold(l[1])) > value(l[4]), far = a.filter((l) => words[l[0]] && fair(l) && !/ or more/.test(l[1]) && apart(l) >= 0.03).toSorted((p, q) => apart(q) - apart(p))[0];
-  if (far) return said(words[far[0]]!(bold(far[1]), far[4], state), far);
+  const words = card.kind === 'school' ? TAUGHT : TOLD, order = Object.keys(words), named = (id: string | undefined) => names.find((n) => n.id === id);
+  /* Its own numbers, those of its schools, and who voted in its county. One that lies far from those of places like it is left out. */
+  const all = [{ of: undefined, h: v.own }, ...(card.kind === 'school' ? [] : [{ of: named(v.own.s), h: v.schools }, { of: named(v.own.c), h: v.county }])].flatMap(({ of, h }, i) => (i && !of ? [] : now(h).filter((l) => words[l[0]] && !h!.far?.includes(l[0]) && (!i || (i === 1 ? !/^(?:tax-bill|voted)$|crime/.test(l[0]) : l[0] === 'voted'))).map((l) => ({ l, of }))));
+  /* What is the town's own says more about it than what is its school district's. */
+  const weight = ({ l, of }: (typeof all)[number]) => Math.min(FAR, apart(l)) / (of ? 2 : 1);
+  /* "$10,000 or more" is more than the state's, and nobody knows by how much. Any other tax bill can be told, too, but one like the state's comes after everything else. */
+  const few = runsFew(v), best = all.filter(({ l, of }) => !(few && !of && /^(?:per-student|math|reading|graduation)$/.test(l[0])) && l[4] && fair(l) && !wild(l) && (!/ or more/.test(l[1]) || (l[0] === 'tax-bill' && value(bold(l[1])) > value(l[4]))) && (apart(l) >= 0.03 || l[0] === 'tax-bill')).toSorted((p, q) => weight(q) - weight(p) || order.indexOf(p.l[0]) - order.indexOf(q.l[0]))[0];
+  if (best) return { ...said(words[best.l[0]]!(bold(best.l[1]), best.l[4], state, best.of?.name, best.l[2]), best.l), link: linkTo(best.of?.id ?? card.id, best.l[0]) };
+  const clean = at('water'), sales = at('sales-tax');
+  if (card.kind !== 'school') {
+    if (clean && /^\*\*No broken health rule\*\* and no missed test/.test(clean[1])) return said('The drinking water here broke **no health rule** in five years, and no test was missed.', clean);
+    if (sales && ownRate(sales)) return said(`The sales tax here is **${bold(sales[1])}**.`, sales);
+  }
   const many = (card.kind === 'school' && at('students')) || at('people'), n = many && bold(many[1]);
   if (!many || !n) return undefined;
   return said(many[0] === 'students' ? `**${n}** ${n === '1' ? 'student goes' : 'students go'} to school here.` : n === '0' ? '**Nobody** lives here, by the newest count.' : `**${n}** ${n === '1' ? 'person lives' : 'people live'} here.`, many);
@@ -88,7 +115,7 @@ export function one({ own: { a, soon, state }, card, today, news }: TownView): O
 /* ---------- the picture ---------- */
 
 /** "$219K", because "$219,069" doesn't fit under a building. The exact number stands in the bar. On a phone that begins at $10,000. */
-const brief = (n: string, from = 1e5) => { const x = value(n); return !/^\$[\d,]+$/.test(n) || x < from ? n : x >= 999_500 ? `$${(x / 1e6).toFixed(1)}M` : `$${Math.round(x / 1000)}K`; };
+const brief = (n: string, from = 1e5) => { const x = value(n); if (/^[\d,]+$/.test(n) && x >= 1e6) return `${(x / 1e6).toFixed(1)}M`; return !/^\$[\d,]+$/.test(n) || x < from ? n : x >= 999_500 ? `$${(x / 1e6).toFixed(1)}M` : `$${Math.round(x / 1000)}K`; };
 /** What stands under the name of a building: a number, and in two lines what it counts and what to hold it against. On a phone there is room only for what it
     counts, and the bars of the open building hold it against the state. Without a number that can be stood behind, it is how much of the building is lit. */
 interface Sign { n: string; full: string[]; brief: string[] }
@@ -97,7 +124,7 @@ const SHARED: Record<string, string> = { math: 'meet math', graduation: 'graduat
 function sign(v: TownView, t: Town, r: Standing): Sign {
   for (const [id, counts, word] of r.b.sign) {
     const l = t.lit.get(id), n = l && bold(l[1]), body = bodyOf(v, t, id), theirs = body && (body.id === v.own.c ? 'county' : 'town'), few = theirs && SHARED[id] ? [SHARED[id]!] : word.split('|');
-    if (!l || !n || t.far.has(id)) continue;
+    if (!l || !n || t.far.has(id) || (r.b.id === 'schools' && id !== 'students' && runsFew(v))) continue;
     /* Nobody counts it for the town alone. */
     const full = theirs ? `in the ${theirs}` : l[4] ? `state ${brief(l[4])}` : '';
     if (id === 'water') {
@@ -109,6 +136,7 @@ function sign(v: TownView, t: Town, r: Standing): Sign {
       if (/^\*\*[\d,]+\*\* broken/.test(l[1])) return { n, full: [n === '1' ? 'rule broken' : counts, in5], brief: n === '1' ? ['rule', 'broken'] : few };
       continue;
     }
+    if (id === 'sales-tax' && !ownRate(l)) continue;
     if (id === 'school-money') { const who = /state|federal/.exec(l[1])?.[0]; return { n, full: [who === 'state' ? counts : who ? 'federal money' : 'from people here'], brief: who === 'state' ? [word] : who ? ['federal', 'money'] : ['from here'] }; }
     if (id === 'spending') { if (!l[5]) continue; const at = `in ${/\d{4}(?!.*\d{4})/.exec(l[2])?.[0] ?? l[2]}`; return { n: l[5], full: [counts, at], brief: few }; }
     if (id === 'crime') { const then = /, and ([\d,]+) in (\d{4})/.exec(l[1]); if (!/^[\d,]+$/.test(n)) continue; const was = then ? [`${then[1]} in ${then[2]}`] : []; return { n, full: [n === '1' ? 'violent crime' : counts, ...was], brief: n === '1' ? ['violent', 'crime'] : few }; }
@@ -131,8 +159,10 @@ function picture(v: TownView, t: Town, open: string): string {
 /* ---------- the building that is open ---------- */
 
 const BARS = 4, ROWS = 4, CARE = new RegExp(`^(.+?\\.) ((?:${CAREFUL}).+)$`);
-/** Where the bars say a lot already, fewer questions follow at once. */
-const shown = (bars: number) => ROWS - Math.max(0, bars - 2);
+/** Where the bars say a lot already, fewer questions follow at once, and so where people brought a council and its votes. City hall has one less, because its answers are longer. */
+const shown = (bars: number, room: Standing['b']['id'], brought: number) => Math.max(1, Math.min(ROWS - (room === 'hall' ? 1 : 0) - Math.max(0, bars - 2), ROWS - brought));
+/** An answer that has to say first which number we don't use comes after those that say something. */
+const UNUSED = /so we don’t use it/;
 interface Bar { use: Lit; name: string; link: string }
 /** A share stands on a bar from 0 to 100, so that 96% is longer than 81%, and the upright line is the state's share. Anything else has no such end: there the state
     stands at the same place in every bar, so one look says more or less. What all of them have in common is said once, above them. */
@@ -153,15 +183,15 @@ const MONEY = new Set(['spending', 'biggest', 'debt', 'money-in', 'roads', 'park
 function hallTitle(v: TownView, r: Standing, what: string): string {
   const has = (id: string) => r.lit.some((l) => l[0] === id), votes = has('voted') || has('registered');
   if (moneyIn(r)) return local(votes || v.card.kind === 'school' ? r.b.title : 'The city’s money', what);
-  return votes ? `Who votes${has('staff') ? `, and who works for the ${what}` : ''}` : has('staff') ? `Who works for the ${what}` : `Who runs the ${what}`;
+  return votes ? `Who votes${has('staff') ? ', and who works here' : ''}` : has('staff') ? `Who works for the ${what}` : `Who runs the ${what}`;
 }
 function room(v: TownView, t: Town, r: Standing, open: string): string {
   const { b, lit } = r, what = kindOf(v), asks = new Map(b.asks.map((x) => [x.id, x])), at = (id: string) => (t.whose(id) === 's' ? v.own.s! : t.whose(id) === 'c' ? v.own.c! : v.card.id), taught = districts(v), runner = b.id === 'schools' ? system(v) : undefined, school = taught.find((d) => d.id === v.own.s);
   /* A bar stands only where it says something, and the furthest from the state comes first. */
-  const bars = lit.flatMap((l) => { const x = asks.get(l[0])!, use = (x.rate && t.lit.get(x.rate)) || l; const body = bodyOf(v, t, l[0]); return x.bar && use[4] && drawn(use) && apart(use) >= 0.06 ? [{ use, name: body ? `${x.bar} in ${body.name}` : x.bar, link: linkTo(at(l[0]), use[0]) }] : []; }).toSorted((p, q) => apart(q.use) - apart(p.use)).slice(0, BARS);
+  const bars = lit.flatMap((l) => { const x = asks.get(l[0])!, use = (x.rate && t.lit.get(x.rate)) || l; const body = bodyOf(v, t, l[0]); return x.bar && use[4] && drawn(use) && (x.still ? /%$/.test(use[4]) : apart(use) >= 0.06) ? [{ use, name: body ? `${x.bar} in ${body.name}` : x.bar, link: linkTo(at(l[0]), use[0]) }] : []; }).toSorted((p, q) => apart(q.use) - apart(p.use)).slice(0, BARS);
   /* A number that stands as a bar isn't said again. The rate of a crime leaves room for how many there were, and none for "44% fewer than in 2022", because
      that hangs on the year it begins with. */
-  const many = shown(bars.length), rows = lit.filter((l) => !bars.some((x) => x.use === l || (x.use[0] === `${l[0]}-rate` && bold(l[1]).endsWith('%'))));
+  const many = shown(bars.length, b.id, r.papers.filter((p) => p.brought).length), rows = lit.filter((l) => !bars.some((x) => x.use === l || (x.use[0] === `${l[0]}-rate` && bold(l[1]).endsWith('%')))).toSorted((p, q) => Number(UNUSED.test(p[1])) - Number(UNUSED.test(q[1])));
   /* Right under a row of the same office, the year is enough. */
   const said = (l: Lit, over?: Lit) => (over && over[3] === l[3] ? upper(l[2]) : from(l));
   const question = (l: Lit) => { const q = asks.get(l[0])!.q, body = bodyOf(v, t, l[0]); return body ? inAll(q, body.name) : local(q, what); };
@@ -170,15 +200,15 @@ function room(v: TownView, t: Town, r: Standing, open: string): string {
   /* What people brought for this place itself stands first, and what only another file says comes last. */
   const lines = (some: Paper[]) => (some.length ? `<ul class="rows3">${some.map(line).join('')}</ul>` : ''), papers = lines(r.papers.filter((p) => p.brought)), more = lines(r.papers.filter((p) => !p.brought));
   const rowsOf = (some: Lit[]) => `<ul class="rows3">${some.map(row).join('')}</ul>`;
-  const others = taught.filter((d) => d !== school).slice(0, 3), whose = runner ? `<p class="of1">${way(runner, upper(runner.name))} runs the schools here.</p>` : b.id === 'schools' && school ? `<p class="of1">${way(school)}${others.length ? `. ${list(others.map((d) => way(d)))} ${others.length > 1 ? 'teach' : 'teaches'} here, too.` : ''}</p>` : b.id === 'schools' && !r.on && taught.length ? `<p class="of1">${upper(inWords(taught.length))} districts teach here: ${taught.map((d) => `<a href="/${esc(d.id)}">${esc(d.name)}</a>`).join(', ')}.</p>` : '';
+  const others = taught.filter((d) => d !== school).slice(0, 3), whose = b.id === 'schools' && runsFew(v) ? '<p class="of1">School districts run most of the others.</p>' : runner ? `<p class="of1">${way(runner, upper(runner.name))} runs the schools here.</p>` : b.id === 'schools' && school ? `<p class="of1">${way(school)}${others.length ? `. ${list(others.map((d) => way(d)))} ${others.length > 1 ? 'teach' : 'teaches'} here, too.` : ''}</p>` : b.id === 'schools' && !r.on && taught.length ? `<p class="of1">${upper(inWords(taught.length))} districts teach here: ${taught.map((d) => `<a href="/${esc(d.id)}">${esc(d.name)}</a>`).join(', ')}.</p>` : '';
   const runs = b.id === 'hall' ? t.keepers.find((k) => k.all) : undefined, theirs = runs ? `<p class="of1">${way(runs.by)} runs this ${esc(what)}. What it decides, plans and spends is on ${way(runs.by, `${its(runs.by.name)} page`)}.</p>` : '';
   const none = r.on ? '' : '<p class="of1">We can’t answer anything about this yet.</p>';
-  /* What people look for in this building and we don't have, by name. */
+  /* What people look for in this building and we don't have, by name. City hall is open first, and in most towns it has more of these than answers, so they come after. */
   const gone = r.dark.length ? `<p class="none1"><i></i><span>Not here yet: ${esc(list(r.dark.map((g) => g.name)))}</span></p>` : '';
   /* Its own receipt, with the box for one's own bill, was what readers liked most of all. A county's divides $100, and nobody has a bill like that. */
-  const own = b.id === 'homes' ? printed(money(v)) : undefined, spends = b.id === 'hall' ? spendsOf(money(v)) : undefined, lot = own && against(own);
+  const own = b.id === 'taxes' ? printed(money(v)) : undefined, spends = b.id === 'hall' ? spendsOf(money(v)) : undefined, lot = own && against(own);
   const paper = own ? `<details class="fold"><summary>${own.receipt.of === 'town' ? 'See the receipt, and type in your own bill' : 'See the receipt for property tax'}</summary><div class="slip-in">${slip(own)}<div class="slip-beside">${own.receipt.of === 'town' ? MINE : ''}${lot ? `<div class="slip-lot">${lot}</div>` : ''}${sendThis({ link: `/${v.card.id}`, title: v.card.name, text: passed(own) })}${worked(own)}</div></div></details>` : '';
-  return `<section class="room1" data-room="${b.id}"${b.id === open ? ' data-first' : ''}><div class="wrap"><div><h2>${esc(runs ? 'Who runs it, and who votes' : b.id === 'hall' ? hallTitle(v, r, what) : runner ? `${b.title} of ${runner.name}` : local(b.title, what))}</h2>${whose}${theirs}${none}${bars.length ? chart(v, bars) : ''}${gone}</div>${rows.length || paper || papers || more || spends ? `<div class="asks1">${papers}${paper}${rowsOf(rows.slice(0, many))}${rows.length > many ? `<details class="fold"><summary>${upper(inWords(rows.length - many))} more</summary>${rowsOf(rows.slice(many))}${more}</details>` : more}${spends ? spent(spends) : ''}</div>` : ''}</div></section>`;
+  return `<section class="room1" data-room="${b.id}"${b.id === open ? ' data-first' : ''}><div class="wrap"><div><h2>${esc(runs ? 'Who runs it, and who votes' : b.id === 'hall' ? hallTitle(v, r, what) : runner ? `${b.title} of ${runner.name}` : b.id === 'schools' && runsFew(v) ? 'The few schools that the county runs' : local(b.title, what))}</h2>${whose}${theirs}${none}${bars.length ? chart(v, bars) : ''}</div>${rows.length || paper || papers || more || spends ? `<div class="asks1">${papers}${paper}${rowsOf(rows.slice(0, many))}${rows.length > many ? `<details class="fold"><summary>${upper(inWords(rows.length - many))} more</summary>${rowsOf(rows.slice(many))}${more}</details>` : more}${spends ? spent(spends) : ''}</div>` : ''}${gone}</div></section>`;
 }
 
 /* ---------- what we have, and what is missing ---------- */
@@ -233,7 +263,7 @@ export const ends = (v: TownView): string[] => [...[v.own, v.schools, v.county].
 const LONG = 17, TWINS: Kind[] = ['city', 'town'];
 export function townPage(v: TownView): string {
   const { card } = v, t = compose(card, v.own, v.schools, v.county, v.today, papersOf(v)), lit = (id: string) => t.rooms.find((r) => r.b.id === id && r.on > 1), first = one(v), what = kindOf(v), [county] = counties(v), { twin } = v.own;
-  const open = ((card.kind === 'school' ? lit('schools') : lit('homes')) ?? t.rooms.find((r) => r.on) ?? t.rooms[0]!).b.id;
+  const open = (lit(card.kind === 'school' ? 'schools' : 'hall') ?? t.rooms.find((r) => r.on) ?? t.rooms[0]!).b.id;
   const many = card.kind === 'school' ? t.lit.get('students') : t.lit.get('people'), n = many && bold(many[1]), one1 = n === '1', who = card.kind === 'school' ? (one1 ? 'student' : 'students') : one1 ? 'person' : 'people';
   const line = card.kind === 'tribe' ? 'A tribe is a government of its own, and it decides what it publishes.' : `${/^[aeiou]/.test(what) ? 'An' : 'A'} ${what}${n && /^[\d,]+$/.test(n) && n !== '0' ? ` ${card.kind === 'school' ? 'with' : 'of'} ${n} ${who}` : ''}${county && card.kind !== 'county' ? ` in <a href="/${esc(county.id)}">${esc(county.name)}</a>` : ''}.${t.keepers.filter((k) => k.all).map((k) => ` ${way(k.by)} runs it.`).join('')}`;
   const also = v.own.names.filter((p) => p.id !== county?.id), near = also.slice(0, also.length > 3 ? 2 : 3), rest = also.length - near.length, other = twin ? `This is the ${esc(what)}. The <a href="/${esc(twin.id)}">${esc(twin.name)}</a> has a page of its own. ` : '', decides = TWINS.includes(card.kind) ? ` <a href="/who/${esc(card.id)}">Who decides what here?</a>` : '';
@@ -244,7 +274,7 @@ export function townPage(v: TownView): string {
 
 /* ---------- what a search engine and a message show ---------- */
 
-const ABOUT: [room: string, says: string][] = [['homes', 'what it costs'], ['police', 'crime'], ['schools', 'schools'], ['hall', 'spending'], ['water', 'water']], TITLE = 60;
+const ABOUT: [room: string, says: string][] = [['hall', 'spending'], ['taxes', 'taxes'], ['police', 'crime'], ['schools', 'schools'], ['water', 'water']], TITLE = 60;
 /** The parts of the page, for the template of the site. `plain` is the other way to draw a place, and goes away. */
 export function townSlots(v: TownView): Record<'title' | 'description' | 'ground' | 'town' | 'plain', string> {
   const { card } = v, t = compose(card, v.own, v.schools, v.county, v.today, papersOf(v)), [county] = counties(v), twins = county && (card.kind === 'town' || card.id.endsWith(`-${county.id.split('/')[1]}`)) && !card.name.endsWith(county.name);

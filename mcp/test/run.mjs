@@ -86,7 +86,7 @@ const groups = [
   // Sixth, because it finds its pretend Census Bureau the same way.
   ["test/address.test.mjs"],
   // Not beside next.test.mjs, which plays 950 people. On a small computer an answer here would run out of its four seconds.
-  ["test/first-reply.test.mjs", "test/tap.test.mjs"],
+  ["test/first-reply.test.mjs", "test/tap.test.mjs", "test/civic.test.mjs"],
 ].map((files, i) => {
   const port = first + i;
   const state = ".local/test-state-" + i;

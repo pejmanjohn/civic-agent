@@ -27,11 +27,14 @@ const wide =
 const divided = /That is (\$[\d,]+) for each resident(?=[.,])/;
 /** As many whole sentences as fit under a number. */
 const inside = (line: string) => sentences(line).reduce((all, s) => (`${all} ${s}`.trim().length <= FITS ? `${all} ${s}`.trim() : all), "");
+/** "These records can’t say. It was **35** in 2025." has a number, and is one. */
+const NO_ANSWER = /^We (?:can’t say|don’t (?:know|have))|^These records can’t say\.$/;
 /** What an answer says about a number of the Census Bureau's that nobody has confirmed, when it says it further down. */
 const doubt = new RegExp(`(?:${CAREFUL}).*`);
-/** "We can’t say" is honest at its own address, and no question that is answered. An amount below zero, after a refund, needs more than a line. Two rules of a state are worth a line only with their amount or their day. */
+/** "We can’t say" and "These records can’t say" are honest at their own address, and no question that is answered. An amount below zero, after a refund, needs more than a line. Two rules of a state are worth a line only with their amount or their day. */
 const answers = (ask: string, { say, question }: Told) =>
-  !/^We (?:can’t say|don’t know)|\$-|-\$/.test(say) &&
+  !NO_ANSWER.test(say) &&
+  !/\$-|-\$/.test(say) &&
   (ask !== "property-tax-why" || question.startsWith("Why")) &&
   (ask !== "home-tax-seniors" || /[$%]/.test(say)) &&
   (ask !== "home-tax-appeal" ||
@@ -144,7 +147,7 @@ async function fromFile(env: Databases, id: string, name: string): Promise<Lit |
   return [name, [a.word, a.say].filter(Boolean).join(" "), a.as_of ?? "", spokenOf(a.source?.name ?? ""), "", "", but ? `${upper(but)}.` : first.length <= FITS ? first : "", ""];
 }
 const answered = (a: Awaited<ReturnType<typeof answerAt>>): a is Answer =>
-  !!a && a !== "busy" && a.kind === "answer" && !!a.say && !/^We (?:can’t say|don’t (?:know|have))/.test(a.say);
+  !!a && a !== "busy" && a.kind === "answer" && !!a.say && !NO_ANSWER.test(a.say);
 
 /** Whether /ask has nothing to say here. An answer that isn't among the national numbers can come from three places: what the state's file has about the council, a
     number there, and the place's own records there. The code behind /ask looks into them with the place that is open already. Where it finds anything, and

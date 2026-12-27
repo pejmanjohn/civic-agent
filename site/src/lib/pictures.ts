@@ -8,7 +8,6 @@ import { statePictured } from '../country/state-lines.ts';
 import { NOWHERE, view } from '../country/view.ts';
 import type { Fact } from '../country/types.ts';
 import { cone } from '../country/geo.ts';
-import { LIGHT, litHeadline } from '../country/lit.ts';
 import { FRAME, lights, nightFile, spot, statePath } from '../country/map.ts';
 import { mapOf } from '../country/near.ts';
 import { short } from '../lib/format.ts';
@@ -44,7 +43,15 @@ const country = () => (map ??= (async () => {
   return (await sharp(whole).resize(wide, high).png().toBuffer()).toString('base64');
 })());
 
-export async function countryPicture(question = LIGHT, answer = litHeadline()): Promise<Buffer> {
+/** The home page: its headline from edge to edge, the line under it, and the map. */
+export async function homePicture(headline: string, line: string): Promise<Buffer> {
+  const big = { font: besley[800], size: 100, color: INK, tracking: -0.04 }, wide = W - 2 * EDGE;
+  big.size *= wide / wideOf(headline, big);
+  const under = balance([{ text: line, style: { font: franklin[500], size: 33, color: INK } }], 470).map((words, i) => { let x = EDGE; return words.map((w) => { x += w.space; const out = shape(w.text, x, 350 + i * 45, w.style); x += w.width; return out; }).join(''); }).join('');
+  return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/><image x="508" y="210" width="680" height="401" href="data:image/png;base64,${await country()}"/>${name}${shape(headline, EDGE, 186, big)}${under}`);
+}
+
+export async function countryPicture(question: string, answer: string): Promise<Buffer> {
   return png(`<rect width="${W}" height="${H}" fill="${NIGHT}"/><image x="450" y="104" width="746" height="440" href="data:image/png;base64,${await country()}"/>${name}${lines(question, answer, 158, 420, 400, 58)}`);
 }
 
