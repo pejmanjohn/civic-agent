@@ -30,7 +30,7 @@ test("a town in Florida hears of the file its question lacks, with both years, b
   }
   // Somebody who only looks asked about their town, and hears what that one is missing.
   const seen = await w.next("for=fl/winter-park&look=1");
-  assert.deepEqual([seen.take.place, seen.missing.length > 3], ["fl/winter-park", true]);
+  assert.deepEqual([seen.take.place, seen.one_of_these.length > 3], ["fl/winter-park", true]);
   assert.equal((await w.next("for=florida&look=1")).take.id, "fl/taxes");
   assert.match((await w.next("for=fl/winter-park")).then, /run: \.\/civic new fl\/taxes --numbers /);
   // The next one from there gets something of its own.

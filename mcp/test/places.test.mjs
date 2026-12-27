@@ -139,7 +139,7 @@ test("a place's facts have the sentence that its page is known by, and what is c
   const next = await (
     await fetch(new URL("/next/or/bend?look=1", url), { headers: { "CF-Connecting-IP": "10.4.1.1" } })
   ).json();
-  assert.equal(next.say, opening.say);
+  assert.match(next.say, new RegExp(`^${opening.say.replaceAll(".", "\\.")} \\d+ records are missing for Bend: budget, `));
 });
 test("nobody is told that a city, county or school district is a government", async () => {
   const said = [];
