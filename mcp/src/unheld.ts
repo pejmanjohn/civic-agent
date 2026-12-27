@@ -31,7 +31,7 @@ export type Unheld = {
 
 /** "We don't have anything on post offices in El Paso". Without those words it says that El Paso has none. */
 export const nothingOn = (what: string) =>
-  /^(?:records|the|an?|one|tests|lists|readings|copies|council votes|election|audits|police|that|anything|your)\b/.test(
+  /^(?:records|the|an?|one|tests|lists|readings|copies|votes in|election|audits|police|that|anything|your)\b/.test(
     what,
   )
     ? what
@@ -51,7 +51,7 @@ export const unheld: Unheld[] = [
   {
     id: "which-place",
     words:
-      /\b(?:which|what) (?:\w+ )?(?:town|village|city|township|school district|county|district|ward)\b.*\b(?:am i|do i live|do we live|is my (?:house|home|address|street))\b|\b(?:am i|are we|do i live|is my (?:house|home|address|street|property))\b.*\b(?:in|inside|outside|within) (?:the )?(?:city|town|village) limits\b|\b(?:village|city|town) (?:taxes|tax)\b.*\bor\b.*\b(?:village|city|town|county)\b|\bam i in (?:the )?(?:city|town|village|county)\b/,
+      /\b(?:which|what) (?:\w+ )?(?:town|village|city|township|school district|county|district|ward)\b.*\b(?:am i|do i live|do we live|is my (?:house|home|address|street))\b|\b(?:am i|are we|do i live|is my (?:house|home|address|street|property))\b(?!.*\b(?:allowed|have|keep|raise|build|burn|shoot|hunt)\b).*\b(?:in|inside|outside|within) (?:the )?(?:city|town|village) limits\b|\b(?:village|city|town) (?:taxes|tax)\b.*\bor\b.*\b(?:village|city|town|county)\b|\bam i in (?:the )?(?:city|town|village|county)\b|\b(?:am i|are we|do i live|is my (?:house|home)) in (?:[a-z]+ ){1,3}or (?:in )?[a-z]+/,
     what: "the borders of",
     say: "The page for addresses says which city, town, county and school district a home is in: https://civic.sh/address.",
   },
@@ -709,7 +709,10 @@ export const unheld: Unheld[] = [
     words:
       /\b(?:agendas?|minutes)\b|\b(?:next|last|upcoming|when|time|where)\b.*\b(?:council|board|commission|commissioners|town|public) (?:meetings?|hearings?)\b|\b(?:council|board|commission|commissioners|public) (?:meetings?|hearings?)\b|\bmeetings?\b/,
     not: /\b(?:aa|na|alcoholics|narcotics|support group|prayer|scouts?|club)\b/,
-    what: "council and board meetings in",
+    // Dayton has a commission, and of most places we don't know what theirs is called. So nothing here says "council".
+    what: "public meetings in",
+    title: "Public meetings in",
+    says: () => "We don’t have its meetings yet.",
     record: "meetings",
   },
   {
@@ -717,7 +720,9 @@ export const unheld: Unheld[] = [
     words:
       /\b(?:council|board|commission|commissioners|aldermen|selectmen)\b.*\b(?:vot\w*|decid\w*|pass\w*|approv\w*|reject\w*)\b|\b(?:vot\w*|decid\w*|pass\w*|approv\w*)\b.*\b(?:council|board|commission|commissioners)\b|\b(?:they|county|city|council|town) (?:are |is )?voting on\b|\bvote\b.*\b(?:go|went|gone) (?:thru|through)\b/,
     not: /\bcongress\b/,
-    what: "council votes in",
+    what: "votes in public meetings in",
+    title: "Votes in public meetings in",
+    says: () => "We don’t have its votes yet.",
     record: "laws",
   },
   {

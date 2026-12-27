@@ -118,8 +118,15 @@ test("every screen but an answer begins with three numbers to call", async () =>
     assert.ok(text(a).startsWith(CALLS), `${q}: ${text(a).slice(0, 120)}`);
   }
   assert.deepEqual([...seen].sort(), ["choose", "missing", "place", "unsure"]);
-  const page = answerSlots(await answerAt(env, "/or/bend/ask/council")).answer;
-  assert.match(page, /^<p class="ans-calm"><b>In danger\? <a href="tel:911">Call 911\.<\/a><\/b>.*href="tel:988".*href="tel:211"/);
+  // On a page of its own they stand at the end, and on top only where the question is about help.
+  const page = async (subject) => answerSlots(await answerAt(env, `/or/bend/ask/${subject}`)), council = await page("council");
+  assert.doesNotMatch(council.answer, /ans-calm/);
+  assert.match(council.nexts, /<p class="ans-calm end"><b>In danger\? <a href="tel:911">Call 911\.<\/a><\/b>.*href="tel:988".*href="tel:211".*<\/p>$/);
+  for (const subject of ["eviction", "food-help", "housing-help", "elder-abuse"]) {
+    const { answer, nexts } = await page(subject);
+    assert.match(answer, /^<p class="ans-calm"><b>In danger\? <a href="tel:911">/, subject);
+    assert.doesNotMatch(nexts, /ans-calm/, subject);
+  }
   // In the language of the message, and with the ear's own line there is no second one.
   assert.match(text(await ask("necesito saber donde esta la oficina de impuestos en Bend, Oregon")), /^¿Hay peligro\? Llama al 911\. .*988, oprime 2\. .*211\./);
   assert.doesNotMatch(answerHtml(await ask("my husband hits me and im scared to go home, Bend, Oregon")), /ans-calm/);

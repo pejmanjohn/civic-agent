@@ -139,7 +139,9 @@ export async function notHere(env: Databases, { ctx, address }: Visit, miss: Mis
               ? "We don’t have the budget of"
               : place.kind === "state" && miss.record === "laws"
                 ? "We don’t have the votes on bills in the legislature of"
-                : `We don’t have ${askFor(miss.record) || nameOf(miss.record)} for`;
+                : miss.record === "laws"
+                  ? "We don’t have votes in public meetings in"
+                  : `We don’t have ${askFor(miss.record) || nameOf(miss.record)} for`;
   const add =
     miss.record === "payments"
       ? "Lists of payments can hold private names, so only maintainers add them."

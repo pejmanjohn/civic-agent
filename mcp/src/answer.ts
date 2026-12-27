@@ -5,7 +5,7 @@ import { councilPlace, councilRecord } from "./council.ts";
 import { councilAt, inCouncil } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
 import { toTap } from "./tap.ts";
-import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, townshipOrCounty, usual, wider } from "./careful.ts";
+import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, subjectIn, townshipOrCounty, usual, wider, type Offer } from "./careful.ts";
 import { rules } from "./guard.ts";
 import { askLine } from "./help.ts";
 import { doorOf, website, countyOf } from "./offices.ts";
@@ -62,13 +62,13 @@ import { subjects, type Kind } from "./subjects.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
 import { background, civicFirst } from "../../site/src/country/civic.ts";
 import { HOLDS } from "../../site/src/country/holds.ts";
-import { listen, wordsOf } from "./listen.ts";
+import { counted, listen, wordsOf, type Heard } from "./listen.ts";
 import { describes, follow, lastOf, settle, withoutAside, type Last } from "./follow.ts";
 import { grades, toldNames, toldShort } from "./levels.ts";
 import { trouble } from "./trouble.ts";
 import { nothingOn, unheld } from "./unheld.ts";
 import { vocabulary } from "./vocabulary.ts";
-import { owned } from "./used.ts";
+import { owned, shares } from "./used.ts";
 import { periodOf, plainly } from "./wording.ts";
 import { spokenOf } from "./spoken.ts";
 import { AGAIN, LATER, nothing, slipped } from "./steady.ts";
@@ -460,7 +460,9 @@ async function choose(env: Databases, s: Straight): Promise<Answer> {
   const city = s.located?.city;
   const lived = city ? await livedIn(env.DB_us, city) : undefined, main = (city && (await teachIn(env.DB_us, city))) || [];
   // Every one in which somebody of the town lives. A family in a small one would call the wrong office.
-  const near = lived ? withPage(lived) : main, without = lived?.filter((d) => !d.id.includes("/schools/")) ?? [];
+  // The children of Monroe, Massachusetts, go to Florida and to North Adams. Those are towns that run their schools, so the numbers are on their pages.
+  const pages = lived ? withPage(lived) : main, near = pages.length || !lived ? pages : lived.filter((d) => d.id && (d.kind === "town" || d.kind === "city"));
+  const without = lived?.filter((d) => !near.some((n) => n.id === d.id)) ?? [];
   const places = near.length ? near : (s.located?.places ?? []).filter((p) => p.kind !== "country").slice(0, 6);
   const aspect = s.topic?.overFirst ? "change" : "level";
   const list = await options(env, places, (id) =>
@@ -822,36 +824,90 @@ function whole(q: string): string {
   const word = last && !SUBJECTS.includes(last) && !isWord(last) && SUBJECTS.find((w) => w.startsWith(last));
   return word ? q.slice(0, -last!.length) + word : q;
 }
+/** Whom to hold a sentence to on the page of a place, when a name in it could be a town elsewhere and nothing says which: "does anyone plow tipp hill" in
+    Syracuse isn't about Tipp City in Ohio, and "the southside" of Paducah isn't in Alabama. Only in a whole sentence and only for a small town, because
+    "is hartford broke" on the page of Bend never gets Bend's numbers. That town is offered below. */
+async function heldTo(env: Databases, q: string, at: Resolution, place?: string): Promise<string | undefined> {
+  // Whoever may need help is heard once without any place (heardAlone).
+  // And "moving to Mendota" on the page of Mendota names nobody else.
+  if (!place || at.places[0]?.id === place || at.pair || at.loose || at.correction) return;
+  // "What are they filming by forsyth" is a park in Savannah, and Forsyth is a town 160 miles away. A name after such a word is a spot in this town,
+  // or where somebody says they would go: "or do i just move to belgrade".
+  const spot = at.by === "place" && at.places.length && (at.terms ?? []).some((t) => new RegExp(`\\b(?:by|near|at|to|past|off|around|behind|under|along|next to) (?:the )?${normalize(t)}\\b`).test(normalize(q)));
+  // "Average rent reno 2019 compared to now. need to show my brother in vegas he is wrong" names the town of this page.
+  const [state, tail = ""] = place.split("/"), name = tail.replaceAll("-", " ").replace(/ (?:town|township|village|borough)$/, "");
+  if (name && at.by !== "state" && tokens(q).length > 6 && ` ${normalize(q)} `.includes(` ${name} `) && at.places.length && !at.places.some((p) => p.id.startsWith(place) || normalize(p.name).includes(name))) return place;
+  if (!spot && (at.by || at.sure || at.clear)) return;
+  // "Does the township do anything about deer" names none, and "crime in Xyzville" does.
+  // "What year did they tear down Buick City" doesn't say in which town, either.
+  const names = /\b(?:in|of|for|from) (?!the\b|my\b|our\b|this\b|an?\b|here\b)[a-z]{4}/i.test(q);
+  if (!at.places.length) return at.missing && (/\bthe (?:city|town|village|township|borough|county)\b/i.test(q) || (tokens(q).length > 6 && !names)) ? place : undefined;
+  // "Can the kids read in dayton schools": four states have them, and one is this town's.
+  const own = at.places.find((p) => p.kind === "school" && p.id.startsWith(state + "/") && ` ${normalize(p.name)} `.startsWith(` ${name} `));
+  if (own) return own.id;
+  if (tokens(q).length < 7 || !at.places.every((p) => p.kind === "city" || p.kind === "town" || p.area)) return;
+  // "Lincoln Park" is also a corner of a county in Colorado, and then only the people of that corner count.
+  const towns = at.places.filter((p) => !p.area).map((p) => p.id), most = await env.DB_us.prepare("SELECT max(population) n FROM places WHERE id IN (SELECT value FROM json_each(?))").bind(JSON.stringify(towns)).first<number>("n");
+  return Math.max(most ?? 0, ...at.places.map((p) => p.area?.people ?? 0)) < 50_000 ? place : undefined;
+}
+/** How near what we hold is to somebody's words: 2 is what they asked, 1 the closest we have, and 0 something else. One shared word, such as "street", once
+    brought up four questions about other things, and nothing said that we don't have an answer. The numbers are from 916 written questions with a known
+    subject. Of 275 that we hold, 4 aren't heard, and of 641 that we lack, 12 are taken for one we hold. */
+function nearness(q: string, words: string[], heard: Heard[], { topic, no, leftover }: ReturnType<typeof about>, other: number): 0 | 1 | 2 {
+  const mine = heard.filter((h) => counted.has(h.id)), [most] = mine;
+  // "Population of Dayton going up?" and "what can you tell me about Dayton": nothing but the name is left over.
+  const all = !no && !leftover.some((w) => words.includes(w)), agree = !no && !!topic && most.id === topic.id;
+  // What we hold is from last year, and "is the water ok to drink today or are we still boiling" isn't answered by it, however well it is heard.
+  if (most.sure >= 0.9 && !(most.id === "water" && TODAY.test(q))) return 2;
+  // A pattern for all spending can hide what the ear hears, "budget for paving".
+  if (!TODAY.test(q) && !no && (all || most.sure >= 0.7 || (agree && most.sure >= 0.35) || (WIDE.test(topic?.id ?? "") && most.sure >= 0.4))) return 2;
+  if (most.sure >= (no ? 0.6 : 0.25) || all) return 1;
+  if (no) return 0;
+  return (!!topic && other < 0.5 && mine.reduce((n, h) => n + h.sure, 0) >= 0.05) || (most.sure >= 0.08 && (agree || shares(q, most.id) > 0)) ? 1 : 0;
+}
+const WIDE = /^(?:spending|biggest|property-tax|people|debt)$/;
+const TODAY = /\b(?:today|tonight|tonite|right now|this morning|last nite|last night|tomorrow|yesterday)\b/i;
+/** True also where we have it and didn't hear it. */
+export const NO_ANSWER = "We found no answer to that here.";
+export const CLOSEST = "We don’t have exactly that.";
+const VOTES = /\b(?:vot(?:e[ds]?|ing)|council|commission\w*|decid\w*|approv\w*|pass(?:ed|es)?)\b/i;
 /** The reply for the box on the page of a place, which stays there: our own questions, what we don't have, and the one page that has exactly
     what they asked. The list shows what Enter would, so the same reading makes both. */
 async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<boolean>, calm: boolean): Promise<Answer> {
   const { typing } = typed, place = typed.place!, q = whole(typed.q);
-  const words = normalize(q).split(" "), terms: string[] = [], asked = { ...typed, q, typing: false }, { pick } = typed;
+  const words = normalize(q).split(" "), terms: string[] = [], asked = { ...typed, q, typing: false, state: undefined }, { pick } = typed;
   const names = typing && tokens(q).length < 5 ? whileTyping(env, typed.q, { state: place.split("/")[0] }) : undefined;
   // "Council" is a town in Idaho, and "Parks" one in Arizona. Here they are the ones of this place.
   const plain = about(q, { places: [] }, { few: true }), subject = plain.leftover.length ? undefined : (plain.topic ?? plain.no);
   const bare = words.every((w) => SUBJECTS.includes(w) || /^(?:the|our|my|city|town|county|local)$/.test(w));
-  let a = await answered(env, asked, typing ? async () => false : analysis, terms), clean = false;
-  const ours = bare && subject && a.place?.id !== place && /^(?:place|choose)$/.test(a.kind) ? await answerAt(env, linkTo(place, subject.id)) : undefined;
-  if (ours && ours !== "busy") [a, clean] = [ours, true];
-  else if (a.kind !== "urgent") ({ a, clean } = await onlyUsed(env, asked, a, terms));
+  // The page says where they are asking about. Where the reader seems to be doesn't: from Ohio, "tipp hill" on the page of Paducah was Tipp City, Ohio.
+  const at = await locate(env.DB_us, aboutWhere(q), false, { place }), hear = (pick?: string) => answered(env, { ...asked, pick }, typing ? async () => false : analysis, terms);
+  let to = pick ?? (await heldTo(env, q, at, place)), a = await hear(to), clean = false;
+  const bared = bare && subject && a.place?.id !== place && /^(?:place|choose)$/.test(a.kind) ? await answerAt(env, linkTo(place, subject.id)) : undefined;
+  if (bared && bared !== "busy") [a, clean] = [bared, true];
+  else if (a.kind !== "urgent") {
+    ({ a, clean } = await onlyUsed(env, { ...asked, pick: to }, a, terms));
+    // "Can u get a job at 15 in idaho", on the page of Boise.
+    if (a.kind === "choose" && !to && at.places[0] && at.places[0].id === place?.split("/")[0]) ({ a, clean } = await onlyUsed(env, { ...asked, pick: (to = place) }, await hear(place), terms));
+  }
   // "Schools" is a whole district, and its page would lead away from here.
   const taught = a.kind === "place" && /^(?:the |our |my )?schools?$/i.test(q) ? a.place : undefined;
   const shown: Answer = taught
     ? { kind: "unsure", question: `About ${taught.name} we have:`, say: "", offers: await usual(env, taught.id, "school"), more: [], place: taught }
-    : await toTap(env, { q, pick }, a, terms, typing);
+    : await toTap(env, { q, pick: to }, a, terms, typing);
   if (shown.kind !== "unsure" || !shown.place) return shown;
   // "Police" by itself can be their number, their pay or what they cost, so it gets the questions. When there are none, it opens what says that.
-  const near = shown.offers?.length && !(shown.lacks && (await toTap(env, { q, pick }, a, terms, true)).offers?.length === 0);
+  const near = shown.offers?.length && !(shown.lacks && (await toTap(env, { q, pick: to }, a, terms, true)).offers?.length === 0);
   const own = (link?: string) => (link?.includes("/ask/") && !periodOf(q) && (!near || tokens(q).length > 1) ? link : undefined);
   let fits = calm && clean && (a.kind === "answer" || a.kind === "missing") ? own(a.link) : undefined;
   let { lacks } = shown;
   // "City council" on the page of a county that has the names of its board.
   const held = lacks && (await answerAt(env, lacks.link));
-  if (held && held !== "busy" && held.kind === "answer") {
-    shown.offers = [{ question: held.question, link: lacks!.link }, ...(near ? shown.offers! : [])].slice(0, 4);
+  const kept = held && held !== "busy" && held.kind === "answer" ? held : undefined;
+  if (kept) {
+    shown.offers = [{ question: kept.question, link: lacks!.link }, ...(near ? shown.offers! : [])].slice(0, 4);
     lacks = undefined;
-    if (calm) fits = own(held.link);
+    if (calm) fits = own(kept.link);
   }
   // "When is the next election": the ear heard voting, and the words themselves say what we don't have.
   const no = a.kind === "unsure" && !lacks ? plain.no : undefined;
@@ -862,6 +918,37 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   }
   // Nothing we have is near their words. What says that we don't have it claims nothing, so it opens.
   if (!fits && calm && lacks && !near) fits = own(lacks.link);
+  const here = shown.place, left = wordsOf(q, [...terms, here.name]), all = listen(left), ear = all.find((h) => !counted.has(h.id) && h.id !== "none")!;
+  const first = (o: Offer) => { shown.offers = [o, ...(shown.offers ?? []).filter((x) => x.link !== o.link)].slice(0, 4); };
+  // What their words name for sure stands first: "do I still have to pay property taxes", asked by a disabled veteran, is about veterans.
+  const about1 = plain.topic && !plain.no ? shown.offers?.find((o) => subjectIn(o.link) === plain.topic!.id) : undefined;
+  const direct = !about1 && plain.topic && !plain.no ? await answerAt(env, linkTo(here.id, plain.topic.id)) : undefined;
+  const named = about1 ?? (direct && direct !== "busy" && direct.kind === "answer" && direct.link ? { question: direct.question, link: direct.link } : undefined);
+  if (named && !clean) first(named);
+  // The ear alone. What isn't a subject of ours can be here, too: council votes in Seattle.
+  const ears = ear.sure >= 0.6 && (ear.id === "decisions" ? VOTES.test(q) : !named) && !lacks?.link.endsWith("/" + ear.id) ? await answerAt(env, linkTo(here.id, ear.id)) : undefined;
+  const there = ears && ears !== "busy" && ears.link ? { question: ears.question, link: ears.link, held: ears.kind === "answer" } : undefined;
+  if (there?.held) {
+    // Fresno's one vote about the budget stays before all of its votes.
+    if (!shown.offers?.some((o) => o.link.startsWith(there.link))) first({ question: there.question, link: there.link });
+    if (calm && !fits) fits = own(there.link);
+  }
+  const how = taught || there?.held || kept || (clean && a.kind === "answer") ? 2 : Math.min(nearness(q, left, all, plain, ear.sure), plain.topic && !plain.no && !named ? 1 : 2);
+  if (how === 1 && !typing) Object.assign(shown, { question: CLOSEST, say: `The closest about ${here.name}:` });
+  if (!how) {
+    // "Local laws" is true for a limit on rents, and "Rent rules" says it better. Where every word was used, the words stand.
+    if (there && !fits && ear.sure >= (lacks ? 0.85 : 0.9)) lacks = { question: there.question, link: there.link };
+    // It opens by itself where the words and the ear agree on what we don't have.
+    if (!fits && calm && lacks?.link.endsWith("/" + ear.id) && (plain.no || ear.sure >= 0.95) && tokens(q).length > 1 && !periodOf(q)) fits = lacks.link;
+    // What shares a word with theirs stays, and then comes what people ask first.
+    const close = (shown.offers ?? []).filter((o) => shares(q, subjectIn(o.link) ?? "") > 0).slice(0, 2), most = typing ? [] : await usual(env, here.id, (await placeRow(env, here.id))?.kind);
+    Object.assign(shown, { none: true, question: NO_ANSWER, say: `About ${here.name} we have:`, offers: typing ? [] : [...close, ...most.filter((o) => !close.some((c) => c.link === o.link))].slice(0, 4) });
+  }
+  // The town elsewhere that the name could be. An answer about this one doesn't open by itself then.
+  if (to && to === place && !pick && at.places.length && isTown(at.places[0])) {
+    if (fits !== lacks?.link) fits = undefined;
+    shown.choose = (await options(env, at.places.slice(0, 3), (id) => "/" + id)).map(({ id, name, link }) => ({ id, name, link }));
+  }
   const found = await names, begins = (name: string) => normalize(name).startsWith(normalize(typed.q));
   const towns = (found?.kind === "place" && found.place ? [{ ...found.place, say: "" }, ...(found.choose ?? [])] : [])
     .filter((p) => p.id !== place && begins(p.name) && !(bare && p.id.includes("/schools/")))
@@ -1300,8 +1387,8 @@ async function inSpanish(env: Databases, id?: string): Promise<Answer> {
     lang: "es",
     question: "Por ahora solo entendemos inglés",
     say: b
-      ? `Pregunte en inglés, o visite el sitio web de ${b.name}.`
-      : "Pregunte en inglés, con el nombre de su ciudad y su estado.",
+      ? `Por eso no podemos responder a su pregunta. Pregunte en inglés, o visite el sitio web de ${b.name}.`
+      : "Por eso no podemos responder a su pregunta. Pregunte en inglés, con el nombre de su ciudad y su estado.",
     missing: { record: "", who: "", ...(b ? website(b.place) : { url: "" }), ask: "" },
     more: [],
     ...(b && placeOf(b) && { place: placeOf(b) }),

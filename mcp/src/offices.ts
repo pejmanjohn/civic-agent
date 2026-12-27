@@ -3,6 +3,7 @@ import usa from "../../registry/state-offices.json" with { type: "json" };
 import { open, type Book } from "./book.ts";
 import { stillTheirs, type Databases } from "./data.ts";
 import { OFFICE } from "./tax-up.ts";
+import { teaching } from "./teach.ts";
 import { aboutLists, easy, listed } from "./wanted.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
 
@@ -326,7 +327,8 @@ export async function doorOf(
   const page = record && (await opened(env, b.place, record, thing));
   if (page) return page;
   // The town's own site isn't the door for a school when nobody knows which district teaches there.
-  const taught = offices[thing]?.some((r) => r.level === "schools");
+  // Anderson County in Tennessee runs its schools itself, and the towns with several have been told them by name.
+  const taught = b.kind !== "county" && !teaching(b.id).length && offices[thing]?.some((r) => r.level === "schools");
   return nobody(
     b.place,
     taught

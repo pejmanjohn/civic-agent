@@ -156,3 +156,10 @@ test("a district that has all grades for some homes is never said to have only t
   const all = livedOf("ca/santa-rosa", [{ id: "ca/schools/a", name: "", people: 178, grades: "upper" }, { id: "ca/schools/a", name: "", people: 70, grades: "lower" }, { id: "ca/schools/b", name: "", people: 108, grades: "lower" }], [{ id: "ca/schools/a", name: "Santa Rosa City Schools" }, { id: "ca/schools/b", name: "Rincon Valley School District" }]);
   assert.equal(theOthers("Santa Rosa", all, "ca/schools/a"), "Some people in Santa Rosa belong to Santa Rosa City Schools. Most live in two: Rincon Valley School District for the lower grades and Santa Rosa City Schools for the upper grades.");
 });
+
+test("a town whose children go to two other towns names both", () => {
+  // Monroe, Massachusetts, has 118 people and no school. Nobody was named there.
+  const all = lived("ma/monroe-town");
+  assert.deepEqual(all.map((d) => [d.id, d.level]).sort(), [["ma/florida-town", "lower"], ["ma/north-adams", "upper"]]);
+  assert.match(toldAll("Monroe", all), /^Every home in Monroe is in two school districts: Florida’s school system for the lower grades, and North Adams’ school system for the upper grades\.$/);
+});

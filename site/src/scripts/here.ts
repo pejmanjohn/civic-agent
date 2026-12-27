@@ -25,12 +25,14 @@ function stand(html: string) {
   if (top) top.after(here); else document.body.prepend(here);
   return here;
 }
-/** The questions we can answer, and what we know that we don't have. */
-const offers = ({ offers = [], lacks }: Answer) => `${offers.length ? `<ul class="ans-which">${offers.map((o) => `<li><a href="${esc(o.link)}" data-ask>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${lacks ? `<p class="ans-line">We don’t have this yet: <a href="${esc(lacks.link)}" data-ask>${esc(lacks.question)}</a></p>` : ''}`;
+/** What we know that we don't have. Where nothing of ours is what they asked, it comes before what we do have. */
+const gap = ({ lacks }: Answer) => (lacks ? `<p class="ans-line">We don’t have this yet: <a href="${esc(lacks.link)}" data-ask>${esc(lacks.question)}</a></p>` : '');
+/** The questions we can answer. */
+const offers = (a: Answer) => `${a.offers?.length ? `<ul class="ans-which">${a.offers.map((o) => `<li><a href="${esc(o.link)}" data-ask>${esc(o.question)}</a></li>`).join('')}</ul>` : ''}${a.none ? '' : gap(a)}`;
 /** Says what is on the screen then, because a number to call that stood here before stays. */
 export function sayHere(reply: Answer): Answer {
   const a = withStood(reply);
-  const here = stand(a.help ? helpHtml(a, 'h2') : `${a.first ? `<aside class="ans-first">${esc(a.first.says)} <span>${a.first.ways.map((w) => way(w)).join(' ')}</span></aside>` : lineStood() || calmHtml(a.es)}${a.look ? lookHtml(a.question, a.look) : `<h2 class="ans-q" tabindex="-1">${esc(a.question)}</h2>${a.say && `<p class="ans-line">${esc(a.say.replaceAll('**', ''))}</p>`}${offers(a)}${a.link ? `<p class="send-this"><a class="btn" href="${esc(a.link)}">${a.link === '/address' ? 'Type your address' : 'See more'}</a></p>` : ''}${choices(a)}`}`);
+  const here = stand(a.help ? helpHtml(a, 'h2') : `${a.first ? `<aside class="ans-first">${esc(a.first.says)} <span>${a.first.ways.map((w) => way(w)).join(' ')}</span></aside>` : lineStood() || calmHtml(a.es)}${a.look ? lookHtml(a.question, a.look) : `<h2 class="ans-q" tabindex="-1">${esc(a.question)}</h2>${a.none ? gap(a) : ''}${a.say && `<p class="ans-line">${esc(a.say.replaceAll('**', ''))}</p>`}${offers(a)}${a.link ? `<p class="send-this"><a class="btn" href="${esc(a.link)}">${a.link === '/address' ? 'Type your address' : 'See more'}</a></p>` : ''}${a.kind === 'unsure' && a.choose?.length && a.place ? `<p class="ans-line">Not ${esc(a.place.name)}?</p>` : ''}${choices(a)}`}`);
   scrollTo({ top: 0, behavior: 'instant' });
   /* After a question back they type on, so the cursor stays in the box. */
   if (a.kind !== 'choose') here.querySelector<HTMLElement>('.ans-q')?.focus({ preventScroll: true });

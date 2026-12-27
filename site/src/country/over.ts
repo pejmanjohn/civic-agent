@@ -81,9 +81,10 @@ const NOT_A_BILL = 'The dollars are all the money each one spends, with state an
 const web = (url: string) => (/^https:\/\//.test(url) ? esc(url) : '#');
 const own = (id: string, name: string) => `<a href="/${esc(id)}">${esc(name)}</a>`;
 
-/** `change` is what they typed, back in the field. Without a script there is no way to show the numbers to call while it is looking, so
-    they stand there from the start. */
-export const form = (again = false, change = '') => `<form class="ask-address" method="post" action="/address"><noscript>${calmHtml()}</noscript>
+/** Without a script there is no way to show the numbers to call while an address is looked up, so they stand at the end of the page from the start. */
+export const CALLS = `<noscript>${calmHtml(false, true)}</noscript>`;
+/** `change` is what they typed, back in the field. */
+export const form = (again = false, change = '') => `<form class="ask-address" method="post" action="/address">
 <label for="address">${change ? 'Or change it' : again ? 'Another address' : 'Type a street address. Yours, or a school or library near you.'}</label>
 <div><input id="address" name="address" type="text" required maxlength="200" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Number, street, city, state" aria-describedby="promise"${change && ` value="${esc(change)}"`} /><button>Look it up</button></div>
 <p id="promise">${esc(PROMISE)} <a href="${REPO}/blob/main/mcp/src/address.ts">Read the code</a></p></form>`;
@@ -131,7 +132,7 @@ ${mine ? '' : form()}`,
     list: `<ol class="over">${said.slice(0, near).join('')}${some(o)}${said.slice(near).join('')}</ol>${o.bodies.some((b) => b.big?.startsWith('$')) ? `<p class="wrap bill">${NOT_A_BILL}</p>` : ''}`,
     foot: `<div>${mine ? `<h2 class="qa l"><span class="a">Send your neighbors this list.</span></h2><p>The link says ${esc(list(o.link_names))}, and nothing closer to you than that. Your address isn’t in it.</p>` : '<h2 class="qa l"><span class="a">Pass it on.</span></h2>'}
 ${sendThis({ link: o.link, title: full, text: `Who decides things in ${full}? ${plain}` })}<p class="pass"><a href="${esc(o.link)}">${esc(`civic.sh${o.link}`)}</a></p>${mine ? form(true) : ''}</div>
-<div class="how"><h3>How we know</h3>${[...o.notes, mine ? 'The Census Bureau says which places an address is in. It finds a house by its number along the street, so one right on a border can come out on the wrong side. Your county’s election office knows for sure.' : ''].filter(Boolean).map((x) => `<p>${marked(x)}</p>`).join('')}</div>`,
+<div class="how"><h3>How we know</h3>${[...o.notes, mine ? 'The Census Bureau says which places an address is in. It finds a house by its number along the street, so one right on a border can come out on the wrong side. Your county’s election office knows for sure.' : ''].filter(Boolean).map((x) => `<p>${marked(x)}</p>`).join('')}</div>${CALLS}`,
   };
 }
 

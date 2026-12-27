@@ -204,8 +204,10 @@ test("every screen without an answer begins with three numbers to call", async (
     assert.notEqual(a.kind, "answer", q);
     seen.add(a.kind);
     assert.ok(begins(a), `${q}: ${text(a).slice(0, 120)}`);
-    // Its own page begins with them, too.
-    assert.match(answerSlots(a).answer, /^<p class="ans-calm"><b>In danger\? <a href="tel:911">Call 911\.<\/a><\/b>.*href="tel:988".*href="tel:211"/);
+    // A page of its own answers nobody's words. There they stand at the end, in small type.
+    const { answer, nexts } = answerSlots(a);
+    assert.doesNotMatch(answer, /ans-calm/, q);
+    assert.match(nexts, /<p class="ans-calm end"><b>In danger\? <a href="tel:911">Call 911\.<\/a><\/b>[^\n]*href="tel:988"[^\n]*href="tel:211"[^\n]*<\/p>$/, q);
   }
   assert.deepEqual([...seen].sort(), ["choose", "missing", "place", "unsure"]);
   // What the page says by itself when nothing came back.

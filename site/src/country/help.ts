@@ -87,14 +87,14 @@ export const HELP_LINE: Record<'en' | 'es', { says: string; ways: Way[] }> = {
   es: { says: 'Si tú o alguien cercano necesita ayuda ahora, hay alguien de día y de noche:', ways: [call('life', 'Hablar con alguien: 988, oprime 2'), call('home', 'Miedo en casa: 1-800-799-7233'), call('need', 'Cama, comida, recibos: 211'), call('now', 'En peligro: 911')] },
 };
 
-/** On top of every screen that has no answer. The ear can miss somebody, and this needs no ear. Always the same. */
+/** On top of every reply that has no answer. The ear can miss somebody, and this needs no ear. Always the same. `end`: at the end of a page, in small type. */
 export const CALM: Record<'en' | 'es', { says: string; way: Way }[]> = {
   en: [{ says: 'In danger?', way: call('now', 'Call 911.') }, { says: 'Need to talk to somebody?', way: call('life', '988.') }, { says: 'A safe place, food or heat?', way: call('need', '211.') }],
   es: [{ says: '¿Hay peligro?', way: call('now', 'Llama al 911.') }, { says: '¿Necesitas hablar con alguien?', way: call('life', '988, oprime 2.') }, { says: '¿Un lugar seguro, comida o calefacción?', way: call('need', '211.') }],
 };
-export const calmHtml = (es = false) => {
+export const calmHtml = (es = false, end = false) => {
   const [danger, ...rest] = CALM[es ? 'es' : 'en'].map(({ says, way }) => `${says} <a href="${way.href}">${way.says}</a>`);
-  return `<p class="ans-calm"${es ? ' lang="es"' : ''}><b>${danger}</b> ${rest.join(' ')}</p>`;
+  return `<p class="ans-calm${end ? ' end' : ''}"${es ? ' lang="es"' : ''}><b>${danger}</b> ${rest.join(' ')}</p>`;
 };
 
 /** In the place of that line once a number to call has stood on the page: 911, everything that stood there, 988 and 211, each once, and no word about whose

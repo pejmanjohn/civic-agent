@@ -760,12 +760,12 @@ test("the server answers in one call, and says so when a council isn't here", as
     [
       "How did Councilor Hart vote on the arena in Tulsa, Oklahoma?",
       "laws",
-      /^We don’t have council votes for Tulsa, Oklahoma\./,
+      /^We don’t have votes in public meetings in Tulsa, Oklahoma\./,
     ],
     [
       "What is on the city council agenda in Tulsa, Oklahoma next week?",
       "meetings",
-      /^We don’t have anything on council and board meetings in Tulsa, Oklahoma\./,
+      /^We don’t have anything on public meetings in Tulsa, Oklahoma\./,
     ],
   ]) {
     const none = await call("find_data", { query });
