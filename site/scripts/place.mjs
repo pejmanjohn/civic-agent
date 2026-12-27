@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 import { deflateSync } from 'node:zlib';
 import { rolldown } from 'rolldown';
+import { correctCard } from '../../mcp/src/corrected.ts';
 
 const here = import.meta.dirname, db = new DatabaseSync(resolve(process.env.US_DB ?? join(here, '../../build/us.db')), { readOnly: true });
 const out = join(mkdtempSync(join(tmpdir(), 'civic-place-')), 'place.mjs');
@@ -18,7 +19,7 @@ const { onDay, withoutSites, dayAt, termDay, hasHome, linesOf, townSlots, inside
 const sql = { all: async (text, ...values) => db.prepare(text).all(...values) };
 
 const homes = async (path) => { const file = resolve(process.env.HOMES ?? join(here, '../.astro/homes'), path.replace('/homes/', '')); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined; };
-const cardOf = (id) => { const row = db.prepare('SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE c.id = ? AND p.active = 1').get(id); return row && JSON.parse(row.json); };
+const cardOf = (id) => { const row = db.prepare('SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE c.id = ? AND p.active = 1').get(id); return row && correctCard(JSON.parse(row.json)); };
 /** What its link looks like in a message, or undefined when there is no such place. */
 export async function picture(id) { const card = cardOf(id); return card && sharePicture(pictured(await view(sql, id, NOWHERE, card)), (d) => deflateSync(d, { level: 6 })); }
 

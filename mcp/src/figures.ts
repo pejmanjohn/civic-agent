@@ -1,3 +1,4 @@
+import { noteOn } from "./corrected.ts";
 import { fileOf } from "./files.ts";
 import { nearest } from "./suggestions.ts";
 import { z } from "zod";
@@ -116,7 +117,8 @@ async function read(db: D1Database, keys: Key[]) {
   }
   return batch.map(({ results }) => {
     const [f] = results;
-    return { ...f, url: fileOf(f.measure_id, f.period, f.url), notes: JSON.parse(f.notes) as Note[] };
+    const known: Note[] = [...JSON.parse(f.notes), ...noteOn(f.government_id, f.measure_id, f.period, f.value)];
+    return { ...f, url: fileOf(f.measure_id, f.period, f.url), notes: known };
   });
 }
 

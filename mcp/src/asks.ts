@@ -1,6 +1,7 @@
 import { unsaid } from "./alone.ts";
 import { inYear, type Book, type Dated, type Figure, type Spent } from "./book.ts";
 import { publicBase } from "./config.ts";
+import { turnedDown } from "./corrected.ts";
 import type { Databases } from "./data.ts";
 import { fixed, money, percent, usd } from "../../site/src/country/amounts.ts";
 import {
@@ -1386,6 +1387,8 @@ const taxRate: Topic = {
     const rate = f.unit === "percent" ? rated(f.value) : "$" + f.value.toFixed(2);
     const alike = { county: "counties", school: "school districts" }[b.kind as string] ?? "places like it";
     // "Is that high?" is what people ask next.
+    // The state's list can still have the rate that lost, and somebody who looks it up there should know why it is another one.
+    const lost = turnedDown(b.id, f.measure, f.period, f.value);
     const middle = b.middle && f.value > 0 && `Of ${count(b.middle.n)} ${alike} in ${b.place.stateName}, the middle one ${together ? "has" : "charges"} ${b.middle.middle}.`;
     return {
       question: `What is the property tax rate in ${b.name}?`,
@@ -1393,6 +1396,7 @@ const taxRate: Topic = {
       line: together
         ? join(middle, `That is for the county, the schools and ${b.name} together. Special districts, such as one for fire, can add their own.`)
         : join(
+            lost && `Voters turned down ${rated(lost.was)} on ${lost.on}. The state’s own list still has that rate.`,
             middle,
             f.value > 0 && `It is only what the ${noun(b)} itself charges.`,
             others,
@@ -1403,6 +1407,7 @@ const taxRate: Topic = {
       f,
       ...(!together && { covers: `only the ${noun(b)}’s own rate` }),
       ...(f.value > 0 && { big: rate, tells: of }),
+      ...(lost && { source: { ...lost.source, page: `${publicBase}/${f.measure.replace(/\/rate$/, "")}` } }),
     };
   },
 };

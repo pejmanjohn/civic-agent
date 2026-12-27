@@ -1,4 +1,5 @@
 import { UserError } from "./errors.ts";
+import { correctCard } from "./corrected.ts";
 import type { Card } from "./place.ts";
 
 export function cardFile(id: string) {
@@ -13,5 +14,5 @@ export async function cardFor(assets: Fetcher, id: string) {
   if (!response.ok) throw new UserError("The place directory is unavailable. Try again later.");
   const card = (await response.json<Record<string, Card>>())[id];
   if (!card) throw new UserError("Unknown place. Give its name and state, or its exact id.");
-  return card;
+  return correctCard(card);
 }

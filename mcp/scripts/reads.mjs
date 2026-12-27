@@ -9,7 +9,7 @@ const WORDS = new Set(
 export function reads(source) {
   const own = new Set([...source.matchAll(/\b([a-z_]+)\s*(?:\([^()]*\))?\s+AS\s+(?:MATERIALIZED\s+)?\(/g)].map((m) => m[1]));
   const names = new Set();
-  for (const [, name, next] of source.matchAll(/\b(?:FROM|JOIN)\s+([a-z_][a-z0-9_]*)(\s*\()?/g))
+  for (const [, name, next] of source.matchAll(/\b(?:FROM|JOIN)\s+(?:main\.)?([a-z_][a-z0-9_]*)(\s*\()?/g))
     if (!next && !own.has(name) && !WORDS.has(name)) names.add(name);
   return names;
 }
