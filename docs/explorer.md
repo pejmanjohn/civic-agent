@@ -41,6 +41,7 @@ The shape is in `site/src/country/explore.ts` (`ExploreFile`, `Rows`, `WideFile`
 ## Rules
 
 - The last year of a number is what `/ask` says. `npm run check:explore` holds every place of every state against it.
+- A line has only years that can stand beside each other. `site/scripts/since.mjs` knows from when on: a note of the kind `series_break` marks the first period that is counted in the new way, and `registry/changes.csv` has the day on which one district joined another. Whatever compares two years of one place asks there. `check:explore` reads the same marks again and lets no line go over one.
 - An amount is what was really paid in its year. A sentence through the years has the real dollars of both years first, and what became of it only with the words "After inflation".
 - `its size` is from half as many people to twice as many, and at least ten others. A place that has too few of them in its state stands beside places of the whole country, and where there are too few, too, the page offers no such view.
 - The Census Bureau fills in some numbers itself. A number that it marks as estimated is in no file, neither as a place's own nor as one of the others. Where that is a place's newest number, the place has no row, because `/ask` tells the estimate, and an older number would contradict it. So Alaska and New York have no school spending here.

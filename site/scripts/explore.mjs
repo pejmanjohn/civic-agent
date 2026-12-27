@@ -12,11 +12,12 @@ import { trust } from '../src/country/checked.ts';
 import { FORMAT, MEASURES, MOST, when } from '../src/country/explore.ts';
 import { called, plainName } from '../src/country/words.ts';
 import { policeCount, served } from '../../mcp/src/parish.ts';
+import { begins, changes, comparable } from './since.mjs';
 
 const here = import.meta.dirname, root = resolve(here, '../..'), build = resolve(process.env.HOMES_BUILD ?? join(root, 'build')), homes = resolve(process.argv[2] ?? join(here, '../.astro/homes')), out = join(homes, 'explore'), only = process.env.ONLY?.split(',');
 const file = (name) => join(build, `${name}.db`), open = (name) => new DatabaseSync(file(name), { readOnly: true });
 if (!existsSync(file('us')) || !existsSync(join(homes, 'made'))) { console.log('No numbers here, so the pages of towns have no explorer.'); process.exit(0); }
-const code = ['site/scripts/explore.mjs', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'registry/spending-checked.json', 'registry/rulers.json'];
+const code = ['site/scripts/explore.mjs', 'site/scripts/since.mjs', 'registry/changes.csv', 'site/src/country/explore.ts', 'site/src/country/amounts.ts', 'site/src/country/checked.ts', 'registry/spending-checked.json', 'registry/rulers.json'];
 const mark = createHash('sha256').update(`${readFileSync(join(homes, 'made'))} ${only ?? ''}`).update(code.map((f) => readFileSync(join(root, f))).join()).digest('hex');
 if (existsSync(join(out, 'made')) && readFileSync(join(out, 'made'), 'utf8') === mark) { console.log('The numbers of the explorer are here already.'); process.exit(0); }
 
@@ -83,6 +84,12 @@ function counted(rows, pk, ask = () => true) {
   const all = [...(rows.get(pk) ?? [])].filter(([y, [, status]]) => ask(y, status)).sort(([a], [b]) => (a < b ? -1 : 1));
   return all.at(-1)?.[1][1] === 'estimated' ? [] : all.filter(([, [, status]]) => status !== 'estimated');
 }
+/** Which count of the country a number is, for the days on which that count changed. */
+const COUNT = { class: 'services-schools/students_per_teacher', student: 'spending-schools/current', bill: 'about-people-and-homes/property_tax' }, SINCE = changes(us, root);
+/** Leaves out the years that can't stand beside the newest one, because the count changed or another place joined this one. `own_` has the days that a state's own file marks. */
+function settle(t, own_ = new Map()) {
+  for (const [id, rows] of t.rows) for (const [pk, r] of rows) { const { id: place } = places.get(pk), days = [...SINCE(COUNT[id] ?? '-', place), ...(own_.get(`${id}|${place}`) ?? [])]; if (!days.length) continue; const kept = new Set(comparable([...r.keys()], days)); for (const y of [...r.keys()]) if (!kept.has(y)) r.delete(y); }
+}
 /** What is counted the same way in the whole country. */
 function common(t, pks, all) {
   for (const pk of pks) {
@@ -122,7 +129,8 @@ const at = (pk, period, end) => residents(N.people, yearOf(period, end), pk);
 
 /** What a state's own files have. */
 function own(t, state) {
-  if (!existsSync(file(state))) return;
+  const marked = new Map();
+  if (!existsSync(file(state))) return marked;
   const db = open(state), all = db.prepare('SELECT government_id AS id, period, value, status, data_through AS through FROM figures WHERE measure_id = ? AND category = ?');
   /* Where a state counts its residents itself, its own money is for each of those. */
   const counted = state === 'wa' ? new Map() : N.people;
@@ -134,6 +142,7 @@ function own(t, state) {
     /* Its own file stands in for the country's. Both are never in one line. */
     t.rows.delete(id);
     const by = one(id, name), kinds = id === 'student' || id === 'grad' ? new Set(['school', 'town', 'county']) : id === 'police' ? new Set(['city', 'town']) : SELF, more = also && new Map(all.all(`${state}/${also}`, '').map((f) => [`${f.id}|${f.period}`, f.value]));
+    for (const n of db.prepare("SELECT government_id AS id, period FROM notes WHERE measure_id = ? AND category = ? AND kind = 'series_break'").all(`${state}/${name}`, category)) (marked.get(`${id}|${n.id}`) ?? marked.set(`${id}|${n.id}`, []).get(`${id}|${n.id}`)).push(begins(n.period));
     const slips = new Set(db.prepare("SELECT government_id || '|' || period AS k FROM notes WHERE measure_id = ? AND category = ? AND kind = 'likely_error'").all(`${state}/${name}`, category).map((n) => n.k)), rows = all.all(`${state}/${name}`, category).filter((f) => pkOf.has(f.id) && !slips.has(`${f.id}|${f.period}`) && kinds.has(places.get(pkOf.get(f.id)).kind) && /^(?:FY)?\d{4}(?:-\d\d)?$/.test(f.period) && !(state === 'wa' && f.status === 'provisional') && !as_filed.has(`${f.id}|${state}/${name}|${f.period}`)), last = rows.map((f) => f.period.replace('FY', '')).sort().at(-1);
     /* A district whose newest rate is marked as a slip has none here: an older one would stand beside the newest of all others. */
     const slipped = id === 'grad' && state !== 'tx' ? new Set([...slips].filter((k) => k.endsWith(`|${last}`)).map((k) => k.split('|')[0])) : new Set();
@@ -149,6 +158,7 @@ function own(t, state) {
   }
   for (const f of all.all(`${state}/taxes-sales-rates/total`, '')) { const pk = pkOf.get(f.id); if (pk && places.get(pk).kind !== 'school' && /^\d{4}-Q[1-4]$/.test(f.period) && f.value) t.put('sales', one('sales', 'taxes-sales-rates/total'), pk, f.period, f.value); }
   db.close();
+  return marked;
 }
 /** The Census Bureau's totals of what a place spends, where another list confirms them. */
 function confirmed(t, pks) {
@@ -192,7 +202,7 @@ const alone = [], files_ = [], bandRows = new Map();
 let rowsMade = 0, numbers = 0;
 for (const state of states) {
   const pks = [...places.values()].filter((p) => p.state === state).map((p) => p.pk), t = new Table(), said = lines(state), counties = pks.filter((pk) => places.get(pk).kind === 'county'), all = uneven(counties.length > 3 ? counties : pks);
-  common(t, pks, all); confirmed(t, pks); own(t, state);
+  common(t, pks, all); confirmed(t, pks); settle(t, own(t, state));
   /* Where the FBI has nothing for the newest year, /ask has what Washington's police chiefs counted. Those two are never in one line. */
   if (state === 'wa') for (const id of ['violent', 'theft', 'violent-few', 'theft-few']) current(t, id);
   for (const id of CURRENT) if (OWN[id]?.[state] || id === 'student') current(t, id);
@@ -228,7 +238,7 @@ for (const state of states) {
 }
 for (const [pool, bands] of short) for (const band of bands) {
   const pks = ranked[pool].all.slice(Math.max(0, band * BAND - EDGE), (band + 1) * BAND + EDGE), t = new Table(), at = new Map(pks.map((pk, i) => [pk, i]));
-  common(t, pks, true);
+  common(t, pks, true); settle(t);
   for (const pk of pks) for (const far of lines_(places.get(pk).state).get(places.get(pk).id)?.far ?? []) for (const [m, ask] of ASKS) if (ask === far) t.drop(m, pk);
   const rows = Object.fromEntries([...t.rows].filter(([id, r]) => NATIONWIDE.has(id) && r.size && TAUGHT.has(id) === (pool === 'schools')).map(([id, r]) => [id, written(id, t.by.get(id), r, at, t.counts.get(id), { us: 1 })]));
   bandRows.set(`${pool}-${band}`, { pks, rows });

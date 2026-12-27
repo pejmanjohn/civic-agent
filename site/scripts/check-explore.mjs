@@ -41,6 +41,20 @@ if (!process.send && states.length > RUN) {
   for (const f of found) for (const [what, list] of f.bad) (all[what] ??= []).push(...list);
   await finish(Object.entries(all), { compared: sum('compared'), said: sum('said'), pages: sum('pages'), files: sum('files'), heaviest: Math.max(...found.map((f) => f.heaviest)), longest: found.map((f) => f.longest).sort((a, b) => b[1] - a[1])[0], met: found.flatMap((f) => f.met).reduce((m, [k, n_]) => m.set(k, (m.get(k) ?? 0) + n_), new Map()) });
 }
+/** No line goes over a year in which the count changed, or another place joined this one. Read again here from the marks: the notes of the data, and registry/changes.csv. */
+function crossed(add) {
+  const root = join(import.meta.dirname, '../..'), us = new DatabaseSync(join(root, 'build/us.db'), { readOnly: true }), year = (p) => Number(p.replace('FY', '').slice(0, 4)), days = [];
+  for (const [m, measure] of [['class', 'services-schools/students'], ['student', 'spending-schools/current'], ['bill', 'about-people-and-homes/property_tax']]) for (const n of us.prepare("SELECT p.id, n.period FROM notes n JOIN places p ON p.pk = n.place WHERE n.kind = 'series_break' AND n.category = '' AND n.measure = (SELECT pk FROM measures WHERE id = ?)").all(`us/${measure}`)) days.push([n.id, m, year(n.period)]);
+  for (const line of readFileSync(join(root, 'registry/changes.csv'), 'utf8').trim().split('\n').slice(1)) { const [day, what, , into] = line.trim().split(','); if (what === 'merge' && into) for (const m of ['class', 'student', 'grad', 'bill', 'tax', 'jobs', 'police']) days.push([into, m, year(day)]); }
+  const both = (r, y, from) => r?.some((x, k) => x !== null && year(y[k]) < from) && r.some((x, k) => x !== null && year(y[k]) >= from), files = readdirSync(join(homes, 'explore')).filter((f) => /-\d+\.json$/.test(f)).map((f) => { const d = read(`explore/${f}`); return { f, d, at: new Map(d.places.map((o, i) => [o[0], i])) }; });
+  for (const [id, m, from] of days) {
+    const st = id.slice(0, 2); if (!states.includes(st)) continue;
+    const d = read(`explore/${st}.json`);
+    for (const [pool, list] of Object.entries(d.places)) { const rows = d.rows[`${m}.${pool}`], i = rows && list.findIndex((o) => o[0] === id.slice(3)); if (rows && both(rows.r[i], rows.y, from)) add('a line over a year in which the count changed', `${id} ${m} from ${from}: ${rows.y.map((y, k) => `${y} ${rows.r[i][k]}`).join(', ')}`); }
+    for (const { f, d: w, at } of files) if (at.has(id) && w.rows[m] && both(w.rows[m].r[at.get(id)], w.rows[m].y, from)) add('a line over a year in which the count changed', `${f} ${id} ${m} from ${from}`);
+  }
+  return days.length;
+}
 /** No number that the Census Bureau estimated itself stands in any file, neither as the place's own nor as one of the others. */
 function estimates(add) {
   const us = new DatabaseSync(join(import.meta.dirname, '../../build/us.db'), { readOnly: true }), places = Object.fromEntries(states.map((s) => { const { places: p } = read(`explore/${s}.json`); return [s, Object.fromEntries(Object.entries(p).map(([pool, list]) => [pool, new Map(list.map((o, i) => [o[0], i]))]))]; })), wide = readdirSync(join(homes, 'explore')).filter((f) => /-\d+\.json$/.test(f)).map((f) => { const d = read(`explore/${f}`); return { f, rows: d.rows, at: new Map(d.places.map((o, i) => [o[0], i])) }; }), in_ = new Map();
@@ -88,11 +102,11 @@ async function bothYears(add) {
   return same;
 }
 async function finish(bad_, { compared: c, said: s_, pages: p, files: f, heaviest: h, longest: l, met: m }) {
-  const more = new Map(bad_), add = (what, line) => (more.get(what) ?? more.set(what, []).get(what)).push(line), guessed = estimates(add), both = await bothYears(add);
+  const more = new Map(bad_), add = (what, line) => (more.get(what) ?? more.set(what, []).get(what)).push(line), guessed = estimates(add), marked = crossed(add), both = await bothYears(add);
   bad_ = [...more];
   for (const [what, list] of bad_) { console.error(`${what}: ${list.length.toLocaleString('en-US')}`); for (const line of list.slice(0, Number(process.env.SHOW ?? 5))) console.error(`   ${line}`); }
   const total = bad_.reduce((a, [, x]) => a + x.length, 0);
-  console.log(`${states.length} states in ${Math.round((performance.now() - started) / 1000)} seconds: ${c.toLocaleString('en-US')} numbers of the last year and ${both.toLocaleString('en-US')} amounts of both years held against /ask, and ${guessed.toLocaleString('en-US')} estimates looked for (${[...m].map(([k, n_]) => `${k} ${n_.toLocaleString('en-US')}`).join(', ')}), ${f} files read, the explorer of ${p.toLocaleString('en-US')} places written, the longest ${(h / 1e3).toFixed(1)} KB, and ${s_.toLocaleString('en-US')} views said. ${total ? `${total.toLocaleString('en-US')} are wrong.` : 'None is wrong.'} The longest sentence has ${l[1]} letters: ${l[0]}`);
+  console.log(`${states.length} states in ${Math.round((performance.now() - started) / 1000)} seconds: ${c.toLocaleString('en-US')} numbers of the last year and ${both.toLocaleString('en-US')} amounts of both years held against /ask, and ${guessed.toLocaleString('en-US')} estimates and ${marked.toLocaleString('en-US')} changes in counting looked for (${[...m].map(([k, n_]) => `${k} ${n_.toLocaleString('en-US')}`).join(', ')}), ${f} files read, the explorer of ${p.toLocaleString('en-US')} places written, the longest ${(h / 1e3).toFixed(1)} KB, and ${s_.toLocaleString('en-US')} views said. ${total ? `${total.toLocaleString('en-US')} are wrong.` : 'None is wrong.'} The longest sentence has ${l[1]} letters: ${l[0]}`);
   if (c < states.length * 100) { console.error('That is too few to say anything.'); process.exit(1); }
   process.exit(total ? 1 : 0);
 }

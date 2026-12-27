@@ -1,6 +1,7 @@
 // The explorer on the page of a place, from a made-up state. No server and no database.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { begins, comparable } from "../../site/scripts/since.mjs";
 import { address, dayOf, explorer, FORMAT, held, inOrder, kept, middle, PAGES, rank, says, sentence, source, under, view, wanted, wideFile } from "../../site/src/country/explore.ts";
 import { numbersFile } from "../../site/src/country/home.ts";
 import { townSlots } from "../../site/src/country/town.ts";
@@ -288,4 +289,13 @@ test("the buildings are the tabs: each has its own numbers, and opens the one th
   assert.match(html("police"), /^<section class="ex" /, "one number has nothing to choose from");
   // City hall is open and has none, so every number is in sight.
   assert.match(html("water"), /^<section class="ex tabbed all" /);
+});
+
+test("years from before a changed count don't stand beside the newest one", () => {
+  assert.deepEqual(["2020-21", "FY2026", "2024", "2025-07-01", "1999-00"].map(begins), ["2020-07-01", "2026-01-01", "2024-01-01", "2025-07-01", "1999-07-01"]);
+  const years = ["2015-16", "2018-19", "2020-21", "2024-25"];
+  assert.deepEqual(comparable(years, []), years);
+  assert.deepEqual(comparable(years, ["2020-07-01"]), ["2020-21", "2024-25"], "the marked year is the first of the new ones");
+  assert.deepEqual(comparable(years, ["2020-07-01", "2022-07-01"]), ["2024-25"]);
+  assert.deepEqual(comparable(years, ["2025-07-01"]), years, "a district that joined after the newest number is in none of them");
 });
