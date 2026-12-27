@@ -29,7 +29,7 @@ export const HOLDS: Hold[] = [
   { id: 'people-over-time', about: 'People', asks: 'Are more or fewer people living{}?', words: 'population people growing shrinking moving leaving town size' },
   { id: 'rent', about: 'Rent', asks: 'What does it cost to rent{}?', words: 'rents rental renting apartment apartments landlord tenant housing' },
   { id: 'home-value', about: 'Homes', asks: 'What is a home worth{}?', words: 'home homes house houses housing prices value worth' },
-  { id: 'income', about: 'Income', asks: 'What do people earn{}?', words: 'income earn salary wages money pay median' },
+  { id: 'income', about: 'Income', asks: 'What is the typical household income{}?', words: 'income earn salary wages money pay median' },
   { id: 'unemployment', about: 'Work', asks: 'How many people are out of work{}?', words: 'jobs job unemployment unemployed work hiring layoffs economy' },
   { id: 'weekly-pay', about: 'Work', asks: 'What does a job pay{}?', words: 'jobs wages pay salary work' },
   { id: 'poverty', about: 'Poverty', asks: 'How many people live in poverty{}?', words: 'poverty poor hungry' },

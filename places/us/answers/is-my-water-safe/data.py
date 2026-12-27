@@ -93,7 +93,7 @@ def say_rules(r, broken):
     """One line for a city or town. An entry is not always a separate problem, so a count of entries never stands alone.
     A clean record never stands alone either when a test was missed."""
     one = r["broken"] == 1
-    missed = ("It also lists " + ("a violation for a missed or late test: a result was missing or came late" if r["missed"] == 1 else "{missed} violations for missed or late tests: results were missing or came late") + "." + NO_RESULT) if r["missed"] else ""
+    missed = ("It also lists " + ("a violation for a test that wasn't done or reported as required" if r["missed"] == 1 else "{missed} violations for tests that weren't done or reported as required") + "." + NO_RESULT) if r["missed"] else ""
     if r["systems"] > 1:
         start = "Parts of {place} are served by {systems} water systems. "
         if not r["broken"]:
@@ -113,7 +113,7 @@ def say_rules(r, broken):
     else:
         line += " The EPA marks " + ("it" if one else "all of them") + " resolved."
     if r["missed"]:
-        line += " It also lists " + ("a violation" if r["missed"] == 1 else "{missed} violations") + " for missed or late tests."
+        line += " It also lists " + ("a violation for a test that wasn't" if r["missed"] == 1 else "{missed} violations for tests that weren't") + " done or reported as required."
     return line + (" " + size(r) if r["systems"] == 1 else "")
 
 
@@ -145,16 +145,16 @@ def say_unsure(r):
     else:
         line += "**no** broken health rule there in five years."
     if r["missed"]:
-        line += " It also lists " + ("a violation" if r["missed"] == 1 else "{missed} violations") + " for missed or late tests." + (NO_RESULT if not r["broken"] else "")
+        line += " It also lists " + ("a violation for a test that wasn't" if r["missed"] == 1 else "{missed} violations for tests that weren't") + " done or reported as required." + (NO_RESULT if not r["broken"] else "")
     return line + BILL
 
 
 def say_area(r):
     where = "{place}" if r["kind"] == "county" else {"dc": "Washington, D.C.", "vi": "the U.S. Virgin Islands", "mp": "the Northern Mariana Islands"}.get(r["id"], "{place}")
     if r["systems"] == 1:
-        late = " It missed a test or reported it late." if r["unsure"] else ""
+        late = " It didn't do or report a test as required." if r["unsure"] else ""
         return f"{where} has one water system on the EPA's record, " + ("and it broke a health rule in five years." if r["broke"] else "with **no** broken health rule in five years." + late)
-    unsure = "missed a test or reported it late."
+    unsure = "didn't do or report a test as required."
     if not r["broke"]:
         line = f"**None** of the {{systems}} water systems in {where} broke a health rule in five years."
         return line + (f" {'One' if r['unsure'] == 1 else '{unsure}'} of them {unsure}" if r["unsure"] else "")

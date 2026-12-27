@@ -315,7 +315,7 @@ test("a city hall promises no money where there is none, and a county's number s
   const v = { ...view("2026-12-26", { own: { a: own().a.filter((l) => l[0] !== "rent") } }), county }, html = townSlots(v).town;
   assert.match(html, /data-room="hall".*?<h2>Who votes<\/h2>/s);
   for (const q of ["How many people vote in Some County?", "How much federal money comes to Some County?", "How many public bodies serve Some County?"]) assert.ok(html.includes(`<span class="q">${q}</span>`), q);
-  assert.match(html, /<span class="bar-name">Want to work and have no job in Some County<\/span>/);
+  assert.match(html, /<span class="bar-name">Looking for a job and have none in Some County<\/span>/);
   assert.match(html, /<b>Voting<\/b> <span>Election commission/);
   assert.doesNotMatch(townSlots(v).title, /spending/);
   // Where the town has no count of its own, its county can have one.

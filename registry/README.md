@@ -149,7 +149,7 @@ The auditor number identifies the state filing. The Census list has no auditor n
 
 ## Late tests of drinking water
 
-[late_tests.py](late_tests.py) writes [late-tests.json](late-tests.json): which test of the water was missed or late in each of 7,993 places, how often, when the last time was, and how the EPA lists it. Our figures have only a count of the EPA's entries, and one missed sample can be twenty entries, one for each substance. So this file counts times: one water system, one kind of test, missing from one day on. It reads the same file of the EPA as [our record of drinking water](../places/us/results-drinking-water/source.json), and writes nothing unless every place has as many entries as our figures say.
+[late_tests.py](late_tests.py) writes [late-tests.json](late-tests.json): which test of the water wasn’t done or reported as required in each of 7,993 places, how often, when the last time was, and how the EPA lists it. Our figures have only a count of the EPA's entries, and one missed sample can be twenty entries, one for each substance. So this file counts times: one water system, one kind of test, missing from one day on. It reads the same file of the EPA as [our record of drinking water](../places/us/results-drinking-water/source.json), and writes nothing unless every place has as many entries as our figures say.
 
 The months are those of the EPA's entry. For samples of lead and copper from taps, the entry often begins when the time for sampling is over: in Mendota, Illinois the samples were for January to June 2025, and the entry begins on July 1. So the sentence says "the EPA lists it from July", and not that this was the month of the test.
 

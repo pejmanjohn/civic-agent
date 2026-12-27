@@ -38,7 +38,7 @@ const MAKE: Record<string, Make> = {
   },
   water: ({ say }, n) => {
     const broke = / (\d+|no) health violations?/.exec(say)?.[1], late = / (\d+) (?:violations? for )?missed or late tests?/.exec(say)?.[1] ?? / (\d+) violations? for missed or late tests?/.exec(say)?.[1];
-    return [`Has the drinking water in ${n} broken health rules?`, broke === 'no' ? `**No**, none in five years.${late ? ` But ${late} ${late === '1' ? 'test was' : 'tests were'} missed or late.` : ''} ${LEAD}` : broke && `**${broke === '1' ? 'Once' : broke === '2' ? 'Twice' : `${upper(inWords(Number(broke)))} times`}** in five years${/still (?:open|lists as open)/.test(say) ? (broke === '1' ? ', and it isn’t settled yet' : ', and not all of them are settled') : ''}. ${LEAD}`];
+    return [`Has the drinking water in ${n} broken health rules?`, broke === 'no' ? `**No**, none in five years.${late ? ` But ${late} ${late === '1' ? 'test wasn’t' : 'tests weren’t'} done or reported as required.` : ''} ${LEAD}` : broke && `**${broke === '1' ? 'Once' : broke === '2' ? 'Twice' : `${upper(inWords(Number(broke)))} times`}** in five years${/still (?:open|lists as open)/.test(say) ? (broke === '1' ? ', and it isn’t settled yet' : ', and not all of them are settled') : ''}. ${LEAD}`];
   },
   /* Only the EPA's map gives this place a system. */
   'water-system': ({ say }, n) => {
@@ -51,9 +51,9 @@ const MAKE: Record<string, Make> = {
   },
   legislature: ({ say }, n) => { const all = [...say.matchAll(/In the ([^,]+), (.+?) represents? /g)].map((m) => `**${m[2]}** in the ${m[1]}`); return [`Who speaks for ${n} in the legislature?`, all.length && all.join(', and ').length < 150 ? `${all.join(', and ')}.` : undefined]; },
   congress: ({ say }, n) => [`Who speaks for ${n} in Congress?`, speaks(say)],
-  income: ({ say, short }, n) => [`What do people earn in ${n}?`, `**${short}** a year, for the middle household.${whole(say)}`],
+  income: ({ say, short }, n) => [`What is the typical household income in ${n}?`, `**${short}** a year, for the middle household.${whole(say)}`],
   rent: ({ short }, n) => [`What does it cost to rent in ${n}?`, `**${short}** a month, with utilities.`],
-  unemployment: ({ say, short }, n) => [`How many people in ${n} are out of work?`, `**${short}** of workers.${whole(say)}`],
+  unemployment: ({ say, short }, n) => [`How many people in ${n} are out of work?`, `**${short}** of people who have a job or are looking for one.${whole(say)}`],
   graduation: ({ say, short }, n) => [`How many finish high school in ${n}?`, `**${short}** in four years, in the class of ${/class of (\d{4})/.exec(say)?.[1]}.`],
   reading: ({ say, short }, n) => [`How well do children in ${n} read?`, `Fourth graders scored **${short}** out of 500 in ${/in (\d{4})\./.exec(say)?.[1]}.${/ The national average was \d+\./.exec(say)?.[0] ?? ''}`],
   biggest: ({ say }, n, kind) => { const m = /(\d+%), went to (.+?): (\$[\d,.]+(?: (?:million|billion))?)/.exec(say); return [`What does ${kind === 'state' ? itself(n) : n} spend the most on?`, m ? `${upper(m[2])}. **${m[3]}**, or ${m[1].replace('%', '')} cents of every dollar.` : undefined]; },

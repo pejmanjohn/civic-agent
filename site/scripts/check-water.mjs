@@ -62,8 +62,8 @@ for (const f of existsSync(maps) ? readdirSync(maps).filter((x) => /^[a-z]{2}\.j
     look('the explorer', `${f.slice(0, 2)}/${tail}`, `${said} ${under(v)}`);
     /* A small number has no room for the sentence, so at zero there is none, and one is one rule. */
     const tile = plain(/<a class="ex-tile"[^>]*data-m="water"[\s\S]*?<\/a>/.exec(explorer(file, { id: `${f.slice(0, 2)}/${tail}`, pool, name }, today, () => false))?.[0] ?? '');
-    if (!/Drinking water .*\b20\d\d to 20\d\d\b/.test(tile) || /\b0\b|\bno\b|\b1 rules/i.test(tile) || /broke no health rule/.test(said) === /broken/.test(tile)) bad.push(`the small number, ${f.slice(0, 2)}/${tail}: ${tile}`); else n['a small number'] = (n['a small number'] ?? 0) + 1;
-    if (/broke no health rule/.test(said) && /, (?:less|more|the )/.test(said)) bad.push(`the explorer, ${f.slice(0, 2)}/${tail}, ranks no broken rule: ${said}`);
+    if (!/Drinking water .*\b20\d\d to 20\d\d\b/.test(tile) || /\b0\b|\bno\b|\b1 violations/i.test(tile) || /had no violations of health rules/.test(said) === /violation/.test(tile)) bad.push(`the small number, ${f.slice(0, 2)}/${tail}: ${tile}`); else n['a small number'] = (n['a small number'] ?? 0) + 1;
+    if (/had no violations of health rules/.test(said) && /, (?:less|more|the )/.test(said)) bad.push(`the explorer, ${f.slice(0, 2)}/${tail}, ranks no broken rule: ${said}`);
   }
 }
 /* The pages: every line, sentence and sign by itself. */

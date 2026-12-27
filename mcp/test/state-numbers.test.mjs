@@ -185,7 +185,7 @@ test("a tax rate that a state prints is never denied, and says whose it is", asy
     return [a.kind, a.instead, a.say, a.line];
   };
   const each = "for each $100 of a home’s taxable value, in";
-  const both = "Schools and the county have rates of their own on the same bill.";
+  const both = "Schools and the county have rates of their own, on top of this.";
   assert.deepEqual(await say("Hoboken, New Jersey"), [
     "answer",
     undefined,
@@ -200,7 +200,7 @@ test("a tax rate that a state prints is never denied, and says whose it is", asy
   ]);
   assert.deepEqual((await say("Lansing, Michigan")).slice(2), [
     "The city itself charged **nothing** in 2024.",
-    "Schools have a rate of their own on the same bill.",
+    "Schools have rates of their own, on top of this.",
   ]);
   assert.match(
     (await say("Albany, New York"))[2],

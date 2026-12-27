@@ -20,7 +20,7 @@ import { INSIDE, most, OTHER } from "../../site/src/country/most.ts";
 import { NEW } from "../../site/src/country/seats.ts";
 import type { Near } from "../../site/src/country/view.ts";
 import { keeping } from "./kept.ts";
-import { lateTests, missing } from "./late-tests.ts";
+import { AS_REQUIRED, lateTests, missing } from "./late-tests.ts";
 import { doubted as tooWrong, partOfIt, TOP } from "../../site/src/country/settled.ts";
 import type { Kind } from "../../site/src/country/types.ts";
 import { rated } from "../../site/src/lib/format.ts";
@@ -1414,14 +1414,14 @@ function rateOf(b: Book) {
         : schools
           ? county
             ? "Schools and the county have rates"
-            : "Schools have a rate"
+            : "Schools have rates"
           : "";
   return {
     f,
     together: state === "nj",
     others: others
-      ? `${others} of their own on the same bill.`
-      : county && "The county has a rate of its own on the same bill.",
+      ? `${others} of their own, on top of this.`
+      : county && "The county has a rate of its own, on top of this.",
   };
 }
 /** Every place's rate in a few states, from the state's own list. The site's build finds the middle one (site/src/country/near.ts), so nobody has to
@@ -2100,7 +2100,7 @@ const unemployment: Topic = {
     const now = !b.asked && b.last(work + "monthly_unemployment_rate");
     return {
       question: `How many people are out of work in ${b.name}?`,
-      say: `**${tenth(f.value)}** of people who want to work, on average, in ${f.period}.`,
+      say: `**${tenth(f.value)}** of people who have a job or are looking for one, on average, in ${f.period}.`,
       line: join(
         all && `For all of ${b.home!.place.name} it was ${tenth(all.value)}.`,
         now && now.period > f.period && `In ${month(now.period)} it was ${tenth(now.value)}.`,
@@ -2376,6 +2376,8 @@ const congress: Topic = {
 /* Water */
 
 const drink = "results-drinking-water/";
+/** The EPA lists violations, and one rule can be broken many times: all 29 of Clarendon, Arkansas are for one operator without a certificate. */
+const broken = (n: number) => (n === 1 ? "violation of a health rule" : "violations of health rules");
 /** Only the EPA's map gives this place a system, and a neighbor's area can reach into a city. So what the system did is
  *  said about the system, and only where the record has it: in large places that are mostly in its area. */
 function mayServe(b: Book) {
@@ -2389,7 +2391,7 @@ function mayServe(b: Book) {
     [first, ...more].map((f) => b.last(`${drink}may_serve_${m}`, f.category)).find(Boolean),
   );
   const tests =
-    missed && `${many(missed.value, "test")} ${missed.value === 1 ? "was" : "were"} missed or late`;
+    missed && `${many(missed.value, "test")} ${missed.value === 1 ? "wasn’t" : "weren’t"} ${AS_REQUIRED}`;
   return {
     question: `Has ${whose(b.name)} drinking water broken health rules?`,
     say: `The records can’t say if it is safe today, or for sure which water system serves ${b.name}. ${LEAD}`,
@@ -2405,7 +2407,7 @@ function mayServe(b: Book) {
           : `On the EPA’s map, it is in the area of a water system called ${at(first)}. Nothing else in its files says that.`,
       broke &&
         (broke.value
-          ? `The EPA lists ${many(broke.value, "broken health rule")} there in five years${still ? (still.value ? `, and ${still.value === broke.value ? (broke.value === 1 ? "it is" : "all are") : count(still.value) + (still.value === 1 ? " is" : " are")} still open` : ", and none is still open") : ""}.${missed?.value ? ` Besides, ${tests}.` : ""}`
+          ? `The EPA lists ${count(broke.value)} ${broken(broke.value)} there in five years${still ? (still.value ? `, and ${still.value === broke.value ? (broke.value === 1 ? "it is" : "all are") : count(still.value) + (still.value === 1 ? " is" : " are")} still open` : ", and none is still open") : ""}.${missed?.value ? ` Besides, ${tests}.` : ""}`
           : missed?.value
             ? `The EPA lists no broken health rule there in five years. ${cap(tests!)}. ${missing}`
             : "The EPA lists no broken health rule and no missed test there in five years."),
@@ -2452,8 +2454,8 @@ const water: Topic = {
           !!still?.value && (all.value === 1 ? "One is still open." : `At ${count(still.value)}, one is still open.`),
           !!unsure?.value &&
             (all.value === 1
-              ? "It missed a test or sent the result late."
-              : `Another ${count(unsure.value)} missed a test or sent the result late.`),
+              ? "It didn’t do or report a test as required."
+              : `Another ${count(unsure.value)} didn’t do or report a test as required.`),
           b.kind !== "tribe"
             ? "Ask about a town for its own system."
             : b.id === "tribes/navajo-nation"
@@ -2482,7 +2484,7 @@ const water: Topic = {
     const wrong = !several && fact?.say.match(/What was wrong: .*?\.(?= [A-Z]|$)/)?.[0];
     // Which test it was, when, and how the EPA lists it. Without that, one late test made people afraid of their water.
     const late = missed ? lateTests(b.id, b.last(drink + "missed_tests", names[0])?.period ?? "") : undefined;
-    const tests = `${many(missed, "test")} ${missed === 1 ? "was" : "were"} missed or late`;
+    const tests = `${many(missed, "test")} ${missed === 1 ? "wasn’t" : "weren’t"} ${AS_REQUIRED}`;
     const others = sum("other_violations");
     const kinds = [...b.rows.figures.keys()]
       .filter((k) => k.startsWith(drink + "other_violations|") && !names.includes(k.split("|")[1]))
@@ -2500,7 +2502,7 @@ const water: Topic = {
       // People ask if it is safe. What the tests found comes first, and then that no record can say today.
       say: `${
         n
-          ? `**${count(n)}** broken health ${n === 1 ? "rule" : "rules"} in five years${still ? `, and ${still === n ? (n === 1 ? "it is" : "all are") : count(still) + (still === 1 ? " is" : " are")} still open` : ""}.`
+          ? `**${count(n)}** ${broken(n)} in five years${still ? `, and ${still === n ? (n === 1 ? "it is" : "all are") : count(still) + (still === 1 ? " is" : " are")} still open` : ""}.`
           : missed
             ? `**No broken health rule** in five years. ${late?.first ?? `${cap(tests)}.`}`
             : "**No broken health rule** and no missed test in five years."
@@ -2520,10 +2522,10 @@ const water: Topic = {
       f: b.last(drink + "health_violations", names[0]),
       big: n ? count(n) : missed ? count(missed) : "None",
       tells: n
-        ? `health ${n === 1 ? "rule" : "rules"} broken in five years`
+        ? `${broken(n)} in five years`
         : missed
-          ? "tests missed or late in five years"
-          : "health rules broken in five years",
+          ? `${missed === 1 ? "test" : "tests"} not ${AS_REQUIRED} in five years`
+          : "violations of health rules in five years",
     };
   },
 };
@@ -2751,17 +2753,18 @@ const classSize: Topic = {
     const teachers = b.at(m + "teachers", f.period);
     return {
       question: `How many students are there for each teacher in ${b.name}?`,
-      say: `**${count(f.value)}** for each full-time teacher, in fall ${f.period.slice(0, 4)}.`,
+      say: `**${count(f.value)}** for each full-time teaching job, in fall ${f.period.slice(0, 4)}.`,
       line: join(
         all && `For all of ${b.home!.place.name} it was ${count(all.value)}.`,
-        teachers && `There were ${count(teachers.value)} full-time teaching jobs.`,
+        teachers && `There were ${count(teachers.value)} of these jobs.`,
+        "Two teachers who each work half time count as one.",
       ),
       cannot:
         "It isn’t the size of a class. Some teachers work with small groups or have no class of their own.",
       as_of: "fall " + f.period.slice(0, 4),
       f,
       big: count(f.value),
-      tells: "students for each full-time teacher",
+      tells: "students for each full-time teaching job",
     };
   },
 };
@@ -3269,7 +3272,7 @@ export const topics: Topic[] = [
     "income",
     "median_income",
     /\b(?:median|middle|household) (?:pay|salar(?:y|ies)|wages?|earnings)\b|\b(?:incomes?|earn\w*|rich\w*|wealth\w*|affluent|make|salar\w*)\b/,
-    (n) => `What do people earn in ${n}?`,
+    (n) => `What is the typical household income in ${n}?`,
     (v) => `${v} a year, for the middle household.`,
     usd,
     "a year for the middle household",

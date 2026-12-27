@@ -150,12 +150,12 @@ function written(v: TownView, t: Town, r: Standing, [id, counts, word]: Standing
   const full = theirs ? `in the ${theirs}` : l[4] ? `state ${brief(l[4])}` : '';
   if (id === 'water') {
     const missed = lateTimes(l[1]), late = missed ? num(missed) : undefined, of = / of its ([\d,]+) water systems/.exec(l[1])?.[1], in5 = 'in five years';
-    if (late) return { n: late, full: [late === '1' ? 'test missed or late' : 'tests missed or late', in5], brief: [late === '1' ? 'test' : 'tests', 'late'] };
+    if (late) return { n: late, full: [late === '1' ? 'test lapse' : 'test lapses', in5], brief: ['test', late === '1' ? 'lapse' : 'lapses'] };
     /* "No rule broken" over the water reads as "safe", and too much lead isn't counted as a broken rule (lead.ts). So the door says how much is answered, and the answer says the rest. */
     if (/^\**No|^Its .+ isn’t/.test(l[1])) return undefined;
     if (/^Its /.test(l[1])) return { n: '1 of 1', full: ['water system', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
     if (of) return { n: `${n} of ${of}`, full: ['water systems', `broke a rule ${in5}`], brief: ['broke', 'a rule'] };
-    if (/^\*\*[\d,]+\*\* broken/.test(l[1])) return { n, full: [n === '1' ? 'rule broken' : counts, in5], brief: n === '1' ? ['rule', 'broken'] : few };
+    if (/^\*\*[\d,]+\*\* violation/.test(l[1])) return { n, full: [n === '1' ? 'health violation' : counts, in5], brief: n === '1' ? ['rule', 'break'] : few };
     return undefined;
   }
   if (id === 'sales-tax' && !ownRate(l)) return undefined;

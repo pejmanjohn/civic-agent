@@ -10,9 +10,9 @@ Readers taught us why: one surprising number sounds like a complaint, even when 
 |---|---|---|---|
 | 1 | A sales tax that changes on a day, and what the new tax is for | from 90 days before the day until 30 days after it, and not where only a part of the city pays it | 222 |
 | 2 | Where the place's own property tax dollar goes | its receipt has at least two lines, is at most three years old and isn't in `registry/receipts-off.json` | 12,648 |
-| 3 | Who pays for its schools: the state, local taxes and fees, the federal government | at least three of four people of the town live in the one school system | 33,050 |
+| 3 | Who pays for its schools: the state, local taxes and fees, the federal government | at least three of four people of the town live in the one school system | 33,095 |
 | 4 | The property tax dollar of its county | a city or town without 2 and 3 | 1,537 |
-| 5 | What is different there, by the rule further down | | 3,819 |
+| 5 | What is different there, by the rule further down | | 3,774 |
 
 A page with a tax that changes has its dollar, too: it stands in the building of its subject.
 

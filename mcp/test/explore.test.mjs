@@ -39,7 +39,7 @@ test("a sentence never says more than was counted", () => {
 
 test("what looks the same when it is printed is the same", () => {
   const f = file({ "water.city": { y: ["2026"], by, r: row((i) => [i < 18 ? 0 : i]) } });
-  assert.equal(say(f, 3), "The water system of C3 broke no health rule in five years, as in 17 of the other 19 cities in Somewhere.");
+  assert.equal(say(f, 3), "The water system of C3 had no violations of health rules in five years, as in 17 of the other 19 cities in Somewhere.");
   const near = file({ "class.city": { y: ["2025-26"], by, r: {} }, "tax.city": { y: ["2025"], by, r: row((i) => [i === 5 ? 200.4 : 199.6 + (i % 2)]) } });
   assert.equal(rank(view(near, who(5), {}, "2026-12-26")).same, 10, "every second one is $199.60, which is printed as $200");
 });
