@@ -1,3 +1,4 @@
+import { civicFirst, factId } from "../../site/src/country/civic.ts";
 import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 import type { Fact } from "../../site/src/country/types.ts";
 import { onItsDay } from "../../site/src/country/words.ts";
@@ -49,7 +50,7 @@ export async function machineCard(env: Databases, id: string) {
   );
   return {
     ...card,
-    facts: factsOf<Fact>(row, card),
+    facts: civicFirst(factsOf<Fact>(row, card), factId),
     other: other.results,
     sources: from,
   };

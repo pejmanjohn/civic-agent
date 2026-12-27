@@ -64,8 +64,8 @@ const MAKE: Record<string, Make> = {
 };
 /** What a neighbor would want to hear first, by the kind of place. */
 const ORDER: Partial<Record<Kind, string[]>> = {
-  city: ['police', 'biggest', 'tax-bill', 'spending', 'water', 'property-tax', 'people', 'debt', 'staff'], town: ['biggest', 'police', 'tax-bill', 'spending', 'water', 'property-tax', 'people', 'debt', 'staff'],
-  county: ['police', 'biggest', 'tax-bill', 'voted', 'spending', 'people', 'debt'], school: ['students', 'per-student', 'teachers', 'debt', 'staff'], district: ['spending', 'debt', 'staff'], tribe: [],
+  city: ['police', 'biggest', 'tax-bill', 'spending', 'water', 'property-tax', 'debt', 'staff', 'people'], town: ['biggest', 'police', 'tax-bill', 'spending', 'water', 'property-tax', 'debt', 'staff', 'people'],
+  county: ['police', 'biggest', 'tax-bill', 'voted', 'spending', 'debt', 'people'], school: ['students', 'per-student', 'teachers', 'debt', 'staff'], district: ['spending', 'debt', 'staff'], tribe: [],
 };
 
 /** Every number that can be told, the ones a neighbor would want first. Old ones come last. */

@@ -1,12 +1,13 @@
 ---
-/* The home page: a box that is already open on an answer, the map, two lines to paste and what came in last. At most four
+/* The home page: the mission, a box for a town, the map, two lines to paste and what came in last. At most four
    screens on a phone. Whatever else there is to say has a page of its own. */
+import { site } from '../../site.config.ts';
 import First from '../components/home/First.astro';
 import Help from '../components/home/Help.astro';
 import Top from '../components/home/Top.astro';
 import Page from '../layouts/Page.astro';
 ---
-<Page bare path="/" description="Ask anything about your city, county, schools or state. The answer comes from official records, with the page it is on." image="/share/home.png" imageAlt="A map of the United States at night, with a point for each state, county, city, town, school district and special district." fix={false}>
+<Page bare path="/" description={`${site.mission} ${site.tagline} From official records.`} image="/share/home.png" imageAlt={`${site.mission} A map of the United States at night, with a point for each state, county, city, town, school district and special district.`} fix={false}>
   <Top />
   <main id="main" tabindex="-1">
     <First />

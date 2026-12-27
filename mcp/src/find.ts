@@ -12,7 +12,7 @@ import { fits, spokenDoor } from "./offices.ts";
 import { alarm, calmInWords, inWords, lineInWords, personal } from "./alarm.ts";
 import { ask } from "./live.ts";
 import { foretold, ofThatYear, ownFigure, stateFigure } from "./own-file.ts";
-import { tooWide, UTILITIES } from "./own-spending.ts";
+import { fitsIn } from "./own-spending.ts";
 import { searched } from "./place.ts";
 import { immediate } from "./questions.ts";
 import { reads } from "./reads.ts";
@@ -33,9 +33,11 @@ const spoken = (t: Told) => [t.word, plainText(t.say)].filter(Boolean).join(" ")
 const said = (t: Told, runs?: string) =>
   [t.instead, runs, spoken(t), plainText(t.line), t.cannot].filter(Boolean).join(" ");
 
-/** The same number again, for get_figures. */
+/** Where the people of a place stand beside the number: in the national file, and in Washington's. A school district has none. */
+const divides = (is: Is) => /^(?:us|wa)\//.test(is.measure_id!) && !is.place.includes("/schools/");
+/** The same number again, for get_figures. Nothing where no single figure is this number. */
 export function lookUp(is: Is) {
-  if (!is.measure_id || !is.period || is.place.includes("|")) return;
+  if (!is.measure_id || !is.period || is.place.includes("|") || is.worked_out) return;
   return {
     name: "get_figures",
     arguments: {
@@ -44,7 +46,7 @@ export function lookUp(is: Is) {
       category: is.category ?? "",
       ...(is.period_type && { period_type: is.period_type }),
       period: is.period,
-      ...(is.per === "resident" && is.unit === "usd" && { per: "resident" }),
+      ...(is.per === "resident" && is.unit === "usd" && divides(is) && { per: "resident" }),
       ...(is.inflation && is.measure_id.startsWith("wa/") && { inflation: true }),
     },
   };
@@ -63,7 +65,10 @@ function around(old: Loose, s: Straight, is: Is | undefined) {
   const kept: Loose = { ...rest };
   for (const key of ["figures", "reported", "national"]) {
     if (!(key in kept)) continue;
-    const list = same(kept[key]);
+    // The file's own total of that year stays, with what was taken off it. Without a word it is a second total.
+    const list = is?.worked_out
+      ? same(kept[key])?.filter((f: Loose) => f.period === is.period).map((f: Loose) => ({ ...f, ...(key === "reported" && { note: is.worked_out }) }))
+      : same(kept[key]);
     if (list?.length) kept[key] = list;
     else if (key === "national") kept[key] = [];
     else delete kept[key];
@@ -220,7 +225,7 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
   const lists = s.told?.aspect === "list" || s.told?.aspect === "pair";
   if (page && !page.id.startsWith("answer:us/") && !lists) return before;
   // A place's own file can hold something narrower, a later year, or a thing that no national record has.
-  const narrow = (f: ReturnType<typeof settled>) => (tooWide(query, f) ? undefined : f);
+  const narrow = (f: ReturnType<typeof settled>) => (f && fitsIn(query, f, s.told?.is) ? f : undefined);
   const own = narrow(settled(before, s.topic));
   const its = own && !own.measure_id.startsWith("us/");
   if (
@@ -304,8 +309,7 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
     meaning: is,
     ...(told.link && { answer_page: publicBase + told.link }),
     ...(read && { longer_read: read }),
-    // Its utilities are several lines of the file, added up here, so no one number can be looked up.
-    ...(next && next.name !== "place" && is.category !== UTILITIES && { next }),
+    ...(next && next.name !== "place" && { next }),
     ...(told.source && { source: told.source }),
     ...around(before, s, is),
     ...(!here && {
@@ -388,9 +392,11 @@ async function each(env: Databases, s: Straight, before: Loose) {
   const all = [s.book!, ...more.map((r) => r.b)];
   return {
     summary: [
+      // "We can’t take water out of this total", or that there is nothing for the year somebody asked for.
+      told.instead,
       ...[{ t: told, b: s.book! }, ...more].map((r) => forOne(r, all)),
       "Which one do you mean?",
-    ].join(" "),
+    ].filter(Boolean).join(" "),
     question: told.question,
     meaning: told.is,
     ...(more.length && { others: more.map((r) => r.t.is) }),

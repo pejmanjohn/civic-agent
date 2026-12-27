@@ -1,6 +1,7 @@
 /* The questions people ask about a place, each with its answer in a line or two. The first three stand on its page, and
    the rest behind "All of Toledo's numbers". Each opens the page of its own answer, /oh/toledo/ask/crime. The sentences
    come from engine/facts.py. No Node, no Astro and no database here, because the Worker runs this too. */
+import { civicFirst } from './civic.ts';
 import { numbers, told } from './numbers.ts';
 import { order, record } from './records.ts';
 import { turns } from './home.ts';
@@ -64,12 +65,12 @@ const MAKE: Record<string, Make> = {
   'tax-bill': ({ short }, n) => [`What is a typical property tax bill in ${n}?`, `**${short.replace(/ a year$/, '')}** a year.`],
   voted: ({ say, short }, n) => { const m = /That is (\d+%) of the adult citizens/.exec(say); return [`How many people in ${n} vote?`, `**${m?.[1] ?? short}**${m ? ' of adult citizens' : ' people'} in November 2024.`]; },
 };
-/** The ones people ask about their own town first. */
+/** The ones people ask first: money, taxes, crime, schools, water, who decides. What is background comes after everything else (civic.ts). */
 const FIRST: Partial<Record<Kind, string[]>> = {
-  city: ['crime', 'tax-bill', 'water', 'police', 'spending', 'biggest', 'people', 'voted', 'debt', 'property-tax', 'income', 'rent', 'unemployment', 'staff'],
-  county: ['police', 'tax-bill', 'crime', 'spending', 'biggest', 'people', 'voted', 'debt', 'property-tax', 'income', 'rent', 'unemployment', 'staff'],
+  city: ['spending', 'biggest', 'tax-bill', 'crime', 'police', 'water', 'voted', 'debt', 'property-tax', 'staff', 'people', 'income', 'rent', 'unemployment'],
+  county: ['spending', 'biggest', 'tax-bill', 'police', 'crime', 'voted', 'debt', 'property-tax', 'staff', 'people', 'income', 'rent', 'unemployment'],
   school: ['per-student', 'students', 'teachers', 'debt', 'staff'], district: ['spending', 'debt', 'property-tax', 'staff'],
-  state: ['crime', 'tax-bill', 'spending', 'per-student', 'graduation', 'people', 'voted', 'income', 'unemployment', 'debt'],
+  state: ['spending', 'tax-bill', 'crime', 'per-student', 'graduation', 'biggest', 'voted', 'debt', 'people', 'income', 'unemployment'],
 };
 /** What has an answer page of its own, by the names in mcp/src/asks.ts. Anything else leads to the official page. npm run check:asks opens them. */
 const ANSWERED = new Set(['crime', 'water', 'water-system', 'water-systems', 'congress', 'income', 'rent', 'unemployment', 'graduation', 'reading', 'police', 'spending', 'biggest', 'tax-bill', 'property-tax', 'per-student', 'students', 'teachers', 'people', 'debt', 'staff', 'voted']);
@@ -88,7 +89,7 @@ const undated = (when: string) => upper(when.replace(/^the (?=year|end)/, ''));
 /** Everything that can be answered about a place, the ones people ask first in front. `but` opens the page already. */
 export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Row[] {
   const { card, facts, does } = v, nums = numbers(card, facts, does), first = FIRST[card.kind === 'town' ? 'city' : card.kind] ?? [], at = (id: string) => (first.indexOf(id) + 1 || 90) + ((facts.find((f) => f.id === id)?.through ?? '') < '2020' ? 50 : 0);
-  return facts.flatMap((f): Row[] => {
+  const all = facts.flatMap((f): Row[] => {
     if (f.id === 'opening' || f.id === 'receipt' || f.id === 'who-spends' || f.id === 'tax-up' || f.id === 'governments' || f.id === but || (DATES.has(f.id) && f.through < LAST && !older(f))) return [];
     const n = nums.find((x) => x.id === f.id), href = ANSWERED.has(f.id) ? linkTo(card.id, CALLED[f.id] ?? f.id) : /^https:/.test(f.url) ? f.url : `/${f.source}`;
     const why = older(f);
@@ -110,6 +111,7 @@ export function rows(v: Pick<View, 'card' | 'facts' | 'does'>, but?: string): Ro
     /* A sentence nobody planned for is told as it is. */
     return [{ id: f.id, ...ends(f), question, answer: answer ?? (f.short ? sentences(f.say)[0].replace(f.short, `**${f.short}**`) : sentences(f.say)[0]), when: f.id === 'congress' || f.id === 'legislature' || /in (?:\w+ )?\d{4}/.test(answer ?? f.say) || /class of/.test(answer ?? '') ? '' : /^(?:income|rent|tax-bill)$/.test(f.id) ? '2020 to 2024' : /^water/.test(f.id) ? 'To September 2026' : year(f.through), href, ...(/^We can’t say/.test(f.say) && { doubt: true as const }), ...(f.id === 'congress' && termDay() < NEXT.from && seated(f, card.state || card.id, NEXT.from) !== f && { then: { from: NEXT.from, says: NOBODY } }) }];
   }).sort((a, b) => at(a.id) - at(b.id));
+  return civicFirst(all, (r) => r.id);
 }
 /** What people see before they open the rest. A number that another one contradicts is no first answer, and a broken rule for healthy water is always there. */
 export function firstOf(all: Row[], many: number): Row[] {

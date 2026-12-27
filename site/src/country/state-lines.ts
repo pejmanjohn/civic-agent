@@ -6,8 +6,8 @@ import type { Pictured } from './sharepic.ts';
 import type { Fact } from './types.ts';
 
 export interface Line { slug: string; question: string; say: string }
-/** The ones a neighbor would want first. */
-const ORDER = ['who-gets-my-property-tax', 'are-students-doing-better', 'is-crime-going-up', 'is-my-town-shrinking', 'who-pays-for-schools', 'fewer-students', 'what-cities-spend-most-on', 'is-my-water-safe', 'what-my-city-owes', 'special-districts-where-i-live'];
+/** The ones a neighbor would want first, and what is background last (civic.ts). */
+const ORDER = ['who-gets-my-property-tax', 'what-cities-spend-most-on', 'is-crime-going-up', 'are-students-doing-better', 'who-pays-for-schools', 'fewer-students', 'is-my-water-safe', 'what-my-city-owes', 'special-districts-where-i-live', 'is-my-town-shrinking'];
 const ASK: Record<string, string> = {
   'who-gets-my-property-tax': 'Where does property tax go?',
   'are-students-doing-better': 'We spend more on schools. Are kids doing better?', 'is-crime-going-up': 'Is crime going up?', 'is-my-town-shrinking': 'Are its towns growing or shrinking?', 'who-pays-for-schools': 'Who pays for the schools?', 'fewer-students': 'Are its school districts losing students?',
@@ -35,6 +35,7 @@ export function schools(id: string, name: string): { question: string; answer: s
 }
 /** What the link to a state looks like in a message. */
 export function statePictured(id: string, name: string, facts: Fact[]): Pictured {
-  const known = schools(id, name)?.picture, people = facts.find((f) => f.id === 'people'), m = people && /That is ([\d,]+) (more|fewer) than in 2020/.exec(people.say);
+  const known = schools(id, name)?.picture, bill = facts.find((f) => f.id === 'tax-bill'), people = facts.find((f) => f.id === 'people'), m = people && /That is ([\d,]+) (more|fewer) than in 2020/.exec(people.say);
+  if (!known && bill) return { name, state: '', big: bill.short, tells: 'a typical property tax bill, for a year', source: `2020 to 2024. ${bill.by}.` };
   return known ?? (people ? { name, state: '', big: people.short, tells: m ? `people live there, ${m[1]} ${m[2]} than in 2020` : 'people live there', source: `${people.label.replace(/^people, /, '')}. ${people.by}.` } : { name, state: '', question: 'What would you ask about it?' });
 }

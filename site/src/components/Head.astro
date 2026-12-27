@@ -5,8 +5,8 @@ import besley from '@fontsource-variable/besley/files/besley-latin-wght-normal.w
 import franklin from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
 import { site } from '../../site.config.ts';
 interface Props { title?: string; description: string; path: string; image?: string; imageAlt?: string; listed?: boolean; /** Runs under the phone's own bars. */ full?: boolean; /** On the night ground in both themes. */ night?: boolean }
-const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.tagline}`, listed = true, full = false, night = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline.replace(/\.$/, '')}`;
+const { title, description, path, image = '/share/home.png', imageAlt = `${site.name}. ${site.mission} ${site.tagline}`, listed = true, full = false, night = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.mission.replace(/\.$/, '')}`;
 const address = site.address + (path === '/' ? '/' : path);
 /* For the Worker, which takes a website out of the page when somebody else has it by now (country/gate.ts). This line itself never leaves. */
 const websites = websitesOf(Astro.props.path);
@@ -25,7 +25,7 @@ const websites = websitesOf(Astro.props.path);
 <meta name="theme-color" content={night ? '#0c1f17' : '#153025'} media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content={path === '/' ? 'website' : 'article'} />
 <meta property="og:site_name" content={site.name} />
-<meta property="og:title" content={title ?? site.name} />
+<meta property="og:title" content={title ?? site.mission} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={address} />
 <meta property="og:image" content={site.address + image} />

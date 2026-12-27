@@ -4,13 +4,14 @@ import { questionUrl } from '../../../../site.config.ts';
 import { asked, lineParts } from '../../../answers.ts';
 import List, { type Row } from '../../../components/List.astro';
 import QA from '../../../components/QA.astro';
+import { civicFirst } from '../../../country/civic.ts';
 import { answerPath, answers, nationalAnswers } from '../../../data.ts';
 import Page from '../../../layouts/Page.astro';
 
-/* In the order to read them. A page that is not named here comes after these. */
-const ORDER = ['who-gets-my-property-tax', 'are-students-doing-better', 'special-districts-where-i-live', 'is-my-town-shrinking', 'is-crime-going-up', 'are-paychecks-keeping-up', 'what-cities-spend-most-on', 'fewer-students', 'what-my-city-owes', 'who-pays-for-schools', 'did-mail-voting-stick'];
+/* In the order to read them. A page that is not named here comes after these, and what is background comes last (country/civic.ts). */
+const ORDER = ['who-gets-my-property-tax', 'what-cities-spend-most-on', 'is-crime-going-up', 'are-students-doing-better', 'who-pays-for-schools', 'special-districts-where-i-live', 'fewer-students', 'what-my-city-owes', 'did-mail-voting-stick'];
 const place = (slug: string) => (ORDER.indexOf(slug.slice(3)) + ORDER.length + 1) % (ORDER.length + 1);
-const all = nationalAnswers().toSorted((a, b) => place(a.slug) - place(b.slug)), rows: Row[] = all.map((a) => ({ href: answerPath(a.slug), question: asked(a), answer: lineParts(a), also: a.question }));
+const all = civicFirst(nationalAnswers().toSorted((a, b) => place(a.slug) - place(b.slug)), (a) => a.slug.slice(3)), rows: Row[] = all.map((a) => ({ href: answerPath(a.slug), question: asked(a), answer: lineParts(a), also: a.question }));
 ---
 <Page title="Answers about the country" path="/us/answers" description="Questions people ask about towns, schools and governments across the United States, each answered with numbers from official records.">
   <div class="wrap page four">

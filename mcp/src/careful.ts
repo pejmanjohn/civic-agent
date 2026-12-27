@@ -1,12 +1,14 @@
-import { topicOf } from "./asks.ts";
+import { topicOf, topics } from "./asks.ts";
 import { open } from "./book.ts";
 import type { Databases } from "./data.ts";
 import { isWord, shortNames, stateIn } from "./evidence.ts";
 import { locate, normalize, type Resolution } from "./lookup.ts";
 import { flat } from "../../site/src/country/help.ts";
-import { counted, listen, wordsOf } from "./listen.ts";
+import { counted, listen, wordsOf, type Heard } from "./listen.ts";
 import { askOf, forPlace, linkTo } from "./straight.ts";
 import { unheld } from "./unheld.ts";
+import { plainly } from "./wording.ts";
+import { background, civicFirst } from "../../site/src/country/civic.ts";
 import {
   asksChange,
   core,
@@ -60,6 +62,27 @@ export function thingWords(id: string | undefined, typed: string): string {
     .join(" ");
 }
 
+/** Whether somebody asks about rent, income or the like. "Is it well run?" doesn't, though the ear hears a little of income in it. */
+function aboutBackground(heard: Heard[], words: string, likely: (string | undefined)[]) {
+  const text = plainly(words).text;
+  const says = topics.some((t) => background(t.id) && t.words.test(text) && !t.not?.test(text));
+  if (says || likely.some((t) => t && background(t))) return true;
+  const [loudest] = heard.filter((h) => counted.has(h.id));
+  if (loudest?.sure >= 0.5) return background(loudest.id);
+  const named = (is: boolean) =>
+    Math.max(...[...topicOf.keys()].filter((t) => background(t) === is).map((t) => shares(words, t)));
+  return named(true) > named(false);
+}
+/** What people ask most about such a place, in this order. The first four that have an answer are shown when nothing fits. */
+const MOST: Record<string, string> = {
+  school: "per-student class-size students graduation reading math school-money",
+  state: "biggest taxes crime per-student congress people home-value unemployment",
+  county: "biggest tax-bill crime police water congress people unemployment home-value rent",
+  town: "biggest tax-bill crime students water congress people home-value rent income",
+};
+export const usual = (env: Databases, id: string, kind = "") =>
+  offers(env, id, "", [], (MOST[kind] ?? MOST.town).split(" "), false, true);
+
 export type Offer = { question: string; link: string };
 /** Up to four of our own questions about this place that are nearest to somebody's words, and only those that have an answer. */
 export async function offers(
@@ -89,7 +112,7 @@ export async function offers(
   const best = [...score]
     .filter(([, n]) => n >= 0.25)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 9);
+    .slice(0, only ? likely.length : 9);
   const change = asksChange(typed) || changed;
   const all = await Promise.all(
     best.map(async ([topic]) => {
@@ -105,11 +128,18 @@ export async function offers(
     }),
   );
   const seen = new Set<string>();
-  return all
+  const told = all
     .filter(
       (o): o is Offer => !!o && !seen.has(o.question) && !!seen.add(o.question),
     )
     .slice(0, 4);
+  if (only || aboutBackground(heard, wordsOf(typed, names).join(" "), likely)) return told;
+  // The same four, and what is civic in front.
+  const subject = (o: Offer) => subjectIn(o.link) ?? "";
+  if (!told.length || !told.every((o) => background(subject(o)))) return civicFirst(told, subject);
+  // Nothing civic is near their words. Then what people ask first goes before the nearest of these, because they may have meant that one.
+  const front = await usual(env, id, (await placeRow(env, id))?.kind);
+  return [...front.filter((o) => o.link !== told[0].link).slice(0, 3), told[0]];
 }
 /** Whoever asks for one of these may mean the other. */
 const FAMILY: Record<string, string> = {

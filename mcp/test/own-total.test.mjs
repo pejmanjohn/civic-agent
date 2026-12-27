@@ -5,10 +5,10 @@ import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { topicOf, utilitySpending } from "../src/asks.ts";
+import { spendingWithout, topicOf, utilitySpending } from "../src/asks.ts";
 import { open } from "../src/book.ts";
-import { early, HOLDS, onUtilities, tooWide, withoutThem } from "../src/own-spending.ts";
-import { tell } from "../src/straight.ts";
+import { early, fitsIn, HOLDS, onlyUtilities, onPower, onUtilities, stillIn, tooWide, withoutThem } from "../src/own-spending.ts";
+import { ofItsYear, tell } from "../src/straight.ts";
 import { PIPES } from "../../site/src/lib/utilities.ts";
 import { EARLY, labelled, LABELS } from "../../site/src/country/titles.ts";
 
@@ -86,27 +86,82 @@ test("the newest year is an early report, and says so", async () => {
 });
 
 test("a question without utilities gets the total that says both, and one about utilities gets only them", async () => {
-  for (const [asked, left] of [
-    ["Mercer Island WA spending per resident without utilities", "Mercer Island WA spending per resident"],
-    ["how much did Mercer Island spend in 2024 without water and sewer", "how much did Mercer Island spend in 2024"],
-    ["Seattle spending, not counting power, water and garbage", "Seattle spending"],
-    ["what is the budget excluding the utilities in Yakima", "what is the budget in Yakima"],
+  const [water, sewers, all] = [["Water"], ["Sewer and reclaimed water"], Object.keys(PIPES)];
+  for (const [asked, rest, lines, names] of [
+    ["Mercer Island WA spending per resident without utilities", "Mercer Island WA spending per resident", all, ["utilities"]],
+    ["how much did Mercer Island spend in 2024 without water and sewer", "how much did Mercer Island spend in 2024", [...water, ...sewers], ["water", "sewers"]],
+    ["Mercer Island WA spending without water", "Mercer Island WA spending", water, ["water"]],
+    ["Yakima spending without storm water", "Yakima spending", ["Storm drainage"], ["storm drains"]],
+    ["Seattle spending, not counting power, water and garbage", "Seattle spending", ["Water", "Garbage and recycling", "Electric or gas utility"], ["water", "garbage", "electricity"]],
+    ["what is the budget excluding the utilities in Yakima", "what is the budget in Yakima", all, ["utilities"]],
   ])
-    assert.equal(withoutThem(asked), left);
+    assert.deepEqual(withoutThem(asked), { rest, lines, names });
+  // Only what was named goes, and the number for a program is the net one.
+  const dry = await ask("wa/riverton", spendingWithout(water));
+  assert.equal(dry.say, "**$2,800** for each resident, or $28 million, in 2024, without water.");
+  assert.equal(dry.line, "With water it is $3,000, or $30 million. Construction and debt payments aren’t in it.");
+  assert.equal(dry.is.value, 28_000_000);
+  assert.equal(dry.is.worked_out, "The state auditor’s file has $30,000,000 in all. The answer leaves out $2,000,000 of water.");
+  assert.match((await ask("wa/riverton", spendingWithout(all))).say, /^\*\*\$2,400\*\* for each resident, .* without sewers and water\.$/);
+  assert.equal(await ask("wa/dryville", spendingWithout(water)), undefined);
   for (const other of ["how does Yakima spend money without a budget", "homes without water in Yakima", "how much does Yakima spend on water"])
     assert.equal(withoutThem(other), undefined, other);
   assert.ok(onUtilities("what does Mercer Island spend on utilities") && onUtilities("Bellevue utility spending"));
+  assert.ok(["utilities", "utilities in", "the city utilities?"].every(onlyUtilities) && !["utilities phone number", "utility bill"].some(onlyUtilities));
   assert.ok(!onUtilities("how much are utility bills in Spokane") && !onUtilities("Tacoma utility revenue"));
-  const a = await ask("wa/riverton", utilitySpending);
+  const a = await ask("wa/riverton", utilitySpending());
   assert.equal(a.say, "**$600** for each resident, or $6 million, in 2024.");
   assert.equal(a.line, "That is for sewers and water. Construction and debt payments aren’t in it.");
-  assert.equal(await ask("wa/dryville", utilitySpending), undefined);
+  assert.equal(a.is.worked_out, "The state auditor’s file has a line for each: sewers and water. The answer adds them up.");
+  assert.equal(await ask("wa/dryville", utilitySpending()), undefined);
   // Everything it spends is no answer to that, and Wisconsin's total has no utilities in it.
   const total = (measure_id) => ({ measure_id, category: "" });
   assert.ok(tooWide("what does Madison spend on utilities", total("wi/spending/spent")));
   assert.ok(!tooWide("how much does Madison spend without utilities", total("wi/spending/spent")));
   assert.ok(tooWide("how much does Detroit spend without utilities", total("mi/spending/fire")));
   assert.ok(!tooWide("how much does Detroit spend", total("mi/spending/spending")));
+});
+
+// "What does Madison spend without water?" was $290 for each resident, and that is what its water costs. 582 of the 600 largest cities outside
+// Washington heard that. And Tacoma's "on electricity" was everything it spends, because no line of the file has that word in its name.
+test("what somebody leaves out never comes back as the answer", () => {
+  const line = (category, measure_id = `${SAO}/sao_spending`) => ({ measure_id, category });
+  // 459 of 3,200 such questions in Washington got "only Storm drainage", and Milwaukee's got "only Garbage and recycling".
+  assert.ok(!fitsIn("What did Seattle spend without storm drains?", line("Storm drainage"), { category: "", worked_out: "…" }));
+  assert.ok(!fitsIn("What did Milwaukee spend without garbage?", line("Garbage and recycling", "wi/spending/spent")));
+  // Tacoma's whole total of 2025 stood there without a word that the electricity is in it.
+  assert.ok(!fitsIn("What did Tacoma spend without electricity?", line(""), { category: "", worked_out: "…" }));
+  assert.ok(!fitsIn("What does Tacoma spend on electricity?", line(""), { category: "Electric or gas utility" }));
+  assert.ok(!fitsIn("What does Bellevue spend on utilities?", line("Combined utilities")));
+  assert.ok(fitsIn("What did Seattle spend on storm drains?", line("Storm drainage")));
+  assert.ok(fitsIn("What did Seattle spend?", line("")));
+});
+
+test("where nobody can take the water out, the total says so, and electricity has its own line", async () => {
+  assert.equal(stillIn(["water"]), "We can’t take water out of this total.");
+  assert.equal(stillIn(["water", "garbage"], "It includes transit."), "We can’t take water and garbage out of this total.");
+  // Wisconsin and Minnesota leave them out of their totals, so there is nothing to say about those.
+  for (const names of [["water"], ["sewers", "electricity"], ["utilities"]]) assert.equal(stillIn(names, HOLDS["wi/spending"]), undefined, names.join());
+  assert.equal(stillIn(["water", "garbage"], HOLDS["wi/spending"]), "We can’t take garbage out of this total.");
+  assert.equal(stillIn(["utilities"], "Construction and debt payments aren’t in it."), "We can’t take utilities out of this total.");
+
+  const power = ["Electric or gas utility"];
+  assert.deepEqual(onPower("What does Tacoma spend on electricity?"), power);
+  assert.deepEqual(onPower("how much is spent on the power in Tacoma"), power);
+  assert.deepEqual(onPower("What does Seattle spend on electricity and water?"), ["Water", ...power]);
+  for (const other of ["What does Tacoma spend on water?", "What does Tacoma spend without electricity?", "electricity bills in Tacoma", "How much does Tacoma spend?"]) assert.equal(onPower(other), undefined, other);
+  assert.ok(tooWide("What does Bellevue spend on electricity?", { measure_id: `${SAO}/sao_spending`, category: "" }));
+
+  add("wa/riverton", `${SAO}/sao_spending`, power[0], "2024", 9_000_000);
+  try {
+    const a = await ask("wa/riverton", utilitySpending(power));
+    assert.equal(a.question, "How much does Riverton spend on power?");
+    assert.equal(a.say, "**$900** for each resident, or $9 million, in 2024.");
+    assert.equal(a.line, "That is for power. Construction and debt payments aren’t in it.");
+    assert.deepEqual([a.is.category, a.is.worked_out], [power[0], undefined], "one line of the file, so the number can be looked up");
+  } finally {
+    wa.prepare("DELETE FROM figures WHERE category = ?").run(power[0]);
+  }
 });
 
 test("what a total has in it is what the state's own file says", () => {
@@ -145,4 +200,15 @@ test("the engine takes the same utilities off, and the Bureau's count in Washing
   assert.equal(told.trust, undefined, "Mercer Island's total is one that the auditor's file confirms");
   assert.equal(told.label, "for each resident, in 2021, by the Census Bureau’s count");
   assert.equal(told.say, "In 2021, Riverton spent $25 million, or $2,500 for each resident, by the Census Bureau’s count. It counts construction, which the state auditor’s total doesn’t.");
+});
+
+// "Is Scarsdale raising its school taxes in 2029?" got the plan for 2026-27 as if it were the answer, in the box and in the MCP.
+test("a plan for one school year says so to somebody who asks about another", () => {
+  const plan = (period) => ofItsYear({ kind: "answer", plain: { text: "", ...(period && { period }) }, told: { question: "", say: "**3.37%** more than the year before.", as_of: "2026-27", topic: { id: "school-tax-plan" }, is: { covers: "" } } }).told;
+  for (const year of ["2024", "2029"]) {
+    assert.equal(plan({ said: year, year }).instead, `We don’t have a plan for ${year}. This one is for 2026-27.`);
+    assert.equal(plan({ said: year, year }).is.period_asked, year);
+  }
+  for (const year of ["2026", "2027", "2026-27"]) assert.equal(plan({ said: year, year }).instead, undefined, year);
+  assert.equal(plan().instead, undefined);
 });
