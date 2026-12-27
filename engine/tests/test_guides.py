@@ -65,7 +65,7 @@ class Guides(unittest.TestCase):
         self.assertNotRegex(person, r"(?m)^\d\. ")
         # What each step names is what the server answers to a look (forThem in mcp/src/next.ts).
         server = (ROOT / "mcp/src/next.ts").read_text(encoding="utf-8")
-        for name in ("missing", "ask", "after_a_yes", "or_they_paste_it"):
+        for name in ("one_of_these", "or_one_of_these", "ask", "after_a_yes", "or_they_paste_it"):
             self.assertIn(f'"{name}"', agent)
             self.assertRegex(server, rf"\b{name}[:,]")
         # The second question is the same one in both, and the yes to the first is over when the address is sent.

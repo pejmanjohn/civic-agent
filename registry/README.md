@@ -146,3 +146,18 @@ The auditor number identifies the state filing. The Census list has no auditor n
 [Review list](evidence/washington-review.tsv) includes every Washington-only row and the one matched district Census marked inactive. It identifies conflicting counties, repeated names and partial labels, including parenthetical names. A possible match is a lead only. Do not combine figures until an official record connects the two IDs.
 
 [sales_reasons.py](sales_reasons.py) writes [sales-reasons.json](sales-reasons.json): what each sales tax is for that changes on January 1, 2027 in Washington and Missouri. The two states' lists of rates don't say it, and their notices do. Each notice stands there once, with who added the tax, how much, the state's own words, the address of the notice and the places that pay it. A place is in the file only when its parts add up to the change in its state's list. Left out are cities in two counties, which have two rates, and four cities in Lawrence County, Missouri, whose change isn't in the state's notice.
+
+## Late tests of drinking water
+
+[late_tests.py](late_tests.py) writes [late-tests.json](late-tests.json): which test of the water was missed or late in each of 7,993 places, how often, when the last time was, and how the EPA lists it. Our figures have only a count of the EPA's entries, and one missed sample can be twenty entries, one for each substance. So this file counts times: one water system, one kind of test, missing from one day on. It reads the same file of the EPA as [our record of drinking water](../places/us/results-drinking-water/source.json), and writes nothing unless every place has as many entries as our figures say.
+
+The months are those of the EPA's entry. For samples of lead and copper from taps, the entry often begins when the time for sampling is over: in Mendota, Illinois the samples were for January to June 2025, and the entry begins on July 1. So the sentence says "the EPA lists it from July", and not that this was the month of the test.
+
+A late test is not a result. What a test found isn't in the EPA's list, and [late-tests.ts](../mcp/src/late-tests.ts) says so each time. "Resolved" says that the case is closed. "Archived" stands there without an explanation, because the EPA describes it as old cases, and its own file has thousands from 2026 among them.
+
+[check_late_tests.py](check_late_tests.py) reads the finished sentences back and works each one out again from the EPA's rows, by the EPA's own names for its rules and tests: which test, how often, from when to when, and how it is listed. Run it after every new file:
+
+```sh
+python3 -I registry/late_tests.py SDWA_latest_downloads.zip
+python3 -I registry/check_late_tests.py SDWA_latest_downloads.zip
+```

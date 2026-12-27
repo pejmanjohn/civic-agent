@@ -35,6 +35,8 @@ function kind(text, names) {
   let t = String(text ?? '').replace(/https:\/\/civic\.sh\/\S*[^\s.]/g, 'X').replace(/<[^>]+>/g, ' ').replaceAll('&amp;', '&').replaceAll('’', "'").replaceAll('**', '').replace(/\s+/g, ' ').trim();
   for (const n of names) if (t.includes(n)) t = t.replace(new RegExp(`(?<!\\w)${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`, 'g'), 'X');
   t = t.replace(/(?<=\bwater systems? called |The EPA's (?:map has|files point to) ).+?(?=\.(?: |$)(?!.*\bcalled\b)| for X\.|, and doesn't settle)/, 'X');     // The names are the EPA's.
+  /* Which tests were late is another list in each town. registry/check_late_tests.py holds every one of them against the EPA's rows. */
+  t = t.replace(/^(The test|Tests) (?:for|of) .+(?= (?:was|were) missed or late,? (?:once|twice|[\d,]+ times)\b)/, '$1 X').replace(/(?<= lists )(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)(?= of those tests as )/, '#');
   t = t.replace(MONTH, 'Month').replace(NUMBER, (n) => (n.includes('$') ? '$#' : '#'));
   let start = true;
   const words = t.split(' '), bare = words.map((w) => w.replace(/^[^\w#$]+|[^\w#$]+$/g, '').replace(/'s$/, ''));
@@ -55,7 +57,7 @@ function parts(t) {
   if (/ (?:gets?|got) #(?:, | and )/.test(t)) return ['… gets #, … and … gets #.'];
   const told = /^(.*?(?:kinds?|wrong)): (.+)$/.exec(t);
   if (told) return [`${told[1]}: …`, ...told[2].split(/; (?:and )?/).map((x) => `… ${x.replace(/\.$/, '').replace(/,? (?:from Month #,? # to Month #,? #|since Month #,? #)$/, '')}`)];
-  const list = /^(Without|That includes|Two counts contradict each other on|The number for|# public bodies tax or serve people in X:) (.+?)(, that is .+|, which many .+|, so nobody .+| isn't in this list.+|\.)$/.exec(t);
+  const list = /^(Without|That includes|Two counts don't fit together on|The number for|# public bodies tax or serve people in X:) (.+?)(, that is .+|, which many .+|, so nobody .+| isn't in this list.+|\.)$/.exec(t);
   return list ? [`${list[1]} …${list[3]}`, ...items(list[2])] : [t.replace(/(That is .+ (?:# X|# U\.S\.|X|U\.S\.)) (?:cities|towns and townships|towns|townships|places|counties|school districts) (of similar size|closest in size)/, '$1 places $2')];
 }
 

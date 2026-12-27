@@ -5,21 +5,21 @@
       "measure": "us/spending-governments/spending",
       "same_as": "spending/total",
       "category": "",
-      "says": "The Census Bureau's other count doesn't fit this: {other} of pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one count is off, and we don't know which."
+      "says": "The Census Bureau's other count doesn't fit this: {other} of pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so it should be the larger one, and we don't know why it isn't."
     },
     "other": {
       "measure": "us/services-government-jobs/payroll",
       "same_as": "spending/payroll",
       "category": "",
       "least": 5000,
-      "says": "The Census Bureau's other count doesn't fit this: {one} of spending {one_when}, and a year of pay at this rate is {other_a_year}. Spending includes pay, so at least one count is off, and we don't know which.",
+      "says": "The Census Bureau's other count doesn't fit this: {one} of spending {one_when}, and a year of pay at this rate is {other_a_year}. Spending includes pay, so it should be the larger one, and we don't know why it isn't.",
       "also": ["us/services-government-jobs/employees", "us/services-government-jobs/full_time", "us/services-government-jobs/fte"]
     },
     "unit": "usd",
     "when": "the closest March",
     "at_least": 10,
     "mark": "contradicts",
-    "page": "Two counts by the Census Bureau don't fit together here. One says {who} spent {one} {one_when}. The other has {other} of pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one of them is off, and we don't know which.",
+    "page": "Two counts by the Census Bureau don't fit together here. One says {who} spent {one} {one_when}. The other has {other} of pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so it should be the larger one, and we don't know why it isn't.",
     "short": "by one of two counts that don't fit together",
     "because": "The Bureau's manual defines spending as including pay, chapter 5, and pay is the gross pay of one March, chapter 12. March has 31 days and leaves out benefits. One March isn't like the next, and pay rises between the two counts, so only spending below ten such months, 85% of a year, is marked. Pay below $5,000 is about one full-time person, whose odd month would decide.",
     "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf"
@@ -31,20 +31,20 @@
       "same_as": "spending/total",
       "like": {"record": "spending", "basis": "filed_actual", "unit": "usd"},
       "category": "*",
-      "says": "The Census Bureau's other count doesn't fit this: {other} of pay for {what} in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one count is off, and we don't know which."
+      "says": "The Census Bureau's other count doesn't fit this: {other} of pay for {what} in {other_when}, which would be {other_a_year} a year. Spending includes pay, so it should be the larger one, and we don't know why it isn't."
     },
     "other": {
       "measure": "us/services-government-jobs/payroll",
       "same_as": "spending/payroll",
       "category": "*",
       "least": 5000,
-      "says": "The Census Bureau's other count doesn't fit this: {one} of spending on {what} {one_when}, and a year of pay at this rate is {other_a_year}. Spending includes pay, so at least one count is off, and we don't know which."
+      "says": "The Census Bureau's other count doesn't fit this: {one} of spending on {what} {one_when}, and a year of pay at this rate is {other_a_year}. Spending includes pay, so it should be the larger one, and we don't know why it isn't."
     },
     "unit": "usd",
     "when": "the closest March",
     "at_least": 10,
     "mark": "contradicts",
-    "page": "Two counts by the Census Bureau don't fit together here. One says {who} spent {one} on {service} {one_when}. The other has {other} of {what} pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so at least one of them is off, and we don't know which.",
+    "page": "Two counts by the Census Bureau don't fit together here. One says {who} spent {one} on {service} {one_when}. The other has {other} of {what} pay in {other_when}, which would be {other_a_year} a year. Spending includes pay, so it should be the larger one, and we don't know why it isn't.",
     "short": "by one of two counts that don't fit together",
     "because": "The same rule for police, fire and every other purpose. The manual defines each the same way for spending and for jobs. Neither count is always the wrong one: for 36 of these pairs a state's own file has the spending too, and it fit the pay 19 times.",
     "source": "https://www2.census.gov/govs/pubs/classification/2006_classification_manual.pdf"

@@ -1,4 +1,5 @@
 import compared from "../../registry/compared/tx-taxes-2025.json" with { type: "json" };
+import { reworded } from "./reworded.ts";
 
 /* Tax rates in Texas that the state's own list of 2025 has wrong. Some were turned down by voters on November 4, 2025: a rate that a council or a
    school board wants above what the law allows without a vote falls back when the vote fails. Others are the rate of the year before, or a neighbor's,
@@ -225,8 +226,9 @@ export function seen(sql: string, from: keyof typeof views = "loaded"): string {
     ? `WITH${begins[1] ?? ""} ${views[from]},${sql.slice(begins[0].length)}`
     : `WITH ${views[from]} ${sql}`;
 }
-/** The same bindings, with the Texas database behind that. "built" is for the files in build/, which the site's build and its checks read. */
-export function corrected<E extends object>(env: E, from?: keyof typeof views): E {
+/** The same bindings in today's words (reworded.ts), with the Texas database behind that. "built" is for the files in build/, which the site's build and its checks read. */
+export function corrected<E extends object>(published: E, from?: keyof typeof views): E {
+  const env = reworded(published);
   const db = (env as { DB_tx?: D1Database }).DB_tx;
   if (!db) return env;
   const prepare = (sql: string) => db.prepare(seen(sql, from));

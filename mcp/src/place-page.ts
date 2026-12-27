@@ -35,8 +35,10 @@ async function pageSlots(env: Databases, url: URL, id: string, sites: Websites, 
   };
   // Every answer about a town is worked out before the site is built, so its page asks the database nothing. A county also
   // lists everybody in it. The files are ours and near. When one isn't there at once, or is damaged, the tables still have
-  // time to give a plainer page, as they do for every other place.
+  // time to give a plainer page, as they do for every other place. That one is kept for a minute only: each of these places has its lines, and all but the
+  // tribes have numbers to explore, so something was missing for a moment. It happened to Hereford, Texas, three seconds after a publish.
   const [card, answers] = await Promise.all([cardFor(assets, id), available(linesOf(id, file), 600)]);
+  if (hasHome(card.kind) && !(answers && (answers.numbers || card.kind === "tribe"))) sites.unsure = true;
   const lines = answers && hasHome(card.kind) ? answers : undefined;
   // A county that runs the schools is on the page with a website of its own.
   const county = lines?.schools?.web && lines.own.s ? [{ id: lines.own.s, website: lines.schools.web }] : [];
@@ -115,9 +117,9 @@ export function plainPath(path: string): string | undefined {
 
 // A browser asks again after five minutes. Our own copy lasts a day, or until the next publish.
 const day = "public, max-age=300, s-maxage=86400";
-/** Nobody could say if its website is lost, so the page leaves it out. Kept for a day it would be missing long after the answer is back, and kept not at
-    all every visit would draw it again. */
-const minutes = "public, max-age=300, s-maxage=300";
+/** Something was missing for a moment: nobody could say if its website is lost, so the page leaves it out, or the file it is drawn from wasn't there. Kept for
+    a day it would stay so long after that is over, and kept not at all every visit would draw it again. */
+const minute = "public, max-age=60, s-maxage=60";
 function json(data: unknown, status = 200, keep = day) {
   return Response.json(data, {
     status,
@@ -266,12 +268,12 @@ export async function site(request: Request, env: Databases, ctx: ExecutionConte
         { ...comparison, id, name: registry[id], error: "Records are unavailable right now." },
         503,
       );
-    response = json({ ...comparison, ...card }, 200, sites.unsure ? minutes : day);
+    response = json({ ...comparison, ...card }, 200, sites.unsure ? minute : day);
   } else {
     const template = await assets.fetch(new URL("/_place", url));
     if (!template.ok) return original;
     const content = await available(pageSlots(now, url, id, sites, days));
-    response = render(template, id, registry[id], sites.unsure ? minutes : day, content);
+    response = render(template, id, registry[id], sites.unsure ? minute : day, content);
   }
   if (sites.theirs.size) {
     response = new Response(response.body, response);

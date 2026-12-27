@@ -61,7 +61,7 @@ test("a question about water gets water, even when it asks about rules", async (
     // Tests were missed there, so "none" can't stand alone.
     assert.match(
       r.summary,
-      /^No broken health rule in five years, but 27 tests were missed or late, so nobody can be sure\. The records can’t say if it is safe today\./,
+      /^No broken health rule in five years\. Tests of five kinds, for byproducts of disinfecting among them, were missed or late, 5 times in all\. The EPA lists the last one from January to December 2025\. The records can’t say if it is safe today\./,
     );
   }
   assert.match(
@@ -106,12 +106,14 @@ test("crimes aren't divided by people whom the police don't serve", async () => 
     /The police of Terrebonne serve a different area/,
   );
 });
-test("two counts that contradict each other are told as that, and never compared", async () => {
+test("two counts that don't fit together are told as that, and never compared", async () => {
   const police = { measure_id: "us/spending-governments/spending", category: "Police", period: "FY2022" };
   const told = (await ask("How much does Louisville, Kentucky spend on police?")).summary;
   assert.match(told, /^The Census Bureau’s count of spending says about \$[\d.]+ (?:million|billion) on police/);
   assert.match(told, /Its count of jobs doesn’t fit this: \$.+ of pay for police in March 2022/);
-  assert.match(told, /we don’t know which\./);
+  assert.match(told, /Spending includes pay, so it should be the larger one, and we don’t know why it isn’t\./);
+  // The two are of different years, or of one month and a year, so nothing says that one is wrong.
+  assert.doesNotMatch(told, /is off/);
   assert.doesNotMatch(told, /for each resident/);
   assert.match((await ask("police spending in Lexington, Kentucky")).summary, /for each resident/);
   const pair = await ask("does Louisville, Kentucky spend more on police than Lexington, Kentucky");
@@ -123,7 +125,7 @@ test("two counts that contradict each other are told as that, and never compared
   // The engine decides if a number in doubt could be one of the largest parts. The answer only looks if it named one.
   const most = (city) => ask(`What does ${city}, Kentucky spend the most on?`);
   assert.match((await most("Louisville")).summary, /of its money/);
-  assert.match((await most("Owensboro")).summary, /^These records can’t say\. Two counts contradict each other on interest on debt/);
+  assert.match((await most("Owensboro")).summary, /^These records can’t say\. Two counts don’t fit together on interest on debt/);
 });
 test("a city answers for the county it runs, and says whose number it is", async () => {
   for (const [query, id, says] of [
@@ -186,7 +188,7 @@ test("a clean water record never stands alone when tests were missed", async () 
   const county = await ask("is the drinking water safe in Ada County, Idaho?");
   assert.match(
     county.summary,
-    /^2 of its 37 water systems broke a health rule in five years\. The records can’t say if it is safe today\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. Another 5 missed a test, so nobody can be sure about those\./,
+    /^2 of its 37 water systems broke a health rule in five years\. The records can’t say if it is safe today\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. Another 5 missed a test or sent the result late\./,
   );
   const list = await call("rank", { ...key, kind: "city", order: "bottom" });
   assert.match(list.warnings.join(" "), /a zero doesn't show clean water/);

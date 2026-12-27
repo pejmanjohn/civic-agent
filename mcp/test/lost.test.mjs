@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { createServer } from "vite";
-import { FORMAT, homeFile } from "../../site/src/country/home.ts";
+import { FORMAT, homeFile, numbersFile } from "../../site/src/country/home.ts";
 import { sitesLine } from "../../site/src/country/gate.ts";
 import { copyDay } from "../../site/src/country/seats.ts";
 import { databases } from "./d1.mjs";
@@ -30,6 +30,11 @@ const { plainPath, site } = await server.ssrLoadModule("/src/place-page.ts");
 const base = databases(process.env.MCP_LOCAL_STATE, ".local/assets"), real = base.ASSETS.fetch;
 // Burns gets a link to a page on nobody's .gov address. That one is only named while Burns, its county and Oregon have their websites.
 const files = new Map([["/_place", "a template"]]);
+// What the site's build gives a town: the lines its page is drawn from, and the state's numbers to explore.
+const CONDON = { n: 1, a: [["people", "**700** in July 2025.", "July 2025", 0]], none: "council budget", names: [], state: "Oregon" };
+const drawnFrom = (home) => files.set(homeFile("or/condon"), JSON.stringify({ v: FORMAT, by: ["The state"], places: { "or/condon": home } }));
+drawnFrom(CONDON);
+files.set(numbersFile("or/condon"), "{}");
 base.ASSETS.fetch = async (request) => {
   const url = request.url ?? request, own = files.get(new URL(url).pathname);
   if (own) return request.headers?.get("if-none-match") ? new Response(null, { status: 304 }) : new Response(own, { headers: { "Content-Type": "text/html", ETag: '"file"' } });
@@ -183,9 +188,8 @@ test("a finished page says nothing that is over, and a browser gets it once", as
 
 test("a tax that changes on January 1 opens the page until midnight there, also on a copy that was kept", async (t) => {
   const says = /On January 1, the sales tax here goes from 6% to/;
-  const lines = { v: FORMAT, by: ["The state"], places: { "or/condon": { n: 2, a: [["sales-tax", "The sales tax is **6%**. It goes to 7% on January 1, 2027.", "2026", 0, "", "", "", "2026-12-31"], ["people", "**700** in July 2025.", "July 2025", 0]], soon: { id: "sales-tax", now: "6%", then: "7%", day: "2027-01-01" }, none: "council budget", names: [], state: "Oregon" } } };
-  files.set(homeFile("or/condon"), JSON.stringify(lines));
-  t.after(() => files.delete(homeFile("or/condon")));
+  drawnFrom({ ...CONDON, n: 2, a: [["sales-tax", "The sales tax is **6%**. It goes to 7% on January 1, 2027.", "2026", 0, "", "", "", "2026-12-31"], ...CONDON.a], soon: { id: "sales-tax", now: "6%", then: "7%", day: "2027-01-01" } });
+  t.after(() => drawnFrom(CONDON));
   t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-01-01T07:58:00Z") });
   store.clear();
   const page = async () => (await open("or/condon", none)).text();
@@ -196,6 +200,22 @@ test("a tax that changes on January 1 opens the page until midnight there, also 
   const after = await page();
   assert.doesNotMatch(after, says);
   assert.match(after, /This changed on January 1, 2027\. The answer says what holds now\./);
+});
+
+test("a page that couldn't be drawn from its lines is kept for a minute, and the right one for a day", async (t) => {
+  t.after(() => store.clear());
+  const kept = async (path = "or/condon") => { store.clear(); return (await open(path, none)).headers.get("cache-control"); };
+  const day = "public, max-age=300, s-maxage=86400", minute = "public, max-age=60, s-maxage=60";
+  assert.equal(await kept(), day);
+  // Three seconds after a publish the old files are gone and the new ones aren't everywhere.
+  assert.equal(await without(/^\/homes\/or\//, kept), minute, "no lines, so it is the plainer page");
+  assert.equal(await without(/^\/homes\/explore\//, kept), minute, "nothing to explore");
+  const was = files.get(homeFile("or/condon"));
+  files.set(homeFile("or/condon"), was.replace(FORMAT, "older"));
+  assert.equal(await kept(), minute, "the lines of another release");
+  files.set(homeFile("or/condon"), was);
+  assert.equal(await kept(), day);
+  assert.equal(await without(/^\/homes\//, () => kept("or/condon.json")), day, "a program gets the same card with or without a drawing");
 });
 
 test("a page of a place has one address, and the towns called Index keep theirs", () => {

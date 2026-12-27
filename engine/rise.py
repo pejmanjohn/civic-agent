@@ -46,8 +46,9 @@ ODD = {"in/bluffton", "in/brownsburg", "in/danville", "in/greenfield", "in/green
 # fall of 6% into a rise of 3%.
 MOST, HALF = 95, 50
 SCHOOLS_INSIDE = receipts.SCHOOLS_INSIDE | {"va"}
-# Where the law fixes the rate, that is the answer. From the state's own record, <state>/taxes-rules: yearly-rise-rate and yearly-rise.
-FIXED = {"ca": ("In California the basic property tax rate is 1%, and it stays there.", "A home’s taxed value goes up 2% a year at most, until it has a new owner.")}
+# Where the law fixes the rate, that is the answer. From the state's own record, <state>/taxes-rules: yearly-rise-rate and yearly-rise. What ends the limit or
+# isn't in it belongs to the sentence: without that, it was wrong for everybody who built, or whose value was lowered for a while.
+FIXED = {"ca": ("In California the basic property tax rate is 1%, and it stays there.", "A home’s taxed value goes up 2% a year at most, until it has a new owner. New building adds to it, and a value that was lowered in a weak market can come back faster.")}
 
 
 class Row(NamedTuple):

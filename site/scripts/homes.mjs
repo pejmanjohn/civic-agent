@@ -10,6 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { catalogue } from './answers.mjs';
 import { corrected } from '../../mcp/src/corrected.ts';
+import { reworded } from '../../mcp/src/reworded.ts';
 
 const here = import.meta.dirname, root = resolve(here, '../..'), build = resolve(process.env.HOMES_BUILD ?? join(root, 'build')), out = resolve(process.argv[2] ?? join(here, '../.astro/homes')), only = process.env.ONLY?.split(',');
 const KINDS = "('city','town','county','school','tribe')", WET = 0.15;
@@ -84,7 +85,7 @@ async function work(states) {
   const main = new DatabaseSync(':memory:'), read = us();
   indexNames(main, read.prepare('SELECT id,name,kind,population FROM places ORDER BY id').iterate().map(Object.values));
   main.exec(`ATTACH '${file('us').replaceAll("'", "''")}' AS us`);
-  const env = { DB_us: adapt(main), lost: async () => new Set(), ASSETS: { fetch: async (url) => { const { pathname } = new URL(url.url ?? url), path = [join(build, 'site', pathname), join(build, pathname)].find((f) => existsSync(f)); return path ? new Response(readFileSync(path)) : new Response('', { status: 404 }); } } };
+  const env = { ...reworded({ DB_us: adapt(main) }), lost: async () => new Set(), ASSETS: { fetch: async (url) => { const { pathname } = new URL(url.url ?? url), path = [join(build, 'site', pathname), join(build, pathname)].find((f) => existsSync(f)); return path ? new Response(readFileSync(path)) : new Response('', { status: 404 }); } } };
   const water = new Map(readFileSync(join(root, 'registry/evidence/water-areas.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t')).map(([geoid, share]) => [geoid, Number(share)]).filter(([, share]) => share >= WET));
   const keeps = new Map(read.prepare(`SELECT id, json FROM cards WHERE json LIKE '%"elsewhere": "__/%' OR json LIKE '%"elsewhere":"__/%'`).all().map(({ id, json }) => [id, [...new Set(Object.values(JSON.parse(json).squares).flatMap((s) => s.elsewhere || []))]])), nameOf = read.prepare('SELECT name FROM places WHERE id = ?'), webOf = read.prepare("SELECT json ->> 'website' AS website FROM cards WHERE id = ? AND json ->> 'website_unsure' IS NULL");
   for await (const state of states) {

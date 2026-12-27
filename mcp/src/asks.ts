@@ -20,6 +20,7 @@ import { INSIDE, most, OTHER } from "../../site/src/country/most.ts";
 import { NEW } from "../../site/src/country/seats.ts";
 import type { Near } from "../../site/src/country/view.ts";
 import { keeping } from "./kept.ts";
+import { lateTests, missing } from "./late-tests.ts";
 import { doubted as tooWrong, partOfIt, TOP } from "../../site/src/country/settled.ts";
 import type { Kind } from "../../site/src/country/types.ts";
 import { rated } from "../../site/src/lib/format.ts";
@@ -428,7 +429,7 @@ const against = (b: Book, question: string, f: Spent, note: string, what = ""): 
   ),
   as_of: bare(when(f)),
   f,
-  covers: `${what ? `only ${what}, in ` : ""}one of two counts that contradict each other`,
+  covers: `${what ? `only ${what}, in ` : ""}one of two counts that don’t fit together`,
   ...(f.amount.exact === undefined
     ? { unchecked: true as const }
     : { big: f.amount.says, tells: `spent${what && ` on ${what}`}, by a count that another one contradicts` }),
@@ -440,7 +441,7 @@ const againstTheState = (question: string, f: Figure, note: string): Said => ({
   line: note,
   as_of: bare(when(f)),
   f,
-  covers: "one of two counts that contradict each other",
+  covers: "one of two counts that don’t fit together",
   big: money(f.value),
   tells: "in property tax, by a count that another one contradicts",
 });
@@ -858,7 +859,7 @@ const moneyIn: Topic = {
         line: doubt.replace("fit this.", "fit the property tax in it."),
         as_of: bare(when(f)),
         f,
-        covers: "one of two counts that contradict each other",
+        covers: "one of two counts that don’t fit together",
         big: money(f.value),
         tells: `came in ${when(f)}, by a count that another one contradicts`,
       };
@@ -1011,7 +1012,7 @@ const biggest: Topic = {
       return {
         question,
         say: `These records can’t say.`,
-        line: `Two counts contradict each other on ${inWords(doubted)}, so nobody can say how large that part is.`,
+        line: `Two counts don’t fit together on ${inWords(doubted)}, so nobody can say how large that part is.`,
         as_of: bare(when(all)),
         f: all,
         covers: "only what the two counts agree on",
@@ -1903,9 +1904,8 @@ const staff: Topic = {
       };
     if (!f) return;
     const part = b.at(jobs + "part_time", f.period);
-    const schools =
-      !["school", "state", "district"].includes(b.kind) &&
-      (b.at(jobs + "payroll", f.period, "Schools")?.value ?? 0) > 0;
+    // A city or county that runs the schools has at least two fifths of its pay there. San Francisco has 16 school jobs of 34,000, and its district counts its own.
+    const schools = ["school", "state", "district"].includes(b.kind) ? 0 : (b.at(jobs + "payroll", f.period, "Schools")?.value ?? 0) / (b.at(jobs + "payroll", f.period)?.value || Infinity);
     return {
       question: `How many people work for ${works(b)}?`,
       // A village can have a clerk for ten hours a week and nobody else.
@@ -1914,7 +1914,7 @@ const staff: Topic = {
         : `The record shows **nobody** full time, in ${month(f.period)}.`,
       line: join(
         part && part.value > 0 && !filledIn(part) && `${f.value ? "Another " : ""}${count(part.value)} worked part time.`,
-        schools && "That includes its schools.",
+        schools >= 0.4 ? "That includes its schools." : schools >= 0.01 && "Some of them worked for schools.",
       ),
       as_of: month(f.period),
       f,
@@ -2005,7 +2005,7 @@ const unshown = (b: Book, question: string, category = ""): Said | undefined => 
   if (!f?.value || (f.value > 1 && b.at(jobs + "payroll", f.period, category))) return;
   return {
     question,
-    say: unsaid(f.value),
+    say: unsaid(f.value, f.period),
     as_of: month(f.period),
     f,
     covers: "how many people work there, and not their pay",
@@ -2406,7 +2406,7 @@ function mayServe(b: Book) {
         (broke.value
           ? `The EPA lists ${many(broke.value, "broken health rule")} there in five years${still ? (still.value ? `, and ${still.value === broke.value ? (broke.value === 1 ? "it is" : "all are") : count(still.value) + (still.value === 1 ? " is" : " are")} still open` : ", and none is still open") : ""}.${missed?.value ? ` Besides, ${tests}.` : ""}`
           : missed?.value
-            ? `The EPA lists no broken health rule there in five years, but ${tests}, so nobody can be sure.`
+            ? `The EPA lists no broken health rule there in five years. ${cap(tests!)}. ${missing}`
             : "The EPA lists no broken health rule and no missed test there in five years."),
       "Your water bill says which system you have.",
     ),
@@ -2451,8 +2451,8 @@ const water: Topic = {
           !!still?.value && (all.value === 1 ? "One is still open." : `At ${count(still.value)}, one is still open.`),
           !!unsure?.value &&
             (all.value === 1
-              ? "It missed a test, so nobody can be sure."
-              : `Another ${count(unsure.value)} missed a test, so nobody can be sure about those.`),
+              ? "It missed a test or sent the result late."
+              : `Another ${count(unsure.value)} missed a test or sent the result late.`),
           b.kind !== "tribe"
             ? "Ask about a town for its own system."
             : b.id === "tribes/navajo-nation"
@@ -2479,6 +2479,8 @@ const water: Topic = {
     const [n, still, missed] = [sum("health_violations"), sum("still_open"), sum("missed_tests")];
     const several = names.length > 1;
     const wrong = !several && fact?.say.match(/What was wrong: .*?\.(?= [A-Z]|$)/)?.[0];
+    // Which test it was, when, and how the EPA lists it. Without that, one late test made people afraid of their water.
+    const late = missed ? lateTests(b.id, b.last(drink + "missed_tests", names[0])?.period ?? "") : undefined;
     const tests = `${many(missed, "test")} ${missed === 1 ? "was" : "were"} missed or late`;
     const others = sum("other_violations");
     const kinds = [...b.rows.figures.keys()]
@@ -2499,13 +2501,14 @@ const water: Topic = {
         n
           ? `**${count(n)}** broken health ${n === 1 ? "rule" : "rules"} in five years${still ? `, and ${still === n ? (n === 1 ? "it is" : "all are") : count(still) + (still === 1 ? " is" : " are")} still open` : ""}.`
           : missed
-            ? `No broken health rule in five years, but ${tests.replace(/^[\d,]+/, "**$&**")}, so nobody can be sure.`
+            ? `**No broken health rule** in five years. ${late?.first ?? `${cap(tests)}.`}`
             : "**No broken health rule** and no missed test in five years."
       } The records can’t say if it is safe today. ${LEAD}`,
       report: REPORT,
       line: join(
         wrong,
-        n > 0 && missed > 0 && `Besides, ${tests}.`,
+        n > 0 && missed > 0 && (late?.first ?? `Besides, ${tests}.`),
+        missed > 0 && (late?.more ?? missing),
         !!others &&
           `The EPA also lists ${many(others, "violation")} of ${kinds.length === 1 ? "another kind" : "other kinds"}: ${kinds.join("; ")}.`,
         several

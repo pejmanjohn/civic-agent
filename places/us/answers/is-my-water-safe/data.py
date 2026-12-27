@@ -93,7 +93,7 @@ def say_rules(r, broken):
     """One line for a city or town. An entry is not always a separate problem, so a count of entries never stands alone.
     A clean record never stands alone either when a test was missed."""
     one = r["broken"] == 1
-    missed = ("But it lists " + ("a violation" if r["missed"] == 1 else "{missed} violations") + " for missed or late tests, so nobody can be sure the water met every limit.") if r["missed"] else ""
+    missed = ("It also lists " + ("a violation for a missed or late test: a result was missing or came late" if r["missed"] == 1 else "{missed} violations for missed or late tests: results were missing or came late") + "." + NO_RESULT) if r["missed"] else ""
     if r["systems"] > 1:
         start = "Parts of {place} are served by {systems} water systems. "
         if not r["broken"]:
@@ -124,6 +124,8 @@ def size(r):
 
 
 BILL = " Your water bill says which system you have."
+# "So nobody can be sure" stood here, and one late test frightened people. A missed or late test says nothing about the water, and the EPA's list has no results.
+NO_RESULT = " What the tests found isn't in its list."
 
 
 def called(text):
@@ -143,22 +145,22 @@ def say_unsure(r):
     else:
         line += "**no** broken health rule there in five years."
     if r["missed"]:
-        line += (" But it lists " if not r["broken"] else " It also lists ") + ("a violation" if r["missed"] == 1 else "{missed} violations") + " for missed or late tests" + (", so nobody can be sure." if not r["broken"] else ".")
+        line += " It also lists " + ("a violation" if r["missed"] == 1 else "{missed} violations") + " for missed or late tests." + (NO_RESULT if not r["broken"] else "")
     return line + BILL
 
 
 def say_area(r):
     where = "{place}" if r["kind"] == "county" else {"dc": "Washington, D.C.", "vi": "the U.S. Virgin Islands", "mp": "the Northern Mariana Islands"}.get(r["id"], "{place}")
     if r["systems"] == 1:
-        late = " But it missed a test or reported it late, so nobody can be sure." if r["unsure"] else ""
+        late = " It missed a test or reported it late." if r["unsure"] else ""
         return f"{where} has one water system on the EPA's record, " + ("and it broke a health rule in five years." if r["broke"] else "with **no** broken health rule in five years." + late)
-    unsure = "missed a test or reported it late, so nobody can be sure about " + ("it." if r["unsure"] == 1 else "them.")
+    unsure = "missed a test or reported it late."
     if not r["broke"]:
         line = f"**None** of the {{systems}} water systems in {where} broke a health rule in five years."
-        return line + (f" But {'one' if r['unsure'] == 1 else '{unsure}'} of them {unsure}" if r["unsure"] else "")
+        return line + (f" {'One' if r['unsure'] == 1 else '{unsure}'} of them {unsure}" if r["unsure"] else "")
     line = f"In {where}, **{{broke}}** of {{systems}} water systems broke a health rule in five years, "
     line += ("and none" if not r["still"] else "and one" if r["still"] == 1 else "and {still}") + " still had a case open" + " in September 2026."
-    return line + " That counts any that only missed the list of pipes." + (f" {'One more has' if r['unsure'] == 1 else 'Another {unsure} have'} a clean record but {unsure}" if r["unsure"] else "")
+    return line + " That counts any that only missed the list of pipes." + (f" {'One more has' if r['unsure'] == 1 else 'Another {unsure} have'} no broken rule, but {unsure}" if r["unsure"] else "")
 
 
 def mine(db: Database) -> Places:

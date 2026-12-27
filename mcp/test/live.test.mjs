@@ -129,7 +129,9 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   assert.match(gone.says, /<a data-website(?:="")? href="https:\/\/duckduckgo\.com\/[^"]+" rel="nofollow">Search the web for Burns’ own website<\/a>/);
   assert.match(still.says, /<a data-website="known" [^>]*href="http:\/\/www\.cityofcondon\.com[^>]*>Condon’s website<\/a>/);
   assert.deepEqual([JSON.parse(goneJson.says).website, JSON.parse(stillJson.says).website], ["", "http://www.cityofcondon.com"]);
-  for (const p of [gone, still, goneJson, stillJson]) assert.match(p.keep, /s-maxage=86400/, "It is known, so it is kept for a day.");
+  for (const p of [goneJson, stillJson]) assert.match(p.keep, /s-maxage=86400/, "It is known, so it is kept for a day.");
+  // The sample has no file to draw a town's page from. Online that is over in a moment, so such a page is kept for a minute (lost.test.mjs).
+  for (const p of [gone, still]) assert.match(p.keep, /s-maxage=60$/);
   // Nor does the name of a file go around the page.
   for (const path of ["/or/burns.html", "/or/burns/", "/or/burns/index.html?from=a"]) {
     const r = await fetch(new URL(path, url), { redirect: "manual" });

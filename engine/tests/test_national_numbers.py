@@ -144,7 +144,8 @@ class NationalNumbersTest(unittest.TestCase):
         for place, fact in (("ky/louisville", "police"), ("ca/alameda-county", "police")):
             say = self.say(place, fact)
             self.assertTrue(say.startswith("Two counts by the Census Bureau don't fit together here. One says "), say)
-            self.assertIn("we don't know which", say)
+            # A computer can have the data that was published before December 27, 2026. test_contradict.py holds today's words.
+            self.assertRegex(say, r"we don't know (?:why it isn't|which)\.$")
             self.assertNotIn("for each resident", say)
         # A page that shows only the number has to know it, too.
         held, = self.db.execute("SELECT f.json FROM facts f JOIN places p ON p.pk=f.place WHERE p.id='ky/louisville'").fetchone()

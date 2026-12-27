@@ -5,10 +5,12 @@
 export const PAY = "us/services-government-jobs/payroll";
 export const STAFF = "us/services-government-jobs/employees";
 
-/** Said in place of the pay. With more than one person it is the part that would give the other one's away. */
-export const unsaid = (people: number) =>
+/** Said in place of the pay. With more than one person it is the part that would give the other one's away. The count is of one March, and for a small town it can
+    be ten years old. */
+const month = (period: string) => new Date(`${period}-15T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+export const unsaid = (people: number, period: string) =>
   people <= 1
-    ? "One person works there, so we don’t show the pay."
+    ? `One person worked there in ${month(period)}, so we don’t show the pay.`
     : "We don’t show the pay here. With the rest it would tell what one person earns.";
 
 /** The same for a query on one measure: leaves out its rows where the count beside them is one. */

@@ -196,10 +196,10 @@ const doubted: Why = {
   why: "The number its source printed is probably a mistake. The note beside it says why.",
   few: "whose number is probably a mistake",
 };
-/** Two official numbers that can't both be right, from registry/pairs.json. */
+/** Two official numbers that don't fit together, from registry/pairs.json. */
 const contradicted: Why = {
-  why: "The Census Bureau’s two counts contradict each other here: a year of pay for the people who do this comes to more than the spending. We don’t know which is off, so we don’t compare it.",
-  few: "where the Census Bureau’s two counts contradict each other",
+  why: "The Census Bureau’s two counts don’t fit together here: a year of pay for the people who do this comes to more than the spending. We don’t know why, so we don’t compare it.",
+  few: "where the Census Bureau’s two counts don’t fit together",
 };
 /** See `jumps` in engine/facts.py. */
 const jumps: Why = {
@@ -665,7 +665,7 @@ async function standings(db: D1Database, home: One, list: Subject[], wants: Want
     // Not too few, and nobody can say. In New Jersey many towns have two counts that can't both be true.
     const torn = !isState && fair(s, years[0], near, first, home).held >= enough;
     const few = torn
-      ? `For too many ${like(home, home.state)} of its size, ${s.id === "debt" ? "the debt doesn’t fit the interest they paid" : "the Census Bureau’s two counts contradict each other"}. So we can’t say if that is a lot.`
+      ? `For too many ${like(home, home.state)} of its size, ${s.id === "debt" ? "the debt doesn’t fit the interest they paid" : "the Census Bureau’s two counts don’t fit together"}. So we can’t say if that is a lot.`
       : `Too few ${called(home, "")} are close to its size to say if that is a lot.`;
     const biggest = fair(s, years[0], top, third, home)
       .points.filter((p) => p.pk !== home.pk)
