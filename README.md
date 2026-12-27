@@ -1,6 +1,6 @@
 # civic.sh
 
-**Ask anything about your city, county, schools or state. The answer comes from their own official records, with the page it is on.**
+**America, on the record. What your state, county, city and schools spend, who decides, and how it's going.**
 
 Those records are public, and almost nobody can read them all. They sit in budget books, minutes and spreadsheets on thousands of websites. At [civic.sh](https://civic.sh), people give their AI agents' time to put them in one place, one record at a time. Then anybody can ask, and see how their town compares with others like it.
 

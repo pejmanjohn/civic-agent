@@ -268,7 +268,7 @@ test("the line on top is what somebody in office answers for, fair to the town, 
 
 test("a county that runs a few schools itself doesn't speak for all of them", () => {
   const line = (id, say, state = "") => [id, say, "fall 2025", by, state, "", "", ""];
-  const v = (students) => ({ card: card({ id: "wa/some-county", kind: "county", name: "Some County" }), today: "2026-12-26", own: own({ c: undefined, soon: undefined, names: [], a: [line("people", "**5,000,000** in July 2025."), line("students", `**${students}** in fall 2025, in 4 public schools.`), line("per-student", "**$21,769** in the 2023-24 school year.", "$12,895")] }) });
+  const v = (students, few = students === "299") => ({ card: card({ id: "wa/some-county", kind: "county", name: "Some County" }), today: "2026-12-26", own: own({ c: undefined, soon: undefined, names: [], ...(few && { few: true }), a: [line("people", "**5,000,000** in July 2025."), line("students", `**${students}** in fall 2025, in 4 public schools.`), line("per-student", "**$21,769** in the 2023-24 school year.", "$12,895")] }) });
   const few = townSlots(v("299")).town, all = townSlots(v("800,000")).town;
   assert.match(few, /<h2>The few schools that the county runs<\/h2><p class="of1">School districts run most of the others\.<\/p>/);
   assert.match(few, /<b>Schools<\/b> <span class="num1">299<\/span> <small class="pho">students<\/small>/);

@@ -1,7 +1,7 @@
 import { linkTo as pageLink } from "../../site/src/country/send.ts";
 import { whose } from "./also.ts";
-import { plainYear, topicOf, topics, first, spendingWithout, utilitySpending, type Said, type Topic } from "./asks.ts";
-import { open, type Book } from "./book.ts";
+import { plainYear, topicOf, topics, first, spendingWithout, utilitySpending, whose as its, type Said, type Topic } from "./asks.ts";
+import { open, theFew, type Book } from "./book.ts";
 import { cardFor } from "./cards.ts";
 import { asksChange } from "./change.ts";
 import { against, compares, manyOf, one, together, which, whichOnes, type One } from "./compare.ts";
@@ -15,6 +15,7 @@ import { subjects, type Kind, type Subject } from "./subjects.ts";
 import { asksPlan, itemOn, rateItem, planTopic, topicFor, type Asked as AboutTax } from "./taxes.ts";
 import { unheld, type Unheld } from "./unheld.ts";
 import type { Need } from "../../site/src/country/help.ts";
+import { called } from "../../site/src/country/words.ts";
 import { ahead, decided } from "./when.ts";
 import { chatter, filler, inPlain, lacking, plainly, type Plain } from "./wording.ts";
 import { gaps, heldYears } from "./years.ts";
@@ -229,8 +230,20 @@ function valueOf(told: number | Amount): Pick<Is, "value" | "about" | "careful">
   const kept = typeof told === "number" ? told : told.toJSON();
   return typeof kept === "number" ? { value: kept } : kept;
 }
+/** Every way in which a question about schools names a county, said of the few that it runs itself. A system with a name of its own, such as Atlantic County Vocational Schools,
+    keeps it. */
+const ofTheFew = (question: string, county: string) =>
+  question
+    .replace(`public schools are there in ${county}?`, `public schools does ${county} run itself?`)
+    .replace(`go to school in ${county}?`, `go to ${theFew(county)}?`)
+    .replace(`${its(county)} schools`, theFew(county))
+    .replace(`the schools in ${county}?`, `${theFew(county)}?`)
+    .replace(`in ${county}?`, `in ${theFew(county)}?`);
 function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain): Told {
   const { f, shown, per, at, covers: _, worked_out, ...s } = said;
+  // Its own few schools aren't the schools of the county, so whose they are comes first, whatever was asked about them.
+  const county = topic.up === "schools" && b.few ? called(b.place.name) : "";
+  if (county) s.question = ofTheFew(s.question, county);
   const source = f && !said.source && b.source(f.measure);
   const asked = b.asked?.said;
   // A year that was asked for and isn't there comes first.
@@ -243,7 +256,8 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
       : "";
   const part = plain && topic.parts?.find(([words]) => words.test(plain.text))?.[1];
   const guess = plain?.guess && "We can’t say if that is the reason.";
-  const instead = [s.instead ? "" : gone, s.instead, part, guess].filter(Boolean).join(" ");
+  const few = county && `This is only about ${theFew(county)}. School districts run most of the others.`;
+  const instead = [few, s.instead ? "" : gone, s.instead, part, guess].filter(Boolean).join(" ");
   let line = s.line;
   let inflation = false;
   const told = shown ?? (f && ("amount" in f ? f.amount : f.value));
@@ -285,7 +299,7 @@ function finish(b: Book, topic: Topic, aspect: Aspect, said: Said, plain?: Plain
       ...(per && { per }),
       ...(plain?.inflation && { inflation }),
       // New York City's schools are a line of their own in the file, and all of what was asked.
-      covers: words(said, !f?.category || f.category === b.system),
+      covers: county ? `only ${theFew(county)}` : words(said, !f?.category || f.category === b.system),
       ...(worked_out && { worked_out }),
     },
     link: b.main ? linkTo(b.id, askId(topic, aspect)) : "",

@@ -1,4 +1,5 @@
 import { sameBorders } from "./borders.ts";
+import { runsFew, theFew } from "./book.ts";
 import type { Databases } from "./data.ts";
 import { UserError } from "./errors.ts";
 import { locate, normalize } from "./lookup.ts";
@@ -41,6 +42,10 @@ export type One = {
   schools?: string;
   /** The city somebody asked about, when the county runs its schools. */
   city?: string;
+  /** A county that runs only a few schools itself. They stand beside nobody's. */
+  few?: true;
+  /** Of a county in a list of school systems, everybody who lives there. */
+  people?: number;
 };
 type Values = Map<number, Record<string, Row>>;
 
@@ -546,12 +551,15 @@ export async function beside(env: Databases, place: One, question: string, wants
     });
   const schools = list.filter((s) => s.size === "students" && place.kind !== "state");
   const others = list.filter((s) => !schools.includes(s));
-  const system = schools.length ? await studentsOf(db, place) : undefined;
+  const found = schools.length ? await studentsOf(db, place) : undefined;
+  const system = found?.few ? undefined : found;
   if (schools.length && !system)
     cannot.push({
       what: "Schools",
       why:
-        place.kind === "school"
+        found?.few
+          ? `${place.name} runs only a few schools itself, and school districts run most of the others. Ask about one of those by name.`
+          : place.kind === "school"
           ? `We have no count of the students of ${place.name} for this year, so we can’t tell which districts are its size.`
           : `We have no count of students for ${place.name} itself. Ask about its school district by name.`,
     });
@@ -705,6 +713,8 @@ export async function studentsOf(db: D1Database, place: One): Promise<One | unde
       ? results.find((r) => r.name.toLowerCase().startsWith(place.city!.toLowerCase()))
       : undefined) ??
     results[0];
+  if (results.length && runsFew(place.kind, results.reduce((n, r) => n + r.size, 0), place.size))
+    return { ...place, size: mine?.size ?? 0, system: true, few: true, name: theFew(place.name), ...(mine?.name && { schools: mine.name }) };
   if (!mine?.size) return;
   return {
     ...place,
@@ -779,6 +789,7 @@ export async function against(env: Databases, place: One, id: string) {
   if (
     !s ||
     !home ||
+    home.few ||
     !s.kinds.includes(s.size === "students" && place.kind !== "state" ? "school" : place.kind)
   )
     return;
@@ -943,7 +954,7 @@ export async function which(
       : Math.max(min ?? (bySchool ? 1000 : 25_000), bySchool ? 500 : 2500);
   const { results } = await db
     .prepare(
-      `SELECT x.*,s.name stateName FROM (SELECT * FROM (${sized(bySchool)}) WHERE ${bySchool ? "kind<>'state' AND ?<>''" : "kind=?"} AND (?='' OR state=?) AND size>=?) x LEFT JOIN places s ON s.id=x.state`,
+      `SELECT x.*,s.name stateName${bySchool ? ",CASE WHEN x.kind='county' THEN (SELECT population FROM places WHERE pk=x.pk) END people" : ""} FROM (SELECT * FROM (${sized(bySchool)}) WHERE ${bySchool ? "kind<>'state' AND ?<>''" : "kind=?"} AND (?='' OR state=?) AND size>=?) x LEFT JOIN places s ON s.id=x.state`,
     )
     .bind(kind, state ?? "", state ?? "", least)
     .all<One>();
@@ -951,7 +962,7 @@ export async function which(
     // Maryland's and North Carolina's systems are kept under their own names, the largest in each county here.
     const { results: named } = await db
       .prepare(
-        `SELECT ${fields},max(o.value) size,c.category schools,s.name stateName FROM observations o JOIN categories c ON c.pk=o.category
+        `SELECT ${fields},max(o.value) size,p.population people,c.category schools,s.name stateName FROM observations o JOIN categories c ON c.pk=o.category
         JOIN places p ON p.pk=o.place LEFT JOIN places s ON s.id=p.state WHERE o.measure=(SELECT pk FROM measures WHERE id=?)
         AND o.period=(SELECT pk FROM periods WHERE period=?) AND c.category<>'' AND p.kind IN ('county','city','town') AND p.active=1
         AND (?='' OR p.state=?) GROUP BY p.pk HAVING size>=?`,
@@ -962,7 +973,10 @@ export async function which(
     results.push(...named.filter((p) => !held.has(p.pk)));
     for (const p of results) if (p.schools && /schools$/i.test(p.schools)) p.name = p.schools;
   }
-  let list = kind === "state" ? results.filter((p) => !territories.includes(`'${p.id}'`)) : results;
+  // "Fresno County has the fewest students for each teacher" would be about the few schools that the county runs itself.
+  let list = results.filter((p) =>
+    kind === "state" ? !territories.includes(`'${p.id}'`) : !(bySchool && runsFew(p.kind, p.size, p.people ?? 0)),
+  );
   let floor = least;
   if (
     !big &&

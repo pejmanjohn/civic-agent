@@ -126,6 +126,13 @@ const ofState = (state: string) => ({
   ],
 });
 
+/** A county that runs only a few schools itself, while school districts run the others: Harris County, Texas has 299 students of its own among five million people.
+    What is held for such a county says nothing about the schools in it. Where a county does run the schools, 4 in 100 people or more are students. The one rule
+    for every answer, every comparison and the page of the county. */
+export const runsFew = (kind: string, students: number | undefined, people: number) =>
+  kind === "county" && students !== undefined && people > 0 && students / people < 0.03;
+export const theFew = (county: string) => `the few schools that ${county} runs itself`;
+
 export class Book {
   /** The year somebody asked for, and whether an answer had to do without it. */
   asked?: Period;
@@ -182,6 +189,12 @@ export class Book {
   }
   get place() {
     return this.rows.place;
+  }
+  /** Whether its schools are only a few of those in the county. All of its systems count together, whichever of them is open. */
+  get few() {
+    const lists = [...this.rows.figures].filter(([k]) => k.startsWith("services-schools/students|"));
+    const students = lists.length ? lists.reduce((n, [, list]) => n + list.at(-1)!.value, 0) : undefined;
+    return runsFew(this.kind, students, this.place.population);
   }
   get id() {
     return this.rows.place.id;

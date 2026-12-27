@@ -190,7 +190,9 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
     const { told, looked } = on("", () => tell(book, topic, aspect));
     first.set(ask, told);
     // An answer that begins with what it isn't, as a county's receipt in one of its towns, needs a page of its own to say so.
-    if (!told?.say || told.lacks || told.unfair || told.instead || !answers(ask, told)) {
+    // Whose schools they are stands over the building.
+    const few = topic.up === "schools" && book.few;
+    if (!told?.say || told.lacks || told.unfair || (told.instead && !few) || !answers(ask, told)) {
       const own = await fromFile(env, id, ask);
       if (own) a.push(own);
       continue;
@@ -251,6 +253,7 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
     ...(twin && { twin }),
     state: b.place.stateName,
     ...(b.place.function && { does: b.place.function }),
+    ...(b.few && { few: true as const }),
   };
 }
 async function named(env: Databases, ids: string[], beside: string): Promise<Named[]> {

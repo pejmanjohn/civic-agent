@@ -1,5 +1,7 @@
 /** What can be compared across places, and how to say it. Each one turns published totals into something two places can
     share, such as dollars for each resident, and knows which places it isn't fair to. */
+import { runsFew } from "./book.ts";
+
 export type Kind = "state" | "county" | "city" | "town" | "school";
 /** measure without "us/", category, period */
 export type Series = [measure: string, category: string, period: string];
@@ -375,9 +377,14 @@ export const subjects: Subject[] = [
     asks: /^(?!.*\bwhere\b.*\bcomes?\b).*(?:\b(?:per|each|every|a) (?:student|pupil|kid|child)\b|\bschools?\b.*\b(?:spen\w*|cost\w*|budget|money|fund\w*)\b|\b(?:spen\w*|fund\w*)\b.*\bschools?\b)/,
     record: "budget",
     years: ["2023-24"],
-    series: (y) => ({ each: ["spending-schools/current", "", y] }),
-    value: ({ each }, { people, does }, beside) =>
-      beside && beside.size >= 300 && people < 300
+    series: (y) => ({ each: ["spending-schools/current", "", y], students: ["services-schools/students", "", "2025-26"] }),
+    value: ({ each, students }, { kind, people, name, does }, beside) =>
+      runsFew(kind, students?.value, people)
+        ? {
+            why: `${name} runs only a few schools itself, and school districts run most of the others. So this number isn’t about the schools in the county.`,
+            few: "that run only a few schools themselves",
+          }
+        : beside && beside.size >= 300 && people < 300
         ? undefined
         : each && does === "Special Or Vocational Education"
           ? {

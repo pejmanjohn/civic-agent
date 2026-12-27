@@ -32,9 +32,6 @@ export const short = (l: Lit) => l[1].replace(/ (?:That term ends|Those terms en
 const counties = (v: TownView) => v.own.names.filter((n) => !n.id.includes('/schools/')), districts = (v: TownView) => v.own.names.filter((n) => n.id.includes('/schools/'));
 /** Who runs its schools, when that is no school district: a county, in Maryland and four other states. Its numbers are for all of it, so its name stands with every one of them. */
 const system = (v: TownView): Named | undefined => (v.own.s && !v.own.s.includes('/schools/') ? v.own.names.find((n) => n.id === v.own.s) : undefined);
-/** A county that runs only a few schools itself: Harris County, Texas has 299 students of its own among five million people, and districts have all the others. What it
-    spends on each says nothing about the schools there. In the counties that do run the schools, 4 in 100 people or more are students. */
-const runsFew = ({ card, own }: TownView): boolean => { const [students, people] = ['students', 'people'].map((id) => value(bold(own.a.find((l) => l[0] === id)?.[1] ?? ''))); return card.kind === 'county' && !!students && !!people && students / people < 0.03; };
 /** The body that an answer is from, when it isn't the place itself and has no line of its own over the building, as a school district has. */
 const bodyOf = (v: TownView, t: Town, id: string): Named | undefined => (t.whose(id) === 'c' ? counties(v).find((c) => c.id === v.own.c) : t.whose(id) === 's' ? system(v) : undefined);
 /** The same view of its receipts that the plain page has, so both print the same. */
@@ -100,7 +97,7 @@ export function one(v: TownView): One | undefined {
   /* What is the town's own says more about it than what is its school district's. */
   const weight = ({ l, of }: (typeof all)[number]) => Math.min(FAR, apart(l)) / (of ? 2 : 1);
   /* "$10,000 or more" is more than the state's, and nobody knows by how much. Any other tax bill can be told, too, but one like the state's comes after everything else. */
-  const few = runsFew(v), best = all.filter(({ l, of }) => !(few && !of && /^(?:per-student|math|reading|graduation)$/.test(l[0])) && l[4] && fair(l) && !wild(l) && (!/ or more/.test(l[1]) || (l[0] === 'tax-bill' && value(bold(l[1])) > value(l[4]))) && (apart(l) >= 0.03 || l[0] === 'tax-bill')).toSorted((p, q) => weight(q) - weight(p) || order.indexOf(p.l[0]) - order.indexOf(q.l[0]))[0];
+  const best = all.filter(({ l, of }) => !(v.own.few && !of && /^(?:per-student|math|reading|graduation)$/.test(l[0])) && l[4] && fair(l) && !wild(l) && (!/ or more/.test(l[1]) || (l[0] === 'tax-bill' && value(bold(l[1])) > value(l[4]))) && (apart(l) >= 0.03 || l[0] === 'tax-bill')).toSorted((p, q) => weight(q) - weight(p) || order.indexOf(p.l[0]) - order.indexOf(q.l[0]))[0];
   if (best) return { ...said(words[best.l[0]]!(bold(best.l[1]), best.l[4], state, best.of?.name, best.l[2]), best.l), link: linkTo(best.of?.id ?? card.id, best.l[0]) };
   const clean = at('water'), sales = at('sales-tax');
   if (card.kind !== 'school') {
@@ -124,7 +121,7 @@ const SHARED: Record<string, string> = { math: 'meet math', graduation: 'graduat
 function sign(v: TownView, t: Town, r: Standing): Sign {
   for (const [id, counts, word] of r.b.sign) {
     const l = t.lit.get(id), n = l && bold(l[1]), body = bodyOf(v, t, id), theirs = body && (body.id === v.own.c ? 'county' : 'town'), few = theirs && SHARED[id] ? [SHARED[id]!] : word.split('|');
-    if (!l || !n || t.far.has(id) || (r.b.id === 'schools' && id !== 'students' && runsFew(v))) continue;
+    if (!l || !n || t.far.has(id) || (r.b.id === 'schools' && id !== 'students' && v.own.few)) continue;
     /* Nobody counts it for the town alone. */
     const full = theirs ? `in the ${theirs}` : l[4] ? `state ${brief(l[4])}` : '';
     if (id === 'water') {
@@ -200,7 +197,7 @@ function room(v: TownView, t: Town, r: Standing, open: string): string {
   /* What people brought for this place itself stands first, and what only another file says comes last. */
   const lines = (some: Paper[]) => (some.length ? `<ul class="rows3">${some.map(line).join('')}</ul>` : ''), papers = lines(r.papers.filter((p) => p.brought)), more = lines(r.papers.filter((p) => !p.brought));
   const rowsOf = (some: Lit[]) => `<ul class="rows3">${some.map(row).join('')}</ul>`;
-  const others = taught.filter((d) => d !== school).slice(0, 3), whose = b.id === 'schools' && runsFew(v) ? '<p class="of1">School districts run most of the others.</p>' : runner ? `<p class="of1">${way(runner, upper(runner.name))} runs the schools here.</p>` : b.id === 'schools' && school ? `<p class="of1">${way(school)}${others.length ? `. ${list(others.map((d) => way(d)))} ${others.length > 1 ? 'teach' : 'teaches'} here, too.` : ''}</p>` : b.id === 'schools' && !r.on && taught.length ? `<p class="of1">${upper(inWords(taught.length))} districts teach here: ${taught.map((d) => `<a href="/${esc(d.id)}">${esc(d.name)}</a>`).join(', ')}.</p>` : '';
+  const others = taught.filter((d) => d !== school).slice(0, 3), whose = b.id === 'schools' && v.own.few ? '<p class="of1">School districts run most of the others.</p>' : runner ? `<p class="of1">${way(runner, upper(runner.name))} runs the schools here.</p>` : b.id === 'schools' && school ? `<p class="of1">${way(school)}${others.length ? `. ${list(others.map((d) => way(d)))} ${others.length > 1 ? 'teach' : 'teaches'} here, too.` : ''}</p>` : b.id === 'schools' && !r.on && taught.length ? `<p class="of1">${upper(inWords(taught.length))} districts teach here: ${taught.map((d) => `<a href="/${esc(d.id)}">${esc(d.name)}</a>`).join(', ')}.</p>` : '';
   const runs = b.id === 'hall' ? t.keepers.find((k) => k.all) : undefined, theirs = runs ? `<p class="of1">${way(runs.by)} runs this ${esc(what)}. What it decides, plans and spends is on ${way(runs.by, `${its(runs.by.name)} page`)}.</p>` : '';
   const none = r.on ? '' : '<p class="of1">We can’t answer anything about this yet.</p>';
   /* What people look for in this building and we don't have, by name. City hall is open first, and in most towns it has more of these than answers, so they come after. */
@@ -208,7 +205,7 @@ function room(v: TownView, t: Town, r: Standing, open: string): string {
   /* Its own receipt, with the box for one's own bill, was what readers liked most of all. A county's divides $100, and nobody has a bill like that. */
   const own = b.id === 'taxes' ? printed(money(v)) : undefined, spends = b.id === 'hall' ? spendsOf(money(v)) : undefined, lot = own && against(own);
   const paper = own ? `<details class="fold"><summary>${own.receipt.of === 'town' ? 'See the receipt, and type in your own bill' : 'See the receipt for property tax'}</summary><div class="slip-in">${slip(own)}<div class="slip-beside">${own.receipt.of === 'town' ? MINE : ''}${lot ? `<div class="slip-lot">${lot}</div>` : ''}${sendThis({ link: `/${v.card.id}`, title: v.card.name, text: passed(own) })}${worked(own)}</div></div></details>` : '';
-  return `<section class="room1" data-room="${b.id}"${b.id === open ? ' data-first' : ''}><div class="wrap"><div><h2>${esc(runs ? 'Who runs it, and who votes' : b.id === 'hall' ? hallTitle(v, r, what) : runner ? `${b.title} of ${runner.name}` : b.id === 'schools' && runsFew(v) ? 'The few schools that the county runs' : local(b.title, what))}</h2>${whose}${theirs}${none}${bars.length ? chart(v, bars) : ''}</div>${rows.length || paper || papers || more || spends ? `<div class="asks1">${papers}${paper}${rowsOf(rows.slice(0, many))}${rows.length > many ? `<details class="fold"><summary>${upper(inWords(rows.length - many))} more</summary>${rowsOf(rows.slice(many))}${more}</details>` : more}${spends ? spent(spends) : ''}</div>` : ''}${gone}</div></section>`;
+  return `<section class="room1" data-room="${b.id}"${b.id === open ? ' data-first' : ''}><div class="wrap"><div><h2>${esc(runs ? 'Who runs it, and who votes' : b.id === 'hall' ? hallTitle(v, r, what) : runner ? `${b.title} of ${runner.name}` : b.id === 'schools' && v.own.few ? 'The few schools that the county runs' : local(b.title, what))}</h2>${whose}${theirs}${none}${bars.length ? chart(v, bars) : ''}</div>${rows.length || paper || papers || more || spends ? `<div class="asks1">${papers}${paper}${rowsOf(rows.slice(0, many))}${rows.length > many ? `<details class="fold"><summary>${upper(inWords(rows.length - many))} more</summary>${rowsOf(rows.slice(many))}${more}</details>` : more}${spends ? spent(spends) : ''}</div>` : ''}${gone}</div></section>`;
 }
 
 /* ---------- what we have, and what is missing ---------- */
