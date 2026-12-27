@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
 import type { Card, Kind, Sql } from './types.ts';
 import { called } from './words.ts';
+import { correctCard } from '../../../mcp/src/corrected.ts';
 
 const FILE = resolve(process.env.US_DB ?? '../build/us.db');
 let open: DatabaseSync | undefined;
@@ -18,7 +19,7 @@ function file() {
 }
 const ready = new Map<string, StatementSync>();
 export const rows = <T>(sql: string, ...values: (string | number)[]) => (ready.get(sql) ?? ready.set(sql, file().prepare(sql)).get(sql)!).all(...values) as T[];
-export const card = (id: string): Card | undefined => { const [row] = rows<{ json: string }>('SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE c.id = ? AND p.active = 1', id); return row && (JSON.parse(row.json) as Card); };
+export const card = (id: string): Card | undefined => { const [row] = rows<{ json: string }>('SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE c.id = ? AND p.active = 1', id); return row && correctCard(JSON.parse(row.json) as Card); };
 export const db: Sql = { all: async (sql, ...values) => rows(sql, ...values) };
 
 /** One government as a point. `county` is the county's own Census number, for a place with no spot of its own. */

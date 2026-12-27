@@ -30,6 +30,7 @@ import { address, placeAt, who } from "./address.ts";
 import { file, liveJson, lostWebsites, tidy } from "./live.ts";
 import { person } from "./people.ts";
 import { without } from "./hide.ts";
+import { corrected } from "./corrected.ts";
 import { shareCard } from "./share.ts";
 import { published } from "./wanted.ts";
 import { AGAIN, LATER, note, slipped, steady, visited } from "./steady.ts";
@@ -367,7 +368,7 @@ async function atMost(stream: ReadableStream<Uint8Array>, size: number) {
     nobody can say which they are, no website is named. */
 function known(env: Env, ctx: ExecutionContext): Databases {
   let lost: ReturnType<Databases["lost"]> | undefined;
-  const data = steady({ ...env } as unknown as Databases);
+  const data = steady(corrected({ ...env } as unknown as Databases));
   data.lost = () => (lost ??= lostWebsites(data, ctx));
   return data;
 }

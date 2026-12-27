@@ -31,7 +31,7 @@ let env;
 async function make() {
   const all = { ASSETS, lost: async () => new Set() };
   for (const f of readdirSync(build).filter((x) => /^[a-z]{2}\.db$/.test(x))) { const db = new DatabaseSync(join(build, f), { readOnly: true }); if (f === 'us.db') await withNames(db); all[`DB_${f.slice(0, 2)}`] = d1(db); }
-  return all;
+  return (await import('../../mcp/src/corrected.ts')).corrected(all, 'built');
 }
 async function open() {
   env = await (env ??= make());

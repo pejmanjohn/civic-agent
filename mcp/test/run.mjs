@@ -17,6 +17,7 @@ const first = Number(process.env.MCP_TEST_PORT || 4641);
 const groups = [
   [
     "test/protocol.test.mjs",
+    "test/corrected.test.mjs",
     "test/limits.test.mjs",
     "test/holes.test.mjs",
     "test/meaning.test.mjs",

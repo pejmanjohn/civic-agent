@@ -267,6 +267,7 @@ test("every table the server reads is in the test country's databases", { skip: 
   assert.ok(reads(source).size > 40);
   for (const name of ["places", "observations", "figures", "catalogue", "holds"]) assert.ok(reads(source).has(name), name);
   assert.equal(lacking(source + "\nconst sql = `SELECT a FROM nobody_made_this WHERE b=?`;", held, people), "nobody_made_this");
+  assert.equal(lacking("`SELECT a FROM main.places`", ["places"]), undefined);
   assert.equal(lacking("`WITH top AS (SELECT 1 FROM places) SELECT * FROM top JOIN json_each(?)` and words: FROM and IN", ["places"]), undefined);
 });
 
