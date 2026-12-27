@@ -5,7 +5,7 @@ import { compose, type Gap, type Home, type Lit, type Paper, type Standing, type
 import { CAREFUL } from './checked.ts';
 import { explorer, FORMAT, PAGES, type ExploreFile, type Pool } from './explore.ts';
 import { nextDay } from './gate.ts';
-import { LEAD } from './lead.ts';
+import { LEAD, lateTimes } from './lead.ts';
 import { against, MINE, passed, slip, spendsOf, spent, worked } from './receipt.ts';
 import { thing } from './records.ts';
 import { documents, rows as factRows } from './rows.ts';
@@ -129,7 +129,7 @@ function written(v: TownView, t: Town, r: Standing, [id, counts, word]: Standing
   /* Nobody counts it for the town alone. */
   const full = theirs ? `in the ${theirs}` : l[4] ? `state ${brief(l[4])}` : '';
   if (id === 'water') {
-    const late = / but \*\*([\d,]+)\*\* tests? (?:was|were) missed/.exec(l[1])?.[1], of = / of its ([\d,]+) water systems/.exec(l[1])?.[1], in5 = 'in five years';
+    const missed = lateTimes(l[1]), late = missed ? num(missed) : undefined, of = / of its ([\d,]+) water systems/.exec(l[1])?.[1], in5 = 'in five years';
     if (late) return { n: late, full: [late === '1' ? 'test missed or late' : 'tests missed or late', in5], brief: [late === '1' ? 'test' : 'tests', 'late'] };
     /* "No rule broken" alone reads like "safe to drink", and too much lead isn't a broken rule. There is no room for that here, so the building says how many answers it has. */
     if (/^\**No|^Its .+ isn’t/.test(l[1])) return undefined;

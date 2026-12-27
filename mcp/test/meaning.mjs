@@ -138,7 +138,7 @@ for (const { topic, asks, says, places } of wordings)
         count.unchecked++;
         const often = /Where somebody checked, [^.]*\bcount\b[^.]*? for [^.]*\d/;
         // Two counts that contradict each other say that instead.
-        const two = /contradict each other/.test(is.covers);
+        const two = /don’t fit together/.test(is.covers);
         if (!/Census Bureau’s count/.test(found.summary) || !(two || (/nobody has checked/.test(is.covers) && (is.asks !== "level" || often.test(found.summary)))))
           off("an unchecked number without its caution", way, name, is.covers, found.summary.slice(0, 200));
       }

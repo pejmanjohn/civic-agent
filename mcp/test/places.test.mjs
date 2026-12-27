@@ -67,7 +67,8 @@ test("place search and site search agree on both King Counties", async () => {
 test("a dynamic place page uses the registry, local gaps and dated national figures", async () => {
   const page = await fetch(new URL("/tx/marfa", url));
   assert.equal(page.status, 200);
-  assert.match(page.headers.get("cache-control"), /86400/);
+  // The sample has no file to draw it from, so the tables give it, and it is kept for a minute.
+  assert.match(page.headers.get("cache-control"), /s-maxage=60$/);
   const html = await page.text();
   assert.match(html, /<title>Marfa, Texas.*civic.sh/);
   assert.match(html, /estimated .*100.*visits in 2024/);

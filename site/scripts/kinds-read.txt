@@ -146,7 +146,7 @@ answer biggest | Then comes running the offices, with about $#, and roads, with 
 answer biggest | Then comes running the offices, with about $#, and water and sewers, with about $#.
 answer biggest | Then comes running the offices, with about $#.
 answer biggest | These records can't say.
-answer biggest | Two counts contradict each other on …, so nobody can say how large that part is.
+answer biggest | Two counts don't fit together on …, so nobody can say how large that part is.
 answer biggest | Water and sewers.
 answer biggest | We can't say.
 answer biggest | What does X spend the most on?
@@ -701,7 +701,7 @@ answer money-in | X charged $# in property tax for #, or $# for each resident.
 answer money-in | X charged $# in property tax for the year ending Month #, or $# for each resident.
 answer money-in | X lets X raise up to $# in property tax for #.
 answer money-in | X took in $# in property tax in #, or $# for each resident.
-answer pay | One person works there, so we don't show the pay.
+answer pay | One person worked there in Month #, so we don't show the pay.
 answer pay | What does X pay the people who work for it?
 answer people | # in Month #.
 answer people | A change this big can also come from a border that moved or a corrected count.
@@ -833,7 +833,7 @@ answer police | How much does X's state government spend on police?
 answer police | It describes places like X, not X.
 answer police | Its count of jobs doesn't fit this: $# of pay for police in Month #, which would be $# a year.
 answer police | Nobody reported it for X, as far as the file shows.
-answer police | Spending includes pay, so at least one count is off, and we don't know which.
+answer police | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 answer police | That is very little, and we don't know why.
 answer police | The Census Bureau's count is off by a quarter or more for about # city in #.
 answer police | The Census Bureau's count is off by a quarter or more for about # county in #.
@@ -856,8 +856,8 @@ answer police-compared | $#, and $# is the middle of # like it.
 answer police-compared | Close to the middle.
 answer police-compared | Far less than most.
 answer police-compared | Far more than most.
-answer police-compared | For too many counties of its size, the Census Bureau's two counts contradict each other.
-answer police-compared | For too many places of its size, the Census Bureau's two counts contradict each other.
+answer police-compared | For too many counties of its size, the Census Bureau's two counts don't fit together.
+answer police-compared | For too many places of its size, the Census Bureau's two counts don't fit together.
 answer police-compared | How does X compare on police spending?
 answer police-compared | In #, X spent $# on police for each resident.
 answer police-compared | In #.
@@ -877,10 +877,10 @@ answer police-compared | That is more than # of # U.S. places of similar size.
 answer police-compared | That is more than # of # X places of similar size.
 answer police-compared | The Census Bureau counts residents inside today's borders, so the money of that year can't be divided by them.
 answer police-compared | The Census Bureau's file has only $# for each resident of X on police in #, and we don't know why it is so low.
-answer police-compared | The Census Bureau's two counts contradict each other here: a year of pay for the people who do this comes to more than the spending.
+answer police-compared | The Census Bureau's two counts don't fit together here: a year of pay for the people who do this comes to more than the spending.
 answer police-compared | This is far from places like it.
 answer police-compared | We can't compare it fairly.
-answer police-compared | We don't know which is off, so we don't compare it.
+answer police-compared | We don't know why, so we don't compare it.
 answer police-over-time | #% less in # than in #, with inflation taken out.
 answer police-over-time | #% less in the year ending Month # than in the year ending Month #, with inflation taken out.
 answer police-over-time | #% more in # than in #, with inflation taken out.
@@ -914,7 +914,7 @@ answer police-over-time | It was about $#, and then about $#.
 answer police-over-time | Its count of jobs doesn't fit this: $# of pay for police in Month #, which would be $# a year.
 answer police-over-time | Less.
 answer police-over-time | More.
-answer police-over-time | Spending includes pay, so at least one count is off, and we don't know which.
+answer police-over-time | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 answer police-over-time | Spending on police
 answer police-over-time | Spending on police, in # dollars
 answer police-over-time | That count is off by a quarter or more for about # city in #.
@@ -1254,6 +1254,7 @@ answer property-tax-why | Look for: Your home's value.
 answer property-tax-why | Make sure you get it.
 answer property-tax-why | Most bills print it.
 answer property-tax-why | Most states take something off for the home you live in.
+answer property-tax-why | New building adds to it, and a value that was lowered in a weak market can come back faster.
 answer property-tax-why | New building isn't in it.
 answer property-tax-why | New homes pay a part of that.
 answer property-tax-why | No general break for living in your own home.
@@ -1597,7 +1598,7 @@ answer roads | About $# for each resident, or $#, in the year ending Month #, by
 answer roads | About $#, in the year ending Month #, by the Census Bureau's count.
 answer roads | How much does X spend on roads?
 answer roads | Its count of jobs doesn't fit this: $# of pay for roads in Month #, which would be $# a year.
-answer roads | Spending includes pay, so at least one count is off, and we don't know which.
+answer roads | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 answer roads | The Census Bureau's count of spending says $# on roads, in the year ending Month #.
 answer roads | The Census Bureau's count of spending says about $# on roads, in the year ending Month #.
 answer roads | Where a state counts it too, nearly all towns are right.
@@ -1620,10 +1621,10 @@ answer roads-compared | That is less than # of # X places of similar size.
 answer roads-compared | That is more than # of # U.S. places of similar size.
 answer roads-compared | That is more than # of # X places of similar size.
 answer roads-compared | The Census Bureau counts residents inside today's borders, so the money of that year can't be divided by them.
-answer roads-compared | The Census Bureau's two counts contradict each other here: a year of pay for the people who do this comes to more than the spending.
+answer roads-compared | The Census Bureau's two counts don't fit together here: a year of pay for the people who do this comes to more than the spending.
 answer roads-compared | This is far from places like it.
 answer roads-compared | We can't compare it fairly.
-answer roads-compared | We don't know which is off, so we don't compare it.
+answer roads-compared | We don't know why, so we don't compare it.
 answer roads-over-time | Is X spending more or less on roads?
 answer roads-over-time | It was $# in #, and it was counted another way in between.
 answer roads-over-time | It was $# in #.
@@ -1702,7 +1703,7 @@ answer spending | Money moved between accounts isn't.
 answer spending | Money the township spent in X
 answer spending | Nobody has checked that count for school districts.
 answer spending | Of # county totals this high that somebody checked, # were off by a quarter or more.
-answer spending | Spending includes pay, so at least one count is off, and we don't know which.
+answer spending | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 answer spending | That count is off by a quarter or more for about # city in #.
 answer spending | That count is off by a quarter or more for about # county in #.
 answer spending | That count is off by a quarter or more for about # district in #.
@@ -1728,7 +1729,7 @@ answer spending-compared | $#, and $# is the middle of # like it.
 answer spending-compared | Close to the middle.
 answer spending-compared | Far less than most.
 answer spending-compared | Far more than most.
-answer spending-compared | For too many counties of its size, the Census Bureau's two counts contradict each other.
+answer spending-compared | For too many counties of its size, the Census Bureau's two counts don't fit together.
 answer spending-compared | How does X compare on spending?
 answer spending-compared | In #, X spent $# for each resident.
 answer spending-compared | In #.
@@ -1758,10 +1759,10 @@ answer spending-compared | That is more than all # X places of similar size.
 answer spending-compared | That is more than all of the other # states.
 answer spending-compared | The Census Bureau counts residents inside today's borders, so the money of that year can't be divided by them.
 answer spending-compared | The Census Bureau's file for # seems to have only part of what X spent, so we don't compare it.
-answer spending-compared | The Census Bureau's two counts contradict each other here: a year of pay for the people who do this comes to more than the spending.
+answer spending-compared | The Census Bureau's two counts don't fit together here: a year of pay for the people who do this comes to more than the spending.
 answer spending-compared | This is far from places like it.
 answer spending-compared | We can't compare it fairly.
-answer spending-compared | We don't know which is off, so we don't compare it.
+answer spending-compared | We don't know why, so we don't compare it.
 answer spending-over-time | #% less in # than in #, with inflation taken out.
 answer spending-over-time | #% less in the year ending Month # than in the year ending Month #, with inflation taken out.
 answer spending-over-time | #% more in # than in #, with inflation taken out.
@@ -1798,7 +1799,7 @@ answer spending-over-time | More.
 answer spending-over-time | Nobody has checked that count for school districts.
 answer spending-over-time | Nobody has checked the Census Bureau's count for school districts.
 answer spending-over-time | Sewers and garbage are in it.
-answer spending-over-time | Spending includes pay, so at least one count is off, and we don't know which.
+answer spending-over-time | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 answer spending-over-time | That count is off by a quarter or more for about # city in #.
 answer spending-over-time | That count is off by a quarter or more for about # county in #.
 answer spending-over-time | That is $#, from $# in the same dollars.
@@ -1829,6 +1830,7 @@ answer staff | # full time, in Month #.
 answer staff | # worked part time.
 answer staff | Another # worked part time.
 answer staff | How many people work for X?
+answer staff | Some of them worked for schools.
 answer staff | That includes ….
 answer staff | The record shows nobody full time, in Month #.
 answer staff | … its schools …
@@ -2045,18 +2047,17 @@ answer water | # broken health rule in five years.
 answer water | # broken health rules in five years, and # are still open.
 answer water | # broken health rules in five years.
 answer water | # of its # water systems broke a health rule in five years.
-answer water | Another # missed a test, so nobody can be sure about those.
+answer water | Another # missed a test or sent the result late.
 answer water | Ask about a town for its own system.
 answer water | At #, one is still open.
 answer water | Besides, # tests were missed or late.
 answer water | Has X' drinking water broken health rules?
 answer water | Has X's drinking water broken health rules?
 answer water | Has drinking water in X broken health rules?
-answer water | It missed a test, so nobody can be sure.
+answer water | It missed a test or sent the result late.
 answer water | Its one water system isn't listed with a broken health rule in five years.
 answer water | No broken health rule and no missed test in five years.
-answer water | No broken health rule in five years, but # test was missed or late, so nobody can be sure.
-answer water | No broken health rule in five years, but # tests were missed or late, so nobody can be sure.
+answer water | No broken health rule in five years.
 answer water | None of its # water systems is listed with a broken health rule in five years.
 answer water | Nothing else in its files says that.
 answer water | On X's map, it is in the area of a water system called X.
@@ -2066,21 +2067,42 @@ answer water | That is all # systems that serve the town.
 answer water | The X also lists # violation of another kind: …
 answer water | The X also lists # violations of another kind: …
 answer water | The X also lists # violations of other kinds: …
+answer water | The X lists # of those tests as “archived”, and not as “resolved”.
+answer water | The X lists all of those tests as “resolved”, which says that the cases are closed.
+answer water | The X lists both tests as “archived”, and not as “resolved”.
+answer water | The X lists both tests as “resolved”, which says that the cases are closed.
+answer water | The X lists it from Month # to Month #.
+answer water | The X lists it from Month to Month #.
+answer water | The X lists it in Month #.
 answer water | The X lists no broken health rule and no missed test there in five years.
+answer water | The X lists that test as “archived”, and not as “resolved”.
+answer water | The X lists that test as “resolved”, which says that the case is closed.
+answer water | The X lists the last one from Month # on.
+answer water | The X lists the last one from Month # to Month #.
+answer water | The X lists the last one from Month to Month #.
+answer water | The X lists the last one in Month #.
 answer water | The X lists this for the system that serves X.
+answer water | The X still lists # of those tests as open.
+answer water | The X still lists both tests as open.
+answer water | The X still lists that test as open.
 answer water | The X's record points to water systems called X, and doesn't settle which one it is.
 answer water | The name on a water bill says which one is whose.
 answer water | The records can't say if it is safe today, or for sure which water system serves X.
 answer water | The records can't say if it is safe today.
+answer water | The samples for lead and copper can be from the months before X's dates.
+answer water | The test X was missed or late once.
+answer water | The test X was missed or late twice.
 answer water | They show # broken health rule in five years, and it is still open.
 answer water | They show # broken health rule in five years.
 answer water | They show # broken health rules in five years, and # are still open.
 answer water | They show # broken health rules in five years.
 answer water | They show no broken health rule and no missed test in five years.
-answer water | They show no broken health rule, but # test was missed or late, so nobody can be sure.
-answer water | They show no broken health rule, but # tests were missed or late, so nobody can be sure.
 answer water | Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report.
+answer water | What the test found isn't in its list.
+answer water | What the tests found isn't in its list.
 answer water | What was wrong: …
+answer water | X were missed or late, # times in all.
+answer water | X were missed or late, twice in all.
 answer water | Your water bill says which system you have.
 answer water | … a defect that could let contamination in, not fixed by the deadline
 answer water | … a list of lead pipes that was late, unfinished or not public
@@ -2103,18 +2125,17 @@ answer water-over-time | # broken health rule in five years.
 answer water-over-time | # broken health rules in five years, and # are still open.
 answer water-over-time | # broken health rules in five years.
 answer water-over-time | # of its # water systems broke a health rule in five years.
-answer water-over-time | Another # missed a test, so nobody can be sure about those.
+answer water-over-time | Another # missed a test or sent the result late.
 answer water-over-time | Ask about a town for its own system.
 answer water-over-time | At #, one is still open.
 answer water-over-time | Besides, # tests were missed or late.
 answer water-over-time | Has X' drinking water broken health rules?
 answer water-over-time | Has X's drinking water broken health rules?
 answer water-over-time | Has drinking water in X broken health rules?
-answer water-over-time | It missed a test, so nobody can be sure.
+answer water-over-time | It missed a test or sent the result late.
 answer water-over-time | Its one water system isn't listed with a broken health rule in five years.
 answer water-over-time | No broken health rule and no missed test in five years.
-answer water-over-time | No broken health rule in five years, but # test was missed or late, so nobody can be sure.
-answer water-over-time | No broken health rule in five years, but # tests were missed or late, so nobody can be sure.
+answer water-over-time | No broken health rule in five years.
 answer water-over-time | None of its # water systems is listed with a broken health rule in five years.
 answer water-over-time | Nothing else in its files says that.
 answer water-over-time | On X's map, it is in the area of a water system called X.
@@ -2124,21 +2145,42 @@ answer water-over-time | That is all # systems that serve the town.
 answer water-over-time | The X also lists # violation of another kind: …
 answer water-over-time | The X also lists # violations of another kind: …
 answer water-over-time | The X also lists # violations of other kinds: …
+answer water-over-time | The X lists # of those tests as “archived”, and not as “resolved”.
+answer water-over-time | The X lists all of those tests as “resolved”, which says that the cases are closed.
+answer water-over-time | The X lists both tests as “archived”, and not as “resolved”.
+answer water-over-time | The X lists both tests as “resolved”, which says that the cases are closed.
+answer water-over-time | The X lists it from Month # to Month #.
+answer water-over-time | The X lists it from Month to Month #.
+answer water-over-time | The X lists it in Month #.
 answer water-over-time | The X lists no broken health rule and no missed test there in five years.
+answer water-over-time | The X lists that test as “archived”, and not as “resolved”.
+answer water-over-time | The X lists that test as “resolved”, which says that the case is closed.
+answer water-over-time | The X lists the last one from Month # on.
+answer water-over-time | The X lists the last one from Month # to Month #.
+answer water-over-time | The X lists the last one from Month to Month #.
+answer water-over-time | The X lists the last one in Month #.
 answer water-over-time | The X lists this for the system that serves X.
+answer water-over-time | The X still lists # of those tests as open.
+answer water-over-time | The X still lists both tests as open.
+answer water-over-time | The X still lists that test as open.
 answer water-over-time | The X's record points to water systems called X, and doesn't settle which one it is.
 answer water-over-time | The name on a water bill says which one is whose.
 answer water-over-time | The records can't say if it is safe today, or for sure which water system serves X.
 answer water-over-time | The records can't say if it is safe today.
+answer water-over-time | The samples for lead and copper can be from the months before X's dates.
+answer water-over-time | The test X was missed or late once.
+answer water-over-time | The test X was missed or late twice.
 answer water-over-time | They show # broken health rule in five years, and it is still open.
 answer water-over-time | They show # broken health rule in five years.
 answer water-over-time | They show # broken health rules in five years, and # are still open.
 answer water-over-time | They show # broken health rules in five years.
 answer water-over-time | They show no broken health rule and no missed test in five years.
-answer water-over-time | They show no broken health rule, but # test was missed or late, so nobody can be sure.
-answer water-over-time | They show no broken health rule, but # tests were missed or late, so nobody can be sure.
 answer water-over-time | Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report.
+answer water-over-time | What the test found isn't in its list.
+answer water-over-time | What the tests found isn't in its list.
 answer water-over-time | What was wrong: …
+answer water-over-time | X were missed or late, # times in all.
+answer water-over-time | X were missed or late, twice in all.
 answer water-over-time | Your water bill says which system you have.
 answer water-over-time | … a defect that could let contamination in, not fixed by the deadline
 answer water-over-time | … a list of lead pipes that was late, unfinished or not public
@@ -2162,7 +2204,7 @@ answer water-spending | About $# for each resident, or $#, in #, by the Census B
 answer water-spending | About $# for each resident, or $#, in the year ending Month #, by the Census Bureau's count.
 answer water-spending | How much does X spend on water and sewers?
 answer water-spending | Its count of jobs doesn't fit this: $# of pay for water and sewers in Month #, which would be $# a year.
-answer water-spending | Spending includes pay, so at least one count is off, and we don't know which.
+answer water-spending | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 answer water-spending | That is very little, and we don't know why.
 answer water-spending | The Census Bureau's count of spending says $# on water and sewers, in the year ending Month #.
 answer water-spending | The Census Bureau's count of spending says about $# on water and sewers, in the year ending Month #.
@@ -2187,11 +2229,11 @@ answer water-spending-compared | That is less than # of # X places of similar si
 answer water-spending-compared | That is more than # of # U.S. places of similar size.
 answer water-spending-compared | That is more than # of # X places of similar size.
 answer water-spending-compared | That is more than all # U.S. places of similar size.
-answer water-spending-compared | The Census Bureau's two counts contradict each other here: a year of pay for the people who do this comes to more than the spending.
+answer water-spending-compared | The Census Bureau's two counts don't fit together here: a year of pay for the people who do this comes to more than the spending.
 answer water-spending-compared | This is far from places like it.
 answer water-spending-compared | Water and sewers spending, for each resident
 answer water-spending-compared | We can't compare it fairly.
-answer water-spending-compared | We don't know which is off, so we don't compare it.
+answer water-spending-compared | We don't know why, so we don't compare it.
 answer water-spending-over-time | #% less in # than in #, with inflation taken out.
 answer water-spending-over-time | #% less in the year ending Month # than in the year ending Month #, with inflation taken out.
 answer water-spending-over-time | $# in the year ending Month #, and $# in the year ending Month #, in the same dollars.
@@ -2215,7 +2257,7 @@ answer water-spending-over-time | It was about $# in the year ending Month #.
 answer water-spending-over-time | It was about $#, and then about $#.
 answer water-spending-over-time | Its count of jobs doesn't fit this: $# of pay for water and sewers in Month #, which would be $# a year.
 answer water-spending-over-time | Less.
-answer water-spending-over-time | Spending includes pay, so at least one count is off, and we don't know which.
+answer water-spending-over-time | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 answer water-spending-over-time | Spending on water and sewers
 answer water-spending-over-time | Spending on water and sewers, in # dollars
 answer water-spending-over-time | That is $#, from $# in the same dollars.
@@ -2766,7 +2808,7 @@ fact police | One says X spent about $# on its sheriff and police in #.
 fact police | One says X spent about $# on its sheriff and police in the year ending Month #.
 fact police | One says X spent about $# on police in #.
 fact police | One says X spent about $# on police in the year ending Month #.
-fact police | Spending includes pay, so at least one of them is off, and we don't know which.
+fact police | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 fact police | The Census Bureau's count and the state's own list don't agree.
 fact police | The Census Bureau's count is off by a quarter or more for about # city in #.
 fact police | The Census Bureau's count is off by a quarter or more for about # county in #.
@@ -2952,7 +2994,7 @@ fact spending | One says X spent $# in #.
 fact spending | One says X spent $# in the year ending Month #.
 fact spending | One says X spent about $# in #.
 fact spending | One says X spent about $# in the year ending Month #.
-fact spending | Spending includes pay, so at least one of them is off, and we don't know which.
+fact spending | Spending includes pay, so it should be the larger one, and we don't know why it isn't.
 fact spending | That count is off by a quarter or more for about # city in #.
 fact spending | That count is off by a quarter or more for about # county in #.
 fact spending | That count is off by a quarter or more for about # district in #.
@@ -3047,6 +3089,7 @@ fact tax-up | It's not the tax rates of X or the state.
 fact tax-up | It's not the tax rates of X, its schools or X.
 fact tax-up | It's not the tax rates of X, its schools, X or the state.
 fact tax-up | It's not the tax rates of the school districts or X.
+fact tax-up | New building adds to it, and a value that was lowered in a weak market can come back faster.
 fact tax-up | On the same taxed value, a bill is about #% higher.
 fact tax-up | Others on the bill have rates of their own.
 fact tax-up | School X U# charged #% more in the # bills than the year before and X charged #% more in the # bills than the year before.

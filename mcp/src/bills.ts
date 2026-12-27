@@ -4,10 +4,12 @@
    2. The cents of another district. For some cities Illinois's table has the school rate of a corner, or of the town next to it. Their receipt goes, and the page has the county's.
    3. How many cities stand beside one in Illinois, without those.
    4. A homeowner's tax that was told as everybody's, a tax without the year in which it is due, and Minnesota's towns under "City halls".
+   5. California's limit of 2% a year, without what isn't in it.
    What isn't the published answer any more is left alone, so the next publish ends this by itself, and then this file can go. registry/bills_right.py makes the list for 1 and 2. */
 import list from "../../registry/bills-right.json" with { type: "json" };
 import { teaching } from "./teach.ts";
 import { wholeState } from "./corrected.ts";
+import { inOtherWords } from "./reworded.ts";
 
 /** Where it is in the answer, what was published there, and what is right. `null` for a part that isn't there. */
 type Part = [path: (string | number)[], was: unknown, now: unknown];
@@ -37,7 +39,16 @@ function elsewhere(town: string): boolean {
   // One for the lower grades and one for the upper, over the same homes.
   return !!of("all").size || of("lower").size > 1 || of("upper").size > 1;
 }
+/** California State Board of Equalization, Publication 29: new building is valued by itself, and a value that was lowered for a while can rise faster until it is back. */
+const LIMIT = "A home’s taxed value goes up 2% a year at most, until it has a new owner.", NOT_IN_IT = " New building adds to it, and a value that was lowered in a weak market can come back faster.";
+function limited(fact: Node) {
+  const say = fact.say as string, rise = fact.rise as { note: number } | undefined, end = (rise?.note ?? 0);
+  if (!rise || !say.slice(0, end).endsWith(LIMIT)) return;
+  fact.say = say.slice(0, end) + NOT_IN_IT + say.slice(end);
+  rise.note = end + NOT_IN_IT.length;
+}
 function worded(id: string, fact: Node) {
+  if (fact.id === "tax-up" && id.slice(0, 2) === "ca") return limited(fact);
   const slip = fact.receipt as Slip | undefined, state = id.slice(0, 2), [say, label] = [fact.say, fact.label] as [string, string];
   if (fact.id !== "receipt" || !slip) return;
   if (state === "il" && slip.of === "town" && slip.beside?.n) slip.beside.n = COUNTED[slip.beside.n] ?? slip.beside.n;
@@ -69,9 +80,10 @@ function worded(id: string, fact: Node) {
 }
 
 /** The facts of a place as they are in the database, with these answers put right. */
-export function billsRight(id: string, facts: string): string {
+export function billsRight(id: string, published: string): string {
+  const facts = inOtherWords(published);
   const wrong = RIGHT.get(id), state = id.slice(0, 2);
-  if (!wrong && !(OWNED.has(state) || state === "mn" || state === "il") && !(teaching(id).length && facts.includes('"id":"receipt"'))) return facts;
+  if (!wrong && !(OWNED.has(state) || state === "mn" || state === "il" || state === "ca") && !(teaching(id).length && facts.includes('"id":"receipt"'))) return facts;
   const all = JSON.parse(facts) as (Node & { id: string })[];
   const kept = all.filter((fact) => {
     const how = wrong?.[fact.id];

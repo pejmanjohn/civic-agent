@@ -51,7 +51,7 @@ class ContradictTest(unittest.TestCase):
         self.assertEqual(money[:4], (1, SPENT, "Police", "FY2024"))
         self.assertEqual(jobs[:4], (1, PAID, "Police", "2025-03"))
         self.assertEqual(money[4], "The Census Bureau's other count doesn't fit this: $13.9 million of pay for police in March 2025, which would be $164 million a year. "
-                                   "Spending includes pay, so at least one count is off, and we don't know which.")
+                                   "Spending includes pay, so it should be the larger one, and we don't know why it isn't.")
         self.assertIn("$106 million of spending on police in the year ending June 2024", jobs[4])
 
     def test_ten_months_of_pay_is_the_line(self):

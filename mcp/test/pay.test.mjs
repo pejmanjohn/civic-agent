@@ -5,7 +5,7 @@ import { connect, url } from "./client.mjs";
 /* One person is Marfa's police, and the database has no pay for it. In Anna it still has: that is one from before the rule. */
 const { call, client } = await connect();
 const jobs = "us/services-government-jobs/";
-const unsaid = "One person works there, so we don’t show the pay.";
+const unsaid = "One person worked there in March 2022, so we don’t show the pay.";
 const secret = /4,?321|4\.3 ?(?:k|thousand)/i;
 
 const box = async (path) => {

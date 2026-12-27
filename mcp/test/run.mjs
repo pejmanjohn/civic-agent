@@ -18,6 +18,7 @@ const groups = [
   [
     "test/protocol.test.mjs",
     "test/corrected.test.mjs",
+    "test/reworded.test.mjs",
     "test/limits.test.mjs",
     "test/cents.test.mjs",
     "test/holes.test.mjs",
@@ -26,6 +27,7 @@ const groups = [
     "test/steady.test.mjs",
     "test/ears.test.mjs",
     "test/alarm.test.mjs",
+    "test/late-tests.test.mjs",
     "test/sales-reasons.test.mjs",
     "test/careful.test.mjs",
     "test/offices.test.mjs",

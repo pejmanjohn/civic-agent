@@ -165,3 +165,15 @@ test("a receipt says that some homes are in another district, wherever somebody 
   // Aurora's was made with the rate of a district where a quarter of its people live.
   assert.equal(typeof list["il/aurora"].receipt, "string");
 });
+
+test("California's limit of 2% a year says what isn't in it, and nothing after it moves", () => {
+  const lead = "In California the basic property tax rate is 1%, and it stays there.", limit = " A home’s taxed value goes up 2% a year at most, until it has a new owner.", more = " New building adds to it, and a value that was lowered in a weak market can come back faster.";
+  const then = " The typical bill in Colton went from $1,500 to $2,000 in the five years to 2024.";
+  const fact = (id, note) => ({ id, record: "taxes", say: lead + note + then, rise: { lead: lead.length, note: (lead + note).length } }), told = (place, f) => JSON.parse(billsRight(place, JSON.stringify([f])))[0];
+  for (const place of ["ca", "ca/colton", "ca/schools/colton-joint-unified"]) {
+    const f = told(place, fact("tax-up", limit));
+    assert.deepEqual([f.say.slice(0, f.rise.lead), f.say.slice(f.rise.lead, f.rise.note), f.say.slice(f.rise.note)], [lead, limit + more, then], place);
+  }
+  // Right already, another answer, or another state: nothing changes.
+  for (const [place, f] of [["ca/colton", fact("tax-up", limit + more)], ["ca/colton", fact("receipt", limit)], ["nv/reno", fact("tax-up", limit)]]) assert.deepEqual(told(place, f), f, place);
+});

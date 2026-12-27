@@ -70,7 +70,7 @@ export async function figure(env: Databases, k: Lookup) {
       .all<{ id: string; value: number }>();
     const people = results.find((r) => r.id === STAFF)?.value;
     if (people && (people <= 1 || !results.some((r) => r.id === PAY)))
-      throw new UserError(`${unsaid(people)} How many work there is in ${STAFF}.`);
+      throw new UserError(`${unsaid(people, k.period)} How many work there is in ${STAFF}.`);
   }
   const rows = await env.DB_us.prepare(
     nationalSQL +

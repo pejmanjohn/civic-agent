@@ -20,3 +20,8 @@ export const REPORT: Report = {
 
 /** Does this say how many health rules were broken, or that none was? */
 export const CLAIMS = /health violations?\b|(?:broken?|broke|breaks?) (?:\*\*)?(?:a|an|no|one|its|\d[\d,]*)?(?:\*\*)? ?(?:\*\*)?(?:broken )?health rules?|broken health rules?\b|rules? broken/i;
+/** How often a test was missed or late, out of the answer about water: "The test for lead and copper was missed or late once, …" The sign under the water tower has it. */
+export function lateTimes(say: string): number {
+  const times = / missed or late,? (once|twice|[\d,]+ times)\b/.exec(say)?.[1], more = times ? undefined : /(?:^|\. )([\d,]+) tests? (?:was|were) missed or late\./.exec(say)?.[1];
+  return times === 'once' ? 1 : times === 'twice' ? 2 : Number((times?.replace(' times', '') ?? more ?? '0').replace(/,/g, ''));
+}
