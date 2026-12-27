@@ -1428,10 +1428,12 @@ answer property-tax-why | X #U: down #%.
 answer property-tax-why | X #U: unknown.
 answer property-tax-why | X #U: up #%.
 answer property-tax-why | X Center X took in #% more property tax in # than in #, more than inflation.
+answer property-tax-why | X RE#J took in #% more property tax in # than in #, more than inflation.
 answer property-tax-why | X by itself is too small for the survey to show a change.
 answer property-tax-why | X charged #% less in # than in #.
 answer property-tax-why | X charged #% more for # than the year before, X charged #% more for #-# than the year before and X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for # than the year before, X charged #% more for #-# than the year before and X charged about the same for # as the year before.
+answer property-tax-why | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for # than the year before.
 answer property-tax-why | X charged #% more for #-# than the year before.
 answer property-tax-why | X charged #% more in # than in #, X #% more and X #%.
@@ -1453,6 +1455,7 @@ answer property-tax-why | X: down #%, # cents of each dollar in #.
 answer property-tax-why | X: down #%, # cents of each dollar.
 answer property-tax-why | X: down #%.
 answer property-tax-why | X: the same, # cents of each dollar in #.
+answer property-tax-why | X: the same, # cents of each dollar.
 answer property-tax-why | X: up #%, # cents of each dollar in #.
 answer property-tax-why | X: up #%, # cents of each dollar.
 answer property-tax-why | X: up #%.
@@ -3121,6 +3124,7 @@ fact tax-up | X charged #% more for # than the year before, X charged #% more fo
 fact tax-up | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged #% less for # than the year before.
 fact tax-up | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged #% more for # than the year before.
 fact tax-up | X charged #% more for # than the year before, X charged about the same for #-# as the year before and X charged about the same for # as the year before.
+fact tax-up | X charged #% more for # than the year before, X of X charged #% more for #-# than the year before and X charged #% more for # than the year before.
 fact tax-up | X charged #% more for # than the year before, X school districts charged #% more for #-# than the year before and X charged about the same for # as the year before.
 fact tax-up | X charged #% more for # than the year before.
 fact tax-up | X charged #% more for #-# than the year before and X charged #% less for # than the year before.
