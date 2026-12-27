@@ -302,8 +302,10 @@ function all() {
 /* ---------- from one view to the next ---------- */
 
 const load = async <T>(path: string): Promise<T> => { const r = await fetch(path); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json() as Promise<T>; };
-/** Goes to a view. What isn't named stays as it is. */
+/** Goes to a view. What isn't named stays as it is. When a file was on its way and somebody has asked for something else by then, the newer one counts. */
+let asks_ = 0;
 async function show(more: Want, ms: number, way: Way = {}, told = true) {
+  const mine = ++asks_;
   if (told) halt();
   peek = undefined; tip.hidden = true;
   want = { ...want, ...more };
@@ -312,7 +314,7 @@ async function show(more: Want, ms: number, way: Way = {}, told = true) {
   /* A plain count can have nobody else to stand beside than places of the whole country. */
   if (want.g === 'wide' || want.g === 'its-size-in-the-country' || (next.g.id === 'wide' && next.g.idx.length < 2)) {
     const asks = view(file, who, { ...want, g: 'state' }, today)!;
-    if ((next.g.id !== 'wide' || next.g.idx.length < 2) && asks.gs.some((g) => g.id === 'wide')) { wide = await load<WideFile>(wideFile(asks, file)).catch(() => undefined); next = view(file, who, want, today, wide)!; }
+    if ((next.g.id !== 'wide' || next.g.idx.length < 2) && asks.gs.some((g) => g.id === 'wide')) { wide = await load<WideFile>(wideFile(asks, file)).catch(() => undefined); if (mine !== asks_) return; next = view(file, who, want, today, wide)!; }
   }
   v = next; want = { m: v.m.id, mode: want.mode, g: v.g.id, year: want.year, from: want.from, pick: v.pick >= 0 ? v.places[v.pick]![0] : '' };
   line1 = order(v); quiet = others(); mids = v.rows.y.map((_, k) => middle(v, k)); grid = ticks(v, phone() ? 3.6 : 5); alone = v.mode === 'line' || kept(v, 0) === null ? [] : v.rows.y.map((_, k) => kept(v, k)!);

@@ -61,6 +61,9 @@ async function thumb(browser, path, now) {
   if (cut) wrong(`the first screen ends in the middle of something: ${cut}`);
   /* It loads when somebody comes near, and not before. */
   if (await t.run(`performance.getEntriesByType('resource').some((e) => /\\/homes\\/explore\\//.test(e.name))`)) wrong('the numbers of the whole state were loaded for somebody who hasn’t moved the page');
+  /* Somebody can press two buildings before the picture is there. The last one stays open. */
+  const [one, two] = await t.run(`(() => { const all = [...document.querySelectorAll('.stage1 input[name=room]')], has = (e) => !!document.querySelector('.ex-what[data-of="' + e.value + '"]'), some = all.filter((e) => !e.checked && has(e)), last = all.find((e) => !has(e)) ?? all.find((e) => e.checked); if (!some.length) return []; some[0].click(); last.click(); return [some[0].value, last.value]; })()`);
+  if (two) { await until(`${$('.ex')}.classList.contains('on')`, 'the picture after two presses', 200); await wait(100); if ((await t.run(`${$('.stage1 input[name=room]:checked')}.value`)) !== two) wrong(`${one} and then ${two} were pressed before the picture came, and ${one} is open`); await t.open('about:blank'); await t.open(base + path); }
   await t.run(`${$('.ex')}.scrollIntoView()`);
   if (!(await until(`${$('.ex')}.classList.contains('on')`, 'the picture', 200))) return;
   if (await hash()) wrong(`its address is ${await hash()} before anybody asked for anything`);

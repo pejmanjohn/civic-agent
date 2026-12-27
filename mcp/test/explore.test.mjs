@@ -101,7 +101,7 @@ test("a few officers more or less are no trend, and those with too few stand in 
   const f = file({ "police.city": { y: ["2015", "2025"], by, officers: 1, r: row((i) => [2, 2 + (i % 5) / 10]), c: row((i) => [10 + i, 12 + i]) } });
   assert.equal(say(f, 4, { mode: "years" }), "Since 2015, the number of police officers for every 1,000 people in C4 went from 2.0 to 2.4.");
   assert.equal(say(f, 19, { mode: "years" }), "Since 2015, the number of police officers for every 1,000 people in C19 has grown 20%.");
-  assert.match(under(view(f, who(19), { mode: "years" }, "2026-12-26")), /^It rose less or stayed the same in 8 of 10 cities in Somewhere that had 20 officers or more in 2015\. /);
+  assert.match(under(view(f, who(19), { mode: "years" }, "2026-12-26")), /^It rose less or stayed the same in 8 of the other 9 cities in Somewhere that had 20 officers or more in 2015\. /);
 });
 
 test("what the others did is said by its sign, for each pair of signs", () => {
@@ -123,7 +123,9 @@ test("a change is held against everybody who has both years, those with the same
 
 test("something stayed only when every year between is there and near", () => {
   const debt = (r, y = ["2022", "2023", "2024"]) => say(file({ "debt.city": { y, by, r: row(() => r) } }), 3, { mode: "years" }), over = "the part of every $100 that goes to paying debts in C3";
-  assert.equal(debt([5, 5.1, 5]), `Since 2022, ${over} has stayed at $5.00.`);
+  assert.equal(debt([5, 5, 5]), `Since 2022, ${over} has stayed at $5.00.`);
+  assert.equal(debt([5, 5.1, 5]), `Since 2022, ${over} has stayed close to $5.00.`);
+  assert.equal(debt([5, 5.26, 5]), `Since 2022, ${over} went from $5.00 to $5.26 in 2023, and back to $5.00.`);
   assert.equal(debt([5, null, 5]), `T${over.slice(1)} was $5.00 in 2022 and $5.00 in 2024.`, "nobody knows what was between");
   assert.equal(debt([5, 5], ["2019", "2024"]), `T${over.slice(1)} was $5.00 in 2019 and $5.00 in 2024.`, "nor here");
   assert.equal(debt([5, 9, 5]), `Since 2022, ${over} went from $5.00 to $9.00 in 2023, and back to $5.00.`);
@@ -132,6 +134,11 @@ test("something stayed only when every year between is there and near", () => {
   assert.equal(jobs([10, null, 10.1]), "Since 2022, the number of full-time workers for every 1,000 people in C3 went from 10.0 to 10.1.");
   const tax_ = say(file({ "tax.city": { y: ["2005", "2010", "2015"], by, worth: [1.2, 1.1, 1], r: row(() => [782, 860, 782]) } }), 3, { mode: "years" });
   assert.equal(tax_, "C3’s own property tax was $782 in 2005 and $782 in 2015 for each resident. After inflation, that is 17% less.");
+});
+
+test("four of five are said as four of five", () => {
+  const f = file({ "tax.city": { y: ["2021", "2025"], by, worth: [1, 1], r: { 0: [100, 90], 1: [100, 95], 2: [100, 96], 3: [100, 97], 4: [100, 98], 5: [100, 80] } } });
+  assert.match(under(view(f, who(0), { mode: "years" }, "2026-12-26")), /^After inflation, it fell less in 4 of the other 5 cities in Somewhere\./);
 });
 
 test("where a survey can't tell, or for crimes, nobody has a place in the list", () => {
@@ -169,8 +176,8 @@ test("a county with \"more\" in its name turns no comparison around", () => {
   const f = file({ "tax.city": { y: ["2024", "2025"], by, worth: [1, 1], r: row((i) => [100, 110 + 2 * i]) } });
   f.places.county = [["westmoreland-county", "Westmoreland County", 9e4, -1], ["lessing-county", "Lessing County", 8e4, -1]];
   const of = (i, g) => under(view(f, { ...who(i), c: `wa/${g}` }, { mode: "years", g }, "2026-12-26"));
-  assert.match(of(2, "westmoreland-county"), /^After inflation, it rose more in 8 of 10 cities in Westmoreland County\./);
-  assert.match(of(17, "lessing-county"), /^After inflation, it rose less in 8 of 10 cities in Lessing County\./);
+  assert.match(of(2, "westmoreland-county"), /^After inflation, it rose more in 8 of the other 9 cities in Westmoreland County\./);
+  assert.match(of(17, "lessing-county"), /^After inflation, it rose less in 8 of the other 9 cities in Lessing County\./);
 });
 
 test("spending says in the sentence that construction isn't in it", () => {

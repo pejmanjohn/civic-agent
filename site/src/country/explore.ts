@@ -312,7 +312,8 @@ function meanwhile(v: View): string {
   if (part < 6) return same(mine, 0) ? '' : `That is an ordinary change among ${num(n + 1)} ${of}.`;
   /* "Fell less or rose" says one thing, and "rose or fell less" could be read as two. */
   const did = [...most_.keys()].sort((a, b) => Number(/ (?:less|more)$/.test(b)) - Number(/ (?:less|more)$/.test(a)) || Number(b.startsWith('stayed')) - Number(a.startsWith('stayed'))), words = did.length > 1 ? `${did.slice(0, -1).join(', ')} or ${did.at(-1)}` : did[0]!;
-  return `${m.money ? 'After inflation, it' : 'It'} ${words} in ${part === 10 ? `all ${num(n)} other` : `${part} of 10`} ${of}.`;
+  /* With fewer than ten others the count itself is said, because "8 of 10" would be more than there are. */
+  return `${m.money ? 'After inflation, it' : 'It'} ${words} in ${part === 10 ? `all ${num(n)} other` : n < 10 ? `${sum(most_)} of the other ${n}` : `${part} of 10`} ${of}.`;
 }
 /** A year between that says more than both ends do: 1, 5, 10 and 1 again is not "it stayed at 1". It has to lie beyond both, and by more than the ends lie apart. Money is held against
     each other in the dollars of one year, and has to have gone that way in the dollars that people paid, too, and not by a few of them. */
@@ -323,11 +324,18 @@ function between(v: View): number | undefined {
   for (const j of ks) { if (j <= from || j >= k) continue; const x = read(v, v.me, j)!, off = past(real(x, j), a, now); if (off > far && past(x, then, now) > (m.money ? room / 3 : 0) && m.f(x) !== m.f(now)) { best = j; far = off; } }
   return best;
 }
-/** Every year between is there, and near what it was at both ends, in the numbers that are printed. Only then did something stay. */
-function steady(v: View): boolean {
-  const { m, rows: { y }, from, k } = v, now = read(v, v.me, k)!, then = read(v, v.me, from)!, room = m.few ? 0 : m.near ? 1 : Math.max(Math.abs(now), Math.abs(then)) * 0.05;
-  for (let j = from; j <= k; j++) { const x = read(v, v.me, j); if (x === null || (j > from && when(y[j]!) - when(y[j - 1]!) > 1) || (m.f(x) !== m.f(now) && Math.max(Math.abs(x - now), Math.abs(x - then)) > room)) return false; }
-  return true;
+/** Something stayed "at" a number when every year between is there and prints the same one, and "close to" it when each is within a twentieth of it, or within a point. A year
+    that is missing between can have been anything. */
+function steady(v: View): 'at' | 'close to' | undefined {
+  const { m, rows: { y }, from, k } = v, now = read(v, v.me, k)!, room = m.few ? 0 : Math.min(Math.abs(now) * 0.05, m.near ? 1 : Infinity); let how: 'at' | 'close to' = 'at';
+  for (let j = from; j <= k; j++) {
+    const x = read(v, v.me, j);
+    if (x === null || (j > from && when(y[j]!) - when(y[j - 1]!) > 1)) return undefined;
+    if (m.f(x) === m.f(now)) continue;
+    if (Math.abs(x - now) > room) return undefined;
+    how = 'close to';
+  }
+  return how;
 }
 /** From least to most in one year. Where many have the same, the place stands in their middle. */
 export function order(v: View, k = v.k): number[] {
@@ -383,8 +391,8 @@ export function sentence(v: View): Said {
   if (little) return [`${since}, ${over}${last ? ' has' : ''} `, 'hardly changed', `${m.each ?? ''}.`];
   return [`${since}, ${over} ${last ? (more_ > 0 ? 'has grown' : 'has fallen') : more_ > 0 ? 'grew' : 'fell'} `, `${Math.abs(more_)}%`, `${m.each ?? ''}.`];
 }
-/** Both years have the same number. It stayed there only when every year between is there and near. Otherwise the two years are named, and nothing is said about the others. */
-const same = (v: View, since: string, over: string, each: string, more = ''): Said => (steady(v) ? [`${since}, ${over} ${v.k === v.rows.y.length - 1 ? 'has stayed' : 'stayed'} at `, says(v, read(v, v.me, v.k)!), `${each}.${more}`] : [`${upper(over)} was ${says(v, read(v, v.me, v.from)!)} in ${v.rows.y[v.from]} and `, says(v, read(v, v.me, v.k)!), ` in ${v.rows.y[v.k]}${each}.${more}`]);
+/** Both years have the same number. It stayed there, or close to it, only when every year between did. Otherwise the two years are named, and nothing is said about the others. */
+const same = (v: View, since: string, over: string, each: string, more = ''): Said => (steady(v) ? [`${since}, ${over} ${v.k === v.rows.y.length - 1 ? 'has stayed' : 'stayed'} ${steady(v)} `, says(v, read(v, v.me, v.k)!), `${each}.${more}`] : [`${upper(over)} was ${says(v, read(v, v.me, v.from)!)} in ${v.rows.y[v.from]} and `, says(v, read(v, v.me, v.k)!), ` in ${v.rows.y[v.k]}${each}.${more}`]);
 /** From here on "times as much" says it better than a percentage. */
 const TIMES = 200;
 const more = (change: number, than = '') => (change >= TIMES ? ` After inflation, that is ${fixed(change / 100 + 1)} times as much${than && than.replace(' than', ' as')}.` : ` After inflation, that is ${Math.abs(change)}% ${change > 0 ? 'more' : 'less'}${than}.`);

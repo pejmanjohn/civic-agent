@@ -78,7 +78,8 @@ if (numbers) {
      edge is on the first screen it waits, too, until somebody moves the page. */
   const place = numbers.querySelector('.ex-room')!, near = new IntersectionObserver((all, me) => { if (all.some((x) => x.isIntersecting)) { me.disconnect(); draw().catch(() => {}); } }, { rootMargin: '100px' });
   if (place.getBoundingClientRect().top < innerHeight - 200) near.observe(place); else addEventListener('scroll', () => near.observe(place), { once: true, passive: true });
-  for (const door of document.querySelectorAll<HTMLInputElement>('.stage1 input[name=room]')) door.addEventListener('change', () => { numbers.classList.remove('all'); void draw().then((x) => { const m = x.inRoom(door.value, door.dataset.ask); if (m) return x.open({ m }); }, () => {}); });
+  /* The picture can come after somebody has pressed the next building already, and then that one stays open. */
+  for (const door of document.querySelectorAll<HTMLInputElement>('.stage1 input[name=room]')) door.addEventListener('change', () => { numbers.classList.remove('all'); void draw().then((x) => { const m = door.checked && x.inRoom(door.value, door.dataset.ask); if (m) return x.open({ m }); }, () => {}); });
   /* A number opens its building, too. */
   numbers.addEventListener('view', (e) => { const door = document.querySelector<HTMLInputElement>(`.stage1 input[value="${(e as CustomEvent<{ room: string }>).detail.room}"]`); if (door) { door.checked = true; numbers.classList.remove('all'); } });
 }
