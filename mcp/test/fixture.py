@@ -389,6 +389,9 @@ build.write_cards(db)
 (build.BUILD / "_who.html").write_text('<!doctype html><title>x</title><meta name="description" content="x"><div data-place="top"></div><div data-place="list"></div><div data-place="foot"></div>')
 (build.BUILD / "near").mkdir(exist_ok=True)
 (build.BUILD / "near/schools-oh.json").write_text(json.dumps({"columbus": ["columbus-city", "worthington-city"], "toledo": ["toledo-city"]}))
+# Two districts over the same homes, and a city where some homes are in one and others in two.
+(build.BUILD / "near/schools-il.json").write_text(json.dumps({"mendota": ["mendota", "mendota-township"]}))
+(build.BUILD / "near/schools-az.json").write_text(json.dumps({"tempe": ["tempe-union", "tempe", "kyrene", "mesa", "scottsdale"]}))
 # One of the Worker's own files, which nobody may fetch, and one of the explorer's, which every browser does.
 for name in ("zz/00.json", "explore/zz.json"):
     (build.BUILD / "homes" / name).parent.mkdir(parents=True, exist_ok=True)

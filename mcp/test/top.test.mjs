@@ -1,17 +1,19 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { back, minute, world } from "./world.mjs";
+import { back, world } from "./world.mjs";
 
-const states = ["tx", "fl", "ga", "nc", "mi", "va", "tn", "ma", "mo", "md"];
+// Texas would be first, and waits: registry/waits.json says why.
+const states = ["fl", "ga", "nc", "mi", "va", "tn", "ma", "mo", "md"];
 
 test("the question on top goes out first, the state with the most people first, and then the rest", async (t) => {
   t.after(back);
   const w = world({ first: true });
   const got = [];
-  for (let i = 0; i < 11; i++) got.push((await w.ask()).take);
-  assert.deepEqual(got.slice(0, 10).map((i) => i.place), states);
-  assert.ok(got.slice(0, 10).every((i) => i.set.id === "tax-up"));
-  assert.notEqual(got[10].set?.id, "tax-up");
+  for (let i = 0; i < 10; i++) got.push((await w.ask()).take);
+  assert.deepEqual(got.slice(0, 9).map((i) => i.place), states);
+  assert.ok(got.slice(0, 9).every((i) => i.set.id === "tax-up"));
+  assert.notEqual(got[9].set?.id, "tax-up");
 });
 
 test("a town in Florida hears of the file its question lacks, with both years, before anything else", async (t) => {
@@ -40,22 +42,16 @@ test("a town in Florida hears of the file its question lacks, with both years, b
   assert.notEqual((await w.next("for=ohio&look=1")).take.set?.id, "tax-up");
 });
 
-test("Texas has one year, so its agent is asked for the other, also right after that record went in", async (t) => {
+test("nobody is handed what waits, also not somebody from there, and they hear of something else", async (t) => {
   t.after(back);
   const w = world({ first: true });
-  const { take, then } = await w.next("for=tx/marfa");
-  assert.deepEqual([take.id, take.kind, take.years], ["tx/taxes", "update", [2024]]);
-  assert.match(take.notes, /^Add 2024 to the record that is there, and keep its other numbers as they are\./);
-  assert.match(then, /run: \.\/civic new tx\/taxes --numbers /);
-  w.at += 400 * minute;
-  w.merged.set("tx/taxes", { at: w.at, read: w.at });
-  assert.equal((await w.ask()).take.id, "tx/taxes");
-  w.at += 400 * minute;
-  w.pulls.set("tx/taxes", { step: "sent", at: w.at, number: 7 });
-  w.at += 6 * minute;
-  const other = await w.ask();
-  assert.equal(other.take.id, "fl/taxes");
-  assert.match(other.set_line, /6 are in/);
+  const waits = Object.keys(JSON.parse(readFileSync("../registry/waits.json", "utf8")));
+  assert.ok(waits.includes("tx/taxes"));
+  const got = [];
+  for (const place of ["tx/marfa", "tx/austin", "texas", "tx/travis-county"]) got.push((await w.next(`for=${place}`)).take, (await w.next(`for=${place}&look=1`)).take);
+  for (let i = 0; i < 40; i++) got.push((await w.ask()).take);
+  assert.ok(got.every((i) => i && !waits.includes(i.id)), got.map((i) => i?.id).join(" "));
+  assert.ok(got.slice(0, 2).every((i) => i.place.startsWith("tx")));
 });
 
 test("without a question on top the lists begin where they did", async (t) => {

@@ -1,7 +1,7 @@
 /* What the Census Bureau's file of local money gets wrong too often to compare or rank. engine/ruler.py holds that file against the
    lists that some states keep of the same money, and prints these shares. Run it after each new file, and copy them again. */
 
-import { amountOf, Amount, cautionAlone, itemOf, trust, type Sized } from "../../site/src/country/checked.ts";
+import { amountOf, Amount, cautionAlone, itemOf, trust, twoDigits, type Sized } from "../../site/src/country/checked.ts";
 
 type Off = Partial<Record<string, string>>;
 const debt = (where: string, share: string) =>
@@ -41,6 +41,14 @@ const SPENT: Record<string, string> = {
 const never = (category: string, kind: string) =>
   kind === "state" || kind === "country" ? undefined : cautionAlone(kind, itemOf(category));
 
+/** Did the Census Bureau estimate more than half of this number itself? Its mark in docs/format.md says exactly that. It describes places like this one, not this one, so it is told as
+    an estimate, and it stands beside nobody. For a count of residents and for a survey the same mark only says how the count is made. */
+export const filledIn = ({ measure, status }: { measure: string; status?: string }) =>
+  status === "estimated" &&
+  /^(?:us\/)?(?:spending-(?:governments|schools)|services-government-jobs)\//.test(measure);
+/** What a program is told beside such a number, which it gets with two digits. */
+export const ESTIMATE =
+  "The Census Bureau estimated more than half of this number itself. Say first that it is the Bureau’s own estimate, and say “about”. It describes places like this one, not this one, so don’t rank it or compare it.";
 /** How often a number was off by two times or by a quarter, where the answer itself says so. */
 export const wrongTooOften = (id: string, kind: string) => shares[id]?.[kind];
 /** Why a number of the Bureau's isn't compared for this kind of place, by the name of the subject. Nothing when it can be. */
@@ -66,14 +74,16 @@ export const defined = (definition: string | null | undefined) =>
 /** One exact number of the file as a program gets it: as it is where somebody has confirmed it, with two digits and its caution where
     nobody has, and with the caution alone where another count says something else. Anything else stays as it is. With `people` it is the
     amount for each of them. */
-export function told<T extends { value: number }>(
+export function told<T extends { value: number; status?: string }>(
   row: T,
   who: Sized,
   { measure_id, category, period }: { measure_id: string; category: string; period: string },
   people?: number,
 ): Omit<T, "value"> & { value?: number; about?: number; careful?: string } {
-  if (!spentLine.test(measure_id)) return people ? { ...row, value: row.value / people } : row;
   const { value, ...rest } = row;
+  if (filledIn({ measure: measure_id, status: row.status }))
+    return { ...rest, about: twoDigits(people ? value / people : value), careful: ESTIMATE };
+  if (!spentLine.test(measure_id)) return people ? { ...row, value: value / people } : row;
   const amount = measure_id.endsWith("/capital")
     ? new Amount(value, trust(who, undefined, period), who.kind)
     : amountOf(value, who, category, period);

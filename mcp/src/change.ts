@@ -1,7 +1,8 @@
 import type { Databases } from "./data.ts";
 import { studentsOf, type One } from "./compare.ts";
 import { schooling, subjectsFor, dollars, recounted } from "./subjects.ts";
-import { unsure } from "./unsure.ts";
+import { crosses } from "./counted.ts";
+import { filledIn, unsure } from "./unsure.ts";
 
 type Track = { measure: string; category: string; what: string; unit: "usd" | "count" | "percent" | "score" };
 const spent = (category: string, what: string): Track => ({
@@ -124,12 +125,19 @@ export async function overTime(env: Databases, place: One, question: string) {
           OR n.kind='jumps' AND ?2 LIKE 'us/spending-governments/%')`,
     ).bind(place.pk, id, category),
   ]);
-  const doubted = new Set(notes.results.filter((n) => n.kind !== "series_break").map((n) => n.period));
+  // An estimate of the Census Bureau describes places like this one, so no change can start or end there.
+  const estimates = figures.results.filter((f) => filledIn({ measure: track.measure, status: f.status }));
+  const left = new Map([
+    ...estimates.map((f) => [f.period, "The Census Bureau estimated most of this number itself."] as const),
+    ...notes.results.filter((n) => n.kind !== "series_break").map((n) => [n.period, n.note] as const),
+  ]);
   const asked = question.match(/\bsince ((?:19|20)\d\d)\b/)?.[1];
-  let points = figures.results.filter((f) => !doubted.has(f.period));
+  let points = figures.results.filter((f) => !left.has(f.period));
   // Nothing before the newest change in how it is counted can stand beside what came after.
   const breaks = notes.results.filter((n) => n.kind === "series_break").map((n) => n.period);
   if (track.measure === "services-schools/students" && recounted(place.state)) breaks.push("2020-21");
+  const anew = crosses(place.id, track.measure, points.map((p) => p.period));
+  if (anew) breaks.push(anew.from);
   const from = breaks.sort().at(-1);
   const before = from ? points.filter((p) => p.period < from) : [];
   if (from) points = points.filter((p) => p.period >= from);
@@ -141,7 +149,7 @@ export async function overTime(env: Databases, place: One, question: string) {
     return {
       what: track.what,
       say: `${track.what} in ${system?.name ?? place.name}: ${show(first.value, track.unit)} in ${label(first.period)} and ${show(last.value, track.unit)} in ${label(last.period)}. Don't work out a change from these two, because it was counted another way in between.`,
-      why: notes.results.find((n) => n.period === from)?.note,
+      why: notes.results.find((n) => n.period === from)?.note ?? anew?.why,
       years: [...before, ...points].map((p) => ({ period: p.period, value: p.value })),
       source: { measure_id: id, category },
     };
@@ -158,7 +166,6 @@ export async function overTime(env: Databases, place: One, question: string) {
         : change > 0
           ? "higher"
           : "lower";
-  const guess = points.some((p) => p.status === "estimated") && track.measure.startsWith("spending");
   return {
     what: track.what,
     say: `${track.what} in ${system?.name ?? place.name}: ${show(first.value, track.unit)} in ${label(first.period)} and ${show(last.value, track.unit)} in ${label(last.period)}. That is ${moved}.${
@@ -169,17 +176,11 @@ export async function overTime(env: Databases, place: One, question: string) {
     years: points.slice(-12).map((p) => ({ period: p.period, value: p.value })),
     ...(before.length && {
       earlier: {
-        why_not: notes.results.find((n) => n.period === from)?.note ?? "Counted another way before.",
+        why_not: notes.results.find((n) => n.period === from)?.note ?? anew?.why ?? "Counted another way before.",
         years: before.slice(-3).map((p) => ({ period: p.period, value: p.value })),
       },
     }),
-    ...(doubted.size && {
-      left_out: [...doubted].map((period) => ({
-        period,
-        why: notes.results.find((n) => n.period === period)!.note,
-      })),
-    }),
-    ...(guess && { careful: "The Census Bureau filled in some of these numbers itself." }),
+    ...(left.size && { left_out: [...left].map(([period, why]) => ({ period, why })) }),
     source: { measure_id: id, category },
   };
 }

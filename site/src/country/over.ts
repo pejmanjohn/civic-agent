@@ -27,7 +27,9 @@ export interface Body {
   /** The official page that knows more. */
   see?: { says: string; url: string };
   /** Which one it is depends on the address: these are the ones it can be. */
-  one_of?: { id: string; name: string }[];
+  /** The districts that its lines name. Each has a page. */
+  others?: { id: string; name: string }[];
+  one_of?: { id: string; name: string; /** "for the lower grades" */ grades?: string }[];
 }
 export interface Over {
   ok: true;
@@ -97,12 +99,17 @@ function council({ who, meets, names = [], ended }: NonNullable<Body['council']>
   return next + (!all.length ? '' : some ? `<details><summary>See the ${all.length} people on it</summary><ul class="who">${names.map((p) => `<li>${esc(p.name)} <span>${esc(p.seat)}</span></li>`).join('')}</ul></details>` : `<p>${meets ? 'On it' : `On ${esc(who)}`}: ${esc(list(all))}${/\.$/.test(all.at(-1)!) ? '' : '.'}</p>`) + after;
 }
 
+/** Each district that a line names, with the way to its page. The longest name first, because "Riverside" is in "Riverside Brookfield". */
+function withLinks(line: string, to: Body['others'] = []): string {
+  const all = to.toSorted((a, b) => b.name.length - a.name.length), names = all.map((p) => esc(p.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return names.length ? line.replace(new RegExp(names.join('|'), 'g'), (name) => own(all.find((p) => esc(p.name) === name)!.id, all.find((p) => esc(p.name) === name)!.name)) : line;
+}
 function row(b: Body, n: number): string {
   const far = ['legislature', 'state', 'house', 'senate'].includes(b.kind);
   const name = b.id && !b.one_of ? own(b.id, b.name) : esc(b.name);
-  const which = b.one_of?.length ? `<details><summary>See all ${num(b.one_of.length)}</summary><ul>${b.one_of.map((p) => `<li>${own(p.id, p.name)}</li>`).join('')}</ul></details>` : '';
+  const which = b.one_of?.length ? `<details><summary>See all ${num(b.one_of.length)}</summary><ul>${b.one_of.map((p) => `<li>${p.id ? own(p.id, p.name) : esc(p.name)}${p.grades ? `, ${esc(p.grades)}` : ''}</li>`).join('')}</ul></details>` : '';
   const people = b.people?.length ? `<ul class="who">${b.people.map((p) => `<li><a href="${web(p.url)}">${esc(p.name)}</a> <span>${esc(p.about)}</span></li>`).join('')}</ul>` : '';
-  return `<li class="${far ? 'night ' : ''}by-${b.kind}"><b class="no" aria-hidden="true">${n}</b><div><p class="kind">${esc(b.what)}</p><h2>${name}</h2></div><div>${b.big ? `<p class="worth"><span class="n">${esc(b.big)}</span> ${esc(b.says ?? '')}</p>${b.bar ? `<i class="bar" style="width:${b.bar}%"></i>` : ''}` : ''}${people}${b.lines.map((l) => `<p>${marked(l)}</p>`).join('')}${b.council ? council(b.council) : ''}${which}${b.id && !b.one_of ? `<p><a href="/${esc(b.id)}">See its page</a></p>` : ''}${b.see ? `<p><a href="${web(b.see.url)}">${esc(b.see.says)}</a></p>` : ''}</div></li>`;
+  return `<li class="${far ? 'night ' : ''}by-${b.kind}"><b class="no" aria-hidden="true">${n}</b><div><p class="kind">${esc(b.what)}</p><h2>${name}</h2></div><div>${b.big ? `<p class="worth"><span class="n">${esc(b.big)}</span> ${esc(b.says ?? '')}</p>${b.bar ? `<i class="bar" style="width:${b.bar}%"></i>` : ''}` : ''}${people}${b.lines.map((l) => `<p>${withLinks(marked(l), b.others)}</p>`).join('')}${b.council ? council(b.council) : ''}${which}${b.id && !b.one_of ? `<p><a href="/${esc(b.id)}">See its page</a></p>` : ''}${b.see ? `<p><a href="${web(b.see.url)}">${esc(b.see.says)}</a></p>` : ''}</div></li>`;
 }
 const extra = (kind: string, name: string, text: string) => `<li class="some"><b class="no" aria-hidden="true">+</b><div><p class="kind">${kind}</p><h2>${name}</h2></div><div><p>${text}</p></div></li>`;
 const some = (o: Over) => (o.tribal ? extra('Not counted here', 'Maybe a tribe', `${esc(o.tribal)} <a href="/tribes">See the tribes</a>`) : '')

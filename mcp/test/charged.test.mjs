@@ -17,13 +17,14 @@ const adapt = (db) => {
   return { prepare };
 };
 const us = new DatabaseSync(":memory:");
-us.exec(`CREATE TABLE places(id TEXT,name TEXT,kind TEXT,population INTEGER,county TEXT DEFAULT '',active INTEGER DEFAULT 1); CREATE TABLE town_schools(id TEXT,schools TEXT);
+us.exec(`CREATE TABLE places(id TEXT,name TEXT,kind TEXT,population INTEGER,county TEXT DEFAULT '',active INTEGER DEFAULT 1,function TEXT DEFAULT ''); CREATE TABLE town_schools(id TEXT,schools TEXT);
   INSERT INTO places(id,name,kind) VALUES('wa/mercer-island','Mercer Island','city'),('wa/schools/mercer-island','Mercer Island School District','school'),('wa/king-county','King County','county'),
     ('wa/pierce-county','Pierce County','county'),('wa/auburn','Auburn','city'),
     ('in/milan-township','Milan Township','town'),('in/schools/east-allen','East Allen County Schools','school'),('in/allen-county','Allen County','county'),
-    ('il/cary','Cary','city'),('il/skokie','Skokie','city'),('il/schools/cary','Cary District 26','school'),('il/schools/hs-155','High School District 155','school'),
+    ('il/cary','Cary','city'),('il/skokie','Skokie','city'),('il/mendota','Mendota','city'),('il/schools/mendota','Mendota District 289','school'),('il/schools/mendota-township','Mendota High School District 280','school'),('il/schools/cary','Cary District 26','school'),('il/schools/hs-155','High School District 155','school'),
     ('il/mchenry-county','McHenry County','county'),('il/cook-county','Cook County','county'),('il/schools/s1','S1','school'),('il/schools/s2','S2','school'),('il/schools/s3','S3','school'),('nj/maywood','Maywood','city');
-  INSERT INTO town_schools VALUES('wa/mercer-island','mercer-island'),('in/milan-township','east-allen'),('il/cary','hs-155 cary'),('il/skokie','s1 s2 s3'),('wa/auburn','')`);
+  INSERT INTO town_schools VALUES('wa/mercer-island','mercer-island'),('in/milan-township','east-allen'),('il/cary','hs-155 cary'),('il/skokie','s1 s2 s3'),('il/mendota','mendota mendota-township'),('wa/auburn','');
+  UPDATE places SET function='Elementary and Secondary' WHERE id='il/schools/cary'; UPDATE places SET function='Elementary Only' WHERE id='il/schools/mendota'; UPDATE places SET function='Secondary Only' WHERE id IN ('il/schools/hs-155','il/schools/mendota-township')`);
 const state = (rows) => {
   const db = new DatabaseSync(":memory:");
   db.exec("CREATE TABLE figures(government_id TEXT,measure_id TEXT,category TEXT,period TEXT,value REAL)");
@@ -56,6 +57,9 @@ const illinois = [
   ...bills("il/cary", [4191011, 4237607, 4472665]),
   ...bills("il/schools/cary", [30_100_000, 30_900_000, 31_340_000]),
   ...bills("il/schools/hs-155", [87_500_000, 91_000_000, 94_230_000]),
+  ...bills("il/mendota", [2_300_000, 2_350_000, 2_400_000]),
+  ...bills("il/schools/mendota", [4_000_000, 4_100_000, 4_300_000]),
+  ...bills("il/schools/mendota-township", [3_000_000, 3_100_000, 3_200_000]),
   ...bills("il/mchenry-county", [73973158, 65208205, 67895631]),
   ...bills("il/skokie", [33_000_000, 34_000_000, 34_700_000]),
   ...bills("il/cook-county", [800_601_701, 808_000_000, 815_555_377]),
@@ -126,6 +130,13 @@ test("two school districts are told one by one, and more of them are missing, in
   // They keep their row, with their cents, so that nobody takes the others for all of it.
   assert.deepEqual(skokie.rise.rows.at(-1), { name: "The school districts", change: undefined, cents: 71, some: undefined });
   assert.match(skokie.line, /The school districts: unknown, 71 cents of each dollar/);
+});
+
+test("a district that every home has isn't one for some, and two that divide a town are", async () => {
+  const charged = async (id, name) => (await charges(env, bill(id, name, "il/mchenry-county", [row("McHenry County", -0.05, { cents: 6 })]))).parts.filter((p) => /District/.test(p.name)).map((p) => [p.name, p.some]).sort();
+  assert.deepEqual(await charged("il/mendota", "Mendota"), [["Mendota District 289", undefined], ["Mendota High School District 280", undefined]]);
+  // A part of Cary is in a third one, for all grades.
+  assert.deepEqual(await charged("il/cary", "Cary"), [["Cary District 26", true], ["High School District 155", true]]);
 });
 
 test("a city in two counties, and one without schools in the table, says who is missing", async () => {

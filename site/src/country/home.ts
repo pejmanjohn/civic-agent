@@ -23,6 +23,9 @@ export interface Home {
   /** Its receipt for property tax, and for a county who spends all the money there, as the tables have them. */ money?: Fact[];
   /** Who keeps some of its records, or all of them: New York City runs the Bronx. The card says which records (`elsewhere`), and this is what they are called. */ run?: Named[];
   soon?: Soon; /** The name of its state, and what it is in the Census Bureau's words. */ state: string; does?: string;
+  /** The name of the school system that its answers about schools are from, where the county has two or three: "Asheville City Schools" on the page of Asheville, and the largest on
+      the page of the county. */ system?: string; /** Where people of this town live in more than one school district, who
+      teaches there, in the words of /ask: "Most people in Long View belong to Hickory Public Schools. Some belong to Burke County Schools." */ shared?: string;
   /** A county that runs only a few of the schools there (runsFew in mcp/src/book.ts). */ few?: true;
   /** Of a county that runs schools, its website: what a town's page has nothing on, it looks for there. */ web?: string;
   /** Answers whose number lies far from those of places like it, of the same kind and about its size. They never stand under a building. */ far?: string[];
@@ -82,7 +85,7 @@ export const asked = [...new Set([...TOWN, OFFICE].flatMap((b) => b.asks.flatMap
    name by itself. So does a new question. A file of another format goes unread, and the page is drawn from the tables. */
 const LIT = ['id', 'say', 'when', 'by', 'state', 'each', 'under', 'until'] as const satisfies { readonly length: Lit['length'] };
 type Check = 'true?' | 'told' | 'text' | 'text?' | 'number?' | 'list' | 'list?' | 'names' | 'names?' | 'name?' | 'soon?';
-const LINE = { n: 'number?', a: 'list', none: 'told', names: 'names', state: 'text', s: 'text?', c: 'text?', twin: 'name?', run: 'names?', money: 'list?', soon: 'soon?', does: 'text?', web: 'text?', few: 'true?', far: 'list?', water: 'number?' } as const satisfies Record<keyof Home | 'n', Check>;
+const LINE = { n: 'number?', a: 'list', none: 'told', names: 'names', state: 'text', s: 'text?', c: 'text?', twin: 'name?', run: 'names?', money: 'list?', soon: 'soon?', does: 'text?', web: 'text?', few: 'true?', system: 'text?', shared: 'text?', far: 'list?', water: 'number?' } as const satisfies Record<keyof Home | 'n', Check>;
 const named = (x: unknown) => typeof (x as Named | null)?.id === 'string' && typeof (x as Named).name === 'string', soonIs = (x: unknown) => ['id', 'now', 'then', 'day'].every((k) => typeof (x as Record<string, unknown> | null)?.[k] === 'string');
 const IS: Record<string, (x: unknown) => boolean> = { true: (x) => x === true, told: (x) => typeof x === 'string' || typeof x === 'number', text: (x) => typeof x === 'string', number: (x) => typeof x === 'number', list: Array.isArray, names: (x) => Array.isArray(x) && x.every(named), name: named, soon: soonIs };
 const known = new Set(asked);
@@ -125,7 +128,7 @@ export const GAPS: Gap[] = [
   { id: 'crime', name: 'crime', find: 'crime statistics', room: 'police', record: 'results', q: () => 'How much crime is there?', have: 'a count', asks: ['crime', 'property-crime'], by: 'brought', said: /\bcrimes reported\b/i, kinds: RUN },
   { id: 'graduation', name: 'graduation', find: 'graduation rate', room: 'schools', record: 'results', q: () => 'How many finish high school?', have: 'the rate', by: 'brought', said: /\bgraduat/i },
   { id: 'rent', name: 'rent', find: 'rent', room: 'people', record: 'services', q: () => 'What does it cost to rent?', have: 'the rent', by: 'brought', counted: true, kinds: LOCAL },
-  { id: 'water', name: 'water safety', find: 'drinking water report', room: 'water', record: 'results', q: () => 'Has the drinking water broken health rules?', have: 'the record', by: 'brought', counted: true, kinds: LOCAL },
+  { id: 'water', name: 'drinking water rules', find: 'drinking water report', room: 'water', record: 'results', q: () => 'Has the drinking water broken health rules?', have: 'the record', by: 'brought', counted: true, kinds: LOCAL },
   { id: 'police-conduct', name: 'how fast they come', find: 'police response times', room: 'police', record: 'services', q: () => 'How fast do the police come?', have: 'the times', kinds: RUN },
   { id: 'crimes-solved', name: 'solved crimes', find: 'police annual report crimes solved', room: 'police', record: 'results', q: () => 'How many violent crimes are solved?', have: 'the count', kinds: RUN },
   { id: 'teacher-pay', name: 'teacher pay', find: 'teacher salary schedule', room: 'schools', record: 'services', q: () => 'What do teachers earn?', have: 'the pay' },

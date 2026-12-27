@@ -293,6 +293,61 @@ class OneReceipt(unittest.TestCase):
     def test_without_any_bill_a_town_divides_a_hundred_dollars(self):
         self.assertEqual(town({"Schools": 3, "City or town": 1})["receipt"]["total"], 100)
 
+    def test_a_receipt_names_a_district_only_when_it_is_the_towns(self):
+        r = made({"il/riverton": dict(parts={"Schools": 3, "City or town": 1})}, **{"il/riverton": ("Riverton", "city", "il/river-county", "City"), "il/river-county": ("River County", "county", "", "County"),
+                 "il/schools/a": ("Riverton Community Unit School District 1", "school", "", ""), "il/schools/b": ("Oak School District 2", "school", "", "")})
+        def who(*ids):
+            r.schools = {"il/riverton": list(ids)} if ids else {}
+            return next(l["who"] for l in r.fact(r.places["il/riverton"])["receipt"]["lines"] if l["name"] == "Schools")
+        a, b = "il/schools/a", "il/schools/b"
+        self.assertEqual(who(a), "Riverton School District 1")
+        self.assertEqual(who(a, b), "Riverton School District 1 and Oak School District 2")
+        self.assertEqual(who(a, "others"), "Riverton School District 1. Some homes are in another district")
+        # Half of Excelsior Township in Michigan is in one district, and half in another. It said "and".
+        self.assertEqual(who(a, b, "or"), "Riverton School District 1 or Oak School District 2, by address")
+        # Illinois has the rate of a district with a corner of the city, or with none of it. Barrington's receipt had the name of Reavis Township's.
+        self.assertEqual({who(a, "corner"), who(a, "stranger"), who()}, {"The school districts here"})
+
+    def test_the_marks_of_the_list_come_through(self):
+        held = receipts.main_schools()
+        self.assertEqual({m for ids in held.values() for m in ids if "/" not in m}, {"others", "or", "corner", "stranger"})
+        self.assertEqual(held["il/barrington"], ["il/schools/barrington"])
+        self.assertEqual(held["il/bolingbrook"][1:], ["corner"])
+
+    def test_a_tax_that_only_a_homeowner_pays_is_told_as_theirs(self):
+        """In South Dakota a rented home pays the schools nearly half more than one with its owner in it, and the receipt was "a typical home"."""
+        slip = town({"Schools": 3, "City or town": 1}, state="sd", bills=2000, rates=True)
+        self.assertEqual(slip["say"], "City hall gets about 25 cents of every dollar of a homeowner’s property tax in Riverton, by the rates of 2021 for the tax due in 2022. Schools get 75.")
+        self.assertEqual(slip["say"][:slip["lead"]][-5:], "2022.")
+        self.assertEqual(slip["label"], "of a homeowner’s property tax dollar went to city hall, 2021, due in 2022")
+        self.assertEqual((slip["receipt"]["small"], slip["receipt"]["due"]), ("An estimate if the owner lives there. Yours can differ.", "2022"))
+        self.assertTrue(slip["receipt"]["how"].endswith("It is for a home the owner lives in. The tax for 2021 is due in 2022."))
+        for state in ("mi", "vt", "az"):
+            for bills in (2000, None):
+                f = town({"Schools": 3, "City or town": 1}, state=state, bills=bills, rates=True, about=("The state", "https://x.gov"))
+                self.assertIn(" of a homeowner’s property tax in Riverton", f["say"])
+                self.assertIn("if the owner lives there", f["receipt"]["small"])
+                self.assertEqual(f["receipt"]["how"].count("a home the owner lives in"), 1)
+                self.assertNotIn("due", f["receipt"])
+        # Illinois taxes each home at the same rate, whoever lives in it.
+        self.assertNotIn("owner", town({"Schools": 3, "City or town": 1}, rates=True)["say"])
+
+    def test_a_county_is_everybodys_and_in_south_dakota_its_tax_is_due_a_year_later(self):
+        county = lambda state, parts: (lambda r: r.fact(r.places[f"{state}/river-county"]))(made({f"{state}/river-county": dict(parts=parts, dollars=True)}, **{f"{state}/river-county": ("River County", "county", "", "County")}))
+        f = county("sd", {"Schools": 60, "County": 30, "City or town": 10})
+        self.assertEqual(f["say"], "River County got 30 cents of every dollar of property tax charged there for 2021, due in 2022. Schools got 60 and city halls got 10.")
+        # Minnesota's table has one column for its cities and its towns.
+        f = county("mn", {"County": 50, "City or town": 30, "Schools": 20})
+        self.assertEqual(f["say"], "River County got 50 cents of every dollar of property tax charged there in 2021. Cities and towns got 30 and schools got 20.")
+        self.assertIn(("Cities and towns", "All of them in the county"), [(l["name"], l["who"]) for l in f["receipt"]["lines"]])
+
+    def test_a_city_with_another_districts_cents_has_no_receipt(self):
+        """Bolingbrook's said that schools get 63 cents. That was with the rate of a district that has 4% of its land, and with its own it is 70."""
+        held = receipts.wrong_cents()
+        self.assertEqual(held["il/bolingbrook"], [63.0, 70.2])
+        self.assertTrue(all(now is None or abs(was - now) >= 2 for was, now in held.values()))
+        self.assertEqual(set(held) & set(receipts.splits(TABLES)), set())
+
     def test_the_line_has_the_name_of_the_body(self):
         for kind, function, name, hall in (("city", "Village", "Riverton", "Village hall"), ("town", "Town", "Riverton", "Town hall"),
                                            ("town", "Township", "Riverton Township", "The township"), ("city", "Borough", "Riverton", "Borough hall")):

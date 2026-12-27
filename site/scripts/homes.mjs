@@ -23,7 +23,7 @@ else {
   const sum = createHash('sha256');
   for (const name of readdirSync(build).filter((f) => f.endsWith('.db')).sort()) { const s = statSync(join(build, name)); sum.update(`${name} ${s.size} ${s.mtimeMs}\n`); }
   for (const folder of ['mcp/src', 'site/src/country']) for (const name of readdirSync(join(root, folder)).filter((f) => f.endsWith('.ts')).sort()) sum.update(readFileSync(join(root, folder, name)));
-  for (const more of ['site/scripts/homes.mjs', 'registry/evidence/water-areas.tsv', 'registry/evidence/town-schools.tsv']) sum.update(readFileSync(join(root, more)));
+  for (const more of ['site/scripts/homes.mjs', 'registry/evidence/water-areas.tsv', 'registry/evidence/town-schools.tsv', 'registry/town-districts.json']) sum.update(readFileSync(join(root, more)));
   /* Some answers depend on the day: the sales tax is another one on January 1. */
   const mark = sum.update(`${only ?? ''} ${new Date().toISOString().slice(0, 10)}`).digest('hex'), marked = join(out, 'made');
   if (existsSync(marked) && readFileSync(marked, 'utf8') === mark) { console.log('The answers of every place are here already.'); process.exit(0); }

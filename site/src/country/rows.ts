@@ -5,6 +5,7 @@ import { civicFirst } from './civic.ts';
 import { numbers, told } from './numbers.ts';
 import { order, record } from './records.ts';
 import { turns } from './home.ts';
+import { LEAD } from './lead.ts';
 import { NEXT, NOBODY, seated, termDay } from './seats.ts';
 import { linkTo } from './send.ts';
 import type { Fact, Kind, View } from './types.ts';
@@ -37,7 +38,7 @@ const MAKE: Record<string, Make> = {
   },
   water: ({ say }, n) => {
     const broke = / (\d+|no) health violations?/.exec(say)?.[1], late = / (\d+) (?:violations? for )?missed or late tests?/.exec(say)?.[1] ?? / (\d+) violations? for missed or late tests?/.exec(say)?.[1];
-    return [`Has the drinking water in ${n} broken health rules?`, broke === 'no' ? `**No**, none in five years.${late ? ` But ${late} ${late === '1' ? 'test was' : 'tests were'} missed or late.` : ''}` : broke && `**${broke === '1' ? 'Once' : broke === '2' ? 'Twice' : `${upper(inWords(Number(broke)))} times`}** in five years${/still (?:open|lists as open)/.test(say) ? (broke === '1' ? ', and it isn’t settled yet' : ', and not all of them are settled') : ''}.`];
+    return [`Has the drinking water in ${n} broken health rules?`, broke === 'no' ? `**No**, none in five years.${late ? ` But ${late} ${late === '1' ? 'test was' : 'tests were'} missed or late.` : ''} ${LEAD}` : broke && `**${broke === '1' ? 'Once' : broke === '2' ? 'Twice' : `${upper(inWords(Number(broke)))} times`}** in five years${/still (?:open|lists as open)/.test(say) ? (broke === '1' ? ', and it isn’t settled yet' : ', and not all of them are settled') : ''}. ${LEAD}`];
   },
   /* Only the EPA's map gives this place a system. */
   'water-system': ({ say }, n) => {
@@ -46,7 +47,7 @@ const MAKE: Record<string, Make> = {
   },
   'water-systems': ({ say }, n) => {
     const all = / has ([\d,]+) water systems?/.exec(say)?.[1], broke = /\. (None of them|It has not|All of them|It|[\d,]+ of them) broken? a health rule/.exec(say)?.[1];
-    return [`Have the water systems of ${n} broken health rules?`, all && broke && (all === '1' ? `**${broke === 'It' ? 'Yes' : 'No'}**. It has one, and it ${broke === 'It' ? 'did' : 'didn’t'} in five years.` : /^None/.test(broke) ? `**No**, none of ${all} in five years.` : `**${/^\d/.test(broke) ? broke.replace(' of them', '') : all}** of ${all} did in five years.`)];
+    return [`Have the water systems of ${n} broken health rules?`, all && broke && (all === '1' ? `**${broke === 'It' ? 'Yes' : 'No'}**. It has one, and it ${broke === 'It' ? 'did' : 'didn’t'} in five years. ${LEAD}` : /^None/.test(broke) ? `**No**, none of ${all} in five years. ${LEAD}` : `**${/^\d/.test(broke) ? broke.replace(' of them', '') : all}** of ${all} did in five years. ${LEAD}`)];
   },
   legislature: ({ say }, n) => { const all = [...say.matchAll(/In the ([^,]+), (.+?) represents? /g)].map((m) => `**${m[2]}** in the ${m[1]}`); return [`Who speaks for ${n} in the legislature?`, all.length && all.join(', and ').length < 150 ? `${all.join(', and ')}.` : undefined]; },
   congress: ({ say }, n) => [`Who speaks for ${n} in Congress?`, speaks(say)],

@@ -1,7 +1,7 @@
 /* The picture of the explorer: every place is a light in a line from least to most, and yours is the bright one. When somebody asks for the years, each light
    keeps its height and draws its line back through time. Two years are the line twice, side by side. country/explore.ts knows the numbers and the words, and
    the tiles and the first sentence are in the page already. scripts/place.ts loads this when somebody comes near. */
-import { address, behind, called, dayOf, inOrder, kept, measures, middle, most, order, PAGES, rank, says, sentence, single, source, ticks, under, value, view, wanted, when, wideFile, type ExploreFile, type Mode, type Pool, type View, type Want, type Who, type WideFile } from '../country/explore.ts';
+import { address, behind, called, dayOf, inOrder, kept, linked, measures, middle, most, order, rank, says, sentence, single, source, ticks, under, value, view, wanted, when, wideFile, type ExploreFile, type Mode, type Pool, type View, type Want, type Who, type WideFile } from '../country/explore.ts';
 import { todayIn, zoneOf } from '../country/council-words.ts';
 import { num } from '../country/words.ts';
 
@@ -172,10 +172,11 @@ function around(x: number, y: number, w: number, h: number, left: number): Box |
   return [[x - w + 14, y - h - 13], [x - w / 2, y - h - 13], [x - 10, y - h - 13], [x + 16, y - h / 2], [x - w - 16, y - h / 2], [x - w / 2, y + 13], [x - 10, y + 13]].map(([bx, by]) => ({ x: bx!, y: by!, w, h })).find((b) => b.x >= left && b.x + w <= W && b.y >= 0 && b.y + h <= H && !hit(b) && !all.some(([a, d]) => a > b.x - 6 && a < b.x + w + 6 && d > b.y - 6 && d < b.y + h + 6));
 }
 /** A name that fits a phone: "Pierce", and "Bellevue" for its school district. */
-const brief = (i: number) => { const name = v.places[i]![1].replace(/, [A-Z]{2}$/, (s) => (phone() ? '' : s)); return v.pool === 'county' ? name.replace(/ (?:County|Parish)$/, '') : v.pool === 'schools' && phone() ? name.replace(/ (?:Unified |City |Local |Independent |Consolidated |Central |Exempted Village )*(?:School District|Public Schools|Community Schools).*/, '') : name; };
+const brief = (i: number) => { const name = v.places[i]![1].replace(/, [A-Z]{2}$/, (s) => (phone() ? '' : s)); return v.pool === 'county' ? name.replace(/ (?:County|Parish)$/, '') : v.pool === 'schools' && phone() ? name.replace(/ (?:Unified |City |Local |Independent |Consolidated |Central |Exempted Village )*(?:School District|Public Schools|Community Schools)[^,]*/, '') : name; };
 /** A quiet name above its light, with a thin line where it has to stand higher, and nothing where there is no room. */
 function spot(text: string, x: number, y: number, kind: Kind, along = false): boolean {
   const w = wideOf(text, kind), h = tall(kind), bx = Math.min(Math.max(x - w + 6, 0), W - w), [top, low] = reach(bx, bx + w);
+  if (w > W) return false;
   for (const by of along ? [y - h - 6, y + 7, y - h - 28, y + 28, y + 50, y - h - 50] : [0, 1, 2, 3, 4, 5].map((s) => top - h - 9 - s * (h + 3))) {
     const b = { x: bx, y: by, w, h }, thread = !along && y - (by + h) > 14;
     if (by < 0 || by + h > H || hit(b) || (along && by < low + 8 && by + h > top - 8) || (thread && boxes.some((o) => x > o.x - 4 && x < o.x + o.w + 4 && o.y < y && o.y + o.h > by + h))) continue;
@@ -188,7 +189,9 @@ function spot(text: string, x: number, y: number, kind: Kind, along = false): bo
 const plain = (n: number) => v.m.f(n).replace(/\.0(?=$|%)/, '');
 function label() {
   names.replaceChildren(); boxes = []; mine = undefined; midless = false;
-  const small = phone(), { k, me } = v, x = now.x[me]!, y = now.y[me]!, h = tall('me'), twice = v.two && v.mode === 'years', n = says(v, at(me, k)!), day = v.mode === 'line' ? dayOf(v.rows.y, v.ks, k, today).replace('January', 'Jan') : '', name = small && v.label.length > 16 ? v.label.replace(/ (?:Unified |City |Local |Independent |Consolidated |C-1 )*(?:School District|Public Schools).*/, ' schools') : v.label, short = small && twice && wideOf(`${name} ${n}`, 'me') > (R - L) / 2, text = short ? n : `${name} ${n}${day && ` ${day}`}`, w = wideOf(text, 'me');
+  const small = phone(), { k, me } = v, x = now.x[me]!, y = now.y[me]!, h = tall('me'), twice = v.two && v.mode === 'years', n = says(v, at(me, k)!), day = v.mode === 'line' ? dayOf(v.rows.y, v.ks, k, today).replace('January', 'Jan') : '', full = small && v.label.length > 16 ? v.label.replace(/ (?:Unified |City |Local |Independent |Consolidated |C-1 )*(?:School District|Public Schools).*/, ' schools') : v.label;
+  /* The sentence over the picture says in which county this one of two is. Where there is no room for that, the name stands alone, and where there is none for that, the number does. */
+  const fits = (t: string) => wideOf(`${t} ${n}${day && ` ${day}`}`, 'me') <= W, name = fits(full) ? full : full.replace(/, [^,]+ County$/, ''), short = !fits(name) || (small && twice && wideOf(`${name} ${n}`, 'me') > (R - L) / 2), text = short ? n : `${name} ${n}${day && ` ${day}`}`, w = wideOf(text, 'me');
   let bx = Math.min(Math.max(x - w + 14, twice ? half(1, 0, 9) - 14 : 0), W - w);
   if (v.mode === 'line' && x < w * 0.6) bx = Math.min(Math.max(x - 10, small ? 0 : 60), W - w);
   let by = reach(bx, bx + w)[0] - h - (small ? 12 : 16);
@@ -251,7 +254,7 @@ function write() {
   if (v.pick >= 0) {
     const p = v.places[v.pick]!, x = at(v.pick, k), was = at(v.pick, from), there = v.mode === 'years' && was !== null && from !== k ? `: ${says(v, was)} in ${y[from]}, ${x === null ? 'and nothing' : says(v, x)} in ${y[k]}.` : x === null ? ' has no number for this year.' : `: ${says(v, x)}.`, to = new URL(linkOf(v.pick), location.href);
     to.hash = address({ ...v, pick: -1, g: v.g.id === 'wide' ? v.gs[0]! : v.g });
-    sub.append(el('b', { textContent: p[1] }), there, ' ', ...(PAGES.includes(v.pool) ? [el('a', { href: to.href, textContent: `See it from ${p[1].replace(/, [A-Z]{2}$/, '')}` }), ' '] : []), button('ex-clear', 'Clear', () => show({ pick: '' }, 300)));
+    sub.append(el('b', { textContent: p[1] }), there, ' ', ...(linked(file, v, v.pick) ? [el('a', { href: to.href, textContent: `See it from ${p[1].replace(/, [A-Z]{2}$/, '')}` }), ' '] : []), button('ex-clear', 'Clear', () => show({ pick: '' }, 300)));
   } else sub.textContent = under(v);
   /* Under the picture: how many have less and more, or the years. */
   foot.replaceChildren();

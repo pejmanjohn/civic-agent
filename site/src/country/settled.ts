@@ -2,8 +2,11 @@
    again here when somebody reads them: the largest part by most.ts, and every number by whether somebody has confirmed it, by
    checked.ts. Every reader comes through here: the page, the address comparison, the card for programs, the MCP. No database here,
    because the Worker runs this too. */
+import { billsRight } from '../../../mcp/src/bills.ts';
+import { heldBack } from '../../../mcp/src/corrected.ts';
 import { money } from './amounts.ts';
 import { Amount, amountOf, caution, DISAGREE, HUGE, trust, type Item, type Sized } from './checked.ts';
+import { CLAIMS, withLead } from './lead.ts';
 import { INSIDE, most, OTHER, type Part } from './most.ts';
 import { seated } from './seats.ts';
 import type { Card, Fact, Kind } from './types.ts';
@@ -20,9 +23,12 @@ const DOUBTED: Partial<Record<Kind, string[]>> = { county: ['Fire', 'Roads'] };
     state's list, and for fire only five counties could be compared. */
 export const doubted = (category: string, { kind }: Pick<Who, 'kind'>): boolean => !!DOUBTED[kind]?.includes(category);
 
-/** What a place spent by service and year, as one more column beside its facts. In that query the place is called p. */
+/** What a place spent by service and year, and which numbers under its facts the Census Bureau mostly estimated itself, as two more columns beside its facts. In that query the place
+    is called p. */
 export const SPENT = `CASE WHEN p.kind<>'school' THEN (SELECT json_group_array(json_object('category',s.category,'value',s.value,'through',s.through,'period',s.period))
-  FROM figures s WHERE s.place=p.pk AND s.measure=(SELECT pk FROM measures WHERE id='us/spending-governments/spending')) END spent`;
+  FROM figures s WHERE s.place=p.pk AND s.measure=(SELECT pk FROM measures WHERE id='us/spending-governments/spending')) END spent,
+  (SELECT json_group_array(e.id||'|'||g.category||'|'||g.through) FROM measures e JOIN figures g ON g.measure=e.pk AND g.place=p.pk
+  WHERE e.id IN ('us/spending-governments/spending','us/spending-schools/current','us/services-government-jobs/full_time') AND g.status='estimated') filled`;
 /** A line of the national file as the database has it. Nobody prints it: `lines` makes Amounts of it. */
 export type Raw = { category: string; value: number; period: string };
 type Line = Part & { through: string; period: string };
@@ -104,11 +110,21 @@ function whose<F extends Told>(f: F, { id, kind }: Who): F {
   return { ...f, label: `${f.label}, ${COUNT}`, say: [first.replace(/\.$/, `, ${COUNT}.`), ...rest, BUILT].join(' ') };
 }
 
+/** The facts about drinking water. */
+const WET = new Set(['water', 'water-system', 'water-systems']);
 /** What the Census Bureau prints for the highest bills. It asks for the amount, and gives nothing closer. */
 export const TOP = 'The Census Bureau says only that it is $10,000 or more, so it can be much more.';
-export function settled<F extends Told>(facts: F[], raw: (Raw & { through: string })[], who: Who): F[] {
-  const spent = lines(raw, who);
+/** The number that a fact stands on. An estimate of the Census Bureau is told as one in the answer, and is no fact about the place. engine/facts.py leaves it out since December 26,
+    2026. The databases keep the older facts until the data is published again, and after that nothing here finds any. */
+const STANDS: Partial<Record<string, string>> = { spending: 'us/spending-governments/spending|', police: 'us/spending-governments/spending|Police', staff: 'us/services-government-jobs/full_time|', 'per-student': 'us/spending-schools/current|' };
+/** Is the largest part an estimate, or could one be larger? */
+const unknown = (year: Line[], guess: (category: string) => boolean): boolean => { const { parts: [first] } = most(year.filter((s) => !guess(s.category))); return year.some((s) => s.category && guess(s.category) && (!first || s.amount.over(first.amount) > 1)); };
+export function settled<F extends Told>(facts: F[], raw: (Raw & { through: string })[], who: Who, filled: readonly string[] = []): F[] {
+  const spent = lines(raw, who), estimates = new Set(filled);
   return facts.flatMap((f) => {
+    if (heldBack(who.id, f)) return [];
+    if (estimates.has(`${STANDS[f.id]}|${f.through}`)) return [];
+    if (WET.has(f.id) && CLAIMS.test(f.say)) return [{ ...f, say: withLead(f.say) }];
     if (f.id === 'congress') return [seated(f, who.id.split('/')[0]!)];
     /* These hold the place against others by what it spent. */
     if (f.id === 'opening') return who.kind !== 'state' && (f.rule === 'runs' || f.rule === 'police') ? [] : [opened(f, spent, who)];
@@ -116,7 +132,12 @@ export function settled<F extends Told>(facts: F[], raw: (Raw & { through: strin
     if (!['spending', 'police', 'biggest'].includes(f.id)) return [f];
     const year = spent.filter((s) => s.through === f.through), all = year.find((s) => !s.category), row = f.id === 'police' ? year.find((s) => s.category === 'Police') : all;
     if (!all || !row) return [f];
-    if (f.id === 'biggest') return [largest(f, year, all, who)];
+    if (f.id === 'biggest') {
+      const guess = (category: string) => estimates.has(`us/spending-governments/spending|${category}|${f.through}`);
+      /* Only what is larger than every estimate has its place in the order. */
+      const kept = year.filter((s) => !guess(s.category) && (!s.category || !year.some((g) => g.category && guess(g.category) && g.amount.over(s.amount) > 1)));
+      return guess('') || unknown(year, guess) ? [] : [largest(f, kept, all, who)];
+    }
     if (who.kind === 'state') return [f];
     const told = amount(f, row, f.id === 'police' ? 'police' : 'spending'), part = f.id === 'spending' && told.trust !== 'contradicted' && partOfIt(year, all, printed(f, all.amount), who);
     const mine = f.id === 'spending' && !told.trust && !f.apart ? whose(told, who) : told;
@@ -124,4 +145,4 @@ export function settled<F extends Told>(facts: F[], raw: (Raw & { through: strin
   });
 }
 /** The facts of a row that was read with SPENT beside them. */
-export const factsOf = <F extends Told>(row: { facts: string | null; spent: string | null }, who: Who): F[] => settled(JSON.parse(row.facts ?? '[]') as F[], JSON.parse(row.spent ?? '[]') as (Raw & { through: string })[], who);
+export const factsOf = <F extends Told>(row: { facts: string | null; spent: string | null; filled: string | null }, who: Who): F[] => settled(JSON.parse(billsRight(who.id, row.facts ?? '[]')) as F[], JSON.parse(row.spent ?? '[]') as (Raw & { through: string })[], who, JSON.parse(row.filled ?? '[]') as string[]);

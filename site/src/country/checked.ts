@@ -83,7 +83,7 @@ export function rough(n: number): string {
   const whole = n >= 10 ? Math.round(n) : Math.round(n * 100) / 100, two = twoDigits(whole);
   return n >= 1000 ? money(two) : `$${n >= 10 ? fixed(two) : fixed(two, 2).replace(/\.00$/, '')}`;
 }
-const twoDigits = (n: number) => { if (!n) return 0; const size = 10 ** (Math.floor(Math.log10(Math.abs(n))) - 1); return Math.round(n / size) * size; };
+export const twoDigits = (n: number) => { if (!n) return 0; const size = 10 ** (Math.floor(Math.log10(Math.abs(n))) - 1); return Math.round(n / size) * size; };
 
 type Unit = /** $4.4 million */ 'all' | /** $387, for one resident */ 'each' | /** 32% of all */ 'share';
 const EXACT: Record<Unit, (n: number) => string> = { all: money, each: usd, share: percent };

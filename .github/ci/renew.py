@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
 import branch
 import extract
-from engine import renew, rows as listed, source
+from engine import renew, rows as listed, source, wanted
 from report import api
 
 ENOUGH = 60 * 70                   # Seconds for the whole round. What it doesn't reach waits a week.
@@ -29,7 +29,7 @@ def scripted():
     found = []
     for folder in source.folders():
         meta = json.loads((folder / "source.json").read_text(encoding="utf-8"))
-        if meta.get("next") and (folder / "extract.py").is_file() and not meta.get("adapter"):
+        if meta.get("next") and (folder / "extract.py").is_file() and not meta.get("adapter") and source.source_id(folder) not in wanted.waits():
             found.append((meta["next"], folder))
     return [folder for _, folder in sorted(found)]
 

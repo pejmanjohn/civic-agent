@@ -71,7 +71,7 @@ The Washington crime series has 36,653 published notes, larger than the source r
 
 `site/scripts/homes.mjs` runs before each site build. It asks the code behind `/answer` for every short answer about each city, town, county, school district and tribe, and writes `site/.astro/homes/<state>/<nn>.json`, in the same 64 groups as the cards. The build copies them to `/homes`. The page of a town is drawn from these files, in the build and in the Worker, so it says what the answer says and reads no database. Without the file, the page is drawn from the tables. The same when the file is of another format, or when a line in it, or the line of its school district or its county, isn't complete. The format's name is made from the fields and questions that the reader in `site/src/country/home.ts` expects, so a change gives it a new one by itself.
 
-The answers change only with a site build. After a data publish, build the site again. `npm run check:homes` in `site/` compares 200 places picked by lot with `/answer`.
+The answers change only with a site build. After a data publish, build the site again. `npm run check:homes` in `site/` compares 200 places picked by lot with `/answer`. `npm run check:estimates` asks about every place that has a number with the status `estimated` ([format.md](format.md)). Such a number is told as the publisher's own estimate and with "about", and it stands in no list, in no ranking and beside nobody. The rule is `filledIn` in `mcp/src/unsure.ts`. A payroll that was reported is told without the number of jobs when that number is an estimate.
 
 A page calls something missing only when `/ask` was asked for it and had no answer. `mcp/src/homes.ts` asks for each name under "Not here yet" while it works out the answers, and writes the questions without one into the place's line (`none`). A question that isn't in that list can't be called missing. `npm run check:gaps` reads the page of every place and asks `/ask` again for every fifth of them, at its own address. With `-- all` it asks for every place, which takes about three minutes. It also holds that a number of another body, such as a county that runs the schools, never stands without that body's name.
 
@@ -85,6 +85,20 @@ A page can be read weeks after it was built. So every page about a place goes th
 The Worker also answers 404 to anybody who asks for `/cards/…` or `/homes/…`. It draws pages from these files, and they are as old as the build.
 
 `npm run check:days` draws 200 pages as they will be on later days and looks for anything that is over. `TODAY=2027-01-04 node scripts/serve.mjs` serves the site as it will be on that day.
+
+## Before the next data publish
+
+Two files stand in front of the published data and put wrong answers right: `mcp/src/corrected.ts` for tax rates in Texas, and `mcp/src/bills.ts` for the receipts of towns. They should end by themselves when the right data is there. A reader from another company played such a publish in December 2026, and they didn't in every case. So do these first, in January 2027:
+
+1. **Each correction has to hang on the exact old amount, or on the version of the source it was made for.** Rounded words aren't enough. Today a new rate for Austin of 0.571 would still become "52 cents" on its card, because the old one, 0.574017, was "57 cents" as well (`correctCard`). A new amount for Cameron County of $153,001,000 would still be hidden, because "$153 million" is what the old one said (`heldBack`). This is about all 49 rates and all nine counties.
+2. **The 49 places skip the sentence "We haven't compared it with the county's own" in every year** (`nobodyCompared`). For the rates of 2026 they need it like all others.
+3. **The page of the national answer has the year 2024 written into it** (`held` in `site/src/pages/data/your-place/us/[slug]/[part].json.ts`).
+4. **`billsRight` still changes receipts of another year.** With the year set to 2029 it changed 49 receipts in Illinois, and all 57 that are taken away went although their schools were other ones. The words about homeowners and about the year in which a tax is due (`worded`) don't look at the data at all.
+5. **Publish the right records in the same step:** `tx/taxes` without the 49 rates, and `tx/taxes-corrected` with the 46 that have a paper. The nine counties stay held back until `us/taxes-who-gets-it` has their amounts right, and so does the receipt of all of Texas without them (`wholeState`).
+
+6. **Put the sentence about lead into the data as well.** Too much lead or copper isn't counted as a broken rule, and `site/src/country/lead.ts` says so in front of the published data. It belongs into `leaves_out` in `places/us/results-drinking-water/source.json` and into the first paragraphs of `places/us/answers/is-my-water-safe/page.md`. `npm run check:water` in `site/` asks about every place that has a water system, and looks for a claim about health rules without that sentence.
+
+Then build the site, so that the middle rate and the number of places are counted anew (`site/src/country/near.ts`). Two parts look at exact amounts already: the rows of the database (`seen`) and the rows of the source's own page (`ownRows`).
 
 ## Static files
 

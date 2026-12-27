@@ -1,6 +1,7 @@
 import type { Book } from "./book.ts";
 import type { Databases } from "./data.ts";
-import { teachIn } from "./lookup.ts";
+import { everyHomes } from "./levels.ts";
+import { livedIn, teachIn } from "./lookup.ts";
 import { nothing } from "./steady.ts";
 import { money } from "../../site/src/country/amounts.ts";
 
@@ -74,7 +75,7 @@ export async function charges(env: Databases, b: Book): Promise<Charges | undefi
   const bodies: Body[] = [{ name, id: b.id }];
   const lacks: Lack[] = [];
   const row = (who: string) => r.rows.find((x) => x.name === who);
-  let teach: { id: string; name: string }[] = [];
+  let teach: { id: string; name: string; does?: string | null }[] = [];
   let county: { id: string; name: string } | undefined;
   if (town && state !== "nj") {
     const ids = b.place.county.split("|");
@@ -89,10 +90,11 @@ export async function charges(env: Databases, b: Book): Promise<Charges | undefi
     const both = row(SCHOOLS);
     const cents = (both ?? r.rows.find((x) => teach.some((t) => t.name === x.name)))?.cents;
     // One or two districts are told one by one. More of them share the place, and nobody knows what homes here pay to each.
+    const lived = teach.length === 2 && !both ? await livedIn(env.DB_us, b.id) : undefined;
     if (teach.length === 2 || (teach.length === 1 && !both))
       for (const { id, name: school } of teach) {
         const mine = both ?? row(school);
-        const some = teach.length === 2 && !mine ? true : mine?.some;
+        const some = teach.length === 2 && !mine ? !(lived && everyHomes(lived, id)) : mine?.some;
         bodies.push({ name: school, id, ...(some && { some }) });
       }
     else

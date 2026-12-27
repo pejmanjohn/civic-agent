@@ -5,6 +5,7 @@
    Needs build/*.db and the packages in mcp/.      npm run check:few */
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { spoken } from '../../mcp/src/systems.ts';
 import { at, comparing, find, ready } from './answers.mjs';
 
 if (!ready) { console.error('No packages in mcp/. Run npm ci there first.'); process.exit(1); }
@@ -21,7 +22,7 @@ let answers = 0, words = 0;
 const says = (name) => `the few schools that ${name} runs itself`;
 for (const { id, name, systems } of few) {
   /* A system can have a name of its own, such as Atlantic County Vocational Schools. */
-  const named = (q) => /\bruns? itself\b/.test(q) || systems.some((s) => q.includes(s.replace(/ School$/, ' Schools')));
+  const named = (q) => /\bruns? itself\b/.test(q) || systems.some((s) => q.includes(spoken(s)));
   const first = `This is only about ${says(name)}. School districts run most of the others.`;
   for (const topic of TOPICS) for (const aspect of ASPECTS) {
     const path = `/${id}/ask/${topic}${aspect}`, a = await at(path);

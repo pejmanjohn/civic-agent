@@ -2,6 +2,7 @@
    or its entries, how it is proved, and what was corrected. The format is in docs/format.md. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { ownRows } from '../../../mcp/src/corrected.ts';
 import { rows } from './db.ts';
 import type { RecordId } from './types.ts';
 import { day, num } from './words.ts';
@@ -13,7 +14,7 @@ export interface Measure { record: RecordId | 'about'; label: string; unit: stri
 export interface Headline { asks: string; answers: string }
 export interface Meta { title: string; headline?: Headline; publisher: string; url: string; records: string[]; covers: string; leaves_out: string; retrieved: string; updates?: string; measures?: Record<string, Measure>; year_ends?: string; beside?: string; added_by?: string; none?: string; see?: string; /** The program that brings it up to date every day, such as "legistar". */ adapter?: string; /** What the city calls its council. */ body?: string }
 export interface Shown { says?: string; measure?: string; category?: string; period?: string; doc: string; page?: number; sheet?: string; cell?: string; near?: string; as_printed: string; times?: number; adds_up?: { measure: string; period: string; category?: string } }
-export interface Source { id: string; place: string; name: string; meta: Meta; figures: Row[]; entries: Row[]; notes: Row[]; corrections: Row[]; /** How each member voted, for a council that a program keeps up to date. */ votes: Row[]; proof: { documents?: { id: string; url: string; official?: string; archived?: string }[]; totals?: Shown[]; checks?: Shown[]; words?: { entry: string; doc: string; page?: number; as_printed: string }[] }; big: boolean }
+export interface Source { id: string; place: string; name: string; meta: Meta; /** One that we put right has the old number as `was`. */ figures: Row[]; /** How many are left out, because nobody can settle them. */ withheld: number; entries: Row[]; notes: Row[]; corrections: Row[]; /** How each member voted, for a council that a program keeps up to date. */ votes: Row[]; proof: { documents?: { id: string; url: string; official?: string; archived?: string }[]; totals?: Shown[]; checks?: Shown[]; words?: { entry: string; doc: string; page?: number; as_printed: string }[] }; big: boolean }
 /** votes.csv has one line for each side of a vote, and members.csv who has which number. Here it is one row for each member. */
 function voters(id: string): Row[] {
   const who = new Map((read(id, 'members.csv', csv, []) as Row[]).map((m) => [m.member, m]));
@@ -63,9 +64,11 @@ export function folders(under: string): string[] {
 /** One source, or undefined when it has no folder. */
 export function find(id: string): Source | undefined {
   const at = id.lastIndexOf('/'), meta = read<Meta | undefined>(id, 'source.json', JSON.parse, undefined);
-  return meta && {
+  if (!meta) return undefined;
+  const own = id.startsWith('us/') ? [] : read(id, 'figures.csv', csv, []), figures = ownRows(id, own);
+  return {
     id, place: id.slice(0, at), name: id.slice(at + 1), meta,
-    figures: id.startsWith('us/') ? [] : read(id, 'figures.csv', csv, []), entries: read(id, 'entries.csv', csv, []), notes: read(id, 'notes.json', JSON.parse, []),
+    figures, withheld: own.length - figures.length, entries: read(id, 'entries.csv', csv, []), notes: read(id, 'notes.json', JSON.parse, []),
     corrections: read(id, 'corrections.csv', csv, []), votes: meta.adapter ? voters(id) : [], proof: read(id, 'proof.json', JSON.parse, {}), big: id.startsWith('us/'),
   };
 }

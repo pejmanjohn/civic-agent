@@ -40,8 +40,10 @@ import {
   type Government,
   type Item,
 } from "./wanted.ts";
+import { factsOf, SPENT } from "../../site/src/country/settled.ts";
+import type { Fact, Kind } from "../../site/src/country/types.ts";
 
-export type Spot = Government & { stateName: string | null; home: string | null; facts: string | null };
+export type Spot = Government & { stateName: string | null; home: string | null; facts: string | null; spent: string | null; filled: string | null };
 type Waiting = Pick<Now, "id" | "place" | "name" | "record" | "since" | "pull"> & { step: string };
 /** What somebody asked for. */
 type Want = {
@@ -64,7 +66,7 @@ const ANYWHERE =
 export async function spot(db: D1Database, id: string) {
   return db
     .prepare(
-      `SELECT ${columns},s.name stateName,s.website home,f.json facts FROM places p
+      `SELECT ${columns},s.name stateName,s.website home,f.json facts,${SPENT} FROM places p
       LEFT JOIN places s ON s.id=p.state LEFT JOIN facts f ON f.place=p.pk WHERE p.id=?`,
     )
     .bind(id)
@@ -429,7 +431,7 @@ function random() {
 
 /** One true sentence: the one the place's page opens with. For a state, what it spends or gets done before how many live there. */
 function sentence(place: Spot) {
-  const facts = JSON.parse(place.facts ?? "[]") as { id: string; record: string; say: string }[];
+  const facts = factsOf<Fact>(place, { ...place, kind: place.kind as Kind });
   const fact = facts.find((f) => f.id === "opening" || f.record !== "about") ?? facts[0];
   if (fact) return fact.say;
   if (place.population)

@@ -1,8 +1,8 @@
 // The explorer on the page of a place, from a made-up state. No server and no database.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { address, dayOf, explorer, FORMAT, held, inOrder, kept, linked, MEASURES, middle, PAGES, rank, says, sentence, single, source, under, view, wanted, wideFile } from "../../site/src/country/explore.ts";
 import { begins, comparable } from "../../site/scripts/since.mjs";
-import { address, dayOf, explorer, FORMAT, held, inOrder, kept, middle, PAGES, rank, says, sentence, source, under, view, wanted, wideFile } from "../../site/src/country/explore.ts";
 import { numbersFile } from "../../site/src/country/home.ts";
 import { townSlots } from "../../site/src/country/town.ts";
 
@@ -206,6 +206,24 @@ test("its size is from half as many people to twice as many, and where they are 
   assert.match(sentence(view(small, who(0), { m: "theft-few" }, "2026-12-26", wide)).join(""), /^Police in C0 counted 0 thefts and break-ins in 2025, less than in 9 of 10 cities of its size in the country\.$/);
 });
 
+test("a light has a link only when its own page has that number, too", () => {
+  /* C0 has only five others of its size, so a plain count of it is offered nowhere, and C10 has enough. */
+  const few = { y: ["2025"], by, r: row((i) => [i]) }, f = file({ "tax.city": { ...tax.rows["tax.city"], r: row((i) => (i === 7 ? [null, null, null] : [1, 2, 3])) }, "theft-few.city": few });
+  const counts = view(f, who(10), { m: "theft-few" }, "2026-12-26"), taxes = view(f, who(10), { m: "tax" }, "2026-12-26");
+  assert.deepEqual([linked(f, counts, 12), linked(f, counts, 0)], [true, false]);
+  assert.deepEqual([linked(f, taxes, 0), linked(f, taxes, 7)], [true, false]);
+});
+
+test("its size needs ten others with a number for the same year", () => {
+  /* C10 has only 2024, and everybody else only 2025. */
+  const f = file({ "spend.city": { y: ["2024", "2025"], by, us: 1, worth: [1, 1], r: row((i) => (i === 10 ? [500, null] : [null, 400 + i])) } });
+  assert.deepEqual(view(f, who(10), {}, "2026-12-26").gs.map((g) => g.id), ["state"], "no button leads to a line of one");
+  assert.ok(view(f, who(11), {}, "2026-12-26").gs.some((g) => g.id === "size"));
+  /* A year that nobody of its size shares isn't offered beside them. */
+  const g = file({ "spend.city": { y: ["2023", "2024", "2025"], by, worth: [1, 1, 1], r: row((i) => (i === 10 ? [450, 500, 550] : [null, 400 + i, 410 + i])) } });
+  assert.deepEqual(view(g, who(10), { g: "its-size", mode: "years" }, "2026-12-26").ks, [1, 2]);
+});
+
 test("only the pages that are said to have an explorer have one, and no link leads to any other", () => {
   const f = file({ "tax.city": tax.rows["tax.city"], "tax.county": { y: ["2025"], by, r: { 0: [477] } }, "student.schools": { y: ["2023-24"], by, r: { 0: [9000] } } });
   const has = (id, kind) => /id="numbers"/.test(townSlots({ card: { id, name: "X", kind, state: "wa", county: "", population: 90_000, website: "", squares: { officials: {}, budget: {}, laws: {}, meetings: {}, spending: {}, audits: {}, elections: {} }, leads: [], lit: 0 }, own: { a: [["people", "**900**.", "July 2025", "Census Bureau", "", "", "", ""]], none: [], names: [], state: "Washington" }, today: "2026-12-26", numbers: f }).town);
@@ -298,4 +316,48 @@ test("years from before a changed count don't stand beside the newest one", () =
   assert.deepEqual(comparable(years, ["2020-07-01"]), ["2020-21", "2024-25"], "the marked year is the first of the new ones");
   assert.deepEqual(comparable(years, ["2020-07-01", "2022-07-01"]), ["2024-25"]);
   assert.deepEqual(comparable(years, ["2025-07-01"]), years, "a district that joined after the newest number is in none of them");
+});
+
+test("the word for a group comes from who is in it", () => {
+  const kinds = (letters, i = 3, g = "") => { const v = view({ ...structuredClone(tax), kinds: { city: letters } }, who(i), { g }, "2026-12-26"); return [v.g.of, single(v)]; };
+  assert.deepEqual(kinds("c".repeat(20)), ["cities in Somewhere", "city"]);
+  assert.deepEqual(kinds("v".repeat(20)), ["villages in Somewhere", "village"]);
+  assert.deepEqual(kinds("cv".repeat(10)), ["cities and villages in Somewhere", "place"]);
+  assert.deepEqual(kinds("cv".repeat(10), 3, "south-county"), ["villages in South County", "village"], "every second one is in the south, and those are the villages");
+  assert.deepEqual(kinds("cttvb".repeat(4)), ["cities, towns, villages and boroughs in Somewhere", "place"]);
+  // One in forty says nothing about a group, except on its own page.
+  const many = { ...file({ "tax.city": { ...tax.rows["tax.city"], r: Object.fromEntries(Array.from({ length: 40 }, (_, i) => [i, [1, 2, i]])) } }), kinds: { city: "c".repeat(39) + "v" } };
+  many.places.city = Array.from({ length: 40 }, (_, i) => [`c${i}`, `C${i}`, 5000, 0]);
+  assert.deepEqual([3, 39].map((i) => view(many, who(i), {}, "2026-12-26").g.of), ["cities in Somewhere", "cities and villages in Somewhere"]);
+  // Tensas Parish stands among the counties of the country.
+  const parish = { ...file({ "bill.county": { y: ["2024"], by, us: 1, r: { 0: [221] } } }), kinds: { county: "pp" }, wide: { county: { 0: [1, "bill"] } } }, one = { id: "la/north-county", pool: "county", name: "North County" };
+  const country = { v: FORMAT, places: [["la/north-county", "North County, LA", 4000], ...Array.from({ length: 30 }, (_, i) => [`tx/k${i}`, `K${i} County, TX`, 4000 + i])], kinds: `p${"n".repeat(30)}`, rows: { bill: { y: ["2024"], by, us: 1, r: Object.fromEntries(Array.from({ length: 31 }, (_, i) => [i, [221 + 10 * i]])) } } };
+  assert.equal(sentence(view(parish, one, { g: "wide" }, "2026-12-26", country)).join(""), "The typical property tax bill in North County is $221 a year, the lowest of 31 counties and parishes of its size in the country.");
+});
+
+test("one school system of several never speaks for its county, and two of one name have their county behind it", () => {
+  const f = file({ "student.schools": { y: ["2023-24"], by, r: { 0: [12_000], 1: [17_880], 2: [14_829], 3: [18_267], 4: [22_282], 5: [12_927] } } });
+  f.places.schools.push(["north-county", "Chapel Hill City Schools", 9000, -1], ["north-county/north-county-schools", "North County Schools", 6000, 0], ["schools/w-north-county", "Washington School District, North County", 700, 0], ["schools/w-south-county", "Washington School District, South County", 800, 1], ["south-county", "South County school system", 9000, -1]);
+  const at = (w) => view(f, w, { m: "student" }, "2026-12-26"), north = at({ id: "nc/north-county", pool: "county", name: "North County" }), twin = at({ id: "nc/schools/w-north-county", pool: "schools", name: "Washington School District" });
+  assert.match(sentence(north).join(""), /^Chapel Hill City Schools spends \$17,880 a year on each student/);
+  assert.deepEqual([north.whose, north.label], ["Chapel Hill City Schools", "Chapel Hill City Schools"], "its name stands over the number and at the light, too");
+  assert.match(sentence(at({ id: "nc/south-county", pool: "county", name: "South County" })).join(""), /^The South County school system spends \$12,927 /);
+  assert.match(sentence(twin).join(""), /^Washington School District in North County spends \$18,267 /);
+  assert.deepEqual([twin.whose, twin.label], ["", "Washington School District, North County"]);
+  assert.match(sentence(at({ id: "nc/c4", pool: "city", name: "C4", s: "nc/schools/w-south-county" })).join(""), /^Washington School District in South County spends/);
+});
+
+test("a link leads to the same number, and never to the one of another office", () => {
+  const wide = (own, m = { id: "police" }) => ({ places: [["wa/a", "A, WA", 3000], ["or/b", "B, OR", 3000]], pool: "city", m, rows: { by, y: [], r: {}, ...own } }), f = file({}), to = (v) => [0, 1].map((i) => linked(f, v, i));
+  assert.deepEqual(to(wide({ own: "wa" })), [false, true], "Washington counts officers, and the Census Bureau everybody who works for the police");
+  assert.deepEqual(to(wide({})), [true, true]);
+  assert.deepEqual(to(wide({}, { id: "theft-few", few: true })), [false, false], "nobody knows here whether a page of another state has a plain count");
+});
+
+test("the page says which limit it uses", () => {
+  const note = (id, rows) => source({ m: MEASURES.find((m) => m.id === id), rows: { by, ...rows }, pool: "schools" })[1];
+  assert.match(note("grad", { least: 10 }), /Classes of fewer than 10 students aren’t in it\.$/);
+  assert.match(note("grad", { hides: 1 }), /The state hides the rate of small classes\.$/);
+  assert.equal(note("grad", {}), "Each state sets its own rules for a diploma.", "no limit is known, and none is said");
+  for (const id of ["student", "class"]) assert.match(note(id, {}), /Districts with fewer than 50 students aren’t in it\.$/);
 });

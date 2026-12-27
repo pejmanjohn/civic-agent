@@ -313,6 +313,7 @@ async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loo
     ...(read && { longer_read: read }),
     ...(next && next.name !== "place" && { next }),
     ...(told.source && { source: told.source }),
+    ...(told.report && { report: told.report }),
     ...around(before, s, is),
     ...(!here && {
       place: s.book && {
@@ -418,7 +419,7 @@ async function missing(env: Databases, s: Straight, before: Loose, visit: Visit)
   if (b && m.record && m.record !== "payments")
     visit.ctx.waitUntil(ask(env, visit.address, { place: b.id, record: m.record }));
   const [near, others] = await Promise.all([
-    b && m.near ? closest(env, b.id, m.near, b.system.split(" ")[0]) : undefined,
+    b && m.near ? closest(env, b.id, m.near, b.system) : undefined,
     m.id === s.topic?.id ? theOthers(env, s) : ([] as { t?: Told; b: Book }[]),
   ]);
   const more = others.filter((r): r is Named => !!r.t);

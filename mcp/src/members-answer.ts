@@ -276,7 +276,7 @@ export async function legislatureAt(env: Databases, id: string): Promise<Answer 
   const plain = (name = "") => name.replace(/ "[^"]+"/, "");
   const [said, near] = await Promise.all([
     inLegislature(env, b.place),
-    closest(env, id, "congress", b.system.split(" ")[0]),
+    closest(env, id, "congress", b.system),
   ]);
   const base = {
     more: [

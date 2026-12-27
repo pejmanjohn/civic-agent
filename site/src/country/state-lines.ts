@@ -4,6 +4,7 @@ import { has, load } from '../data.ts';
 import type { PlaceBlock } from '../lib/place.ts';
 import type { Pictured } from './sharepic.ts';
 import type { Fact } from './types.ts';
+import { stateSays } from './unsettled.ts';
 
 export interface Line { slug: string; question: string; say: string }
 /** The ones a neighbor would want first, and what is background last (civic.ts). */
@@ -17,7 +18,7 @@ export function stateLines(id: string): Line[] {
   return ORDER.flatMap((slug) => {
     if (!has(`answers/us/${slug}.json`)) return [];
     const say = Object.values(load<{ places?: Record<string, PlaceBlock> }>(`answers/us/${slug}.json`).places ?? {}).flatMap((b) => b.states?.[id]?.say ?? [])[0];
-    return say ? [{ slug, question: ASK[slug], say }] : [];
+    return say ? [{ slug, question: ASK[slug], say: stateSays(`us/${slug}`, say) }] : [];
   });
 }
 

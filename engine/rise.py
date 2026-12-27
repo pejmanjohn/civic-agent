@@ -151,7 +151,8 @@ class Rise:
         if place["kind"] in ("school", "county"):
             return [("Schools" if place["kind"] == "school" else "County", place["name"], [place["id"]])]
         found = [("City or town", place["name"], [place["id"]])]
-        ids = [i for i in self.made.schools.get(place["id"], []) if i != "others"]
+        # Not where a home has one of two, or where the state has the rates of a corner only: nobody can say then what homes here pay their schools.
+        ids = [] if {"or", "corner"} & set(self.made.schools.get(place["id"], [])) else [i for i in self.made.schools.get(place["id"], []) if i in self.places]
         if ids:
             found.append(("Schools", self.places[ids[0]]["name"] if len(ids) == 1 and ids[0] in self.places else "The school districts", ids))
         county = self.places.get(receipts.most_live().get(place["id"]) or place["county"].split("|")[0])
@@ -379,7 +380,10 @@ def told_rates(r: Rates, name: str, place) -> tuple[str, str]:
     was, now = (f"the {billed(y, place)} bills" if place["state"] in LATER else y for y in (r.was, r.now))
     if r.of == LEVY:
         how = lambda x: "about the same" if abs(x.now / x.was - 1) < SAME else f"{percent(x.now / x.was - 1)} {'more' if x.now > x.was else 'less'}"
-        said = joined([f"{x.name} charged {how(x)} {'in ' + now if place['state'] in LATER else 'for ' + (x.year or now)} {'as' if 'same' in how(x) else 'than'} the year before" for x in r.rows])
+        when = lambda x: "in " + now if place["state"] in LATER else "for " + (x.year or now)
+        said = joined([f"{x.name} charged {how(x)} {when(x)} {'as' if 'same' in how(x) else 'than'} the year before" for x in r.rows])
+        if len(r.rows) > 1 and {(how(x), when(x)) for x in r.rows} == {("about the same", when(r.rows[0]))}:
+            said = f"{joined([x.name for x in r.rows])} each charged about the same {when(r.rows[0])} as the year before"
         return f"{said}.", "That is from everybody together, and new homes pay a part of it."
     change, town = r.change, any(x.part == "City or town" for x in r.rows)
     names = ["its schools" if town and x.part == "Schools" else "the " + x.name[4:] if x.name.startswith("The ") else x.name for x in r.rows]

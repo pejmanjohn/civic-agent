@@ -6,6 +6,8 @@ import { deflateSync } from "node:zlib";
 import { LOOK_UP, day, members, nth, seatId, vacant } from "./congress.ts";
 import { councilsOf } from "./council-answer.ts";
 import type { Databases } from "./data.ts";
+import { grades, groups, forLinks, homesOf, livedOf, ours, upper1, type Lived } from "./levels.ts";
+import { teaching } from "./teach.ts";
 import finders from "./finders.json";
 import { holding, located, roster, whereIs, type Half, type Roster, type Seat } from "./legislature.ts";
 import { today } from "./live.ts";
@@ -147,6 +149,7 @@ type Row = {
   population: number | null;
   facts: string | null;
   spent: string | null;
+  filled: string | null;
 };
 type Fact = Pick<PageFact, "id" | "say" | "short" | "label" | "through" | "trust" | "careful">;
 /** What one of them spends for each resident, and the day its year ended. */
@@ -170,7 +173,7 @@ function local(p: Row): Local {
     lines,
     what:
       p.kind === "school"
-        ? `The school district${p.does === "Elementary Only" ? ", for the lower grades" : p.does === "Secondary Only" ? ", for the upper grades" : ""}`
+        ? ["The school district", grades(p)].filter(Boolean).join(", ")
         : "The " + noun({ id: p.id, kind: p.kind, name: p.name }, p.does),
   };
   if (p.kind === "school") {
@@ -728,12 +731,13 @@ async function at(
     after = NEVER_USED.has(state.id) ? old : newer;
   const line = (d?: string): Codes => (d ? [{ code: d }] : []);
 
-  // A link names a school district only when enough of the town's people live in it.
+  // A link names a school district only when enough of the town's people live in it, so that it never points at a few homes.
   const town =
     others.find((p) => p.kind === "city") ?? others.find((p) => p.kind === "town") ?? county ?? state;
-  const serves = towns[tail(town.id)] ?? [];
+  const serves = mayName(town.id) ?? towns[tail(town.id)] ?? [];
   const told =
-    serves.length > 1 && town.kind !== "county" ? schools.filter((s) => serves.includes(tail(s.id))) : [];
+    // All of the address's districts or none. One name alone would say that the other is one of the small ones.
+    serves.length > 1 && town.kind !== "county" && schools.every((s) => serves.includes(tail(s.id))) ? schools : [];
   const most = names.length && !system ? undefined : largest(bodies);
   return {
     ok: true,
@@ -773,6 +777,13 @@ const sources = (seats: Seats) => [
 
 const PATH = /^(?:\/card)?\/who\/([a-z]{2}(?:\/[a-z0-9-]+)?)((?:\/schools\/[a-z0-9-]+){0,3})(?:\/|\.png)?$/;
 
+/** What we know about a district without a page here: its name. */
+const NO_PAGE = { kind: "school", does: null, facts: null, spent: null, filled: null } as unknown as Row;
+/** The school districts of a town that a link may name, by the ends of their addresses. Nothing where everybody has the same one. */
+function mayName(town: string): string[] | undefined {
+  const rows = teaching(town);
+  return rows.length ? forLinks(rows).map(tail) : undefined;
+}
 /** The same list for a town, without anybody's address. What depends on the address says so. */
 export async function around(
   env: Databases,
@@ -793,7 +804,9 @@ export async function around(
   const alone = town?.kind === "state" && isTerritory(id) && id !== "pr";
   if (!town || !state || !(alone || ["city", "town", "county"].includes(town.kind))) return;
   const serves = town.kind === "county" || alone ? [] : ((await served(env, code))[tail(id)] ?? []);
-  if (picked.some((s) => !serves.includes(s))) return;
+  const rows = town.kind === "county" || alone ? [] : teaching(id), counted = ours(rows) ? rows : undefined;
+  // A link that was passed on earlier still opens.
+  if (picked.some((s) => !serves.includes(s) && !mayName(id)?.includes(s))) return;
   const [{ results: near }, seats, inside, [sits, same_]] = await Promise.all([
     db
       .prepare(
@@ -802,16 +815,17 @@ export async function around(
       .bind(
         JSON.stringify([
           ...town.county.split("|").filter(Boolean),
-          ...serves.map((s) => `${code}/schools/${s}`),
+          ...(counted?.map((d) => d.id).filter(Boolean) ?? serves.map((s) => `${code}/schools/${s}`)),
+          ...picked.map((s) => `${code}/schools/${s}`),
         ]),
       )
       .all<Row>(),
     members(db, town, now),
-    // A county's districts are the ones in our list that touch it.
+    // A county's districts are the ones in our list that touch it, and that teach.
     town.kind === "county"
       ? db
           .prepare(
-            `SELECT ${COLUMNS} JOIN counties c ON c.place=p.pk WHERE c.county=? AND p.kind='school' AND p.active=1 AND p.function LIKE 'Elementary%' ORDER BY p.name`,
+            `SELECT ${COLUMNS} JOIN counties c ON c.place=p.pk WHERE c.county=? AND p.kind='school' AND p.active=1 AND p.function IN ('Elementary Only','Secondary Only','Elementary and Secondary') ORDER BY p.name`,
           )
           .bind(town.pk)
           .all<Row>()
@@ -823,10 +837,12 @@ export async function around(
   ]);
   const counties = near.filter((p) => p.kind === "county"),
     listed = near.filter((p) => p.kind === "school"),
+    // Who lives in which, with the ones that have no page here.
+    lived = counted && livedOf(id, counted, [...near, town].map((p) => ({ ...p, name: called(p.name) })))?.map((d): Row & Lived => (d.id.includes("/schools/") ? d : { ...NO_PAGE, id: "", name: d.name, people: d.people, level: d.level })),
     one = counties.length === 1 ? counties[0] : undefined;
   const exact = picked.length
     ? listed.filter((s) => picked.includes(tail(s.id)))
-    : listed.length === 1
+    : listed.length === 1 && !lived
       ? listed
       : [];
   const pool = exact.length ? [] : town.kind === "county" ? inside : listed;
@@ -836,19 +852,23 @@ export async function around(
     name: `One of ${all.length.toLocaleString("en-US")}`,
     what,
     lines: ["Which one it is depends on the address."],
-    one_of: all.map((p) => ({ id: p.id, name: called(p.name) })),
+    one_of: all.map((p) => ({ id: p.id, name: called(p.name), ...(grades(p) && { grades: grades(p) }) })),
   });
+  const taught = (all: Row[]): Local[] =>
+    (lived && !picked.length ? homesOf(lived) : groups(all)).map(({ of, what, name, lines }) => {
+      const [only] = of;
+      if (of.length > 1) return { ...several("school", what, of), ...(name && { name }), lines };
+      // The others are named in its lines, and each has a page of its own.
+      const others = lived?.filter((d) => d.id && d !== (only as Row) && lines.some((l) => l.includes(d.name))).map((d) => ({ id: d.id, name: d.name })) ?? [];
+      const body = { ...local(only), name: upper1(called(only.name)), ...(others.length && { others }) };
+      return { ...body, lines: [...body.lines, ...lines] };
+    });
   const bodies: Local[] = alone
     ? []
     : [
         local(town),
         ...(one ? [local(one)] : counties.length ? [several("county", "The county", counties)] : []),
-        ...exact.map((s) => local(s)),
-        ...(pool.length === 1
-          ? [local(pool[0])]
-          : pool.length
-            ? [several("school", "The school district", pool)]
-            : []),
+        ...(picked.length ? exact.map((s) => local(s)) : taught(exact.length ? exact : pool)),
       ];
   const system = !exact.length && !pool.length ? await runs(db, [town, ...counties], state) : undefined;
   if (system)

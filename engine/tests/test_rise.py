@@ -249,7 +249,24 @@ class TheTypicalBill(unittest.TestCase):
         self.assertNotIn("school", told(schools={"zz/schools/riverton": odd}, **BILLS)["rise"])
 
 
+    def test_the_schools_rate_is_only_told_where_it_is_everybodys(self):
+        """Bolingbrook heard about the rate of a district with 4% of its land."""
+        rows = years("zz/schools/riverton", 1, 1.2) + years("zz/riverton", 1, 1) + years("zz/oak-county", 1, 1)
+        names = lambda *main: {x["name"] for x in (told(rows=rows, split=SPLIT, main=main, **BILLS)["rise"].get("rates") or {"rows": []})["rows"]}
+        self.assertIn("Riverton Schools", names("zz/schools/riverton"))
+        self.assertIn("Riverton Schools", names("zz/schools/riverton", "stranger"))         # The land says that it is theirs. Only the state's row about the city has another one's rate.
+        for mark in ("or", "corner"):
+            self.assertNotIn("Riverton Schools", names("zz/schools/riverton", mark), mark)
+        good = {2017: 100, 2022: 130, 2024: 150}
+        self.assertNotIn("school", told(schools={"zz/schools/riverton": good}, main=("zz/schools/riverton", "corner"), **BILLS)["rise"])
+
+
 class TheWords(unittest.TestCase):
+    def test_two_that_charge_the_same_as_before_are_told_in_one_breath(self):
+        same = years("zz/riverton", 1000, 1001, "levy") + years("zz/oak-county", 5000, 5002, "levy")
+        self.assertIn("Riverton and Oak County each charged about the same for 2026 as the year before.", told(rows=same, main=(), **BILLS)["say"])
+        self.assertIn("Riverton charged 5% more for 2026 than the year before", told(rows=years("zz/riverton", 1000, 1050, "levy") + years("zz/oak-county", 5000, 5002, "levy"), main=(), **BILLS)["say"])
+
     def test_nobody_is_blamed_and_no_cause_is_given(self):
         says = [told(rows=years("zz/riverton", a, b) + years("zz/schools/riverton", 1, 1.2) + years("zz/oak-county", 1, .9), split=s, **BILLS)["say"] for a, b in ((1, 1), (1, 2), (2, 1)) for s in (SPLIT, None)]
         for say in says:

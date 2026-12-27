@@ -1,3 +1,5 @@
+import { LEAD } from "../../site/src/country/lead.ts";
+
 /* A system that missed its tests can have a clean health record. So a count of health violations never stands alone. */
 const WATER = "us/results-drinking-water/";
 const partner: Record<string, string> = {
@@ -40,7 +42,9 @@ const said = (measure: string, n: number) =>
     ? `${count(n)} ${n === 1 ? "system" : "systems"} with no health violation missed a test, so the record can’t say if ${n === 1 ? "that one" : "those"} met every limit.`
     : `The EPA also lists ${count(n)} ${n === 1 ? "violation" : "violations"} for missed or late tests. Where a test was missed, the record can’t say if the water met the limit.`;
 
-/** What has to be said beside a count of health violations, when there are tests that were missed. */
+/** Every count of broken health rules. */
+const RULES = new Set([...Object.keys(partner), WATER + "may_serve_violations", WATER + "may_serve_open"]);
+/** What has to be said beside a count of health violations: which tests were missed, and that too much lead isn't one. */
 export async function untested(
   db: D1Database,
   place: string,
@@ -48,21 +52,22 @@ export async function untested(
   category: string,
   period: string,
 ): Promise<string | undefined> {
+  if (!RULES.has(measure)) return;
   const other = partner[measure];
-  if (!other) return;
+  if (!other) return LEAD;
   const missed = await db
     .prepare(
       "SELECT value FROM figures WHERE place=(SELECT pk FROM places WHERE id=?) AND measure=(SELECT pk FROM measures WHERE id=?) AND category=? AND period=?",
     )
     .bind(place, other, category, period)
     .first<number>("value");
-  return missed ? said(other, missed) : undefined;
+  return missed ? `${said(other, missed)} ${LEAD}` : LEAD;
 }
 
 /** For a list: a place without violations may only be one that didn't test. */
 export const untestedAll = (measure: string) =>
-  partner[measure]
-    ? `These counts leave out missed tests, so a zero doesn't show clean water. ${partner[measure]} has those.`
+  RULES.has(measure)
+    ? `${partner[measure] ? `These counts leave out missed tests, so a zero doesn't show clean water. ${partner[measure]} has those. ` : ""}${LEAD}`
     : undefined;
 
 /** The water of a county or a state, where many systems serve people. */
@@ -90,6 +95,7 @@ export async function waterIn(db: D1Database, place: string, name: string): Prom
       ? `The EPA lists a health violation at ${broke === all && all > 1 ? "all of them" : count(broke)} from October 2021 to September 2026${open ? `, and at ${open === broke ? (broke === 1 ? "that one" : "all of those") : count(open)} one is still open` : ""}.`
       : "The EPA lists no health violations there from October 2021 to September 2026.",
     unsure ? said("_unsure", unsure) : "",
+    LEAD,
     place.startsWith("tribes/") ? "" : "Give the town for its own system.",
   ]
     .filter(Boolean)

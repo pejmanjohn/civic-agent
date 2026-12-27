@@ -137,6 +137,11 @@ test("in eight minutes there is a council's calendar, and neither its members no
   });
   w.index.sets.push(votes);
   t.after(() => w.index.sets.splice(w.index.sets.indexOf(votes), 1));
+  // Two newcomers at the same moment: the second gets another council while the first is at work.
+  const [early, late] = [loop(w), loop(w)];
+  assert.deepEqual([(await early.ask("&minutes=8")).id, (await late.ask("&minutes=8")).id], ["tx/marfa/meetings", "or/eugene/meetings"]);
+  assert.equal(await loop(w).ask("&minutes=8"), null);
+  for (const one of [early, late]) await w.next("token=" + one.token + "&stop=1");
   const l = loop(w);
   const got = [];
   while (await l.ask("&minutes=8")) got.push(l.got.take);

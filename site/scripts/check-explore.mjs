@@ -7,11 +7,12 @@ import { fork } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { LEAD } from '../src/country/lead.ts';
 import { fixed } from '../src/country/amounts.ts';
-import { address, dayOf, explorer, held, inOrder, measures, middle, MOST, PAGES, sentence, source, ticks, under, view, wanted, when, wideFile } from '../src/country/explore.ts';
+import { address, dayOf, explorer, held, inOrder, linked, measures, middle, MOST, PAGES, sentence, source, ticks, under, view, wanted, when, wideFile } from '../src/country/explore.ts';
 import { homeFile, homeIn } from '../src/country/home.ts';
 
-const homes = resolve(process.env.HOMES ?? join(import.meta.dirname, '../.astro/homes')), only = process.env.ONLY?.split(','), started = performance.now(), today = new Date().toISOString().slice(0, 10);
+const homes = resolve(process.env.HOMES ?? join(import.meta.dirname, '../.astro/homes')), build = resolve(process.env.HOMES_BUILD ?? join(import.meta.dirname, '../../build')), only = process.env.ONLY?.split(','), started = performance.now(), today = new Date().toISOString().slice(0, 10);
 const states = (existsSync(join(homes, 'explore')) ? readdirSync(join(homes, 'explore')) : []).filter((f) => /^\w\w\.json$/.test(f)).map((f) => f.slice(0, 2)).filter((s) => !only || only.includes(s));
 if (!states.length) { console.error('No numbers here. Run node scripts/homes.mjs and node scripts/explore.mjs first.'); process.exit(1); }
 const kept_ = new Map(), read = (f) => kept_.get(f) ?? kept_.set(f, JSON.parse(readFileSync(join(homes, f), 'utf8'))).get(f), bad = new Map(), met = new Map(), alone = new Map(), wrong = (what, line) => (bad.get(what) ?? bad.set(what, []).get(what)).push(line);
@@ -30,6 +31,8 @@ const ASK = { violent: 'crime-rate', theft: 'property-crime-rate', 'violent-few'
 /** Some districts have no pupils of their own, and nothing in the file. */
 const kept_students = (id) => { const f = homeFile(id).replace('/homes/', ''), h = existsSync(join(homes, f)) && homeIn(read(f), id); return h && first(h.a.find((l) => l[0] === 'students')?.[1] ?? '') >= 50 && h.a.some((l) => l[0] === 'class-size' && !h.far?.includes(l[0])); };
 const n = (text) => Number(String(text).replace(/[$,%]/g, '')), esc_ = (text) => text.replace(/[\\^$.*+?()[\]{}|/-]/g, '\\$&'), printed = new WeakMap(), print = (m, rows, i, k) => { let all = printed.get(rows); if (!all) printed.set(rows, (all = [])); const some = (all[k] ??= []); return (some[i] ??= m.f(rows.r[i][k])); }, patterns = new Map(), made = (text) => { let re = patterns.get(text); if (!re) { if (patterns.size > 5000) patterns.clear(); patterns.set(text, (re = new RegExp(`^(?:${text})`))); } return re; }, rows_worth = (rows, k) => rows.worth?.[k] ?? 1;
+/** Its page calls it by its own name. In the lists, two of one name have their county behind it. */
+const plain_ = (file, pool, i) => { const [, name, , c] = file.places[pool][i], county = pool === 'county' ? '' : c >= 0 ? file.places.county[c][1] : /, ([^,]+ County)$/.exec(name)?.[1]; return county && name.endsWith(`, ${county}`) ? name.slice(0, -county.length - 2) : name; };
 /** What no reader may ever see: a value that isn't there, or a hole where a name, a number or an office belongs. */
 const NOTHING = /undefined|\bNaN\b|\bnull\b|Infinity|\[object|<(b|strong|small|h2)(?: [^>]*)?><\/\1>|<p><\/p>/;
 /* Four at once, the largest states first. Each tells what it found, and the first one adds it up. */
@@ -43,8 +46,8 @@ if (!process.send && states.length > RUN) {
 }
 /** No line goes over a year in which the count changed, or another place joined this one. Read again here from the marks: the notes of the data, and registry/changes.csv. */
 function crossed(add) {
-  const root = join(import.meta.dirname, '../..'), us = new DatabaseSync(join(root, 'build/us.db'), { readOnly: true }), year = (p) => Number(p.replace('FY', '').slice(0, 4)), days = [];
-  for (const [m, measure] of [['class', 'services-schools/students'], ['student', 'spending-schools/current'], ['bill', 'about-people-and-homes/property_tax']]) for (const n of us.prepare("SELECT p.id, n.period FROM notes n JOIN places p ON p.pk = n.place WHERE n.kind = 'series_break' AND n.category = '' AND n.measure = (SELECT pk FROM measures WHERE id = ?)").all(`us/${measure}`)) days.push([n.id, m, year(n.period)]);
+  const root = join(import.meta.dirname, '../..'), us = new DatabaseSync(join(build, 'us.db'), { readOnly: true }), year = (p) => Number(p.replace('FY', '').slice(0, 4)), days = [];
+  for (const [m, measure] of [['class', 'services-schools/students'], ['student', 'spending-schools/current'], ['bill', 'about-people-and-homes/property_tax']]) for (const n of us.prepare("SELECT p.id, n.period FROM notes n JOIN places p ON p.pk = n.place WHERE n.kind = 'series_break' AND n.category = '' AND n.measure = (SELECT pk FROM measures WHERE id = ?)").all(`us/${measure}`)) { days.push([n.id, m, year(n.period)]); /* California's spending is divided by a count that was the new one two years earlier. */ if (m === 'class' && n.id.startsWith('ca/')) days.push([n.id, 'student', 2018]); }
   for (const line of readFileSync(join(root, 'registry/changes.csv'), 'utf8').trim().split('\n').slice(1)) { const [day, what, , into] = line.trim().split(','); if (what === 'merge' && into) for (const m of ['class', 'student', 'grad', 'bill', 'tax', 'jobs', 'police']) days.push([into, m, year(day)]); }
   const both = (r, y, from) => r?.some((x, k) => x !== null && year(y[k]) < from) && r.some((x, k) => x !== null && year(y[k]) >= from), files = readdirSync(join(homes, 'explore')).filter((f) => /-\d+\.json$/.test(f)).map((f) => { const d = read(`explore/${f}`); return { f, d, at: new Map(d.places.map((o, i) => [o[0], i])) }; });
   for (const [id, m, from] of days) {
@@ -57,7 +60,9 @@ function crossed(add) {
 }
 /** No number that the Census Bureau estimated itself stands in any file, neither as the place's own nor as one of the others. */
 function estimates(add) {
-  const us = new DatabaseSync(join(import.meta.dirname, '../../build/us.db'), { readOnly: true }), places = Object.fromEntries(states.map((s) => { const { places: p } = read(`explore/${s}.json`); return [s, Object.fromEntries(Object.entries(p).map(([pool, list]) => [pool, new Map(list.map((o, i) => [o[0], i]))]))]; })), wide = readdirSync(join(homes, 'explore')).filter((f) => /-\d+\.json$/.test(f)).map((f) => { const d = read(`explore/${f}`); return { f, rows: d.rows, at: new Map(d.places.map((o, i) => [o[0], i])) }; }), in_ = new Map();
+  /* In the line of places from the whole country, each one's own page has the number, too. */
+  for (const f of readdirSync(join(homes, 'explore')).filter((x) => /-\d+\.json$/.test(x))) { const { places: p, rows } = read(`explore/${f}`), pool = f.split('-')[0]; for (const [m, r] of Object.entries(rows)) for (const i of Object.keys(r.r)) { const id = p[i][0], st = id.slice(0, 2); if (!states.includes(st)) continue; const own = read(`explore/${st}.json`), at = own.places[pool].findIndex((o) => o[0] === id.slice(3)); if (!own.rows[`${m}.${pool}`]?.r[at]) add('a place of the country whose own page has no such number', `${f} ${id} ${m}`); } }
+  const us = new DatabaseSync(join(build, 'us.db'), { readOnly: true }), places = Object.fromEntries(states.map((s) => { const { places: p } = read(`explore/${s}.json`); return [s, Object.fromEntries(Object.entries(p).map(([pool, list]) => [pool, new Map(list.map((o, i) => [o[0], i]))]))]; })), wide = readdirSync(join(homes, 'explore')).filter((f) => /-\d+\.json$/.test(f)).map((f) => { const d = read(`explore/${f}`); return { f, rows: d.rows, at: new Map(d.places.map((o, i) => [o[0], i])) }; }), in_ = new Map();
   for (const w of wide) for (const id of w.at.keys()) (in_.get(id) ?? in_.set(id, []).get(id)).push(w);
   let seen = 0;
   for (const [m, measure, category] of [['student', 'spending-schools/current', ''], ['police', 'services-government-jobs/employees', 'Police'], ['jobs', 'services-government-jobs/full_time', '']]) for (const { id, period } of us.prepare("SELECT p.id, f.period FROM figures f JOIN places p ON p.pk = f.place WHERE f.measure = (SELECT pk FROM measures WHERE id = ?) AND f.category = ? AND f.status = 'estimated'").iterate(`us/${measure}`, category)) {
@@ -71,7 +76,7 @@ function estimates(add) {
 }
 /** The dollars of the first year, too. For the tax bill /ask has both years for every place, and for the others its line through the years, by lot, in the dollars of the last one. */
 async function bothYears(add) {
-  const root = resolve(import.meta.dirname, '../..'), us = new DatabaseSync(join(root, 'build/us.db'), { readOnly: true }), get = new Map(), of = (st) => get.get(st) ?? get.set(st, (() => { const f = read(`explore/${st}.json`); return { ...f, at: Object.fromEntries(Object.entries(f.places).map(([p, list]) => [p, new Map(list.map((x, i) => [x[0], i]))])) }; })()).get(st);
+  const us = new DatabaseSync(join(build, 'us.db'), { readOnly: true }), get = new Map(), of = (st) => get.get(st) ?? get.set(st, (() => { const f = read(`explore/${st}.json`); return { ...f, at: Object.fromEntries(Object.entries(f.places).map(([p, list]) => [p, new Map(list.map((x, i) => [x[0], i]))])) }; })()).get(st);
   let same = 0;
   for (const { id, was, now } of us.prepare("SELECT p.id, r.value ->> '$.rise.bill.was' AS was, r.value ->> '$.rise.bill.now' AS now FROM facts f JOIN places p ON p.pk = f.place, json_each(f.json) r WHERE r.value ->> '$.id' = 'tax-up' AND r.value ->> '$.rise.bill.was' IS NOT NULL AND coalesce(r.value ->> '$.rise.bill.of', p.name) = p.name").iterate()) {
     const st = id.slice(0, 2); if (!states.includes(st)) continue;
@@ -82,7 +87,7 @@ async function bothYears(add) {
   }
   const { at, ready } = await import('./answers.mjs');
   if (!ready) return same;
-  const people = states.includes('wa') && existsSync(join(root, 'build/wa.db')) ? new DatabaseSync(join(root, 'build/wa.db'), { readOnly: true }).prepare("SELECT value FROM figures WHERE government_id = ? AND measure_id = 'wa/about-income-and-inflation/population_april' AND category = '' AND period = ?") : undefined;
+  const people = states.includes('wa') && existsSync(join(build, 'wa.db')) ? new DatabaseSync(join(build, 'wa.db'), { readOnly: true }).prepare("SELECT value FROM figures WHERE government_id = ? AND measure_id = 'wa/about-income-and-inflation/population_april' AND category = '' AND period = ?") : undefined;
   for (const st of states) {
     const f = of(st);
     for (const [m, topic, pool] of [['student', 'per-student', 'schools'], ...(st === 'wa' ? [['tax', 'property-tax', 'city'], ['spend', 'spending', 'city']] : [])]) {
@@ -111,6 +116,7 @@ async function finish(bad_, { compared: c, said: s_, pages: p, files: f, heavies
   process.exit(total ? 1 : 0);
 }
 let compared = 0, said = 0, pages = 0, heaviest = 0, longest = ['', 0];
+const voters = new DatabaseSync(join(import.meta.dirname, '../../build/us.db'), { readOnly: true }).prepare("SELECT f.value FROM figures f WHERE f.measure = (SELECT pk FROM measures WHERE id = ?) AND f.place = (SELECT pk FROM places WHERE id = ?) AND f.period = ? AND f.category = ''");
 /** Every file, also those of places of one size in the whole country. */
 const files = readdirSync(join(homes, 'explore')).filter((f) => f.endsWith('.json') && (/^\w\w\.json$/.test(f) ? states.includes(f.slice(0, 2)) : !process.send || states[0] === 'ak'));
 for (const f of files) {
@@ -123,10 +129,16 @@ for (const f of files) {
     if (!r.y.length || r.y.some((y) => !/^(?:19|20)\d\d(?:-\d\d|-Q[1-4])?$/.test(y))) wrong('a year that isn’t one', `${f} ${name}: ${r.y}`);
     if (!measures.has(name.split('.')[0])) continue;
     for (const [i, one] of Object.entries(r.r)) if (!list?.[i] || one.length !== r.y.length || !one.some((x) => x !== null) || one.some((x) => x !== null && !Number.isFinite(x))) wrong('a row with a hole', `${f} ${name} ${i}: ${JSON.stringify(one)}`);
+    /* A share of voters is made of two counts, and there are two lists to choose from. The file says which one, and the share has to be of that one. */
+    if (name.startsWith('vote.') && !Array.isArray(places)) for (const [i, one] of Object.entries(r.r)) for (const [k, x] of one.entries()) {
+      if (x === null) continue;
+      const id = `${f.slice(0, 2)}/${list[i][0]}`, [count, on] = ['voted', r.active ? 'registered_active' : 'registered'].map((m) => voters.get(`us/elections-run/${m}`, id, r.y[k])?.value);
+      if (!count || !on || Math.abs(x - (100 * count) / on) > 0.06) wrong('a share of other voters than it says', `${id}, ${r.y[k]}: ${x}% of ${r.active ? 'the active ones' : 'everybody registered'}, and it is ${count} of ${on}`);
+    }
   }
 }
 for (const state of states) {
-  const file = read(`explore/${state}.json`), kept = new Map(), tails = Object.fromEntries(Object.entries(file.places).map(([p, list]) => [p, new Map(list.map((x, i) => [x[0], i]))]));
+  const file = read(`explore/${state}.json`), kept = new Map(), shows = new Map(), tails = Object.fromEntries(Object.entries(file.places).map(([p, list]) => [p, new Map(list.map((x, i) => [x[0], i]))]));
   for (const name of readdirSync(join(homes, state))) for (const id of Object.keys(kept.set(name, read(`${state}/${name}`)).get(name).places)) {
     const h = homeIn(kept.get(name), id);
     if (!h) continue;
@@ -148,20 +160,33 @@ for (const state of states) {
     if (/^\w\w\/[^/]+$/.test(id) && tails.county.has(id.slice(3)) && tails.schools.has(id.slice(3))) { const [pupils, people] = ['students', 'people'].map((ask) => first(h.a.find((l) => l[0] === ask)?.[1] ?? '')); if (pupils / people < 0.03) wrong('a county that runs only a few schools', id); }
     const pool = POOL(id, file);
     if (!pool) { if (!h.state || !id.includes('/')) continue; wrong('a place that isn’t there', id); continue; }
-    if (pool === 'county' || pool === 'schools') continue;
-    const html = explorer(file, { id, pool, name: file.places[pool][tails[pool].get(id.slice(3))][1], s: h.s, c: h.c }, today, () => true);
-    pages++; heaviest = Math.max(heaviest, html.length);
+    if (!PAGES.includes(pool)) continue;
+    const html = explorer(file, { id, pool, name: plain_(file, pool, tails[pool].get(id.slice(3))), s: h.s, c: h.c }, today, () => true, pool === 'schools' ? 'schools' : 'hall');
+    pages++; heaviest = Math.max(heaviest, html.length); shows.set(`${pool} ${id.slice(3)}`, new Set([...html.matchAll(/ data-m="([\w-]+)"/g)].map(([, m]) => m)));
     /* A rate's tile has the same day as its sentence, also when it is the one that is open. */
     const sales = file.rows[`sales.${pool}`], quarters = sales?.r[tails[pool].get(id.slice(3))], tile = / data-m="sales".*?<strong>([^<]*)<\/strong> <small>([^<]*)<\/small><\/span><small class="ex-span">([^<]*)</.exec(html);
     if (quarters || tile) { const now = quarters.findLastIndex((x, k) => x !== null && `${sales.y[k].slice(0, 4)}-${String(Number(sales.y[k].slice(6)) * 3 - 2).padStart(2, '0')}-01` <= today), coming = /^from \w+ 1$/; if (now < 0 ? !coming.test(tile[2]) || !coming.test(tile[3]) : n(tile[1]) !== quarters[now] || coming.test(tile[2]) || coming.test(tile[3])) wrong('a tile without its day', `${id}: ${tile.slice(1).join(' | ')}`); }
     /* Where a link leads to somebody's view, their page has one. */
     if (!html && PAGES.includes(pool) && Object.entries(file.rows).some(([name, r]) => name.endsWith(`.${pool}`) && !name.includes('-few') && r.r[tails[pool].get(id.slice(3))])) wrong('a page without an explorer', id);
+    const listed = /<b>(Active registered|Registered) voters<\/b>/.exec(html)?.[1], active = Object.entries(file.rows).some(([name, r]) => name.startsWith('vote.') && r.active);
+    if (listed && (listed === 'Active registered') !== active) wrong('voters by another name than what was counted', `${id}: ${listed} voters`);
     if (NOTHING.test(html)) wrong('a page', `${id}: ${new RegExp(`.{0,40}(?:${NOTHING.source}).{0,40}`).exec(html)?.[0]}`);
   }
+  /* A light has a link only when its own page shows the same number. */
+  const tried = new Set();
+  for (const [pool, list] of Object.entries(file.places)) for (const [i_, [tail]] of list.entries()) {
+    const id = `${state}/${tail}`, who = { id, pool, name: plain_(file, pool, i_) };
+    for (const m of held(file, who)) {
+      const v = view(file, who, { m: m.id }, today), name_ = `${m.id}.${v.pool}`;
+      if (tried.has(name_) || v.g.id === 'wide') continue;
+      tried.add(name_);
+      for (const i of Object.keys(v.rows.r).map(Number)) { const end = v.places[i][0], page = ['city', 'town', 'county', 'schools'].map((p) => shows.get(`${p} ${end}`)).find(Boolean); if (linked(file, v, i) !== (PAGES.includes(v.pool) && !!page?.has(m.id))) wrong('a link that leads to a page without this number, or none to one that has it', `${state}/${end} ${m.id}`); }
+    }
+  }
   /* Every number of every place, beside every group, in the line and through the years. */
-  for (const [pool, list] of Object.entries(file.places)) for (const [tail, name, size] of list) {
+  for (const [pool, list] of Object.entries(file.places)) for (const [i_, [tail, , size]] of list.entries()) {
     const id = `${state}/${tail}`; if (pool === 'schools' && !tail.startsWith('schools/')) continue;
-    const h = homeIn(kept.get(homeFile(id).split('/').at(-1)), id), who = { id, pool, name, s: h?.s, c: h?.c };
+    const h = homeIn(kept.get(homeFile(id).split('/').at(-1)), id), who = { id, pool, name: plain_(file, pool, i_), s: h?.s, c: h?.c };
     for (const m of held(file, who)) {
       const plain = view(file, who, { m: m.id }, today), { gs } = plain;
       for (const { id: g } of gs) {
@@ -192,8 +217,9 @@ function one(v, who, size, wide, file) {
   /* Whom it stands beside, and whose number it is. */
   if (g.id === 'wide' || g.id === 'size') { const far = g.idx.filter((i) => i !== me && (v.places[i][2] < v.places[me][2] / 2 || v.places[i][2] > v.places[me][2] * 2)); if (far.length) no('its size, and it isn’t', `${far.length} of ${g.idx.length}`); if (g.idx.length < 11) no('fewer than ten others of its size', `${g.idx.length - 1}`); }
   if (wide && g.id !== 'wide') no('a button that leads nowhere');
+  if ((g.id === 'wide' || g.id === 'size') && !g.idx.some((i) => i !== me && x(i) !== null)) no('a year without anybody else of its size');
   const other = (wide ? v.places[me][0].slice(3) : v.places[me][0]) !== who.id.slice(3);
-  if (other && !(v.whose && v.label === v.whose && text.toLowerCase().includes(v.whose.toLowerCase()) && v.whose.toLowerCase() !== who.name.toLowerCase())) no('somebody else’s number under this name');
+  if (other && !(v.whose && v.label === v.whose && text.toLowerCase().includes(v.whose.toLowerCase().replace(/, ([^,]+)$/, ' in $1')) && v.whose.toLowerCase() !== who.name.toLowerCase())) no('somebody else’s number under this name');
   if (m.id === 'bill') { const all = g.idx.map((i) => x(i)).filter((q) => q !== null).sort((p, q) => p - q), pair = [all[(all.length - 1) >> 1], all[all.length >> 1]], mid = middle(v, k); if (mid !== null && (pair[0] >= MOST) !== (pair[1] >= MOST)) no('a middle that nobody counted', `${mid} between ${pair}`); }
   /* Everybody else with a number for this year: below, above, or the same. */
   let less = 0, more = 0, same = 0; const shown = paid(mine), off = (i) => (rows.m ? Math.hypot(rows.m[i]?.[k] ?? 0, rows.m[me]?.[k] ?? 0) : 0);
@@ -213,7 +239,8 @@ function one(v, who, size, wide, file) {
     else if ((c = eat(`, (more|less) than in (\\d) of 10 ${of}\\.`))) { if (others < 10 || !share(c[1] === 'more' ? less : more, c[2])) no('more than was counted', `${less} less, ${same} the same, ${more} more`); }
     else if ((c = eat(`, (more|less) than in (\\d+) of the other (\\d+) ${of}\\.`))) { if (Number(c[2]) !== (c[1] === 'more' ? less : more) || Number(c[3]) !== others) no('more than was counted', `${less} less, ${same} the same, ${more} more`); }
     else if ((c = eat(`, close to the middle of ([\\d,]+) ${of}\\.`))) { if (n(c[1]) !== others + 1 || share(less, 6) || share(more, 6)) no('the middle, and it isn’t', `${less} less, ${same} the same, ${more} more`); }
-    else if (!eat('\\.') || others) no('words that nobody checks', rest);
+    /* Nobody is told that no broken rule is less than elsewhere. See src/country/lead.ts. */
+    else if (!eat('\\.') || (others && !(m.id === 'water' && mine === 0))) no('words that nobody checks', rest);
   };
   if (m.id === 'sales') {
     const from_ = (q) => `${q.slice(0, 4)}-${String(Number(q.slice(6)) * 3 - 2).padStart(2, '0')}-01`, now = y.findLastIndex((q, j) => x(me, j) !== null && from_(q) <= today), coming = from_(y[k]) > today, day = dayOf(y, ks, k, today), jan = 'January 1|April 1|July 1|October 1', the = '¤';
@@ -257,6 +284,7 @@ function one(v, who, size, wide, file) {
   }
   /* What stands under it. Who rose less has to have risen, and who fell less has to have fallen. */
   rest = below.replaceAll(g.of, '§'); let c;
+  if (m.id === 'water') { if (!rest.startsWith(LEAD)) no('broken rules without a word about lead'); rest = rest.slice(LEAD.length).trimStart(); }
   if ((c = eat(`(After inflation, it|It) ((?:rose|fell)[a-z, ]*?|stayed the same[a-z, ]*?) in (?:all ([\\d,]+) other|(\\d) of 10|(\\d) of the other (\\d)) ${of}(?: that had 20 (?:workers|officers|police jobs) or more in ${esc_(y[from])})?\\.`)) || (c = eat(`That is an ordinary change among ([\\d,]+) ${of}(?: that had 20 (?:workers|officers|police jobs) or more in ${esc_(y[from])})?\\.`))) {
     const change = (i) => { const p = x(i, from), q = x(i); return p === null || q === null || (m.rate && (rows.c[i][from] ?? 0) < 20) || (m.how === '%' && p <= 0) ? undefined : !m.money && print(m, rows, i, from) === print(m, rows, i, k) ? 0 : m.how === 'to' ? q - p : (q * rows_worth(rows, k)) / (p * rows_worth(rows, from)) - 1; }, me_ = change(me), all = g.idx.filter((i) => i !== me).map(change).filter((q) => q !== undefined);
     /* Two changes that differ only in how a computer rounds are the same one. */ const over_ = (p, q) => p - q > 1e-9, IS = { 'rose more': (q) => me_ > 0 && over_(q, me_), 'rose less': (q) => over_(q, 0) && over_(me_, q), rose: (q) => over_(q, 0) && me_ <= 0, 'fell more': (q) => me_ < 0 && over_(me_, q), 'fell less': (q) => over_(0, q) && over_(q, me_), fell: (q) => over_(0, q) && me_ >= 0, 'stayed the same': (q) => Math.abs(q) < 1e-9 };

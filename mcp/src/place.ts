@@ -1,5 +1,6 @@
 import { dayAt, termDay } from "../../site/src/country/seats.ts";
 import { withoutPayOfOne } from "./alone.ts";
+import { heldRow } from "./corrected.ts";
 import { cardFor } from "./cards.ts";
 import { immediate, paired, stateRank } from "./questions.ts";
 import { early } from "./own-spending.ts";
@@ -33,7 +34,7 @@ import { councilRecord, placeInCouncil } from "./council.ts";
 import { itemOn, taxQuestion, taxRules } from "./taxes.ts";
 import { both, inLegislature, legislature } from "./legislature.ts";
 import { nothing as gone } from "./steady.ts";
-import { told as toldOf, unsureLine } from "./unsure.ts";
+import { filledIn, told as toldOf, unsureLine } from "./unsure.ts";
 import { background, factId } from "../../site/src/country/civic.ts";
 import { factsOf, SPENT } from "../../site/src/country/settled.ts";
 
@@ -240,6 +241,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
         population_year: string;
         facts: string | null;
         spent: string | null;
+        filled: string | null;
         stateName: string;
       }>(),
   ]);
@@ -342,7 +344,7 @@ export async function readPlace(env: Databases, id: string, query = "", record?:
   const national = withoutPayOfOne(numbers.results, (f) => f.measure_id)
     .filter(
       (f) =>
-        !f.measure_id.includes("/margin_") && (!f.category || words(f.category).some((t) => terms.has(t))),
+        !f.measure_id.includes("/margin_") && !heldRow(id, f) && (!f.category || words(f.category).some((t) => terms.has(t))),
     )
     .filter((f) => !filter || !record || f.record === record)
     .filter((f) => !facts.length || !/police|cops/i.test(query) || /police|sheriff/i.test(evidence(f)))
@@ -601,7 +603,7 @@ function answers(report: Report, record: string | undefined, query = "") {
   // What the Census Bureau filled in describes places like this one, so it is never the answer about this one.
   const counted = national.filter(
     (f) =>
-      !(f.status === "estimated" && /^us\/(?:spending-governments|services-)/.test(f.measure_id)) &&
+      !filledIn({ measure: f.measure_id, status: f.status }) &&
       !unsureLine(f.measure_id, f.category, report.place.kind),
   );
   return { exact, fact, number: counted.at(0), any: !!fact || national.length > 0 };

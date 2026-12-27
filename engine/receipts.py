@@ -69,7 +69,7 @@ def whose(category):
 # For the national table: who publishes each state's part, the page for people, and what a homeowner there should know. A
 # state's own folder says the first two in its source.json.
 STATES = {
-    "mi": (None, None, "It is for a home the owner lives in. Community colleges are with the schools."),
+    "mi": (None, None, "Community colleges are with the schools."),
     "co": ("Colorado Division of Property Taxation", "https://dpt.colorado.gov/annual-reports", "School tax is on more of a home’s value than other taxes, so a home pays the schools a little more than this."),
     "fl": ("Florida Department of Revenue", "https://floridarevenue.com/property/Pages/DataPortal.aspx", "Part of the value of a home you live in is taxed only for schools, so a home pays the schools more of its bill than this."),
     "il": ("Illinois Department of Revenue", "https://tax.illinois.gov/research/taxstats/propertytaxstatistics.html", ""),
@@ -102,7 +102,12 @@ OWN_PAGE = {
     "ca/sacramento-county": ("Sacramento County Assessor", "https://assessor.saccounty.gov/us/en/annual-reports.html",
                              "It’s the basic 1% tax, as the county counts it. School bonds come on top."),
 }
-PLURAL = {"Schools", "Special districts", "Townships", "City halls", "Counties"}
+PLURAL = {"Schools", "Special districts", "Townships", "City halls", "Cities and towns", "Counties"}
+# In these states a town's rates are those of a home with its owner in it. In South Dakota the schools charge a rented home nearly half more, in Vermont a rented home has another
+# school rate, in Michigan it pays a tax for the schools that the owner's is free of, and in Arizona the state pays a part of an owner's school tax.
+OWNED = {"az", "mi", "sd", "vt"}
+# "2023 Pay 2024": the tax has the name of the year in which it is charged, and it is due in the next one.
+DUE_NEXT = {"sd"}
 # What the state's average bill leaves out or has taken off already, from the words of its own table.
 # Illinois prints one average home for each township, and taxes it at the rates of every city there. Half its cities share theirs.
 SHARED_HOME, SAME_HOME = {"il"}, 1.25
@@ -160,7 +165,7 @@ def splits(folders, before=None):
             for place, split in here.items():
                 if split["parts"]:
                     found.setdefault(place, split)
-    return found
+    return {place: split for place, split in found.items() if place not in wrong_cents()}
 
 
 def boards(jobs, whole=None) -> str:
@@ -237,7 +242,7 @@ def answered():
 def spoken(name):
     """A line's name inside a sentence. A county keeps its capital."""
     lower = name[0].lower() + name[1:]
-    return "the community college" if name == "Community college" else "the state school tax" if name == "State school tax" else lower if name in ("Schools", "City halls", "Special districts", "State school tax", "The state", "The township", "Townships") else name
+    return "the community college" if name == "Community college" else "the state school tax" if name == "State school tax" else lower if name in ("Schools", "City halls", "Special districts", "State school tax", "The state", "The township", "Townships", "Cities and towns") else name
 
 
 @lru_cache(maxsize=1)
@@ -250,9 +255,16 @@ def most_live():
     return {place: county for place, (_, county) in most.items()}
 
 
+@lru_cache(maxsize=1)
+def wrong_cents() -> dict[str, list]:
+    """The cities whose row in Illinois's table has the school rate of another district, so that the cents of a receipt would be wrong: registry/main_schools.py works them out again.
+    They have the receipt of their county until the figures have the right rate."""
+    return json.loads((ROOT / "registry" / "receipts-off.json").read_text(encoding="utf-8"))
+
+
 def main_schools() -> dict[str, list[str]]:
     with (ROOT / "registry" / "main-schools.tsv").open(encoding="utf-8", newline="") as f:
-        return {r["place"]: r["schools"].split("|") + ["others"] * bool(r["others"]) for r in csv.DictReader(f, delimiter="\t")}
+        return {r["place"]: r["schools"].split("|") + [mark for mark in [{"Y": "others"}.get(r["others"], r["others"])] if mark] for r in csv.DictReader(f, delimiter="\t")}
 
 
 class Receipts:
@@ -307,9 +319,11 @@ class Receipts:
         ids = self.schools.get(place["id"], [])
         named = [self.places[s]["name"] for s in ids if s in self.places]
         short = [re.sub(r"\b(Community (Unit|Consolidated)|Consolidated|Independent|Unified|Public|Local|City) (?=School|District)", "", n) for n in named]
-        if not named or len(" and ".join(short)) > 62:
+        # For some cities Illinois has only the rate of a district that has a corner of it, or none of it. Neither that one nor the city's own fits beside the amounts.
+        if not named or len(" and ".join(short)) > 62 or {"corner", "stranger"} & set(ids):
             return "The school districts here"
-        return " and ".join(short) + (". Some homes are in another district" if "others" in ids else "")
+        # Excelsior Township in Michigan is half in one district and half in another. A home there pays one of them.
+        return f"{short[0]} or {short[1]}, by address" if "or" in ids else " and ".join(short) + (". Some homes are in another district" if "others" in ids else "")
 
     def line(self, place, category):
         """What a line is called, and who gets it."""
@@ -320,7 +334,8 @@ class Receipts:
         if category == "City or town":
             if place["id"] in ALSO_COUNTY:
                 return "City hall", "It is also the county"
-            return self.hall(place) if town else ("City halls", "All the cities and towns in the county")
+            # Minnesota's table has one column for both.
+            return self.hall(place) if town else ("Cities and towns", "All of them in the county") if state == "mn" else ("City halls", "All the cities and towns in the county")
         if category == "Schools":
             who = self.school_name(place) if town else "All the school districts in the county"
             return "Schools", ("A state tax. Each town has its own rate" if state == "vt" else who)
@@ -395,9 +410,15 @@ class Receipts:
             small, how = "Out of every $100 of property tax here. Yours can differ.", f"This is how the property tax charged here in {year} divides."
         if hall is not None and not amounts[hall]:
             how += f" The table itself has a zero for {who[0].lower() + who[1:]}."
+        owned, due = town and state in OWNED, str(int(year) + 1) if state in DUE_NEXT else ""
+        if owned:
+            small = "An estimate if the owner lives there. Yours can differ." if total else "Out of every $100 if the owner lives there. Yours can differ."
+            how += " It is for a home the owner lives in."
+        if due:
+            how += f" The tax for {year} is due in {due}."
         return dict(of="town" if town else "county", total=paid and round(total) if total else 100,
                     each=("a year, for an average home in this area" if state in SHARED_HOME else "a year, for the average home") if bill and town else "a year, for the typical home" if total else "of property tax",
-                    **({"estimate": True} if guess else {}), lines=lines, foot=foot, small=small, how=" ".join([how, note]).strip(), by=by, year=year, source=split["source"], url=url)
+                    **({"estimate": True} if guess else {}), lines=lines, foot=foot, small=small, how=" ".join([how, note]).strip(), by=by, year=year, **({"due": due} if due else {}), source=split["source"], url=url)
 
     def fact(self, place):
         """The receipt as one more fact of the place, with the words that the MCP and the question box say."""
@@ -406,17 +427,19 @@ class Receipts:
             return None
         lines, where = slip["lines"], ("the " if re.match("(Town|Village|City) of ", place["name"]) else "") + place["name"]
         hall = next((l for l in lines if l.get("hall")), lines[0])
-        guess, year = slip.get("estimate"), slip["year"]
-        by_rates = f", by the rates of {year}" if self.splits[place["id"]].get("rates") else f", going by what was charged in {year}"
+        guess, year, due = slip.get("estimate"), slip["year"], slip.get("due")
+        by_rates = f", by the rates of {year}{f' for the tax due in {due}' if due else ''}" if self.splits[place["id"]].get("rates") else f", going by what was charged in {year}"
         rest = [f"{spoken(l['name'])} {('get' if l['name'] in PLURAL else 'gets') if guess else 'got'} {l['cents']}" for l in lines if l is not hall and l["cents"]]
         others = (", ".join(rest[:-1]) + " and " + rest[-1] if len(rest) > 1 else rest[0] if rest else "").strip()
         others = f" {others[0].upper()}{others[1:]}." if others else ""
         got, _, schools = slip["foot"][:-1].partition(", and ")
-        by_when = (by_rates if guess else f" in {year}") + (", and it runs the schools too" if schools else "")
-        say = f"{got} of the property tax in {where}{by_when}." if len(lines) == 1 else f"{got}{' of' if hall['amount'] else ' of the'} property tax {('charged there' if hall['name'] == place['name'] else f'charged in {where}') if slip['of'] == 'county' else f'in {where}'}{by_when}.{others}"
+        tax = "a homeowner’s property tax" if slip["of"] == "town" and place["state"] in OWNED else "property tax"
+        by_when = (by_rates if guess else f" for {year}, due in {due}" if due else f" in {year}") + (", and it runs the schools too" if schools else "")
+        the = "" if tax != "property tax" else "the "
+        say = f"{got} of {the}{tax} in {where}{by_when}." if len(lines) == 1 else f"{got} of {'' if hall['amount'] else the}{tax} {('charged there' if hall['name'] == place['name'] else f'charged in {where}') if slip['of'] == 'county' else f'in {where}'}{by_when}.{others}"
         cent = f"{hall['cents']} cent{'' if hall['cents'] == 1 else 's'}"
         return dict(id="receipt", record="taxes", question=f"Where does property tax go in {where}?", say=say, lead=len(say) - len(others), short=cent,
-                    label=f"of every property tax dollar went to {hall['name'][0].lower() + hall['name'][1:] if hall.get('hall') and slip['of'] == 'town' else hall['name']}, {slip['year']}",
+                    label=f"of {'every property tax' if tax == 'property tax' else tax} dollar went to {hall['name'][0].lower() + hall['name'][1:] if hall.get('hall') and slip['of'] == 'town' else hall['name']}, {year}{f', due in {due}' if due else ''}",
                     source=slip.pop("source"), by=slip["by"], url=slip["url"], through=f"{number(slip['year'])}-12-31", topic="housing", receipt=slip)
 
 
@@ -468,11 +491,11 @@ def whole_states(db, made):
         shares, paid = cents(amounts, hall), dollars(amounts, 100, .01)
         lines = [dict(name=names[k][0], who=names[k][1] + ". They pay for the schools too" * pays.get(k, False), amount=a, cents=c, **({"hall": True} if i == hall else {}))
                  for i, ((k, _), c, a) in enumerate(zip(rows, shares, paid))]
-        foot = f"{halls} got {shares[hall]} cents of every dollar."
+        foot, due = f"{halls} got {shares[hall]} cents of every dollar.", str(int(year) + 1) if state in DUE_NEXT and source_id != CENSUS else ""
         rest = [f"{'the ' * (l['name'] == 'State school tax')}{l['name'][0].lower() + l['name'][1:]} got {l['cents']}" for l in lines if not l.get("hall")]
-        say = f"{foot[:-1]} of property tax in {name} in {year}." + (f" {rest[0][0].upper()}{rest[0][1:]}{''.join(', ' + r for r in rest[1:-1])}{' and ' + rest[-1] if len(rest) > 1 else ''}." if rest else "")
-        slip = dict(of="state", total=100, each="of property tax", lines=lines, foot=foot, small="All property tax in the state. One town can be very different.", how=f"{small} Homes, stores and farms all pay it. {note}".strip(), by=by, year=year, url=url)
-        facts[place["id"]] = dict(id="receipt", record="taxes", question=f"Where does property tax go in {name}?", say=say, short=f"{shares[hall]} cents", label=f"of every property tax dollar went to {halls[0].lower() + halls[1:]}, {year}",
+        say = f"{foot[:-1]} of property tax in {name} {f'for {year}, due in {due}' if due else f'in {year}'}." + (f" {rest[0][0].upper()}{rest[0][1:]}{''.join(', ' + r for r in rest[1:-1])}{' and ' + rest[-1] if len(rest) > 1 else ''}." if rest else "")
+        slip = dict(of="state", total=100, each="of property tax", lines=lines, foot=foot, small="All property tax in the state. One town can be very different.", how=" ".join(filter(None, [small, "Homes, stores and farms all pay it.", due and f"The tax for {year} is due in {due}.", note])), by=by, year=year, **({"due": due} if due else {}), url=url)
+        facts[place["id"]] = dict(id="receipt", record="taxes", question=f"Where does property tax go in {name}?", say=say, short=f"{shares[hall]} cents", label=f"of every property tax dollar went to {halls[0].lower() + halls[1:]}, {year}{f', due in {due}' if due else ''}",
                                   source=source_id, by=by, url=url, through=f"{year}-12-31", topic="housing", receipt=slip)
     return facts
 

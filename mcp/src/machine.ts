@@ -19,7 +19,7 @@ export async function machineCard(env: Databases, id: string) {
     LEFT JOIN facts t ON t.place=p.pk WHERE p.id=?`,
     )
     .bind(id)
-    .first<{ pk: number; facts: string | null; spent: string | null }>();
+    .first<{ pk: number; facts: string | null; spent: string | null; filled: string | null }>();
   if (!row) return;
   const sourceIds = Object.values({ ...card.squares, about: card.about }).flatMap((s) => s.sources ?? []);
   const counties = card.kind === "county" ? [id] : card.county.split("|").filter(Boolean);

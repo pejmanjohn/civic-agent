@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { behind, measures } from '../src/country/explore.ts';
 import { chrome, PHONE } from './chrome.mjs';
 
-const asked = process.argv.slice(2).filter((a) => a.startsWith('/')), pages = asked.length ? asked : ['/wa/seattle', '/wa/mercer-island', '/oh/dayton', '/mo/lupus', '/oh/ada', '/mo/marthasville'], bad = [], started = performance.now();
+const asked = process.argv.slice(2).filter((a) => a.startsWith('/')), pages = asked.length ? asked : ['/wa/seattle', '/wa/mercer-island', '/oh/dayton', '/mo/lupus', '/oh/ada', '/mo/marthasville', '/oh/washington-township-montgomery-county', '/nc/chapel-hill'], bad = [], started = performance.now();
 let base = process.env.BASE, server;
 if (!base) {
   const port = await new Promise((done) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port: p } = s.address(); s.close(() => done(p)); }); });

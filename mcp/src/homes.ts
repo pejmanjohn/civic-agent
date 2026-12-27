@@ -1,9 +1,11 @@
 import { percent, usd } from "./asks.ts";
 import { open, type Book } from "./book.ts";
 import type { Databases } from "./data.ts";
-import { mainCounty, normalize, teachIn } from "./lookup.ts";
+import { toldAll } from "./levels.ts";
+import { livedIn, mainCounty, normalize, teachIn } from "./lookup.ts";
 import { spokenOf } from "./spoken.ts";
-import { askOf, schools, tell, type Told } from "./straight.ts";
+import { teaching } from "./teach.ts";
+import { askOf, besideItsOwn, schools, tell, type Told } from "./straight.ts";
 import { CAREFUL } from "../../site/src/country/checked.ts";
 import { lastOf } from "../../site/src/country/seats.ts";
 import { answerAt, type Answer } from "./answer.ts";
@@ -174,8 +176,17 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
   const b = await open(env, id);
   if (!b) return;
   // A city or a county that runs its schools keeps them under a name of their own.
-  const systems = [...b.rows.figures.keys()].some((k) => /^services-schools\/students\|./.test(k));
-  const taught = systems ? await open(env, id, "*") : undefined;
+  const systems = (of: Book) => [...of.rows.figures.keys()].filter((k) => /^services-schools\/students\|./.test(k)).length;
+  const town = ["city", "town"].includes(b.kind);
+  const run = town || b.kind === "county" ? await schools(env, b).catch(() => undefined) : undefined;
+  // Where a county has several systems and another one than its largest runs the schools here, as in Asheville or Hillsborough, the answers are that one's and stand on this page.
+  const theirs = town && run && run.id !== id && run.city ? await open(env, run.id, run.city) : undefined;
+  const apart = theirs && !theirs.main ? theirs : undefined;
+  const taught = apart ?? (systems(b) ? await open(env, id, "*") : undefined);
+  // Where people live in more than one district, the page says it in the words of /ask, and names them all.
+  const lived = town && teaching(id).length && !run ? await livedIn(env.DB_us, id) : undefined;
+  const shared = lived ? toldAll(called(b.place.name), lived) : town && teaching(id).length ? (run?.id === id ? await besideItsOwn(env, b) : run?.say) : undefined;
+  const whole = b.kind === "county" && systems(b) > 1 && !b.few ? taught : undefined;
   const a: Lit[] = [];
   const first = new Map<string, Told | undefined>();
   let soon: Soon | undefined;
@@ -213,7 +224,8 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
       [told.word, told.say].filter(Boolean).join(" "),
       told.as_of ?? "",
       spokenOf(told.source?.name ?? ""),
-      wide.exec(told.line ?? "")?.[1] ?? (await ofState(env, book, told)),
+      // An estimate describes places like this one, so it is held against nothing.
+      told.soft ? "" : (wide.exec(told.line ?? "")?.[1] ?? (await ofState(env, book, told))),
       // Only a number that somebody has confirmed may stand under a building.
       told.unchecked ? "" : (divided.exec(told.line ?? "")?.[1] ?? ""),
       // How often it is wrong, or for a confirmed total what it is for each resident and what is in it, in the answer's words.
@@ -221,7 +233,9 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
         ? (doubt.exec(told.line ?? "")?.[0].trim() ?? "Nobody has checked that number.")
         : ask === "spending" && divided.test(told.line ?? "")
           ? inside(told.line!)
-          : "",
+          : told.soft
+            ? (sentences(told.line ?? "")[0] ?? "")
+            : "",
       lasts.filter(Boolean).toSorted()[0] ?? "",
     ]);
     const [, now, then, day] = later.exec(told.say.replaceAll("**", "")) ?? [];
@@ -234,8 +248,6 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
     if (!lit.has(ask) && (await silent(env, book, ask, first.get(ask)))) none.push(ask);
   }
   const money = b.rows.facts.filter((f) => f.id === "receipt" || f.id === "who-spends") as Fact[];
-  const town = ["city", "town"].includes(b.kind);
-  const run = town || b.kind === "county" ? await schools(env, b).catch(() => undefined) : undefined;
   const teach = town ? ((await teachIn(env.DB_us, id)) ?? []) : [];
   const counties = b.place.county.split("|").filter(Boolean);
   const county = mainCounty(id, b.place.county);
@@ -246,7 +258,9 @@ export async function homeOf(env: Databases, id: string): Promise<Home | undefin
     a,
     none,
     names: names.filter((n) => n.id !== id),
-    ...(run && run.id !== id && { s: run.id }),
+    ...(run && run.id !== id && !apart && { s: run.id }),
+    ...((apart ?? whole) && { system: (apart ?? whole)!.name }),
+    ...(shared && { shared }),
     ...(town && county && { c: county }),
     ...(soon && { soon }),
     ...(money.length && { money }),

@@ -3,6 +3,7 @@
    same in both. No Node, no Astro and no database here. */
 import { councilHtml, type CouncilDraw } from './council-votes.ts';
 import { calmHtml, helpHtml, stoodHtml, unbroken, way, type Help, type Way } from './help.ts';
+import type { Report } from './lead.ts';
 import { lookHtml } from './look.ts';
 import { oneBox } from './onebox.ts';
 import { slip, type Slip } from './receipt.ts';
@@ -36,6 +37,8 @@ export interface Answer {
   draw?: Drawing;
   /** The receipt, when the question is where property tax goes. The page prints it, and `say` says whose it is. */
   slip?: Slip;
+  /** Where the answer is that these records can't give: a water system's yearly report has its lead results. */
+  report?: Report;
   /** Who is on a tax bill, what changed, and what to look for at home. It stands in the place of `line`. */
   rise?: Rise;
   /** On which day to live there, until when to apply, and how often: one short line each, in the place of `line`. */
@@ -154,7 +157,7 @@ function how(a: Answer): string {
 }
 /** What belongs to a number and isn't the answer: how sure it is, and what a rule makes of one home. It is said with it wherever the
     answer goes. On the page it stands right under it, in the size of a sentence. */
-const SMALL = /^(.+?[.!?]) ((?:For each resident that is at least (?:twice|10 times) |Where somebody checked,|Nobody has checked |A \$[\d,]+ home ).+)$/s;
+const SMALL = /^(.+?[.!?]) ((?:For each resident that is at least (?:twice|10 times) |Where somebody checked,|Nobody has checked |A \$[\d,]+ home |Too much lead or copper ).+)$/s;
 function told(a: Answer): string {
   if (a.quiet) return '';
   const { big, rest, off } = verdict(a), set = twoLines(plain(big)), hot = big.startsWith('**');
@@ -258,7 +261,7 @@ function screen(a: Answer, whole: boolean): string {
   const line = missing || said || a.rise ? '' : a.steps?.rest ?? more, where = a.choose?.length && a.place ? `This is ${a.place.name}, ${a.place.state}. ` : '';
   const [warning] = warns(a), does = a.kind === 'answer' ? `${warning && `<p class="ans-warn">${esc(warning)}</p>`}${how(a)}${a.link && own(a.link) !== '#' ? sendThis({ link: a.link, title: a.place?.name ?? 'civic.sh', text: curved(passed(a)) }) : ''}` : '';
   return `<div class="ans" data-kind="${a.kind}"${a.lang === 'es' ? ' lang="es"' : ''}>${a.instead ? `<p class="ans-instead">${esc(a.instead)}</p>` : ''}<${level} class="ans-q" tabindex="-1">${asked(a)}</${level}>${told(a)}
-<div class="ans-side">${a.rise ? riseHtml(a.rise) : ''}${a.steps && !missing ? `<div class="rise-home"><ul>${a.steps.rows.map((r) => `<li><b>${esc(r.what)}:</b> ${esc(r.say)}</li>`).join('')}</ul></div>` : ''}${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}${on}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}<div class="ans-else">${keeps(a)}</div>${add(a)}` : ''}</div>`;
+<div class="ans-side">${a.rise ? riseHtml(a.rise) : ''}${a.steps && !missing ? `<div class="rise-home"><ul>${a.steps.rows.map((r) => `<li><b>${esc(r.what)}:</b> ${esc(r.say)}</li>`).join('')}</ul></div>` : ''}${line || where ? `<p class="ans-line">${esc(where + plain(line ?? ''))}</p>` : ''}${a.report && !missing ? `<p class="ans-who">${esc(a.report.says)} <a href="${web(a.report.url)}">${esc(a.report.name)}</a></p>` : ''}${a.soft ? `<p class="ans-soft">Nobody counted this here. The Census Bureau worked it out from places like ${esc(a.place?.name ?? 'it')}.</p>` : ''}${does}${which}${on}</div>${art(a) && `<div class="ans-art">${art(a)}</div>`}${missing ? `${closest(a)}<div class="ans-else">${keeps(a)}</div>${add(a)}` : ''}</div>`;
 }
 
 /** The next questions: two and the way to the place, or three without a place, once on a page, at the end. After what we don't have, none, because the closest thing we
