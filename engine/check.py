@@ -2033,7 +2033,7 @@ def _share(others):
     _others = others
 
 
-def _one(folder, contribution):
+def _one(folder, contribution=False):
     return _light(check(folder, _others, contribution=contribution))
 
 
