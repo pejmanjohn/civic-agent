@@ -40,6 +40,8 @@ type Row = {
   label: string;
   publisher: string;
   url: string;
+  /** What we noted when we marked it as a likely mistake. */
+  may_be_wrong?: string;
 };
 type Entry = {
   record: string;
@@ -152,6 +154,8 @@ async function look(
   );
   const fits =
     row &&
+    // A number alone on a screen has no room for a doubt.
+    !row.may_be_wrong &&
     !row.measure_id.startsWith("us/") &&
     row.measure_id
       .split("/")

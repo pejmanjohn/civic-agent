@@ -520,19 +520,26 @@ async function entries(
   };
 }
 
+/** The numbers of the newest figures. One that we marked as a likely mistake when its file was read brings what we noted then, and is never told without it. */
 async function reported(db: D1Database | undefined, result?: Result) {
   if (!db || !result?.figures?.length || result.answer) return;
   const { results } = await db
     .prepare(
-      `SELECT f.measure_id,f.category,f.value,m.label,m.unit,f.period,f.status,s.publisher,s.url
+      `SELECT f.measure_id,f.category,f.value,m.label,m.unit,f.period,f.status,s.publisher,s.url,
+      (SELECT n.note FROM notes n WHERE n.government_id=f.government_id AND n.measure_id=f.measure_id AND n.category IN ('',f.category) AND n.period=f.period AND n.kind='likely_error' LIMIT 1) may_be_wrong
     FROM json_each(?) j JOIN figures f ON f.government_id=json_extract(j.value,'$.government_id')
       AND f.measure_id=json_extract(j.value,'$.measure_id') AND f.category=json_extract(j.value,'$.category')
       AND f.period=json_extract(j.value,'$.period') AND f.period_type=json_extract(j.value,'$.period_type')
     JOIN measures m ON m.id=f.measure_id JOIN sources s ON s.id=m.source_id ORDER BY j.key`,
     )
     .bind(JSON.stringify(result.figures.slice(0, 3)))
-    .all<{ measure_id: string; period: string; url: string }>();
-  return results.map((f) => ({ ...f, url: fileOf(f.measure_id, f.period, f.url) }));
+    .all<{ measure_id: string; period: string; value: number; url: string; may_be_wrong: string | null }>();
+  // California prints a rate a second time without charter schools. Where there are none it is the same number, and only one of the two has the mark.
+  const doubt = (f: (typeof results)[number]) => results.find((x) => x.may_be_wrong && x.period === f.period && x.value === f.value)?.may_be_wrong;
+  return results.map((f) => {
+    const { may_be_wrong: _, ...row } = f, why = doubt(f);
+    return { ...row, url: fileOf(f.measure_id, f.period, f.url), ...(why && { may_be_wrong: why }) };
+  });
 }
 
 /** A square with nothing of the place's own. */
@@ -757,7 +764,7 @@ function counted(f: Record<string, unknown>, place: string) {
   const label = String(f.label)
     .replace("this government bills", "billed")
     .replace("Tax rate this government charges", "Property tax rate");
-  return `${label}${f.category ? `, only ${f.category}` : ""} in ${place}: ${shown} in ${String(f.period).replace("FY", "fiscal ")}.`;
+  return `${label}${f.category ? `, only ${f.category}` : ""} in ${place}: ${shown} in ${String(f.period).replace("FY", "fiscal ")}.${f.may_be_wrong ? ` This can be a mistake in the file. ${String(f.may_be_wrong)}` : ""}`;
 }
 
 const within = (f: Record<string, unknown> | undefined, place: string) => f && counted(f, place);

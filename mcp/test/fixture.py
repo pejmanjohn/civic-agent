@@ -239,6 +239,8 @@ for p in places:
 # North Carolina's counties keep their schools under the system's own name, and Buncombe County has two.
 for place, category, size in [("nc/wake-county", 6, 160000), ("nc/buncombe-county", 7, 21000), ("nc/buncombe-county", 8, 4000)]:
     made += [(ids[place], 4, category, 9, size, 50), (ids[place], 4, category, 8, size * 0.9, 50), (ids[place], 9, category, 9, 15.2, 50), (ids[place], 5, category, 10, 11000, 50)]
+# A county that runs only a few schools itself: 150 students of its own among 61,464 people.
+made += [(ids["al/autauga-county"], 4, 1, 9, 150, 50), (ids["al/autauga-county"], 4, 1, 8, 200, 50), (ids["al/autauga-county"], 9, 1, 9, 6.1, 50), (ids["al/autauga-county"], 5, 1, 10, 21769, 50)]
 # A clean health record at a system that missed 27 tests, and a county where two systems broke a rule and five missed a test.
 made += [(ids["id/grangeville"], 12, 1, 12, 0, 50), (ids["id/grangeville"], 13, 1, 12, 27, 50)]
 made += [(ids["id/ada-county"], key, 1, 12, n, 50) for key, n in [(14, 37), (15, 2), (16, 5)]]

@@ -112,6 +112,7 @@ export function withMeaning(before: Loose): Loose {
   const rows = [before.reported, before.national].flat().filter(Boolean) as (Key & {
     value: number;
     unit: string;
+    may_be_wrong?: string;
   })[];
   const row = rows.find(
     (r) => r.measure_id === k.measure_id && r.category === k.category && r.period === k.period,
@@ -125,6 +126,7 @@ export function withMeaning(before: Loose): Loose {
     period: k.period,
     period_type: k.period_type,
     ...(row && { value: row.value, unit: row.unit }),
+    ...(row?.may_be_wrong && { may_be_wrong: row.may_be_wrong }),
     covers:
       (k.category ? `only ${k.category}` : "in all") +
       (left.length ? `, and nothing on “${left.join(" ")}”` : ""),

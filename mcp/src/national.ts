@@ -1,3 +1,4 @@
+import { fewAmong, onlyTheFew, theFew } from "./book.ts";
 import { defined, told as toldOf } from "./unsure.ts";
 import { z } from "zod";
 import { notOfOne, PAY, STAFF, unsaid } from "./alone.ts";
@@ -135,9 +136,12 @@ export async function figure(env: Databases, k: Lookup) {
   const previous = was && (was.value ?? (was.about === undefined ? undefined : { about: was.about, careful: was.careful }));
   const point = { ...rows.results[0], unit: String(rows.results[0].unit), value: Number(rows.results[0].value) };
   const { careful, ...number } = toldOf(point, who, k);
+  // Its own few schools aren't the schools of the county.
+  const county = k.measure_id.includes("-schools/") && who.kind === "county" ? (await fewAmong(env.DB_us, [k.government_id])).get(k.government_id) : undefined;
   const one = perResident && toldOf({ value: point.value }, who, k, perResident.count.value);
   const warning =
     [
+      county && onlyTheFew(county),
       one?.careful ?? careful,
       changeWarning(Number(rows.results[0].value), old?.value ?? null),
       await untested(env.DB_us, k.government_id, k.measure_id, k.category, k.period),
@@ -155,7 +159,7 @@ export async function figure(env: Databases, k: Lookup) {
       per_resident: one.value ?? one.about,
       ...(point.unit === "usd" && one.value !== undefined && { usd_per: one.value }),
     }),
-    answers: inWords(category, k.per, unit),
+    answers: county ? `only ${theFew(county)}` : inWords(category, k.per, unit),
     warning,
     how_known: await knownBy(env.DB_us, k.government_id, k.measure_id, k.category),
     source_notes: JSON.parse(meta?.source_notes ?? "[]"),

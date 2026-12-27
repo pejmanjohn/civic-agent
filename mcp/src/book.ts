@@ -132,6 +132,25 @@ const ofState = (state: string) => ({
 export const runsFew = (kind: string, students: number | undefined, people: number) =>
   kind === "county" && students !== undefined && people > 0 && students / people < 0.03;
 export const theFew = (county: string) => `the few schools that ${county} runs itself`;
+export const onlyTheFew = (county: string) => `This is only about ${theFew(county)}. School districts run most of the others.`;
+/** Those of some places that are such counties, by their id, each with its name. For whoever asks by the name of a measure and opens no place. */
+export async function fewAmong(db: D1Database, ids: string[]): Promise<Map<string, string>> {
+  const { results } = await db
+    .prepare(
+      `SELECT p.id,p.name,p.kind,p.population people,c.category,o.value FROM places p JOIN observations o ON o.place=p.pk AND o.measure=(SELECT pk FROM measures WHERE id='us/services-schools/students')
+      JOIN categories c ON c.pk=o.category JOIN periods d ON d.pk=o.period WHERE p.id IN (SELECT value FROM json_each(?)) AND p.kind='county' ORDER BY d.period`,
+    )
+    .bind(JSON.stringify(ids))
+    .all<{ id: string; name: string; kind: string; people: number; category: string; value: number }>();
+  const found = new Map<string, string>();
+  for (const id of new Set(results.map((r) => r.id))) {
+    const mine = results.filter((r) => r.id === id);
+    // Each of its systems with its newest count.
+    const newest = new Map(mine.map((r) => [r.category, r.value]));
+    if (runsFew(mine[0].kind, [...newest.values()].reduce((a, b) => a + b, 0), mine[0].people)) found.set(id, called(mine[0].name));
+  }
+  return found;
+}
 
 export class Book {
   /** The year somebody asked for, and whether an answer had to do without it. */
