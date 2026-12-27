@@ -5,6 +5,7 @@ import sqlite3
 import unittest
 import unittest.mock
 from collections import Counter
+from pathlib import Path
 
 from engine import answers, receipts, source
 from engine.tests import built
@@ -184,6 +185,11 @@ class WholeState(unittest.TestCase):
 
 
 class OneReceipt(unittest.TestCase):
+    def test_the_answers_round_a_dollar_as_a_receipt_does(self):
+        """mcp/src/cents.ts has the same rule for /ask. Both are held to one list."""
+        for case in json.loads((Path(__file__).resolve().parents[2] / "mcp" / "test" / "cents.json").read_text(encoding="utf-8")):
+            self.assertEqual(receipts.cents(case["amounts"], case["first"]), case["cents"], case["name"])
+
     def test_an_average_bill_the_state_prints_comes_before_the_survey(self):
         slip = town({"Schools": 3, "City or town": 1}, state="nj", bill=4000.4, bills=9000)["receipt"]
         self.assertEqual((slip["total"], slip["each"]), (4000, "a year, for the average home"))

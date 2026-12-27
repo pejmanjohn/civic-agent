@@ -1,0 +1,980 @@
+{
+ "about": "What each sales tax is for that changes on the day below, by the notices of the two states. Made by registry/sales_reasons.py. In every place here the parts add up to the change in the state's own list of rates. Where a city and its county both have a notice for children and families, people pay that cent once.",
+ "day": "2027-01-01",
+ "notices": [
+  {
+   "state": "wa",
+   "who": "Bellevue",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Bellevue, located in King County, will increase one-hundredth of one percent (.0001). The tax will be used for services assisting children and their families.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Bellevue_CFS.pdf",
+   "places": [
+    "wa/bellevue"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Bonney Lake",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Bonney Lake, located in Pierce County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Bonney%20Lake_LLEP.pdf",
+   "places": [
+    "wa/bonney-lake"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Centralia",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Centralia, located in Lewis County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Centralia_LLEP.pdf",
+   "places": [
+    "wa/centralia"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Concrete",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the Town of Concrete, located in Skagit County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Concrete_LLEP.pdf",
+   "places": [
+    "wa/concrete"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Cowlitz County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within Cowlitz County will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Cowlitz%20County_LLEP.pdf",
+   "places": [
+    "wa/castle-rock",
+    "wa/cowlitz-county",
+    "wa/kalama",
+    "wa/kelso",
+    "wa/longview",
+    "wa/woodland"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Elma",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "transportation"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Elma, located in Grays Harbor County, will increase one-tenth of one percent (.001). The tax will be used for transportation services.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Elma_TBD.pdf",
+   "places": [
+    "wa/elma"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Granite Falls",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "transportation"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Granite Falls, located in Snohomish County, will increase one-tenth of one percent (.001). The tax will be used for transportation services.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Granite_Falls_TBD.pdf",
+   "places": [
+    "wa/granite-falls"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Grays Harbor County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within Grays Harbor County will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Grays%20Harbor_County_LLEP.pdf",
+   "places": [
+    "wa/aberdeen",
+    "wa/cosmopolis",
+    "wa/elma",
+    "wa/grays-harbor-county",
+    "wa/hoquiam",
+    "wa/mccleary",
+    "wa/montesano",
+    "wa/oakville",
+    "wa/ocean-shores",
+    "wa/westport"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Issaquah",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Issaquah, located in King County, will increase one-hundredth of one percent (.0001). The tax will be used for services assisting children and their families.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Issaquah_CFS.pdf",
+   "places": [
+    "wa/issaquah"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Kelso",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Kelso, located in Cowlitz County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Kelso_LLEP.pdf",
+   "places": [
+    "wa/kelso"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Kenmore",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Kenmore, located in King County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Kenmore_LLEP.pdf",
+   "places": [
+    "wa/kenmore"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "King County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    },
+    {
+     "points": "0.1",
+     "for": "transportation"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within King County will increase one-hundredth of one percent (.0001) for Children and Family Services and will increase one-tenth of one percent (.001) for Transportation Benefit District for a total increase of .0011. The tax will be used for services assisting children and their families and transportation services.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_King_County_CFS_TBD.pdf",
+   "places": [
+    "wa/algona",
+    "wa/beaux-arts",
+    "wa/bellevue",
+    "wa/black-diamond",
+    "wa/burien",
+    "wa/carnation",
+    "wa/clyde-hill",
+    "wa/covington",
+    "wa/des-moines",
+    "wa/duvall",
+    "wa/enumclaw",
+    "wa/federal-way",
+    "wa/hunts-point",
+    "wa/issaquah",
+    "wa/kenmore",
+    "wa/kent",
+    "wa/king-county",
+    "wa/kirkland",
+    "wa/lake-forest-park",
+    "wa/maple-valley",
+    "wa/medina",
+    "wa/mercer-island",
+    "wa/newcastle",
+    "wa/normandy-park",
+    "wa/north-bend",
+    "wa/redmond",
+    "wa/renton",
+    "wa/sammamish",
+    "wa/seatac",
+    "wa/seattle",
+    "wa/shoreline",
+    "wa/skykomish",
+    "wa/snoqualmie",
+    "wa/tukwila",
+    "wa/woodinville",
+    "wa/yarrow-point"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Kitsap County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within Kitsap County will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Kitsap_County_LLEP.pdf",
+   "places": [
+    "wa/bainbridge-island",
+    "wa/bremerton",
+    "wa/kitsap-county",
+    "wa/port-orchard",
+    "wa/poulsbo"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Longview",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    },
+    {
+     "points": "0.1",
+     "for": "transportation"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Longview located in Cowlitz County will increase one-tenth of one percent (.001) for Local Law Enforcement Programs, and will increase one-tenth of one percent (.001) for Transportation Benefit District, for a total rate increase of .002. The tax will be used for local law enforcement programs and transportation services.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Longview_LLEP_TBD.pdf",
+   "places": [
+    "wa/longview"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Marysville",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Marysville, located in Snohomish County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Marysville_LLEP.pdf",
+   "places": [
+    "wa/marysville"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Monroe",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Monroe, located in Snohomish County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Monroe_LLEP.pdf",
+   "places": [
+    "wa/monroe"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Orting",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Orting, located in Pierce County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Orting_LLEP.pdf",
+   "places": [
+    "wa/orting"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Pasco",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "transportation"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Pasco, located in Franklin County, will increase one-tenth of one percent (.001). The tax will be used for transportation services.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Pasco_TBD.pdf",
+   "places": [
+    "wa/pasco"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Port Angeles",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Port Angeles, located in Clallam County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Port%20Angeles_LLEP.pdf",
+   "places": [
+    "wa/port-angeles"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Raymond",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Raymond, located in Pacific County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Raymond_LLEP.pdf",
+   "places": [
+    "wa/raymond"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Ruston",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Ruston, located in Pierce County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Ruston_LLEP.pdf",
+   "places": [
+    "wa/ruston"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "SeaTac",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of SeaTac, located in King County, will increase one-hundredth of one percent (.0001). The tax will be used for services assisting children and their families.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_SeaTac_CFS.pdf",
+   "places": [
+    "wa/seatac"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Shoreline",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Shoreline, located in King County, will increase one-hundredth of one percent (.0001). The tax will be used for services assisting children and their families.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Shoreline_CFS.pdf",
+   "places": [
+    "wa/shoreline"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Snohomish County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within Snohomish County will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Snohomish%20County_LLEP.pdf",
+   "places": [
+    "wa/arlington",
+    "wa/brier",
+    "wa/darrington",
+    "wa/edmonds",
+    "wa/everett",
+    "wa/gold-bar",
+    "wa/granite-falls",
+    "wa/index",
+    "wa/lake-stevens",
+    "wa/lynnwood",
+    "wa/marysville",
+    "wa/mill-creek",
+    "wa/monroe",
+    "wa/mountlake-terrace",
+    "wa/mukilteo",
+    "wa/snohomish",
+    "wa/snohomish-county",
+    "wa/stanwood",
+    "wa/sultan",
+    "wa/woodway"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Snoqualmie",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Snoqualmie, located in King County, will increase one-hundredth of one percent (.0001). The tax will be used for services assisting children and their families.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Snoqualmie_CFS.pdf",
+   "places": [
+    "wa/snoqualmie"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Spokane",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Spokane, located in Spokane County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Spokane_City_LLEP.pdf",
+   "places": [
+    "wa/spokane"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Spokane County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within Spokane County will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Spokane_County_LLEP.pdf",
+   "places": [
+    "wa/airway-heights",
+    "wa/cheney",
+    "wa/deer-park",
+    "wa/fairfield",
+    "wa/latah",
+    "wa/liberty-lake",
+    "wa/medical-lake",
+    "wa/millwood",
+    "wa/rockford",
+    "wa/spangle",
+    "wa/spokane",
+    "wa/spokane-county",
+    "wa/spokane-valley",
+    "wa/waverly"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Stanwood",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "criminal justice, fire protection or both"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Stanwood, located in Snohomish County, will increase one-tenth of one percent (.001). The tax will be used for criminal justice purposes, fire protection purposes, or both.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Stanwood_PS.pdf",
+   "places": [
+    "wa/stanwood"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Tenino",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Tenino, located in Thurston County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Tenino_LLEP.pdf",
+   "places": [
+    "wa/tenino"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Thurston County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within Thurston County will increase one-hundredth of one percent (.0001). The tax will be used for services assisting children and their families.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Thurston%20County_CFS.pdf",
+   "places": [
+    "wa/bucoda",
+    "wa/lacey",
+    "wa/olympia",
+    "wa/rainier",
+    "wa/tenino",
+    "wa/thurston-county",
+    "wa/tumwater",
+    "wa/yelm"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Twisp",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "transportation"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the Town of Twisp, located in Okanogan County, will increase one-tenth of one percent (.001). The tax will be used for transportation services.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Twisp_TBD.pdf",
+   "places": [
+    "wa/twisp"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Union Gap",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Union Gap, located in Yakima County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Union_Gap_LLEP.pdf",
+   "places": [
+    "wa/union-gap"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Vancouver",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Vancouver, located in Clark County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Vancouver_LLEP.pdf",
+   "places": [
+    "wa/vancouver"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "West Richland",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.1",
+     "for": "local law enforcement"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of West Richland, located in Benton County, will increase one-tenth of one percent (.001). The tax will be used for local law enforcement programs.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_West%20Richland_LLEP.pdf",
+   "places": [
+    "wa/west-richland"
+   ]
+  },
+  {
+   "state": "wa",
+   "who": "Woodinville",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.01",
+     "for": "services for children and their families"
+    }
+   ],
+   "words": "Effective January 1, 2027, local sales and use tax within the City of Woodinville, located in King County, will increase one-hundredth of one percent (.0001). The tax will be used for services assisting children and their families.",
+   "url": "https://dor.wa.gov/sites/default/files/2026-11/Q127_Woodinville_CFS.pdf",
+   "places": [
+    "wa/woodinville"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Cass County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "0.25",
+     "for": ""
+    }
+   ],
+   "words": "Cass County is imposing a one-quarter percent (1/4%) additional general county sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/archie",
+    "mo/baldwin-park",
+    "mo/belton",
+    "mo/cass-county",
+    "mo/cleveland",
+    "mo/creighton",
+    "mo/east-lynne",
+    "mo/freeman",
+    "mo/garden-city",
+    "mo/gunn-city",
+    "mo/harrisonville",
+    "mo/lake-annette",
+    "mo/lake-winnebago",
+    "mo/loch-lloyd",
+    "mo/peculiar",
+    "mo/raymore",
+    "mo/strasburg",
+    "mo/west-line"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Rivers Pointe Fire Protection District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "1",
+     "for": "fire protection"
+    }
+   ],
+   "words": "Rivers Pointe Fire Protection District is imposing a one percent (1%) fire protection district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/portage-des-sioux",
+    "mo/west-alton"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Worth County",
+   "kind": "county",
+   "parts": [
+    {
+     "points": "-0.375",
+     "for": "building projects"
+    }
+   ],
+   "words": "Worth County is expiring the existing three-eighths percent (3/8%) county capital improvements sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/allendale",
+    "mo/denver",
+    "mo/grant-city",
+    "mo/sheridan",
+    "mo/worth",
+    "mo/worth-county"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Alma",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "1",
+     "for": ""
+    }
+   ],
+   "words": "Alma is imposing a one percent (1%) city general sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/alma"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Ash Grove",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "-0.5",
+     "for": "public transportation"
+    }
+   ],
+   "words": "Ash Grove is expiring the existing one-half percent (1/2%) city public mass transportation sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/ash-grove"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Bronaugh",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "1",
+     "for": ""
+    }
+   ],
+   "words": "Bronaugh is imposing a one percent (1%) city sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/bronaugh"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Columbia",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "1",
+     "for": ""
+    }
+   ],
+   "words": "Columbia is imposing a one percent (1%) additional general city sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/columbia"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Rolla",
+   "kind": "city",
+   "parts": [
+    {
+     "points": "0.25",
+     "for": ""
+    }
+   ],
+   "words": "Rolla is imposing a one-quarter percent (1/4%) additional city general sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/rolla"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Mid-MO Ambulance District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "0.5",
+     "for": "ambulance service"
+    }
+   ],
+   "words": "Mid-MO Ambulance District is imposing an additional one-half percent (1/2%) ambulance district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/barnett",
+    "mo/california",
+    "mo/clarksburg",
+    "mo/gravois-mills",
+    "mo/jamestown",
+    "mo/lupus",
+    "mo/moniteau-county",
+    "mo/stover",
+    "mo/syracuse",
+    "mo/tipton",
+    "mo/versailles"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Lewis County Ambulance District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "0.5",
+     "for": "ambulance service"
+    }
+   ],
+   "words": "Lewis County Ambulance District is imposing an additional one-half percent (1/2%) ambulance district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/canton",
+    "mo/ewing",
+    "mo/la-belle",
+    "mo/la-grange",
+    "mo/lewis-county",
+    "mo/lewistown",
+    "mo/monticello"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "North Scott County Ambulance District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "0.5",
+     "for": "ambulance service"
+    }
+   ],
+   "words": "North Scott County Ambulance District is imposing an additional one-half percent (1/2%) ambulance district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/benton",
+    "mo/chaffee",
+    "mo/commerce",
+    "mo/kelso",
+    "mo/morley",
+    "mo/oran"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Big Creek Ambulance District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "0.5",
+     "for": "ambulance service"
+    }
+   ],
+   "words": "Big Creek Ambulance District is imposing a one-half percent (1/2%) additional ambulance district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/bethany",
+    "mo/blythedale",
+    "mo/cainsville",
+    "mo/coffey",
+    "mo/eagleville",
+    "mo/gilman",
+    "mo/mount-moriah",
+    "mo/pattonsburg",
+    "mo/ridgeway"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Livingston County Ambulance District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "0.375",
+     "for": "ambulance service"
+    }
+   ],
+   "words": "Livingston County Ambulance District is imposing a three-eighths percent (3/8%) ambulance district sales and use tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/chillicothe",
+    "mo/chula",
+    "mo/livingston-county",
+    "mo/ludlow",
+    "mo/mooresville",
+    "mo/utica",
+    "mo/wheeling"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Pineville Fire Protection District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "0.5",
+     "for": "fire protection"
+    }
+   ],
+   "words": "Pineville Fire Protection District is imposing a one-half percent (1/2%) additional fire protection district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/pineville"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Seligman Fire Protection District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "1",
+     "for": "fire protection"
+    }
+   ],
+   "words": "Seligman Fire Protection District is imposing a one percent (1%) fire protection district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/seligman"
+   ]
+  },
+  {
+   "state": "mo",
+   "who": "Kinloch Fire Protection District",
+   "kind": "district",
+   "parts": [
+    {
+     "points": "1",
+     "for": "fire protection"
+    }
+   ],
+   "words": "Kinloch Fire Protection District is imposing a one percent (1%) fire protection district sales tax.",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/tax-cards/multiletter-jan-2027.pdf",
+   "places": [
+    "mo/kinloch"
+   ]
+  }
+ ]
+}

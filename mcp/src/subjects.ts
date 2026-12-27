@@ -1,5 +1,6 @@
 /** What can be compared across places, and how to say it. Each one turns published totals into something two places can
     share, such as dollars for each resident, and knows which places it isn't fair to. */
+import { schoolCents } from "./cents.ts";
 import { runsFew } from "./book.ts";
 import { filledIn } from "./unsure.ts";
 
@@ -482,10 +483,10 @@ export const subjects: Subject[] = [
         : share;
     },
     rest: ({ state, local, federal }) => {
-      const all = (state?.value ?? 0) + (local?.value ?? 0) + (federal?.value ?? 0);
-      return all
-        ? `The rest: ${number((100 * local!.value) / all, 0)}% from local sources, mostly property tax, and ${number((100 * federal!.value) / all, 0)}% from the federal government.`
-        : "";
+      if (!state || !local || !federal || state.value + local.value + federal.value <= 0) return "";
+      const part = schoolCents({ state: state.value, local: local.value, federal: federal.value });
+      const little = federal.value > 0 && !part.federal;
+      return `The rest: ${part.local}% from local taxes and fees, and ${little ? "less than 1" : part.federal}% from the federal government.`;
     },
     did: (v) => `got ${number(v, 0)}% of its money from the state`,
     short: (v) => `got ${number(v, 0)}%`,

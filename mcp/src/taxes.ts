@@ -4,6 +4,7 @@ import type { Said, Topic } from "./asks.ts";
 import { dayAt } from "../../site/src/country/seats.ts";
 import type { Databases } from "./data.ts";
 import { normalize, type Place } from "./lookup.ts";
+import { noticesOf, whatFor } from "./sales-reasons.ts";
 
 /* The tax rules of a state, and the sales tax of its cities and counties. `<state>/taxes-rules` has one entry for each rule,
    and the start of its id says what it answers. `<state>/taxes-sales-rates` has the rates. straight.ts asks here first, so every tool says the same. */
@@ -359,6 +360,9 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
     return (year && year !== lastYear(among[i - 1]) ? `We last read this for ${year}. ` : "") + textOf(r, who, all, today);
   };
   const rate = spoken(found, place, stateName);
+  // What a new rate is for, where the state says it. A city in two counties has two rates, and nothing is said.
+  const next = found.length === 1 && found[0].id === place.id && !found[0].old ? found[0].next : undefined;
+  const why = next && whatFor(place.id, next.period);
   // For the home somebody lives in there is a text for reading: who gets it, then what to do. The rules at length are in `rules`.
   const home = chosen[0] && !found.length ? thenOf(chosen[0], who, all, today) : undefined;
   const law = home ? inOne(home) : [
@@ -374,7 +378,7 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
   // The answer by itself: the rate, or the rule in a few words. The question box shows it, and every tool starts with it.
   const title = chosen[0] && shortOf(chosen[0], who, all, today);
   const short = rate || (/[.!?]$/.test(title) ? title : title + ".");
-  const say = [short, lead + law, asked.sales ? "" : advice, `Read on ${day(read)}.`]
+  const say = [short, why, lead + law, asked.sales ? "" : advice, `Read on ${day(read)}.`]
     .filter(Boolean)
     .join(" ");
   return {
@@ -383,6 +387,7 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
     short,
     ...(home?.steps && { steps: { rows: home.steps, rest: home.then } }),
     line: home ? (local ? "" : lead) + inOne(home) : [
+      why,
       lead +
         chosen
           .slice(0, found.length ? 1 : 2)
@@ -414,7 +419,11 @@ export function rulesOn({ place, stateName, all, sales, today }: Laws, asked: As
       old: r.old,
       percent: r.value,
       made_of: r.made_of,
-      next: r.next && { period: r.next.period, percent: r.next.value },
+      next: r.next && {
+        period: r.next.period,
+        percent: r.next.value,
+        ...(why && { why, notices: noticesOf(place.id, r.next.period).map((n) => n.url) }),
+      },
       link: r.url,
     })),
     source: chosen[0]
