@@ -1,0 +1,21 @@
+{
+  "title": "Mercer Island council elections, ballot measures and turnout",
+  "publisher": "King County Elections",
+  "url": "https://kingcounty.gov/en/dept/elections/past-elections",
+  "records": [
+    "elections"
+  ],
+  "covers": "City contests in the November 2022, 2023 and 2025 general elections. Includes the winning council candidates, votes for and against each city measure, passage rules and city turnout.",
+  "leaves_out": "No separate City of Mercer Island contest appeared in the November 2024 or 2026 final results. This record excludes other candidates’ totals, primaries, campaign finance, school district measures and countywide races.",
+  "updates": "After King County certifies each general election and any recounts.",
+  "watch": "A bond needs 60% approval and a turnout test. The parks levy needed a simple majority. Turnout counts ballots even when voters skip a contest. Position 7 was on both the 2023 and 2025 ballots.",
+  "retrieved": "2026-12-28",
+  "partial": [
+    "elections"
+  ],
+  "headline": {
+    "asks": "Did Mercer Island’s 2025 public safety and maintenance facility bond pass?",
+    "answers": "No. The bond received 54.61% yes, below the required 60%."
+  },
+  "added_by": "pejmanjohn"
+}
