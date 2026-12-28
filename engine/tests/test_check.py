@@ -494,6 +494,16 @@ class Places(Case):
         (folder / "notes.json").symlink_to(folder / "source.json")
         self.refused(check.check(folder), "civic.sh doesn't use this file", "This is a link to another file")
 
+    def test_a_picked_question_can_arrive_before_its_sibling(self):
+        self.meta["records"] = ["services"]
+        self.meta["measures"]["approved"]["record"] = "services"
+        folder = "id/boise/services-permits"
+        self.refused(self.check(folder), "This is the first services source")
+        self.meta["gap"] = "police-conduct"
+        self.refused(self.check(folder), "This is the first services source")
+        self.meta["gap"] = "permits"
+        self.passes(self.check(folder))
+
     def test_a_second_source_for_the_same_record(self):
         self.write()
         self.proof["documents"][0].update(url="https://www.cityofboise.org/media/9/police.pdf", sha256="1" * 64)

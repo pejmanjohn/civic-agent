@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import math
 import re
 import unicodedata
@@ -161,11 +162,63 @@ def _rows_of(path):
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
+@lru_cache(maxsize=1)
+def _school_pairs(folder):
+    """The district lists used to draw a town’s school building, including districts that share it."""
+    pairs = {(r["place"], r["schools"]) for r in _rows_of(folder / "main-schools.tsv")}
+    pairs.update((r["town"], r["town"][:2] + "/schools/" + d)
+                 for r in _rows_of(folder / "evidence/town-schools.tsv") for d in r["schools"].split())
+    districts = json.loads((folder / "town-districts.json").read_text(encoding="utf-8"))
+    pairs.update((town, d) for town, all_districts in districts.items() for d, *_ in all_districts)
+    # A city can become one with its county and keep the district of the old name.
+    pairs.update((r["place"], r["place"][:2] + "/schools/" + slug(r["county"]))
+                 for r in _rows_of(folder / "evidence/joined-counties.tsv"))
+    return pairs
+
+
+def school_keeper(town, school):
+    """The site can name one other keeper. Check that relationship here before accepting any of its folders."""
+    here, other = place(town), place(school) if isinstance(school, str) else None
+    if not here or not other or not other.active or here.state != other.state or here.kind not in ("city", "town", "county"):
+        return False
+    return ((town, school) in _school_pairs(FOLDER) or school in here.counties
+            or (other.kind == "school" and (town in other.counties or school == f"{here.state}/schools/{town.split('/')[-1]}"))
+            or (other.kind == "town" and school == town + "-town" and here.name == other.name))
+
+
+@lru_cache(maxsize=1)
+def _joined_names(folder):
+    """Only names that might be split at an in or for, with or without the state."""
+    names = {}
+    for state in states():
+        rows = _rows(state)
+        for row in rows:
+            if re.search(" (in|for) ", row["name"], re.I):
+                name = slug(row["name"])
+                keys = {name, f"{name}-{state}"}
+                if rows[0]["id"] == state:
+                    keys.add(name + "-" + slug(rows[0]["name"]))
+                for key in keys:
+                    names.setdefault(key, []).append(row)
+    return names
+
+
+def whole_names(text: str) -> list[Place]:
+    if not re.search(" (in|for) ", text, re.I):
+        return []
+    return [_place(row) for row in _joined_names(FOLDER).get(slug(text), ())]
+
+
 def find(text: str, limit: int = 8) -> list[Place]:
     """The governments a person might mean, best first."""
     exact = _by_id(text.strip().lower().strip("/"))
     if exact:
         return [exact]
+    # Fuzzy matching drops “The”, but Washington has both “The Coalition for Clean Water”
+    # and “Coalition for Clean Water”. Keep a unique whole name intact through lookup.
+    whole = whole_names(text)
+    if len(whole) == 1 and whole[0].active:
+        return whole[:limit]
     code = re.fullmatch(r"\s*(\d{5})(?:-\d{4})?\s*", text)
     if code:
         touched, alone = zips().get(code[1], ((), False))

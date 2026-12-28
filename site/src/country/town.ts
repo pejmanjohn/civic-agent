@@ -1,7 +1,7 @@
 /* The page of a town, a county, a school district or a tribe, as finished HTML: its name, one true sentence, the place at night, the answers of
    the building that is open, what we have, and what is missing. home.ts says what belongs where, and street.ts draws. The Worker runs this
    too: no Node, no Astro and no database here. */
-import { compose, type Teaches, type Gap, type Home, type Lit, type Paper, type Standing, type Town } from './home.ts';
+import { compose, gapLine, type Teaches, type Gap, type Home, type Lit, type Paper, type Standing, type Town } from './home.ts';
 import { CAREFUL } from './checked.ts';
 import { explorer, FORMAT, opensIn, PAGES, shows, stands, type Answered, type ExploreFile, type Pool, type Who } from './explore.ts';
 import { nextDay } from './gate.ts';
@@ -16,10 +16,11 @@ import { roomOf, type MoreFile } from './lights.ts';
 import type { Scene } from './scenes.ts';
 import { also, sky, turns, type Sky } from './sky.ts';
 import { pieces, street } from './street.ts';
-import { agents, gone } from './twelve.ts';
+import { oneLine } from './onebox.ts';
+import { gone } from './twelve.ts';
 import type { Card, Kind, Named } from './types.ts';
 import { holds } from './view.ts';
-import { day, esc, full, inWords, its, list, marked, noun, num, search, sentences, upper } from './words.ts';
+import { day, esc, full, inWords, its, list, marked, noun, num, promptFor, search, sentences, upper } from './words.ts';
 
 export interface TownView {
   card: Card; own: Home; schools?: Home; county?: Home; /** The numbers of every place of its state. */ numbers?: ExploreFile; /** The districts that share it. */ teach?: Teaches[];
@@ -341,7 +342,6 @@ function have(v: TownView, t: Town): string {
     return `<li><b>${esc(hall ? (money ? 'Money' : 'Voting') : nameOf(v, r))}</b> <span>${esc(upper(who.join(', ')))}</span> <small>${span}</small></li>`;
   }).join('')}</ul>`;
 }
-const FIRST = 3;
 /** One address in five is written in capital letters. */
 const hostOf = (site: string) => /^https?:\/\/(?:www\.)?([^/]+)/i.exec(site)?.[1]?.toLowerCase() ?? '';
 function missing(v: TownView, t: Town): string {
@@ -357,9 +357,23 @@ function missing(v: TownView, t: Town): string {
     return theirs ? `<a data-look="${esc(g.find)}" data-of="${esc(school.id)}" data-search="${esc(wide)}" href="${esc(search(`site:${theirs} ${g.find}`))}" rel="nofollow noreferrer">Search ${esc(theirs)}</a>` : `<a href="${esc(wide)}" rel="nofollow noreferrer">Search the web</a>`;
   };
   const [county] = counties(v), near = (g: Gap) => (county && v.county?.a.some((l) => l[0] === g.id) ? ` <a href="${linkTo(county.id, g.id)}">See ${esc(county.name)}</a>.` : '');
-  const item = (g: Gap) => `<li id="no-${g.id}"><b>${esc(runner && g.room === 'schools' ? inAll(g.q(what), runner.name) : g.q(what))}</b> <p>${g.counted ? `We don’t have that for ${esc(card.name)}.${near(g)}` : `We don’t have ${esc(g.have)} yet. ${web(g)}.`}</p></li>`, items = (some: Gap[]) => `<ul class="gone1">${some.map(item).join('')}</ul>`, more = t.gaps.length - FIRST;
-  const partial = gone({ card, does: v.own.does ?? '' }).filter((r) => card.squares[r]?.partial);
-  return `<h2>What’s missing</h2>${partial.length ? `<p>We still need the rest of the records on ${esc(list(partial.map(thing)))}.</p>` : ''}${v.credit ?? ''}${items(t.gaps.slice(0, FIRST))}${more > 0 ? `<details class="fold"><summary>${upper(inWords(more))} more</summary>${items(t.gaps.slice(FIRST))}</details>` : ''}${agents({ card, does: v.own.does ?? '', stateName: v.own.state }, 'Do you use an AI agent? It can find them')}`;
+  const left = gone({ card, does: v.own.does ?? '' }), partial = left.filter((r) => card.squares[r]?.partial);
+  const picks = t.gaps.filter((g) => g.add), counted = t.gaps.filter((g) => g.counted);
+  const to = (g: Gap) => {
+    const schools = g.room === 'schools', by = schools && school ? school : card;
+    const name = schools && !school && v.own.system ? v.own.system : by.name;
+    const place = by === card && name === card.name ? where : `${name}, ${v.own.state}`;
+    return gapLine(g, place, by.id, by === card ? card.kind : 'school');
+  };
+  const question = (g: Gap) => runner && g.room === 'schools' ? inAll(g.q(what), runner.name) : g.q(what);
+  const all = promptFor(where);
+  const choices = picks.map((g) => `<li id="no-${g.id}"><label><input type="radio" name="missing" value="${g.id}" data-line="${esc(to(g))}" data-question="${esc(question(g))}"><span>${esc(g.pick!)}</span></label></li>`).join('');
+  const choose = picks.length ? `<p class="mi-lead">Your AI agent can add it. Pick one, or take everything.</p>
+<ul class="mi-chips" data-one role="radiogroup" aria-label="What to add"><li><label><input type="radio" name="missing" value="" data-line="${esc(all)}" checked><span>Everything</span></label></li>${choices}</ul>
+<p class="mi-q" role="status" hidden></p>` : '';
+  const searches = picks.map((g) => `<p class="mi-self" data-for="${g.id}" hidden>No AI agent? ${web(g)}.</p>`).join('');
+  const counts = counted.length ? `<ul class="mi-count">${counted.map((g) => `<li id="no-${g.id}"><b>${esc(question(g))}</b> We don’t have that for ${esc(card.name)}.${near(g)}</li>`).join('')}</ul>` : '';
+  return `<h2>What’s missing</h2><div data-give="${left.join(' ')}">${choose}${picks.length || partial.length ? oneLine('line-first', all) : ''}${searches}</div>${counts}${partial.length ? `<p>We still need the rest of the records on ${esc(list(partial.map(thing)))}.</p>` : ''}${v.credit ?? ''}`;
 }
 
 /** The days after which this page can say something else: a term or a rate ends, a change comes near, or a year begins. */
@@ -367,8 +381,9 @@ export const ends = (v: TownView): string[] => [...[v.own, v.schools, v.county].
 
 /** Longer names stand smaller, so that they fit a phone in two lines. */
 const LONG = 17, TWINS: Kind[] = ['city', 'town'];
+export const townOf = (v: TownView) => compose(v.card, v.own, v.schools, v.county, v.today, papersOf(v), told(v), v.teach);
 export function townPage(v: TownView): string {
-  const { card } = v, t = compose(card, v.own, v.schools, v.county, v.today, papersOf(v), told(v), v.teach), lit = (id: string) => t.rooms.find((r) => r.b.id === id && r.on > 1), first = one(v), what = kindOf(v), [county] = counties(v), { twin } = v.own;
+  const { card } = v, t = townOf(v), lit = (id: string) => t.rooms.find((r) => r.b.id === id && r.on > 1), first = one(v), what = kindOf(v), [county] = counties(v), { twin } = v.own;
   /* A dollar in the sky opens the building that it is about: the schools that get it, or the taxes, where the whole bill stands. So does a tax that changes on a day. */
   const scenes = scenesOf(v), [about] = scenes, open = ((about?.dollar || about?.day ? lit(about.dollar?.into ?? 'taxes') : undefined) ?? lit(card.kind === 'school' ? 'schools' : 'hall') ?? t.rooms.find((r) => r.on) ?? t.rooms[0]!).b.id;
   const many = card.kind === 'school' ? t.lit.get('students') : t.lit.get('people'), n = many && bold(many[1]), one1 = n === '1', who = card.kind === 'school' ? (one1 ? 'student' : 'students') : one1 ? 'person' : 'people';
@@ -385,7 +400,7 @@ export function townPage(v: TownView): string {
 const ABOUT: [room: string, says: string][] = [['hall', 'spending'], ['taxes', 'taxes'], ['police', 'crime'], ['schools', 'schools'], ['water', 'water']], TITLE = 60;
 /** The parts of the page, for the template of the site. `plain` is the other way to draw a place, and goes away. */
 export function townSlots(v: TownView): Record<'title' | 'description' | 'ground' | 'town' | 'plain', string> {
-  const { card } = v, t = compose(card, v.own, v.schools, v.county, v.today, papersOf(v), told(v), v.teach), [county] = counties(v), twins = county && (card.kind === 'town' || card.id.endsWith(`-${county.id.split('/')[1]}`)) && !card.name.endsWith(county.name);
+  const { card } = v, t = townOf(v), [county] = counties(v), twins = county && (card.kind === 'town' || card.id.endsWith(`-${county.id.split('/')[1]}`)) && !card.name.endsWith(county.name);
   const where = full(card, twins ? `${county.name}, ${v.own.state}` : v.own.state), all = ABOUT.filter(([id]) => (card.kind !== 'school' || id !== 'schools') && t.rooms.some((r) => r.b.id === id && (r.lit.length || r.teach) && (id !== 'hall' || moneyIn(r)))).map(([, says]) => says);
   const title = [4, 3, 2, 1].map((n) => `${where}: ${list(all.slice(0, n))}`).find((x) => all.length && x.length <= TITLE) ?? where, steady = one({ ...v, own: { ...v.own, soon: undefined } });
   return { title, description: `${steady ? `${where}. ${steady.ask ? `${steady.ask} ` : ''}${steady.say.replaceAll('**', '')} ` : `${where}. `}Answers from official records, and what is missing.`, ground: 'at-night', town: townPage(v), plain: '' };

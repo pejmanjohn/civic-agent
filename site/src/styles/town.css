@@ -16,7 +16,7 @@ body.at-night > .mast, .sky1 { --bg: var(--slab); --paper: var(--slab); --ink: v
 .piece label { cursor: pointer; position: relative; min-width: 0; grid-row: 3; -webkit-tap-highlight-color: transparent; } .piece label::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 400px; } .piece input { position: absolute; opacity: 0; }
 .door { display: block; height: 100%; padding: 8px 0 9px; text-align: center; font-size: 15px; line-height: 1.22; overflow-wrap: normal; } .door b, .door .num1, .door small { display: block; } .door .lap { display: none; } .door :is(b, .num1, .pho) { white-space: nowrap; } .door b { font-weight: 700; letter-spacing: -.02em; } .door .num1 { color: var(--lamp); font-weight: 700; letter-spacing: -.03em; } .door small { font-size: 15px; line-height: 1.12; letter-spacing: -.035em; }
 /* On a phone of 360 a door is 60 wide, and "a teacher" and "a student" were 61. One of them put the whole street into two rows. */
-@media (max-width: 389px) { .door small { letter-spacing: -.05em; } }
+@media (max-width: 389px) { .door .num1 { letter-spacing: -.055em; } .door small { letter-spacing: -.05em; } }
 .piece :checked + .door { background: var(--lamp); color: var(--lamp-ink); } .piece :checked + .door :is(span, small) { color: inherit; } .piece :focus-visible + .door { outline: 3px solid var(--lamp-ink); outline-offset: -6px; } .piece label:hover b { text-decoration: underline; text-underline-offset: .2em; }
 /* Where six words don't fit beside each other, three stand in a row, with their buildings above them: on the narrowest phones, and with large letters, which
    scripts/place.ts measures. With the largest, each building has a line of its own. */
@@ -36,8 +36,25 @@ body.at-night > .mast, .sky1 { --bg: var(--slab); --paper: var(--slab); --ink: v
 .asks1 { margin-top: 18px; border-top: 1px solid var(--line); } .room1 .rows3 { margin: 0; } .room1 .own1 + .rows3:not(:empty) { border-top: 1px solid var(--line); } .room1 .rows3 small { font-size: 15px; } .room1 .rows3 .a { display: block; } .room1 .rows3 small { display: block; white-space: normal; margin-top: 2px; } .room1 .rows3 .n { color: var(--blue); } .town1 .fold { margin-top: 8px; } .town1 .fold > summary { font-size: 17px; }
 
 .after1 { padding-block: 30px 48px; display: grid; gap: 34px var(--col); } .after1 > * { min-width: 0; } .after1 h2 { border-top: 5px solid var(--ink); padding-top: 13px; }
-.have1 { margin-top: 4px; font-size: 17px; line-height: 1.35; } .have1 li { display: grid; grid-template-columns: minmax(4.6em, max-content) minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 9px 0; } .have1 li + li, .gone1 li + li, .fold .gone1 { border-top: 1px solid var(--line); } .have1 :is(span, small) { font-size: 15px; } .have1 small { white-space: nowrap; } .near1 { margin-top: 14px; font-size: 17px; line-height: 1.5; } .near1 a { font-weight: 600; }
-.gone1 { margin-top: 4px; font-size: 17px; line-height: 1.4; } .gone1 li { padding: 12px 0; scroll-margin-top: 12px; } .gone1 li:target { box-shadow: inset 5px 0 var(--ink); padding-left: 16px; } .gone1 p { font-size: 17px; } .gone1 a { font-weight: 600; } .town1 .onebox { margin-top: 12px; } .town1 :is(.gave1, .now1) { margin: 10px 0 14px; font-size: 17px; line-height: 1.4; } .town1 .credit { margin-top: 8px; font-size: 15px; }
+.have1 { margin-top: 4px; font-size: 17px; line-height: 1.35; } .have1 li { display: grid; grid-template-columns: minmax(4.6em, max-content) minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 9px 0; } .have1 li + li { border-top: 1px solid var(--line); } .have1 :is(span, small) { font-size: 15px; } .have1 small { white-space: nowrap; } .near1 { margin-top: 14px; font-size: 17px; line-height: 1.5; } .near1 a { font-weight: 600; }
+.mi-lead { margin: 6px 0 14px; font-size: 17px; line-height: 1.4; }
+.mi-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.mi-chips li, .mi-count li { scroll-margin-top: 12px; }
+.mi-chips label { position: relative; display: block; cursor: pointer; }
+.mi-chips input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.mi-chips span { display: flex; align-items: center; min-height: 44px; padding: 4px 14px; border: 2px solid var(--ink); font-weight: 650; font-size: 16px; line-height: 1.15; }
+.mi-chips :checked + span { background: var(--ink); color: var(--bg); text-decoration: underline; text-underline-offset: 3px; }
+.mi-chips :focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mi-q { font-weight: 700; font-size: 17px; line-height: 1.4; margin: 2px 0 8px; }
+.mi-self, .mi-count li { margin-top: 8px; font-size: 16px; line-height: 1.45; }
+.mi-self a, .mi-count a { font-weight: 600; }
+@media (scripting: none) {
+  .mi-chips { display: block; list-style: disc; padding-left: 1.3em; }
+  .mi-chips :is(li:first-child, input), .mi-lead, .town1 .ob button { display: none; }
+  .mi-chips span { border: 0; padding: 0; min-height: 0; line-height: 1.5; }
+  .mi-chips label { cursor: auto; }
+}
+.town1 :is(.gave1, .now1) { margin: 10px 0 14px; font-size: 17px; line-height: 1.4; } .town1 .credit { margin-top: 8px; font-size: 15px; }
 /* Washington's longer pages, whole, behind one line. */
 .town-deep { padding-bottom: 40px; } .town-deep .deep1 { display: block !important; margin-top: 0; }
 

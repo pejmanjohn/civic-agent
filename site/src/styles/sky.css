@@ -1,7 +1,7 @@
 /* The sky over the town's street: one sentence, and the lights that prove it. They come on once, in under a second, and then stand still. */
 .sky1:has(.sky2) h1 { font-size: clamp(30px, 3.2vw, 58px); padding-block: 6px .06em; } .sky1:has(.sky2) h1.long { font-size: clamp(25px, 2.8vw, 50px); } .sky1:has(.sky2) .is1 { margin-top: 2px; font-size: 15px; color: var(--ink-2); }
 .told2 { display: block !important; }
-.head2 { font: 850 38px/1.06 var(--head); letter-spacing: -.032em; text-wrap: balance; margin-top: 12px; } .head2 .n { color: var(--lamp); } .head2.long2 { font-size: 33px; }
+.head2 { overflow-wrap: anywhere; font: 850 38px/1.06 var(--head); letter-spacing: -.032em; text-wrap: balance; margin-top: 12px; } .head2 .n { color: var(--lamp); } .head2.long2 { font-size: 33px; }
 .line2 { font: 430 17px/1.38 var(--head); letter-spacing: -.008em; margin-top: 8px; text-wrap: pretty; max-width: 40em; } .line2 :is(b, .n) { font-weight: 800; color: inherit; } .line2 .w2 { color: #b3bdff; } .lap2 { display: none; }
 .who2 { font-size: 15px; line-height: 1.4; color: var(--ink-2); margin-top: 6px; max-width: 62em; text-wrap: pretty; } .who2 a { color: var(--ink); text-underline-offset: .2em; }
 .sky2 { margin: 5px 0 0; position: relative; overflow-x: clip; } .sky2 figcaption { font-size: 15px; line-height: 1.4; color: var(--ink-2); } .go2 :is(.send-this, a) { margin-right: 14px; } .go2 a { color: var(--ink); font-weight: 700; text-underline-offset: .2em; white-space: nowrap; } .sky2 .send-this { display: inline; } .sky2 .send-this .btn { padding: 0; min-height: 0; min-width: 0; width: auto; background: none; color: var(--ink); font-size: 15px; line-height: inherit; text-decoration: underline; text-underline-offset: .2em; }

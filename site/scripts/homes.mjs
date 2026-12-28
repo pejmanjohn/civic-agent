@@ -79,7 +79,7 @@ async function compare() {
 }
 
 async function work(states) {
-  const [{ homeOf }, { FORMAT, homeFile }, { called }, { indexNames }] = await Promise.all([import('../../mcp/src/homes.ts'), import('../src/country/home.ts'), import('../src/country/words.ts'), import('../../mcp/scripts/names.mjs')]);
+  const [{ homeOf }, { FORMAT, homeFile, filled }, { called }, { indexNames }] = await Promise.all([import('../../mcp/src/homes.ts'), import('../src/country/home.ts'), import('../src/country/words.ts'), import('../../mcp/scripts/names.mjs')]);
   /* The database that answers has three tables more than the build: names, areas and schools. The same program makes them. */
   process.chdir(join(root, 'mcp'));
   const main = new DatabaseSync(':memory:'), read = us();
@@ -88,12 +88,22 @@ async function work(states) {
   const env = { ...reworded({ DB_us: adapt(main) }), lost: async () => new Set(), ASSETS: { fetch: async (url) => { const { pathname } = new URL(url.url ?? url), path = [join(build, 'site', pathname), join(build, pathname)].find((f) => existsSync(f)); return path ? new Response(readFileSync(path)) : new Response('', { status: 404 }); } } };
   const water = new Map(readFileSync(join(root, 'registry/evidence/water-areas.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t')).map(([geoid, share]) => [geoid, Number(share)]).filter(([, share]) => share >= WET));
   const keeps = new Map(read.prepare(`SELECT id, json FROM cards WHERE json LIKE '%"elsewhere": "__/%' OR json LIKE '%"elsewhere":"__/%'`).all().map(({ id, json }) => [id, [...new Set(Object.values(JSON.parse(json).squares).flatMap((s) => s.elsewhere || []))]])), nameOf = read.prepare('SELECT name FROM places WHERE id = ?'), webOf = read.prepare("SELECT json ->> 'website' AS website FROM cards WHERE id = ? AND json ->> 'website_unsure' IS NULL");
+  // Only local documents that actually loaded can fill a pick. A link or a draft folder never does.
+  const picked = new Map();
+  for (const { id, place, record } of read.prepare(`SELECT s.id,p.id place,c.record FROM sources s JOIN places p ON p.pk=s.place
+      JOIN coverage c ON c.place=p.pk AND c.source=s.pk WHERE c.own='loaded' AND p.kind IN ${KINDS}`).iterate()) {
+    const path = join(root, 'places', id, 'source.json');
+    if (!existsSync(path)) continue;
+    const { gap } = JSON.parse(readFileSync(path, 'utf8'));
+    if (gap) (picked.get(place) ?? picked.set(place, []).get(place)).push({ record, gap });
+  }
   for await (const state of states) {
     if (existsSync(file(state))) Object.assign(env, corrected({ [`DB_${state}`]: adapt(new DatabaseSync(file(state), { readOnly: true })) }, 'built'));
     const groups = new Map();
     for (const { id, geoid, kind } of read.prepare(`SELECT id, geoid, kind FROM places WHERE active = 1 AND kind IN ${KINDS} AND id >= ? AND id < ? ORDER BY id`).all(`${state}/`, `${state}0`)) {
       const home = await homeOf(env, id);
       if (!home) continue;
+      for (const { record, gap } of picked.get(id) ?? []) home.none = filled(home.none, record, gap);
       const wet = kind === 'city' || kind === 'town' ? water.get(geoid) : undefined, at = homeFile(id);
       const group = groups.get(at) ?? groups.set(at, { v: FORMAT, by: [], places: {} }).get(at), office = (name) => { const n = group.by.indexOf(name); return n < 0 ? group.by.push(name) - 1 : n; };
       group.places[id] = { ...home, n: home.a.length, none: office(home.none.join(' ')), a: home.a.map(([ask, say, when, by, ...more]) => [ask, say, when, office(by), ...more.slice(0, more.findLastIndex(Boolean) + 1)]), ...(wet && { water: wet }), ...(kind === 'county' && home.a.some(([ask]) => ask === 'students') && { web: webOf.get(id)?.website || undefined }), ...(keeps.has(id) && { run: keeps.get(id).map((by) => ({ id: by, name: called(nameOf.get(by).name) })) }) };

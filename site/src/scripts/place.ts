@@ -40,11 +40,29 @@ function show(e: Element) {
 const CALLED: Record<string, string> = { ask: '.stage1', receipt: '.slip', 'who-spends': '.slip-spent' };
 /** What follows the # of the address. Somebody can cut it off in the middle of a sign, and then it is read as it is. */
 const hash = () => { const text = location.hash.slice(1); try { return decodeURIComponent(text); } catch { return text; } };
+const picks = add?.querySelectorAll<HTMLInputElement>('.mi-chips input'), question = add?.querySelector<HTMLElement>('.mi-q');
+function choose(pick: HTMLInputElement) {
+  if (!line || !question) return;
+  pick.checked = true;
+  line.textContent = pick.dataset.line!;
+  question.textContent = pick.dataset.question ?? '';
+  question.hidden = !pick.value;
+  for (const p of add!.querySelectorAll<HTMLElement>('.mi-self')) p.hidden = p.dataset.for !== pick.value;
+}
+for (const pick of picks ?? []) pick.addEventListener('change', () => {
+  choose(pick);
+  // A second visit to the same dark window should select its question again.
+  if (hash().startsWith('no-')) history.replaceState(history.state, '', location.pathname + location.search);
+});
 function arrive() {
   const id = hash(), at = id && (document.getElementById(id) ?? document.querySelector(CALLED[id] ?? 'never'));
+  const pick = at && id.startsWith('no-') && at.querySelector<HTMLInputElement>('.mi-chips input[name=missing]');
+  if (pick) choose(pick);
   if (at) show(at);
   else if (line && RECORDS.some((r) => r === id)) show(line);
 }
+const checked = add?.querySelector<HTMLInputElement>('.mi-chips input:checked');
+if (checked) choose(checked);
 arrive();
 addEventListener('hashchange', arrive);
 

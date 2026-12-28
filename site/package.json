@@ -48,6 +48,7 @@
     "check:estimates": "node scripts/check-estimates.mjs",
     "check:beside": "node scripts/check-beside.mjs",
     "check:thumb": "node scripts/check-thumb.mjs",
+    "check:picks": "node scripts/check-picks.mjs",
     "check:gaps": "node scripts/check-gaps.mjs",
     "check:few": "node scripts/check-few.mjs",
     "check:street": "node scripts/check-street.mjs",

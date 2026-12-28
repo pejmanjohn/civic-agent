@@ -1,4 +1,5 @@
 import { isAbout, parted, subjectOf, type Subject } from "./about.ts";
+import { byName, selection } from "./pick.ts";
 import { cardFor } from "./cards.ts";
 import { publicBase } from "./config.ts";
 import { withoutLost, type Databases } from "./data.ts";
@@ -243,9 +244,9 @@ async function around(
 const out = `SELECT h.id,min(coalesce(b.at,h.at+${early})) at FROM holds h LEFT JOIN begun b ON b.token=h.token WHERE h.at>? AND h.token<>? GROUP BY h.id`;
 
 /** Reserve a town in one write. A resumed session can renew only its own gaps. */
-async function townWork(env: Databases, address: string, token: string | undefined, tasks: Item[], also: boolean) {
+async function townWork(env: Databases, address: string, token: string | undefined, tasks: Item[], also: boolean, choice: { owner: string; school?: string; pick?: string; more?: boolean }) {
   const now = Date.now(), keys = tasks.map((i) => i.id);
-  if (!keys.length) return answer({ records: [], busy: [] });
+  if (!keys.length) return answer({ ...choice, records: [], busy: [] });
   const prior = token && (await mineOf(env, token)).some((h) => keys.includes(h.id));
   if (!prior && !(await env.HOLDS.limit({ key: address })).success)
     return answer({ wait: 60, say: "Ask again in a minute." });
@@ -274,7 +275,7 @@ async function townWork(env: Databases, address: string, token: string | undefin
   const owned = new Set(heldNow.filter((h) => h.mine).map((h) => h.id));
   const minutes = Object.fromEntries(heldNow.filter((h) => !h.mine).map((h) => [h.id, Math.max(0, Math.floor((now - h.since) / 60000))]));
   const records = tasks.filter((i) => owned.has(i.id));
-  return answer({ records, token: loop, held_until: stamp(now + held), busy: keys.filter((id) => !owned.has(id)), minutes });
+  return answer({ ...choice, records, token: loop, held_until: stamp(now + held), busy: keys.filter((id) => !owned.has(id)), minutes });
 }
 
 /** Work began on something this token was given. Now it is held for 90 minutes and shows on the map. A hold that ended
@@ -282,7 +283,7 @@ async function townWork(env: Databases, address: string, token: string | undefin
 async function begin(env: Databases, token: string, id: string) {
   const now = Date.now();
   // The folder can have a longer name than what was handed out: id/boise/budget-capital for id/boise/budget.
-  const mine = `(h.token=?1 OR h.token>?1||'.' AND h.token<?1||'/') AND (h.id=?2 OR substr(?2,1,length(h.id)+1)=h.id||'-')`;
+  const mine = `h.at>0 AND (h.token=?1 OR h.token>?1||'.' AND h.token<?1||'/') AND (h.id=?2 OR substr(?2,1,length(h.id)+1)=h.id||'-')`;
   const [, , , after] = await env.LIVE.batch<Hold>([
     env.LIVE.prepare(
       `INSERT INTO begun(token,at) SELECT h.token,?3 FROM holds h WHERE ${mine} AND h.at>?4
@@ -420,6 +421,19 @@ const answer = (data: unknown, status = 200, more: Record<string, string> = {}) 
     headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...more },
   });
 
+/** Check the entire name before treating “for” or “in” as a separator. Use the name index even for
+ * long school names whose words also describe a subject. */
+async function wholeName(db: D1Database, text: string) {
+  if (!/ (?:in|for) /i.test(text)) return;
+  const term = normalize(text);
+  const { results } = await db.prepare(
+    `SELECT p.id,p.name,p.state,s.name stateName FROM name_index n JOIN places p ON p.id=n.id
+     LEFT JOIN places s ON s.id=p.state WHERE n.term IN (?,?) AND p.active=1`,
+  ).bind(term, normalize(text.replace(/,[^,]+$/, ""))).all<{ id: string; name: string; state: string; stateName: string }>();
+  const exact = results.filter((p) => [p.name, p.name + " " + p.state, p.name + " " + p.stateName].some((s) => normalize(s) === term));
+  return exact.length === 1 ? exact[0].id : undefined;
+}
+
 async function meant(db: D1Database, said: string, path: boolean) {
   if (!path && /^la$/i.test(said)) return { places: [{ id: "la" }, { id: "ca/los-angeles" }] };
   if (ID.test(said) && said !== "us") {
@@ -483,7 +497,8 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   if (query.get("kind") === "check")
     return answer({ take: null, wait: 0, say: "There are no second readers now. To add a record, start at " + publicBase + "/start" });
   const path = words(pathname.slice("/next".length)).replace(/^\/|\/$/g, "");
-  const from = (path || query.get("for") || "").trim().slice(0, 200);
+  const from = (path || query.get("for") || "").trim().slice(0, 200)
+    .replace(/^help build civic\.sh\.\s+add\s+/i, "").replace(/\.(?:\s+start here: https:\/\/civic\.sh\/start)?$/i, "");
   const folder = from + "/" + (query.get("record") ?? "").slice(0, 80);
   const said = ID.test(from) && RECORD.test(folder) ? folder : from;
   const token = query.get("token")?.match(/^[a-z0-9]{8,40}$/)?.[0];
@@ -547,9 +562,13 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
           .catch(() => null)
       : null;
   // "schools in oregon" is a subject and a place, and "police" is a subject anywhere.
-  const parts = said && !RECORD.test(said) && !ID.test(said) ? parted(said) : undefined;
+  const entire = !keep && await wholeName(env.DB_us, said);
+  const split = !entire && !keep;
+  const inside = split && /^(?:add )?(.+?) in (.+)$/i.exec(said);
+  const one = inside && byName(inside[1]) ? inside : split && /^(?:add )?(.+?) for (.+)$/i.exec(said);
+  const parts = !entire && !one && said && !RECORD.test(said) && !ID.test(said) ? parted(said) : undefined;
   const about = subjectOf(query.get("about")) ?? parts?.about;
-  const where = parts ? parts.place : said;
+  const where = entire || (one ? (await wholeName(env.DB_us, one[2])) ?? one[2] : parts ? parts.place : said);
   const anywhere = !where || ANYWHERE.test(where);
   const looked = anywhere
     ? {
@@ -590,10 +609,28 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   }
   const named = "id" in looked ? looked : undefined;
   let place = looked.place;
+  const requested = query.get("pick") || (one && one[1]) || (whole && named?.id?.split("/").pop());
+  const single = !keep && place?.id.includes("/") && (requested || query.get("record") || named?.id);
+  const known = async (id: string) => {
+    const owner = id === place?.id ? place : await spot(env.DB_us, id);
+    return owner ? missing(env, owner, owner.home) : [];
+  };
+  let chosen: Item | undefined;
+  if (place && single && (requested || !named?.id || named.record === "services" || named.record === "results")) {
+    const pick = (requested || single.split("/").pop()!).slice(0, 120);
+    const { items: [item], say, more, school } = await selection(env, place, pick, today(), known);
+    const at = { id: place.id, name: place.name, state: place.stateName ?? "" };
+    if (!item) return answer({ place: at, take: null, records: [], say });
+    if ((await file(env, ctx)).now.some((p) => p.id === item.id || p.wanted === item.id))
+      return answer({ place: at, take: null, records: [], say: "That record is already on the way." });
+    if (whole) return townWork(env, address, token, await withNeighbors(env, ctx, [item]), query.get("also") === "1",
+      { pick, owner: place.id, school, more });
+    chosen = item;
+  }
   // Somebody who names one record gets that one, however long it takes.
   const want: Want = { place, about };
   let note: string | undefined;
-  let { around, lacks } = await rings(env, ctx, want);
+  let { around, lacks } = chosen ? { around: [[chosen]], lacks: [chosen] } : await rings(env, ctx, want);
   if (about && !around.flat().length) {
     note = `Nothing about ${inSentence(about)} is needed ${place ? "here " : ""}right now, so this is what is needed most.`;
     ({ around, lacks } = await rings(env, ctx, { ...want, about: undefined }));
@@ -608,16 +645,29 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
       (item) => item.title === undefined || all.has(item.id) || all.set(item.id, { item, ring: n }),
     ),
   );
+  if (single && named?.id && !chosen) {
+    for (const key of all.keys()) if (key !== named.id) all.delete(key);
+  }
   if (!look && named?.record && place && all.has(place.id + "/" + named.record))
     ctx.waitUntil(ask(env, address, { place: place.id, record: named.record }));
 
   const omit = new Set(query.get("omit")?.split(",").slice(0, 24));
   const items = [...all.values()].map((x) => x.item).filter((i) =>
-    i.kind !== "link" && !omit.has(i.id) && !sent(pulls, i) &&
+    i.kind !== "link" && !omit.has(i.id) && (chosen || !sent(pulls, i)) &&
     (!whole || (!i.row && i.record !== "payments" && (!place || i.place === place.id))),
   );
   if (whole && place && place.id !== place.state) {
-    return townWork(env, address, token, await withNeighbors(env, ctx, items), query.get("also") === "1");
+    const { items: buttons, school } = await selection(env, place, "", today(), async (id) =>
+      id === place?.id ? lacks : known(id),
+    );
+    // A broad results or services entry would ask again for a question already on the page.
+    // Keep unrelated work after the buttons, including records without a question of their own.
+    const covered = new Set(buttons.map((i) => i.record));
+    const tasks = [
+      ...buttons.filter((i) => !omit.has(i.id) && !pulls.some((p) => p.id === i.id || p.wanted === i.id)),
+      ...items.filter((i) => !covered.has(i.record)),
+    ];
+    return townWork(env, address, token, await withNeighbors(env, ctx, tasks), query.get("also") === "1", { owner: place.id, school });
   }
   if (whole) items.sort((a, b) => b.lights - a.lights || b.people - a.people);
   const first = items.filter((i) => i.id === before?.id || i.id === named?.id);
@@ -654,6 +704,15 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
   // Nothing is held here for somebody who asks often, or when every last thing is taken. They still get an answer.
   if (whole && !take) return answer({ take: null, wait: 60, say: "Nothing free just now. Ask again in a minute." });
   take ??= left[0] ?? (look ? items[0] : undefined);
+  if (!take && single && place) {
+    const busy = others.filter((h) => all.has(h.id)).map((h) => ({ id: h.id, state: "held", since: stamp(h.at) }));
+    for (const { item } of all.values()) {
+      const pull = sent(pulls, item);
+      if (pull) busy.push({ id: item.id, state: "sent", since: pull.since });
+    }
+    return answer({ take: null, busy, place: { id: place.id, name: place.name, state: place.stateName ?? "" },
+      say: busy.some((b) => b.state === "sent") ? "That record is already on the way." : busy.length ? "That record is held. Use ./civic next --build with --also to start here too." : "That record is not available here." });
+  }
   if (!take)
     return anywhere
       ? answer({ take: null, wait: 86400, say: nothing(false) })
@@ -685,7 +744,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     const gaps = near.filter((i, n) => i.place === its && near.findIndex((x) => x.id === i.id) === n);
     const who = its === place.id ? place : its && (await spot(env.DB_us, its));
     // Somebody who asked for one record or one subject hears about that, and not how many there are in all.
-    if (who && gaps.length && !named && !about) total = howMany(who, gaps);
+    if (who && gaps.length && !single && !named && !about) total = howMany(who, gaps);
   }
   // Whoever only looks doesn't need an address that a stranger wrote. So no agent reads one before it has taken the record.
   const shown = (i: typeof mine) => (look && !hold.token && i?.known === "sent" ? { ...i, where: "" } : i);

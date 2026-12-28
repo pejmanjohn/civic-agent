@@ -271,6 +271,8 @@ def hand_out(place: str | None = None, token: str = "", record: str = "", about:
         _keep(**{"for": place, "record": record, "avoid": avoid, "id": take["id"], "token": take.get("token"), "until": take.get("held_until"),
                  "row": about_row(take)})
         return "\n".join(_lines(given, look)), True
+    if given and given.get("say") and given.get("take") is None and (record or "records" in given):
+        return str(given["say"]), False
     row = wanted.named(place) if place else None
     said = place if place and not row and not registry.place(place) else ""
     if said:            # In this copy only the place and the subject can be told apart.

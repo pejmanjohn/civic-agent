@@ -243,9 +243,26 @@ def show(args):
     return 0
 
 
-def _named(text):
+def _named(text, *, build=False):
     """(place, record) from "boise", "id/boise laws", "id/boise/laws" or "council votes for Boise, Idaho"."""
     from engine import records
+    if build:
+        from engine import registry
+        text = re.sub(r"^help build civic\.sh\.\s+add\s+", "", text.strip(), flags=re.I)
+        text = re.sub(r"\.(?:\s+start here: https://civic\.sh/start)?$", "", text, flags=re.I)
+        # “Lake in the Hills” and “Valley Academy for Career and Tech Ed District” are whole names.
+        if registry.whole_names(text):
+            return text, ""
+        # “People in office for Marfa” uses for. “Teacher pay in Valley Academy for …” uses in.
+        named = re.fullmatch(r"(?:add )?(.+?) for (.+)", text, re.I)
+        inside = re.fullmatch(r"(?:add )?(.+?) in (.+)", text, re.I)
+        if inside and (not named or registry.whole_names(inside[2])):
+            named = inside
+        if named:
+            return named[2].strip(), named[1].strip().lower()
+        if "/" in text and registry.place(text.rpartition("/")[0]) and not registry.place(text):
+            return text.rpartition("/")[0], text.rpartition("/")[2]
+        return text, ""
     asked = {records.load(r).get("ask", "").lower(): r for r in records.NAMES if r != "about"} | {r: r for r in records.NAMES if r != "about"} \
         | {"council meetings": "meetings", "the council calendar": "meetings", "council members": "officials", "the council": "officials"}
     what, _, where = text.partition(" for ")
@@ -268,10 +285,13 @@ def next_(args):
         elif args.show:
             said, code = session.show_work(session.load(local=True)), 0
         else:
-            place = _place(args.text, "next") if args.text else None
+            words, pick = _named(" ".join(args.text), build=True)
+            # Two towns or districts in one state can have the same name. The line then includes its address.
+            address = re.search(r" \(((?:[a-z]{2}|tribes)/[a-z0-9/-]+)\)$", words) if pick else None
+            place = _place([address[1] if address else words], "next") if words else None
             if args.text and not place:
                 return 2
-            said, code = session.build(place.id if place else "", args.more, also=args.also)
+            said, code = session.build(place.id if place else "", args.more, also=args.also, pick=pick)
         print(said)
         return code
     if args.stop:

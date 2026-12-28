@@ -30,6 +30,7 @@ const groups = [
     "test/alarm.test.mjs",
     "test/late-tests.test.mjs",
     "test/whole.test.mjs",
+    "test/pick.test.mjs",
     "test/sales-reasons.test.mjs",
     "test/careful.test.mjs",
     "test/scenes.test.mjs",

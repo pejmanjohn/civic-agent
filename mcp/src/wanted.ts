@@ -15,6 +15,7 @@ import taxes from "../../records/taxes.json" with { type: "json" };
 
 /** Something a person can take. engine/wanted.py writes most of them, and `own` makes the same for any other place. */
 export type Item = {
+  gap?: string;
   id: string;
   place: string;
   record: string;

@@ -7,7 +7,7 @@ import type { ExploreFile } from './explore.ts';
 import { SCENES, scenesIn, type Scene, type ScenesFile } from './scenes.ts';
 import type { MoreFile } from './lights.ts';
 import { nextDay } from './gate.ts';
-import { day } from './words.ts';
+import { day, promptFor } from './words.ts';
 
 /** One answer: its subject, the short answer with the number between ** marks, when it is from, who says it, the same number for the whole state,
     for a sum of money that somebody has confirmed what it is for each resident, what belongs right under it (how often such a number is wrong, what is in it,
@@ -115,32 +115,46 @@ export function homeIn(file: HomeFile | undefined, id: string): Home | undefined
 export const signs = new Set([...TOWN, OFFICE].flatMap((b) => b.sign.map(([id]) => id)));
 
 /** What nobody has brought yet. `id` is its page, such as /wa/mercer-island/ask/council, which says who has it. */
-export interface Gap { id: string; /** What it is called in its building, in a word or three: "Not here yet: test results, graduation". */ name: string; /** What to type into a search on its own website. */ find: string; room: Room; record: RecordId; q: (what: string) => string; have: string; /** What a line of a state's own file says that says it, too: "Total school spending" stands in the same building. */ said?: RegExp; /** The questions behind it, when they aren't called like it. It is missing only where /ask has no answer to any of them. */ asks?: string[]; /** What fills it besides an answer. "held": its record is the thing itself, so nothing is missing where we have any of it, such as a budget. "brought": a document of that kind that people brought. Without either, a document of its record says something else: a list of services doesn't say how fast the police come. */ by?: 'held' | 'brought'; /** A count that nobody can send us for so small a place. Its county can have one. */ counted?: true; kinds?: Kind[] }
+export interface Gap { id: string; /** The button and the words after “Add”. Counts have neither. */ pick?: string; add?: string; /** What it is called in its building, in a word or three: "Not here yet: test results, graduation". */ name: string; /** What to type into a search on its own website. */ find: string; room: Room; record: RecordId; q: (what: string) => string; /** What a line of a state's own file says that says it, too: "Total school spending" stands in the same building. */ said?: RegExp; /** The questions behind it, when they aren't called like it. It is missing only where /ask has no answer to any of them. */ asks?: string[]; /** What fills it besides an answer. "held": its record is the thing itself, so nothing is missing where we have any of it, such as a budget. "brought": a document of that kind that people brought. Without either, a document of its record says something else: a list of services doesn't say how fast the police come. */ by?: 'held' | 'brought'; /** A count that nobody can send us for so small a place. Its county can have one. */ counted?: true; kinds?: Kind[] }
 const LOCAL: Kind[] = ['city', 'town'], RUN: Kind[] = ['city', 'town', 'county'];
 /** What people ask for first comes first, here and on the page. */
 export const GAPS: Gap[] = [
   /* Dayton has a commission, and others a board. Without its names here, nobody says what it is called. */
-  { id: 'council', name: 'the people in office', find: 'elected officials', room: 'hall', record: 'officials', q: (w) => (w === 'school district' ? 'Who is on the school board?' : w === 'tribe' ? 'Who is on the tribal council?' : `Who runs the ${w}?`), have: 'the names', by: 'held' },
-  { id: 'tests', name: 'test results', find: 'state test results', room: 'schools', record: 'results', q: () => 'How do students do on tests?', have: 'the results', asks: ['math', 'reading'], by: 'brought' },
-  { id: 'spending', name: 'spending', find: 'annual financial report', room: 'hall', record: 'spending', q: (w) => `What did the ${w} spend its money on?`, have: 'confirmed numbers', asks: ['spending', 'biggest'], by: 'brought', said: /^(?!Budgeted|Approved|Planned).*\bspen(?:t|ding)\b/i },
-  { id: 'budget', name: 'the budget', find: 'adopted budget', room: 'hall', record: 'budget', q: (w) => `What does the ${w} plan to spend this year?`, have: 'the budget', by: 'held' },
-  { id: 'minutes', name: 'meetings', find: 'council meeting calendar', room: 'hall', record: 'meetings', q: () => 'When is the next meeting, and when can I speak?', have: 'the meetings', by: 'held' },
-  { id: 'decisions', name: 'votes', find: 'council votes minutes', room: 'hall', record: 'laws', q: (w) => (w === 'school district' ? 'How did each member of the board vote?' : 'What was decided, and who voted for it?'), have: 'the votes', by: 'held' },
-  { id: 'debt', name: 'debt', find: 'audit financial statements', room: 'hall', record: 'audits', q: (w) => `What does the ${w} owe?`, have: 'the audit', by: 'brought', said: /^Bonds still to be repaid/ },
-  { id: 'results', name: 'election results', find: 'election results', room: 'hall', record: 'elections', q: () => 'Who ran for office here, and who won?', have: 'the results', by: 'held' },
-  { id: 'crime', name: 'crime', find: 'crime statistics', room: 'police', record: 'results', q: () => 'How much crime is there?', have: 'a count', asks: ['crime', 'property-crime'], by: 'brought', said: /\bcrimes reported\b/i, kinds: RUN },
-  { id: 'graduation', name: 'graduation', find: 'graduation rate', room: 'schools', record: 'results', q: () => 'How many finish high school?', have: 'the rate', by: 'brought', said: /\bgraduat/i },
-  { id: 'rent', name: 'rent', find: 'rent', room: 'people', record: 'services', q: () => 'What does it cost to rent?', have: 'the rent', by: 'brought', counted: true, kinds: LOCAL },
-  { id: 'water', name: 'drinking water rules', find: 'drinking water report', room: 'water', record: 'results', q: () => 'Has the drinking water broken health rules?', have: 'the record', by: 'brought', counted: true, kinds: LOCAL },
-  { id: 'police-conduct', name: 'how fast they come', find: 'police response times', room: 'police', record: 'services', q: () => 'How fast do the police come?', have: 'the times', kinds: RUN },
-  { id: 'crimes-solved', name: 'solved crimes', find: 'police annual report crimes solved', room: 'police', record: 'results', q: () => 'How many violent crimes are solved?', have: 'the count', kinds: RUN },
-  { id: 'teacher-pay', name: 'teacher pay', find: 'teacher salary schedule', room: 'schools', record: 'services', q: () => 'What do teachers earn?', have: 'the pay' },
-  { id: 'school-closings', name: 'closings', find: 'school board votes', room: 'schools', record: 'laws', q: () => 'Will a school close?', have: 'the school board’s votes' },
-  { id: 'utility-bill', name: 'what water and trash cost', find: 'water sewer trash rates', room: 'water', record: 'taxes', q: () => 'What do we pay for water, sewer and trash?', have: 'the rates', kinds: LOCAL },
-  { id: 'permits', name: 'building permits', find: 'building permits', room: 'hall', record: 'services', q: () => 'What is being built here?', have: 'the permits', kinds: RUN },
+  { id: 'council', pick: 'People in office', add: 'the people in office', name: 'the people in office', find: 'elected officials', room: 'hall', record: 'officials', q: (w) => (w === 'school district' ? 'Who is on the school board?' : w === 'tribe' ? 'Who is on the tribal council?' : `Who runs the ${w}?`), by: 'held' },
+  { id: 'tests', pick: 'Test results', add: 'test results', name: 'test results', find: 'state test results', room: 'schools', record: 'results', q: () => 'How do students do on tests?', asks: ['math', 'reading'], by: 'brought' },
+  { id: 'spending', pick: 'Spending', add: 'spending', name: 'spending', find: 'annual financial report', room: 'hall', record: 'spending', q: (w) => `What did the ${w} spend its money on?`, asks: ['spending', 'biggest'], by: 'brought', said: /^(?!Budgeted|Approved|Planned).*\bspen(?:t|ding)\b/i },
+  { id: 'budget', pick: 'Budget', add: 'the budget', name: 'the budget', find: 'adopted budget', room: 'hall', record: 'budget', q: (w) => `What does the ${w} plan to spend this year?`, by: 'held' },
+  { id: 'minutes', pick: 'Meetings', add: 'meetings', name: 'meetings', find: 'council meeting calendar', room: 'hall', record: 'meetings', q: () => 'When is the next meeting, and when can I speak?', by: 'held' },
+  { id: 'decisions', pick: 'Council votes', add: 'council votes', name: 'votes', find: 'council votes minutes', room: 'hall', record: 'laws', q: (w) => (w === 'school district' ? 'How did each member of the board vote?' : 'What was decided, and who voted for it?'), by: 'held' },
+  { id: 'debt', pick: 'Audit', add: 'the audit', name: 'debt', find: 'audit financial statements', room: 'hall', record: 'audits', q: (w) => `What does the ${w} owe?`, by: 'brought', said: /^Bonds still to be repaid/ },
+  { id: 'results', pick: 'Election results', add: 'election results', name: 'election results', find: 'election results', room: 'hall', record: 'elections', q: () => 'Who ran for office here, and who won?', by: 'held' },
+  { id: 'crime', pick: 'Crime', add: 'crime statistics', name: 'crime', find: 'crime statistics', room: 'police', record: 'results', q: () => 'How much crime is there?', asks: ['crime', 'property-crime'], by: 'brought', said: /\bcrimes reported\b/i, kinds: RUN },
+  { id: 'graduation', pick: 'Graduation', add: 'graduation rates', name: 'graduation', find: 'graduation rate', room: 'schools', record: 'results', q: () => 'How many finish high school?', by: 'brought', said: /\bgraduat/i },
+  { id: 'rent', name: 'rent', find: 'rent', room: 'people', record: 'services', q: () => 'What does it cost to rent?', by: 'brought', counted: true, kinds: LOCAL },
+  { id: 'water', name: 'drinking water rules', find: 'drinking water report', room: 'water', record: 'results', q: () => 'Has the drinking water broken health rules?', by: 'brought', counted: true, kinds: LOCAL },
+  { id: 'police-conduct', pick: 'Police response times', add: 'police response times', name: 'how fast they come', find: 'police response times', room: 'police', record: 'services', q: () => 'How fast do the police come?', kinds: RUN },
+  { id: 'crimes-solved', pick: 'Solved crimes', add: 'solved crimes', name: 'solved crimes', find: 'police annual report crimes solved', room: 'police', record: 'results', q: () => 'How many violent crimes are solved?', kinds: RUN },
+  { id: 'teacher-pay', pick: 'Teacher pay', add: 'teacher pay', name: 'teacher pay', find: 'teacher salary schedule', room: 'schools', record: 'services', q: () => 'What do teachers earn?' },
+  { id: 'school-closings', pick: 'School closings', add: 'school closings', name: 'closings', find: 'school board votes', room: 'schools', record: 'laws', q: () => 'Will a school close?' },
+  { id: 'utility-bill', pick: 'Water and trash rates', add: 'water and trash rates', name: 'what water and trash cost', find: 'water sewer trash rates', room: 'water', record: 'taxes', q: () => 'What do we pay for water, sewer and trash?', kinds: LOCAL },
+  { id: 'permits', pick: 'Building permits', add: 'building permits', name: 'building permits', find: 'building permits', room: 'hall', record: 'services', q: () => 'What is being built here?', kinds: RUN },
 ];
 /** The questions behind a name. Each is an address, such as /oh/dayton/ask/teacher-pay. */
 export const questions = (g: Gap): string[] => g.asks ?? [g.id];
+/** A district or a town can share a name even within one state. The registry distinguishes them by county in the
+    address. A school system that belongs to a city or county can also go by a different name from its keeper. */
+export function gapLine(g: Gap, place: string, id = '', kind = ''): string {
+  const address = kind === 'town' || (kind !== 'county' && /-county(?:-\d+)?$/.test(id)) ||
+    (g.room === 'schools' && id && !id.includes('/schools/')) || (kind === 'city' && id.endsWith('-village'));
+  const where = address ? `${place} (${id})` : place;
+  return g.add ? `Help build civic.sh. Add ${g.add} for ${where}. Start here: https://civic.sh/start` : promptFor(place);
+}
+/** The question travels with a picked source. A place can have several results folders but only one headline on its card.
+    Remove just this question from the unanswered ones, also when a town reads its district’s line. */
+export function filled(none: string[], record: string, gap: string): string[] {
+  const g = GAPS.find((g) => g.id === gap && g.add && g.record === record);
+  return g ? none.filter((q) => !questions(g).includes(q)) : none;
+}
 export const FORMAT = hash(JSON.stringify([LIT, LINE, asked, GAPS.map(questions)])).toString(16);
 const here = (g: Gap, kind: Kind) => !!ROOMS[kind]?.some((b) => b.id === g.room) && (!g.kinds || g.kinds.includes(kind));
 /** All that /ask has to be asked for a place of this kind, before its page may call anything missing. A place whose schools have a line of their own leaves theirs to it. */
@@ -182,8 +196,8 @@ export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools
   /* What somebody else keeps isn't missing here, and nobody is asked for it. */
   const gaps = GAPS.filter((g) => {
     const taught = g.room === 'schools', square = card.squares[g.record], { none } = (taught && schools) || own;
-    if (!here(g, card.kind) || (taught && !(teaches && taughtThere(g, (card.kind === 'school' ? own : schools)?.does)))) return false;
-    if (square?.elsewhere || (g.by === 'held' && square?.own === 'loaded') || papers.some((p) => (g.by && p.brought && p.record === g.record) || g.said?.test(p.question) || (p.question.length < 12 && g.said?.test(p.answer)))) return false;
+    if (!here(g, card.kind) || (taught && !schools && teach?.length) || (taught && !(teaches && taughtThere(g, (card.kind === 'school' ? own : schools)?.does)))) return false;
+    if (!(taught && schools) && (square?.elsewhere || (g.by === 'held' && square?.own === 'loaded') || papers.some((p) => (g.by && p.brought && p.record === g.record && g.record !== 'results') || g.said?.test(p.question) || (p.question.length < 12 && g.said?.test(p.answer))))) return false;
     return questions(g).every((id) => none.includes(id)) && !questions(g).some((id) => told.includes(id));
   });
   for (const g of gaps) all.find((r) => r.b.id === g.room)!.dark.push(g);

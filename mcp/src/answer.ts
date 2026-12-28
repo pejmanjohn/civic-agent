@@ -7,6 +7,7 @@ import type { Databases } from "./data.ts";
 import { toTap } from "./tap.ts";
 import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, subjectIn, townshipOrCounty, usual, wider, type Offer } from "./careful.ts";
 import { rules } from "./guard.ts";
+import { GAPS, gapLine, questions } from "../../site/src/country/home.ts";
 import { askLine } from "./help.ts";
 import { doorOf, website, countyOf } from "./offices.ts";
 import { askedOnce } from "./once.ts";
@@ -210,7 +211,7 @@ const literal: Record<string, RegExp> = {
 
 const UNKNOWN_ONE = "We don’t know which one that is. Its county or a ZIP code says it.";
 /** Turns what a question means into what the page draws. */
-export async function answerFrom(env: Databases, s: Straight, typed?: string): Promise<Answer> {
+export async function answerFrom(env: Databases, s: Straight, typed?: string, at?: string): Promise<Answer> {
   if (s.kind === "urgent")
     return helpNow(s.need ?? "danger", s.es);
   if (s.address)
@@ -244,6 +245,11 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
         ? undefined
         : linkTo(b.id, topicOf.has(m.id) ? askId(topicOf.get(m.id)!, aspect) : m.id);
     const no = unheld.find((u) => u.id === m.id);
+    const gap = b?.id.includes("/") && GAPS.find((g) => questions(g).includes(m.id));
+    const picked = gap && gap.add ? gap : undefined;
+    // A county can report several school systems. The smaller one has its own line on the town’s page,
+    // so a contribution there must not replace the county-wide one (Asheville and Buncombe County).
+    const owner = b && !b.main && picked?.room === "schools" ? at ?? s.located?.places[0]?.id ?? b.id : b?.id;
     const what = no?.what ?? (topic && nameOf(topic)) ?? m.what;
     // Neither the national file's hole nor our own list says no while the state has the number.
     const asked = s.plain?.period;
@@ -305,7 +311,7 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
       missing: {
         about: m.id,
         ...(topic && { subject: topic.id }),
-        record: m.record === "payments" ? "" : m.record,
+        record: picked?.record ?? (m.record === "payments" ? "" : m.record),
         ...door,
         ...(m.says && m.id !== "decided"
           ? {}
@@ -325,7 +331,8 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
         ...((note) => note && { note })(m.say || (door.who ? whose : "")),
         ...(m.easy && { easy: true as const }),
         ask:
-          b && b.id !== "us" && m.record && m.record !== "payments"
+          b && picked ? gapLine(picked, b.kind === "tribe" ? b.name : `${b.name}, ${b.place.stateName}`, owner, b.kind) :
+          b && !gap && b.id !== "us" && m.record && m.record !== "payments"
             ? askLine(
                 b.id,
                 b.kind === "state" ? b.name : `${b.name}, ${b.place.stateName}`,
@@ -567,7 +574,7 @@ export async function answerAt(
   if (no && !asked && tail) return;
   if (no && !asked) {
     const b = await open(env, id);
-    return b && answerFrom(env, await notHeld(env, b, no));
+    return b && answerFrom(env, await notHeld(env, b, no), undefined, id);
   }
   const { topic, aspect } = asked!;
   const heavy = aspect === "compared" || /^(?:most|least)-/.test(tail ?? "");
@@ -594,7 +601,7 @@ export async function answerAt(
     return told && answerFrom(env, { kind: "answer", told, topic, aspect: told.aspect });
   }
   const s = await forPlace(env, id, topic, aspect);
-  return s && answerFrom(env, s);
+  return s && answerFrom(env, s, undefined, id);
 }
 
 /** While somebody types "Tole", the largest place comes first, then its own school district and its county, and then the

@@ -1508,7 +1508,9 @@ class _Checker:
             if same_record and not said:
                 self.fix("beside", self.json, None, f"{same_record[0]} already holds this record for {self.place.name}.",
                          f'Add to that folder. If this has to stand beside it, say why in "beside" and name {same_record[0]}.')
-            elif not same_record and self.folder.name != self.source.record and self.source.record and not said:
+            elif (not same_record and self.source.record and not said and self.folder.name != self.source.record
+                  and self.folder.name != f"{self.source.record}-{meta.get('gap', '')}"):
+                # A picked question has its own address even if its sibling hasn't been merged yet.
                 self.fix("beside", source.shown(self.folder), None, f"This is the first {self.source.record} source for {self.place.name}.",
                          f"Call the folder {self.source.record}, so the next person finds it.")
 

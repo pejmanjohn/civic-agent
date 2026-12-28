@@ -9,7 +9,7 @@ You do the work in a new folder. Read [AGENTS.md](../../AGENTS.md) for the safet
 
 ## 1. See what is needed
 
-If you already have an assignment, keep it. Otherwise run `./civic next --build "Mercer Island, Washington"` with their place, or `./civic next --build` if they gave none. Work through every gap their place has, or one file covering many places if they gave none. Ask which place only if the name is ambiguous.
+If you already have an assignment, keep it. If they picked one thing, run `./civic next --build "the budget for Seattle, Washington"` with their words after “Add” and do only that. Otherwise run `./civic next --build "Mercer Island, Washington"` with their place, or `./civic next --build` if they gave none. For a whole place work through its gaps. Without a place take one file covering many places. Ask which place only if the name is ambiguous.
 
 ## 2. Tell them and begin
 

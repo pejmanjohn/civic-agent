@@ -85,6 +85,9 @@ class Run:
     let_go: dict = field(default_factory=dict)      # what civic.sh hasn't heard yet, and the word for why
     handed: dict = field(default_factory=dict)      # given by civic.sh, and not started yet
     town: str = ""
+    school: str = ""
+    pick: str = ""
+    more_here: bool = False
     queue: dict = field(default_factory=dict)
     busy: list = field(default_factory=list)
     minutes: dict = field(default_factory=dict)
@@ -142,8 +145,10 @@ def load(local=False) -> Run:
             run = Run(True, event["at"], event["job"], event["named"], event["at_once"], event.get("lasts", 0), event.get("records", 0), open=kept, last=event["at"], loop=run.loop, let_go=run.let_go, handed=run.handed, shows=event.get("shows", False))
         elif do == "reserve":
             run.town, run.loop, run.busy = event["town"], event["token"], event["busy"]
+            run.school = event.get("school", "")
             run.queue = {r["id"]: r for r in event["records"]}
             run.minutes = event.get("minutes", {})
+            run.pick, run.more_here = event.get("pick", ""), event.get("more_here", False)
         elif do == "pause":
             run.loop = ""
         elif do == "at once":
@@ -201,8 +206,10 @@ def prepared(result, seen):
     from engine import report
     id = result.id
     run = load(local=True)
+    if (run.pick or (run.school and id.startswith(run.school + "/"))) and id not in run.queue and id not in run.open:
+        return False
     if id not in run.open:
-        if not _record({"id": id, "kind": "load"}, run.town):
+        if not _record({"id": id, "kind": "load"}, run.town, run.school):
             return False
         note("take", local=True, key=id, id=id, kind=run.queue.get(id, {}).get("kind", "load"))
     preview = report.text(report.data(result, seen)).partition("<details>")[0].strip()
@@ -219,8 +226,9 @@ def _nearby(run):
         age = run.minutes.get(id)
         when = f" {_count(age, 'minute')} ago" if age else " just now" if age == 0 else ""
         lines.append(f"{id}. Somebody else began on this{when}.")
+    target = shlex.quote(f"{run.pick} for {run.town}") if run.pick else run.town
     lines.append("This may be your own earlier start. Look for a folder called civic-agent from earlier. "
-                 f"If it is there, continue in it. Otherwise begin here too with ./civic next --build {run.town} --also")
+                 f"If it is there, continue in it. Otherwise begin here too with ./civic next --build {target} --also")
     return lines
 
 
@@ -234,6 +242,8 @@ def show_work(run):
     lines += [f"{d['id']}  {d['url']}" for d in run.done]
     if any(i.ready for i in run.open.values()):
         lines.append("Show the finished records and their sources together. Ask once which to post, all, some or none, and who they work for. Without an answer leave them here. Show again with ./civic next --show.")
+    if run.pick and run.more_here and set(run.queue) <= seen and not any(not i.ready for i in run.open.values()):
+        lines.append(f"More is missing here. Only if they want to continue, use ./civic next --build {run.town} in a new folder.")
     return "\n\n".join(lines) or "Nothing is waiting here."
 
 
@@ -255,21 +265,26 @@ def leave(run, id, why):
     return "Saved here. The site gets only the reason word. Continue with ./civic next --build.", 0
 
 
-def _record(item, town):
+def _record(item, town, school=""):
     if not hand._item(item) or item.get("row") or item.get("kind") not in ("load", "confirm", "update"):
         return False
     place, _, record = item["id"].rpartition("/")
-    return not record.startswith("payments") and (not town or town == place)
+    return not record.startswith("payments") and (not town or place in (town, school))
 
 
-def build(town=None, more=False, *, also=False):
+def build(town=None, more=False, *, also=False, pick=""):
     run = load(local=True)
     starting = not run.on
     if more and "/" in (town or run.town):
         return "Finish this place first. For a different place use another folder.", 2
     if run.on and town and town != run.town:
         return "This folder already has work for another place. Use a new folder.", 2
+    if run.on and pick and pick != run.pick:
+        return "This folder already has another assignment. Use a new folder.", 2
+    pick = pick or run.pick
     town = town or run.town
+    if pick and "/" not in town:
+        return "Name a town, county, school district or tribe for this record.", 2
     whole = "/" in town
     if also and not whole:
         return "Use --also with a town.", 2
@@ -280,6 +295,8 @@ def build(town=None, more=False, *, also=False):
         return show_work(run), 0
     if whole or not rest or not run.loop:
         request = {"whole": "1", "also": "1" if also else "", "for": town, "token": run.loop if whole else "", "omit": ",".join(sorted(done | finished))}
+        if pick:
+            request["pick"] = pick
         given = hand.ask("next", **request) or {}
         # Two closed files can use both starts in a minute. Retry only an explicit wait, once.
         if given.get("wait") == 60 and not given.get("take") and "records" not in given:
@@ -287,7 +304,18 @@ def build(town=None, more=False, *, also=False):
             time.sleep(60)
             given = hand.ask("next", **request) or {}
         records = given.get("records") if whole else [given.get("take")]
-        busy = [id for id in given.get("busy", []) if isinstance(id, str) and id.rpartition("/")[0] == town and hand._item({"id": id})]
+        if pick and given.get("say") and records == []:
+            return str(given["say"]), 0
+        owner, school = given.get("owner", town), given.get("school", "")
+        if whole and (owner != town or not isinstance(school, str) or (school and not registry.school_keeper(town, school))
+                      or (run.on and school != run.school)):
+            return "The place for that record has changed. Nothing started.", 3
+        if pick and records:
+            if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict) or not records[0].get("gap") or given.get("pick") != pick:
+                return "The site did not give back that one thing. Nothing started.", 3
+            if rest and records[0].get("id") != rest[0]:
+                return "That assignment has changed. Everything is saved here.", 3
+        busy = [id for id in given.get("busy", []) if isinstance(id, str) and id.rpartition("/")[0] in (town, school) and hand._item({"id": id})]
         ages = given.get("minutes")
         minutes = {id: ages[id] for id in busy if isinstance(ages, dict) and type(ages.get(id)) is int and ages[id] >= 0}
         if busy:
@@ -297,9 +325,9 @@ def build(town=None, more=False, *, also=False):
                 hand.write(hand.desk() / "nearby", town)
             else:
                 fence.earlier(source.PLACES.parent, town)
-        if not isinstance(records, list) or not records or not all(_record(i, town) for i in records):
+        if not isinstance(records, list) or not records or not all(_record(i, town, school) for i in records) or len({i["id"] for i in records}) != len(records):
             if records == [] and busy:
-                run.busy, run.town, run.minutes = busy, town, minutes
+                run.busy, run.town, run.minutes, run.pick = busy, town, minutes, pick
                 return show_work(run), 0
             if rest:
                 return "Couldn't renew the remaining work. Everything is saved. Try ./civic next --build again.", 3
@@ -310,15 +338,15 @@ def build(town=None, more=False, *, also=False):
         if not isinstance(token, str) or not re.fullmatch("[a-z0-9]{8,40}", token):
             return "No hold came back. Try again in a minute.", 3
         if not run.on:
-            keep = sorted(id for id in finished if not town or id.rpartition("/")[0] == town)
+            keep = sorted(id for id in finished if (not town or id.rpartition("/")[0] in (town, school)) and (not pick or id == records[0]["id"]))
             note("start", local=True, job="", named=True, at_once=1, shows=True, keep=keep)
-        note("reserve", local=True, town=town, token=token, records=records, busy=busy, minutes=minutes)
+        note("reserve", local=True, town=town, school=school, token=token, records=records, busy=busy, minutes=minutes, pick=pick, more_here=bool(given.get("more")))
         run = load(local=True)
         rest = [id for id in run.queue if id not in done | finished]
     if not rest:
         return show_work(run), 0
     id = rest[0]
-    if not _record(run.queue[id], town):
+    if not _record(run.queue[id], town, run.school):
         return "This assignment has changed. Leave the work here for now.", 2
     item = _item(run.queue[id])
     if id not in run.open:
@@ -329,8 +357,10 @@ def build(town=None, more=False, *, also=False):
     reasons = [WHY[t["word"]] for t in item.row.get("tried", []) if isinstance(t, dict) and t.get("word") in WHY]
     tell = []
     if starting:
-        place = registry.place(id.rpartition("/")[0])
+        place = registry.place(town if whole and not pick else id.rpartition("/")[0])
         work = f"the missing records for {place.name}" if whole else f"the {id.rsplit('/', 1)[1].replace('-', ' ')} record for {place.name}"
+        if pick:
+            work = f"{item.title} for {place.name}"
         tell.append(f"Tell the person now: I’ll find and check {work}. You can stop at any time and still send what’s finished. I’ll show you the answers before I send anything.")
     return "\n".join([*tell, f"You are working on these: {', '.join(rest)}.", *_nearby(run), *item.about, *("Earlier attempt: " + r for r in reasons),
                       start, f"Follow skills/add-a-place/SKILL.md. Save for approval with ./civic send {id} (without --yes).",
@@ -350,7 +380,7 @@ def post(which, yes, job, named):
         pause(run)
         return "Nothing sent. The work stays here. See it again with ./civic next --show.", 0
     ids = list(ready) if which == ["all"] else list(dict.fromkeys(which))
-    if not yes or not job.strip() or not ids or any(id not in ready or not _record({"id": id, "kind": "load"}, run.town) for id in ids):
+    if not yes or not job.strip() or not ids or any(id not in ready or not _record({"id": id, "kind": "load"}, run.town, run.school) for id in ids):
         return "Nothing posted. Choose finished records and supply their yes and their answer about work.", 2
     lines, errors = [], 0
     for id in ids:
