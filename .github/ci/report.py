@@ -188,24 +188,57 @@ def render(doc, success, ran="none", said=()):
             lines[0] += "\n" + comment({"sha": doc["sha"], "source": card["source"], **card["facts"]})
             lines[0] += "\n**This waits for you.** Everything else passed. What extract.py did is at the end of this report. Change it, or your tables, and push again.\n" if card["facts"]["script"] == 1 and ran in TO_FIX else (
                         "\n**Checks passed.**" + "\n")
-        say(f"### {card['source']}\n")
-        say(table((), [[literal(card["adds"]), "From " + literal(card["publisher"])]]))
+        if len(doc["sources"]) > 1 or card["facts"]["kind"] == "row":
+            say(f"### {card['source']}\n")
         urls = {name: url for name, url, _ in card["official"] if name in card.get("opened", [])}
+        downloads = set()
+
         def placed(row):
             said, doc, label, fragment = row
             url = address(urls.get(doc, ""), fragment)
+            if url and label.startswith("Download "):
+                if url in downloads:
+                    url = ""
+                else:
+                    downloads.add(url)
             return [literal(said), f'<a href="{escape(url)}">{literal(label)}</a>' if url else ""]
-        spots = [placed(r) for r in card.get("examples", []) + card.get("spots", [])]
-        if spots:
-            say(table((), spots[:12]))
-        say(table((), [[("Title" if k == "title" else "What it leaves out"), literal(v, 600)] for k, v in card["words"] if k in ("title", "leaves_out")]))
-        if card["warnings"]:
-            first = card["warnings"][0]
-            if not any(r[0] and first.endswith(r[0]) for r in card.get("spots", [])[:8]):
-                say(f"**{len(card['warnings'])} to check.**\n" + table((), [[literal(first, 180)]]))
+
+        facts = card["facts"]
+        what = "numbers" if facts["kind"] == "figures" else "names, dates and numbers"
+        coverage = f"Compared {facts['compared']:,} of {facts['whole']:,} {what}." if facts["whole"] else ""
+        if facts["differ"]:
+            coverage += f" {facts['differ']:,} differ."
+        leaves = dict(card["words"]).get("leaves_out", "")
+        rows = card.get("examples", []) + card.get("spots", [])
+        warning = card["warnings"][0] if card["warnings"] else ""
+        rows.sort(key=lambda r: not r[0].startswith("Not matched by the program."))
+        # A warning with a page link takes one place, even when it is also in the list of spots.
+        linked = next((r for r in rows if r[0] and warning.endswith(r[0])), None)
+        if linked:
+            rows.remove(linked)
+        # Keep the answers, exceptions and what the record omits in sight together.
+        intro = [[literal(card["adds"]), "From " + literal(card["publisher"])]]
+        if coverage:
+            intro.append([coverage])
+        if leaves:
+            intro.append(["Still missing", literal(leaves, 600)])
+        say(table((), intro))
+        reserve = len(linked[0].split()) + len(linked[2].split()) if linked else min(30, len(warning.split()))
+        budget = 105 - sum(len(t.split()) for row in intro for t in row) - reserve
+        shown = 0
+        for answer, _, label, _ in rows:
+            budget -= len(answer.split()) + len(label.split())
+            if budget < 0 and shown:
+                break
+            shown += 1
+        visible = rows[:shown] + ([linked] if linked else [])
+        if visible:
+            say(table((), [placed(r) for r in visible]))
+        if warning and not linked:
+            say(f"**{len(card['warnings'])} to check.**\n" + table((), [[literal(warning, 180)]]))
         say("<details><summary>Documents, changes and checks</summary>\n")
-        if spots[12:]:
-            say(table((), spots[12:]))
+        if rows[shown:]:
+            say(table((), [placed(r) for r in rows[shown:]]))
         if card["warnings"]:
             say("**Look closely**\n")
             say(table((), [[literal(w)] for w in card["warnings"]]))
@@ -214,10 +247,18 @@ def render(doc, success, ran="none", said=()):
             say(table((), [[literal(c)] for c in card["changes"]]))
         say("**1. Is this the official publisher?**\n")
         say(table((), [["Publisher", literal(card["publisher"])], ["Page", literal(card["url"])],
-                       *([literal(name), (link(url) if name in urls else literal(url)) + " " + literal(why)] for name, url, why in card["official"])]))
+                       *([literal(name), (link(url) if name in urls and url not in downloads else literal(url)) + " " + literal(why)] for name, url, why in card["official"])]))
         if card["totals"]:
             say("**2. Are these the right totals?**\n")
-            say(table(("Total", "Printed", "Ours", "Where", "The line in the document"), [[literal(c, 300) for c in row] for row in card["totals"]]))
+            totals = []
+            for row in card["totals"]:
+                cells = [literal(c, 300) for c in row]
+                doc, _, where = row[3].partition(", ")
+                page = re.fullmatch(r"page ([1-9][0-9]*)", where)
+                if page and (url := address(urls.get(doc, ""), "#page=" + page[1])):
+                    cells[3] = f'<a href="{escape(url)}">{cells[3]}</a>'
+                totals.append(cells)
+            say(table(("Total", "Printed", "Ours", "Where", "The line in the document"), totals))
         if card["samples"]:
             say("**Single figures, beside the line they came from**\n")
             say(table(("Figure", "Ours", "The line in the document"), [[literal(c, 300) for c in row] for row in card["samples"]]))

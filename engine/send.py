@@ -579,7 +579,7 @@ def _open(s, title, text, head, mine) -> str:
         there = _gh(f"{pulls}/{mine.number}")
     old = there.get("body") or ""
     new = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _: text, old, count=1, flags=re.S) if START in old else f"{old}\n\n{text}".strip()
-    if new != old:
+    if new != old or there.get('title') != title:
         _gh(f"{pulls}/{there['number']}", "PATCH", {"title": title, "body": new})
     if there.get("draft"):
         _gh("graphql", "POST", {"query": "mutation($id: ID!) { markPullRequestReadyForReview(input: {pullRequestId: $id}) { clientMutationId } }", "variables": {"id": there["node_id"]}})
@@ -596,7 +596,7 @@ def _made_with(agent) -> str:
 
 
 def _text(result, seen, job, agent, named) -> str:
-    body = report.text(report.data(result, seen))[:55_000]
+    body = f"### {result.id}"
     place = registry.place(result.source.place)
     return "\n\n".join([START, *[NAMELESS] * (not named), body, "---", _made_with(agent),
                         f"**Works for {place.name}, for a campaign, or for a company that sells to it?** {report._quote(job, 300)}", END])

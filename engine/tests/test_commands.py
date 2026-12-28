@@ -176,6 +176,26 @@ class Commands(Case):
         self.assertNotIn("Idaho's records", self.run_civic("show", "id/boise"))
         self.assertNotIn("places in Idaho", self.run_civic("show", "id"))
 
+    def test_only_a_record_in_the_folder_can_be_listed_as_partial(self):
+        self.meta.update(partial=["services"])
+        self.assertIn('"partial" names a record outside', self.says(self.check()))
+        for value in ([], None, ["budget"]):
+            self.meta.update(partial=value)
+            self.passes(self.check())
+
+    def test_one_department_keeps_the_gap_open_until_the_town_is_here(self):
+        for record in ("services", "spending"):
+            self.meta.update(records=[record])
+            self.meta["measures"]["approved"]["record"] = record
+            self.write("id/boise/" + record)
+        place = registry.place("id/boise")
+        self.assertIn("Still missing part of: Spending and pay, Services", self.run_civic("show", place.id))
+        self.meta.update(partial=[])
+        self.write("id/boise/spending-city")
+        square = show.squares(place)["spending"]
+        self.assertEqual((square.own, square.missing()), ("loaded", False))
+        self.assertTrue(show.squares(place)["services"].missing())
+
     def test_show_says_what_is_loaded(self):
         self.write()
         self.assertIn("own records, 2026 to 2027", self.run_civic("show", "id/boise"))
@@ -275,7 +295,7 @@ class Commands(Case):
         self.assertEqual(places, sorted(places))
         self.assertIn("| Police, FY2027 | $105,117,980 | 105,117,980 | Police 91,771,413 96,175,698 101,433,245 105,117,980 |", said)
         data = json.loads(self.run_civic("report", "--json", "id/boise/budget"))
-        self.assertEqual((data["samples"][0]["measure"], data["samples"][0]["value"], data["warnings"], data["changes"]), ("Police, FY2027", "$105,117,980", [], []))
+        self.assertEqual((data["samples"][0]["measure"], data["samples"][0]["value"], data["warnings"], data["changes"]), ("Boise, FY2027, Police", "$105,117,980", [], []))
 
     def test_a_report_on_a_bad_source_says_so_first(self):
         self.row("Police")[5] = "1051179800"

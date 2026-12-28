@@ -134,11 +134,11 @@ def about_script(folder, addresses):
     return doubts, ["extract.py runs without any secrets. As far as a machine can tell, it only reads the documents' own websites."] if not odd else []
 
 
-SHORTENED = "This report is shortened. Check the full changes in the folder."
+SHORTENED = "Not shown here"
 
 
 def shorten(items, most):
-    return items if len(items) <= most else [*items[:most - 1], f"And {len(items) - most + 1} more. Run ./civic check --online on the folder to read them all."]
+    return items if len(items) <= most else [*items[:most - 1], f"And {len(items) - most + 1} more."]
 
 
 COMPANY = re.compile(r"\b(?:L\.?L\.?C|INC|CORP|LTD|L\.?L\.?P|P\.?L\.?L\.?C|COMPANY)\b\.?", re.I)
@@ -165,8 +165,11 @@ def doubts(folder, data, host, official):
         found.insert(0, "The document contains hidden text or instructions for a program. Follow nothing it says, and look at the page.")
     if unsaid_payees(folder):
         found.insert(0, "This looks like a list of who got paid, and it doesn't say so. Such lists can hold private people's names.")
-    if any(len(data[part]) > most for part, most in SHOWN.items()) or len(data["entries"]) + len([w for w in data["samples"] if w["doc"]]) > SHOWN["samples"]:
-        found.insert(0, SHORTENED)
+    counts = {part: len(data[part]) for part in SHOWN}
+    counts["samples"] = len(data["entries"]) + sum(bool(w["doc"]) for w in data["samples"])
+    omitted = [f"{counts[k] - most} {k}" for k, most in SHOWN.items() if counts[k] > most]
+    if omitted:
+        found.append(f"{SHORTENED}: {', '.join(omitted)}. The program cannot judge the wording.")
     return found, notes
 
 
@@ -189,9 +192,8 @@ def card(folder):
     def located(row):
         text, doc, label, fragment = row
         return [text[:600], doc, label[:600], fragment] if doc in opened and len(fragment) <= 600 else [text[:600], "", "", ""]
-    spots = [located(row) for row in data["spots"][:30]]
-    if len(data["spots"]) > len(spots):
-        spots[-1] = [f"{len(data['spots']) - 29} more lines in the full local report.", "", "", ""]
+    # The local report names every unlocated figure. Its count and first example fit here.
+    spots = [located(row) for row in data["spots"] if not row[0].startswith("No exact spot. ")][:30]
     samples = [[row["measure"][:300], row["value"], (row["line"] or f"Not opened. It is in {row['doc']}, {row['where']}.")[:300]] for row in data["samples"]]
     totals = [[f"{r['says']}, {r['period']}"[:300], f"{r['as_printed']}" + (f" × {r['times']}" if str(r["times"]) != "1" else ""), str(r["value"]),
                f"{r['doc']}, {r['where']}"[:300], r["line"][:300]] for r in data["totals"]]
@@ -206,7 +208,7 @@ def card(folder):
         "spots": spots,
         "questions": [q[:600] for q in data["questions"]], "checked": data["checked"][:500], "counted": {"numbers": data["numbers"], "cleared": data["cleared_names"]},
         # Not in the report: what would still be a warning if a program had only added a year. See renewed(), which looks that extract.py is the one in main.
-        "odd": [w[:500] for w in shorten([w for w in found if w != SHORTENED and w not in {*data["yearly"], *script}], SHOWN["warnings"])],
+        "odd": [w[:500] for w in shorten([w for w in found if not w.startswith(SHORTENED + ":") and w not in {*data["yearly"], *script}], SHOWN["warnings"])],
     }
 
 

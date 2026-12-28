@@ -573,6 +573,7 @@ class Notes(World):
         hub.pull(7, {f"places/{BOISE}/extract.py": "print()"})
         sha = hub.pulls[7]["head"]["sha"]
         card = {"source": BOISE, "adds": "x", "publisher": "x", "url": "https://x.gov", "checked": "x", "changes": [], "warnings": [], "noted": [], "questions": [], "words": [], "official": [], "totals": [], "samples": [], "facts": {**FACTS, "script": 1}}
+        card["examples"] = [["What did the city spend? $10", "", "", ""]]
         hub.run(report.CHECK, "pull_request_target", sha, files=("report", {"report.json": json.dumps({"number": 7, "sha": sha, "problem": "", "sources": [card]})}))
         left = lambda why, *lines: ("script", {"script.json": json.dumps({"why": why, "lines": lines})})
         for conclusion, file, words, never, label in (

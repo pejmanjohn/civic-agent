@@ -162,6 +162,41 @@ class Town(Work):
         with mock.patch.object(check.Result, "fixes", []), mock.patch.object(session, "_fingerprint", return_value=id):
             self.assertIn("Nothing sent", self.civic("send", id))
 
+    def test_the_first_line_says_what_it_costs_once(self):
+        first = self.civic("next", "--build", "id/boise").splitlines()[0]
+        for words in ("Boise", "your AI plan", "stop at any time", "before I send"):
+            self.assertIn(words, first)
+        self.assertNotIn("your AI plan", self.civic("next", "--build"))
+
+    def test_saving_the_third_record_first(self):
+        self.civic("next", "--build", "id/boise")
+        id = self.ids[2]
+        self.link(id, self.main.parent)
+        with mock.patch.object(check.Result, "fixes", []), mock.patch.object(session, "_fingerprint", return_value=id):
+            self.assertIn("Nothing sent", self.civic("send", id))
+            self.assertIn("When was report 1 issued?", self.civic("next", "--show"))
+            self.nothing_public()
+            with mock.patch.object(session, "_send_one", return_value=subprocess.CompletedProcess([], 0, "sent", "")) as sent:
+                self.civic("next", "--post", "all", "--yes", "--job", "no")
+                sent.assert_called_once_with(id, "no", True)
+
+    def test_a_preview_before_the_first_reservation_survives_it(self):
+        id = self.ids[2]
+        self.link(id, self.main.parent)
+        with mock.patch.object(check.Result, "fixes", []):
+            self.civic("send", id, expect=2)
+        self.civic("next", "--build", "id/boise")
+        self.assertIn("When was report 1 issued?", self.civic("next", "--show"))
+        self.nothing_public()
+
+    def test_show_recognizes_this_folders_holds(self):
+        self.civic("next", "--build", "id/boise")
+        held = dict(source=self.ids[0], step="held", by="somebody", stale=False, draft=False, days=0, url="")
+        with mock.patch.object(session.github, "pulls", return_value=[held]):
+            for name in ("id/boise", self.ids[0]):
+                self.assertIn("by you", self.civic("show", name))
+                self.assertNotIn("by somebody", self.civic("show", name))
+
     def test_a_whole_town_and_a_gap_only_the_reason_word_leaves(self):
         a, b, c = self.ids
         self.ready(0)
@@ -175,6 +210,27 @@ class Town(Work):
         calls = [c.kwargs for c in self.asked.call_args_list if c.kwargs.get("failed")]
         self.assertEqual(calls, [{"token": "whole0001", "failed": b, "word": "preliminary", "release": "1"}])
         self.assertEqual(self.hub.state["pulls"], [])
+
+    def test_another_copy_finds_the_finished_record_or_can_start_here(self):
+        first = self.main.parent / "before" / "civic-agent"
+        second = self.main.parent / "after" / "civic-agent"
+        for path in (first, second):
+            (path / "places").mkdir(parents=True)
+        with mock.patch.object(source, "PLACES", first / "places"):
+            session.note("reserve", local=True, town="id/boise", token="secret123", records=[], busy=[])
+            session.note("ready", local=True, key=self.ids[0], preview="untrusted text")
+        usual = self.asked.side_effect
+        self.asked.side_effect = lambda path, **q: usual(path, **q) if q.get("also") or not q.get("whole") else {
+            "records": [], "busy": self.ids, "minutes": {id: 5 for id in self.ids}}
+        said = self.civic("next", "--build", "id/boise", inside=second)
+        for words in ("5 minutes ago", "your own earlier", str(first), "Finished here: id/boise/officials", "--also"):
+            self.assertIn(words, said)
+        for words in ("secret123", "untrusted text"):
+            self.assertNotIn(words, said)
+        said = self.civic("next", "--build", "id/boise", "--also", inside=second)
+        self.assertIn("You are working on these", said)
+        self.assertIn("./civic new id/boise/officials", said)
+        self.assertNotIn("Somebody else", said)
 
     def test_stop_keeps_the_first_and_a_crash_keeps_the_second(self):
         self.ready(0)

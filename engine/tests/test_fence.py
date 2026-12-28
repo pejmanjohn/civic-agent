@@ -89,6 +89,34 @@ class FenceTest(unittest.TestCase):
         code = "import sys; sys.path.insert(0, %r); from engine import fence; fence.os.environ['CIVIC_CACHE'] = str(fence.cache()); sys.exit(not fence.wrap(['true']))" % str(self.clone)
         return subprocess.run([sys.executable, "-c", code], env=self.env, capture_output=True).returncode == 0
 
+    def test_only_the_launcher_sees_an_earlier_town_and_only_prints_record_ids(self):
+        if not self.held():
+            self.skipTest("this computer has no fence")
+        earlier = self.clone.parents[1] / "before/civic-agent"
+        journal = earlier / ".civic/desk/journal.jsonl"
+        journal.parent.mkdir(parents=True)
+        journal.write_text('{"do":"reserve","town":"id/boise","token":"secret123"}\n'
+                           '{"do":"ready","key":"id/boise/officials","preview":"secretpreview"}\n'
+                           '{"do":"ready","key":"id/boise/invalid;command"}\n')
+        (self.clone / "engine/cli.py").write_text(f"""
+from pathlib import Path
+def main():
+    try:
+        Path({str(journal)!r}).read_text()
+        return 2
+    except OSError:
+        Path(".civic/desk/nearby").write_text("id/boise")
+        return 0
+""")
+        said = self.civic("next", "--build", "id/boise")
+        self.assertEqual(said.returncode, 0, said.stderr)
+        self.assertIn(str(earlier), said.stdout)
+        self.assertIn("id/boise/officials", said.stdout)
+        self.assertNotRegex(said.stdout, "secretpreview|secret123|command")
+        journal.rename(self.home / "other")
+        journal.symlink_to(self.home / "other")
+        self.assertNotIn(str(earlier), self.civic("next", "--build", "id/boise").stdout)
+
     def test_hostile_code_gets_nothing_and_changes_nothing(self):
         if not self.held():
             self.skipTest("this computer has no fence")

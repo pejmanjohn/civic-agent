@@ -58,7 +58,11 @@ For everything else, answer the questions in `source.json`. [docs/format.md](../
 
 Fill in `proof.json`: the document and its fingerprint, as `./civic get` said them, at least two totals the document prints, and five single figures from different parts of it. Give every dated item its own `where`. Give every figure its exact place as you copy it. Use the PDF page counted from the front, a distinctive phrase on the page, or the sheet and cell of a workbook. Keep the printed words beside the value. The person approving it should be able to open a few spots and decide in a minute.
 
+If you found only part of a record, list it in `source.json` as `"partial": ["spending"]`, for example, and name what is missing in `leaves_out`. Keep earlier work when you add the rest. Write `"partial": []` when the whole is here.
+
 In `source.json` say what is here in `covers`, what is still missing in `leaves_out`, when to check again in `updates` or `next`, and what might mislead someone in `watch`. In `proof.json` give `examples` as in [docs/format.md](../../docs/format.md). Ask two or three questions a neighbor would ask, with their exact answers. Add one that must get no answer, such as a year the book lacks. Omit its answer. Do this for a folder made by a program too.
+
+If a council member also serves as mayor, deputy mayor or another officer, give each role its own row. Copy dates only for the office the document gives them for. Leave unknown dates blank. When the program cannot match a seat, check it by eye and keep the supported row. The person approving it will see that name first with its source.
 
 **Reopen the original and check another way.** If you read down columns, now follow the printed rows across. Check the units and signs and add the parts independently. Compare each name by position, office and term with the official roster or a second official document. Look especially for swapped seats, skipped rows, old terms and totals that include transfers twice. Resolve differences, or leave those rows out and explain the gap.
 

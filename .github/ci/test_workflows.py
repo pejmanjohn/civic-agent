@@ -91,6 +91,10 @@ class Workflows(unittest.TestCase):
         item.update(official=[["book", "https://example.gov/book.pdf", "original"]], opened=["book"],
                     examples=[["Police?", "book", "Page 1", "#page=1"]], spots=[["Police", "book", "Page 1", "#page=1"]])
         self.assertIn('href="https://example.gov/book.pdf#page=1"', report.render(report.validate(doc), True)[0])
+        item["spots"].append(["Not matched by the program. Mayor, Pat Jones", "book", "Page 2", "#page=2"])
+        shown = report.render(report.validate(doc), True)[0]
+        self.assertLess(shown.index("Pat Jones"), shown.index("Police?"))
+        self.assertIn('href="https://example.gov/book.pdf#page=2"', shown)
         for key, bad in (("opened", []), ("official", [["book", "file:///etc", ""]]), ("spots", [["x", "other", "", ""]])):
             with self.assertRaises(ValueError):
                 report.validate(dict(doc, sources=[{**item, key: bad}]))

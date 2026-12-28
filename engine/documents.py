@@ -197,8 +197,8 @@ def _text(path):
         raw = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>|<!--.*?-->", " ", raw)
         # Words nobody sees, such as the key a table is sorted by: "AbeytiaAnna".
         raw = re.sub(r"(?is)<(\w+)\b[^>]*\bdisplay:\s*none\b[^>]*>[^<]*</\1>", " ", raw)
-        raw = re.sub(r"(?i)</t[dh]>", "   ", raw)
         raw = re.sub(r"[ \t\r\n]+(?=<)", " ", raw)
+        raw = re.sub(r"(?i)</t[dh]>", "   ", raw)
         raw = re.sub(r"(?i)<(br|/p|/div|/tr|/li|/h\d|/table)\b[^>]*>", "\n", raw)
         return html.unescape(re.sub(r"<[^>]+>", "", raw))
     if what == "xml":

@@ -98,6 +98,7 @@ export function world({ assets = ".local/assets", us = ".local/us.db", first = f
   const cache = new Map();
   globalThis.caches = {
     default: {
+      delete: async ({ url }) => cache.delete(url),
       match: async ({ url }) =>
         cache.get(url)?.until > w.at ? { json: async () => cache.get(url).data } : undefined,
       put: async ({ url }, response) => cache.set(url, { until: w.at + minute, data: await response.json() }),

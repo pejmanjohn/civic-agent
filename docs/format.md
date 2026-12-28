@@ -147,7 +147,7 @@ id,place,record,date,until,title,text,status,url,doc,where
 seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",A. Name,done,https://…,roster,row 3
 ```
 
-`id` is the publisher's own number if there is one. If not, use the meeting's number and the item, such as `130-8c`. It stays the same when the date or title changes. For a vote, `text` starts with the count, then the names on each side if the document lists them. `status` is `planned`, `done` or `cancelled`. For an official, `title` is the office and district, `text` is the name, and `date` and `until` are the term. Name only people in public office. For a state's legislature, copy `places/id/officials-legislature`: each id is `upper-` or `lower-`, the Census number of the district and the seat, such as `lower-16014-a`, and each `title` is the office, the district and the party. [legislatures.md](legislatures.md) says what to watch for.
+`id` is the publisher's own number if there is one. If not, use the meeting's number and the item, such as `130-8c`. It stays the same when the date or title changes. For a vote, `text` starts with the count, then the names on each side if the document lists them. `status` is `planned`, `done` or `cancelled`. For an official, `title` is the office and district, `text` is the name, and `date` and `until` are the term. Give a separate row for a council member’s other office such as mayor. Copy council dates to that row only if the document gives them for that office too. Leave unknown dates blank. Name only people in public office. For a state's legislature, copy `places/id/officials-legislature`: each id is `upper-` or `lower-`, the Census number of the district and the seat, such as `lower-16014-a`, and each `title` is the office, the district and the party. [legislatures.md](legislatures.md) says what to watch for.
 
 ## votes.csv, members.csv and words.csv.gz
 
@@ -353,3 +353,7 @@ In proof.json give two or three questions with answers and one the record must l
 ```
 
 Give `place` for another place inside this one. Omit `category` for a total. For an entry use `{"ask":"When does Position 1 end?","entry":"seat-1","field":"until","answer":"2027-12-31"}`. Use `text`, `title`, `date`, `until` or `status`. Omit `answer` for an absent entry or blank field.
+
+### Part of a record
+
+In `source.json`, list the records that still need work in `partial`, for example `"partial": ["services", "spending"]` for one library’s figures. Say what is missing in `leaves_out`. The town keeps the answers and still asks for the rest. Use `"partial": []` for a complete record. Without this list, local services and spending with only custom measures and no `same_as` stay open.

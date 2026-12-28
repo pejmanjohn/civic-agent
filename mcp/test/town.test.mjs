@@ -6,6 +6,7 @@ import { inTime, onDay, withoutSites } from "../../site/src/country/gate.ts";
 import { caution, cautionAlone } from "../../site/src/country/checked.ts";
 import { forBill } from "../../site/src/country/receipt.ts";
 import { ends, one, townSlots } from "../../site/src/country/town.ts";
+import { own as wanted } from "../src/wanted.ts";
 import { askOf } from "../src/straight.ts";
 import { unheld } from "../src/unheld.ts";
 
@@ -44,6 +45,16 @@ const own = (more = {}) => ((home) => ({ none: empty(home.a), ...home }))({
 });
 const view = (today, more = {}) => ({ card: card(more.card), own: own(more.own), today });
 const page = (today, more) => townSlots(view(today, more)).town;
+
+test("the library stays on the page and the town still needs spending and services", () => {
+  const squares = { spending: { own: "loaded", partial: true }, services: { own: "loaded", partial: true }, budget: { own: "loaded" } };
+  const city = card({ squares, sources: [], function: "" });
+  const work = wanted(city, city, true).map((r) => r.record);
+  assert.ok(work.includes("services") && work.includes("spending") && !work.includes("budget"));
+  const html = page("2026-12-26", { card: city });
+  assert.match(html, /still need the rest of the records on .*spending.*services/i);
+  assert.match(html, /data-give="[^"]*spending/);
+});
 
 const told = /On January 1, the sales tax here goes from 10\.3% to/;
 test("a change opens the page until the day before it, as its row does", () => {

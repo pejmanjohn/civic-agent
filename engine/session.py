@@ -88,6 +88,7 @@ class Run:
     town: str = ""
     queue: dict = field(default_factory=dict)
     busy: list = field(default_factory=list)
+    minutes: dict = field(default_factory=dict)
     shows: bool = False         # the first record waits until the person has seen it
 
 
@@ -138,10 +139,12 @@ def load(local=False) -> Run:
         if do in ("take", "skipped", "failed", "nothing there") and run.handed and run.handed.get("id") == event.get("id"):
             run.handed = {}
         if do == "start":
-            run = Run(True, event["at"], event["job"], event["named"], event["at_once"], event.get("lasts", 0), event.get("records", 0), last=event["at"], loop=run.loop, let_go=run.let_go, handed=run.handed, shows=event.get("shows", False))
+            kept = {id: item for id, item in run.open.items() if local and id in event.get("keep", [])}
+            run = Run(True, event["at"], event["job"], event["named"], event["at_once"], event.get("lasts", 0), event.get("records", 0), open=kept, last=event["at"], loop=run.loop, let_go=run.let_go, handed=run.handed, shows=event.get("shows", False))
         elif do == "reserve":
             run.town, run.loop, run.busy = event["town"], event["token"], event["busy"]
             run.queue = {r["id"]: r for r in event["records"]}
+            run.minutes = event.get("minutes", {})
         elif do == "pause":
             run.loop = ""
         elif do == "at once":
@@ -198,17 +201,34 @@ def _fingerprint(id):
 def prepared(result, seen):
     from engine import report
     id = result.id
-    if id not in load(local=True).open:
-        return False
+    run = load(local=True)
+    if id not in run.open:
+        if not _record({"id": id, "kind": "load"}, run.town):
+            return False
+        note("take", local=True, key=id, id=id, kind=run.queue.get(id, {}).get("kind", "load"))
     preview = report.text(report.data(result, seen)).partition("<details>")[0].strip()
     note("ready", local=True, key=id, id=id, preview=preview, mark=_fingerprint(id))
-    return True
+    # Outside --build the usual preview also tells them how to sign in and send just this one.
+    return run.on
+
+
+def _nearby(run):
+    if not run.busy:
+        return []
+    lines = []
+    for id in run.busy:
+        age = run.minutes.get(id)
+        when = f" {_count(age, 'minute')} ago" if age else " just now" if age == 0 else ""
+        lines.append(f"{id}. Somebody else began on this{when}.")
+    lines.append("This may be your own earlier start. Look for a folder called civic-agent from earlier. "
+                 f"If it is there, continue in it. Otherwise begin here too with ./civic next --build {run.town} --also")
+    return lines
 
 
 def show_work(run):
     lines = [i.preview for i in run.open.values() if i.ready]
     lines += [f"{e['id']} left open. {e['why']}" for e in run.failed]
-    lines += [f"{id} is already being worked on." for id in run.busy]
+    lines += _nearby(run)
     lines += [f"{id} is unfinished and saved here." for id, i in run.open.items() if not i.ready]
     seen = set(run.open) | {e["id"] for e in run.failed + run.done}
     lines += [f"{id} has not been started." for id in run.queue if id not in seen]
@@ -243,26 +263,38 @@ def _record(item, town):
     return not record.startswith("payments") and (not town or town == place)
 
 
-def build(town=None, more=False):
+def build(town=None, more=False, *, also=False):
     run = load(local=True)
+    starting = not run.on
     if more and "/" in (town or run.town):
         return "Finish this place first. For a different place use another folder.", 2
     if run.on and town and town != run.town:
         return "This folder already has work for another place. Use a new folder.", 2
     town = town or run.town
     whole = "/" in town
+    if also and not whole:
+        return "Use --also with a town.", 2
     done = {d["id"] for d in run.done + run.failed}
     finished = {i.id for i in run.open.values() if i.ready}
     rest = [id for id in run.queue if id not in done | finished]
-    if run.on and not rest and not more and (whole or finished or run.done):
+    if run.on and not rest and not more and not also and (whole or finished or run.done):
         return show_work(run), 0
     if whole or not rest or not run.loop:
-        given = hand.ask("next", whole="1", **{"for": town, "token": run.loop if whole else "", "omit": ",".join(sorted(done | finished))}) or {}
+        given = hand.ask("next", whole="1", also="1" if also else "", **{"for": town, "token": run.loop if whole else "", "omit": ",".join(sorted(done | finished))}) or {}
         records = given.get("records") if whole else [given.get("take")]
-        busy = [id for id in given.get("busy", []) if isinstance(id, str) and hand._item({"id": id})]
+        busy = [id for id in given.get("busy", []) if isinstance(id, str) and id.rpartition("/")[0] == town and hand._item({"id": id})]
+        ages = given.get("minutes")
+        minutes = {id: ages[id] for id in busy if isinstance(ages, dict) and type(ages.get(id)) is int and ages[id] >= 0}
+        if busy:
+            from engine import fence
+            if os.environ.get("CIVIC_HELD"):
+                # Only the trusted launcher can see nearby copies. It prints the result after the command exits.
+                hand.write(hand.desk() / "nearby", town)
+            else:
+                fence.earlier(source.PLACES.parent, town)
         if not isinstance(records, list) or not records or not all(_record(i, town) for i in records):
             if records == [] and busy:
-                run.busy = busy
+                run.busy, run.town, run.minutes = busy, town, minutes
                 return show_work(run), 0
             if rest:
                 return "Couldn't renew the remaining work. Everything is saved. Try ./civic next --build again.", 3
@@ -273,8 +305,9 @@ def build(town=None, more=False):
         if not isinstance(token, str) or not re.fullmatch("[a-z0-9]{8,40}", token):
             return "No hold came back. Try again in a minute.", 3
         if not run.on:
-            note("start", local=True, job="", named=True, at_once=1, shows=True)
-        note("reserve", local=True, town=town, token=token, records=records, busy=busy)
+            keep = sorted(id for id in finished if not town or id.rpartition("/")[0] == town)
+            note("start", local=True, job="", named=True, at_once=1, shows=True, keep=keep)
+        note("reserve", local=True, town=town, token=token, records=records, busy=busy, minutes=minutes)
         run = load(local=True)
         rest = [id for id in run.queue if id not in done | finished]
     if not rest:
@@ -289,7 +322,12 @@ def build(town=None, more=False):
     hand.begin(id, run.loop)
     start = "Continue in the existing folder." if (source.PLACES / id / "source.json").exists() else f"./civic new {id}" + (" --numbers" if item.row.get("format") else "")
     reasons = [WHY[t["word"]] for t in item.row.get("tried", []) if isinstance(t, dict) and t.get("word") in WHY]
-    return "\n".join([f"Remaining here: {', '.join(rest)}.", *item.about, *("Earlier attempt: " + r for r in reasons),
+    tell = []
+    if starting:
+        place = registry.place(id.rpartition("/")[0])
+        work = f"the missing records for {place.name}" if whole else f"the {id.rsplit('/', 1)[1].replace('-', ' ')} record for {place.name}"
+        tell.append(f"Tell the person now: I’ll find and check {work}. This can use a lot of your AI plan. You can stop at any time and still send what’s finished. I’ll show you the answers before I send anything.")
+    return "\n".join([*tell, f"You are working on these: {', '.join(rest)}.", *_nearby(run), *item.about, *("Earlier attempt: " + r for r in reasons),
                       start, f"Follow skills/add-a-place/SKILL.md. Save for approval with ./civic send {id} (without --yes).",
                       f"If no source works, ./civic next --failed {id} closed. Reasons: {', '.join(WHY)}.",
                       "Continue with ./civic next --build. Stop and keep everything with ./civic next --stop."]), 0

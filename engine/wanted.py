@@ -192,6 +192,10 @@ class Lit:
         self.pages |= {(self.ids[p], r): url for p, r, url in db.execute(
             "SELECT c.place,c.record,s.url FROM coverage c JOIN sources s ON s.pk=c.source WHERE c.own='link'")}
         self.places = {p for p, _ in self.filled}
+        for place, card in db.execute("""SELECT id,json FROM cards WHERE instr(json,'"partial"')"""):
+            for record, square in json.loads(card)["squares"].items():
+                if square.get("partial") and not square.get("elsewhere"):
+                    self.filled.discard((place, record))
         self.filled |= {(p, r) for p in registry.RUN_BY for r in records.RECORDS}      # The city runs these. Nobody is asked for their budget.
         self.states = {p.partition("/")[0] for p in self.places}
         self.sources = db.execute("""SELECT s.id,p.id,s.title,s.url,p.state,(SELECT count(DISTINCT place) FROM coverage WHERE source=s.pk AND own='loaded'),

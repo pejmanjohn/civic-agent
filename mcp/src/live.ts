@@ -158,9 +158,10 @@ async function fromWorkflow(env: Databases): Promise<Written> {
   return kept(env).catch(() => nothing);
 }
 
+export const minuteKey = (name: string) => new Request("https://civic.sh/_kept/" + name);
 /** Keeps one answer for a minute in this location. The key is an address that nobody can ask for. */
 export async function minute<T>(ctx: ExecutionContext, name: string, make: () => Promise<T>): Promise<T> {
-  const key = new Request("https://civic.sh/_kept/" + name);
+  const key = minuteKey(name);
   const before = await caches.default.match(key);
   if (before) return before.json<T>();
   const made = await make();

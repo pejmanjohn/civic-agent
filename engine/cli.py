@@ -57,6 +57,7 @@ def parser() -> argparse.ArgumentParser:
     add("next", next_, "one record for you to add, held while you work. With no place, what is needed most anywhere",
         ("text", {"nargs": "*", "help": "a place, or what they care about, such as: schools in oregon"}),
         build={**yes, "help": "prepare every available record here, or one that helps many places"},
+        also={**yes, "help": "start here too when an earlier copy holds this town"},
         show={**yes, "help": "show all the finished records before approval"},
         post={"nargs": "+", "help": "after approval, all or the record ids to post. Use none to keep everything here"},
         more={**yes, "help": "take another record anywhere"},
@@ -258,6 +259,9 @@ def _named(text):
 
 def next_(args):
     from engine import next as hand, session
+    if args.also and not args.build:
+        print("Use --also with --build and a town.")
+        return 2
     if args.build or args.more or args.show or args.post:
         if args.post:
             said, code = session.post(args.post, args.yes, args.job, not args.no_name)
@@ -267,7 +271,7 @@ def next_(args):
             place = _place(args.text, "next") if args.text else None
             if args.text and not place:
                 return 2
-            said, code = session.build(place.id if place else "", args.more)
+            said, code = session.build(place.id if place else "", args.more, also=args.also)
         print(said)
         return code
     if args.stop:
@@ -587,10 +591,10 @@ def send(args):
         if by_hand:
             return _stop(f"{by_hand}\nNothing has been sent.")
         out.try_script(folders[0])
-        if not args.yes and session.prepared(result, seen):
+        run = session.mine(result.id)
+        if not run and not args.yes and session.prepared(result, seen):
             print(f"{result.id} is ready here. Nothing sent. Continue with ./civic next --build.")
             return 0
-        run = session.mine(result.id)      # In a session they said at the start what their work is, and that each one goes out once they have seen the first.
         if run and not (args.yes or session.agreed(run)):
             session.ready(result.id)
             print(f"{result.id} is ready, and nothing has been sent. It is the first one, so the person sees it before it goes out. That is all for this one.")
@@ -600,6 +604,8 @@ def send(args):
         if run:
             session.sent(result.id, done, session.places_in(source.PLACES.parent, result.id))
             print("That is all for this one.")
+        elif result.id in session.load(local=True).open:
+            session.note("done", local=True, key=result.id, id=result.id, url=done.url)
         return 0
     except out.Stop as why:
         return _stop(str(why))

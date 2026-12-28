@@ -243,7 +243,7 @@ async function around(
 const out = `SELECT h.id,min(coalesce(b.at,h.at+${early})) at FROM holds h LEFT JOIN begun b ON b.token=h.token WHERE h.at>? AND h.token<>? GROUP BY h.id`;
 
 /** Reserve a town in one write. A resumed session can renew only its own gaps. */
-async function townWork(env: Databases, address: string, token: string | undefined, tasks: Item[]) {
+async function townWork(env: Databases, address: string, token: string | undefined, tasks: Item[], also: boolean) {
   const now = Date.now(), keys = tasks.map((i) => i.id);
   if (!keys.length) return answer({ records: [], busy: [] });
   const prior = token && (await mineOf(env, token)).some((h) => keys.includes(h.id));
@@ -258,16 +258,23 @@ async function townWork(env: Databases, address: string, token: string | undefin
     ).bind(now, prefix + "%", now - held),
     env.LIVE.prepare(
       `INSERT INTO holds(token,id,at) SELECT ?1||lower(hex(randomblob(8))),c.value,?2
-         FROM json_each(?3) c WHERE ${unheld("?4")}`,
-    ).bind(prefix, now, JSON.stringify(keys), now - held),
+         FROM json_each(?3) c WHERE ${unheld("?4")}
+           OR (?5 AND NOT EXISTS (SELECT 1 FROM holds WHERE id=c.value AND token LIKE ?1||'%' AND at>?4))`,
+    ).bind(prefix, now, JSON.stringify(keys), now - held, also ? 1 : 0),
     env.LIVE.prepare(
       "INSERT OR IGNORE INTO begun(token,at) SELECT token,at FROM holds WHERE token LIKE ? AND at=?",
     ).bind(prefix + "%", now),
-    env.LIVE.prepare("SELECT id FROM holds WHERE token LIKE ? AND at>?").bind(prefix + "%", now - held),
+    env.LIVE.prepare(
+      `SELECT h.id,max(h.token LIKE ?1) mine,min(coalesce(b.at,h.at+${early})) since
+         FROM holds h LEFT JOIN begun b ON b.token=h.token
+        WHERE h.at>?2 AND h.id IN (SELECT value FROM json_each(?3)) GROUP BY h.id`,
+    ).bind(prefix + "%", now - held, JSON.stringify(keys)),
   ];
-  const owned = new Set((await env.LIVE.batch<Hold>(statements))[3].results.map((h) => h.id));
+  const heldNow = (await env.LIVE.batch<{ id: string; mine: number; since: number }>(statements))[3].results;
+  const owned = new Set(heldNow.filter((h) => h.mine).map((h) => h.id));
+  const minutes = Object.fromEntries(heldNow.filter((h) => !h.mine).map((h) => [h.id, Math.max(0, Math.floor((now - h.since) / 60000))]));
   const records = tasks.filter((i) => owned.has(i.id));
-  return answer({ records, token: loop, held_until: stamp(now + held), busy: keys.filter((id) => !owned.has(id)) });
+  return answer({ records, token: loop, held_until: stamp(now + held), busy: keys.filter((id) => !owned.has(id)), minutes });
 }
 
 /** Work began on something this token was given. Now it is held for 90 minutes and shows on the map. A hold that ended
@@ -510,7 +517,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     // weekly job has seen a newer one, nobody can say that there is none.
     const dated = item?.kind === "update" && !lists.due.some((i) => i.id === tell);
     const word = fail ? wordOf(query.get("word")) : dated ? notYet : undefined;
-    if (word) await failed(env, { token, id: tell, word, row: item?.rev ?? "", address });
+    if (word) await failed(env, { token, id: tell, word, row: item?.rev ?? "" });
   }
   const over = tell ?? drop;
   if (query.has("release") && token && over) {
@@ -610,7 +617,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     (!whole || (!i.row && i.record !== "payments" && (!place || i.place === place.id))),
   );
   if (whole && place && place.id !== place.state) {
-    return townWork(env, address, token, await withNeighbors(env, ctx, items));
+    return townWork(env, address, token, await withNeighbors(env, ctx, items), query.get("also") === "1");
   }
   if (whole) items.sort((a, b) => b.lights - a.lights || b.people - a.people);
   const first = items.filter((i) => i.id === before?.id || i.id === named?.id);

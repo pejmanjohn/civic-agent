@@ -27,6 +27,10 @@ class Square:
     see: str = ""
     inside: int = 0                       # places inside this one that this one's own sources fill
     example: str = ""
+    partial: bool = False
+
+    def missing(self):
+        return (self.partial or self.own != "loaded") and not self.inside and not self.elsewhere
 
     def words(self, place) -> str:
         if self.inside:
@@ -40,7 +44,7 @@ class Square:
             owners = {s.rpartition("/")[0] for s in self.sources}
             whose = f"From {place.name}'s own records" if place.id in owners else f"From {registry.place(sorted(owners)[0]).name}'s records"
             first, last = (p for _, p in self.years) if self.years else ("", "")
-            return whose + (f", {first} to {last}" if first != last else f", {first}" if first else "")
+            return ("Partly here. " if self.partial else "") + whose + (f", {first} to {last}" if first != last else f", {first}" if first else "")
         if self.elsewhere:
             return self.elsewhere
         if self.own == "link":
@@ -111,6 +115,7 @@ def _fill(found, s, place, own):
     for record, had in years.items():
         if record in found:
             square = found[record]
+            square.partial = (square.own != "loaded" or square.partial) and s.partial(record)
             square.own = "loaded"
             square.sources.append(s.id)
             square.years = (min([*square.years[:1], *had]), max([*square.years[1:], *had]))
@@ -278,7 +283,7 @@ def help_most(place, found, taken=()) -> list[dict]:
     """The two or three sources to add first. A state's file for everybody comes before a local one."""
     ideas = []
     state = registry.place(place.state)
-    missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
+    missing = [r for r in found if found[r].missing()]
     checked = [] if college(place) else [r for r in (wanted.left(place.id) if place.id == place.state else wanted.covering(place, missing)) if r["source"] not in taken]
     for row in checked[:4 if place.id == place.state else 1]:
         ideas.append({"source": row["source"], "record": row["record"], "url": row["url"], "why": wanted.says(row, place), "file": row["file"], "notes": row["notes"]})
@@ -379,17 +384,27 @@ def opening(place, most: int = 2) -> tuple[list[str], bool]:
     return said, bool(online)
 
 
+def _working():
+    from engine import session
+    pulls = github.pulls()
+    if not any(p.get("step") == "held" for p in pulls or ()):
+        return pulls
+    run = session.load(local=True)
+    mine = set(run.queue) - {e["id"] for e in run.done + run.failed} if run.loop else set()
+    return [dict(p, by="you") if p.get("step") == "held" and p["source"] in mine else p for p in pulls]
+
+
 def data(place) -> dict:
     with ThreadPoolExecutor(2) as pool:
-        asked, says = pool.submit(github.pulls), pool.submit(opening, place)
+        asked, says = pool.submit(_working), pool.submit(opening, place)
         found = squares(place)
         pulls, (first, online) = asked.result(), says.result()
     here = None if pulls is None else [p for p in pulls if p["source"].startswith(place.id + "/") or p["source"].startswith(place.state + "/") and p["source"].count("/") == 1]
     taken = {p["source"] for p in here or () if not p["stale"]}
-    missing = [r for r in found if found[r].own != "loaded" and not found[r].inside and not found[r].elsewhere]
+    missing = [r for r in found if found[r].missing()]
     return {
         "place": place.id, "name": place.name, "about": about(place), "opening": first, "page": f"{site.HOME}/{place.id}" if online else "",
-        "squares": [{"record": r, "name": records.NAMES[r], "own": s.own, "words": s.words(place), "link": s.link,
+        "squares": [{"record": r, "name": records.NAMES[r], "own": s.own, "partial": s.partial, "words": s.words(place), "link": s.link,
                      "years": [p for _, p in s.years], "sources": s.sources, "elsewhere": s.elsewhere, "see": s.see,
                      "inside": s.inside, "example": s.example} for r, s in found.items()],
         "nearby": nearby(place), "working": here,
@@ -407,7 +422,7 @@ def about_record(place, record) -> str:
         lines.append(f"{records.NAMES[record]}: a place like this one doesn't usually have this record. Look at: ./civic show {place.id}")
         return "\n".join(lines)
     lines.append(f"{records.NAMES[record]}: {square.words(place)}" + (f": {square.link}" if square.own == "link" and square.link else "."))
-    pulls = [p for p in github.pulls() or () if p["source"].startswith(f"{place.id}/{record}") and not p["stale"]]
+    pulls = [p for p in _working() or () if p["source"].startswith(f"{place.id}/{record}") and not p["stale"]]
     lines += [f"Being worked on: {p['source']}, by {p['by']}. {p['url']}" for p in pulls[:3]]
     lines += ["", "What it can answer"] + [f"  {q}" for q in records.questions(record, place.name)]
     lines += ["", f"Where to look: {kind.get('where_to_look', '')}", f"What misleads: {kind.get('misleads', '')}"]
@@ -442,6 +457,9 @@ def text(place) -> str:
         empty = [by_record[r]["name"] for r in group if r in by_record and by_record[r]["words"] == "Not here yet"]
         if empty:
             lines.append(f"{question:<18} Not here yet: {', '.join(empty)}")
+    partial = [s["name"] for s in here if s["partial"]]
+    if partial:
+        lines.append("Still missing part of: " + ", ".join(partial))
     if d["nearby"]:
         lines += ["", "Also here, and may hold the record instead"] + _fill_lines(d["nearby"], 5)
     lines.append("")

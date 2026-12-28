@@ -16,7 +16,7 @@ import { roomOf, type MoreFile } from './lights.ts';
 import type { Scene } from './scenes.ts';
 import { also, sky, turns, type Sky } from './sky.ts';
 import { pieces, street } from './street.ts';
-import { agents } from './twelve.ts';
+import { agents, gone } from './twelve.ts';
 import type { Card, Kind, Named } from './types.ts';
 import { holds } from './view.ts';
 import { day, esc, full, inWords, its, list, marked, noun, num, search, sentences, upper } from './words.ts';
@@ -358,7 +358,8 @@ function missing(v: TownView, t: Town): string {
   };
   const [county] = counties(v), near = (g: Gap) => (county && v.county?.a.some((l) => l[0] === g.id) ? ` <a href="${linkTo(county.id, g.id)}">See ${esc(county.name)}</a>.` : '');
   const item = (g: Gap) => `<li id="no-${g.id}"><b>${esc(runner && g.room === 'schools' ? inAll(g.q(what), runner.name) : g.q(what))}</b> <p>${g.counted ? `We don’t have that for ${esc(card.name)}.${near(g)}` : `We don’t have ${esc(g.have)} yet. ${web(g)}.`}</p></li>`, items = (some: Gap[]) => `<ul class="gone1">${some.map(item).join('')}</ul>`, more = t.gaps.length - FIRST;
-  return `<h2>What’s missing</h2>${v.credit ?? ''}${items(t.gaps.slice(0, FIRST))}${more > 0 ? `<details class="fold"><summary>${upper(inWords(more))} more</summary>${items(t.gaps.slice(FIRST))}</details>` : ''}${agents({ card, does: v.own.does ?? '', stateName: v.own.state }, 'Do you use an AI agent? It can find them')}`;
+  const partial = gone({ card, does: v.own.does ?? '' }).filter((r) => card.squares[r]?.partial);
+  return `<h2>What’s missing</h2>${partial.length ? `<p>We still need the rest of the records on ${esc(list(partial.map(thing)))}.</p>` : ''}${v.credit ?? ''}${items(t.gaps.slice(0, FIRST))}${more > 0 ? `<details class="fold"><summary>${upper(inWords(more))} more</summary>${items(t.gaps.slice(FIRST))}</details>` : ''}${agents({ card, does: v.own.does ?? '', stateName: v.own.state }, 'Do you use an AI agent? It can find them')}`;
 }
 
 /** The days after which this page can say something else: a term or a rate ends, a change comes near, or a year begins. */
@@ -376,7 +377,7 @@ export function townPage(v: TownView): string {
   const site = v.inside ? '' : ownSite(card, v.own.state);
   const says = (o: One) => `<div class="one1"${o.until ? ` data-until="${o.until}"` : ''}><p class="say1"><a href="${esc(o.link)}">${o.ask ? `<span class="q">${esc(o.ask)}</span> ` : ''}${marked(o.say)}</a></p><div class="src1"><span>${o.from}</span>${sendThis({ link: `/${card.id}`, title: card.name, text: `${card.name}: ${o.ask ? `${o.ask} ` : ''}${o.say.replaceAll('**', '')}`, label: 'Send this' })}</div></div>`;
   const shown = numbers(v, t, open), of = lights(v, shown), top = of && scenes.length ? sky(scenes[0]!, of, t.rooms.map((r) => r.b.id)) : '';
-  return `<div class="town1"><section class="sky1"><div class="wrap"><div><h1${card.name.length > LONG ? ' class="long"' : ''}><span data-name>${esc(card.name)}</span></h1><p class="is1">${line}</p></div>${top || !first ? '' : says(first)}</div>${top}${picture(v, t, open, !top)}</section>${shown}${t.rooms.map((r) => room(v, t, r, open, of)).join('')}<div class="wrap after1">${v.week ? `<section data-part="week">${v.week}</section>` : ''}<section>${have(v, t)}${near.length || decides || other || site || kept(t) ? `<p class="near1">${other}${kept(t)}${near.length ? `Also here: ${near.map((p) => way(p)).join(', ')}${rest ? ` and ${inWords(rest)} more` : ''}.` : ''}${decides}${site}</p>` : ''}</section>${t.gaps.length ? `<section id="add">${missing(v, t)}</section>` : ''}${v.inside ? `<section data-wide data-part="here">${v.inside}</section>` : ''}</div></div>`;
+  return `<div class="town1"><section class="sky1"><div class="wrap"><div><h1${card.name.length > LONG ? ' class="long"' : ''}><span data-name>${esc(card.name)}</span></h1><p class="is1">${line}</p></div>${top || !first ? '' : says(first)}</div>${top}${picture(v, t, open, !top)}</section>${shown}${t.rooms.map((r) => room(v, t, r, open, of)).join('')}<div class="wrap after1">${v.week ? `<section data-part="week">${v.week}</section>` : ''}<section>${have(v, t)}${near.length || decides || other || site || kept(t) ? `<p class="near1">${other}${kept(t)}${near.length ? `Also here: ${near.map((p) => way(p)).join(', ')}${rest ? ` and ${inWords(rest)} more` : ''}.` : ''}${decides}${site}</p>` : ''}</section>${t.gaps.length || Object.values(card.squares).some((s) => s.partial) ? `<section id="add">${missing(v, t)}</section>` : ''}${v.inside ? `<section data-wide data-part="here">${v.inside}</section>` : ''}</div></div>`;
 }
 
 /* ---------- what a search engine and a message show ---------- */

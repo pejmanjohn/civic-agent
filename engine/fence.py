@@ -1,6 +1,7 @@
 """Until somebody says yes to posting, the operating system holds ./civic to its own folder. This file and ./civic are the only
 ones that run outside that fence before then, so they are the two to read. Every other file here runs inside it.
 
+When a town is held, the launcher checks nearby civic-agent journals for unfinished work after the command exits.
 Inside it, the program can
 - read this project, the computer's own programs, and a file that is named in the command
 - write records, in places/ and registry/wanted/ of this project, and its own notes, in four folders of .civic/
@@ -45,11 +46,65 @@ def start(argv):
     if not held:
         return None
     code = subprocess.run(held, env=inside(), cwd=os.getcwd(), pass_fds=[file.fileno() for file in PASSED]).returncode
+    if argv[0] == "next" and "--build" in argv and not code:
+        request = OURS / "desk" / "nearby"
+        try:
+            if request.stat().st_mtime >= began:
+                earlier(ROOT, _local_file(request, 200))
+        except OSError:
+            pass
     if argv[0] == "preview" and not code and "--quiet" not in argv and ROOT == CLONE:            # A browser can only be opened from out here.
         for page in (OURS / "tmp" / "civic-preview").glob("*.html"):
             if page.stat().st_mtime >= began and not page.is_symlink():
                 webbrowser.open(page.as_uri())
     return code
+
+
+def _local_file(path, limit):
+    """Only a small regular file at this exact location. A missing or damaged journal is no reason to stop."""
+    try:
+        if path.resolve() != path or not path.is_file() or path.stat().st_size > limit:
+            return ""
+        with open(os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)), encoding="utf-8") as file:
+            return file.read(limit)
+    except (OSError, RuntimeError, UnicodeError):
+        return ""
+
+
+def earlier(root, town):
+    """After a busy town, show the location and ready record ids only on this terminal. Nothing goes back inside."""
+    if not re.fullmatch(r"[a-z]{2}(?:/[a-z0-9-]+){1,3}", town):
+        return
+    here = root.parent
+    candidates = {root / "civic-agent", here / "civic-agent", here.parent / "civic-agent"}
+    try:
+        candidates.update(p / "civic-agent" for p in here.parent.iterdir() if p.is_dir() and not p.is_symlink() and not p.name.startswith("."))
+    except OSError:
+        pass
+    for folder in sorted(candidates - {root}):
+        saved, ready = "", set()
+        for line in _local_file(folder / ".civic/desk/journal.jsonl", 4_000_000).splitlines():
+            try:
+                event = json.loads(line)
+            except (ValueError, RecursionError):
+                continue
+            if not isinstance(event, dict):
+                continue
+            action, key = event.get("do"), event.get("key")
+            if action in ("start", "stop"):
+                saved = ""
+                keep = event.get("keep")
+                ready = {id for id in ready if isinstance(keep, list) and id in keep}
+            elif action == "reserve":
+                saved = event.get("town")
+            elif isinstance(key, str) and re.fullmatch(re.escape(town) + r"/[a-z0-9-]{1,80}", key):
+                if action == "ready":
+                    ready.add(key)
+                elif action in ("done", "failed", "skipped"):
+                    ready.discard(key)
+        if saved == town:
+            print(f"Earlier copy for {town} in {json.dumps(str(folder))}. Finished here: {', '.join(sorted(ready)) or 'none yet'}.")
+            print("If this is your copy, continue there with ./civic next --build.")
 
 
 def git_itself():

@@ -76,7 +76,7 @@ export type Government = {
   website: string;
   function: string;
 };
-type Squares = Record<string, { own?: string; elsewhere?: string; sources?: string[] }>;
+type Squares = Record<string, { own?: string; partial?: boolean; elsewhere?: string; sources?: string[] }>;
 export type Dark = {
   squares: Squares;
   leads: { record: string; url: string }[];
@@ -175,7 +175,7 @@ function ownSite(place: Government, home: string) {
 export function own(place: Government, card: Dark, lit: boolean, home = ""): Item[] {
   const missing = [...starts(place, card.squares)].filter(([r]) => {
     const square = card.squares[r];
-    return square?.own !== "loaded" && !square?.elsewhere;
+    return (square?.own !== "loaded" || square.partial) && !square?.elsewhere;
   });
   const dark = !Object.values(card.squares).some((s) => s.own === "loaded" || s.elsewhere);
   return missing.map(([record, start], rank) => {

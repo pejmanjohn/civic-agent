@@ -57,7 +57,8 @@ class Sending(SignedIn):
         self.write()
         self.assertIn("Sent again", self.send())
         self.assertEqual(len(self.pulls()), 1)
-        self.assertIn("one transfer", self.pulls()[0]["body"])
+        self.assertIn("one transfer", self.hub.show(f"add/{NAME}:places/{NAME}/source.json"))
+        self.assertNotIn("one transfer", self.pulls()[0]["body"])
         self.assertEqual(self.pulls()[0]["body"].count(send.START), 1)
         self.assertEqual(self.hub.show(f"add/{NAME}~1").split()[1], first)      # The older version is still in the history.
 
@@ -69,9 +70,10 @@ class Sending(SignedIn):
         self.hub.save(state)
         self.meta["covers"] = "What the council approved, 2026 and 2027."
         self.write()
-        self.send()
+        self.send("--agent", "Codex")
         self.assertTrue(self.pulls()[0]["body"].startswith("Hello from Sam."))
-        self.assertIn("What the council approved, 2026 and 2027.", self.pulls()[0]["body"])
+        self.assertIn("Made with Codex.", self.pulls()[0]["body"])
+        self.assertNotIn("Made with Claude Code.", self.pulls()[0]["body"])
         self.assertFalse(self.pulls()[0]["draft"])
 
     def test_a_link_alone_cannot_be_sent(self):
@@ -148,6 +150,16 @@ class Sending(SignedIn):
                 self.assertIn(words, said)
             self.nothing_public()
         self.assertNotIn("Do you work for", said, "They answered that one.")
+
+    def test_a_direct_preview_is_on_the_list_until_it_is_sent(self):
+        from engine import session
+        self.write()
+        self.send(answers=(), expect=2)
+        self.assertIn(NAME, session.show_work(session.load(local=True)))
+        self.nothing_public()
+        self.send()
+        self.assertNotIn(NAME, session.load(local=True).open)
+        self.assertEqual(len(self.pulls()), 1)
 
     def test_a_start_from_one_commit_as_the_page_says(self):
         """The lines on https://civic.sh/start, in a clone that doesn't know that main went on. What is there counts as that commit has it, so newer work isn't undone."""

@@ -47,11 +47,16 @@ def data(result, evidence: dict | None) -> dict:
     docs = [d for d in s.proof.get("documents") or [] if isinstance(d, dict)]
     lines = (evidence or {}).get("lines", {})
     unit = lambda name: s.measures.get(name, {}).get("unit", "")
+    before = check.published(s.folder) if result.values else {}
+    unchanged = {(p, m, c, year) for (p, m, c, kind, year), row in result.values.items()
+                 if (old := before.get((p, m, c, kind, year))) and (old[0], *old[2:]) == (row[0], *row[2:])}
     samples, totals = [], []
     for n, want in enumerate(result.wants):
+        if locations.unchanged_figure(want, unchanged):
+            continue
         times = str(want.spot.get("times", 1))
         what = {"measure": want.measure, "category": want.category, "period": want.period, "place": want.place,
-                "value": proof.money(want.found, unit(want.measure)) if want.parts else "no row", "as_printed": want.printed,
+                "value": proof.money(want.found, unit(want.measure)) if want.parts else "no row", "as_printed": (evidence or {}).get("printed", {}).get(str(n), want.printed),
                 "times": times, "says": want.says, "where": proof.spot({k: v for k, v in want.spot.items() if k not in ("near", "says")}),
                 "doc": want.doc, "matches": want.matches, "rounded": want.rounded, "line": lines.get(n, "")}
         (totals if want.kind == "total" else samples).append(what)
@@ -59,7 +64,11 @@ def data(result, evidence: dict | None) -> dict:
     named = councils.named(s, s.meta.get("not_private") or ())
     items = [{"id": e["id"], "title": named.get(e["id"], e["title"]), "date": e["date"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
              for e in s.entries]
-    examples, spots = locations.summary(result, evidence) if not result.fixes else ([], [])
+    if items and check.is_published(s.folder):
+        published = check.published_entries(s.folder)
+        unchanged.update(e["id"] for e in s.entries if published.get(e["id"]) == e)
+        items = [e for e in items if e["id"] not in unchanged]
+    examples, spots = locations.summary(result, evidence, unchanged) if not result.fixes else ([], [])
     return {
         "examples": examples, "spots": spots, "opened_docs": list((evidence or {}).get("opened_docs", {})),
         "source": result.id, "ok": not result.fixes, "adds": _adds(result, place),
@@ -264,7 +273,7 @@ def text(d: dict) -> str:
 
 def for_workflow(d: dict) -> dict:
     """The same report as data. Everything in it is text a stranger may have written."""
-    samples = [{**s, "measure": f"{s['category'] or s['measure']}, {s['period']}"} for s in d["samples"]]
+    samples = [{**s, "measure": f"{locations.sample_place(s['place'])}, {s['period']}, {s['category'] or s['measure']}"} for s in d["samples"]]
     samples += [{"measure": f"{e['title']}, {e['date']}", "value": e["text"], "as_printed": "", "matches": bool(e["line"]), "line": e["line"] or e["where"],
                  "category": "", "period": e["date"], "place": "", "where": e["where"], "doc": "", "says": "", "times": "1"} for e in d["entries"]]
     return {**d, "samples": samples[:30], "checked": d["checked"] + (f" Not checked by a machine: {d['not_checked']}" if d["not_checked"] else "")}

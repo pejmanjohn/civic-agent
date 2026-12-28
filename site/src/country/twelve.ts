@@ -13,7 +13,7 @@ export const kinds = (card: Pick<Card, 'squares'>) => order.filter((r) => card.s
 const here = (card: Pick<Card, 'squares'>) => kinds(card).filter((r) => card.squares[r]!.own === 'loaded');
 /** Those that nobody has added, the good ones to begin with for this kind of place first. The people who run civic.sh add payments. */
 export function gone({ card, does }: Pick<View, 'card' | 'does'>): RecordId[] {
-  const all = kinds(card).filter((r) => r !== 'payments' && card.squares[r]!.own !== 'loaded' && !card.squares[r]!.elsewhere);
+  const all = kinds(card).filter((r) => r !== 'payments' && (card.squares[r]!.own !== 'loaded' || card.squares[r]!.partial) && !card.squares[r]!.elsewhere);
   return [...new Set([...firstFor(card.kind, does).map((f) => f.record).filter((r) => all.includes(r)), ...all])];
 }
 /** What to call it when asking for it: "the budget", "council votes". */
@@ -36,7 +36,8 @@ export function missing(v: Pick<View, 'card' | 'does' | 'stateName' | 'hands' | 
   /* Only two states count what each place owes. The Census Bureau's number is wrong too often to stand here. */
   const owes = left.includes('audits') && card.kind !== 'state' && card.kind !== 'tribe' && !v.facts.some((f) => f.id === 'debt');
   const more = rest.length ? `${second && `, its ${named(second, card)}`} and ${inWords(rest.length)} other ${rest.length === 1 ? 'kind' : 'kinds'} of document` : second ? ` and its ${named(second, card)}` : '', many = !!second || (!!first && /s$/.test(bare(first)));
-  const says = card.kind === 'tribe' ? 'If its documents are public, an AI agent can bring them here, with somebody who knows the tribe.' : first ? `${its(name)} own ${named(first, card)}${more} ${many ? 'aren’t' : 'isn’t'} here yet. ${many ? 'They are' : 'It is'} public.${owes ? ` ${its(name)} audit says what it owes.` : ''}` : '';
+  const partial = left.filter((r) => card.squares[r]?.partial);
+  const says = partial.length ? `We still need the rest of ${its(name)} ${partial.map((r) => named(r, card)).join(', ')}.` : card.kind === 'tribe' ? 'If its documents are public, an AI agent can bring them here, with somebody who knows the tribe.' : first ? `${its(name)} own ${named(first, card)}${more} ${many ? 'aren’t' : 'isn’t'} here yet. ${many ? 'They are' : 'It is'} public.${owes ? ` ${its(name)} audit says what it owes.` : ''}` : '';
   return `<h2>Not here yet</h2>${by}<p data-says>${esc(says)}</p>${agents(v, left.length > 1 || many ? 'Help add them' : 'Help add it')}`;
 }
 

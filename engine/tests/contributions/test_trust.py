@@ -44,3 +44,6 @@ class Report(PullRequest):
         self.assertEqual(label, "ready")
         self.assertIn(got.doc["sha"][:7], body)
         self.assertIn("Checks passed.", body)
+        self.assertIn("Compared ", body.partition("<details>")[0])
+        self.assertIn('#page=2"', body.partition("Are these the right totals?")[2])
+        self.assertNotIn("Check the full changes in the folder", body)

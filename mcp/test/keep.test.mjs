@@ -260,9 +260,9 @@ test("one person with many tokens can't shut a file away", async (t) => {
     w.at += wait;
     assert.deepEqual(await w.next(`token=${take.token}&failed=${id}&word=gone`), { failed: id });
   };
-  // Too soon to have found anything out.
-  await once(20_000);
-  assert.equal(tried(), 0);
+  // A refusal can be immediate.
+  await once(0);
+  assert.equal(tried(), 1);
   await once(3 * minute);
   assert.equal(tried(), 1);
   // Asking for it by name gives it again, and what goes wrong then doesn't count before the next day.
@@ -276,14 +276,53 @@ test("one person with many tokens can't shut a file away", async (t) => {
   w.at += 100 * minute;
   for (let i = 0; i < 3; i++, w.at += day) await w.next(`token=${late.token}&keep=1&failed=${id}&word=gone`);
   assert.equal(tried(), 1);
-  // Nor can one address say it about everything at once.
-  let said = 0;
-  w.env.ASKS.limit = async () => ({ success: said++ < 1 });
-  const held = [];
-  for (let i = 0; i < 5; i++) held.push((await w.ask()).take);
+});
+
+test("a second copy sees the age of a hold and can work alongside it", async (t) => {
+  t.after(back);
+  const w = world();
+  const query = "for=or/corvallis&whole=1";
+  const first = await w.next(query);
+  const ids = first.records.map((r) => r.id);
+  assert.ok(ids.length >= 3);
   w.at += 5 * minute;
-  for (const i of held) await w.next(`token=${i.token}&keep=1&failed=${i.id}&word=gone`);
-  assert.equal(tried(), 2);
+  const other = await w.next(query);
+  assert.deepEqual(other.busy, ids);
+  assert.equal(other.minutes[ids[0]], 5);
+  assert.deepEqual((await w.next(query + "&token=" + first.token)).busy, []);
+  const second = await w.next(query + "&also=1");
+  assert.notEqual(second.token, first.token);
+  assert.deepEqual(second.records.map((r) => r.id), ids);
+  await w.next(query + "&also=1&token=" + second.token);
+  assert.equal((await w.next("stop=1&token=" + second.token)).stopped, ids.length);
+  assert.deepEqual((await w.next(query)).busy, ids);
+});
+
+test("quick reports from one town reach the next agent and only held items count", async (t) => {
+  t.after(back);
+  const w = world();
+  const query = "for=or/corvallis&whole=1";
+  const { token, records } = await w.next(query);
+  assert.ok(records.length >= 3);
+  const report = (id) => w.next(`token=${token}&failed=${id}&word=closed&release=1`);
+  w.env.ASKS.limit = async () => ({ success: false });
+  await report("or/other/meetings");
+  for (const { id } of records.slice(0, 3)) await report(id);
+  assert.equal(w.live.prepare("SELECT count(*) n FROM tried").get().n, 3);
+  const again = await w.next(query);
+  for (const { id } of records.slice(0, 3))
+    assert.equal(again.records.find((i) => i.id === id).tried[0].word, "closed");
+});
+
+test("a token has a daily limit even when it was given more work", async (t) => {
+  t.after(back);
+  const w = world();
+  const agent = loop(w);
+  for (let i = 0; i < 6; i++) {
+    const take = await agent.ask();
+    await w.next(`token=${agent.token}&failed=${take.id}&word=closed&release=1`);
+  }
+  assert.equal(w.live.prepare("SELECT count(*) n FROM tried").get().n, 5);
 });
 
 test("one patient person can hold back twenty things and no more, and nothing real is forgotten", async (t) => {

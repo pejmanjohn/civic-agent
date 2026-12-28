@@ -4,6 +4,7 @@ import shutil
 import sqlite3
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
@@ -38,6 +39,11 @@ class PublishedTest(unittest.TestCase):
             result = check.check(self.folder)
         self.assertTrue(result.older)
         self.assertIn(rule, [f.rule for f in result.fixes])
+
+    def test_the_build_can_submit_a_folder_without_contribution_flags(self):
+        with patch.object(check, "_others", {}, create=True), ThreadPoolExecutor(1) as pool:
+            asked = build.ask(pool, [self.folder], {self.folder: "new"}, set())
+            self.assertEqual(asked[self.folder].result().id, "wa/about-pay")
 
     def test_bad_period(self):
         self.rejects("period", "period", "FY20202")

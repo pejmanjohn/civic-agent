@@ -326,6 +326,8 @@ class _Checker:
         if not isinstance(said, list):
             self.fix("source", *self.in_source('"records"'), '"records" has to be a list, such as ["budget"].', "")
             said = []
+        if set(meta.get("partial") or ()) - set(said):
+            self.fix("source", *self.in_source('"partial"'), '"partial" names a record outside "records".', "List only records this source fills in part.")
         for name in said:
             if name not in records.NAMES:
                 self.fix("source", *self.in_source('"records"'), f'"{name}" isn\'t one of the twelve records.',
