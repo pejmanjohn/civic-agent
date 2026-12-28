@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {"id": "council", "url": "https://www.mercerisland.gov/221/City-Council", "changes": "The council page generates new link identifiers on each visit."}
+  ],
+  "examples": [
+    {"ask": "Who is the mayor of Mercer Island?", "entry": "mayor", "field": "text", "answer": "David Rosenbaum"},
+    {"ask": "Who is deputy mayor?", "entry": "deputy-mayor", "field": "text", "answer": "Daniel Becker"},
+    {"ask": "When does Ted Weinberg’s current term in Position 4 end?", "entry": "position-4", "field": "until", "answer": "2029-12-31"},
+    {"ask": "On what exact day does the deputy mayor’s term end?", "entry": "deputy-mayor", "field": "until"}
+  ]
+}
