@@ -666,8 +666,39 @@ def _different_term(block, e):
     return False
 
 
+def _beside_name(text, name):
+    """In a notice, read the office attached to the name. A ward or a department elsewhere says nothing."""
+    person = r"\b" + r"\s+".join(map(re.escape, name.split())) + r"\b"
+    join = r"(?:\s*[,–—:-]\s*|\s+)"
+    other = r"(?:former|retired|past|(?:chief\s+)?deputy|assistant|candidate(?:\s+for)?)"
+    county = rf"(?:(?:(?!{other}\b)[\w'.-]+[ \t]+){{0,3}}(?:county|city|town|village)\s+)?"
+    office = rf"(?P<other>\b{other}\s+)?" + county + rf"(?P<within>{other}\s+)?(?P<office>" + OFFICE.pattern + ")"
+    titles = set()
+    for pattern in (office + join + person, person + join + office + r"(?!['’]s\b|\s+office\b)"):
+        for m in re.finditer(pattern, text, re.I):
+            titles.add("another" if m["other"] or m["within"] else _office(m["office"]))
+    return titles
+
+
 def _together(rows, path):
     """Yield dates for a match, None for a contradiction. Omit unresolved rows."""
+    unsaid = False      # A notice with one officer whose office doesn't stand at the name. A heading further up can confirm it and never refute it.
+    if len(rows) == 1 and documents.kind(path) in ("html", "text"):
+        e = rows[0]
+        title = e.get("title", "")
+        role = _office(title)
+        if (role in {"assessor", "auditor", "clerk", "coroner", "recorder", "sheriff", "surveyor", "treasurer"}
+                and not (e.get("date") or e.get("until") or _position(title) or _position(e["where"]) or re.search(r"\bperson \d+", e["where"], re.I))):
+            text, name = documents.text(path), entries.roster_name(e["text"])
+            titles = _beside_name(text, name)
+            if len(titles) == 1:
+                yield e, set() if role in titles else None
+                return
+            # "Surveyor: Alex Lee" says who it is. Then another name further down isn't the surveyor.
+            named = re.findall(rf"\b(?i:{role})[ \t]*[:,–—-]?[ \t]+([A-Z][\w'’-]+(?: [A-Z]\.?)? [A-Z][\w'’-]+)", text)
+            if named and not any(set(entries.name_words(name)) <= set(entries.name_words(n)) for n in named):
+                return
+            unsaid = True
     blocks = _profiles(path, rows)
     indexed = [(set(entries.name_words(b)), set(online._squeeze(b).split()), _position(b), dates_in(b), _office(b[:160]), b) for b in blocks]
     numbers = {token for _, tokens, *_ in indexed for token in tokens if token.isdigit()}
@@ -715,7 +746,7 @@ def _together(rows, path):
                 conflicts = True
         if matches:
             yield e, matches[0]
-        elif conflicts:
+        elif conflicts and not unsaid:
             yield e, None
 
 

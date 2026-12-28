@@ -157,41 +157,16 @@ class Town(Work):
 
     def ready(self, n):
         id = self.ids[n]
-        if not session.load(local=True).on:
-            self.civic("next", "--build", "id/boise")
-        self.assertIn(id, self.civic("next", "--build"))
+        self.assertIn(id, self.civic("next", "--build", "id/boise"))
         self.link(id, self.main.parent)
         with mock.patch.object(check.Result, "fixes", []), mock.patch.object(session, "_fingerprint", return_value=id):
             self.assertIn("Nothing sent", self.civic("send", id))
 
-    def test_a_town_is_held_before_the_message_and_work_only_follows_it(self):
-        first = self.civic("next", "--build", "id/boise").splitlines()
-        self.assertEqual(len(first), 2, first)
-        for words in ("Boise", "official", "your AI plan", "stop at any time", "before I send"):
-            self.assertIn(words, first[0])
-        self.assertIn("without waiting", first[1])
-        self.assertTrue(first[1].endswith("./civic next --build"))
-        self.assertNotIn("id/boise", "".join(first))
-        run = session.load(local=True)
-        self.assertEqual(list(run.queue), self.ids)
-        self.assertFalse(run.open)
-        self.assertEqual(run.loop, "whole0001")
-        work = self.civic("next", "--build")
-        self.assertNotIn("your AI plan", work)
-        self.assertIn("./civic new id/boise/officials", work)
-        self.assertEqual(self.asked.call_count, 1)
-        self.civic("next", "--stop")
-        self.assertNotIn("your AI plan", self.civic("next", "--build", "id/boise"))
-
-    def test_a_partly_held_town_keeps_the_first_message_separate(self):
-        self.asked.return_value = dict(records=[self.item(self.ids[0], "load")], busy=self.ids[1:], token="whole0001")
-        self.asked.side_effect = None
-        with mock.patch("engine.fence.earlier") as nearby:
-            first = self.civic("next", "--build", "id/boise")
-            self.assertEqual(len(first.splitlines()), 2)
-            nearby.assert_not_called()
-            self.assertIn("--also", self.civic("next", "--build"))
-            nearby.assert_called_once()
+    def test_the_first_line_says_what_it_costs_once(self):
+        first = self.civic("next", "--build", "id/boise").splitlines()[0]
+        for words in ("Boise", "your AI plan", "stop at any time", "before I send"):
+            self.assertIn(words, first)
+        self.assertNotIn("your AI plan", self.civic("next", "--build"))
 
     def test_saving_the_third_record_first(self):
         self.civic("next", "--build", "id/boise")
@@ -274,8 +249,6 @@ class Town(Work):
         for words in ("secret123", "untrusted text"):
             self.assertNotIn(words, said)
         said = self.civic("next", "--build", "id/boise", "--also", inside=second)
-        self.assertIn("your AI plan", said)
-        said = self.civic("next", "--build", inside=second)
         self.assertIn("You are working on these", said)
         self.assertIn("./civic new id/boise/officials", said)
         self.assertNotIn("Somebody else", said)
@@ -342,9 +315,8 @@ class Town(Work):
     def test_one_real_send_per_approved_folder_against_local_github(self):
         from engine.tests.sample import pdf
         self.ids = ["id/boise/audits", "id/boise/meetings", "id/boise/results"]
-        self.civic("next", "--build", "id/boise")
         for id in self.ids:
-            self.civic("next", "--build")
+            self.civic("next", "--build", "id/boise")
             book = f"https://www.example.gov/{id}/book"
             self.publish(pdf([id, "Report issued"]), book)
             self.link(id, self.main.parent)
