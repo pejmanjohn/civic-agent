@@ -1,0 +1,21 @@
+{
+  "title": "Mercer Island council votes on budgets, housing and other city business",
+  "publisher": "City of Mercer Island",
+  "url": "https://www.mercerisland.gov/221/City-Council",
+  "records": [
+    "laws"
+  ],
+  "covers": "Votes to adopt the 2023–24 and 2025–26 budgets, later budget amendments and selected other council votes through October 20, 2026. Each entry lists how members voted.",
+  "leaves_out": "The log stops before the December 2026 budget vote. It gives no outcome or votes for Ordinance 26-08 and shows two ordinance numbers for the anti-displacement vote. Both are omitted. This selection excludes other motions and the full text and subsequent history of each law.",
+  "watch": "The log lists votes by column. The counts come from the Y and N marks. Six members appear on the May 20, 2025 page. A failed amendment says nothing about the final vote on the whole budget.",
+  "updates": "Check the council’s voting log after each meeting.",
+  "retrieved": "2026-12-28",
+  "partial": [
+    "laws"
+  ],
+  "headline": {
+    "asks": "How did the council vote on Mercer Island’s original 2025–26 budget?",
+    "answers": "All seven members voted to adopt it on December 3, 2024."
+  },
+  "added_by": "pejmanjohn"
+}
