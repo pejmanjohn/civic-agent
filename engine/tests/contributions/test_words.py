@@ -182,6 +182,59 @@ class OfficeNames(PullRequest):
         self.meta["records"] = ["laws", "officials"]
         return files
 
+    def examples(self, question="Which seat does Mary Johnson hold?", name="Mary Johnson", page=None):
+        files = council(self, id="ward", record="officials", date="", title="Alderman Ward I", text=name,
+                        page=page or ["Alderman Ward I: Mary Johnson", "Applicant: Robert Davis"])
+        self.meta.update(records=["officials"], title="Boise's people in office")
+        self.meta.pop("headline")
+        self.proof["examples"] = [
+            {"ask": "Who represents Ward I?", "entry": "ward", "answer": name},
+            {"ask": question, "entry": "ward", "field": "title", "answer": "Alderman Ward I"},
+            {"ask": "When does the term end?", "entry": "ward", "field": "until"}]
+        self.branch = "add/id/boise/officials"
+        return {key.replace("/laws/", "/officials/"): value for key, value in files.items()}
+
+    def test_a_listed_alderman_in_an_example_question_and_answer(self):
+        got = self.send(self.examples())
+        self.visible(got, "Who represents Ward I?", "Mary Johnson", "Which seat does Mary Johnson hold?")
+
+    def test_a_copied_answer_can_come_from_a_column_or_an_official_profile(self):
+        from engine import privacy
+        cases = [
+            ("Treasurer         Sheriff\nMary Johnson     John Smith", "Sheriff", "John Smith"),
+            ("John Smith\nSHERIFF\nSheriff John Smith was elected.", "Sheriff", "John Smith"),
+            ("Mayor (Elected; 1 Year Term Expires March 2027)\nMary Johnson  Email: office@example.gov", "Mayor", "Mary Johnson"),
+        ]
+        for text, office, name in cases:
+            with self.subTest(office=office):
+                self.assertIn(name, {n for n, _ in privacy.roster(text, {(name, office.lower())})})
+                self.assertNotIn(name, {n for n, _ in privacy.roster(text, {(name, "commissioner")})})
+                self.assertNotIn(name, {n for n, _ in privacy.roster(text)})
+
+    def test_a_name_near_a_heading_still_needs_its_own_label(self):
+        from engine import privacy
+        for text in ("Mayor\nMary Johnson", "Mary Johnson\nMayor\nPublic comment",
+                     "Mayor (Elected; 1 Year Term Expires March 2027)\nApplicant: Mary Johnson",
+                     "Mayor     Applicants\nJohn Smith     Mary Johnson"):
+            self.assertNotIn("Mary Johnson", {n for n, _ in privacy.roster(text, {("Mary Johnson", "mayor")})})
+
+    def test_a_question_cannot_give_an_applicant_an_office(self):
+        got = self.send(self.examples("When does Alderman Robert Davis take office?"))
+        self.stopped(got, "private person's name")
+        self.assertNotIn("Robert Davis", got.body + got.says)
+
+    def test_a_copied_answer_is_not_proof_of_public_office(self):
+        got = self.send(self.examples("Which seat is this?", "Robert Davis", ["Applicant: Robert Davis"]))
+        self.stopped(got, "private person's name")
+        self.assertNotIn("Robert Davis", got.body + got.says)
+
+    def test_the_office_exception_for_questions_is_only_for_an_officials_record(self):
+        files = self.examples()
+        self.branch = "add/id/boise/laws"
+        self.meta["records"].append("laws")
+        self.proof["examples"][0] = {"ask": "What is the status?", "entry": "ward", "field": "status", "answer": "done"}
+        self.stopped(self.send({k.replace("/officials/", "/laws/"): v for k, v in files.items()}), "private person's name")
+
     def test_an_omitted_officer_and_the_printed_end_of_term_are_visible(self):
         files = self.roster()
         self.meta.update(leaves_out="John Smith needs another look.", watch="Mary Johnson is listed.",

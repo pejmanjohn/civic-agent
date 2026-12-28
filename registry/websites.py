@@ -663,16 +663,8 @@ def _official(host, state):
     return bool(re.search(rf"\.gov$|(?:^|\.)(?:(?:ci|city|town|vil|village|boro|borough|twp|township|co|county|parish)\.[a-z0-9-]+|state|k12)\.{state}\.us$", host))
 
 
-LINK_WORDS = set("city town village county parish borough township municipality of the official website site web home page visit go to s www com org net gov us external link links opens open in a new tab window click here view more info".split())
-
-
-def _calls(label, place):
-    """Do the words of a link name this place and nothing else? "City of Marfa, Texas" does. "Marfa Chamber" and "Stay in Marfa" don't."""
-    state = registry.place(place.state)
-    words, name = re.findall("[a-z]+", label.lower()), [w for w in re.findall("[a-z]+", place.name.lower())]
-    rest = [w for w in words if w not in name and w not in LINK_WORDS and w not in {*re.findall("[a-z]+", state.name.lower()), place.state}]
-    own = [w for w in name if w not in LINK_WORDS] or name            # Some towns are called City or County.
-    return not rest and all(w in words for w in own) and len("".join(own)) > 2
+LINK_WORDS = registry.LINK_WORDS
+_calls = registry.link_names
 
 
 def _links_to(page, host, state, above, place, names, further=True):

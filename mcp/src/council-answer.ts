@@ -7,6 +7,7 @@ import type { Databases } from "./data.ts";
 import { immediate } from "./questions.ts";
 import { nothing } from "./steady.ts";
 import type { Answer } from "../../site/src/country/answer.ts";
+import { termDate, termWhen } from "../../site/src/country/council-words.ts";
 import { closed, inWords, its, sentences, upper } from "../../site/src/country/words.ts";
 
 /* A council's answer in the question box, and at an address of its own. The words come from council.ts, which find_data
@@ -146,7 +147,7 @@ export function forPeople(c: CouncilAnswer): Partial<Answer> {
   if (rows.length === 1 && rows[0].over)
     return {
       question: `Is ${rows[0].name} on ${whose(c)}?`,
-      say: `${its(rows[0].name)} term ended on ${full(rows[0].term_ends!)}. We don’t know yet who came after.`,
+      say: `${its(rows[0].name)} term ended ${termWhen(rows[0].term_ends!)}. We don’t know yet who came after.`,
       link: addressOf(c.place.id, "council"),
     };
   const { terms = 0, last = "" } = c.ended ?? {};
@@ -159,9 +160,9 @@ export function forPeople(c: CouncilAnswer): Partial<Answer> {
     say: one
       ? `${rows[0].name} is on ${whose(c)}${/^(?:council ?member|commissioner|supervisor|alder\w*|member)$/i.test(rows[0].seat) ? "" : `, as ${rows[0].seat}`}.`
       : `${terms ? `We know **${rows.length} of the ${c.seats ?? rows.length + terms} people** on ${whose(c)} now` : c.seats ? `The ${hall(c)}’s own list names **${rows.length} of the ${c.seats} members** of ${whose(c)}` : `${whose(c)} has **${rows.length} people** on its list`}${head ? `. ${head.name} is ${/^(?:mayor|vice mayor)$/i.test(head.seat) ? "the mayor" : head.seat}` : ""}.`,
-    line: one ? (ends ? `The term ends on ${full(ends)}.` : undefined) : names ?? `Their names, seats and terms are below, as of ${full(c.as_of)}.`,
+    line: one ? (ends ? `The term ends ${termWhen(ends)}.` : undefined) : names ?? `Their names, seats and terms are below, as of ${full(c.as_of)}.`,
     ...(terms && {
-      cannot: `${terms === 1 ? `One term ended on ${full(last)}` : `${upper(inWords(terms))} terms on its list ended by ${full(last)}`}. We don’t know yet who came after.`,
+      cannot: `${terms === 1 ? `One term ended ${termWhen(last)}` : `${upper(inWords(terms))} terms on its list ended by ${termDate(last)}`}. We don’t know yet who came after.`,
     }),
     council: {
       as: "people",

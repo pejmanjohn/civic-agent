@@ -549,7 +549,7 @@ class Links(Case):
                 self.refused(self.check(), "The address in \"url\"")
 
     def test_a_lookalike_site(self):
-        for host in ("cityofbolse.org", "cityofboise.com", "www.cityofboise-budget.org"):
+        for host in ("cityofbolse.org", "cityofboise.com", "www.cityofboise-budget.org", "cityofboise.org.example.com"):
             with self.subTest(host=host):
                 self.proof["documents"][0]["url"] = f"https://{host}/fy27-adopted.pdf"
                 self.refused(self.check(), "looks like cityofboise.org, and it is a different website")

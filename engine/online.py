@@ -18,11 +18,11 @@ from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from threading import Lock
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
 from engine import council, councils, documents, download, entries, privacy, proof, records, registry, source, spots, taxrule
-from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, apart, _host, _hosts_of, _is_official, _number, is_published, pairs, published, published_entries, published_proof, published_votes
+from engine.check import HIDDEN, TO_A_MACHINE, Finding, Result, apart, _host, _hosts_of, _is_official, _is_shared, _lookalike, _someone_elses, _number, is_published, pairs, published, published_entries, published_proof, published_votes
 
 THOUSANDS = re.compile(r"\bin thousands\b|\(\s*\$?\s*000'?s?\s*\)|\$\s?000s?\b|\b000s omitted\b|\bthousands of dollars\b", re.I)
 MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
@@ -154,8 +154,12 @@ def check(result: Result) -> dict:
         if s.entries and not private:
             words = {e["id"]: (every if e["record"] == "taxes" else quoted).get(e["id"], "") for e in s.entries}
             _dated(s, paths, say, evidence, words, _rows_of(docs, Path(folder)))
+        # A live roster has no fixed edition. Its people, seats and terms can stand for it just as quotes do.
+        matched = set(evidence.get("compared_people", ()))
         for name, (says, do) in bare.items():
-            if not stood.get(name) or name in counted:
+            rows = [e for e in s.entries if e["doc"] == name]
+            roster = rows and all(e["id"] in matched for e in rows) and evidence["numbers"]["compared"] == evidence["numbers"]["all"]
+            if not stood.get(name, roster) or name in counted:
                 say("look", "live", f'"{name}"', says, do)
     say.close()
     result.findings.sort(key=lambda f: f.level != "fix")
@@ -1390,7 +1394,7 @@ def _roster(result, docs, paths, hosts, evidence, say):
         evidence["offices_verified"] = result.office_names <= listed
         result.findings[:] = [f for f in result.findings if f.rule != "office-proof"]
         if not evidence["offices_verified"]:
-            say("fix", "private", None, "A vote or description may hold a private person's name.",
+            say("fix", "private", None, "A vote, description or example may hold a private person's name.",
                 "For a person in public office, cite an official list that puts the office beside this name. Remove all other names.",
                 source.shown(s.folder / "source.json"))
 
@@ -1761,32 +1765,100 @@ def _sides(vote, text):
     return [(name, side, under[name][0]) for side, listed in vote.names.items() for name in listed if under[name] and side not in under[name]]
 
 
+class _Links(HTMLParser):
+    """Only a link the publisher stands behind. Text in scripts and comments is not a link."""
+    def __init__(self):
+        super().__init__()
+        self.links, self.words = [], []
+        self.skip = self.href = ""
+
+    def handle_starttag(self, tag, attrs):
+        if self.skip:
+            return
+        if tag in ("script", "style", "noscript", "template", "svg", "textarea"):
+            self.skip = tag
+        elif tag == "a":
+            self.href, self.words = "", []
+            a = dict(reversed(attrs))
+            if not {"nofollow", "ugc", "sponsored"}.intersection((a.get("rel") or "").lower().split()):
+                href = a.get("href") or ""
+                if href.startswith("//"):
+                    href = "https:" + href
+                if not download.address_problem(href):
+                    self.href = href
+
+    def handle_data(self, data):
+        if self.href and not self.skip:
+            self.words.append(data)
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag == self.skip:
+                self.skip = ""
+        elif tag == "a" and self.href:
+            self.links.append((self.href, " ".join(self.words)))
+            self.href = ""
+
+
+def _page_links(url, folder):
+    try:
+        got = download.read(url, folder, limit=5_000_000, seconds=15)
+        if _host(got.url) != _host(url) or download.address_problem(got.url):
+            return []
+        parser = _Links()
+        parser.feed(got.path.read_text(encoding="utf-8", errors="replace"))
+        parser.close()
+        # Search results can echo whatever website the caller put in the address.
+        address = unquote(url + " " + got.url).lower()
+        return [(link, label) for link, label in parser.links if _host(link) not in address]
+    except (download.DownloadError, AssertionError, ValueError):
+        return []
+
+
+def _same_folder(link, url):
+    """Many towns share a file server. A partial folder name or a different query proves nothing."""
+    there, here = urlsplit(link), urlsplit(url)
+    if there.path == here.path:
+        return there.query == here.query
+    first, slash, _ = here.path.lstrip("/").partition("/")
+    return bool(first and slash and there.path.startswith("/" + first + "/"))
+
+
 def _linked(s, docs, folder, evidence):
-    """Which documents on other websites the government's own pages link to. Nobody else can put a link there,
-    but a search page repeats what its address says, so an address that names the other website doesn't count."""
+    """A state or county can name the town's site. The town itself can point to a folder of files."""
     place = registry.place(s.place) if s.place else None
-    hosts, read = _hosts_of(place), {}
+    hosts, read, named = _hosts_of(place), {}, {}
+    publisher = _host(s.meta.get("url") or "")
     for name, doc in docs.items():
-        if _is_official(_host(doc["url"]), hosts):
+        host = _host(doc["url"])
+        if _is_official(host, hosts) and _is_official(publisher, hosts):
             continue
-        start = "/".join(re.sub(r"^https://(?:www\.)?", "", doc["url"]).split("/")[:2])     # The website and the first folder, because many people share a file host.
         for page in filter(None, (doc.get("official_url"), s.meta.get("url"), place.website if place else "")):
             page = re.sub(r"^http:", "https:", page)
-            if download.address_problem(page) or not _is_official(_host(page), hosts) or _host(doc["url"]) in unquote(page).lower():
+            if download.address_problem(page):
+                continue
+            site = _host(page)
+            owner = next((owner for h, owner in hosts.items() if site == h or site.endswith("." + h)), None)
+            if not owner or _is_shared(site) or owner != place.id and not site.endswith(".gov"):
                 continue
             if page not in read:
-                read[page] = _page_text(page, folder)
-            if re.search(r"""(?i)href\s*=\s*["']?(?:https?:)?//(?:www\.)?""" + re.escape(start), read[page]):
-                evidence["documents"][name] += f" {_host(page)} links to {start}."
-                evidence["linked"].append(name)
-                break
-
-
-def _page_text(url, folder):
-    try:
-        return download.read(url, folder, limit=5_000_000, seconds=15).path.read_text(encoding="utf-8", errors="replace")
-    except download.DownloadError:
-        return ""
+                read[page] = _page_links(page, folder)
+            for link, label in read[page]:
+                to = _host(link)
+                if to not in (host, publisher) or _lookalike(to, hosts) or _someone_elses(to, place, hosts):
+                    continue
+                if owner != place.id:
+                    if not _is_shared(to) and registry.link_names(label, place):
+                        named[to] = site
+                elif to == host and name not in evidence["linked"] and _same_folder(link, doc["url"]):
+                    evidence["documents"][name] += f" {site} links to {host}{urlsplit(link).path}."
+                    evidence["linked"].append(name)
+    for name, doc in docs.items():
+        host = _host(doc["url"])
+        if host in named and name not in evidence["linked"]:
+            evidence["documents"][name] += f" {named[host]} links to {host} as the website of {place.name}."
+            evidence["linked"].append(name)
+    evidence["publisher_linked"] = publisher in named
 
 
 # What a person doesn't have to look at any more
@@ -1795,11 +1867,10 @@ def settle(result, evidence):
     """A doubt that the official documents have answered is only worth knowing."""
     printed = {line for n, w in enumerate(result.wants) if w.kind == "check" and w.matches and evidence["lines"].get(n) for *_, line in w.parts}
     whole = 0 < result.figures == evidence["replayed"]
-    hosts = {_host(d["url"]) for d in result.source.proof.get("documents") or [] if str(d.get("id")) in evidence["linked"]}
     unread = {w.doc for n, w in enumerate(result.wants) if not evidence["lines"].get(n)}
     for f in result.looks:
         if (f.rule == "jump" and (whole or f.rows and printed.issuperset(f.rows))
-                or f.rule == "host" and any(host in f.says for host in hosts)
+                or f.rule == "host" and f.doc in evidence["linked"]
                 or f.rule == "online-live" and f.says.partition(":")[0] not in unread and result.wants):
             f.rule = "settled"
 
@@ -1847,7 +1918,7 @@ def before_send(result, preview):
 
 def _mark(folder):
     """Exactly this record: its words, numbers and proof. Only the name of who added it can change without a new read."""
-    digest = hashlib.sha256(b"15" + source.source_id(folder).encode())
+    digest = hashlib.sha256(b"18" + source.source_id(folder).encode())
     try:
         meta = json.loads((folder / "source.json").read_text(encoding="utf-8"))
         words = json.dumps({k: v for k, v in meta.items() if k != "added_by"}, sort_keys=True)

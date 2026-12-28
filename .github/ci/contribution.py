@@ -154,7 +154,7 @@ def unsaid_payees(folder):
 def doubts(folder, data, host, official):
     """Why this one needs a closer look than the three questions every contribution gets. One line for one problem."""
     found, notes = list(data["warnings"]), list(data["noted"])
-    if not check._is_official(host, official) and not any(host in w for w in found):
+    if not check._is_official(host, official) and not data.get("publisher_linked") and not any(host in w for w in found):
         found.insert(0, "Find the government's own link to the publisher before accepting this source.")
     if data["cleared_names"]:
         found.insert(0, "Check the names the contributor cleared in source.json.")

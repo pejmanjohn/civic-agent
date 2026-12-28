@@ -63,7 +63,7 @@ def data(result, evidence: dict | None) -> dict:
         (totals if want.kind == "total" else samples).append(what)
     held = (evidence or {}).get("entries", {}).get("lines", {})
     named = councils.named(s, s.meta.get("not_private") or ())
-    items = [{"id": e["id"], "title": named.get(e["id"], e["title"]), "date": e["date"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
+    items = [{"id": e["id"], "title": named.get(e["id"], e["title"]), "date": e["date"], "until": e["until"], "text": e["text"], "where": f"{e['doc']}, {e['where']}", "url": e["url"], "line": held.get(e["id"], "")}
              for e in s.entries]
     if items and check.is_published(s.folder):
         published = check.published_entries(s.folder)
@@ -74,6 +74,7 @@ def data(result, evidence: dict | None) -> dict:
         "examples": examples, "spots": spots, "opened_docs": list((evidence or {}).get("opened_docs", {})),
         "source": result.id, "ok": not result.fixes, "adds": _adds(result, place),
         "changes": [_change(c, unit) for c in result.changes],
+        "publisher_linked": (evidence or {}).get("publisher_linked", False),
         "publisher": s.meta.get("publisher", ""), "url": s.meta.get("url", ""),
         "official": [{"id": d.get("id", ""), "url": d.get("url", ""), "why": " ".join(filter(None, (d.get("official"), d.get("official_url")))), "approved_by": " ".join(filter(None, (d.get("approved_by"), d.get("approved_url")))),
                       "seen": (evidence or {}).get("documents", {}).get(str(d.get("id")), "")} for d in docs],
@@ -261,7 +262,7 @@ def text(d: dict) -> str:
     if d["entries"]:
         lines += ["", "**Dated items beside the document**", "", "| Date | Item | Ours | The line in the document |", "|---|---|---|---|"]
         for e in d["entries"][:8]:
-            lines.append(f"| {e['date']} | {_quote(e['title'])} | {_quote(e['text'], 300)} | {_quote(e['line'], 90) or _quote(e['where'], 60)} |")
+            lines.append(f"| {entries.span(e)} | {_quote(e['title'])} | {_quote(e['text'], 300)} | {_quote(e['line'], 90) or _quote(e['where'], 60)} |")
         lines += [f"| | and {len(d['entries']) - 8} more | | |"] * (len(d["entries"]) > 8)
     if warnings:
         lines += ["", "**Worth a look**", ""] + [f"- {_quote(w, 500)}" for w in warnings[:8]]
@@ -281,6 +282,6 @@ def text(d: dict) -> str:
 def for_workflow(d: dict) -> dict:
     """The same report as data. Everything in it is text a stranger may have written."""
     samples = [{**s, "measure": f"{locations.sample_place(s['place'])}, {s['period']}, {s['category'] or s['measure']}"} for s in d["samples"]]
-    samples += [{"measure": f"{e['title']}, {e['date']}", "value": e["text"], "as_printed": "", "matches": bool(e["line"]), "line": e["line"] or e["where"],
+    samples += [{"measure": f"{e['title']}, {entries.span(e)}", "value": e["text"], "as_printed": "", "matches": bool(e["line"]), "line": e["line"] or e["where"],
                  "category": "", "period": e["date"], "place": "", "where": e["where"], "doc": "", "says": "", "times": "1"} for e in d["entries"]]
     return {**d, "samples": samples[:30], "checked": d["checked"] + (f" Not checked by a machine: {d['not_checked']}" if d["not_checked"] else "")}

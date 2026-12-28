@@ -1,3 +1,4 @@
+import { termDate, termOver, termWhen } from "../../site/src/country/council-words.ts";
 import { dayAt, termDay } from "../../site/src/country/seats.ts";
 import { withoutPayOfOne } from "./alone.ts";
 import { cutNote, cutYear } from "./months.ts";
@@ -496,7 +497,7 @@ async function entries(
   }
   // A term on a council has a last day. One in Congress ends at noon of the day that stands there.
   const here = dayAt(id),
-    ended = (until: string) => (local ? until < here : until <= termDay());
+    ended = (until: string) => (local ? termOver(until, here) : until <= termDay());
   const offset = input.offset ?? 0;
   const { results } = await db
     .prepare(
@@ -514,11 +515,12 @@ async function entries(
       .slice(0, 6)
       .map(({ title, text, ...item }) => ({
         ...item,
+        ...(item.record === "officials" && item.until.length === 7 && { term: `until ${termDate(item.until)}` }),
         // Who held the seat stays true, and that somebody holds it now doesn't.
         ...(item.record === "officials" &&
           item.until &&
           ended(item.until) && {
-            ended: `This term ended on ${item.until}. The record doesn't say who holds the seat now.`,
+            ended: `This term ended ${item.until.length === 7 ? termWhen(item.until) : "on " + item.until}. The record doesn't say who holds the seat now.`,
           }),
         source_note: { title, text },
       })),

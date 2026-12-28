@@ -1,6 +1,7 @@
 ---
 /* Who is on the council. A name opens to how that person voted, when the split votes name them. */
 import { meant, monthOf, sameEnd, SAYS, type Council, type Member } from '../../country/council.ts';
+import { afterTerm, termWhen } from '../../country/council-words.ts';
 import { day, inWords } from '../../country/words.ts';
 interface Props { c: Council }
 const { c } = Astro.props, FIRST = 12, together = sameEnd(c.members), n = c.members.length, open = c.seats ? c.seats - n : 0, some = c.members.some((m) => m.votes.length), away = c.members.some((m) => m.votes.some((v) => v.side === 'absent'));
@@ -8,9 +9,8 @@ const first = n <= FIRST + 3 ? c.members : c.members.slice(0, FIRST), rest = c.m
 const seat = (m: Member) => [m.seat, !together && m.until && `term to ${monthOf(m.until, true)}`].filter(Boolean).join(', ');
 const here = c.changed.slice(0, 4);
 /* The page is finished today and read next month. From the day after a term ends, the line says so by itself. */
-const next = (iso: string) => new Date(Date.parse(iso) + 864e5).toISOString().slice(0, 10);
-const over = (m: Member) => m.until && { 'data-here': next(m.until), 'data-then': [m.seat, `term ended on ${day(m.until)}`].filter(Boolean).join(', ') };
-const none = together && { 'data-here': next(together), 'data-then': `Every term on this list ended on ${day(together)}. We don’t know yet who came after.` };
+const over = (m: Member) => m.until && { 'data-here': afterTerm(m.until), 'data-then': [m.seat, `term ended ${termWhen(m.until)}`].filter(Boolean).join(', ') };
+const none = together && { 'data-here': afterTerm(together), 'data-then': `Every term on this list ended ${termWhen(together)}. We don’t know yet who came after.` };
 ---
 <h2 class="qa l"><span class="a">{open > 0 ? <>The {c.whose}’s own list names <span class="n">{n}</span> of <span class="n">{c.seats}</span> members.</> : <><span class="n">{n} members</span>.</>}</span></h2>
 <p class="dek" {...none}>{open > 0 && `${open === 1 ? 'The other seat may be empty' : 'The other seats may be empty'}, or the list is behind. `}{together && `Every term ends in ${monthOf(together)}. `}{some && `Open a name to see how that person voted${c.split.length > 1 ? ` on the ${c.split.length} split votes` : ' on the split vote'}.${away ? ' Being away isn’t a no.' : ''}`}</p>

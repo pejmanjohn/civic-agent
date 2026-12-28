@@ -213,12 +213,39 @@ AMBIGUOUS = re.compile(rf"{SHARED}(?:,? (?:Seat|Position) {NUMBER})?", re.I)
 PERSON = rf"{WORD}(?: [A-Z]\.?)? {WORD}"
 ROSTER = re.compile(rf"(?:((?i:{SEAT}))(?: *[:–—-] *| +)({PERSON})|({PERSON}) *(?:,|[-–—]) *((?i:{SEAT})))\.?")
 OTHER_LABEL = re.compile(rf"(?:(?:Vice|Deputy|Acting|{GOVERNMENT}) {OFFICE}|City Hall|Public Works|Board Member)", re.I)
-TERM = re.compile(r"Term (?:expires|ends|ended):? ([A-Za-z]+ \d{4})\.?", re.I)
+TERM = re.compile(r"Term (?:expires|ends|ended|ending):? ([A-Za-z]+ \d{4})\.?", re.I)
+PROFILE = re.compile(rf"({SEAT}) \((?:Elected|Appointed); (?:\d+ Years? )?Term (?:Expires|Ends) ([A-Za-z]+ \d{{4}})\)", re.I)
+
+
+def _office_rows(lines):
+    """Office, name and term when a chart or a profile prints them on separate lines."""
+    for i, (first, second) in enumerate(zip(lines, lines[1:])):
+        # A chart with office headings on one line and their holders in the same columns below.
+        headings = re.split(r"\t+| {3,}", first)
+        if len(headings) > 1:
+            names = re.split(r"\t+| {3,}", second)
+            if len(headings) == len(names) and sum(bool(re.fullmatch(SEAT, h, re.I)) for h in headings) >= 2:
+                for seat, name in zip(headings, names):
+                    yield seat, name, ""
+        # A dated office heading followed by the holder's name, sometimes with a contact link.
+        if heading := PROFILE.fullmatch(first):
+            name = re.split(r"\s+Email:", second, maxsplit=1)[0]
+            yield heading[1], name, heading[2]
+        # A title on the next line alone proves nothing. The profile must repeat both together.
+        if i + 2 < len(lines) and lines[i + 2].lower().startswith(f"{second} {first} ".lower()):
+            yield second, first, ""
 
 
 def roster(text, own=()):
-    """A labeled office and one name on the same line. A following month belongs only to that line."""
-    lines = [" ".join(line.split()) for line in text.splitlines() if line.strip()]
+    """A whole labeled office and name. A following month belongs only to that line."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if own:
+        # These layouts can only confirm an exact entry that cites this document.
+        for seat, name, term in _office_rows(lines):
+            if ((name, seat.lower()) in own and re.fullmatch(SEAT, seat, re.I)
+                    and re.fullmatch(PERSON, name) and not OTHER_LABEL.fullmatch(name)):
+                yield name, term
+    lines = [" ".join(line.split()) for line in lines]
     for i, line in enumerate(lines):
         found = ROSTER.fullmatch(line)
         if not found:

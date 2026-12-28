@@ -1,5 +1,6 @@
 /* Who sits on a council, what it decided and what comes next. A program reads this from the city's own meeting system
    every day. Members are joined to their votes by number, and a decision is told in the words of its own text. */
+import { byTermEnd, termDate, termOver, termWhen } from "../../site/src/country/council-words.ts";
 import type { Databases } from "./data.ts";
 import { locate, normalize, weak, type Place } from "./lookup.ts";
 
@@ -401,7 +402,7 @@ async function load(db: D1Database, place: Place, today: string) {
         seat: r.title,
         since: r.date,
         until: r.until,
-        now: r.date <= today && (!r.until || r.until >= today),
+        now: r.date <= today && !termOver(r.until, today),
       }),
     )
     .sort((a, b) => rank(a.seat) - rank(b.seat) || lastName(a).localeCompare(lastName(b)));
@@ -829,11 +830,11 @@ function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
   const source = h.source("officials");
   if (!source) return;
   const link = pageOf(h, source.url);
-  const gone = h.people.filter((p) => !p.now && p.until && p.until < h.today);
-  const ended = gone.length ? { ended: { terms: gone.length, last: gone.map((p) => p.until).sort().at(-1)! } } : {};
+  const gone = h.people.filter((p) => !p.now && termOver(p.until, h.today));
+  const ended = gone.length ? { ended: { terms: gone.length, last: gone.map((p) => p.until).sort(byTermEnd).at(-1)! } } : {};
   if (!now.length) {
     if (!gone.length) return;
-    const over = `${gone.length > 1 ? "All the terms" : "The one term"} on the list of ${group(h)} ended by ${full(ended.ended!.last)}, and we don't know yet who came after.`;
+    const over = `${gone.length > 1 ? "All the terms" : "The one term"} on the list of ${group(h)} ended by ${termDate(ended.ended!.last)}, and we don't know yet who came after.`;
     return answer(h, "officials", `Who is on ${group(h)}?`, `${over}\n${link}`, source.url, ended);
   }
   const asked = `Who is on ${group(h)}?`;
@@ -860,28 +861,29 @@ function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
       source.url,
     );
   if (people.length) {
+    const term = (until: string) => !until ? "" : until.length === 7 ? ` until ${termDate(until)}` : `. The term ends on ${full(until)}`;
     const lines = people
       .slice(0, 6)
       .map((p) =>
         p.now
           ? /^mayor$/i.test(p.seat)
-            ? `${p.name} is the mayor of ${h.place.name}.${p.until ? ` The term ends on ${full(p.until)}.` : ""}`
-            : `${p.name} is on ${group(h)}${PLAIN.test(p.seat) ? "" : `, as ${seatOf(p)}`}.${p.until ? ` The term ends on ${full(p.until)}.` : ""}`
-          : p.until && p.until < h.today
-            ? `${p.name}'s term on ${group(h)} ended on ${full(p.until)}.`
+            ? `${p.name} is the mayor of ${h.place.name}${term(p.until)}.`
+            : `${p.name} is on ${group(h)}${PLAIN.test(p.seat) ? "" : `, as ${seatOf(p)}`}${term(p.until)}.`
+          : termOver(p.until, h.today)
+            ? `${p.name}'s term on ${group(h)} ended ${termWhen(p.until)}.`
             : `${p.name} isn't on ${group(h)} now.`,
       );
     return answer(h, "officials", asked, [...lines, asOf, link].join("\n"), source.url, members(people));
   }
   const districts = now.filter((p) => /\d/.test(p.seat)).length > now.length / 2;
-  const ends = [...new Set(now.map((p) => p.until))].sort((a, b) => (a || "9999").localeCompare(b || "9999"));
+  const ends = [...new Set(now.map((p) => p.until))].sort(byTermEnd);
   const same = ends.length === 1;
   const groups = same
     ? [list(now.map(called)) + "."]
     : ends.map((end) => {
         const mine = now.filter((p) => p.until === end);
         const one = mine.length === 1 ? "Term ends" : "Terms end";
-        return `${end ? `${one} ${full(end)}` : "No end of the term on the list"}: ${mine.map(called).join(", ")}.`;
+        return `${end ? `${one} ${termDate(end)}` : "No end of the term on the list"}: ${mine.map(called).join(", ")}.`;
       });
   return answer(
     h,
@@ -894,7 +896,7 @@ function sits(h: Held, query: string, who: Named): CouncilAnswer | undefined {
         h.seats > now.length
           ? `The ${h.hall}'s own list names ${now.length} of the ${h.seats} members of ${group(h)}${same ? ": " + groups[0] : "."} The other seats may be empty, or the list is behind.`
           : `${gone.length ? `The records here know ${now.length} of the ${now.length + gone.length} people on ${group(h)}` : `The list of ${group(h)} has ${now.length} people`}${same ? ": " + groups[0] : "."}`,
-        same && ends[0] ? `All of their terms end on ${full(ends[0])}.` : "",
+        same && ends[0] ? `All of their terms end ${termWhen(ends[0])}.` : "",
       ],
       same ? [] : groups,
       (left) => [

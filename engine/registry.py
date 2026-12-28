@@ -37,6 +37,23 @@ class Place:
 RUN_BY = dict.fromkeys(("ny/bronx-county", "ny/kings-county", "ny/new-york-county", "ny/queens-county", "ny/richmond-county"), "ny/new-york")
 
 
+LINK_KINDS = {"county": {"county", "parish", "borough"}, "city": {"city", "town", "village", "borough"}, "town": {"town", "township"}}
+KIND_WORDS = set.union(*LINK_KINDS.values())
+LINK_WORDS = set("city town village county parish borough township municipality of the official website site web home page visit go to s www com org net gov us external link links opens open in a new tab window click here view more info".split())
+
+
+def link_names(label, town):
+    """Do the words of a link name this place and nothing else? "City of Marfa, Texas" does. "Marfa Chamber" and "Stay in Marfa" don't."""
+    state = place(town.state)
+    words, name = re.findall("[a-z]+", label.lower()), re.findall("[a-z]+", town.name.lower())
+    mentioned = (set(words) - set(name)) & KIND_WORDS
+    if town.kind in LINK_KINDS and not mentioned <= LINK_KINDS[town.kind]:
+        return False
+    rest = [w for w in words if w not in name and w not in LINK_WORDS and w not in {*re.findall("[a-z]+", state.name.lower()), town.state}]
+    own = [w for w in name if w not in LINK_WORDS] or name            # Some towns are called City or County.
+    return not rest and all(w in words for w in own) and len("".join(own)) > 2
+
+
 def own_site(place: Place) -> str:
     """The government's own website, or "" when the list only has its page in somebody else's directory."""
     host = lambda url: re.sub(r"^https?://(?:www\.)?|[/?#].*$", "", url.lower())

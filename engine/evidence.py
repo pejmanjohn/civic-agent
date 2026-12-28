@@ -90,7 +90,11 @@ def summary(result, evidence, unchanged=()):
                 fragment = evidence.get("profiles", {}).get(e["id"], fragment)
                 label = "Profile" if not fragment.startswith("#:~:") else "Roster"
             month = lambda t: date.fromisoformat(t[:10]).strftime("%B %Y") if re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", t) else t
-            term = " to ".join(month(t) for t in (e["date"], e["until"]) if t)
+            end = e["until"]
+            if entries.TERM_MONTH.fullmatch(end):
+                term = (month(e["date"]) + " " if e["date"] else "") + "until " + entries.term_end(end)
+            else:
+                term = " to ".join(month(t) for t in (e["date"], end) if t)
             if e["id"] in unmatched:
                 first.append(["Not matched by the program. " + ", ".join(filter(None, (e["title"], e["text"], term))), doc, label, fragment])
                 continue
@@ -107,6 +111,8 @@ def summary(result, evidence, unchanged=()):
         if key in unchanged:
             continue
         doc, label, fragment = by_key.get(key, ("", "", ""))
+        if case.get("field") == "until" and case.get("answer"):
+            said = case["ask"] + " " + entries.term_end(case["answer"])
         if "measure" in case and case.get("answer"):
             said = case["ask"] + " " + proof.money(case["answer"], s.measures.get(case["measure"], {}).get("unit", ""))
         said += printed.get(key, "")

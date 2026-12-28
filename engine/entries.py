@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from calendar import month_name
 from dataclasses import dataclass, field
 
 TALLY = re.compile(r"\b(\d{1,3})(?: yes| ayes?| yeas?)?(?: to |[-–])(\d{1,3})\b(?! (?:years?|days|months|percent)\b)")
@@ -118,6 +119,17 @@ def _words(n: int) -> str:
 def page(where: str) -> int | None:
     found = re.search(r"\b(?:pages?|p\.) ?(\d{1,4})\b", where, re.I)
     return int(found[1]) if found else None
+
+
+TERM_MONTH = re.compile(r"(?!0000)[0-9]{4}-(?:0[1-9]|1[0-2])")
+
+
+def term_end(until):
+    return f"{month_name[int(until[5:])]} {until[:4]}" if TERM_MONTH.fullmatch(until) else until
+
+
+def span(row):
+    return " ".join(filter(None, (row["date"], "until " + term_end(row["until"]) if row.get("until") else "")))
 
 
 def roster_title(title):

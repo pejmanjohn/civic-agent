@@ -7,6 +7,7 @@ import { shortOf } from '../../../../mcp/src/short-rules.ts';
 import { CONGRESS, NEXT, OLD_LIST } from '../../country/seats.ts';
 import { correctionUrl, site } from '../../../site.config.ts';
 import { lineParts, asked } from '../../answers.ts';
+import { termDate } from '../../country/council-words.ts';
 import { councilOf } from '../../country/council.ts';
 import { rows as query } from '../../country/db.ts';
 import { headlineOf, picture, printed, split, yearOf } from '../../country/news.ts';
@@ -48,7 +49,7 @@ const original = (e: Record<string, string>) => web(e.url) ?? web(s?.proof.docum
 const today = new Date().toISOString().slice(0, 10), tax = !!s?.id.endsWith('/taxes-rules'), rules = tax ? onDay(told as Rule[], s!.place, today) : [];
 const lines: Row[] = (tax ? rules.map((r) => ({ ...r, title: sentences(shortOf(r, { id: s!.place, kind: 'state', county: '' }, told as Rule[], today))[0].replace(/\.$/, '') }) as Rule) : ruled ? told : told.toSorted((a, b) => (many && people ? (homes.get(b.place)?.population ?? 0) - (homes.get(a.place)?.population ?? 0) : b.date.localeCompare(a.date)) || a.id.localeCompare(b.id))).slice(0, told.length > WHOLE ? 10 : undefined).map((e) => {
   const home = many ? homes.get(e.place)?.name : undefined, at = many && home ? `/${e.place}` : original(e), when = e.date && !people ? day(e.date) : undefined;
-  return people ? { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.text, says: [home, e.title.replace(/\.$/, '')].filter(Boolean).join('. ') }
+  return e.record === 'officials' ? { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.text, says: [home, e.title.replace(/\.$/, '') + (e.until ? `, until ${termDate(e.until)}` : '')].filter(Boolean).join('. ') }
     : ruled ? { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.title, when: [home, force(e)].filter(Boolean).join('. '), says: `${e.text}${quote(e.id) ? ` In the law’s own words: “${quote(e.id)}”` : ''}` }
     : { id: `e-${e.id.replace(/[^A-Za-z0-9-]/g, '-')}`, href: at, name: e.title, when: [when, home, e.status === 'planned' ? 'Planned' : e.status === 'cancelled' ? 'Cancelled' : ''].filter(Boolean).join('. '), says: told.length > 1500 ? undefined : told.length > 100 ? sentences(e.text)[0] : e.text };
 });
