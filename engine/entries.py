@@ -127,7 +127,7 @@ def roster_title(title):
 
 def roster_name(text: str) -> str:
     """Some records put the printed term after the name. Keep the note out of roster comparisons and links."""
-    return re.split(r"\. (?:Term (?:expires|ends|ended)|The (?:city['’]s )?page still lists)\b", text, 1, flags=re.I)[0]
+    return re.split(r"\. (?:Term (?:expires|ends|ended)|The (?:city['’]s )?page still lists)\b", text, maxsplit=1, flags=re.I)[0]
 
 
 def name_words(name: str) -> list[str]:
