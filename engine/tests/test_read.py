@@ -678,6 +678,37 @@ class Totals(Reading):
         self.assertEqual(read._totals(s), [])
 
 
+class Audits(Reading):
+    def setUp(self):
+        super().setUp()
+        self.meta.pop("measures")
+        self.meta.pop("headline")
+        self.meta.update(title="Boise audits", records=["audits"], covers="The last two annual reports.", leaves_out="Earlier reports.")
+        self.proof = {"documents": [{"id": "audit", "url": PDF}], "examples": [
+            dict(ask=f"When was report {n} issued?", entry=f"report-{n}", field="date", **({"answer": f"2025-01-0{n}"} if n < 3 else {})) for n in (1, 2, 3)]}
+        self.publish(pdf([f"Annual audit for {year}. The auditors gave an unmodified opinion and reported no findings." for year in (2023, 2024)]))
+        rows = [[f"report-{n}", "id/boise", "audits", f"2025-01-0{n}", "", f"Audit for {year}", "No findings.", "done", PDF, "audit", f"page {n}"]
+                for n, year in enumerate((2023, 2024), 1)]
+        self.source = self.load("id/boise/audits", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, *rows]})
+
+    def test_private_sheet_asks_about_the_report_without_giving_away_its_answer(self):
+        from engine import review
+        with mock.patch.object(review, "waiting", return_value=[(7, "c" * 40)]), mock.patch.object(read, "fetch", return_value=self.source.id):
+            self.assertIn("questions.txt", self.civic("review"))
+        sheet = next(read.DESK.rglob("questions.txt")).read_text().lower()
+        for word in ("year", "opinion", "findings", "#page=1"):
+            self.assertIn(word, sheet)
+        self.assertNotRegex(sheet, r"motion|7 to 5|vote|no findings|unmodified")
+
+    def test_a_quote_is_found_but_the_program_did_not_compare_the_opinion(self):
+        rows = [{"key": f"report-{n}", "page": n, "near": "The auditors gave an unmodified opinion", "as_printed": "no findings", "what": str(year)}
+                for n, year in enumerate((2023, 2024), 1)]
+        seen = read.judge(self.said().replace('"rows": []', '"rows": ' + json.dumps(rows)), self.source, DRAW)
+        self.assertIn("2 of 2 are in the document", seen["says"])
+        self.assertNotIn("match ours", seen["says"])
+        self.assertTrue(seen["ok"], seen["problems"])
+
+
 class Votes(Reading):
     def setUp(self):
         super().setUp()

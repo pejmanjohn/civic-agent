@@ -8,6 +8,7 @@ import json
 import re
 import shutil
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -59,13 +60,27 @@ def run(name: str, urls: list[str]) -> str:
                 continue
             to = folder / f"{n}-{called(url)}.{ending(url)}"
             shutil.copyfile(got.path, to)
-            kept = source.CACHE / "documents" / got.sha256          # ./civic check --online opens this one, and doesn't ask the site again.
+            line = {"id": f"{called(url)}-{n}" if called(url) in {p["id"] for p in lines} else called(url), "url": url}
+            lines.append(line)
+            kind = documents.kind(to)
+            if kind == "html":
+                time.sleep(max(1, pause))
+                try:
+                    again = download.read(url, Path(into), waits=2)
+                except download.DownloadError as error:
+                    said.append(f"  {to}\n    Couldn't check whether the page changes. {str(error)[:200]}")
+                else:
+                    if again.sha256 != got.sha256 and documents.kind(again.path) == "html":
+                        line["changes"] = "This page changes on every visit."
+                        said.append(f"  {to}\n    {got.size:,} bytes, html")
+                        continue
+            kept = source.CACHE / "documents" / got.sha256
             if not kept.is_file():
                 kept.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(got.path, kept)
                 kept.with_suffix(".from").write_text(got.url)
-            lines.append({"id": f"{called(url)}-{n}" if called(url) in {p["id"] for p in lines} else called(url), "url": url, "sha256": got.sha256})
-            said.append(f"  {to}\n    {got.size:,} bytes, {documents.kind(to)}, {got.sha256[:12]}…")
+            line["sha256"] = got.sha256
+            said.append(f"  {to}\n    {got.size:,} bytes, {kind}, {got.sha256[:12]}…")
     if not lines:
         raise Refused("Nothing could be saved.\n" + "\n".join(failed))
     return "\n".join([f"Saved {len(lines)} of {len(urls)} file{'s' * (len(urls) != 1)}:", *said, *(["", "These didn't open:", *failed] if failed else []),

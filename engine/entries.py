@@ -52,6 +52,22 @@ def sections(text: str) -> list[tuple[str, str]]:
     return [(side, text[end:start].lstrip(" :")) for (side, _, end), (_, start, _) in zip(marks, [*marks[1:], ("", len(text), 0)])]
 
 
+AGENDA_ITEM = re.compile(r"^(?:on the agenda|agenda item)\b", re.I)
+AGENDA_FILE = re.compile(r"(?:^|[-_./])agenda(?:$|[-_.\d])", re.I)
+DECISION = re.compile(r"\b(?:passed|approved|adopted|enacted|carried|defeated|rejected|failed|voted|unanimously)\b", re.I)
+
+
+def agenda_problem(row, doc):
+    """A meeting may have taken place even if we know only what was on its agenda."""
+    if row["record"] not in ("meetings", "laws") or row["status"] == "cancelled":
+        return False
+    marked = AGENDA_ITEM.match(row["title"]) or AGENDA_ITEM.match(row["text"])
+    if not marked and row["record"] == "laws":
+        marked = any(AGENDA_FILE.search(part) for part in (row["doc"], (doc.get("url") or "").partition("?")[0].split("/")[-1]))
+    return marked and (row["status"] != "planned" or not row["text"].endswith("Nothing is decided yet.")
+                       or vote(row["text"]) or DECISION.search(row["text"]) or re.search(r"\b(?:motion|resolution|ordinance) (?:was )?(?:approved|passed|adopted)\b", row["title"], re.I))
+
+
 def bills(title: str) -> list[str]:
     return [m[0].strip(" .") for m in BILL.finditer(title)]
 
@@ -102,6 +118,16 @@ def _words(n: int) -> str:
 def page(where: str) -> int | None:
     found = re.search(r"\b(?:pages?|p\.) ?(\d{1,4})\b", where, re.I)
     return int(found[1]) if found else None
+
+
+def roster_title(title):
+    """The office without a note about the end of the term."""
+    return title.partition(". ")[0].partition(", Still listed")[0].rstrip(".")
+
+
+def roster_name(text: str) -> str:
+    """Some records put the printed term after the name. Keep the note out of roster comparisons and links."""
+    return re.split(r"\. (?:Term (?:expires|ends|ended)|The (?:city['’]s )?page still lists)\b", text, 1, flags=re.I)[0]
 
 
 def name_words(name: str) -> list[str]:

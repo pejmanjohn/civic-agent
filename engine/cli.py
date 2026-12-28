@@ -465,6 +465,11 @@ def check(args):
         from engine import online
         for result in results:
             online.check(result)
+    else:
+        for result in results:
+            if result.source and any(f.rule == "office-proof" for f in result.fixes):
+                from engine import online
+                online.kept(result)
     blind, old = rules.blind(), rules.old_main() if args.names or args.changed else ""
     if args.json:
         print(json.dumps({"ok": not before and not blind and not any(r.fixes for r in results), "scope": [f.__dict__ for f in before], **({"main": " ".join(blind) if blind else old} if blind or old else {}),
@@ -580,8 +585,8 @@ def send(args):
         return _stop("\n".join(rules.blind()) + "\nNothing has been sent.")
     start.keep_line(folders[0])
     result, seen = rules.check(folders[0], rules.survey(), contribution=_contribution(folders[0])), None
-    if not result.fixes:
-        seen = online.kept(result) or online.check(result)
+    if all(f.rule == "office-proof" for f in result.fixes):
+        seen = online.before_send(result, preview=not args.yes)
     if result.fixes:
         _say([result], seen is not None, True)
         print("Nothing has been sent.")

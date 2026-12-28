@@ -558,7 +558,7 @@ class Notes(World):
     def test_what_civic_said_is_cut_and_cleaned(self):
         fixes = "".join(f"\n{n}. places/x/figures.csv, line {n}\n   Wrong ::error::{n}.\n   Do it again.\n" for n in range(1, 6))
         said = contribution.said_no(("check", "x"), f"x: 5 to fix.\n\nTO FIX\n{fixes}\n\nWORTH A LOOK. y\n\n1. a\n   b\n")
-        self.assertEqual((str(said), said.said), ("invalid", [*(f"places/x/figures.csv, line {n}: Wrong : :error: :{n}." for n in (1, 2, 3)), "And 2 more."]))
+        self.assertEqual((str(said), said.said), ("invalid", [*(f"places/x/figures.csv, line {n}: Wrong : :error: :{n}. Do it again." for n in (1, 2, 3)), "And 2 more."]))
         said = contribution.said_no(("check", "--online", "x"), "Traceback\n  File\nKeyError: 'Maria Gonzalez, 555-867-5309'\n")
         self.assertEqual((str(said), len(said.said)), ("online", 1))
         self.assertNotIn("867", said.said[0])

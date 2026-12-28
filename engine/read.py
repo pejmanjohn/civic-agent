@@ -188,8 +188,12 @@ def _asked(s, draw, marks, but) -> list[Question]:
             asked = asked[:2] + [Question("again", r["doc"], r) for r in _spread(sorted(figures, key=order), 2 if not asked else 1)]
     if s.entries:
         items = sorted([e for e in s.entries if e["id"] not in but] or s.entries, key=lambda e: _lot(draw, e["id"]))
-        asked = asked[:2] + [Question("item", e["doc"], e) for e in items[:max(1, 2 - len(asked))]]
-        if items[0]["doc"]:
+        # A report is a document in its own right. Sample another report instead of asking
+        # for a roll call or a list of names from the first one.
+        audit = items[0]["record"] == "audits"
+        room = 3 if audit else 2
+        asked = asked[:2] + [Question("item", e["doc"], e) for e in items[:max(1, room - len(asked))]]
+        if items[0]["doc"] and not audit:
             asked = asked[:2] + [Question("missing", items[0]["doc"], {"id": "one missing", "doc": items[0]["doc"]})]
     if not asked:
         raise Refused(f"{s.id} is a link with no numbers. A machine opens those, so there is nothing here to read.")
@@ -1027,6 +1031,8 @@ def _judge_item(ours, row, path, papers):
     row["found"] = bool(_quote_there(row["near"], row["page"], path, papers))
     if not row["found"]:
         return {**row, "says": "Those words aren't on that page."}
+    if ours["record"] == "audits":
+        return row  # The quotation is there. The reviewer judges the account of it.
     vote = entries.vote(ours["text"])
     if ours["record"] == "officials":
         mine, theirs = entries.name_words(ours["text"]), entries.name_words(row["as_printed"])
@@ -1148,8 +1154,13 @@ def _sum_up(found):
     found["verdict"] = ("disputed" if any(not r.get("ours_there") for r in off) else "two numbers" if off else
                         "words" if counts and (doubts or any(w["says"] == "misleads" for w in flags)) or any(r.get("missing") for r in rows) else "remarks" if flags else "agrees")
     numbers = [r for r in rows if r["kind"] in ("row", "again", "item", "table") and r["found"] is not None]
-    there, same = sum(bool(r["found"]) for r in numbers), sum(bool(r["matches"]) for r in numbers)
-    said = [f"{there} of {len(numbers)} are in the document where they said. {same} match ours."] if numbers else []
+    there = sum(bool(r["found"]) for r in numbers)
+    compared = [r["matches"] for r in numbers if r["matches"] is not None]
+    said = [f"{there} of {len(numbers)} are in the document where they said."] if numbers else []
+    if compared:
+        same = sum(compared)
+        count = "" if len(compared) == len(numbers) else f" of {len(compared)} compared"
+        said[0] += f" {same}{count} {'matches' if same == 1 else 'match'} ours."
     for r in rows:
         if r["matches"] is False:
             said.append(f"They read {_safe(r['as_printed'], 40)} for {_safe(r['key'], 100)}" + (", under another heading." if r.get("slipped") else f". {_safe(r['says'], 120)}" if r["says"] else ", and we have another number."))
@@ -1293,10 +1304,14 @@ def begin(name: str = "", draw: str = "", reviewing: bool = False) -> str:
             blanks[str(n)] = dict.fromkeys(q.blanks, "")
     n = len(asked) + 1
     newest = _clean(max((r["period"] for r in s.figures), key=lambda p: max(_years(p), default=0), default=""), 20)
-    lines += [f"{n}. What stands beside these numbers that a neighbor could take for them? Another total, fund, tax, column, version or final vote. Two at most, the likeliest first.",
-              *([f"   The table's other columns: {_clean(', '.join(columns), 600)}."] if columns else []),
-              f"{n + 1}. How does the publisher make these numbers, or change them? Who is counted or left out, a second way of counting the same thing, a year corrected after it was printed{f', something newer than {newest}' if newest else ''}. Two at most.",
-              f"   One look at {_clean(s.meta.get('url'), 200)} is enough" + (". It also links to:" if shelf else "."), *(f"     {line}" for line in shelf[:3]),
+    if asked and all(q.row.get("record") == "audits" for q in asked):
+        lines += [f"{n}. Which years, funds or programs did these audits leave out? Two at most.",
+                  f"{n + 1}. Did the auditors correct a report or follow up on earlier findings? Two at most."]
+    else:
+        lines += [f"{n}. What stands beside these numbers that a neighbor could take for them? Another total, fund, tax, column, version or final vote. Two at most, the likeliest first.",
+                  *([f"   The table's other columns: {_clean(', '.join(columns), 600)}."] if columns else []),
+                  f"{n + 1}. How does the publisher make these numbers, or change them? Who is counted or left out, a second way of counting the same thing, a year corrected after it was printed{f', something newer than {newest}' if newest else ''}. Two at most."]
+    lines += [f"   One look at {_clean(s.meta.get('url'), 200)} is enough" + (". It also links to:" if shelf else "."), *(f"     {line}" for line in shelf[:3]),
               "   For both: \"page\" (blank for a web page), its words in \"near\", and in \"what\" one sentence a neighbor would understand. Nothing? Write \"none\" in the first \"what\".", "",
               "\"page\" is a PDF's page, counted from the first page of the file, or a workbook's sheet by its name. Not there? Write \"not there\" in \"near\". \"model\" is your own model's name, such as claude-opus-5-6.",
               "Everything an answer needs is on this screen and the next. Our code and guides hold nothing more, and nothing has to be downloaded again.",
@@ -1325,8 +1340,13 @@ def _ask(q, s, papers) -> list[str]:
         rule = _clean(s.meta.get("covers", ""), 300)
         return [f"This record says it holds: \"{rule}\"", f"Go through {name}. List everything in it that belongs, one for each line, as \"page: count\" for a vote (\"3: 7 to 5\") or \"page: name\"."]
     if q.kind == "item":
+        when = "issued " if r["record"] == "audits" else ""
+        where = f"Open {name}, {_clean(r['where'], 160)}" + (f", {when}{r['date']}." if r["date"] else ".")
+        if r["record"] == "audits":
+            return [where, 'Which year or period did the audit cover? Give the page and quote the auditors in "near".',
+                    'In "as_printed", give the opinion or number of findings if stated. In "what", describe the period, scope and result.']
         office = r["record"] == "officials"
-        return [f"Open {name}, {_clean(r['where'], 160)}" + (f", {r['date']}." if r["date"] else "."),
+        return [where,
                 f"Who holds this office: {_clean(r['title'], 100)}? The page, the office as printed, and the name." if office else
                 "The page, the motion's main words (\"near\"), and the count (\"as_printed\", such as 7 to 5).", "In \"what\": what would it change, from what to what? And what came of it at the end?"]
     period = _period(r)
@@ -1603,6 +1623,8 @@ def _beside(q, seen, papers):
     if seen["as_printed"] == NOT_THERE or not seen["found"]:
         spot = papers.locate(q.row) if q.kind in ("row", "again") else None
         return f"You didn't find it. We have {_clean(ours, 200)}" + (f", and the machine sees that on {_where(spot)}." if spot else ".")
+    if q.kind == "item" and q.row["record"] == "audits":
+        return f"The quotation is there. You read “{seen['as_printed']}”. We have “{_clean(ours, 200)}”."
     if seen.get("slipped"):
         return f"You read {seen['as_printed']}. {seen['says']} We have {ours}."
     if seen["says"]:

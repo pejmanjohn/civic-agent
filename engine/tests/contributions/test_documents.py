@@ -201,3 +201,80 @@ class TwoFaces(PullRequest):
         self.publish(page.encode(), "https://www.cityofboise.org/budget/2027.html")
         self.shown(self.send(), "105,117,980", "can't be seen")
 
+
+
+class ChangingPages(PullRequest):
+    def roster(self, url):
+        files = council(self, rows=[dict(id=f"seat-{n}", record="officials", title=f"Commissioner {n}", text=name, doc="people", url=url, where="Directory")
+                                    for n, name in enumerate(("Lee West", "Terry East", "Alex North"), 1)])
+        self.meta["records"] = ["laws", "officials"]
+        self.proof["documents"] = [dict(id="people", url=url, sha256="a" * 64)]
+        return files
+
+    def test_a_web_page_instead_of_the_budget_at_an_address_without_a_suffix(self):
+        url = REAL + "DocumentCenter/View/99"
+        self.proof["documents"][0]["url"] = url
+        self.web[url] = b"<html>Verify you are human. Checking your browser.</html>"
+        got = self.send()
+        self.shown(got, "The site sent a web page instead of the document")
+        self.assertNotIn("book", got.doc["sources"][0]["opened"])
+
+    def test_a_page_number_identifies_the_minutes_even_without_a_file_extension(self):
+        url = REAL + "View.ashx?id=4512"
+        files = council(self, url=url)
+        self.proof["documents"][0]["url"] = url
+        self.web[url] = b"<html>City home page. Find your minutes here.</html>"
+        got = self.send(files)
+        self.shown(got, "The site sent a web page instead of the document")
+        self.assertNotIn("minutes-1215", got.doc["sources"][0]["opened"])
+        self.assertNotIn('href="', got.body.partition("<details>")[0])
+
+    def test_a_replacement_page_with_none_of_the_names_was_not_read(self):
+        url = REAL + "commissioners"
+        self.web[url] = b"<html>City of Boise. Welcome to our new directory.</html>"
+        got = self.send(self.roster(url))
+        self.shown(got, "couldn't open this")
+        above = got.body.partition("<details>")[0]
+        for word in ("Not opened", "Lee West", "Terry East", "Alex North"):
+            self.assertIn(word, above)
+        self.assertNotIn('href="', above)
+        self.assertNotIn("compared with today's page", got.warnings)
+
+    def test_a_live_page_with_no_fingerprint_can_also_be_blocked(self):
+        url = REAL + "commissioners"
+        files = self.roster(url)
+        self.proof["documents"] = [dict(id="people", url=url, changes="The directory has no fixed edition.")]
+        self.web[url] = b"<html>Checking your browser before continuing.</html>"
+        got = self.send(files)
+        self.shown(got, "couldn't open this")
+        self.assertNotIn("people", got.doc["sources"][0]["opened"])
+
+    def test_new_html_at_an_address_without_a_suffix(self):
+        url = REAL + "commissioners"
+        self.web[url] = b"<html>Commissioner 1 Lee West. Commissioner 2 Terry East. Commissioner 3 Alex North.</html>"
+        got = self.send(self.roster(url))
+        self.shown(got, "This page isn't the same as when it was read. The names and numbers were compared with today's page.")
+        self.assertIn("Lee West", got.body)
+        self.assertIn("people", got.doc["sources"][0]["opened"])
+
+    def test_a_changed_page_with_a_missing_name_still_fails(self):
+        url = REAL + "commissioners.html"
+        self.web[url] = b"<html>Commissioner 1 Lee West. Commissioner 2 Terry East.</html>"
+        got = self.send(self.roster(url))
+        self.stopped(got, "doesn't have")
+        self.assertNotIn("isn't the one with this fingerprint", got.body)
+        self.assertIn("Copy the name", got.body)
+
+    def test_every_commissioner_on_an_unopened_page_is_visible(self):
+        got = self.send(self.roster(REAL + "commissioners"))
+        above = got.body.partition("<details>")[0]
+        for text in ("Not opened", "404", "Lee West", "Terry East", "Alex North"):
+            self.assertIn(text, above)
+        self.assertNotIn('href="', above)
+
+    def test_a_replaced_pdf_gives_the_fix_in_the_comment(self):
+        self.proof["documents"][0]["sha256"] = "a" * 64
+        got = self.send()
+        self.stopped(got, "fingerprint")
+        self.assertIn("If the publisher replaced it", got.body)
+        self.assertNotIn("Run ./civic check --online on the folder", got.body)

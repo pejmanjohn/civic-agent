@@ -157,16 +157,41 @@ class Town(Work):
 
     def ready(self, n):
         id = self.ids[n]
-        self.assertIn(id, self.civic("next", "--build", "id/boise"))
+        if not session.load(local=True).on:
+            self.civic("next", "--build", "id/boise")
+        self.assertIn(id, self.civic("next", "--build"))
         self.link(id, self.main.parent)
         with mock.patch.object(check.Result, "fixes", []), mock.patch.object(session, "_fingerprint", return_value=id):
             self.assertIn("Nothing sent", self.civic("send", id))
 
-    def test_the_first_line_says_what_it_costs_once(self):
-        first = self.civic("next", "--build", "id/boise").splitlines()[0]
-        for words in ("Boise", "your AI plan", "stop at any time", "before I send"):
-            self.assertIn(words, first)
-        self.assertNotIn("your AI plan", self.civic("next", "--build"))
+    def test_a_town_is_held_before_the_message_and_work_only_follows_it(self):
+        first = self.civic("next", "--build", "id/boise").splitlines()
+        self.assertEqual(len(first), 2, first)
+        for words in ("Boise", "official", "your AI plan", "stop at any time", "before I send"):
+            self.assertIn(words, first[0])
+        self.assertIn("without waiting", first[1])
+        self.assertTrue(first[1].endswith("./civic next --build"))
+        self.assertNotIn("id/boise", "".join(first))
+        run = session.load(local=True)
+        self.assertEqual(list(run.queue), self.ids)
+        self.assertFalse(run.open)
+        self.assertEqual(run.loop, "whole0001")
+        work = self.civic("next", "--build")
+        self.assertNotIn("your AI plan", work)
+        self.assertIn("./civic new id/boise/officials", work)
+        self.assertEqual(self.asked.call_count, 1)
+        self.civic("next", "--stop")
+        self.assertNotIn("your AI plan", self.civic("next", "--build", "id/boise"))
+
+    def test_a_partly_held_town_keeps_the_first_message_separate(self):
+        self.asked.return_value = dict(records=[self.item(self.ids[0], "load")], busy=self.ids[1:], token="whole0001")
+        self.asked.side_effect = None
+        with mock.patch("engine.fence.earlier") as nearby:
+            first = self.civic("next", "--build", "id/boise")
+            self.assertEqual(len(first.splitlines()), 2)
+            nearby.assert_not_called()
+            self.assertIn("--also", self.civic("next", "--build"))
+            nearby.assert_called_once()
 
     def test_saving_the_third_record_first(self):
         self.civic("next", "--build", "id/boise")
@@ -179,6 +204,27 @@ class Town(Work):
             with mock.patch.object(session, "_send_one", return_value=subprocess.CompletedProcess([], 0, "sent", "")) as sent:
                 self.civic("next", "--post", "all", "--yes", "--job", "no")
                 sent.assert_called_once_with(id, "no", True)
+
+    def test_a_changing_page_is_checked_live_before_saving_the_preview(self):
+        id = "id/boise/meetings"
+        url = "https://www.example.gov/book"
+        self.link(id, self.main.parent)
+        path = self.main / id / "proof.json"
+        self.publish(b"<html>Annual report issued January 1, 2025. January 2, 2025.</html>", url)
+        data = json.loads(path.read_text())
+        data["documents"] = self.proof["documents"]
+        path.write_text(json.dumps(data))
+        self.civic("check", "--online", id)
+        original = self.web[url]
+        self.web[url] = b"<html>Verify you are human</html>"
+        self.assertNotIn("Removed the fingerprint", self.civic("send", id, expect=2))
+        self.assertEqual(json.loads(path.read_text()), data)
+        self.web[url] = original + b"<!-- fresh token -->"
+        self.assertIn("Removed the fingerprint", self.civic("send", id, expect=2))
+        saved = json.loads(path.read_text())["documents"][0]
+        self.assertNotIn("sha256", saved)
+        self.assertIn("isn't the same as when it was read", saved["changes"])
+        self.nothing_public()
 
     def test_a_preview_before_the_first_reservation_survives_it(self):
         id = self.ids[2]
@@ -228,6 +274,8 @@ class Town(Work):
         for words in ("secret123", "untrusted text"):
             self.assertNotIn(words, said)
         said = self.civic("next", "--build", "id/boise", "--also", inside=second)
+        self.assertIn("your AI plan", said)
+        said = self.civic("next", "--build", inside=second)
         self.assertIn("You are working on these", said)
         self.assertIn("./civic new id/boise/officials", said)
         self.assertNotIn("Somebody else", said)
@@ -254,6 +302,37 @@ class Town(Work):
         self.asked.side_effect = lambda path, **query: {"take": dict(first, id="or/taxes", token="other000")}
         self.assertIn("new or/taxes", self.civic("next", "--more"))
 
+    def test_two_closed_files_in_one_minute_wait_once_then_continue(self):
+        files = iter(["id/taxes", "or/taxes", None, "wa/taxes"])
+        def ask(path, **query):
+            if not query.get("whole"):
+                return {}
+            id = next(files)
+            return {"take": self.item(id, "load", token="first000")} if id else {"take": None, "wait": 60}
+        self.asked.side_effect = ask
+        with mock.patch.object(session.time, "sleep") as sleep:
+            for id in ("id/taxes", "or/taxes"):
+                self.assertIn(id, self.civic("next", "--build"))
+                self.civic("next", "--failed", id, "closed")
+            self.civic("next", "--show")
+            sleep.assert_not_called()
+            said = self.civic("next", "--build")
+            sleep.assert_called_once_with(60)
+        self.assertEqual(said.count("Waiting a minute"), 1)
+        self.assertIn("new wa/taxes", said)
+        starts = [c.kwargs for c in self.asked.call_args_list if c.kwargs.get("whole")]
+        self.assertEqual(starts[-2], starts[-1])
+        self.assertEqual(starts[-1]["omit"], "id/taxes,or/taxes")
+
+    def test_a_longer_wait_or_a_second_refusal_does_not_trap_the_agent(self):
+        self.asked.side_effect = [{"wait": 86400}, {"wait": 60}, {"wait": 60}]
+        with mock.patch.object(session.time, "sleep") as sleep:
+            self.civic("next", "--build", expect=3)
+            sleep.assert_not_called()
+            self.civic("next", "--build", expect=3)
+            sleep.assert_called_once_with(60)
+        self.nothing_public()
+
     def test_a_town_cannot_send_a_command_or_somebody_elses_record(self):
         for id in ("id/boise/budget;pwd", "or/eugene/budget", "id/boise/payments"):
             self.ids = [id]
@@ -263,8 +342,9 @@ class Town(Work):
     def test_one_real_send_per_approved_folder_against_local_github(self):
         from engine.tests.sample import pdf
         self.ids = ["id/boise/audits", "id/boise/meetings", "id/boise/results"]
+        self.civic("next", "--build", "id/boise")
         for id in self.ids:
-            self.civic("next", "--build", "id/boise")
+            self.civic("next", "--build")
             book = f"https://www.example.gov/{id}/book"
             self.publish(pdf([id, "Report issued"]), book)
             self.link(id, self.main.parent)

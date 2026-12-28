@@ -167,7 +167,7 @@ def payee_problem(label: str, cleared=frozenset()) -> str | None:
 KING_STREET = re.compile(r"\bMartin Luther King,? Jr\.? (?:St|Street|Ave|Avenue|Blvd|Boulevard|Way|Dr|Drive|Pkwy|Parkway)\b")          # The comma hides that a street follows. This one street and no other name.
 
 
-def text_problem(text: str, cleared=frozenset(), officials: bool = False) -> str | None:
+def text_problem(text: str, cleared=frozenset(), officials: bool = False, *, pending=None) -> str | None:
     """What private information a label or sentence seems to hold, or None. Never repeats it."""
     if not text or text in cleared:
         return None
@@ -189,14 +189,47 @@ def text_problem(text: str, cleared=frozenset(), officials: bool = False) -> str
         if match[1].upper() not in GIVEN or match[3].upper() not in SURNAMES or any(whole in _plain(c) for c in cleared):
             continue
         before, after = text[:match.start()], text[match.end(3):]
-        if re.search(OFFICE + r",? $", before) or re.match(r",? (?:the |acting |interim |as )*" + OFFICE, after, re.I):
+        # Where we can check an official list, the contributor's own title isn't proof.
+        if pending is None and (re.search(OFFICE + r",? $", before) or re.match(r",? (?:the |acting |interim |as )*" + OFFICE, after, re.I)):
             continue
         if re.match(r"(?:'s)?(?: [A-Z][\w.]*){0,3} " + NAMED_AFTER + r"\b", after) or re.search(r"\b(?:Mount|Fort|Lake|Port|San|Santa) $", before):
             continue
         if re.fullmatch(NAMED_AFTER, match[3]) or whole.upper() in _place_names():
             continue
+        if pending is not None:
+            pending.add(whole)
+            continue
         return "may hold a private person's name"
     return None
+
+
+# A whole roster line, never a window around an office title in testimony or a case.
+PUBLIC_SEAT = r"(?:(?:Vice |Deputy )?Mayor|Council ?(?:Member|man|woman|or|President)|Alder(?:man|woman|person)|Commissioner)"
+SHARED = r"(?:Supervisor|Sheriff|Assessor|Treasurer|Auditor|Senator|Representative)"
+GOVERNMENT = r"(?:City|County|Town|Village|Township|Borough|State)"
+NUMBER = r"(?:[IVX]+|#?\d+|[A-Z])"
+SEAT = rf"(?:{GOVERNMENT} )?(?:{PUBLIC_SEAT}|{SHARED})(?:,? (?:Ward|District|Seat|Position) {NUMBER})?"
+AMBIGUOUS = re.compile(rf"{SHARED}(?:,? (?:Seat|Position) {NUMBER})?", re.I)
+PERSON = rf"{WORD}(?: [A-Z]\.?)? {WORD}"
+ROSTER = re.compile(rf"(?:((?i:{SEAT}))(?: *[:–—-] *| +)({PERSON})|({PERSON}) *(?:,|[-–—]) *((?i:{SEAT})))\.?")
+OTHER_LABEL = re.compile(rf"(?:(?:Vice|Deputy|Acting|{GOVERNMENT}) {OFFICE}|City Hall|Public Works|Board Member)", re.I)
+TERM = re.compile(r"Term (?:expires|ends|ended):? ([A-Za-z]+ \d{4})\.?", re.I)
+
+
+def roster(text, own=()):
+    """A labeled office and one name on the same line. A following month belongs only to that line."""
+    lines = [" ".join(line.split()) for line in text.splitlines() if line.strip()]
+    for i, line in enumerate(lines):
+        found = ROSTER.fullmatch(line)
+        if not found:
+            continue
+        seat, name = found[1] or found[4], found[2] or found[3]
+        # A club's treasurer can sign a letter in a council packet. Require the government,
+        # a district, or an entry for this office and person citing this very document.
+        if OTHER_LABEL.fullmatch(name) or AMBIGUOUS.fullmatch(seat) and (name, seat.lower()) not in own:
+            continue
+        term = TERM.fullmatch(lines[i + 1]) if i + 1 < len(lines) else None
+        yield name, term[1] if term else ""
 
 
 @lru_cache(maxsize=1)

@@ -690,6 +690,25 @@ class Entries(Case):
     def test_a_vote(self):
         self.passes(self.go(self.ROW))
 
+    def test_a_dated_agenda_item_is_still_a_plan(self):
+        row = list(self.ROW)
+        row[5:7] = ["On the agenda: adopt the 2027 budget", "Approval of a resolution to adopt the budget."]
+        self.refused(self.go(row), "planned", "Nothing is decided yet.")
+        row[7] = "planned"
+        self.refused(self.go(row), "Nothing is decided yet.")
+        row[6] = "Passed 5 to 1. Nothing is decided yet."
+        self.refused(self.go(row), "agenda")
+        row[6] = "Nothing is decided yet."
+        self.passes(self.go(row))
+
+    def test_an_agenda_document_and_a_vote_about_an_agenda(self):
+        row = list(self.ROW)
+        row[9] = self.proof["documents"][0]["id"] = "agenda-1215"
+        self.refused(self.go(row), "Nothing is decided yet.")
+        row[5], row[9] = "Approve the legislative agenda", "minutes"
+        self.proof["documents"][0]["id"] = "minutes"
+        self.passes(self.go(row))
+
     def test_what_is_wrong_with_an_entry(self):
         for spot, value, hint in ((0, "", "needs its own id"), (2, "budget", 'isn\'t in "records"'), (3, "12/15/2026", "isn't a date"), (4, "2026-01-01", "ends before it starts"),
                                   (7, "passed", "isn't a status for an entry"), (8, "", "has no link"), (9, "x", "isn't a document in proof.json"),

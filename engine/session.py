@@ -86,6 +86,7 @@ class Run:
     let_go: dict = field(default_factory=dict)      # what civic.sh hasn't heard yet, and the word for why
     handed: dict = field(default_factory=dict)      # given by civic.sh, and not started yet
     town: str = ""
+    reserved: str = ""
     queue: dict = field(default_factory=dict)
     busy: list = field(default_factory=list)
     minutes: dict = field(default_factory=dict)
@@ -143,6 +144,7 @@ def load(local=False) -> Run:
             run = Run(True, event["at"], event["job"], event["named"], event["at_once"], event.get("lasts", 0), event.get("records", 0), open=kept, last=event["at"], loop=run.loop, let_go=run.let_go, handed=run.handed, shows=event.get("shows", False))
         elif do == "reserve":
             run.town, run.loop, run.busy = event["town"], event["token"], event["busy"]
+            run.reserved = event["at"]
             run.queue = {r["id"]: r for r in event["records"]}
             run.minutes = event.get("minutes", {})
         elif do == "pause":
@@ -212,6 +214,15 @@ def prepared(result, seen):
     return run.on
 
 
+def _look_for_copy(town):
+    if os.environ.get("CIVIC_HELD"):
+        # Only the trusted launcher can see nearby copies. It prints the result after the command exits.
+        hand.write(hand.desk() / "nearby", town)
+    else:
+        from engine import fence
+        fence.earlier(source.PLACES.parent, town)
+
+
 def _nearby(run):
     if not run.busy:
         return []
@@ -279,21 +290,22 @@ def build(town=None, more=False, *, also=False):
     rest = [id for id in run.queue if id not in done | finished]
     if run.on and not rest and not more and not also and (whole or finished or run.done):
         return show_work(run), 0
-    if whole or not rest or not run.loop:
-        given = hand.ask("next", whole="1", also="1" if also else "", **{"for": town, "token": run.loop if whole else "", "omit": ",".join(sorted(done | finished))}) or {}
+    # The command immediately after the announcement already has a fresh reservation.
+    if not rest or not run.loop or also or (whole and _older(run.reserved, timedelta(minutes=1))):
+        request = {"whole": "1", "also": "1" if also else "", "for": town, "token": run.loop if whole else "", "omit": ",".join(sorted(done | finished))}
+        given = hand.ask("next", **request) or {}
+        # Two closed files can use both starts in a minute. Retry only an explicit wait, once.
+        if given.get("wait") == 60 and not given.get("take") and "records" not in given:
+            print("Waiting a minute before asking civic.sh again.", file=sys.stderr, flush=True)
+            time.sleep(60)
+            given = hand.ask("next", **request) or {}
         records = given.get("records") if whole else [given.get("take")]
         busy = [id for id in given.get("busy", []) if isinstance(id, str) and id.rpartition("/")[0] == town and hand._item({"id": id})]
         ages = given.get("minutes")
         minutes = {id: ages[id] for id in busy if isinstance(ages, dict) and type(ages.get(id)) is int and ages[id] >= 0}
-        if busy:
-            from engine import fence
-            if os.environ.get("CIVIC_HELD"):
-                # Only the trusted launcher can see nearby copies. It prints the result after the command exits.
-                hand.write(hand.desk() / "nearby", town)
-            else:
-                fence.earlier(source.PLACES.parent, town)
         if not isinstance(records, list) or not records or not all(_record(i, town) for i in records):
             if records == [] and busy:
+                _look_for_copy(town)
                 run.busy, run.town, run.minutes = busy, town, minutes
                 return show_work(run), 0
             if rest:
@@ -315,18 +327,25 @@ def build(town=None, more=False, *, also=False):
     id = rest[0]
     if not _record(run.queue[id], town):
         return "This assignment has changed. Leave the work here for now.", 2
+    tell = []
+    if starting:
+        place = registry.place(id.rpartition("/")[0])
+        work = "missing records" if whole else id.rsplit("/", 1)[1].replace("-", " ") + " record"
+        tell.append(f"Tell the person now: I’ll find and check the {work} for {place.name} using official sources. "
+                    "This can use a lot of your AI plan. You can stop at any time and still send what’s finished. "
+                    "I’ll show you the answers before I send anything. Posting needs a free GitHub account.")
+        if whole:
+            return tell[0] + "\nAfter sending that message, continue without waiting for a reply. Run ./civic next --build", 0
+    if run.busy:
+        _look_for_copy(town)
     item = _item(run.queue[id])
     if id not in run.open:
         note("take", local=True, key=id, id=id, kind=item.kind)
     hand._keep(id=id, token=run.loop, row=item.row, until=item.until)
-    hand.begin(id, run.loop)
+    if not whole:  # The town reservation already marked every gap as begun.
+        hand.begin(id, run.loop)
     start = "Continue in the existing folder." if (source.PLACES / id / "source.json").exists() else f"./civic new {id}" + (" --numbers" if item.row.get("format") else "")
     reasons = [WHY[t["word"]] for t in item.row.get("tried", []) if isinstance(t, dict) and t.get("word") in WHY]
-    tell = []
-    if starting:
-        place = registry.place(id.rpartition("/")[0])
-        work = f"the missing records for {place.name}" if whole else f"the {id.rsplit('/', 1)[1].replace('-', ' ')} record for {place.name}"
-        tell.append(f"Tell the person now: I’ll find and check {work}. This can use a lot of your AI plan. You can stop at any time and still send what’s finished. I’ll show you the answers before I send anything.")
     return "\n".join([*tell, f"You are working on these: {', '.join(rest)}.", *_nearby(run), *item.about, *("Earlier attempt: " + r for r in reasons),
                       start, f"Follow skills/add-a-place/SKILL.md. Save for approval with ./civic send {id} (without --yes).",
                       f"If no source works, ./civic next --failed {id} closed. Reasons: {', '.join(WHY)}.",

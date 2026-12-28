@@ -73,13 +73,16 @@ def summary(result, evidence, unchanged=()):
             groups[by_key[key]].append(sample)
     seats = set()
     unmatched = set((evidence or {}).get("unmatched", []))
-    first = []
+    first, missing_people = [], defaultdict(list)
     for e in s.entries:
+        if reason := evidence.get("not_opened", {}).get(e["id"]):
+            missing_people[e["doc"], reason].append(e["text"])
+            continue
         if e["id"] in unchanged and e["id"] not in unmatched:
             continue
         doc = e["doc"]
         official = e["record"] == "officials"
-        label, fragment = spot(doc, {"page": entries.page(e["where"])}, opened, e["text"] if official else e["title"])
+        label, fragment = spot(doc, {"page": entries.page(e["where"])}, opened, entries.roster_name(e["text"]) if official else e["title"])
         if not label:
             continue
         if official:
@@ -135,7 +138,17 @@ def summary(result, evidence, unchanged=()):
             more = ", ".join(filter(None, (more, name)))
         if more:
             places.append(["No exact spot. " + more, "", "", ""])
-    return answers, first + places + (evidence or {}).get("covers", [])
+    unopened = []
+    for (doc, reason), names in missing_people.items():
+        head = f"Not opened. {doc}: {reason[:160]} "
+        line = head
+        for name in names:
+            if len(line) + len(name) > 590 and line != head:
+                unopened.append([line, "", "", ""])
+                line = head
+            line += (", " if line != head else "") + name
+        unopened.append([line, "", "", ""])
+    return answers, unopened + first + places + evidence.get("covers", [])
 
 
 def address(url, fragment):

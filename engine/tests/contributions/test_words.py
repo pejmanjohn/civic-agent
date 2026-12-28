@@ -171,3 +171,147 @@ class Headlines(PullRequest):
 
     def test_the_question_nobody_answered(self):
         self.stopped(self.headline("? The answer, in 25 words or fewer"), "still has the question in it")
+
+
+class OfficeNames(PullRequest):
+    PAGE = ["Mayor: Mary Johnson", "Alderman Ward II: John Smith", "Term Expires: April 2026",
+            "Applicant: Robert Davis", "Speaker: Laura Wilson", "Employee: David Brown", "Case: Paul Smith"]
+
+    def roster(self):
+        files = council(self, record="officials", title="Mayor", text="Mary Johnson", page=self.PAGE)
+        self.meta["records"] = ["laws", "officials"]
+        return files
+
+    def test_an_omitted_officer_and_the_printed_end_of_term_are_visible(self):
+        files = self.roster()
+        self.meta.update(leaves_out="John Smith needs another look.", watch="Mary Johnson is listed.",
+                         headline={"asks": "Who is listed?", "answers": "Mary Johnson."})
+        got = self.send(files)
+        self.assertFalse(got.stopped, got.body)
+        first = got.body.partition("<details>")[0]
+        self.assertIn("John Smith", first)
+        self.assertIn("term ended in April 2026", first)
+        self.assertIn("missing", first.lower())
+
+    def test_a_club_treasurer_or_staff_supervisor_is_not_an_officer(self):
+        files = council(self, record="officials", date="", title="Mayor", text="Mary Johnson",
+                        page=["Mayor: Mary Johnson", "Robert Davis, Treasurer", "Laura Wilson - Supervisor",
+                              "Paul Smith, Representative", "Council Member: John Smith"])
+        self.meta.update(records=["laws", "officials"], leaves_out="John Smith spoke.")
+        got = self.send(files)
+        self.assertFalse(got.stopped, got.body)
+        self.assertIn("John Smith", got.body)
+        for private in ("Robert Davis", "Laura Wilson", "Paul Smith"):
+            self.assertNotIn(private, got.body + got.says)
+
+    def test_a_private_title_cannot_clear_a_name_in_a_description(self):
+        for title in ("Treasurer", "Supervisor", "Representative"):
+            with self.subTest(title=title):
+                self.setUp()
+                files = council(self, record="officials", date="", title="Mayor", text="Mary Johnson",
+                                page=["Mayor: Mary Johnson", f"Robert Davis, {title}"])
+                self.meta.update(records=["laws", "officials"], leaves_out=f"Robert Davis, {title}, spoke.")
+                got = self.send(files)
+                self.stopped(got, "private person's name")
+                self.assertNotIn("Robert Davis", got.body + got.says)
+
+    def test_an_auditor_in_a_packet_cannot_clear_a_vote(self):
+        vote = "Approved 1 to 0. Yes: Robert Davis."
+        got = self.send(council(self, text=vote, page=["Robert Davis, Auditor", vote]))
+        self.stopped(got, "private person's name")
+        self.assertNotIn("Robert Davis", got.body + got.says)
+
+    def test_a_government_district_or_matching_entry_identifies_the_office(self):
+        files = council(self, record="officials", date="", title="Auditor", text="Robert Davis",
+                        page=["Robert Davis, Auditor", "County Treasurer: John Smith", "Supervisor, District 3: Mary Johnson",
+                              "Deputy Mayor: Laura Wilson"])
+        self.meta.update(records=["laws", "officials"], leaves_out="John Smith, Mary Johnson, Laura Wilson and Robert Davis.")
+        got = self.send(files)
+        self.assertFalse(got.stopped, got.body)
+        for person in ("John Smith", "Mary Johnson", "Laura Wilson"):
+            self.assertIn(person, got.body)
+
+    def test_an_applicant_on_the_same_page_does_not_get_through(self):
+        files = self.roster()
+        self.meta["leaves_out"] = "John Smith and Robert Davis."
+        got = self.send(files)
+        self.stopped(got, "private person's name", "person in public office")
+        self.assertNotIn("Robert Davis", got.body + got.says)
+
+    def test_a_recorded_vote_can_name_an_officer_listed_in_the_minutes(self):
+        files = council(self, page=[*self.PAGE, "Approved 1 to 0. Yes: Mary Johnson."], text="Approved 1 to 0. Yes: Mary Johnson.")
+        got = self.send(files)
+        self.assertFalse(got.stopped, got.body)
+
+    def test_a_page_cannot_make_an_applicant_an_officer_by_proximity(self):
+        files = council(self, page=[*self.PAGE, "Mayor: Applicant Robert Davis", "Approved 1 to 0. Yes: Robert Davis."],
+                        text="Approved 1 to 0. Yes: Robert Davis.")
+        self.stopped(self.send(files), "private person's name")
+
+    def test_a_role_in_a_record_is_not_a_general_exemption(self):
+        files = self.roster()
+        self.meta["covers"] = "Mary Johnson."
+        self.stopped(self.send(files), "private person's name")
+
+    def test_a_contributor_cannot_vouch_for_their_own_list(self):
+        files = self.roster()
+        self.meta["watch"] = "John Smith."
+        self.web["https://example.net/names"] = self.web[self.proof["documents"][0]["url"]]
+        self.proof["documents"][0].update(url="https://example.net/names", official="The city lists everyone here.")
+        self.stopped(self.send(files), "private person's name")
+
+    def test_expired_terms_have_to_be_described_as_such(self):
+        files = council(self, record="officials", title="Alderman Ward II", text="John Smith", page=self.PAGE)
+        self.meta["records"] = ["laws", "officials"]
+        self.stopped(self.send(files), "term ended in April 2026", "title")
+
+    def test_a_second_office_is_not_a_missing_person(self):
+        from engine import privacy
+        self.assertEqual(list(privacy.roster("Commissioner - Vice Chair\nMayor: City Hall\nCouncil Member: Jane Smith")), [("Jane Smith", "")])
+
+    def test_a_private_role_on_the_next_line_does_not_name_an_officer(self):
+        from engine import privacy
+        self.assertEqual(list(privacy.roster("\n".join(self.PAGE + ["Mayor", "Jane Jones", "Speaker: Jane Jones", "Applicant for Mayor: Jane Jones"]))),
+                         [("Mary Johnson", ""), ("John Smith", "April 2026")])
+
+    def test_a_term_after_the_name_does_not_hide_an_existing_entry(self):
+        page = ["Alderman Ward I: Mary Johnson", "Term Expires: April 2027", "Alderman Ward II: John Smith", "Term Expires: April 2026"]
+        files = council(self, record="officials", date="", title="Alderman Ward I", text="Mary Johnson. Term expires April 2027.", page=page)
+        self.meta["records"] = ["laws", "officials"]
+        got = self.send(files)
+        self.assertFalse(got.stopped, got.body)
+        warning = next(w for w in got.doc["sources"][0]["warnings"] if "Missing from the record" in w)
+        self.assertIn("John Smith", warning)
+        self.assertNotIn("Mary Johnson", warning)
+
+    def test_an_applicant_cannot_be_cleared_by_calling_them_mayor_in_an_entry(self):
+        files = council(self, record="officials", date="", title="Mayor", text="Robert Davis", page=["Applicant: Robert Davis", "Application for a permit."])
+        self.meta.update(records=["laws", "officials"], leaves_out="Robert Davis.")
+        got = self.send(files)
+        self.stopped(got, "private person's name")
+        self.assertNotIn("Robert Davis", got.body)
+
+    def test_release_checks_a_merged_record_against_its_parent_without_the_web(self):
+        import os
+        from concurrent.futures import ThreadPoolExecutor
+        from unittest.mock import patch
+        from engine import build, check, download, source
+
+        files = self.roster()
+        self.meta["leaves_out"] = "John Smith needs another look."
+        got = self.send(files)
+        self.assertFalse(got.stopped, got.body)
+        # The proposed checkout has a commit with this folder and a parent without it.
+        folder = self.proposed / "places/id/boise/laws"
+        with patch.dict(os.environ, CIVIC_BASE="HEAD^1", GITHUB_ACTIONS="true"), \
+                patch.multiple(source, PLACES=self.proposed / "places", CACHE=self.home / "empty"), \
+                patch.object(download, "read", side_effect=AssertionError("offline release")):
+            for cached in (check.base, check._published_files, check._published_folders):
+                cached.cache_clear()
+                self.addCleanup(cached.cache_clear)
+            self.assertTrue(check.base())
+            self.assertFalse(check.untouched(folder))
+            self.assertIn("office-proof", [f.rule for f in check.check(folder, contribution=True).fixes])
+            with patch.object(check, "_others", check.survey(), create=True), ThreadPoolExecutor(1) as pool:
+                asked = build.ask(pool, [folder], {folder: "new"}, set())
+                self.assertEqual(build.checked([folder], asked, release=True), [folder])

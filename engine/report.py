@@ -15,7 +15,7 @@ MILD |= {"online-count-" + kind for kind in ("apart", "below", "beside", "crooke
                                              "tiny", "total", "totals", "twice", "unnamed", "votes", "years")}
 
 # What somebody hides or fakes comes before what somebody got wrong.
-FIRST = ("online-orders", "online-unseen", "lookalike", "host", "online-document", "online-link", "none", "proposal", "online-cover", "online-replay-names", "unproven")
+FIRST = ("online-orders", "online-roster", "online-schedule", "online-unseen", "lookalike", "host", "online-document", "online-link", "none", "proposal", "online-cover", "online-replay-names", "unproven")
 
 
 # What the check says about the same record every year. Whoever read the record saw it, and a program that brings it up to date changes neither its places nor how they are
@@ -36,8 +36,9 @@ def _few(findings, most):
         seen.setdefault(f.rule, []).append(f)
     for rule in dict.fromkeys(f.rule for f in findings):          # All lines of one kind stand together, the odd one first.
         same = check.apart(seen[rule], len(seen[rule]))
-        left = len(same) - most
-        said += [f"{f.where}: {f.says}" + f" ({left} more like this.)" * (n == most - 1 and left > 0) for n, f in enumerate(same[:most])]
+        limit = len(same) if rule == "online-schedule" else most
+        left = len(same) - limit
+        said += [f"{f.where}: {f.says}" + f" ({left} more like this.)" * (n == limit - 1 and left > 0) for n, f in enumerate(same[:limit])]
     return said
 
 
@@ -181,7 +182,10 @@ def _checked(result, evidence):
     if seen.get("rolls"):
         said.append(f"each member's side compared with the document for {seen['sided']} of {seen['rolls']} votes")
     said.append(f"{len(result.fixes)} to fix, {len(result.looks)} to look at")
-    return (said.pop(0) + ". " if evidence and evidence["numbers"]["all"] else "") + ", ".join(said) + "."
+    first = said.pop(0) + ". " if evidence and evidence["numbers"]["all"] else ""
+    if evidence and evidence.get("read_twice") and not result.fixes:
+        first += "The document prints no total. Every figure was read twice. "
+    return first + ", ".join(said) + "."
 
 
 def _not_checked(result, evidence):
@@ -217,8 +221,11 @@ def text(d: dict) -> str:
         lines.append(f"- `{_quote(said, 540)}`{link}")
     words = dict(d["words"])
     lines += ["", *[f"{label} | `{_quote(words[k], 600)}`" for k, label in (("title", "Title"), ("leaves_out", "What it leaves out")) if k in words]]
-    if d["warnings"] and not any(r[0] and d["warnings"][0].endswith(r[0]) for r in d.get("spots", [])[:8]):
-        lines += ["", f"**{len(d['warnings'])} to check.** `{_quote(d['warnings'][0], 120)}`"]
+    warnings = d["warnings"]
+    if warnings and not any(r[0] and warnings[0].endswith(r[0]) for r in d.get("spots", [])[:8]):
+        lines += ["", f"**{len(warnings)} to check.** `{_quote(warnings[0], 120)}`"]
+        if len(warnings[0]) <= 120:
+            warnings = warnings[1:]
     lines += ["", "<details><summary>Documents, changes and checks</summary>", ""]
     for said, doc, label, fragment in d.get("spots", [])[8:]:
         url = locations.address(urls.get(doc, ""), fragment)
@@ -256,9 +263,9 @@ def text(d: dict) -> str:
         for e in d["entries"][:8]:
             lines.append(f"| {e['date']} | {_quote(e['title'])} | {_quote(e['text'], 300)} | {_quote(e['line'], 90) or _quote(e['where'], 60)} |")
         lines += [f"| | and {len(d['entries']) - 8} more | | |"] * (len(d["entries"]) > 8)
-    if d["warnings"]:
-        lines += ["", "**Worth a look**", ""] + [f"- {_quote(w, 260)}" for w in d["warnings"][:7]]
-        lines += [f"- and {len(d['warnings']) - 7} more"] * (len(d["warnings"]) > 7)
+    if warnings:
+        lines += ["", "**Worth a look**", ""] + [f"- {_quote(w, 500)}" for w in warnings[:8]]
+        lines += [f"- and {len(warnings) - 8} more"] * (len(warnings) > 8)
     if d["noted"]:
         lines += ["", "**Also noted**", ""] + [f"- {_quote(w, 200)}" for w in d["noted"][:4]]
         lines += [f"- and {len(d['noted']) - 4} more"] * (len(d["noted"]) > 4)
