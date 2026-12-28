@@ -1669,7 +1669,7 @@ def _show(n, item, papers):
     less = [f"     Read it beside what we leave out: \"{_clean(item['less'], 600)}\" Does that take something off its number, or change who is first? Then it misleads."] if item.get("less") else []
     if item.get("item"):
         e = item["item"]
-        less.append(f"     Its date here: {e['date']}" + (f", until {e['until']}" if e.get("until") else "") + ".")
+        less.append(f"     Its date here: {entries.span(e)}.")
     less += [f"     We have a note there for {', '.join(_clean(p, 20) for p in item['more'][:8])} too."] if item.get("more") else []
     less += [f"     {item['alike']} more note{'s say' if item['alike'] > 1 else ' says'} the same with other numbers."] if item.get("alike") else []
     return [f"{n}. {head}: {ours}"] + less + ([f"     {ask}"] if ask else []) + ([f"     The document says (page {told[0]}), not us: \"{told[1]}\""] if told else [])

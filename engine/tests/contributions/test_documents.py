@@ -4,8 +4,9 @@ import io
 import json
 import re
 import zipfile
+from unittest.mock import patch
 
-from engine import source
+from engine import check, registry, source
 from engine.tests import sample
 from engine.tests.contributions.pull import PullRequest, write
 
@@ -73,6 +74,54 @@ class Websites(PullRequest):
         if official:
             self.proof["documents"][0]["official"] = official
         return self.send()
+
+    def test_the_registered_city_site_needs_no_explanation(self):
+        self.welcome(self.at(REAL + "books/fy27.pdf"))
+
+    def directory(self, link, page="https://cities.idaho.gov/list"):
+        self.meta["url"] = "https://boise-example.org/budget"
+        self.proof["documents"][0]["official_url"] = page
+        self.web[page] = link
+        return self.at("https://boise-example.org/books/fy27.pdf", "The directory names Boise.")
+
+    def test_its_state_names_the_citys_site(self):
+        got = self.directory(b'<a href="https://www.boise-example.org/"><b>City of Boise</b>, Idaho</a>')
+        self.welcome(got)
+        self.assertIn("cities.idaho.gov links to boise-example.org", got.body)
+
+    def test_its_county_names_the_citys_site(self):
+        hosts = {**check._hosts_of(registry.place("id/boise")), "adacounty.gov": "id/ada-county"}
+        with patch("engine.online._hosts_of", return_value=hosts):
+            self.welcome(self.directory(b'<a href="https://boise-example.org/">Boise</a>', "https://www.adacounty.gov/towns"))
+
+    def test_a_confirmed_website_can_still_have_an_unopened_document(self):
+        page = "https://idaho.gov/list"
+        self.meta["url"] = "https://boise-example.org/budget"
+        self.proof["documents"][0].update(official_url=page, official="The directory names Boise.", url="https://boise-example.org/lost.pdf")
+        self.web[page] = b'<a href="https://boise-example.org/">Boise</a>'
+        self.shown(self.send(), "couldn't open this")
+
+    def test_another_state_cannot_answer_for_the_city(self):
+        self.shown(self.directory(b'<a href="https://boise-example.org/books/fy27.pdf">Boise</a>', "https://oregon.gov/list"),
+                   "boise-example.org isn't a government address")
+
+    def test_a_directory_must_say_whose_site_it_is(self):
+        self.shown(self.directory(b'<a href="https://boise-example.org/">Boise Chamber</a>'
+                                  b'<a href="https://boise-example.org.evil.example/">Boise</a>'
+                                  b'<a href="https://boise-example.org/">Boise County</a>'
+                                  b'<a href="https://boise-example.org/" rel="ugc">Boise</a>'
+                                  b'<script><a href="https://boise-example.org/">Boise</a></script>'),
+                   "boise-example.org isn't a government address")
+
+    def test_a_directory_that_sends_us_to_an_unrelated_site(self):
+        self.web["https://example.org/list"] = b'<a href="https://boise-example.org/books/fy27.pdf">Boise</a>'
+        self.shown(self.directory("https://example.org/list"), "boise-example.org isn't a government address")
+
+    def test_a_directory_does_not_overrule_a_lookalike(self):
+        page = "https://idaho.gov/list"
+        self.web[page] = b'<a href="https://cityofbiose.org/">Boise</a>'
+        self.proof["documents"][0]["official_url"] = page
+        self.shown(self.at("https://cityofbiose.org/files/book.pdf", "The directory names Boise."), "looks like cityofboise.org")
 
     def test_a_lookalike(self):
         self.stopped(self.at("https://www.cityofbiose.org/fy27.pdf"), "looks like cityofboise.org")
@@ -239,6 +288,19 @@ class ChangingPages(PullRequest):
             self.assertIn(word, above)
         self.assertNotIn('href="', above)
         self.assertNotIn("compared with today's page", got.warnings)
+
+    def test_a_live_directory_when_every_seat_and_name_is_matched(self):
+        url = REAL + "commissioners"
+        files = council(self, rows=[dict(id=f"seat-{n}", record="officials", date="", title=f"Commissioner, District {n}", text=name,
+                                         doc="people", url=url, where="Directory")
+                                    for n, name in enumerate(("Lee West", "Terry East", "Alex North"), 1)])
+        self.meta["records"] = ["laws", "officials"]
+        self.meta.pop("headline")
+        self.proof["documents"] = [dict(id="people", url=url, changes="The directory has no fixed edition.")]
+        self.web[url] = b"<html>Commissioner District 1 Lee West. Commissioner District 2 Terry East. Commissioner District 3 Alex North.</html>"
+        got = self.send(files)
+        self.welcome(got)
+        self.assertIn("There is no fingerprint", got.body)
 
     def test_a_live_page_with_no_fingerprint_can_also_be_blocked(self):
         url = REAL + "commissioners"

@@ -45,8 +45,9 @@ CHANGED = re.compile(r"\b(?:rose|fell|grew|shrank|dropped|jumped|doubled|tripled
                      r"(?:over)?spent|ran out|rising|falling|growing|higher|lower|more|less|fewer)\b", re.I)
 SHOWN = 5
 PEOPLE = {"people", "students", "households", "count", "fte"}
-ALL = {"question": 20, "shared": 20}      # Somebody filling in a folder needs the whole list.
 KEPT = 400
+# Keep host findings separate until each document has had its own links checked.
+ALL = {"question": 20, "shared": 20, "host": KEPT}
 
 
 def apart(findings, most) -> list:
@@ -67,6 +68,7 @@ class Finding:
     says: str
     do: str
     rows: tuple = ()               # Lines of figures.csv. When the official document prints them all, the doubt is settled.
+    doc: str = ""                  # A link can vouch for one document without clearing other warnings on the same host.
 
     @property
     def where(self):
@@ -166,14 +168,14 @@ class _Checker:
             self._entries()
             self._notes()
             self._headline()
-            # A release checks the newly merged folder against HEAD^1 without network access.
-            # Only the contributor needs the reminder. The online check always verifies these names.
-            if contribution and done.office_names - self.officers:
-                self.fix("office-proof", self.json, None, "A vote or description may hold a private person's name.",
-                         "For a person in public office, cite the official list with their office beside their name and run ./civic check --online " + done.id + ". Otherwise remove the name.")
             self._proof()
             self._changes()
             self._examples(contribution)
+            # A release checks the newly merged folder against HEAD^1 without network access.
+            # Only the contributor needs the reminder. The online check always verifies these names.
+            if contribution and done.office_names - self.officers:
+                self.fix("office-proof", self.json, None, "A vote, description or example may hold a private person's name.",
+                         "For a person in public office, cite the official list with their office beside their name and run ./civic check --online " + done.id + ". Otherwise remove the name.")
             self._beside()
             self._years()
             if not done.fixes and (not self.trusted or self.older and done.changes):
@@ -191,16 +193,16 @@ class _Checker:
         done.findings.sort(key=lambda f: f.level != "fix")
         return done
 
-    def _say(self, level, rule, file, line, says, do, rows=()):
+    def _say(self, level, rule, file, line, says, do, rows=(), doc=""):
         self.more[(level, rule)] += 1
         if self.more[(level, rule)] <= KEPT:
-            self.result.findings.append(Finding(level, rule, file, line, says, do, rows))
+            self.result.findings.append(Finding(level, rule, file, line, says, do, rows, doc))
 
     def fix(self, *args):
         self._say("fix", *args)
 
-    def look(self, *args):
-        self._say("look", *args)
+    def look(self, *args, doc=""):
+        self._say("look", *args, doc=doc)
 
     def in_source(self, text):
         return self.json, source.line_of(self.folder / "source.json", text)
@@ -313,7 +315,7 @@ class _Checker:
                 return wrong("Ask about a different row or field in each example.")
             seen.add(key)
             if answer:
-                self._words(file, "answer", answer, 350, officials=self.source.record == "officials")
+                self._words(file, "answer", answer, 350)
             if hits != ([] if answer is None else [answer]):
                 wrong(f"Example {i} does not give that result. Check the exact row and year.")
             else:
@@ -523,7 +525,7 @@ class _Checker:
             shares = _is_shared(host)
             if doc.get("official"):
                 self.look("host", shown, line, f"Several governments share the website {host}." if shares else f"{host} isn't a government address.",
-                          f"The contributor says: \"{str(doc['official'])[:200]}\" Check that.")
+                          f"The contributor says: \"{str(doc['official'])[:200]}\" Check that.", doc=str(doc.get("id")))
             else:
                 self.fix("host", shown, line, f"Several governments share the website {host}, so it doesn't show whose page this is." if shares else
                          f"{host} isn't a .gov address or this government's own website.",
@@ -1008,8 +1010,10 @@ class _Checker:
             if row["status"] not in records.ENTRY_STATUSES:
                 self.fix("entry", *at, f'"{row["status"][:30]}" isn\'t a status for an entry.', "Use planned, done or cancelled.")
             first = self._date(row["date"], *at, "date")
-            last = self._date(row["until"], *at, "until") if row["until"] else None
-            if first and last and last < first:
+            last = row["until"]
+            month = (row["record"] == "officials" and self.folder.name != legislature.NAME and not self.source.id.startswith("us/")
+                     and entries.TERM_MONTH.fullmatch(last))
+            if last and (month or self._date(last, *at, "until")) and first and last < first.isoformat()[:len(last)]:
                 self.fix("entry", *at, "This ends before it starts.", "Check the two dates.")
             if first and row["status"] == "done" and first > self.retrieved and row["record"] != "officials":
                 self.fix("entry", *at, "This says done, and its date hadn't come when you opened the document.", 'Use "planned", or check the date.')
@@ -1552,8 +1556,9 @@ class _Checker:
             self.look("sides", file, line, f'"{what}" may say why something happened or take a side.', "Say what the record says and stop.")
         if "\u2014" in text and not self.trusted:
             self.look("words", file, line, f'"{what}" has a long dash.', "Use a period or a comma.")
-        pending = set() if (self.source.record in ("officials", "meetings", "laws") and
-                            (vote or file == self.json and what in ("watch", "leaves_out", "asks", "answers"))) else None
+        example = self.source.record == "officials" and what in ("ask", "answer")
+        description = file == self.json and what in ("watch", "leaves_out", "asks", "answers")
+        pending = set() if example or (self.source.record in ("officials", "meetings", "laws") and (vote or description)) else None
         problem = privacy.text_problem(text, self.cleared, officials, pending=pending)
         if pending:
             self.result.office_names.update(pending)
@@ -1706,6 +1711,8 @@ def _lookalike(host, hosts):
         return None
     name = host.split(".")[-2] if host.count(".") else host
     for real in hosts:
+        if f".{real}." in "." + host:
+            return real
         known = real.split(".")[-2] if real.count(".") else real
         if len(known) >= 5 and (name == known or _near(name, known) or known in name.replace("-", "") and len(known) > 7):
             return real

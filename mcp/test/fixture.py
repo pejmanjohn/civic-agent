@@ -128,7 +128,7 @@ for record in ("officials", "meetings", "laws"):
     db.execute("INSERT INTO sources VALUES (?,?,?,?,?,'','','','')", (f"{here}/{record}", record, "City of Walla Walla", page, day(0)))
 db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?,?,?,?,'','')", [
     (f"{here}/officials", "member-1", here, "officials", "2024-01-01", day(400), "Mayor", "Ona Reyes", "done", page),
-    (f"{here}/officials", "member-2", here, "officials", "2024-01-01", day(400), "Council member", "Mara Quill", "done", page),
+    (f"{here}/officials", "member-2", here, "officials", "2024-01-01", day(400)[:7], "Council member", "Mara Quill", "done", page),
     (f"{here}/meetings", "meeting-1", here, "meetings", day(-7), "", "City Council", "6:30 pm, City Hall. The council voted 5 times. One vote was split.", "done", page + "/1"),
     (f"{here}/meetings", "meeting-2", here, "meetings", day(12), "", "City Council", "6:30 pm, City Hall. The agenda isn't out yet.", "planned", page + "/2"),
     (f"{here}/laws", "item-1", here, "laws", day(-7), "", "Repair the public pool", "Passed, 6 to 1. This vote is from the clerk's notes. The city's list of votes says it failed, 3 to 4. No: Mara Quill.", "done", page + "/pool")])

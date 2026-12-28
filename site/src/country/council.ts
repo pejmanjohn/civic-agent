@@ -2,11 +2,11 @@
    decided and who voted how. Its three folders have `adapter` in source.json, and engine/council.py writes their
    sentences. They are taken apart here, once, while the site is built. */
 import { AGAIN, asked, meant, plainly, result, SAYS, SIDES, tally, voters, type Decision, type Side } from './council-votes.ts';
-import { todayIn, zoneOf, type Facts, type Next } from './council-words.ts';
+import { termOver, todayIn, zoneOf, type Facts, type Next } from './council-words.ts';
 import { card } from './db.ts';
 import { find, web, type Source } from './sources.ts';
 import type { Card, Held, RecordId } from './types.ts';
-import { called, closed, day, esc, inWords, its, list, noun } from './words.ts';
+import { called, closed, day, esc, inWords, its, list, month, noun } from './words.ts';
 export { asked, meant, plainly, result, SAYS, SIDES, tally, voters, type Decision, type Side };
 
 export interface Meeting extends Next { id: string; body: string; /** The council's own, not a board's or a commission's. */ own: boolean; state: 'planned' | 'done' | 'cancelled'; /** "A special meeting", when the city says so. */ sort: string; votes?: number; split?: number; /** The city didn't write down how everybody voted, so there can be more split votes than we know of. */ unsure?: boolean; /** A list passed together, when somebody was against it. */ list?: { items: number; yes: number; no: number }; /** What to say about it when it is over. */ after: string }
@@ -64,7 +64,7 @@ const made = new Map<string, Council | undefined>();
 export function numbered(s: Source, now: Date): boolean {
   const day = now.toISOString().slice(0, 10);
   return s.entries.length > 1 && s.entries.every((e) => e.record === 'officials' && e.place === s.place && /\bcouncil\b/i.test(e.title)
-    && /\b(?:position|seat|ward|district|place)\s*(?:no\.?\s*|#)?\d+/i.test(e.title) && e.date <= day && (!e.until || e.until >= day))
+    && /\b(?:position|seat|ward|district|place)\s*(?:no\.?\s*|#)?\d+/i.test(e.title) && e.date <= day && !termOver(e.until, day))
     && new Set(s.entries.map((e) => e.title)).size === s.entries.length;
 }
 export function councilOf(id: string, now = new Date()): Council | undefined {
@@ -108,7 +108,7 @@ export function make(c: Pick<Card, 'id' | 'kind' | 'name' | 'state'>, has: Counc
 
 /** "35 votes, 1 of them split. 28 more items passed together, 6 to 1." */
 export const wentBy = (m: Meeting) => (m.votes === undefined ? [m.sort && `${m.sort}.`, m.after].filter(Boolean).join(' ') : `${m.votes} ${m.votes === 1 ? 'vote' : 'votes'}${m.split === undefined || (!m.split && m.unsure) ? '' : m.split ? (m.votes === 1 ? ', and it was split' : `, ${m.unsure ? 'at least ' : ''}${m.split} of them split`) : m.votes === 1 ? ', not split' : ', none of them split'}.${m.list ? ` ${m.list.items} more items passed together, ${m.list.yes} to ${m.list.no}.` : ''}`);
-export const monthOf = (date: string, brief = false) => day(date).replace(/ \d+,/, '').replace(brief ? /^(\w{3})\w+/ : /^$/, '$1');
+export const monthOf = (date: string, brief = false) => month(date).replace(brief ? /^(\w{3})\w+/ : /^$/, '$1');
 /** One line when every term ends together. */
 export const sameEnd = (members: Member[]) => { const ends = new Set(members.map((m) => m.until)); return members.length > 1 && ends.size === 1 ? [...ends][0] : ''; };
 

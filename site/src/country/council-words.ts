@@ -1,7 +1,17 @@
 /* The sentences about a council that depend on the day somebody reads them. The build runs this without a day
    and writes full dates, which stay true. The browser runs it again with today's date. No Node, no Astro and
    no database here. `npm run check:council` tries it on every kind of day. */
-import { day, esc, list, marked } from './words.ts';
+import { day, esc, list, marked, month } from './words.ts';
+
+/* Use the precision the local roster gives. Only the change of wording has an exact day. */
+export const termOver = (until: string, today: string) => !!until && until < today.slice(0, until.length);
+export const termDate = (until: string) => until.length === 7 ? month(until) : day(until);
+export const termWhen = (until: string) => (until.length === 7 ? 'in ' : 'on ') + termDate(until);
+export const afterTerm = (until: string) => {
+  const [y, m, d] = until.split('-').map(Number);
+  return new Date(d ? Date.UTC(y, m - 1, d + 1) : Date.UTC(y, m, 1)).toISOString().slice(0, 10);
+};
+export const byTermEnd = (a: string, b: string) => a && b ? afterTerm(a).localeCompare(afterTerm(b)) : Number(!a) - Number(!b);
 
 /** One meeting of the council that hasn't been cancelled, as the city lists it. */
 export interface Next { date: string; /** "9 am". Nothing when the city gives no time. */ at: string; room: string; agenda?: 'out' | 'not yet'; items?: number; url: string }

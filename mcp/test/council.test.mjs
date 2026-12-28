@@ -609,6 +609,23 @@ test("a big council with long titles still fits on a screen", async () => {
   }
 });
 
+test("terms printed as months last through the month without naming a day", async () => {
+  const place = { id: "wi/fairview", name: "Fairview", kind: "city" }, db = fairview();
+  db.exec("UPDATE entries SET until='2028-02' WHERE text='Dana Smith'");
+  db.exec("UPDATE entries SET until='2028-02-12' WHERE text='Cora Ellis'");
+  const who = (q, date) => council(wrap(db), place, q, date);
+  const list = await who("Who is on the council?", TODAY);
+  assert.match(list.summary, /February 12, 2028.*February 2028/s);
+  const one = await who("Is Dana Smith on the council?", "2028-02-29");
+  assert.match(one.summary, /until February 2028/);
+  assert.equal(one.members[0].term_ends, "2028-02");
+  assert.match(forPeople(one).line, /February 2028/);
+  const past = await who("Is Dana Smith on the council?", "2028-03-01");
+  assert.match(forPeople(past).say, /ended in February 2028/);
+  assert.doesNotMatch(JSON.stringify(past), /February (?:0|1|29), 2028|2028-02-29/);
+  assert.equal((await who("Who is on the council?", "2028-03-01")).ended.last, "2028-02");
+});
+
 test("when some terms on the list have ended, the ones that are left aren't called the council", async () => {
   const place = { id: "wi/fairview", name: "Fairview", kind: "city" }, db = fairview(), env = { DB_wi: wrap(db) };
   db.exec("UPDATE entries SET until='2026-12-31' WHERE text IN ('Dana Smith','Cora Ellis')");
@@ -741,6 +758,14 @@ test("Denver City Council is Denver's, and Kansas City Council is Kansas City's"
 });
 
 const { call } = await connect();
+
+test("place preserves a month in the official entry and says it in words", async () => {
+  const result = await call("place", { place: "wa/walla-walla", record: "officials", text: "Mara Quill" });
+  const [row] = result.entries;
+  assert.match(row.until, /^\d{4}-\d{2}$/);
+  assert.match(row.term, /^until [A-Z][a-z]+ \d{4}$/);
+  assert.equal(row.ended, undefined);
+});
 test("the server answers in one call, and says so when a council isn't here", async () => {
   const next = await call("find_data", { query: "When does the Walla Walla city council meet next?" });
   assert.match(

@@ -4,12 +4,20 @@
 import assert from 'node:assert/strict';
 import * as words from '../src/country/council-words.ts';
 import { calendarFile, utc } from '../src/country/council-ics.ts';
-import { byDay, decision, make, meant, meeting, wentBy } from '../src/country/council.ts';
+import { byDay, decision, make, meant, meeting, numbered, wentBy } from '../src/country/council.ts';
 import { find, folders } from '../src/country/sources.ts';
 
 const { nextUp, todayIn, zoneOf } = words;
 /* A day and its month stay on one line, which nobody sees in a test. */
 const flat = (x) => JSON.parse(JSON.stringify(x).replaceAll('\u00a0', ' ')), [agendaLine, short, spoken] = ['agendaLine', 'short', 'spoken'].map((f) => (...given) => flat(words[f](...given)));
+
+const people = { place: 'vt/x', entries: [1, 2].map((n) => ({ place: 'vt/x', record: 'officials', title: `Council member, Ward ${n}`, date: '', until: '2028-02' })) };
+assert.equal(numbered(people, new Date('2028-02-29T12:00Z')), true);
+assert.equal(numbered(people, new Date('2028-03-01T12:00Z')), false);
+assert.equal(words.afterTerm('2028-02'), '2028-03-01');
+assert.equal(words.afterTerm('2027-12'), '2028-01-01');
+assert.equal(words.termWhen('2028-02'), 'in February 2028');
+assert.equal(words.termWhen('2028-02-29'), 'on February 29, 2028');
 
 /* ---------- the same page on different days ---------- */
 const next = (date, more = {}) => ({ date, at: '9 am', room: 'Council Chambers', agenda: 'out', items: 14, url: `https://x.gov/${date}`, ...more });
