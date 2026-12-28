@@ -111,6 +111,18 @@ class Get(Web):
         kept = source.kept_document(proof[0])
         self.assertEqual((kept.read_bytes(), kept.with_suffix(".from").read_text()), (b"cities", FILE), "The check opens it here, and doesn't ask the site again.")
 
+    def test_a_page_with_a_different_token_each_time_has_no_fingerprint(self):
+        for same in (False, True):
+            first = b"<html>One meeting<!-- 1 --></html>"
+            self.answers = [Answer(first), Answer(first if same else first.replace(b"1", b"2"))]
+            self.slept.clear()
+            said = self.civic("id/boise/meetings", "https://www.cityofboise.example.gov/meeting")
+            self.assertFalse(self.answers)
+            self.assertGreaterEqual(sum(self.slept), 1)
+            self.assertEqual("sha256" in said, same)
+            self.assertEqual("changes" in said, not same)
+            self.assertEqual(hashlib.sha256(first).hexdigest()[:12] in said, same)
+
     def test_a_towns_own_document(self):
         self.answers = [Answer(b"%PDF-1.7 a budget")]
         said = self.civic("id/boise/budget", "https://www.cityofboise.example.gov/media/21519/")

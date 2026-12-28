@@ -86,6 +86,8 @@ class Result:
     values: dict = field(default_factory=dict)
     answers: list = field(default_factory=list)
     older: bool = False
+    check_each: bool = False           # A small table without totals needs a second read of every figure.
+    office_names: set = field(default_factory=set)     # Never included in findings or reports.
     numbers: dict = field(default_factory=lambda: {"all": 0, "compared": 0, "of": "numbers"})      # Filled by check --online.
 
     @property
@@ -152,6 +154,9 @@ class _Checker:
             if councils.made(self.source) or done.id == "us/laws-congress":
                 people = {row["name"].strip() for row in council.office(self.folder)}
                 self.cleared |= people | {f"{name.split()[0]} {name.split()[-1]}" for name in people if len(name.split()) > 2}      # Also without the middle initial.
+            self.officers = {name for e in self.source.entries if e["record"] == "officials"
+                             and re.fullmatch(privacy.SEAT, entries.roster_title(e["title"]), re.I)
+                             and re.fullmatch(privacy.PERSON, name := entries.roster_name(e["text"]))}
             self._address()
             self._about()
             self._measures()
@@ -161,6 +166,11 @@ class _Checker:
             self._entries()
             self._notes()
             self._headline()
+            # A release checks the newly merged folder against HEAD^1 without network access.
+            # Only the contributor needs the reminder. The online check always verifies these names.
+            if contribution and done.office_names - self.officers:
+                self.fix("office-proof", self.json, None, "A vote or description may hold a private person's name.",
+                         "For a person in public office, cite the official list with their office beside their name and run ./civic check --online " + done.id + ". Otherwise remove the name.")
             self._proof()
             self._changes()
             self._examples(contribution)
@@ -769,7 +779,8 @@ class _Checker:
 
     def _private(self, at, what, problem):
         self.fix("private", *at, f"{what} {problem}.",
-                 'Take it out. If it is a company or a public office, add the exact words to "not_private" in source.json with how you know.')
+                 'Remove private names. For a person in public office, give their own officials entry or cite the list that names their office. '
+                 'For a company or public office, add the exact words to "not_private" in source.json with how you know.')
 
     def _id(self, at, what, id):
         """An id is read as words, so a name can't hide behind hyphens."""
@@ -1015,9 +1026,13 @@ class _Checker:
                          "Put the document's id in the doc column.")
             if not row["where"] and not self.older:
                 self.fix("entry", *at, "Nothing says where in the document this is.", 'Fill in "where", such as page 4.')
+            if entries.agenda_problem(row, self.documents.get(row["doc"], {})):
+                self.fix("agenda", *at, "An agenda lists a proposal. It cannot tell us how the vote went.",
+                         'Use status "planned" and text "Nothing is decided yet." For a decision, cite the minutes or the vote instead.')
             self._vote(row, at)
             for part, most in (("title", 200), ("text", 300), ("where", 80)):
-                self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials")
+                self._words(row.file, part, row[part], most, row.line, officials=row["record"] == "officials",
+                            vote=part == "text" and row["record"] in ("laws", "meetings") and entries.vote(row["text"]))
         self._adapter()
         self._council()
         self._legislature()
@@ -1314,12 +1329,20 @@ class _Checker:
         checks = [w for w in self.wants if w.kind == "check"]
         self._samples(totals, checks, shown)
         adds = any(m.get("unit") not in records.CANNOT_ADD for m in self.source.measures.values())
-        alone = not adds or self._all_replayed()
+        if adds and not totals and not self.source.proof.get("replay") and len(checks) == self.result.figures <= 40:
+            # A repeated check or a sum cannot stand for another row, even if the two numbers happen to agree.
+            checked = {(w.parts[0][1], w.measure, w.parts[0][2], w.period, w.parts[0][3]): w.doc
+                       for w in checks if w.matches and len(w.parts) == 1 and "*" not in (w.place, w.category)}
+            self.result.check_each = len(checked) == self.result.figures and all(
+                checked.get((p, m, c, period, line)) == (doc or next(iter(self.documents), ""))
+                for (p, m, c, _, period), (_, line, _, _, doc) in self.result.values.items())
+        alone = not adds or self._all_replayed() or self.result.check_each
         printed = len({(w.printed, w.doc, json.dumps(w.spot, sort_keys=True)) for w in totals})
         need = (0 if alone else min(2, self.result.figures), min(10 if alone and not (adds and printed >= 2) else 5, self.result.figures))
         if printed < need[0]:
             self.fix("proof", shown, None, f"There {'is 1 total' if len(totals) == 1 else f'are {len(totals)} totals'} here, and {need[0]} are needed.",
-                     "Add a total the government printed, from another year or part of the document.")
+                     "Add a total the government printed, from another year or part of the document."
+                     + (" If this table prints no total, give every figure its own check." if not totals and self.result.figures <= 40 else ""))
         if len({(w.place, w.measure, w.category, w.period) for w in checks}) < need[1]:
             self.fix("proof", shown, None, f"There are {len(checks)} single figures here, and {need[1]} are needed.",
                      "Add more to \"checks\", from different pages, years and categories.")
@@ -1504,7 +1527,7 @@ class _Checker:
 
     # Words and dates
 
-    def _words(self, file, what, text, most, line=None, officials=False, causes=False):
+    def _words(self, file, what, text, most, line=None, officials=False, causes=False, vote=False):
         if not text:
             return
         if not isinstance(text, str):
@@ -1529,7 +1552,11 @@ class _Checker:
             self.look("sides", file, line, f'"{what}" may say why something happened or take a side.', "Say what the record says and stop.")
         if "\u2014" in text and not self.trusted:
             self.look("words", file, line, f'"{what}" has a long dash.', "Use a period or a comma.")
-        problem = privacy.text_problem(text, self.cleared, officials)
+        pending = set() if (self.source.record in ("officials", "meetings", "laws") and
+                            (vote or file == self.json and what in ("watch", "leaves_out", "asks", "answers"))) else None
+        problem = privacy.text_problem(text, self.cleared, officials, pending=pending)
+        if pending:
+            self.result.office_names.update(pending)
         if problem:
             self._private((file, line), f'"{what}"', problem)
 

@@ -147,7 +147,7 @@ id,place,record,date,until,title,text,status,url,doc,where
 seat-3,id/riverton,officials,2026-01-06,2030-01-08,"Council member, District 3",A. Name,done,https://…,roster,row 3
 ```
 
-`id` is the publisher's own number if there is one. If not, use the meeting's number and the item, such as `130-8c`. It stays the same when the date or title changes. For a vote, `text` starts with the count, then the names on each side if the document lists them. `status` is `planned`, `done` or `cancelled`. For an official, `title` is the office and district, `text` is the name, and `date` and `until` are the term. Give a separate row for a council member’s other office such as mayor. Copy council dates to that row only if the document gives them for that office too. Leave unknown dates blank. Name only people in public office. For a state's legislature, copy `places/id/officials-legislature`: each id is `upper-` or `lower-`, the Census number of the district and the seat, such as `lower-16014-a`, and each `title` is the office, the district and the party. [legislatures.md](legislatures.md) says what to watch for.
+`id` is the publisher's own number if there is one. If not, use the meeting's number and the item, such as `130-8c`. It stays the same when the date or title changes. For a vote, `text` starts with the count, then the names on each side if the document lists them. `status` is `planned`, `done` or `cancelled`. For an agenda item, use `planned`, put the proposal in the title and write “Nothing is decided yet.” in `text`. Cite the minutes for a decision. For an official, `title` is the office and district, `text` is the name, and `date` and `until` are the term. Give a separate row for a council member’s other office such as mayor. Copy council dates to that row only if the document gives them for that office too. Leave unknown dates blank. Name only people in public office. For a state's legislature, copy `places/id/officials-legislature`: each id is `upper-` or `lower-`, the Census number of the district and the seat, such as `lower-16014-a`, and each `title` is the office, the district and the party. [legislatures.md](legislatures.md) says what to watch for.
 
 ## votes.csv, members.csv and words.csv.gz
 
@@ -184,6 +184,7 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
 ```
 
 - **For figures: at least two totals the government printed,** and five single figures, or all of them if there are fewer. Take them from different pages, years and categories.
+- If a table of at most 40 figures prints no total, put every figure in `checks`, once each, and omit `totals`. Run `./civic check --online` so the program can read them all again. A printed total still needs to go in `totals`.
 - **For entries: only `documents`.** What proves an entry is its own `doc` and `where`. `check --online` opens that page and looks for the count, each name and the side it is on, and any bill number.
 - **For a rule or a law: `words`.** Copy the law's own words, 2 to 40 of them, with the number, the age or the limit in them. `check --online` looks for them each time. When the law changes they are gone, and that is how the next agent finds out:
 

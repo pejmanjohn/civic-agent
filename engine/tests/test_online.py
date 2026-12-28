@@ -274,7 +274,9 @@ class Rules(Case):
 
     def test_a_page_without_a_fingerprint_stands_on_its_words_or_is_said(self):
         self.assertEqual(self.rule(marked=False).findings, [])
-        self.assertIn("There is no fingerprint", self.says(self.rule(marked=False, law=self.LAW.replace("$20,000", "$40,000")), "look"))
+        changed = self.rule(marked=False, law=self.LAW.replace("$20,000", "$40,000"))
+        self.assertIn("There is no fingerprint", self.says(changed, "look"))
+        self.refused(changed, 'book no longer says "the first $20,000 of assessed value of a homestead"')
 
     def test_words_from_another_document_do_not_vouch_for_a_number(self):
         other = "https://www.cityofboise.org/other"
@@ -335,6 +337,52 @@ class Votes(Case):
                 self.refused(self.item(self.TEXT.replace(old, new)), says)
         self.assertIn("It is on page 2", self.says(self.item(where="page 3"), "look"))
 
+    def test_a_replacement_page_without_any_of_the_numbers_is_not_a_comparison(self):
+        self.publish(b"<html>Minutes. The price was $27,500.</html>", self.URL)
+        self.web[self.URL] = b"<html>Welcome to the city website. Search the archives here.</html>"
+        result = self.item(text="The price was $27,500.", where="Item 8c")
+        self.passes(result)
+        self.assertIn("couldn't open this", self.says(result, "look"))
+        self.assertNotIn("book", self.evidence["opened_docs"])
+        self.assertNotIn("changing", self.evidence)
+
+    def test_one_notice_for_every_planned_meeting_it_affects(self):
+        from engine import report
+        during = "The BOE meeting is held during the County Commission meeting."
+        warning = "If any Commission meeting is canceled, the Board of Equalization will also be canceled."
+        self.publish(f"<html><p>{during}</p><p>{warning}</p><p>{warning}</p></html>".encode(), self.URL)
+        self.meta.update(records=["meetings"], measures=None, headline=None)
+        self.proof = {"documents": self.proof["documents"]}
+        rows = [[f"boe-{day}", "id/boise", "meetings", f"2026-12-{day}", "", "Board of Equalization", "Listed for the morning.",
+                 status, self.URL, "book", "Notice"] for day, status in ((15, "done"), (22, "cancelled"), (28, "planned"), (29, "planned"))]
+        r = self.online("id/boise/meetings", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, *rows]})
+        self.passes(r)
+        notices = [f for f in r.looks if f.rule == "online-schedule"]
+        self.assertEqual(len(notices), 2)
+        self.assertEqual({f.line for f in notices}, {4})
+        for text in (self.says(r, "look"), "\n".join(report.data(r, self.evidence)["warnings"])):
+            for sentence in (during, warning):
+                self.assertEqual(text.count(sentence), 1, text)
+            self.assertIn("boe-28", text)
+            self.assertIn("boe-29", text)
+            self.assertIn("apply", text)
+            self.assertNotIn("boe-15", text)
+            self.assertNotIn("boe-22", text)
+
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_schedule_warning_uses_the_cited_page(self):
+        self.publish(pdf(["The hearing was CANCELLED. The session is postponed. The board was\nrescheduled.",
+                          "An unrelated meeting was canceled."]), self.URL)
+        self.meta.update(records=["meetings"], measures=None, headline=None)
+        self.proof = {"documents": self.proof["documents"]}
+        row = ["notice", "id/boise", "meetings", "2026-12-29", "", "Hearing", "Morning.", "planned", self.URL, "book", "page 1"]
+        r = self.online("id/boise/meetings", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, row]})
+        self.passes(r)
+        text = self.says(r, "look")
+        for words in ("hearing was CANCELLED", "session is postponed", "board was rescheduled"):
+            self.assertIn(words, text)
+        self.assertNotIn("unrelated", text)
+
     def test_minutes_with_the_right_number_and_the_wrong_weekday_need_a_look(self):
         for day in ("Tuesday", "Monday"):
             where = f"{day}, September 28, 2026"
@@ -381,6 +429,20 @@ class Votes(Case):
         self.assertEqual(self.item("Failed, 182 yes to 150 no.", "House: Pass H.R. 6504, in our own plain words", "totals").fixes, [])
         said = self.says(self.item("Failed, 182 yes to 151 no.", "House: Pass H.R. 6505", "totals"), "look")
         self.assertIn("Looked on book for 182 to 151, H.R. 6505, and didn't find them", said)
+
+    def test_a_roster_counts_each_person_once_even_when_a_page_is_closed(self):
+        self.meta.update(records=["officials"], measures=None, headline=None)
+        self.proof = {"documents": self.proof["documents"] + [dict(id="closed", url=self.URL + "-closed", sha256="a" * 64)]}
+        self.proof["documents"].append(dict(id="uncertain"))
+        self.publish(b"<html>City Council Position 1 Lee West.</html>", self.URL)
+        self.publish(b"<html>The city's directory: Terry East.</html>", self.URL + "-list", 2)
+        rows = [[f"seat-{n}", "id/boise", "officials", "", "", f"City Council Position {n}", name, "done", self.URL,
+                 ("book", "uncertain", "closed")[n - 1], "Directory"] for n, name in enumerate(("Lee West", "Terry East", "Alex North"), 1)]
+        r = self.online("id/boise/officials", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, *rows]})
+        self.passes(r)
+        groups = [self.evidence[key] for key in ("compared_people", "unmatched", "not_opened")]
+        self.assertEqual(sum(map(len, groups)), len(rows))
+        self.assertEqual([set(group) for group in groups], [{"seat-1"}, {"seat-2"}, {"seat-3"}])
 
     def test_each_position_name_and_term_stand_together(self):
         from engine import source
@@ -1109,6 +1171,87 @@ class Headings(unittest.TestCase):
     def test_years_the_way_tables_write_them(self):
         said = [sorted(y) for y, *_ in online._years_in("FY 2025   FY27   2026-27   '24   2,027   $2025  12026")]
         self.assertEqual(said, [[2025], [2027], [2026, 2027], [2024]])
+
+
+class SmallTable(Case):
+    LABEL = "Average number of inmates"
+    SAID = "The document prints no total. Every figure was read twice."
+
+    def prepare(self, values=(602, 667, 554, 449, 518, 378, 678, 743, 717, 666), page=1):
+        self.meta.update(title="The county jail", records=["results"], headline=None, covers="Average population by year.",
+                         measures={"inmates": dict(record="results", label=self.LABEL, unit="people", basis="context", definition="Yearly average.")})
+        self.rows = [["id/boise", "inmates", "", "fiscal_year", f"FY{2025-i}", str(v), "final", "", "book"] for i, v in enumerate(values)]
+        self.proof = {"documents": self.proof["documents"], "checks": [
+            {**single("", self.LABEL, row[4], row[5]), "measure": "inmates", "page": page} for row in self.rows]}
+
+    def run_check(self):
+        result = self.check("id/boise/results")
+        self.evidence = online.check(result)
+        return result
+
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_an_average_for_each_year_and_an_unrelated_total_in_the_next_section(self):
+        from engine import report
+        self.prepare()
+        self.publish(pdf(["Sheriff\n" + self.LABEL + "    " + "     ".join(r[5] for r in self.rows)
+                          + "\n\nSenior Services\n  Total Meals Delivered   85,361    90,215"]))
+        result = self.run_check()
+        self.passes(result)
+        self.assertIn(self.SAID, report.data(result, self.evidence)["checked"])
+        self.assertNotIn(self.SAID, report.data(result, None)["checked"])
+
+    def test_an_unopened_document_does_not_count_as_a_second_read(self):
+        self.prepare()
+        self.refused(self.run_check(), "read every figure")
+
+    def test_each_row_once_and_at_most_forty(self):
+        self.prepare(range(101, 141))
+        self.passes(self.check("id/boise/results"))
+        self.proof["checks"][-1] = self.proof["checks"][0]
+        self.refused(self.check("id/boise/results"), "totals")
+        self.prepare(range(101, 142))
+        self.refused(self.check("id/boise/results"), "totals")
+
+    def test_a_total_left_out_of_the_proof_and_figures(self):
+        self.prepare([602, 667])
+        self.publish(f"<html><p>{self.LABEL}    602  667</p><p>Grand total  1269</p></html>".encode(), "https://www.cityofboise.org/table")
+        self.refused(self.run_check(), "prints a total")
+
+    def test_totals_in_a_workbook_or_csv_still_count(self):
+        for kind in ("xlsx", "csv"):
+            self.prepare([602, 667])
+            rows = [["Year", "Average"], ["2025", 602], ["2024", 667], ["Total", 1269]]
+            for i, item in enumerate(self.proof["checks"]):
+                item.pop("page")
+                item.update(dict(sheet="Sheriff", cell=f"B{i+2}") if kind == "xlsx" else dict(row=str(2025-i), column="Average"))
+            data = xlsx({"Sheriff": rows}) if kind == "xlsx" else "\n".join(",".join(map(str, r)) for r in rows).encode()
+            self.publish(data, "https://www.cityofboise.org/data." + kind)
+            self.refused(self.run_check(), "prints a total")
+
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_omitting_the_boise_totals_even_with_every_department_checked(self):
+        self.publish(pdf(BOOK))
+        self.rows = [r for r in self.rows if r[2]]
+        self.proof["totals"] = []
+        self.proof["checks"].append(single("Charged to other funds", "Intergovernmental", "FY2026", "(36,738,200)"))
+        result = self.online()
+        self.refused(result, "prints a total")
+        self.assertFalse(self.evidence.get("read_twice"))
+
+    def test_a_checked_csv_without_a_total_and_a_changed_number(self):
+        self.prepare([602, 667])
+        for i, item in enumerate(self.proof["checks"]):
+            item.pop("page")
+            item.update(row=str(2025-i), column="Average")
+        for value in (602, 620):
+            self.publish(f"Year,Average\n2025,{value}\n2024,667\n".encode(), "https://www.cityofboise.org/jail.csv")
+            result = self.run_check()
+            if value == 602:
+                self.passes(result)
+                self.assertTrue(self.evidence.get("read_twice"))
+            else:
+                self.refused(result, "620")
+                self.assertFalse(self.evidence.get("read_twice"))
 
 
 if __name__ == "__main__":

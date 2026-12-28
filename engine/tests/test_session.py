@@ -180,6 +180,27 @@ class Town(Work):
                 self.civic("next", "--post", "all", "--yes", "--job", "no")
                 sent.assert_called_once_with(id, "no", True)
 
+    def test_a_changing_page_is_checked_live_before_saving_the_preview(self):
+        id = "id/boise/meetings"
+        url = "https://www.example.gov/book"
+        self.link(id, self.main.parent)
+        path = self.main / id / "proof.json"
+        self.publish(b"<html>Annual report issued January 1, 2025. January 2, 2025.</html>", url)
+        data = json.loads(path.read_text())
+        data["documents"] = self.proof["documents"]
+        path.write_text(json.dumps(data))
+        self.civic("check", "--online", id)
+        original = self.web[url]
+        self.web[url] = b"<html>Verify you are human</html>"
+        self.assertNotIn("Removed the fingerprint", self.civic("send", id, expect=2))
+        self.assertEqual(json.loads(path.read_text()), data)
+        self.web[url] = original + b"<!-- fresh token -->"
+        self.assertIn("Removed the fingerprint", self.civic("send", id, expect=2))
+        saved = json.loads(path.read_text())["documents"][0]
+        self.assertNotIn("sha256", saved)
+        self.assertIn("isn't the same as when it was read", saved["changes"])
+        self.nothing_public()
+
     def test_a_preview_before_the_first_reservation_survives_it(self):
         id = self.ids[2]
         self.link(id, self.main.parent)
@@ -253,6 +274,37 @@ class Town(Work):
         self.assertEqual(sum(bool(c.kwargs.get("whole")) for c in self.asked.call_args_list), 1)
         self.asked.side_effect = lambda path, **query: {"take": dict(first, id="or/taxes", token="other000")}
         self.assertIn("new or/taxes", self.civic("next", "--more"))
+
+    def test_two_closed_files_in_one_minute_wait_once_then_continue(self):
+        files = iter(["id/taxes", "or/taxes", None, "wa/taxes"])
+        def ask(path, **query):
+            if not query.get("whole"):
+                return {}
+            id = next(files)
+            return {"take": self.item(id, "load", token="first000")} if id else {"take": None, "wait": 60}
+        self.asked.side_effect = ask
+        with mock.patch.object(session.time, "sleep") as sleep:
+            for id in ("id/taxes", "or/taxes"):
+                self.assertIn(id, self.civic("next", "--build"))
+                self.civic("next", "--failed", id, "closed")
+            self.civic("next", "--show")
+            sleep.assert_not_called()
+            said = self.civic("next", "--build")
+            sleep.assert_called_once_with(60)
+        self.assertEqual(said.count("Waiting a minute"), 1)
+        self.assertIn("new wa/taxes", said)
+        starts = [c.kwargs for c in self.asked.call_args_list if c.kwargs.get("whole")]
+        self.assertEqual(starts[-2], starts[-1])
+        self.assertEqual(starts[-1]["omit"], "id/taxes,or/taxes")
+
+    def test_a_longer_wait_or_a_second_refusal_does_not_trap_the_agent(self):
+        self.asked.side_effect = [{"wait": 86400}, {"wait": 60}, {"wait": 60}]
+        with mock.patch.object(session.time, "sleep") as sleep:
+            self.civic("next", "--build", expect=3)
+            sleep.assert_not_called()
+            self.civic("next", "--build", expect=3)
+            sleep.assert_called_once_with(60)
+        self.nothing_public()
 
     def test_a_town_cannot_send_a_command_or_somebody_elses_record(self):
         for id in ("id/boise/budget;pwd", "or/eugene/budget", "id/boise/payments"):

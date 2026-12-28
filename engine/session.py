@@ -280,7 +280,13 @@ def build(town=None, more=False, *, also=False):
     if run.on and not rest and not more and not also and (whole or finished or run.done):
         return show_work(run), 0
     if whole or not rest or not run.loop:
-        given = hand.ask("next", whole="1", also="1" if also else "", **{"for": town, "token": run.loop if whole else "", "omit": ",".join(sorted(done | finished))}) or {}
+        request = {"whole": "1", "also": "1" if also else "", "for": town, "token": run.loop if whole else "", "omit": ",".join(sorted(done | finished))}
+        given = hand.ask("next", **request) or {}
+        # Two closed files can use both starts in a minute. Retry only an explicit wait, once.
+        if given.get("wait") == 60 and not given.get("take") and "records" not in given:
+            print("Waiting a minute before asking civic.sh again.", file=sys.stderr, flush=True)
+            time.sleep(60)
+            given = hand.ask("next", **request) or {}
         records = given.get("records") if whole else [given.get("take")]
         busy = [id for id in given.get("busy", []) if isinstance(id, str) and id.rpartition("/")[0] == town and hand._item({"id": id})]
         ages = given.get("minutes")

@@ -30,7 +30,7 @@ FIX = {
     "size": "Remove the large file. Keep the official link and ask a maintainer for help.",
     "host": "The publisher address resembles a government site but differs from it. Check the spelling in source.json.",
     "invalid": "Run ./civic check on the folder. Fix the rows it names before pushing again.",
-    "online": "Run ./civic check --online on the folder. Compare the document, its fingerprint and the printed numbers.",
+    "online": "The official source needs another look.",
     "slow": "Our check of this record ran out of time. That is about our computer and not about your numbers, so there is nothing for you to do. Whoever looks after this will see it.",
     "tables": "Include the figures or entries produced by extract.py.",
     "large": "Split this change into smaller reviews.",
@@ -211,7 +211,7 @@ def render(doc, success, ran="none", said=()):
         leaves = dict(card["words"]).get("leaves_out", "")
         rows = card.get("examples", []) + card.get("spots", [])
         warning = card["warnings"][0] if card["warnings"] else ""
-        rows.sort(key=lambda r: not r[0].startswith("Not matched by the program."))
+        rows.sort(key=lambda r: (not r[0].startswith("Not opened."), not r[0].startswith("Not matched by the program.")))
         # A warning with a page link takes one place, even when it is also in the list of spots.
         linked = next((r for r in rows if r[0] and warning.endswith(r[0])), None)
         if linked:
@@ -228,7 +228,7 @@ def render(doc, success, ran="none", said=()):
         shown = 0
         for answer, _, label, _ in rows:
             budget -= len(answer.split()) + len(label.split())
-            if budget < 0 and shown:
+            if budget < 0 and shown and not answer.startswith("Not opened."):
                 break
             shown += 1
         visible = rows[:shown] + ([linked] if linked else [])
@@ -239,9 +239,10 @@ def render(doc, success, ran="none", said=()):
         say("<details><summary>Documents, changes and checks</summary>\n")
         if rows[shown:]:
             say(table((), [placed(r) for r in rows[shown:]]))
-        if card["warnings"]:
+        warnings = card["warnings"][1:] if warning and not linked and len(warning) <= 180 else card["warnings"]
+        if warnings:
             say("**Look closely**\n")
-            say(table((), [[literal(w)] for w in card["warnings"]]))
+            say(table((), [[literal(w)] for w in warnings]))
         if card["changes"]:
             say("**It changes what is already published**\n")
             say(table((), [[literal(c)] for c in card["changes"]]))

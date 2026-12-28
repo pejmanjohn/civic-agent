@@ -102,8 +102,8 @@ def stage(names, folders, whole=True):
 
 def said_no(args, text):
     """./civic wants something fixed. Take the first three things it names, or its last line when it stopped before that."""
-    fixes = re.findall(r"(?m)^\d+\. (.+)\n   (.+)$", text.partition("\nTO FIX\n")[2].partition("\nWORTH A LOOK")[0])
-    lines = [f"{where}: {says}" for where, says in fixes[:3]] or [line for line in text.splitlines() if line.strip()][-1:]
+    fixes = re.findall(r"(?m)^\d+\. (.+)\n   (.+)(?:\n   (.+))?$", text.partition("\nTO FIX\n")[2].partition("\nWORTH A LOOK")[0])
+    lines = [f"{where}: {says} {do}".rstrip() for where, says, do in fixes[:3]] or [line for line in text.splitlines() if line.strip()][-1:]
     return Refusal("online" if "--online" in args else "invalid", lines + [f"And {len(fixes) - 3} more."] * (len(fixes) > 3))
 
 
@@ -175,7 +175,13 @@ def doubts(folder, data, host, official):
 
 def card(folder):
     name = source.source_id(folder)
-    civic("check", name)
+    try:
+        civic("check", name)
+    except Refusal:
+        # Only an opened document can settle a name beside an office. All other failures still stop here.
+        fixes = check.check(folder, contribution=True).fixes
+        if not fixes or any(f.rule != "office-proof" for f in fixes):
+            raise
     meta = json.loads((folder / "source.json").read_text())
     host = check._host(meta["url"])
     official = check._hosts_of(registry.place(name.rsplit("/", 1)[0]))
