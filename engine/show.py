@@ -473,7 +473,7 @@ def text(place) -> str:
                          + (". It has been quiet for a week, so it no longer counts" if pull["stale"] else "") + f". {pull['url']}")
     easy = [r for r in council.RECORDS if councils.fills(place.id, r) and by_record.get(r, {}).get("words") == "Not here yet"]
     if easy:
-        lines += ["", "A program can fill these from the city's own meeting system. Each takes a few minutes and almost no tokens"] + [f"  ./civic new {place.id}/{r}" for r in easy]
+        lines += ["", "A program can fill these from the city's own meeting system. Each takes a few minutes."] + [f"  ./civic new {place.id}/{r}" for r in easy]
     if d["help_most"]:
         lines += ["", "What would help most"]
         for n, idea in enumerate(d["help_most"], 1):

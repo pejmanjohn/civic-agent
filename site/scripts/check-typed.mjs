@@ -36,15 +36,18 @@ for (const typed of ['mi vecino bebe mucho', 'mi nieta llora', 'tengo miedo', 'n
 /* One counter for the page. Only screen.ts opens another page, because a new turn has to be able to stop one that is on its way. A story
    is a page without a box. */
 for (const file of globSync('src/scripts/**/*.ts', { cwd: join(import.meta.dirname, '..') })) if (!/(?:screen|story)\.ts$/.test(file) && /\blocation\.(?:href\s*=(?!=)|assign\(|replace\()/.test(readFileSync(join(import.meta.dirname, '..', file), 'utf8'))) bad.push(`${file} opens a page past screen.ts. Call leave()`);
-if ([oneBox(), oneBox({ line: 'Help build civic.sh for Boise' })].some((box) => box.includes('installs nothing') || !box.includes('AI plan'))) bad.push('Every line explains that the work uses the AI plan');
+if ([oneBox(), oneBox({ line: 'Help build civic.sh for Boise' })].some((box) => box.includes('installs nothing') || !box.includes('Stop anytime'))) bad.push('Every line should say you can stop anytime');
 if (/minute|hour/.test(ADDS)) bad.push('The sentence under a line that adds something names a time, and the heading over it can name another');
 const start = ['../../docs/start.md', '../public/start.md'].map((f) => join(import.meta.dirname, f)).find(existsSync), says = start ? readFileSync(start, 'utf8') : '';
-if (ANY !== 'Help build civic.sh. Start here: https://civic.sh/start' || !ADDS.includes('AI plan')) bad.push('The line and the instructions on /start disagree');
-for (const words of ['curl -fsSL', './civic next', 'their AI plan', 'free GitHub account', 'Show the answers', 'Only after their yes']) if (!says.includes(words)) bad.push('Missing from /start: ' + words);
+if (ANY !== 'Help build civic.sh. Start here: https://civic.sh/start') bad.push('The line and the instructions on /start disagree');
+for (const words of ['curl -fsSL', './civic next', 'stop anytime', 'free GitHub account', 'Show the answers', 'Only after their yes']) if (!says.includes(words)) bad.push('Missing from /start: ' + words);
 /* The other line has a page of its own, because its one yes counts for every record that follows. */
 const page = /civic\.sh\/([a-z-]+)$/.exec(KEEP)?.[1], file = join(import.meta.dirname, `../../docs/${page}.md`), goes = existsSync(file) ? readFileSync(file, 'utf8') : '';
 if (!goes) bad.push(`"What’s needed most" sends an agent to /${page}, and there is no docs/${page}.md`);
 else for (const [must, why] of [[/You see the first record before it goes out/, 'that people see the first record'], [/each next one is posted without asking you again/, 'that one yes counts for all that follow'], [/your GitHub user name/, 'whose name is on it']]) if (!must.test(goes)) bad.push(`The box and docs/${page}.md disagree on ${why}`);
+const costs = new RegExp(readFileSync(join(import.meta.dirname, '../../engine/tests/helper-costs.txt'), 'utf8').trim().split(/\r?\n/).join('|'), 'i');
+const build = readFileSync(join(import.meta.dirname, '../src/pages/build.astro'), 'utf8');
+for (const [where, text] of Object.entries({ ADDS, '/build': build, '/start': says, '/keep-going': goes, box: oneBox() })) if (costs.test(text)) bad.push(where + ' mentions what helping costs');
 if (new Set(HOLDS.map((h) => h.id)).size !== HOLDS.length) bad.push('A subject is on the list twice');
 /* Every subject has to be something we answer, for towns of every size. Without the packages in mcp/ this is left out. */
 const { at, to, ready } = await import('./answers.mjs');

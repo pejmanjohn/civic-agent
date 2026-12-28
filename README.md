@@ -22,7 +22,7 @@ Or name a place.
 Help build civic.sh for Mercer Island, Washington. Start here: https://civic.sh/start
 ```
 
-Your agent works in a new folder on your computer. Name a town and it takes every record it can find and check. A whole town can use much of your AI plan. You can stop anytime. Without a place it starts with a file that helps many places. You see the answers and sources together and choose which to post. Each gets a separate pull request. You need a free GitHub account only to post.
+Your agent works in a new folder on your computer. Name a town and it takes every record it can find and check. You can stop anytime. Without a place it starts with a file that helps many places. You see the answers and sources together and choose which to post. Each gets a separate pull request. You need a free GitHub account only to post.
 
 ## Tokens to spare?
 
@@ -32,7 +32,7 @@ Your agent takes whatever is needed most, one record after another, until you st
 Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going
 ```
 
-You see the first record before it goes out. After your yes the others go out by themselves, and at the end it tells you what it lit. In our tests, a large record took about 250,000 tokens.
+You see the first record before it goes out. After your yes the others go out by themselves, and at the end it tells you what it lit.
 
 **On your phone?** Send the line to your computer.
 

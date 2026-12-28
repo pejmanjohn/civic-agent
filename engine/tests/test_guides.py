@@ -9,6 +9,7 @@ from pathlib import Path
 from engine import cli, session
 
 ROOT = Path(__file__).resolve().parents[2]
+HELPER_COSTS = re.compile("|".join(Path(__file__).with_name("helper-costs.txt").read_text(encoding="utf-8").splitlines()), re.I)
 START, ADD, KEEP = "docs/start.md", "skills/add-a-place/SKILL.md", "skills/keep-going/SKILL.md"
 GUIDES = (START, ADD, KEEP, "AGENTS.md", "README.md", "CONTRIBUTING.md", "docs/keep-going.md", "docs/table.md")
 STANDS_FOR = {
@@ -60,7 +61,7 @@ class Guides(unittest.TestCase):
         self.assertLessEqual(len(page.encode()), 2500)
         self.assertIn("curl -fsSL https://civic.sh/start", page.splitlines()[0])
         self.assertEqual(re.findall(r"(?m)^(\d)\. ", page), list("123456"))
-        steps = ("git clone", "git fetch --depth 1 origin", "./civic next", "AI plan", "free GitHub account", ADD, "amendments",
+        steps = ("git clone", "git fetch --depth 1 origin", "./civic next", "stop anytime", "free GitHub account", ADD, "amendments",
                  "./civic next --failed", "./civic check --online", "./civic report", "Show the answers", "ask once", "campaign", "Only after their yes")
         self.assertEqual(sorted(steps, key=page.index), list(steps))
         self.assertNotIn("/send", page)
@@ -74,13 +75,16 @@ class Guides(unittest.TestCase):
 
     def test_keep_going_has_a_page_of_its_own(self):
         """Six readers of /start took its one yes for theirs."""
-        start, keep = (" ".join((ROOT / page).read_text(encoding="utf-8").split()) for page in (START, "docs/keep-going.md"))
-        self.assertNotIn("250,000", start)
+        keep = " ".join((ROOT / "docs/keep-going.md").read_text(encoding="utf-8").split())
         for words in ("https://civic.sh/start", "You see the first record before it goes out.", "each next one is posted without asking you again", "you can't erase it", KEEP):
             self.assertIn(words, keep)
-        for number in ("250,000",):            # The ones the loop says, too.
-            self.assertTrue(number in keep and number in session.TELL[0])
         self.assertEqual((keep.count("{commit}"), keep.count("{date}")), (3, 1))
+
+    def test_no_estimates_of_what_helping_costs(self):
+        for guide in (START, ADD, KEEP, "docs/keep-going.md", "README.md", "docs/vision.md"):
+            with self.subTest(guide=guide):
+                self.assertNotRegex((ROOT / guide).read_text(encoding="utf-8"), HELPER_COSTS)
+        self.assertNotRegex(" ".join(session.TELL), HELPER_COSTS)
 
     def test_no_step_asks_a_person_to_check_anything(self):
         for guide in (*GUIDES[:-2], "docs/table.md", "docs/vision.md"):

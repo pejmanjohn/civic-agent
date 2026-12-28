@@ -1,0 +1,4 @@
+\bAI\s+plans?\b
+\b(?:\d[\d,.]*[km]?|thousand|million|many|few|no|a lot of|spend|agent['’]s)\s+tokens?\b
+\btoken\s+(?:count|usage|budget)\b
+\b(?:it|this|the work|helping|a record|a town)\s+(?:can\s+cost|costs)\b

@@ -13,7 +13,7 @@ If you already have an assignment, keep it. Otherwise run `./civic next --build 
 
 ## 2. Tell them and begin
 
-Send one short update naming the record and whose documents you will use. Say a whole town can use much of their AI plan, that they can stop anytime and that posting needs a free GitHub account. Start now. The only yes you need is in step 7, once they have seen the answers.
+Send one short update naming the record and whose documents you will use. Say they can stop anytime and that posting needs a free GitHub account. Start now. The only yes you need is in step 7, once they have seen the answers.
 
 In a running loop, use the folder it gave you. Do steps 3 through 6, then follow its sending instructions. The first record waits for the person.
 
