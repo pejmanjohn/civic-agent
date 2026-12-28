@@ -1,0 +1,21 @@
+{
+  "title": "State audits of Mercer Island for 2022 through 2024",
+  "publisher": "Office of the Washington State Auditor",
+  "url": "https://sao.wa.gov/reports-data/audit-reports?SearchText=City%20of%20Mercer%20Island",
+  "records": [
+    "audits"
+  ],
+  "covers": "Nine state reports on city accountability, financial statements and federal pandemic recovery spending for 2022–24. Dates show when the reports were published. Each title gives the year examined.",
+  "leaves_out": "No audit for 2025 was listed on December 28, 2026. The 2024 report says the city reported the incident in 2025. It does not establish a final recovery amount or independently confirm the fixes. Earlier years and unaudited activities are outside this selection.",
+  "updates": "Check the State Auditor’s index annually and when the next accountability report appears.",
+  "watch": "The auditor reviewed selected activities. A finding about payment controls is separate from the opinion on the financial statements. The recovery amount comes from the city’s response.",
+  "retrieved": "2026-12-28",
+  "partial": [
+    "audits"
+  ],
+  "headline": {
+    "asks": "How much of the vendor payment did Mercer Island report recovering?",
+    "answers": "The city reported recovering $370,351 of the $420,351 loss in its response to the state audit."
+  },
+  "added_by": "pejmanjohn"
+}
