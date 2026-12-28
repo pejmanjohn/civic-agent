@@ -1,16 +1,15 @@
 """The owner's words on "Today". Anybody else's do nothing.
-merge A            merge B except 214, 215        what stands on that list, at the commit that stood there
+merge people       merge records except 214, 215  what stands on that list, at the commit that stood there
 hold id/boise/budget     release id/boise/budget  keep one record off the site and out of the lists, and let it go again
 hold id/boise/website    release id/boise/website the same for a town's official website that somebody sent
 hide wi/milwaukee/laws item-500394       show ... take the words of one line off the site, and bring them back
-auto on            auto on B            auto off  let lists A and B, or one of them, go in by themselves. hold alone is the same as auto off"""
+"""
 import json
 import os
 import re
 import subprocess
 import sys
 import time
-from datetime import timedelta
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path.cwd())]
@@ -24,15 +23,13 @@ import sites
 import today
 from engine import council, source
 from ledger import stamp, when
-from read import by_a_program
+from held import by_a_program
 from report import api
 
-# The issue is written again when something happens, maybe while the owner is reading it. What joined a list just now wasn't seen yet.
-SEEN = timedelta(minutes=10)
-ASKED = re.compile(r"\s*merge\s+([abc])(?:\s+except\s+((?:#?\d+[\s,]*(?:and\s+)?)+))?\s*\.?\s*", re.I)
+LETTERS = {word: key for key, word in today.COMMANDS.items()}
+ASKED = re.compile(r"\s*merge\s+(?:([abcp])|(people|records|corrections|links))(?:\s+except\s+((?:#?\d+[\s,]*(?:and\s+)?)+))?\s*\.?\s*", re.I)
 DOWN = re.compile(r"\s*(hold|release)\s+(?:https://civic\.sh/|places/)?([a-z0-9-]+(?:/[a-z0-9-]+){1,4})/?\s*", re.I)
 LINE = re.compile(r"\s*(hide|show)\s+(?:https://civic\.sh/|places/)?([a-z0-9-]+(?:/[a-z0-9-]+){1,4})/?(?:\s+|#)(\S.{0,119}?)\s*", re.I)
-AUTO = re.compile(r"\s*(?:auto\s+(on|off)(?:\s+(a|b|a\s+and\s+b))?|(hold|stop))\s*\.?\s*", re.I)
 
 
 class Skip(Exception):
@@ -59,7 +56,7 @@ def one(p, letter, now, how):
         raise Skip("it is in already, or was closed or taken back")
     if said["headRefOid"] != p.sha or p.facts.get("sha") != p.sha:
         raise Skip("its author changed it, and the newest commit isn't checked yet")
-    if want & {*standing.READER, "waiting on contributor"} or not want & ({"ready"} if letter != "C" else {"ready", "look closely"}):
+    if not want & {"ready", "look closely"}:
         raise Skip("something was flagged after it was listed")
     # Our own words, because a title or a message in the branch is a stranger's, and what goes into main stays.
     words = {"sha": p.sha, "merge_method": "squash", "commit_title": f"{'List:' if p.line else 'Correct' if letter == 'C' else 'Add'} {p.source} (#{p.number})", "commit_message": f"It went in {how}"}
@@ -87,16 +84,19 @@ def merge(event, letter, but, at):
     if not listed:
         return f"There is nothing on list {letter} right now.", []
     pulls, done, left, ready = keep.newest()["pulls"], [], {}, []
+    still = {p.number for p, _ in today.sort(list(pulls.values()), ledger.newest(), at.date())[letter]}
     for number, (sha, since) in listed.items():
         p = pulls.get(int(number))
         if number in but:
             left[number] = "you said except"
-        elif when(since) > at - SEEN:
-            left[number] = "it came onto the list in the last ten minutes, so you may not have seen it. Write it again to take it too"
+        elif when(since) > at:
+            left[number] = "it was listed after your comment"
         elif not p:
             left[number] = "it is in already, or was closed"
         elif p.sha != sha:
             left[number] = "its author changed it after it was listed"
+        elif p.number not in still:
+            left[number] = "it no longer belongs on this list"
         else:
             ready.append(p)
     now = look(ready)
@@ -168,34 +168,23 @@ def line(word, name, id, at):
             + ("" if seen else " I don't see that line in main. Councils are brought up to date every day, so it may be newer. If not, check its name.")), True
 
 
-def auto(on, which, at):
-    """The switch, in one line."""
-    letters = {"": "AB", "a": "A", "b": "B"}.get((which or "").lower(), "AB") if on else ""
-    branch.add(ledger.NAME, "The owner turned it " + ("on" if on else "off"), lambda folder: ledger.write(folder, "orders.jsonl", {"auto": letters, "at": stamp(at), "by": "owner", "why": ""}))
-    if not on:
-        return "**Off.** From now on nothing goes in by itself. Lists A and B wait for your \x60merge\x60."
-    what = {"A": "- Links: the page opened, and it is on the publisher's own official website. **No second agent reads these.** For records with numbers only, write \x60auto on B\x60.",
-            "B": "- Records with numbers: a machine found them on the page, a second agent picked by lot read them again, and nothing was flagged."}
-    return "\n".join(["**On.** From now on these go in by themselves, at most 100 an hour, and none sooner than an hour after its last push:", "", *(what[l] for l in letters), "",
-                      "Votes, people in office, tribal nations, files for 1,000 places and more, corrections, anything with a script, and everything with a doubt still wait for you. "
-                      "If more than 1 in 50 turns out wrong, it turns itself off and tells you here. To stop it at once: \x60auto off\x60"])
-
-
 def main(part):
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     if not allowed(event):
         return
     said, at, number = event["comment"]["body"] or "", when(event["comment"]["created_at"]), event["issue"]["number"]
-    asked, other, one_line, switch = ASKED.fullmatch(said), DOWN.fullmatch(said), LINE.fullmatch(said), AUTO.fullmatch(said)
-    if part == "hear" and (asked or other or one_line or switch):
-        # This part never waits, so `auto off` and `hold` count while something is still being merged.
+    asked, other, one_line = ASKED.fullmatch(said), DOWN.fullmatch(said), LINE.fullmatch(said)
+    if asked:
+        letter = asked[1].upper() if asked[1] else LETTERS[asked[2].lower()]
+    if part == "hear" and (asked or other or one_line):
+        # This part never waits, so `hold` count while something is still being merged.
         api(f"issues/comments/{event['comment']['id']}/reactions", "POST", {"content": "eyes"})
         if asked:
-            branch.add(ledger.NAME, "The owner is merging", lambda folder: ledger.write(folder, "orders.jsonl", {"merge": asked[1].upper(), "at": stamp(at), "by": "owner"}))
+            branch.add(ledger.NAME, "The owner is merging", lambda folder: ledger.write(folder, "orders.jsonl", {"merge": letter, "at": stamp(at), "by": "owner"}))
             with open(os.environ["GITHUB_OUTPUT"], "a") as output:
                 print("merge=yes", file=output)
             return
-        text, publish = down(other[1], other[2].lower(), at) if other else line(one_line[1], one_line[2].lower(), one_line[3], at) if one_line else (auto((switch[1] or "").lower() == "on", switch[2], at), False)
+        text, publish = down(other[1], other[2].lower(), at) if other else line(one_line[1], one_line[2].lower(), one_line[3], at)
         if publish:
             published.start()
         if one_line:
@@ -205,7 +194,7 @@ def main(part):
     elif part == "hear" and re.match(r"\s*(?:hide|show)\b", said, re.I):              # Whoever writes this is in a hurry, and should know that it didn't work.
         answer(number, "Nothing changed. Write it like this, and nothing else: \x60hide wi/milwaukee/laws item-500394\x60")
     if part == "merge" and asked:
-        text, done = merge(event, asked[1].upper(), set(re.findall(r"\d+", asked[2] or "")), at)
+        text, done = merge(event, letter, set(re.findall(r"\d+", asked[3] or "")), at)
         if done:
             published.start()              # One for all of them.
         answer(number, text)

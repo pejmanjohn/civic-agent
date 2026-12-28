@@ -50,7 +50,7 @@ const parent = (id) => id.slice(0, id.lastIndexOf("/"));
 const firsts = new Map();
 /** One pretend civic.sh, with its own clock, its own GitHub and its own database. `assets` has the lists the build wrote.
     The question that comes before all others is left out, because it would hide what most tests are about. `first` puts it in. */
-export function world({ assets = ".local/assets", us = ".local/us.db", reads = 40, first = false } = {}) {
+export function world({ assets = ".local/assets", us = ".local/us.db", first = false } = {}) {
   const live = new DatabaseSync(":memory:");
   for (const sql of liveTables) live.exec(sql);
   const w = {
@@ -65,9 +65,6 @@ export function world({ assets = ".local/assets", us = ".local/us.db", reads = 4
         } catch {
           // Most small places have no card in the made-up country.
         }
-        // The made-up country has one published record. A reader needs more to go through.
-        if (data?.reads?.length === 1)
-          for (let i = 0; i < reads; i++) data.reads.push({ ...data.reads[0], id: "id/boise/budget-" + i });
         files.set(path, data);
       }
       return files.get(path);
@@ -101,6 +98,7 @@ export function world({ assets = ".local/assets", us = ".local/us.db", reads = 4
   const cache = new Map();
   globalThis.caches = {
     default: {
+      delete: async ({ url }) => cache.delete(url),
       match: async ({ url }) =>
         cache.get(url)?.until > w.at ? { json: async () => cache.get(url).data } : undefined,
       put: async ({ url }, response) => cache.set(url, { until: w.at + minute, data: await response.json() }),
@@ -127,14 +125,14 @@ export function world({ assets = ".local/assets", us = ".local/us.db", reads = 4
           id,
           name: "A place",
           wanted: m.wanted,
-          steps: { sent: iso(m.sent ?? m.at), read: m.read ? iso(m.read) : null, merged: iso(m.at) },
+          steps: { sent: iso(m.sent ?? m.at), merged: iso(m.at) },
         })),
       };
     const lately = [...w.pulls.values(), ...w.merged.values(), ...w.rows.values()];
     const sent_7d = lately.filter((p) => (p.sent ?? p.at) > w.at - 7 * day).length;
     const counts = { lit: 0, states: 0, sources: 0, people: 0, sent_7d, merged_7d: 0, hours_to_merge: null };
     const rows = [...w.rows].map(([id, r]) => ({ id, merged: iso(r.at) }));
-    const said = { at: iso(w.at), counts, now: w.github.now, new: w.github.new, fixed: [], rows, readers_wanted: 0 };
+    const said = { at: iso(w.at), counts, now: w.github.now, new: w.github.new, fixed: [], rows };
     return { ok: true, json: async () => said };
   };
   const get = async (path) =>
@@ -145,7 +143,7 @@ export function world({ assets = ".local/assets", us = ".local/us.db", reads = 4
   w.next = (query = "") => get("/next?" + query);
   /** A loop asks. */
   w.ask = (query = "") => get("/next?keep=1" + query);
-  /** What ./civic new and ./civic read tell civic.sh. */
+  /** What ./civic new tell civic.sh. */
   w.begin = ({ id, token }) => get(`/next?token=${token}&begun=${id}`);
   return w;
 }

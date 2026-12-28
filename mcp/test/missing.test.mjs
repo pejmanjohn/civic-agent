@@ -16,13 +16,13 @@ test("what isn't here is said first, then who has it, and only then how to add i
   assert.equal(found.not_here, "budget");
   assert.equal(
     found.help.paste,
-    "Show me what Marfa, Texas is missing on civic.sh, starting with the budget. Just look, and ask me before you send anything. Start here: https://civic.sh/start",
+    "Help build civic.sh for Marfa, Texas. Start here: https://civic.sh/start",
   );
   assert.match(
     found.help.keep_going,
     /^Help build civic\.sh\. Take whatever is needed most, and keep going until I stop you\./,
   );
-  assert.match(found.help.send, /^https:\/\/civic\.sh\/send\?place=tx\/marfa&record=budget&link=/);
+  assert.equal(found.help.send, undefined);
   const place = await call("place", { place: "tx/marfa", record: "budget" });
   assert.match(place.summary, say);
   const { results } = await call("search", { query: "Marfa, Texas approved budget" });
@@ -47,7 +47,7 @@ test("a place shows three things it needs and how to help", async () => {
   assert.ok(place.wanted.every((i) => i.title && i.why && !("asked_in_30_days" in i)));
   assert.equal(
     place.help.paste,
-    "Show me what Eugene, Oregon is missing on civic.sh. Just look, and ask me before you send anything. Start here: https://civic.sh/start",
+    "Help build civic.sh for Eugene, Oregon. Start here: https://civic.sh/start",
   );
 });
 test("a question we can't answer counts the place, the record and the day, once a minute for each address", async () => {
@@ -72,7 +72,7 @@ test("a question we can't answer counts the place, the record and the day, once 
 });
 test("live.json is valid when the workflow has never written anything", async () => {
   const live = await (await fetch(new URL("/live.json", url))).json();
-  assert.deepEqual(Object.keys(live).sort(), "asked at counts fixed new now readers_wanted".split(" "));
+  assert.deepEqual(Object.keys(live).sort(), "asked at counts fixed new now".split(" "));
   assert.equal(live.counts.hours_to_merge, null);
   assert.equal(live.counts.lit, 0);
   assert.deepEqual([live.new, live.fixed], [[], []]);

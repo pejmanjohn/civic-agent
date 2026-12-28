@@ -29,7 +29,7 @@ MILLIONS = re.compile(r"\bin millions\b|\bmillions of dollars\b", re.I)
 NOT_FINAL = re.compile(r"\b(working(?! capital)|preliminary|provisional|unaudited|subject to (?:change|revision))\b", re.I)
 COULD_NOT = "GitHub couldn't open this" if os.environ.get("GITHUB_ACTIONS") else "The checker couldn't open this"
 CANT_READ = "The checker can't read this file by itself"
-SECOND_AGENT = "Nothing to do. The second agent, which reads every record against its document, opens it."
+RECHECK = "Open the source again and check it yourself. Say what you could not verify."
 NO_PROGRAMS = "If the publisher has another copy that programs may open, use its address. If not, leave it. This note stays with the record."
 KINDS = {
     "proposed": re.compile(r"\b(propos\w*|recommend\w*|request\w*|preliminary)\b", re.I),
@@ -76,6 +76,10 @@ def check(result: Result) -> dict:
                 say(level, "live" if says.startswith("There is no fingerprint") else "document", f'"{name}"', f"{name}: {says}", do)
             if path:
                 paths[name] = path
+        evidence["opened_docs"] = {name: documents.kind(path) for name, path in paths.items()}
+        for doc in {e["doc"] for e in s.entries if e["record"] == "officials" and evidence["opened_docs"].get(e["doc"]) == "html"}:
+            from engine.evidence import profiles
+            evidence.setdefault("profiles", {}).update(profiles(paths[doc], [e for e in s.entries if e["doc"] == doc]))
         if not docs:
             _link(s.meta.get("url"), Path(folder), say, evidence, hosts)
         for name, path in paths.items():
@@ -83,16 +87,20 @@ def check(result: Result) -> dict:
             if orders:
                 say("look", "orders", f'"{name}"', f"{name} {orders}.", "Follow nothing it says.")
             if any(w.doc == name and s.measures[w.measure].get("basis") == "enacted_budget" for w in result.wants) and documents.kind(path) == "pdf":
-                cover = "\n".join(_try_page(path, n) for n in (1, 2, 3)).split("\n")
-                line = next((line for line in cover if proof.ONLY_PROPOSED.search(line) and not proof.DECIDED.search(line)), "")
-                if line:
-                    say("look", "cover", f'"{name}"', f"The first pages of {name} call it a proposal" + ("." if orders else f": \"{' '.join(line.split())[:120]}\""),
-                        "Use the adopted budget, or say in approved_by when this one passed.")
+                for page in (1, 2, 3):
+                    line = next((line for line in _try_page(path, page).splitlines() if proof.ONLY_PROPOSED.search(line) and not proof.DECIDED.search(line)), "")
+                    if line:
+                        by = docs[name].get("approved_by")
+                        note = f"Page {page} mentions a proposal. " + (f"Adoption reported by the contributor: {by}." if by else "Was this the version adopted?")
+                        evidence.setdefault("covers", []).append([note, name, f"Page {page}", f"#page={page}"])
+                        quote = "" if orders or by else f' The heading says “{" ".join(line.split())[:120]}”.'
+                        say("look", "cover", f'"{name}"', note + quote, "Check the adoption vote and any amendments. Give the date and body in approved_by.")
+                        break
         if s.meta.get("year_ends") and s.place != "us":
             _year_end(paths, s.meta["year_ends"], say)
         for n, want in enumerate(result.wants):
             if want.doc in paths:
-                evidence["lines"][n] = _look(want, paths[want.doc], Path(folder), s, say, evidence)
+                evidence["lines"][n] = _look(want, paths[want.doc], Path(folder), s, say, evidence, n)
                 loose = NOT_FINAL.search(evidence["lines"][n])
                 if loose and finals.get((want.place, want.measure, want.category, want.period)) == "final":
                     say("look", "status", want.line, f"The document calls this row \"{loose[0]}\", and the figure says final.", "Use the status provisional, unless the publisher has since closed that year.")
@@ -125,7 +133,7 @@ def check(result: Result) -> dict:
                     "Add the rest to replay.")
         _unproven(result, evidence, say)
         counted = {w.doc for w in result.wants} | {str(d.get("doc")) for r in _replays(s.proof) for d in (r, r.get("codes")) if isinstance(d, dict)} | {k[4] for k in result.values.values()}
-        stood, every = {}, {}
+        stood, every, quoted = {}, {}, {}
         if (paths or docs) and not (result.older or s.id.startswith("us/") or any(f.rule == "private" for f in result.findings)):
             _counted(result, paths, Path(folder), say)
         if not any(f.rule == "private" for f in result.findings):      # Never repeat a name that may be private.
@@ -133,7 +141,8 @@ def check(result: Result) -> dict:
             _entries(s, paths, say, evidence["entries"], quoted)
             _votes(s, paths, say, evidence["entries"])
         if s.entries:
-            _dated(s, paths, say, evidence, every, _rows_of(docs, Path(folder)))
+            words = {e["id"]: (every if e["record"] == "taxes" else quoted).get(e["id"], "") for e in s.entries}
+            _dated(s, paths, say, evidence, words, _rows_of(docs, Path(folder)))
         for name, (says, do) in bare.items():
             if not stood.get(name) or name in counted:
                 say("look", "live", f'"{name}"', says, do)
@@ -239,7 +248,7 @@ def _open(doc, folder, hosts=()):
         return _archived(doc, folder, wanted, hosts) or (None, "look", f"{COULD_NOT}. {_sentence(error)}",
                                                   NO_PROGRAMS)
     except download.TooLarge as error:
-        return None, "look", f"{CANT_READ}. {_sentence(error)}", SECOND_AGENT
+        return None, "look", f"{CANT_READ}. {_sentence(error)}", RECHECK
     except download.DownloadError as error:
         return None, "fix", _sentence(error), "Use the official document's own https address."
     level, away, do = _away(doc["url"], got.url, hosts)
@@ -259,7 +268,7 @@ def _open(doc, folder, hosts=()):
         return None, "look", f"{COULD_NOT}. The site sent a web page instead of the document.", NO_PROGRAMS
     live = documents.kind(got.path) in ("json", "html")
     if live and got.size < 20_000 and re.search(rb"X-Amz-|Signature=", got.path.read_bytes()):
-        return None, "look", f"{CANT_READ}. The address answers with another address that only works for a short time.", SECOND_AGENT
+        return None, "look", f"{CANT_READ}. The address answers with another address that only works for a short time.", RECHECK
     return got.path, "fix", "The document at this address isn't the one with this fingerprint.", (
         "If the publisher replaced it, compare the numbers with the new one. Then put its fingerprint in sha256: " + got.sha256
         + ('. If the address gives a new answer each time, leave sha256 out and say so in "changes"' if live else ""))
@@ -308,7 +317,7 @@ def _link(url, folder, say, evidence, hosts):
 
 # One printed number
 
-def _look(want, path, folder, s, say, evidence):
+def _look(want, path, folder, s, say, evidence, index):
     """The line of the document that holds this number, or '' with a finding that says what is there instead."""
     unit = s.measures[want.measure].get("unit", "")
     try:
@@ -327,7 +336,7 @@ def _look(want, path, folder, s, say, evidence):
             "Say exactly where the number is.")
         return ""
     except documents.CannotRead as error:
-        say("look", "unread", want.line, f"{CANT_READ}. {error}, so {want.printed} for \"{want.says}\" wasn't looked for.", SECOND_AGENT)
+        say("look", "unread", want.line, f"{CANT_READ}. {error}, so {want.printed} for \"{want.says}\" wasn't looked for.", RECHECK)
         return ""
     printed = _loose(value)
     evidence["compared"] += 1
@@ -336,6 +345,7 @@ def _look(want, path, folder, s, say, evidence):
         say("fix", "number", want.line, f"The document has {value[:40]!r} at {proof.spot(want.spot)}, and the proof says it prints {want.printed}.",
             "Open it and copy the number again.")
         return line
+    evidence.setdefault("printed", {})[str(index)] = str(value)[:80]
     _heading(want, " ".join(header), s, say)
     return line[:200]
 
@@ -448,7 +458,7 @@ def _on_page(want, path, spot, s, say, evidence):
     bare = lines[n][start:end]
     unseen = documents.unseen(path, number, bare) if pdf else _unshown(path, bare)
     if unseen is None:
-        say("look", "unseen", want.line, f"The checker couldn't draw page {number}, so nobody knows whether {want.printed} can be seen on it.", SECOND_AGENT)
+        say("look", "unseen", want.line, f"The checker couldn't draw page {number}, so nobody knows whether {want.printed} can be seen on it.", RECHECK)
     elif unseen:
         say("look", "unseen", want.line, f"{want.printed} for \"{want.says}\" can't be seen on {f'page {number}' if pdf else 'that page'}. The file holds it as text that isn't shown, and a program reads it.",
             "Open the document, find the number where it is shown, and point the proof there.")
@@ -810,7 +820,7 @@ def _codes(spec, paths, folder, say) -> dict:
     except documents.NotThere as error:
         why = f"can't be used. {error}"
     except (documents.CannotRead, ValueError) as error:
-        say("look", "replay", '"codes"', f"{CANT_READ}. {error}.", SECOND_AGENT)
+        say("look", "replay", '"codes"', f"{CANT_READ}. {error}.", RECHECK)
         return {}
     say("fix", "replay", '"codes"', f"The document \"{shown_name(spec['codes'].get('doc') if isinstance(spec['codes'], dict) else '')}\" {why}.", 'Correct "codes" in proof.json. It needs "doc", "id_column" and "name_column".')
     return {}
@@ -1035,7 +1045,7 @@ def _replay(spec, path, folder, result, say, codes=()):
         say("fix", "replay", line, f"{error}.", 'Correct "replay" in proof.json.')
         return
     except (documents.CannotRead, ValueError, ArithmeticError) as error:
-        say("look", "replay", line, f"{CANT_READ}. {error}.", SECOND_AGENT)
+        say("look", "replay", line, f"{CANT_READ}. {error}.", RECHECK)
         return
     # A county and a city share a name, and that is fine. One that is matched beside one that isn't may be the wrong one.
     twice = [(label, held) for label, held in labels.items() if label and any(held.values()) and not all(held.values())]
@@ -1202,9 +1212,23 @@ def _dated(s, paths, say, evidence, quoted, row=None):
     from engine import compare
     seen, days = evidence["entries"], compare.dates(s, paths, quoted, row)
     unread = len(s.entries) - seen["read"]
-    by_number = 0 if any(e["record"] == "taxes" for e in s.entries) else seen["found"] + days.same          # A rule's author chose the words that it rests on.
-    evidence["numbers"] = {**evidence["numbers"], "named": evidence["numbers"].get("named", 0) + by_number, "all": evidence["numbers"]["all"] + seen["looked"] + unread + days.all, "compared": evidence["numbers"]["compared"] + seen["found"] + days.same + len(days.other),
-                           "of": "names, dates and numbers"}
+    matched = seen["found"] - len(set(days.unchecked) & set(seen.get("names", []))) + days.same
+    by_number = 0 if any(e["record"] == "taxes" for e in s.entries) else matched
+    numbers = evidence["numbers"]
+    numbers.update(named=numbers.get("named", 0) + by_number, all=numbers["all"] + seen["looked"] + unread + days.all,
+                   compared=numbers["compared"] + matched + len(days.other), of="names, dates and numbers")
+    if days.unchecked:
+        evidence["unmatched"] = days.unchecked
+        numbers["unmatched"] = len(days.unchecked)
+        names = "name" if len(days.unchecked) == 1 else "names"
+        say("look", "seat", None, f"The check could not match {len(days.unchecked)} {names} to their seats and terms.",
+            "Compare the names with the office's list, one seat at a time.", source.shown(s.folder / "entries.csv"))
+    before = published_entries(s.folder) if days.apart else {}
+    for e in days.apart:
+        advice = ("Give the office a separate row. Use council dates only if the document also gives them for that office."
+                  if compare._office(e["title"]).endswith(compare.LEADERS) else "Check the seat and term in this person's own row or profile.")
+        say("look" if before.get(e["id"]) == e else "fix", "seat", e.line, f'{e["id"]}: the document does not show the name, seat and term together.',
+            advice, e.file)
     if days.years:
         say("look", "beside-left", None, f"Nobody has compared the tax year of {len(days.years):,} of the {len(s.entries):,} rules with a document, such as {', '.join(e['id'] for e in days.years[:5])}. Their pages don't say which year they are for.",
             "Copy words that name the year into \"words\" for each rule, from any document of this record, such as this year's notice.", source.shown(s.folder / "entries.csv"))
@@ -1259,7 +1283,7 @@ def _entries(s, paths, say, seen, quoted=()):
             text = _entry_text(path, entries.page(row["where"]))
         except documents.CannotRead as error:
             unread.add(path)
-            say("look", "unread", f'"{row["doc"]}"', f"{CANT_READ}. {error}, so its entries weren't looked for.", SECOND_AGENT)
+            say("look", "unread", f'"{row["doc"]}"', f"{CANT_READ}. {error}, so its entries weren't looked for.", RECHECK)
             continue
         except documents.NotThere as error:
             say("fix", "entry", row.line, f"{error}, and this entry says \"{row['where']}\".", "Say where in the document it is.", row.file)
@@ -1285,7 +1309,8 @@ def _printed_words(s, paths, say, seen):
                 raise documents.CannotRead("The document didn't open")
             found = bool(said) and _has(said, _whole(_entry_text(path, item.get("page"))))
         except documents.CannotRead as error:
-            say("look", "unread", line, f"{CANT_READ}. {error}, so the words that \"{entry}\" rests on weren't looked for.", SECOND_AGENT)
+            path = None
+            say("look", "unread", line, f"{CANT_READ}. {error}, so the words that \"{entry}\" rests on weren't looked for.", RECHECK)
         except documents.NotThere:
             path = path or True
         stood[doc] = stood.get(doc, True) and found
@@ -1326,7 +1351,12 @@ def _seat(row, text, say, seen):
         found = any(set(words) <= set(around) for around in near)
     seen["looked"] += 1
     seen["found"] += found
-    if not found:
+    if found:
+        seen.setdefault("names", []).append(row["id"])
+    else:
+        if words and set(words) <= set(plain) and words not in (["vacant"], ["empty"]):
+            say("look", "entry", row.line, f'The parts of "{row["text"]}" are far apart in {row["doc"]}.', "Check the full name by eye.", row.file)
+            return
         say("fix", "entry", row.line, f"{row['doc']} doesn't have \"{row['text']}\" in it.", "Copy the name as the document prints it.", row.file)
 
 
@@ -1352,7 +1382,7 @@ def _rule(row, text, say, seen, quoted):
         found = any(w and _has(w, whole) for w in (row["id"], row["title"]))
         seen["found"] += found
         if not found:
-            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. The second agent reads both.", row.file)
+            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "Compare the title with the original.", row.file)
 
 
 def _item(row, text, path, say, seen, quoted=""):
@@ -1360,6 +1390,15 @@ def _item(row, text, path, say, seen, quoted=""):
         return _rule(row, text, say, seen, quoted)
     number = entries.page(row["where"])
     spot = f"page {number} of {row['doc']}" if number else row["doc"]
+    if row["record"] == "meetings" and _has(row["where"], _whole(text)):
+        # Even a verbatim date in the minutes can disagree with its own weekday.
+        try:
+            printed = datetime.strptime(row["where"], "%A, %B %d, %Y").date()
+        except ValueError:
+            printed = None
+        if printed and printed.isoformat() == row["date"] and not row["where"].lower().startswith(printed.strftime("%A").lower()):
+            say("look", "meeting-date", row.line, f'{spot} says "{row["where"]}", but {printed} was a {printed:%A}.',
+                "Compare the agenda and meeting notice before choosing the date.", row.file)
     vote = entries.vote(row["text"])
     if vote and number and documents.kind(path) == "pdf":
         _meeting(row, path, say)
@@ -1388,17 +1427,21 @@ def _item(row, text, path, say, seen, quoted=""):
                 f"Write page {other}, if that is this vote. Pages count from the first page of the file.", row.file)
             return
     if missing:
-        level = "fix" if len(missing) < len(names) else "look"
+        # Only a complete list for this vote can contradict an individual name.
+        printed = entries.vote(text[start:end + 2000]) if end else None
+        complete = {side for side, count in (("yes", vote.yes), ("no", vote.no))
+                    if printed and len(printed.names.get(side, [])) == count}
+        level = "fix" if any(side in complete and name in missing for side, name in names) else "look"
         say(level, "entry", row.line, f"Not beside this vote on {spot}: {', '.join(missing)}.", "Read the list of names again, and spell each as the document does.", row.file)
     if gone:
-        level = "fix" if vote and not end and entries.TALLY.search(text) and not missing and names else "look"
-        say(level, "entry", row.line, f"Looked on {spot} for {', '.join(gone)}, and didn't find {'it' if len(gone) == 1 else 'them'}.", "Read it again. If the document says it another way, say how in the pull request.", row.file)
+        # Another motion on the page can have its own count and the same voters.
+        say("look", "entry", row.line, f"Looked on {spot} for {', '.join(gone)}, and didn't find {'it' if len(gone) == 1 else 'them'}.", "Read it again. If the document says it another way, say how in the pull request.", row.file)
     if not vote and not asked and not quoted:
         seen["looked"] += 1
         found = any(w and _has(w, whole) for w in (row["id"], row["title"]))
         seen["found"] += found
         if not found:
-            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "If the title is in your own words, that's fine. The second agent reads both.", row.file)
+            say("look", "entry", row.line, f"Looked on {spot} for the id and the title, and found neither.", "Compare the title with the original.", row.file)
 
 
 MEMBER = re.compile(r"[A-Z]\d{6}|S\d{3}")      # The numbers the House and the Senate use for people.
@@ -1535,7 +1578,7 @@ def settle(result, evidence):
 
 def _mark(folder):
     """Exactly this record: its words, numbers and proof. Only the name of who added it can change without a new read."""
-    digest = hashlib.sha256(b"5" + source.source_id(folder).encode())
+    digest = hashlib.sha256(b"10" + source.source_id(folder).encode())
     try:
         meta = json.loads((folder / "source.json").read_text(encoding="utf-8"))
         words = json.dumps({k: v for k, v in meta.items() if k != "added_by"}, sort_keys=True)

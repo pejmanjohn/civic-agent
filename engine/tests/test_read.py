@@ -739,7 +739,7 @@ class WalkThrough(Reading):
 
     def test_from_the_first_question_to_the_comment(self):
         self.shown = self.civic("read", "id/boise/budget", "--draw", DRAW)
-        self.assertIn("by lot", self.shown)
+        self.assertIn("Nothing will be posted", self.shown)
         self.assertIn("There is no", self.civic("read", "--answer", expect=2))
         self.fill(lambda data: None)
         again = self.civic("read", "--answer")
@@ -855,23 +855,17 @@ class WalkThrough(Reading):
         self.assertEqual(read.judge((read.DESK / "read.md").read_text(), self.source, DRAW)["verdict"], "agrees")
 
     def test_an_answer_can_be_changed_until_it_is_sent(self):
-        from engine import send as out
         self.settled()
-        self.assertIn("nobody hears of anything else you found", self.civic("read", "--answer"))
+        self.assertIn("Nothing was posted", self.civic("read", "--answer"))
         self.assertIn("This read is finished.", self.civic("read", "--answer"))
         first, late = (read.DESK / "read.md").read_text(), "I opened the folder afterwards and one line counts two funds."
         self.fill(lambda data: data.update(cant_tell=[late]))
-        with mock.patch.object(out, "needs", side_effect=AssertionError("It must not get this far.")), mock.patch.dict("os.environ"):
-            read._put("read.json", {**read._desk("read.json"), "practice": False})
-            read.os.environ.pop("CIVIC_OFFLINE", None)
-            self.assertIn("changed after the comment was written", self.civic("read", "--send", expect=2))
         self.assertIn(late, self.civic("read", "--answer"))
         self.assertNotEqual((read.DESK / "read.md").read_text(), first)
         self.assertIn(late, (read.DESK / "read.md").read_text())
         self.fill(lambda data: data["closest"].clear())                # A change that isn't whole leaves no older comment to send.
         self.assertIn('"closest" needs three', self.civic("read", "--answer"))
         self.assertFalse((read.DESK / "read.md").exists())
-        self.assertIn("Nothing is ready to send", self.civic("read", "--send", expect=2))
         read._put("read.json", {**read._desk("read.json"), "stage": "done", "answered": "x", "sent": "https://github.com/x/y#1"})
         self.assertIn("This one was sent: https://github.com/x/y#1", self.civic("read", "--answer"))
 
@@ -935,8 +929,8 @@ class WalkThrough(Reading):
             self.assertEqual((seen["verdict"], seen["left"]), ("words", 0))
 
     def test_without_a_draw_it_is_practice(self):
-        self.assertIn("won't count", self.civic("read"))
-        self.assertIn("won't count", self.civic("read"))
+        self.assertIn("Nothing will be posted", self.civic("read"))
+        self.assertIn("Nothing will be posted", self.civic("read"))
         self.assertIn("A draw is", self.civic("read", "id/boise/budget", "--draw", "../x", expect=2))
         self.assertIn("There is no record at", self.civic("read", "id/boise/nothing", expect=2))
 
@@ -959,55 +953,47 @@ class WalkThrough(Reading):
         self.assertIn("book has 3 pages", said)
         self.assertIn("Give a page number", self.civic("read", "--page", "the one"))
 
-    def finished(self, pull=None, practice=False):
-        s = self.source
-        read.DESK.mkdir()
-        read._put("read.json", {"source": s.id, "draw": DRAW, "practice": practice, "stage": "done", "pull": None, "mark": read.mark(s.folder)})
-        (read.DESK / "read.md").write_text(self.said())
-        if pull:
-            home = read.DESK / "pulls" / str(pull) / "places"
-            read.shutil.copytree(self.places, home)
-            read._put("read.json", {**read._desk("read.json"), "pull": pull})
-
-    def test_sending_posts_once_where_the_workflow_listens(self):
-        from engine import send as out
-        rooms = [{"number": 3, "body": "<!-- civic-today -->"}, {"number": 9, "body": read.ROOM + "\nThis is where"}]
-        for pull, thread in ((None, 9), (231, 231)):
-            asked = []
-
-            def gh(path, method="GET", body=None, raw=False):
-                asked.append((method, path))
-                return rooms if method == "GET" else {"html_url": "https://github.com/x/y#1"}
-            read.shutil.rmtree(read.DESK, ignore_errors=True)
-            self.finished(pull)
-            with mock.patch.dict("os.environ"), mock.patch.object(out, "_gh", gh), mock.patch.object(out, "needs", return_value=({"login": "me"}, [])):
-                self.assertIn("CIVIC_OFFLINE is set", self.civic("read", "--send", expect=2))
-                del read.os.environ["CIVIC_OFFLINE"]
-                self.assertIn("Sent: https://github.com/x/y#1", self.civic("read", "--send"))
-                self.assertIn("sent already", self.civic("read", "--send"))
-            self.assertEqual([a for a in asked if a[0] == "POST"], [("POST", f"repos/{read.github.REPO}/issues/{thread}/comments")])
-
-    def test_nothing_is_sent_that_would_not_count(self):
-        from engine import send as out
-        with mock.patch.dict("os.environ"), mock.patch.object(out, "_gh", side_effect=AssertionError("it was sent")):
-            del read.os.environ["CIVIC_OFFLINE"]
-            self.assertIn("Nothing is ready", self.civic("read", "--send", expect=2))
-            self.finished(practice=True)
-            self.assertIn("practice", self.civic("read", "--send", expect=2))
-            read._put("read.json", {**read._desk("read.json"), "practice": False})
-            with mock.patch.object(out, "needs", return_value=(None, [("A sign-in to GitHub.", ["gh auth login"])])):
-                self.assertIn("gh auth login", self.civic("read", "--send", expect=2))
-            (read.DESK / "read.md").write_text(self.said(rows={0: {"page": ""}}))
-            self.assertIn("It can't count", self.civic("read", "--send", expect=2))
+    def test_read_cannot_post(self):
+        self.assertIn("Nothing was posted", self.civic("read", "--send", expect=2))
 
     def test_no_words_ask_a_person_to_check(self):
-        shown = self.civic("read", "id/boise/budget", "--draw", DRAW) + (source.ROOT / "skills/check-a-source/SKILL.md").read_text()
+        shown = self.civic("read", "id/boise/budget", "--draw", DRAW) + (source.ROOT / "skills/add-a-place/SKILL.md").read_text()
         self.assertNotRegex(shown.lower(), r"by.hand|own eyes|ask the person|show it to|person read")
 
     def test_a_folder_that_changed_in_the_middle(self):
         self.civic("read", "id/boise/budget", "--draw", DRAW)
         self.load(**{"source.json": {**self.meta, "title": "Something else"}})
         self.assertIn("changed since you started", self.civic("read", "--answer", expect=2))
+
+    def test_private_review_pins_each_open_record_and_keeps_the_answers_blind(self):
+        from engine.tests.sample import single
+        self.proof["checks"].append(single("Fire", "Fire", "FY2027", "85,672,244"))
+        self.source = self.load()
+        sha, name = "c" * 40, "id/boise/budget"
+        files = [f"places/{name}/{n}" for n in ("source.json", "proof.json", "figures.csv", "extract.py")]
+        for path in files[:3]:
+            self.web[f"https://github.com/{read.github.REPO}/raw/{sha}/{path}"] = (self.places.parent / path).read_bytes()
+        def get(path):
+            if path.startswith("pulls?"):
+                return [{"number": n, "head": {"sha": sha}, "draft": n == 9} for n in (7, 8, 9)]
+            if path == f"contents/places/{name}?ref={sha}":
+                return [{"path": p, "type": "file"} for p in files]
+            return [{"filename": files[2] if path.startswith("pulls/7/") else "README.md"}]
+        desk = read.DESK / "review/7" / sha
+        with mock.patch.object(read.github, "_get", get), mock.patch.object(read.secrets, "token_hex", return_value=DRAW):
+            first = self.civic("review")
+            self.assertIn("#8", first)
+            self.assertNotIn("#9", first)
+            self.assertIn("questions.txt", first)
+            self.assertFalse(list(desk.rglob("extract.py")))
+            self.shown = (desk / "questions.txt").read_text()
+            self.assertIn("#page=2", self.shown)
+            self.assertNotIn("5,273,584", self.shown)
+            with mock.patch.object(read, "DESK", desk):
+                self.fill(self.numbers)
+            self.civic("review")
+            self.assertIn("Your numbers are the same as ours", (desk / "questions.txt").read_text())
+            self.assertEqual(read.DESK, self.home / "desk")
 
     def test_a_pull_request_is_put_beside_the_clone_and_only_its_small_files(self):
         raw = "https://github.com/x/y/raw/abc/"
@@ -1017,7 +1003,7 @@ class WalkThrough(Reading):
             self.web[raw + name] = (self.places / "id/boise/budget" / name).read_bytes()
         with mock.patch.object(read.github, "_get", return_value=files):
             shown = self.civic("read", "231", "--draw", DRAW)
-        self.assertIn("(id/boise/budget) by lot", shown)
+        self.assertIn("(id/boise/budget) privately", shown)
         home = read.DESK / "pulls/231/places/id/boise/budget"
         self.assertEqual({p.name for p in home.iterdir()}, {"source.json", "proof.json", "figures.csv"})
         for bad in ([{"filename": "places/id/../../x/source.json", "raw_url": raw}], [{"filename": "engine/check.py"}], None):

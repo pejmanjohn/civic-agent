@@ -18,7 +18,7 @@ from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
-from engine import check as rules, councils, github, legislature, records, registry, sets, source
+from engine import check as rules, councils, legislature, records, registry, sets, source
 
 FOLDER = registry.FOLDER / "wanted"
 FIELDS = ("source", "record", "topic", "title", "publisher", "url", "file", "covers", "places", "years", "format", "access", "notes",
@@ -29,7 +29,6 @@ EASY = {"csv": 0, "xlsx": 0, "xls": 0, "api": 1, "html": 2, "portal": 3, "pdf": 
 ORDER = ("budget", "officials", "laws", "meetings", "spending", "audits", "elections", "taxes", "services", "results")
 EASE = {"csv": 1, "xlsx": 1, "xls": 1, "api": 1, "pdf": .5, "html": .5, "portal": .3, "": .5}
 KNOWN = {"opened": 1, "found": .5, "none": .25}
-CHECK = .1          # A second read matters less than a first light
 LARGEST = 20
 EACH = 3
 BEST = 400
@@ -162,15 +161,14 @@ def starts(place) -> dict[str, dict]:
 
 def own(place, record: str, start: dict, page: str, first: int, rank: int, asked: int) -> dict:
     """One missing square of one place."""
-    # Minutes of work, and right every day after that. So it comes before anything that takes an hour. mcp/src/wanted.ts makes the same.
     easy = councils.fills(place.id, record)
     known = "opened" if easy else "found" if page else "none"
-    share = 1 / (1 + councils.EASIEST.index(record) / 10) if easy else 1 / (1 + rank / 2)
+    share = 1 / (1 + rank / 2)
     notes = (f"A program fills this from the place’s own meeting system, now and every day after that. There is no document to look for: ./civic new {place.id}/{record}"
              if easy else start["notes"] + (FOUND if page else ""))
     return {"id": f"{place.id}/{record}", "place": place.id, "record": record, "kind": "load", "title": f"{whose(place.name)} {records.NAMES[record].lower()}",
             "why": start["why"], "lights": 1, "people": place.population or 0, "where": page or registry.own_site(place), "file": "", "format": "",
-            "known": known, "notes": notes, "asked": asked, "score": score(place.population, known, "", first, asked, share), "minutes": (15 if record == "laws" else 5) if easy else sets.MINUTES["document"], **({"easy": True} if easy else {})}
+            "known": known, "notes": notes, "asked": asked, "score": score(place.population, known, "", first, asked, share), "minutes": sets.MINUTES["document"], **({"easy": True} if easy else {})}
 
 
 def confirm(place) -> dict:
@@ -194,6 +192,10 @@ class Lit:
         self.pages |= {(self.ids[p], r): url for p, r, url in db.execute(
             "SELECT c.place,c.record,s.url FROM coverage c JOIN sources s ON s.pk=c.source WHERE c.own='link'")}
         self.places = {p for p, _ in self.filled}
+        for place, card in db.execute("""SELECT id,json FROM cards WHERE instr(json,'"partial"')"""):
+            for record, square in json.loads(card)["squares"].items():
+                if square.get("partial") and not square.get("elsewhere"):
+                    self.filled.discard((place, record))
         self.filled |= {(p, r) for p in registry.RUN_BY for r in records.RECORDS}      # The city runs these. Nobody is asked for their budget.
         self.states = {p.partition("/")[0] for p in self.places}
         self.sources = db.execute("""SELECT s.id,p.id,s.title,s.url,p.state,(SELECT count(DISTINCT place) FROM coverage WHERE source=s.pk AND own='loaded'),
@@ -292,35 +294,13 @@ def asks(row: dict, state) -> str:
     return f"It would add {records.NAMES[record][0].lower() + records.NAMES[record][1:]} for {listed}" + ("." if covers == ["state"] else f" in {state.name}.")
 
 
-def reading(lit: Lit, state: str, ledger, live) -> list[dict]:
-    """Records somebody else should read: the open pull requests a machine has checked, then what is published and never read again."""
-    waiting = [n for n in live.get("now", []) if n.get("step") == "checked" and n.get("pull") and str(n.get("id", "")).partition("/")[0] == state]
-    found = []
-    for n in waiting:
-        place, record = registry.place(n["place"]), n["record"]
-        if place and record in records.NAMES and record != "payments":
-            found.append(check(n["id"], place, record, f"{whose(place.name)} {records.NAMES[record].lower()}",
-                               f"https://github.com/{github.REPO}/pull/{int(n['pull'])}", 1, place.population, .5, n["pull"]))
-    for sid, owner, title, url, home, lights, people in lit.sources:
-        record = source.SOURCE_NAME.fullmatch(sid.rpartition("/")[2])[1]
-        if home == state and record != "payments" and not (ledger and (ledger / "reads" / f"{sid.replace('/', '__')}.jsonl").is_file()):
-            found.append(check(sid, registry.place(owner), record, title, url, lights, people, CHECK, None))
-    return found
-
-
-def check(id, place, record, title, where, lights, people, weight, pull) -> dict:
-    return {"id": id, "place": place.id, "record": record, "kind": "check", "title": title,
-            "why": "Are its numbers what the document says? It is waiting for a second reader.", "lights": lights, "people": people or 0,
-            "where": where, "file": "", "format": "", "known": "opened", "notes": "", "asked": 0, "score": score(people, "opened", "csv", share=weight), "minutes": sets.MINUTES["check"], "pull": pull}
-
-
 def largest(state: str) -> list:
     """The places most people live in. Special districts have no count of people."""
     found = [p for p in registry.places(state).values() if p.active and p.id != state and p.kind != "district" and p.population]
     return sorted(found, key=lambda p: (-p.population, p.id))[:LARGEST]
 
 
-def items(state: str, lit: Lit, ledger=None, live=None, pieces=()) -> list[dict]:
+def items(state: str, lit: Lit, live=None, pieces=()) -> list[dict]:
     """Everything one state still needs, the most useful first."""
     live = live or {}
     asked = {a["id"]: a["times"] for a in live.get("asked", []) if a["times"] >= ENOUGH and a["id"].partition("/")[0] == state}
@@ -338,7 +318,7 @@ def items(state: str, lit: Lit, ledger=None, live=None, pieces=()) -> list[dict]
             if id in found or whole and record in has or not whole and rank >= EACH and id not in asked:
                 continue
             found[id] = own(place, record, start, lit.pages.get((place.id, record), ""), lit.first(place), rank, asked.get(id, 0))
-    return sorted([*found.values(), *reading(lit, state, ledger, live)], key=lambda i: (-i["score"], i["kind"], i["id"]))
+    return sorted(found.values(), key=lambda i: (-i["score"], i["kind"], i["id"]))
 
 
 LAWS = ("Run ./civic check --online {} first. It opens every page and says which of the quoted words are gone. Open those sections, change the entries and quote the new words. "
@@ -373,7 +353,7 @@ def due(lit: Lit, newer=None) -> list[dict]:
 
 def in_set(item: dict, progress) -> dict:
     """The same item with the question it belongs to. A state's file is asked that question about its own state, and says first how many years it takes."""
-    if progress is None or item["kind"] == "check":
+    if progress is None:
         return item
     asks = {} if item["kind"] == "link" or "/" in item["place"] else {"why": progress.set.asks.replace("{place}", registry.place(item["place"]).name)}
     needs = progress.needs(item["id"]) if item["kind"] != "link" else ""
@@ -425,15 +405,11 @@ def loop(lit: Lit, files: list[dict], progress: list[sets.Progress], missing=(),
         else:
             ordered += found
     finds = sorted([*(i for i in files if i.get("row")), *missing], key=lambda i: ("set" not in i, -i["people"], i["id"]))          # What a set waits for is found first.
-    unread = {folder: p.says() for p in reversed(near) for folder in p.unread}
     updates = [i for i in due(lit, newer) if i["id"] not in waits()]
     return {"first": before_all, "sets": ordered, "files": sorted((i for i in ready.values() if i["id"] not in taken), key=wide), "finds": finds,
             # A date alone isn't a reason to come before a question that is almost answered.
             "due": [i for i in updates if not i["next"]], "dated": [i for i in updates if i["next"]],
-            "confirms": [p.id for p in sorted((p for p in map(registry.place, sets.confirmable()) if p and p.active), key=lambda p: (-(p.population or 0), p.id)) if (p.id, "laws") not in lit.filled],
-            # A set grows with every record in it that somebody reads.
-            "reads": sorted((add(i, set=unread.get(i["id"])) for i in files if i["kind"] == "check" and not i["pull"]),
-                            key=lambda i: (i.get("set", {}).get("id") != top, i["set"]["of"] - i["set"]["have"] if "set" in i else 1000, -i["people"], i["id"]))[:BEST]}
+            "confirms": [p.id for p in sorted((p for p in map(registry.place, sets.confirmable()) if p and p.active), key=lambda p: (-(p.population or 0), p.id)) if (p.id, "laws") not in lit.filled]}
 
 
 def _live(path) -> dict:
@@ -479,18 +455,17 @@ def council_systems() -> tuple[dict[str, str], set[str]]:
     return whose, services
 
 
-def write(build: Path, ledger=None, live=None) -> None:
-    """`ledger` is a folder with the reads people did. `live` is a saved copy of civic.sh/live.json, for what is waiting and what people asked for."""
+def write(build: Path, live=None) -> None:
     said, best = _live(live), []
     folder = build / "site" / "wanted"
     folder.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(f"file:{build / 'us.db'}?mode=ro", uri=True)) as db:
         lit = Lit(db)
     encode = lambda found: json.dumps(found, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-    listed, ledger = [r for state in registry.states() for r in rows(state)], Path(ledger) if ledger else None
+    listed = [r for state in registry.states() for r in rows(state)]
     made = {id: done for state in registry.states() for id, done in closed(state, said.get("seen") or {}).items()}
     lines = {r["source"]: r for r in listed}
-    progress = [sets.Progress(s, made, ledger, lines) for s in sets.load(listed)]
+    progress = [sets.Progress(s, made, lines) for s in sets.load(listed)]
     pieces = {}
     for p in sorted(progress, key=lambda p: (p.set.id == sets.first(), len(p.done) - len(p.set.pieces))):          # In two sets, the one nearest to done is said, or the one on top.
         pieces |= {id: p for id in p.set.pieces}
@@ -498,12 +473,12 @@ def write(build: Path, ledger=None, live=None) -> None:
     for state in registry.states():
         if state != "us":
             short = [longer(id, p, lit) for id, p in pieces.items() if id in p.short and p.inside[id].partition("/")[0] == state and p.inside[id] not in waits()]
-            found = [in_set(i, pieces.get(i["id"])) for i in [*short, *items(state, lit, ledger, said, pieces)]]
+            found = [in_set(i, pieces.get(i["id"])) for i in [*short, *items(state, lit, said, pieces)]]
             missing += unlisted(state, {p.set.id: p for p in progress}) if state != "tribes" else []
             (folder / f"{state}.json").write_text(encode(found), encoding="utf-8")
             count += len(found)
             best += found[:BEST]
-            files += [i for i in found if i["id"] in lines or i["kind"] in ("check", "update")]
+            files += [i for i in found if i["id"] in lines or i["kind"] == "update"]
     # What POST /send needs to tell a place's own website from anybody's. engine/check.py keeps the same rule.
     whose, services = council_systems()
     (folder / "hosts.json").write_text(encode({"shared": sorted(rules.shared_hosts()), "documents": sorted({*document_hosts(), *services})}), encoding="utf-8")
@@ -513,6 +488,10 @@ def write(build: Path, ledger=None, live=None) -> None:
     best.sort(key=lambda i: (-i["score"], i["kind"], i["id"]))
     (folder / "us.json").write_text(encode(best[:BEST]), encoding="utf-8")
     index = loop(lit, files, progress, missing, said.get("newer"))
+    # Keep useful work for the next person even when every state file is taken.
+    reserved = {i["id"] for i in index["first"] + index["sets"] + index["files"]}
+    towns = [i for i in best if "/" in i["place"] and i["kind"] == "load" and i["record"] in ("officials", "budget", "taxes") and i["id"] not in reserved]
+    index["files"] += towns[:BEST]
     shutil.rmtree(folder / "keep", ignore_errors=True)
     (folder / "keep").mkdir()
     (folder / "keep" / "index.json").write_text(encode(index), encoding="utf-8")

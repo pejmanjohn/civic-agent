@@ -61,6 +61,8 @@ const KINDS = [
 ] as const;
 /** One of Washington's sources, from the older data. The map's own list of cities has no folder, because no number comes from it. */
 export function fromWashington(s: Source): Doc {
+  const local = s.id.split('/').length > 2 && find(s.id);
+  if (local) return fromFolder(local);
   const me = about(s.id), folder = find(s.id), back = reach(s), known = problems(s.id), kind = s.url.match(/\.(pdf|xlsx?|csv|txt)(?=\?|$)/i)?.[1];
   return {
     id: s.id, path: s.id === 'wa/payments' ? '/wa/sources/payments' : `/${s.id}`, kinds: folder ? kindsOf(folder.meta.records) : [], title: s.title, publisher: s.publisher, url: s.url, file: kind?.toUpperCase().replace(/XLSX?/, 'Excel'),

@@ -84,6 +84,7 @@ class Result:
     wants: list = field(default_factory=list)
     changes: list = field(default_factory=list)
     values: dict = field(default_factory=dict)
+    answers: list = field(default_factory=list)
     older: bool = False
     numbers: dict = field(default_factory=lambda: {"all": 0, "compared": 0, "of": "numbers"})      # Filled by check --online.
 
@@ -111,9 +112,9 @@ def _older() -> dict[str, str]:
     return {name: mark for mark, name in pairs}
 
 
-def check(folder: Path, others: dict | None = None, today: date | None = None) -> Result:
+def check(folder: Path, others: dict | None = None, today: date | None = None, contribution=False) -> Result:
     """Everything that can be checked in this folder. `others` is what every other folder says about itself."""
-    return _Checker(Path(folder), others, today or date.today()).run()
+    return _Checker(Path(folder), others, today or date.today()).run(contribution)
 
 
 def pairs(result: Result, fetch=False):
@@ -136,7 +137,7 @@ class _Checker:
         self.place = None
         self.corrected = {}
 
-    def run(self) -> Result:
+    def run(self, contribution=False) -> Result:
         done = self.result
         try:
             self._files()
@@ -162,6 +163,7 @@ class _Checker:
             self._headline()
             self._proof()
             self._changes()
+            self._examples(contribution)
             self._beside()
             self._years()
             if not done.fixes and (not self.trusted or self.older and done.changes):
@@ -264,6 +266,49 @@ class _Checker:
 
     # source.json
 
+    def _examples(self, required):
+        cases = self.source.proof.get("examples") or []
+        if required:
+            if not self.result.figures and not self.source.entries:
+                self.fix("examples", self.json, None, "A link alone gives no answer.", "Add figures or dated items from the document.")
+                return
+            if not (str(self.meta.get("updates") or "").strip() or self.meta.get("next")) or not str(self.meta.get("watch") or "").strip():
+                self.fix("examples", self.json, None, 'Say when to look again in "updates" or "next", and what could mislead someone in "watch".', "See docs/format.md.")
+        if not cases and not required:
+            return
+        file = source.shown(self.folder / "proof.json")
+        def wrong(says):
+            self.fix("examples", file, None, says, 'See "examples" in docs/format.md. With an older copy, start again at https://civic.sh/start.')
+        if not isinstance(cases, list) or not all(isinstance(c, dict) and all(isinstance(v, str) for v in c.values()) for c in cases) or len(cases) not in (3, 4) or sum("answer" not in c for c in cases) != 1:
+            return wrong("Give two or three questions with answers and one without an answer.")
+        seen, asked = set(), set()
+        for i, case in enumerate(cases, 1):
+            ask, answer = case.get("ask") or "", case.get("answer")
+            self._words(file, "ask", ask, 160)
+            if not ask.strip().endswith("?") or ask.strip().casefold() in asked or "answer" in case and not (answer or "").strip():
+                return wrong("Each example needs a different question. Leave out answer only for the one that has none.")
+            asked.add(ask.strip().casefold())
+            if "entry" in case:
+                field = case.get("field") or "text"
+                if field not in ("text", "date", "until", "title", "status") or not case["entry"] or set(case) - {"ask", "answer", "entry", "field"}:
+                    return wrong("For a dated item give its entry id and the field you want.")
+                hits = [r[field] for r in self.source.entries if r["id"] == case["entry"] and r[field]]
+                key = case["entry"], field
+            else:
+                if not case.get("measure") or not case.get("period") or "field" in case:
+                    return wrong("For a figure give its measure and period.")
+                key = case.get("place") or self.source.place, case["measure"], case.get("category") or "", case["period"]
+                hits = [v[0] for (p, m, c, _, year), v in self.result.values.items() if (p, m, c, year) == key]
+            if key in seen:
+                return wrong("Ask about a different row or field in each example.")
+            seen.add(key)
+            if answer:
+                self._words(file, "answer", answer, 350, officials=self.source.record == "officials")
+            if hits != ([] if answer is None else [answer]):
+                wrong(f"Example {i} does not give that result. Check the exact row and year.")
+            else:
+                self.result.answers.append(f"{ask} {answer or 'No answer in this record.'}")
+
     def _about(self):
         meta = self.meta
         for name in NEEDED:
@@ -273,7 +318,7 @@ class _Checker:
             for name in sorted(set(_extras(data, source.SHAPES[file]))) if not self.trusted else ():
                 self.fix("source-extra", source.shown(self.folder / file), source.line_of(self.folder / file, f'"{name}"'),
                          f'"{name}" isn\'t a field in docs/format.md, so nobody would check what it says.', "Check its spelling, or take it out.")
-        for name in ("title", "publisher", "covers", "leaves_out", "updates", "license", "beside", "none"):
+        for name in ("title", "publisher", "covers", "leaves_out", "updates", "watch", "license", "beside", "none"):
             if meta.get(name):
                 self._words(self.json, name, meta[name], LENGTHS.get(name, 200))
         self._address_text("url", meta.get("url"), *self.in_source('"url"'))
@@ -281,6 +326,8 @@ class _Checker:
         if not isinstance(said, list):
             self.fix("source", *self.in_source('"records"'), '"records" has to be a list, such as ["budget"].', "")
             said = []
+        if set(meta.get("partial") or ()) - set(said):
+            self.fix("source", *self.in_source('"partial"'), '"partial" names a record outside "records".', "List only records this source fills in part.")
         for name in said:
             if name not in records.NAMES:
                 self.fix("source", *self.in_source('"records"'), f'"{name}" isn\'t one of the twelve records.',
@@ -1968,18 +2015,18 @@ def scope(files: list[str]) -> tuple[list[str], list[Finding]]:
     return sorted(found), findings
 
 
-def many(folders: list[Path], processes: int = 4) -> list[Result]:
+def many(folders: list[Path], processes: int = 4, contributions=frozenset()) -> list[Result]:
     """Check many folders side by side, the largest first."""
     others = survey()
     size = {f: sum(p.stat().st_size for p in source.figure_files(f)) for f in folders}
     ordered = sorted(folders, key=size.get, reverse=True)
     if len(folders) < 4 or processes < 2:
-        return [_light(check(f, others)) for f in folders]
+        return [_light(check(f, others, contribution=f in contributions)) for f in folders]
     from concurrent.futures import ProcessPoolExecutor
     from multiprocessing import get_context
     # "spawn" on every computer. From Python 3.14 on, Linux would talk to its helpers through a Unix socket, and engine/fence.py lets none open.
     with ProcessPoolExecutor(processes, get_context("spawn"), _share, (others,)) as pool:
-        done = dict(zip(ordered, pool.map(_one, ordered)))
+        done = dict(zip(ordered, pool.map(_one, ordered, (f in contributions for f in ordered))))
     return [done[f] for f in folders]
 
 
@@ -1988,8 +2035,8 @@ def _share(others):
     _others = others
 
 
-def _one(folder):
-    return _light(check(folder, _others))
+def _one(folder, contribution=False):
+    return _light(check(folder, _others, contribution=contribution))
 
 
 def _light(result):

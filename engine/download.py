@@ -115,11 +115,17 @@ def _robots(host):
     return rules
 
 
+def allowed(rules, url):
+    agents = (AGENT, "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+              "Google-Extended", "CCBot", "PerplexityBot", "Amazonbot", "Meta-ExternalAgent", "Applebot-Extended", "Bytespider")
+    return all(rules.can_fetch(agent, url) for agent in agents)
+
+
 def read(url: str, into: Path, limit: int = BIGGEST, seconds: float = SECONDS, waits: int = 0) -> Opened:
     """fetch(), for a page somebody named in a source. A site that asks programs to stay away is left alone,
     and a large document may take longer, as long as it keeps arriving. `waits` is how often we may do as a site says that wants a pause."""
     rules = None if address_problem(url) else _robots(urlsplit(url).hostname)
-    if rules and not rules.can_fetch(AGENT, url):
+    if rules and not allowed(rules, url):
         raise CouldNotOpen("this site asks programs not to read it")
     host = urlsplit(url).hostname
     for _ in range(waits):

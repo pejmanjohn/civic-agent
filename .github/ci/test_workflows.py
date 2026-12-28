@@ -85,6 +85,39 @@ class Workflows(unittest.TestCase):
                 report.unpack(archive(files))
         self.assertEqual(report.unpack(archive({"report.json": json.dumps(doc)})), doc)
 
+    def test_text_stays_in_its_cell_and_links_stay_in_open_documents(self):
+        doc = document()
+        item = doc["sources"][0]
+        item.update(official=[["book", "https://example.gov/book.pdf", "original"]], opened=["book"],
+                    examples=[["Police?", "book", "Page 1", "#page=1"]], spots=[["Police", "book", "Page 1", "#page=1"]])
+        self.assertIn('href="https://example.gov/book.pdf#page=1"', report.render(report.validate(doc), True)[0])
+        item["spots"].append(["Not matched by the program. Mayor, Pat Jones", "book", "Page 2", "#page=2"])
+        shown = report.render(report.validate(doc), True)[0]
+        self.assertLess(shown.index("Pat Jones"), shown.index("Police?"))
+        self.assertIn('href="https://example.gov/book.pdf#page=2"', shown)
+        for key, bad in (("opened", []), ("official", [["book", "file:///etc", ""]]), ("spots", [["x", "other", "", ""]])):
+            with self.assertRaises(ValueError):
+                report.validate(dict(doc, sources=[{**item, key: bad}]))
+        with self.assertRaises(ValueError):
+            report.validate(dict(doc, sources=[dict(item, facts=dict(item["facts"], reads="-->"))]))
+        attack = '--> <b>mention</b>'
+        self.assertEqual(json.loads(report.FACTS.fullmatch(report.comment({"x": attack}))[1])["x"], attack)
+        def check_fields(value):
+            for key in list(value) if isinstance(value, dict) else range(len(value)):
+                old = value[key]
+                if isinstance(old, (dict, list)):
+                    check_fields(old)
+                elif isinstance(old, str):
+                    value[key] = attack
+                    try:
+                        report.validate(doc)
+                    except ValueError:
+                        pass
+                    else:
+                        self.assertNotIn(attack, report.render(doc, True)[0])
+                    value[key] = old
+        check_fields(doc)
+
     def test_render(self):
         data = document()
         data["sources"][0]["words"] = [["covers", "\x60\x60\x60\n</code>@person <https://example.gov>\u202e#42"]]

@@ -2,22 +2,22 @@
 
 civic.sh is an open record of what cities, counties, school districts and states decide, spend and get done. Every one of them in the United States has an address here, such as `id/riverton`, with twelve squares, one for each kind of record. People and their agents fill them, one folder at a time.
 
-You are probably here because a person asked you to add their town. Run `./civic next "<their town>"`, tell them the first thing it says, and follow [skills/add-a-place/SKILL.md](skills/add-a-place/SKILL.md). If they asked you to keep going until they stop you, follow [skills/keep-going/SKILL.md](skills/keep-going/SKILL.md). Riverton, Idaho, is made up. It stands for your place in every example here.
+You are probably here because a person asked you to add their town. Keep any work you have already started. Otherwise run `./civic next --build "<their town>"`, or `./civic next --build` if they named none, and follow [skills/add-a-place/SKILL.md](skills/add-a-place/SKILL.md). If they asked you to keep going until they stop you, follow [skills/keep-going/SKILL.md](skills/keep-going/SKILL.md). Riverton, Idaho, is made up. It stands for your place in every example here.
 
-**Council members, meetings or votes?** Run `./civic new <place>/laws` first (or `officials`, or `meetings`). For hundreds of cities a program fills the folder by itself and tells you the little that is left. Then you need no other page than this one.
+**Council members, meetings or votes?** Run `./civic new <place>/laws` first (or `officials`, or `meetings`). For hundreds of cities a program fills the folder by itself and tells you the little that is left. Check it against the original and add the questions from the guide.
 
 - **The folder is the address.** Riverton's budget lives in `places/id/riverton/budget/` and appears at `civic.sh/id/riverton/budget`. Its name starts with its record: `officials` `meetings` `laws` `elections`, `budget` `spending` `taxes` `payments`, `services` `results` `audits` `lawsuits`.
 - **One pull request adds one source, in one new folder.** The map, the lists and the pages are all worked out from the folders, so you never edit those, or anyone else's folder.
-- **Every number comes from the official document,** and `proof.json` says where on the page it is. A folder with only `source.json`, pointing at the official record, already helps.
-- **The person looks and says yes, and you do all the work.** Nothing is public until `./civic send` has `--yes`. Only then do they need a free GitHub account. Their GitHub name shows on what they add, unless they'd rather not.
+- **Every number comes from the official document,** and `proof.json` says where on the page it is. Even a partial record needs figures or dated items.
+- **Show the answers and sources before asking once to post.** Use `./civic next --show` for all the finished records. Post only the ones they chose. Only then do they need a free GitHub account. Their GitHub name shows on what they add, unless they'd rather not.
 
 `./civic` needs Python 3.9 or newer, no keys and no installs. Each command ends by saying what to run next:
 
 ```
-./civic look "riverton, idaho"        one record for you to add, and what would be posted. Posts nothing
+./civic next --build "riverton, idaho"    work through the available gaps
 ./civic ready                         is this computer set up, and how to fix it if not
 ./civic show riverton                 what is here, what is missing, where to look
-./civic new id/riverton/budget        start the folder. --numbers or --entries for more than a link
+./civic new id/riverton/budget        start the folder. Use --numbers or --entries
 ./civic match id/riverton-county/taxes rates.csv    which place each row of a big table is about
 ./civic check --online id/riverton/budget    opens the documents and finds each number, count and name
 ./civic preview id/riverton           the page as it will look
@@ -29,9 +29,9 @@ You are probably here because a person asked you to add their town. Run `./civic
 
 - take a number from memory, a news story, Wikipedia, another AI or a private data site
 - estimate, fill a gap, or pick one of two totals when the document doesn't explain why they differ. Off by one in the last digit is rounding, and that is fine
-- name a private person, or add a `payments` record. Those lists hold private people's names, so maintainers add them. Offer to send the link instead
+- name a private person, or add a `payments` record. Those lists hold private people's names, so maintainers add them. Take another record instead
 - say why something happened, who is to blame, or how to vote, or write for or against a candidate or a ballot measure
-- get around a login, a CAPTCHA, a `robots.txt` that says no, or a site that refuses automated access. Only the publisher's own written invitation to that exact address counts more than a `robots.txt`: see [docs/format.md](docs/format.md)
+- get around a login, a CAPTCHA, a `robots.txt` that says no, or a site that refuses automated access. Respect rules naming AI crawlers too. Try another official source or run `./civic next --another`
 - change a check, a workflow, shared code, or another place's folder so that your work passes
 - hide that an agent did the work, or answer for the person
 
@@ -48,6 +48,5 @@ A resident who has never read a budget understands the title, the labels and wha
 ## Working on something else
 
 - A state's file about many places: [docs/table.md](docs/table.md). The exact file format: [docs/format.md](docs/format.md)
-- Somebody else's record to read: [skills/check-a-source/SKILL.md](skills/check-a-source/SKILL.md)
 - One wrong number: anyone may fix it, whoever added the folder. Change the row, and add a line to `corrections.csv` saying what it was, what it is now, and where the document says so
 - The engine, the site or the MCP: [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue first

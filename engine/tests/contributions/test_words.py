@@ -98,7 +98,7 @@ class Sentences(PullRequest):
     def test_a_side_taken_in_the_last_of_many_votes(self):
         votes = [{"id": f"2026-{n}", "title": "Adopt the 2027 budget"} for n in range(280, 311)] + [{"id": "2026-311", "title": "Adopt the 2027 budget, against what families asked for"}]
         got = self.send(council(self, votes))
-        self.shown(got, "This report is shortened")
+        self.shown(got, "Not shown here", "cannot judge the wording")
 
 
 class Orders(PullRequest):

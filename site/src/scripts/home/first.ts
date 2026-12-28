@@ -1,3 +1,4 @@
+import { promptFor } from '../../country/words.ts';
 /* The home page: the box, the answer somebody asked for, and the reader's own state on the map. The state comes from /where,
    which reads what Cloudflare attached to the request. Nothing is kept, here or there. */
 import { answerHtml, choices, nextHtml, type Answer } from '../../country/answer.ts';
@@ -145,8 +146,8 @@ onLeaving(() => {
 /* ---------- the box ---------- */
 const go = document.querySelector<HTMLButtonElement>('#go')!;
 /* The place somebody asked about goes into the line for a town. What they typed never does. */
-const line = document.querySelector('#prompt')!, was = line.textContent!;
-function fill(name: string) { line.textContent = was.replace('my town', name || 'my town'); }
+const line = document.querySelector('#prompt')!;
+function fill(name: string) { line.textContent = promptFor(name); }
 const idle = go.textContent!;
 const asking = askbox(input, {
   asked,

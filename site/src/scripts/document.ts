@@ -3,7 +3,7 @@ import type { Live } from '../country/live.ts';
 
 if (document.querySelector('#your-place')) import('./find-place.ts');
 
-const box = document.querySelector<HTMLElement>('[data-story]'), SAY = [['started', 'An agent took it on'], ['sent', 'Sent in'], ['checked', 'Found on the page by a machine'], ['read', 'Read by a second agent'], ['merged', 'Accepted'], ['on', 'On the map']] as const;
+const box = document.querySelector<HTMLElement>('[data-story]'), SAY = [['started', 'An agent took it on'], ['sent', 'Sent in'], ['checked', 'Found on the page by a machine'], ['merged', 'Accepted'], ['on', 'On the map']] as const;
 if (box) fetch('/live.json').then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
   const n = live?.new.find((x) => x.id === box.dataset.story), steps = SAY.flatMap(([k, says]) => { const at = n?.steps[k]; return at ? [{ says, at: new Date(at) }] : []; });
   if (!n || steps.length < 3) return;

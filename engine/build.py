@@ -352,6 +352,10 @@ def catalog(db, item, ids, heads):
         db.executemany("INSERT INTO members VALUES (?,?,?,?,?,?)", (
             (key, r["member"], r["period"], r["name"], ids[r["place"]], r["seat"]) for r in source.members(item.folder)))
         db.executemany("INSERT INTO words VALUES (?,?,?,?,?)", ((key, r["bill"], r["period"], r["parts"], r["words"]) for r in source.words(item.folder)))
+    if not national:
+        for pk, record in spans:
+            flag = pk, record, "partial"
+            heads[flag] = heads.get(flag, True) and item.partial(record)
     for record in m["records"]:
         db.execute("INSERT INTO links VALUES (?,?,?,?,?)",
                    (owner, record, key, m.get("none", ""), m.get("see", "")))
@@ -413,6 +417,8 @@ def cards(db, places, heads):
                     square["elsewhere"] = elsewhere
             current, group = next(groups, (None, ()))
             for record, square in squares.items():
+                if heads.get((i, record, "partial")):
+                    square["partial"] = True
                 if square.get("own") == "loaded" and (i, record) in heads:
                     _, period, question, answer, sid = heads[i, record]
                     square["say"] = dict((dict(question=question, answer=answer) if isinstance(answer, str) else
@@ -715,7 +721,7 @@ def build(state=None, release=False):
     finally:
         pool.shutdown(cancel_futures=True)
     # The export removes files it didn't write, so these come last.
-    wanted.write(BUILD, os.environ.get("CIVIC_LEDGER"), os.environ.get("CIVIC_LIVE_JSON"))
+    wanted.write(BUILD, os.environ.get("CIVIC_LIVE_JSON"))
     said("Done")
 
 

@@ -1,6 +1,5 @@
 """Every command a guide shows is one ./civic takes, and the first page stays short and plain."""
 import io
-import json
 import re
 import shlex
 import unittest
@@ -11,7 +10,7 @@ from engine import cli, session
 
 ROOT = Path(__file__).resolve().parents[2]
 START, ADD, KEEP = "docs/start.md", "skills/add-a-place/SKILL.md", "skills/keep-going/SKILL.md"
-GUIDES = (START, ADD, KEEP, "AGENTS.md", "README.md", "CONTRIBUTING.md", "skills/check-a-source/SKILL.md", "docs/keep-going.md", "docs/table.md")
+GUIDES = (START, ADD, KEEP, "AGENTS.md", "README.md", "CONTRIBUTING.md", "docs/keep-going.md", "docs/table.md")
 STANDS_FOR = {
     "<source or pull request>": "id/boise/budget", "<the letters you were given>": "a1b2c3","<place>/<record>": "id/boise/budget", "<place>": "id/boise", "<record>": "id/boise/budget", "<file>": "book.pdf", "<the token in take>": "k3v", "<pull request number>": "7", "…": ""}
 
@@ -56,49 +55,22 @@ class Guides(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)[\u2013\u2014]|accountab|transparen|watchdog|taxpayer|democra|turn on your town", guide)
 
     def test_an_agent_that_reads_only_the_beginning_has_every_step(self):
-        """Codex cut this page after 3,000 bytes, five times out of five, and then nobody was asked if the address may be sent."""
-        text = (ROOT / START).read_text(encoding="utf-8").replace("{commit}", "a" * 40).replace("{date}", "September 30, 2026")
-        agent, person = text.split("## For you")
-        self.assertLessEqual(len(agent.encode()), 2500)
-        self.assertEqual(re.findall(r"(?m)^(\d)\. ", agent), list("123456"))
-        self.assertIn('Then always ask what "ask" says.', agent)
-        self.assertNotRegex(person, r"(?m)^\d\. ")
-        # What each step names is what the server answers to a look (forThem in mcp/src/next.ts).
-        server = (ROOT / "mcp/src/next.ts").read_text(encoding="utf-8")
-        for name in ("one_of_these", "or_one_of_these", "ask", "after_a_yes", "or_they_paste_it"):
-            self.assertIn(f'"{name}"', agent)
-            self.assertRegex(server, rf"\b{name}[:,]")
-        # The second question is the same one in both, and the yes to the first is over when the address is sent.
-        self.assertIn(re.search(r'wholeRecord = "(.+?)";', server)[1].replace("’", "'"), agent)
-        self.assertLess(agent.index("and stop. That yes was for this address and nothing else."), agent.index("6. You may ask one more thing:"))
-
-    def test_somebody_who_looks_before_they_paste_finds_four_answers(self):
-        """A browser shows this page as plain text, so nothing in it may need drawing. Nine readers wouldn't paste a line that runs a stranger's program, so the first step runs none."""
         text = (ROOT / START).read_text(encoding="utf-8")
-        self.assertIn('If you are a person, read "For you" below. Nothing is sent before you say yes.', text[:200])
-        agent, person = text.split("## For you")
-        first, then = person.split("After that it asks you, one step at a time.")
-        for words in ("- What it runs: nothing.", "- What it reads: ", "- How long: ", "- What is sent: nothing before your yes. You need no account."):
-            self.assertIn(words, first)
-        self.assertNotRegex(first, r"\./civic|github\.com|\{commit\}")
-        give, make = then.split("- Make the record.")
-        self.assertIn("nothing about you", give)
-        self.assertIn("Everybody sees the website at once, and the whole address when it's clear whose it is.", give)
-        self.assertIn("so look at it before you say yes", give)
-        self.assertIn("Nothing of ours runs on your computer, and you need no account.", give)
-        self.assertIn("Only after another yes is it posted", make)
-        look, send, run = re.split(r"(?m)^[56]\. ", agent)
-        for before in (look, send):
-            self.assertNotRegex(before, r"\./civic|git clone")
-        self.assertIn("Never send one that you guessed, or one with something private in it", send)
-        self.assertIn("If there is a quote, a space, a backslash or a $ in the address", send, "A stranger's page writes it, and it goes into a shell.")
-        self.assertNotIn('"on"', send, "The question speaks of one address.")
-        self.assertEqual(re.findall(r"https://civic\.sh/next\S*[^\s.]", look), ["https://civic.sh/next?look=1&for=eugene,+oregon", "https://civic.sh/next?look=1&for=schools+in+eugene,+oregon"], "A look holds nothing.")
-        given = json.loads(re.search(r"-d '(\{.*?\})'", send)[1])
-        self.assertEqual(sorted(given), ["link", "place", "record"])
-        self.assertIn("Run nothing of ours before they say yes to that.", run)
-        self.assertNotRegex(text, r"\*\*|```|\]\(|(?m:^\|)")
-        self.assertEqual((make.count("{commit}"), run.count("{commit}"), text.count("{commit}"), text.count("{date}")), (1, 2, 3, 1))            # site/src/pages/[page].md.ts fills them in.
+        page = text.replace("{commit}", "a" * 40).replace("{date}", "September 30, 2026")
+        self.assertLessEqual(len(page.encode()), 2500)
+        self.assertIn("curl -fsSL https://civic.sh/start", page.splitlines()[0])
+        self.assertEqual(re.findall(r"(?m)^(\d)\. ", page), list("123456"))
+        steps = ("git clone", "git fetch --depth 1 origin", "./civic next", "AI plan", "free GitHub account", ADD, "amendments",
+                 "./civic next --failed", "./civic check --online", "./civic report", "Show the answers", "ask once", "campaign", "Only after their yes")
+        self.assertEqual(sorted(steps, key=page.index), list(steps))
+        self.assertNotIn("/send", page)
+        self.assertEqual((text.count("{commit}"), text.count("{date}")), (3, 1))
+
+    def test_the_agent_reopens_the_final_document_and_tries_to_disprove_the_record(self):
+        text = (ROOT / ADD).read_text(encoding="utf-8")
+        for words in ("signed ordinance", "amendments", "proposed", "Reopen the original", "by position", "swapped seats", "sheet and cell",
+                      "leaves_out", "watch", "examples", "must get no answer", "a minute", "AI crawlers", "next --failed"):
+            self.assertIn(words, text)
 
     def test_keep_going_has_a_page_of_its_own(self):
         """Six readers of /start took its one yes for theirs."""
@@ -106,7 +78,7 @@ class Guides(unittest.TestCase):
         self.assertNotIn("250,000", start)
         for words in ("https://civic.sh/start", "You see the first record before it goes out.", "each next one is posted without asking you again", "you can't erase it", KEEP):
             self.assertIn(words, keep)
-        for number in ("250,000", "60,000"):            # The ones the loop says, too.
+        for number in ("250,000",):            # The ones the loop says, too.
             self.assertTrue(number in keep and number in session.TELL[0])
         self.assertEqual((keep.count("{commit}"), keep.count("{date}")), (3, 1))
 
@@ -116,8 +88,8 @@ class Guides(unittest.TestCase):
 
     def test_one_question_holds_the_choice_and_both_skills_say_how_to_undo(self):
         add, keep = ((ROOT / name).read_text(encoding="utf-8") for name in (ADD, KEEP))
-        self.assertIn('say "send it when it\'s ready"', add)
-        self.assertIn("nothing leaves this computer until they have seen it and said so", add)
+        self.assertLess(add.index("Show the answers"), add.index("Which should I post"))
+        self.assertLess(add.index("Only after their yes"), add.index("--yes --job"))
         self.assertTrue(all("--withdraw`" in text for text in (add, keep)))
 
     def test_the_start_page_leads_to_both(self):

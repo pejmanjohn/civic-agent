@@ -12,11 +12,11 @@ async function next(path, ip = `10.1.${(address >> 8) & 255}.${address++ & 255}`
   return { status: response.status, headers: response.headers, ...(await response.json()) };
 }
 const item =
-  "id place record kind title why lights people where file format known notes asked score minutes held_until token".split(
+  "id place record kind title why lights people where file format known notes asked score held_until token".split(
     " ",
   );
 /** What an item has when there is something to say. */
-const sometimes = "topic key table number totals like rev row set tried pull next".split(" ");
+const sometimes = "minutes topic key table number totals like rev row set tried pull next".split(" ");
 
 test("one place gets one record, held for 15 minutes, and the same token gets it again", async () => {
   const got = await next("/next?for=eugene,+oregon");
@@ -87,11 +87,8 @@ test("anywhere, a state, and something to read", async () => {
   assert.equal(state.place.id, "oh");
   assert.match(state.take.id, /^oh\//);
   const read = await next("/next?for=boise,+idaho&kind=check");
-  assert.deepEqual([read.take.id, read.take.kind], ["id/boise/budget", "check"]);
-  assert.equal(
-    read.then,
-    `Clone the project and run: ./civic read id/boise/budget --token ${read.take.token}`,
-  );
+  assert.equal(read.take, null);
+  assert.match(read.say, /start/);
   assert.equal((await fetch(new URL("/next", base), { method: "POST" })).status, 405);
 });
 test("one address gets two new holds a minute, still gets an answer, and is not written down", async () => {
@@ -281,4 +278,37 @@ test("450 people with no place in mind get 450 things, more than the country's l
   db.close();
   const { got } = await everybody(Array(450).fill("/next"));
   assert.equal(new Set(got.map((g) => g.take.id)).size, 450);
+});
+
+test("one town reserves all free local records, resumes, then releases them", async () => {
+  const path = "/next?for=or/corvallis&whole=1";
+  const [a, b] = await Promise.all([next(path), next(path)]);
+  const [mine, other] = a.records.length ? [a, b] : [b, a];
+  const ids = mine.records.map((r) => r.id);
+  assert.ok(ids.length >= 3 && ids.every((id) => id.startsWith("or/corvallis/")));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(other.records, []);
+  assert.deepEqual(other.busy, ids);
+  const ordinary = await next("/next/or/corvallis");
+  assert.ok(!ids.includes(ordinary.take?.id));
+  const db = liveDb();
+  db.prepare("UPDATE holds SET at=at-80*60000 WHERE token LIKE ?").run(mine.token + ".%");
+  const resumed = await next(path + "&token=" + mine.token + "&omit=" + ids[0]);
+  assert.deepEqual(resumed.records.map((r) => r.id), ids.slice(1));
+  assert.equal(db.prepare("SELECT count(*) n FROM holds WHERE token LIKE ? AND at>?").get(mine.token + ".%", Date.now() - 60000).n, ids.length);
+  db.prepare("UPDATE holds SET at=at-91*60000 WHERE token LIKE ?").run(mine.token + ".%");
+  db.close();
+  const again = await next(path);
+  assert.deepEqual(again.records.map((r) => r.id), ids);
+  assert.equal((await next("/next?stop=1&token=" + again.token)).stopped, ids.length);
+});
+
+test("without a town a broad file comes before single towns", async () => {
+  const db = liveDb();
+  db.exec("DELETE FROM holds");
+  db.close();
+  const one = await next("/next?whole=1");
+  assert.ok(one.take.lights > 1, JSON.stringify(one.take));
+  assert.ok(!one.take.row && one.take.kind !== "link");
+  assert.equal((await next("/next?stop=1&token=" + one.take.token)).stopped, 1);
 });

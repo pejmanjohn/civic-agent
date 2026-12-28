@@ -227,6 +227,17 @@ class People(Case):
                          [("Ralph Hellmich", "date", "2025-05-02"), ("Ralph Hellmich", "until", "2029-05-05"), ("Roderick Burkle", "date", "2024-11-04"), ("Roderick Burkle", "until", "2028-11-06")])
         self.assertEqual(found.same, 2)
 
+    def test_the_quoted_meeting_date_is_not_an_item_number(self):
+        path = self.home / "minutes.html"
+        path.write_text("<html><h1>Tuesday, July 14, 2026</h1><ul><li>Approved minutes of July 8, 2026</li></ul></html>")
+        row = dict(id="meeting", date="2026-07-14", record="meetings", where="Tuesday, July 14, 2026", doc="list")
+        def found():
+            days = compare.dates(mock.Mock(entries=[row], meta={}), {"list": path})
+            return days.same, days.other
+        self.assertEqual(found(), (1, []))
+        row.update(where="July 15, 2026", date="2026-07-15")
+        self.assertEqual(found(), (0, []))
+
     def test_a_rule_holds_for_a_tax_year(self):
         path = self.home / "rule.txt"
         path.write_text("For tax year 2026 the first $50,000 of a home's value isn't taxed.")

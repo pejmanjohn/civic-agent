@@ -176,6 +176,26 @@ class Commands(Case):
         self.assertNotIn("Idaho's records", self.run_civic("show", "id/boise"))
         self.assertNotIn("places in Idaho", self.run_civic("show", "id"))
 
+    def test_only_a_record_in_the_folder_can_be_listed_as_partial(self):
+        self.meta.update(partial=["services"])
+        self.assertIn('"partial" names a record outside', self.says(self.check()))
+        for value in ([], None, ["budget"]):
+            self.meta.update(partial=value)
+            self.passes(self.check())
+
+    def test_one_department_keeps_the_gap_open_until_the_town_is_here(self):
+        for record in ("services", "spending"):
+            self.meta.update(records=[record])
+            self.meta["measures"]["approved"]["record"] = record
+            self.write("id/boise/" + record)
+        place = registry.place("id/boise")
+        self.assertIn("Still missing part of: Spending and pay, Services", self.run_civic("show", place.id))
+        self.meta.update(partial=[])
+        self.write("id/boise/spending-city")
+        square = show.squares(place)["spending"]
+        self.assertEqual((square.own, square.missing()), ("loaded", False))
+        self.assertTrue(show.squares(place)["services"].missing())
+
     def test_show_says_what_is_loaded(self):
         self.write()
         self.assertIn("own records, 2026 to 2027", self.run_civic("show", "id/boise"))
@@ -221,7 +241,7 @@ class Commands(Case):
                 self.assertIn(words, self.run_civic("show", "id/boise"))
         github.pulls.cache_clear()
         with mock.patch.object(github, "_json", return_value={"now": [{**item, "step": "ready"}, {**item, "id": "id/nampa/budget", "pull": 8}]}):
-            self.assertEqual(github.second_looks(), {7})
+            self.assertEqual([p["number"] for p in github.pulls() if p["step"] == "ready"], [7])
         github.pulls.cache_clear()
 
     def test_new_then_fill_in_then_check(self):
@@ -270,12 +290,12 @@ class Commands(Case):
         said = self.run_civic("report", "id/boise/budget")
         self.assertLess(len(said.splitlines()), 60)
         order = ["Adds Budget for", "What this changes in the published record", "What no program can judge", "Publisher: City of Boise", "Every sentence that is new",
-                 "Figures beside the document", "Machine checks", "Questions this answers"]
+                 "Figures beside the document", "Machine checks", "Neighbor questions"]
         places = [said.index(part) for part in order]
         self.assertEqual(places, sorted(places))
         self.assertIn("| Police, FY2027 | $105,117,980 | 105,117,980 | Police 91,771,413 96,175,698 101,433,245 105,117,980 |", said)
         data = json.loads(self.run_civic("report", "--json", "id/boise/budget"))
-        self.assertEqual((data["samples"][0]["measure"], data["samples"][0]["value"], data["warnings"], data["changes"]), ("Police, FY2027", "$105,117,980", [], []))
+        self.assertEqual((data["samples"][0]["measure"], data["samples"][0]["value"], data["warnings"], data["changes"]), ("Boise, FY2027, Police", "$105,117,980", [], []))
 
     def test_a_report_on_a_bad_source_says_so_first(self):
         self.row("Police")[5] = "1051179800"

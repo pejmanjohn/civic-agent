@@ -102,6 +102,12 @@ class Links(World):
 
     # 1. On a website that is the place's own
 
+    def test_retired_form_stops_retrying_and_gives_the_new_prompt(self):
+        one = {"state": "new", "place": "id/boise", "record": "budget"}
+        self.assertTrue(links.became(one, 410, {"why": "retired"}, links.when("2026-12-27T21:00:00Z")))
+        self.assertIn(one["state"], links.SETTLED)
+        self.assertIn("Help build civic.sh. Start here: https://civic.sh/start", links.words(one))
+
     def test_a_page_on_the_towns_own_website_goes_on_the_list_by_itself(self):
         self.assertEqual(self.told(), [])
         self.sent(20)

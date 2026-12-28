@@ -6,7 +6,7 @@ on:
 permissions: {}
 
 jobs:
-  # Never waits, so `auto off` and `hold` count at once, also while something is still being merged.
+  # Never waits, so `hold` count at once, also while something is still being merged.
   hear:
     name: Read the order
     if: >-

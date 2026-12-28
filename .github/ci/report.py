@@ -8,13 +8,14 @@ import zipfile
 from html import escape
 
 import standing
+from engine.evidence import address
 
 LIMIT = 60_000
 MARK = "<!-- civic-source-review -->"
 PUBLISHED = "<!-- civic-published -->"
 FACTS = re.compile(r"<!-- civic-facts (\{[^<>]*\}) -->")
 CHECK, CODE = ".github/workflows/check.yml", ".github/workflows/code.yml"
-SHOWN = {"changes": 20, "warnings": 10, "noted": 10, "questions": 3, "words": 60, "official": 10, "totals": 10, "samples": 30}     # The most lines of each that fit.
+SHOWN = {"changes": 20, "warnings": 10, "noted": 10, "questions": 4, "words": 60, "official": 10, "totals": 10, "samples": 30}     # The most lines of each that fit.
 LABELS = ("ready", "waiting on contributor", "look closely")
 FIX = {
     "shared": "Keep one source folder under places/. Remove the changes to shared files, checks and answers.",
@@ -57,6 +58,11 @@ def pages(path):
     raise ValueError("Too many pages to find the previous report.")
 
 
+def comment(facts):
+    text = json.dumps(facts).replace("<", r"\u003c").replace(">", r"\u003e")
+    return "<!-- civic-facts " + text + " -->"
+
+
 def validate(doc):
     def require(condition):
         if not condition:
@@ -73,8 +79,15 @@ def validate(doc):
     lists = {k: SHOWN[k] for k in ("changes", "warnings", "noted", "questions")}
     grids = {k: (SHOWN[k], width) for k, width in (("words", 2), ("official", 3), ("totals", 5), ("samples", 3))}
     for item in doc["sources"]:
-        require(type(item) is dict and set(item) == {"source", "adds", "publisher", "url", "checked", "facts", *lists, *grids})
+        require(type(item) is dict and set(item) - {"examples", "spots", "opened"} == {"source", "adds", "publisher", "url", "checked", "facts", *lists, *grids})
         strings = [item[k] for k in ("source", "adds", "publisher", "url", "checked")]
+        for key, count in (("examples", 4), ("spots", 30)):
+            require(type(item.get(key, [])) is list and len(item.get(key, [])) <= count)
+            for row in item.get(key, []):
+                require(type(row) is list and len(row) == 4)
+                strings.extend(row)
+        require(type(item.get("opened", [])) is list and len(item.get("opened", [])) <= SHOWN["official"])
+        strings.extend(item.get("opened", []))
         for key, count in lists.items():
             require(type(item[key]) is list and len(item[key]) <= count)
             strings.extend(item[key])
@@ -85,9 +98,15 @@ def validate(doc):
                 strings.extend(row)
         require(all(type(s) is str and len(s) <= 600 for s in strings))
         require(re.fullmatch(r"(?:[a-z0-9-]+/){1,4}[a-z0-9-]+", item["source"]))
+        opened = item.get("opened", [])
+        urls = {name: url for name, url, _ in item["official"] if name in opened}
+        require(len(set(opened)) == len(urls) and all(address(u, "") for u in urls.values()))
+        require(all(sum(d == name for d, _, _ in item["official"]) == 1 for name in opened))
+        for _, name, label, fragment in item.get("examples", []) + item.get("spots", []):
+            require((not name and not label and not fragment) or (name in urls and address(urls[name], fragment)))
         facts = item["facts"]
-        require(type(facts) is dict and set(facts) - {"wanted", "renewal", "named", "odd", "left"} == {"kind", "mark", "tree", "host", "by", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
-        require(type(facts.get("wanted", "")) is str and re.fullmatch(f"(?:{standing.WANTED})?", facts.get("wanted", "")) and type(facts.get("renewal", 0)) is int and all(type(facts.get(k, 0)) is int and facts.get(k, 0) >= 0 for k in ("named", "odd", "left")))
+        require(type(facts) is dict and set(facts) - {"wanted", "renewal", "named", "odd", "left", "reads"} == {"kind", "mark", "tree", "host", "by", *standing.NUMBERS} and facts["kind"] in standing.KINDS)
+        require(type(facts.get("wanted", "")) is str and re.fullmatch(f"(?:{standing.WANTED})?", facts.get("wanted", "")) and type(facts.get("renewal", 0)) is int and all(type(facts.get(k, 0)) is int and facts.get(k, 0) >= 0 for k in ("named", "odd", "left", "reads")))
         require(all(type(facts[k]) is int and facts[k] >= 0 for k in standing.NUMBERS))
         require(type(facts["mark"]) is str and re.fullmatch("[0-9a-f]{16}", facts["mark"]) and type(facts["tree"]) is str and re.fullmatch("[0-9a-f]{40}", facts["tree"]))
         require(type(facts["by"]) is str and re.fullmatch("[A-Za-z0-9-]{0,39}", facts["by"]))
@@ -166,12 +185,60 @@ def render(doc, success, ran="none", said=()):
     for card in doc["sources"]:
         say = lines.append
         if success and len(doc["sources"]) == 1:
-            lines[0] += "\n<!-- civic-facts " + json.dumps({"sha": doc["sha"], "source": card["source"], **card["facts"]}) + " -->"
+            lines[0] += "\n" + comment({"sha": doc["sha"], "source": card["source"], **card["facts"]})
             lines[0] += "\n**This waits for you.** Everything else passed. What extract.py did is at the end of this report. Change it, or your tables, and push again.\n" if card["facts"]["script"] == 1 and ran in TO_FIX else (
-                        "\n**The machine checks passed. There is nothing for you to do now.** " + ("A second agent, picked by lot, reads it next. While you wait, yours can read one too: write <code>/read</code> here. "
-                         "Your record goes ahead of the line then." if card["facts"]["reads"] else "It goes in with the next batch.") + "\n")
-        say(f"### {card['source']}\n")
-        say(table((), [[literal(card["adds"])]]))
+                        "\n**Checks passed.**" + "\n")
+        if len(doc["sources"]) > 1 or card["facts"]["kind"] == "row":
+            say(f"### {card['source']}\n")
+        urls = {name: url for name, url, _ in card["official"] if name in card.get("opened", [])}
+        downloads = set()
+
+        def placed(row):
+            said, doc, label, fragment = row
+            url = address(urls.get(doc, ""), fragment)
+            if url and label.startswith("Download "):
+                if url in downloads:
+                    url = ""
+                else:
+                    downloads.add(url)
+            return [literal(said), f'<a href="{escape(url)}">{literal(label)}</a>' if url else ""]
+
+        facts = card["facts"]
+        what = "numbers" if facts["kind"] == "figures" else "names, dates and numbers"
+        coverage = f"Compared {facts['compared']:,} of {facts['whole']:,} {what}." if facts["whole"] else ""
+        if facts["differ"]:
+            coverage += f" {facts['differ']:,} differ."
+        leaves = dict(card["words"]).get("leaves_out", "")
+        rows = card.get("examples", []) + card.get("spots", [])
+        warning = card["warnings"][0] if card["warnings"] else ""
+        rows.sort(key=lambda r: not r[0].startswith("Not matched by the program."))
+        # A warning with a page link takes one place, even when it is also in the list of spots.
+        linked = next((r for r in rows if r[0] and warning.endswith(r[0])), None)
+        if linked:
+            rows.remove(linked)
+        # Keep the answers, exceptions and what the record omits in sight together.
+        intro = [[literal(card["adds"]), "From " + literal(card["publisher"])]]
+        if coverage:
+            intro.append([coverage])
+        if leaves:
+            intro.append(["Still missing", literal(leaves, 600)])
+        say(table((), intro))
+        reserve = len(linked[0].split()) + len(linked[2].split()) if linked else min(30, len(warning.split()))
+        budget = 105 - sum(len(t.split()) for row in intro for t in row) - reserve
+        shown = 0
+        for answer, _, label, _ in rows:
+            budget -= len(answer.split()) + len(label.split())
+            if budget < 0 and shown:
+                break
+            shown += 1
+        visible = rows[:shown] + ([linked] if linked else [])
+        if visible:
+            say(table((), [placed(r) for r in visible]))
+        if warning and not linked:
+            say(f"**{len(card['warnings'])} to check.**\n" + table((), [[literal(warning, 180)]]))
+        say("<details><summary>Documents, changes and checks</summary>\n")
+        if rows[shown:]:
+            say(table((), [placed(r) for r in rows[shown:]]))
         if card["warnings"]:
             say("**Look closely**\n")
             say(table((), [[literal(w)] for w in card["warnings"]]))
@@ -179,11 +246,19 @@ def render(doc, success, ran="none", said=()):
             say("**It changes what is already published**\n")
             say(table((), [[literal(c)] for c in card["changes"]]))
         say("**1. Is this the official publisher?**\n")
-        say(table((), [["Publisher", literal(card["publisher"])], ["Page", link(card["url"])],
-                       *([literal(name), link(url) + " " + literal(why)] for name, url, why in card["official"])]))
+        say(table((), [["Publisher", literal(card["publisher"])], ["Page", literal(card["url"])],
+                       *([literal(name), (link(url) if name in urls and url not in downloads else literal(url)) + " " + literal(why)] for name, url, why in card["official"])]))
         if card["totals"]:
             say("**2. Are these the right totals?**\n")
-            say(table(("Total", "Printed", "Ours", "Where", "The line in the document"), [[literal(c, 300) for c in row] for row in card["totals"]]))
+            totals = []
+            for row in card["totals"]:
+                cells = [literal(c, 300) for c in row]
+                doc, _, where = row[3].partition(", ")
+                page = re.fullmatch(r"page ([1-9][0-9]*)", where)
+                if page and (url := address(urls.get(doc, ""), "#page=" + page[1])):
+                    cells[3] = f'<a href="{escape(url)}">{cells[3]}</a>'
+                totals.append(cells)
+            say(table(("Total", "Printed", "Ours", "Where", "The line in the document"), totals))
         if card["samples"]:
             say("**Single figures, beside the line they came from**\n")
             say(table(("Figure", "Ours", "The line in the document"), [[literal(c, 300) for c in row] for row in card["samples"]]))
@@ -201,6 +276,7 @@ def render(doc, success, ran="none", said=()):
             say("**extract.py** made these numbers in our weekly job, in its closed container. It is the one that was already here.")
         elif card["facts"]["script"]:
             say(script(ran, said) if card["facts"]["script"] == 1 else "**extract.py** didn't change, so it hasn't run again. If the numbers are new, it should run on them too.")
+        say("</details>\n")
         caution |= bool(card["changes"] or card["warnings"]) or card["facts"]["script"] == 2 and not renewed or card["facts"]["script"] == 1 and ran not in ("success", "site")
         stopped |= card["facts"]["script"] == 1 and ran in TO_FIX
     if not stopped:

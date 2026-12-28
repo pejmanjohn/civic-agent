@@ -186,3 +186,17 @@ class Proposal(PullRequest):
         self.publish(sample.pdf(["CITY OF BOISE\nFY 2027 Mayor's Recommended Budget", sample.PAGE.replace("Adopted", "       ")]))
         self.shown(self.send(), "Recommended Budget")
 
+
+    def test_the_cover_warning_leaves_room_for_the_answer_and_its_page(self):
+        self.publish(sample.pdf(["FY 2027 Mayor's Recommended Budget", sample.PAGE]))
+        self.proof["documents"][0]["approved_by"] = "Boise City Council, Ordinance 45-26, September 16, 2026"
+        self.meta["leaves_out"] = ("Later changes, actual spending and the next two years. Dashes are omitted. "
+                                   "The other departments and spending outside the general fund are missing. "
+                                   "Transfers make comparisons with other cities unreliable.")
+        got = self.send()
+        self.shown(got, "Ordinance 45-26")
+        visible = got.body.partition("<details>")[0]
+        self.assertIn('#page=2"', visible)
+        self.assertIn('#page=1"', visible)
+        self.assertEqual(visible.count("Ordinance 45-26"), 1)
+        self.assertNotIn("names, dates", visible)

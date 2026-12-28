@@ -71,7 +71,6 @@ const shape = z.object({
   /** Lines of registry/wanted that somebody made better lately. They aren't among the new records, or the file that a line
       leads to would look as if it were in. */
   rows: some(z.object({ id, merged: words })),
-  readers_wanted: count,
   /** Lines the owner took off the site. A source and the ids in it. See hide.ts. */
   hidden: z.record(id, z.array(z.string().max(120)).max(200)).catch({}).optional(),
   /** What our program said of the websites that people sent. `website` is empty when it couldn't tell whose it is. Then only `print` says which one it was, because a stranger chose the name. */
@@ -118,7 +117,6 @@ const nothing: Written = {
   websites_lost: [],
   websites_held: [],
   rows: [],
-  readers_wanted: 0,
 };
 
 async function kept(env: Databases) {
@@ -160,9 +158,10 @@ async function fromWorkflow(env: Databases): Promise<Written> {
   return kept(env).catch(() => nothing);
 }
 
+export const minuteKey = (name: string) => new Request("https://civic.sh/_kept/" + name);
 /** Keeps one answer for a minute in this location. The key is an address that nobody can ask for. */
 export async function minute<T>(ctx: ExecutionContext, name: string, make: () => Promise<T>): Promise<T> {
-  const key = new Request("https://civic.sh/_kept/" + name);
+  const key = minuteKey(name);
   const before = await caches.default.match(key);
   if (before) return before.json<T>();
   const made = await make();
@@ -285,7 +284,6 @@ async function join(env: Databases, ctx: ExecutionContext) {
       env.LIVE.prepare("SELECT coalesce(sum(times),0) times FROM started WHERE day>?").bind(ago(7)),
     ]).catch(() => undefined),
   ]);
-  // Somebody reading a record isn't adding it.
   const taken = (rows?.[0].results ?? []).filter(
     (h) => !h.id.includes(":") && !sent(said.now, h) && !wentIn(said.new, h),
   );
@@ -317,7 +315,6 @@ async function join(env: Databases, ctx: ExecutionContext) {
     now: [...said.now, ...now],
     new: said.new,
     fixed: said.fixed,
-    readers_wanted: said.readers_wanted,
     asked: wanted,
   };
 }

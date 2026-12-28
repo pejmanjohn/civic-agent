@@ -167,17 +167,6 @@ for (const [path, at] of [['/oh/toledo/ask/crime', '#find'], ['/oh/toledo', '#fi
   if (!(await t.until(`/Where|Which/.test(document.querySelector('.help-now .ans-q')?.innerText)`))) fail(4, `${path}: after a list for an address "how safe is the water" is about ${await t.run(`(document.querySelector('.help-now .ans-q, #sheet .ans-q')?.innerText ?? '') + location.pathname`)}`);
   await t.close();
 });
-/* 4: the form for a link to a page is about something else. Nothing that is typed there is taken away, moved or answered. */
-lanes.push(async () => {
-  for (const [at, typed] of [['#send-link', 'he has a gun at 22 Pine St, Austin TX'], ['#send-place', 'he has a gun at 22 Pine St, Austin TX'], ['#send-link', '84 Cedar Rd, Toledo, OH 43604'], ['#send-place', 'someone fell']]) {
-    const t = await tab('/send'), was = await t.run(`document.querySelector('main').innerText`);
-    await t.run(`(async () => { const b = await put('${at}', ${JSON.stringify(typed)}); await new Promise((r) => setTimeout(r, 700)); b.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await new Promise((r) => setTimeout(r, 300)); if ('${at}' === '#send-link') b.form.querySelector('button[type=submit]').click(); await new Promise((r) => setTimeout(r, 300)); })()`);
-    const now = await t.run(`({ value: document.querySelector('${at}').value, more: !!document.querySelector('.help-now, .look-says, main .ans-calm'), says: document.querySelector('#send-said').innerText, link: document.querySelector('#send-github').href, at: location.pathname })`);
-    /* The box for the place can find one in the words, and Enter picks it. */
-    if (now.more || now.at !== '/send' || (at === '#send-link' && (now.value !== typed || now.says !== 'Pick the place from the list first.' || !decodeURIComponent(now.link.replaceAll('+', ' ')).includes(typed)))) fail(4, `/send ${at} "${typed}": ${JSON.stringify(now)}`);
-    await t.close();
-  }
-});
 /* 2: whoever takes the phone next finds no address on the screen that somebody left. */
 lanes.push(async () => {
   const t = await tab('/about');

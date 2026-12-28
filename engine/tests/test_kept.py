@@ -7,6 +7,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from pathlib import Path
 from unittest.mock import patch
@@ -341,6 +342,15 @@ class NothingElseIsRead(unittest.TestCase):
                 db.rows(f"SELECT count(*) FROM {table}")
         db.loaded(("results",))
         self.assertGreater(db.value("SELECT count(*) FROM coverage WHERE record='results' AND own='loaded'"), 0)
+
+
+class TheChecksOfABuild(unittest.TestCase):
+    def test_the_build_can_start_the_check_of_a_folder(self):
+        """A new argument of the check stopped every build in December 2026, and only the build from nothing on GitHub saw it."""
+        folder = source.PLACES / "id/boise/budget"
+        check._share(check.survey())
+        with ThreadPoolExecutor(1) as pool:
+            self.assertEqual(build.checked([folder], build.ask(pool, [folder], {folder: "new"}, {}), True), [folder])
 
 
 if __name__ == "__main__":

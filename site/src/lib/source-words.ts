@@ -119,15 +119,13 @@ const ABOUT: Record<string, About> = {
 const councils = sources().flatMap((s) => { const f = find(s.id); return f?.meta.adapter ? [f] : []; });
 for (const f of councils) ABOUT[f.id] = { what: onItsDay(f.meta.covers, f.meta.retrieved), see: { href: `/${f.place}`, label: 'The council on the page of its place' } };
 if (councils.length) GROUPS.push({ name: 'City and county councils', ids: councils.map((f) => f.id) });
-/* A new source needs words before the site can be built. This names every one that is missing them. */
-{
-  const listed = GROUPS.flatMap((g) => g.ids), lost = sources().filter((s) => !ABOUT[s.id] || !listed.includes(s.id));
-  if (lost.length) throw new Error(`${lost.length === 1 ? 'A source has' : `${lost.length} sources have`} no description on the site. Open site/src/lib/source-words.ts and do two things for each:
-${lost.map((s) => `
-  ${s.id} ("${s.title}", ${s.publisher})
-${ABOUT[s.id] ? '' : `    - Add it to ABOUT:   ${s.id}: { what: 'One or two sentences for someone who has never heard of it. No numbers.' },\n`}${listed.includes(s.id) ? '' : `    - Add '${s.id}' to the group it belongs to in GROUPS.\n`}`).join('')}
-If its address in the data opens a raw file or code, also add the page for people to READER_URL in site/src/data.ts.`);
+export function contributed(all: Pick<Source, 'id' | 'covers' | 'title'>[]) {
+  const listed = new Set(GROUPS.flatMap((g) => g.ids));
+  const ids = all.filter((s) => !listed.has(s.id)).map((s) => s.id);
+  for (const s of all) ABOUT[s.id] ??= { what: s.covers || s.title };
+  if (ids.length) GROUPS.push({ name: 'Records people brought', ids });
 }
+contributed(sources());
 export const about = (id: string): About => ABOUT[id];
 
 /* ---------- what a measure means ---------- */

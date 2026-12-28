@@ -6,6 +6,7 @@ import { inTime, onDay, withoutSites } from "../../site/src/country/gate.ts";
 import { caution, cautionAlone } from "../../site/src/country/checked.ts";
 import { forBill } from "../../site/src/country/receipt.ts";
 import { ends, one, townSlots } from "../../site/src/country/town.ts";
+import { own as wanted } from "../src/wanted.ts";
 import { askOf } from "../src/straight.ts";
 import { unheld } from "../src/unheld.ts";
 
@@ -44,6 +45,16 @@ const own = (more = {}) => ((home) => ({ none: empty(home.a), ...home }))({
 });
 const view = (today, more = {}) => ({ card: card(more.card), own: own(more.own), today });
 const page = (today, more) => townSlots(view(today, more)).town;
+
+test("the library stays on the page and the town still needs spending and services", () => {
+  const squares = { spending: { own: "loaded", partial: true }, services: { own: "loaded", partial: true }, budget: { own: "loaded" } };
+  const city = card({ squares, sources: [], function: "" });
+  const work = wanted(city, city, true).map((r) => r.record);
+  assert.ok(work.includes("services") && work.includes("spending") && !work.includes("budget"));
+  const html = page("2026-12-26", { card: city });
+  assert.match(html, /still need the rest of the records on .*spending.*services/i);
+  assert.match(html, /data-give="[^"]*spending/);
+});
 
 const told = /On January 1, the sales tax here goes from 10\.3% to/;
 test("a change opens the page until the day before it, as its row does", () => {
@@ -226,7 +237,7 @@ test("each building says by name what isn't there, and the list below asks it in
   const v = { ...view("2026-12-26", { own: { s: "wa/schools/somewhere", names: [{ id: "wa/schools/somewhere", name: "Somewhere School District" }] } }), schools: taught };
   const with_ = townSlots(v).town;
   assert.match(with_, /Not here yet: test results, graduation, teacher pay and closings/);
-  assert.match(with_, /<li id="no-tests"><b>How do students do on tests\?<\/b> <p>We don’t have the results yet\. <a href="[^"]*Somewhere%20School%20District%2C%20Washington[^"]*" rel="nofollow noreferrer">Search the web<\/a> or <a href="\/send\?place=wa\/schools\/somewhere&amp;record=results">/);
+  assert.match(with_, /<li id="no-tests"><b>How do students do on tests\?<\/b> <p>We don’t have the results yet\. <a href="[^"]*Somewhere%20School%20District%2C%20Washington[^"]*" rel="nofollow noreferrer">Search the web<\/a>\./);
   // Nobody finishes high school in a district for young children.
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, does: "Elementary Only" } }).town, /no-graduation/);
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, none: taught.none.filter((q) => q !== "math") } }).town, /no-tests/, "one of the two results is enough");
@@ -302,7 +313,7 @@ test("where a county runs the schools, its name stands with every number, and wh
   assert.match(html, /<span class="bar-name">Spent on each student in Some County<\/span>/);
   assert.match(html, /aria-label="Schools: \$18,215 for each student, in the county"/);
   assert.match(html, /<small class="pho">a student<\/small> <small class="pho">in county<\/small>/);
-  assert.match(html, /<b>How do students do on tests in Some County\?<\/b> <p>We don’t have the results yet\. <a [^>]*href="[^"]*site%3Asomecounty\.example[^"]*"[^>]*>Search somecounty\.example<\/a> or <a href="\/send\?place=wa\/some-county&amp;record=results">/);
+  assert.match(html, /<b>How do students do on tests in Some County\?<\/b> <p>We don’t have the results yet\. <a [^>]*href="[^"]*site%3Asomecounty\.example[^"]*"[^>]*>Search somecounty\.example<\/a>\./);
   // Either website can be somebody else's by now, and only its own links go.
   const site = (id, website) => ({ id, website, lost: true }), searches = (page) => [...page.matchAll(/>(Search [^<]*)<\/a>/g)].map(([, says]) => says);
   assert.deepEqual([...new Set(searches(html))], ["Search somewhere.gov", "Search somecounty.example"]);

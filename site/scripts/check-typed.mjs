@@ -9,7 +9,7 @@ import { oneBox } from '../src/country/onebox.ts';
 import { inSpanish } from '../src/country/help.ts';
 import { looksUp } from '../src/country/look.ts';
 import { besideStreet, isName, streetAddress, withoutStreet } from '../src/country/typed.ts';
-import { ADDS, ANY, KEEP, LOOKS } from '../src/country/words.ts';
+import { ADDS, ANY, KEEP } from '../src/country/words.ts';
 
 const bad = [], first = (typed) => holds(typed)[0]?.subject ?? '';
 /* The first subject offered. '' is nothing, because we have nothing on it. */
@@ -36,16 +36,11 @@ for (const typed of ['mi vecino bebe mucho', 'mi nieta llora', 'tengo miedo', 'n
 /* One counter for the page. Only screen.ts opens another page, because a new turn has to be able to stop one that is on its way. A story
    is a page without a box. */
 for (const file of globSync('src/scripts/**/*.ts', { cwd: join(import.meta.dirname, '..') })) if (!/(?:screen|story)\.ts$/.test(file) && /\blocation\.(?:href\s*=(?!=)|assign\(|replace\()/.test(readFileSync(join(import.meta.dirname, '..', file), 'utf8'))) bad.push(`${file} opens a page past screen.ts. Call leave()`);
-/* Only a look may promise that it runs nothing. */
-if (oneBox({ line: 'Help me add a budget' }).includes('installs nothing') || !oneBox().includes('installs nothing')) bad.push('The promise stands under the wrong line');
+if ([oneBox(), oneBox({ line: 'Help build civic.sh for Boise' })].some((box) => box.includes('installs nothing') || !box.includes('AI plan'))) bad.push('Every line explains that the work uses the AI plan');
 if (/minute|hour/.test(ADDS)) bad.push('The sentence under a line that adds something names a time, and the heading over it can name another');
-/* The line says that a look asks before it sends anything, and the box that it installs nothing. The page it sends an agent to has to say the same, or the box
-   may not go out. */
 const start = ['../../docs/start.md', '../public/start.md'].map((f) => join(import.meta.dirname, f)).find(existsSync), says = start ? readFileSync(start, 'utf8') : '';
-if (!/^Show me what my town is missing on civic\.sh\. Just look, and ask me before you send anything\./.test(ANY) || !/installs nothing/.test(LOOKS)) bad.push('The line to paste or its promise has changed. Read docs/start.md again, and then this check');
-for (const [must, why] of [[/Show me what my town is missing/, 'does not know the line that people paste'], [/What it runs: nothing/, 'does not say that a look runs nothing'], [/What is sent: nothing before your yes/, 'does not say that a look sends nothing before a yes'], [/always ask what "ask" says/, 'does not tell the agent to make the offer'], [/Run nothing of ours before they say yes to that/, 'does not tell the agent to wait for a second yes'], [/and stop\. That yes was for this address and nothing else/, 'lets one yes mean two things']]) if (!must.test(says)) bad.push(`${start ? 'start.md' : 'There is no start.md, so it'} ${why}`);
-/* It can offer to send us an address. That is no look any more, so it needs a yes of its own. */
-if (/civic\.sh\/send"? -H|curl[^\n]*civic\.sh\/send/.test(says) && !/After their yes/.test(says)) bad.push('start.md sends us an address without asking first');
+if (ANY !== 'Help build civic.sh. Start here: https://civic.sh/start' || !ADDS.includes('AI plan')) bad.push('The line and the instructions on /start disagree');
+for (const words of ['curl -fsSL', './civic next', 'their AI plan', 'free GitHub account', 'Show the answers', 'Only after their yes']) if (!says.includes(words)) bad.push('Missing from /start: ' + words);
 /* The other line has a page of its own, because its one yes counts for every record that follows. */
 const page = /civic\.sh\/([a-z-]+)$/.exec(KEEP)?.[1], file = join(import.meta.dirname, `../../docs/${page}.md`), goes = existsSync(file) ? readFileSync(file, 'utf8') : '';
 if (!goes) bad.push(`"What’s needed most" sends an agent to /${page}, and there is no docs/${page}.md`);

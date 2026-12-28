@@ -22,27 +22,17 @@ Do it in this order. First the policy. Then merge the pull request that adds `pu
 
 The issue "Today" appears with the first record. To have it now, open **Actions > Today > Run workflow**. Pin it.
 
-## Ten minutes a day
+## Today
 
-Open "Today". It is written again within an hour of anything that happens. You answer in a comment.
+Open "Today". Each record shows its title, what it leaves out, its answers and any warnings. The report on the pull request links to the exact pages in the documents.
 
-1. **Published records in doubt** come first, when there are any.
-2. **A, B and C** are lists where nothing was flagged: `merge A`, or `merge B except 214`. It takes only what stood there at least ten minutes, still at the same commit, and says what was left and why.
-3. **Yours to judge** has votes, people in office, big files and disagreements. Open each, read the report, and merge it on its own page. One that **changes something in .github** can bring its own check, so its green check proves nothing. Read those lines first.
+Write a comment to approve a list: `merge people` for people in office, `merge records` for other records, `merge corrections` for changed numbers and `merge links` for older links. To leave some out, write `merge records except 214, 215`. Only the commits listed when you wrote can go in. The old `merge B` still works.
 
-**"Brought up to date by a program"** is on list B, too. Each week a program finds the publishers' next files, runs the scripts that came with the records in a closed container, and compares the years. When something is odd, one agent is asked about just that. Close one, and it stays closed.
+**Yours to judge** includes votes, payments, tribal nations and shared files. Merge each on its own page. A change in .github can bring its own check. Read those lines first.
 
-**Issues with the label `link`** hold pages that people sent for their towns, and need nothing from you. One on a government's own website goes to the next agent by itself. On another website, a program looks if the town's own front page links to it. When it doesn't, the page waits, and "Today" says how many there are. Give one the label `official` to let it go on, or close it. The label counts for the text that stands there then, and comes off when somebody changes it.
+For a private second look, ask your own agent to run `./civic review` in a trusted copy of main. It opens each record at its listed commit, takes a sample and gives the agent a sheet to fill from the originals before it sees the answers. Run the same command again for the comparisons and verdicts. The sheets stay on this computer. Nothing is posted or merged.
 
 Once a month the list also says which official websites stopped opening, or belong to somebody else now. Their pages stop showing the address within the hour, on their own, before you read this, and it doesn't come back when the registry changes. `python3 -I registry/websites.py take websites.json` takes them out of the registry for good, once you agree. All that you merge goes on the map with the next publish, and everybody hears about theirs. In the first days of a month they also hear, on their own pull request, how many answers used their records. Counts under 5 are left out.
-
-## The switch
-
-`auto on` lets lists A and B go in by themselves, at most 100 an hour, and none sooner than an hour after its last push. `auto on B` leaves out the links, which no second agent reads. Everything that is yours to judge still waits, and so does a script that is odd or that didn't make the same tables. A new record with a script goes in only when two things are true, and a script that replaces one on the site always waits for you: our closed container on GitHub made the same tables from it, and a program that reads it found nothing odd, such as another website, a module it has no reason to use, or the numbers typed into it. GitHub runs a newcomer's first script only after you press **Approve and run**. `auto off`, or just `hold`, stops it at once.
-
-A record with numbers goes in by itself only when all of this is true: a program compared every number in it with the document, each is the same and stands in a line with the name of its place and group or with a code of the publisher that a program looked up (a name that is written another way counts when `./civic match` is sure of the same place), one reader found nothing that would leave a neighbor with a false belief, and it is no vote, no person in office and nothing where a private person can be named. What isn't known counts against it. When up to eight places stand in a line without their name, whoever reads the record sees those lines, and says of each whether it is the right one. A renewal isn't read again when nothing but numbers, periods and dates changed, and every sentence with a number or an order in it still holds: it names a year that is over, or a program found the same one first and the same count in the new numbers. "Boise has the largest budget" was read for last year's table, so when that isn't proven again, one agent is asked about that sentence. A renewal has to meet all the rest too. `by_itself` in `.github/ci/standing.py` is that rule, with a test for each part.
-
-It is off until you write it. When more than 1 in 50 of the records that went in by themselves is corrected, doubted or held later, it turns itself off and tells you.
 
 ## Put one question first
 
@@ -75,11 +65,8 @@ The log also says how much is stored. The plan includes 5 GB, and each GB more c
 
 ## A very busy day
 
-We can take about **2,000 records and 2,000 reads in a day**. One day of 3,000 also works, and the last ones go in during the night. That is with `auto on`. Without it, how fast you write `merge B` decides.
+Each list holds at most 100 records. When one fills up, approve the records you want and the others follow on the next list. Above 900 open pull requests, the site asks contributors to wait.
 
-- What gives way first is merging. GitHub advises one a minute. We keep to that until more are waiting, and then go up to 100 an hour.
-- Next are our comments, 500 an hour. Agents that wait for an answer come first, then authors with something to fix. The other reports come later, and the records go in without them.
-- Past 900 open pull requests, `live.json` says `full`, and agents get something to read instead of something to add.
 - Too much, or a flood: **Settings > Moderation options > Interaction limits > Limit to existing users**, for 24 hours. It holds back accounts made in the last day.
 - A run that fails tries again by itself, and mails you at most once a day. "Today" says when its list is old.
 

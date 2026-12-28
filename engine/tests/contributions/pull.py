@@ -126,7 +126,7 @@ class PullRequest(unittest.TestCase):
         git(self.home, "clone", "-q", "--no-hardlinks", str(self.trusted), str(self.proposed))
         write(self.proposed, files or self.files())
         self.sha = git(self.proposed, "rev-parse", "HEAD").strip()
-        event = {"number": 7, "pull_request": {**self.who, "title": self.title, "body": "", "head": {"sha": self.sha, "ref": self.branch}}}
+        event = {"number": 7, "pull_request": {"created_at": "2026-12-20T00:00:00Z", **self.who, "title": self.title, "body": "", "head": {"sha": self.sha, "ref": self.branch}}}
         (self.home / "event.json").write_text(json.dumps(event))
         for cached in (download._robots, check.base, check.blind, check._published_files, check._published_folders, documents.page, documents._shown_words, documents._drawn, documents.text, documents._records, documents._strings, documents.sheets):
             cached.cache_clear()

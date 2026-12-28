@@ -1,4 +1,4 @@
-"""Two short things that another agent reads, each on one sheet: a line of the list, and a record that a program brought up to date.
+"""Two short things that the owner can read, each on one sheet: a line of the list, and a record that a program brought up to date.
 
 The reader opens the file, copies two cells that the lot picked, and says yes or no to a few questions. A machine opens the file too and compares the cells, so an
 answer from somebody who never looked doesn't count. What a stranger wrote is shown as something to judge, and nothing here follows it."""
@@ -105,7 +105,7 @@ def sheet(id: str, row: dict, draw: str, number: int) -> tuple[str, dict]:
              "Open the page and the file yourself. Then:"]
     blanks = {"model": ""}
     if asked is None:
-        raise Refused("The file doesn't open today, so nobody can read this line. Try again tomorrow, or write /read another.")
+        raise Refused("The file doesn't open today, so nobody can read this line. Try again tomorrow.")
     for n, cell in enumerate(asked, 1):
         lines.append(f"{n}. What stands in row {cell['row']} of the table, in the column \"{show(cell['column'])}\"? Rows count from the first line of the {'sheet' if row['format'] == 'xlsx' else 'file'}.")
         blanks[f"cell {n}"] = ""
@@ -128,7 +128,7 @@ def renewal(id: str, told: renew.Compared, proof: dict, period: str, draw: str, 
     with tempfile.TemporaryDirectory() as folder:
         doc, block, asked = renewed(draw, id, proof, period, Path(folder))
     if not asked:
-        raise Refused("The new file doesn't open today, so nobody can read this. Try again tomorrow, or write /read another.")
+        raise Refused("The new file doesn't open today, so nobody can read this. Try again tomorrow.")
     show = lambda text: online.shown_name(str(text), 400)
     ours = lambda text: "(words meant for a program, left out)" if online.gives_orders(text) else " ".join(online.HIDDEN.sub("", text).split())
     lines = [f"A program brought {id} up to date with the script its author left (pull request {number}). It couldn't settle everything by itself, so you were picked by lot.",
@@ -204,4 +204,3 @@ def _judge(said, id, mark, draw, asks_all, look) -> dict:
     if found["problems"]:
         found["says"] = found["problems"][0]
     return found
-

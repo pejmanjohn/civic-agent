@@ -15,7 +15,7 @@ ROW = dict.fromkeys(wanted.FIELDS, "") | {"source": "id/taxes", "record": "taxes
 
 
 class Wanted(unittest.TestCase):
-    def build(self, rows=(ROW,), loaded=(), live=None, reads=(), questions=(), confirm=()):
+    def build(self, rows=(ROW,), loaded=(), live=None, questions=(), confirm=()):
         """Write the lists for Idaho and Oregon from a national database that holds only what a test says. `questions` are the sets."""
         held = tempfile.TemporaryDirectory()
         self.addCleanup(held.cleanup)
@@ -30,20 +30,15 @@ class Wanted(unittest.TestCase):
                 db.execute("INSERT INTO sources(pk,id,place,title,url) VALUES(?,?,?,'A budget','https://a.example')", (n, sid, keys[place]))
                 db.execute("INSERT INTO coverage VALUES(?,?,?,'loaded','','',0,'')", (keys[place], record, n))
             db.commit()
-        saved = ledger = None
+        saved = None
         if live is not None:
             saved = folder / "live.json"
             saved.write_text(json.dumps(live))
-        if reads:
-            ledger = folder / "ledger"
-            (ledger / "reads").mkdir(parents=True)
-            for sid in reads:
-                (ledger / "reads" / (sid.replace("/", "__") + ".jsonl")).write_text("{}\n")
         with mock.patch.object(registry, "states", lambda: ["id", "or", "us"]), \
              mock.patch.object(wanted, "rows", lambda state: tuple({**dict.fromkeys(wanted.FIELDS, ""), **r} for r in rows) if state == "id" else ()), mock.patch("builtins.print"), \
              mock.patch.object(sets, "load", lambda listed: [sets.Set(**{"title": "Is it high?", "asks": "What is charged in {place}?", "opens": "Who charges more?", "each": "state", **q}) for q in questions]), \
              mock.patch.object(sets, "confirmable", lambda: {id: f"https://{id[3:]}.legistar.com/Calendar.aspx" for id in confirm}):
-            wanted.write(folder, ledger, saved)
+            wanted.write(folder, saved)
         return {"sets": json.loads((folder / "site/sets.json").read_text()), **{str(f.relative_to(folder / "site/wanted"))[:-5]: json.loads(f.read_text()) for f in (folder / "site/wanted").rglob("*.json")}}
 
     def folder(self, id, figures=(), **meta):
@@ -85,7 +80,7 @@ class Wanted(unittest.TestCase):
         made = self.build(loaded=[("id/boise/budget", "id/boise", "budget")])
         lit = {i["id"]: i for i in made["id"]}
         self.assertIn("id/boise/budget", dark)
-        self.assertEqual(lit["id/boise/budget"]["kind"], "check")
+        self.assertNotIn("id/boise/budget", lit)
         self.assertAlmostEqual(dark["id/taxes"]["score"], 3 * lit["id/taxes"]["score"], delta=1)
         self.assertEqual(lit["id/boise/laws"]["known"], "found")
         self.assertEqual(lit["id/boise/laws"]["where"], "https://boise.example/minutes")
@@ -104,9 +99,9 @@ class Wanted(unittest.TestCase):
 
     def test_a_record_somebody_read_is_not_offered_again(self):
         loaded = [("id/boise/budget", "id/boise", "budget"), ("or/eugene/budget", "or/eugene", "budget")]
-        made = self.build(loaded=loaded, reads=["id/boise/budget"])
+        made = self.build(loaded=loaded)
         self.assertFalse([i for i in made["id"] if i["kind"] == "check"])
-        self.assertEqual([i["id"] for i in made["or"] if i["kind"] == "check"], ["or/eugene/budget"])
+        self.assertFalse([i for i in made["or"] if i["kind"] == "check"])
 
     def test_what_people_ask_for_and_what_waits_for_a_reader_come_from_the_live_file(self):
         small = "id/riggins/budget"
@@ -118,31 +113,30 @@ class Wanted(unittest.TestCase):
         found = {(i["kind"], i["id"]): i for i in self.build(live=live)["id"]}
         self.assertEqual(found["load", small]["asked"], 42)
         self.assertEqual(found["load", "id/taxes"]["asked"], 0)      # Four people is too few to show
-        self.assertEqual(found["check", "id/nampa/budget"]["pull"], 7)
+        self.assertNotIn(("check", "id/nampa/budget"), found)
         self.assertNotIn(("check", "id/nampa/laws"), found)
 
-    def test_an_agent_that_keeps_going_gets_pieces_of_a_question_and_no_long_list_of_towns(self):
+    def test_an_agent_that_keeps_going_gets_pieces_of_a_question_before_local_records(self):
         near, far = dict(id="near", pieces=("id/taxes", "id/boise/budget", "id/results")), dict(id="far", pieces=("id/nampa/budget", *(f"id/x{n}/budget" for n in range(5))))
         made = self.build([ROW, {**ROW, "source": "id/laws", "record": "laws", "covers": "state", "file": "https://tax.idaho.gov/laws.csv"}],
-                          loaded=[("id/boise/budget", "id/boise", "budget")], questions=[far, near], reads=[])
+                          loaded=[("id/boise/budget", "id/boise", "budget")], questions=[far, near])
         index = made["keep/index"]
         self.assertEqual([(i["id"], i["set"]["id"]) for i in index["sets"]], [("id/taxes", "near"), ("id/nampa/budget", "far")])
         self.assertEqual(index["sets"][0]["why"], "What is charged in Idaho?")
-        self.assertEqual([i["id"] for i in index["files"]], ["id/laws"])
-        self.assertEqual([i["id"] for i in index["reads"]], ["id/boise/budget"])
+        self.assertEqual([i["id"] for i in index["files"] if "/" not in i["place"]], ["id/laws"])
+        self.assertNotIn("reads", index)
         towns = {i["id"] for name, found in index.items() if name not in ("sets", "reads", "confirms", "dated") for i in found if "/" in i["place"]}
-        self.assertEqual(towns, set())
+        self.assertTrue(towns)
+        self.assertFalse(towns & {"id/nampa/budget", "id/boise/budget"})
 
-    def test_a_piece_counts_once_a_second_agent_has_read_it(self):
+    def test_a_piece_counts_when_it_is_published(self):
         question = dict(id="q", pieces=("id/boise/budget", "id/taxes"), measure="taxes/rate")
         self.folder("id/boise/budget")
         loaded = [("id/boise/budget", "id/boise", "budget")]
-        unread = self.build(loaded=loaded, questions=[question], reads=["id/nampa/budget"])
-        self.assertEqual([(s["have"], s["unread"], s["of"], s["next"]) for s in unread["sets"]], [(0, 1, 2, ["id/taxes"])])
-        self.assertEqual(unread["keep/index"]["reads"][0]["set"]["id"], "q")
-        read = self.build(loaded=loaded, questions=[question], reads=["id/boise/budget"])
-        self.assertEqual([(s["have"], s["unread"]) for s in read["sets"]], [(1, 0)])
-        self.assertEqual(unread["sets"][0]["tokens_left"] - read["sets"][0]["tokens_left"], sets.TOKENS["read"])
+
+        made = self.build(loaded=loaded, questions=[question])
+        self.assertEqual([(s["have"], s["of"], s["next"]) for s in made["sets"]], [(1, 2, ["id/taxes"])])
+        self.assertEqual(made["sets"][0]["tokens_left"], sets.TOKENS["file"])
 
     TOWNS = ("id/boise", "id/nampa", "id/meridian", "id/caldwell")
 
@@ -229,7 +223,7 @@ class Wanted(unittest.TestCase):
                          {"id/taxes": ("link", "registry/wanted/id.csv", "Find the file again"), "id/spending": ("link", "registry/wanted/id.csv", "Find the file"),
                           "id/audits": ("link", "registry/wanted/id.csv", "Find a newer kind of file")})
         self.assertNotIn("id/laws", found)          # Somebody looked, and the state keeps none.
-        self.assertEqual(made["keep/index"]["files"], [])
+        self.assertFalse([i for i in made["keep/index"]["files"] if "/" not in i["place"]])
         self.assertIn("Oregon publishes", found["or/budget"]["title"])
 
     def test_a_council_on_a_system_we_read_is_a_small_job(self):
@@ -442,7 +436,7 @@ class Rows(unittest.TestCase):
         text = (wanted.FOLDER / "mn.csv").read_text(encoding="utf-8")
         before = "\n".join(line.partition(",api,")[0] if line.startswith("mn/nothing") else line.replace("prints no totals", "prints totals") if line.startswith("mn/spending-jobs,") else line for line in text.split("\n"))
         found = rows.as_data("mn/spending-jobs", before, opened=False)
-        self.assertEqual((found["ok"], found["file"], found["reads"], found["fix"]), (True, "registry/wanted/mn.csv", 1, []))
+        self.assertEqual((found["ok"], found["file"], found["fix"]), (True, "registry/wanted/mn.csv", []))
         self.assertRegex(found["mark"], "^[0-9a-f]{8}$")
         self.assertFalse(rows.as_data("mn/spending-jobs", text, opened=False)["ok"])          # Nothing changed.
 

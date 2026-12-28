@@ -36,7 +36,7 @@ import {
   type Resolution,
   ranBy,
 } from "./lookup.ts";
-import { fromOwnFile, fromState, ofThatYear } from "./own-file.ts";
+import { asksBudget, budgetOf, fromOwnFile, fromState, ofThatYear } from "./own-file.ts";
 import { asksLegislature, legislatureAt, votedInCongress } from "./members-answer.ts";
 import {
   schools,
@@ -226,6 +226,10 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
   if (s.missing?.id === "private")
     return { kind: "missing", question: s.missing.what, say: s.say!, more: [] };
   const { book: b, told, topic, missing: m } = s;
+  if (b && typed && topic?.id === "spending" && told?.aspect === "level" && asksBudget(typed)) {
+    const budget = await budgetOf(env, b, s.plain?.period);
+    if (budget) return budget.answer;
+  }
   if (s.kind === "missing" && m) {
     const place = b && placeOf(b, s.located?.runs?.id);
     const title = b ? b.name : "any place";
@@ -250,7 +254,7 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
         : await fromState(env, typed, b, { ...m, asked }));
     if (theirs) return theirs;
     // A place's own file can have what no national record does.
-    const kept = m.id === "ahead" ? { id: m.id, record: topic?.record ?? "", asked } : m;
+    const kept = m.id === "ahead" ? { id: m.id, record: topic?.record ?? "", asked } : { ...m, asked };
     const own = b && !told ? await fromOwnFile(env, typed, b, kept, link) : undefined;
     if (own) return own;
     const {
@@ -326,7 +330,6 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
                 b.id,
                 b.kind === "state" ? b.name : `${b.name}, ${b.place.stateName}`,
                 m.record,
-                no?.ask,
               ).paste
             : "",
       },

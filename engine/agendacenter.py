@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from typing import NamedTuple
 
+from engine.download import allowed
 from engine.council import AGENT, COUNCIL, Council, Meeting, Stopped, ask, is_council, slowly
 
 PAUSE = 10.0        # What nearly every one of these sites asks for.
@@ -83,7 +84,7 @@ def read(page: str, today: date, since: date, ahead: int = 60, pause: float | No
             if error.code in (401, 403, 429):
                 raise Stopped(f"the site said {error.code}") from None
             rules.parse([])
-        if not rules.can_fetch(AGENT, site + "/AgendaCenter"):
+        if not allowed(rules, site + "/AgendaCenter"):
             raise Stopped("the site's robots.txt says no")
         wait = max(PAUSE, float(rules.crawl_delay(AGENT) or 0)) if pause is None else pause
         if wait > LONGEST:

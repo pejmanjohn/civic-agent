@@ -6,16 +6,14 @@ import Fold from '../components/Fold.astro';
 import QA from '../components/QA.astro';
 import { rows } from '../country/db.ts';
 import { find, folders, yearly } from '../country/sources.ts';
-import { how, tally } from '../country/reads.ts';
 import { again, hard, latest, seen, simple, found } from '../country/tested.ts';
 import { called, corrected, day, howMany, inside, inWords, mistakes, num, upper } from '../country/words.ts';
 import Page from '../layouts/Page.astro';
 
-const t = tally();
 const fixed = folders('').flatMap((id) => { const s = find(id)!; return mistakes(s.corrections).map((c) => ({ id, title: s.meta.title, label: s.meta.measures?.[c.measure]?.label ?? '', unit: s.meta.measures?.[c.measure]?.unit ?? '', date: c.date, place: c.place, category: c.category, period: c.period, was: c.was, now: c.now, reason: c.reason, count: c.count })); }).toSorted((a, b) => b.date.localeCompare(a.date) || Number(b.count || 1) - Number(a.count || 1));
 const placeOf = (id: string) => called(rows<{ name: string }>('SELECT name FROM places WHERE id = ?', id)[0]?.name ?? '');
 ---
-<Page title="How often are we wrong?" path="/accuracy" description="What our own tests miss, what second agents find in the official documents, and every correction." fix={false}>
+<Page title="How often are we wrong?" path="/accuracy" description="What our own tests miss and every correction." fix={false}>
   <div class="wrap page four">
     <QA as="h1" size="l" question="How often are we wrong?" answer={found} />
     <p class="dek">In December 2026, another company’s AI picked them at random and checked each against its official document. {upper(inWords(seen.misleading))} more could mislead. {seen.corrected === seen.wrong + seen.misleading ? 'All of these are corrected.' : ''} For {num(seen.alone)}, nothing else could confirm the document. <a href={`${site.repo}/blob/main/docs/300-answers.md`}>How it was done</a></p>
@@ -37,8 +35,6 @@ const placeOf = (id: string) => called(rows<{ name: string }>('SELECT name FROM 
         <h3>Simple mistakes are easier: {num(simple.missed)} of {num(simple.planted)} get through</h3>
         <p>A program plants these by itself, such as swapped digits or a wrong year. On {day(simple.on)} the checks refused {num(simple.refused)} and warned about {num(simple.warned)}. These got through:</p>
         <ul class="rows">{simple.through.map((x) => <li>{x}</li>)}</ul>
-        {t && t.numbers > 0 && <><h3>What second agents found in the last 90 days</h3><p>{num(t.matched)} of {num(t.numbers)} numbers matched ours, in {num(t.records)} {t.records === 1 ? 'document' : 'documents'}.{t.labels > 0 && ` They also judged ${num(t.labels)} of our labels, and said ${num(t.misleading)} could mislead somebody.`}</p></>}
-        <p class="gap">{how()}</p>
       </Fold>
       {fixed.length > 0 && <Fold title="What we have corrected" held={`${num(fixed.length)} ${fixed.length === 1 ? 'correction' : 'corrections'}, the newest first`}><ul class="rows">{fixed.map((c) => <li><b>{day(c.date)}.</b> {howMany(c) && <b>{howMany(c)}. </b>}<a href={`/${c.id}`}>{c.period && placeOf(c.place) || c.title}</a>{c.label && `, ${inside(c.label)}`}{c.category && `, ${c.category}`}{c.period && `, ${yearly(c.period)}`}: {corrected(c, c.unit)}</li>)}</ul></Fold>}
     </div>

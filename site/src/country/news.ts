@@ -5,7 +5,6 @@ import { chartHtml, describe, type Chart } from '../charts/index.ts';
 import { rows } from './db.ts';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { readers } from './credits.ts';
 import { docName, find, folders, github, web, type Source } from './sources.ts';
 import type { Held, News, RecordId } from './types.ts';
 import { grid } from './votes.ts';
@@ -75,10 +74,9 @@ export function picture(s: Source, small = false): string {
   return c ? `<figure class="fig${small ? ' small' : ''}"><figcaption>${esc(c.title)}</figcaption>${drawn({ ...c, compact: small })}${small ? '' : `<div class="src"><p>${esc([c.note, s.meta.measures?.[h!.measure!]?.definition].filter(Boolean).join(' '))}</p></div>`}</figure>` : '';
 }
 
-/** "Page 53 of Boise's 2027 budget book. Found there by a machine, and read again by a second agent." The first half opens the page. */
 export function printed(s: Source, measure = headlineOf(s)?.measure, category = headlineOf(s)?.category ?? '', entry = headlineOf(s)?.entry): string {
-  const docs = s.proof.documents ?? [], open = (id: string, page?: number) => { const url = web(docs.find((d) => d.id === id)?.url); return url && page ? `${url}#page=${page}` : url; }, again = readers(s.id).length > 0;
-  const say = (url: string, page: number | undefined, doc: string, how: string) => `<a href="${esc(url)}">${page ? `Page ${page} of ` : ''}${esc(page ? doc : upper(doc))}</a>. ${how}${how && again ? `, and read again by a second agent` : again ? 'Read again by a second agent' : ''}${how || again ? '.' : ''}`;
+  const docs = s.proof.documents ?? [], open = (id: string, page?: number) => { const url = web(docs.find((d) => d.id === id)?.url); return url && page ? `${url}#page=${page}` : url; };
+  const say = (url: string, page: number | undefined, doc: string, how: string) => `<a href="${esc(url)}">${page ? `Page ${page} of ` : ''}${esc(page ? doc : upper(doc))}</a>. ${how}${how ? '.' : ''}`;
   const [home] = rows<{ name: string }>('SELECT name FROM places WHERE id = ?', s.place), whose = its(called(home?.name ?? s.meta.publisher));
   if (entry) {
     const e = s.entries.find((x) => x.id === entry), page = Number(/\bpage (\d+)/i.exec(e?.where ?? '')?.[1]) || undefined, url = e && (open(e.doc, page) ?? web(e.url));

@@ -51,7 +51,7 @@ const absent = order.filter((r) => !here.includes(r)), where = `${state.lit === 
 const kinds = (all: RecordId[]) => { const names = all.map(thing); return names.length > 1 && names.some((n) => / and /.test(n)) ? `${names.slice(0, -1).join('; ')}; and ${names.at(-1)}` : list(names); };
 const so = !here.length ? `Nothing from ${its(name)} own towns and schools is here yet. Their documents are public.` : here.length <= absent.length ? `${upper(kinds(here))} ${are(here)} here for ${where}. The other ${inWords(absent.length)} kinds of document aren’t.` : `${upper(inWords(here.length))} kinds of document are here for ${where}.${absent.length ? ` ${upper(kinds(absent))} ${are(absent)}n’t.` : ''}`;
 const says = files > 1 ? `${so} ${upper(inWords(files))} files would add most of what is missing.` : so;
-const missing = `<h2>Not here yet</h2>${credit(v)}<p data-says>${esc(says)}</p>${helping('Help add them', '', oneBox({ id: 'line-first', tab: name, line: promptFor(name) }), `/send?place=${id}`)}`;
+const missing = `<h2>Not here yet</h2>${credit(v)}<p data-says>${esc(says)}</p>${helping('Help add them', [], oneBox({ id: 'line-first', tab: name, line: promptFor(name) }))}`;
 
 const description = `${first.question} ${first.answer.replaceAll('**', '')} ${city ? '' : `Then find your ${what} in ${name}.`}`.trim();
 ---

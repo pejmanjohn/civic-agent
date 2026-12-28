@@ -1,4 +1,4 @@
-"""The one job that writes. Checks and reads leave small files. This collects them, asks GitHub only about what changed since the last time, writes the ledger
+"""The one job that writes. Checks leave small files. This collects them, asks GitHub only about what changed since the last time, writes the ledger
 and live.json, and answers everybody. What GitHub's limits don't allow now waits in keeper.json for the next run, and the most urgent goes first:
 agents that wait for an answer, then authors who have something to fix, then the rest."""
 import calendar
@@ -23,7 +23,6 @@ import ledger
 import links
 import live
 import published
-import read
 import report
 import sites
 import standing
@@ -34,16 +33,15 @@ from ledger import stamp, when
 from report import api
 
 NOTES = "keeper.json"
-FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "since": {}, "wrote": [], "quiet": "", "replies": [], "room": {}, "owed": [], "rows": [], "renewed": [], "used": {}, "month": {}, "weekly": {}, "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
+FRESH = {"at": "", "pulls": {}, "files": [], "seen": [], "people": [], "wrote": [], "quiet": "", "replies": [], "owed": [], "rows": [], "renewed": [], "used": {}, "month": {}, "weekly": {}, "marks": [], "wipe": [], "looked": "", "told": 0, "labels": {}, "days": {}}
 LINE_IS_IN = "**`{0}` in the list is better now.** The next agent that takes it starts from what you found out. Thank you."
 USED = "https://civic.sh/served.json"
 FILES = 100                        # Small files opened in one run. The rest wait for the next.
 AN_HOUR, A_RUN = 380, 60           # GitHub allows 500 comments an hour and 80 a minute. The rest is for merges.
 OWED = 10_000                      # Records that wait for a publish.
-FULL_ROOM = 2000                   # GitHub closes an issue to comments at 2,500.
 ENOUGH = 100                       # Points of this hour that stay free, so a merge can always ask.
 fetched = {}
-OURS = frozenset({*report.LABELS, *standing.READER})
+OURS = frozenset(report.LABELS)
 REFUSED = (subprocess.CalledProcessError, subprocess.TimeoutExpired)
 
 
@@ -80,7 +78,7 @@ def bring(state, book_folder, at, shown=""):
         else:
             p = replace(p, pushed=stamp(at) if held or not p.facts else p.checked, report=held.report if held else p.report)
             if p.facts:
-                p = replace(p, result=next(iter(sorted(p.labels & set(report.LABELS))), ""), reads=standing.of(ledger.reads_of(book_folder, p.source), p.facts["tree"]))
+                p = replace(p, result=next(iter(sorted(p.labels & set(report.LABELS))), ""))
         if not p.open and p.labels & OURS:
             state["wipe"].append({"id": p.id, "labels": sorted(p.labels & OURS)})
         if p.open:
@@ -111,21 +109,20 @@ def bring(state, book_folder, at, shown=""):
 
 
 def stored(state, at):
-    """Look for new small files, and return all that wait: {"report": [(run, file number)], "read": [...]}. A file waits in the notes until it is dealt with, because
+    """Look for new small files, and return all that wait: {"report": [(run, file number)]}. A file waits in the notes until it is dealt with, because
     it is stored some seconds before its run counts as finished, and because a busy minute or a tired GitHub can leave some over."""
     known = {f["id"] for f in state["files"]} | {int(n[1:]) for n in state["seen"]}
-    # Without our notes nobody knows which of the older reads were answered, and answering twice is worse.
     since = stamp(when(state["at"]) - timedelta(minutes=20)) if state["at"] else ""
-    for name in ("report", "read"):
+    for name in ("report",):
         for page in range(1, 11):
             said = api(f"actions/artifacts?name={name}&per_page=100&page={page}")["artifacts"]
             for a in said:
-                if a["id"] not in known and not a["expired"] and a["size_in_bytes"] < 400_000 and a["created_at"] >= (since or (stamp(at - timedelta(minutes=10)) if name == "read" else "")):
+                if a["id"] not in known and not a["expired"] and a["size_in_bytes"] < 400_000 and a["created_at"] >= since:
                     state["files"].append({"name": name, "run": a["workflow_run"]["id"], "id": a["id"], "at": a["created_at"]})
             if len(said) < 100 or said[-1]["created_at"] < since:
                 break
     state["files"] = sorted((f for f in state["files"] if when(f["at"]) > at - timedelta(days=1)), key=lambda f: f["id"])
-    return {name: [(f["run"], f["id"]) for f in state["files"] if f["name"] == name] for name in ("report", "read")}
+    return {name: [(f["run"], f["id"]) for f in state["files"] if f["name"] == name] for name in ("report",)}
 
 
 def done_with(state, number):
@@ -211,9 +208,12 @@ def reports(state, book_folder, at, files):
         facts = {"sha": doc["sha"], "source": doc["sources"][0]["source"], **doc["sources"][0]["facts"]} if success and len(doc["sources"]) == 1 else {}
         if p.line and facts.get("kind") == "row" and facts["source"][:2] == p.files[0][-6:-4] and source.SOURCE_NAME.fullmatch(facts["source"].partition("/")[2]):
             p = replace(p, source=facts["source"])
-        p = replace(p, doc=number, says=hashlib.sha256(report.about(doc, success)[0].encode()).hexdigest()[:12], sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
-        if p.facts:
-            p = replace(p, reads=standing.of(ledger.reads_of(book_folder, p.source), facts["tree"]))
+        brief = ()
+        if facts and facts["source"] == p.source:
+            card = doc["sources"][0]
+            words = dict(card["words"])
+            brief = (words.get("title", ""), words.get("leaves_out", ""), " ".join(r[0] for r in card.get("examples", [])), " ".join(card["warnings"]))
+        p = replace(p, summary=brief, doc=number, says=hashlib.sha256(report.about(doc, success)[0].encode()).hexdigest()[:12], sure=sure, checked=p.checked or stamp(at), result=label, facts=facts if facts.get("source") == p.source else {})
         state["pulls"][p.number] = p
     for run in silent:
         for p in [p for p in late if p.sha == run["head_sha"] and not state["pulls"][p.number].result]:
@@ -252,88 +252,6 @@ def scripts(state):
         clear = not p.facts["warnings"] and not p.facts["changes"]
         result = report.LABELS[1] if ran in report.TO_FIX else report.LABELS[0] if ran in ("success", "site") and clear else report.LABELS[2]
         state["pulls"][p.number] = replace(p, ran=ran, lines=lines, result=result, made=made)
-
-
-def readings(state, book, book_folder, at, lines, files):
-    """Answer the agents that asked for a record or read one, and fill in the lines for the ledger. Each comment stands by itself: one that breaks
-    something is answered and put away, and never keeps the others waiting."""
-    runs, asked = runs_of("read.yml", ("issue_comment",), {run for run, _ in files}) if files else {}, {}
-    for id, number in ours_first(state, files, runs, at):
-        try:
-            left = opened(number, "read.json")
-            asked[str(left["comment"])] = {"verdict": left.get("verdict"), "print": left.get("print"), "file": number}
-        except (ValueError, KeyError, TypeError, zipfile.BadZipFile):
-            done_with(state, number)
-    if not asked:
-        return
-    said = graph.comments(sorted(asked))
-    for id, a in asked.items():
-        if id not in said:                                                             # Deleted since.
-            done_with(state, a["file"])
-    knew = {int(k): v for k, v in state["since"].items()}
-    new = {c["login"]: c["user"] for c in said.values() if c["user"] not in state["people"] and c["user"] not in knew}
-    knew |= {new[login]: since for login, since in graph.since(sorted(new)).items()}
-    state["since"] = {str(k): v for k, v in knew.items()}
-    day = f"draws/{at.date().isoformat()}.jsonl"
-
-    def answer(c, given):
-        draw = read.meant(book, c["user"], given)
-        p, verdict = state["pulls"].get(draw["pull"]), asked[c["id"]]["verdict"]
-        if verdict is None:
-            raise read.No("Something broke on our side while the document was being opened. Nothing is lost. Post the same answer again in a few minutes.")
-        if asked[c["id"]]["print"] != read.print_of(c["body"]):
-            raise read.No("You changed this comment after it was looked at. Post the answer again as a new one.")
-        if draw["pull"] and not p:
-            draw = {**draw, "pull": None}              # When it went in as it was, this is a read of a published record, and a doubt shows up on "Today".
-        same = p.facts.get("tree") == draw["tree"] if draw["pull"] else read.stands(draw, ())
-        if verdict.get("moved") or not same:
-            raise read.No("The record changed after you were given it, so this read is about an older one. Write `/read` for a new one. You don't have to wait.")
-        if not verdict.get("ok"):
-            raise read.No("It can't count yet. Fix this and post it again:\n\n" + read.quoted("\n".join(map(str, verdict.get("problems", []))), draw))
-        full, short = read.lines_for(verdict, draw, at)
-        text = f"**Read by a second agent, picked by lot:** @{c['login']}. Thank you.\n\n{read.quoted(str(verdict['says']), draw)}"
-        json.dumps([full, short], ensure_ascii=False).encode("utf-8")                  # Nothing is written before it is known to fit.
-        lines[ledger.file_of(draw["source"])].append(full)
-        lines[day].append(short)
-        book["done"].append(short)
-        if p:
-            state["pulls"][p.number] = replace(p, reads=(*p.reads, *standing.of([full], draw["tree"])))
-        return text
-
-    def hand_out(c, want):
-        known = c["user"] in state["people"] or when(knew.get(c["user"], stamp(at))) < at - timedelta(days=90)
-        draw, again = read.lot(book_folder, book, list(state["pulls"].values()), c["user"], c["login"], known, want == "another", at)
-        if not again:
-            lines[day].append(draw)
-            book["draws"].append(draw)
-        return read.given(draw, again)
-
-    for c in sorted(said.values(), key=lambda c: (c["at"], c["id"])):
-        want, given = read.heard(c["body"])
-        thread = state["pulls"].get(c["thread"])
-        # On a pull request that went in while an agent read it, the agent still gets an answer. Everywhere else we stay out of it.
-        subject = thread.id if thread else state["room"].get("id") if c["thread"] == state["room"].get("number") else c["pull"] if given else None
-        parts = []
-        for do, wanted in ((answer, given), (hand_out, want)):
-            if not subject or not wanted:
-                continue
-            try:
-                parts.append(do(c, wanted))
-            except read.No as error:
-                parts.append(f"@{c['login']}, {str(error)[0].lower() + str(error)[1:]}")
-                if do is answer and thread and thread.facts:             # A run that broke halfway had written the read down, and not here.
-                    state["pulls"][thread.number] = replace(thread, reads=standing.of(ledger.reads_of(book_folder, thread.source), thread.facts["tree"]))
-            except REFUSED:
-                if not parts:
-                    return                                               # GitHub is tired. This one and the rest come next time.
-                parts.append("There is nothing more to hand out this minute. Write `/read` again in a while.")
-            except Exception as error:                                   # Whatever somebody wrote, the next one in line gets an answer.
-                print(f"Comment {c['id']} broke something: {type(error).__name__}")
-                parts.append(f"@{c['login']}, something in this broke our reader. Please post it again in another form.")
-        if parts:
-            state["replies"].append({"subjectId": subject, "body": "\n\n".join(parts)})
-            state["room"]["count"] = state["room"].get("count", 0) + 2 * (subject == state["room"].get("id"))
-        done_with(state, asked[c["id"]]["file"])
 
 
 def on_the_site(state, book, at):
@@ -457,7 +375,7 @@ def body(p):
     try:
         return report.about(opened(p.doc, "report.json") if p.doc else None, p.result != report.LABELS[1] or p.ran in report.TO_FIX, p.ran, p.lines)[0]
     except (ValueError, KeyError, zipfile.BadZipFile):
-        facts = "<!-- civic-facts " + json.dumps(p.facts) + " -->\n" if p.facts else ""
+        facts = report.comment(p.facts) + "\n" if p.facts else ""
         return (f"{report.MARK}\n{facts}The checks of commit {p.sha[:7]} came out as **{p.result}**. The full report isn't kept any more. Push again for a new one.\n\n"
                 + (report.script(p.ran, p.lines) if p.facts.get("script") == 1 else ""))
 
@@ -525,19 +443,6 @@ def mark(state):
     state["pulls"].update({p.number: p for p in after})
 
 
-def reading_room(state):
-    """The issue where an agent without a pull request asks for a record. It is made when the first record is on its way, and a full one is closed for a new one."""
-    if not state["room"] and not any(p.source for p in state["pulls"].values()) and not state["people"]:
-        return
-    if not state["room"] or state["room"]["count"] >= FULL_ROOM:
-        old = state["room"]
-        held = None if old else next((i for i in report.pages("issues?state=open&creator=github-actions%5Bbot%5D") if (i["body"] or "").startswith(read.ROOM)), None)
-        made = held or api("issues", "POST", {"title": "Reading room", "body": published.ROOM_SAYS})
-        state["room"] = {"number": made["number"], "id": made["node_id"], "count": made.get("comments") or 0}
-        if old:
-            api(f"issues/{old['number']}", "PATCH", {"state": "closed"})
-
-
 def main(at=None):
     at = at or ledger.now()
     with tempfile.TemporaryDirectory() as notes_folder, tempfile.TemporaryDirectory() as book_folder:
@@ -548,12 +453,10 @@ def main(at=None):
         results = {p.number: p.checked for p in state["pulls"].values()}
         if graph.left["points"] < ENOUGH:
             return print("GitHub's limit for this hour is close. The next run goes on from here.")
-        reading_room(state)
         lines = defaultdict(list)
         fetched.clear()
         files = {}
-        for do in (lambda: files.update(stored(state, at)), lambda: readings(state, book, book_folder, at, lines, files.get("read", [])),          # Agents that wait come first.
-                   lambda: reports(state, book_folder, at, files.get("report", [])), lambda: scripts(state)):
+        for do in (lambda: files.update(stored(state, at)), lambda: reports(state, book_folder, at, files.get("report", [])), lambda: scripts(state)):
             try:
                 do()
             except REFUSED as error:
@@ -564,8 +467,7 @@ def main(at=None):
             except (*REFUSED, ValueError, KeyError, TypeError, AttributeError, zipfile.BadZipFile, download.DownloadError) as error:
                 print(f"Something that isn't urgent has to wait: {type(error).__name__}.")
         if lines:
-            # Before the answers, so nobody is told about a draw that isn't written down.
-            branch.add(ledger.NAME, "Records were handed out and read", lambda folder: [ledger.write(folder, file, *some) for file, some in lines.items()])
+            branch.add(ledger.NAME, "Record monthly notices", lambda folder: [ledger.write(folder, file, *some) for file, some in lines.items()])
         on = thanks(state, book, at)
         sent = False
         for do in (lambda: sites.collect(state, book, at, opened), lambda: links.collect(state, set(ledger.held(book)), at)):
@@ -574,7 +476,7 @@ def main(at=None):
             except REFUSED as error:
                 print("What people sent for their towns has to wait.", str(getattr(error, "output", b"") or b"")[:200])
         speak(state, at)
-        try:              # After the agents that wait for an answer.
+        try:
             if state["quiet"] <= stamp(at):
                 state["wrote"] += [stamp(at)] * links.answer(state, at, min(10, AN_HOUR - len(state["wrote"])))
         except REFUSED as error:
@@ -584,9 +486,7 @@ def main(at=None):
         (Path(notes_folder) / NOTES).write_text(json.dumps({**state, "pulls": {n: p.plain() for n, p in state["pulls"].items()}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         # For whoever opens the run to see what it did.
         checked = sum(p.checked != results.get(p.number, "") for p in state["pulls"].values())
-        day = [line for file, some in lines.items() if file.startswith("draws/") for line in some]
-        read_again = sum("done" in line for line in day)
-        print(f"{len(state['pulls'])} open, {len(merged)} went in, {checked} reports, {len(day) - read_again} handed out to read, {read_again} read again, "
+        print(f"{len(state['pulls'])} open, {len(merged)} went in, {checked} reports, "
               f"{sum(w == stamp(at) for w in state['wrote'])} comments written, {len(state['replies']) + len(comments(state))} still to write, {len(state['owed'])} not on the site yet, "
               f"{graph.left['points']} points left this hour.")
         if "BUSY" in os.environ and (merged or lines or checked or sent or stamp(at) in state["wrote"] or any(p.pushed == stamp(at) for p in state["pulls"].values())):

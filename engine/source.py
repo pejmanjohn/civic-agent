@@ -72,6 +72,14 @@ class Source:
     proof: dict = field(default_factory=dict)
 
 
+    def partial(self, record):
+        if self.meta.get("partial") is not None:
+            return record in self.meta["partial"]
+        # One department's figures don't answer for the town. Older records have no explicit list.
+        return ("/" in self.place and record in ("services", "spending") and bool(self.measures)
+                and not any(m.get("record") == record and m.get("same_as") for m in self.measures.values()))
+
+
 def folders(under: str = "") -> list[Path]:
     """Every source folder at or below places/<under>, sorted by address."""
     start = PLACES / under
@@ -125,12 +133,13 @@ _REPLAY = {**dict.fromkeys(("doc", "id_column", "matches", "period", "period_as"
 SHAPES = {
     "source.json": {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",
-                         "beside", "added_by", "none", "see", "adapter", "body", "wanted"), TEXT),
+                         "watch", "beside", "added_by", "none", "see", "adapter", "body", "wanted"), TEXT),
         "headline": {"asks": TEXT, "answers": TEXT},
-        "records": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": MARK, "name": TEXT},
+        "records": WORDS, "partial": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": MARK, "name": TEXT},
         "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose", "paid_to"), TEXT)},
     },
     "proof.json": {
+        "examples": [dict.fromkeys(("ask", "answer", "measure", "period", "category", "place", "entry", "field"), TEXT)],
         "documents": [{**dict.fromkeys(("id", "url", "official", "official_url", "archived", "approved_by", "approved_url", "changes"), TEXT), "sha256": MARK}],
         "totals": [{**_PLACE_IN_FILE, "adds_up": _PLACE_IN_FILE}], "checks": [_PLACE_IN_FILE], "replay": _REPLAY,
         "words": [{**dict.fromkeys(("entry", "doc", "as_printed"), TEXT), "page": NUMBER}],

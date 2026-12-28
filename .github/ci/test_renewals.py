@@ -13,13 +13,12 @@ from pathlib import Path
 from unittest import mock
 
 from pretend import BOT, NEIGHBOR, OWNER, READER, World, git, person
-import auto
 import extract
 import keep
 import renew as job
 import today
 import weekly
-from engine import check, cli, download, renew, report as sheet, rowread, source, wanted
+from engine import check, cli, download, renew, report as sheet, source, wanted
 
 NAME = "id/taxes-sales-rates"
 CITIES = ("boise", "meridian", "nampa", "caldwell", "idaho-falls", "pocatello", "coeur-d-alene", "twin-falls", "post-falls", "rexburg", "lewiston", "eagle", "kuna", "moscow")
@@ -55,7 +54,6 @@ class Weekly(World):
         self.enterContext(mock.patch.object(job, "civic", self.civic_here))
         self.enterContext(mock.patch.object(extract, "run", self.run_script))
         self.enterContext(mock.patch.object(weekly, "lines_left", lambda: None))
-        self.enterContext(mock.patch("secrets.randbelow", lambda n: 1))              # One read in ten goes to a record that is in already. Not in these tests.
         self.enterContext(mock.patch.dict("os.environ", GITHUB_REPOSITORY_OWNER="owner"))
         given = proof((2025, 2026))
         for doc in given["documents"]:
@@ -72,7 +70,7 @@ class Weekly(World):
 
     def civic_here(self, *args):
         out, err = io.StringIO(), io.StringIO()
-        with redirect_stdout(out), redirect_stderr(err):
+        with redirect_stdout(out), redirect_stderr(err), mock.patch.dict("os.environ", CIVIC_EXISTING_PR="1"):
             code = cli.main(list(args))
         return subprocess.CompletedProcess(args, code, out.getvalue(), err.getvalue())
 
@@ -107,13 +105,6 @@ class Weekly(World):
         """The number of the pull request our weekly job opened."""
         return max((n for n, p in self.hub.pulls.items() if p["user"] is BOT), default=0)
 
-    def order_auto(self):
-        self.today()
-        self.order("auto on")
-        self.hub.later(days=2)
-        self.sync()
-        auto.main(self.hub.at)
-
 
 class Renewal(Weekly):
     def test_what_waits_is_brought_in_by_no_program(self):
@@ -146,11 +137,8 @@ class Renewal(Weekly):
         sha = made["head"]["sha"]
         self.assertIn(f"pull request {self.ours} has it already", self.week())
         self.assertEqual((hub.pulls[self.ours]["head"]["sha"], len(hub.pulls)), (sha, 3))
-        # With the switch on, it goes in by itself, and its first author hears of it.
-        self.order("auto on")
-        hub.later(days=2)
-        self.sync()
-        auto.main(hub.at)
+        hub.later(minutes=20)
+        self.order("merge B")
         self.assertTrue(hub.pulls[self.ours]["merged"])
         self.keep()
         self.assertIn("Idaho has newer numbers now", hub.last(7))
@@ -158,32 +146,16 @@ class Renewal(Weekly):
         self.assertEqual(self.notes()["renewed"], [])
         self.assertIn(f"{NAME}: nothing", self.week())
 
-    def test_one_it_cannot_settle_goes_to_one_agent(self):
+    def test_one_it_cannot_settle_stays_visible(self):
         hub = self.hub
         # Three rates double at once. The publisher may have added two columns, or the cities did raise them.
         self.comes_out(table(lambda n: (6 + n / 10) * (2 if n < 3 else 1) + (n % 3 == 0) / 4))
         self.assertIn(f"{NAME}: look  2027", self.week())
         self.assertIn("3 places moved further than usual", hub.pulls[self.ours]["body"])
         self.assertEqual(self.checked(self.ours), "")
-        self.assertEqual(hub.labels(self.ours), {"ready", "waiting for a reader"})
-        self.assertIn("A program couldn't settle", hub.last(self.ours).replace("&#x27;", "'"))
-        self.order_auto()
-        self.assertFalse(hub.pulls[self.ours]["merged"])
-        # Its author isn't asked about it.
-        self.commented(hub.says(8, "/read", NEIGHBOR))
-        self.assertFalse([d for d in self.book()["draws"] if d["pull"] == self.ours])
-        draw = self.drawn(8)
-        self.assertEqual((draw["source"], draw["pull"]), (NAME, self.ours))
-        pushed = {f: git(hub.remote, "show", f"{hub.pulls[self.ours]['head']['sha']}:places/{NAME}/{f}") for f in ("source.json", "proof.json", "figures.csv")}
-        given = json.loads(pushed["proof.json"])
-        with tempfile.TemporaryDirectory() as folder:
-            cells = rowread.renewed(draw["draw"], NAME, given, "2027", Path(folder))[2]
-        said = {"model": "claude-opus-5-6", "cell 1": cells[0]["holds"], "cell 2": cells[1]["holds"], "open 1": "yes"}
-        self.commented(hub.says(self.ours, rowread.comment(NAME, draw["mark"], draw["draw"], {**said, "cell 1": "Riverton"}, "renewal")))
-        self.assertEqual([r for r in self.reads(NAME) if r.get("pull") == self.ours], [])
-        self.commented(hub.says(self.ours, rowread.comment(NAME, draw["mark"], draw["draw"], said, "renewal")))
-        self.assertIn("2 of 2 cells", hub.last(self.ours))
         self.assertEqual(hub.labels(self.ours), {"ready"})
+        self.assertIn("A program couldn't settle", hub.last(self.ours).replace("&#x27;", "'"))
+        self.assertFalse(hub.pulls[self.ours]["merged"])
         self.assertIn(f"#{self.ours} **Idaho, taxes** · brought up to date by a program", self.today()["body"].partition("### B.")[2].partition("###")[0])
 
     def test_a_rate_that_falls_to_0_waits_for_somebody_who_can_say_why(self):
@@ -199,14 +171,8 @@ class Renewal(Weekly):
         self.checked(self.ours)
         p, day = self.notes()["pulls"][self.ours], self.hub.at.date()
         self.assertEqual((p.author_id, p.facts["renewal"]), (BOT["id"], 1))
-        batch = lambda doubles=1, **facts: today.batch(p, {**p.facts, **facts}, not (facts.get("warnings") or facts.get("changes")), doubles, {"id"}, day)[0]
-        self.assertEqual([batch(), batch(places=4000), batch(warnings=1), batch(changes=1), batch(doubles=2), batch(kind="entries")], ["B", "B", "judge", "judge", "judge", "judge"])
-        book = {"orders": [{"auto": "AB", "at": self.hub.now, "by": "owner", "why": ""}], "done": [], "draws": [], "auto": [], "on": [], "months": []}
-        goes = lambda **facts: len(auto.candidates([replace(p, facts={**p.facts, **facts})], book, self.hub.at + timedelta(days=1)))
-        self.assertEqual([goes(), goes(places=4000), goes(script=1), goes(renewal=2)], [1, 0, 0, 0])
-        # An agent's answer settles the question. It doesn't make a large record a small one.
-        p = replace(p, reads=({"known": True, "words_count": True, "verdict": "agrees", "reader": "r5", "reader_id": 5, "tree": p.facts["tree"]},))
-        self.assertEqual([goes(renewal=2, reads=1), goes(renewal=2, reads=1, places=4000), goes(places=4000)], [1, 0, 0])
+        batch = lambda doubles=1, **facts: today.batch(p, {**p.facts, **facts}, doubles)[0]
+        self.assertEqual([batch(), batch(places=4000), batch(warnings=1), batch(changes=1), batch(doubles=2), batch(kind="entries")], ["B", "B", "B", "C", "judge", "B"])
 
     def test_a_remark_is_sorted_by_its_rule_and_not_by_its_words(self):
         """A publisher's file can hold any words, also the ones our own yearly remarks are made of."""
@@ -215,7 +181,7 @@ class Renewal(Weekly):
         found = [finding("online-live", words), finding("online-replay-twice", "The official file lists 2 names more than once."), finding("jump", "id/boise, total: 4 times the year before.")]
         item = source.read(source.PLACES / NAME) if (source.PLACES / NAME).is_dir() else None
         self.assertIsNotNone(item)
-        result = mock.Mock(looks=found, fixes=[], changes=[], wants=[], source=item, places=14, figures=28, ok=True)
+        result = mock.Mock(looks=found, fixes=[], changes=[], wants=[], values={}, answers=[], source=item, places=14, figures=28, ok=True)
         with mock.patch.multiple(sheet, _adds=mock.DEFAULT, _words=mock.DEFAULT, _checked=mock.DEFAULT, _not_checked=mock.DEFAULT, answers=mock.DEFAULT) as fakes:
             fakes["answers"].return_value = []
             made = sheet.data(result, {})
@@ -238,7 +204,7 @@ class Renewal(Weekly):
         self.assertEqual(self.checked(self.ours), "")
         self.assertEqual(self.hub.labels(self.ours), {"ready"}, self.hub.last(self.ours))
         # Somebody who sends the script hears of it as before, and so does the owner when ours comes with another one.
-        self.hub.pull(20, {f"places/{NAME}/extract.py": script + "import socket\n"}, person("two", 60))
+        self.hub.pull(20, {f"places/{NAME}/extract.py": script + "import socket\n"}, person("two", 60), created_at="2026-12-01T00:00:00Z")
         self.checked(20)
         self.assertIn("Read extract.py before merging", self.hub.last(20))
         self.hub.pulls[self.ours]["user"], ours = BOT, self.hub.pulls[self.ours]
@@ -306,13 +272,13 @@ class Renewal(Weekly):
         self.comes_out(table(lambda n: 6.5 + n / 10))
         self.week()
         files = {f: git(self.hub.remote, "show", f"{self.hub.pulls[self.ours]['head']['sha']}:{f}") + "\n" for f in self.hub.pulls[self.ours]["changed"]}
-        self.hub.pull(20, files, person("two", 60))
+        self.hub.pull(20, files, person("two", 60), created_at="2026-12-01T00:00:00Z")
         self.assertIn("renewed", self.check(20))
         self.keep()
         self.assertEqual(self.hub.labels(20), {"waiting on contributor"})
 
     def test_a_check_that_somebody_started_by_name_counts_only_for_our_own(self):
-        self.hub.pull(20, {f"places/{NAME}/notes.json": "[]"}, person("two", 60))
+        self.hub.pull(20, {f"places/{NAME}/notes.json": "[]"}, person("two", 60), created_at="2026-12-01T00:00:00Z")
         p = next(p for p in [self.keep() and self.notes()["pulls"][20]])
         run = {"event": "workflow_dispatch", "head_sha": p.sha}
         self.assertFalse(keep.believed(run, p, "ready"))
@@ -401,32 +367,16 @@ class Order(Weekly):
         self.assertIn(f"{NAME}: ready  2027", self.week())
         self.assertEqual(self.checked(self.ours), "")
         self.assertEqual(self.hub.labels(self.ours), {"ready"}, self.hub.last(self.ours))
-        self.order_auto()
+        self.today()
+        self.hub.later(minutes=20)
+        self.order("merge B")
         self.assertTrue(self.hub.pulls[self.ours]["merged"])
 
-    def test_it_needs_a_reader_when_another_city_is_first(self):
+    def test_it_shows_the_warning_when_another_city_is_first(self):
         hub = self.hub
         self.comes_out(table(lambda n: 7.6 if CITIES[n] == "kuna" else self.HIGHER(n)))
         self.assertIn(f"{NAME}: look  2027", self.week())
         self.assertIn(self.SAID, hub.pulls[self.ours]["body"])
         self.assertEqual(self.checked(self.ours), "")
-        self.assertEqual(hub.labels(self.ours), {"ready", "waiting for a reader"})
-        self.order_auto()
+        self.assertEqual(hub.labels(self.ours), {"ready"})
         self.assertFalse(hub.pulls[self.ours]["merged"])
-        # One agent is asked about that sentence, and says that it is wrong now.
-        draw = self.drawn(8)
-        given, meta = (json.loads(git(hub.remote, "show", f"{hub.pulls[self.ours]['head']['sha']}:places/{NAME}/{f}")) for f in ("proof.json", "source.json"))
-        rows = lambda ref: list(csv.DictReader(io.StringIO(git(hub.remote, "show", f"{ref}:places/{NAME}/figures.csv"))))
-        told = renew.told(renew.Record(rows("main"), {**META, **self.SAYS}, proof((2025, 2026)), []), renew.Record(rows(hub.pulls[self.ours]["head"]["sha"]), meta, given, []))
-        text, blanks = rowread.renewal(NAME, told, given, "2027", draw["draw"], self.ours)
-        self.assertIn(f'3. The headline says "{self.SAID}, near the border with Washington.", and the numbers under it are new. Is that still true? yes or no', text)
-        with tempfile.TemporaryDirectory() as folder:
-            cells = rowread.renewed(draw["draw"], NAME, given, "2027", Path(folder))[2]
-        said = {"model": "claude-opus-5-6", "cell 1": cells[0]["holds"], "cell 2": cells[1]["holds"], "open 1": "no", "open 1 why": "Kuna has 7.6 percent now, and Moscow 7.4."}
-        self.assertEqual({k for k in blanks if k.startswith("open")}, {"open 1", "open 1 why"})
-        self.commented(hub.says(self.ours, rowread.comment(NAME, draw["mark"], draw["draw"], said, "renewal")))
-        hub.later(days=2)
-        self.sync()
-        auto.main(hub.at)
-        self.assertFalse(hub.pulls[self.ours]["merged"])
-        self.assertIn("Kuna has 7.6", hub.last(self.ours))

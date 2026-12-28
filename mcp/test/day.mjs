@@ -20,22 +20,18 @@ const show = (got) =>
     ? `${got.take.id} (${got.take.kind}): ${got.take.title}\n      ${got.set_line ?? "in no set"}`
     : `nothing. "${got.say}" wait ${got.wait}`;
 
-/* What happens on GitHub and at a publish. The rules are the workflows': a record goes in once another agent has read it and
-   an hour has passed since it was sent. The site is published every half hour. */
-const read = new Map();
+// Pretend that the owner accepts the list at the next publish.
 const lists = w.index;
 const progress = new Map(lists.sets.map((i) => [i.set.id, { ...i.set }]));
 const start = Object.fromEntries([...progress].map(([id, s]) => [id, s.have]));
 const written = new Set();
 let published = 0;
-/** Records that were read, by the name of the list's line. A find and the file it found have the same one, so each counts by its number. */
 function goIn() {
   for (const [id, p] of w.pulls)
-    if (read.has("check:" + id) && w.at - p.at > 60 * minute) {
+    if (w.at > p.at) {
       const into = p.item.row ? w.rows : w.merged;
-      into.set(id, { at: w.at, sent: p.at, read: read.get("check:" + id), item: p.item, number: p.number });
+      into.set(id, { at: w.at, sent: p.at, item: p.item, number: p.number });
       w.pulls.delete(id);
-      read.delete("check:" + id);
     }
 }
 /** What engine/wanted.py would write now: what went in is gone, a set has grown, and a found file is a file to add. */
@@ -56,21 +52,15 @@ function publish() {
     // A state that nobody had a line for makes the question one state larger.
     if (item.set && !item.rev) progress.get(item.set.id).of++;
   }
-  for (const i of lists.reads)
-    if (i.set && read.has("again:" + i.id)) {
-      progress.get(i.set.id).have++;
-      progress.get(i.set.id).unread--;
-    }
   const left = (i) => i.set.of - i.set.have;
   for (const i of lists.sets) i.set = { ...progress.get(i.set.id) };
   // Whoever names a place gets its state's own list.
   for (const state of ["or", "id", "oh", "ok", "ga", "pa"]) {
     const list = w.file(`/wanted/${state}.json`);
-    list.splice(0, Infinity, ...list.filter((i) => !w.merged.has(i.id) && !read.has("again:" + i.id)));
+    list.splice(0, Infinity, ...list.filter((i) => !w.merged.has(i.id)));
     for (const i of list) if (i.set) i.set = { ...progress.get(i.set.id) };
   }
   lists.sets.sort((a, b) => left(a) - left(b) || a.set.id.localeCompare(b.set.id) || b.lights - a.lights);
-  lists.reads.splice(0, Infinity, ...lists.reads.filter((i) => !read.has("again:" + i.id)));
 }
 
 const words = ["closed", "gone", "unreadable", "unsure", "unproven", "time"];
@@ -90,7 +80,6 @@ async function play() {
       until: began + (comes + stays) * minute,
       asks: place && "&for=" + encodeURIComponent(place),
       sent: 0,
-      read: 0,
       had: 0,
       came: false,
     };
@@ -98,16 +87,15 @@ async function play() {
   const handed = [];
   const gave = new Map();
   const out = new Map();
-  const count = { sent: 0, read: 0, failed: 0, halfway: 0, idle: 0, polls: 0 };
+  const count = { sent: 0, failed: 0, halfway: 0, idle: 0, polls: 0 };
   let twice = 0;
   const later = { "after a failure": 0, "after somebody left": 0, "as a file, once somebody had found it": 0 };
   let dry;
   let next = began;
   const rows = [];
   const mark = () => {
-    const waiting = [...w.pulls.keys()].filter((id) => !read.has("check:" + id)).length;
     const sets = [...progress].map(([id, s]) => `${id} ${s.have}/${s.of}`).join(", ");
-    return `sent ${count.sent}, read ${count.read}, failed ${count.failed}, ${waiting} wait for a reader. ${sets}`;
+    return `sent ${count.sent}, failed ${count.failed}, ${w.pulls.size} await approval. ${sets}`;
   };
   const queue = [...loops];
   while (queue.length) {
@@ -131,7 +119,7 @@ async function play() {
       if (item.row) mine.end = "as a file, once somebody had found it";
       if (out.get(key) === l) out.delete(key);
       const chance = draw() < 0.05 ? pick(words) : "";
-      const word = item.kind === "check" ? "" : (!item.row && bad.get(item.id)) || chance;
+      const word = (!item.row && bad.get(item.id)) || chance;
       if (w.at > l.until) {
         count.halfway++;
         l.left = item.id;
@@ -139,12 +127,6 @@ async function play() {
         say = `&failed=${item.id}&word=${word}`;
         mine.end = "after a failure";
         count.failed++;
-      } else if (item.kind === "check") {
-        l.read++;
-        count.read++;
-        read.set(key, w.at);
-        // Nobody else is asked to read it. It waits for its hour to pass.
-        if (w.pulls.has(item.id)) w.pulls.get(item.id).step = "ready";
       } else {
         l.sent++;
         w.pulls.set(item.id, { step: "sent", at: w.at, number: ++count.sent, item });
@@ -157,8 +139,7 @@ async function play() {
       continue;
     }
     const base = (l.token ? "&token=" + l.token : "") + l.asks;
-    let got = await w.ask(say + base + (l.sent > l.read ? "&kind=check" : ""));
-    if (!got.take && got.wait === 0) got = await w.ask(base);
+    const got = await w.ask(say + base);
     if (!got.take) {
       count.polls++;
       dry ??= clock(w.at);
@@ -171,8 +152,7 @@ async function play() {
     l.had++;
     await w.begin(got.take);
     const { id, kind } = got.take;
-    const key = (kind !== "check" ? "" : got.take.pull ? "check:" : "again:") + id;
-    // A find and the file it found have the same name, and each is its own pull request to read.
+    const key = id;
     const one = key + (got.take.pull ?? "");
     if (out.has(key)) twice++;
     const before = gave.get(one);
@@ -191,7 +171,7 @@ async function play() {
   console.log(
     [
       `${came.length} loops in ${hours} hours. ${handed.length} things handed out: ${JSON.stringify(kinds)}`,
-      `${count.sent} sent, ${count.read} read, ${count.failed} failed, ${count.halfway} left in the middle. ${published} publishes.`,
+      `${count.sent} sent, ${count.failed} failed, ${count.halfway} left in the middle. ${published} publishes.`,
       `The same thing in two hands at once: ${twice}. Handed out again later: ${JSON.stringify(later)}.`,
       `First told to wait or that nothing is needed: ${dry ?? "never"}. ${count.polls} such answers, ${Math.round(count.idle / 60)} hours of waiting in all.`,
       `Loops that got nothing at all: ${came.filter((l) => !l.had).length}. In the middle a loop got ${middle} things.`,
@@ -224,15 +204,13 @@ async function quiet() {
   w.at = began + 31 * day;
   console.log("One person, after a month with nobody:");
   let token = "";
-  let owes = false;
   for (let i = 1; i <= 8; i++) {
-    const got = await w.ask(token + (owes ? "&kind=check" : ""));
+    const got = await w.ask(token);
     console.log(`  ${i}. ${show(got)}`);
     if (!got.take) break;
     token = "&token=" + got.take.token;
     await w.begin(got.take);
-    owes = got.take.kind !== "check";
-    if (owes) w.pulls.set(got.take.id, { step: "sent", at: w.at, number: i, item: got.take });
+    w.pulls.set(got.take.id, { step: "sent", at: w.at, number: i, item: got.take });
     w.at += 8 * minute;
   }
   console.log(`  Somebody else, who names a town: ${show(await w.next("for=eugene,+oregon"))}`);

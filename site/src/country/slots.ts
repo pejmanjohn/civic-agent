@@ -51,10 +51,16 @@ function bodies(all: Other[]): string {
   const left = new Set(all), groups = GROUPS.map(([name, fits]) => { const mine = [...left].filter(fits); mine.forEach((p) => left.delete(p)); return { name, mine }; }).filter((g) => g.mine.length);
   return `<div class="bodies">${groups.map((g) => `<section><h3>${esc(g.name)}</h3><ul>${g.mine.map((p) => `<li>${link(p.id, p.name)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 }
+export function publisherSite(card: Pick<Card, 'id' | 'website' | 'website_unsure' | 'sources'>) {
+  const own = card.sources?.find((s) => s.id.startsWith(card.id + '/') && /^https:\/\/(?:[a-z0-9-]+\.)+gov(?:\/|$)/i.test(s.url ?? ''));
+  return own?.url || (card.website_unsure ? '' : card.website);
+}
+
 /** The way to a place's own website, or to a search for it. The gate makes a search out of it where the website isn't known to be theirs (gate.ts). */
 export function ownSite(card: Card, stateName: string): string {
+  const site = publisherSite(card), address = site && site !== card.website ? new URL(site).origin + '/' : card.website;
   const sought = esc(search(`${full(card, stateName)} official website`)), theirs = `${esc(its(card.name))} ${card.website_unsure ? '' : 'own '}website`;
-  return card.website ? ` <a data-website="known" data-search="${sought}" href="${web(card.website)}" rel="nofollow">${theirs}</a>` : card.population || card.kind === 'school' ? ` <a data-website href="${sought}" rel="nofollow">Search the web for ${esc(its(card.name))} own website</a>` : '';
+  return address ? ` <a data-website="known" data-search="${sought}" href="${web(address)}" rel="nofollow">${theirs}</a>` : card.population || card.kind === 'school' ? ` <a data-website href="${sought}" rel="nofollow">Search the web for ${esc(its(card.name))} own website</a>` : '';
 }
 const SOME = 4;
 /** Who else decides things here: a sentence or two, with the way to each. On a county's page the map names its towns, and the closed list has everybody in it. */

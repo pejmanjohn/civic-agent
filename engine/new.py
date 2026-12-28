@@ -6,7 +6,7 @@ import json
 import re
 from datetime import date
 
-from engine import check, council, councils, next as hand, records, registry, show, source
+from engine import council, councils, next as hand, records, registry, show, source
 
 ASKS = {
     "title": "? What would a neighbor call this? Such as \"{name}'s {record}\"",
@@ -66,7 +66,7 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
         meta["url"] += site
         meta = {**{k: meta[k] for k in ("title", "publisher", "url")}, "records": [record], "covers": meta["covers"],
                 "leaves_out": meta["leaves_out"], "updates": "? How often does a new one come out? Such as every September",
-                "retrieved": date.today().isoformat()}
+                "watch": "? What could someone misread when using or updating this record?", "retrieved": date.today().isoformat()}
         row = hand.row(name)
         if row.get("id"):
             meta["wanted"] = row["id"]            # So that nobody is handed the same file again, whatever this folder is called.
@@ -105,7 +105,7 @@ def _by_program(place, record):
     if not rows:
         lacks = {"officials": "no list of its members", "meetings": "no meetings", "laws": "no votes"}[record]
         raise Refused(f"{_its(place.name)} own meeting system has {lacks} that a program can read right now. Nothing was made, and nobody did anything wrong. "
-                      f'If you were handed this one: ./civic next --failed {name} "gone: {lacks} in its system"')
+                      f'Try another official source first. If none works: ./civic next --failed {name} "gone: {lacks} in its system"')
     said = [f"Made places/{name}/ from {_its(place.name)} own meeting system: {len(rows)} dated items. A program did it, and brings it up to date every day."]
     if record == "laws":
         split = [r for r in rows if re.search(r"\d+ to [1-9]|failed", r["text"], re.I)]
@@ -128,26 +128,15 @@ def _by_program(place, record):
             said += ["", f"Hold these names against the list on {_its(place.name)} own website, one by one. Around an election, a meeting system can leave out somebody who was elected again, or give a member an end that isn't one.",
                      f"If a name is missing, too many or out of date, don't send it and don't correct it by hand: ./civic next --failed {name} \"its system and its website name different people\""]
         else:
-            said += ["", "Nothing here was typed by hand, so there is nothing to look up. To see the city's own page, open this one. If it turns you away, that is fine: go on.", f"  {rows[0]['url']}"]
+            said += ["", "Compare the dates and titles with the city’s own calendar or agendas. Respect its rules for programs.", f"  {rows[0]['url']}"]
     if record == "laws":
-        return said + ["", f"If you changed a title, put it in the headline too: ./civic councils {place.id}", f"Next: ./civic check --online {name}", f"Then: {_send(name)}"]
-    result = check.check(source.PLACES / name)
-    if check.blind():
-        return said + ["", *check.blind()]
-    if result.fixes:
-        return said + ["", *(f"  {f.says} {f.do}" for f in result.fixes[:5]), "", "A program made this, so the mistake is ours. Tell your person, and take another record."]
-    more = next((r for r in councils.EASIEST if r != record and councils.fills(place.id, r) and not (source.PLACES / place.id / r).exists()), None)
-    checked = "Checked: nothing to fix." if record == "meetings" else "The program's own check has nothing to fix. It can't know who was left out."
-    return said + ["", checked, f"If they want to see it first: ./civic preview {place.id}", f"Then the last step: {_send(name)}", 'In place of "no", say who they work for if it is one of those three.',
-                   *([f"Only if they ask for more: {'who is on the council' if more == 'officials' else 'how it voted'} can come the same way, with ./civic new {place.id}/{more}"] if more else [])]
+        said += [f"If you changed a title, put it in the headline too: ./civic councils {place.id}"]
+    return said + ["", "Next: follow skills/add-a-place/SKILL.md from step 5. Add watch and the examples before you check.",
+                   f"Then: ./civic check --online {name}"]
 
 
 def _its(name):
     return name + ("'" if name.endswith("s") else "'s")
-
-
-def _send(name):
-    return f'./civic send {name} --job "no"'
 
 
 def keep_line(folder) -> None:
@@ -192,8 +181,7 @@ def _next(name, place, record, kind, made, more):
             return [*said, "", "Next: docs/table.md has every step for a file about many places."]
         said += ["", "Next: fill in figures.csv or entries.csv, then proof.json. docs/format.md has every column."]
     else:
-        said += ["", "Next: answer each question in source.json. That is enough for a link.",
-                 f"For numbers:      ./civic new {name} --numbers", f"For dated items:  ./civic new {name} --entries",
-                 f"If {place.name} doesn't do this job, add two fields to source.json that say who does, with a url that shows it:",
-                 '  "none": "Riverton does not run a jail. The county does.",  "see": "<the county\'s address>"']
+        said += ["", "Next: choose one of these to add the data behind the answers.",
+                 f"For numbers:      ./civic new {name} --numbers", f"For dated items:  ./civic new {name} --entries"]
+    said += ["Follow skills/add-a-place/SKILL.md. Include the questions and answers in proof.json."]
     return said + [f"Then: ./civic check {name}"]

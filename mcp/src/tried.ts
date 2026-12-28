@@ -1,5 +1,5 @@
 import type { Databases } from "./data.ts";
-import { ago, early, held, minute } from "./live.ts";
+import { ago, held, minute, minuteKey } from "./live.ts";
 import type { Item } from "./wanted.ts";
 
 /* What agents ran into. One word is kept, never a sentence: what one stranger's agent writes is never put in front of another. */
@@ -30,6 +30,8 @@ const looks = {
     "Two agents ran out of time. It is too big for one.",
     "Say how it can be split: by year, by sheet or by kind of place.",
   ],
+  preliminary: ["Only a draft was available.", "Look for the final document and the vote that adopted it."],
+  absent: ["No official list was found.", "Check the responsible office and its latest notices."],
   other: ["Two agents gave up on it.", "Open its page and its file, and say how to read them."],
   how: [
     "The next agent starts with what you find out, and doesn’t have to guess.",
@@ -41,7 +43,7 @@ export const wordOf = (said: string | null): Word =>
   said && said !== "how" && Object.hasOwn(looks, said) ? (said as Word) : "other";
 
 /** Each word as a number. Only add at the end, because the database has the old ones. */
-export const words: Word[] = ["other", "closed", "gone", "unreadable", "unsure", "unproven", "time"];
+export const words: Word[] = ["other", "closed", "gone", "unreadable", "unsure", "unproven", "time", "preliminary", "absent"];
 
 /** Days a failure is remembered. */
 const remembered = 90;
@@ -100,7 +102,7 @@ export const look = (item: Item, what: keyof typeof looks): Item => ({
     tell two people from one who comes on two days. */
 export function turn(item: Item, { rows, believed }: Tries): Item | undefined {
   const mine = rows.get(item.id);
-  if (item.kind === "check" || !mine) return item;
+  if (!mine) return item;
   // The next agent always hears what went wrong, also when it changes nothing.
   const tried = mine.map(({ word, times, last }) => ({ word, times, last }));
   if (!believed.has(item.id)) return { ...item, tried };
@@ -111,29 +113,26 @@ export function turn(item: Item, { rows, believed }: Tries): Item | undefined {
   return same && isFile ? { ...look(item, mine[0].word as Word), tried } : { ...item, tried };
 }
 
-/** Nobody finds out in less that something can't be done. */
-const least = 60_000;
 /** This many failures of one loop hold something back for others in a day. */
 const most = 5;
 /** Somebody looked, and the newer one isn't out yet. It is no failure. Nobody has to look again that day, and once two agents
     have said so on two days, for a week. */
 export const notYet = "later";
-/** Writes down that it didn't work out. Only whoever has it now, for a minute at least, can say so, and only once. One failure
-    counts for each file in a day, and one a minute from each address, which only meets Cloudflare's limiter. */
+/** A site can refuse immediately. Count at most one report per item a day, from its current holder. */
 export async function failed(
   env: Databases,
-  { token, id, word, row, address }: { token: string; id: string; word: string; row: string; address: string },
+  { token, id, word, row }: { token: string; id: string; word: string; row: string },
 ) {
-  if (!(await env.ASKS.limit({ key: address + " failed" })).success) return;
-  await env.LIVE.prepare(
+  const { meta } = await env.LIVE.prepare(
     `INSERT INTO tried(id,loop,day,word,row) SELECT ?1,?2,?3,?4,?5
-      WHERE EXISTS (SELECT 1 FROM holds h LEFT JOIN begun b ON b.token=h.token WHERE h.id=?1 AND (h.token=?2 OR h.token>?2||'.' AND h.token<?2||'/')
-        AND h.at>?8 AND coalesce(b.at,h.at+${early})<=?6)
+      WHERE EXISTS (SELECT 1 FROM holds h WHERE h.id=?1 AND (h.token=?2 OR h.token>?2||'.' AND h.token<?2||'/')
+        AND h.at>?6)
       AND NOT EXISTS (SELECT 1 FROM tried WHERE id=?1 AND day>=?7)
       AND (SELECT count(*) FROM tried WHERE loop=?2 AND day>=?7)<${most} ON CONFLICT DO NOTHING`,
   )
-    .bind(id, token, hour(), word, row, Date.now() - least, daysAgo(1), Date.now() - held)
+    .bind(id, token, hour(), word, row, Date.now() - held, daysAgo(1))
     .run();
+  if (meta.changes) await caches.default.delete(minuteKey("tried")).catch(() => false);
 }
 const daysAgo = (days: number) => hour(Date.now() - days * 24 * 3_600_000);
 /** The ids that nobody gets for now: what failed in the last day, and what two agents looked for in the last week and wasn't out

@@ -12,7 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from engine import documents, download, online, read, registry, source, tally, words
+from engine import compare, documents, download, online, read, registry, source, tally, words
 from engine.tests.sample import HAS_PDF, KIND, PAGE, PDF, TABLE, Case, joined, pdf, single, total, without_pdftotext, xlsx
 
 BOOK = ["FY 2027 Adopted Budget\nCity of Boise, Idaho\nCover", PAGE]
@@ -157,7 +157,7 @@ class Trouble(Case):
             result = self.online()
             self.passes(result)
             self.assertIn("The checker can't read this file by itself", self.says(result, "look"))
-            self.assertIn("The second agent", self.says(result, "look"))
+            self.assertIn("Open the source again", self.says(result, "look"))
 
     def test_an_address_with_a_new_answer_each_time(self):
         rows = [{"dept": a, "FY2026": c, "FY2027": d, "asked_at": 1} for a, _, _, c, d in TABLE]
@@ -181,6 +181,12 @@ class Trouble(Case):
         result = self.online()
         self.passes(result)
         self.assertIn("This site asks programs not to read it. If the publisher has another copy that programs may open", self.says(result, "look"))
+        self.assertEqual(self.evidence["opened"], 0)
+
+    def test_named_ai_crawler_exclusion_applies_to_our_agent_too(self):
+        self.publish(pdf(BOOK))
+        self.web["https://www.cityofboise.org/robots.txt"] = b"User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nDisallow: /media/"
+        self.assertIn("This site asks programs not to read it", self.says(self.online(), "look"))
         self.assertEqual(self.evidence["opened"], 0)
 
     def test_a_site_that_refuses_computers_is_not_an_error(self):
@@ -256,6 +262,13 @@ class Rules(Case):
         law = self.LAW.replace("$20,000", "twenty thousand dollars")
         self.assertEqual(self.rule(words="the first twenty thousand dollars of assessed value", law=law).findings, [])
 
+    def test_an_unreadable_page_does_not_say_the_law_has_changed(self):
+        with mock.patch.object(online, "_entry_text", side_effect=documents.CannotRead("a scan")):
+            result = self.rule()
+        self.passes(result)
+        self.assertIn("weren't looked for", self.says(result, "look"))
+        self.assertLess(result.numbers["compared"], result.numbers["all"])
+
     def test_the_law_changed(self):
         self.refused(self.rule(law=self.LAW.replace("$20,000", "$40,000")), 'book no longer says "the first $20,000 of assessed value of a homestead", which "over-65" rests on')
 
@@ -322,6 +335,29 @@ class Votes(Case):
                 self.refused(self.item(self.TEXT.replace(old, new)), says)
         self.assertIn("It is on page 2", self.says(self.item(where="page 3"), "look"))
 
+    def test_minutes_with_the_right_number_and_the_wrong_weekday_need_a_look(self):
+        for day in ("Tuesday", "Monday"):
+            where = f"{day}, September 28, 2026"
+            self.publish(f"<html>Town council meeting. {where}</html>".encode(), self.URL)
+            result = self.item("Town council meeting", "Town council meeting", where, "meetings")
+            self.passes(result)
+            self.assertEqual("was a Monday" in self.says(result, "look"), day == "Tuesday")
+
+    def test_a_partial_list_and_a_different_votes_count_prove_nothing(self):
+        for minutes in ("Motion passed 4 to 2. Lee, Hart, Cano-Martin and Walker were present.",
+                        "Earlier the board voted 7-0. This motion passed four to two. Lee, Cano-Martin, Devlin Gauthier, Moss, Hart, Ryan, Walker."):
+            self.publish(("<html>" + minutes + "</html>").encode(), self.URL)
+            result = self.item(where="item 8c")
+            self.passes(result)
+            self.assertIn("book", self.says(result, "look"))
+            self.assertLess(result.numbers["compared"], result.numbers["all"])
+
+    def test_a_name_split_by_a_long_title_is_left_for_review(self):
+        self.publish(b"<html>Pat, elected to the board of the metropolitan public library in the last election, Jones.</html>", self.URL)
+        result = self.item("Pat Jones", "Council member", "roster", "officials", "a")
+        self.passes(result)
+        self.assertIn("1 person not matched by the program", compare.line(result.numbers))
+
     def test_a_council_that_loses_a_member(self):
         from engine import source
         self.item()
@@ -345,6 +381,31 @@ class Votes(Case):
         self.assertEqual(self.item("Failed, 182 yes to 150 no.", "House: Pass H.R. 6504, in our own plain words", "totals").fixes, [])
         said = self.says(self.item("Failed, 182 yes to 151 no.", "House: Pass H.R. 6505", "totals"), "look")
         self.assertIn("Looked on book for 182 to 151, H.R. 6505, and didn't find them", said)
+
+    def test_each_position_name_and_term_stand_together(self):
+        from engine import source
+        self.meta.update(records=["officials"], measures=None, headline={"asks": "Who serves?", "answers": "Two people."})
+        self.proof = {"documents": self.proof["documents"]}
+        def check(first="David Rosenbaum", second="Daniel Becker", ends="2027-12-31", title=""):
+            rows = [[f"seat-{n}", "id/boise", "officials", start, end, title if n == 2 and title else f"City Council, Position {n}", name, "done", self.URL, "book", f"Position No. {n}, Term: {start} - {end}"]
+                    for n, name, start, end in [(1, first, "2024-01-01", ends), (2, second, "2026-01-01", "2029-12-31")]]
+            return self.online("id/boise/officials", **{"figures.csv": None, "entries.csv": [source.ENTRY_FIELDS, *rows]})
+        for template in ("{} Position No. {} Term: {} ", "<tr><td>Position {1}</td><td>{0}</td><td>{2}</td></tr>", "<li>{0}<br>Position {1}<br>{2}</li>", "<h3>{}</h3><p>Position No. {}</p><p>{}</p>"):
+            with self.subTest(template=template):
+                self.publish(("<html>" + template.format("David Rosenbaum", 1, "1/1/2024 - 12/31/2027") + template.format("Daniel Becker", 2, "1/1/2026 - 12/31/2029") + "</html>").encode(), self.URL)
+                self.passes(check())
+                self.refused(check("Daniel Becker", "David Rosenbaum"), "together")
+                self.refused(check(ends="2029-12-31"), "together")
+
+        self.publish(b"<html>Mayor David Rosenbaum Position 1 1/1/2024 - 12/31/2027 Deputy Mayor Daniel Becker Position 2 1/1/2026 - 12/31/2029</html>", self.URL)
+        self.refused(check(title="Deputy Mayor"), "Give the office a separate row")
+        self.refused(check(title="Mayor"), "together")
+
+    def test_an_unrecognized_office_is_not_counted_as_checked(self):
+        self.publish(b"<html>Pat Doe, Comptroller, 9/28/2026, put in place a new plan.</html>", self.URL)
+        result = self.item("Pat Doe", "Comptroller", "roster", "officials", "a")
+        self.assertIn("could not match 1 name", self.says(result, "look"))
+        self.assertLess(result.numbers["compared"], result.numbers["all"])
 
     def test_names_split_by_tags_and_an_empty_seat(self):
         self.publish(b"<?xml version='1.0'?><list><m><last>Sullivan</last><first>Dan</first><state>AK</state></m><seat>34th District</seat><note>Vacancy</note></list>", self.URL)
@@ -390,6 +451,19 @@ class Tables(Case):
             self.publish(data, "https://www.idaho.gov/cities.csv")
             self.passes(self.online())
             self.assertEqual(self.evidence["replayed"], 3)
+
+    def test_the_review_shows_the_actual_cell_after_the_evidence_is_saved(self):
+        from engine import report
+        self.publish(self.table(), "https://www.idaho.gov/cities.csv")
+        self.passes(self.online())
+        result = self.check()
+        data = report.data(result, online.kept(result))
+        rows = data["spots"]
+        self.assertEqual(sum(bool(doc) for _, doc, *_ in rows), 1)
+        text = " ".join(row[0] for row in rows)
+        self.assertIn("Boise, FY2027", text)
+        self.assertIn("$347,821,431 (printed 347821431)", text)
+        self.assertIn('the row with "Boise", column "BUDGET"', text)
 
     def test_two_columns_that_make_one_number(self):
         """A county's rate stands in two columns, operating and debt. docs/table.md says how to add them up."""

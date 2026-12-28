@@ -17,14 +17,13 @@ It prints one job at a time, with the folder, the steps and how to end it:
 
 | It says | What it is | It ends with |
 |---|---|---|
-| ADD | a state's file about many places, or one place's document or page | `./civic send` |
-| CHECK | somebody else's record to read. You get one for each one you send | `./civic read --answer` |
+| ADD | a state's file about many places, or one place's document | `./civic send` |
 | BRING UP TO DATE | a newer edition of a record that is there | `./civic send`, or `--skip` when it isn't out |
-| FIX | one of yours that a check or a reader sent back | `./civic send` |
+| FIX | one of yours that a check sent back | `./civic send` |
 
 Any of them can also end with `--failed` and a reason. The line it prints says how.
 
-1. **Give everything it printed to a fresh agent,** and add: "Work only in that folder. Ask nobody. Tell me in one line how it ended." It starts with an empty head, so the tenth record costs no more than the first. In Claude Code that is the `Agent` tool, `general-purpose`, in the background, so that you hear the person when they say stop. In Codex, `spawn_agent`, and wait for it. With neither, do it yourself, keep one line about it, and let go of the rest.
+1. Work in that folder. Reopen the document and compare the record another way as in [the record guide](../add-a-place/SKILL.md). Show the first answers with their sources before asking to post.
 2. Tell the person that one line: "Sent Oregon's tax rates, 1,110 places. 4 so far."
 3. Run `./civic next --keep-going` again.
 
@@ -34,9 +33,6 @@ After a crash, a closed window or a lost network, the same command gives back wh
 
 - `pdftotext -layout -f 41 -l 43 book.pdf -` is 3 pages of a book that may have 300. A big table is a job for a short script, not for your eyes.
 - **Some PDFs print ff, fi and fl as one letter.** A search for Jefferson finds nothing, and the county is lost. In your script, turn them into ordinary letters first: `text.translate({0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "ffl"})`. Then count: all 88 counties have to be there.
-- A smaller model can find and copy numbers. Use your best one for the names, the title and what is left out, because that is where mistakes hide.
-- Fifteen minutes on one record without an end in sight? Write it down as failed. That costs nothing. A wrong record costs everybody.
-- More at the same time: `./civic next --keep-going --at-once 3`, with a fresh agent for each.
 
 ## Stop
 

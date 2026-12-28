@@ -96,27 +96,18 @@ export function noun({ id, kind, name }: Who, does = ''): string {
 /** "Portland, Oregon". A state is only its own name. */
 export const full = ({ kind, name }: Who, stateName: string) => (['state', 'country', 'tribe'].includes(kind) || !stateName ? name : `${name}, ${stateName}`);
 
-/** The line to give an agent. It only looks, runs nothing, and asks before it sends anything. Nine new readers all said that they would paste the
-    line before this one, and none "Help me add …". That one ended with "and post nothing", and so agents didn't offer to send what they had
-    found. It changed on December 26, 2026. With `what`, the look begins with one document. */
-export const promptFor = (place: string, what = '') => `Show me what ${place} is missing on civic.sh${what && `, starting with ${what}`}. Just look, and ask me before you send anything. Start here: https://civic.sh/start`;
-/** The line everywhere but on a place's own page, exactly as the README has it. The agent asks which town. */
-export const ANY = promptFor('my town');
+export const promptFor = (place = '') => `Help build civic.sh${place ? ` for ${place}` : ''}. Start here: https://civic.sh/start`;
+export const ANY = promptFor();
 /** The line for anybody with tokens to spare. Their agent takes one thing after another. */
 export const KEEP = 'Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going';
-/** What it takes, beside every "Light up your town". */
-export const TAKES = 'One pasted line. It takes a few minutes, and nothing is sent before you say yes.';
-/** Under the line, which says itself that nothing is sent. docs/start.md has to keep this true: the first look installs nothing and needs no account. */
-export const LOOKS = 'Paste it into Claude Code or Codex. It takes a few minutes and installs nothing.';
-/** Under a line that asks to add something at once. Only a look may promise that it installs nothing. It names no time, because
-    the heading above it can say five minutes. */
-export const ADDS = 'Paste it into Claude Code or Codex. You see it before anything is sent.';
+export const TAKES = 'Your agent does the work. You see the answers before you decide to post.';
+export const ADDS = 'Paste into Claude Code or Codex. A whole town can use much of your AI plan. Stop anytime. You choose what to post on GitHub.';
 export const AGENT = 'An AI agent is a program like Claude Code or Codex that can read websites and work with files for you.';
 /** Beside every copy of KEEP, before anybody copies it. docs/keep-going.md has to say the same: one yes counts for all that
     follow. The measured tokens below are the ones in ASK, engine/session.py. */
 export const HOW_LONG = 'You choose how long and see the first record, and after your yes it posts each next one by itself, under your GitHub name.';
 export const COSTS_ONE = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests one record took about 250,000.';
-export const COSTS = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests that was about 250,000 to add a record and 60,000 to check one.';
+export const COSTS = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests that was about 250,000 for a large record.';
 
 const SEVERAL = new Set(['Republican', 'Democrat', 'Independent', 'Progressive']);
 /** "28 Republicans", "1 Democrat", "4 with no party". The party's name is the one the state uses. */

@@ -1,12 +1,11 @@
-/* The page of a place. The line to copy at its end changes when somebody picks another document, or when somebody's agent
-   already has the first one. Without a script, or when /live.json doesn't answer, the page stays as it is. */
+/* Show work in progress when the live list is available. */
 import { gave, onTheWay, RECORDS } from '../country/coming.ts';
 import { todayIn, zoneOf } from '../country/council-words.ts';
 import type { Live } from '../country/live.ts';
 import { search } from '../country/words.ts';
 import { townBox } from './town-box.ts';
 
-const add = document.getElementById('add'), line = document.getElementById('line-first'), page = document.querySelector<HTMLAnchorElement>('[data-send-page]'), every = [...document.querySelectorAll<HTMLAnchorElement>('[data-rec]')];
+const add = document.getElementById('add'), line = document.getElementById('line-first');
 /* The Worker sends the page of today (country/gate.ts). A tab that was left open, or comes back, can be older than its day. */
 const today = todayIn(zoneOf(location.pathname.slice(1, 3)));
 for (const e of document.querySelectorAll<HTMLElement>('[data-until]')) if (e.dataset.until! < today || Date.parse(e.dataset.begins ?? '') <= Date.now()) e.remove();
@@ -29,22 +28,6 @@ function fit() {
 if (its) { fit(); void document.fonts.ready.then(fit); addEventListener('resize', fit); }
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/** Puts one document into the line, and lists the others. */
-function offer(a: HTMLAnchorElement) {
-  if (!line) return;
-  line.textContent = a.dataset.line!;
-  add!.querySelector<HTMLElement>('.soon-how')?.toggleAttribute('hidden', a !== every[0]);
-  if (page) page.href = a.href;
-  for (const x of every) x.closest('li')!.hidden = x === a;
-}
-for (const a of every) a.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault();
-  offer(a);
-  add!.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
-  [...add!.querySelectorAll<HTMLElement>('[data-copy], [data-send]')].find((x) => x.offsetParent)?.focus({ preventScroll: true });
-});
-
 /** Opens everything around an element, its building too, and brings it onto the screen. */
 function show(e: Element) {
   const room = e.closest<HTMLElement>('[data-room]')?.dataset.room, door = room && document.querySelector<HTMLInputElement>(`.stage1 input[value="${room}"]`);
@@ -58,9 +41,9 @@ const CALLED: Record<string, string> = { ask: '.stage1', receipt: '.slip', 'who-
 /** What follows the # of the address. Somebody can cut it off in the middle of a sign, and then it is read as it is. */
 const hash = () => { const text = location.hash.slice(1); try { return decodeURIComponent(text); } catch { return text; } };
 function arrive() {
-  const id = hash(), a = every.find((x) => x.dataset.rec === id), at = id && (document.getElementById(id) ?? document.querySelector(CALLED[id] ?? 'never'));
+  const id = hash(), at = id && (document.getElementById(id) ?? document.querySelector(CALLED[id] ?? 'never'));
   if (at) show(at);
-  else if (a) { offer(a); show(line ?? a); }
+  else if (line && RECORDS.some((r) => r === id)) show(line);
 }
 arrive();
 addEventListener('hashchange', arrive);
@@ -139,17 +122,13 @@ function arrived(live: Live | undefined, name: string) {
   }
 }
 if (add && place && !place.startsWith('_')) fetch('/live.json?place=' + place).then((r) => (r.ok ? (r.json() as Promise<Live>) : undefined)).then((live) => {
-  const name = document.querySelector(':is(.whose, h1) [data-name]')?.textContent?.trim() ?? 'This place', open = new Set([...every.map((x) => x.dataset.rec), add.querySelector<HTMLElement>('[data-give]')?.dataset.give]), [first] = onTheWay(live ?? {}, place, name, RECORDS.filter((r) => !open.has(r)));
+  const name = document.querySelector(':is(.whose, h1) [data-name]')?.textContent?.trim() ?? 'This place', open = new Set(add.querySelector<HTMLElement>('[data-give]')?.dataset.give?.split(' ')), [first] = onTheWay(live ?? {}, place, name, RECORDS.filter((r) => !open.has(r)));
   arrived(live, name);
   if (!first) return;
-  /* What somebody's agent has already isn't offered a second time. */
-  const taken = new Set((live?.now ?? []).filter((n) => n.place === place).map((n) => n.record).concat(first.record)), says = add.querySelector('[data-says]');
+  const says = add.querySelector('[data-says]');
   const now = Object.assign(document.createElement('p'), { className: 'now1', textContent: `${first.title} ${first.says}` });
   now.setAttribute('role', 'status');
   if (says) says.closest('p')!.before(now); else add.querySelector('h2')?.after(now);
-  if (taken.has(every[0]?.dataset.rec ?? '')) add.querySelector('[data-soon]')?.remove();
-  const free = every.find((x) => !taken.has(x.dataset.rec!));
-  if (free && line && taken.has(add.querySelector<HTMLElement>('[data-give]')?.dataset.give ?? '')) offer(free);
 }).catch(() => {});
 
 if (document.querySelector('[data-week]')) void import('./week.ts');

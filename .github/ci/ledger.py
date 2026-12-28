@@ -1,11 +1,4 @@
-"""Who read what, what the owner said, and what went in by itself. Lines in the branch `ledger`, which are never changed once written.
-
-reads/<source>.jsonl   every read of a record, in full. The build uses these
-draws/<day>.jsonl      what was handed out that day, and what was answered that day in short
-orders.jsonl           the owner's `hold`, `release`, `auto on` and `auto off`, and when the machine turned itself off
-auto.jsonl             what went in by itself
-on.jsonl               each time the site was published
-months.jsonl           the months for which everybody was told what their records answered"""
+"""The owner’s orders, publications and monthly notices. Lines on the ledger branch are only ever added to."""
 import json
 import os
 import sys
@@ -18,8 +11,7 @@ import branch
 
 NAME = "ledger"
 LOUD = 16                  # The hour of the day, by the clock in Greenwich, when a problem may send a mail.
-WINDOW = 31                # Days. Nobody's turn depends on anything older.
-BOOKS = ("orders", "auto", "on", "months")
+BOOKS = ("orders", "on", "months")
 
 
 def now():
@@ -55,18 +47,15 @@ def _lines(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line] if path.is_file() else []
 
 
-def load(folder, at=None, days=WINDOW):
-    """The book of the last days. `draws` are what was handed out, `done` what was answered."""
-    folder, first = Path(folder), ((at or now()) - timedelta(days=days)).date().isoformat()
-    wanted = [n for n in branch.listed(folder) if n.startswith("draws/") and n[6:16] >= first] + [f"{b}.jsonl" for b in BOOKS]
-    branch.files(folder, wanted)
-    lines = [line for path in sorted((folder / "draws").glob("*.jsonl")) for line in _lines(path)]
-    return {"draws": [l for l in lines if "done" not in l], "done": [l for l in lines if "done" in l], **{b: _lines(folder / f"{b}.jsonl") for b in BOOKS}}
+def load(folder, at=None):
+    folder = Path(folder)
+    branch.files(folder, [f"{b}.jsonl" for b in BOOKS])
+    return {b: _lines(folder / f"{b}.jsonl") for b in BOOKS}
 
 
-def newest(at=None, days=WINDOW):
+def newest(at=None):
     with tempfile.TemporaryDirectory() as folder:
-        return load(branch.fetch(NAME, folder), at, days)
+        return load(branch.fetch(NAME, folder))
 
 
 def write(folder, file, *lines):
@@ -75,16 +64,6 @@ def write(folder, file, *lines):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as out:
         out.writelines(json.dumps(line, ensure_ascii=False, separators=(",", ":")) + "\n" for line in lines)
-
-
-def file_of(source):
-    return f"reads/{source.replace('/', '__')}.jsonl"
-
-
-def reads_of(folder, source):
-    """Every read of one record, in full."""
-    branch.files(folder, [file_of(source)])
-    return _lines(Path(folder) / file_of(source))
 
 
 def held(book):
@@ -99,12 +78,3 @@ def hidden(book):
     for name, line in sorted(n for n, away in last.items() if away):
         found.setdefault(name, []).append(line)
     return found
-
-
-def switch(book):
-    """The newest word on whether records go in by themselves: {"auto": "" or the letters of the lists, "at", "by", "why"}. Off until the owner says otherwise."""
-    return next((o for o in reversed(book["orders"]) if "auto" in o), {"auto": "", "at": "", "by": "", "why": ""})
-
-
-def recent(lines, key, days, at):
-    return [line for line in lines if when(line[key]) > at - timedelta(days=days)]

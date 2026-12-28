@@ -69,6 +69,10 @@ class Cards(unittest.TestCase):
         build.catalog(db, source.Source(f"{HERE}/{record}", HERE, record, source.PLACES, about, {}, entries=rows), ids, heads)
         return {k: json.loads(v) for k, v in build.cards(db, places, heads)}[HERE]["squares"][record]
 
+    def test_a_partial_record_still_has_its_answer(self):
+        square = self.say("laws", [row(2, "Payroll")], partial=["laws"])
+        self.assertEqual((square["own"], square["partial"], square["say"]["question"]), ("loaded", True, "Payroll"))
+
     def test_the_square_shows_a_decision(self):
         rows = [row(9, "Reminders and calendars", "On the agenda of the Council. Nothing is decided yet.", "2027-01-12", "planned"), row(2, "Payroll", date="2026-12-20"), row("3-1", "Protect renters (vote 1 of 2 that day)", "A motion about it failed, 2 to 3. No: Hart."), row(3, "Protect renters (vote 2 of 2 that day)", "Passed, 3 to 2. No: Hart, Lee.")]
         square = self.say("laws", rows, adapter="legistar")

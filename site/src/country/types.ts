@@ -7,7 +7,7 @@ export type RecordId = 'officials' | 'meetings' | 'laws' | 'elections' | 'budget
 export type Kind = 'country' | 'state' | 'county' | 'city' | 'town' | 'school' | 'district' | 'tribe';
 
 /** One kind of record. `{}` means nobody has looked yet. */
-export interface Square { own?: 'loaded' | 'link' | 'none'; first_period?: string; last_period?: string; sources?: string[]; national?: boolean; elsewhere?: string; /** Its newest number or entry, and the source it is from. */ say?: Said & { source?: string } }
+export interface Square { partial?: boolean; own?: 'loaded' | 'link' | 'none'; first_period?: string; last_period?: string; sources?: string[]; national?: boolean; elsewhere?: string; /** Its newest number or entry, and the source it is from. */ say?: Said & { source?: string } }
 export interface Lead { record: string; title: string; url: string }
 export interface Card {
   id: string; name: string; kind: Kind; state: string; county: string; population: number | null; website: string; /** No program could tell whose this website is, so the page doesn't say that it is theirs. */ website_unsure?: boolean;
@@ -25,8 +25,7 @@ export interface Card {
   lit: number;
 }
 
-/** Who added a source and who read it again, by their GitHub names. */
-export interface Hands { added?: string; read?: string[] }
+export interface Hands { added: string }
 export interface Named { id: string; name: string }
 export interface Other extends Named { kind: Kind; function: string }
 
@@ -57,8 +56,8 @@ export interface News extends Held { /** The question as the card has it. */ ask
 export interface View {
   card: Card;
   held: Partial<Record<RecordId, Held>>;
-  /** For each record that is here, who added it and who read it. Records nobody put a name to are left out. */
-  hands: { record: RecordId; added: string[]; read: string[] }[];
+  /** For each record that is here, who added it. Records nobody put a name to are left out. */
+  hands: { record: RecordId; added: string[] }[];
   /** The names of places that do one of its jobs, by their addresses. */
   elsewhere: Record<string, string>;
   /** The best first. Nothing for a place that has no record of its own. */

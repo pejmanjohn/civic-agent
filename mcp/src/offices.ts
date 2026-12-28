@@ -176,7 +176,6 @@ async function opened(
   const seen = list.filter(
     (i) =>
       i.record === record &&
-      i.kind !== "check" &&
       i.known === "opened" &&
       i.where &&
       fits.holds(about, record, i.title),

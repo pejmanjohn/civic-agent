@@ -217,8 +217,8 @@ function add(a: Answer): string {
   const { record = '', ask = '', lights = 0, of = '' } = a.missing ?? {};
   if (!record || !ask) return '';
   const many = lights > 1 && of, [soon, ...how] = a.missing?.easy ? (a.missing.note ?? '').split(/(?<=\.) /) : [];
-  return `<section class="ans-add"><h3>${soon ? esc(soon.replace(/\.$/, '')) : HELP}${many ? ` for <span class="lights">${lights.toLocaleString('en-US')}</span> ${esc(of)}` : ''}.</h3>${how.length ? `<p class="soon-how">${esc(how.join(' '))}</p>` : ''}${many ? field(lights) : ''}${oneBox({ id: 'line-ask', tab: 'This answer', line: ask })}
-${a.place && !soon ? `<details class="no-agent"><summary>No AI agent?</summary><p><b>You asked, and that counts.</b> Agents add what people ask for most. If you know the page that has it, paste its address here. You need no account.</p><form class="ans-link" action="/send"><input type="hidden" name="place" value="${esc(a.place.id)}" /><input type="hidden" name="record" value="${esc(record)}" /><input name="link" type="text" inputmode="url" required placeholder="https://" aria-label="The address of the page" /><button>Send</button></form></details>` : ''}</section>`;
+  return `<section class="ans-add"><h3>${soon ? esc(soon.replace(/\.$/, '')) : HELP}${many ? ` for <span class="lights">${lights.toLocaleString('en-US')}</span> ${esc(of)}` : ''}.</h3>${how.length ? `<p class="soon-how">${esc(how.join(' '))}</p>` : ''}${many ? field(lights) : ''}${oneBox({ id: 'line-ask', tab: 'One record', line: ask })}
+</section>`;
 }
 
 /** The question, with its place as something to change. Without a script it leads to the place. */
