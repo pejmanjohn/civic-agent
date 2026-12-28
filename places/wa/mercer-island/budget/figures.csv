@@ -1,0 +1,90 @@
+place,measure,category,period_type,period,value,status,through,doc
+wa/mercer-island,funds,,fiscal_year,FY2026,112797187,final,,budget-25
+wa/mercer-island,funds,General Fund,fiscal_year,FY2026,38676518,final,,budget-25
+wa/mercer-island,funds,Self Insurance Fund,fiscal_year,FY2026,10000,final,,budget-25
+wa/mercer-island,funds,Street Fund,fiscal_year,FY2026,4902902,final,,budget-25
+wa/mercer-island,funds,1% For the Arts Fund,fiscal_year,FY2026,15000,final,,budget-25
+wa/mercer-island,funds,Youth and Family Services Fund,fiscal_year,FY2026,4110833,final,,budget-25
+wa/mercer-island,funds,Development Services Fund,fiscal_year,FY2026,4334220,final,,budget-25
+wa/mercer-island,funds,Capital Improvement Fund,fiscal_year,FY2026,9554202,final,,budget-25
+wa/mercer-island,funds,Technology and Equipment Fund,fiscal_year,FY2026,355931,final,,budget-25
+wa/mercer-island,funds,Water Fund,fiscal_year,FY2026,25162916,final,,budget-25
+wa/mercer-island,funds,Sewer Fund,fiscal_year,FY2026,16359832,final,,budget-25
+wa/mercer-island,funds,Storm Water Fund,fiscal_year,FY2026,4622520,final,,budget-25
+wa/mercer-island,funds,Equipment Rental Fund,fiscal_year,FY2026,3003139,final,,budget-25
+wa/mercer-island,funds,Computer Equipment Fund,fiscal_year,FY2026,1544174,final,,budget-25
+wa/mercer-island,funds,Firefighters Pension Fund,fiscal_year,FY2026,145000,final,,budget-25
+wa/mercer-island,general,,fiscal_year,FY2026,38676518,final,,budget-25
+wa/mercer-island,general,Administrative Services,fiscal_year,FY2026,1313100,final,,budget-25
+wa/mercer-island,general,Human Resources,fiscal_year,FY2026,900046,final,,budget-25
+wa/mercer-island,general,Information & Geographic Services,fiscal_year,FY2026,215646,final,,budget-25
+wa/mercer-island,general,City Attorney's Office,fiscal_year,FY2026,1114022,final,,budget-25
+wa/mercer-island,general,City Council,fiscal_year,FY2026,61123,final,,budget-25
+wa/mercer-island,general,City Manager's Office,fiscal_year,FY2026,802408,final,,budget-25
+wa/mercer-island,general,Finance,fiscal_year,FY2026,1530964,final,,budget-25
+wa/mercer-island,general,Fire and EMS,fiscal_year,FY2026,9269259,final,,budget-25
+wa/mercer-island,general,Municipal Court,fiscal_year,FY2026,727664,final,,budget-25
+wa/mercer-island,general,Non-Departmental/Intergovernmental,fiscal_year,FY2026,4342891,final,,budget-25
+wa/mercer-island,general,Public Works/Operations,fiscal_year,FY2026,6050430,final,,budget-25
+wa/mercer-island,general,Parks and Recreation,fiscal_year,FY2026,2423758,final,,budget-25
+wa/mercer-island,general,Police,fiscal_year,FY2026,9925207,final,,budget-25
+wa/mercer-island,funds,,fiscal_year,FY2025,109155734,final,,budget-25
+wa/mercer-island,funds,General Fund,fiscal_year,FY2025,37233739,final,,budget-25
+wa/mercer-island,funds,Self Insurance Fund,fiscal_year,FY2025,10000,final,,budget-25
+wa/mercer-island,funds,Street Fund,fiscal_year,FY2025,5495896,final,,budget-25
+wa/mercer-island,funds,1% For the Arts Fund,fiscal_year,FY2025,15000,final,,budget-25
+wa/mercer-island,funds,Youth and Family Services Fund,fiscal_year,FY2025,3876503,final,,budget-25
+wa/mercer-island,funds,Development Services Fund,fiscal_year,FY2025,4104376,final,,budget-25
+wa/mercer-island,funds,Capital Improvement Fund,fiscal_year,FY2025,10883279,final,,budget-25
+wa/mercer-island,funds,Technology and Equipment Fund,fiscal_year,FY2025,493000,final,,budget-25
+wa/mercer-island,funds,Water Fund,fiscal_year,FY2025,22960080,final,,budget-25
+wa/mercer-island,funds,Sewer Fund,fiscal_year,FY2025,15096406,final,,budget-25
+wa/mercer-island,funds,Storm Water Fund,fiscal_year,FY2025,4849750,final,,budget-25
+wa/mercer-island,funds,Equipment Rental Fund,fiscal_year,FY2025,2536727,final,,budget-25
+wa/mercer-island,funds,Computer Equipment Fund,fiscal_year,FY2025,1463979,final,,budget-25
+wa/mercer-island,funds,Firefighters Pension Fund,fiscal_year,FY2025,137000,final,,budget-25
+wa/mercer-island,general,,fiscal_year,FY2025,37233739,final,,budget-25
+wa/mercer-island,general,Administrative Services,fiscal_year,FY2025,1203941,final,,budget-25
+wa/mercer-island,general,Human Resources,fiscal_year,FY2025,874188,final,,budget-25
+wa/mercer-island,general,Information & Geographic Services,fiscal_year,FY2025,203983,final,,budget-25
+wa/mercer-island,general,City Attorney's Office,fiscal_year,FY2025,1078131,final,,budget-25
+wa/mercer-island,general,City Council,fiscal_year,FY2025,60626,final,,budget-25
+wa/mercer-island,general,City Manager's Office,fiscal_year,FY2025,756734,final,,budget-25
+wa/mercer-island,general,Finance,fiscal_year,FY2025,1502600,final,,budget-25
+wa/mercer-island,general,Fire and EMS,fiscal_year,FY2025,8851380,final,,budget-25
+wa/mercer-island,general,Municipal Court,fiscal_year,FY2025,694875,final,,budget-25
+wa/mercer-island,general,Non-Departmental/Intergovernmental,fiscal_year,FY2025,4402534,final,,budget-25
+wa/mercer-island,general,Public Works/Operations,fiscal_year,FY2025,5799178,final,,budget-25
+wa/mercer-island,general,Parks and Recreation,fiscal_year,FY2025,2313817,final,,budget-25
+wa/mercer-island,general,Police,fiscal_year,FY2025,9491752,final,,budget-25
+wa/mercer-island,funds,,fiscal_year,FY2024,102689310,final,,budget-23
+wa/mercer-island,funds,,fiscal_year,FY2023,98799975,final,,budget-23
+wa/mercer-island,funds,General Fund,fiscal_year,FY2023,34796307,final,,budget-23
+wa/mercer-island,funds,Self Insurance Fund,fiscal_year,FY2023,10000,final,,budget-23
+wa/mercer-island,funds,Street Fund,fiscal_year,FY2023,5136091,final,,budget-23
+wa/mercer-island,funds,1% For the Arts Fund,fiscal_year,FY2023,15000,final,,budget-23
+wa/mercer-island,funds,Youth and Family Services Fund,fiscal_year,FY2023,3325282,final,,budget-23
+wa/mercer-island,funds,ARPA Fund,fiscal_year,FY2023,1983672,final,,budget-23
+wa/mercer-island,funds,Bond Redemption (Non-Voted),fiscal_year,FY2023,142800,final,,budget-23
+wa/mercer-island,funds,Capital Improvement Fund,fiscal_year,FY2023,10664404,final,,budget-23
+wa/mercer-island,funds,Technology and Equipment Fund,fiscal_year,FY2023,495186,final,,budget-23
+wa/mercer-island,funds,Water Fund,fiscal_year,FY2023,22052286,final,,budget-23
+wa/mercer-island,funds,Sewer Fund,fiscal_year,FY2023,14120007,final,,budget-23
+wa/mercer-island,funds,Storm Water Fund,fiscal_year,FY2023,3192949,final,,budget-23
+wa/mercer-island,funds,Equipment Rental Fund,fiscal_year,FY2023,1610914,final,,budget-23
+wa/mercer-island,funds,Computer Equipment Fund,fiscal_year,FY2023,1155078,final,,budget-23
+wa/mercer-island,funds,Firefighters Pension Fund,fiscal_year,FY2023,100000,final,,budget-23
+wa/mercer-island,general,,fiscal_year,FY2023,34796307,final,,budget-23
+wa/mercer-island,general,Administrative Services,fiscal_year,FY2023,1146339,final,,budget-23
+wa/mercer-island,general,Human Resources,fiscal_year,FY2023,822303,final,,budget-23
+wa/mercer-island,general,City Attorney's Office,fiscal_year,FY2023,931671,final,,budget-23
+wa/mercer-island,general,City Council,fiscal_year,FY2023,54727,final,,budget-23
+wa/mercer-island,general,City Manager's Office,fiscal_year,FY2023,685912,final,,budget-23
+wa/mercer-island,general,Community Planning & Development,fiscal_year,FY2023,3229273,final,,budget-23
+wa/mercer-island,general,Finance,fiscal_year,FY2023,1333731,final,,budget-23
+wa/mercer-island,general,Fire and EMS,fiscal_year,FY2023,7526847,final,,budget-23
+wa/mercer-island,general,Municipal Court,fiscal_year,FY2023,519208,final,,budget-23
+wa/mercer-island,general,Non-Departmental/Intergovernmental,fiscal_year,FY2023,2839217,final,,budget-23
+wa/mercer-island,general,Public Works/Operations,fiscal_year,FY2023,5120270,final,,budget-23
+wa/mercer-island,general,Parks and Recreation,fiscal_year,FY2023,2127581,final,,budget-23
+wa/mercer-island,general,Police,fiscal_year,FY2023,8459228,final,,budget-23

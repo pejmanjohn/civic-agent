@@ -1,0 +1,23 @@
+[
+  {
+    "place": "wa/mercer-island",
+    "measure": "funds",
+    "period": "FY2023",
+    "kind": "as_filed",
+    "note": "The funds on PDF page 9 add to one dollar more than the printed total, consistent with rounding. This is the printed total."
+  },
+  {
+    "place": "wa/mercer-island",
+    "measure": "funds",
+    "period": "FY2025",
+    "kind": "as_filed",
+    "note": "The funds on PDF page 12 add to one dollar more than the printed total, consistent with rounding. This is the printed total."
+  },
+  {
+    "place": "wa/mercer-island",
+    "measure": "funds",
+    "period": "FY2024",
+    "kind": "partial",
+    "note": "The citywide total matches pages 9 and 22. The General Fund amounts in the paragraph and table on page 16 disagree, so the 2024 breakdown is omitted."
+  }
+]

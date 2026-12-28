@@ -1,0 +1,165 @@
+{
+  "documents": [
+    {
+      "id": "final-2022",
+      "url": "https://aqua.kingcounty.gov/elections/2022/nov-general/results.pdf",
+      "sha256": "d47e9646b634a13e71750c7a938cd37abc01255c1cd77015ce8b148261bacebd",
+      "official_url": "https://kingcounty.gov/en/dept/elections/results/2022/november-general"
+    },
+    {
+      "id": "final-2023",
+      "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/elections/results/2023/11/results-20231127-final.pdf",
+      "sha256": "729bc2f61954c7998d421045c3ab67e7e4edbaafdf23041669f9688dc0f1c5ec",
+      "official_url": "https://kingcounty.gov/en/dept/elections/results/2023/november-general"
+    },
+    {
+      "id": "final-2025",
+      "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/elections/results/2025/11/2025nov-results-final.pdf",
+      "sha256": "608bff3bf4ff1dcc90b4b9749e6f1af2e9555cff37196b046b01ab1a0c9cd271",
+      "official_url": "https://kingcounty.gov/en/dept/elections/results/2025/november-general"
+    },
+    {
+      "id": "rules-2025",
+      "url": "https://kingcounty.gov/en/dept/elections/results/2025/november-general",
+      "changes": "This page changes on every visit."
+    },
+    {
+      "id": "rules-2022",
+      "url": "https://kingcounty.gov/en/dept/elections/results/2022/november-general",
+      "changes": "This page changes on every visit."
+    }
+  ],
+  "words": [
+    {
+      "entry": "2025-345",
+      "doc": "final-2025",
+      "page": 27,
+      "as_printed": "Yes 5,480 54.61% No 4,554 45.39%"
+    },
+    {
+      "entry": "2025-345",
+      "doc": "rules-2025",
+      "as_printed": "Public Safety and Maintenance Facility Bonds 60% majority and minimum turnout of 40% of voters casting ballots in last general election"
+    },
+    {
+      "entry": "2025-103",
+      "doc": "final-2025",
+      "page": 26,
+      "as_printed": "Becker 6,555 98.76%"
+    },
+    {
+      "entry": "2025-104",
+      "doc": "final-2025",
+      "page": 27,
+      "as_printed": "Weinberg 6,595 98.48%"
+    },
+    {
+      "entry": "2025-105",
+      "doc": "final-2025",
+      "page": 27,
+      "as_printed": "Anderl 5,241 55.10%"
+    },
+    {
+      "entry": "2025-106",
+      "doc": "final-2025",
+      "page": 27,
+      "as_printed": "Hsieh 5,609 57.23%"
+    },
+    {
+      "entry": "2025-turnout",
+      "doc": "final-2025",
+      "page": 26,
+      "as_printed": "City of Mercer Island Ballots Counted: 10,312"
+    },
+    {
+      "entry": "2025-turnout",
+      "doc": "final-2025",
+      "page": 26,
+      "as_printed": "Registered Voters: 19,012 54.24%"
+    },
+    {
+      "entry": "2023-88",
+      "doc": "final-2023",
+      "page": 19,
+      "as_printed": "Rosenbaum 5,664 98.83 %"
+    },
+    {
+      "entry": "2023-89",
+      "doc": "final-2023",
+      "page": 19,
+      "as_printed": "Weiker 5,723 98.60 %"
+    },
+    {
+      "entry": "2023-90",
+      "doc": "final-2023",
+      "page": 20,
+      "as_printed": "Reynolds 4,485 56.18 %"
+    },
+    {
+      "entry": "2023-91",
+      "doc": "final-2023",
+      "page": 20,
+      "as_printed": "Jacobson 6,219 79.28 %"
+    },
+    {
+      "entry": "2023-turnout",
+      "doc": "final-2023",
+      "page": 19,
+      "as_printed": "City of Mercer Island Ballots Counted: 8,265"
+    },
+    {
+      "entry": "2023-turnout",
+      "doc": "final-2023",
+      "page": 19,
+      "as_printed": "Registered Voters: 18,611 44.41 %"
+    },
+    {
+      "entry": "2022-18",
+      "doc": "final-2022",
+      "page": 20,
+      "as_printed": "Yes 8,133 64.27 % No 4,521 35.73 %"
+    },
+    {
+      "entry": "2022-18",
+      "doc": "rules-2022",
+      "as_printed": "Levy Lid Lift for Park Operations and Maintenance Simple majority"
+    },
+    {
+      "entry": "2022-turnout",
+      "doc": "final-2022",
+      "page": 20,
+      "as_printed": "City of Mercer Island Ballots Counted: 13,358"
+    },
+    {
+      "entry": "2022-turnout",
+      "doc": "final-2022",
+      "page": 20,
+      "as_printed": "Registered Voters: 18,553 72.00 %"
+    }
+  ],
+  "examples": [
+    {
+      "ask": "Did the 2025 public safety and maintenance facility bond pass?",
+      "entry": "2025-345",
+      "field": "text",
+      "answer": "The bond failed. It received 5,480 yes votes (54.61%) and 4,554 no votes (45.39%). It needed 60% approval and a minimum turnout."
+    },
+    {
+      "ask": "Did voters approve the 2022 parks levy?",
+      "entry": "2022-18",
+      "field": "text",
+      "answer": "The levy passed with 8,133 yes votes (64.27%) and 4,521 no votes (35.73%). It needed a simple majority."
+    },
+    {
+      "ask": "Who won Council Position 7 in 2025?",
+      "entry": "2025-106",
+      "field": "text",
+      "answer": "Councilmember Julie Hsieh won with 5,609 votes (57.23%)."
+    },
+    {
+      "ask": "How much did the 2025 campaigns spend?",
+      "entry": "campaign-spending-2025",
+      "field": "text"
+    }
+  ]
+}

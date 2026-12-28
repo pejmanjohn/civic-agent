@@ -1,0 +1,274 @@
+{
+  "documents": [
+    {
+      "id": "1039056",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1039056&isFinding=false&sp=false",
+      "sha256": "38c0a274ce1c2f3c5a5a12a5c7b5119081360c1fd6dcbc9dfc12d4f51c97b62f"
+    },
+    {
+      "id": "1039046",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1039046&isFinding=false&sp=false",
+      "sha256": "b215afd993aa1299a7b58dd760b2e58c59ca0dd5dce230c738eaa1ec9600ecf0"
+    },
+    {
+      "id": "1039052",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1039052&isFinding=false&sp=false",
+      "sha256": "0bf0d52eb61334047009fbf91db0bcac3a26cedf630f8e536d8c87f2b99191a9"
+    },
+    {
+      "id": "1034826",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1034826&isFinding=false&sp=false",
+      "sha256": "f1e206fe45f3a80bb49bbecb7fde8b7d8199af01392ef792d06d5a913d9c58ef"
+    },
+    {
+      "id": "1036076",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1036076&isFinding=false&sp=false",
+      "sha256": "7dbb8e6c2bb63a1da1c8d7cc74e05bb609909263bb2209adde6adc4fa6eb9861"
+    },
+    {
+      "id": "1036042",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1036042&isFinding=false&sp=false",
+      "sha256": "d4763363136281b733dba5ab80357a062d4dfa1de24ce618278803e7871cea2b"
+    },
+    {
+      "id": "1036059",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1036059&isFinding=false&sp=false",
+      "sha256": "1a48545b0e15d989d8b316cfdd0c1023a4173719b7c859f02fc18b128ab4ab66"
+    },
+    {
+      "id": "1034831",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1034831&isFinding=false&sp=false",
+      "sha256": "222721af3571f97e84f1424d808f821079aacae10b8084f64392fe11957dbfa6"
+    },
+    {
+      "id": "1033398",
+      "url": "https://portal.sao.wa.gov/ReportSearch/Home/ViewReportFile?arn=1033398&isFinding=false&sp=false",
+      "sha256": "565df22b271eb282816da4109950c3253e9cd4c0bfe000c1b5cc024bccf279a8"
+    }
+  ],
+  "words": [
+    {
+      "entry": "2024-001",
+      "doc": "1039056",
+      "page": 5,
+      "as_printed": "The City lacked adequate internal controls over vendor payments, which resulted in a loss of $420,351 in public funds."
+    },
+    {
+      "entry": "2024-001-recommendation",
+      "doc": "1039056",
+      "page": 6,
+      "as_printed": "Strengthen its controls to ensure staff follow verification procedures"
+    },
+    {
+      "entry": "2024-001-response",
+      "doc": "1039056",
+      "page": 7,
+      "as_printed": "recovered $370,351 of the $420,351"
+    },
+    {
+      "entry": "2024-001-response",
+      "doc": "1039056",
+      "page": 7,
+      "as_printed": "The audit recommendations have been implemented"
+    },
+    {
+      "entry": "2024-001-review",
+      "doc": "1039056",
+      "page": 8,
+      "as_printed": "We will review the status of the City’s corrective action taken during our next audit."
+    },
+    {
+      "entry": "1039046",
+      "doc": "1039046",
+      "page": 7,
+      "as_printed": "Unmodified Opinion on the Regulatory Basis of Accounting"
+    },
+    {
+      "entry": "1039046",
+      "doc": "1039046",
+      "page": 7,
+      "as_printed": "Adverse Opinion on U.S. GAAP"
+    },
+    {
+      "entry": "1039052",
+      "doc": "1039052",
+      "page": 3,
+      "as_printed": "the City of Mercer Island complied, in all material respects, with the aforementioned requirements"
+    },
+    {
+      "entry": "1036076",
+      "doc": "1036076",
+      "page": 4,
+      "as_printed": "City operations complied, in all material respects, with applicable state laws"
+    },
+    {
+      "entry": "2022-001-status",
+      "doc": "1036042",
+      "page": 4,
+      "as_printed": "The 2022 Financial statements were corrected prior to the final audit report being issued"
+    },
+    {
+      "entry": "1036042",
+      "doc": "1036042",
+      "page": 9,
+      "as_printed": "Unmodified Opinion on the Regulatory Basis of Accounting"
+    },
+    {
+      "entry": "1036042",
+      "doc": "1036042",
+      "page": 9,
+      "as_printed": "Adverse Opinion on U.S. GAAP"
+    },
+    {
+      "entry": "1036059",
+      "doc": "1036059",
+      "page": 3,
+      "as_printed": "the City of Mercer Island complied, in all material respects, with the aforementioned requirements"
+    },
+    {
+      "entry": "2022-001",
+      "doc": "1034826",
+      "page": 4,
+      "as_printed": "We found a deficiency in internal controls over the City’s financial reporting that represents a material weakness."
+    },
+    {
+      "entry": "2022-001-correction",
+      "doc": "1034826",
+      "page": 5,
+      "as_printed": "The City overstated the American Rescue Plan Act Intergovernmental Revenue balance by $1,938,341"
+    },
+    {
+      "entry": "1034826",
+      "doc": "1034826",
+      "page": 11,
+      "as_printed": "the accompanying financial statements referred to above present fairly, in all material respects"
+    },
+    {
+      "entry": "1034831",
+      "doc": "1034831",
+      "page": 4,
+      "as_printed": "City operations complied, in all material respects, with applicable state laws"
+    },
+    {
+      "entry": "1033398",
+      "doc": "1033398",
+      "page": 3,
+      "as_printed": "the City of Mercer Island complied, in all material respects, with the aforementioned requirements"
+    },
+    {
+      "doc": "1039056",
+      "entry": "2024-001",
+      "page": 1,
+      "as_printed": "Published February 9, 2026"
+    },
+    {
+      "doc": "1039056",
+      "entry": "2024-001-recommendation",
+      "page": 1,
+      "as_printed": "Published February 9, 2026"
+    },
+    {
+      "doc": "1039056",
+      "entry": "2024-001-response",
+      "page": 1,
+      "as_printed": "Published February 9, 2026"
+    },
+    {
+      "doc": "1039056",
+      "entry": "2024-001-review",
+      "page": 1,
+      "as_printed": "Published February 9, 2026"
+    },
+    {
+      "doc": "1039046",
+      "entry": "1039046",
+      "page": 1,
+      "as_printed": "Published February 9, 2026"
+    },
+    {
+      "doc": "1039052",
+      "entry": "1039052",
+      "page": 1,
+      "as_printed": "Published February 9, 2026"
+    },
+    {
+      "doc": "1036076",
+      "entry": "1036076",
+      "page": 1,
+      "as_printed": "Published December 12, 2024"
+    },
+    {
+      "doc": "1036042",
+      "entry": "2022-001-status",
+      "page": 1,
+      "as_printed": "Published December 12, 2024"
+    },
+    {
+      "doc": "1036042",
+      "entry": "1036042",
+      "page": 1,
+      "as_printed": "Published December 12, 2024"
+    },
+    {
+      "doc": "1036059",
+      "entry": "1036059",
+      "page": 1,
+      "as_printed": "Published December 12, 2024"
+    },
+    {
+      "doc": "1034826",
+      "entry": "2022-001",
+      "page": 1,
+      "as_printed": "Published June 3, 2024"
+    },
+    {
+      "doc": "1034826",
+      "entry": "2022-001-correction",
+      "page": 1,
+      "as_printed": "Published June 3, 2024"
+    },
+    {
+      "doc": "1034826",
+      "entry": "1034826",
+      "page": 1,
+      "as_printed": "Published June 3, 2024"
+    },
+    {
+      "doc": "1034831",
+      "entry": "1034831",
+      "page": 1,
+      "as_printed": "Published June 3, 2024"
+    },
+    {
+      "doc": "1033398",
+      "entry": "1033398",
+      "page": 1,
+      "as_printed": "Published September 28, 2023"
+    }
+  ],
+  "examples": [
+    {
+      "ask": "What did auditors recommend for vendor payments?",
+      "entry": "2024-001-recommendation",
+      "field": "text",
+      "answer": "Verify vendor changes independently of email, ensure staff follow verification procedures and train staff on fraud risks."
+    },
+    {
+      "ask": "What did the city report recovering?",
+      "entry": "2024-001-response",
+      "field": "text",
+      "answer": "The city reported recovering $370,351 of the $420,351 and said it implemented the recommendations."
+    },
+    {
+      "ask": "Did the auditor confirm the new controls worked?",
+      "entry": "2024-001-review",
+      "field": "text",
+      "answer": "The auditor said the next audit would review the city’s corrective action."
+    },
+    {
+      "ask": "What did the 2025 accountability audit find?",
+      "entry": "accountability-2025",
+      "field": "text"
+    }
+  ]
+}

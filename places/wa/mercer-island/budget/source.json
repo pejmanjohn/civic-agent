@@ -1,0 +1,39 @@
+{
+  "title": "Mercer Island’s original annual budgets, including transfers, 2023–2026",
+  "publisher": "City of Mercer Island Finance Department",
+  "url": "https://www.mercerisland.gov/373/City-Budget",
+  "records": [
+    "budget"
+  ],
+  "covers": "Annual spending plans in the original 2023–24 and 2025–26 adopted budgets. Includes citywide totals and a breakdown by fund and by General Fund department for 2023, 2025 and 2026.",
+  "leaves_out": "Later amendments and actual spending are excluded. Only the citywide total is here for 2024. Its General Fund table on page 16 adds to $36,220,358 but the text says $36.40 million. The larger figures on pages 11 and 12 of the 2025–26 book are 2024 forecasts. The council adopted the 2027–28 budget on December 1, 2026, but Finance still links only to preliminary figures.",
+  "updates": "Every two years. Finance expects the final 2027–28 book by January 31, 2027.",
+  "next": "2027-01-31",
+  "retrieved": "2026-12-28",
+  "year_ends": "12-31",
+  "partial": [
+    "budget"
+  ],
+  "watch": "Transfers between funds can count the same money twice. Each General Fund department is already part of the citywide amount. In 2025 the city moved development services into a separate fund.",
+  "measures": {
+    "funds": {
+      "record": "budget",
+      "label": "Original budget by fund, including transfers",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Annual expenditures in the original budget, including capital projects. The citywide total includes transfers between funds, so some money can appear twice. A dash in the table has no row."
+    },
+    "general": {
+      "record": "budget",
+      "label": "Original General Fund budget by department",
+      "unit": "usd",
+      "basis": "enacted_budget",
+      "definition": "Each department’s share of General Fund expenditures, including transfers. Other funds may also pay for the same service. Fire and EMS includes emergency medical services."
+    }
+  },
+  "headline": {
+    "asks": "How much did Mercer Island originally budget for police in its 2026 General Fund?",
+    "answers": "The council set aside $9,925,207 for police in the 2026 General Fund before later budget changes."
+  },
+  "added_by": "pejmanjohn"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Mercer Island council meetings and city cancellation notices",
+  "publisher": "City of Mercer Island",
+  "url": "https://www.mercerisland.gov/1206/Public-Notices",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Council meetings with selected topics from the 2026 voting log through October 20, the December 1 budget adoption, and council and board cancellations posted through December 28, 2026.",
+  "leaves_out": "The next council agenda, full minutes, recordings and most board meetings. The voting log omits meetings without recorded motions. Notices alone do not establish that a hearing occurred, so unconfirmed meetings including November 17 are omitted.",
+  "watch": "For regular council meetings, the city lists 5 pm on first and third Tuesdays. Register with the clerk before 4 pm that day to speak in person or by Zoom. Check for cancellations and special meetings.",
+  "beside": "The log in wa/mercer-island/laws confirms meeting dates. The page in wa/mercer-island/officials gives speaking rules. Here they accompany notices and cancellations.",
+  "updates": "Check the city clerk’s notices before each meeting, then the voting log after the meeting.",
+  "retrieved": "2026-12-28",
+  "partial": [
+    "meetings"
+  ],
+  "headline": {
+    "asks": "Is the Mercer Island Planning Commission meeting on January 27, 2027?",
+    "answers": "The city canceled the January 27 Planning Commission meeting."
+  },
+  "added_by": "pejmanjohn"
+}

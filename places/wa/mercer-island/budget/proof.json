@@ -1,0 +1,969 @@
+{
+  "documents": [
+    {
+      "id": "budget-25",
+      "url": "https://www.mercerisland.gov/DocumentCenter/View/1769/2025-2026-Adopted-Biennial-Budget",
+      "sha256": "74c7a7e4dbb953c5b353a3c9de8ea1be46fe58c1d1a22d0398e0dc85f45324b8",
+      "official_url": "https://www.mercerisland.gov/373/City-Budget",
+      "approved_by": "Mercer Island City Council adopted the 2025–26 budget on December 3, 2024, by Ordinance 24-21. The cover says Final Budget.",
+      "approved_url": "https://www.mercerisland.gov/585/2025-2026-Biennial-Budget"
+    },
+    {
+      "id": "budget-23",
+      "url": "https://www.mercerisland.gov/DocumentCenter/View/1908/2023-2024-Adopted-Biennial-Budget",
+      "sha256": "6608739d2be57fbdfb07c0d81e052519d1e7f60791de7e15ece4959f049b62fd",
+      "official_url": "https://www.mercerisland.gov/373/City-Budget",
+      "approved_by": "Mercer Island City Council adopted the 2023–24 budget on December 6, 2022, by Ordinance 22-23. See the adopted book linked by Finance.",
+      "approved_url": "https://www.mercerisland.gov/586/2023-2024-Biennial-Budget"
+    }
+  ],
+  "totals": [
+    {
+      "says": "2026 all funds including transfers",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "TOTAL EXPENDITURES",
+      "as_printed": "112,797,187",
+      "adds_up": {
+        "measure": "funds",
+        "period": "FY2026",
+        "category": "*"
+      }
+    },
+    {
+      "says": "2026 General Fund by department",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Total Budgeted Expenditures",
+      "as_printed": "38,676,518",
+      "adds_up": {
+        "measure": "general",
+        "period": "FY2026",
+        "category": "*"
+      }
+    },
+    {
+      "says": "2025 all funds including transfers",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "TOTAL EXPENDITURES",
+      "as_printed": "109,155,734",
+      "adds_up": {
+        "measure": "funds",
+        "period": "FY2025",
+        "category": "*"
+      }
+    },
+    {
+      "says": "2025 General Fund by department",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Total Budgeted Expenditures",
+      "as_printed": "37,233,739",
+      "adds_up": {
+        "measure": "general",
+        "period": "FY2025",
+        "category": "*"
+      }
+    },
+    {
+      "says": "2023 all funds including transfers",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "TOTAL EXPENDITURES",
+      "as_printed": "98,799,975",
+      "adds_up": {
+        "measure": "funds",
+        "period": "FY2023",
+        "category": "*"
+      }
+    },
+    {
+      "says": "2023 General Fund by department",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Total Budgeted Expenditures",
+      "as_printed": "34,796,307",
+      "adds_up": {
+        "measure": "general",
+        "period": "FY2023",
+        "category": "*"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "TOTAL EXPENDITURES",
+      "as_printed": "112,797,187"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "General Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "General Fund",
+      "as_printed": "38,676,518"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Self Insurance Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Self Insurance Fund",
+      "as_printed": "10,000"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Street Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Street Fund",
+      "as_printed": "4,902,902"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "1% For the Arts Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "1% For the Arts Fund",
+      "as_printed": "15,000"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Youth and Family Services Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Youth and Family Services Fund",
+      "as_printed": "4,110,833"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Development Services Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Development Services Fund",
+      "as_printed": "4,334,220"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Capital Improvement Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Capital Improvement Fund",
+      "as_printed": "9,554,202"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Technology and Equipment Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Technology and Equipment Fund",
+      "as_printed": "355,931"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Water Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Water Fund",
+      "as_printed": "25,162,916"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Sewer Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Sewer Fund",
+      "as_printed": "16,359,832"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Storm Water Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Storm Water Fund",
+      "as_printed": "4,622,520"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Equipment Rental Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Equipment Rental Fund",
+      "as_printed": "3,003,139"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Computer Equipment Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Computer Equipment Fund",
+      "as_printed": "1,544,174"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Firefighters Pension Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2026",
+      "near": "Firefighters Pension Fund",
+      "as_printed": "145,000"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Total Budgeted Expenditures",
+      "as_printed": "38,676,518"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Administrative Services",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Administrative Services",
+      "as_printed": "1,313,100"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Human Resources",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Human Resources",
+      "as_printed": "900,046"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Information & Geographic Services",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Information & Geographic Services",
+      "as_printed": "215,646"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "City Attorney's Office",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "City Attorney's Office",
+      "as_printed": "1,114,022"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "City Council",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "City Council",
+      "as_printed": "61,123"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "City Manager's Office",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "City Manager's Office",
+      "as_printed": "802,408"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Finance",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Finance",
+      "as_printed": "1,530,964"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Fire and EMS",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Fire and EMS",
+      "as_printed": "9,269,259"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Municipal Court",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Municipal Court",
+      "as_printed": "727,664"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Non-Departmental/Intergovernmental",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Non-Departmental/Intergovernmental",
+      "as_printed": "4,342,891"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Public Works/Operations",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Public Works/Operations",
+      "as_printed": "6,050,430"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Parks and Recreation",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Parks and Recreation",
+      "as_printed": "2,423,758"
+    },
+    {
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Police",
+      "doc": "budget-25",
+      "page": 18,
+      "near": "Police",
+      "as_printed": "9,925,207"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "TOTAL EXPENDITURES",
+      "as_printed": "109,155,734"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "General Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "General Fund",
+      "as_printed": "37,233,739"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Self Insurance Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Self Insurance Fund",
+      "as_printed": "10,000"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Street Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Street Fund",
+      "as_printed": "5,495,896"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "1% For the Arts Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "1% For the Arts Fund",
+      "as_printed": "15,000"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Youth and Family Services Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Youth and Family Services Fund",
+      "as_printed": "3,876,503"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Development Services Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Development Services Fund",
+      "as_printed": "4,104,376"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Capital Improvement Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Capital Improvement Fund",
+      "as_printed": "10,883,279"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Technology and Equipment Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Technology and Equipment Fund",
+      "as_printed": "493,000"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Water Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Water Fund",
+      "as_printed": "22,960,080"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Sewer Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Sewer Fund",
+      "as_printed": "15,096,406"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Storm Water Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Storm Water Fund",
+      "as_printed": "4,849,750"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Equipment Rental Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Equipment Rental Fund",
+      "as_printed": "2,536,727"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Computer Equipment Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Computer Equipment Fund",
+      "as_printed": "1,463,979"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2025",
+      "category": "Firefighters Pension Fund",
+      "doc": "budget-25",
+      "page": 12,
+      "column": "2025",
+      "near": "Firefighters Pension Fund",
+      "as_printed": "137,000"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Total Budgeted Expenditures",
+      "as_printed": "37,233,739"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Administrative Services",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Administrative Services",
+      "as_printed": "1,203,941"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Human Resources",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Human Resources",
+      "as_printed": "874,188"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Information & Geographic Services",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Information & Geographic Services",
+      "as_printed": "203,983"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "City Attorney's Office",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "City Attorney's Office",
+      "as_printed": "1,078,131"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "City Council",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "City Council",
+      "as_printed": "60,626"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "City Manager's Office",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "City Manager's Office",
+      "as_printed": "756,734"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Finance",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Finance",
+      "as_printed": "1,502,600"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Fire and EMS",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Fire and EMS",
+      "as_printed": "8,851,380"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Municipal Court",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Municipal Court",
+      "as_printed": "694,875"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Non-Departmental/Intergovernmental",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Non-Departmental/Intergovernmental",
+      "as_printed": "4,402,534"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Public Works/Operations",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Public Works/Operations",
+      "as_printed": "5,799,178"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Parks and Recreation",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Parks and Recreation",
+      "as_printed": "2,313,817"
+    },
+    {
+      "measure": "general",
+      "period": "FY2025",
+      "category": "Police",
+      "doc": "budget-25",
+      "page": 16,
+      "near": "Police",
+      "as_printed": "9,491,752"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2024",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2024",
+      "near": "TOTAL EXPENDITURES",
+      "as_printed": "102,689,310"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "TOTAL EXPENDITURES",
+      "as_printed": "98,799,975"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "General Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "General Fund",
+      "as_printed": "34,796,307"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Self Insurance Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Self Insurance Fund",
+      "as_printed": "10,000"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Street Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Street Fund",
+      "as_printed": "5,136,091"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "1% For the Arts Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "1% For the Arts Fund",
+      "as_printed": "15,000"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Youth and Family Services Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Youth and Family Services Fund",
+      "as_printed": "3,325,282"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "ARPA Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "ARPA Fund",
+      "as_printed": "1,983,672"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Bond Redemption (Non-Voted)",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Bond Redemption (Non-Voted)",
+      "as_printed": "142,800"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Capital Improvement Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Capital Improvement Fund",
+      "as_printed": "10,664,404"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Technology and Equipment Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Technology and Equipment Fund",
+      "as_printed": "495,186"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Water Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Water Fund",
+      "as_printed": "22,052,286"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Sewer Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Sewer Fund",
+      "as_printed": "14,120,007"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Storm Water Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Storm Water Fund",
+      "as_printed": "3,192,949"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Equipment Rental Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Equipment Rental Fund",
+      "as_printed": "1,610,914"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Computer Equipment Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Computer Equipment Fund",
+      "as_printed": "1,155,078"
+    },
+    {
+      "measure": "funds",
+      "period": "FY2023",
+      "category": "Firefighters Pension Fund",
+      "doc": "budget-23",
+      "page": 9,
+      "column": "2023",
+      "near": "Firefighters Pension Fund",
+      "as_printed": "100,000"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Total Budgeted Expenditures",
+      "as_printed": "34,796,307"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Administrative Services",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Administrative Services",
+      "as_printed": "1,146,339"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Human Resources",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Human Resources",
+      "as_printed": "822,303"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "City Attorney's Office",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "City Attorney's Office",
+      "as_printed": "931,671"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "City Council",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "City Council",
+      "as_printed": "54,727"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "City Manager's Office",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "City Manager's Office",
+      "as_printed": "685,912"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Community Planning & Development",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Community Planning & Development",
+      "as_printed": "3,229,273"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Finance",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Finance",
+      "as_printed": "1,333,731"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Fire and EMS",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Fire and EMS",
+      "as_printed": "7,526,847"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Municipal Court",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Municipal Court",
+      "as_printed": "519,208"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Non-Departmental/Intergovernmental",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Non-Departmental/Intergovernmental",
+      "as_printed": "2,839,217"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Public Works/Operations",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Public Works/Operations",
+      "as_printed": "5,120,270"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Parks and Recreation",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Parks and Recreation",
+      "as_printed": "2,127,581"
+    },
+    {
+      "measure": "general",
+      "period": "FY2023",
+      "category": "Police",
+      "doc": "budget-23",
+      "page": 14,
+      "near": "Police",
+      "as_printed": "8,459,228"
+    }
+  ],
+  "examples": [
+    {
+      "ask": "How much did the original 2026 General Fund budget set aside for police?",
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Police",
+      "answer": "9925207"
+    },
+    {
+      "ask": "How much did the original 2026 General Fund budget set aside for fire and emergency medical services?",
+      "measure": "general",
+      "period": "FY2026",
+      "category": "Fire and EMS",
+      "answer": "9269259"
+    },
+    {
+      "ask": "What was the original 2026 Street Fund budget?",
+      "measure": "funds",
+      "period": "FY2026",
+      "category": "Street Fund",
+      "answer": "4902902"
+    },
+    {
+      "ask": "How much did the council approve for police in the 2027 General Fund?",
+      "measure": "general",
+      "period": "FY2027",
+      "category": "Police"
+    }
+  ]
+}

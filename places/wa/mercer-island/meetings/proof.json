@@ -1,0 +1,454 @@
+{
+  "documents": [
+    {
+      "id": "notices",
+      "url": "https://www.mercerisland.gov/1206/Public-Notices",
+      "changes": "This page changes on every visit."
+    },
+    {
+      "id": "budget",
+      "url": "https://www.mercerisland.gov/1187/2027-2028-Biennial-Budget",
+      "changes": "This page changes on every visit."
+    },
+    {
+      "id": "log",
+      "url": "https://www.mercerisland.gov/DocumentCenter/View/4183/Council-Voting-Log-2018-through-10202026",
+      "sha256": "0d34aa6d01b1d1dc2863136eb0b3f3b7b2f45789d33cb7c4340247bcc1c77203"
+    },
+    {
+      "url": "https://www.mercerisland.gov/221/City-Council",
+      "changes": "The city changes the contact links on each visit.",
+      "id": "council"
+    }
+  ],
+  "words": [
+    {
+      "entry": "council-2026-01-06",
+      "doc": "log",
+      "as_printed": "01/06/2026 AB 6831:",
+      "page": 1
+    },
+    {
+      "entry": "council-2026-01-06",
+      "doc": "log",
+      "as_printed": "Councilmember Oath of Office and Mayor",
+      "page": 1
+    },
+    {
+      "entry": "council-2026-01-16",
+      "doc": "log",
+      "as_printed": "1/16/2026 AB 6838:",
+      "page": 1
+    },
+    {
+      "entry": "council-2026-01-16",
+      "doc": "log",
+      "as_printed": "Compliance with Growth Management",
+      "page": 1
+    },
+    {
+      "entry": "council-2026-01-20",
+      "doc": "log",
+      "as_printed": "01/20/2026 AB 6837:",
+      "page": 1
+    },
+    {
+      "entry": "council-2026-01-20",
+      "doc": "log",
+      "as_printed": "Water Supply Pipeline – Phase 2 Design",
+      "page": 1
+    },
+    {
+      "entry": "council-2026-02-03",
+      "doc": "log",
+      "as_printed": "02/03/2026 AB 6867:",
+      "page": 2
+    },
+    {
+      "entry": "council-2026-02-03",
+      "doc": "log",
+      "as_printed": "Reservoir Booster Pump Station Upgrades",
+      "page": 2
+    },
+    {
+      "entry": "council-2026-02-17",
+      "doc": "log",
+      "as_printed": "02/17/2026 AB 6862:",
+      "page": 2
+    },
+    {
+      "entry": "council-2026-02-17",
+      "doc": "log",
+      "as_printed": "First Hill Booster Pump Station Generator",
+      "page": 2
+    },
+    {
+      "entry": "council-2026-03-03",
+      "doc": "log",
+      "as_printed": "03/03/2026 AB 6858:",
+      "page": 3
+    },
+    {
+      "entry": "council-2026-03-03",
+      "doc": "log",
+      "as_printed": "Safe Streets and Roads for All Program",
+      "page": 3
+    },
+    {
+      "entry": "council-2026-03-17",
+      "doc": "log",
+      "as_printed": "03/17/2026 AB 6884:",
+      "page": 4
+    },
+    {
+      "entry": "council-2026-03-17",
+      "doc": "log",
+      "as_printed": "Related to Emergency Shelters and Housing",
+      "page": 4
+    },
+    {
+      "entry": "council-2026-04-07",
+      "doc": "log",
+      "as_printed": "04/07/2026 AB 6898:",
+      "page": 4
+    },
+    {
+      "entry": "council-2026-04-07",
+      "doc": "log",
+      "as_printed": "Deane’s Children’s Park Site Plan",
+      "page": 4
+    },
+    {
+      "entry": "council-2026-04-21",
+      "doc": "log",
+      "as_printed": "04/21/2026 AB 6907:",
+      "page": 5
+    },
+    {
+      "entry": "council-2026-04-21",
+      "doc": "log",
+      "as_printed": "Water Supply Pipeline Project Update",
+      "page": 5
+    },
+    {
+      "entry": "council-2026-05-05",
+      "doc": "log",
+      "as_printed": "05/05/2026 AB 6915:",
+      "page": 6
+    },
+    {
+      "entry": "council-2026-05-05",
+      "doc": "log",
+      "as_printed": "Transportation Improvement Program",
+      "page": 6
+    },
+    {
+      "entry": "council-2026-05-19",
+      "doc": "log",
+      "as_printed": "05/19/2026 AB 6929:",
+      "page": 6
+    },
+    {
+      "entry": "council-2026-05-19",
+      "doc": "log",
+      "as_printed": "Board and Commission Appointments",
+      "page": 6
+    },
+    {
+      "entry": "council-2026-06-02",
+      "doc": "log",
+      "as_printed": "06/02/2026 AB 6935:",
+      "page": 7
+    },
+    {
+      "entry": "council-2026-06-02",
+      "doc": "log",
+      "as_printed": "Related to Unit Lot Subdivisions",
+      "page": 7
+    },
+    {
+      "entry": "council-2026-06-16",
+      "doc": "log",
+      "as_printed": "6/16/2026 AB 6942:",
+      "page": 7
+    },
+    {
+      "entry": "council-2026-06-16",
+      "doc": "log",
+      "as_printed": "Regulations Related to Middle Housing and",
+      "page": 8
+    },
+    {
+      "entry": "council-2026-07-07",
+      "doc": "log",
+      "as_printed": "7/7/2026 AB 6957:",
+      "page": 8
+    },
+    {
+      "entry": "council-2026-07-07",
+      "doc": "log",
+      "as_printed": "Affordable Housing Fee in Lieu Rate",
+      "page": 8
+    },
+    {
+      "entry": "council-2026-07-21",
+      "doc": "log",
+      "as_printed": "07/21/2026 AB 6954:",
+      "page": 9
+    },
+    {
+      "entry": "council-2026-07-21",
+      "doc": "log",
+      "as_printed": "establishing a Station Subarea Plan",
+      "page": 9
+    },
+    {
+      "entry": "council-2026-09-01",
+      "doc": "log",
+      "as_printed": "09/01/2026 AB 6979:",
+      "page": 9
+    },
+    {
+      "entry": "council-2026-09-01",
+      "doc": "log",
+      "as_printed": "for Jail Services with South Correctional Entity",
+      "page": 9
+    },
+    {
+      "entry": "council-2026-09-15",
+      "doc": "log",
+      "as_printed": "09/15/2026 AB 6993:",
+      "page": 10
+    },
+    {
+      "entry": "council-2026-09-15",
+      "doc": "log",
+      "as_printed": "Fire Apparatus Acquisition and Financing",
+      "page": 10
+    },
+    {
+      "entry": "council-2026-10-06",
+      "doc": "log",
+      "as_printed": "10/06/2026 AB 7002:",
+      "page": 11
+    },
+    {
+      "entry": "council-2026-10-06",
+      "doc": "log",
+      "as_printed": "Asbestos Cement Water Main",
+      "page": 11
+    },
+    {
+      "entry": "council-2026-10-20",
+      "doc": "log",
+      "as_printed": "10/20/2026 AB 7013:",
+      "page": 12
+    },
+    {
+      "entry": "council-2026-10-20",
+      "doc": "log",
+      "as_printed": "Public Hearing 2027–2028 Preliminary",
+      "page": 12
+    },
+    {
+      "entry": "council-2026-12-01",
+      "doc": "budget",
+      "as_printed": "The City Council adopted 2027-2028 Biennial Budget on December 1, 2026"
+    },
+    {
+      "entry": "council-2026-12-01",
+      "doc": "notices",
+      "as_printed": "Notice of Public Hearing at December 1, 2026 City Council Meeting"
+    },
+    {
+      "entry": "city-council-2026-12-15",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation December 15, 2026 City Council Meeting"
+    },
+    {
+      "entry": "city-council-2026-08-04",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation August 4 and 18 City Council Meetings"
+    },
+    {
+      "entry": "city-council-2026-08-04",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "city-council-2026-08-18",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation August 4 and 18 City Council Meetings"
+    },
+    {
+      "entry": "city-council-2026-08-18",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "planning-commission-2027-01-27",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation January 27 Planning Commission Meeting"
+    },
+    {
+      "entry": "planning-commission-2027-01-27",
+      "doc": "notices",
+      "as_printed": "2027 public notices"
+    },
+    {
+      "entry": "utility-board-2026-12-08",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation December 8 Utility Board Meeting"
+    },
+    {
+      "entry": "utility-board-2026-12-08",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "parks-recreation-commission-2026-12-03",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation December 3 Parks & Recreation Commission Meeting"
+    },
+    {
+      "entry": "parks-recreation-commission-2026-12-03",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "open-space-conservancy-trust-2026-10-15",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation October 15 Open Space Conservancy Trust Meeting"
+    },
+    {
+      "entry": "open-space-conservancy-trust-2026-10-15",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "planning-commission-2026-09-23",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation September 23 Planning Commission Meeting"
+    },
+    {
+      "entry": "planning-commission-2026-09-23",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "planning-commission-2026-08-26",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation August 26 Planning Commission Meeting"
+    },
+    {
+      "entry": "planning-commission-2026-08-26",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "utility-board-2026-08-11",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation August 11 Utility Board Meeting"
+    },
+    {
+      "entry": "utility-board-2026-08-11",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "parks-recreation-commission-2026-08-06",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation August 6 Parks & Recreation Commission"
+    },
+    {
+      "entry": "parks-recreation-commission-2026-08-06",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "planning-commission-2026-07-22",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation July 22 Planning Commission Meeting"
+    },
+    {
+      "entry": "planning-commission-2026-07-22",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "utility-board-2026-07-14",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation July 14 Utility Board Meeting"
+    },
+    {
+      "entry": "utility-board-2026-07-14",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "planning-commission-2026-07-08",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation July 8 Planning Commission Meeting"
+    },
+    {
+      "entry": "planning-commission-2026-07-08",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "parks-recreation-commission-2026-07-02",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation July 2 Parks & Recreation Commission Meeting"
+    },
+    {
+      "entry": "parks-recreation-commission-2026-07-02",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "planning-commission-2026-06-24",
+      "doc": "notices",
+      "as_printed": "Notice of Cancelation June 24 Planning Commission Meeting"
+    },
+    {
+      "entry": "planning-commission-2026-06-24",
+      "doc": "notices",
+      "as_printed": "2026 public notices"
+    },
+    {
+      "entry": "city-council-2026-12-15",
+      "doc": "council",
+      "as_printed": "Meetings take place on the first and third Tuesdays of each month, beginning at 5 pm"
+    },
+    {
+      "entry": "city-council-2026-12-15",
+      "doc": "council",
+      "as_printed": "To speak during Appearances, register with the City Clerk before 4 pm on the day of the meeting"
+    }
+  ],
+  "examples": [
+    {
+      "ask": "Is the Planning Commission meeting on January 27, 2027?",
+      "entry": "planning-commission-2027-01-27",
+      "field": "status",
+      "answer": "cancelled"
+    },
+    {
+      "ask": "What happened at the December 1, 2026 council meeting?",
+      "entry": "council-2026-12-01",
+      "field": "text",
+      "answer": "The council adopted the 2027–28 city budget."
+    },
+    {
+      "ask": "Did the December 15, 2026 council meeting go ahead?",
+      "entry": "city-council-2026-12-15",
+      "field": "status",
+      "answer": "cancelled"
+    },
+    {
+      "ask": "What is on the next City Council agenda?",
+      "entry": "next-council-agenda",
+      "field": "text"
+    }
+  ]
+}
