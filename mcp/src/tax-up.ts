@@ -47,13 +47,17 @@ const AFTER: Record<string, Rise["home"]> = {
   ca: [
     {
       what: "A new owner.",
-      say: "Then the taxed value starts again at the market value. Ask your county assessor.",
+      say: "Then the taxed value usually starts again at market value. For exceptions, ask your county assessor.",
     },
     {
       what: "What comes on top.",
-      say: "Debts that voters approved, and fees for special districts, are added to the 1%.",
+      say: "Voter-approved debts, and fees for special districts, are added to the 1%.",
     },
   ],
+};
+/** Who is left out of a rule in AFTER. It stands under "How we know", because a phone's first screen has no room for it. California: Board of Equalization, Proposition 19. */
+const EXCEPT: Record<string, string> = {
+  ca: "A home that goes to a child, or the next home of an owner who is disabled or at least 55, can keep a lower taxed value.",
 };
 /** The two things to look for on one's own bill, in the words of the state's law. */
 const percent = (v: number) => `${Math.round(Math.abs(v) * 100)}%`;
@@ -118,7 +122,7 @@ const wanted = ({ name, file: f }: Book) =>
 /** The third part of a bill, where nobody has brought us the rates of two years. */
 function missing(b: Book, rise: NonNullable<ReturnType<Book["fact"]>>["rise"]): Rise["home"] {
   if (rise?.rates?.of === "rate" || AFTER[b.id.split("/")[0]]) return [];
-  const say = "A higher rate raises every bill.";
+  const say = "A higher rate can raise your bill.";
   if (!["city", "town"].includes(b.kind))
     return [{ what: "The tax rate.", say: `${say} Every town has its own, so ask about yours.` }];
   return [
@@ -195,6 +199,7 @@ function counted(b: Book, { rates, bill, school }: NonNullable<ReturnType<Book["
     bill &&
       "The typical bills are what homeowners told the U.S. Census Bureau from 2015 to 2019 and from 2020 to 2024, in dollars of 2019 and of 2024.",
     b.laws && "Limits and discounts are in the state’s law.",
+    EXCEPT[b.id.split("/")[0]],
   ]
     .filter(Boolean)
     .join(" ");

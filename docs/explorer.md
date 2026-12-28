@@ -36,7 +36,7 @@ The shape is in `site/src/country/explore.ts` (`ExploreFile`, `Rows`, `WideFile`
 | `police`, `jobs` | for every 1,000 people |
 | `violent`, `theft` | crimes for every 1,000 people, from 2,500 people on |
 | `violent-few`, `theft-few` | plain counts, below that |
-| `water` | health rules broken in five years |
+| `water` | violations of health rules in five years, and one rule can be broken many times |
 | `vote` | percent of registered voters who voted |
 
 ## Rules

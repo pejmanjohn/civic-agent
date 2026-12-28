@@ -184,11 +184,14 @@ answer child-poverty | For all of X it is #%.
 answer child-poverty | How many children in X live in poverty?
 answer child-poverty | People told a survey from # to #.
 answer class-size | # for each full-time teacher, in fall #.
+answer class-size | # for each full-time teaching job, in fall #.
 answer class-size | For all of X it was #.
 answer class-size | How many students are there for each teacher in X?
 answer class-size | It isn't the size of a class.
 answer class-size | Some teachers work with small groups or have no class of their own.
 answer class-size | There were # full-time teaching jobs.
+answer class-size | There were # of these jobs.
+answer class-size | Two teachers who each work half time count as one.
 answer class-size-compared | #, and # is the middle of # like it.
 answer class-size-compared | Close to the middle.
 answer class-size-compared | Far fewer than most.
@@ -495,6 +498,7 @@ answer income | $# a year, for the middle household.
 answer income | For all of X it is $#.
 answer income | People told a survey from # to #.
 answer income | What do people earn in X?
+answer income | What is the typical household income in X?
 answer income-compared | $#, and $# is the middle of # like it.
 answer income-compared | Close to the middle.
 answer income-compared | Far higher than most.
@@ -1151,6 +1155,7 @@ answer property-tax-why | A $# home is taxed on $#.
 answer property-tax-why | A big jump is spread over four years.
 answer property-tax-why | A break in some cities and towns only.
 answer property-tax-why | A credit on the bill for the home you live in.
+answer property-tax-why | A higher rate can raise your bill.
 answer property-tax-why | A higher rate raises every bill.
 answer property-tax-why | A home you own and live in is in a cheaper class.
 answer property-tax-why | A home's taxed value goes up #% a year at most, until it has a new owner.
@@ -1205,6 +1210,7 @@ answer property-tax-why | For X one file is missing: the tax rates of # and #, f
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X of X.
 answer property-tax-why | For X one file is missing: the tax rates of # and #, from X.
 answer property-tax-why | For X we have one year.
+answer property-tax-why | For exceptions, ask your county assessor.
 answer property-tax-why | For school tax, a set amount comes off the taxed value of the home you live in.
 answer property-tax-why | From # it is the first $# outside school taxes.
 answer property-tax-why | From the bills of Month # on, #% of your home's taxable value isn't taxed if you live there, at most $#.
@@ -1371,6 +1377,7 @@ answer property-tax-why | The typical bill in X went from $# to $# in the five y
 answer property-tax-why | The value rises about #% a year at most.
 answer property-tax-why | The value stays at # costs, but rates can change.
 answer property-tax-why | Then the taxed value starts again at the market value.
+answer property-tax-why | Then the taxed value usually starts again at market value.
 answer property-tax-why | There is a break for the home you live in.
 answer property-tax-why | There is a limit on how fast its taxed value can rise, from your second year there until the home is sold.
 answer property-tax-why | There is a limit on how fast its taxed value can rise, if you live there.
@@ -1396,6 +1403,7 @@ answer property-tax-why | Up to $# off the bill for the home you live in, for th
 answer property-tax-why | Up to $# off the bill for the home you live in.
 answer property-tax-why | Up to $# off the bill for your main home.
 answer property-tax-why | Up to $# off your tax bill.
+answer property-tax-why | Voter-approved debts, and fees for special districts, are added to the #%.
 answer property-tax-why | Voters approve what the schools charge, such as the enrichment levy in Month #.
 answer property-tax-why | We can't say it for X #U.
 answer property-tax-why | We can't say why.
@@ -1958,6 +1966,7 @@ answer tax-rate | $# for each $# of a home's taxable value, in #.
 answer tax-rate | $# for each $# of a home's taxable value, in the #-# school year.
 answer tax-rate | $# for every $# of a home's taxable value, in #.
 answer tax-rate | Cities and schools have rates of their own on the same bill.
+answer tax-rate | Cities and schools have rates of their own, on top of this.
 answer tax-rate | It is only what the city itself charges.
 answer tax-rate | It is only what the county itself charges.
 answer tax-rate | It is only what the district itself charges.
@@ -1971,11 +1980,15 @@ answer tax-rate | Of # school districts in X, the middle one charges # cents.
 answer tax-rate | Of # school districts in X, the middle one charges $#.
 answer tax-rate | Property tax rate in X
 answer tax-rate | Schools and the county have rates of their own on the same bill.
+answer tax-rate | Schools and the county have rates of their own, on top of this.
 answer tax-rate | Schools have a rate of their own on the same bill.
+answer tax-rate | Schools have rates of their own, on top of this.
 answer tax-rate | Special districts, such as one for fire, can add their own.
 answer tax-rate | That is for the county, the schools and X together.
 answer tax-rate | The city and the county have rates of their own on the same bill.
+answer tax-rate | The city and the county have rates of their own, on top of this.
 answer tax-rate | The county has a rate of its own on the same bill.
+answer tax-rate | The county has a rate of its own, on top of this.
 answer tax-rate | The property tax rate in X
 answer tax-rate | This is the state's list.
 answer tax-rate | We don't have that for X yet.
@@ -1994,6 +2007,7 @@ answer taxes | What the state collected
 answer taxes | Which taxes does X live on?
 answer taxes | Which taxes does X' state government live on?
 answer taxes | Which taxes does X's state government live on?
+answer unemployment | #% of people who have a job or are looking for one, on average, in #.
 answer unemployment | #% of people who want to work, on average, in #.
 answer unemployment | For all of X it was #%.
 answer unemployment | How many people are out of work in X?
@@ -2064,6 +2078,11 @@ answer water | # broken health rule in five years.
 answer water | # broken health rules in five years, and # are still open.
 answer water | # broken health rules in five years.
 answer water | # of its # water systems broke a health rule in five years.
+answer water | # violation of a health rule in five years, and it is still open.
+answer water | # violation of a health rule in five years.
+answer water | # violations of health rules in five years, and # are still open.
+answer water | # violations of health rules in five years.
+answer water | Another # didn't do or report a test as required.
 answer water | Another # missed a test or sent it late.
 answer water | Another # missed a test or sent the result late.
 answer water | Ask about a town for its own system.
@@ -2072,6 +2091,7 @@ answer water | Besides, # tests were missed or late.
 answer water | Has X' drinking water broken health rules?
 answer water | Has X's drinking water broken health rules?
 answer water | Has drinking water in X broken health rules?
+answer water | It didn't do or report a test as required.
 answer water | It missed a test or sent it late.
 answer water | It missed a test or sent the result late.
 answer water | Its list doesn't say what the test found.
@@ -2132,6 +2152,8 @@ answer water | The records can't say if it is safe today.
 answer water | The samples for lead and copper can be from the months before X's dates.
 answer water | The test X was missed or late once.
 answer water | The test X was missed or late twice.
+answer water | The test X wasn't done or reported as required, once.
+answer water | The test X wasn't done or reported as required, twice.
 answer water | The test for bacteria was missed or late once, in Month #.
 answer water | The test for byproducts of disinfecting was missed or late once, from Month to Month #.
 answer water | The test for byproducts of disinfecting was missed or late twice, the last time in Month #.
@@ -2149,6 +2171,8 @@ answer water | What the tests found isn't in its list.
 answer water | What was wrong: …
 answer water | X were missed or late, # times in all.
 answer water | X were missed or late, twice in all.
+answer water | X weren't done or reported as required, # times in all.
+answer water | X weren't done or reported as required, twice in all.
 answer water | Your water bill says which system you have.
 answer water | … a defect that could let contamination in, not fixed by the deadline
 answer water | … a list of lead pipes that was late, unfinished or not public
@@ -2171,6 +2195,11 @@ answer water-over-time | # broken health rule in five years.
 answer water-over-time | # broken health rules in five years, and # are still open.
 answer water-over-time | # broken health rules in five years.
 answer water-over-time | # of its # water systems broke a health rule in five years.
+answer water-over-time | # violation of a health rule in five years, and it is still open.
+answer water-over-time | # violation of a health rule in five years.
+answer water-over-time | # violations of health rules in five years, and # are still open.
+answer water-over-time | # violations of health rules in five years.
+answer water-over-time | Another # didn't do or report a test as required.
 answer water-over-time | Another # missed a test or sent it late.
 answer water-over-time | Another # missed a test or sent the result late.
 answer water-over-time | Ask about a town for its own system.
@@ -2179,6 +2208,7 @@ answer water-over-time | Besides, # tests were missed or late.
 answer water-over-time | Has X' drinking water broken health rules?
 answer water-over-time | Has X's drinking water broken health rules?
 answer water-over-time | Has drinking water in X broken health rules?
+answer water-over-time | It didn't do or report a test as required.
 answer water-over-time | It missed a test or sent it late.
 answer water-over-time | It missed a test or sent the result late.
 answer water-over-time | Its list doesn't say what the test found.
@@ -2239,6 +2269,8 @@ answer water-over-time | The records can't say if it is safe today.
 answer water-over-time | The samples for lead and copper can be from the months before X's dates.
 answer water-over-time | The test X was missed or late once.
 answer water-over-time | The test X was missed or late twice.
+answer water-over-time | The test X wasn't done or reported as required, once.
+answer water-over-time | The test X wasn't done or reported as required, twice.
 answer water-over-time | The test for bacteria was missed or late once, in Month #.
 answer water-over-time | The test for byproducts of disinfecting was missed or late once, from Month to Month #.
 answer water-over-time | The test for byproducts of disinfecting was missed or late twice, the last time in Month #.
@@ -2256,6 +2288,8 @@ answer water-over-time | What the tests found isn't in its list.
 answer water-over-time | What was wrong: …
 answer water-over-time | X were missed or late, # times in all.
 answer water-over-time | X were missed or late, twice in all.
+answer water-over-time | X weren't done or reported as required, # times in all.
+answer water-over-time | X weren't done or reported as required, twice in all.
 answer water-over-time | Your water bill says which system you have.
 answer water-over-time | … a defect that could let contamination in, not fixed by the deadline
 answer water-over-time | … a list of lead pipes that was late, unfinished or not public
@@ -4604,6 +4638,9 @@ row graduation | How many finish high school in X? #% in four years, in the clas
 row income | What do people earn in X? $# a year, for the middle household. # to #
 row income | What do people earn in X? $# a year, for the middle household. For all of X State it was $#. # to #
 row income | What do people earn in X? $# a year, for the middle household. For all of X it was $#. # to #
+row income | What is the typical household income in X? $# a year, for the middle household. # to #
+row income | What is the typical household income in X? $# a year, for the middle household. For all of X State it was $#. # to #
+row income | What is the typical household income in X? $# a year, for the middle household. For all of X it was $#. # to #
 row legislature | Who speaks for X in the legislature? In X Senate, X is split between # districts: (X) and X (X).
 row legislature | Who speaks for X in the legislature? In X Senate, X is split between # districts: (X), X (X) and X (X).
 row legislature | Who speaks for X in the legislature? In X Senate, X is split between # districts: (X), X (X), X (X).
@@ -4869,6 +4906,9 @@ row tax-bill | What is a typical property tax bill in X? $# or more a year, wher
 row tax-bill | What is a typical property tax bill in X? $# or more a year. # to #
 row tax-bill | What is a typical property tax bill in X? Less than $# a year. # to #
 row teachers | How many students for each teacher? #. Fall #
+row unemployment | How many people in X are out of work? #% of people who have a job or are looking for one. #
+row unemployment | How many people in X are out of work? #% of people who have a job or are looking for one. For all of X State it was #%. #
+row unemployment | How many people in X are out of work? #% of people who have a job or are looking for one. For all of X it was #%. #
 row unemployment | How many people in X are out of work? #% of workers. #
 row unemployment | How many people in X are out of work? #% of workers. For all of X State it was #%. #
 row unemployment | How many people in X are out of work? #% of workers. For all of X it was #%. #
@@ -4904,8 +4944,10 @@ row water | Has the drinking water in X broken health rules? Nine times in five 
 row water | Has the drinking water in X broken health rules? Nine times in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. But # test was missed or late. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. But # test was missed or late. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
+row water | Has the drinking water in X broken health rules? No, none in five years. But # test wasn't done or reported as required. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. But # tests were missed or late. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. But # tests were missed or late. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
+row water | Has the drinking water in X broken health rules? No, none in five years. But # tests weren't done or reported as required. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. To Month #
 row water | Has the drinking water in X broken health rules? No, none in five years. Too much lead or copper isn't counted as a broken rule, so look for it in the water system's yearly report. To Month #
 row water | Has the drinking water in X broken health rules? Once in five years, and it isn't settled yet. To Month #

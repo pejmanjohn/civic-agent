@@ -36,7 +36,7 @@ function kind(text, names) {
   for (const n of names) if (t.includes(n)) t = t.replace(new RegExp(`(?<!\\w)${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`, 'g'), 'X');
   t = t.replace(/(?<=\bwater systems? called |The EPA's (?:map has|files point to) ).+?(?=\.(?: |$)(?!.*\bcalled\b)| for X\.|, and doesn't settle)/, 'X');     // The names are the EPA's.
   /* Which tests were late is another list in each town. registry/check_late_tests.py holds every one of them against the EPA's rows. */
-  t = t.replace(/^(The test|Tests) (?:for|of) .+(?= (?:was|were) missed or late,? (?:once|twice|[\d,]+ times)\b)/, '$1 X').replace(/(?<= lists )(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)(?= of those tests as )/, '#');
+  t = t.replace(/^(The test|Tests) (?:for|of) .+(?= (?:wasn|weren)'t done or reported as required,? (?:once|twice|[\d,]+ times)\b)/, '$1 X').replace(/(?<= lists )(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)(?= of those tests as )/, '#');
   t = t.replace(MONTH, 'Month').replace(NUMBER, (n) => (n.includes('$') ? '$#' : '#'));
   let start = true;
   const words = t.split(' '), bare = words.map((w) => w.replace(/^[^\w#$]+|[^\w#$]+$/g, '').replace(/'s$/, ''));

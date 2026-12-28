@@ -61,7 +61,7 @@ test("a question about water gets water, even when it asks about rules", async (
     // Tests were missed there, so "none" can't stand alone.
     assert.match(
       r.summary,
-      /^No broken health rule in five years\. Tests of five kinds, for byproducts of disinfecting among them, were missed or late, 5 times in all\. The EPA lists the last one from January to December 2025\. The records can’t say if it is safe today\./,
+      /^No broken health rule in five years\. Tests of five kinds, for byproducts of disinfecting among them, weren’t done or reported as required, 5 times in all\. The EPA lists the last one from January to December 2025\. The records can’t say if it is safe today\./,
     );
   }
   assert.match(
@@ -183,12 +183,12 @@ test("a clean water record never stands alone when tests were missed", async () 
   assert.equal(value, 0);
   assert.match(
     warning,
-    /27 violations for missed or late tests\. Where a test was missed, the record can’t say/,
+    /27 violations for tests that weren’t done or reported as required\. Where a test was missed, the record can’t say/,
   );
   const county = await ask("is the drinking water safe in Ada County, Idaho?");
   assert.match(
     county.summary,
-    /^2 of its 37 water systems broke a health rule in five years\. The records can’t say if it is safe today\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. Another 5 missed a test or sent the result late\./,
+    /^2 of its 37 water systems broke a health rule in five years\. The records can’t say if it is safe today\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. Another 5 didn’t do or report a test as required\./,
   );
   const list = await call("rank", { ...key, kind: "city", order: "bottom" });
   assert.match(list.warnings.join(" "), /a zero doesn't show clean water/);
@@ -203,7 +203,7 @@ test("what only a map says about a city's water is said about the system, and ev
   const large = await ask("is the tap water in Post Falls Idaho safe?");
   assert.match(
     large.summary,
-    /^The records can’t say if it is safe today, or for sure which water system serves Post Falls\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. On the EPA’s map, most of it is in the area of a water system called Upper Valley Water District\. The EPA lists 3 broken health rules there in five years, and 1 is still open\./,
+    /^The records can’t say if it is safe today, or for sure which water system serves Post Falls\. Too much lead or copper isn’t counted as a broken rule, so look for it in the water system’s yearly report\. On the EPA’s map, most of it is in the area of a water system called Upper Valley Water District\. The EPA lists 3 violations of health rules there in five years, and 1 is still open\./,
   );
   assert.match(large.summary, /Your water bill says which system you have\./);
   const small = (await ask("has the drinking water in Kellogg, Idaho broken any rules")).summary;
@@ -325,7 +325,7 @@ test("a city's schools are found under whatever name they have", async () => {
   const raleigh = await ask("students per teacher in Raleigh schools");
   assert.match(
     raleigh.summary,
-    /^Most people in Raleigh belong to Wake County Schools\. Some belong to Durham Public Schools\. 15 for each full-time teacher, in fall 2025\./,
+    /^Most people in Raleigh belong to Wake County Schools\. Some belong to Durham Public Schools\. 15 for each full-time teaching job, in fall 2025\./,
   );
   const asheville = await ask("is Asheville schools enrollment growing");
   assert.match(

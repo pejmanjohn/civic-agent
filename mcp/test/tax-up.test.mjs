@@ -330,7 +330,7 @@ test("what is missing stands as the third part of a bill, and the schools never 
   const rate = t.rise.home.at(-1);
   assert.deepEqual(rate, {
     what: "The tax rate.",
-    say: "A higher rate raises every bill. Most bills print it. We don’t have it for Riverton yet.",
+    say: "A higher rate can raise your bill. Most bills print it. We don’t have it for Riverton yet.",
     help: "/zz/riverton/ask/tax-rate",
   });
   assert.match(
@@ -347,7 +347,7 @@ test("the one file that is missing is called by its years and its publisher", ()
   const file = { id: "zz/taxes", publisher: "Zed Department of Revenue", years: [2025, 2026], add: false };
   assert.equal(
     say(file),
-    "A higher rate raises every bill. Most bills print it. For Riverton one file is missing: the tax rates of 2025 and 2026, from the Zed Department of Revenue.",
+    "A higher rate can raise your bill. Most bills print it. For Riverton one file is missing: the tax rates of 2025 and 2026, from the Zed Department of Revenue.",
   );
   assert.match(
     say({ ...file, years: [2024], add: true }),

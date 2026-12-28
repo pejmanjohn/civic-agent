@@ -64,7 +64,7 @@ const TRIES = [
   ['another-place', { now: [{ ...now('sent'), id: 'mt/butte/taxes', place: 'mt/butte' }] }, { says: '', line: 'the budget' }],
 ];
 /* "2 minutes ago" counts from when a page opens, and not from when this began. */
-const began = Date.now(), write = (live) => writeFileSync(file, JSON.stringify(live, (_, v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT.*Z$/.test(v) ? new Date(Date.parse(v) + Date.now() - began).toISOString() : v)));
+const began = Date.now(), write = (live) => { const late = Date.now() - began; /* Once for all of them: two addresses of one moment were a millisecond apart now and then, and the page spoke of two. */ writeFileSync(file, JSON.stringify(live, (_, v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT.*Z$/.test(v) ? new Date(Date.parse(v) + late).toISOString() : v))); };
 const READ = `(async () => { await new Promise((r) => setTimeout(r, 200)); const site = document.querySelector('[data-website]'); return { says: document.querySelector('.now1')?.textContent ?? '', gave: [...document.querySelectorAll('.gave1')].map((p) => p.textContent), top: document.querySelectorAll(':is(.place-top, .sky1) .gave1').length, link: site?.textContent ?? '', to: site?.href ?? '', line: document.getElementById('line-first').textContent, wide: document.documentElement.scrollWidth > innerWidth }; })()`;
 
 const server = spawn(process.execPath, ['scripts/serve.mjs', String(port)], { env: { ...process.env, LIVE: file }, stdio: 'ignore' });

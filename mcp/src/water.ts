@@ -39,10 +39,10 @@ export async function knownBy(
 const count = (n: number) => n.toLocaleString("en-US");
 const said = (measure: string, n: number) =>
   measure.endsWith("_unsure")
-    ? `${count(n)} ${n === 1 ? "system" : "systems"} with no health violation missed a test, so the record can’t say if ${n === 1 ? "that one" : "those"} met every limit.`
-    : `The EPA also lists ${count(n)} ${n === 1 ? "violation" : "violations"} for missed or late tests. Where a test was missed, the record can’t say if the water met the limit.`;
+    ? `${count(n)} ${n === 1 ? "system" : "systems"} with no health violation didn’t do or report a test as required, so the record can’t say if ${n === 1 ? "that one" : "those"} met every limit.`
+    : `The EPA also lists ${count(n)} ${n === 1 ? "violation" : "violations"} for tests that weren’t done or reported as required. Where a test was missed, the record can’t say if the water met the limit.`;
 
-/** Every count of broken health rules. */
+/** Every count of violations of health rules. */
 const RULES = new Set([...Object.keys(partner), WATER + "may_serve_violations", WATER + "may_serve_open"]);
 /** What has to be said beside a count of health violations: which tests were missed, and that too much lead isn't one. */
 export async function untested(

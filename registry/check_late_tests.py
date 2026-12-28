@@ -102,7 +102,7 @@ def main(path):
         if not times:
             off("no rows of the EPA for its systems", sorted(serves[place]))
             continue
-        m = re.fullmatch(r"(?:The test (?P<one>.+?) was|Tests of (?P<many>\w+) kinds, (?P<named>.+?) among them, were|Tests (?P<all>.+) were) missed or late,? (?P<n>once|twice|[\d,]+ times)(?: in all)?\. The EPA lists (?P<when>(?:it|the last one) .+)\.", first)
+        m = re.fullmatch(r"(?:The test (?P<one>.+?) wasn’t|Tests of (?P<many>\w+) kinds, (?P<named>.+?) among them, weren’t|Tests (?P<all>.+) weren’t) done or reported as required,? (?P<n>once|twice|[\d,]+ times)(?: in all)?\. The EPA lists (?P<when>(?:it|the last one) .+)\.", first)
         if not m or None in kinds:
             off("words that nobody can read back", kinds)
             continue

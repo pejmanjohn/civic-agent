@@ -486,7 +486,7 @@ const counts: Record<string, string> = {
   growth: "People, against 2020",
   students: "Change in the number of students",
   staff: "Full-time jobs for every 1,000 residents",
-  income: "What the middle household earns in a year",
+  income: "Income of the middle household in a year",
   "home-value": "What the middle home is worth",
   rent: "Rent in a month, for the middle renter",
   poverty: "People below the poverty line",

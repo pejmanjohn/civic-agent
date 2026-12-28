@@ -22,7 +22,7 @@ const SAYS = {
   tax: (say, when_, each) => ({ n: each || /or \$([\d,.]*\d) for each resident/.exec(say)?.[1], y: yearIn(when_) }), spend: (say, w, each) => ({ n: /^\*\*About|says \*\*about/.test(say) ? undefined : each || /^\*\*\$([\d,.]*\d)\*\* for each/.exec(say)?.[1], y: yearIn(w) }),
   owe: (say, w) => ({ n: /or \$([\d,.]*\d) for each resident/.exec(say)?.[1], y: yearIn(w) }), bill: (say) => ({ n: /\$([\d,]+)/.exec(say)?.[1], y: '2024' }), student: (say, w) => ({ n: String(first(say)), y: /(\d{4}-\d\d)/.exec(w)?.[1] }), pupils: (say, w) => ({ n: String(first(say)), y: yearIn(w) }), class: (say, w) => ({ n: String(first(say)), y: yearIn(w) }),
   grad: (say, w) => ({ n: String(first(say)), y: /class of (\d{4})/.exec(w) ? `${Number(/class of (\d{4})/.exec(w)[1]) - 1}` : /(\d{4})/.exec(w)?.[1] }), violent: (say, w) => ({ n: / for every 1,000/.test(say) ? String(first(say)) : undefined, y: yearIn(w) }), 'violent-few': (say, w) => ({ n: / for every 1,000/.test(say) ? undefined : String(first(say)), y: yearIn(w) }),
-  water: (say) => ({ n: /^\*\*No broken|^Its (?:drinking )?water (?:system )?(?:hasn|didn)/.test(say) ? '0' : /^\*\*([\d,]+)\*\* broken/.exec(say)?.[1], y: undefined }), sales: (say) => ({ n: /, is \*\*([\d.]+)%/.exec(say)?.[1], y: undefined }),
+  water: (say) => ({ n: /^\*\*No broken|^Its (?:drinking )?water (?:system )?(?:hasn|didn)/.test(say) ? '0' : /^\*\*([\d,]+)\*\* violations? of (?:a )?health rules?\b/.exec(say)?.[1], y: undefined }), sales: (say) => ({ n: /, is \*\*([\d.]+)%/.exec(say)?.[1], y: undefined }),
 };
 /* These two are said as a count, which stands beside the rate. */
 SAYS.police = SAYS.jobs = (say, w) => ({ n: /^\*\*([\d,]+)\*\*/.exec(say)?.[1], y: yearIn(w), counted: true });
@@ -255,7 +255,7 @@ function one(v, who, size, wide, file) {
     return;
   }
   if (mode === 'line' || k === from) {
-    if (!text.includes(m.id === 'water' && !mine ? 'broke no health rule' : paid(mine)) || (k < y.length - 1 ? !text.includes(y[k]) : false)) no('another number, or no year');
+    if (!text.includes(m.id === 'water' && !mine ? 'had no violations of health rules' : paid(mine)) || (k < y.length - 1 ? !text.includes(y[k]) : false)) no('another number, or no year');
     const end = m.now(v.name, paid(mine), y[k], rows)[2], then_ = [end, end.replace(/ goes to /, ' went to ').replace(/ finish /, ' finished ')].find((e) => b.startsWith(e)); rest = sign(then_ === undefined ? b : b.slice(then_.length));
     /* How many students there are stands beside how many there were five years before, and beside nobody else. */
     if (m.id === 'pupils') { const q = y.indexOf(String(Number(y[k]) - 5)), was = q < 0 ? null : x(me, q), c = eat(`, and ${N} in fall (\\d{4})`); if (was === null ? c : !c || c[1] !== paid(was) || c[2] !== y[q]) no('another count of five years before', `${was}`); if (!eat('\\.')) no('words that nobody checks', rest); }

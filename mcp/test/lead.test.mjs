@@ -12,7 +12,7 @@ const mendota = { id: "il/mendota", kind: "city", population: 6922 };
 const fact = (id, say) => settled([{ id, say, through: "2026-09-30" }], [], mendota)[0].say;
 
 test("a claim about health rules is known by its words", () => {
-  for (const yes of ["**No broken health rule** and no missed test", "**3** broken health rules in five years", "The EPA lists no health violations", "None of them broke a health rule", "**No** rule broken"])
+  for (const yes of ["**No broken health rule** and no missed test", "**3** broken health rules in five years", "**3** violations of health rules in five years", "**1** violation of a health rule in five years", "The EPA lists no health violations", "None of them broke a health rule", "**No** rule broken"])
     assert.match(yes, CLAIMS, yes);
   for (const no of ["The records can’t say which water system serves it.", "The system broke down.", "It costs $40 a month."]) assert.doesNotMatch(no, CLAIMS, no);
   assert.equal(withLead(withLead("One.")), `One. ${LEAD}`);
@@ -33,8 +33,8 @@ test("the explorer never ranks a place by having broken no rule", () => {
   };
   // Three of twenty have none. "Less than in 8 of 10 cities" would be heard as better water.
   const few = of(Array.from({ length: 20 }, (_, i) => (i < 3 ? 0 : i)));
-  assert.equal(few(0)[0], "The water system of C0 broke no health rule in five years.");
-  assert.match(few(19)[0], /broke 19 health rules in five years, the highest of 20 cities in Somewhere\.$/);
+  assert.equal(few(0)[0], "The water system of C0 had no violations of health rules in five years.");
+  assert.match(few(19)[0], /had 19 violations of health rules in five years, the highest of 20 cities in Somewhere\.$/);
   for (const i of [0, 19]) assert.ok(few(i)[1].startsWith(LEAD), String(i));
 });
 
