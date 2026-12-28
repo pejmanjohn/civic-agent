@@ -29,7 +29,7 @@ Any of them can also end with `--failed` and a reason. The line it prints says h
 
 After a crash, a closed window or a lost network, the same command gives back what was open. If it says to wait, wait in the background, never with a `sleep` in front of everything else.
 
-## Spend tokens well
+## Read big documents
 
 - `pdftotext -layout -f 41 -l 43 book.pdf -` is 3 pages of a book that may have 300. A big table is a job for a short script, not for your eyes.
 - **Some PDFs print ff, fi and fl as one letter.** A search for Jefferson finds nothing, and the county is lost. In your script, turn them into ordinary letters first: `text.translate({0xFB00: "ff", 0xFB01: "fi", 0xFB02: "fl", 0xFB03: "ffi", 0xFB04: "ffl"})`. Then count: all 88 counties have to be there.

@@ -16,6 +16,7 @@ from urllib.parse import parse_qs
 from engine import check, cli, download, next as hand, send, session, source, wanted
 from engine.tests import hub
 from engine.tests.signed_in import SignedIn
+from engine.tests.test_guides import HELPER_COSTS
 
 YES = ("--yes", "--job", "no", "--dont-wait")
 CITIES = ("boise", "meridian", "nampa", "caldwell", "pocatello", "twin-falls", "lewiston", "post-falls", "rexburg", "moscow", "eagle", "kuna", "ammon", "chubbuck", "hayden",
@@ -162,11 +163,12 @@ class Town(Work):
         with mock.patch.object(check.Result, "fixes", []), mock.patch.object(session, "_fingerprint", return_value=id):
             self.assertIn("Nothing sent", self.civic("send", id))
 
-    def test_the_first_line_says_what_it_costs_once(self):
-        first = self.civic("next", "--build", "id/boise").splitlines()[0]
-        for words in ("Boise", "your AI plan", "stop at any time", "before I send"):
-            self.assertIn(words, first)
-        self.assertNotIn("your AI plan", self.civic("next", "--build"))
+    def test_the_first_line_says_they_can_stop(self):
+        said = self.civic("next", "--build", "id/boise")
+        self.assertNotRegex(said, HELPER_COSTS)
+        for words in ("Boise", "stop at any time", "before I send"):
+            self.assertIn(words, said.splitlines()[0])
+        self.assertNotIn("Tell the person now", self.civic("next", "--build"))
 
     def test_saving_the_third_record_first(self):
         self.civic("next", "--build", "id/boise")
@@ -444,9 +446,10 @@ class KeepGoing(Work):
         self.assertIn("went in while you did yours", self.send("id/eagle/budget", folder, expect=2))
         self.nothing_public()
 
-    def test_the_question_says_what_it_costs_and_how_long(self):
+    def test_the_question_says_how_long_and_what_goes_out(self):
         said = self.go(expect=2)
-        for words in ("only your own agent's tokens", "about 250,000 for a large record", "Each one takes as long as it needs", "checks its own work", "It goes on until you stop it",
+        self.assertNotRegex(said, HELPER_COSTS)
+        for words in ("Each one takes as long as it needs", "checks its own work", "It goes on until you stop it",
                       "under your GitHub name", "you get the list, and how to take one back",
                       "--for 1h for an hour", "--records 5 for five records", "A plain yes means until they stop it."):
             self.assertIn(words, said)
@@ -468,7 +471,7 @@ class KeepGoing(Work):
         self.assertIn("This is the first one. 5 of 5 to go.", said)
         for n in range(1, 6):
             id = re.search(r"ADD (\S+)", said)[1]
-            if n == 3:                                       # It used tokens, too.
+            if n == 3:
                 said = self.give_up("--failed", id, "a login")
             else:
                 self.link(id, self.copy(said))

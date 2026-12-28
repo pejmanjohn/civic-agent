@@ -58,7 +58,7 @@ Who sits on the council, what is on the next agenda, what was decided, and who v
 
 ## Adding one is the easiest good deed
 
-A program can read about 1,700 more councils. Each of those pages says so, with the one line to paste. An agent asks one question and runs two commands. On December 24, 2026, two fresh agents did Napa and Citrus Heights, drawn by lot, in 3 minutes and 1 minute, with about 54,000 tokens each. Most of those are what an agent loads before it begins. Votes take longer, about 15 minutes and 110,000 tokens, because somebody has to read their titles.
+A program can read about 1,700 more councils. Each of those pages says so, with the one line to paste. An agent asks one question and runs two commands. On December 24, 2026, two fresh agents did Napa and Citrus Heights, drawn by lot, in 3 minutes and 1 minute. Votes take longer, about 15 minutes, because somebody has to read their titles.
 
 ## Why no second agent reads each day's change
 

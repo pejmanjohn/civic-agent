@@ -101,13 +101,11 @@ export const ANY = promptFor();
 /** The line for anybody with tokens to spare. Their agent takes one thing after another. */
 export const KEEP = 'Help build civic.sh. Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going';
 export const TAKES = 'Your agent does the work. You see the answers before you decide to post.';
-export const ADDS = 'Paste into Claude Code or Codex. A whole town can use much of your AI plan. Stop anytime. You choose what to post on GitHub.';
+export const ADDS = 'Paste into Claude Code or Codex. Stop anytime. You choose what to post on GitHub.';
 export const AGENT = 'An AI agent is a program like Claude Code or Codex that can read websites and work with files for you.';
 /** Beside every copy of KEEP, before anybody copies it. docs/keep-going.md has to say the same: one yes counts for all that
-    follow. The measured tokens below are the ones in ASK, engine/session.py. */
+    follow. */
 export const HOW_LONG = 'You choose how long and see the first record, and after your yes it posts each next one by itself, under your GitHub name.';
-export const COSTS_ONE = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests one record took about 250,000.';
-export const COSTS = 'It uses your own agent’s tokens, which is how AI plans count use. In our tests that was about 250,000 for a large record.';
 
 const SEVERAL = new Set(['Republican', 'Democrat', 'Independent', 'Progressive']);
 /** "28 Republicans", "1 Democrat", "4 with no party". The party's name is the one the state uses. */

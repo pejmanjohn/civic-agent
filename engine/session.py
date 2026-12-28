@@ -39,13 +39,12 @@ WHY = {"closed": "it needs a login or refuses programs", "gone": "the address do
 CAME_BACK = {"waiting on contributor"}
 BOT = "github-actions[bot]"
 
-# Tokens measured on our own test agents in December 2026: 40 that added a record. The 30 questions come from
-# Claude Code's manual mode, which asked 33 times for one record, and only 10 of those could be answered for good.
-TELL = ("It goes on until you stop it. It uses only your own agent's tokens, about 250,000 for a large record. Each one takes as long as it needs: your agent finds the final document, copies what is in it and checks its own work.",
+TELL = ("It goes on until you stop it. Each one takes as long as it needs: your agent finds the final document, copies what is in it and checks its own work.",
         "You see the first record before it goes out. After your yes, each next one goes out as soon as it is ready, under your GitHub name. At the end you get the list, and how to take one back.")
 ASK = ("Is that all right?",
        "Do you work for a city, county, school district or state, for a campaign, or for a company that sells to one? Any answer is fine. It stands beside what you send.")
 # In December 2026 an agent asked its person about its own settings and their account, twice, and never began. So these are no questions.
+# The 30 questions come from Claude Code's manual mode, which asked 33 times for one record, and only 10 of those could be answered for good.
 KNOW = ("Ask nothing else. Whether they are signed in to GitHub is found out here, and it says so when something is missing.",
         "Do you have to ask them before you run a command? Then say this, too, and go on: you'll ask about 30 times for each record, and stand still while they're away. Claude Code's auto mode (Shift+Tab) and Codex's automatic review don't. That is theirs to choose.")
 
@@ -332,7 +331,7 @@ def build(town=None, more=False, *, also=False):
     if starting:
         place = registry.place(id.rpartition("/")[0])
         work = f"the missing records for {place.name}" if whole else f"the {id.rsplit('/', 1)[1].replace('-', ' ')} record for {place.name}"
-        tell.append(f"Tell the person now: I’ll find and check {work}. This can use a lot of your AI plan. You can stop at any time and still send what’s finished. I’ll show you the answers before I send anything.")
+        tell.append(f"Tell the person now: I’ll find and check {work}. You can stop at any time and still send what’s finished. I’ll show you the answers before I send anything.")
     return "\n".join([*tell, f"You are working on these: {', '.join(rest)}.", *_nearby(run), *item.about, *("Earlier attempt: " + r for r in reasons),
                       start, f"Follow skills/add-a-place/SKILL.md. Save for approval with ./civic send {id} (without --yes).",
                       f"If no source works, ./civic next --failed {id} closed. Reasons: {', '.join(WHY)}.",
@@ -517,7 +516,7 @@ def _first(run, missing) -> str:
 
 
 def _tried(run) -> int:
-    """One that didn't work out used tokens, too, so it counts."""
+    """Failed attempts count toward the record limit."""
     return len(run.done) + len(run.failed)
 
 
