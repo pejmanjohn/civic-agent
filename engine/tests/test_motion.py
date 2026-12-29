@@ -1,4 +1,5 @@
 """What a vote was on. The words are the ones that clerks wrote, with other people's names in them. In December 2026 ours said that parking rules had "Passed, 6 to 1" when the motion was to table them."""
+import time
 import unittest
 
 from engine import council, motion
@@ -83,7 +84,7 @@ class Motion(unittest.TestCase):
     def test_words_that_take_no_time(self):
         import timeit
         for text in ("motion by " * 4000, "moved, " + "a seconded, " * 4000, "that this " * 5000 + "be", "to approve " + "the " * 9000, "Motion by " + "x" * 30000):
-            self.assertLess(timeit.timeit(lambda: motion.read("approve", text[:30000], "A title", "2026-12-14"), number=1), 2, text[:30])
+            self.assertLess(timeit.timeit(lambda: motion.read("approve", text[:30000], "A title", "2026-12-14"), timer=time.process_time, number=1), 2, text[:30])
 
 
 if __name__ == "__main__":

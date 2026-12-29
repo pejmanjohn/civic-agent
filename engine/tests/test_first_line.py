@@ -1,6 +1,7 @@
 """What stands first about a council on the page of its place: something it decided, never its paperwork."""
 import json
 import sqlite3
+import time
 import timeit
 import unittest
 
@@ -49,7 +50,7 @@ class Newest(unittest.TestCase):
 
     def test_no_title_can_hold_the_build_up(self):
         for bad in ("amend sections " + "and " * 370 + "xyz !", "amend sections " + "and of the " * 130 + "q!q", "add and adopt new sections " + "no " * 400 + '"zz" ?', "create titles " + "1, " * 400 + "x!", "report " * 200, "the agenda " * 130, "veto " * 300):
-            self.assertLess(timeit.timeit(lambda: council.newest([row(2, bad, "Passed, 3 to 2. No: Hart, Lee.")]), number=1), 0.5, bad[:30])
+            self.assertLess(timeit.timeit(lambda: council.newest([row(2, bad, "Passed, 3 to 2. No: Hart, Lee.")]), timer=time.process_time, number=1), 0.5, bad[:30])
 
     def test_nothing_is_said_when_there_is_nothing(self):
         self.assertIsNone(council.newest([row(2, "Approve agenda"), row(3, "Payroll")]))

@@ -15,7 +15,7 @@ export interface Card {
   /** Only the squares that apply to this kind of government. */
   squares: Partial<Record<RecordId, Square>>;
   /** The sources behind its lit squares. National ones are left out. */
-  sources?: { id: string; title: string; url?: string }[];
+  sources?: { id: string; title: string; publisher?: string; url?: string }[];
   leads: Lead[];
   /** Records that aren't here and that a program can bring in from the council's own meeting system, the easiest first. */
   easy?: RecordId[];
