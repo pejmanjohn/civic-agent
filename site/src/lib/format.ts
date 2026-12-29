@@ -3,7 +3,7 @@
    scripts/check-data.mjs compares the two for every figure in the answers.
    Use a ready-made display string when the data has one. */
 
-export type Unit = 'usd' | 'usd_per_person' | 'usd_per_student' | 'usd_per_1000_av' | 'cents' | 'percent' | 'count' | 'times' | 'index';
+export type Unit = 'usd' | 'usd_price' | 'usd_per_person' | 'usd_per_student' | 'usd_per_1000_av' | 'cents' | 'percent' | 'count' | 'times' | 'index';
 
 /** Units with no sign of their own. */
 const BARE = new Set<Unit>(['count', 'times', 'index']);
@@ -24,6 +24,10 @@ export const rated = (v: number) => (Math.round(100 * v) >= 100 ? `$${v.toFixed(
 /* A change that rounds to nothing has no direction. */
 const signed = (value: number, text: string, plus = false) => (!/[1-9]/.test(text) ? '' : value < 0 ? MINUS : plus && value > 0 ? '+' : '') + text;
 
+/* A price keeps cents, including the zero in $0.10. A fraction of a cent mustn't become zero. */
+const cents = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 10 });
+export const price = (v: number) => '$' + (v > 0 && v < 1e-10 ? String(v) : cents.format(v));
+
 /** As a reader would say it: "$6.0 billion", "$2,784", "56%". */
 export function words(value: number, unit: Unit = 'usd', plus = false): string {
   const v = Math.abs(value);
@@ -32,6 +36,7 @@ export function words(value: number, unit: Unit = 'usd', plus = false): string {
     if (unit === 'times') return fixed(v, 1) + ' times';
     if (unit === 'count') return fixed(v, 0);
     if (unit === 'index') return fixed(v, 1);
+    if (unit === 'usd_price') return price(v);
     if (unit === 'usd_per_1000_av') return '$' + fixed(v, 2);
     if (unit === 'cents') return fixed(v, v < 10 && v % 1 ? 1 : 0) + '¢';
     if (unit === 'usd' && v >= 999_500_000) return `$${fixed(v / 1e9, 1)} billion`;
@@ -47,6 +52,8 @@ export function short(value: number, unit: Unit = 'usd', { plus = false, digits,
   if (unit === 'percent' && digits !== undefined) return signed(value, fixed(Math.abs(value), digits) + '%', plus);
   if (unit === 'count' && digits !== undefined) return signed(value, fixed(Math.abs(value), digits), plus);
   const v = Math.abs(value);
+  // Statewide totals still fit on a chart. The tooltip keeps the full amount.
+  if (unit === 'usd_price' && v >= 1e6) unit = 'usd';
   if (thousands && unit === 'usd' && v < 999_500) return signed(value, `$${fixed(v / 1000, 0)}K`, plus);
   return words(value, unit, plus).replace(' billion', 'B').replace(' million', 'M');
 }
@@ -66,6 +73,7 @@ export function tick(value: number, unit: Unit = 'usd', plus = false): string {
   const v = Math.abs(value), trim = (n: number) => String(Math.round(n * 100) / 100);
   if (unit === 'percent') return signed(value, trim(v) + '%', plus);
   if (unit !== 'cents' && v < 1000 && v % 1) return signed(value, BARE.has(unit) ? trim(v) : '$' + fixed(v, 2), plus);
+  if (unit === 'usd_price' && v >= 1e6) unit = 'usd';
   if (unit === 'usd' && v >= 1e9) return signed(value, `$${trim(v / 1e9)}B`, plus);
   if (unit === 'usd' && v >= 1e6) return signed(value, `$${trim(v / 1e6)}M`, plus);
   return words(value, unit, plus);
@@ -73,7 +81,7 @@ export function tick(value: number, unit: Unit = 'usd', plus = false): string {
 
 /** What a value in this unit is counted against. */
 export const per: Record<Unit, string> = {
-  usd: '', usd_per_person: ' per resident', usd_per_student: ' per student', usd_per_1000_av: ' per $1,000 of taxable value', cents: '', percent: '', count: '', times: '', index: '',
+  usd: '', usd_price: '', usd_per_person: ' per resident', usd_per_student: ' per student', usd_per_1000_av: ' per $1,000 of taxable value', cents: '', percent: '', count: '', times: '', index: '',
 };
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { availableParallelism } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { csv } from '../src/country/sources.ts';
 import { picked } from '../src/country/home.ts';
 import { catalogue } from './answers.mjs';
 import { corrected } from '../../mcp/src/corrected.ts';
@@ -83,12 +84,19 @@ async function compare() {
 /** A change to a headline alone changes the page, even when all the figures and entries stayed put. */
 function loaded(read) {
   // Only local documents that actually loaded can fill a pick. A link or a draft folder never does.
-  const picks = new Map();
+  const picks = new Map(), card = read.prepare("SELECT json FROM cards WHERE id=?");
   for (const { id, place, record } of read.prepare(`SELECT s.id,p.id place,c.record FROM sources s JOIN places p ON p.pk=s.place
       JOIN coverage c ON c.place=p.pk AND c.source=s.pk WHERE c.own='loaded' AND p.kind IN ${KINDS}`).iterate()) {
     const path = join(root, 'places', id, 'source.json');
     if (!existsSync(path)) continue;
-    const lines = picked(record, id, JSON.parse(readFileSync(path, 'utf8')));
+    const meta = JSON.parse(readFileSync(path, 'utf8'));
+    if (!meta.gap && (meta.adapter || !meta.headline)) continue;
+    // A folder may contain both figures and dated entries. Match the winning card
+    // line to its entry, with the same vote suffix removed as in engine/build.py.
+    const say = JSON.parse(card.get(place).json).squares[record]?.say, entries = join(dirname(path), 'entries.csv');
+    const entry = say?.source === id && existsSync(entries) && csv(readFileSync(entries, 'utf8')).some((e) =>
+      e.place === place && e.record === record && e.date && e.title.replace(/ \(vote \d+ of \d+ that day\)$/, '') === say.question);
+    const lines = picked(record, id, meta, entry ? 'entry' : say?.source === id ? 'total' : undefined);
     if (lines.length) (picks.get(place) ?? picks.set(place, []).get(place)).push(...lines);
   }
   return Map.groupBy(picks, ([id]) => id.split('/')[0]);

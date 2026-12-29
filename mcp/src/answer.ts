@@ -808,8 +808,9 @@ async function careful(env: Databases, asked: Typed, analysis: () => Promise<boo
   // was wrong once in 900 ordinary questions.
   const tap = boxOf(env) === "tap";
   if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
-  if (!typed.typing && !typed.said && (!heard || heard.p < 0.9)) {
+  if ((tap || !typed.typing) && !typed.said && (!heard || heard.p < 0.9)) {
     const picked = await askedHeadline(env, typed.q, typed.pick ?? typed.place);
+    if (picked && tap) return toTap(env, { q: typed.q, pick: picked.place.id }, picked, [], typed.typing);
     if (picked) return heard ? { ...picked, below: HELP_LINE[heard.es ? "es" : "en"] } : picked;
   }
   if (!typed.typing && !typed.said && !typed.pick) typed.q = await finished(env, typed.q, typed.state);
@@ -897,7 +898,7 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   // The page says where they are asking about. Where the reader seems to be doesn't: from Ohio, "tipp hill" on the page of Paducah was Tipp City, Ohio.
   const at = await locate(env.DB_us, aboutWhere(q), false, { place }), hear = (pick?: string) => answered(env, { ...asked, pick }, typing ? async () => false : analysis, terms);
   let to = pick ?? (await heldTo(env, q, at, place)), a = await hear(to), clean = false;
-  const bared = bare && subject && a.place?.id !== place && /^(?:place|choose)$/.test(a.kind) ? await answerAt(env, linkTo(place, subject.id)) : undefined;
+  const bared = bare && subject && a.place?.id !== place && /^(?:place|choose)$/.test(a.kind) ? await fromTables(env, linkTo(place, subject.id)) : undefined;
   if (bared && bared !== "busy") [a, clean] = [bared, true];
   else if (a.kind !== "urgent") {
     ({ a, clean } = await onlyUsed(env, { ...asked, pick: to }, a, terms));
@@ -916,7 +917,7 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   let fits = calm && clean && (a.kind === "answer" || a.kind === "missing") ? own(a.link) : undefined;
   let { lacks } = shown;
   // "City council" on the page of a county that has the names of its board.
-  const held = lacks && (await answerAt(env, lacks.link));
+  const held = lacks && (await fromTables(env, lacks.link));
   const kept = held && held !== "busy" && held.kind === "answer" ? held : undefined;
   if (kept) {
     shown.offers = [{ question: kept.question, link: lacks!.link }, ...(near ? shown.offers! : [])].slice(0, 4);
@@ -925,7 +926,7 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   }
   // "When is the next election": the ear heard voting, and the words themselves say what we don't have.
   const no = a.kind === "unsure" && !lacks ? plain.no : undefined;
-  const gone = no && unheld.includes(no) ? await answerAt(env, linkTo(shown.place.id, no.id)) : undefined;
+  const gone = no && unheld.includes(no) ? await fromTables(env, linkTo(shown.place.id, no.id)) : undefined;
   if (gone && gone !== "busy" && gone.kind === "missing" && gone.link) {
     lacks = { question: gone.question, link: gone.link };
     if (calm && !(await leftIn(env, q, gone, terms)).left.length) fits = own(gone.link);
@@ -936,11 +937,11 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   const first = (o: Offer) => { shown.offers = [o, ...(shown.offers ?? []).filter((x) => x.link !== o.link)].slice(0, 4); };
   // What their words name for sure stands first: "do I still have to pay property taxes", asked by a disabled veteran, is about veterans.
   const about1 = plain.topic && !plain.no ? shown.offers?.find((o) => subjectIn(o.link) === plain.topic!.id) : undefined;
-  const direct = !about1 && plain.topic && !plain.no ? await answerAt(env, linkTo(here.id, plain.topic.id)) : undefined;
+  const direct = !about1 && plain.topic && !plain.no ? await fromTables(env, linkTo(here.id, plain.topic.id)) : undefined;
   const named = about1 ?? (direct && direct !== "busy" && direct.kind === "answer" && direct.link ? { question: direct.question, link: direct.link } : undefined);
   if (named && !clean) first(named);
   // The ear alone. What isn't a subject of ours can be here, too: council votes in Seattle.
-  const ears = ear.sure >= 0.6 && (ear.id === "decisions" ? VOTES.test(q) : !named) && !lacks?.link.endsWith("/" + ear.id) ? await answerAt(env, linkTo(here.id, ear.id)) : undefined;
+  const ears = ear.sure >= 0.6 && (ear.id === "decisions" ? VOTES.test(q) : !named) && !lacks?.link.endsWith("/" + ear.id) ? await fromTables(env, linkTo(here.id, ear.id)) : undefined;
   const there = ears && ears !== "busy" && ears.link ? { question: ears.question, link: ears.link, held: ears.kind === "answer" } : undefined;
   if (there?.held) {
     // Fresno's one vote about the budget stays before all of its votes.

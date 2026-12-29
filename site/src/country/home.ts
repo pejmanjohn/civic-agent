@@ -18,7 +18,7 @@ export interface Soon { id: string; now: string; then: string; day: string }
 /** A line of /homes/<state>/<nn>.json. Only what is the place's own: its schools and its county have lines of their own. */
 export interface Home {
   a: Lit[];
-  /** Each local record brought for a particular question, even if another record has the line on the card. */
+  /** Local headlines, including records brought for a particular question. */
   picks?: Picked[];
   /** The questions behind the names under "Not here yet" that /ask was asked for this place, and had no answer to. Only these can be missing. */ none: string[];
   /** The district that runs its schools, and the county its other numbers are counted in. */ s?: string; c?: string;
@@ -98,7 +98,7 @@ const known = new Set(asked);
 export function homeIn(file: HomeFile | undefined, id: string): Home | undefined {
   const h = file?.v === FORMAT ? file.places?.[id] : undefined, by = file?.by;
   if (!h || !Array.isArray(by) || !Object.entries(LINE).every(([k, is]) => { const x = h[k as keyof typeof h]; return x === undefined ? is.endsWith('?') : IS[is.replace('?', '')]!(x); })) return undefined;
-  if (h.picks?.some((p) => !p || ![p.gap, p.href, p.question, p.answer].every((s) => typeof s === 'string') || !p.href.startsWith(`/${id}/`))) return undefined;
+  if (h.picks?.some((p) => !p || ![p.gap, p.href, p.question, p.answer].every((s) => typeof s === 'string') || (!p.gap && typeof p.record !== 'string') || (p.until !== undefined && !/^\d{4}-\d\d-\d\d$/.test(p.until)) || !p.href.startsWith(`/${id}/`))) return undefined;
   if (h.a.length !== h.n || new Set(h.a.map((l) => l?.[0])).size !== h.n) return undefined;
   const text = (t: Told) => (typeof t === 'number' ? by[t] : t), a: Lit[] = [];
   for (const line of h.a) {
@@ -153,15 +153,18 @@ export function gapLine(g: Gap, place: string, id = '', kind = ''): string {
   const where = address ? `${place} (${id})` : place;
   return g.add ? `Help build civic.sh. Add ${g.add} for ${where}. Start here: https://civic.sh/start` : promptFor(place);
 }
-export interface Picked { gap: string; publisher?: string; href: string; question: string; answer: string }
+export interface Picked { gap: string; record: RecordId; total?: true; until?: string; publisher?: string; href: string; question: string; answer: string }
 /** Only for a loaded source. Remember even an incomplete pick so the ordinary card line can't take its button away. */
-export function picked(record: string, source: string, meta: { gap?: string; publisher?: string; headline?: { asks?: string; answers?: string } }): Picked[] {
+export function picked(record: RecordId, source: string, meta: { gap?: string; adapter?: string; publisher?: string; retrieved?: string; headline?: { asks?: string; answers?: string } }, shown?: 'entry' | 'total'): Picked[] {
   const g = GAPS.find((g) => g.id === meta.gap && g.record === record);
-  return g ? [{ gap: g.id, publisher: meta.publisher, href: `/${source}`, question: meta.headline?.asks?.trim() ?? '', answer: meta.headline?.answers?.trim() ?? '' }] : [];
+  const question = meta.headline?.asks?.trim() ?? '', answer = meta.headline?.answers?.trim() ?? '';
+  if (!g && (meta.gap || meta.adapter || shown !== 'entry' || !question || !answer)) return [];
+  const until = headlineDay(record, question, answer, meta.retrieved);
+  return [{ gap: g?.id ?? '', record, ...(record === 'budget' && shown === 'total' && { total: true }), publisher: meta.publisher, href: `/${source}`, question, answer, until }];
 }
-export function picksOf(own: Home, schools?: Home) {
+export function picksOf(own: Home, schools: Home | undefined, today: string) {
   const shared = schools?.picks?.filter((p) => GAPS.some((g) => g.room === 'schools' && g.id === p.gap));
-  return [...(own.picks ?? []), ...(shared ?? [])];
+  return [...(own.picks ?? []), ...(shared ?? [])].filter((p) => !p.until || p.until >= today);
 }
 export const hasLine = (p: Picked) => !!(p.question && p.answer && p.href);
 export const FORMAT = hash(JSON.stringify([LIT, LINE, asked, GAPS.map(questions)])).toString(16);
@@ -192,6 +195,18 @@ const keepersOf = ({ squares }: Pick<Card, 'squares'>, run: Named[] = []): Keepe
 /** Everything a page needs about a place, from its own line and those of its schools and its county. */
 export interface Town { /** The ones that are far from those of places like it. */ far: Set<string>; /** Every answer by its subject, also the rates that only a bar needs. */ lit: Map<string, Lit>; rooms: Standing[]; count: number; gaps: Gap[]; /** Who keeps records of its, and which ones. */ keepers: Keeper[]; /** Whose answer it is, by its subject. */ whose: (id: string) => 'c' | 's' | undefined }
 const MONTHS = 'January February March April May June July August September October November December'.split(' '), DAY = new RegExp(`(${MONTHS.join('|')}) (\\d{1,2}), (20\\d\\d)`, 'g');
+/** Only a day the question is about expires. A vote's date in its answer stays true.
+    Council calendars omit the year, so use the occurrence nearest the day the calendar was read. */
+const ON = new RegExp(`\\b(${MONTHS.join('|')}) (\\d{1,2})\\b(?:, (\\d{4}))?`);
+function headlineDay(record: RecordId, question: string, answer: string, retrieved?: string) {
+  const match = ON.exec(question) ?? (record === 'meetings' && ON.exec(answer));
+  if (!match) return;
+  const [, month, day, year] = match, suffix = `-${String(MONTHS.indexOf(month!) + 1).padStart(2, '0')}-${day!.padStart(2, '0')}`;
+  if (year) return year + suffix;
+  if (!retrieved) return;
+  const y = Number(retrieved.slice(0, 4)), distance = (d: string) => Math.abs(Date.parse(d) - Date.parse(retrieved));
+  return [y, y - 1, y + 1].map((n) => n + suffix).sort((a, b) => distance(a) - distance(b))[0];
+}
 /** The day that a sentence waits for: "It goes to 10.41% on January 1, 2027." From then on it isn't true as it stands, so the page leaves it out. */
 export const turns = (say: string): string => [...say.matchAll(DAY)].map(([, m, d, y]) => `${y}-${String(MONTHS.indexOf(m!) + 1).padStart(2, '0')}-${d!.padStart(2, '0')}`).toSorted()[0] ?? '';
 /** An answer whose day is over, on a page that nobody has built again. A rule or a rate has a new one from that day on, and its answer at its own address knows it.
@@ -200,11 +215,12 @@ const turned = (l: Lit): Lit | undefined => (/^(?:home-tax-|sales-tax$)/.test(l[
 export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools: Home | undefined, county: Home | undefined, today: string, papers: Paper[] = [], /** What a sentence on the page answers, although no answer does: "debt". */ told: string[] = [], teach?: Teaches[]): Town {
   const far = new Set<string>(), lit = new Map<string, Lit>(), theirs = new Map<string, 'c' | 's'>(), at = (h: Home | undefined, id: string) => { const l = h?.a.find((x) => x[0] === id); return l && l[7] && l[0] !== 'congress' && l[7] < today ? turned(l) : l; };
   const find = (x: Ask, id: string) => { const mine = at(own, id), l = mine ?? (x.from && at(x.from === 's' ? schools : county, id)); if (l) { lit.set(id, l); if (!mine) theirs.set(id, x.from!); if ((mine ? own : x.from === 's' ? schools : county)?.far?.includes(id)) far.add(id); } return l; };
-  const picks = picksOf(own, schools);
-  // A total or the first entry may already have the record's link. Keep the checked headline in its place, in the right room.
-  if (picks.length) papers = papers.filter((p) => !picks.some((x) => x.href === p.href));
+  const active = picksOf(own, schools, today), picks = active.filter((p) => p.gap);
+  // A budget fills its gap like any other pick, but its total still opens the record.
+  const replace = picks.filter((p) => !p.total || !papers.some((x) => x.href === p.href && x.record === p.record));
+  if (replace.length) papers = papers.filter((p) => !replace.some((x) => x.href === p.href));
   const built = new Set((ROOMS[card.kind] ?? []).map((b) => b.id)), all = (ROOMS[card.kind] ?? []).map((b): Standing => ({ b, papers: papers.filter((p) => { const to = roomOf(card.kind, p); return (built.has(to) ? to : 'hall') === b.id; }), on: 0, lit: b.asks.flatMap((x) => { if (x.rate) find(x, x.rate); const l = find(x, x.id); return l ? [l] : []; }), dark: [] }));
-  for (const p of picks.filter(hasLine)) {
+  for (const p of replace.filter(hasLine)) {
     const g = GAPS.find((g) => g.id === p.gap);
     if (g) all.find((r) => r.b.id === g.room)?.papers.push({ ...p, id: g.id, record: g.record, when: '', brought: true });
   }
@@ -220,6 +236,14 @@ export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools
     if (!matching.length && !(taught && schools) && ((g.by === 'held' && square?.own === 'loaded' && !other) || papers.some((p) => (g.by && p.brought && p.record === g.record && g.record !== 'results') || g.said?.test(p.question) || (p.question.length < 12 && g.said?.test(p.answer))))) return false;
     return questions(g).every((id) => none.includes(id)) && !questions(g).some((id) => told.includes(id));
   });
+  // Without a gap, replace only an existing entry in its own room. Leave the buttons alone.
+  for (const p of active) {
+    if (p.gap || !hasLine(p)) continue;
+    for (const room of all) {
+      const i = room.papers.findIndex((x) => x.href === p.href && x.record === p.record);
+      if (i >= 0) room.papers[i] = { ...p, id: p.record, when: '', brought: true };
+    }
+  }
   for (const g of gaps) all.find((r) => r.b.id === g.room)!.dark.push(g);
   if (teach?.length) all.find((r) => r.b.id === 'schools')!.teach = teach;
   for (const r of all) r.on = r.lit.length + r.papers.length + (r.teach?.flatMap((d) => d.lit).length ?? 0);

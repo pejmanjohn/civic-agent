@@ -11,7 +11,7 @@ import { termDate } from '../../country/council-words.ts';
 import { councilOf } from '../../country/council.ts';
 import { rows as query } from '../../country/db.ts';
 import { headlineOf, picture, printed, split, yearOf } from '../../country/news.ts';
-import { docName, github, said, web, yearly, type Shown } from '../../country/sources.ts';
+import { docName, figureUnit, github, said, web, yearly, type Shown } from '../../country/sources.ts';
 import { person } from '../../country/twelve.ts';
 import type { RecordId } from '../../country/types.ts';
 import { grid, sides } from '../../country/votes.ts';
@@ -60,8 +60,8 @@ const drawn = s && news && !votes.length ? picture(s) : '', page = s && news ? p
 
 /* The largest figures of one place, a line for each kind of number: what it is, how much, and its three biggest parts. */
 const largest = s && !washington && doc.places <= 1 ? Object.entries(s.meta.measures ?? {}).flatMap(([key, m]) => {
-  const mine = s.figures.filter((f) => f.measure === key), last = mine.map((f) => f.period).sort().at(-1)!, now = mine.filter((f) => f.period === last), all = now.find((f) => !f.category), parts = now.filter((f) => f.category).sort((a, b) => Number(b.value) - Number(a.value));
-  return parts.length > 2 && all ? [{ name: `${m.label}, ${yearOf(last, s.meta.year_ends)}`, number: said(Number(all.value), m.unit), says: `${parts.slice(0, 3).map((f) => `${split(f.category)[0]}, ${said(Number(f.value), m.unit)}`).join('. ')}.` }] : [];
+  const mine = s.figures.filter((f) => f.measure === key), unit = figureUnit(m, mine), last = mine.map((f) => f.period).sort().at(-1)!, now = mine.filter((f) => f.period === last), all = now.find((f) => !f.category), parts = now.filter((f) => f.category).sort((a, b) => Number(b.value) - Number(a.value));
+  return parts.length > 2 && all ? [{ name: `${m.label}, ${yearOf(last, s.meta.year_ends)}`, number: said(Number(all.value), unit), says: `${parts.slice(0, 3).map((f) => `${split(f.category)[0]}, ${said(Number(f.value), unit)}`).join('. ')}.` }] : [];
 }).slice(0, 3) : [];
 
 /* ---------- who stands behind it ---------- */

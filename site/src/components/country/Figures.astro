@@ -2,7 +2,7 @@
 /* Every figure of a document: one place's categories year by year, or the newest number of the largest places. */
 import { rows } from '../../country/db.ts';
 import { headlineOf, printed, split, yearOf } from '../../country/news.ts';
-import { exact, said, type Source } from '../../country/sources.ts';
+import { exact, figureUnit, said, type Source } from '../../country/sources.ts';
 import { called, inWords, num } from '../../country/words.ts';
 interface Props { s: Source }
 const { s } = Astro.props, { meta } = s, measures = Object.entries(meta.measures ?? {});
@@ -13,7 +13,7 @@ const tables = measures.map(([key, m]) => {
   const mine = s.figures.filter((f) => f.measure === key), periods = [...new Set(mine.map((f) => f.period))].sort().slice(-5), last = periods.at(-1)!;
   const by = Map.groupBy(mine, (f) => (alone ? f.category : f.place)), at = (name: string, p: string) => by.get(name)?.find((f) => f.period === p && (alone || !f.category));
   const names = [...by.keys()].toSorted((a, b) => (alone ? Number(b === '') - Number(a === '') || Number(at(b, last)?.value ?? 0) - Number(at(a, last)?.value ?? 0) : (people.get(b)?.population ?? 0) - (people.get(a)?.population ?? 0)));
-  return { m, key, periods: alone ? periods : [last], names, at };
+  return { m, unit: figureUnit(m, mine), key, periods: alone ? periods : [last], names, at };
 }).filter((t) => t.names.length);
 const DOWN = '\u2212';
 /** Four years as a small line, from zero, so a row can be read without its numbers. */
@@ -25,15 +25,20 @@ const W = 92, H = 26, line = (v: (number | undefined)[]) => {
 /* One unit for a whole table, so its numbers can be read against each other. The exact ones open below it. */
 const scaled = (all: number[], unit: string) => {
   const most = Math.max(...all.map(Math.abs)), [by, word] = unit !== 'usd' ? [1, ''] : most >= 2e7 ? [1e6, '$ million'] : most >= 2e5 ? [1e3, '$ thousand'] : [1, ''];
-  const say = (v: number) => (by === 1 ? said(v, unit) : (Math.abs(v) / by).toLocaleString('en-US', { minimumFractionDigits: by === 1e6 ? 1 : 0, maximumFractionDigits: by === 1e6 ? 1 : 0 }));
+  const say = (v: number) => {
+    if (by === 1) return said(v, unit);
+    const digits = by === 1e6 ? 1 : 0, fraction = Math.abs(v) / by;
+    if (fraction && fraction < 0.5 * 10 ** -digits) return String(Number(fraction.toPrecision(2)));
+    return fraction.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  };
   return { word, now: (v: number) => (v < 0 ? DOWN : '') + say(Math.abs(v)), since: (d: number) => (d === 0 ? 'No change' : by === 1e6 && Math.abs(d) < 5e4 ? 'Little change' : (d > 0 ? '+' : DOWN) + say(Math.abs(d))) };
 };
 /* A list of the state's that has some places wrong. See ownRows in mcp/src/corrected.ts. */
 const put = s.figures.filter((f) => f.was).length;
 const wordy = (label: string, period: string) => (label.includes(yearOf(period, meta.year_ends)) ? '' : ` in ${yearOf(period, meta.year_ends)}`), best = headlineOf(s);
 ---
-{tables.map(({ m, key, periods, names, at }) => { const last = periods.at(-1)!, before = periods.at(-2), all = at('', last), value = (n: string, p: string) => { const f = at(n, p); return f && Number(f.value); }, u = scaled(names.flatMap((n) => value(n, last) ?? []), m.unit); return <section class="one">
-  <h3 class="qa s"><span class="q">{m.label}{alone && all && ':'}</span> {alone && all && <span class="a"><span class="n">{said(Number(all.value), m.unit)}</span>{wordy(m.label, last)}.</span>}</h3>
+{tables.map(({ m, unit, key, periods, names, at }) => { const last = periods.at(-1)!, before = periods.at(-2), all = at('', last), value = (n: string, p: string) => { const f = at(n, p); return f && Number(f.value); }, u = scaled(names.flatMap((n) => value(n, last) ?? []), unit); return <section class="one">
+  <h3 class="qa s"><span class="q">{m.label}{alone && all && ':'}</span> {alone && all && <span class="a"><span class="n">{said(Number(all.value), unit)}</span>{wordy(m.label, last)}.</span>}</h3>
   <p class="what">{m.definition}</p>
   {!alone && put > 0 && <p class="what">For {num(put + s.withheld)} places the state’s own list is wrong or in doubt. For {num(put)} of them we show the rate from an official paper of the place, its county or the state’s school agency.{s.withheld > 0 && ` We left out the other ${s.withheld}, because no paper settles them.`}</p>}
   {alone && all && printed(s, key, '', '') && <p class="known" set:html={printed(s, key, '', '')} />}
@@ -43,15 +48,15 @@ const wordy = (label: string, period: string) => (label.includes(yearOf(period, 
       <tbody>{names.slice(0, SHOWN).map((n) => { const [plain, own] = split(n || 'Total'), v = periods.map((p) => value(n, p)), now = v.at(-1), then = v.at(-2), sp = line(v), hot = best?.measure === key && (best.category ?? '') === n && n !== ''; return <tr class:list={[n === '' && 'all', hot && 'hot']}>
         <th scope="row">{plain}{own && <span class="note">{own}</span>}</th>
         <td class="sp"><svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">{sp.d && <path d={sp.d} />}{sp.end && <circle cx={sp.end[0]} cy={sp.end[1]} r="3" />}</svg></td>
-        <td title={now === undefined ? undefined : exact(now, m.unit)}>{now === undefined ? 'None' : u.now(now)}</td><td>{now !== undefined && then !== undefined ? u.since(now - then) : now === undefined ? '' : 'New'}</td></tr>; })}</tbody>
+        <td title={now === undefined ? undefined : exact(now, unit)}>{now === undefined ? 'None' : u.now(now)}</td><td>{now !== undefined && then !== undefined ? u.since(now - then) : now === undefined ? '' : 'New'}</td></tr>; })}</tbody>
     </table>
-    <details class="exact"><summary>All {inWords(periods.length)} years, to the dollar</summary>
+    <details class="exact"><summary>{unit === 'usd_price' ? 'Amounts by year, with cents' : `All ${inWords(periods.length)} years, to the dollar`}</summary>
       <div class="scroll" tabindex="0" role="region" aria-label={`Table: ${m.label}`}><table class="numbers"><thead><tr><th scope="col">What for</th>{periods.toReversed().map((p) => <th scope="col">{yearOf(p, meta.year_ends)}</th>)}</tr></thead>
-        <tbody>{names.slice(0, SHOWN).map((n) => <tr class={n === '' ? 'all' : undefined}><th scope="row">{n || 'Total'}</th>{periods.toReversed().map((p) => { const f = at(n, p); return <td>{f ? exact(Number(f.value), m.unit) : <span class="sr">No figure</span>}{f && f.status !== 'final' && <span class="note"> {f.status}</span>}</td>; })}</tr>)}</tbody></table></div></details>
+        <tbody>{names.slice(0, SHOWN).map((n) => <tr class={n === '' ? 'all' : undefined}><th scope="row">{n || 'Total'}</th>{periods.toReversed().map((p) => { const f = at(n, p); return <td>{f ? exact(Number(f.value), unit) : <span class="sr">No figure</span>}{f && f.status !== 'final' && <span class="note"> {f.status}</span>}</td>; })}</tr>)}</tbody></table></div></details>
   </> : <table class="numbers">
     <thead><tr><th scope="col">{alone ? names.length > 1 ? 'What for' : 'Year' : 'Place'}</th><th scope="col">{alone && names.length === 1 ? m.label : yearOf(last, meta.year_ends)}{names.length > 1 && u.word && <span class="note">{u.word}</span>}</th></tr></thead>
-    <tbody>{alone && names.length === 1 ? periods.toReversed().map((p) => <tr><th scope="row">{yearOf(p, meta.year_ends)}</th><td>{exact(value(names[0], p) ?? 0, m.unit)}</td></tr>)
-      : names.slice(0, SHOWN).map((n) => { const [plain, own] = split(n || 'Total'), v = value(n, last); return <tr class:list={[alone && n === '' && 'all', alone && best?.measure === key && best.category === n && 'hot']}><th scope="row">{alone ? <>{plain}{own && <span class="note">{own}</span>}</> : <><a href={`/${n}`}>{called(people.get(n)?.name ?? n)}</a>{at(n, last)?.was && <span class="note">The state’s own list has {exact(Number(at(n, last)!.was), m.unit)}</span>}</>}</th><td title={v === undefined ? undefined : exact(v, m.unit)}>{v === undefined ? '' : u.now(v)}</td></tr>; })}</tbody>
+    <tbody>{alone && names.length === 1 ? periods.toReversed().map((p) => <tr><th scope="row">{yearOf(p, meta.year_ends)}</th><td>{exact(value(names[0], p) ?? 0, unit)}</td></tr>)
+      : names.slice(0, SHOWN).map((n) => { const [plain, own] = split(n || 'Total'), v = value(n, last); return <tr class:list={[alone && n === '' && 'all', alone && best?.measure === key && best.category === n && 'hot']}><th scope="row">{alone ? <>{plain}{own && <span class="note">{own}</span>}</> : <><a href={`/${n}`}>{called(people.get(n)?.name ?? n)}</a>{at(n, last)?.was && <span class="note">The state’s own list has {exact(Number(at(n, last)!.was), unit)}</span>}</>}</th><td title={v === undefined ? undefined : exact(v, unit)}>{v === undefined ? '' : u.now(v)}</td></tr>; })}</tbody>
   </table>}
   {names.length > SHOWN && <p class="note">The {SHOWN} largest of {num(names.length)}. {alone ? 'The rest are in the files behind this page.' : 'Search for any place to see its own.'}</p>}
 </section>; })}

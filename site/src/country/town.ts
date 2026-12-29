@@ -377,7 +377,7 @@ function missing(v: TownView, t: Town): string {
 }
 
 /** The days after which this page can say something else: a term or a rate ends, a change comes near, or a year begins. */
-export const ends = (v: TownView): string[] => [...[v.own, v.schools, v.county].flatMap((h) => h?.a.map((l) => (l[0] === 'congress' ? '' : l[7])) ?? []), ...papersOf(v).map((p) => p.until ?? ''), ...(v.news?.until ? [v.news.until] : []), ...turns(v.scenes ?? []), ...(v.own.soon ? [new Date(Date.parse(v.own.soon.day) - (SOON + 1) * 864e5).toISOString().slice(0, 10)] : []), `${v.today.slice(0, 4)}-12-31`].filter(Boolean);
+export const ends = (v: TownView): string[] => [...[v.own, v.schools, v.county].flatMap((h) => h?.a.map((l) => (l[0] === 'congress' ? '' : l[7])) ?? []), ...[v.own, v.schools].flatMap((h) => h?.picks?.map((p) => p.until ?? '') ?? []), ...papersOf(v).map((p) => p.until ?? ''), ...(v.news?.until ? [v.news.until] : []), ...turns(v.scenes ?? []), ...(v.own.soon ? [new Date(Date.parse(v.own.soon.day) - (SOON + 1) * 864e5).toISOString().slice(0, 10)] : []), `${v.today.slice(0, 4)}-12-31`].filter(Boolean);
 
 /** Longer names stand smaller, so that they fit a phone in two lines. */
 const LONG = 17, TWINS: Kind[] = ['city', 'town'];
