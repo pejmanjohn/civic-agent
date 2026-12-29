@@ -18,6 +18,8 @@ export interface Soon { id: string; now: string; then: string; day: string }
 /** A line of /homes/<state>/<nn>.json. Only what is the place's own: its schools and its county have lines of their own. */
 export interface Home {
   a: Lit[];
+  /** Each local record brought for a particular question, even if another record has the line on the card. */
+  picks?: Picked[];
   /** The questions behind the names under "Not here yet" that /ask was asked for this place, and had no answer to. Only these can be missing. */ none: string[];
   /** The district that runs its schools, and the county its other numbers are counted in. */ s?: string; c?: string;
   /** Its counties, the one it is mostly in first, and the districts that teach there. */ names: Named[];
@@ -87,7 +89,7 @@ export const asked = [...new Set([...TOWN, OFFICE].flatMap((b) => b.asks.flatMap
    name by itself. So does a new question. A file of another format goes unread, and the page is drawn from the tables. */
 const LIT = ['id', 'say', 'when', 'by', 'state', 'each', 'under', 'until'] as const satisfies { readonly length: Lit['length'] };
 type Check = 'true?' | 'told' | 'text' | 'text?' | 'number?' | 'list' | 'list?' | 'names' | 'names?' | 'name?' | 'soon?';
-const LINE = { n: 'number?', a: 'list', none: 'told', names: 'names', state: 'text', s: 'text?', c: 'text?', twin: 'name?', run: 'names?', money: 'list?', soon: 'soon?', does: 'text?', web: 'text?', few: 'true?', system: 'text?', shared: 'text?', far: 'list?', water: 'number?' } as const satisfies Record<keyof Home | 'n', Check>;
+const LINE = { n: 'number?', a: 'list', none: 'told', names: 'names', state: 'text', s: 'text?', c: 'text?', twin: 'name?', run: 'names?', money: 'list?', soon: 'soon?', does: 'text?', web: 'text?', few: 'true?', system: 'text?', shared: 'text?', far: 'list?', water: 'number?', picks: 'list?' } as const satisfies Record<keyof Home | 'n', Check>;
 const named = (x: unknown) => typeof (x as Named | null)?.id === 'string' && typeof (x as Named).name === 'string', soonIs = (x: unknown) => ['id', 'now', 'then', 'day'].every((k) => typeof (x as Record<string, unknown> | null)?.[k] === 'string');
 const IS: Record<string, (x: unknown) => boolean> = { true: (x) => x === true, told: (x) => typeof x === 'string' || typeof x === 'number', text: (x) => typeof x === 'string', number: (x) => typeof x === 'number', list: Array.isArray, names: (x) => Array.isArray(x) && x.every(named), name: named, soon: soonIs };
 const known = new Set(asked);
@@ -96,6 +98,7 @@ const known = new Set(asked);
 export function homeIn(file: HomeFile | undefined, id: string): Home | undefined {
   const h = file?.v === FORMAT ? file.places?.[id] : undefined, by = file?.by;
   if (!h || !Array.isArray(by) || !Object.entries(LINE).every(([k, is]) => { const x = h[k as keyof typeof h]; return x === undefined ? is.endsWith('?') : IS[is.replace('?', '')]!(x); })) return undefined;
+  if (h.picks?.some((p) => !p || ![p.gap, p.href, p.question, p.answer].every((s) => typeof s === 'string') || !p.href.startsWith(`/${id}/`))) return undefined;
   if (h.a.length !== h.n || new Set(h.a.map((l) => l?.[0])).size !== h.n) return undefined;
   const text = (t: Told) => (typeof t === 'number' ? by[t] : t), a: Lit[] = [];
   for (const line of h.a) {
@@ -150,12 +153,17 @@ export function gapLine(g: Gap, place: string, id = '', kind = ''): string {
   const where = address ? `${place} (${id})` : place;
   return g.add ? `Help build civic.sh. Add ${g.add} for ${where}. Start here: https://civic.sh/start` : promptFor(place);
 }
-/** The question travels with a picked source. A place can have several results folders but only one headline on its card.
-    Remove just this question from the unanswered ones, also when a town reads its district’s line. */
-export function filled(none: string[], record: string, gap: string): string[] {
-  const g = GAPS.find((g) => g.id === gap && g.add && g.record === record);
-  return g ? none.filter((q) => !questions(g).includes(q)) : none;
+export interface Picked { gap: string; publisher?: string; href: string; question: string; answer: string }
+/** Only for a loaded source. Remember even an incomplete pick so the ordinary card line can't take its button away. */
+export function picked(record: string, source: string, meta: { gap?: string; publisher?: string; headline?: { asks?: string; answers?: string } }): Picked[] {
+  const g = GAPS.find((g) => g.id === meta.gap && g.record === record);
+  return g ? [{ gap: g.id, publisher: meta.publisher, href: `/${source}`, question: meta.headline?.asks?.trim() ?? '', answer: meta.headline?.answers?.trim() ?? '' }] : [];
 }
+export function picksOf(own: Home, schools?: Home) {
+  const shared = schools?.picks?.filter((p) => GAPS.some((g) => g.room === 'schools' && g.id === p.gap));
+  return [...(own.picks ?? []), ...(shared ?? [])];
+}
+export const hasLine = (p: Picked) => !!(p.question && p.answer && p.href);
 export const FORMAT = hash(JSON.stringify([LIT, LINE, asked, GAPS.map(questions)])).toString(16);
 const here = (g: Gap, kind: Kind) => !!ROOMS[kind]?.some((b) => b.id === g.room) && (!g.kinds || g.kinds.includes(kind));
 /** All that /ask has to be asked for a place of this kind, before its page may call anything missing. A place whose schools have a line of their own leaves theirs to it. */
@@ -192,13 +200,24 @@ const turned = (l: Lit): Lit | undefined => (/^(?:home-tax-|sales-tax$)/.test(l[
 export function compose(card: Pick<Card, 'kind' | 'squares'>, own: Home, schools: Home | undefined, county: Home | undefined, today: string, papers: Paper[] = [], /** What a sentence on the page answers, although no answer does: "debt". */ told: string[] = [], teach?: Teaches[]): Town {
   const far = new Set<string>(), lit = new Map<string, Lit>(), theirs = new Map<string, 'c' | 's'>(), at = (h: Home | undefined, id: string) => { const l = h?.a.find((x) => x[0] === id); return l && l[7] && l[0] !== 'congress' && l[7] < today ? turned(l) : l; };
   const find = (x: Ask, id: string) => { const mine = at(own, id), l = mine ?? (x.from && at(x.from === 's' ? schools : county, id)); if (l) { lit.set(id, l); if (!mine) theirs.set(id, x.from!); if ((mine ? own : x.from === 's' ? schools : county)?.far?.includes(id)) far.add(id); } return l; };
+  const picks = picksOf(own, schools);
+  // A total or the first entry may already have the record's link. Keep the checked headline in its place, in the right room.
+  if (picks.length) papers = papers.filter((p) => !picks.some((x) => x.href === p.href));
   const built = new Set((ROOMS[card.kind] ?? []).map((b) => b.id)), all = (ROOMS[card.kind] ?? []).map((b): Standing => ({ b, papers: papers.filter((p) => { const to = roomOf(card.kind, p); return (built.has(to) ? to : 'hall') === b.id; }), on: 0, lit: b.asks.flatMap((x) => { if (x.rate) find(x, x.rate); const l = find(x, x.id); return l ? [l] : []; }), dark: [] }));
+  for (const p of picks.filter(hasLine)) {
+    const g = GAPS.find((g) => g.id === p.gap);
+    if (g) all.find((r) => r.b.id === g.room)?.papers.push({ ...p, id: g.id, record: g.record, when: '', brought: true });
+  }
   const teaches = !!schools || card.kind === 'school' || (all.find((r) => r.b.id === 'schools')?.lit.length ?? 0) > 0;
   /* What somebody else keeps isn't missing here, and nobody is asked for it. */
   const gaps = GAPS.filter((g) => {
     const taught = g.room === 'schools', square = card.squares[g.record], { none } = (taught && schools) || own;
     if (!here(g, card.kind) || (taught && !schools && teach?.length) || (taught && !(teaches && taughtThere(g, (card.kind === 'school' ? own : schools)?.does)))) return false;
-    if (!(taught && schools) && (square?.elsewhere || (g.by === 'held' && square?.own === 'loaded') || papers.some((p) => (g.by && p.brought && p.record === g.record && g.record !== 'results') || g.said?.test(p.question) || (p.question.length < 12 && g.said?.test(p.answer))))) return false;
+    const matching = picks.filter((p) => p.gap === g.id);
+    if (matching.some(hasLine) || (!(taught && schools) && square?.elsewhere)) return false;
+    // A vote on closing a school isn't the council's roll calls, even though both live under laws.
+    const other = square?.sources?.some((id) => picks.some((p) => p.href === `/${id}`));
+    if (!matching.length && !(taught && schools) && ((g.by === 'held' && square?.own === 'loaded' && !other) || papers.some((p) => (g.by && p.brought && p.record === g.record && g.record !== 'results') || g.said?.test(p.question) || (p.question.length < 12 && g.said?.test(p.answer))))) return false;
     return questions(g).every((id) => none.includes(id)) && !questions(g).some((id) => told.includes(id));
   });
   for (const g of gaps) all.find((r) => r.b.id === g.room)!.dark.push(g);

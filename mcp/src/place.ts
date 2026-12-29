@@ -1,3 +1,4 @@
+import { headlines } from "./headlines.ts";
 import { termDate, termOver, termWhen } from "../../site/src/country/council-words.ts";
 import { dayAt, termDay } from "../../site/src/country/seats.ts";
 import { withoutPayOfOne } from "./alone.ts";
@@ -624,7 +625,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
   if (!chosen || found.missing)
     throw new UserError(found.missing ?? "No matching place. Try a shorter name and its state.");
   const local = env[`DB_${chosen.id.split("/")[0]}`];
-  const [report, items, available, needs, inCongress, inState] = await Promise.all([
+  const [report, items, available, needs, inCongress, inState, picked] = await Promise.all([
     readPlace(env, chosen.id, input.text, input.record, true),
     entries(env, chosen.id, input),
     input.record && local && chosen.id !== "us"
@@ -633,6 +634,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     wantedHere(env, visit, chosen.id).catch(() => undefined),
     input.record === "officials" && !input.text ? represented(db, chosen) : undefined,
     input.record === "officials" && !input.text ? inLegislature(env, chosen).catch(gone) : undefined,
+    input.date || input.until || input.text ? [] : headlines(env, chosen.id, input.record),
   ]);
   // What the state's law says about homes holds in every town of it.
   const law =
@@ -649,6 +651,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
       : undefined;
   const missed =
     !inState &&
+    !picked.length &&
     empty(report, input.record) &&
     !items.entries.length &&
     !available?.figures?.length &&
@@ -664,7 +667,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
         : headline(
             report,
             input.record,
-            !!(items.entries.length || available?.figures?.length),
+            !!(picked.length || items.entries.length || available?.figures?.length),
             input.text ?? "",
           );
   return {
@@ -674,6 +677,7 @@ export async function place(env: Databases, input: Input, visit: Visit) {
     reported: await reported(local, available),
     ...available,
     ...report,
+    ...(picked.length && { headlines: picked }),
     alternatives,
     ...items,
     ...(inCongress && { congress: inCongress }),

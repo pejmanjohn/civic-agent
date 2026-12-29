@@ -1220,7 +1220,10 @@ class _Checker:
         """The one question and answer that opens the place's page."""
         given = self.meta.get("headline")
         if not given:
-            if not self.trusted and (self.result.figures or self.source.entries):
+            if self.meta.get("gap"):
+                self.fix("headline-none", self.json, None, "This record needs a headline to answer the question on the place's page.",
+                         'Put the question you picked in "asks" and a short answer from this record in "answers".')
+            elif not self.trusted and (self.result.figures or self.source.entries):
                 self.look("headline-none", self.json, None, "There is no headline, the one thing to know in this record. It opens the place's page.", f"Add one, such as {headline.EXAMPLE}")
             return
         for part, most in (("asks", 120), ("answers", 200)):

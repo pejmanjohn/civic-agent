@@ -92,6 +92,8 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
             meta["measures"] = {"name_it": {"record": record, **MEASURE}}
         if "headline" not in meta:
             meta["headline"] = dict(HEADLINE)
+            if meta.get("gap"):
+                meta["headline"]["asks"] = "? What question did you pick? This headline will answer it on the place's page."
         _write(path, meta)
         for file, fields in (("figures.csv", source.FIGURE_FIELDS if numbers else ()), ("entries.csv", source.ENTRY_FIELDS if entries else ())):
             if fields and not (folder / file).exists():

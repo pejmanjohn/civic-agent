@@ -1,10 +1,16 @@
+import { execFileSync } from "node:child_process";
+import { townSlots } from "../../site/src/country/town.ts";
+import { answerAt, answerTo } from "../src/answer.ts";
+import { findData } from "../src/find.ts";
+import { place } from "../src/place.ts";
+import { databases, visit } from "./d1.mjs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { back, world } from "./world.mjs";
 import { selection } from "../src/pick.ts";
 import { spot } from "../src/next.ts";
 import { cardFile } from "../src/cards.ts";
-import { FORMAT, GAPS, compose, filled, gapLine, homeFile, questions } from "../../site/src/country/home.ts";
+import { FORMAT, GAPS, compose, picked, gapLine, homeFile, questions } from "../../site/src/country/home.ts";
 
 const none = GAPS.flatMap(questions);
 const home = { a: [], names: [], state: "Texas", none };
@@ -39,10 +45,11 @@ test("each selected question gets one hold and only the matching loaded record t
     assert.equal(records[0].why, g.q("city"));
     assert.ok(records[0].notes.includes(g.find));
     assert.equal((await w.next("stop=1&token=" + token)).stopped, 1);
-    const loaded = { ...home, none: filled(none, g.record, g.id) };
+    const meta = { gap: g.id, headline: { asks: g.q("city"), answers: "A new answer." } };
+    const loaded = { ...home, picks: picked(g.record, records[0].id, meta) };
     const after = compose(card, loaded, loaded, undefined, "2026-12-28").gaps;
     assert.deepEqual(all.filter((x) => !after.includes(x)), [g]);
-    assert.deepEqual(filled(none, "another", g.id), none);
+    assert.deepEqual(picked("another", records[0].id, meta), []);
   }
 });
 test("a busy pick stays that pick, including after a crash, and unknown words never reserve a substitute", async (t) => {
@@ -92,5 +99,72 @@ test("the permit page follows its question even when another service gets the ba
     assert.notEqual(item.where, page);
     assert.equal(item.known, "none");
     assert.doesNotMatch(item.notes, /Previous lead/);
+  }
+});
+
+test("a category, an entry and a total each carry their own answer past a state's line, in the right room", () => {
+  const cases = JSON.parse(execFileSync("python3", ["-B", "test/picked.py"], {
+    input: JSON.stringify(GAPS.map((g) => [g.id, g.record])),
+  }));
+  assert.equal(cases.length, 2 * 3 * GAPS.length);
+  for (const { card, source, record, gap, shape } of cases) {
+    const g = GAPS.find((g) => g.id === gap);
+    const name = [card.id, gap, shape].join(" ");
+    assert.equal(card.squares[record].say.source, shape === "categories" ? card.state + "/" + record : source, name);
+    const render = (headline) => townSlots({
+      card, today: "2026-12-28", own: { ...home, a: page.a, picks: picked(record, source, { gap, headline }) },
+    }).town;
+    const button = 'id="no-' + gap + '"';
+    assert.ok(render().includes(button), name);
+    const html = render({ asks: "What changed?", answers: "The price is $10 & tax." });
+    assert.ok(!html.includes(button), name);
+    if (gap === "school-closings") assert.ok(html.includes('id="no-decisions"'), name);
+    const room = html.split('<section class="room1" data-room="' + g.room + '"')[1].split("</section>")[0];
+    assert.ok(room.includes('href="/' + source + '"><span class="q">What changed?</span> <span class="a">The price is $10 &amp; tax.</span>'), name);
+    assert.equal(html.split("What changed?").length, 2, name);
+  }
+});
+
+test("the question box, answer addresses and both MCP tools give the same linked headline", async () => {
+  const env = databases(process.env.MCP_LOCAL_STATE, ".local/assets");
+  const id = "wa/mercer-island", school = "wa/schools/mercer-island";
+  const source = id + "/taxes", link = "https://civic.sh/" + source;
+  const question = GAPS.find((g) => g.id === "utility-bill").q("city");
+  const headline = { asks: "What does trash pickup cost?", answers: "A weekly cart costs $39.97 a month." };
+  const own = { ...page, state: "Washington", s: school, picks: picked("taxes", source, { gap: "utility-bill", headline }) };
+  const taught = { ...page, picks: picked("spending", school + "/spending", { gap: "teacher-pay", headline: { asks: "Starting pay?", answers: "$50,000." } }) };
+  const fetch = env.ASSETS.fetch;
+  env.ASSETS.fetch = async (url) => new URL(url).pathname.startsWith("/homes/") ?
+    Response.json({ v: FORMAT, by: [], places: { [id]: own, [school]: taught } }) : fetch(url);
+  const q = question + " in Mercer Island, Washington";
+  for (const answer of [await answerAt(env, "/" + id + "/ask/utility-bill"),
+    await answerTo(env, { q: question, place: id, here: true }, visit.analysis), await answerTo(env, { q }, visit.analysis)]) {
+    assert.equal(answer.say, headline.answers);
+    assert.equal(answer.source.page, link);
+  }
+  assert.equal((await findData(env, "wa/mercer-island water and trash rates", visit)).answer_page, link);
+  const found = await findData(env, q, visit);
+  assert.equal(found.summary, headline.answers);
+  assert.equal(found.answer_page, link);
+  const here = await place(env, { place: id, record: "taxes" }, visit);
+  assert.deepEqual(here.headlines.map((p) => [p.answer, p.link]), [[headline.answers, link]]);
+  const all = await place(env, { place: id }, visit);
+  assert.equal(all.headlines[1].link, "https://civic.sh/" + school + "/spending");
+  assert.equal((await answerAt(env, "/" + id + "/ask/teacher-pay")).say, "$50,000.");
+  assert.notEqual((await answerAt(env, "/" + id + "/ask/water"))?.say, headline.answers);
+  assert.notEqual((await answerTo(env, { q: "Water and trash rates for businesses in Mercer Island, Washington" }, visit.analysis)).say, headline.answers);
+
+  // Questions about permits, elections and police can sound like somebody needs help.
+  // The exact wording still gets its line. A call for help must keep priority.
+  for (const g of GAPS) {
+    own.picks = picked(g.record, id + "/" + g.record, { gap: g.id, headline: { asks: g.q("city"), answers: "Answer for " + g.id } });
+    const q = g.q("city").replace("?", " in Mercer Island, Washington?");
+    assert.equal((await answerTo(env, { q }, visit.analysis)).say, "Answer for " + g.id, q);
+    assert.equal((await answerTo(env, { q: g.q("city"), here: true, place: id }, visit.analysis)).say, "Answer for " + g.id, g.id);
+    assert.equal((await findData(env, q, visit)).summary, "Answer for " + g.id, q);
+    if (g.id === "police-conduct") {
+      const urgent = await answerTo(env, { q: "How fast do the police come? Someone is shooting at me", place: id }, visit.analysis);
+      assert.equal(urgent.kind, "urgent");
+    }
   }
 });

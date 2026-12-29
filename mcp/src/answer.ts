@@ -1,3 +1,4 @@
+import { askedHeadline, atHeadline } from "./headlines.ts";
 import { called, first, topicOf, type Topic } from "./asks.ts";
 import { open, type Book } from "./book.ts";
 import { publicBase } from "./config.ts";
@@ -559,6 +560,14 @@ export async function answerAt(
   analysis?: () => Promise<boolean>,
 ): Promise<Answer | "busy" | undefined> {
   const [, id, name, tail] = ADDRESS.exec(path) ?? [];
+  const result = await fromTables(env, path, analysis);
+  if (!id || tail || result === "busy" || result?.kind === "answer") return result;
+  return (await atHeadline(env, id, name)) ?? result;
+}
+
+/** Building the town pages starts with the tables. A previous build's headlines are never evidence. */
+export async function fromTables(env: Databases, path: string, analysis?: () => Promise<boolean>): Promise<Answer | "busy" | undefined> {
+  const [, id, name, tail] = ADDRESS.exec(path) ?? [];
   if (!id) return;
   const asked = askOf(name);
   const no = unheld.find((u) => u.id === name);
@@ -799,6 +808,10 @@ async function careful(env: Databases, asked: Typed, analysis: () => Promise<boo
   // was wrong once in 900 ordinary questions.
   const tap = boxOf(env) === "tap";
   if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
+  if (!typed.typing && !typed.said && (!heard || heard.p < 0.9)) {
+    const picked = await askedHeadline(env, typed.q, typed.pick ?? typed.place);
+    if (picked) return heard ? { ...picked, below: HELP_LINE[heard.es ? "es" : "en"] } : picked;
+  }
   if (!typed.typing && !typed.said && !typed.pick) typed.q = await finished(env, typed.q, typed.state);
   const terms: string[] = [];
   if (typed.here && !(heard && heard.p >= 0.9)) return onItsPage(env, typed, analysis, !heard);

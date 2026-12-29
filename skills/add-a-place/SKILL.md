@@ -72,7 +72,7 @@ If a council member also serves as mayor, deputy mayor or another officer, give 
 
 It says how many of your numbers it compared with the document, and names the others. Point a check at each of those, so that the record can say "all". It opens the documents each time, so fix everything it names, and then run it once more. In between, `./civic check <place>/<record>` takes a second. If totals don't match and the document doesn't explain why, stop and say so. That is a finding, not a failure. One bad year doesn't stop the good ones: leave it out, and say so in `leaves_out`.
 
-**Let a program count, and write it yourself.** `./civic words <place>/<record>` counts what the headline and `leaves_out` have to say, and puts a "!" before what a neighbor gets wrong without it. Write both the way you'd tell a neighbor, with its numbers. Run it again until it has nothing to fix.
+**Let a program count, and write it yourself.** If `source.json` has a `gap`, its headline replaces the button on the page. Put the question you picked in `asks` and a short answer from the record in `answers`. `./civic words <place>/<record>` counts what the headline and `leaves_out` have to say, and puts a "!" before what a neighbor gets wrong without it. Write both the way you'd tell a neighbor, with its numbers. Run it again until it has nothing to fix.
 
 **Then see if it makes sense.** An official file can be wrong. Look at the year before, the file's other columns, and anything `check` calls worth a look. docs/format.md says what to do.
 

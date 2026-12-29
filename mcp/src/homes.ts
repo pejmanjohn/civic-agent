@@ -8,7 +8,7 @@ import { teaching } from "./teach.ts";
 import { askOf, besideItsOwn, schools, tell, type Told } from "./straight.ts";
 import { CAREFUL } from "../../site/src/country/checked.ts";
 import { lastOf } from "../../site/src/country/seats.ts";
-import { answerAt, type Answer } from "./answer.ts";
+import { fromTables as answerAt, type Answer } from "./answer.ts";
 import { fromOwnFile, fromState, nameFor } from "./own-file.ts";
 import { unheld } from "./unheld.ts";
 import { called, sentences, upper } from "../../site/src/country/words.ts";

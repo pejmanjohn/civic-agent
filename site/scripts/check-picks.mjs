@@ -9,7 +9,7 @@ import { at } from './answers.mjs';
 import { world } from '../../mcp/test/world.mjs';
 import { missing, spot } from '../../mcp/src/next.ts';
 import { cardFile } from '../../mcp/src/cards.ts';
-import { filled, GAPS, linesOf, questions } from '../src/country/home.ts';
+import { picked, GAPS, linesOf, questions } from '../src/country/home.ts';
 import { townOf, townSlots } from '../src/country/town.ts';
 import { called, esc } from '../src/country/words.ts';
 
@@ -22,6 +22,7 @@ w.file = (path) => {
 };
 const cli = spawn('python3', ['scripts/check-picks.py'], { cwd: join(root, 'site'), stdio: ['pipe', 'pipe', 'inherit'], env: { ...process.env, CIVIC_OFFLINE: '1' } });
 const replies = createInterface({ input: cli.stdout })[Symbol.asyncIterator](), write = (x) => cli.stdin.write(JSON.stringify(x) + '\n');
+const loadedAt = (home, record, id, gap) => ({ ...home, picks: [...(home.picks ?? []), ...picked(record, id, { gap, headline: { asks: 'What changed?', answers: 'The new answer.' } })] });
 const tested = new Set();
 let count = 0, asked = 0, total = 0;
 const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
@@ -64,7 +65,7 @@ async function everything(id, v, picks, html) {
   const loaded = { ...v };
   for (const i of records) {
     const key = i.place === id ? 'own' : 'schools', home = loaded[key];
-    loaded[key] = { ...home, none: filled(home.none, i.record, i.gap) };
+    loaded[key] = loadedAt(home, i.record, i.id, i.gap);
   }
   assert.deepEqual(townOf(loaded).gaps.filter((g) => g.add), [], id);
   const others = [];
@@ -126,7 +127,7 @@ try {
         if (request.made) {
           assert.equal(request.made, whole.find((i) => i.gap === gap).id, words);
           const key = owner === id ? 'own' : 'schools', home = v[key];
-          const loaded = { ...home, none: filled(home.none, request.record, request.gap) };
+          const loaded = loadedAt(home, request.record, request.made, request.gap);
           const after = townOf({ ...v, [key]: loaded }).gaps;
           assert.deepEqual(picks.filter((before) => !after.includes(before)), [g], request.made);
           break;

@@ -456,7 +456,12 @@ class Headline(Case):
         self.meta["headline"] = {"asks": "What does it cost?", "answers": "$105 million.", "why": "x"}
         self.assertIn('"why" isn\'t a field', self.says(self.check()))
 
-    def test_it_is_asked_for_and_never_needed(self):
+    def test_a_picked_record_has_to_answer_its_question(self):
+        self.meta["gap"] = "budget"
+        del self.meta["headline"]
+        self.refused(self.check(), "headline", "answer the question")
+
+    def test_a_headline_is_optional_without_a_pick(self):
         del self.meta["headline"]
         result = self.check()
         self.passes(result)
