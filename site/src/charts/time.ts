@@ -37,7 +37,7 @@ const aheadTip = (chart: Chart, ahead: boolean) => ahead && `Forecast${chart.for
 /** Every value without its unit, for columns too narrow for "$6.3B". The unit goes above the chart once. */
 function bare(chart: Chart, values: number[]): { unit: string; say: (v: number) => string } | undefined {
   const most = Math.max(...values.map(Math.abs)), minus = (v: number, text: string) => (v < 0 ? '\u2212' : chart.plus && v > 0 ? '+' : '') + text;
-  if (chart.unit === 'usd' && most >= 1e6) {
+  if ((chart.unit === 'usd' || chart.unit === 'usd_price') && most >= 1e6) {
     const [size, unit] = most >= 999_500_000 ? [1e9, 'Billions of dollars'] : [1e6, 'Millions of dollars'], usual = most >= 1e8 && most < 999_500_000 ? 0 : 1;
     /* A small amount gets one more decimal before it would read as zero. */
     return { unit, say: (v) => minus(v, v && !Number((Math.abs(v) / size).toFixed(usual)) ? (Math.abs(v) / size).toFixed(usual + 1) : (Math.abs(v) / size).toFixed(usual)) };

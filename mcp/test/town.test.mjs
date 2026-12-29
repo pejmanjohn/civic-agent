@@ -52,7 +52,7 @@ test("the library stays on the page and the town still needs spending and servic
   const work = wanted(city, city, true).map((r) => r.record);
   assert.ok(work.includes("services") && work.includes("spending") && !work.includes("budget"));
   const html = page("2026-12-26", { card: city });
-  assert.match(html, /still need the rest of the records on .*spending.*services/i);
+  assert.match(html, /still need the rest of the records on services and spending\./i);
   assert.match(html, /data-give="[^"]*spending/);
 });
 
@@ -119,7 +119,7 @@ test("the picture can be counted, and each dark window leads to what is missing"
 test("a building stands without its spending, and asks for it", () => {
   const html = page("2026-12-26");
   assert.match(html, /<b>City hall<\/b> <span class="num1">1 of 9<\/span> <small class="pho">answers<\/small>/);
-  assert.match(html, /id="no-spending"><b>What did the city spend its money on\?/);
+  assert.match(html, /id="no-spending"><label><input [^>]*data-question="What did the city spend its money on\?/);
   const spent = page("2026-12-26", {
     own: { a: [...own().a, ["spending", "**$64.8 million** in 2024.", "2024", "The auditor", "", "$2,509"]] },
   });
@@ -164,7 +164,7 @@ test("every question on the page is one that /answer knows", () => {
 
 test("a town whose website somebody else has by now is looked for on the web, and its old address is nowhere", () => {
   const known = page("2026-12-26");
-  assert.equal(known.match(/data-look=/g).length, known.match(/We don’t have [^<]* yet\. </g).length, "scripts/place.ts finds every one of these links");
+  assert.equal(known.match(/data-look=/g).length, known.match(/class="mi-self"/g).length, "scripts/place.ts finds every one of these links");
   assert.match(known, />Search somewhere\.gov</);
   const gone = page("2026-12-26", { card: { website: "" } });
   assert.doesNotMatch(gone, /somewhere\.gov/);
@@ -237,7 +237,8 @@ test("each building says by name what isn't there, and the list below asks it in
   const v = { ...view("2026-12-26", { own: { s: "wa/schools/somewhere", names: [{ id: "wa/schools/somewhere", name: "Somewhere School District" }] } }), schools: taught };
   const with_ = townSlots(v).town;
   assert.match(with_, /Not here yet: test results, graduation, teacher pay and closings/);
-  assert.match(with_, /<li id="no-tests"><b>How do students do on tests\?<\/b> <p>We don’t have the results yet\. <a href="[^"]*Somewhere%20School%20District%2C%20Washington[^"]*" rel="nofollow noreferrer">Search the web<\/a>\./);
+  assert.match(with_, /value="tests" data-line="Help build civic.sh. Add test results for Somewhere School District, Washington[^"]*" data-question="How do students do on tests\?"/);
+  assert.match(with_, /data-for="tests" hidden>No AI agent\? <a href="[^"]*Somewhere%20School%20District%2C%20Washington[^"]*" rel="nofollow noreferrer">Search the web<\/a>\./);
   // Nobody finishes high school in a district for young children.
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, does: "Elementary Only" } }).town, /no-graduation/);
   assert.doesNotMatch(townSlots({ ...v, schools: { ...taught, none: taught.none.filter((q) => q !== "math") } }).town, /no-tests/, "one of the two results is enough");
@@ -313,7 +314,8 @@ test("where a county runs the schools, its name stands with every number, and wh
   assert.match(html, /<span class="bar-name">Spent on each student in Some County<\/span>/);
   assert.match(html, /aria-label="Schools: \$18,215 for each student, in the county"/);
   assert.match(html, /<small class="pho">a student<\/small> <small class="pho">in county<\/small>/);
-  assert.match(html, /<b>How do students do on tests in Some County\?<\/b> <p>We don’t have the results yet\. <a [^>]*href="[^"]*site%3Asomecounty\.example[^"]*"[^>]*>Search somecounty\.example<\/a>\./);
+  assert.match(html, /data-question="How do students do on tests in Some County\?"/);
+  assert.match(html, /data-for="tests" hidden>No AI agent\? <a [^>]*href="[^"]*site%3Asomecounty\.example[^"]*"[^>]*>Search somecounty\.example<\/a>\./);
   // Either website can be somebody else's by now, and only its own links go.
   const site = (id, website) => ({ id, website, lost: true }), searches = (page) => [...page.matchAll(/>(Search [^<]*)<\/a>/g)].map(([, says]) => says);
   assert.deepEqual([...new Set(searches(html))], ["Search somewhere.gov", "Search somecounty.example"]);
@@ -330,7 +332,7 @@ test("a city hall promises no money where there is none, and a county's number s
   assert.match(html, /<b>Voting<\/b> <span>Election commission/);
   assert.doesNotMatch(townSlots(v).title, /spending/);
   // Where the town has no count of its own, its county can have one.
-  assert.match(html, /<li id="no-rent"><b>What does it cost to rent\?<\/b> <p>We don’t have that for Somewhere\. <a href="\/wa\/some-county\/ask\/rent">See Some County<\/a>\.<\/p>/);
+  assert.match(html, /<li id="no-rent"><b>What does it cost to rent\?<\/b> We don’t have that for Somewhere\. <a href="\/wa\/some-county\/ask\/rent">See Some County<\/a>\.<\/li>/);
   const spent = townSlots({ ...v, own: { ...v.own, a: [...v.own.a, ["spending", "**$64.8 million** in 2024.", "2024", "The auditor", "", "$2,509", "That is $2,509 for each resident.", ""]], none: v.own.none.filter((q) => q !== "spending") } }).town;
   assert.match(spent, /<h2>The city’s money, and who votes<\/h2>/);
   assert.match(spent, /<b>Money<\/b> <span>(?!Election)/);

@@ -74,7 +74,8 @@ if (process.argv[2] === 'part') {
   if (!answers) for (const { json } of db.prepare(`SELECT c.json FROM cards c JOIN places p ON p.id = c.id WHERE p.active = 1 AND p.pk % ${PARTS} = ${part}`).iterate()) {
     const card = JSON.parse(json), v = await view(sql, card.id, NOWHERE, card), names = named(card.name, v.card.name, v.stateName, states.get(card.state), ...v.counties.map((c) => c.name), ...v.schools.map((s) => s.name)), at = `/${card.id}: `;
     for (const r of rows(v)) note(`row ${r.id}`, `${r.question} ${r.answer} ${r.when}`, names, `${at}${r.question} ${r.answer} ${r.when}`);
-    for (const r of documents(v)) note(`document ${r.id}`, free(r.question) ? (/\d/.test(r.answer) && !/taxes-rules$/.test(r.href) ? `… ${r.answer.replace(/(?<= [ap]m\*?\*?), .*$/, ', …')}` : '') : `${r.question} ${r.answer}`, names, `${at}${r.question} ${r.answer}`);
+    /* What somebody brought for one place was read in its own pull request. Otherwise every merged record would stop the next change of the program here. */
+    for (const r of documents(v)) if (!card.id.includes('/') || !r.href.startsWith(`/${card.id}/`)) note(`document ${r.id}`, free(r.question) ? (/\d/.test(r.answer) && !/taxes-rules$/.test(r.href) ? `… ${r.answer.replace(/(?<= [ap]m\*?\*?), .*$/, ', …')}` : '') : `${r.question} ${r.answer}`, names, `${at}${r.question} ${r.answer}`);
     const lead = opening(v, NOWHERE), p = pictured(v), own = v.news.length > 0;
     if (!own) for (const [where, texts] of [['top', [`${lead.question} ${lead.answer}`]], ['under the top', sentences(lead.against)], ['search result', sentences(slots(v, NOWHERE).description)], ['picture', [p.question, [p.big, p.tells].filter(Boolean).join(' '), p.other && `${p.other.name}: ${p.other.says}`, ...sentences(p.more ?? '')]]])
       for (const x of texts.filter(Boolean)) note(where, x, names, at + x);
@@ -104,7 +105,7 @@ if (process.argv[2] === 'part') {
   /* The words that stand with a number in the states' own files. A page prints them with every number of that kind. */
   for (const f of ['us', ...new DatabaseSync(join(build, 'us.db'), { readOnly: true }).prepare("SELECT id FROM places WHERE kind = 'state'").all().map((s) => s.id)]) if (existsSync(join(build, `${f}.db`))) {
     const db = new DatabaseSync(join(build, `${f}.db`), { readOnly: true });
-    for (const m of db.prepare('SELECT id, label, unit FROM measures').all()) { const k = `number | ${kind(m.label, [])} (${m.unit})`; if (!all.has(k)) all.set(k, m.id); }
+    for (const m of db.prepare('SELECT id, label, unit FROM measures').all()) if (m.id.split('/').length < 4) { const k = `number | ${kind(m.label, [])} (${m.unit})`; if (!all.has(k)) all.set(k, m.id); }
   }
   const read = new Set(existsSync(READ) ? readFileSync(READ, 'utf8').split('\n').filter(Boolean) : []), sorted = [...all].sort(([a], [b]) => (a < b ? -1 : 1)), fresh = sorted.filter(([k]) => !read.has(k)), line = ([k, e]) => `${k}\n      ${e}`;
   writeFileSync(OUT, `${fresh.length} KINDS THAT NOBODY HAS READ YET\n\n${fresh.map(line).join('\n')}\n\n\n${sorted.length - fresh.length} KINDS THAT SOMEBODY HAS READ\n\n${sorted.filter(([k]) => read.has(k)).map(line).join('\n')}\n`);

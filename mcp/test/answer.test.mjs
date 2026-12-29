@@ -88,7 +88,7 @@ test("the page for what isn't here says so and stays out of search engines", asy
   assert.match(html, /<body class="night">/);
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.ok(html.includes(`<link rel="canonical" href="https://civic.sh${a.link}">`));
-  assert.ok(html.includes("Help build civic.sh for Marfa, Texas. Start here: https://civic.sh/start"));
+  assert.ok(html.includes("Help build civic.sh. Add the budget for Marfa, Texas. Start here: https://civic.sh/start"));
   assert.equal((await at(a.picture)).status, 200);
 });
 test("an address that is made up has no page and no picture", async () => {
@@ -162,7 +162,7 @@ test("what isn't here is a plain no, with who has it and the line that adds it",
   assert.equal(a.missing.record, "budget");
   assert.match(
     a.missing.ask,
-    /^Help build civic\.sh for Marfa, Texas\. Start here: https:/,
+    /^Help build civic\.sh\. Add the budget for Marfa, Texas\. Start here: https:/,
   );
   // Lists of payments can hold private names, so nobody is asked to add them.
   const paid = await ask("list of vendor payments in Marfa, Texas");

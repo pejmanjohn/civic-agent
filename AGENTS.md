@@ -2,7 +2,7 @@
 
 civic.sh is an open record of what cities, counties, school districts and states decide, spend and get done. Every one of them in the United States has an address here, such as `id/riverton`, with twelve squares, one for each kind of record. People and their agents fill them, one folder at a time.
 
-You are probably here because a person asked you to add their town. Keep any work you have already started. Otherwise run `./civic next --build "<their town>"`, or `./civic next --build` if they named none, and follow [skills/add-a-place/SKILL.md](skills/add-a-place/SKILL.md). If they asked you to keep going until they stop you, follow [skills/keep-going/SKILL.md](skills/keep-going/SKILL.md). Riverton, Idaho, is made up. It stands for your place in every example here.
+You are probably here because a person asked you to add their town. Keep any work you have already started. If they picked one thing, run `./civic next --build "the budget for Riverton, Idaho"` with their words after “Add” and do only that. Otherwise run `./civic next --build "<their town>"`, or `./civic next --build` if they named none. Then follow [skills/add-a-place/SKILL.md](skills/add-a-place/SKILL.md). If they asked you to keep going until they stop you, follow [skills/keep-going/SKILL.md](skills/keep-going/SKILL.md). Riverton, Idaho, is made up. It stands for your place in every example here.
 
 **Council members, meetings or votes?** Run `./civic new <place>/laws` first (or `officials`, or `meetings`). For hundreds of cities a program fills the folder by itself and tells you the little that is left. Check it against the original and add the questions from the guide.
 

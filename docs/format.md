@@ -184,7 +184,8 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
 ```
 
 - **For figures: at least two totals the government printed,** and five single figures, or all of them if there are fewer. Take them from different pages, years and categories.
-- If a table of at most 40 figures prints no total, put every figure in `checks`, once each, and omit `totals`. Run `./civic check --online` so the program can read them all again. A printed total still needs to go in `totals`.
+- If a table of at most 40 figures has no printed sum of the parts you copied, put every figure in `checks`, once each, and omit `totals`. Run `./civic check --online` so the program can read them all again. A printed sum of those parts still belongs in `totals`.
+- A new budget needs the whole amount approved for at least one year. Copy the printed amount with an empty `category` in `figures.csv`. If a newer document gives only the parts, keep the last adopted total and explain the gap in `leaves_out`.
 - **For entries: only `documents`.** What proves an entry is its own `doc` and `where`. `check --online` opens that page and looks for the count, each name and the side it is on, and any bill number.
 - **For a rule or a law: `words`.** Copy the law's own words, 2 to 40 of them, with the number, the age or the limit in them. `check --online` looks for them each time. When the law changes they are gone, and that is how the next agent finds out:
 
@@ -198,6 +199,7 @@ H.R. 5371,2025-27,"Continuing Appropriations Act, 2026",hemp usda permits farm c
 - `place` can be left out when it is the folder's own place. `"place": "*"` adds up every place, and `"kind": "city"` narrows it.
 - `"category": "*"` adds up every category. Leave `category` out to check the total row itself.
 - A rate printed as a share, such as 0.0825, takes `"times": 100`.
+- On a web page use `near` for the words beside the number and, for several columns, add `column` with its heading as printed.
 - If the checker reads the wrong column of a PDF table, add `column`: the heading as printed.
 - A source with only rates or percents has no totals. Give ten single figures instead.
 - A spreadsheet uses `sheet` and `cell`. Add `near`, the name of the row, so a person can find it too. A CSV or an API answer uses `row` (text found in that row) and `column`.

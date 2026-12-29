@@ -2,6 +2,7 @@
    or its entries, how it is proved, and what was corrected. The format is in docs/format.md. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { price } from '../lib/format.ts';
 import { ownRows } from '../../../mcp/src/corrected.ts';
 import { isCode } from './official.ts';
 import { rows } from './db.ts';
@@ -85,16 +86,24 @@ export const elsewhere = (): string[] => folders('').filter((id) => !id.startsWi
 /** How many places a source has numbers or entries for. */
 export const reach = (id: string) => rows<{ n: number }>('SELECT count(DISTINCT c.place) AS n FROM coverage c JOIN sources s ON s.pk = c.source WHERE s.id = ?', id)[0].n;
 
+/* Decide once across all the years of one measure. A total next to small charges
+   mustn't make them lose their cents. Budget amounts keep their usual scale. */
+export function figureUnit(m: Measure, figures: Row[]) {
+  if (m.unit !== 'usd' || m.record === 'budget' || !figures.length) return m.unit;
+  return figures.some((f) => !Number.isInteger(Number(f.value))) || figures.every((f) => Math.abs(Number(f.value)) < 1000) ? 'usd_price' : m.unit;
+}
+
 /** A value as a reader says it. */
 export function said(value: number, unit: string): string {
   const v = Math.abs(value), sign = value < 0 ? '-' : '';
   /* A sales tax of 7.975% is that, and not 7.97%. */
   if (unit === 'percent') return `${sign}${v < 10 ? Number(v.toFixed(3)) : Number(v.toFixed(3)) === Number(v.toFixed(1)) ? v.toFixed(1) : Number(v.toFixed(v < 25 ? 3 : 1))}%`;
   if (!unit.startsWith('usd')) return sign + num(v);
+  if (unit === 'usd_price' || (v > 0 && v < 0.5)) return sign + price(v);
   if (unit !== 'usd') return `${sign}$${v.toFixed(2)}`;
   if (v >= 999_500_000) return `${sign}$${(v / 1e9).toFixed(1)} billion`;
   return v >= 1e6 ? `${sign}$${(v / 1e6).toFixed(v < 9_950_000 ? 1 : 0)} million` : `${sign}$${num(v)}`;
 }
-export const exact = (value: number, unit: string) => (unit === 'usd' ? `${value < 0 ? '-' : ''}$${num(Math.abs(value))}` : said(value, unit));
+export const exact = (value: number, unit: string) => (unit === 'usd' && Math.abs(value) >= 0.5 ? `${value < 0 ? '-' : ''}$${num(Math.abs(value))}` : said(value, unit));
 /** "2027 budget year", "2025". */
 export const yearly = (period: string) => (/^FY\d{4}$/.test(period) ? `fiscal year ${period.slice(2)}` : period);

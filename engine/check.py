@@ -545,6 +545,7 @@ class _Checker:
         measures = self.source.measures
         seen, periods, places, owners, labels = set(), Counter(), set(), set(), {}
         totals, parts = {}, defaultdict(Decimal)
+        budget_total = False
         keep, corrected = self.result.values, {tuple(row[k] for k in source.KEY) for row in self.source.corrections}
         zeros = 0
         no_rate = []
@@ -613,6 +614,11 @@ class _Checker:
                     total = (place_id, row["measure"], row["period"])
                     if not category:
                         totals[total] = (value, at)
+                        # The source can be partial even when it prints a whole year's budget.
+                        if (m.get("record") == "budget" and m.get("basis") == "enacted_budget"
+                                and row["period_type"] in ("calendar_year", "fiscal_year", "school_year")
+                                and row["status"] != "partial" and (place_id == self.source.place or "/" not in self.source.place)):
+                            budget_total = True
                     elif not national:
                         parts[total] += value
                 if not national:
@@ -640,6 +646,13 @@ class _Checker:
                 self.look("parts", *at, f"The categories for {key[0]}, {key[2]} add up to {proof.money(parts[key], 'usd')}, "
                           f"more than their total, {proof.money(value, 'usd')}.", "Look for a subtotal counted with its parts.")
         if not self.trusted:
+            if (self.source.record == "budget" and not budget_total
+                    and (self.result.figures or self.meta.get("gap") == "budget"
+                         or any(e["record"] == "budget" for e in self.source.entries))
+                    and not is_published(self.folder)):
+                self.fix("budget-total", file, None, "A new budget needs the printed total for at least one year.",
+                         "Use the newest adopted budget that prints its total. Leave category empty on that row. "
+                         "Add newer lines beside it if useful and say in leaves_out what the newer document lacks.")
             self._coverage(periods)
             self._rate_parts(keep)
             self._same_years(keep)
@@ -1207,7 +1220,10 @@ class _Checker:
         """The one question and answer that opens the place's page."""
         given = self.meta.get("headline")
         if not given:
-            if not self.trusted and (self.result.figures or self.source.entries):
+            if self.meta.get("gap"):
+                self.fix("headline-none", self.json, None, "This record needs a headline to answer the question on the place's page.",
+                         'Put the question you picked in "asks" and a short answer from this record in "answers".')
+            elif not self.trusted and (self.result.figures or self.source.entries):
                 self.look("headline-none", self.json, None, "There is no headline, the one thing to know in this record. It opens the place's page.", f"Add one, such as {headline.EXAMPLE}")
             return
         for part, most in (("asks", 120), ("answers", 200)):
@@ -1295,10 +1311,11 @@ class _Checker:
             hint = 'The format calls this field "doc", not "document".' if "document" in item else "Use the id of a document in this file."
             self.fix("proof", shown, line, f'"{doc}" isn\'t a document in this file.', hint)
         place = proof.spot(item)
-        if not (item.get("page") and (item.get("near") or item.get("says"))) and not (item.get("sheet") and item.get("cell")) \
+        web = item.get("near") and not proof.FILE_URL.search(str(self.documents.get(doc, {}).get("url")))
+        if not web and not (item.get("page") and (item.get("near") or item.get("says"))) and not (item.get("sheet") and item.get("cell")) \
                 and not (item.get("row") and item.get("column")):
             self.fix("proof", shown, line, "Nothing says exactly where this number is printed.",
-                     'Give "page" and "near", or "sheet" and "cell", or "row" and "column".')
+                     'Give "near" on a web page, "page" and "near" in a PDF, "sheet" and "cell", or "row" and "column".')
         if about.get("measure") not in self.source.measures or not about.get("period"):
             self.fix("proof", shown, line, f'"{about.get("measure")}", {about.get("period")} isn\'t a measure and period in this source.', "Use the same names as figures.csv.")
             return None
@@ -1508,7 +1525,9 @@ class _Checker:
             if same_record and not said:
                 self.fix("beside", self.json, None, f"{same_record[0]} already holds this record for {self.place.name}.",
                          f'Add to that folder. If this has to stand beside it, say why in "beside" and name {same_record[0]}.')
-            elif not same_record and self.folder.name != self.source.record and self.source.record and not said:
+            elif (not same_record and self.source.record and not said and self.folder.name != self.source.record
+                  and self.folder.name != f"{self.source.record}-{meta.get('gap', '')}"):
+                # A picked question has its own address even if its sibling hasn't been merged yet.
                 self.fix("beside", source.shown(self.folder), None, f"This is the first {self.source.record} source for {self.place.name}.",
                          f"Call the folder {self.source.record}, so the next person finds it.")
 

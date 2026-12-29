@@ -20,7 +20,7 @@ class Numbers(Case):
         self.meta["headline"] = {"asks": "What gets most?", "answers": "Police."}
         self.meta["measures"]["approved"].update(label="Money spent", unit="count")
         result = self.check()
-        self.passes(result)
+        self.refused(result, "printed total")
         self.assertEqual({f.rule for f in result.looks}, {"coverage", "budget-label", "unit"})
 
     def test_a_rate_of_zero_needs_a_word(self):
@@ -456,7 +456,12 @@ class Headline(Case):
         self.meta["headline"] = {"asks": "What does it cost?", "answers": "$105 million.", "why": "x"}
         self.assertIn('"why" isn\'t a field', self.says(self.check()))
 
-    def test_it_is_asked_for_and_never_needed(self):
+    def test_a_picked_record_has_to_answer_its_question(self):
+        self.meta["gap"] = "budget"
+        del self.meta["headline"]
+        self.refused(self.check(), "headline", "answer the question")
+
+    def test_a_headline_is_optional_without_a_pick(self):
         del self.meta["headline"]
         result = self.check()
         self.passes(result)
@@ -493,6 +498,16 @@ class Places(Case):
         (folder / "budget.pdf").write_bytes(b"%PDF")
         (folder / "notes.json").symlink_to(folder / "source.json")
         self.refused(check.check(folder), "civic.sh doesn't use this file", "This is a link to another file")
+
+    def test_a_picked_question_can_arrive_before_its_sibling(self):
+        self.meta["records"] = ["services"]
+        self.meta["measures"]["approved"]["record"] = "services"
+        folder = "id/boise/services-permits"
+        self.refused(self.check(folder), "This is the first services source")
+        self.meta["gap"] = "police-conduct"
+        self.refused(self.check(folder), "This is the first services source")
+        self.meta["gap"] = "permits"
+        self.passes(self.check(folder))
 
     def test_a_second_source_for_the_same_record(self):
         self.write()
@@ -597,6 +612,18 @@ class Links(Case):
 class Proof(Case):
     def test_it_is_needed(self):
         self.refused(self.check(**{"proof.json": None}), "There is no proof.json")
+
+    def test_a_new_budget_needs_one_year_with_a_whole_amount(self):
+        self.meta["partial"] = ["budget"]
+        self.rows = [row for row in self.rows if row[2]]
+        self.proof["totals"] = []
+        self.proof["checks"].append(single("Charged to other funds", "Intergovernmental", "FY2026", "(36,738,200)"))
+        with mock.patch.object(check, "is_published", return_value=True):
+            self.passes(self.check())
+        self.refused(self.check(), "newest adopted budget", "category", "leaves_out")
+        self.rows.append(["id/boise", "approved", "", "fiscal_year", "FY2026", "83788783", "final", "", "book"])
+        self.proof["checks"].append(single("", "Total expenditures", "FY2026", "83,788,783"))
+        self.passes(self.check())
 
     def test_two_totals_and_five_figures(self):
         self.proof["totals"].pop()

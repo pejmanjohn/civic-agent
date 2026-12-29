@@ -73,6 +73,21 @@ async function thumb(browser, path, now) {
       return out; })()`);
     for (const f of found) wrong(`${what}: ${f}`);
   };
+  /* Towns, schools, counties and tribes all have the choices. Some have no explorer. */
+  const choices = await t.run(`[...document.querySelectorAll('.mi-chips input')].map((e) => e.value)`);
+  for (const id of choices.reverse()) {
+    const radio = $(`.mi-chips input[value="${id}"]`);
+    await touch(radio);
+    const right = await t.run(`(() => { const e = ${radio}, r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && e.checked && e.dataset.line === document.getElementById('line-first').textContent && document.querySelector('.mi-q').hidden === !e.value && (document.querySelector('.mi-self:not([hidden])')?.dataset.for ?? '') === e.value; })()`);
+    if (!right) wrong(`touching ${id || 'Everything'} did not show its line and its question`);
+  }
+  if (choices.length) { await t.open('about:blank'); await t.open(base + path); }
+  if (!(await t.run(`!!document.querySelector('.ex')`))) {
+    if (!asked.length || !choices.length) wrong('expected an explorer to touch');
+    for (const b of new Set(broken)) wrong(`a script stopped: ${b}`);
+    await t.close();
+    return;
+  }
   /* The first screen ends with something whole: the row of numbers, or a sentence that is all there. Under a sky it ends with the street or its beginning, so there the lights with
      their names have to be whole, and the street has to look in. */
   const cut = await t.run(`(() => { const sky = document.querySelector('.sky2')?.getBoundingClientRect(); if (sky) return sky.bottom > innerHeight - 60 ? 'the sky, to ' + Math.round(sky.bottom) + ' of ' + innerHeight : ''; const say = ${$('.ex-say')}.getBoundingClientRect(), row = ${$('.ex-rows')}.getBoundingClientRect(); return [row, say].some((r) => r.height && r.top < innerHeight - 4 && r.bottom > innerHeight + 1) ? [row, say].map((r) => Math.round(r.top) + ' to ' + Math.round(r.bottom)).join(', ') + ' of ' + innerHeight : ''; })()`);

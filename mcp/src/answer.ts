@@ -1,3 +1,4 @@
+import { askedHeadline, atHeadline } from "./headlines.ts";
 import { called, first, topicOf, type Topic } from "./asks.ts";
 import { open, type Book } from "./book.ts";
 import { publicBase } from "./config.ts";
@@ -7,6 +8,7 @@ import type { Databases } from "./data.ts";
 import { toTap } from "./tap.ts";
 import { inFull, leftIn, newPlace, offers, placeRow, strangeTown, subjectIn, townshipOrCounty, usual, wider, type Offer } from "./careful.ts";
 import { rules } from "./guard.ts";
+import { GAPS, gapLine, questions } from "../../site/src/country/home.ts";
 import { askLine } from "./help.ts";
 import { doorOf, website, countyOf } from "./offices.ts";
 import { askedOnce } from "./once.ts";
@@ -210,7 +212,7 @@ const literal: Record<string, RegExp> = {
 
 const UNKNOWN_ONE = "We don’t know which one that is. Its county or a ZIP code says it.";
 /** Turns what a question means into what the page draws. */
-export async function answerFrom(env: Databases, s: Straight, typed?: string): Promise<Answer> {
+export async function answerFrom(env: Databases, s: Straight, typed?: string, at?: string): Promise<Answer> {
   if (s.kind === "urgent")
     return helpNow(s.need ?? "danger", s.es);
   if (s.address)
@@ -244,6 +246,11 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
         ? undefined
         : linkTo(b.id, topicOf.has(m.id) ? askId(topicOf.get(m.id)!, aspect) : m.id);
     const no = unheld.find((u) => u.id === m.id);
+    const gap = b?.id.includes("/") && GAPS.find((g) => questions(g).includes(m.id));
+    const picked = gap && gap.add ? gap : undefined;
+    // A county can report several school systems. The smaller one has its own line on the town’s page,
+    // so a contribution there must not replace the county-wide one (Asheville and Buncombe County).
+    const owner = b && !b.main && picked?.room === "schools" ? at ?? s.located?.places[0]?.id ?? b.id : b?.id;
     const what = no?.what ?? (topic && nameOf(topic)) ?? m.what;
     // Neither the national file's hole nor our own list says no while the state has the number.
     const asked = s.plain?.period;
@@ -305,7 +312,7 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
       missing: {
         about: m.id,
         ...(topic && { subject: topic.id }),
-        record: m.record === "payments" ? "" : m.record,
+        record: picked?.record ?? (m.record === "payments" ? "" : m.record),
         ...door,
         ...(m.says && m.id !== "decided"
           ? {}
@@ -325,7 +332,8 @@ export async function answerFrom(env: Databases, s: Straight, typed?: string): P
         ...((note) => note && { note })(m.say || (door.who ? whose : "")),
         ...(m.easy && { easy: true as const }),
         ask:
-          b && b.id !== "us" && m.record && m.record !== "payments"
+          b && picked ? gapLine(picked, b.kind === "tribe" ? b.name : `${b.name}, ${b.place.stateName}`, owner, b.kind) :
+          b && !gap && b.id !== "us" && m.record && m.record !== "payments"
             ? askLine(
                 b.id,
                 b.kind === "state" ? b.name : `${b.name}, ${b.place.stateName}`,
@@ -552,6 +560,14 @@ export async function answerAt(
   analysis?: () => Promise<boolean>,
 ): Promise<Answer | "busy" | undefined> {
   const [, id, name, tail] = ADDRESS.exec(path) ?? [];
+  const result = await fromTables(env, path, analysis);
+  if (!id || tail || result === "busy" || result?.kind === "answer") return result;
+  return (await atHeadline(env, id, name)) ?? result;
+}
+
+/** Building the town pages starts with the tables. A previous build's headlines are never evidence. */
+export async function fromTables(env: Databases, path: string, analysis?: () => Promise<boolean>): Promise<Answer | "busy" | undefined> {
+  const [, id, name, tail] = ADDRESS.exec(path) ?? [];
   if (!id) return;
   const asked = askOf(name);
   const no = unheld.find((u) => u.id === name);
@@ -567,7 +583,7 @@ export async function answerAt(
   if (no && !asked && tail) return;
   if (no && !asked) {
     const b = await open(env, id);
-    return b && answerFrom(env, await notHeld(env, b, no));
+    return b && answerFrom(env, await notHeld(env, b, no), undefined, id);
   }
   const { topic, aspect } = asked!;
   const heavy = aspect === "compared" || /^(?:most|least)-/.test(tail ?? "");
@@ -594,7 +610,7 @@ export async function answerAt(
     return told && answerFrom(env, { kind: "answer", told, topic, aspect: told.aspect });
   }
   const s = await forPlace(env, id, topic, aspect);
-  return s && answerFrom(env, s);
+  return s && answerFrom(env, s, undefined, id);
 }
 
 /** While somebody types "Tole", the largest place comes first, then its own school district and its county, and then the
@@ -792,6 +808,11 @@ async function careful(env: Databases, asked: Typed, analysis: () => Promise<boo
   // was wrong once in 900 ordinary questions.
   const tap = boxOf(env) === "tap";
   if (heard?.sure && (plain || heard.p >= (typed.typing ? (tap ? 0.9 : 0) : 0.97))) return helpNow(heard.need, heard.es);
+  if ((tap || !typed.typing) && !typed.said && (!heard || heard.p < 0.9)) {
+    const picked = await askedHeadline(env, typed.q, typed.pick ?? typed.place);
+    if (picked && tap) return toTap(env, { q: typed.q, pick: picked.place.id }, picked, [], typed.typing);
+    if (picked) return heard ? { ...picked, below: HELP_LINE[heard.es ? "es" : "en"] } : picked;
+  }
   if (!typed.typing && !typed.said && !typed.pick) typed.q = await finished(env, typed.q, typed.state);
   const terms: string[] = [];
   if (typed.here && !(heard && heard.p >= 0.9)) return onItsPage(env, typed, analysis, !heard);
@@ -877,7 +898,7 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   // The page says where they are asking about. Where the reader seems to be doesn't: from Ohio, "tipp hill" on the page of Paducah was Tipp City, Ohio.
   const at = await locate(env.DB_us, aboutWhere(q), false, { place }), hear = (pick?: string) => answered(env, { ...asked, pick }, typing ? async () => false : analysis, terms);
   let to = pick ?? (await heldTo(env, q, at, place)), a = await hear(to), clean = false;
-  const bared = bare && subject && a.place?.id !== place && /^(?:place|choose)$/.test(a.kind) ? await answerAt(env, linkTo(place, subject.id)) : undefined;
+  const bared = bare && subject && a.place?.id !== place && /^(?:place|choose)$/.test(a.kind) ? await fromTables(env, linkTo(place, subject.id)) : undefined;
   if (bared && bared !== "busy") [a, clean] = [bared, true];
   else if (a.kind !== "urgent") {
     ({ a, clean } = await onlyUsed(env, { ...asked, pick: to }, a, terms));
@@ -896,7 +917,7 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   let fits = calm && clean && (a.kind === "answer" || a.kind === "missing") ? own(a.link) : undefined;
   let { lacks } = shown;
   // "City council" on the page of a county that has the names of its board.
-  const held = lacks && (await answerAt(env, lacks.link));
+  const held = lacks && (await fromTables(env, lacks.link));
   const kept = held && held !== "busy" && held.kind === "answer" ? held : undefined;
   if (kept) {
     shown.offers = [{ question: kept.question, link: lacks!.link }, ...(near ? shown.offers! : [])].slice(0, 4);
@@ -905,7 +926,7 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   }
   // "When is the next election": the ear heard voting, and the words themselves say what we don't have.
   const no = a.kind === "unsure" && !lacks ? plain.no : undefined;
-  const gone = no && unheld.includes(no) ? await answerAt(env, linkTo(shown.place.id, no.id)) : undefined;
+  const gone = no && unheld.includes(no) ? await fromTables(env, linkTo(shown.place.id, no.id)) : undefined;
   if (gone && gone !== "busy" && gone.kind === "missing" && gone.link) {
     lacks = { question: gone.question, link: gone.link };
     if (calm && !(await leftIn(env, q, gone, terms)).left.length) fits = own(gone.link);
@@ -916,11 +937,11 @@ async function onItsPage(env: Databases, typed: Typed, analysis: () => Promise<b
   const first = (o: Offer) => { shown.offers = [o, ...(shown.offers ?? []).filter((x) => x.link !== o.link)].slice(0, 4); };
   // What their words name for sure stands first: "do I still have to pay property taxes", asked by a disabled veteran, is about veterans.
   const about1 = plain.topic && !plain.no ? shown.offers?.find((o) => subjectIn(o.link) === plain.topic!.id) : undefined;
-  const direct = !about1 && plain.topic && !plain.no ? await answerAt(env, linkTo(here.id, plain.topic.id)) : undefined;
+  const direct = !about1 && plain.topic && !plain.no ? await fromTables(env, linkTo(here.id, plain.topic.id)) : undefined;
   const named = about1 ?? (direct && direct !== "busy" && direct.kind === "answer" && direct.link ? { question: direct.question, link: direct.link } : undefined);
   if (named && !clean) first(named);
   // The ear alone. What isn't a subject of ours can be here, too: council votes in Seattle.
-  const ears = ear.sure >= 0.6 && (ear.id === "decisions" ? VOTES.test(q) : !named) && !lacks?.link.endsWith("/" + ear.id) ? await answerAt(env, linkTo(here.id, ear.id)) : undefined;
+  const ears = ear.sure >= 0.6 && (ear.id === "decisions" ? VOTES.test(q) : !named) && !lacks?.link.endsWith("/" + ear.id) ? await fromTables(env, linkTo(here.id, ear.id)) : undefined;
   const there = ears && ears !== "busy" && ears.link ? { question: ears.question, link: ears.link, held: ears.kind === "answer" } : undefined;
   if (there?.held) {
     // Fresno's one vote about the budget stays before all of its votes.

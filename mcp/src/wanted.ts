@@ -15,6 +15,8 @@ import taxes from "../../records/taxes.json" with { type: "json" };
 
 /** Something a person can take. engine/wanted.py writes most of them, and `own` makes the same for any other place. */
 export type Item = {
+  gap?: string;
+  button?: string;
   id: string;
   place: string;
   record: string;
@@ -97,7 +99,7 @@ export const nameOf = (record: string) => (names[record] ?? record).toLowerCase(
 /** What a person would call it: council votes, tax rates. Empty until records/<record>.json has its `ask`. */
 export const askFor = (record: string) =>
   ([...files, lawsuits] as { id: string; ask?: string }[]).find((r) => r.id === record)?.ask ?? "";
-type Start = { record: string; asks: string; look: string };
+type Start = { record: string; document?: string; asks: string; look: string };
 
 // The same words as DOES in engine/show.py.
 export const does: Record<string, string> = {
@@ -143,15 +145,18 @@ export function calls(record: string, kind: string) {
 
 export const whose = (name: string) => name + (name.endsWith("s") ? "’" : "’s");
 
+export function firstRecords(place: Pick<Government, "kind" | "function">): Start[] {
+  return [
+    ...((first.does as Record<string, Start[]>)[work(place)] ?? []),
+    ...((first.kinds as Record<string, Start[]>)[place.kind] ?? []),
+  ];
+}
+
 /** Every square this place can have, in the order to look for them. */
 function starts(place: Government, squares: Squares) {
   const found = new Map<string, { why: string; notes: string }>();
   const here = (text: string) => text.replaceAll("{place}", place.name);
-  const said: Start[] = [
-    ...((first.does as Record<string, Start[]>)[work(place)] ?? []),
-    ...((first.kinds as Record<string, Start[]>)[place.kind] ?? []),
-  ];
-  for (const { record, asks, look } of said)
+  for (const { record, asks, look } of firstRecords(place))
     if (record !== "payments" && !found.has(record)) found.set(record, { why: here(asks), notes: look });
   for (const r of files)
     if (r.id in squares && !found.has(r.id))

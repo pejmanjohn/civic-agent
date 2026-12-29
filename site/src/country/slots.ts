@@ -51,8 +51,10 @@ function bodies(all: Other[]): string {
   const left = new Set(all), groups = GROUPS.map(([name, fits]) => { const mine = [...left].filter(fits); mine.forEach((p) => left.delete(p)); return { name, mine }; }).filter((g) => g.mine.length);
   return `<div class="bodies">${groups.map((g) => `<section><h3>${esc(g.name)}</h3><ul>${g.mine.map((p) => `<li>${link(p.id, p.name)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 }
-export function publisherSite(card: Pick<Card, 'id' | 'website' | 'website_unsure' | 'sources'>) {
-  const own = card.sources?.find((s) => s.id.startsWith(card.id + '/') && /^https:\/\/(?:[a-z0-9-]+\.)+gov(?:\/|$)/i.test(s.url ?? ''));
+const plain = (name = '') => name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** The website of the place itself. A record about it can come from somebody else: its audit from the state's auditor, its elections from the county. */
+export function publisherSite(card: Pick<Card, 'id' | 'name' | 'website' | 'website_unsure' | 'sources'>) {
+  const own = card.sources?.find((s) => s.id.startsWith(card.id + '/') && plain(s.publisher).includes(plain(card.name)) && /^https:\/\/(?:[a-z0-9-]+\.)+gov(?:\/|$)/i.test(s.url ?? ''));
   return own?.url || (card.website_unsure ? '' : card.website);
 }
 

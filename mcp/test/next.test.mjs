@@ -63,7 +63,7 @@ test("a record asked for by name is the one handed out, and says who has it when
   for (const record of ["nonsense", "payments", "x".repeat(5000), "../../tx/marfa"])
     assert.equal((await next("/next?for=id/boise&record=" + record)).place.id, "id/boise");
   const second = await next("/next/tx/marfa/budget");
-  assert.notEqual(second.take.id, "tx/marfa/budget");
+  assert.equal(second.take, null);
   assert.ok(second.busy.some((b) => b.id === "tx/marfa/budget"));
 });
 test("two places with one name are both offered and nothing is held", async () => {

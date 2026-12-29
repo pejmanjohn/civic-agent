@@ -1,5 +1,5 @@
 /* Walks through the street on a town's page as a visitor does, on phones of three widths, with letters twice as large, and on a laptop: a press on a
-   building opens it, a press on a dark window leads to exactly that missing thing, also when it is in a closed part, the arrow keys do the same, no
+   building opens it, a press on a dark window leads to exactly that missing thing, and selects it, the arrow keys do the same, no
    number breaks in two, addresses that people sent before still open what they opened, and when somebody else has the town's website by now, no link leads
    there. Once every building was dead, because the picture lay over the doors. Needs a build. npm run check:street [-- /oh/dayton ...] */
 import { spawn } from 'node:child_process';
@@ -62,7 +62,7 @@ try {
         await tab.run('scrollTo(0, 0)');
         const [px, py] = await tab.run(`(() => { scrollTo(0, Math.max(0, ${y} - innerHeight / 2)); return [${x}, ${y} - scrollY]; })()`);
         await press(px, py); await new Promise((done) => setTimeout(done, 60));
-        const seen = await tab.run(`(() => { const r = document.querySelector('${href}')?.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= -2 && r.top < innerHeight; })()`);
+        const seen = await tab.run(`(() => { const li = document.querySelector('${href}'), r = li?.getBoundingClientRect(), pick = li?.querySelector('input'); return (!pick || (pick.checked && pick.dataset.line === document.querySelector('#line-first').textContent)) && !!r && r.height > 0 && r.top >= -2 && r.top < innerHeight; })()`);
         if (!seen) no(`${at}: a press on the dark window ${href} doesn't show it`);
       }
       if (width !== 1280 && width !== 402) continue;
@@ -79,7 +79,12 @@ try {
       if (await tab.run(`!!document.querySelector('.lit1 a')`)) { if (!(await tab.run(`document.activeElement.matches('.lit1 a')`))) no(`${at}: a second Tab doesn't come to the dark windows`); await key('Tab', 9); }
       if (await tab.run(`!!document.activeElement.closest('.stage1')`)) no(`${at}: Tab doesn't leave the street`);
       const { nodes } = await tab.ask('Accessibility.getFullAXTree'), named = (role) => nodes.filter((n) => !n.ignored && n.role?.value === role).map((n) => n.name?.value ?? '');
-      if (named('radio').length !== rooms.length || named('radio').some((n) => !/\S: .*\d|: No /.test(n))) no(`${at}: a building doesn't say what it is: ${named('radio').join(' | ')}`);
+      const choices = await tab.run(`[...document.querySelectorAll('.mi-chips label')].map((l) => l.innerText)`), radios = named('radio');
+      for (const choice of choices) {
+        const at = radios.indexOf(choice);
+        if (at < 0) no(`${path}: no radio called ${choice}`); else radios.splice(at, 1);
+      }
+      if (radios.length !== rooms.length || radios.some((n) => !/\S: .*\d|: No /.test(n))) no(`${at}: a building doesn't say what it is: ${radios.join(' | ')}`);
       if ([...named('link'), ...named('button')].some((n) => !n.trim())) no(`${at}: a link has no name`);
     }
     if (wrong.length) no(`${width}: ${wrong[0]}`);

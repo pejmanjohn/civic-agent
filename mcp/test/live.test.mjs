@@ -82,7 +82,8 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   assert.equal(hold.take.id, "or/bend/budget");
   // Somebody sent Eugene's. It is offered to nobody, though the folder has a longer name.
   const eugene = await get("/next/or/eugene/budget", "10.9.0.2");
-  assert.notEqual(eugene.take.id, "or/eugene/budget");
+  assert.equal(eugene.take, null);
+  const another = await get("/next/or/eugene", "10.9.0.2");
   assert.deepEqual(
     eugene.busy.find((b) => b.id === "or/eugene/budget"),
     { id: "or/eugene/budget", state: "sent", since: "2026-12-24T10:00:00Z" },
@@ -92,7 +93,7 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
   const small = await get("/next/id/riggins/budget", "10.9.0.4");
   // Somebody only opened the address. That isn't work, so the map doesn't show it.
   await get("/next/id/nampa", "10.9.0.5");
-  for (const { take } of [hold, eugene, small])
+  for (const { take } of [hold, another, small])
     assert.equal((await get(`/next?token=${take.token}&begun=${take.id}`)).begun, take.id);
   assert.ok([small.take, small.or].some((i) => i.id === "id/riggins/budget" && i.asked === 42));
 
@@ -105,7 +106,7 @@ test("live.json joins the workflow's file with holds, and outlives GitHub", asyn
       ["or/eugene/budget-2027", "sent"],
       ["or/salem/budget", "checked"],
       ["or/bend/budget", "held"],
-      [eugene.take.id, "held"],
+      [another.take.id, "held"],
       [small.take.id, "held"],
     ].sort(),
   );

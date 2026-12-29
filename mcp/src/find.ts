@@ -1,3 +1,4 @@
+import { askedHeadline } from "./headlines.ts";
 import { changeAnything } from "./compare-call.ts";
 import { sideOf } from "./compare.ts";
 import { publicBase } from "./config.ts";
@@ -184,6 +185,8 @@ export async function findData(env: Databases, query: string, visit: Visit) {
 const foundNothing = ({ meaning, answer, entries }: Loose) =>
   (meaning as Is | undefined)?.value === undefined && !answer && !(entries as unknown[] | undefined)?.length;
 async function dataFor(env: Databases, query: string, visit: Visit): Promise<Loose> {
+  const picked = await askedHeadline(env, query);
+  if (picked) return { summary: picked.say, question: picked.question, answer_page: picked.source.page };
   // A council's own record answers with names and dates, where the rest of this looks for one number.
   if (!immediate(query) && (!aboutCongress(query) || councilRecord(query) || bySeat(query))) {
     const council = await askCouncil(env, query).catch((error) => (visit.failed?.(error), undefined));

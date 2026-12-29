@@ -1,4 +1,5 @@
 """A council's title, read down to what is decided. The forms are real ones. The people and firms in them are invented."""
+import time
 import timeit
 import unittest
 
@@ -123,7 +124,7 @@ class Long(unittest.TestCase):
         for bad in ("a " * 750, "Approving the " * 110, "and Approving " * 110, "Agreement between the City of Springfield and " * 33, "relating to x; " * 100, "Of The And For " * 100, "A-B-C-D'E " * 150, "Council affirms " * 95, "(" * 1500, "City, " * 250, "agreement or agreements or " * 55,
                     "Override of the Mayor's veto of " * 47, "Approve the recommendation of the Board, " * 36,
                     "Resolution to urge the " + "ABCDEFGH" * 14 + " to act and " + "more words " * 20, "Urge the " + "A" * 45 + " (x, and more small words " * 8, "Requesting the " + "AB" * 25 + "5) for, " + "small words " * 20, "the " * 375, "possible the an " * 90, "The An " * 120, "Direct the " + "A.B&C-D'E" * 13 + " of the" * 30):
-            self.assertLess(timeit.timeit(lambda: easy.easy(plain.title(bad, "Springfield")), number=1), 1, bad[:30])
+            self.assertLess(timeit.timeit(lambda: easy.easy(plain.title(bad, "Springfield")), timer=time.process_time, number=1), 1, bad[:30])
 
 
 if __name__ == "__main__":

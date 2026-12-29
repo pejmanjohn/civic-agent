@@ -163,6 +163,75 @@ class Town(Work):
         with mock.patch.object(check.Result, "fixes", []), mock.patch.object(session, "_fingerprint", return_value=id):
             self.assertIn("Nothing sent", self.civic("send", id))
 
+    def test_for_and_in_in_a_place_name_belong_to_the_place(self):
+        from engine import registry
+        for state in registry.states():
+            for place in registry.places(state).values():
+                if not re.search(" (for|in) ", place.name, re.I):
+                    continue
+                name = f"{place.name}, {registry.place(state).name}" if registry.place(state) else place.name
+                self.assertEqual(cli._named(name, build=True), (name, ""))
+                self.assertEqual(cli._place([name], "next").id, place.id)
+                for link in (" for ", " in "):
+                    self.assertEqual(cli._named("teacher pay" + link + name, build=True), (name, "teacher pay"))
+        prompt = "Help build civic.sh. Add the budget for Seattle, Washington"
+        for end in ("", ".", ". Start here: https://civic.sh/start"):
+            self.assertEqual(cli._named(prompt + end, build=True), ("Seattle, Washington", "the budget"))
+
+    def test_one_pick_resumes_and_stops_after_that_record(self):
+        id = self.ids[1]
+        def ask(path, **query):
+            if not query.get("whole"):
+                return {}
+            self.assertEqual((query["for"], query["pick"]), ("id/boise", "the budget"))
+            return {"records": [self.item(id, "load", gap="budget") | {"title": "the budget"}], "token": "picked0001", "more": True, "pick": query["pick"]}
+        self.asked.side_effect = ask
+        self.assertIn("the budget for Boise", self.civic("next", "--build", "the budget for Boise, Idaho").splitlines()[0])
+        self.assertIn(id, self.civic("next", "--stop"))
+        self.assertIn(id, self.civic("next", "--build"))
+        self.civic("next", "--build", "teacher pay for Boise, Idaho", expect=2)
+        self.civic("new", id, "--numbers")
+        meta = self.main / id / "source.json"
+        self.assertEqual(json.loads(meta.read_text())["gap"], "budget")
+        self.civic("next", "--failed", id, "absent")
+        self.asked.reset_mock()
+        for action in ("--show", "--build"):
+            said = self.civic("next", action)
+            self.assertIn("More is missing", said)
+            self.assertNotIn("civic new", said)
+        self.asked.assert_not_called()
+
+    def test_the_picked_thing_stays_in_its_own_folder(self):
+        """An agent put teacher pay under another record, twice. The button would have stayed after the merge."""
+        id, other = self.ids[1], "id/boise/spending"
+        self.link(other, self.main.parent)
+        self.asked.side_effect = lambda path, **q: {"records": [self.item(id, "load", gap="budget") | {"title": "the budget"}], "token": "picked0001", "pick": q["pick"]} if q.get("whole") else {}
+        self.civic("next", "--build", "the budget for Boise, Idaho")
+        said = self.civic("new", "id/boise/results", expect=2)
+        self.assertNotIn("No assignment", said)
+        self.assertIn(f"You took the budget. It goes in {id}, not in id/boise/results.", said)
+        self.assertIn(f"Next: ./civic new {id}", said)
+        self.assertFalse((self.main / "id/boise/results").exists())
+        for yes in ((), ("--yes", "--job", "no")):
+            said = self.civic("send", other, *yes, expect=2)
+            self.assertIn(f"It goes in {id}, not in {other}. Keep your work.", said)
+            self.assertIn("Nothing has been sent.", said)
+        self.assertTrue((self.main / other / "source.json").exists())
+        self.civic("new", id, "--numbers")
+        self.nothing_public()
+
+    def test_a_pick_cannot_be_replaced_by_a_whole_town_or_another_record(self):
+        words = "the budget for Boise, Idaho"
+        self.assertIn("Nothing started", self.civic("next", "--build", words, expect=3))
+        self.assertFalse(session.load(local=True).on)
+        self.asked.side_effect = lambda *a, **k: {"records": [], "say": "What's missing: Budget, Teacher pay."}
+        self.assertIn("What's missing", self.civic("next", "--build", "the railway for Boise, Idaho"))
+        self.assertFalse(session.load(local=True).on)
+
+    def test_picked_thing_stays_in_the_command_to_start_here_too(self):
+        self.asked.side_effect = lambda *a, **k: {"records": [], "busy": [self.ids[1]], "pick": "the budget"}
+        self.assertIn("'the budget for id/boise' --also", self.civic("next", "--build", "the budget for Boise, Idaho"))
+
     def test_the_first_line_says_they_can_stop(self):
         said = self.civic("next", "--build", "id/boise")
         self.assertNotRegex(said, HELPER_COSTS)
@@ -201,6 +270,30 @@ class Town(Work):
         saved = json.loads(path.read_text())["documents"][0]
         self.assertNotIn("sha256", saved)
         self.assertIn("isn't the same as when it was read", saved["changes"])
+        self.nothing_public()
+
+    def test_unassigned_work_can_join_a_pick_without_starting_over(self):
+        id = "wa/schools/mercer-island/spending"
+        words = "teacher pay for Mercer Island School District, Washington"
+        command = f'./civic next --build "{words}"'
+        for name, code in ((id + "-teacher-pay", 2), (id, 0)):
+            said = self.civic("new", name, expect=code)
+            self.assertIn("No assignment", said.splitlines()[0])
+            self.assertIn(command, said)
+        self.link(id, self.main.parent)
+        with mock.patch.object(check.Result, "fixes", []):
+            said = self.civic("send", id, expect=2)
+            for part in ("No assignment", command, "rename", "source.json"):
+                self.assertIn(part, said)
+            def ask(path, **q):
+                if not q.get("whole"):
+                    return {}
+                self.assertNotIn(id, q["omit"])
+                return {"records": [self.item(id, "load", gap="teacher-pay")], "pick": q["pick"], "token": "picked0001"}
+            self.asked.side_effect = ask
+            self.assertIn("Continue in the existing folder", self.civic("next", "--build", words))
+            self.assertNotIn("No assignment", self.civic("send", id))
+            self.assertEqual(json.loads((self.main / id / "source.json").read_text())["gap"], "teacher-pay")
         self.nothing_public()
 
     def test_a_preview_before_the_first_reservation_survives_it(self):
@@ -246,7 +339,7 @@ class Town(Work):
         self.asked.side_effect = lambda path, **q: usual(path, **q) if q.get("also") or not q.get("whole") else {
             "records": [], "busy": self.ids, "minutes": {id: 5 for id in self.ids}}
         said = self.civic("next", "--build", "id/boise", inside=second)
-        for words in ("5 minutes ago", "your own earlier", str(first), "Finished here: id/boise/officials", "--also"):
+        for words in ("5 minutes ago", "their own earlier", str(first), "Finished here: id/boise/officials", "--also"):
             self.assertIn(words, said)
         for words in ("secret123", "untrusted text"):
             self.assertNotIn(words, said)
@@ -307,6 +400,54 @@ class Town(Work):
             self.civic("next", "--build", expect=3)
             sleep.assert_called_once_with(60)
         self.nothing_public()
+
+    def test_review_keeps_button_names_after_renewal(self):
+        first, second, third = self.ids
+        original = self.asked.side_effect
+        def ask(path, **query):
+            given = original(path, **query)
+            for item in given.get("records", []):
+                item["button"] = {first: "People in office", second: "Budget", third: "Audit"}[item["id"]]
+            return given
+        self.asked.side_effect = ask
+        self.ready(0)
+        self.civic("next", "--build")
+        self.civic("next", "--failed", second, "absent: Only drafts.")
+        self.civic("next", "--build")
+        shown = self.civic("next", "--show")
+        self.assertIn(f"People in office ({first})\n", shown)
+        self.assertIn(f"Budget ({second}) left open because no official list was found. Only drafts.", shown)
+        self.assertIn(f"Audit ({third}) is unfinished", shown)
+
+    def test_town_and_school_share_the_queue_and_review(self):
+        school = "id/schools/boise-city"
+        first, second, third = "id/boise/budget", school + "/services", "id/boise/services-permits"
+        self.ids = [first, second, third]
+        original = self.asked.side_effect
+        self.asked.side_effect = lambda path, **q: {**original(path, **q), "owner": "id/boise", "school": school}
+        self.ready(0)
+        self.assertIn("./civic new " + second, self.civic("next", "--build"))
+        self.assertIn(second, self.civic("next", "--stop"))
+        self.assertIn("./civic new " + second, self.civic("next", "--build"))
+        self.ready(1)
+        self.assertIn("./civic new " + third, self.civic("next", "--build"))
+        self.civic("next", "--failed", third, "absent")
+        self.assertIn(third, self.civic("next", "--show"))
+        self.assertEqual(session.load(local=True).school, school)
+        with mock.patch.object(session, "_fingerprint", side_effect=lambda id: id), mock.patch.object(session, "_send_one", return_value=subprocess.CompletedProcess([], 0, "", "")) as sent:
+            self.assertEqual(session.post(["all"], True, "none", False)[1], 0)
+            self.assertEqual([c.args[0] for c in sent.call_args_list], [first, second])
+
+    def test_no_other_school_or_third_keeper_can_join_a_town(self):
+        original = self.asked.side_effect
+        for owner, school, offered in [("id/boise", "id/schools/boise-city", "id/nampa"),
+                                       ("id/boise", "id/nampa", "id/nampa"),
+                                       ("id/boise", "id/schools/twin-falls", "id/schools/twin-falls"),
+                                       ("id/nampa", "", "id/nampa")]:
+            self.ids = ["id/boise/budget", offered + "/services"]
+            self.asked.side_effect = lambda path, **q: {**original(path, **q), "owner": owner, "school": school}
+            self.civic("next", "--build", "id/boise", expect=3)
+            self.assertFalse(session.load(local=True).on)
 
     def test_a_town_cannot_send_a_command_or_somebody_elses_record(self):
         for id in ("id/boise/budget;pwd", "or/eugene/budget", "id/boise/payments"):

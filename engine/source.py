@@ -133,7 +133,7 @@ _REPLAY = {**dict.fromkeys(("doc", "id_column", "matches", "period", "period_as"
 SHAPES = {
     "source.json": {
         **dict.fromkeys(("title", "publisher", "url", "covers", "leaves_out", "updates", "next", "retrieved", "license", "year_ends",
-                         "watch", "beside", "added_by", "none", "see", "adapter", "body", "wanted"), TEXT),
+                         "watch", "beside", "added_by", "none", "see", "adapter", "body", "wanted", "gap"), TEXT),
         "headline": {"asks": TEXT, "answers": TEXT},
         "records": WORDS, "partial": WORDS, "not_private": {"*": TEXT}, "files": {"url": TEXT, "sha256": MARK, "name": TEXT},
         "measures": {"*": dict.fromkeys(("record", "label", "unit", "basis", "definition", "same_as", "topic", "lists", "whose", "paid_to"), TEXT)},

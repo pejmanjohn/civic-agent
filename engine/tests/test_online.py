@@ -1175,7 +1175,7 @@ class Headings(unittest.TestCase):
 
 class SmallTable(Case):
     LABEL = "Average number of inmates"
-    SAID = "The document prints no total. Every figure was read twice."
+    SAID = "Every figure was read twice."
 
     def prepare(self, values=(602, 667, 554, 449, 518, 378, 678, 743, 717, 666), page=1):
         self.meta.update(title="The county jail", records=["results"], headline=None, covers="Average population by year.",
@@ -1212,10 +1212,88 @@ class SmallTable(Case):
         self.prepare(range(101, 142))
         self.refused(self.check("id/boise/results"), "totals")
 
+    def rate_page(self, spot, page, url="https://www.cityofboise.org/rates"):
+        self.prepare([602])
+        self.proof["checks"][0].pop("page")
+        self.proof["checks"][0].pop("near")
+        self.proof["checks"][0].update(spot)
+        self.publish(("<html><body>" + page + "</body></html>").encode(), url)
+        doc = self.proof["documents"][0]
+        del doc["sha256"]
+        doc["changes"] = "This page changes with every visit."
+        return self.run_check()
+
+    RATES = ("<table><tr><th>Container</th><th>Monthly bill</th><th>Disposal fee</th></tr>"
+             "<tr><td>20-Gallon Cart</td><td>$602</td><td>$12</td></tr>"
+             "<tr><td>32-Gallon Cart</td><td>$630</td><td>$18</td></tr></table>")
+
+    def test_live_figures_open_at_the_printed_words(self):
+        from engine import report
+        for spot in (dict(near="20-Gallon Cart"), dict(near="20-Gallon Cart", page=1),
+                     dict(near="20-Gallon Cart", column="Monthly bill"), dict(row="20-Gallon Cart", column="Monthly bill")):
+            with self.subTest(spot=spot):
+                result = self.rate_page(spot, self.RATES if "column" in spot else "<p>20-Gallon Cart costs $602 per month.</p>")
+                self.passes(result)
+                self.assertTrue(self.evidence.get("read_twice"))
+                self.assertIn("/rates#:~:text=20%2DGallon%20Cart", report.text(report.data(result, self.evidence)))
+
+    def test_live_figures_cannot_come_from_a_wall_or_an_error(self):
+        for wall in ("Verify you are human", "Sign in to continue", "404 Page not found", "Internal server error"):
+            with self.subTest(wall=wall):
+                result = self.rate_page(dict(near="20-Gallon Cart"), f"<h1>{wall}</h1><p>20-Gallon Cart costs $602 per month.</p>")
+                self.refused(result, "could not read every figure")
+                self.assertFalse(self.evidence["opened_docs"])
+
+    def test_pdf_replaced_by_a_rate_page(self):
+        self.refused(self.rate_page(dict(page=1, near="20-Gallon Cart"), self.RATES, PDF), "could not read every figure")
+
+    def test_a_number_in_the_next_row_is_not_beside_the_words(self):
+        self.refused(self.rate_page(dict(near="32-Gallon Cart"), self.RATES), "not beside")
+
+    def test_the_same_words_in_a_second_table(self):
+        """A trash hauler lists each cart twice, for weekly and for monthly pickup."""
+        spot = dict(near="20-Gallon Cart", column="Monthly bill")
+        result = self.rate_page(spot, "<h2>Weekly</h2>" + self.RATES + "<h2>Monthly</h2>" + self.RATES.replace("602", "311"))
+        self.passes(result)
+        self.assertTrue(any("beside other numbers, too: $311. Ours is 602." in f.says for f in result.looks), [f.says for f in result.looks])
+        for page in (self.RATES, "<h2>Weekly</h2>" + self.RATES + "<h2>Monthly</h2>" + self.RATES):
+            result = self.rate_page(spot, page)
+            self.passes(result)
+            self.assertFalse([f for f in result.looks if f.rule == "two-tables"])
+
+    def test_wrong_web_column(self):
+        for key in ("near", "row"):
+            with self.subTest(key=key):
+                self.refused(self.rate_page({key: "20-Gallon Cart", "column": "Disposal fee"}, self.RATES), "Disposal fee")
+
+    def test_the_printed_heading_can_include_a_year_and_total(self):
+        table = self.RATES.replace("Monthly bill", "2025 Total monthly bill")
+        self.passes(self.rate_page(dict(near="20-Gallon Cart", column="2025 Total monthly bill"), table))
+        self.refused(self.rate_page(dict(near="20-Gallon Cart"), table), "column")
+
+    def test_a_total_before_the_first_web_row_is_not_a_heading(self):
+        page = "<table><tr><td>Total</td><td>$899</td></tr><tr><td>Water charge</td><td>$602</td></tr></table>"
+        self.refused(self.rate_page(dict(near="Water charge"), page), "prints a total")
+
+    def test_the_single_service_in_a_table_can_be_named_in_its_heading(self):
+        table = ("<table><tr><th>Monthly collection</th><th>Price</th></tr>"
+                 "<tr><td><span>32-Gallon</span> Cart</td><td>$602</td></tr></table>")
+        self.passes(self.rate_page(dict(near="Monthly collection", column="Price"), table))
+
+    def test_a_changed_rate_is_not_the_one_we_read(self):
+        self.refused(self.rate_page(dict(near="20-Gallon Cart"), "<p>20-Gallon Cart costs $630 per month.</p>"), "602")
+
     def test_a_total_left_out_of_the_proof_and_figures(self):
         self.prepare([602, 667])
         self.publish(f"<html><p>{self.LABEL}    602  667</p><p>Grand total  1269</p></html>".encode(), "https://www.cityofboise.org/table")
         self.refused(self.run_check(), "prints a total")
+
+    def test_checked_subtotals_do_not_hide_an_omitted_grand_total(self):
+        self.prepare([602, 667])
+        for item in self.proof["checks"]:
+            item.update(near="Subtotal")
+        self.publish(b"<html><p>Subtotal  602  667</p><p>Grand total  1269</p></html>", "https://www.cityofboise.org/table")
+        self.refused(self.run_check(), "prints a total", "Grand total")
 
     def test_totals_in_a_workbook_or_csv_still_count(self):
         for kind in ("xlsx", "csv"):
@@ -1234,9 +1312,63 @@ class SmallTable(Case):
         self.rows = [r for r in self.rows if r[2]]
         self.proof["totals"] = []
         self.proof["checks"].append(single("Charged to other funds", "Intergovernmental", "FY2026", "(36,738,200)"))
-        result = self.online()
+        # A budget already on the site skips the new-folder rule. The online proof still has to agree.
+        with mock.patch("engine.check.is_published", return_value=True):
+            result = self.online()
         self.refused(result, "prints a total")
         self.assertFalse(self.evidence.get("read_twice"))
+
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_departments_are_parts_even_when_the_proof_omits_one(self):
+        departments = [(f"Department {i}", str(100 + i)) for i in range(12)]
+        self.meta["headline"] = None
+        self.proof["totals"] = []
+        for label, where in (("Total", "end"), ("Grand total", "end"), ("Total expenditures", "end"),
+                             ("TOTALS", "end"), ("Total", "start"), ("Total", "blank"),
+                             ("Total", "next page"), ("Total", "missing part"), ("Total", "heading too")):
+            with self.subTest(label=label, where=where):
+                kept = departments[:-1] if where == "missing part" else departments
+                self.rows = [["id/boise", "approved", name, "fiscal_year", "FY2027", value, "final", "", "book"]
+                             for name, value in kept]
+                self.proof["checks"] = [single(name, name, "FY2027", value, page=2 if where == "next page" and i >= 6 else 1)
+                                        for i, (name, value) in enumerate(kept)]
+                total = label + "    1266"
+                table = ["Department    Total" if where == "heading too" else "Department    Budget"]
+                table.extend(f"{name}    {value}" for name, value in departments)
+                if where == "blank":
+                    table.append("")
+                table.insert(1 if where == "start" else len(table), total)
+                pages = [table[:7], table[7:]] if where == "next page" else [table]
+                self.publish(pdf(["\n".join(page) for page in pages]))
+                with mock.patch("engine.check.is_published", return_value=True):
+                    self.refused(self.online(), "prints a total", label, "1266", "adds_up")
+
+    @unittest.skipUnless(HAS_PDF, "pdftotext isn't installed")
+    def test_a_heading_or_a_checked_pay_row_is_not_an_omitted_sum(self):
+        for heading, row, values, after in (
+                ("Water rates   Total monthly bill", "Water", "15  42", ""),
+                ("Response times    Total calls", "Police", "416  346", ""),
+                ("District   Total FTE    Base Salary   Total Salary", "Mercer Island", "251   101,562   119,785", ""),
+                ("Salary schedule   BA    BA+45    MA", "TOTAL", "70,383  74,606  79,083", "Base   63427  67233  71267\nTOTAL   72496  76845  81456"),
+                ("Service charges", "Service", "180  250", "Total    150   600")):
+            with self.subTest(heading=heading):
+                self.prepare([int(v.replace(",", "")) for v in values.split()])
+                for item, value in zip(self.proof["checks"], values.split()):
+                    item.update(near=row, as_printed=value)
+                self.publish(pdf([f"{heading}\n{row}    {values}\n{after}"]))
+                self.passes(self.run_check())
+                self.assertTrue(self.evidence.get("read_twice"))
+
+    def test_total_in_a_column_heading_in_a_workbook_or_csv(self):
+        for kind in ("xlsx", "csv"):
+            self.prepare([602, 667])
+            rows = [["Rate", "Total monthly bill"], ["Large", 602], ["Small", 667]]
+            for i, item in enumerate(self.proof["checks"]):
+                item.pop("page")
+                item.update(dict(sheet="Rates", cell=f"B{i+2}") if kind == "xlsx" else dict(row=rows[i+1][0], column=rows[0][1]))
+            data = xlsx({"Rates": rows}) if kind == "xlsx" else "\n".join(",".join(map(str, r)) for r in rows).encode()
+            self.publish(data, "https://www.cityofboise.org/rates." + kind)
+            self.passes(self.run_check())
 
     def test_a_checked_csv_without_a_total_and_a_changed_number(self):
         self.prepare([602, 667])

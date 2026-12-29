@@ -260,6 +260,21 @@ class ChangingPages(PullRequest):
         self.proof["documents"] = [dict(id="people", url=url, sha256="a" * 64)]
         return files
 
+    def test_the_owner_can_open_a_live_figure_at_its_row(self):
+        url = REAL + "budget/by-department"
+        self.web[url] = ("<html><table><tr><th>Department</th><th>FY2026</th><th>FY2027</th></tr>" + "".join(
+            f"<tr><td>{name}</td><td>{a}</td><td>{b}</td></tr>" for name, _, _, a, b in sample.TABLE)
+            + "</table></html>").encode()
+        self.proof["documents"] = [dict(id="book", url=url, changes="The site generates each page on request.")]
+        for item in self.proof["totals"] + self.proof["checks"]:
+            item.pop("page")
+            item["column"] = item.get("adds_up", item)["period"]
+            if "near" not in item:
+                item["near"] = "total expenditures"
+        got = self.send()
+        self.visible(got, url + "#:~:text=Police")
+        self.assertNotIn("Download book", got.body)
+
     def test_a_web_page_instead_of_the_budget_at_an_address_without_a_suffix(self):
         url = REAL + "DocumentCenter/View/99"
         self.proof["documents"][0]["url"] = url

@@ -5,7 +5,7 @@ import { chartHtml, describe, type Chart } from '../charts/index.ts';
 import { rows } from './db.ts';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { docName, find, folders, github, web, type Source } from './sources.ts';
+import { docName, figureUnit, find, folders, github, web, type Source } from './sources.ts';
 import type { Held, News, RecordId } from './types.ts';
 import { grid } from './votes.ts';
 import { blue, called, day, esc, its, upper } from './words.ts';
@@ -47,7 +47,8 @@ const isRate = (label: string) => /tax rate/i.test(label);
 export function chartOf(s: Source): Chart | undefined {
   const h = headlineOf(s), m = h?.measure ? s.meta.measures?.[h.measure] : undefined;
   if (!h || !m) return undefined;
-  const mine = s.figures.filter((f) => f.measure === h.measure && f.place === s.place), rate = m.unit === 'percent' && isRate(m.label), small = rate && mine.every((f) => Number(f.value) < 1), size = (f: Source['figures'][number]) => Number(f.value) * (small ? 100 : 1), unit = small ? 'cents' : rate ? 'usd_per_1000_av' : m.unit === 'usd' || m.unit === 'percent' ? m.unit : 'count';
+  const mine = s.figures.filter((f) => f.measure === h.measure && f.place === s.place), rate = m.unit === 'percent' && isRate(m.label), small = rate && mine.every((f) => Number(f.value) < 1), size = (f: Source['figures'][number]) => Number(f.value) * (small ? 100 : 1);
+  const shown = figureUnit(m, mine), unit = small ? 'cents' : rate ? 'usd_per_1000_av' : shown === 'usd' || shown === 'usd_price' || shown === 'percent' ? shown : 'count';
   const line = mine.filter((f) => f.category === (h.category ?? '')).sort((a, b) => a.period.localeCompare(b.period)).slice(-10), last = line.at(-1)?.period;
   if (!last) return undefined;
   const { label } = m, dated = (y: string) => (label.includes(y) ? label : `${label}, ${y}`);

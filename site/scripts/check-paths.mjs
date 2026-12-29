@@ -36,7 +36,14 @@ const help = async ({ tab, open, type, until }) => {
   await open('/'); await tab.run(HEAR); await take('the line for my town', 'Help build civic.sh. Start here: https://civic.sh/start');
   await tab.run(`document.querySelector('.ob-tabs [value=most]').click()`); await take('the other line', 'Take whatever is needed most, and keep going until I stop you. Start here: https://civic.sh/keep-going');
   await open('/build'); await tab.run(HEAR); await type('marfa', { enter: false, box: '#your-place' }); await until('Marfa in the list', LIST, has('Marfa')); await tab.run(`document.querySelector('#your-place').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`); await until('Marfa in the line', text('.onebox pre'), has('Marfa, TX')); await take('the line for Marfa', 'Help build civic.sh for Marfa, TX. Start here:');
-  await open('/ne/monowi'); await tab.run(HEAR); await tab.run(`document.querySelector('details:has(.onebox) > summary').click()`); await until('the box about Monowi', `document.querySelector('.ob-tabs span').innerText`, has('Monowi')); await take('the line for Monowi', 'Help build civic.sh for Monowi, Nebraska. Start here:');
+  await open('/ne/monowi'); await tab.run(HEAR); await take('the line for Monowi', 'Help build civic.sh for Monowi, Nebraska. Start here:');
+  await open('/wa/seattle#no-budget'); await tab.run(HEAR);
+  await until('the budget already picked', text('.mi-q'), has('What does the city plan to spend this year?'));
+  await take('just the budget', 'Help build civic.sh. Add the budget for Seattle, Washington. Start here: https://civic.sh/start');
+  await tab.run(`document.querySelector('#no-teacher-pay input').click()`);
+  await take('the district’s record', 'Help build civic.sh. Add teacher pay for Seattle Public Schools, Washington. Start here: https://civic.sh/start');
+  await tab.run(`document.querySelector('.mi-chips input').click()`);
+  await take('everything again', 'Help build civic.sh for Seattle, Washington. Start here: https://civic.sh/start');
 };
 const blank = async ({ tab, open, type, back, until }) => {
   await open('/'); await until('the page as it opens', FRESH, OPENS);

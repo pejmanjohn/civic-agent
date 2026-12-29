@@ -4,6 +4,7 @@ import io
 import json
 import logging
 import re
+import time
 import traceback
 import unittest
 from unittest import mock
@@ -85,7 +86,7 @@ class The_reader(unittest.TestCase):
     def test_a_long_note_cannot_hold_the_program_up(self):
         import timeit
         for bad in ("{" * 100000, "yes: 1 - " * 30000, "vote: 1 - 1 " * 30000, "(those opposed being " * 20000, "Hart, " * 60000, "motion failed 1-1 (" * 20000, "moved to amend " * 25000, "A" * 399000, " " * 399000, "\n " * 190000, " \t" * 190000 + "x", "\\'e9" * 90000):
-            self.assertLess(timeit.timeit(lambda: notes.read("{\\rtf1 " + bad, members()), number=1), 3, bad[:20])
+            self.assertLess(timeit.timeit(lambda: notes.read("{\\rtf1 " + bad, members()), timer=time.process_time, number=1), 3, bad[:20])
 
 
 class In_the_record(City):

@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from engine.records import CANNOT_ADD
 
+FILE_URL = re.compile(r"\.(?:pdf|xlsx?|csv|tsv|zip|docx?|json)(?:[?#]|$)", re.I)
 DECIDED = re.compile(r"adopted|approved|enacted|final|signed|passed", re.I)
 ONLY_PROPOSED = re.compile(r"propos|recommend|preliminary|requested|draft", re.I)
 

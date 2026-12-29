@@ -139,7 +139,8 @@ class PromiseTest(unittest.TestCase):
         answers = len(list((ROOT / "places/wa/answers").glob("*/page.md")))
         self.assertIn(f"[{answers} answered questions]", text)
         sources = len([p for p in (ROOT / "places/wa").rglob("source.json")])
-        self.assertIn(f"{sources} local sources", text)
+        # A record that somebody adds changes no other file, so the README names no exact count.
+        self.assertGreater(sources, int(re.search(r"over (\d+) local sources", text)[1]))
 
     @built.whole("us")
     def test_live_json_and_the_map_count_the_same_lights(self):

@@ -8,6 +8,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { availableParallelism } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { csv } from '../src/country/sources.ts';
+import { picked } from '../src/country/home.ts';
 import { catalogue } from './answers.mjs';
 import { corrected } from '../../mcp/src/corrected.ts';
 import { reworded } from '../../mcp/src/reworded.ts';
@@ -17,11 +19,12 @@ const KINDS = "('city','town','county','school','tribe')", WET = 0.15;
 const file = (name) => join(build, `${name}.db`), us = () => new DatabaseSync(file('us'), { readOnly: true });
 
 /** The states that this process is given, one after the other. */
-async function* given() { for (;;) { const next = new Promise((done) => process.once('message', done)); process.send('next'); const { state } = await next; if (!state) return; yield state; } }
+async function* given() { for (;;) { const next = new Promise((done) => process.once('message', done)); process.send('next'); const job = await next; if (!job.state) return; yield job; } }
 if (process.send) work(given()).then(() => process.exit(0));
 else {
   if (!existsSync(file('us'))) { console.log(`No ${file('us')}, so the pages of towns say what the tables say.`); process.exit(0); }
-  const sum = createHash('sha256');
+  const db = us(), picks = loaded(db);
+  const sum = createHash('sha256').update(JSON.stringify([...picks]));
   for (const name of readdirSync(build).filter((f) => f.endsWith('.db')).sort()) { const s = statSync(join(build, name)); sum.update(`${name} ${s.size} ${s.mtimeMs}\n`); }
   for (const folder of ['mcp/src', 'site/src/country']) for (const name of readdirSync(join(root, folder)).filter((f) => f.endsWith('.ts')).sort()) sum.update(readFileSync(join(root, folder, name)));
   for (const more of ['site/scripts/homes.mjs', 'registry/evidence/water-areas.tsv', 'registry/evidence/town-schools.tsv', 'registry/town-districts.json']) sum.update(readFileSync(join(root, more)));
@@ -29,11 +32,11 @@ else {
   const mark = sum.update(`${only ?? ''} ${new Date().toISOString().slice(0, 10)}`).digest('hex'), marked = join(out, 'made');
   if (existsSync(marked) && readFileSync(marked, 'utf8') === mark) { console.log('The answers of every place are here already.'); process.exit(0); }
   mkdirSync(out, { recursive: true });
-  const from = performance.now(), db = us(), all = db.prepare(`SELECT CASE WHEN kind = 'tribe' THEN 'tribes' ELSE state END AS state, count(*) n FROM places WHERE active = 1 AND kind IN ${KINDS} GROUP BY 1 ORDER BY n DESC`).all().filter((s) => !only || only.includes(s.state));
+  const from = performance.now(), all = db.prepare(`SELECT CASE WHEN kind = 'tribe' THEN 'tribes' ELSE state END AS state, count(*) n FROM places WHERE active = 1 AND kind IN ${KINDS} GROUP BY 1 ORDER BY n DESC`).all().filter((s) => !only || only.includes(s.state));
   db.close();
   /* Whoever is done takes the next state. One place in California takes as long as ten in Kansas, so they can't be divided by their number. */
   const left = all.map((s) => s.state);
-  await Promise.all(Array.from({ length: Math.min(4, availableParallelism(), all.length) }, () => new Promise((done, fail) => { const child = fork(import.meta.filename, [out], { stdio: 'inherit' }); child.on('message', () => child.send({ state: left.shift() })); child.once('exit', (code) => (code ? fail(new Error('The answers of some places could not be worked out.')) : done())); })));
+  await Promise.all(Array.from({ length: Math.min(4, availableParallelism(), all.length) }, () => new Promise((done, fail) => { const child = fork(import.meta.filename, [out], { stdio: 'inherit' }); child.on('message', () => { const state = left.shift(); child.send({ state, picks: Object.fromEntries(picks.get(state) ?? []) }); }); child.once('exit', (code) => (code ? fail(new Error('The answers of some places could not be worked out.')) : done())); })));
   const outside = await compare();
   writeFileSync(marked, mark);
   const files = readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => statSync(join(out, f)).size);
@@ -78,6 +81,27 @@ async function compare() {
   return found.length;
 }
 
+/** A change to a headline alone changes the page, even when all the figures and entries stayed put. */
+function loaded(read) {
+  // Only local documents that actually loaded can fill a pick. A link or a draft folder never does.
+  const picks = new Map(), card = read.prepare("SELECT json FROM cards WHERE id=?");
+  for (const { id, place, record } of read.prepare(`SELECT s.id,p.id place,c.record FROM sources s JOIN places p ON p.pk=s.place
+      JOIN coverage c ON c.place=p.pk AND c.source=s.pk WHERE c.own='loaded' AND p.kind IN ${KINDS}`).iterate()) {
+    const path = join(root, 'places', id, 'source.json');
+    if (!existsSync(path)) continue;
+    const meta = JSON.parse(readFileSync(path, 'utf8'));
+    if (!meta.gap && (meta.adapter || !meta.headline)) continue;
+    // A folder may contain both figures and dated entries. Match the winning card
+    // line to its entry, with the same vote suffix removed as in engine/build.py.
+    const say = JSON.parse(card.get(place).json).squares[record]?.say, entries = join(dirname(path), 'entries.csv');
+    const entry = say?.source === id && existsSync(entries) && csv(readFileSync(entries, 'utf8')).some((e) =>
+      e.place === place && e.record === record && e.date && e.title.replace(/ \(vote \d+ of \d+ that day\)$/, '') === say.question);
+    const lines = picked(record, id, meta, entry ? 'entry' : say?.source === id ? 'total' : undefined);
+    if (lines.length) (picks.get(place) ?? picks.set(place, []).get(place)).push(...lines);
+  }
+  return Map.groupBy(picks, ([id]) => id.split('/')[0]);
+}
+
 async function work(states) {
   const [{ homeOf }, { FORMAT, homeFile }, { called }, { indexNames }] = await Promise.all([import('../../mcp/src/homes.ts'), import('../src/country/home.ts'), import('../src/country/words.ts'), import('../../mcp/scripts/names.mjs')]);
   /* The database that answers has three tables more than the build: names, areas and schools. The same program makes them. */
@@ -88,12 +112,13 @@ async function work(states) {
   const env = { ...reworded({ DB_us: adapt(main) }), lost: async () => new Set(), ASSETS: { fetch: async (url) => { const { pathname } = new URL(url.url ?? url), path = [join(build, 'site', pathname), join(build, pathname)].find((f) => existsSync(f)); return path ? new Response(readFileSync(path)) : new Response('', { status: 404 }); } } };
   const water = new Map(readFileSync(join(root, 'registry/evidence/water-areas.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t')).map(([geoid, share]) => [geoid, Number(share)]).filter(([, share]) => share >= WET));
   const keeps = new Map(read.prepare(`SELECT id, json FROM cards WHERE json LIKE '%"elsewhere": "__/%' OR json LIKE '%"elsewhere":"__/%'`).all().map(({ id, json }) => [id, [...new Set(Object.values(JSON.parse(json).squares).flatMap((s) => s.elsewhere || []))]])), nameOf = read.prepare('SELECT name FROM places WHERE id = ?'), webOf = read.prepare("SELECT json ->> 'website' AS website FROM cards WHERE id = ? AND json ->> 'website_unsure' IS NULL");
-  for await (const state of states) {
+  for await (const { state, picks } of states) {
     if (existsSync(file(state))) Object.assign(env, corrected({ [`DB_${state}`]: adapt(new DatabaseSync(file(state), { readOnly: true })) }, 'built'));
     const groups = new Map();
     for (const { id, geoid, kind } of read.prepare(`SELECT id, geoid, kind FROM places WHERE active = 1 AND kind IN ${KINDS} AND id >= ? AND id < ? ORDER BY id`).all(`${state}/`, `${state}0`)) {
       const home = await homeOf(env, id);
       if (!home) continue;
+      if (picks[id]) home.picks = picks[id];
       const wet = kind === 'city' || kind === 'town' ? water.get(geoid) : undefined, at = homeFile(id);
       const group = groups.get(at) ?? groups.set(at, { v: FORMAT, by: [], places: {} }).get(at), office = (name) => { const n = group.by.indexOf(name); return n < 0 ? group.by.push(name) - 1 : n; };
       group.places[id] = { ...home, n: home.a.length, none: office(home.none.join(' ')), a: home.a.map(([ask, say, when, by, ...more]) => [ask, say, when, office(by), ...more.slice(0, more.findLastIndex(Boolean) + 1)]), ...(wet && { water: wet }), ...(kind === 'county' && home.a.some(([ask]) => ask === 'students') && { web: webOf.get(id)?.website || undefined }), ...(keeps.has(id) && { run: keeps.get(id).map((by) => ({ id: by, name: called(nameOf.get(by).name) })) }) };

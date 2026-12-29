@@ -71,8 +71,11 @@ try {
   for (const [n, id] of towns.entries()) {
     const doc = n ? fromFolder(source(sources[n].id)) : fromWashington(washington()[0]);
     assert.equal(doc.folder.figures[0].value, '2000');
-    assert.match(ownSite({ id, name: 'New Town', website: 'https://old.org', sources }, 'Washington'), /href="https:\/\/town.gov\/"/);
-    assert.equal(publisherSite({ id, website: 'https://old.org', sources }), 'https://town.gov/budget');
+    /* Its audit comes from the state's auditor and stands first by its name. That isn't the town's own website. */
+    const card = { id, name: 'New Town', website: 'https://old.org', sources: [{ id: id + '/audits', title: 'Audit', publisher: 'State Auditor', url: 'https://auditor.gov/7' }, ...sources.map((s) => ({ ...s, publisher: 'City of New Town' }))] };
+    assert.match(ownSite(card, 'Washington'), /href="https:\/\/town.gov\/"/);
+    assert.equal(publisherSite(card), 'https://town.gov/budget');
+    assert.equal(publisherSite({ ...card, sources: card.sources.slice(0, 1) }), 'https://old.org');
     const entries = [1, 2].map((i) => ({ place: id, date: '2024-01-01', until: '2027-12-31', record: 'officials', title: 'City Council, Position ' + i }));
     assert.ok(numbered({ place: id, entries }, new Date('2026-12-01')));
     assert.ok(!numbered({ place: id, entries }, new Date('2028-01-01')));

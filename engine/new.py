@@ -51,10 +51,18 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
         near = registry.find(place_id, 3)
         raise Refused(f'"{place_id}" isn\'t an address we know.' + (" Did you mean " + " or ".join(p.id for p in near) + "?" if near else ""))
     record, folder = match[1], source.PLACES / name
+    if not (folder / "source.json").is_file():
+        from engine import session
+        if wrong := session.misplaced(name):
+            assigned, why = wrong
+            raise Refused(f"{why} Next: ./civic new {assigned}")
     beside = [p.name for p in folder.parent.glob(record + "*") if p != folder and (p / "source.json").is_file()] if folder.parent.is_dir() else []
-    if last != record and not beside and place.kind not in ("state", "country") and record != "about":
+    # Two questions can need separate services or results folders. Either can be taken or merged first.
+    gap = _gap(name)
+    if last != record and last != f"{record}-{gap}" and not beside and place.kind not in ("state", "country") and record != "about":
         raise Refused(f"This would be the first {record} source for {place.name}. Next: ./civic new {place_id}/{record}")
-    if last == record and not folder.exists() and councils.fills(place_id, record):
+    # A council adapter can fetch the votes in general. It can't pick out a decision about closing a school.
+    if last == record and not folder.exists() and councils.fills(place_id, record) and gap != "school-closings":
         return _by_program(place, record)
     made = []
     folder.mkdir(parents=True, exist_ok=True)
@@ -70,6 +78,8 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
         row = hand.row(name)
         if row.get("id"):
             meta["wanted"] = row["id"]            # So that nobody is handed the same file again, whatever this folder is called.
+        if gap:
+            meta["gap"] = gap
         if beside:
             meta["beside"] = f"? Why is this needed beside {place_id}/{beside[0]}? Or add to that folder instead."
         _write(path, meta)
@@ -82,6 +92,8 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
             meta["measures"] = {"name_it": {"record": record, **MEASURE}}
         if "headline" not in meta:
             meta["headline"] = dict(HEADLINE)
+            if meta.get("gap"):
+                meta["headline"]["asks"] = "? What question did you pick? This headline will answer it on the place's page."
         _write(path, meta)
         for file, fields in (("figures.csv", source.FIGURE_FIELDS if numbers else ()), ("entries.csv", source.ENTRY_FIELDS if entries else ())):
             if fields and not (folder / file).exists():
@@ -139,17 +151,26 @@ def _its(name):
     return name + ("'" if name.endswith("s") else "'s")
 
 
+def _gap(name):
+    from engine import session
+    gap = session.load(local=True).queue.get(name, {}).get("gap")
+    return gap if isinstance(gap, str) and re.fullmatch("[a-z-]{1,50}", gap) else ""
+
+
 def keep_line(folder) -> None:
     """Agents often write source.json anew, and the file's line on the list gets lost. Then somebody else would be handed the same file."""
-    path, line = folder / "source.json", hand.row(source.source_id(folder)).get("id")
+    name = source.source_id(folder)
+    path, line, gap = folder / "source.json", hand.row(name).get("id"), _gap(name)
     if path.is_symlink():
         return
     try:
-        meta = json.loads(path.read_text(encoding="utf-8")) if line else {}
+        meta = json.loads(path.read_text(encoding="utf-8")) if line or gap else {}
     except (OSError, ValueError):
         return            # The check says what is wrong with it.
-    if isinstance(meta, dict) and meta and "wanted" not in meta:
-        _write(path, {**meta, "wanted": line})
+    if isinstance(meta, dict) and meta:
+        extra = {k: v for k, v in (("wanted", line), ("gap", gap)) if v and k not in meta}
+        if extra:
+            _write(path, {**meta, **extra})
 
 
 def _proof(numbers):

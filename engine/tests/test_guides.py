@@ -73,6 +73,16 @@ class Guides(unittest.TestCase):
                       "leaves_out", "watch", "examples", "must get no answer", "a minute", "AI crawlers", "next --failed"):
             self.assertIn(words, text)
 
+    def test_the_picked_question_comes_first_in_the_start_block(self):
+        first = './civic next --build "the budget for Riverton, Idaho"'
+        start = (ROOT / START).read_text(encoding="utf-8")
+        lines = start.split("\n2. ", 1)[1].split("\n\n")[1].splitlines()
+        self.assertEqual([line.strip().partition("  ")[0] for line in lines],
+                         [first, './civic next --build "Riverton, Idaho"', "./civic next --build"])
+        for line, case in zip(lines, ("one thing", "whole place", "no place")):
+            self.assertIn(case, line)
+        self.assertIn(first, (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
+
     def test_keep_going_has_a_page_of_its_own(self):
         """Six readers of /start took its one yes for theirs."""
         keep = " ".join((ROOT / "docs/keep-going.md").read_text(encoding="utf-8").split())

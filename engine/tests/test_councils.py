@@ -6,6 +6,7 @@ import io
 import json
 import shutil
 import tempfile
+import time
 import timeit
 import unittest
 import urllib.error
@@ -1027,9 +1028,9 @@ class AgendaCenter(City):
         self.assertEqual([agendacenter.meetings(row(w), "https://x.gov")[0][0].note for w in ("Special Meeting", "Special and Regular Meeting", "Regular Meeting", "Work Session and Council Meeting", "Worksession", "Workshop & Special Meeting", "Budget Public Hearing", "Re-Organization Meeting",
                                                                                                             "Special Meeting for the Purpose of Regular Business", "CLOSED Meeting Agenda", "Special Called Meeting - Public Hearing")],
                          ["special", "", "", "", "work session", "workshop", "public hearing", "reorganization", "special", "closed session", "special"])
-        self.assertLess(timeit.timeit(lambda: agendacenter._board("agenda" + "&/ " * 5000 + "!"), number=1), 1)
+        self.assertLess(timeit.timeit(lambda: agendacenter._board("agenda" + "&/ " * 5000 + "!"), timer=time.process_time, number=1), 1)
         for words in ("<" * 19_000, '<a "' * 5000, "meeting a 1/1 " * 1400, "session and " * 1600, "quellish meeting " * 1100, "quellish " * 2100):          # A page of such rows would take minutes.
-            self.assertLess(timeit.timeit(lambda: agendacenter.meetings(row(words) * 20, "https://x.gov"), number=1), 2)
+            self.assertLess(timeit.timeit(lambda: agendacenter.meetings(row(words) * 20, "https://x.gov"), timer=time.process_time, number=1), 2)
 
 
 class Folders(City):

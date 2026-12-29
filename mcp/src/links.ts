@@ -260,16 +260,16 @@ export async function withNeighbors<T extends Item | undefined>(env: Databases, 
     const lost = (i && around.get(i.place)) ?? [];
     return i && (isLost(i.where, { lost }) || isLost(i.file, { lost })) ? { ...i, where: "", file: "", known: "none" as const } : i;
   });
-  const open = items.flatMap((i) =>
-    i && i.known === "none" ? [[i.place, i.record]] : [],
-  );
+  // A neighbor supplies only a record name. It cannot identify a particular service or result.
+  const canUse = (i: Item) => i.known === "none" && !(i.gap && (i.record === "services" || i.record === "results"));
+  const open = items.flatMap((i) => i && canUse(i) ? [[i.place, i.record]] : []);
   if (!open.length) return items;
   const held = new Map<string, Promise<Office | null>>();
   await lookAgain(env, ctx, JSON.stringify(open), held).catch(() => {});
   const good = await offered(env, ctx, open, held).catch(() => []);
   return items.map((i) => {
     const sent = i && good.find((r) => r.place === i.place && r.record === i.record);
-    return sent && i.known === "none"
+    return sent && canUse(i)
       ? { ...i, where: sent.url, known: "sent", notes: `${i.notes} ${fromNeighbor}${i.id}`.trim() }
       : i;
   });
