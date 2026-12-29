@@ -61,7 +61,9 @@ def everything(name, owner, records, busy):
         run("next", "--failed", key, "absent")
         run("next", "--build")
     shown = run("next", "--show")
-    assert all(key in shown for key in ids), shown
+    for item in records:
+        label = item.get("button") or item["title"]
+        assert f"{label} ({item['id']}) left open because no official list was found." in shown, shown
     run("next", "--stop")
     print(json.dumps({"finished": owner}), flush=True)
 

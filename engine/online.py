@@ -279,7 +279,7 @@ def _open(doc, folder, hosts=()):
     if found:
         return found
     kind = documents.kind(got.path)
-    if kind == "html" and re.search(r"\.(?:pdf|xlsx?|csv|tsv|zip|docx?|json)(?:[?#]|$)", doc["url"], re.I):
+    if kind == "html" and proof.FILE_URL.search(doc["url"]):
         return None, "look", f"{COULD_NOT}. The site sent a web page instead of the document.", NO_PROGRAMS
     live = kind in ("json", "html")
     if live and got.size < 20_000 and re.search(rb"X-Amz-|Signature=", got.path.read_bytes()):
@@ -293,11 +293,12 @@ def _open(doc, folder, hosts=()):
 
 def _live_pages(result, docs, opened):
     """Do not compare a record with a login screen or a landing page returned in place of its source."""
+    printed = {want.doc for want in result.wants}
     live = {name for name, (path, _, says, _) in opened.items() if path and
-            (says.startswith(CHANGING) or not docs[name].get("sha256")) and documents.kind(path) == "html"}
+            (name in printed or says.startswith(CHANGING) or not docs[name].get("sha256")) and documents.kind(path) == "html"}
     if not live:
         return
-    rows, printed, quotes = defaultdict(list), defaultdict(list), defaultdict(list)
+    rows, quotes = defaultdict(list), defaultdict(list)
     files = set()
     s = result.source
     for row in s.entries:
@@ -306,10 +307,8 @@ def _live_pages(result, docs, opened):
             if entries.page(row["where"]):
                 files.add(row["doc"])
     for want in result.wants:
-        if want.doc in live:
-            printed[want.doc].append(want.printed)
-            if any(want.spot.get(key) for key in ("page", "row", "cell", "sheet")):
-                files.add(want.doc)
+        if str(want.spot.get("page") or 1) != "1" or any(want.spot.get(key) for key in ("cell", "sheet", "file")):
+            files.add(want.doc)
     for spot in _replays(s.proof):
         if any(spot.get(key) for key in ("page", "row", "cell", "sheet", "file")):
             files.add(spot.get("doc"))
@@ -321,22 +320,34 @@ def _live_pages(result, docs, opened):
     for name in live:
         # A matching copy already on disk tells us the original really was HTML.
         kept = source.kept_document(docs[name])
-        if name in files and not (kept and kept.is_file() and documents.kind(kept) == "html"):
+        if name in printed and (proof.FILE_URL.search(docs[name]["url"]) or name in files or _wall(opened[name][0])):
+            # Many official websites turn GitHub's computers away. Whoever sent the record can't change that, so a person looks.
             opened[name] = None, "look", f"{COULD_NOT}. The site sent a web page instead of the document.", NO_PROGRAMS
-        elif not _recognize(opened[name][0], rows[name], printed[name], quotes[name]):
+        elif name in files and not (kept and kept.is_file() and documents.kind(kept) == "html"):
+            opened[name] = None, "look", f"{COULD_NOT}. The site sent a web page instead of the document.", NO_PROGRAMS
+        elif name not in printed and not _recognize(opened[name][0], rows[name], quotes[name]):
             opened[name] = None, "look", f"{COULD_NOT}. The site did not show the cited information.", NO_PROGRAMS
 
 
-def _recognize(path, rows, printed, quotes):
+def _wall(path):
+    """An error or sign-in screen sometimes echoes the search, including its number."""
+    text = _squeeze(documents.text(path)[:1200])
+    return bool(re.search(r"\b(verify (?:that )?you are (?:a )?human|checking your browser|just a moment|access denied|captcha|"
+                          r"page not found|404 not found|error (?:page|404|500)|internal server error|service unavailable|bad gateway|"
+                          r"(?:sign in|log in|login) (?:to continue|required|to access|page)|password required|username password)\b", text)
+                or re.match(r"^(?:error|login|log in|sign in)\b", text))
+
+
+def _recognize(path, rows, quotes):
     """One match is enough to run the full check, including every missing name and number."""
     try:
         text = documents.text(path)
     except documents.CannotRead:
         return False
     whole = _whole(text)
-    if any(_has(quote, whole) for quote in quotes) or any(_spots(text, value) for value in printed):
+    if any(_has(quote, whole) for quote in quotes):
         return True
-    asked, words = bool(printed), set(whole.split())
+    asked, words = False, set(whole.split())
     for row in rows:
         if row["record"] == "officials":
             name = entries.name_words(entries.roster_name(row["text"]))
@@ -402,12 +413,46 @@ def _link(url, folder, say, evidence, hosts):
 
 # One printed number
 
+def _web_cell(path, spot, want):
+    """The row label and the column heading must meet at this value in the same table."""
+    label = str(spot.get("row") or spot.get("near") or spot.get("says") or "")
+    column = str(spot["column"])
+    found, others = None, set()
+    for headings, rows in documents.web_tables(path):
+        matches = [i for i, heading in enumerate(headings) if _squeeze(heading) == _squeeze(column)]
+        if len(matches) != 1:
+            continue
+        for cells in rows:
+            if len(cells) != len(headings):
+                continue
+            line = " ".join(filter(None, cells))
+            # A one-row schedule may name the service only in the top left cell.
+            if not _own(_squeeze(label), line) and not (len(rows) == 1 and _own(_squeeze(label), headings[0])):
+                continue
+            value = cells[matches[0]]
+            if _loose(value) == proof.printed_number(want.printed)[0]:
+                found = found or (value, line)
+            elif _loose(value) is not None:
+                others.add(value)
+    if not found:
+        raise documents.NotThere(f'{want.printed} is not beside "{label}" in column "{column}"')
+    return *found, sorted(others)
+
+
 def _look(want, path, folder, s, say, evidence, index):
     """The line of the document that holds this number, or '' with a finding that says what is there instead."""
     unit = s.measures[want.measure].get("unit", "")
     try:
         path, spot = _inside(path, want.spot, folder)
-        if spot.get("cell"):
+        if documents.kind(path) == "html" and spot.get("column"):
+            value, line, others = _web_cell(path, spot, want)
+            header = [str(spot["column"])]
+            if others:          # Prices for weekly and for monthly pickup can stand in two tables with the same words.
+                say("look", "two-tables", want.line, f"The same words stand on that page beside other numbers, too: {', '.join(others[:3])}. Ours is {want.printed}.",
+                    "Make sure that it is from the right table, and name that table in the measure or the category.")
+            if _unshown(path, str(value)):
+                say("look", "unseen", want.line, f"{want.printed} can't be seen on that page.", RECHECK)
+        elif spot.get("cell"):
             value, row, above = documents.cell(path, str(spot.get("sheet") or ""), str(spot["cell"]))
             line = "  ".join(v for v in row if v)[:200]
             header = _headings(above)[-3:]
@@ -510,18 +555,28 @@ def _on_page(want, path, spot, s, say, evidence):
     near = str(spot.get("near") or spot.get("says") or "")
     number = int(spot["page"]) if str(spot.get("page") or "").isdigit() else 0
     pdf = documents.kind(path) == "pdf"
-    if pdf and not number:
+    web = documents.kind(path) == "html"
+    if not web and not number:
         raise documents.NotThere("The proof doesn't say which page")
     text = documents.page(path, number) if pdf else documents.text(path)
-    if len(_squeeze(text)) < 20:
+    if not web and len(_squeeze(text)) < 20:
         raise documents.CannotRead(f"Page {number} is a picture")
     lines = text.split("\n")
     evidence["compared"] += 1
     found = _spots(text, want.printed)
     best = _nearest(found, lines, near)
+    if web and best:
+        line = " ".join(lines[best[0]].split())
+        if not _own(_squeeze(near), line):
+            best = None
+        else:
+            for headings, rows in documents.web_tables(path):
+                if len(headings) > 2 and any(" ".join(filter(None, cells)) == line and sum(_loose(v) is not None for v in cells[1:]) > 1 for cells in rows):
+                    raise documents.NotThere('Several amounts stand beside these words. Add "column" with the heading as printed')
     if best is None:
         if found:
-            say("fix", "words", want.line, f"{want.printed} is on page {number}, and not beside \"{near}\".",
+            where = "that web page" if web else f"page {number}"
+            say("fix", "words", want.line, f"{want.printed} is on {where}, and not beside \"{near}\".",
                 'Put the words from the same row in "near", as the document prints them.')
             return lines[found[0][0]].strip()[:200]
         other = next((n for n in (number + 1, number - 1, number + 2, number - 2, number + 3, number - 3)
@@ -1158,30 +1213,87 @@ def _replay(spec, path, folder, result, say, codes=()):
 TOTAL_LABEL = re.compile(r"(?<![a-z])(?:sub[ -]?)?totals?(?![a-z])", re.I)
 
 
-def _table_total(path, spot, line):
-    """Look for a total even when its row was left out of both the figures and the checks."""
-    if documents.kind(path) == "xlsx":
-        return any(TOTAL_LABEL.search(value) for _, cells in documents._rows(path, spot.get("sheet") or "") for value in cells.values())
-    if spot.get("row"):
-        return any(TOTAL_LABEL.search(row[""]) or any(TOTAL_LABEL.search(key) for key in row)
-                   for row in documents.table(path, spot))
-    text = documents.page(path, int(spot["page"])) if documents.kind(path) == "pdf" else documents.text(path)
-    # A page can hold several unrelated tables. A blank line and a new heading start another section.
-    # A total separated from the rows by just a blank line is still part of this one.
-    blank = cited = total = False
+def _table_total(path, spot, checked):
+    """Find a possible sum of the checked parts, even if the contributor omitted its entire row."""
+    kind = documents.kind(path)
+    sheet = kind == "xlsx" and spot.get("cell")
+    # Compare the columns actually cited. On a printed page, count numeric columns from the
+    # right so that a number in the department name doesn't move all the amounts by one.
+    def amounts(row):
+        values = (proof.printed_number(word.rstrip("*†‡")) for word in reversed(row.split()))
+        return dict(enumerate(value[0] for value in values if value))
+
+    parts = defaultdict(list)
+    cited = set()
+    for line, where, printed in checked:
+        cited.add(line)
+        if sheet:
+            parts[str(where["cell"]).strip().strip("$0123456789").upper()].append(printed)
+        elif where.get("row") and kind != "html":
+            parts[where["column"]].append(printed)
+        else:
+            for i, amount in amounts(line).items():
+                if amount == printed:
+                    parts[i].append(amount)
+    # A salary schedule can repeat the same TOTAL row for each step. Another step
+    # isn't a sum of its peers. A separate grand total over subtotals still matters.
+    step = re.compile(r"^total\s+[$(\d]", re.I)
+    steps = all(step.match(line) for line in cited)
+
+    def candidate(line):
+        return (line[:200] not in cited and TOTAL_LABEL.search(line) and re.search(r"\d", line)
+                and not (steps and step.match(line)))
+
+    def possible(values):
+        # A credit can make the whole smaller than a part. When uncertain, ask for the row.
+        return not any(i in values and min(seen) >= 0 and max(seen) > values[i] for i, seen in parts.items())
+
+    if sheet or (spot.get("row") and kind != "html"):
+        if sheet:
+            rows = (("  ".join(v for v in cells.values() if v), cells)
+                    for _, cells in documents._rows(path, spot.get("sheet") or ""))
+        else:
+            rows = ((row[""], row) for row in documents.table(path, spot))
+        for line, cells in rows:
+            if candidate(line):
+                values = {k: value[0] for k, v in cells.items() if k and (value := proof.printed_number(v))}
+                if possible(values):
+                    return line
+        return
+
+    if kind == "html":
+        # Headings like "2026 Total monthly bill" contain numbers too. Only a row
+        # in the cited table can be a sum of its figures.
+        matched = set()
+        for _, rows in documents.web_tables(path):
+            lines = [" ".join(filter(None, cells)) for cells in rows]
+            here = cited.intersection(line[:200] for line in lines)
+            if here:
+                matched.update(here)
+                for line in lines:
+                    if candidate(line) and possible(amounts(line)):
+                        return line
+        if matched == cited:
+            return
+
+    text = documents.page(path, int(spot["page"])) if kind == "pdf" else documents.text(path)
+    # A blank line and a new heading start a different table. A blank alone doesn't.
+    blank = here = False
+    total = None
     for row in text.splitlines():
-        if not row.strip():
+        line = " ".join(row.split())
+        if not line:
             blank = True
             continue
-        label = bool(TOTAL_LABEL.search(row))
-        if blank and not label and not re.search(r"\d", row):
-            cited = total = False
+        if blank and not re.search(r"\d", line):
+            here, total = False, None
         blank = False
-        cited |= " ".join(row.split())[:200] == line
-        total |= label
-        if cited and total:
-            return True
-    return False
+        if line[:200] in cited:
+            here = True
+        elif candidate(line) and possible(amounts(line)):
+            total = line
+        if here and total:
+            return total
 
 
 def _every_figure(result, paths, folder, evidence, say):
@@ -1189,21 +1301,22 @@ def _every_figure(result, paths, folder, evidence, say):
     if result.fixes:
         return
     try:
-        tables = set()
+        tables = defaultdict(list)
         for i, want in enumerate(result.wants):
             line = evidence["lines"].get(i)
             if not line:
                 raise documents.CannotRead("A line could not be read")
             path, spot = _inside(paths[want.doc], want.spot, folder)
-            table = (path, spot.get("sheet"))
-            if table in tables:
-                continue
-            if _table_total(path, spot, line):
-                say("fix", "totals", want.line, f"The table in {want.doc} prints a total.",
-                    'Include the printed totals in "totals" and say which figures add up to each one.')
+            key = (path, spot.get("sheet"), spot.get("page"), spot.get("header_row"), bool(spot.get("cell")))
+            tables[key].append((line, spot, want))
+        for (path, *_), rows in tables.items():
+            _, spot, want = rows[0]
+            checked = [(line, where, proof.printed_number(w.printed)[0]) for line, where, w in rows]
+            if total := _table_total(path, spot, checked):
+                say("fix", "totals", want.line, f'The table in {want.doc} prints a total that may cover these figures: "{shown_name(total, 140)}".',
+                    'If these are parts, include the printed row and give its "as_printed" and "adds_up" in proof.json under "totals". '
+                    'For separate rates or averages, cite a table of those figures alone. Never add them together.')
                 return
-            if spot.get("row") or spot.get("cell"):
-                tables.add(table)
     except (documents.CannotRead, documents.NotThere):
         say("fix", "totals", '"checks"', "The checker could not read every figure again in the document.",
             "Use a copy that opens and give each figure its exact row or cell.")
@@ -1918,7 +2031,7 @@ def before_send(result, preview):
 
 def _mark(folder):
     """Exactly this record: its words, numbers and proof. Only the name of who added it can change without a new read."""
-    digest = hashlib.sha256(b"18" + source.source_id(folder).encode())
+    digest = hashlib.sha256(b"20" + source.source_id(folder).encode())
     try:
         meta = json.loads((folder / "source.json").read_text(encoding="utf-8"))
         words = json.dumps({k: v for k, v in meta.items() if k != "added_by"}, sort_keys=True)

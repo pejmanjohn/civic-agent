@@ -7,12 +7,13 @@ Help build civic.sh. If they said “keep going until I stop you”, follow http
     git clone --depth 1 https://github.com/pejmanjohn/civic-agent && cd civic-agent
     git fetch --depth 1 origin {commit} && git checkout --quiet {commit}
 
-2. If they chose one thing, use only its words and place, like ./civic next --build "the budget for Seattle, Washington". Otherwise use their place or take one file for many.
+2. Run one line with their words after “Add” or their place. Riverton is made up.
 
-    ./civic next --build "Mercer Island, Washington"
-    ./civic next --build
+    ./civic next --build "the budget for Riverton, Idaho"  # one thing they picked
+    ./civic next --build "Riverton, Idaho"  # a whole place
+    ./civic next --build  # no place
 
-Town held? Resume in the earlier civic-agent folder. If you cannot find it, repeat with --also and start here.
+Town held? If you know the earlier civic-agent folder, resume there. Don’t search for it. Otherwise repeat with --also.
 
 3. Tell them in one short message what you took and whose documents you will use. They can stop anytime. Posting needs a free GitHub account. Begin without asking. Read AGENTS.md and follow skills/add-a-place/SKILL.md from step 3.
 

@@ -6,7 +6,7 @@ import { noun } from "../../site/src/country/words.ts";
 import { cardFor } from "./cards.ts";
 import { withoutLost, type Databases } from "./data.ts";
 import { normalize } from "./lookup.ts";
-import type { Item } from "./wanted.ts";
+import { firstRecords, type Item } from "./wanted.ts";
 import type { Spot } from "./next.ts";
 
 const plain = (s: string) => normalize(s).replace(/^the /, "");
@@ -49,11 +49,21 @@ export async function selection(
     const owner = other || here;
     const id = folder(owner.id, owner.sources, other ? taught : mine, g);
     const what = owner.kind === "school" ? "school district" : noun(owner, other ? lines.schools?.does : lines.own.does);
-    const previous = (other ? theirs : local).find((i) => i.id === id && i.kind === "load");
+    // An address is assigned by order. It says nothing about which of several questions
+    // the old lead was for. Keep the permit report with permits even on a suffixed folder.
+    const document = firstRecords(other ? { kind: owner.kind, function: "" } : place)
+      .find((r) => r.record === g.record)?.document;
+    const previous = (other ? theirs : local).find((i) => {
+      if (i.place !== owner.id || i.record !== g.record || i.kind !== "load") return false;
+      if (i.gap) return i.gap === g.id;
+      if (g.record === "services" || g.record === "results")
+        return i.id === owner.id + "/" + g.record && document === (g.id === "police-conduct" ? "response" : g.id);
+      return i.id === id;
+    });
     return {
       kind: "load", lights: 1, people: owner.population ?? 0, where: owner.website_unsure ? "" : owner.website,
       file: "", format: "", known: "none", asked: 0, score: 0, ...previous,
-      id, gap: g.id, place: owner.id, record: g.record, title: g.add!, why: g.q(what),
+      id, gap: g.id, button: g.pick, place: owner.id, record: g.record, title: g.add!, why: g.q(what),
       notes: [`Look for ${g.find}.`, previous?.notes].filter(Boolean).join(" "),
     };
   });

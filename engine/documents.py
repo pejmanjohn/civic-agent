@@ -180,6 +180,41 @@ def text(path: Path) -> str:
     return ordinary(_text(path))
 
 
+def _visible(raw):
+    raw = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>|<!--.*?-->", " ", raw)
+    # Words nobody sees, such as the key a table is sorted by: "AbeytiaAnna".
+    raw = re.sub(r"(?is)<(\w+)\b[^>]*\bdisplay:\s*none\b[^>]*>[^<]*</\1>", " ", raw)
+    return raw
+
+
+@lru_cache(maxsize=4)
+def web_tables(path):
+    """Keep cells in their original positions, including blanks. Never guess at a merged row."""
+    raw = _visible(path.read_bytes()[:BIGGEST_TEXT].decode("utf-8", "replace"))
+    tables = []
+    for table in re.split(r"(?i)<table\b[^>]*>", raw)[1:]:
+        headings, rows = [], []
+        for tr in re.split(r"(?i)<tr\b[^>]*>", re.split(r"(?i)</table>", table, 1)[0])[1:]:
+            cells = []
+            for cell in re.split(r"(?i)<t[dh]\b", re.split(r"(?i)</tr>", tr, 1)[0])[1:]:
+                attrs, _, text = cell.partition(">")
+                if re.search(r"(?i)\b(?:col|row)span\s*=", attrs):
+                    cells = []
+                    break
+                text = re.split(r"(?i)</t[dh]>", text, 1)[0]
+                words = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"(?i)<br\b[^>]*>", " ", text)))
+                cells.append(" ".join(ordinary(words).split()))
+            if not cells:
+                continue
+            if not rows and not headings and (re.search(r"(?i)<th\b", tr) or all(re.search(r"[a-z]", v, re.I) for v in cells if v)):
+                headings = cells
+            else:
+                rows.append(cells)
+        if rows:
+            tables.append((headings, rows))
+    return tables
+
+
 def _text(path):
     what = kind(path)
     if what == "pdf":
@@ -194,9 +229,7 @@ def _text(path):
         return html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"</w:tc>", "   ", said)))
     raw = path.read_bytes()[:BIGGEST_TEXT].decode("utf-8", "replace")
     if what == "html":
-        raw = re.sub(r"(?is)<(script|style|noscript|template)\b.*?</\1>|<!--.*?-->", " ", raw)
-        # Words nobody sees, such as the key a table is sorted by: "AbeytiaAnna".
-        raw = re.sub(r"(?is)<(\w+)\b[^>]*\bdisplay:\s*none\b[^>]*>[^<]*</\1>", " ", raw)
+        raw = _visible(raw)
         raw = re.sub(r"[ \t\r\n]+(?=<)", " ", raw)
         raw = re.sub(r"(?i)</t[dh]>", "   ", raw)
         raw = re.sub(r"(?i)<(br|/p|/div|/tr|/li|/h\d|/table)\b[^>]*>", "\n", raw)

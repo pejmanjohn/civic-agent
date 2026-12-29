@@ -89,6 +89,7 @@ class Run:
     pick: str = ""
     more_here: bool = False
     queue: dict = field(default_factory=dict)
+    labels: dict = field(default_factory=dict)
     busy: list = field(default_factory=list)
     minutes: dict = field(default_factory=dict)
     shows: bool = False         # the first record waits until the person has seen it
@@ -147,6 +148,11 @@ def load(local=False) -> Run:
             run.town, run.loop, run.busy = event["town"], event["token"], event["busy"]
             run.school = event.get("school", "")
             run.queue = {r["id"]: r for r in event["records"]}
+            # Renewals omit finished and failed records. Their names still belong in the review.
+            for id, row in run.queue.items():
+                title = row.get("button") or row.get("title")
+                if isinstance(title, str) and title:
+                    run.labels[id] = title
             run.minutes = event.get("minutes", {})
             run.pick, run.more_here = event.get("pick", ""), event.get("more_here", False)
         elif do == "pause":
@@ -227,19 +233,27 @@ def _nearby(run):
         when = f" {_count(age, 'minute')} ago" if age else " just now" if age == 0 else ""
         lines.append(f"{id}. Somebody else began on this{when}.")
     target = shlex.quote(f"{run.pick} for {run.town}") if run.pick else run.town
-    lines.append("This may be your own earlier start. Look for a folder called civic-agent from earlier. "
-                 f"If it is there, continue in it. Otherwise begin here too with ./civic next --build {target} --also")
+    lines.append("This may be their own earlier start. If you know that folder, continue in it. Don't search the computer for it. "
+                 f"Otherwise begin here too with ./civic next --build {target} --also")
     return lines
 
 
 def show_work(run):
-    lines = [i.preview for i in run.open.values() if i.ready]
-    lines += [f"{e['id']} left open. {e['why']}" for e in run.failed]
+    def name(id):
+        return f"{run.labels[id]} ({id})" if id in run.labels else id
+
+    lines = [f"{name(i.id)}\n{i.preview}" if i.id in run.labels else i.preview for i in run.open.values() if i.ready]
+    for event in run.failed:
+        reason = WHY.get(event.get("word"), event["why"])
+        detail = event["why"].partition(":")[2].strip()
+        if detail and detail != reason:
+            reason += ". " + detail
+        lines.append(f"{name(event['id'])} left open because {reason}".rstrip(".") + ".")
     lines += _nearby(run)
-    lines += [f"{id} is unfinished and saved here." for id, i in run.open.items() if not i.ready]
+    lines += [f"{name(id)} is unfinished and saved here." for id, i in run.open.items() if not i.ready]
     seen = set(run.open) | {e["id"] for e in run.failed + run.done}
-    lines += [f"{id} has not been started." for id in run.queue if id not in seen]
-    lines += [f"{d['id']}  {d['url']}" for d in run.done]
+    lines += [f"{name(id)} has not been started." for id in run.queue if id not in seen]
+    lines += [f"{name(d['id'])}  {d['url']}" for d in run.done]
     if any(i.ready for i in run.open.values()):
         lines.append("Show the finished records and their sources together. Ask once which to post, all, some or none, and who they work for. Without an answer leave them here. Show again with ./civic next --show.")
     if run.pick and run.more_here and set(run.queue) <= seen and not any(not i.ready for i in run.open.values()):
@@ -263,6 +277,16 @@ def leave(run, id, why):
     if run.loop:
         hand.ask("next", token=run.loop, failed=id, word=word, release="1" if "/" in run.town else "")
     return "Saved here. The site gets only the reason word. Continue with ./civic next --build.", 0
+
+
+def misplaced(name, run=None):
+    """Where the one thing they picked goes, when somebody starts or sends it under another name. Its button only goes away from there."""
+    run = run or load(local=True)
+    if not run.on or not run.pick or name in run.queue or name in run.open:
+        return None
+    id = next((id for id in run.queue if id.rpartition("/")[0] == name.rpartition("/")[0]), "")
+    if id:
+        return id, f"You took {run.queue[id].get('title') or run.pick}. It goes in {id}, not in {name}."
 
 
 def _record(item, town, school=""):
@@ -289,7 +313,8 @@ def build(town=None, more=False, *, also=False, pick=""):
     if also and not whole:
         return "Use --also with a town.", 2
     done = {d["id"] for d in run.done + run.failed}
-    finished = {i.id for i in run.open.values() if i.ready}
+    # A preview saved before a pick still needs that assignment and its question on the next send.
+    finished = set() if starting and pick else {i.id for i in run.open.values() if i.ready}
     rest = [id for id in run.queue if id not in done | finished]
     if run.on and not rest and not more and not also and (whole or finished or run.done):
         return show_work(run), 0

@@ -51,6 +51,11 @@ def make(name: str, numbers: bool = False, entries: bool = False) -> list[str]:
         near = registry.find(place_id, 3)
         raise Refused(f'"{place_id}" isn\'t an address we know.' + (" Did you mean " + " or ".join(p.id for p in near) + "?" if near else ""))
     record, folder = match[1], source.PLACES / name
+    if not (folder / "source.json").is_file():
+        from engine import session
+        if wrong := session.misplaced(name):
+            assigned, why = wrong
+            raise Refused(f"{why} Next: ./civic new {assigned}")
     beside = [p.name for p in folder.parent.glob(record + "*") if p != folder and (p / "source.json").is_file()] if folder.parent.is_dir() else []
     # Two questions can need separate services or results folders. Either can be taken or merged first.
     gap = _gap(name)

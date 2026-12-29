@@ -185,7 +185,7 @@ def _checked(result, evidence):
     said.append(f"{len(result.fixes)} to fix, {len(result.looks)} to look at")
     first = said.pop(0) + ". " if evidence and evidence["numbers"]["all"] else ""
     if evidence and evidence.get("read_twice") and not result.fixes:
-        first += "The document prints no total. Every figure was read twice. "
+        first += "Every figure was read twice. "
     return first + ", ".join(said) + "."
 
 

@@ -31,10 +31,11 @@ def spot(doc, item, opened, text=""):
     page = item.get("page")
     if page and kind == "pdf":
         return f"Page {page}", f"#page={page}"
+    if kind == "html" and (text or item.get("row")):
+        text = str(text or item["row"])
+        return text, "#:~:text=" + quote(text, safe="").replace("-", "%2D")
     if item.get("cell") or item.get("row"):
         return proof.spot({k: v for k, v in item.items() if k != "near"}), ""
-    if kind == "html" and text:
-        return text, "#:~:text=" + quote(text, safe="").replace("-", "%2D")
     return doc, ""
 
 
@@ -65,7 +66,7 @@ def summary(result, evidence, unchanged=()):
             ours = proof.money(want.found, s.measures[measure].get("unit", ""))
             who = sample_place(place) if place != "*" else "All places"
             sample = f"{who}, {period}, {category or want.says or measure}, {ours} (printed {value})"
-            if want.spot.get("cell") or want.spot.get("row"):
+            if not fragment and (want.spot.get("cell") or want.spot.get("row")):
                 printed[key] = f" (printed {value}, {label})"
                 sample += f", {label}"
                 label = "Download " + want.doc

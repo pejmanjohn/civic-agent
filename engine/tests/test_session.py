@@ -201,6 +201,25 @@ class Town(Work):
             self.assertNotIn("civic new", said)
         self.asked.assert_not_called()
 
+    def test_the_picked_thing_stays_in_its_own_folder(self):
+        """An agent put teacher pay under another record, twice. The button would have stayed after the merge."""
+        id, other = self.ids[1], "id/boise/spending"
+        self.link(other, self.main.parent)
+        self.asked.side_effect = lambda path, **q: {"records": [self.item(id, "load", gap="budget") | {"title": "the budget"}], "token": "picked0001", "pick": q["pick"]} if q.get("whole") else {}
+        self.civic("next", "--build", "the budget for Boise, Idaho")
+        said = self.civic("new", "id/boise/results", expect=2)
+        self.assertNotIn("No assignment", said)
+        self.assertIn(f"You took the budget. It goes in {id}, not in id/boise/results.", said)
+        self.assertIn(f"Next: ./civic new {id}", said)
+        self.assertFalse((self.main / "id/boise/results").exists())
+        for yes in ((), ("--yes", "--job", "no")):
+            said = self.civic("send", other, *yes, expect=2)
+            self.assertIn(f"It goes in {id}, not in {other}. Keep your work.", said)
+            self.assertIn("Nothing has been sent.", said)
+        self.assertTrue((self.main / other / "source.json").exists())
+        self.civic("new", id, "--numbers")
+        self.nothing_public()
+
     def test_a_pick_cannot_be_replaced_by_a_whole_town_or_another_record(self):
         words = "the budget for Boise, Idaho"
         self.assertIn("Nothing started", self.civic("next", "--build", words, expect=3))
@@ -253,6 +272,30 @@ class Town(Work):
         self.assertIn("isn't the same as when it was read", saved["changes"])
         self.nothing_public()
 
+    def test_unassigned_work_can_join_a_pick_without_starting_over(self):
+        id = "wa/schools/mercer-island/spending"
+        words = "teacher pay for Mercer Island School District, Washington"
+        command = f'./civic next --build "{words}"'
+        for name, code in ((id + "-teacher-pay", 2), (id, 0)):
+            said = self.civic("new", name, expect=code)
+            self.assertIn("No assignment", said.splitlines()[0])
+            self.assertIn(command, said)
+        self.link(id, self.main.parent)
+        with mock.patch.object(check.Result, "fixes", []):
+            said = self.civic("send", id, expect=2)
+            for part in ("No assignment", command, "rename", "source.json"):
+                self.assertIn(part, said)
+            def ask(path, **q):
+                if not q.get("whole"):
+                    return {}
+                self.assertNotIn(id, q["omit"])
+                return {"records": [self.item(id, "load", gap="teacher-pay")], "pick": q["pick"], "token": "picked0001"}
+            self.asked.side_effect = ask
+            self.assertIn("Continue in the existing folder", self.civic("next", "--build", words))
+            self.assertNotIn("No assignment", self.civic("send", id))
+            self.assertEqual(json.loads((self.main / id / "source.json").read_text())["gap"], "teacher-pay")
+        self.nothing_public()
+
     def test_a_preview_before_the_first_reservation_survives_it(self):
         id = self.ids[2]
         self.link(id, self.main.parent)
@@ -296,7 +339,7 @@ class Town(Work):
         self.asked.side_effect = lambda path, **q: usual(path, **q) if q.get("also") or not q.get("whole") else {
             "records": [], "busy": self.ids, "minutes": {id: 5 for id in self.ids}}
         said = self.civic("next", "--build", "id/boise", inside=second)
-        for words in ("5 minutes ago", "your own earlier", str(first), "Finished here: id/boise/officials", "--also"):
+        for words in ("5 minutes ago", "their own earlier", str(first), "Finished here: id/boise/officials", "--also"):
             self.assertIn(words, said)
         for words in ("secret123", "untrusted text"):
             self.assertNotIn(words, said)
@@ -357,6 +400,24 @@ class Town(Work):
             self.civic("next", "--build", expect=3)
             sleep.assert_called_once_with(60)
         self.nothing_public()
+
+    def test_review_keeps_button_names_after_renewal(self):
+        first, second, third = self.ids
+        original = self.asked.side_effect
+        def ask(path, **query):
+            given = original(path, **query)
+            for item in given.get("records", []):
+                item["button"] = {first: "People in office", second: "Budget", third: "Audit"}[item["id"]]
+            return given
+        self.asked.side_effect = ask
+        self.ready(0)
+        self.civic("next", "--build")
+        self.civic("next", "--failed", second, "absent: Only drafts.")
+        self.civic("next", "--build")
+        shown = self.civic("next", "--show")
+        self.assertIn(f"People in office ({first})\n", shown)
+        self.assertIn(f"Budget ({second}) left open because no official list was found. Only drafts.", shown)
+        self.assertIn(f"Audit ({third}) is unfinished", shown)
 
     def test_town_and_school_share_the_queue_and_review(self):
         school = "id/schools/boise-city"

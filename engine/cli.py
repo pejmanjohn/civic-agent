@@ -373,11 +373,37 @@ def _open_elsewhere(name) -> bool:
     return bool(folder)
 
 
+def _assignment(name, saving=False):
+    """A maintainer can still work directly. Someone following a button needs the assigned folder."""
+    from engine import next as hand, registry, session
+    name = re.sub(r"^places/|/$", "", name.strip())
+    owner = name.rpartition("/")[0]
+    if "/" not in owner or not (place := registry.place(owner)) or not (state := registry.place(place.state)):
+        return
+    run = session.load(local=True)
+    held = hand.held()
+    if name in run.queue or (run.on and name in run.open) or session.misplaced(name, run):
+        return
+    if session.mine(name) or (held.get("token") and held.get("id") == name):
+        return
+    where = f"{place.name}, {state.name}"
+    example = "teacher pay" if place.kind == "school" else "the budget"
+    print(f"No assignment for {name}. For one thing, use the words after “Add” as in this example.")
+    print(f'./civic next --build "{example} for {where}"')
+    print(f'For the whole place run ./civic next --build "{where}"', flush=True)
+    if saving:
+        print("Keep your work. If the assigned address differs, rename your folder to match it without overwriting another folder. "
+              'Update "records" and each measure’s "record" in source.json to match the assigned record. '
+              "Run ./civic check --online and ./civic send again with the assigned address to link the question.")
+
+
 def new(args):
     from engine import new as start, next as hand
     if _open_elsewhere(args.name):
         return 2
     try:
+        if not args.token:
+            _assignment(args.name)
         print("\n".join(start.make(args.name, args.numbers, args.entries)))
         hand.begin(args.name, args.token)
         return 0
@@ -601,6 +627,12 @@ def send(args):
     if missing or len(folders) != 1:
         return _stop(f"There is no source at places/{args.name}/. Start one with: ./civic new {args.name}" if missing else
                      "Send one at a time: " + ", ".join(str(f.relative_to(rules.source.PLACES)) for f in folders[:6]))
+    wrong = session.misplaced(source.source_id(folders[0]))
+    if wrong:
+        return _stop(f"{wrong[1]} Keep your work. Rename the folder without overwriting another one, make \"records\" and each measure's \"record\" "
+                     "in source.json match, and run ./civic check --online and ./civic send with that address. Nothing has been sent.")
+    if not args.yes:
+        _assignment(source.source_id(folders[0]), saving=True)
     if rules.blind():
         return _stop("\n".join(rules.blind()) + "\nNothing has been sent.")
     start.keep_line(folders[0])

@@ -20,7 +20,7 @@ class Numbers(Case):
         self.meta["headline"] = {"asks": "What gets most?", "answers": "Police."}
         self.meta["measures"]["approved"].update(label="Money spent", unit="count")
         result = self.check()
-        self.passes(result)
+        self.refused(result, "printed total")
         self.assertEqual({f.rule for f in result.looks}, {"coverage", "budget-label", "unit"})
 
     def test_a_rate_of_zero_needs_a_word(self):
@@ -607,6 +607,18 @@ class Links(Case):
 class Proof(Case):
     def test_it_is_needed(self):
         self.refused(self.check(**{"proof.json": None}), "There is no proof.json")
+
+    def test_a_new_budget_needs_one_year_with_a_whole_amount(self):
+        self.meta["partial"] = ["budget"]
+        self.rows = [row for row in self.rows if row[2]]
+        self.proof["totals"] = []
+        self.proof["checks"].append(single("Charged to other funds", "Intergovernmental", "FY2026", "(36,738,200)"))
+        with mock.patch.object(check, "is_published", return_value=True):
+            self.passes(self.check())
+        self.refused(self.check(), "newest adopted budget", "category", "leaves_out")
+        self.rows.append(["id/boise", "approved", "", "fiscal_year", "FY2026", "83788783", "final", "", "book"])
+        self.proof["checks"].append(single("", "Total expenditures", "FY2026", "83,788,783"))
+        self.passes(self.check())
 
     def test_two_totals_and_five_figures(self):
         self.proof["totals"].pop()

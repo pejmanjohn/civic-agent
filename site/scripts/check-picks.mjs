@@ -39,15 +39,24 @@ async function everything(id, v, picks, html) {
     const place = await spot(w.env.DB_us, keeper);
     for (const previous of await missing(w.env, place, place.home)) {
       const item = records.find((r) => r.gap && r.id === previous.id);
-      if (!item || previous.kind !== 'load') continue;
+      if (!item || previous.kind !== 'load' || ['services', 'results'].includes(previous.record)) continue;
       assert.equal(item.where, previous.where, item.id);
       assert.equal(item.known, previous.known, item.id);
       assert.ok(item.notes.includes(previous.notes), item.id);
     }
   }
   const extra = records.slice(picks.length).map((i) => i.record);
-  assert.ok(extra.every((r) => !picks.some((g) => g.record === r)));
-  if (id === 'mo/licking') assert.deepEqual(extra, ['spending']);
+  assert.ok(extra.every((r) => !records.some((i) => i.gap && i.place === id && i.record === r)));
+  if (id === 'mo/licking') {
+    assert.deepEqual(extra, ['spending']);
+    const pick = (gap) => records.find((r) => r.gap === gap);
+    assert.equal(pick('teacher-pay').record, 'spending');
+    assert.equal(pick('police-conduct').record, 'results');
+    assert.doesNotMatch(pick('police-conduct').notes, /building department/);
+    assert.match(pick('police-conduct').notes, /police or fire department/);
+    assert.equal(pick('crimes-solved').button, 'Solved crimes');
+    assert.match(pick('permits').notes, /building department/);
+  }
   if (id === 'wa/king-county') assert.deepEqual(extra, ['lawsuits']);
   if (id === 'tribes/cherokee-nation') assert.deepEqual(extra.sort(), ['results', 'services', 'taxes']);
   assert.equal((await stop(whole.token)).stopped, records.length);
@@ -93,6 +102,12 @@ try {
     const html = townSlots(v).town, picks = townOf(v).gaps.filter((g) => !g.counted);
     const labels = [...html.matchAll(/name="missing" value="([a-z-]+)" data-line="([^"]+)"/g)];
     assert.deepEqual(labels.map((m) => m[1]), picks.map((g) => g.id), id);
+    if (id === 'wa/mercer-island' && picks.some((g) => g.id === 'budget')) {
+      // Its original budget has four citywide totals, a partial breakdown and no assigned gap.
+      const squares = { ...card.squares, budget: { ...card.squares.budget, own: 'loaded', partial: true } };
+      const after = townOf({ ...v, card: { ...card, squares } }).gaps;
+      assert.deepEqual(picks.filter((g) => !after.includes(g)).map((g) => g.id), ['budget']);
+    }
     const whole = await everything(id, v, picks, html);
     for (const [, gap, prompt] of labels) {
       const g = picks.find((g) => g.id === gap), owner = (g.room === 'schools' && lines.own.s) || id;

@@ -662,7 +662,7 @@ export async function next(request: Request, env: Databases, ctx: ExecutionConte
     );
     // A broad results or services entry would ask again for a question already on the page.
     // Keep unrelated work after the buttons, including records without a question of their own.
-    const covered = new Set(buttons.map((i) => i.record));
+    const covered = new Set(buttons.filter((i) => i.place === place?.id).map((i) => i.record));
     const tasks = [
       ...buttons.filter((i) => !omit.has(i.id) && !pulls.some((p) => p.id === i.id || p.wanted === i.id)),
       ...items.filter((i) => !covered.has(i.record)),
