@@ -1,0 +1,19 @@
+{
+  "title": "Who sits on St. Paul's council",
+  "publisher": "City of St. Paul",
+  "url": "https://stpaul.legistar.com/Calendar.aspx",
+  "records": [
+    "officials"
+  ],
+  "covers": "Everyone the City Council lists as a member today, with the term. It has 7 seats, and the list names 6 people.",
+  "leaves_out": "Other elected offices. How each person was chosen. The list may be a few days behind after an election.",
+  "headline": {
+    "asks": "Who represents me on St. Paul's council?",
+    "answers": "The city's own list names 6 of its 7 members. 6 of their terms end in 2028."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2027-01-01",
+  "adapter": "legistar",
+  "body": "City Council"
+}

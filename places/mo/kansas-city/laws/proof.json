@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {
+      "id": "items",
+      "url": "https://webapi.legistar.com/v1/kansascity/events",
+      "official": "The public service behind the city's own meeting pages. It links to the place's own site; its addresses are in MO.",
+      "official_url": "https://kansascity.legistar.com/Calendar.aspx",
+      "changes": "every day"
+    }
+  ]
+}

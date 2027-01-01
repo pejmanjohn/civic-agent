@@ -1,0 +1,19 @@
+{
+  "title": "Natchez's next meetings, and the last ones",
+  "publisher": "City of Natchez",
+  "url": "https://www.natchez.ms.us/AgendaCenter",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every board's meetings for the next 60 days with an agenda on the city's own site, and the Board of Aldermen's last ones with their minutes.",
+  "leaves_out": "Meetings whose agenda isn't out yet, and files that may not be an agenda. The hour and the place, which are on the agenda. How anybody voted, which is in the minutes.",
+  "headline": {
+    "asks": "When did Natchez's board last meet, by its agendas?",
+    "answers": "Friday, December 18. No agenda for its next meeting is out yet."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-27",
+  "adapter": "agendacenter",
+  "body": "Board of Aldermen"
+}

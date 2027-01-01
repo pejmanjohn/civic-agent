@@ -1,0 +1,33 @@
+{
+ "at": "2027-01-01T18:28:21Z",
+ "answered": {
+  "ak/sitka": "2027-01-01",
+  "al/foley": "2027-01-01",
+  "ar/jonesboro": "2027-01-01",
+  "ca/fresno": "2027-01-01",
+  "co/denver": "2027-01-01",
+  "ct/ledyard-town": "2027-01-01",
+  "fl/deltona": "2027-01-01",
+  "il/cook-county": "2027-01-01",
+  "ky/louisville": "2027-01-01",
+  "ma/rutland-town": "2027-01-01",
+  "mi/ann-arbor": "2027-01-01",
+  "mn/st-paul": "2027-01-01",
+  "mo/kansas-city": "2027-01-01",
+  "ms/natchez": "2027-01-01",
+  "ms/vicksburg": "2027-01-01",
+  "nc/wake-county": "2027-01-01",
+  "nd/fargo": "2027-01-01",
+  "nj/newark": "2027-01-01",
+  "nj/west-orange-township": "2027-01-01",
+  "ok/oklahoma-county": "2027-01-01",
+  "pa/pittsburgh": "2027-01-01",
+  "tn/nashville": "2027-01-01",
+  "tx/corpus-christi": "2027-01-01",
+  "ut/sandy": "2027-01-01",
+  "wa/seattle": "2027-01-01",
+  "wi/madison": "2027-01-01",
+  "wi/milwaukee": "2027-01-01",
+  "wy/laramie-county": "2027-01-01"
+ }
+}

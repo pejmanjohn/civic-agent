@@ -1,0 +1,19 @@
+{
+  "title": "Vicksburg's next meetings, and the last ones",
+  "publisher": "City of Vicksburg",
+  "url": "https://vicksburg-ms.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the city's calendar for the next 60 days, and past meetings of the Board of Mayor and Aldermen.",
+  "leaves_out": "Meetings the city keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When does Vicksburg's board meet next?",
+    "answers": "Monday, January 4 at 10 am. The agenda is out."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2027-01-01",
+  "adapter": "legistar",
+  "body": "Board of Mayor and Aldermen"
+}

@@ -1,0 +1,10 @@
+entry,vote,members
+item-59090,yes,493
+item-59090,no,330 386 326 367 199 343
+item-59090,absent,460 424
+item-59091,yes,330 493 326 199 343
+item-59091,no,386 367
+item-59091,absent,460 424
+item-60258,yes,386 493 326 367 199 343 424
+item-60258,no,460
+item-60258,absent,330

@@ -1,0 +1,19 @@
+{
+  "title": "Wake County's next meetings, and the last ones",
+  "publisher": "Wake County",
+  "url": "https://wake.legistar.com/Calendar.aspx",
+  "records": [
+    "meetings"
+  ],
+  "covers": "Every meeting on the county's calendar for the next 60 days, and past meetings of the Board of Commissioners.",
+  "leaves_out": "Meetings the county keeps on another website. What was said. Past meetings of committees.",
+  "headline": {
+    "asks": "When does Wake County's board meet next?",
+    "answers": "Monday, January 4 at 5 pm. The agenda is out."
+  },
+  "updates": "every day",
+  "license": "public record",
+  "retrieved": "2026-12-31",
+  "adapter": "legistar",
+  "body": "Board of Commissioners"
+}
